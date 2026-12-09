@@ -38,7 +38,7 @@ CASE = HandlerCase(
     loc_fields=["skill"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["skill_key", "skill_no", "level", "skill", "unknown_04"]),
+        SchemaTest(required_keys=["skill_key", "skill_no", "level", "skill", "class_mask"]),
         DeclaredCountTest(declared=header_count(offset=4)),
         TargetTest(
             col="skill_key",
@@ -77,7 +77,7 @@ def test_keys_are_the_publicskill_and_privateskill_keys() -> None:
 
 
 def test_every_row_holds_the_every_class_mask() -> None:
-    narrow = [r["skill_key"] for r in parse_skillclasstypelist_rows(load_binary_fixture(FILE_NAME)) if not is_all_classes(r["unknown_04"])]
+    narrow = [r["skill_key"] for r in parse_skillclasstypelist_rows(load_binary_fixture(FILE_NAME)) if not is_all_classes(r["class_mask"])]
     assert not narrow, narrow
 
 
@@ -94,7 +94,7 @@ def _file(count: int, *rows: tuple[int, int]) -> bytes:
 def test_rows_are_read_in_file_order() -> None:
     rows = [(skill_key(57005, 1), 0x7FFF_FFFF_FFFF), (skill_key(_GROUND_ROAR, 1), 0x1)]
     assert parse_skillclasstypelist_rows(_file(2, *rows)) == [
-        {"skill_key": key, "unknown_04": value} for key, value in rows
+        {"skill_key": key, "class_mask": value} for key, value in rows
     ]
 
 

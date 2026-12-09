@@ -1,5 +1,6 @@
 {
   "columns": {
+    "kind": "List",
     "gameMode": "Game Mode",
     "rankGroup": "Rank Group",
     "tier": "Tier",
@@ -9,7 +10,11 @@
     "maxRanking": "Max Ranking",
     "itemLists": "Item Lists"
   },
+  "kinds": {
+    "rank": "Rank Tier",
+    "footprint": "Legacy Tier"
+  },
   "meta": {
-    "count": "{count} rank tiers"
+    "count": "{count} tiers"
   }
 }

@@ -15,7 +15,7 @@ from _common.character_link import (
 from _common.html import Column, e, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.loc import loc_text
-from .parser import parse_bdoservanttitless_records
+from .parser import CONTENTS_OPTION, parse_bdoservanttitless_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -24,15 +24,24 @@ _EMPTY = "-"
 _LOC_SERVANT_TITLE = 111
 
 
+def _has_contents_option(records: list[dict]) -> bool:
+    """False for rows of Layout 3 (client 3537 on), which store no `contents_option`."""
+    return any(CONTENTS_OPTION in record for record in records)
+
+
 class BdoServantTitlesBssHandler(PreviewHandler):
-    def _columns(self) -> list[Column]:
+    def _columns(self, has_contents_option: bool = True) -> list[Column]:
+        """The table columns; the Contents Option column only for a layout that stores it."""
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
+        contents_option = (
+            [Column(cols["contentsOption"], "num", sort_key=CONTENTS_OPTION)] if has_contents_option else []
+        )
         return [
             Column(cols["characterId"], "num", sort_key="character_id"),
             Column(cols["name"], sort_key="name"),
             Column(cols["titleName"], "num", sort_key="title_name"),
             Column(cols["title"], sort_key="title"),
-            Column(cols["contentsOption"], "num", sort_key="contents_option"),
+            *contents_option,
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -55,7 +64,7 @@ class BdoServantTitlesBssHandler(PreviewHandler):
                 "name": character_name(record["character_id"]) or str(record["character_id"]),
                 "title": loc_text(_LOC_SERVANT_TITLE, record["character_id"]) or record["title_kr"],
                 # 0 is "no contents group"; None keeps those rows last in a sort.
-                "contents_option": record["contents_option"] or None,
+                **({CONTENTS_OPTION: record[CONTENTS_OPTION] or None} if CONTENTS_OPTION in record else {}),
                 "has_character_row": has_character_row(row_ids, record["character_id"]),
             }
             for record in parse_bdoservanttitless_records(data)
@@ -69,14 +78,16 @@ class BdoServantTitlesBssHandler(PreviewHandler):
     ) -> str:
         start = page * page_size
         meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records))
+        page_records = records[start : start + page_size]
+        has_contents_option = _has_contents_option(page_records)
         rows = [
             [
                 character_key_cell(r["character_id"], r["has_character_row"]),
                 e(r["name"]),
                 e(r["title_name"]),
                 e(r["title"]),
-                e(r["contents_option"] or _EMPTY),
+                *([e(r[CONTENTS_OPTION] or _EMPTY)] if has_contents_option else []),
             ]
-            for r in records[start : start + page_size]
+            for r in page_records
         ]
-        return table(meta, self._columns(), rows)
+        return table(meta, self._columns(has_contents_option), rows)

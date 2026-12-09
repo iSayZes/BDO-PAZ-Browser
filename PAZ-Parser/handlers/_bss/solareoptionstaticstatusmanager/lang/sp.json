@@ -1,5 +1,6 @@
 {
   "columns": {
+    "kind": "Lista",
     "gameMode": "Modo de juego",
     "rankGroup": "Grupo de rango",
     "tier": "Grado",
@@ -9,7 +10,11 @@
     "maxRanking": "Puesto máx.",
     "itemLists": "Listas de objetos"
   },
+  "kinds": {
+    "rank": "Grado de rango",
+    "footprint": "Logros de Solare"
+  },
   "meta": {
-    "count": "{count} grados de rango"
+    "count": "{count} grados"
   }
 }

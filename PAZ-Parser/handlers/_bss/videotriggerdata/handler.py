@@ -24,6 +24,7 @@ class VideoTriggerDataBssHandler(RowTableHandler):
     def columns(self, labels: Mapping[str, str]) -> list[Column]:
         return [
             Column(labels["video"], sort_key="video_name"),
+            Column(labels["folder"], sort_key="folder"),
             Column(labels["contentsGroup"], "num", sort_key="contents_group_key"),
             Column(labels["position"], sort_key="position_text"),
             Column(labels["radius"], "num", sort_key="radius"),
@@ -45,6 +46,8 @@ class VideoTriggerDataBssHandler(RowTableHandler):
     def cells(self, record: dict) -> list[str]:
         return [
             e(record["video_name"]),
+            # Layout 2 (clients 3458 to 3483) stores no folder.
+            e(record["folder"] or EMPTY),
             e(record["contents_group_open"] or EMPTY),
             e(record["position_text"]),
             e(radius_text(record["radius"])),

@@ -1,5 +1,6 @@
 {
   "columns": {
+    "kind": "Liste",
     "gameMode": "Spielmodus",
     "rankGroup": "Ranggruppe",
     "tier": "Rang",
@@ -9,7 +10,11 @@
     "maxRanking": "Max. Platz",
     "itemLists": "Gegenstandslisten"
   },
+  "kinds": {
+    "rank": "Rangstufe",
+    "footprint": "Solare-Errungenschaften"
+  },
   "meta": {
-    "count": "{count} Rangstufen"
+    "count": "{count} Stufen"
   }
 }

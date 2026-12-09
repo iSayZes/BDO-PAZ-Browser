@@ -1,5 +1,6 @@
 {
   "columns": {
+    "kind": "목록",
     "gameMode": "게임 모드",
     "rankGroup": "랭크 그룹",
     "tier": "등급",
@@ -9,7 +10,11 @@
     "maxRanking": "최대 순위",
     "itemLists": "아이템 목록"
   },
+  "kinds": {
+    "rank": "랭크 등급",
+    "footprint": "솔라레의 발자취"
+  },
   "meta": {
-    "count": "랭크 등급 {count}개"
+    "count": "등급 {count}개"
   }
 }

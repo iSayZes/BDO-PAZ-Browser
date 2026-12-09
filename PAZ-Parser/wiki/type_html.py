@@ -58,6 +58,8 @@ def _count(count: Count) -> list[Token]:
         return [("kw", "while"), (None, " "), ("field", str(count.value)), (None, " "), ("op", "!="), (None, " "), _value(count.stop or "")]
     if count.kind == "sum":
         return [("kw", "sum"), (None, " "), ("field", str(count.value))]
+    if count.equals:
+        return [("field", str(count.value)), (None, " "), ("op", "="), (None, " "), ("field", count.equals)]
     return [("field", str(count.value))]
 
 

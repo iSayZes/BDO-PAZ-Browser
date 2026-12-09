@@ -519,6 +519,24 @@ def test_a_sum_count_over_no_parts_is_zero() -> None:
     assert isinstance(fit, LayoutFit)
 
 
+TIED = _table(
+    "File Layout", ("+0x00", "u32", "count"), ("+0x04", "u32", "copy"), ("+0x08", "Row[copy = count]", "rows")
+)
+
+
+@pytest.mark.parametrize(("copy", "fits"), [(2, True), (1, False)])
+def test_a_tied_count_breaks_the_walk_where_its_two_fields_differ(copy: int, fits: bool) -> None:
+    # One row of 8 bytes each way: only the copy that equals the count reads both rows.
+    data = struct.pack("<II", 2, copy) + struct.pack("<II", 1, 0) * 2
+
+    fit = _fit(_doc(TIED, ROW), {"test.bss": data})
+
+    assert isinstance(fit, LayoutFit) == fits
+    if not fits:
+        assert isinstance(fit, tuple)
+        assert fit[0].error.message == "`copy` holds 1, `count` holds 2"
+
+
 def test_a_pattern_row_reads_the_sample_files_named_after_it() -> None:
     index = (
         "| File | Description | Docs | Open Questions | In-Game Checks |\n"

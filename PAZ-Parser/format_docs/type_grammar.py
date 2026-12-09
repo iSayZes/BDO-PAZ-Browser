@@ -24,6 +24,7 @@ _BASE = re.compile(rf"^(?P<name>[a-z][a-z0-9]*|[A-Z][A-Za-z0-9 ]*?)(?:\[(?P<coun
 _UNTIL = re.compile(rf"^\.\.(?P<target>{_FIELD}|end)$")
 _WHILE = re.compile(rf"^while (?P<field>{_FIELD}) != (?P<value>\S+)$")
 _SUM = re.compile(rf"^sum (?P<field>{_FIELD})$")
+_EQUALS = re.compile(rf"^(?P<field>{_FIELD}) = (?P<other>{_FIELD})$")
 
 
 @dataclass(frozen=True)
@@ -32,12 +33,14 @@ class Count:
 
     A `while` count holds the field it reads in `value` and the value that ends it in `stop`.
     A `sum` count holds a field of the structures repeated earlier in the same structure,
-    whose values it adds up.
+    whose values it adds up. A `field` count may name a second field in `equals` (`[a = b]`):
+    the count is `a`, and a walk breaks where `a` and `b` hold different values.
     """
 
     kind: str
     value: int | str
     stop: str | None = None
+    equals: str | None = None
 
 
 @dataclass(frozen=True)
@@ -140,6 +143,8 @@ def referenced_fields(spec: TypeSpec) -> tuple[str, ...]:
     names: list[str] = []
     if spec.count and spec.count.kind in ("field", "until"):
         names.append(str(spec.count.value))
+    if spec.count and spec.count.equals:
+        names.append(spec.count.equals)
     if isinstance(spec.inner, str):
         names.append(spec.inner)
     if spec.condition:
@@ -163,6 +168,9 @@ def _parse_count(text: str) -> Count | str:
         return Count("sum", total.group("field"))
     if re.fullmatch(_FIELD, text):
         return Count("field", text)
+    tied = _EQUALS.match(text)
+    if tied:
+        return Count("field", tied.group("field"), equals=tied.group("other"))
     return f"`[{text}]` is not a count"
 
 

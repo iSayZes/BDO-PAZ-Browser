@@ -1,6 +1,7 @@
 {
   "columns": {
     "video": "Видео",
+    "folder": "Папка",
     "contentsGroup": "Группа контента",
     "position": "Позиция",
     "radius": "Радиус",

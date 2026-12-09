@@ -1,6 +1,7 @@
 {
   "columns": {
     "video": "Vidéo",
+    "folder": "Dossier",
     "contentsGroup": "Groupe de contenu",
     "position": "Position",
     "radius": "Rayon",

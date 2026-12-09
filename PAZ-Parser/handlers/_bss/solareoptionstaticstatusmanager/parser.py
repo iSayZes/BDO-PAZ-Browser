@@ -1,25 +1,33 @@
 """`solareoptionstaticstatusmanager.bss`: the Arena of Solare rank tiers and equipment presets.
 
     PABR | 4 x Mode | common values | u64 count | u32[count] unknown_item_keys
-    | bytes[3] | 48 x Preset | f32[8] | String Table | u32 table_start | u32 0
+    | bytes[3] | 48 x Preset | f32[8] | u32 n | n x Footprint Tier (Layout 5 only)
+    | String Table | u32 table_start | u32 0
     Mode:   79-byte head (u8 game_mode first) | 8 x Group
     Group:  41-byte head (u8 rank_group first) | u64 tier_count | tier_count x Tier
     Tier:   u32 min_rating | u32 max_ranking | u16 rank_tier_key | 6 x u32 string index
             | 9 x Item List (u64 item_count | item_count x (u32 item_key, u32, u64 count))
     Preset: u8 class_type | f32 | f32 | u64 n | n x Preset Item | u64 m | m x Preset Item
     Preset Item: u32 item_key | i32 | u8 equip_slot_no | u8 index
+    Footprint Tier: u32 emblem_texture | u32 name (string indices) | u32 | u32
 
-Every array but the counted ones has a fixed length. Layout 4 (client 3474
-and later) in docs/file-formats/bss/solareoptionstaticstatusmanager_bss.md; older
-clients store fixed item blocks per tier, which this parser does not read.
+Every array but the counted ones has a fixed length. Layout 5 (client 3537
+on) adds the Footprint Tiers after the eight f32; Layout 4 (clients 3473 to
+3483) ends at them. A file is read with the first layout, in client order,
+whose values end where the string table starts. Full layouts in
+docs/file-formats/bss/solareoptionstaticstatusmanager_bss.md; older clients
+store fixed item blocks per tier, which this parser does not read.
 """
 
 from __future__ import annotations
 
 import struct
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any, NamedTuple
 
+from _common.client_versions import ClientRange, client_order
+from _common.counted_rows import read_counted_structs
 from _common.pabr_strings import HEADER_SIZE, U32_SIZE, check_rows_end, checked_string_table_start, read_string_table, string_at
 from _common.record_reader import RecordReader
 
@@ -58,6 +66,27 @@ _PRESET_HEAD = struct.Struct("<Bff")
 _PRESET_ITEM = struct.Struct("<IiBB")
 _PRESET_ITEM_FIELDS = ("item_key", "unknown_04", "equip_slot_no", "index")
 _TAIL = struct.Struct("<8f")
+_FOOTPRINT_TIER = struct.Struct("<4I")
+_FOOTPRINT_TIER_FIELDS = ("emblem_texture", "name", "unknown_08", "unknown_0c")
+_FOOTPRINT_TIER_STRINGS = ("emblem_texture", "name")
+
+
+@dataclass(frozen=True)
+class SolareLayout:
+    """One documented layout; `number` is its Layout N in the doc."""
+
+    number: int
+    has_footprint_tiers: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs); they only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 3537 adds the Footprint Tiers.
+LAYOUTS = (
+    SolareLayout(5, has_footprint_tiers=True, clients=(ClientRange(3537),)),
+    SolareLayout(4, has_footprint_tiers=False, clients=(ClientRange(3473, 3483),)),
+)
 
 
 class SolareOptionFile(NamedTuple):
@@ -67,6 +96,8 @@ class SolareOptionFile(NamedTuple):
     equip_presets: list[dict]
     # The eight f32 after the presets.
     tail: list[float]
+    # The Solare footprint tiers; empty in Layout 4.
+    footprint_tiers: list[dict]
 
 
 def _counted(reader: RecordReader, item: struct.Struct, fields: Sequence[str], what: str) -> list[dict]:
@@ -154,21 +185,41 @@ def _read_preset(reader: RecordReader) -> dict:
     }
 
 
-def parse_solareoption_file(data: bytes) -> SolareOptionFile:
-    """The modes, common values, presets and tail values.
+def _read_footprint_tiers(reader: RecordReader, strings: list[str]) -> list[dict]:
+    """The u32-counted footprint tiers, each string index also as `<field>_key`."""
+    tiers = read_counted_structs(reader, _FOOTPRINT_TIER, _FOOTPRINT_TIER_FIELDS, f"{FILE_NAME} footprint tier")
+    return [
+        {**tier, **{f"{field}_key": string_at(strings, tier[field]) for field in _FOOTPRINT_TIER_STRINGS}}
+        for tier in tiers
+    ]
 
-    Raises ValueError on a bad magic or trailer, a count that runs past the
-    string table, or values that do not end where it starts.
-    """
-    end = checked_string_table_start(data, FILE_NAME)
-    strings = read_string_table(data)
+
+def _parse_with(data: bytes, end: int, strings: list[str], layout: SolareLayout) -> SolareOptionFile:
     reader = RecordReader(data, HEADER_SIZE - U32_SIZE, end, FILE_NAME)
     modes = [_read_mode(reader, strings) for _ in range(MODE_COUNT)]
     common = _read_common(reader, strings)
     presets = [_read_preset(reader) for _ in range(PRESET_COUNT)]
     tail = list(reader.unpack(_TAIL))
+    footprint_tiers = _read_footprint_tiers(reader, strings) if layout.has_footprint_tiers else []
     check_rows_end(data, reader.pos, f"{FILE_NAME} values")
-    return SolareOptionFile(modes, common, presets, tail)
+    return SolareOptionFile(modes, common, presets, tail, footprint_tiers)
+
+
+def parse_solareoption_file(data: bytes) -> SolareOptionFile:
+    """The modes, common values, presets, tail values and footprint tiers.
+
+    Raises ValueError on a bad magic or trailer, or when under no layout the
+    counts stay inside the string table and the values end where it starts.
+    """
+    end = checked_string_table_start(data, FILE_NAME)
+    strings = read_string_table(data)
+    breaks: list[str] = []
+    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
+        try:
+            return _parse_with(data, end, strings, layout)
+        except ValueError as error:
+            breaks.append(f"Layout {layout.number}: {error}")
+    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
 
 
 def tier_records(parsed: SolareOptionFile) -> list[dict]:

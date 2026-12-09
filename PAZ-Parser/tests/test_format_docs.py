@@ -127,6 +127,15 @@ OFFSET_FILE = _structure("`testoffset.dbss`", ("+0x00", "u32", "count"), ("+0x04
 OFFSET_ROW = _structure("Offset Row (8 bytes)", ("+0x00", "u32", "data_offset"), ("+0x04", "u32", "data_size"))
 
 
+def test_a_tied_count_reads_two_earlier_fields() -> None:
+    tied = FILE_LAYOUT.replace("Row[row_count]", "Row[row_count = later]")
+    spec = parse_type("Row[track_count = row_count]")
+
+    assert not isinstance(spec, str) and spec.count is not None
+    assert (spec.count.kind, spec.count.value, spec.count.equals) == ("field", "track_count", "row_count")
+    assert "`later` is not an earlier field of `File Layout`" in _messages(_doc(tied, ROW))
+
+
 def test_a_size_condition_needs_a_size_from_an_offset_file() -> None:
     plain = _structure("Row (variable: 4 bytes + tail)", ("+0x00", "u32", "key"), ("+0x04", "u8 if size = 5", "unknown_04"))
     sized = plain.replace("(variable: 4 bytes + tail)", "(variable: 4 bytes, size from `testoffset.dbss`)")
@@ -245,6 +254,7 @@ def test_unknown_after_and_dup_names_point_at_a_field_of_the_structure() -> None
         ("Row[..table_start]", None, 0),
         ("Row[while key != 200]", None, 0),
         ("Row[sum vertex_count]", None, 0),
+        ("Row[track_count = row_count]", None, 0),
         ("f16[2]", 4, 4),
         ("u16[sum index_count] if wide = 0", None, 0),
         ("bytes[rest]", None, 0),
@@ -258,7 +268,7 @@ def test_type_sizes(text: str, size: int | None, part: int) -> None:
     assert fixed_part(spec, {"Row": 8}) == part
 
 
-@pytest.mark.parametrize("text", ["row[]", "u24", "bytes", "str16[2][2]", "char[rest]", "Row[a b]", "Row[sum a.b]"])
+@pytest.mark.parametrize("text", ["row[]", "u24", "bytes", "str16[2][2]", "char[rest]", "Row[a b]", "Row[sum a.b]", "Row[a = 3]", "Row[a == b]"])
 def test_types_outside_the_grammar_are_rejected(text: str) -> None:
     assert isinstance(parse_type(text), str)
 

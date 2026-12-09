@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -18,7 +19,8 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.bdoservanttitless.parser import parse_bdoservanttitless_records
+from _bss.bdoservanttitless.handler import BdoServantTitlesBssHandler
+from _bss.bdoservanttitless.parser import CONTENTS_OPTION, parse_bdoservanttitless_records
 
 
 # PABR magic, then the u32 record count.
@@ -41,7 +43,6 @@ CASE = HandlerCase(
                 "title_name",
                 "title_kr",
                 "title",
-                "contents_option",
                 "has_character_row",
             ]
         ),
@@ -87,3 +88,32 @@ def test_character_ids_are_unique(titles_result: HandlerResult) -> None:
 def test_bad_magic_raises() -> None:
     with pytest.raises(ValueError):
         parse_bdoservanttitless_records(b"XXXX" + bytes(16))
+
+
+def _pabr(rows: list[bytes], strings: list[str]) -> bytes:
+    """A PABR file around `rows` with a wide-string table."""
+    body = struct.pack("<I", len(rows)) + b"".join(rows)
+    table = struct.pack("<I", len(strings)) + b"".join(
+        struct.pack("<BI", 1, len(text) * 2) + text.encode("utf-16-le") for text in strings
+    )
+    return b"PABR" + body + table + struct.pack("<II", 4 + len(body), 0)
+
+
+@pytest.mark.parametrize(
+    ("row", "contents_option"),
+    [(struct.pack("<HI", 9953, 1), {}), (struct.pack("<HII", 9953, 1, 258), {CONTENTS_OPTION: 258})],
+    ids=["layout3", "layout2"],
+)
+def test_both_row_sizes_read_back(row: bytes, contents_option: dict) -> None:
+    (record,) = parse_bdoservanttitless_records(_pabr([row], ["품종 1번", "품종 11번"]))
+    assert record == {"character_id": 9953, "title_name": 1, "title_kr": "품종 11번", **contents_option}
+
+
+@pytest.mark.parametrize(("contents_option", "shown"), [({}, False), ({CONTENTS_OPTION: 258}, True)])
+def test_the_contents_option_column_shows_only_for_a_layout_that_has_it(contents_option: dict, shown: bool) -> None:
+    handler = BdoServantTitlesBssHandler()
+    handler.lang = "en"
+    record = {"character_id": 9953, "name": "Horse", "title_name": 1, "title": "Breed 11",
+              "has_character_row": True, **contents_option}
+    html = handler.render_records_page([record], 0, 1)
+    assert ("Contents Group" in html) == shown

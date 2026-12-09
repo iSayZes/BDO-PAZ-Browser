@@ -1,5 +1,6 @@
 {
   "columns": {
+    "kind": "Список",
     "gameMode": "Режим игры",
     "rankGroup": "Группа ранга",
     "tier": "Ранг",
@@ -9,7 +10,11 @@
     "maxRanking": "Макс. место",
     "itemLists": "Списки предметов"
   },
+  "kinds": {
+    "rank": "Ранг",
+    "footprint": "Наследие Соларе"
+  },
   "meta": {
-    "count": "Рангов: {count}"
+    "count": "Ступеней: {count}"
   }
 }

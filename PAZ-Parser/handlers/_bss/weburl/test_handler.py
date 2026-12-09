@@ -9,45 +9,46 @@ import pytest
 from tests.case_input import CaseInput
 from tests.framework import DeclaredCountTest, HandlerCase, HandlerResult, SchemaTest, case_id, run_case
 
-from .parser import FILE_NAME, parse_weburl_records, url_template
+from .parser import MANAGER_FILE_NAME, parse_weburl_records, url_template
 
 
 _U32 = struct.Struct("<I")
+_U64 = struct.Struct("<Q")
 _URLS_START = 4
 _TRAILER_SIZE = 8
-_INSERT_SIZE = 5
-_URL_HEAD_SIZE = 8
-# unknown_after_urls, between the last URL and the string table.
-_AFTER_URLS_SIZE = 4
+# Layout 3 (client 3537 on): u32 url_ref and u64 insert_count, then u32 insert_offset and u32 insert_type.
+_INSERT_SIZE = 8
+_URL_HEAD_SIZE = 12
 # Every URL opens with `https://`, and the first insert point follows it (weburl_bss.md, Insert Types).
 _SCHEME = "https://"
 _SCHEME_INSERT = {"insert_offset": len(_SCHEME), "insert_type": 4}
 
 
 def _declared_urls(source: CaseInput) -> int:
-    """The URLs between the magic and `unknown_after_urls`, walked by their insert counts."""
+    """The URLs between the magic and the string table, walked by their insert counts."""
     data = source.data
     (table_start,) = _U32.unpack_from(data, len(data) - _TRAILER_SIZE)
     pos, count = _URLS_START, 0
-    while pos < table_start - _AFTER_URLS_SIZE:
-        (insert_count,) = _U32.unpack_from(data, pos + _U32.size)
+    while pos < table_start:
+        (insert_count,) = _U64.unpack_from(data, pos + _U32.size)
         pos += _URL_HEAD_SIZE + insert_count * _INSERT_SIZE
         count += 1
     return count
 
 
+# The live client ships weburl.bss under its client 3537 name, in Layout 3.
 CASE = HandlerCase(
-    handler_name=FILE_NAME,
-    data_file=FILE_NAME,
+    handler_name=MANAGER_FILE_NAME,
+    data_file=MANAGER_FILE_NAME,
     companion_files={},
     loc_file=None,
     uses_loc=False,
     loc_fields=[],
-    internal_path=f"gamecommondata/binary/{FILE_NAME}",
+    internal_path=f"gamecommondata/binary/{MANAGER_FILE_NAME}",
     tests=[
         SchemaTest(
             required_keys=[
-                "position", "url_ref", "url", "insert_count", "inserts", "url_template", "unknown_after_urls",
+                "position", "url_ref", "url", "insert_count", "inserts", "url_template",
             ]
         ),
         DeclaredCountTest(declared=_declared_urls),
@@ -103,30 +104,47 @@ def _pabr(values: bytes, strings: list[str]) -> bytes:
     return b"PABR" + values + table + _U32.pack(table_start) + _U32.pack(0)
 
 
-def _url(url_ref: int, *inserts: tuple[int, int]) -> bytes:
+def _layout_3_url(url_ref: int, *inserts: tuple[int, int]) -> bytes:
+    return _U32.pack(url_ref) + _U64.pack(len(inserts)) + b"".join(struct.pack("<II", *insert) for insert in inserts)
+
+
+def test_layout_3_urls_run_up_to_the_string_table() -> None:
+    values = _layout_3_url(0, (8, 4)) + _layout_3_url(1) + _layout_3_url(1, (8, 4), (13, 7))
+    records = parse_weburl_records(_pabr(values, ["https://a.com", "https://b.com"]))
+    assert [r["url_template"] for r in records] == ["https://<4>a.com", "https://b.com", "https://<4>b.com<7>"]
+    assert all("unknown_after_urls" not in r for r in records)
+
+
+def test_layout_3_urls_that_run_past_the_string_table_raise() -> None:
+    values = _layout_3_url(0, (8, 4))[:-1]
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_weburl_records(_pabr(values, ["https://a.com"]))
+
+
+def _layout_2_url(url_ref: int, *inserts: tuple[int, int]) -> bytes:
     return _U32.pack(url_ref) + _U32.pack(len(inserts)) + b"".join(struct.pack("<IB", *insert) for insert in inserts)
 
 
-def test_the_urls_end_at_the_value_after_them() -> None:
-    values = _url(0, (8, 4)) + _url(1) + _url(1, (8, 4)) + _U32.pack(0)
+def test_layout_2_urls_end_at_the_value_after_them() -> None:
+    values = _layout_2_url(0, (8, 4)) + _layout_2_url(1) + _layout_2_url(1, (8, 4)) + _U32.pack(0)
     records = parse_weburl_records(_pabr(values, ["https://a.com", "https://b.com"]))
     assert [r["url_template"] for r in records] == ["https://<4>a.com", "https://b.com", "https://<4>b.com"]
     assert {r["unknown_after_urls"] for r in records} == {0}
 
 
 def test_urls_that_stop_short_of_the_string_table_raise() -> None:
-    values = _url(0) + _U32.pack(0) + _U32.pack(7)
+    values = _layout_2_url(0) + _U32.pack(0) + _U32.pack(7)
     with pytest.raises(ValueError, match="string table starts"):
         parse_weburl_records(_pabr(values, ["https://a.com"]))
 
 
 def test_an_insert_past_its_url_raises() -> None:
-    values = _url(0, (99, 4)) + _U32.pack(0)
+    values = _layout_2_url(0, (99, 4)) + _U32.pack(0)
     with pytest.raises(ValueError, match="do not fit"):
         parse_weburl_records(_pabr(values, ["https://a.com"]))
 
 
 def test_urls_with_no_end_value_raise() -> None:
-    values = _url(0) + _url(1)
+    values = _layout_2_url(0) + _layout_2_url(1)
     with pytest.raises(ValueError, match="string table"):
         parse_weburl_records(_pabr(values, ["https://a.com", "https://b.com"]))

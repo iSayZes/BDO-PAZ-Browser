@@ -180,6 +180,7 @@
     "territory1IconY": "Territorium 1 Symbol Y",
     "territory2IconX": "Territorium 2 Symbol X",
     "territory2IconY": "Territorium 2 Symbol Y",
+    "minorSiegeTier": "Postenkrieg-Stufe",
     "rewardRate": "Belohnungsrate",
     "objectPoint": "Punkte",
     "objectKind": "Objektart",

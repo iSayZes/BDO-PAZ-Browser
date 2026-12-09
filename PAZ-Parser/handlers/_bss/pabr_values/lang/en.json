@@ -180,6 +180,7 @@
     "territory1IconY": "Territory 1 Icon Y",
     "territory2IconX": "Territory 2 Icon X",
     "territory2IconY": "Territory 2 Icon Y",
+    "minorSiegeTier": "Node War Tier",
     "rewardRate": "Reward Rate",
     "objectPoint": "Points",
     "objectKind": "Object Kind",

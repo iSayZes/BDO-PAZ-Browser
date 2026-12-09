@@ -52,21 +52,22 @@ CASE = HandlerCase(
         ),
         DeclaredCountTest(declared=_declared_rewards),
         RangeTest(col="is_guild", min_val=0, max_val=1),
-        # The reward boxes name the war result and who gets them in their LOC text.
+        # The reward boxes name the war result and who gets them in their LOC
+        # text. Found by name: client 3537 gave the guild boxes new item IDs.
         TargetTest(
-            col="item_id",
-            value=790792,
-            expected={"item_name": "Flourishing Victory Reward", "reward_list": "win_rewards", "is_guild": 1},
+            col="item_name",
+            value="Flourishing Victory Reward",
+            expected={"reward_list": "win_rewards", "is_guild": 1},
         ),
         TargetTest(
-            col="item_id",
-            value=790797,
-            expected={"item_name": "Blossoming Resolve Reward", "reward_list": "lose_rewards", "is_guild": 0},
+            col="item_name",
+            value="Blossoming Resolve Reward",
+            expected={"reward_list": "lose_rewards", "is_guild": 0},
         ),
         TargetTest(
-            col="item_id",
-            value=790796,
-            expected={"item_name": "Blossoming Battle Reward", "reward_list": "draw_rewards", "result": "Liberation"},
+            col="item_name",
+            value="Blossoming Battle Reward",
+            expected={"reward_list": "draw_rewards", "result": "Liberation"},
         ),
     ],
 )

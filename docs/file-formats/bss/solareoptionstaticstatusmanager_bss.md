@@ -10,7 +10,9 @@ match rewards of Ranked, Practice and Custom matches, each for a victory,
 a defeat and a draw (see [Item Lists](#item-lists)). After the modes
 come common values, a list of 20 item keys and the Solare equipment
 presets: per class type the weapons a player can pick, and one shared
-preset with the armor, accessories and crystals. On client 3482 game modes `0` and `1` hold 24 tiers each, and 32
+preset with the armor, accessories and crystals. From client 3537 on, the
+footprint tiers follow: the emblem and name of each Solare footprint tier.
+On client 3482 game modes `0` and `1` hold 24 tiers each, and 32
 class types have weapon presets.
 
 ## Versions
@@ -19,15 +21,17 @@ class types have weapon presets.
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                                  | Bytes  | Records                                                                             | Row bytes              |
-| ------ | -------------- | ------------------------------------- | ------ | ----------------------------------------------------------------------------------- | ---------------------- |
-| 4      | 3473 and later | `solareoptionstaticstatusmanager.bss` | 17,773 | 333 List Item, 432 Item List, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset | 8 to 40, 20 on average |
-| 3      | 3412 to 3458   | `solareoptionstaticstatusmanager.bss` | 14,169 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset               | 36                     |
-| 2      | 3381 to 3402   | `solareoptionstaticstatusmanager.bss` | 14,129 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset               | 36                     |
-| 1      | 3302 to 3356   | `solareoptionstaticstatusmanager.bss` | 13,846 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 129 Preset Item, 38 Preset               | 36                     |
+| Layout | Clients        | File                                  | Bytes  | Records                                                                                               | Row bytes              |
+| ------ | -------------- | ------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------- | ---------------------- |
+| 5      | 3537 and later | `solareoptionstaticstatusmanager.bss` | 18,302 | 333 List Item, 432 Item List, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset, 7 Footprint Tier | 8 to 40, 20 on average |
+| 4      | 3473 to 3483   | `solareoptionstaticstatusmanager.bss` | 17,773 | 333 List Item, 432 Item List, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset                   | 8 to 40, 20 on average |
+| 3      | 3412 to 3458   | `solareoptionstaticstatusmanager.bss` | 14,169 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset                                 | 36                     |
+| 2      | 3381 to 3402   | `solareoptionstaticstatusmanager.bss` | 14,129 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset                                 | 36                     |
+| 1      | 3302 to 3356   | `solareoptionstaticstatusmanager.bss` | 13,846 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 129 Preset Item, 38 Preset                                 | 36                     |
 
 | Layout | File                                  | Known            | Unknown         |
 | ------ | ------------------------------------- | ---------------- | --------------- |
+| 5      | `solareoptionstaticstatusmanager.bss` | 14,182 B (77.5%) | 4,120 B (22.5%) |
 | 4      | `solareoptionstaticstatusmanager.bss` | 13,709 B (77.1%) | 4,064 B (22.9%) |
 | 3      | `solareoptionstaticstatusmanager.bss` | 11,441 B (80.7%) | 2,728 B (19.3%) |
 | 2      | `solareoptionstaticstatusmanager.bss` | 11,441 B (81.0%) | 2,688 B (19.0%) |
@@ -37,475 +41,476 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 5             | `ea8bb9736143`  |
 | 3483   | Layout 4             | `11fc7f2bd6f1`  |
-| 3482   | Layout 4             | `11fc7f2bd6f1`  |
-| 3474   | Layout 4             | `11fc7f2bd6f1`  |
-| 3473   | Layout 4             | `11fc7f2bd6f1`  |
-| 3464   | No documented layout | `11fc7f2bd6f1`  |
-| 3458   | Layout 3             | `11fc7f2bd6f1`  |
-| 3454   | Layout 3             | `11fc7f2bd6f1`  |
-| 3444   | Layout 3             | `11fc7f2bd6f1`  |
-| 3435   | Layout 3             | `11fc7f2bd6f1`  |
-| 3426   | Layout 3             | `11fc7f2bd6f1`  |
-| 3418   | Layout 3             | `11fc7f2bd6f1`  |
-| 3412   | Layout 3             | `11fc7f2bd6f1`  |
-| 3402   | Layout 2             | `11fc7f2bd6f1`  |
-| 3396   | Layout 2             | `11fc7f2bd6f1`  |
-| 3387   | Layout 2             | `11fc7f2bd6f1`  |
-| 3381   | Layout 2             | `11fc7f2bd6f1`  |
-| 3373   | No documented layout | `11fc7f2bd6f1`  |
-| 3364   | No documented layout | `11fc7f2bd6f1`  |
-| 3356   | Layout 1             | `11fc7f2bd6f1`  |
-| 3349   | Layout 1             | `11fc7f2bd6f1`  |
-| 3342   | Layout 1             | `11fc7f2bd6f1`  |
-| 3335   | Layout 1             | `11fc7f2bd6f1`  |
-| 3326   | Layout 1             | `11fc7f2bd6f1`  |
-| 3321   | Layout 1             | `11fc7f2bd6f1`  |
-| 3314   | Layout 1             | `11fc7f2bd6f1`  |
-| 3303   | Layout 1             | `11fc7f2bd6f1`  |
-| 3302   | Layout 1             | `11fc7f2bd6f1`  |
-| 3293   | No file              | `11fc7f2bd6f1`  |
-| 3283   | No file              | `11fc7f2bd6f1`  |
-| 3275   | No file              | `11fc7f2bd6f1`  |
-| 3267   | No file              | `11fc7f2bd6f1`  |
-| 3258   | No file              | `11fc7f2bd6f1`  |
-| 3251   | No file              | `11fc7f2bd6f1`  |
-| 3242   | No file              | `11fc7f2bd6f1`  |
-| 3235   | No file              | `11fc7f2bd6f1`  |
-| 3229   | No file              | `11fc7f2bd6f1`  |
-| 3212   | No file              | `11fc7f2bd6f1`  |
-| 3203   | No file              | `11fc7f2bd6f1`  |
-| 3193   | No file              | `11fc7f2bd6f1`  |
-| 3186   | No file              | `11fc7f2bd6f1`  |
-| 3177   | No file              | `11fc7f2bd6f1`  |
-| 3169   | No file              | `11fc7f2bd6f1`  |
-| 3158   | No file              | `11fc7f2bd6f1`  |
-| 3151   | No file              | `11fc7f2bd6f1`  |
-| 3144   | No file              | `11fc7f2bd6f1`  |
-| 3133   | No file              | `11fc7f2bd6f1`  |
-| 3125   | No file              | `11fc7f2bd6f1`  |
-| 3118   | No file              | `11fc7f2bd6f1`  |
-| 3111   | No file              | `11fc7f2bd6f1`  |
-| 3103   | No file              | `11fc7f2bd6f1`  |
-| 3095   | No file              | `11fc7f2bd6f1`  |
-| 3086   | No file              | `11fc7f2bd6f1`  |
-| 3072   | No file              | `11fc7f2bd6f1`  |
-| 3062   | No file              | `11fc7f2bd6f1`  |
-| 3052   | No file              | `11fc7f2bd6f1`  |
-| 3045   | No file              | `11fc7f2bd6f1`  |
-| 3037   | No file              | `11fc7f2bd6f1`  |
-| 3030   | No file              | `11fc7f2bd6f1`  |
-| 3021   | No file              | `11fc7f2bd6f1`  |
-| 3012   | No file              | `11fc7f2bd6f1`  |
-| 3002   | No file              | `11fc7f2bd6f1`  |
-| 2995   | No file              | `11fc7f2bd6f1`  |
-| 2987   | No file              | `11fc7f2bd6f1`  |
-| 2978   | No file              | `11fc7f2bd6f1`  |
-| 2970   | No file              | `11fc7f2bd6f1`  |
-| 2959   | No file              | `11fc7f2bd6f1`  |
-| 2951   | No file              | `11fc7f2bd6f1`  |
-| 2942   | No file              | `11fc7f2bd6f1`  |
-| 2935   | No file              | `11fc7f2bd6f1`  |
-| 2932   | No file              | `11fc7f2bd6f1`  |
-| 2923   | No file              | `11fc7f2bd6f1`  |
-| 2919   | No file              | `11fc7f2bd6f1`  |
-| 2907   | No file              | `11fc7f2bd6f1`  |
-| 2900   | No file              | `11fc7f2bd6f1`  |
-| 2891   | No file              | `11fc7f2bd6f1`  |
-| 2882   | No file              | `11fc7f2bd6f1`  |
-| 2872   | No file              | `11fc7f2bd6f1`  |
-| 2863   | No file              | `11fc7f2bd6f1`  |
-| 2855   | No file              | `11fc7f2bd6f1`  |
-| 2849   | No file              | `11fc7f2bd6f1`  |
-| 2844   | No file              | `11fc7f2bd6f1`  |
-| 2834   | No file              | `11fc7f2bd6f1`  |
-| 2825   | No file              | `11fc7f2bd6f1`  |
-| 2819   | No file              | `11fc7f2bd6f1`  |
-| 2811   | No file              | `11fc7f2bd6f1`  |
-| 2803   | No file              | `11fc7f2bd6f1`  |
-| 2794   | No file              | `11fc7f2bd6f1`  |
-| 2783   | No file              | `11fc7f2bd6f1`  |
-| 2774   | No file              | `11fc7f2bd6f1`  |
-| 2765   | No file              | `11fc7f2bd6f1`  |
-| 2756   | No file              | `11fc7f2bd6f1`  |
-| 2750   | No file              | `11fc7f2bd6f1`  |
-| 2743   | No file              | `11fc7f2bd6f1`  |
-| 2736   | No file              | `11fc7f2bd6f1`  |
-| 2726   | No file              | `11fc7f2bd6f1`  |
-| 2717   | No file              | `11fc7f2bd6f1`  |
-| 2709   | No file              | `11fc7f2bd6f1`  |
-| 2703   | No file              | `11fc7f2bd6f1`  |
-| 2695   | No file              | `11fc7f2bd6f1`  |
-| 2684   | No file              | `11fc7f2bd6f1`  |
-| 2672   | No file              | `11fc7f2bd6f1`  |
-| 2665   | No file              | `11fc7f2bd6f1`  |
-| 2657   | No file              | `11fc7f2bd6f1`  |
-| 2649   | No file              | `11fc7f2bd6f1`  |
-| 2644   | No file              | `11fc7f2bd6f1`  |
-| 2637   | No file              | `11fc7f2bd6f1`  |
-| 2629   | No file              | `11fc7f2bd6f1`  |
-| 2619   | No file              | `11fc7f2bd6f1`  |
-| 2612   | No file              | `11fc7f2bd6f1`  |
-| 2606   | No file              | `11fc7f2bd6f1`  |
-| 2602   | No file              | `11fc7f2bd6f1`  |
-| 2601   | No file              | `11fc7f2bd6f1`  |
-| 2592   | No file              | `11fc7f2bd6f1`  |
-| 2583   | No file              | `11fc7f2bd6f1`  |
-| 2575   | No file              | `11fc7f2bd6f1`  |
-| 2567   | No file              | `11fc7f2bd6f1`  |
-| 2560   | No file              | `11fc7f2bd6f1`  |
-| 2553   | No file              | `11fc7f2bd6f1`  |
-| 2545   | No file              | `11fc7f2bd6f1`  |
-| 2538   | No file              | `11fc7f2bd6f1`  |
-| 2529   | No file              | `11fc7f2bd6f1`  |
-| 2519   | No file              | `11fc7f2bd6f1`  |
-| 2513   | No file              | `11fc7f2bd6f1`  |
-| 2510   | No file              | `11fc7f2bd6f1`  |
-| 2507   | No file              | `11fc7f2bd6f1`  |
-| 2503   | No file              | `11fc7f2bd6f1`  |
-| 2498   | No file              | `11fc7f2bd6f1`  |
-| 2492   | No file              | `11fc7f2bd6f1`  |
-| 2487   | No file              | `11fc7f2bd6f1`  |
-| 2480   | No file              | `11fc7f2bd6f1`  |
-| 2474   | No file              | `11fc7f2bd6f1`  |
-| 2468   | No file              | `11fc7f2bd6f1`  |
-| 2460   | No file              | `11fc7f2bd6f1`  |
-| 2453   | No file              | `11fc7f2bd6f1`  |
-| 2444   | No file              | `11fc7f2bd6f1`  |
-| 2438   | No file              | `11fc7f2bd6f1`  |
-| 2434   | No file              | `11fc7f2bd6f1`  |
-| 2429   | No file              | `11fc7f2bd6f1`  |
-| 2421   | No file              | `11fc7f2bd6f1`  |
-| 2414   | No file              | `11fc7f2bd6f1`  |
-| 2407   | No file              | `11fc7f2bd6f1`  |
-| 2401   | No file              | `11fc7f2bd6f1`  |
-| 2397   | No file              | `11fc7f2bd6f1`  |
-| 2393   | No file              | `11fc7f2bd6f1`  |
-| 2384   | No file              | `11fc7f2bd6f1`  |
-| 2378   | No file              | `11fc7f2bd6f1`  |
-| 2372   | No file              | `11fc7f2bd6f1`  |
-| 2358   | No file              | `11fc7f2bd6f1`  |
-| 2352   | No file              | `11fc7f2bd6f1`  |
-| 2347   | No file              | `11fc7f2bd6f1`  |
-| 2343   | No file              | `11fc7f2bd6f1`  |
-| 2335   | No file              | `11fc7f2bd6f1`  |
-| 2327   | No file              | `11fc7f2bd6f1`  |
-| 2324   | No file              | `11fc7f2bd6f1`  |
-| 2319   | No file              | `11fc7f2bd6f1`  |
-| 2313   | No file              | `11fc7f2bd6f1`  |
-| 2308   | No file              | `11fc7f2bd6f1`  |
-| 2302   | No file              | `11fc7f2bd6f1`  |
-| 2295   | No file              | `11fc7f2bd6f1`  |
-| 2290   | No file              | `11fc7f2bd6f1`  |
-| 2284   | No file              | `11fc7f2bd6f1`  |
-| 2276   | No file              | `11fc7f2bd6f1`  |
-| 2269   | No file              | `11fc7f2bd6f1`  |
-| 2259   | No file              | `11fc7f2bd6f1`  |
-| 2250   | No file              | `11fc7f2bd6f1`  |
-| 2243   | No file              | `11fc7f2bd6f1`  |
-| 2235   | No file              | `11fc7f2bd6f1`  |
-| 2229   | No file              | `11fc7f2bd6f1`  |
-| 2224   | No file              | `11fc7f2bd6f1`  |
-| 2218   | No file              | `11fc7f2bd6f1`  |
-| 2215   | No file              | `11fc7f2bd6f1`  |
-| 2207   | No file              | `11fc7f2bd6f1`  |
-| 2203   | No file              | `11fc7f2bd6f1`  |
-| 2196   | No file              | `11fc7f2bd6f1`  |
-| 2192   | No file              | `11fc7f2bd6f1`  |
-| 2189   | No file              | `11fc7f2bd6f1`  |
-| 2183   | No file              | `11fc7f2bd6f1`  |
-| 2179   | No file              | `11fc7f2bd6f1`  |
-| 2171   | No file              | `11fc7f2bd6f1`  |
-| 2163   | No file              | `11fc7f2bd6f1`  |
-| 2156   | No file              | `11fc7f2bd6f1`  |
-| 2151   | No file              | `11fc7f2bd6f1`  |
-| 2147   | No file              | `11fc7f2bd6f1`  |
-| 2142   | No file              | `11fc7f2bd6f1`  |
-| 2138   | No file              | `11fc7f2bd6f1`  |
-| 2134   | No file              | `11fc7f2bd6f1`  |
-| 2130   | No file              | `11fc7f2bd6f1`  |
-| 2122   | No file              | `11fc7f2bd6f1`  |
-| 2107   | No file              | `11fc7f2bd6f1`  |
-| 2098   | No file              | `11fc7f2bd6f1`  |
-| 2089   | No file              | `11fc7f2bd6f1`  |
-| 2081   | No file              | `11fc7f2bd6f1`  |
-| 2073   | No file              | `11fc7f2bd6f1`  |
-| 2067   | No file              | `11fc7f2bd6f1`  |
-| 2063   | No file              | `11fc7f2bd6f1`  |
-| 2059   | No file              | `11fc7f2bd6f1`  |
-| 2052   | No file              | `11fc7f2bd6f1`  |
-| 2044   | No file              | `11fc7f2bd6f1`  |
-| 2039   | No file              | `11fc7f2bd6f1`  |
-| 2032   | No file              | `11fc7f2bd6f1`  |
-| 2025   | No file              | `11fc7f2bd6f1`  |
-| 2011   | No file              | `11fc7f2bd6f1`  |
-| 2005   | No file              | `11fc7f2bd6f1`  |
-| 2000   | No file              | `11fc7f2bd6f1`  |
-| 1996   | No file              | `11fc7f2bd6f1`  |
-| 1991   | No file              | `11fc7f2bd6f1`  |
-| 1985   | No file              | `11fc7f2bd6f1`  |
-| 1980   | No file              | `11fc7f2bd6f1`  |
-| 1969   | No file              | `11fc7f2bd6f1`  |
-| 1964   | No file              | `11fc7f2bd6f1`  |
-| 1958   | No file              | `11fc7f2bd6f1`  |
-| 1950   | No file              | `11fc7f2bd6f1`  |
-| 1945   | No file              | `11fc7f2bd6f1`  |
-| 1937   | No file              | `11fc7f2bd6f1`  |
-| 1933   | No file              | `11fc7f2bd6f1`  |
-| 1927   | No file              | `11fc7f2bd6f1`  |
-| 1921   | No file              | `11fc7f2bd6f1`  |
-| 1914   | No file              | `11fc7f2bd6f1`  |
-| 1908   | No file              | `11fc7f2bd6f1`  |
-| 1897   | No file              | `11fc7f2bd6f1`  |
-| 1892   | No file              | `11fc7f2bd6f1`  |
-| 1886   | No file              | `11fc7f2bd6f1`  |
-| 1881   | No file              | `11fc7f2bd6f1`  |
-| 1871   | No file              | `11fc7f2bd6f1`  |
-| 1866   | No file              | `11fc7f2bd6f1`  |
-| 1862   | No file              | `11fc7f2bd6f1`  |
-| 1854   | No file              | `11fc7f2bd6f1`  |
-| 1846   | No file              | `11fc7f2bd6f1`  |
-| 1838   | No file              | `11fc7f2bd6f1`  |
-| 1832   | No file              | `11fc7f2bd6f1`  |
-| 1826   | No file              | `11fc7f2bd6f1`  |
-| 1822   | No file              | `11fc7f2bd6f1`  |
-| 1818   | No file              | `11fc7f2bd6f1`  |
-| 1804   | No file              | `11fc7f2bd6f1`  |
-| 1794   | No file              | `11fc7f2bd6f1`  |
-| 1790   | No file              | `11fc7f2bd6f1`  |
-| 1784   | No file              | `11fc7f2bd6f1`  |
-| 1774   | No file              | `11fc7f2bd6f1`  |
-| 1771   | No file              | `11fc7f2bd6f1`  |
-| 1762   | No file              | `11fc7f2bd6f1`  |
-| 1759   | No file              | `11fc7f2bd6f1`  |
-| 1754   | No file              | `11fc7f2bd6f1`  |
-| 1749   | No file              | `11fc7f2bd6f1`  |
-| 1743   | No file              | `11fc7f2bd6f1`  |
-| 1737   | No file              | `11fc7f2bd6f1`  |
-| 1731   | No file              | `11fc7f2bd6f1`  |
-| 1725   | No file              | `11fc7f2bd6f1`  |
-| 1717   | No file              | `11fc7f2bd6f1`  |
-| 1710   | No file              | `11fc7f2bd6f1`  |
-| 1704   | No file              | `11fc7f2bd6f1`  |
-| 1698   | No file              | `11fc7f2bd6f1`  |
-| 1690   | No file              | `11fc7f2bd6f1`  |
-| 1685   | No file              | `11fc7f2bd6f1`  |
-| 1680   | No file              | `11fc7f2bd6f1`  |
-| 1674   | No file              | `11fc7f2bd6f1`  |
-| 1668   | No file              | `11fc7f2bd6f1`  |
-| 1659   | No file              | `11fc7f2bd6f1`  |
-| 1649   | No file              | `11fc7f2bd6f1`  |
-| 1642   | No file              | `11fc7f2bd6f1`  |
-| 1636   | No file              | `11fc7f2bd6f1`  |
-| 1628   | No file              | `11fc7f2bd6f1`  |
-| 1622   | No file              | `11fc7f2bd6f1`  |
-| 1614   | No file              | `11fc7f2bd6f1`  |
-| 1608   | No file              | `11fc7f2bd6f1`  |
-| 1602   | No file              | `11fc7f2bd6f1`  |
-| 1598   | No file              | `11fc7f2bd6f1`  |
-| 1594   | No file              | `11fc7f2bd6f1`  |
-| 1590   | No file              | `11fc7f2bd6f1`  |
-| 1587   | No file              | `11fc7f2bd6f1`  |
-| 1584   | No file              | `11fc7f2bd6f1`  |
-| 1579   | No file              | `11fc7f2bd6f1`  |
-| 1572   | No file              | `11fc7f2bd6f1`  |
-| 1565   | No file              | `11fc7f2bd6f1`  |
-| 1559   | No file              | `11fc7f2bd6f1`  |
-| 1554   | No file              | `11fc7f2bd6f1`  |
-| 1547   | No file              | `11fc7f2bd6f1`  |
-| 1537   | No file              | `11fc7f2bd6f1`  |
-| 1529   | No file              | `11fc7f2bd6f1`  |
-| 1524   | No file              | `11fc7f2bd6f1`  |
-| 1519   | No file              | `11fc7f2bd6f1`  |
-| 1509   | No file              | `11fc7f2bd6f1`  |
-| 1506   | No file              | `11fc7f2bd6f1`  |
-| 1504   | No file              | `11fc7f2bd6f1`  |
-| 1500   | No file              | `11fc7f2bd6f1`  |
-| 1493   | No file              | `11fc7f2bd6f1`  |
-| 1489   | No file              | `11fc7f2bd6f1`  |
-| 1485   | No file              | `11fc7f2bd6f1`  |
-| 1481   | No file              | `11fc7f2bd6f1`  |
-| 1474   | No file              | `11fc7f2bd6f1`  |
-| 1466   | No file              | `11fc7f2bd6f1`  |
-| 1462   | No file              | `11fc7f2bd6f1`  |
-| 1459   | No file              | `11fc7f2bd6f1`  |
-| 1453   | No file              | `11fc7f2bd6f1`  |
-| 1450   | No file              | `11fc7f2bd6f1`  |
-| 1445   | No file              | `11fc7f2bd6f1`  |
-| 1439   | No file              | `11fc7f2bd6f1`  |
-| 1433   | No file              | `11fc7f2bd6f1`  |
-| 1430   | No file              | `11fc7f2bd6f1`  |
-| 1426   | No file              | `11fc7f2bd6f1`  |
-| 1421   | No file              | `11fc7f2bd6f1`  |
-| 1417   | No file              | `11fc7f2bd6f1`  |
-| 1416   | No file              | `11fc7f2bd6f1`  |
-| 1409   | No file              | `11fc7f2bd6f1`  |
-| 1405   | No file              | `11fc7f2bd6f1`  |
-| 1401   | No file              | `11fc7f2bd6f1`  |
-| 1396   | No file              | `11fc7f2bd6f1`  |
-| 1391   | No file              | `11fc7f2bd6f1`  |
-| 1390   | No file              | `11fc7f2bd6f1`  |
-| 1386   | No file              | `11fc7f2bd6f1`  |
-| 1381   | No file              | `11fc7f2bd6f1`  |
-| 1379   | No file              | `11fc7f2bd6f1`  |
-| 1372   | No file              | `11fc7f2bd6f1`  |
-| 1366   | No file              | `11fc7f2bd6f1`  |
-| 1364   | No file              | `11fc7f2bd6f1`  |
-| 1363   | No file              | `11fc7f2bd6f1`  |
-| 1360   | No file              | `11fc7f2bd6f1`  |
-| 1358   | No file              | `11fc7f2bd6f1`  |
-| 1355   | No file              | `11fc7f2bd6f1`  |
-| 1351   | No file              | `11fc7f2bd6f1`  |
-| 1348   | No file              | `11fc7f2bd6f1`  |
-| 1346   | No file              | `11fc7f2bd6f1`  |
-| 1341   | No file              | `11fc7f2bd6f1`  |
-| 1340   | No file              | `11fc7f2bd6f1`  |
-| 1338   | No file              | `11fc7f2bd6f1`  |
-| 1335   | No file              | `11fc7f2bd6f1`  |
-| 1333   | No file              | `11fc7f2bd6f1`  |
-| 1329   | No file              | `11fc7f2bd6f1`  |
-| 1327   | No file              | `11fc7f2bd6f1`  |
-| 1324   | No file              | `11fc7f2bd6f1`  |
-| 1321   | No file              | `11fc7f2bd6f1`  |
-| 1319   | No file              | `11fc7f2bd6f1`  |
-| 1318   | No file              | `11fc7f2bd6f1`  |
-| 1316   | No file              | `11fc7f2bd6f1`  |
-| 1313   | No file              | `11fc7f2bd6f1`  |
-| 1311   | No file              | `11fc7f2bd6f1`  |
-| 1309   | No file              | `11fc7f2bd6f1`  |
-| 1304   | No file              | `11fc7f2bd6f1`  |
-| 1292   | No file              | `11fc7f2bd6f1`  |
-| 1286   | No file              | `11fc7f2bd6f1`  |
-| 1280   | No file              | `11fc7f2bd6f1`  |
-| 1276   | No file              | `11fc7f2bd6f1`  |
-| 1267   | No file              | `11fc7f2bd6f1`  |
-| 1261   | No file              | `11fc7f2bd6f1`  |
-| 1256   | No file              | `11fc7f2bd6f1`  |
-| 1250   | No file              | `11fc7f2bd6f1`  |
-| 1246   | No file              | `11fc7f2bd6f1`  |
-| 1239   | No file              | `11fc7f2bd6f1`  |
-| 1230   | No file              | `11fc7f2bd6f1`  |
-| 1226   | No file              | `11fc7f2bd6f1`  |
-| 1220   | No file              | `11fc7f2bd6f1`  |
-| 1217   | No file              | `11fc7f2bd6f1`  |
-| 1211   | No file              | `11fc7f2bd6f1`  |
-| 1210   | No file              | `11fc7f2bd6f1`  |
-| 1208   | No file              | `11fc7f2bd6f1`  |
-| 1203   | No file              | `11fc7f2bd6f1`  |
-| 1197   | No file              | `11fc7f2bd6f1`  |
-| 1194   | No file              | `11fc7f2bd6f1`  |
-| 1192   | No file              | `11fc7f2bd6f1`  |
-| 1187   | No file              | `11fc7f2bd6f1`  |
-| 1183   | No file              | `11fc7f2bd6f1`  |
-| 1177   | No file              | `11fc7f2bd6f1`  |
-| 1173   | No file              | `11fc7f2bd6f1`  |
-| 1167   | No file              | `11fc7f2bd6f1`  |
-| 1164   | No file              | `11fc7f2bd6f1`  |
-| 1156   | No file              | `11fc7f2bd6f1`  |
-| 1149   | No file              | `11fc7f2bd6f1`  |
-| 1144   | No file              | `11fc7f2bd6f1`  |
-| 1137   | No file              | `11fc7f2bd6f1`  |
-| 1132   | No file              | `11fc7f2bd6f1`  |
-| 1127   | No file              | `11fc7f2bd6f1`  |
-| 1122   | No file              | `11fc7f2bd6f1`  |
-| 1118   | No file              | `11fc7f2bd6f1`  |
-| 1114   | No file              | `11fc7f2bd6f1`  |
-| 1109   | No file              | `11fc7f2bd6f1`  |
-| 1102   | No file              | `11fc7f2bd6f1`  |
-| 1096   | No file              | `11fc7f2bd6f1`  |
-| 1088   | No file              | `11fc7f2bd6f1`  |
-| 1081   | No file              | `11fc7f2bd6f1`  |
-| 1076   | No file              | `11fc7f2bd6f1`  |
-| 1069   | No file              | `11fc7f2bd6f1`  |
-| 1064   | No file              | `11fc7f2bd6f1`  |
-| 1058   | No file              | `11fc7f2bd6f1`  |
-| 1051   | No file              | `11fc7f2bd6f1`  |
-| 1044   | No file              | `11fc7f2bd6f1`  |
-| 1036   | No file              | `11fc7f2bd6f1`  |
-| 1026   | No file              | `11fc7f2bd6f1`  |
-| 1016   | No file              | `11fc7f2bd6f1`  |
-| 1009   | No file              | `11fc7f2bd6f1`  |
-| 1005   | No file              | `11fc7f2bd6f1`  |
-| 1000   | No file              | `11fc7f2bd6f1`  |
-| 998    | No file              | `11fc7f2bd6f1`  |
-| 990    | No file              | `11fc7f2bd6f1`  |
-| 979    | No file              | `11fc7f2bd6f1`  |
-| 972    | No file              | `11fc7f2bd6f1`  |
-| 963    | No file              | `11fc7f2bd6f1`  |
-| 955    | No file              | `11fc7f2bd6f1`  |
-| 946    | No file              | `11fc7f2bd6f1`  |
-| 938    | No file              | `11fc7f2bd6f1`  |
-| 927    | No file              | `11fc7f2bd6f1`  |
-| 911    | No file              | `11fc7f2bd6f1`  |
-| 904    | No file              | `11fc7f2bd6f1`  |
-| 899    | No file              | `11fc7f2bd6f1`  |
-| 894    | No file              | `11fc7f2bd6f1`  |
-| 885    | No file              | `11fc7f2bd6f1`  |
-| 879    | No file              | `11fc7f2bd6f1`  |
-| 872    | No file              | `11fc7f2bd6f1`  |
-| 864    | No file              | `11fc7f2bd6f1`  |
-| 855    | No file              | `11fc7f2bd6f1`  |
-| 853    | No file              | `11fc7f2bd6f1`  |
-| 845    | No file              | `11fc7f2bd6f1`  |
-| 837    | No file              | `11fc7f2bd6f1`  |
-| 829    | No file              | `11fc7f2bd6f1`  |
-| 822    | No file              | `11fc7f2bd6f1`  |
-| 814    | No file              | `11fc7f2bd6f1`  |
-| 805    | No file              | `11fc7f2bd6f1`  |
-| 794    | No file              | `11fc7f2bd6f1`  |
-| 787    | No file              | `11fc7f2bd6f1`  |
-| 780    | No file              | `11fc7f2bd6f1`  |
-| 771    | No file              | `11fc7f2bd6f1`  |
-| 760    | No file              | `11fc7f2bd6f1`  |
-| 748    | No file              | `11fc7f2bd6f1`  |
-| 741    | No file              | `11fc7f2bd6f1`  |
-| 736    | No file              | `11fc7f2bd6f1`  |
-| 731    | No file              | `11fc7f2bd6f1`  |
-| 723    | No file              | `11fc7f2bd6f1`  |
-| 711    | No file              | `11fc7f2bd6f1`  |
-| 707    | No file              | `11fc7f2bd6f1`  |
-| 697    | No file              | `11fc7f2bd6f1`  |
-| 689    | No file              | `11fc7f2bd6f1`  |
-| 683    | No file              | `11fc7f2bd6f1`  |
-| 678    | No file              | `11fc7f2bd6f1`  |
-| 670    | No file              | `11fc7f2bd6f1`  |
-| 661    | No file              | `11fc7f2bd6f1`  |
-| 656    | No file              | `11fc7f2bd6f1`  |
-| 652    | No file              | `11fc7f2bd6f1`  |
-| 643    | No file              | `11fc7f2bd6f1`  |
-| 637    | No file              | `11fc7f2bd6f1`  |
-| 630    | No file              | `11fc7f2bd6f1`  |
-| 627    | No file              | `11fc7f2bd6f1`  |
-| 621    | No file              | `11fc7f2bd6f1`  |
-| 617    | No file              | `11fc7f2bd6f1`  |
-| 615    | No file              | `11fc7f2bd6f1`  |
-| 606    | No file              | `11fc7f2bd6f1`  |
-| 599    | No file              | `11fc7f2bd6f1`  |
-| 592    | No file              | `11fc7f2bd6f1`  |
-| 586    | No file              | `11fc7f2bd6f1`  |
-| 577    | No file              | `11fc7f2bd6f1`  |
-| 569    | No file              | `11fc7f2bd6f1`  |
-| 561    | No file              | `11fc7f2bd6f1`  |
-| 554    | No file              | `11fc7f2bd6f1`  |
-| 542    | No file              | `11fc7f2bd6f1`  |
-| 532    | No file              | `11fc7f2bd6f1`  |
-| 531    | No file              | `11fc7f2bd6f1`  |
-| 526    | No file              | `11fc7f2bd6f1`  |
-| 521    | No file              | `11fc7f2bd6f1`  |
-| 517    | No file              | `11fc7f2bd6f1`  |
-| 510    | No file              | `11fc7f2bd6f1`  |
-| 508    | No file              | `11fc7f2bd6f1`  |
-| 504    | No file              | `11fc7f2bd6f1`  |
-| 497    | No file              | `11fc7f2bd6f1`  |
-| 491    | No file              | `11fc7f2bd6f1`  |
-| 485    | No file              | `11fc7f2bd6f1`  |
-| 478    | No file              | `11fc7f2bd6f1`  |
-| 472    | No file              | `11fc7f2bd6f1`  |
-| 466    | No file              | `11fc7f2bd6f1`  |
-| 457    | No file              | `11fc7f2bd6f1`  |
-| 452    | No file              | `11fc7f2bd6f1`  |
-| 449    | No file              | `11fc7f2bd6f1`  |
-| 435    | No file              | `11fc7f2bd6f1`  |
+| 3482   | Layout 4             | `ea8bb9736143`  |
+| 3474   | Layout 4             | `ea8bb9736143`  |
+| 3473   | Layout 4             | `ea8bb9736143`  |
+| 3464   | No documented layout | `ea8bb9736143`  |
+| 3458   | Layout 3             | `ea8bb9736143`  |
+| 3454   | Layout 3             | `ea8bb9736143`  |
+| 3444   | Layout 3             | `ea8bb9736143`  |
+| 3435   | Layout 3             | `ea8bb9736143`  |
+| 3426   | Layout 3             | `ea8bb9736143`  |
+| 3418   | Layout 3             | `ea8bb9736143`  |
+| 3412   | Layout 3             | `ea8bb9736143`  |
+| 3402   | Layout 2             | `ea8bb9736143`  |
+| 3396   | Layout 2             | `ea8bb9736143`  |
+| 3387   | Layout 2             | `ea8bb9736143`  |
+| 3381   | Layout 2             | `ea8bb9736143`  |
+| 3373   | No documented layout | `ea8bb9736143`  |
+| 3364   | No documented layout | `ea8bb9736143`  |
+| 3356   | Layout 1             | `ea8bb9736143`  |
+| 3349   | Layout 1             | `ea8bb9736143`  |
+| 3342   | Layout 1             | `ea8bb9736143`  |
+| 3335   | Layout 1             | `ea8bb9736143`  |
+| 3326   | Layout 1             | `ea8bb9736143`  |
+| 3321   | Layout 1             | `ea8bb9736143`  |
+| 3314   | Layout 1             | `ea8bb9736143`  |
+| 3303   | Layout 1             | `ea8bb9736143`  |
+| 3302   | Layout 1             | `ea8bb9736143`  |
+| 3293   | No file              | `ea8bb9736143`  |
+| 3283   | No file              | `ea8bb9736143`  |
+| 3275   | No file              | `ea8bb9736143`  |
+| 3267   | No file              | `ea8bb9736143`  |
+| 3258   | No file              | `ea8bb9736143`  |
+| 3251   | No file              | `ea8bb9736143`  |
+| 3242   | No file              | `ea8bb9736143`  |
+| 3235   | No file              | `ea8bb9736143`  |
+| 3229   | No file              | `ea8bb9736143`  |
+| 3212   | No file              | `ea8bb9736143`  |
+| 3203   | No file              | `ea8bb9736143`  |
+| 3193   | No file              | `ea8bb9736143`  |
+| 3186   | No file              | `ea8bb9736143`  |
+| 3177   | No file              | `ea8bb9736143`  |
+| 3169   | No file              | `ea8bb9736143`  |
+| 3158   | No file              | `ea8bb9736143`  |
+| 3151   | No file              | `ea8bb9736143`  |
+| 3144   | No file              | `ea8bb9736143`  |
+| 3133   | No file              | `ea8bb9736143`  |
+| 3125   | No file              | `ea8bb9736143`  |
+| 3118   | No file              | `ea8bb9736143`  |
+| 3111   | No file              | `ea8bb9736143`  |
+| 3103   | No file              | `ea8bb9736143`  |
+| 3095   | No file              | `ea8bb9736143`  |
+| 3086   | No file              | `ea8bb9736143`  |
+| 3072   | No file              | `ea8bb9736143`  |
+| 3062   | No file              | `ea8bb9736143`  |
+| 3052   | No file              | `ea8bb9736143`  |
+| 3045   | No file              | `ea8bb9736143`  |
+| 3037   | No file              | `ea8bb9736143`  |
+| 3030   | No file              | `ea8bb9736143`  |
+| 3021   | No file              | `ea8bb9736143`  |
+| 3012   | No file              | `ea8bb9736143`  |
+| 3002   | No file              | `ea8bb9736143`  |
+| 2995   | No file              | `ea8bb9736143`  |
+| 2987   | No file              | `ea8bb9736143`  |
+| 2978   | No file              | `ea8bb9736143`  |
+| 2970   | No file              | `ea8bb9736143`  |
+| 2959   | No file              | `ea8bb9736143`  |
+| 2951   | No file              | `ea8bb9736143`  |
+| 2942   | No file              | `ea8bb9736143`  |
+| 2935   | No file              | `ea8bb9736143`  |
+| 2932   | No file              | `ea8bb9736143`  |
+| 2923   | No file              | `ea8bb9736143`  |
+| 2919   | No file              | `ea8bb9736143`  |
+| 2907   | No file              | `ea8bb9736143`  |
+| 2900   | No file              | `ea8bb9736143`  |
+| 2891   | No file              | `ea8bb9736143`  |
+| 2882   | No file              | `ea8bb9736143`  |
+| 2872   | No file              | `ea8bb9736143`  |
+| 2863   | No file              | `ea8bb9736143`  |
+| 2855   | No file              | `ea8bb9736143`  |
+| 2849   | No file              | `ea8bb9736143`  |
+| 2844   | No file              | `ea8bb9736143`  |
+| 2834   | No file              | `ea8bb9736143`  |
+| 2825   | No file              | `ea8bb9736143`  |
+| 2819   | No file              | `ea8bb9736143`  |
+| 2811   | No file              | `ea8bb9736143`  |
+| 2803   | No file              | `ea8bb9736143`  |
+| 2794   | No file              | `ea8bb9736143`  |
+| 2783   | No file              | `ea8bb9736143`  |
+| 2774   | No file              | `ea8bb9736143`  |
+| 2765   | No file              | `ea8bb9736143`  |
+| 2756   | No file              | `ea8bb9736143`  |
+| 2750   | No file              | `ea8bb9736143`  |
+| 2743   | No file              | `ea8bb9736143`  |
+| 2736   | No file              | `ea8bb9736143`  |
+| 2726   | No file              | `ea8bb9736143`  |
+| 2717   | No file              | `ea8bb9736143`  |
+| 2709   | No file              | `ea8bb9736143`  |
+| 2703   | No file              | `ea8bb9736143`  |
+| 2695   | No file              | `ea8bb9736143`  |
+| 2684   | No file              | `ea8bb9736143`  |
+| 2672   | No file              | `ea8bb9736143`  |
+| 2665   | No file              | `ea8bb9736143`  |
+| 2657   | No file              | `ea8bb9736143`  |
+| 2649   | No file              | `ea8bb9736143`  |
+| 2644   | No file              | `ea8bb9736143`  |
+| 2637   | No file              | `ea8bb9736143`  |
+| 2629   | No file              | `ea8bb9736143`  |
+| 2619   | No file              | `ea8bb9736143`  |
+| 2612   | No file              | `ea8bb9736143`  |
+| 2606   | No file              | `ea8bb9736143`  |
+| 2602   | No file              | `ea8bb9736143`  |
+| 2601   | No file              | `ea8bb9736143`  |
+| 2592   | No file              | `ea8bb9736143`  |
+| 2583   | No file              | `ea8bb9736143`  |
+| 2575   | No file              | `ea8bb9736143`  |
+| 2567   | No file              | `ea8bb9736143`  |
+| 2560   | No file              | `ea8bb9736143`  |
+| 2553   | No file              | `ea8bb9736143`  |
+| 2545   | No file              | `ea8bb9736143`  |
+| 2538   | No file              | `ea8bb9736143`  |
+| 2529   | No file              | `ea8bb9736143`  |
+| 2519   | No file              | `ea8bb9736143`  |
+| 2513   | No file              | `ea8bb9736143`  |
+| 2510   | No file              | `ea8bb9736143`  |
+| 2507   | No file              | `ea8bb9736143`  |
+| 2503   | No file              | `ea8bb9736143`  |
+| 2498   | No file              | `ea8bb9736143`  |
+| 2492   | No file              | `ea8bb9736143`  |
+| 2487   | No file              | `ea8bb9736143`  |
+| 2480   | No file              | `ea8bb9736143`  |
+| 2474   | No file              | `ea8bb9736143`  |
+| 2468   | No file              | `ea8bb9736143`  |
+| 2460   | No file              | `ea8bb9736143`  |
+| 2453   | No file              | `ea8bb9736143`  |
+| 2444   | No file              | `ea8bb9736143`  |
+| 2438   | No file              | `ea8bb9736143`  |
+| 2434   | No file              | `ea8bb9736143`  |
+| 2429   | No file              | `ea8bb9736143`  |
+| 2421   | No file              | `ea8bb9736143`  |
+| 2414   | No file              | `ea8bb9736143`  |
+| 2407   | No file              | `ea8bb9736143`  |
+| 2401   | No file              | `ea8bb9736143`  |
+| 2397   | No file              | `ea8bb9736143`  |
+| 2393   | No file              | `ea8bb9736143`  |
+| 2384   | No file              | `ea8bb9736143`  |
+| 2378   | No file              | `ea8bb9736143`  |
+| 2372   | No file              | `ea8bb9736143`  |
+| 2358   | No file              | `ea8bb9736143`  |
+| 2352   | No file              | `ea8bb9736143`  |
+| 2347   | No file              | `ea8bb9736143`  |
+| 2343   | No file              | `ea8bb9736143`  |
+| 2335   | No file              | `ea8bb9736143`  |
+| 2327   | No file              | `ea8bb9736143`  |
+| 2324   | No file              | `ea8bb9736143`  |
+| 2319   | No file              | `ea8bb9736143`  |
+| 2313   | No file              | `ea8bb9736143`  |
+| 2308   | No file              | `ea8bb9736143`  |
+| 2302   | No file              | `ea8bb9736143`  |
+| 2295   | No file              | `ea8bb9736143`  |
+| 2290   | No file              | `ea8bb9736143`  |
+| 2284   | No file              | `ea8bb9736143`  |
+| 2276   | No file              | `ea8bb9736143`  |
+| 2269   | No file              | `ea8bb9736143`  |
+| 2259   | No file              | `ea8bb9736143`  |
+| 2250   | No file              | `ea8bb9736143`  |
+| 2243   | No file              | `ea8bb9736143`  |
+| 2235   | No file              | `ea8bb9736143`  |
+| 2229   | No file              | `ea8bb9736143`  |
+| 2224   | No file              | `ea8bb9736143`  |
+| 2218   | No file              | `ea8bb9736143`  |
+| 2215   | No file              | `ea8bb9736143`  |
+| 2207   | No file              | `ea8bb9736143`  |
+| 2203   | No file              | `ea8bb9736143`  |
+| 2196   | No file              | `ea8bb9736143`  |
+| 2192   | No file              | `ea8bb9736143`  |
+| 2189   | No file              | `ea8bb9736143`  |
+| 2183   | No file              | `ea8bb9736143`  |
+| 2179   | No file              | `ea8bb9736143`  |
+| 2171   | No file              | `ea8bb9736143`  |
+| 2163   | No file              | `ea8bb9736143`  |
+| 2156   | No file              | `ea8bb9736143`  |
+| 2151   | No file              | `ea8bb9736143`  |
+| 2147   | No file              | `ea8bb9736143`  |
+| 2142   | No file              | `ea8bb9736143`  |
+| 2138   | No file              | `ea8bb9736143`  |
+| 2134   | No file              | `ea8bb9736143`  |
+| 2130   | No file              | `ea8bb9736143`  |
+| 2122   | No file              | `ea8bb9736143`  |
+| 2107   | No file              | `ea8bb9736143`  |
+| 2098   | No file              | `ea8bb9736143`  |
+| 2089   | No file              | `ea8bb9736143`  |
+| 2081   | No file              | `ea8bb9736143`  |
+| 2073   | No file              | `ea8bb9736143`  |
+| 2067   | No file              | `ea8bb9736143`  |
+| 2063   | No file              | `ea8bb9736143`  |
+| 2059   | No file              | `ea8bb9736143`  |
+| 2052   | No file              | `ea8bb9736143`  |
+| 2044   | No file              | `ea8bb9736143`  |
+| 2039   | No file              | `ea8bb9736143`  |
+| 2032   | No file              | `ea8bb9736143`  |
+| 2025   | No file              | `ea8bb9736143`  |
+| 2011   | No file              | `ea8bb9736143`  |
+| 2005   | No file              | `ea8bb9736143`  |
+| 2000   | No file              | `ea8bb9736143`  |
+| 1996   | No file              | `ea8bb9736143`  |
+| 1991   | No file              | `ea8bb9736143`  |
+| 1985   | No file              | `ea8bb9736143`  |
+| 1980   | No file              | `ea8bb9736143`  |
+| 1969   | No file              | `ea8bb9736143`  |
+| 1964   | No file              | `ea8bb9736143`  |
+| 1958   | No file              | `ea8bb9736143`  |
+| 1950   | No file              | `ea8bb9736143`  |
+| 1945   | No file              | `ea8bb9736143`  |
+| 1937   | No file              | `ea8bb9736143`  |
+| 1933   | No file              | `ea8bb9736143`  |
+| 1927   | No file              | `ea8bb9736143`  |
+| 1921   | No file              | `ea8bb9736143`  |
+| 1914   | No file              | `ea8bb9736143`  |
+| 1908   | No file              | `ea8bb9736143`  |
+| 1897   | No file              | `ea8bb9736143`  |
+| 1892   | No file              | `ea8bb9736143`  |
+| 1886   | No file              | `ea8bb9736143`  |
+| 1881   | No file              | `ea8bb9736143`  |
+| 1871   | No file              | `ea8bb9736143`  |
+| 1866   | No file              | `ea8bb9736143`  |
+| 1862   | No file              | `ea8bb9736143`  |
+| 1854   | No file              | `ea8bb9736143`  |
+| 1846   | No file              | `ea8bb9736143`  |
+| 1838   | No file              | `ea8bb9736143`  |
+| 1832   | No file              | `ea8bb9736143`  |
+| 1826   | No file              | `ea8bb9736143`  |
+| 1822   | No file              | `ea8bb9736143`  |
+| 1818   | No file              | `ea8bb9736143`  |
+| 1804   | No file              | `ea8bb9736143`  |
+| 1794   | No file              | `ea8bb9736143`  |
+| 1790   | No file              | `ea8bb9736143`  |
+| 1784   | No file              | `ea8bb9736143`  |
+| 1774   | No file              | `ea8bb9736143`  |
+| 1771   | No file              | `ea8bb9736143`  |
+| 1762   | No file              | `ea8bb9736143`  |
+| 1759   | No file              | `ea8bb9736143`  |
+| 1754   | No file              | `ea8bb9736143`  |
+| 1749   | No file              | `ea8bb9736143`  |
+| 1743   | No file              | `ea8bb9736143`  |
+| 1737   | No file              | `ea8bb9736143`  |
+| 1731   | No file              | `ea8bb9736143`  |
+| 1725   | No file              | `ea8bb9736143`  |
+| 1717   | No file              | `ea8bb9736143`  |
+| 1710   | No file              | `ea8bb9736143`  |
+| 1704   | No file              | `ea8bb9736143`  |
+| 1698   | No file              | `ea8bb9736143`  |
+| 1690   | No file              | `ea8bb9736143`  |
+| 1685   | No file              | `ea8bb9736143`  |
+| 1680   | No file              | `ea8bb9736143`  |
+| 1674   | No file              | `ea8bb9736143`  |
+| 1668   | No file              | `ea8bb9736143`  |
+| 1659   | No file              | `ea8bb9736143`  |
+| 1649   | No file              | `ea8bb9736143`  |
+| 1642   | No file              | `ea8bb9736143`  |
+| 1636   | No file              | `ea8bb9736143`  |
+| 1628   | No file              | `ea8bb9736143`  |
+| 1622   | No file              | `ea8bb9736143`  |
+| 1614   | No file              | `ea8bb9736143`  |
+| 1608   | No file              | `ea8bb9736143`  |
+| 1602   | No file              | `ea8bb9736143`  |
+| 1598   | No file              | `ea8bb9736143`  |
+| 1594   | No file              | `ea8bb9736143`  |
+| 1590   | No file              | `ea8bb9736143`  |
+| 1587   | No file              | `ea8bb9736143`  |
+| 1584   | No file              | `ea8bb9736143`  |
+| 1579   | No file              | `ea8bb9736143`  |
+| 1572   | No file              | `ea8bb9736143`  |
+| 1565   | No file              | `ea8bb9736143`  |
+| 1559   | No file              | `ea8bb9736143`  |
+| 1554   | No file              | `ea8bb9736143`  |
+| 1547   | No file              | `ea8bb9736143`  |
+| 1537   | No file              | `ea8bb9736143`  |
+| 1529   | No file              | `ea8bb9736143`  |
+| 1524   | No file              | `ea8bb9736143`  |
+| 1519   | No file              | `ea8bb9736143`  |
+| 1509   | No file              | `ea8bb9736143`  |
+| 1506   | No file              | `ea8bb9736143`  |
+| 1504   | No file              | `ea8bb9736143`  |
+| 1500   | No file              | `ea8bb9736143`  |
+| 1493   | No file              | `ea8bb9736143`  |
+| 1489   | No file              | `ea8bb9736143`  |
+| 1485   | No file              | `ea8bb9736143`  |
+| 1481   | No file              | `ea8bb9736143`  |
+| 1474   | No file              | `ea8bb9736143`  |
+| 1466   | No file              | `ea8bb9736143`  |
+| 1462   | No file              | `ea8bb9736143`  |
+| 1459   | No file              | `ea8bb9736143`  |
+| 1453   | No file              | `ea8bb9736143`  |
+| 1450   | No file              | `ea8bb9736143`  |
+| 1445   | No file              | `ea8bb9736143`  |
+| 1439   | No file              | `ea8bb9736143`  |
+| 1433   | No file              | `ea8bb9736143`  |
+| 1430   | No file              | `ea8bb9736143`  |
+| 1426   | No file              | `ea8bb9736143`  |
+| 1421   | No file              | `ea8bb9736143`  |
+| 1417   | No file              | `ea8bb9736143`  |
+| 1416   | No file              | `ea8bb9736143`  |
+| 1409   | No file              | `ea8bb9736143`  |
+| 1405   | No file              | `ea8bb9736143`  |
+| 1401   | No file              | `ea8bb9736143`  |
+| 1396   | No file              | `ea8bb9736143`  |
+| 1391   | No file              | `ea8bb9736143`  |
+| 1390   | No file              | `ea8bb9736143`  |
+| 1386   | No file              | `ea8bb9736143`  |
+| 1381   | No file              | `ea8bb9736143`  |
+| 1379   | No file              | `ea8bb9736143`  |
+| 1372   | No file              | `ea8bb9736143`  |
+| 1366   | No file              | `ea8bb9736143`  |
+| 1364   | No file              | `ea8bb9736143`  |
+| 1363   | No file              | `ea8bb9736143`  |
+| 1360   | No file              | `ea8bb9736143`  |
+| 1358   | No file              | `ea8bb9736143`  |
+| 1355   | No file              | `ea8bb9736143`  |
+| 1351   | No file              | `ea8bb9736143`  |
+| 1348   | No file              | `ea8bb9736143`  |
+| 1346   | No file              | `ea8bb9736143`  |
+| 1341   | No file              | `ea8bb9736143`  |
+| 1340   | No file              | `ea8bb9736143`  |
+| 1338   | No file              | `ea8bb9736143`  |
+| 1335   | No file              | `ea8bb9736143`  |
+| 1333   | No file              | `ea8bb9736143`  |
+| 1329   | No file              | `ea8bb9736143`  |
+| 1327   | No file              | `ea8bb9736143`  |
+| 1324   | No file              | `ea8bb9736143`  |
+| 1321   | No file              | `ea8bb9736143`  |
+| 1319   | No file              | `ea8bb9736143`  |
+| 1318   | No file              | `ea8bb9736143`  |
+| 1316   | No file              | `ea8bb9736143`  |
+| 1313   | No file              | `ea8bb9736143`  |
+| 1311   | No file              | `ea8bb9736143`  |
+| 1309   | No file              | `ea8bb9736143`  |
+| 1304   | No file              | `ea8bb9736143`  |
+| 1292   | No file              | `ea8bb9736143`  |
+| 1286   | No file              | `ea8bb9736143`  |
+| 1280   | No file              | `ea8bb9736143`  |
+| 1276   | No file              | `ea8bb9736143`  |
+| 1267   | No file              | `ea8bb9736143`  |
+| 1261   | No file              | `ea8bb9736143`  |
+| 1256   | No file              | `ea8bb9736143`  |
+| 1250   | No file              | `ea8bb9736143`  |
+| 1246   | No file              | `ea8bb9736143`  |
+| 1239   | No file              | `ea8bb9736143`  |
+| 1230   | No file              | `ea8bb9736143`  |
+| 1226   | No file              | `ea8bb9736143`  |
+| 1220   | No file              | `ea8bb9736143`  |
+| 1217   | No file              | `ea8bb9736143`  |
+| 1211   | No file              | `ea8bb9736143`  |
+| 1210   | No file              | `ea8bb9736143`  |
+| 1208   | No file              | `ea8bb9736143`  |
+| 1203   | No file              | `ea8bb9736143`  |
+| 1197   | No file              | `ea8bb9736143`  |
+| 1194   | No file              | `ea8bb9736143`  |
+| 1192   | No file              | `ea8bb9736143`  |
+| 1187   | No file              | `ea8bb9736143`  |
+| 1183   | No file              | `ea8bb9736143`  |
+| 1177   | No file              | `ea8bb9736143`  |
+| 1173   | No file              | `ea8bb9736143`  |
+| 1167   | No file              | `ea8bb9736143`  |
+| 1164   | No file              | `ea8bb9736143`  |
+| 1156   | No file              | `ea8bb9736143`  |
+| 1149   | No file              | `ea8bb9736143`  |
+| 1144   | No file              | `ea8bb9736143`  |
+| 1137   | No file              | `ea8bb9736143`  |
+| 1132   | No file              | `ea8bb9736143`  |
+| 1127   | No file              | `ea8bb9736143`  |
+| 1122   | No file              | `ea8bb9736143`  |
+| 1118   | No file              | `ea8bb9736143`  |
+| 1114   | No file              | `ea8bb9736143`  |
+| 1109   | No file              | `ea8bb9736143`  |
+| 1102   | No file              | `ea8bb9736143`  |
+| 1096   | No file              | `ea8bb9736143`  |
+| 1088   | No file              | `ea8bb9736143`  |
+| 1081   | No file              | `ea8bb9736143`  |
+| 1076   | No file              | `ea8bb9736143`  |
+| 1069   | No file              | `ea8bb9736143`  |
+| 1064   | No file              | `ea8bb9736143`  |
+| 1058   | No file              | `ea8bb9736143`  |
+| 1051   | No file              | `ea8bb9736143`  |
+| 1044   | No file              | `ea8bb9736143`  |
+| 1036   | No file              | `ea8bb9736143`  |
+| 1026   | No file              | `ea8bb9736143`  |
+| 1016   | No file              | `ea8bb9736143`  |
+| 1009   | No file              | `ea8bb9736143`  |
+| 1005   | No file              | `ea8bb9736143`  |
+| 1000   | No file              | `ea8bb9736143`  |
+| 998    | No file              | `ea8bb9736143`  |
+| 990    | No file              | `ea8bb9736143`  |
+| 979    | No file              | `ea8bb9736143`  |
+| 972    | No file              | `ea8bb9736143`  |
+| 963    | No file              | `ea8bb9736143`  |
+| 955    | No file              | `ea8bb9736143`  |
+| 946    | No file              | `ea8bb9736143`  |
+| 938    | No file              | `ea8bb9736143`  |
+| 927    | No file              | `ea8bb9736143`  |
+| 911    | No file              | `ea8bb9736143`  |
+| 904    | No file              | `ea8bb9736143`  |
+| 899    | No file              | `ea8bb9736143`  |
+| 894    | No file              | `ea8bb9736143`  |
+| 885    | No file              | `ea8bb9736143`  |
+| 879    | No file              | `ea8bb9736143`  |
+| 872    | No file              | `ea8bb9736143`  |
+| 864    | No file              | `ea8bb9736143`  |
+| 855    | No file              | `ea8bb9736143`  |
+| 853    | No file              | `ea8bb9736143`  |
+| 845    | No file              | `ea8bb9736143`  |
+| 837    | No file              | `ea8bb9736143`  |
+| 829    | No file              | `ea8bb9736143`  |
+| 822    | No file              | `ea8bb9736143`  |
+| 814    | No file              | `ea8bb9736143`  |
+| 805    | No file              | `ea8bb9736143`  |
+| 794    | No file              | `ea8bb9736143`  |
+| 787    | No file              | `ea8bb9736143`  |
+| 780    | No file              | `ea8bb9736143`  |
+| 771    | No file              | `ea8bb9736143`  |
+| 760    | No file              | `ea8bb9736143`  |
+| 748    | No file              | `ea8bb9736143`  |
+| 741    | No file              | `ea8bb9736143`  |
+| 736    | No file              | `ea8bb9736143`  |
+| 731    | No file              | `ea8bb9736143`  |
+| 723    | No file              | `ea8bb9736143`  |
+| 711    | No file              | `ea8bb9736143`  |
+| 707    | No file              | `ea8bb9736143`  |
+| 697    | No file              | `ea8bb9736143`  |
+| 689    | No file              | `ea8bb9736143`  |
+| 683    | No file              | `ea8bb9736143`  |
+| 678    | No file              | `ea8bb9736143`  |
+| 670    | No file              | `ea8bb9736143`  |
+| 661    | No file              | `ea8bb9736143`  |
+| 656    | No file              | `ea8bb9736143`  |
+| 652    | No file              | `ea8bb9736143`  |
+| 643    | No file              | `ea8bb9736143`  |
+| 637    | No file              | `ea8bb9736143`  |
+| 630    | No file              | `ea8bb9736143`  |
+| 627    | No file              | `ea8bb9736143`  |
+| 621    | No file              | `ea8bb9736143`  |
+| 617    | No file              | `ea8bb9736143`  |
+| 615    | No file              | `ea8bb9736143`  |
+| 606    | No file              | `ea8bb9736143`  |
+| 599    | No file              | `ea8bb9736143`  |
+| 592    | No file              | `ea8bb9736143`  |
+| 586    | No file              | `ea8bb9736143`  |
+| 577    | No file              | `ea8bb9736143`  |
+| 569    | No file              | `ea8bb9736143`  |
+| 561    | No file              | `ea8bb9736143`  |
+| 554    | No file              | `ea8bb9736143`  |
+| 542    | No file              | `ea8bb9736143`  |
+| 532    | No file              | `ea8bb9736143`  |
+| 531    | No file              | `ea8bb9736143`  |
+| 526    | No file              | `ea8bb9736143`  |
+| 521    | No file              | `ea8bb9736143`  |
+| 517    | No file              | `ea8bb9736143`  |
+| 510    | No file              | `ea8bb9736143`  |
+| 508    | No file              | `ea8bb9736143`  |
+| 504    | No file              | `ea8bb9736143`  |
+| 497    | No file              | `ea8bb9736143`  |
+| 491    | No file              | `ea8bb9736143`  |
+| 485    | No file              | `ea8bb9736143`  |
+| 478    | No file              | `ea8bb9736143`  |
+| 472    | No file              | `ea8bb9736143`  |
+| 466    | No file              | `ea8bb9736143`  |
+| 457    | No file              | `ea8bb9736143`  |
+| 452    | No file              | `ea8bb9736143`  |
+| 449    | No file              | `ea8bb9736143`  |
+| 435    | No file              | `ea8bb9736143`  |
 
 <!-- versions:end -->
 
@@ -519,12 +524,12 @@ Every client the doc check read, and the layout its files fit.
 
 All multi-byte values are little-endian.
 
-## Layout 4
+## Layout 5
 
 ### File Layout
 
-A PABR file with no record count. Every array has a fixed length: four
-game modes, eight rank groups per mode and 48 presets.
+A PABR file with no record count. Every array but `footprint_tiers` has a
+fixed length: four game modes, eight rank groups per mode and 48 presets.
 
 | Offset                      | Type                       | Field                       | Notes |
 | --------------------------- | -------------------------- | --------------------------- | ----- |
@@ -548,7 +553,9 @@ game modes, eight rank groups per mode and 48 presets.
 | `equip_presets+0x0C`        | f32[3]                     | unknown_equip_presets_0c    | `12889, -6781, 77556`, a world position |
 | `equip_presets+0x18`        | f32                        | unknown_equip_presets_18    | `300` |
 | `equip_presets+0x1C`        | f32                        | unknown_equip_presets_1c    | `13000` |
-| `equip_presets+0x20`        | String Table               | string_table                | See String Table |
+| `equip_presets+0x20`        | u32                        | footprint_tier_count        | Number of `footprint_tiers`, `7` |
+| `equip_presets+0x24`        | Footprint Tier[footprint_tier_count] | footprint_tiers   | See Footprint Tier |
+| `footprint_tiers+0x00`      | String Table               | string_table                | See String Table |
 | `string_table+0x00`         | u32                        | string_table_start          | Absolute offset of `string_count` |
 | `string_table+0x04`         | u32                        | zero                        | `0` |
 
@@ -651,12 +658,56 @@ The values are those of client 3482, the same in modes `0` and `1` except
 | `+0x08` | u8   | equip_slot_no | Equipment slot: `0` main weapon, `1` sub-weapon, `29` awakening weapon, `3` to `12` and `27` in the shared preset |
 | `+0x09` | u8   | index         | `0` up per slot: the preset level of an equip item, the socket of a jewel item |
 
+### Footprint Tier (16 bytes)
+
+| Offset  | Type | Field          | Notes |
+| ------- | ---- | -------------- | ----- |
+| `+0x00` | u32  | emblem_texture | Index into `strings`: a texture key, `Solare_Emblem_01` to `Solare_Emblem_07` |
+| `+0x04` | u32  | name           | Index into `strings`: a `RESOURCE` sheet key, `PANEL_SOLARE_FOOTPRINT_TIERLIST_1` to `_7` |
+| `+0x08` | u32  | unknown_08     | `0, 150, 300, 600, 1200, 1800, 3000` in file order (client 3537); see Open Questions |
+| `+0x0C` | u32  | unknown_0c     | `0, 50, 100, 200, 400, 600, 1000` in file order (client 3537) |
+
 ### String Table (variable: 4 bytes + strings)
 
 | Offset  | Type               | Field        | Notes |
 | ------- | ------------------ | ------------ | ----- |
-| `+0x00` | u32                | string_count | `80` on client 3482 |
-| `+0x04` | pstr[string_count] | strings      | UTF-8 keys: tier names, tier icons, frame textures, then `SOLARE_WIN`, `SOLARE_DRAW`, `SOLARE_LOSE` |
+| `+0x00` | u32                | string_count | `94` on client 3537 |
+| `+0x04` | pstr[string_count] | strings      | UTF-8 keys: tier names, tier icons, frame textures, `SOLARE_WIN`, `SOLARE_DRAW`, `SOLARE_LOSE`, then the footprint emblems and names |
+
+## Layout 4
+
+Clients 3473 to 3483 end the values at `unknown_equip_presets_1c`: they
+have no footprint tiers. Every other byte of client 3482 is the same on
+client 3537 but the `unknown_04` of the list items (`0x7FF6` there,
+`0x7FF7` on client 3537).
+
+### File Layout
+
+| Offset                      | Type                       | Field                       | Notes |
+| --------------------------- | -------------------------- | --------------------------- | ----- |
+| `+0x00`                     | char[4]                    | magic                       | `PABR` |
+| `+0x04`                     | Mode[4]                    | modes                       | See Mode |
+| `modes+0x00`                | f32                        | unknown_modes_00            | |
+| `modes+0x04`                | u8                         | unknown_modes_04            | |
+| `modes+0x05`                | f32                        | unknown_modes_05            | |
+| `modes+0x09`                | u64[9]                     | unknown_modes_09            | |
+| `modes+0x51`                | u32                        | unknown_win_str_ref         | |
+| `modes+0x55`                | u32                        | unknown_draw_str_ref        | |
+| `modes+0x59`                | u32                        | unknown_lose_str_ref        | |
+| `modes+0x5D`                | u32                        | unknown_modes_5d            | |
+| `modes+0x61`                | u32                        | unknown_modes_61            | |
+| `modes+0x65`                | u32                        | unknown_modes_65            | |
+| `modes+0x69`                | u64                        | unknown_item_count          | |
+| `modes+0x71`                | u32[unknown_item_count]    | unknown_item_keys           | |
+| `unknown_item_keys+0x00`    | bytes[3]                   | unknown_item_keys_00        | |
+| `unknown_item_keys+0x03`    | Preset[48]                 | equip_presets               | |
+| `equip_presets+0x00`        | f32[3]                     | unknown_equip_presets_00    | |
+| `equip_presets+0x0C`        | f32[3]                     | unknown_equip_presets_0c    | |
+| `equip_presets+0x18`        | f32                        | unknown_equip_presets_18    | |
+| `equip_presets+0x1C`        | f32                        | unknown_equip_presets_1c    | |
+| `equip_presets+0x20`        | String Table               | string_table                | |
+| `string_table+0x00`         | u32                        | string_table_start          | |
+| `string_table+0x04`         | u32                        | zero                        | `0` |
 
 ## Layout 3
 
@@ -866,7 +917,13 @@ The preset fields follow `ToClient_GetSolareEquipPresetItemKey(equipSlotNo,
 classType, presetLevel)` and `ToClient_GetSolareJewelPresetItemKey(equipSlot,
 socketIndex)` in `panel_solrare_equippresetlist.luac`; the window passes
 `__eClassType_Count` as the class type for every tab but the weapon tab,
-and only the shared preset holds jewel items. The file is not in client
+and only the shared preset holds jewel items. The footprint tier fields
+follow [`panel_solrare_matching_1.luac`](../lua/panel_solrare_matching_1_luac.md)
+(client 3537): `ToClient_GetSolareFootPrintStaticStatus(score, winCount)`
+returns an object whose `getEmblemTextureID()` sets the rank icon and
+whose `getName()` is shown with `PAGetString(Defines.StringSheet_RESOURCE,
+...)`; the `Solare_Emblem_NN` strings are texture keys and the
+`PANEL_SOLARE_FOOTPRINT_TIERLIST_N` strings `RESOURCE` keys. The file is not in client
 1784, and no sheet of a private server's `DataSheets.bexcel` on client
 1784 has `Solare` in its name.
 
@@ -880,8 +937,11 @@ and only the shared preset holds jewel items. The file is not in client
 - The `unknown_04` of a list item looks like the upper half of a 64-bit
   value the build tool left unset.
 - The handler (`_bss/solareoptionstaticstatusmanager/`) shows one row per
-  tier of modes `0` and `1` with its non-empty item lists; the presets and
-  the common values stay in the parser's result.
+  tier of modes `0` and `1` with its non-empty item lists, then one row per
+  footprint tier (Legacy Tier, the client's "Solare Legacy") with its emblem
+  and its `RESOURCE` name (`I: First Battle` on client 3537); the presets,
+  the common values and the two footprint thresholds stay in the parser's
+  result.
 
 ## Open Questions
 
@@ -910,3 +970,12 @@ or blocked, in the arena; no Lua getter reads them.
 The 21 values of a mode and the nine fields of a group have no name. The group's
 two `u8` + three `f32` blocks and the falling `unknown_0d` (`50`, `40`,
 `30`) look like rating gain and loss settings per rank group.
+
+### Footprint Tier Thresholds
+
+The Lua looks a footprint tier up by the player's footprint score and win
+count (`ToClient_GetSolareFootPrintStaticStatus(score, winCount)`), and
+both u32 values of a tier rise from tier to tier (`unknown_08` `0` to
+`3000`, `unknown_0c` `0` to `1000` on client 3537). They fit a lowest
+score and a lowest win count, in the order the getter takes them, but no
+getter reads them by name and which value is which is not confirmed.

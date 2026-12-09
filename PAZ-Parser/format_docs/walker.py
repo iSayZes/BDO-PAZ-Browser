@@ -203,7 +203,8 @@ class _Walker:
             outer = int(values.get(_sum_key(str(spec.count.value)), 0))
         else:
             outer = self._value(structure, row, str(spec.count.value), pos, values)
-        inner = spec.inner if isinstance(spec.inner, int) or spec.inner is None else self._value(structure, row, spec.inner, pos, values)
+            self._check_tied(structure, row, outer, pos, values)
+        inner =spec.inner if isinstance(spec.inner, int) or spec.inner is None else self._value(structure, row, spec.inner, pos, values)
         return outer * (inner or 1)
 
     def _read_strings(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
@@ -233,6 +234,18 @@ class _Walker:
         self._need(structure, row, pos + head, count * unit, end)
         text = self.data[pos + head : pos + head + count * unit]
         return pos + head + count * unit, text.decode("ascii" if unit == 1 else "utf-16-le", errors="replace")
+
+    def _check_tied(self, structure: Structure, row: _Row, count: int, pos: int, values: Values) -> None:
+        """Break the walk where a `[a = b]` count and the field it is tied to differ."""
+        assert row.spec.count is not None
+        tied = row.spec.count.equals
+        if tied is None:
+            return
+        other = self._value(structure, row, tied, pos, values)
+        if other != count:
+            raise WalkError(
+                structure.name, row.field.name, pos, f"`{row.spec.count.value}` holds {count:,}, `{tied}` holds {other:,}"
+            )
 
     def _read_structures(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
         spec = row.spec

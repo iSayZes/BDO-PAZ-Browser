@@ -124,6 +124,7 @@ layout tables and the check leaves them alone.
 | `str16`                             | u64 count, then that many UTF-16LE code units              | 8 + 2 x count |
 | `pstr`                              | PABR string-table entry: u8 `is_wide`, u32 byte length, then UTF-16LE (`1`) or UTF-8 (`0`) bytes | 5 + length |
 | `T[N]`, `T[field]`                  | Several numbers of type T, e.g. `u32[3]`, `u16[list_count]` | count x size of T |
+| `T[field = other]`, `Name[field = other]` | As `[field]`, and the walk breaks where `field` and `other` hold different values: a count the file stores twice (`Reward Track[track_count = row_count]`), so a misread that lands on another count fails | count x size |
 | `T[N][M]`, `T[field][field]`        | Two-dimensional array, outer count first; each count a number or a field | N x M x size of T |
 | `Name`                              | One structure from a `### Name (...)` heading              | its size |
 | `Name[N]`, `Name[field]`            | Several of them                                            | count x its size |
@@ -136,8 +137,8 @@ layout tables and the check leaves them alone.
 | `T if field ^= V`, `T if field !^= V` | Present only when the string `field` starts (or does not start) with `V` | T's size, or 0 |
 | `T if a ^= V or b = ""`, `T if a !^= V and b != ""` | Clauses joined by `and` and `or`, `and` first: present when every clause of any `or` group holds; `""` is the empty string | T's size, or 0 |
 
-A count field named in `[field]` or `if field` is an earlier field of the
-same structure. In a top-level table, `[..field]` may also name a later
+A count field named in `[field]`, `[field = other]` (both) or `if field`
+is an earlier field of the same structure. In a top-level table, `[..field]` may also name a later
 field at `EOF-0xNN`: a reader takes it before the body, as for the PABR
 `table_start`. A u32 count followed by a u32 `0` is a u64 count: write
 `str8` or `str16`. A count that does not sit right before its text is two

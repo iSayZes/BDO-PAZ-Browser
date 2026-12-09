@@ -1,6 +1,7 @@
 {
   "columns": {
     "video": "영상",
+    "folder": "폴더",
     "contentsGroup": "콘텐츠 그룹",
     "position": "위치",
     "radius": "반경",

@@ -25,7 +25,7 @@ class SkillClassTypeListHandler(RowTableHandler):
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         return [
-            {**skill_key_fields(row["skill_key"]), "unknown_04": row["unknown_04"]}
+            {**skill_key_fields(row["skill_key"]), "class_mask": row["class_mask"]}
             for row in parse_skillclasstypelist_rows(data)
         ]
 

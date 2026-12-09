@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `ac3f08824123`  |
 | 3483   | Layout 2             | `ac3f08824123`  |
 | 3482   | Layout 2             | `ac3f08824123`  |
 | 3474   | Layout 2             | `ac3f08824123`  |
@@ -603,6 +604,10 @@ guild row.
   each, and 25 of `761680` on the guild row (118 bytes). Client 3474 turns
   each result into a list and adds the Combat Secret Books (294 bytes). The
   file is not in the archives of client 1784.
+- Client 3537 keeps the layout and the size and swaps the three
+  Flourishing boxes of the guild row for items with the same LOC names:
+  Victory `790792` becomes `890563`, Battle `790793` becomes `890564` and
+  Resolve `790794` becomes `890565`.
 - `unknown_04` is `FC 7F 00 00` on all 13 rewards of client 3474, the upper
   half of a 64-bit pointer, as in the `0x00007FFC` groups of
   [`instancefieldmapinfo.bss`](instancefieldmapinfo_bss.md): the item ID

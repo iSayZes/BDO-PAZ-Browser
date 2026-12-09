@@ -9,7 +9,8 @@ import pytest
 from _common.binary import u32
 from tests.framework import HandlerCase, HandlerResult, SchemaTest, case_id, run_case
 
-from .parser import FILE_NAME, parse_specialpass_file, parse_specialpass_records
+from .handler import SpecialPassHandler
+from .parser import FILE_NAME, TEXTURE_TYPES, parse_specialpass_file, parse_specialpass_records
 
 
 _ROW_COUNT_AT = 4
@@ -33,8 +34,10 @@ CASE = HandlerCase(
                 "title_index",
                 "period_index",
                 "description_index",
+                "texture_indices",
+                "texture_keys",
                 "content_type",
-                "unknown_2a",
+                "unknown_4a",
                 "title_kr",
                 "period_kr",
                 "description_kr",
@@ -47,6 +50,8 @@ CASE = HandlerCase(
                 "content_type_name",
                 "basic_reward",
                 "pass_reward",
+                "texture_texts",
+                "texture_text",
                 "description",
             ],
         ),
@@ -101,21 +106,68 @@ def _pabr(body: bytes, strings: list[str]) -> bytes:
     return b"PABR" + body + table + _U32.pack(table_start) + _U32.pack(0)
 
 
-_ROW = struct.pack("<HQQQIIIIB", 7, 100, 300, 200, 0, 1, 2, 2, 0)
+_ROW_HEAD = struct.pack("<HQQQIII", 7, 100, 300, 200, 0, 1, 2)
+_ROW_TAIL = struct.pack("<IB", 2, 0)
+# Layout 3 puts eight texture string indices between the head and the tail.
+_TEXTURES = (3, 3, 3, 3, 3, 3, 3, 4)
+_ROWS = {
+    "layout3": _ROW_HEAD + struct.pack(f"<{len(TEXTURE_TYPES)}I", *_TEXTURES) + _ROW_TAIL,
+    "layout2": _ROW_HEAD + _ROW_TAIL,
+}
 _STEP = struct.pack("<HIQIQQ", 7, 16080, 5, 45820, 1, 10)
 
 
-def test_a_step_takes_its_row_texts_and_the_values_after_the_tracks() -> None:
-    body = _U32.pack(1) + _ROW + _U32.pack(1) + _U32.pack(1) + _STEP + struct.pack("<II", 5, 2)
-    data = _pabr(body, ["T", "P", "D"])
+@pytest.mark.parametrize("layout", list(_ROWS))
+def test_a_step_takes_its_row_texts_and_the_values_after_the_tracks(layout: str) -> None:
+    body = _U32.pack(1) + _ROWS[layout] + _U32.pack(1) + _U32.pack(1) + _STEP + struct.pack("<II", 5, 2)
+    data = _pabr(body, ["T", "P", "D", "", "Frm_Slot"])
     assert parse_specialpass_file(data).unknown_after_tracks == [5, 2]
     (record,) = parse_specialpass_records(data)
     assert (record["title_kr"], record["period_kr"], record["description_kr"]) == ("T", "P", "D")
     assert (record["content_type"], record["step_no"], record["reward_point"]) == (2, 1, 10)
     assert (record["basic_item_key"], record["basic_item_count"], record["pass_item_key"]) == (16080, 5, 45820)
+    if layout == "layout3":
+        assert record["texture_indices"] == list(_TEXTURES)
+        assert record["texture_keys"] == [""] * 7 + ["Frm_Slot"]
+    else:
+        assert record["texture_indices"] is None and record["texture_keys"] is None
+
+
+def test_texture_texts_name_their_lua_type(specialpass_result: HandlerResult) -> None:
+    # One `Type: key` text per set texture, in __eSpecialPassTextureIDType_* order.
+    for record in specialpass_result.records:
+        kinds = [text.split(": ", 1)[0] for text in record["texture_texts"]]
+        assert kinds == [kind for kind in TEXTURE_TYPES if kind in kinds], record["pass_key"]
+
+
+def test_the_textures_cell_lists_each_type_or_shows_the_empty_marker() -> None:
+    handler = SpecialPassHandler()
+    handler.lang = "en"
+    record = {
+        "pass_key": 26, "content_type_name": "Combat", "title_kr": "T", "start_time": None, "end_time": None,
+        "sale_end_time": None, "step_no": 1, "reward_point": 10, "basic_item_key": 0, "basic_item_count": 0,
+        "pass_item_key": 0, "pass_item_count": 0, "description": "", "description_kr": "",
+    }
+    textured = {**record, "texture_texts": ["MainBg: Ingame_Banner_Event_NewType_21"]}
+    assert "MainBg: Ingame_Banner_Event_NewType_21" in handler.render_records_page([textured], 0, 1)
+    assert "MainBg" not in handler.render_records_page([{**record, "texture_texts": []}], 0, 1)
+
+
+def test_every_texture_index_names_a_string(specialpass_result: HandlerResult) -> None:
+    # Live file (Layout 3): eight texture indices per pass, each inside the string table.
+    parsed = parse_specialpass_file(specialpass_result.source.data)
+    for row in parsed.rows:
+        assert len(row["texture_indices"]) == len(TEXTURE_TYPES), row["pass_key"]
+        assert all(0 <= index < len(parsed.strings) for index in row["texture_indices"]), row["pass_key"]
 
 
 def test_bytes_after_the_tracks_that_are_not_u32_values_raise() -> None:
-    body = _U32.pack(1) + _ROW + _U32.pack(0) + b"\x00"
+    body = _U32.pack(1) + _ROWS["layout2"] + _U32.pack(1) + _U32.pack(1) + _STEP + b"\x00"
     with pytest.raises(ValueError, match="not whole u32 values"):
+        parse_specialpass_file(_pabr(body, []))
+
+
+def test_a_track_count_other_than_the_row_count_raises() -> None:
+    body = _U32.pack(1) + _ROWS["layout2"] + _U32.pack(0)
+    with pytest.raises(ValueError, match="0 reward tracks for 1 rows"):
         parse_specialpass_file(_pabr(body, []))

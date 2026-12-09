@@ -51,6 +51,13 @@ def test_spec_with_a_missing_source_is_skipped() -> None:
     assert set(indexes) == {"item_icon"}
 
 
+def test_older_sources_stand_in_for_a_renamed_source() -> None:
+    renamed = IndexSpec(IndexKind.ITEM_ICON, ("new",), lambda data: {1: data.decode()}, ("old",))
+
+    assert build_indexes({"old": b"O"}.get, lambda _: False, (renamed,)) == {"item_icon": {1: "O"}}
+    assert build_indexes({"new": b"N", "old": b"O"}.get, lambda _: False, (renamed,)) == {"item_icon": {1: "N"}}
+
+
 def test_a_source_that_does_not_parse_drops_only_its_own_spec() -> None:
     def fails(*_: bytes) -> dict:
         raise ValueError("does not fit the layout")

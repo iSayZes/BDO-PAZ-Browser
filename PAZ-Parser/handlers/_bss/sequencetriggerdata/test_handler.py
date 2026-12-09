@@ -65,15 +65,32 @@ def test_sequencetriggerdata_bss(spec: Any, sequence_trigger_result: HandlerResu
     sequence_trigger_result.check(spec)
 
 
+def _hashed_name(record: dict) -> str:
+    """The name `file_name_hash` is computed from.
+
+    A character swap row stores its name in lower case (`warrior_hashashin`)
+    and the hash of the name with each `_` part capitalized
+    (`Warrior_Hashashin`); every other row hashes its name as stored.
+    """
+    if not record["character_swap_sequence"]:
+        return record["file_name"]
+    return "_".join(part.capitalize() for part in record["file_name"].split("_"))
+
+
 def test_both_hashes_are_the_file_name_hash(sequence_trigger_result: HandlerResult) -> None:
-    """`file_name_hash` and its copy are the ASCII key hash of `file_name`, as for the cutscene tables."""
+    """`file_name_hash` and its copy are the ASCII key hash of the name, as for the cutscene tables."""
     for r in sequence_trigger_result.records:
-        assert r["file_name_hash"] == cutscene_file_hash(r["file_name"]), r["sequence_path"]
+        assert r["file_name_hash"] == cutscene_file_hash(_hashed_name(r)), r["sequence_path"]
         assert r["file_name_hash_dup"] == r["file_name_hash"], r["sequence_path"]
 
 
-def test_every_row_has_a_region_and_a_unique_path(sequence_trigger_result: HandlerResult) -> None:
+def test_every_row_has_a_unique_path(sequence_trigger_result: HandlerResult) -> None:
     paths = [r["sequence_path"] for r in sequence_trigger_result.records]
     assert len(paths) == len(set(paths))
+
+
+def test_every_row_but_the_character_swaps_has_a_region(sequence_trigger_result: HandlerResult) -> None:
+    # The character swap rows of client 3537 hold no region (sequencetriggerdata_bss.md Notes).
     for r in sequence_trigger_result.records:
-        assert r["region_keys"], r["sequence_path"]
+        if not r["character_swap_sequence"]:
+            assert r["region_keys"], r["sequence_path"]

@@ -4,11 +4,16 @@
 record. A record, in order (Layout 3 shown):
 
     u32 skill_key | u32 level_1_key | u8 is_attack_skill
-    | ascii action_name | u32 action_hash | u8[35] learning requirements
+    | ascii action_name | u32 action_hash | u8 is_prompt_for_learning
+    | u16 need_skill_point | u32 need_level | u64 need_money_for_learning
+    | u32 need_item_key_for_learning | u64 need_item_count_for_learning
+    | u16 need_skill_level_1 | u16 need_skill_no_1 | u16 need_skill_level_2
+    | u16 need_skill_no_2
     | u8 do_require_point_need | f32 require_hp | u32 resource_cost
     | u32 require_sub_resource_point | u8 sub_resource_type | u32 stamina_cost
     | u8[21] item cost and reuse rules | u32 cooldown_ms | u32[10] buff_ids
-    | utf16 description | utf16 script | u8[36] flags and linked skills
+    | utf16 description | utf16 script | u8[5] | u8 is_developing_contents
+    | u8 is_fusion | u8[29] flags and linked skills
     | u32 n + n x u32 next_skill_keys | u32 0
     | u32 m + m x u32 related_cool_time_skill_keys | f32 target_search_angle
     | u8 is_except_cool_time | u8[2]
@@ -38,15 +43,16 @@ _U8 = struct.Struct("<B")
 _U32 = struct.Struct("<I")
 _KEY_PAIR = struct.Struct("<II")
 _BUFF_SLOTS = 10
-# is_prompt_for_learning to need_skill_no_2: the learning rules, which
-# skillsimply.dbss also holds.
-_LEARNING_SIZE = 35
+# is_prompt_for_learning to need_skill_no_2, the learning rules. The skill
+# points, level and required skills are also in skillsimply.dbss.
+_LEARNING = struct.Struct("<BHIQIQHHHH")
 # do_require_point_need and require_hp.
 _HP_COST_SIZE = 5
 # require_sub_resource_point and sub_resource_type.
 _SUB_RESOURCE_SIZE = 5
-# is_usable_while_in_cool_time to link_tooltip_skill_key.
-_SCRIPT_TAIL_SIZE = 36
+# is_usable_while_in_cool_time to link_tooltip_skill_key (36 bytes); only
+# is_developing_contents and is_fusion are read.
+_SCRIPT_TAIL = struct.Struct("<5xBB29x")
 
 
 @dataclass(frozen=True)
@@ -91,15 +97,40 @@ LAYOUTS = (
 
 
 @dataclass(frozen=True)
+class SkillLearning:
+    """What learning the rank takes; `0` in a field means no such requirement."""
+
+    is_prompt_for_learning: int
+    need_skill_point: int
+    need_level: int
+    need_money_for_learning: int
+    need_item_key_for_learning: int
+    need_item_count_for_learning: int
+    need_skill_level_1: int
+    need_skill_no_1: int
+    need_skill_level_2: int
+    need_skill_no_2: int
+
+    @property
+    def need_skills(self) -> tuple[tuple[int, int], ...]:
+        """The set `(skill_no, level)` pairs that must be learned first, in slot order."""
+        pairs = ((self.need_skill_no_1, self.need_skill_level_1), (self.need_skill_no_2, self.need_skill_level_2))
+        return tuple(pair for pair in pairs if pair[0])
+
+
+@dataclass(frozen=True)
 class SkillRecord:
     skill_key: int
     action_name: str
+    learning: SkillLearning
     resource_cost: int
     stamina_cost: int
     cooldown_ms: int
     buff_ids: tuple[int, ...]
     description_kr: str
     script: str
+    is_developing_contents: bool
+    is_fusion: bool
     next_skill_keys: tuple[int, ...]
     related_cool_time_skill_keys: tuple[int, ...]
 
@@ -128,7 +159,7 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillLayout) -> Skill
     reader.unpack(_U8)  # is_attack_skill
     action_name = reader.text(wide=False)
     reader.unpack(_U32)  # action_hash
-    reader.skip(_LEARNING_SIZE)
+    learning = SkillLearning(*reader.unpack(_LEARNING))
     reader.skip(_HP_COST_SIZE)
     (resource_cost,) = reader.unpack(_U32)
     reader.skip(_SUB_RESOURCE_SIZE)
@@ -139,7 +170,7 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillLayout) -> Skill
     buff_ids = tuple(buff_id for buff_id in reader.unpack(layout.buff_ids) if buff_id)
     description_kr = reader.text(wide=True)
     script = reader.text(wide=True)
-    reader.skip(_SCRIPT_TAIL_SIZE)
+    is_developing_contents, is_fusion = reader.unpack(_SCRIPT_TAIL)
     next_skill_keys = _key_list(reader)
     reader.unpack(_U32)  # unknown_after_next_skill_keys
     related_cool_time_skill_keys = _key_list(reader)
@@ -152,12 +183,15 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillLayout) -> Skill
     return SkillRecord(
         skill_key=key,
         action_name=action_name,
+        learning=learning,
         resource_cost=resource_cost,
         stamina_cost=stamina_cost,
         cooldown_ms=cooldown_ms,
         buff_ids=buff_ids,
         description_kr=decode_inline_text(description_kr),
         script=script,
+        is_developing_contents=bool(is_developing_contents),
+        is_fusion=bool(is_fusion),
         next_skill_keys=next_skill_keys,
         related_cool_time_skill_keys=related_cool_time_skill_keys,
     )

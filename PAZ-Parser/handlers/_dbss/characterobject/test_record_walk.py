@@ -26,7 +26,8 @@ _FURNITURE_BLOCK = 556
 _ACTION_HASH = 4
 _FURNITURE_TAIL = 48
 
-_FACE = 140
+# Layout 3 (client 3537 on); Layout 2 faces were 140 bytes (characterobject_dbss.md).
+_FACE = 68
 _PROPERTIES = 333
 _AFTER_MATERIAL = 16
 _SUFFIX = 234

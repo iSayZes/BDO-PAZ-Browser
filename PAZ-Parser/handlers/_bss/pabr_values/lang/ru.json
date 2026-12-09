@@ -180,6 +180,7 @@
     "territory1IconY": "Значок территории 1 Y",
     "territory2IconX": "Значок территории 2 X",
     "territory2IconY": "Значок территории 2 Y",
+    "minorSiegeTier": "Уровень битвы за узлы",
     "rewardRate": "Доля награды",
     "objectPoint": "Очки",
     "objectKind": "Вид объекта",

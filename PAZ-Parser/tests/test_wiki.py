@@ -111,6 +111,14 @@ def test_a_type_cell_becomes_tokens_that_spell_it_and_text_outside_the_grammar_i
     assert type_html("Row[count]", allow_structures=False) is None
 
 
+def test_a_tied_count_spells_both_fields() -> None:
+    cell = "Reward Track[track_count = row_count]"
+    html = type_html(cell)
+
+    assert html is not None and re.sub(r"<[^>]+>", "", html) == cell
+    assert '<span class="tk-field">track_count</span> <span class="tk-op">=</span> <span class="tk-field">row_count</span>' in html
+
+
 def test_block_markdown_renders_lists_tables_code_and_drops_comments() -> None:
     text = "- one\n  - nested\n- two\n\n| A | B |\n| - | - |\n| `1` | 2 |\n\n```text\n<raw>\n```\n\n<!-- hidden -->\n"
 

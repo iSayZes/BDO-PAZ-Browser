@@ -417,7 +417,8 @@ def register_bss_handlers() -> None:
     register_handler("tax.bss", TaxBssHandler())
     # One handler for the small option tables (PABR and bare), each with its own layout.
     for value_table in VALUE_TABLES:
-        register_handler(value_table.file_name, PabrValuesBssHandler(value_table))
+        for file_name in value_table.file_names:
+            register_handler(file_name, PabrValuesBssHandler(value_table))
     register_handler("palacemanagementstaticstatus.bss", PalaceManagementBssHandler())
     register_handler("pcgrowthdefaultcharacterkey.bss", PcGrowthDefaultCharacterKeyBssHandler())
     register_handler("pcgrowthsimply.bss", PcGrowthSimplyBssHandler())
@@ -476,6 +477,8 @@ def register_bss_handlers() -> None:
     register_handler("uigrowthpasslayout.bss", UiGrowthPassLayoutBssHandler())
     register_handler("usernpc.bss", UserNpcBssHandler())
     register_handler("weburl.bss", WebUrlBssHandler())
+    # Client 3537 renamed weburl.bss and widened its insert lists (Layout 3).
+    register_handler("weburlstaticstatusmanager.bss", WebUrlBssHandler())
     register_handler("worldmapdecostaticstatusmanager.bss", WorldmapDecoBssHandler())
     register_handler("worldmaphousedecostaticstatusmanager.bss", WorldmapHouseDecoBssHandler())
     register_handler("yachtautobubbletextinfo.bss", YachtAutoBubbleTextInfoHandler())

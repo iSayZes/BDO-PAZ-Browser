@@ -81,9 +81,9 @@ rebuilds it from `docs/file-formats/` whenever a release changes the docs.
 
 ## Supported Formats
 
-- `.bss`: 402 of 402 files with a handler.
+- `.bss`: 406 of 410 files with a handler.
 - `.dbss`: 374 of 374 files with a handler.
-- Other formats: 36 with a handler.
+- Other formats: 39 with a handler.
 
 ## Requirements
 

@@ -180,6 +180,7 @@
     "territory1IconY": "Icône territoire 1 Y",
     "territory2IconX": "Icône territoire 2 X",
     "territory2IconY": "Icône territoire 2 Y",
+    "minorSiegeTier": "Palier de géoconflit",
     "rewardRate": "Taux de récompense",
     "objectPoint": "Points",
     "objectKind": "Type d'objet",

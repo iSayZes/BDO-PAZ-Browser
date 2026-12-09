@@ -12,7 +12,8 @@ do not fill that space exactly raise ValueError, since every field would
 then be read from the wrong place. A string-table index field (`TextRef`)
 also stores the string it points to. Head fields, read once before the row
 count, and tail fields, read once after the last row, go on every record. `parse_value_rows` also gives each row's bytes
-as hex text, for the files with no named field.
+as hex text, for the files with no named field. A table with older layouts
+is read with the first one, in client order, that fits.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
+from _common.client_versions import client_order
 from _common.pabr_strings import TRAILER_SIZE, U32_SIZE, check_pabr, read_string_table, string_at, string_table_start
 from .layout import ROW_INDEX_FIELD, Framing, RowCount, ValueField, ValueTable
 
@@ -124,7 +126,20 @@ def _first_row_and_count(data: bytes, table: ValueTable, start: int, end: int) -
 
 
 def _read_rows(data: bytes, table: ValueTable) -> list[_Row]:
-    """Every row of `table`, checked to end exactly where the values stop."""
+    """Every row of the first of `table.layouts`, in client order, that fits the file."""
+    if not table.older_layouts:
+        return _read_layout_rows(data, table)
+    breaks: list[str] = []
+    for layout in client_order(table.layouts, lambda layout: layout.clients):
+        try:
+            return _read_layout_rows(data, layout)
+        except ValueError as error:
+            breaks.append(str(error))
+    raise ValueError(f"{table.file_name} fits no known layout ({'; '.join(breaks)})")
+
+
+def _read_layout_rows(data: bytes, table: ValueTable) -> list[_Row]:
+    """Every row of one layout, checked to end exactly where the values stop."""
     start, end = _values_span(data, table)
     strings = read_string_table(data) if table.has_text else []
     head = _read_values(data, table, table.head, start, end, strings)

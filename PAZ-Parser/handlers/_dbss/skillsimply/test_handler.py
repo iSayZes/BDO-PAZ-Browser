@@ -6,6 +6,9 @@ from typing import Any
 import pytest
 
 from _common.class_type import ALL_CLASSES_MASK, class_types_in_mask
+from _dbss.skill.parser import parse_skill_records
+from _dbss.skillsimply.parser import parse_skillsimply_records
+from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -53,7 +56,7 @@ CASE = HandlerCase(
             "skill_key", "skill_no", "level", "max_level", "icon_path", "name", "class_mask", "classes",
             "kind", "kind_label", "branch", "require_equip_type", "require_equip_slot", "weapon",
             "skill_owner_type", "is_fusion", "can_quick_slot", "condition", "is_except_cool_time",
-            "need_buff_module_type", "contents_group_keys",
+            "need_buff_module_type", "contents_group_keys", "is_auto_learn_skill_by_level",
             "need_level", "need_skill_point", "need_skill_nos", "need_skills", "previous_rank_no",
             "previous_rank", "next_rank_keys", "first_rank_key", "exclusive_skill_nos", "related_cool_time_skill_keys",
         ]),
@@ -80,6 +83,9 @@ CASE = HandlerCase(
         TargetTest(col="skill_key", value=_WATER_SPHERE_III, expected={"weapon": "Awakening"}),
         TargetTest(col="skill_key", value=_AMPLE_STORAGE_LV_26, expected={"skill_owner_type": _GUILD_OWNER}),
         TargetTest(col="skill_key", value=_FIREBALL_IV, expected={"skill_owner_type": _ACTOR_OWNER}),
+        # Fireball IV needs level 30 and 0 skill points (checked in game); Absolute: Dagger Stab costs points.
+        TargetTest(col="skill_key", value=_FIREBALL_IV, expected={"is_auto_learn_skill_by_level": True}),
+        TargetTest(col="skill_key", value=_ABSOLUTE_DAGGER_STAB, expected={"is_auto_learn_skill_by_level": False}),
     ],
 )
 
@@ -196,6 +202,27 @@ def test_cooldown_exempt_skills_are_black_spirit_skills(skillsimply_result: Hand
     assert exempt
     for record in exempt:
         assert record["name"].startswith("Black Spirit:"), record["skill_key"]
+
+
+def test_auto_learn_flag_is_the_client_rule_over_skill_dbss() -> None:
+    """isAutoLearnSkillByLevel in client 1784: a level, no points, not fusion, not developing contents."""
+    simply = parse_skillsimply_records(
+        load_binary_fixture("skillsimply.dbss"), load_binary_fixture(_OFFSET_FILE)
+    )
+    flags = {record.skill_key: record.is_auto_learn_skill_by_level for record in simply}
+    rule = {
+        record.skill_key: (
+            record.learning.need_level > 0
+            and record.learning.need_skill_point == 0
+            and not record.is_fusion
+            and not record.is_developing_contents
+        )
+        for record in parse_skill_records(load_binary_fixture("skill.dbss"), load_binary_fixture("skilloffset.dbss"))
+    }
+    shared = flags.keys() & rule.keys()
+
+    assert any(flags[key] for key in shared)
+    assert {key: flags[key] for key in shared} == {key: rule[key] for key in shared}
 
 
 def test_records_open_in_skill_key_order(skillsimply_result: HandlerResult) -> None:

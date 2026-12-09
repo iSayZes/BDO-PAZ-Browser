@@ -56,14 +56,21 @@ def read_counted_records(data: bytes, read_row: Callable[[RecordReader], dict], 
     return records
 
 
-def read_counted_structs(reader: RecordReader, item: struct.Struct, fields: Sequence[str], what: str) -> list[dict]:
-    """A u32 count, then that many `item` structs, each as `fields` -> the values it unpacks.
+def read_counted_structs(
+    reader: RecordReader,
+    item: struct.Struct,
+    fields: Sequence[str],
+    what: str,
+    count_struct: struct.Struct = _U32,
+) -> list[dict]:
+    """A `count_struct` count (u32 by default), then that many `item` structs.
 
-    Raises ValueError naming `what` when the count runs past the reader's end.
+    Each struct is a dict of `fields` -> the values it unpacks. Raises
+    ValueError naming `what` when the count runs past the reader's end.
     """
-    (count,) = reader.unpack(_U32)
+    (count,) = reader.unpack(count_struct)
     if count * item.size > reader.remaining():
-        raise ValueError(f"{what} count {count:,} at 0x{reader.pos - _U32.size:X} runs past the end")
+        raise ValueError(f"{what} count {count:,} at 0x{reader.pos - count_struct.size:X} runs past the end")
     return [dict(zip(fields, reader.unpack(item), strict=True)) for _ in range(count)]
 
 

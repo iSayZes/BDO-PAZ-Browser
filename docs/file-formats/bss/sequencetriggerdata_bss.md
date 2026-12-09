@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records   | Row bytes               |
 | ------ | -------------- | ------------------------- | ------- | --------- | ----------------------- |
-| 9      | 2156 and later | `sequencetriggerdata.bss` | 390,727 | 1,101 Row | 84 to 86, 84 on average |
+| 9      | 2156 and later | `sequencetriggerdata.bss` | 506,170 | 2,157 Row | 82 to 86, 83 on average |
 | 8      | 3242           | `sequencetriggerdata.bss` | 264,735 | 731 Row   | 85                      |
 | 7      | 3111 to 3212   | `sequencetriggerdata.bss` | 261,790 | 727 Row   | 83                      |
 | 6      | 2703 to 3103   | `sequencetriggerdata.bss` | 249,445 | 705 Row   | 75                      |
@@ -34,7 +34,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                      | Known              | Unknown      |
 | ------ | ------------------------- | ------------------ | ------------ |
-| 9      | `sequencetriggerdata.bss` | 390,727 B (100.0%) | 0 B (0.0%)   |
+| 9      | `sequencetriggerdata.bss` | 506,170 B (100.0%) | 0 B (0.0%)   |
 | 8      | `sequencetriggerdata.bss` | 264,004 B (99.7%)  | 731 B (0.3%) |
 | 7      | `sequencetriggerdata.bss` | 261,790 B (100.0%) | 0 B (0.0%)   |
 | 6      | `sequencetriggerdata.bss` | 249,445 B (100.0%) | 0 B (0.0%)   |
@@ -48,6 +48,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 9 | `c095f68491d9`  |
 | 3483   | Layout 9 | `c095f68491d9`  |
 | 3482   | Layout 9 | `c095f68491d9`  |
 | 3474   | Layout 9 | `c095f68491d9`  |
@@ -545,7 +546,7 @@ All multi-byte values are little-endian.
 
 | Offset             | Type              | Field                   | Notes                                                                                                   |
 | ------------------ | ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------- |
-| `+0x00`            | u32               | file_name_hash          | ASCII key hash (lookup3, seed `0xC5EDE`) of `file_name`; matches on every row                           |
+| `+0x00`            | u32               | file_name_hash          | ASCII key hash (lookup3, seed `0xC5EDE`) of `file_name`; on `characterswap` rows of the name with capitalized parts, see Notes |
 | `+0x04`            | u32               | file_name               | Index into `strings`: the sequence file without folder or extension (`CS_SadangSeoul_06_02_Pyeseja`); unique |
 | `+0x08`            | u32               | folder                  | Index into `strings`: the folder under `sequence/` (`Sadang`, `PEDU/EdaniaBoss`); empty on 6 rows of client 3482       |
 | `+0x0C`            | u32               | start_condition         | Index into `strings`: the script that must hold for the sequence to start; empty when none              |
@@ -827,7 +828,7 @@ sequences among them (`CS_TEST_VelliaTest`,
 `Seoul/CS_Seoul_01_00_BalanhosuToNampo_Console`). The XML writes the flags
 as `True` and `False` in the order the file stores them;
 `CharacterSwapSequence` is `False` on every element, so its byte is
-placed by that order alone. Clients 3275 to 3373 set it on their
+placed by that order alone. Clients 3275 to 3373 and 3537 set it on their
 `characterswap` rows (`striker_sorceress`), the only rows with it set.
 
 The clients of Layouts 1 to 5 ship no XML. Their fields are named by
@@ -868,9 +869,14 @@ and both rows are in client 2695 without it. The older field holds
   `0`), which every layout reads; the doc check counts them as Layout 9.
 - Layouts 1 to 6 store region key `0` on rows with no trigger area: on
   client 2695, 122 of the 527 rows, all with `radius` `0`.
-- On clients 3275 to 3373 the `characterswap` rows store the file name in
-  lower case (`striker_striker`) and the hash of `Striker_Striker`, so
-  `file_name_hash` matches the stored name on every other row only.
+- On clients 3275 to 3373 and 3537 the `characterswap` rows store the file
+  name in lower case (`striker_striker`) and the hash of the name with each
+  `_` part capitalized (`Striker_Striker`), so `file_name_hash` matches the
+  stored name on every other row only. These rows set
+  `character_swap_sequence` and hold no region key and radius `0`: 16 rows
+  for 4 classes on client 3373, 1,024 for 32 classes (every pair, a class
+  with itself included) on client 3537. `sequence/sequencetriggerdata.xml`
+  of client 3537 has no element for them.
 - Client 3242 stores 7 flag bytes (Layout 8). Matched by file name to
   client 3482, its rows hold the same values in the first four flags and
   in `force_skip_sequence`. The two bytes between them are `0` on all 731

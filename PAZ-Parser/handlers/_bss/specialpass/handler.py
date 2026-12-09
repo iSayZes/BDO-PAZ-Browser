@@ -7,16 +7,17 @@ from pathlib import Path
 from table_sort import TableSort
 
 from _bss.pabr_values.names import utc_time
-from _common.html import Column, e
+from _common.html import Column, e, text_list_cell
 from _common.item_key import item_count_list_cell, item_count_text
 from _common.lang import load_handler_strings
 from _common.pa_text import pa_fields, pa_line_cell
 from _common.row_table import RowTableHandler
-from .parser import FILE_NAME, KEY_FIELD, parse_specialpass_records
+from .parser import FILE_NAME, KEY_FIELD, TEXTURE_TYPES, parse_specialpass_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
+_TEXTURE_SEPARATOR = "; "
 
 
 def _reward_text(item_key: int, count: int) -> str:
@@ -42,6 +43,24 @@ def _text_cell(text: str | None) -> str:
     return e(text) if text else _EMPTY
 
 
+def _texture_texts(texture_keys: list[str] | None) -> list[str]:
+    """`MainBg: Ingame_Banner_Event_NewType_21`: each set texture with its
+    `__eSpecialPassTextureIDType_*` name; none for an empty key or a Layout 2 row."""
+    if not texture_keys:
+        return []
+    return [f"{kind}: {key}" for kind, key in zip(TEXTURE_TYPES, texture_keys, strict=True) if key]
+
+
+def _texture_fields(texture_keys: list[str] | None) -> dict:
+    """`texture_texts` for the cell and `texture_text` for sorting (None sorts last)."""
+    texts = _texture_texts(texture_keys)
+    return {"texture_texts": texts, "texture_text": _TEXTURE_SEPARATOR.join(texts) or None}
+
+
+def _textures_cell(texts: list[str]) -> str:
+    return text_list_cell(texts, len(texts), _TEXTURE_SEPARATOR) if texts else _EMPTY
+
+
 class SpecialPassHandler(RowTableHandler):
     file_name = FILE_NAME
     lang_dir = _LANG_DIR
@@ -58,6 +77,7 @@ class SpecialPassHandler(RowTableHandler):
             Column(labels["passPoints"], "num", sort_key="reward_point"),
             Column(labels["basicReward"], sort_key="basic_reward"),
             Column(labels["passReward"], sort_key="pass_reward"),
+            Column(labels["textures"], sort_key="texture_text"),
             Column(labels["description"], sort_key="description"),
         ]
 
@@ -73,6 +93,7 @@ class SpecialPassHandler(RowTableHandler):
                 "content_type_name": _content_type_name(type_names, record["content_type"]),
                 "basic_reward": _reward_text(record["basic_item_key"], record["basic_item_count"]),
                 "pass_reward": _reward_text(record["pass_item_key"], record["pass_item_count"]),
+                **_texture_fields(record["texture_keys"]),
                 **pa_fields("description", record["description_kr"]),
             }
             for record in parse_specialpass_records(data)
@@ -90,5 +111,6 @@ class SpecialPassHandler(RowTableHandler):
             e(f"{record['reward_point']:,}"),
             _reward_cell(record["basic_item_key"], record["basic_item_count"]),
             _reward_cell(record["pass_item_key"], record["pass_item_count"]),
+            _textures_cell(record["texture_texts"]),
             pa_line_cell(record, "description"),
         ]

@@ -1223,7 +1223,12 @@ playable class names.
 Items store every playable class as `PLAYABLE_CLASSES_MASK` instead, which
 skips unused class types: test for it with `is_all_classes()`, a superset
 check that keeps working when a class is added, and name the playable
-classes of a mask with `class_names()`.
+classes of a mask with `class_names()`. Both read the playable classes of
+the loaded client from the `PLAYABLE_CLASSES` index (`pcgrowthsimply.bss`
+`is_playable`) through `playable_classes_mask()`, and use
+`PLAYABLE_CLASSES_MASK` (client 3458) only without it. Client 1784 has no
+classes 32 to 35 and sets bits 32 to 63 wherever bit 31 is set, so its
+labels must not take them from the 3458 mask.
 
 `html.py` has `truncate(text, max_len)` for long text cells,
 `text_list_cell(values, max_items)` for list cells, `icon_list_cell(entries,
@@ -1351,7 +1356,9 @@ Every index is one `IndexSpec(kind, sources, build)` in
 `INDEX_SPECS` (`_common/lookup_builders.py`). `build` receives the payloads of
 `sources` as positional arguments, in the order listed, and returns
 `{entity_id: value}`. `build_indexes()` reads each source once, so specs that
-share a table reuse its payload; a spec with a missing source is skipped. Adding
+share a table reuse its payload; a spec with a missing source is skipped. A
+table a later client renamed lists its new name in `sources` and the old one in
+`older_sources`, which `build_indexes()` reads when a source is missing. Adding
 an index is one `IndexKind` member plus one spec, both on the handler side: the
 app core only calls `build_indexes()`, so a new index needs no core change.
 
@@ -1399,11 +1406,11 @@ IDs (`LookupValue`).
 | `ITEM_KEY_ICON`  | `specialenchantitem.bss`                   | icon path      |
 | `ITEM_GRADE`     | `itemenchant.dbss`, `itemenchantoffset.dbss` | grade, 0 to 5 |
 | `ITEM_NAME_KR`   | `itemenchant.dbss`, `itemenchantoffset.dbss` | Korean name    |
-| `TEXT_BIND_KR`   | `textbind.dbss`                            | Korean PC text |
+| `TEXT_BIND_KR`   | `textbindstaticstatusmanager.bss`, before client 3537 `textbind.dbss` | Korean PC text |
 | `QUEST_ARTWORK_ICON` | `questjournalvideoinfo.bss`            | artwork path   |
 | `MANOR_PART_ICON` | `mansionpartinfo.bss`                     | icon path      |
 | `CUTSCENE_ICON`  | `groupcameradata.bss`                      | icon path      |
-| `WORLDMAP_MARKER_ICON` | `worldmapmonster.dbss`, `worldmapmonsteroffset.dbss` | icon path |
+| `WORLDMAP_MARKER_ICON` | `worldmapmonsterstaticstatusmanager.bss`, before client 3537 `worldmapmonster.dbss`, `worldmapmonsteroffset.dbss` | icon path |
 | `MENU_ICON`, `SUBMENU_ICON` | `menu.bss`, `submenu.bss`       | sprite sheet path |
 | `MENU_ICON_REGION`, `SUBMENU_ICON_REGION` | `menu.bss`, `submenu.bss` | `(x1, y1, x2, y2)` |
 | `PRODUCTION_ITEMS`, `PRODUCTION_LUCK_ITEMS` | `plantexchangegroup.bss`, `itemexchangesource.bss`, `itemmaingroup.bss`, `itemsubgroup.dbss`, `itemsubgroupoffset.dbss` | item keys (tuple) |
@@ -1428,6 +1435,7 @@ IDs (`LookupValue`).
 | `FIELD_NAME`     | `fieldinfo.bss`                            | field name     |
 | `CHARACTER_HUNTING_GROUNDS` | `dropuihuntinggroundinfo.bss`   | hunting ground keys (tuple) |
 | `HUNTING_GROUND_NAME_KR` | `dropuihuntinggroundinfo.bss`      | Korean hunting ground name |
+| `PLAYABLE_CLASSES` | `pcgrowthsimply.bss`                   | `1` per playable class type |
 
 `CHARACTER_ITEM` maps a character to the one base item that places or summons
 it (`character_id` at `+0xAA` in
@@ -1514,12 +1522,14 @@ skills) that would otherwise show only an ID.
 `TEXT_BIND_KR` maps a TextBind key hash to its Korean variant 0 (PC) text in
 `textbind.dbss`. `_common/loc.py` fills a TextBind placeholder from it when LOC
 is not loaded or has no type 59 text for the name. The records follow the
-count back to back, so the spec reads `textbind.dbss` alone.
+count back to back, so the spec reads `textbind.dbss` alone. Client 3537
+renamed it `textbindstaticstatusmanager.bss`; the spec lists the old name in
+`older_sources`, which `build_indexes()` reads when a client lacks the new one.
 
 `BUFF_ICON` maps a buff ID to its icon. It reads
 [buffsimply.bss](file-formats/bss/buffsimply_bss.md), which stores the same icon
-paths as `buff.dbss` in fixed 32-byte rows (1.4 MB against 12 MB of
-variable-length records). Buffs without an icon or with the `UNKNOWN`
+paths as `buff.dbss` in fixed rows of 32 bytes, 30 before client 3464 (1.4 MB
+against 12 MB of variable-length records). Buffs without an icon or with the `UNKNOWN`
 placeholder are left out. Read it through `IconKind.BUFF`, or through
 `buff_list_cell()` in `_common/buff.py`, which draws a buff list with icons
 (the Buffs columns of `skill.dbss` and `itemenchant.dbss`). `buff_icon_path()`
@@ -1782,8 +1792,9 @@ hunting grounds whose `monster_ids` list it, ascending, and
 characters; `hunting_ground_list_cell(keys, names, max_items)` links each zone
 to its row with a hoverable count of the rest. The
 [monstergroup.dbss](file-formats/dbss/monstergroup_dbss.md) Hunting Grounds column
-uses them, and the `worldmapmonster.dbss` Hunting Ground column names its
-zone with `hunting_ground_name()`.
+uses them, and the `worldmapmonster.dbss` (`worldmapmonsterstaticstatusmanager.bss`
+from client 3537 on) Hunting Ground column names its zone with
+`hunting_ground_name()`.
 
 ## Icons
 
@@ -1875,7 +1886,7 @@ exists. The cached `CHARACTER_ICON` index already holds the borrowed icons.
 | `QUEST_ARTWORK`     | `questjournalvideoinfo.bss` | 80  | none                      |
 | `MANOR_PART`        | `mansionpartinfo.bss`   | 9       | none                      |
 | `CUTSCENE`          | `groupcameradata.bss`   | 92      | none                      |
-| `WORLDMAP_MARKER`   | `worldmapmonster.dbss`  | 213     | none                      |
+| `WORLDMAP_MARKER`   | `worldmapmonster.dbss`; `worldmapmonsterstaticstatusmanager.bss` from client 3537 on | 213 | none |
 | `MENU`              | `menu.bss` (sprite)     | 12      | none                      |
 | `SUBMENU`           | `submenu.bss` (sprite)  | 155     | none                      |
 
@@ -2132,7 +2143,15 @@ for layout in client_order(LAYOUTS, lambda layout: layout.clients):
 Handlers that do this: `privateskill.bss`, `sequencetriggerdata.bss`,
 `territoryinfo.bss`, `guildquest.dbss`, `journalquest.dbss`, `quest.dbss`,
 `mentalcard.dbss`, `itemenchant.dbss`, `characterstatic.dbss`,
-`charactersimply.bss`, `skill.dbss`, `buff.dbss` and `pcgrowth.dbss`.
+`charactersimply.bss`, `buffsimply.bss`, `skill.dbss`, `buff.dbss`,
+`pcgrowth.dbss` and the `*.paac` action charts (`_paac/layouts.py`: the
+differences between clients 1784, 2335, 2919, 3258 and 3483 are fields of one
+`ChartLayout`).
+A PABR value table (`_bss/pabr_values/`) lists its older layouts in
+`ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
+fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in
+`siege_tables.py`); a field a newer layout adds is missing from the records
+an older layout reads, and its cells show empty.
 `itemenchant.dbss` tries each layout on its first eight base blocks instead of
 the whole 194 MB file, then reads every block with the one that fits
 (`_dbss/itemenchant/layouts.py`); its lookup index builders pick the layout the

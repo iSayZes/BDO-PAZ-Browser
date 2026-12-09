@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from _bss.itemmaingroup.parser import MainGroupEntry, parse_itemmaingroup_records
-from _common.pabr_offset import parse_pabr_offset_rows
+from _dbss.itemsubgroup.parser import parse_itemsubgroup_offset_rows
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -65,7 +65,7 @@ def test_itemmaingroup_bss(spec: Any, itemmaingroup_result: HandlerResult) -> No
 
 def test_every_subgroup_is_in_itemsubgroup(itemmaingroup_result: HandlerResult) -> None:
     source = itemmaingroup_result.source
-    known = {row.entry_id for row in parse_pabr_offset_rows(source.file(_SUBGROUP_OFFSET_FILE))}
+    known = {row.entry_id for row in parse_itemsubgroup_offset_rows(source.file(_SUBGROUP_OFFSET_FILE))}
 
     missing = [
         (record["group_id"], key)
@@ -87,9 +87,19 @@ def _wide(text: str) -> bytes:
     return struct.pack("<BI", 1, len(payload)) + payload
 
 
-def _group(group_id: int, entries: list[tuple[int, int]], do_select_only_one: bool = False) -> bytes:
+# Layout 3 (client 3537 on) entries hold a u32 subgroup_key, Layout 2 ones a u16.
+_LAYOUT_3_ENTRY = "<III"
+_LAYOUT_2_ENTRY = "<IIH"
+
+
+def _group(
+    group_id: int,
+    entries: list[tuple[int, int]],
+    do_select_only_one: bool = False,
+    entry_format: str = _LAYOUT_3_ENTRY,
+) -> bytes:
     head = struct.pack("<IB8xi8xI", group_id, do_select_only_one, -1, len(entries))
-    return head + b"".join(struct.pack("<IIH", 0, ref, key) for ref, key in entries)
+    return head + b"".join(struct.pack(entry_format, 0, ref, key) for ref, key in entries)
 
 
 def _file(groups: list[bytes], strings: list[str]) -> bytes:
@@ -106,6 +116,19 @@ def test_parser_reads_entries_and_conditions() -> None:
     assert [group.group_id for group in groups] == [7, 8]
     assert groups[0].entries == (MainGroupEntry(40189, ""), MainGroupEntry(54001, "checkexplore(103, 1)"))
     assert groups[1].entries == ()
+
+
+def test_parser_reads_a_key_above_u16() -> None:
+    data = _file([_group(7, [(0, 100_000_000)])], [""])
+
+    assert parse_itemmaingroup_records(data)[0].subgroup_keys == (100_000_000,)
+
+
+def test_parser_reads_layout_2_entries() -> None:
+    entries = [(0, 40189), (1, 54001)]
+    data = _file([_group(7, entries, entry_format=_LAYOUT_2_ENTRY)], ["", "checkexplore(103, 1)"])
+
+    assert parse_itemmaingroup_records(data)[0].subgroup_keys == (40189, 54001)
 
 
 def test_parser_reads_the_select_only_one_flag() -> None:

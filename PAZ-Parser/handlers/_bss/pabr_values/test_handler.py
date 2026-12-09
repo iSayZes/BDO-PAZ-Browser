@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import struct
 from collections.abc import Callable
 from dataclasses import replace
@@ -32,7 +33,7 @@ from .handler import VALUE_BYTES_FIELD, PabrValuesBssHandler
 from .names import ELEMENT_TYPE_NAMES, aura_name, utc_time
 from .parser import PABR_VALUES_START, parse_value_rows, parse_value_table
 from .rosewar_names import ROSE_WAR_SKILL_TYPES, ROSE_WAR_TEAMS, schedule_text, skill_type_text, team_text
-from .tables import VALUE_TABLES, Framing, NameLookup, RowCount, TextRef, ValueField, ValueTable
+from .tables import VALUE_TABLES, Framing, IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable
 
 
 _U32 = struct.Struct("<I")
@@ -843,3 +844,37 @@ def test_a_list_takes_a_file_count_or_a_fixed_count() -> None:
 def test_first_fields_must_be_fields() -> None:
     with pytest.raises(ValueError, match="no field b"):
         ValueTable("bad.bss", (ValueField("a", "I", "productId"),), first_fields=("b",))
+
+
+# Layout 2 adds a looked-up key, its icon and a string index to every row of Layout 1.
+_LAYOUT_1 = ValueTable("layouts.bss", (ValueField("a", "I", "productId"),), RowCount.COUNTED)
+_LAYOUT_2 = replace(
+    _LAYOUT_1,
+    fields=(
+        *_LAYOUT_1.fields,
+        ValueField("key", "I", "execute", NameLookup("name", "item", str), IconLookup("icon_path", "icon", str)),
+        ValueField("name_ref", "I", text=TextRef("name_kr", "skillId")),
+    ),
+    older_layouts=(_LAYOUT_1,),
+)
+
+
+def test_fields_a_newer_layout_adds_show_empty_on_older_records() -> None:
+    """A Layout 1 file reads through Layout 2's older layout; the added fields derive nothing and show `-`."""
+    entry = PazEntry(
+        archive_name="",
+        internal_path="gamecommondata/binary/layouts.bss",
+        offset=0,
+        compressed_size=0,
+        uncompressed_size=0,
+        compression_type=0,
+        encryption_type=0,
+    )
+    handler = PabrValuesBssHandler(_LAYOUT_2)
+    handler.lang = "en"
+    records = handler.get_records(_pabr(_U32.pack(1) + _U32.pack(7)), entry, {})
+
+    assert records == [{"a": 7}]
+    html = handler.render_records_page(records, 0, 1)
+    # a, then execute, its icon and item name, then the name string.
+    assert re.findall(r"<td[^>]*>([^<]*)</td>", html) == ["7", "-", "-", "-", "-"]

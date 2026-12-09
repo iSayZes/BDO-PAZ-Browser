@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import math
+import struct
 
+import pytest
+
+from bdo_preview import set_handler_client
 from _bss.worldmapgrid.parser import read_cells
 from tests.fixtures import load_binary_fixture
 
 from .handler import PabrValuesBssHandler
-from .parser import parse_value_table
-from .siege_names import NO_TERRITORY, territories_text, territory_text
+from .parser import PABR_VALUES_START, parse_value_rows, parse_value_table
+from .siege_names import MINOR_SIEGE_TIER_NAMES, NO_TERRITORY, minor_siege_tier_text, territories_text, territory_text
 from .siege_tables import SIEGE_TABLES
 
 
@@ -27,6 +31,8 @@ _WEEK_DAYS = ("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", 
 _DAY_COUNT = 7
 # territoryinfo.bss keys past the LOC names, for the cell text checks.
 _UNNAMED_TERRITORY = 9999
+# A client of territory option Layout 2, whose layout the parser tries first.
+_LAYOUT_2_CLIENT = 3482
 # Fully opaque: the alpha byte of every siegeoccupycolor.bss colour.
 _OPAQUE = "ff"
 
@@ -97,6 +103,58 @@ def test_the_ap_limit_repeats_after_the_rate_block() -> None:
         assert record["unknown_34"] == record["unknown_38"] == record["ap_limit"], record
 
 
+def test_each_node_war_tier_has_one_row() -> None:
+    """The node war menu looks up a row for every __eMinorSiegeTierType from Tier1 to Unlimited."""
+    tiers = [record["minor_siege_tier"] for record in _records(_TERRITORY_OPTION)]
+    assert sorted(tiers) == list(range(len(MINOR_SIEGE_TIER_NAMES)))
+
+
+def test_a_layout_2_file_reads_without_the_tier() -> None:
+    """The live rows without their last byte, the tier, read as Layout 2 (clients 3402 to 3483)."""
+    rows = parse_value_rows(load_binary_fixture(_TERRITORY_OPTION), _TABLES[_TERRITORY_OPTION])
+    values = struct.pack("<I", len(rows)) + b"".join(bytes.fromhex(raw)[:-1] for _, raw in rows)
+    layout_2 = b"PABR" + values + struct.pack("<III", 0, PABR_VALUES_START + len(values), 0)
+
+    expected = [{key: value for key, value in record.items() if key != "minor_siege_tier"} for record, _ in rows]
+    assert parse_value_table(layout_2, _TABLES[_TERRITORY_OPTION]) == expected
+
+
+def test_a_tier_shows_its_enum_name() -> None:
+    assert minor_siege_tier_text(MINOR_SIEGE_TIER_NAMES.index("Unlimited")) == "Unlimited"
+    assert minor_siege_tier_text(len(MINOR_SIEGE_TIER_NAMES)) == str(len(MINOR_SIEGE_TIER_NAMES))
+
+
+def _last_cell(html: str) -> str:
+    """The last cell of the first body row; the tier is the table's last column."""
+    row = html.split("<tbody>", 1)[1].split("</tr>", 1)[0]
+    return row.rsplit("<td", 1)[1]
+
+
+def test_a_layout_2_record_shows_an_empty_tier_cell() -> None:
+    handler = PabrValuesBssHandler(_TABLES[_TERRITORY_OPTION])
+    handler.lang = "en"
+    record = _records(_TERRITORY_OPTION)[0]
+    layout_2_record = {key: value for key, value in record.items() if key != "minor_siege_tier"}
+
+    tier_name = minor_siege_tier_text(record["minor_siege_tier"])
+    assert _last_cell(handler.render_records_page([record], 0, 1)) == f' class="num">{tier_name}</td>'
+    assert _last_cell(handler.render_records_page([layout_2_record], 0, 1)) == ' class="num">-</td>'
+
+
+def test_a_layout_3_file_reads_after_the_client_layout_fails() -> None:
+    """On a Layout 2 client the parser tries Layout 2 first, then falls back to Layout 3."""
+    set_handler_client(_LAYOUT_2_CLIENT)
+    assert all("minor_siege_tier" in record for record in _records(_TERRITORY_OPTION))
+
+
+def test_a_file_no_layout_fits_names_both_layouts() -> None:
+    data = load_binary_fixture(_TERRITORY_OPTION)
+    table_start = struct.unpack_from("<I", data, len(data) - 8)[0]
+    broken = data[:table_start] + b"\0" + data[table_start:-8] + struct.pack("<II", table_start + 1, 0)
+    with pytest.raises(ValueError, match=r"fits no known layout \(.+; .+\)"):
+        parse_value_table(broken, _TABLES[_TERRITORY_OPTION])
+
+
 def test_the_occupy_colors_count_up_and_are_opaque() -> None:
     records = _records(_OCCUPY_COLOR)
     assert [record["index"] for record in records] == list(range(1, len(records) + 1))
@@ -126,3 +184,4 @@ def test_the_territory_option_shows_the_named_limits() -> None:
     record = {**_records(_TERRITORY_OPTION)[0], **names}
     html = handler.render_records_page([record], 0, 1)
     assert "AP Limit" in html and "Stamina Limit" in html and "Territory 1 Icon X" in html
+    assert "Node War Tier" in html and MINOR_SIEGE_TIER_NAMES[record["minor_siege_tier"]] in html

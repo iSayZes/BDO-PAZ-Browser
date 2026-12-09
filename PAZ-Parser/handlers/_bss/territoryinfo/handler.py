@@ -19,6 +19,7 @@ _EMPTY = "-"
 # positions of the older layouts have no column.
 _POSITION_LABELS = dict(zip(POSITION_FIELDS, ("occupyingTent", "militiaAttack", "militiaDefense")))
 _BOOTY_PREVIEW_ITEMS = 2
+_LORD_FLAG = "is_lord_territory_only"
 
 
 def _position_text(position: list[float]) -> str:
@@ -33,15 +34,22 @@ def _items_text(item_ids: list[int]) -> str:
     return ", ".join(item_name(item_id) or str(item_id) for item_id in item_ids)
 
 
+def _has_lord_flag(records: list[dict]) -> bool:
+    """False for rows of Layout 10, which store no `is_lord_territory_only`."""
+    return any(_LORD_FLAG in record for record in records)
+
+
 class TerritoryInfoBssHandler(PreviewHandler):
-    def _columns(self) -> list[Column]:
+    def _columns(self, has_lord_flag: bool = True) -> list[Column]:
+        """The table columns; the Lord Territory column only for a layout that stores the flag."""
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
+        lord = [Column(cols["lordTerritory"], sort_key=_LORD_FLAG)] if has_lord_flag else []
         return [
             Column(cols["key"], "num", sort_key="territory_key"),
             Column(cols["icon"], sort_key="icon_small_path"),
             Column(cols["territory"], sort_key="name"),
             Column(cols["nation"], sort_key="nation"),
-            Column(cols["lordTerritory"], sort_key="is_lord_territory_only"),
+            *lord,
             Column(cols["kingTerritory"], sort_key="is_king_territory_only"),
             Column(cols["booty"], sort_key="booty"),
             # Position columns: an x, y, z list would only sort by its string form.
@@ -77,13 +85,14 @@ class TerritoryInfoBssHandler(PreviewHandler):
         start = page * page_size
         slice_ = records[start : start + page_size]
         meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records))
+        has_lord_flag = _has_lord_flag(slice_)
         rows = [
             [
                 e(r["territory_key"]),
                 icon_cell(r["icon_small_path"]) if r["icon_small_path"] else _EMPTY,
                 e(r["name"] or _EMPTY),
                 e(r["nation"] or _EMPTY),
-                flag_cell(r["is_lord_territory_only"]),
+                *([flag_cell(r[_LORD_FLAG])] if has_lord_flag else []),
                 flag_cell(r["is_king_territory_only"]),
                 item_key_list_cell(r["booty_item_ids"], _BOOTY_PREVIEW_ITEMS) or _EMPTY,
                 # Layout 1 stores only the occupying tent position.
@@ -91,4 +100,4 @@ class TerritoryInfoBssHandler(PreviewHandler):
             ]
             for r in slice_
         ]
-        return table(meta, self._columns(), rows)
+        return table(meta, self._columns(has_lord_flag), rows)

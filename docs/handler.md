@@ -2146,6 +2146,11 @@ Handlers that do this: `privateskill.bss`, `sequencetriggerdata.bss`,
 `charactersimply.bss`, `buffsimply.bss`, `skill.dbss`, `buff.dbss`,
 `pcgrowth.dbss` and the `*.paac` action charts (`_paac/layouts.py`: the
 differences between client 1784 and 3483 are fields of one `ChartLayout`).
+A PABR value table (`_bss/pabr_values/`) lists its older layouts in
+`ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
+fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in
+`siege_tables.py`); a field a newer layout adds is missing from the records
+an older layout reads, and its cells show empty.
 `itemenchant.dbss` tries each layout on its first eight base blocks instead of
 the whole 194 MB file, then reads every block with the one that fits
 (`_dbss/itemenchant/layouts.py`); its lookup index builders pick the layout the

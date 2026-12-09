@@ -145,8 +145,9 @@ class ValueTable:
     `older_layouts` are the file's older layouts, newest first, each with
     the test clients it reads in `clients` (the doc's Versions table): a file
     is read with the first of `layouts`, in client order, whose values fit
-    (`_common/client_versions.py`). An older layout holds every field this
-    one shows a column for.
+    (`_common/client_versions.py`). A field a newer layout adds is missing
+    from the records an older layout reads, and its cells show empty
+    (`handler.py`).
     """
 
     file_name: str

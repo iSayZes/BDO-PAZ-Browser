@@ -17,6 +17,7 @@ from tests.framework import (
     run_case,
 )
 
+from .handler import TerritoryInfoBssHandler
 from .parser import POSITION_FIELDS, parse_territoryinfo_records
 
 
@@ -46,7 +47,6 @@ CASE = HandlerCase(
                 "name",
                 "nation",
                 "is_king_territory_only",
-                "is_lord_territory_only",
                 "occupying_tent_position",
                 "volunteer_attack_position",
                 "volunteer_defense_position",
@@ -68,7 +68,6 @@ CASE = HandlerCase(
                 "name": "Balenos",
                 "nation": "Republic of Calpheon",
                 "is_king_territory_only": False,
-                "is_lord_territory_only": True,
                 "icon_small_path": f"{_ICON_DIR}/territorymark_valenos_small.dds",
                 "booty_item_ids": _SILVER_MANE_BOOTY,
             },
@@ -80,7 +79,6 @@ CASE = HandlerCase(
                 "name_kr": "칼페온 직할령",
                 "name": "Calpheon",
                 "is_king_territory_only": True,
-                "is_lord_territory_only": False,
                 "booty_item_ids": _GOLDEN_EAGLE_BOOTY,
             },
         ),
@@ -126,7 +124,13 @@ def test_national_key_matches_the_nation_name(territoryinfo_result: HandlerResul
 
 def test_lord_territories_are_not_king_territories(territoryinfo_result: HandlerResult) -> None:
     for record in territoryinfo_result.records:
-        assert not (record["is_lord_territory_only"] and record["is_king_territory_only"]), record["territory_key"]
+        assert not (record.get("is_lord_territory_only") and record["is_king_territory_only"]), record["territory_key"]
+
+
+def test_a_row_holds_the_lord_flag_or_the_flag_tail(territoryinfo_result: HandlerResult) -> None:
+    """Layouts 1 to 9 store both flags after the key; Layout 10 ends a row with a u32 and the king flag."""
+    for record in territoryinfo_result.records:
+        assert ("is_lord_territory_only" in record) != ("unknown_territory_supply_keys_04" in record), record["territory_key"]
 
 
 def test_supply_keys_belong_to_their_territory(territoryinfo_result: HandlerResult) -> None:
@@ -154,6 +158,26 @@ def _pabr_file(rows: list[bytes]) -> bytes:
     return body + table + struct.pack("<II", len(body), 0)
 
 
+def _layout_10_row() -> bytes:
+    """The client 3537 shape: no flags after the key, u32 supply keys, then a u32 and the king flag."""
+    return (
+        struct.pack("<H9fI4I", _CALPHEON, *(_CALPHEON_TENT * 3), _NATIONAL_KEY, 0, 1, 2, 3)
+        + _counted("Q", "I", _GOLDEN_EAGLE_BOOTY)
+        + _counted("Q", "I", [213])
+        + struct.pack("<IIB", 0, 1, 1)
+    )
+
+
+def _layout_9_row() -> bytes:
+    """The client 3482 shape: both flags after the key, u32 supply keys, u32 tail."""
+    return (
+        struct.pack("<HBB9fI4I", _CALPHEON, 1, 0, *(_CALPHEON_TENT * 3), _NATIONAL_KEY, 0, 1, 2, 3)
+        + _counted("Q", "I", _GOLDEN_EAGLE_BOOTY)
+        + _counted("Q", "I", [213])
+        + struct.pack("<I", 0)
+    )
+
+
 def _layout_6_row() -> bytes:
     """The client 1784 shape: five positions, u16 trade and supply keys, u32 tail."""
     coords = _CALPHEON_TENT * 5
@@ -177,6 +201,35 @@ def _layout_1_file() -> bytes:
         + _counted("I", "H", [213])
     )
     return struct.pack("<I", 1) + row
+
+
+def test_layout_10_reads_the_king_flag_at_the_row_end() -> None:
+    (record,) = parse_territoryinfo_records(_pabr_file([_layout_10_row()]))
+
+    assert (record["territory_key"], record["name_kr"], record["national_key"]) == (_CALPHEON, _STRINGS[1], _NATIONAL_KEY)
+    assert record["volunteer_defense_position"] == list(_CALPHEON_TENT)
+    assert (record["booty_item_ids"], record["territory_supply_keys"]) == (_GOLDEN_EAGLE_BOOTY, [213])
+    assert (record["unknown_tail"], record["unknown_territory_supply_keys_04"], record["is_king_territory_only"]) == (0, 1, True)
+    assert "is_lord_territory_only" not in record
+
+
+def test_layout_9_reads_both_flags_after_the_key() -> None:
+    (record,) = parse_territoryinfo_records(_pabr_file([_layout_9_row()]))
+
+    assert (record["is_king_territory_only"], record["is_lord_territory_only"]) == (True, False)
+    assert (record["territory_supply_keys"], record["unknown_tail"]) == ([213], 0)
+    assert "unknown_territory_supply_keys_04" not in record
+
+
+def test_the_lord_column_shows_only_for_a_layout_with_the_flag() -> None:
+    handler = TerritoryInfoBssHandler()
+    handler.lang = "en"
+    names = {"name": "Calpheon", "nation": "Republic of Calpheon"}
+    for row, has_lord_column in ((_layout_10_row(), False), (_layout_9_row(), True)):
+        records = [{**record, **names} for record in parse_territoryinfo_records(_pabr_file([row]))]
+        html = handler.render_records_page(records, 0, 1)
+        assert ("Lord Territory" in html) == has_lord_column
+        assert "King Territory" in html
 
 
 def test_layout_6_reads_trade_keys_and_plunder_positions() -> None:

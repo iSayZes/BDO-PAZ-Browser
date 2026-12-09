@@ -9,10 +9,12 @@
 Rows are byte-packed and grow with their lists, so they are walked in order
 and must end exactly where the string table (or, before PABR, the file)
 ends. The layouts differ in the position count, the list count width, which
-lists a row holds, the supply key width, the tail and, before PABR, inline
-UTF-16LE strings in place of string table refs. A file is read with the first
-layout of its kind (PABR or not, newest first) whose rows tile it exactly.
-Layouts 1 to 9 in docs/file-formats/bss/territoryinfo_bss.md.
+lists a row holds, the supply key width, the tail, where the flags sit and,
+before PABR, inline UTF-16LE strings in place of string table refs. Layout 10
+has no flags after the key: it ends a row with a u32 and
+`is_king_territory_only`, and stores no `is_lord_territory_only`. A file is
+read with the first layout of its kind (PABR or not, newest first) whose rows
+tile it exactly. Layouts 1 to 10 in docs/file-formats/bss/territoryinfo_bss.md.
 """
 
 from __future__ import annotations
@@ -32,6 +34,9 @@ FILE_NAME = "territoryinfo.bss"
 
 # u16 territory_key | u8 is_king_territory_only | u8 is_lord_territory_only
 _HEAD = struct.Struct("<HBB")
+_KEY = struct.Struct("<H")
+# Layout 10, after unknown_tail: u32 unknown_territory_supply_keys_04 | u8 is_king_territory_only
+_FLAG_TAIL = struct.Struct("<IB")
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
 # nation_ref | name_ref | icon_large_ref | icon_small_ref
@@ -62,6 +67,8 @@ class RowLayout:
     has_trade_keys: bool
     supply_key_format: str
     has_tail: bool
+    # True when the row ends with the king flag instead of holding both flags after the key.
+    has_flag_tail: bool = False
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs); they only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -69,7 +76,8 @@ class RowLayout:
 
 # Newest first. Layouts 1 to 4 have no PABR header and store their strings inline.
 LAYOUTS = (
-    RowLayout(9, True, _U64, 3, False, "I", True, clients=(ClientRange(2726),)),
+    RowLayout(10, True, _U64, 3, False, "I", True, has_flag_tail=True, clients=(ClientRange(3537),)),
+    RowLayout(9, True, _U64, 3, False, "I", True, clients=(ClientRange(2726, 3483),)),
     RowLayout(8, True, _U64, 3, False, "H", True, clients=(ClientRange(2575, 2717),)),
     RowLayout(7, True, _U64, 3, True, "H", True, clients=(ClientRange(2474, 2567),)),
     RowLayout(6, True, _U64, 5, True, "H", True, clients=(ClientRange(1276, 2468),)),
@@ -105,31 +113,55 @@ def _row_strings(reader: RecordReader, layout: RowLayout, strings: list[str]) ->
     return [reader.text(wide=True) for _ in range(_INLINE_STRINGS)]
 
 
-def _read_row(reader: RecordReader, layout: RowLayout, strings: list[str]) -> dict:
+def _head_flags(reader: RecordReader) -> tuple[int, dict[str, bool]]:
+    """The key and the two flags after it (Layouts 1 to 9)."""
     key, is_king_territory_only, is_lord_territory_only = reader.unpack(_HEAD)
+    flags = {
+        "is_king_territory_only": bool(is_king_territory_only),
+        "is_lord_territory_only": bool(is_lord_territory_only),
+    }
+    return key, flags
+
+
+def _lists(reader: RecordReader, layout: RowLayout) -> dict[str, list[int]]:
+    """The booty items, the trade keys where the layout has them, and the supply keys."""
+    lists = {"booty_item_ids": _key_list(reader, layout, "I")}
+    if layout.has_trade_keys:
+        lists["territory_trade_keys"] = _key_list(reader, layout, "H")
+    lists["territory_supply_keys"] = _key_list(reader, layout, layout.supply_key_format)
+    return lists
+
+
+def _read_row(reader: RecordReader, layout: RowLayout, strings: list[str]) -> dict:
+    flags: dict[str, bool] = {}
+    if layout.has_flag_tail:
+        (key,) = reader.unpack(_KEY)
+    else:
+        key, flags = _head_flags(reader)
     coords = reader.unpack(struct.Struct(f"<{layout.position_count * _AXES}f"))
     (national_key,) = reader.unpack(_U32)
     nation, name, icon_large, icon_small = _row_strings(reader, layout, strings)
-    record = {
+    lists = _lists(reader, layout)
+    tail: dict[str, int] = {}
+    if layout.has_tail:
+        (tail["unknown_tail"],) = reader.unpack(_U32)
+    if layout.has_flag_tail:
+        tail["unknown_territory_supply_keys_04"], is_king_territory_only = reader.unpack(_FLAG_TAIL)
+        flags = {"is_king_territory_only": bool(is_king_territory_only)}
+    return {
         "territory_key": key,
         # Korean, but English in the `gamecommondata/binary/en/` copy that
         # older clients ship.
         "nation_kr": nation,
         "name_kr": name,
-        "is_king_territory_only": bool(is_king_territory_only),
-        "is_lord_territory_only": bool(is_lord_territory_only),
+        **flags,
         **_positions(coords),
         "national_key": national_key,
         "icon_large_path": ui_texture_path(icon_large),
         "icon_small_path": ui_texture_path(icon_small),
-        "booty_item_ids": _key_list(reader, layout, "I"),
+        **lists,
+        **tail,
     }
-    if layout.has_trade_keys:
-        record["territory_trade_keys"] = _key_list(reader, layout, "H")
-    record["territory_supply_keys"] = _key_list(reader, layout, layout.supply_key_format)
-    if layout.has_tail:
-        (record["unknown_tail"],) = reader.unpack(_U32)
-    return record
 
 
 def _read_rows(data: bytes, layout: RowLayout) -> list[dict]:

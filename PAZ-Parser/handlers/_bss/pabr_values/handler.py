@@ -2,7 +2,8 @@
 
 Named fields get a column, with an icon and a resolved name next to a key
 that has them, and a string-table index shows its string. A file with no
-named field shows each row's raw bytes instead.
+named field shows each row's raw bytes instead. A record read with an older
+layout lacks the fields a newer layout added; their cells show empty.
 """
 
 from __future__ import annotations
@@ -40,7 +41,7 @@ def _cell(value: object, display: Callable[[Any], str] | None = None) -> str:
     """The cell text of a value: `display` of a number, byte run or entry list when the field has one."""
     if display is not None and (isinstance(value, (int, list)) or (isinstance(value, str) and value)):
         return e(display(value))
-    if value == "":
+    if value is None or value == "":
         return _EMPTY
     return e(whole_float(value) if isinstance(value, float) else value)
 
@@ -53,20 +54,20 @@ def _list_text_cell(values: list[Any], list_display: Callable[[list[Any]], str])
 def _value_cell(field: ValueField) -> Cell:
     list_display = field.list_display
     if list_display is not None:
-        return lambda r: _list_text_cell(r[field.name], list_display)
+        return lambda r: _list_text_cell(r.get(field.name, []), list_display)
     if field.is_list:
-        return lambda r: html_list_cell([_cell(value, field.display) for value in r[field.name]]) or _EMPTY
-    return lambda r: _cell(r[field.name], field.display)
+        return lambda r: html_list_cell([_cell(value, field.display) for value in r.get(field.name, [])]) or _EMPTY
+    return lambda r: _cell(r.get(field.name), field.display)
 
 
 def _name_cell(lookup: NameLookup) -> Cell:
     if lookup.is_tagged:
-        return lambda r: pa_cell(r, lookup.field)
-    return lambda r: _cell(r[lookup.field])
+        return lambda r: pa_cell(r, lookup.field) if lookup.field in r else _EMPTY
+    return lambda r: _cell(r.get(lookup.field))
 
 
 def _icon_cell(icon: IconLookup) -> Cell:
-    return lambda r: icon_cell(r[icon.field])
+    return lambda r: icon_cell(r.get(icon.field, ""))
 
 
 def _name_column(lookup: NameLookup, cols: dict[str, str]) -> _Shown:
@@ -77,7 +78,7 @@ def _text_columns(text: TextRef, cols: dict[str, str]) -> list[_Shown]:
     """The string column of a string-table index, then its name column."""
     if text.column is None:
         return []
-    shown = [_Shown(Column(cols[text.column], sort_key=text.field), lambda r: _cell(r[text.field]))]
+    shown = [_Shown(Column(cols[text.column], sort_key=text.field), lambda r: _cell(r.get(text.field)))]
     if text.lookup is not None:
         shown.append(_name_column(text.lookup, cols))
     return shown
@@ -105,9 +106,14 @@ def _name_fields(lookup: NameLookup, key: object, record: dict) -> dict[str, str
 
 
 def _derived_fields(fields: tuple[ValueField, ...], record: dict) -> dict[str, str]:
-    """Each key field's resolved name, then its icon path, then its string's name, in field order."""
+    """Each key field's resolved name, then its icon path, then its string's name, in field order.
+
+    A field the record lacks (one a newer layout added) derives nothing.
+    """
     derived: dict[str, str] = {}
     for field in fields:
+        if field.name not in record:
+            continue
         if field.lookup is not None:
             derived |= _name_fields(field.lookup, record[field.name], record)
         if field.icon is not None:

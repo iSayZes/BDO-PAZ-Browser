@@ -180,6 +180,7 @@
     "territory1IconY": "Icono territorio 1 Y",
     "territory2IconX": "Icono territorio 2 X",
     "territory2IconY": "Icono territorio 2 Y",
+    "minorSiegeTier": "Nivel de Guerra de nodo",
     "rewardRate": "Tasa de recompensa",
     "objectPoint": "Puntos",
     "objectKind": "Tipo de objeto",

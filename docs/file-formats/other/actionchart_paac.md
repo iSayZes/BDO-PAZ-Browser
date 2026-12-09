@@ -24,7 +24,8 @@ packages (`elfaction_noweapon.paac`: 139 packages, 23,211 actions);
 events and elements the class charts share (the class charts have
 `uses_shared_tables` set and no records, events or elements of their own);
 its table is in each layout. Layout 1 is client 1784, the build of the
-client loader the field notes come from; Layout 2 is the current one.
+client loader the field notes come from; Layouts 2, 3 and 4 are clients 2335,
+2919 and 3258, and Layout 5 the current one.
 
 ## Versions
 
@@ -32,497 +33,516 @@ client loader the field notes come from; Layout 2 is the current one.
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                                                              | Bytes       | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Row bytes                |
-| ------ | -------------- | ----------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 2      | 3258 and later | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,032,893   | 2,451 Animation, 60 U32 List, 60 U64 List, 167 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 263 Mesh Part, 1,549 Effect Attachment, 1,564 Effect Data, 1,564 Effect, 240 Unknown Row, 42 Slot Entry, 25,828 Branch Row, 2,137 Branch, 61,086 Action Row B, 23,211 Action, 139 Package, 574 Key Pair, 5,717 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                       |
-| 2      | 3258 and later | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,991,869   | 2,503 Animation, 61 U32 List, 61 U64 List, 128 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 271 Mesh Part, 1,549 Effect Attachment, 1,564 Effect Data, 1,564 Effect, 240 Unknown Row, 42 Slot Entry, 55,134 Action Row B, 22,251 Action, 139 Package, 824 Key Pair, 2,014 Branch, 25,609 Branch Row, 11,031 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 22                       |
-| 2      | 3258 and later | `pc_actionchartpackagepcraw.paac`                                 | 134,345,673 | 74,498 Wide List, 103,365 Condition Set, 101,452 Condition Record, 97,156 U16 List                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 18 to 250, 50 on average |
-| 1      | 1784           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,459,012   | 1,865 Animation, 54 U32 List, 54 U64 List, 90 Animation Event, 4 List Pair, 3 List Entry, 2 List Weight, 2 List Group, 120 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 553 Key Pair, 18,659 Branch Row, 1,877 Branch, 52,306 Action Row B, 20,012 Action Data, 20,012 Element Link, 20,012 Action, 127 Package, 5,172 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                       |
-| 1      | 1784           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 6,239,372   | 1,919 Animation, 55 U32 List, 55 U64 List, 64 Animation Event, 6 List Pair, 5 List Entry, 3 List Weight, 3 List Group, 129 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 776 Key Pair, 18,794 Branch Row, 1,742 Branch, 45,362 Action Row B, 18,925 Action Data, 18,925 Element Link, 18,925 Action, 127 Package, 10,935 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                       |
-| 1      | 1784           | `pc_actionchartpackagepcraw.paac`                                 | 125,206,586 | 97,419 U16 List, 551,095 Condition Set, 87,411 Condition Record, 348,729 Wide List, 3,100 Switch Fields, 299,518 Frame Event, 498 Switch Chain Fields, 1,456 Mesh Fields, 1,725 Name Data Fields, 52,727 Data Fields, 763 Weapon Mesh Fields, 96,747 Effect Attachment, 93,857 Effect Data, 93,658 Effect Fields, 291 Lua Event Fields, 85 Battle FX Fields, 10,419 Two Value Fields, 762 Weapon Fields, 4,501 Camera Fields, 199 Effect Ground Fields, 2,022 Value Fields, 98,088 Attack Skill Fields, 533 Name Fields, 355 Jump Fields, 43 Bubble Fields, 1,082 Attack Fields, 55 Two Byte Fields, 20,606 Attack Arrow Skill Fields, 18 Switch Target Fields, 486 Light Fields, 2 Grenade Path Fields, 26 Camera Motion Fields, 1,146 Sword Trail Fields, 69 Byte Fields, 960 Decal Fields, 27 Glitter Fields, 48 Model Animation Fields, 976 Client Attack Fields, 9 Play Animation Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 686 Attack Arrow Fields, 88 Attack Catch Fields, 42 Attack Throw Fields, 76,993 Element Parameters, 76,993 Element, 307,067 Element Record, 585 Element Group | 8 to 256, 28 on average  |
+| Layout | Clients        | File                                                              | Bytes       | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Row bytes               |
+| ------ | -------------- | ----------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 5      | 3483 and later | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,103,834   | 2,452 Animation, 60 U32 List, 60 U64 List, 168 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 264 Mesh Part, 1,589 Effect Attachment, 1,604 Effect Data, 1,604 Effect, 245 Unknown Row, 42 Slot Entry, 26,040 Branch Row, 2,163 Branch, 61,993 Action Row B, 23,399 Action Data, 23,399 Element Link, 23,399 Action, 140 Package, 578 Key Pair, 5,737 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
+| 5      | 3483 and later | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 8,066,228   | 2,503 Animation, 61 U32 List, 61 U64 List, 129 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 272 Mesh Part, 1,589 Effect Attachment, 1,604 Effect Data, 1,604 Effect, 245 Unknown Row, 42 Slot Entry, 56,041 Action Row B, 22,439 Action Data, 22,439 Element Link, 22,439 Action, 140 Package, 832 Key Pair, 2,040 Branch, 25,816 Branch Row, 11,051 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 22                      |
+| 5      | 3483 and later | `pc_actionchartpackagepcraw.paac`                                 | 134,919,848 | 420,761 Wide List, 687,554 Condition Set, 102,055 Condition Record, 111,598 U16 List, 2,179 Name Data Fields, 327,266 Frame Event, 330 Lua Event Fields, 1,058 Weapon Fields, 3,242 Switch Fields, 268 Switch Chain Fields, 2,652 Mesh Fields, 1,163 Weapon Mesh Fields, 494 Battle FX Fields, 135,277 Effect Attachment, 128,546 Effect Data, 128,341 Effect Fields, 27,358 Sound Fields, 7,311 Camera Fields, 32,130 Data Fields, 66 Sound Kill Fields, 902 Order Fields, 108 Model Animation Fields, 12,949 Two Value Fields, 2,884 Value Fields, 45 Camera Motion Fields, 75,547 Attack Skill Fields, 561 Attack Fields, 205 Effect Ground Fields, 680 Jump Fields, 68 Byte Fields, 19,158 Attack Arrow Skill Fields, 65 Two Byte Fields, 1,106 Sword Trail Fields, 44 Bubble Fields, 17 Casting Fields, 10 Switch Target Fields, 595 Light Fields, 2 Grenade Path Fields, 493 Attack Arrow Fields, 1,010 Decal Fields, 136 Attack Catch Fields, 57 Attack Throw Fields, 30 Glitter Fields, 1,306 Client Attack Fields, 9 Play Animation Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 17 Name Fields, 47,890 Element Item, 188,960 Element Float Item, 102,748 Element Parameters, 102,748 Element, 3,347 Element Group, 436,193 Element Record | 8 to 304, 27 on average |
+| 4      | 3258           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,869,849   | 2,381 Animation, 56 U32 List, 56 U64 List, 157 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 256 Mesh Part, 1,520 Effect Attachment, 1,535 Effect Data, 1,535 Effect, 235 Unknown Row, 42 Slot Entry, 25,004 Branch Row, 2,098 Branch, 60,372 Action Row B, 22,949 Action Data, 22,949 Element Link, 22,949 Action, 137 Package, 568 Key Pair, 4,999 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
+| 4      | 3258           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,813,238   | 2,433 Animation, 57 U32 List, 57 U64 List, 122 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 264 Mesh Part, 1,520 Effect Attachment, 1,535 Effect Data, 1,535 Effect, 235 Unknown Row, 42 Slot Entry, 54,288 Action Row B, 21,974 Action Data, 21,974 Element Link, 21,974 Action, 137 Package, 818 Key Pair, 1,972 Branch, 24,754 Branch Row, 10,309 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 22                      |
+| 4      | 3258           | `pc_actionchartpackagepcraw.paac`                                 | 129,303,786 | 391,115 Wide List, 641,879 Condition Set, 100,948 Condition Record, 110,343 U16 List, 2,116 Name Data Fields, 319,321 Frame Event, 330 Lua Event Fields, 1,044 Weapon Fields, 3,111 Switch Fields, 267 Switch Chain Fields, 2,667 Mesh Fields, 1,090 Weapon Mesh Fields, 444 Battle FX Fields, 132,967 Effect Attachment, 126,301 Effect Data, 126,096 Effect Fields, 58,368 Data Fields, 7,182 Camera Fields, 65 Sound Kill Fields, 855 Order Fields, 110 Model Animation Fields, 12,686 Two Value Fields, 2,817 Value Fields, 45 Camera Motion Fields, 73,710 Attack Skill Fields, 989 Attack Fields, 205 Effect Ground Fields, 668 Jump Fields, 68 Byte Fields, 16,916 Attack Arrow Skill Fields, 69 Two Byte Fields, 1,095 Sword Trail Fields, 44 Bubble Fields, 14 Casting Fields, 10 Switch Target Fields, 590 Light Fields, 2 Grenade Path Fields, 505 Attack Arrow Fields, 987 Decal Fields, 89 Attack Catch Fields, 52 Attack Throw Fields, 30 Glitter Fields, 1,294 Client Attack Fields, 9 Play Animation Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 17 Name Fields, 45,788 Element Item, 179,333 Element Float Item, 98,650 Element Parameters, 98,650 Element, 3,323 Element Group, 398,602 Element Record                           | 8 to 304, 27 on average |
+| 3      | 2919           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,563,768   | 2,370 Animation, 56 U32 List, 56 U64 List, 140 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 254 Mesh Part, 1,429 Effect Attachment, 1,444 Effect Data, 1,444 Effect, 232 Unknown Row, 42 Slot Entry, 24,259 Branch Row, 2,080 Branch, 58,466 Action Row B, 22,312 Action Data, 22,312 Element Link, 22,312 Action, 136 Package, 563 Key Pair, 4,597 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
+| 3      | 2919           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,507,495   | 2,421 Animation, 57 U32 List, 57 U64 List, 109 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 262 Mesh Part, 1,429 Effect Attachment, 1,444 Effect Data, 1,444 Effect, 232 Unknown Row, 42 Slot Entry, 52,535 Action Row B, 21,351 Action Data, 21,351 Element Link, 21,351 Action, 136 Package, 813 Key Pair, 1,956 Branch, 24,078 Branch Row, 10,159 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 22                      |
+| 3      | 2919           | `pc_actionchartpackagepcraw.paac`                                 | 124,827,249 | 361,522 Wide List, 608,819 Condition Set, 96,766 Condition Record, 104,138 U16 List, 1,966 Name Data Fields, 309,769 Frame Event, 326 Lua Event Fields, 998 Weapon Fields, 4,723 Switch Fields, 430 Switch Chain Fields, 2,549 Mesh Fields, 1,023 Weapon Mesh Fields, 401 Battle FX Fields, 127,616 Effect Attachment, 121,409 Effect Data, 121,204 Effect Fields, 56,416 Data Fields, 6,877 Camera Fields, 64 Sound Kill Fields, 840 Order Fields, 12,286 Two Value Fields, 2,745 Value Fields, 45 Camera Motion Fields, 71,413 Attack Skill Fields, 1,026 Attack Fields, 205 Effect Ground Fields, 501 Jump Fields, 66 Byte Fields, 16,338 Attack Arrow Skill Fields, 61 Two Byte Fields, 1,085 Sword Trail Fields, 72 Model Animation Fields, 44 Bubble Fields, 20 Switch Target Fields, 581 Light Fields, 2 Grenade Path Fields, 509 Attack Arrow Fields, 968 Decal Fields, 87 Attack Catch Fields, 50 Attack Throw Fields, 30 Glitter Fields, 1,238 Client Attack Fields, 9 Play Animation Fields, 2,371 Cannon Predict Fields, 20 Wave Fields, 17 Name Fields, 44,518 Element Item, 175,052 Element Float Item, 97,374 Element Parameters, 97,374 Element, 3,311 Element Group, 378,639 Element Record                                                | 8 to 304, 27 on average |
+| 2      | 2335           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,576,722   | 2,267 Animation, 55 U32 List, 55 U64 List, 105 Animation Event, 4 List Pair, 3 List Entry, 2 List Weight, 2 List Group, 229 Mesh Part, 1,224 Effect Attachment, 1,239 Effect Data, 1,239 Effect, 219 Unknown Row, 32 Slot Entry, 718 Key Pair, 23,369 Branch Row, 2,175 Branch, 59,940 Action Row B, 23,062 Action Data, 23,062 Element Link, 23,062 Action, 163 Package, 5,092 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
+| 2      | 2335           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,331,550   | 2,316 Animation, 56 U32 List, 56 U64 List, 79 Animation Event, 6 List Pair, 5 List Entry, 3 List Weight, 3 List Group, 237 Mesh Part, 1,224 Effect Attachment, 1,239 Effect Data, 1,239 Effect, 219 Unknown Row, 32 Slot Entry, 1,077 Key Pair, 23,594 Branch Row, 2,035 Branch, 51,916 Action Row B, 21,849 Action Data, 21,849 Element Link, 21,849 Action, 163 Package, 10,096 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
+| 2      | 2335           | `pc_actionchartpackagepcraw.paac`                                 | 131,414,437 | 367,472 Wide List, 595,838 Condition Set, 94,325 Condition Record, 105,396 U16 List, 767 Order Fields, 337,784 Frame Event, 416 Jump Fields, 120,843 Effect Attachment, 115,592 Effect Data, 115,389 Effect Fields, 54,910 Data Fields, 4,171 Switch Fields, 904 Weapon Fields, 840 Weapon Mesh Fields, 2,223 Mesh Fields, 11,509 Two Value Fields, 1,875 Name Data Fields, 5,476 Camera Fields, 108,188 Attack Skill Fields, 440 Switch Chain Fields, 2,425 Value Fields, 19,575 Attack Arrow Skill Fields, 203 Effect Ground Fields, 54 Two Byte Fields, 320 Lua Event Fields, 75 Sound Kill Fields, 86 Battle FX Fields, 44 Bubble Fields, 1,131 Attack Fields, 16 Switch Target Fields, 530 Light Fields, 2 Grenade Path Fields, 53 Camera Motion Fields, 1,155 Sword Trail Fields, 69 Byte Fields, 972 Decal Fields, 63 Model Animation Fields, 85 Attack Catch Fields, 46 Attack Throw Fields, 26 Glitter Fields, 1,123 Client Attack Fields, 9 Play Animation Fields, 1,891 Cannon Predict Fields, 15 Wave Fields, 20 Name Fields, 520 Attack Arrow Fields, 94,469 Element Parameters, 94,469 Element, 3,304 Element Group, 346,337 Element Record                                                                                                   | 8 to 250, 28 on average |
+| 1      | 1784           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,459,012   | 1,865 Animation, 54 U32 List, 54 U64 List, 90 Animation Event, 4 List Pair, 3 List Entry, 2 List Weight, 2 List Group, 120 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 553 Key Pair, 18,659 Branch Row, 1,877 Branch, 52,306 Action Row B, 20,012 Action Data, 20,012 Element Link, 20,012 Action, 127 Package, 5,172 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
+| 1      | 1784           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 6,239,372   | 1,919 Animation, 55 U32 List, 55 U64 List, 64 Animation Event, 6 List Pair, 5 List Entry, 3 List Weight, 3 List Group, 129 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 776 Key Pair, 18,794 Branch Row, 1,742 Branch, 45,362 Action Row B, 18,925 Action Data, 18,925 Element Link, 18,925 Action, 127 Package, 10,935 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 22                      |
+| 1      | 1784           | `pc_actionchartpackagepcraw.paac`                                 | 125,206,586 | 97,419 U16 List, 551,095 Condition Set, 87,411 Condition Record, 348,729 Wide List, 3,100 Switch Fields, 299,518 Frame Event, 498 Switch Chain Fields, 1,456 Mesh Fields, 1,725 Name Data Fields, 52,727 Data Fields, 763 Weapon Mesh Fields, 96,747 Effect Attachment, 93,857 Effect Data, 93,658 Effect Fields, 291 Lua Event Fields, 85 Battle FX Fields, 10,419 Two Value Fields, 762 Weapon Fields, 4,501 Camera Fields, 199 Effect Ground Fields, 2,022 Value Fields, 98,088 Attack Skill Fields, 533 Name Fields, 355 Jump Fields, 43 Bubble Fields, 1,082 Attack Fields, 55 Two Byte Fields, 20,606 Attack Arrow Skill Fields, 18 Switch Target Fields, 486 Light Fields, 2 Grenade Path Fields, 26 Camera Motion Fields, 1,146 Sword Trail Fields, 69 Byte Fields, 960 Decal Fields, 27 Glitter Fields, 48 Model Animation Fields, 976 Client Attack Fields, 9 Play Animation Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 686 Attack Arrow Fields, 88 Attack Catch Fields, 42 Attack Throw Fields, 76,993 Element Parameters, 76,993 Element, 307,067 Element Record, 585 Element Group                                                                                                                                                   | 8 to 256, 28 on average |
 
 | Layout | File                                                              | Known                | Unknown               |
 | ------ | ----------------------------------------------------------------- | -------------------- | --------------------- |
-| 2      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,057,735 B (25.6%)  | 5,975,158 B (74.4%)   |
-| 2      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 1,991,083 B (24.9%)  | 6,000,786 B (75.1%)   |
-| 2      | `pc_actionchartpackagepcraw.paac`                                 | 9,493,101 B (7.1%)   | 124,852,572 B (92.9%) |
+| 5      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,636,392 B (32.5%)  | 5,467,442 B (67.5%)   |
+| 5      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,546,936 B (31.6%)  | 5,519,292 B (68.4%)   |
+| 5      | `pc_actionchartpackagepcraw.paac`                                 | 32,053,536 B (23.8%) | 102,866,312 B (76.2%) |
+| 4      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,577,718 B (32.8%)  | 5,292,131 B (67.2%)   |
+| 4      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,486,711 B (31.8%)  | 5,326,527 B (68.2%)   |
+| 4      | `pc_actionchartpackagepcraw.paac`                                 | 30,716,760 B (23.8%) | 98,587,026 B (76.2%)  |
+| 3      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,510,024 B (33.2%)  | 5,053,744 B (66.8%)   |
+| 3      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,420,604 B (32.2%)  | 5,086,891 B (67.8%)   |
+| 3      | `pc_actionchartpackagepcraw.paac`                                 | 29,158,889 B (23.4%) | 95,668,360 B (76.6%)  |
+| 2      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,551,872 B (33.7%)  | 5,024,850 B (66.3%)   |
+| 2      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,438,849 B (33.3%)  | 4,892,701 B (66.7%)   |
+| 2      | `pc_actionchartpackagepcraw.paac`                                 | 28,492,565 B (21.7%) | 102,921,872 B (78.3%) |
 | 1      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,189,832 B (33.9%)  | 4,269,180 B (66.1%)   |
 | 1      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,088,413 B (33.5%)  | 4,150,959 B (66.5%)   |
 | 1      | `pc_actionchartpackagepcraw.paac`                                 | 27,035,485 B (21.6%) | 98,171,101 B (78.4%)  |
 
 Every client the doc check read, and the layout its files fit.
 
-| Client | Result               | Checked against |
-| ------ | -------------------- | --------------- |
-| 3483   | Layout 2             | `67a9d3b7974b`  |
-| 3482   | No file              | `67a9d3b7974b`  |
-| 3474   | No file              | `67a9d3b7974b`  |
-| 3473   | No file              | `67a9d3b7974b`  |
-| 3464   | No file              | `67a9d3b7974b`  |
-| 3458   | No file              | `67a9d3b7974b`  |
-| 3454   | No file              | `67a9d3b7974b`  |
-| 3444   | No file              | `67a9d3b7974b`  |
-| 3435   | No file              | `67a9d3b7974b`  |
-| 3426   | No file              | `67a9d3b7974b`  |
-| 3418   | No file              | `67a9d3b7974b`  |
-| 3412   | No file              | `67a9d3b7974b`  |
-| 3402   | No file              | `67a9d3b7974b`  |
-| 3396   | No file              | `67a9d3b7974b`  |
-| 3387   | No file              | `67a9d3b7974b`  |
-| 3381   | No file              | `67a9d3b7974b`  |
-| 3373   | No file              | `67a9d3b7974b`  |
-| 3364   | No file              | `67a9d3b7974b`  |
-| 3356   | No file              | `67a9d3b7974b`  |
-| 3349   | No file              | `67a9d3b7974b`  |
-| 3342   | No file              | `67a9d3b7974b`  |
-| 3335   | No file              | `67a9d3b7974b`  |
-| 3326   | No file              | `67a9d3b7974b`  |
-| 3321   | No file              | `67a9d3b7974b`  |
-| 3314   | No file              | `67a9d3b7974b`  |
-| 3303   | No file              | `67a9d3b7974b`  |
-| 3302   | No file              | `67a9d3b7974b`  |
-| 3293   | No file              | `67a9d3b7974b`  |
-| 3283   | No file              | `67a9d3b7974b`  |
-| 3275   | No file              | `67a9d3b7974b`  |
-| 3267   | No file              | `67a9d3b7974b`  |
-| 3258   | Layout 2             | `67a9d3b7974b`  |
-| 3251   | No file              | `67a9d3b7974b`  |
-| 3242   | No file              | `67a9d3b7974b`  |
-| 3235   | No file              | `67a9d3b7974b`  |
-| 3229   | No file              | `67a9d3b7974b`  |
-| 3212   | No file              | `67a9d3b7974b`  |
-| 3203   | No file              | `67a9d3b7974b`  |
-| 3193   | No file              | `67a9d3b7974b`  |
-| 3186   | No file              | `67a9d3b7974b`  |
-| 3177   | No file              | `67a9d3b7974b`  |
-| 3169   | No file              | `67a9d3b7974b`  |
-| 3158   | No file              | `67a9d3b7974b`  |
-| 3151   | No file              | `67a9d3b7974b`  |
-| 3144   | No file              | `67a9d3b7974b`  |
-| 3133   | No file              | `67a9d3b7974b`  |
-| 3125   | No file              | `67a9d3b7974b`  |
-| 3118   | No file              | `67a9d3b7974b`  |
-| 3111   | No file              | `67a9d3b7974b`  |
-| 3103   | No file              | `67a9d3b7974b`  |
-| 3095   | No file              | `67a9d3b7974b`  |
-| 3086   | No file              | `67a9d3b7974b`  |
-| 3072   | No file              | `67a9d3b7974b`  |
-| 3062   | No file              | `67a9d3b7974b`  |
-| 3052   | No file              | `67a9d3b7974b`  |
-| 3045   | No file              | `67a9d3b7974b`  |
-| 3037   | No file              | `67a9d3b7974b`  |
-| 3030   | No file              | `67a9d3b7974b`  |
-| 3021   | No file              | `67a9d3b7974b`  |
-| 3012   | No file              | `67a9d3b7974b`  |
-| 3002   | No file              | `67a9d3b7974b`  |
-| 2995   | No file              | `67a9d3b7974b`  |
-| 2987   | No file              | `67a9d3b7974b`  |
-| 2978   | No file              | `67a9d3b7974b`  |
-| 2970   | No file              | `67a9d3b7974b`  |
-| 2959   | No file              | `67a9d3b7974b`  |
-| 2951   | No file              | `67a9d3b7974b`  |
-| 2942   | No file              | `67a9d3b7974b`  |
-| 2935   | No file              | `67a9d3b7974b`  |
-| 2932   | No file              | `67a9d3b7974b`  |
-| 2923   | No file              | `67a9d3b7974b`  |
-| 2919   | No documented layout | `67a9d3b7974b`  |
-| 2907   | No file              | `67a9d3b7974b`  |
-| 2900   | No file              | `67a9d3b7974b`  |
-| 2891   | No file              | `67a9d3b7974b`  |
-| 2882   | No file              | `67a9d3b7974b`  |
-| 2872   | No file              | `67a9d3b7974b`  |
-| 2863   | No file              | `67a9d3b7974b`  |
-| 2855   | No file              | `67a9d3b7974b`  |
-| 2849   | No file              | `67a9d3b7974b`  |
-| 2844   | No file              | `67a9d3b7974b`  |
-| 2834   | No file              | `67a9d3b7974b`  |
-| 2825   | No file              | `67a9d3b7974b`  |
-| 2819   | No file              | `67a9d3b7974b`  |
-| 2811   | No file              | `67a9d3b7974b`  |
-| 2803   | No file              | `67a9d3b7974b`  |
-| 2794   | No file              | `67a9d3b7974b`  |
-| 2783   | No file              | `67a9d3b7974b`  |
-| 2774   | No file              | `67a9d3b7974b`  |
-| 2765   | No file              | `67a9d3b7974b`  |
-| 2756   | No file              | `67a9d3b7974b`  |
-| 2750   | No file              | `67a9d3b7974b`  |
-| 2743   | No file              | `67a9d3b7974b`  |
-| 2736   | No file              | `67a9d3b7974b`  |
-| 2726   | No file              | `67a9d3b7974b`  |
-| 2717   | No file              | `67a9d3b7974b`  |
-| 2709   | No file              | `67a9d3b7974b`  |
-| 2703   | No file              | `67a9d3b7974b`  |
-| 2695   | No file              | `67a9d3b7974b`  |
-| 2684   | No file              | `67a9d3b7974b`  |
-| 2672   | No file              | `67a9d3b7974b`  |
-| 2665   | No file              | `67a9d3b7974b`  |
-| 2657   | No file              | `67a9d3b7974b`  |
-| 2649   | No file              | `67a9d3b7974b`  |
-| 2644   | No file              | `67a9d3b7974b`  |
-| 2637   | No file              | `67a9d3b7974b`  |
-| 2629   | No file              | `67a9d3b7974b`  |
-| 2619   | No file              | `67a9d3b7974b`  |
-| 2612   | No file              | `67a9d3b7974b`  |
-| 2606   | No file              | `67a9d3b7974b`  |
-| 2602   | No file              | `67a9d3b7974b`  |
-| 2601   | No file              | `67a9d3b7974b`  |
-| 2592   | No file              | `67a9d3b7974b`  |
-| 2583   | No file              | `67a9d3b7974b`  |
-| 2575   | No file              | `67a9d3b7974b`  |
-| 2567   | No file              | `67a9d3b7974b`  |
-| 2560   | No file              | `67a9d3b7974b`  |
-| 2553   | No file              | `67a9d3b7974b`  |
-| 2545   | No file              | `67a9d3b7974b`  |
-| 2538   | No file              | `67a9d3b7974b`  |
-| 2529   | No file              | `67a9d3b7974b`  |
-| 2519   | No file              | `67a9d3b7974b`  |
-| 2513   | No file              | `67a9d3b7974b`  |
-| 2510   | No file              | `67a9d3b7974b`  |
-| 2507   | No file              | `67a9d3b7974b`  |
-| 2503   | No file              | `67a9d3b7974b`  |
-| 2498   | No file              | `67a9d3b7974b`  |
-| 2492   | No file              | `67a9d3b7974b`  |
-| 2487   | No file              | `67a9d3b7974b`  |
-| 2480   | No file              | `67a9d3b7974b`  |
-| 2474   | No file              | `67a9d3b7974b`  |
-| 2468   | No file              | `67a9d3b7974b`  |
-| 2460   | No file              | `67a9d3b7974b`  |
-| 2453   | No file              | `67a9d3b7974b`  |
-| 2444   | No file              | `67a9d3b7974b`  |
-| 2438   | No file              | `67a9d3b7974b`  |
-| 2434   | No file              | `67a9d3b7974b`  |
-| 2429   | No file              | `67a9d3b7974b`  |
-| 2421   | No file              | `67a9d3b7974b`  |
-| 2414   | No file              | `67a9d3b7974b`  |
-| 2407   | No file              | `67a9d3b7974b`  |
-| 2401   | No file              | `67a9d3b7974b`  |
-| 2397   | No file              | `67a9d3b7974b`  |
-| 2393   | No file              | `67a9d3b7974b`  |
-| 2384   | No file              | `67a9d3b7974b`  |
-| 2378   | No file              | `67a9d3b7974b`  |
-| 2372   | No file              | `67a9d3b7974b`  |
-| 2358   | No file              | `67a9d3b7974b`  |
-| 2352   | No file              | `67a9d3b7974b`  |
-| 2347   | No file              | `67a9d3b7974b`  |
-| 2343   | No file              | `67a9d3b7974b`  |
-| 2335   | No documented layout | `67a9d3b7974b`  |
-| 2327   | No file              | `67a9d3b7974b`  |
-| 2324   | No file              | `67a9d3b7974b`  |
-| 2319   | No file              | `67a9d3b7974b`  |
-| 2313   | No file              | `67a9d3b7974b`  |
-| 2308   | No file              | `67a9d3b7974b`  |
-| 2302   | No file              | `67a9d3b7974b`  |
-| 2295   | No file              | `67a9d3b7974b`  |
-| 2290   | No file              | `67a9d3b7974b`  |
-| 2284   | No file              | `67a9d3b7974b`  |
-| 2276   | No file              | `67a9d3b7974b`  |
-| 2269   | No file              | `67a9d3b7974b`  |
-| 2259   | No file              | `67a9d3b7974b`  |
-| 2250   | No file              | `67a9d3b7974b`  |
-| 2243   | No file              | `67a9d3b7974b`  |
-| 2235   | No file              | `67a9d3b7974b`  |
-| 2229   | No file              | `67a9d3b7974b`  |
-| 2224   | No file              | `67a9d3b7974b`  |
-| 2218   | No file              | `67a9d3b7974b`  |
-| 2215   | No file              | `67a9d3b7974b`  |
-| 2207   | No file              | `67a9d3b7974b`  |
-| 2203   | No file              | `67a9d3b7974b`  |
-| 2196   | No file              | `67a9d3b7974b`  |
-| 2192   | No file              | `67a9d3b7974b`  |
-| 2189   | No file              | `67a9d3b7974b`  |
-| 2183   | No file              | `67a9d3b7974b`  |
-| 2179   | No file              | `67a9d3b7974b`  |
-| 2171   | No file              | `67a9d3b7974b`  |
-| 2163   | No file              | `67a9d3b7974b`  |
-| 2156   | No file              | `67a9d3b7974b`  |
-| 2151   | No file              | `67a9d3b7974b`  |
-| 2147   | No file              | `67a9d3b7974b`  |
-| 2142   | No file              | `67a9d3b7974b`  |
-| 2138   | No file              | `67a9d3b7974b`  |
-| 2134   | No file              | `67a9d3b7974b`  |
-| 2130   | No file              | `67a9d3b7974b`  |
-| 2122   | No file              | `67a9d3b7974b`  |
-| 2107   | No file              | `67a9d3b7974b`  |
-| 2098   | No file              | `67a9d3b7974b`  |
-| 2089   | No file              | `67a9d3b7974b`  |
-| 2081   | No file              | `67a9d3b7974b`  |
-| 2073   | No file              | `67a9d3b7974b`  |
-| 2067   | No file              | `67a9d3b7974b`  |
-| 2063   | No file              | `67a9d3b7974b`  |
-| 2059   | No file              | `67a9d3b7974b`  |
-| 2052   | No file              | `67a9d3b7974b`  |
-| 2044   | No file              | `67a9d3b7974b`  |
-| 2039   | No file              | `67a9d3b7974b`  |
-| 2032   | No file              | `67a9d3b7974b`  |
-| 2025   | No file              | `67a9d3b7974b`  |
-| 2011   | No file              | `67a9d3b7974b`  |
-| 2005   | No file              | `67a9d3b7974b`  |
-| 2000   | No file              | `67a9d3b7974b`  |
-| 1996   | No file              | `67a9d3b7974b`  |
-| 1991   | No file              | `67a9d3b7974b`  |
-| 1985   | No file              | `67a9d3b7974b`  |
-| 1980   | No file              | `67a9d3b7974b`  |
-| 1969   | No file              | `67a9d3b7974b`  |
-| 1964   | No file              | `67a9d3b7974b`  |
-| 1958   | No file              | `67a9d3b7974b`  |
-| 1950   | No file              | `67a9d3b7974b`  |
-| 1945   | No file              | `67a9d3b7974b`  |
-| 1937   | No file              | `67a9d3b7974b`  |
-| 1933   | No file              | `67a9d3b7974b`  |
-| 1927   | No file              | `67a9d3b7974b`  |
-| 1921   | No file              | `67a9d3b7974b`  |
-| 1914   | No file              | `67a9d3b7974b`  |
-| 1908   | No file              | `67a9d3b7974b`  |
-| 1897   | No file              | `67a9d3b7974b`  |
-| 1892   | No file              | `67a9d3b7974b`  |
-| 1886   | No file              | `67a9d3b7974b`  |
-| 1881   | No file              | `67a9d3b7974b`  |
-| 1871   | No file              | `67a9d3b7974b`  |
-| 1866   | No file              | `67a9d3b7974b`  |
-| 1862   | No file              | `67a9d3b7974b`  |
-| 1854   | No file              | `67a9d3b7974b`  |
-| 1846   | No file              | `67a9d3b7974b`  |
-| 1838   | No file              | `67a9d3b7974b`  |
-| 1832   | No file              | `67a9d3b7974b`  |
-| 1826   | No file              | `67a9d3b7974b`  |
-| 1822   | No file              | `67a9d3b7974b`  |
-| 1818   | No file              | `67a9d3b7974b`  |
-| 1804   | No file              | `67a9d3b7974b`  |
-| 1794   | No file              | `67a9d3b7974b`  |
-| 1790   | No file              | `67a9d3b7974b`  |
-| 1784   | Layout 1             | `67a9d3b7974b`  |
-| 1774   | No file              | `67a9d3b7974b`  |
-| 1771   | No file              | `67a9d3b7974b`  |
-| 1762   | No file              | `67a9d3b7974b`  |
-| 1759   | No file              | `67a9d3b7974b`  |
-| 1754   | No file              | `67a9d3b7974b`  |
-| 1749   | No file              | `67a9d3b7974b`  |
-| 1743   | No file              | `67a9d3b7974b`  |
-| 1737   | No file              | `67a9d3b7974b`  |
-| 1731   | No file              | `67a9d3b7974b`  |
-| 1725   | No file              | `67a9d3b7974b`  |
-| 1717   | No file              | `67a9d3b7974b`  |
-| 1710   | No file              | `67a9d3b7974b`  |
-| 1704   | No file              | `67a9d3b7974b`  |
-| 1698   | No file              | `67a9d3b7974b`  |
-| 1690   | No file              | `67a9d3b7974b`  |
-| 1685   | No file              | `67a9d3b7974b`  |
-| 1680   | No file              | `67a9d3b7974b`  |
-| 1674   | No file              | `67a9d3b7974b`  |
-| 1668   | No file              | `67a9d3b7974b`  |
-| 1659   | No file              | `67a9d3b7974b`  |
-| 1649   | No file              | `67a9d3b7974b`  |
-| 1642   | No file              | `67a9d3b7974b`  |
-| 1636   | No file              | `67a9d3b7974b`  |
-| 1628   | No file              | `67a9d3b7974b`  |
-| 1622   | No file              | `67a9d3b7974b`  |
-| 1614   | No file              | `67a9d3b7974b`  |
-| 1608   | No file              | `67a9d3b7974b`  |
-| 1602   | No file              | `67a9d3b7974b`  |
-| 1598   | No file              | `67a9d3b7974b`  |
-| 1594   | No file              | `67a9d3b7974b`  |
-| 1590   | No file              | `67a9d3b7974b`  |
-| 1587   | No file              | `67a9d3b7974b`  |
-| 1584   | No file              | `67a9d3b7974b`  |
-| 1579   | No file              | `67a9d3b7974b`  |
-| 1572   | No file              | `67a9d3b7974b`  |
-| 1565   | No file              | `67a9d3b7974b`  |
-| 1559   | No file              | `67a9d3b7974b`  |
-| 1554   | No file              | `67a9d3b7974b`  |
-| 1547   | No file              | `67a9d3b7974b`  |
-| 1537   | No file              | `67a9d3b7974b`  |
-| 1529   | No file              | `67a9d3b7974b`  |
-| 1524   | No file              | `67a9d3b7974b`  |
-| 1519   | No file              | `67a9d3b7974b`  |
-| 1509   | No file              | `67a9d3b7974b`  |
-| 1506   | No file              | `67a9d3b7974b`  |
-| 1504   | No file              | `67a9d3b7974b`  |
-| 1500   | No file              | `67a9d3b7974b`  |
-| 1493   | No file              | `67a9d3b7974b`  |
-| 1489   | No file              | `67a9d3b7974b`  |
-| 1485   | No file              | `67a9d3b7974b`  |
-| 1481   | No file              | `67a9d3b7974b`  |
-| 1474   | No file              | `67a9d3b7974b`  |
-| 1466   | No file              | `67a9d3b7974b`  |
-| 1462   | No file              | `67a9d3b7974b`  |
-| 1459   | No file              | `67a9d3b7974b`  |
-| 1453   | No file              | `67a9d3b7974b`  |
-| 1450   | No file              | `67a9d3b7974b`  |
-| 1445   | No file              | `67a9d3b7974b`  |
-| 1439   | No file              | `67a9d3b7974b`  |
-| 1433   | No file              | `67a9d3b7974b`  |
-| 1430   | No file              | `67a9d3b7974b`  |
-| 1426   | No file              | `67a9d3b7974b`  |
-| 1421   | No file              | `67a9d3b7974b`  |
-| 1417   | No file              | `67a9d3b7974b`  |
-| 1416   | No file              | `67a9d3b7974b`  |
-| 1409   | No file              | `67a9d3b7974b`  |
-| 1405   | No file              | `67a9d3b7974b`  |
-| 1401   | No file              | `67a9d3b7974b`  |
-| 1396   | No file              | `67a9d3b7974b`  |
-| 1391   | No file              | `67a9d3b7974b`  |
-| 1390   | No file              | `67a9d3b7974b`  |
-| 1386   | No file              | `67a9d3b7974b`  |
-| 1381   | No file              | `67a9d3b7974b`  |
-| 1379   | No file              | `67a9d3b7974b`  |
-| 1372   | No file              | `67a9d3b7974b`  |
-| 1366   | No file              | `67a9d3b7974b`  |
-| 1364   | No file              | `67a9d3b7974b`  |
-| 1363   | No file              | `67a9d3b7974b`  |
-| 1360   | No file              | `67a9d3b7974b`  |
-| 1358   | No file              | `67a9d3b7974b`  |
-| 1355   | No file              | `67a9d3b7974b`  |
-| 1351   | No file              | `67a9d3b7974b`  |
-| 1348   | No file              | `67a9d3b7974b`  |
-| 1346   | No file              | `67a9d3b7974b`  |
-| 1341   | No file              | `67a9d3b7974b`  |
-| 1340   | No file              | `67a9d3b7974b`  |
-| 1338   | No file              | `67a9d3b7974b`  |
-| 1335   | No file              | `67a9d3b7974b`  |
-| 1333   | No file              | `67a9d3b7974b`  |
-| 1329   | No file              | `67a9d3b7974b`  |
-| 1327   | No file              | `67a9d3b7974b`  |
-| 1324   | No file              | `67a9d3b7974b`  |
-| 1321   | No file              | `67a9d3b7974b`  |
-| 1319   | No file              | `67a9d3b7974b`  |
-| 1318   | No file              | `67a9d3b7974b`  |
-| 1316   | No file              | `67a9d3b7974b`  |
-| 1313   | No file              | `67a9d3b7974b`  |
-| 1311   | No file              | `67a9d3b7974b`  |
-| 1309   | No file              | `67a9d3b7974b`  |
-| 1304   | No file              | `67a9d3b7974b`  |
-| 1292   | No file              | `67a9d3b7974b`  |
-| 1286   | No file              | `67a9d3b7974b`  |
-| 1280   | No file              | `67a9d3b7974b`  |
-| 1276   | No file              | `67a9d3b7974b`  |
-| 1267   | No file              | `67a9d3b7974b`  |
-| 1261   | No file              | `67a9d3b7974b`  |
-| 1256   | No file              | `67a9d3b7974b`  |
-| 1250   | No file              | `67a9d3b7974b`  |
-| 1246   | No file              | `67a9d3b7974b`  |
-| 1239   | No file              | `67a9d3b7974b`  |
-| 1230   | No file              | `67a9d3b7974b`  |
-| 1226   | No file              | `67a9d3b7974b`  |
-| 1220   | No file              | `67a9d3b7974b`  |
-| 1217   | No file              | `67a9d3b7974b`  |
-| 1211   | No file              | `67a9d3b7974b`  |
-| 1210   | No file              | `67a9d3b7974b`  |
-| 1208   | No file              | `67a9d3b7974b`  |
-| 1203   | No file              | `67a9d3b7974b`  |
-| 1197   | No file              | `67a9d3b7974b`  |
-| 1194   | No file              | `67a9d3b7974b`  |
-| 1192   | No file              | `67a9d3b7974b`  |
-| 1187   | No file              | `67a9d3b7974b`  |
-| 1183   | No file              | `67a9d3b7974b`  |
-| 1177   | No file              | `67a9d3b7974b`  |
-| 1173   | No file              | `67a9d3b7974b`  |
-| 1167   | No file              | `67a9d3b7974b`  |
-| 1164   | No file              | `67a9d3b7974b`  |
-| 1156   | No file              | `67a9d3b7974b`  |
-| 1149   | No file              | `67a9d3b7974b`  |
-| 1144   | No file              | `67a9d3b7974b`  |
-| 1137   | No file              | `67a9d3b7974b`  |
-| 1132   | No file              | `67a9d3b7974b`  |
-| 1127   | No file              | `67a9d3b7974b`  |
-| 1122   | No file              | `67a9d3b7974b`  |
-| 1118   | No file              | `67a9d3b7974b`  |
-| 1114   | No file              | `67a9d3b7974b`  |
-| 1109   | No file              | `67a9d3b7974b`  |
-| 1102   | No file              | `67a9d3b7974b`  |
-| 1096   | No file              | `67a9d3b7974b`  |
-| 1088   | No file              | `67a9d3b7974b`  |
-| 1081   | No file              | `67a9d3b7974b`  |
-| 1076   | No file              | `67a9d3b7974b`  |
-| 1069   | No file              | `67a9d3b7974b`  |
-| 1064   | No file              | `67a9d3b7974b`  |
-| 1058   | No file              | `67a9d3b7974b`  |
-| 1051   | No file              | `67a9d3b7974b`  |
-| 1044   | No file              | `67a9d3b7974b`  |
-| 1036   | No file              | `67a9d3b7974b`  |
-| 1026   | No file              | `67a9d3b7974b`  |
-| 1016   | No file              | `67a9d3b7974b`  |
-| 1009   | No file              | `67a9d3b7974b`  |
-| 1005   | No file              | `67a9d3b7974b`  |
-| 1000   | No file              | `67a9d3b7974b`  |
-| 998    | No file              | `67a9d3b7974b`  |
-| 990    | No file              | `67a9d3b7974b`  |
-| 979    | No file              | `67a9d3b7974b`  |
-| 972    | No file              | `67a9d3b7974b`  |
-| 963    | No file              | `67a9d3b7974b`  |
-| 955    | No file              | `67a9d3b7974b`  |
-| 946    | No file              | `67a9d3b7974b`  |
-| 938    | No file              | `67a9d3b7974b`  |
-| 927    | No file              | `67a9d3b7974b`  |
-| 911    | No file              | `67a9d3b7974b`  |
-| 904    | No file              | `67a9d3b7974b`  |
-| 899    | No file              | `67a9d3b7974b`  |
-| 894    | No file              | `67a9d3b7974b`  |
-| 885    | No file              | `67a9d3b7974b`  |
-| 879    | No file              | `67a9d3b7974b`  |
-| 872    | No file              | `67a9d3b7974b`  |
-| 864    | No file              | `67a9d3b7974b`  |
-| 855    | No file              | `67a9d3b7974b`  |
-| 853    | No file              | `67a9d3b7974b`  |
-| 845    | No file              | `67a9d3b7974b`  |
-| 837    | No file              | `67a9d3b7974b`  |
-| 829    | No file              | `67a9d3b7974b`  |
-| 822    | No file              | `67a9d3b7974b`  |
-| 814    | No file              | `67a9d3b7974b`  |
-| 805    | No file              | `67a9d3b7974b`  |
-| 794    | No file              | `67a9d3b7974b`  |
-| 787    | No file              | `67a9d3b7974b`  |
-| 780    | No file              | `67a9d3b7974b`  |
-| 771    | No file              | `67a9d3b7974b`  |
-| 760    | No file              | `67a9d3b7974b`  |
-| 748    | No file              | `67a9d3b7974b`  |
-| 741    | No file              | `67a9d3b7974b`  |
-| 736    | No file              | `67a9d3b7974b`  |
-| 731    | No file              | `67a9d3b7974b`  |
-| 723    | No file              | `67a9d3b7974b`  |
-| 711    | No file              | `67a9d3b7974b`  |
-| 707    | No file              | `67a9d3b7974b`  |
-| 697    | No file              | `67a9d3b7974b`  |
-| 689    | No file              | `67a9d3b7974b`  |
-| 683    | No file              | `67a9d3b7974b`  |
-| 678    | No file              | `67a9d3b7974b`  |
-| 670    | No file              | `67a9d3b7974b`  |
-| 661    | No file              | `67a9d3b7974b`  |
-| 656    | No file              | `67a9d3b7974b`  |
-| 652    | No file              | `67a9d3b7974b`  |
-| 643    | No file              | `67a9d3b7974b`  |
-| 637    | No file              | `67a9d3b7974b`  |
-| 630    | No file              | `67a9d3b7974b`  |
-| 627    | No file              | `67a9d3b7974b`  |
-| 621    | No file              | `67a9d3b7974b`  |
-| 617    | No file              | `67a9d3b7974b`  |
-| 615    | No file              | `67a9d3b7974b`  |
-| 606    | No file              | `67a9d3b7974b`  |
-| 599    | No file              | `67a9d3b7974b`  |
-| 592    | No file              | `67a9d3b7974b`  |
-| 586    | No file              | `67a9d3b7974b`  |
-| 577    | No file              | `67a9d3b7974b`  |
-| 569    | No file              | `67a9d3b7974b`  |
-| 561    | No file              | `67a9d3b7974b`  |
-| 554    | No file              | `67a9d3b7974b`  |
-| 542    | No file              | `67a9d3b7974b`  |
-| 532    | No file              | `67a9d3b7974b`  |
-| 531    | No file              | `67a9d3b7974b`  |
-| 526    | No file              | `67a9d3b7974b`  |
-| 521    | No file              | `67a9d3b7974b`  |
-| 517    | No file              | `67a9d3b7974b`  |
-| 510    | No file              | `67a9d3b7974b`  |
-| 508    | No file              | `67a9d3b7974b`  |
-| 504    | No file              | `67a9d3b7974b`  |
-| 497    | No file              | `67a9d3b7974b`  |
-| 491    | No file              | `67a9d3b7974b`  |
-| 485    | No file              | `67a9d3b7974b`  |
-| 478    | No file              | `67a9d3b7974b`  |
-| 472    | No file              | `67a9d3b7974b`  |
-| 466    | No file              | `67a9d3b7974b`  |
-| 457    | No file              | `67a9d3b7974b`  |
-| 452    | No file              | `67a9d3b7974b`  |
-| 449    | No file              | `67a9d3b7974b`  |
-| 435    | No file              | `67a9d3b7974b`  |
+| Client | Result   | Checked against |
+| ------ | -------- | --------------- |
+| 3537   | Layout 5 | `eb13d96cb1ef`  |
+| 3483   | Layout 5 | `eb13d96cb1ef`  |
+| 3482   | No file  | `eb13d96cb1ef`  |
+| 3474   | No file  | `eb13d96cb1ef`  |
+| 3473   | No file  | `eb13d96cb1ef`  |
+| 3464   | No file  | `eb13d96cb1ef`  |
+| 3458   | No file  | `eb13d96cb1ef`  |
+| 3454   | No file  | `eb13d96cb1ef`  |
+| 3444   | No file  | `eb13d96cb1ef`  |
+| 3435   | No file  | `eb13d96cb1ef`  |
+| 3426   | No file  | `eb13d96cb1ef`  |
+| 3418   | No file  | `eb13d96cb1ef`  |
+| 3412   | No file  | `eb13d96cb1ef`  |
+| 3402   | No file  | `eb13d96cb1ef`  |
+| 3396   | No file  | `eb13d96cb1ef`  |
+| 3387   | No file  | `eb13d96cb1ef`  |
+| 3381   | No file  | `eb13d96cb1ef`  |
+| 3373   | No file  | `eb13d96cb1ef`  |
+| 3364   | No file  | `eb13d96cb1ef`  |
+| 3356   | No file  | `eb13d96cb1ef`  |
+| 3349   | No file  | `eb13d96cb1ef`  |
+| 3342   | No file  | `eb13d96cb1ef`  |
+| 3335   | No file  | `eb13d96cb1ef`  |
+| 3326   | No file  | `eb13d96cb1ef`  |
+| 3321   | No file  | `eb13d96cb1ef`  |
+| 3314   | No file  | `eb13d96cb1ef`  |
+| 3303   | No file  | `eb13d96cb1ef`  |
+| 3302   | No file  | `eb13d96cb1ef`  |
+| 3293   | No file  | `eb13d96cb1ef`  |
+| 3283   | No file  | `eb13d96cb1ef`  |
+| 3275   | No file  | `eb13d96cb1ef`  |
+| 3267   | No file  | `eb13d96cb1ef`  |
+| 3258   | Layout 4 | `eb13d96cb1ef`  |
+| 3251   | No file  | `eb13d96cb1ef`  |
+| 3242   | No file  | `eb13d96cb1ef`  |
+| 3235   | No file  | `eb13d96cb1ef`  |
+| 3229   | No file  | `eb13d96cb1ef`  |
+| 3212   | No file  | `eb13d96cb1ef`  |
+| 3203   | No file  | `eb13d96cb1ef`  |
+| 3193   | No file  | `eb13d96cb1ef`  |
+| 3186   | No file  | `eb13d96cb1ef`  |
+| 3177   | No file  | `eb13d96cb1ef`  |
+| 3169   | No file  | `eb13d96cb1ef`  |
+| 3158   | No file  | `eb13d96cb1ef`  |
+| 3151   | No file  | `eb13d96cb1ef`  |
+| 3144   | No file  | `eb13d96cb1ef`  |
+| 3133   | No file  | `eb13d96cb1ef`  |
+| 3125   | No file  | `eb13d96cb1ef`  |
+| 3118   | No file  | `eb13d96cb1ef`  |
+| 3111   | No file  | `eb13d96cb1ef`  |
+| 3103   | No file  | `eb13d96cb1ef`  |
+| 3095   | No file  | `eb13d96cb1ef`  |
+| 3086   | No file  | `eb13d96cb1ef`  |
+| 3072   | No file  | `eb13d96cb1ef`  |
+| 3062   | No file  | `eb13d96cb1ef`  |
+| 3052   | No file  | `eb13d96cb1ef`  |
+| 3045   | No file  | `eb13d96cb1ef`  |
+| 3037   | No file  | `eb13d96cb1ef`  |
+| 3030   | No file  | `eb13d96cb1ef`  |
+| 3021   | No file  | `eb13d96cb1ef`  |
+| 3012   | No file  | `eb13d96cb1ef`  |
+| 3002   | No file  | `eb13d96cb1ef`  |
+| 2995   | No file  | `eb13d96cb1ef`  |
+| 2987   | No file  | `eb13d96cb1ef`  |
+| 2978   | No file  | `eb13d96cb1ef`  |
+| 2970   | No file  | `eb13d96cb1ef`  |
+| 2959   | No file  | `eb13d96cb1ef`  |
+| 2951   | No file  | `eb13d96cb1ef`  |
+| 2942   | No file  | `eb13d96cb1ef`  |
+| 2935   | No file  | `eb13d96cb1ef`  |
+| 2932   | No file  | `eb13d96cb1ef`  |
+| 2923   | No file  | `eb13d96cb1ef`  |
+| 2919   | Layout 3 | `eb13d96cb1ef`  |
+| 2907   | No file  | `eb13d96cb1ef`  |
+| 2900   | No file  | `eb13d96cb1ef`  |
+| 2891   | No file  | `eb13d96cb1ef`  |
+| 2882   | No file  | `eb13d96cb1ef`  |
+| 2872   | No file  | `eb13d96cb1ef`  |
+| 2863   | No file  | `eb13d96cb1ef`  |
+| 2855   | No file  | `eb13d96cb1ef`  |
+| 2849   | No file  | `eb13d96cb1ef`  |
+| 2844   | No file  | `eb13d96cb1ef`  |
+| 2834   | No file  | `eb13d96cb1ef`  |
+| 2825   | No file  | `eb13d96cb1ef`  |
+| 2819   | No file  | `eb13d96cb1ef`  |
+| 2811   | No file  | `eb13d96cb1ef`  |
+| 2803   | No file  | `eb13d96cb1ef`  |
+| 2794   | No file  | `eb13d96cb1ef`  |
+| 2783   | No file  | `eb13d96cb1ef`  |
+| 2774   | No file  | `eb13d96cb1ef`  |
+| 2765   | No file  | `eb13d96cb1ef`  |
+| 2756   | No file  | `eb13d96cb1ef`  |
+| 2750   | No file  | `eb13d96cb1ef`  |
+| 2743   | No file  | `eb13d96cb1ef`  |
+| 2736   | No file  | `eb13d96cb1ef`  |
+| 2726   | No file  | `eb13d96cb1ef`  |
+| 2717   | No file  | `eb13d96cb1ef`  |
+| 2709   | No file  | `eb13d96cb1ef`  |
+| 2703   | No file  | `eb13d96cb1ef`  |
+| 2695   | No file  | `eb13d96cb1ef`  |
+| 2684   | No file  | `eb13d96cb1ef`  |
+| 2672   | No file  | `eb13d96cb1ef`  |
+| 2665   | No file  | `eb13d96cb1ef`  |
+| 2657   | No file  | `eb13d96cb1ef`  |
+| 2649   | No file  | `eb13d96cb1ef`  |
+| 2644   | No file  | `eb13d96cb1ef`  |
+| 2637   | No file  | `eb13d96cb1ef`  |
+| 2629   | No file  | `eb13d96cb1ef`  |
+| 2619   | No file  | `eb13d96cb1ef`  |
+| 2612   | No file  | `eb13d96cb1ef`  |
+| 2606   | No file  | `eb13d96cb1ef`  |
+| 2602   | No file  | `eb13d96cb1ef`  |
+| 2601   | No file  | `eb13d96cb1ef`  |
+| 2592   | No file  | `eb13d96cb1ef`  |
+| 2583   | No file  | `eb13d96cb1ef`  |
+| 2575   | No file  | `eb13d96cb1ef`  |
+| 2567   | No file  | `eb13d96cb1ef`  |
+| 2560   | No file  | `eb13d96cb1ef`  |
+| 2553   | No file  | `eb13d96cb1ef`  |
+| 2545   | No file  | `eb13d96cb1ef`  |
+| 2538   | No file  | `eb13d96cb1ef`  |
+| 2529   | No file  | `eb13d96cb1ef`  |
+| 2519   | No file  | `eb13d96cb1ef`  |
+| 2513   | No file  | `eb13d96cb1ef`  |
+| 2510   | No file  | `eb13d96cb1ef`  |
+| 2507   | No file  | `eb13d96cb1ef`  |
+| 2503   | No file  | `eb13d96cb1ef`  |
+| 2498   | No file  | `eb13d96cb1ef`  |
+| 2492   | No file  | `eb13d96cb1ef`  |
+| 2487   | No file  | `eb13d96cb1ef`  |
+| 2480   | No file  | `eb13d96cb1ef`  |
+| 2474   | No file  | `eb13d96cb1ef`  |
+| 2468   | No file  | `eb13d96cb1ef`  |
+| 2460   | No file  | `eb13d96cb1ef`  |
+| 2453   | No file  | `eb13d96cb1ef`  |
+| 2444   | No file  | `eb13d96cb1ef`  |
+| 2438   | No file  | `eb13d96cb1ef`  |
+| 2434   | No file  | `eb13d96cb1ef`  |
+| 2429   | No file  | `eb13d96cb1ef`  |
+| 2421   | No file  | `eb13d96cb1ef`  |
+| 2414   | No file  | `eb13d96cb1ef`  |
+| 2407   | No file  | `eb13d96cb1ef`  |
+| 2401   | No file  | `eb13d96cb1ef`  |
+| 2397   | No file  | `eb13d96cb1ef`  |
+| 2393   | No file  | `eb13d96cb1ef`  |
+| 2384   | No file  | `eb13d96cb1ef`  |
+| 2378   | No file  | `eb13d96cb1ef`  |
+| 2372   | No file  | `eb13d96cb1ef`  |
+| 2358   | No file  | `eb13d96cb1ef`  |
+| 2352   | No file  | `eb13d96cb1ef`  |
+| 2347   | No file  | `eb13d96cb1ef`  |
+| 2343   | No file  | `eb13d96cb1ef`  |
+| 2335   | Layout 2 | `eb13d96cb1ef`  |
+| 2327   | No file  | `eb13d96cb1ef`  |
+| 2324   | No file  | `eb13d96cb1ef`  |
+| 2319   | No file  | `eb13d96cb1ef`  |
+| 2313   | No file  | `eb13d96cb1ef`  |
+| 2308   | No file  | `eb13d96cb1ef`  |
+| 2302   | No file  | `eb13d96cb1ef`  |
+| 2295   | No file  | `eb13d96cb1ef`  |
+| 2290   | No file  | `eb13d96cb1ef`  |
+| 2284   | No file  | `eb13d96cb1ef`  |
+| 2276   | No file  | `eb13d96cb1ef`  |
+| 2269   | No file  | `eb13d96cb1ef`  |
+| 2259   | No file  | `eb13d96cb1ef`  |
+| 2250   | No file  | `eb13d96cb1ef`  |
+| 2243   | No file  | `eb13d96cb1ef`  |
+| 2235   | No file  | `eb13d96cb1ef`  |
+| 2229   | No file  | `eb13d96cb1ef`  |
+| 2224   | No file  | `eb13d96cb1ef`  |
+| 2218   | No file  | `eb13d96cb1ef`  |
+| 2215   | No file  | `eb13d96cb1ef`  |
+| 2207   | No file  | `eb13d96cb1ef`  |
+| 2203   | No file  | `eb13d96cb1ef`  |
+| 2196   | No file  | `eb13d96cb1ef`  |
+| 2192   | No file  | `eb13d96cb1ef`  |
+| 2189   | No file  | `eb13d96cb1ef`  |
+| 2183   | No file  | `eb13d96cb1ef`  |
+| 2179   | No file  | `eb13d96cb1ef`  |
+| 2171   | No file  | `eb13d96cb1ef`  |
+| 2163   | No file  | `eb13d96cb1ef`  |
+| 2156   | No file  | `eb13d96cb1ef`  |
+| 2151   | No file  | `eb13d96cb1ef`  |
+| 2147   | No file  | `eb13d96cb1ef`  |
+| 2142   | No file  | `eb13d96cb1ef`  |
+| 2138   | No file  | `eb13d96cb1ef`  |
+| 2134   | No file  | `eb13d96cb1ef`  |
+| 2130   | No file  | `eb13d96cb1ef`  |
+| 2122   | No file  | `eb13d96cb1ef`  |
+| 2107   | No file  | `eb13d96cb1ef`  |
+| 2098   | No file  | `eb13d96cb1ef`  |
+| 2089   | No file  | `eb13d96cb1ef`  |
+| 2081   | No file  | `eb13d96cb1ef`  |
+| 2073   | No file  | `eb13d96cb1ef`  |
+| 2067   | No file  | `eb13d96cb1ef`  |
+| 2063   | No file  | `eb13d96cb1ef`  |
+| 2059   | No file  | `eb13d96cb1ef`  |
+| 2052   | No file  | `eb13d96cb1ef`  |
+| 2044   | No file  | `eb13d96cb1ef`  |
+| 2039   | No file  | `eb13d96cb1ef`  |
+| 2032   | No file  | `eb13d96cb1ef`  |
+| 2025   | No file  | `eb13d96cb1ef`  |
+| 2011   | No file  | `eb13d96cb1ef`  |
+| 2005   | No file  | `eb13d96cb1ef`  |
+| 2000   | No file  | `eb13d96cb1ef`  |
+| 1996   | No file  | `eb13d96cb1ef`  |
+| 1991   | No file  | `eb13d96cb1ef`  |
+| 1985   | No file  | `eb13d96cb1ef`  |
+| 1980   | No file  | `eb13d96cb1ef`  |
+| 1969   | No file  | `eb13d96cb1ef`  |
+| 1964   | No file  | `eb13d96cb1ef`  |
+| 1958   | No file  | `eb13d96cb1ef`  |
+| 1950   | No file  | `eb13d96cb1ef`  |
+| 1945   | No file  | `eb13d96cb1ef`  |
+| 1937   | No file  | `eb13d96cb1ef`  |
+| 1933   | No file  | `eb13d96cb1ef`  |
+| 1927   | No file  | `eb13d96cb1ef`  |
+| 1921   | No file  | `eb13d96cb1ef`  |
+| 1914   | No file  | `eb13d96cb1ef`  |
+| 1908   | No file  | `eb13d96cb1ef`  |
+| 1897   | No file  | `eb13d96cb1ef`  |
+| 1892   | No file  | `eb13d96cb1ef`  |
+| 1886   | No file  | `eb13d96cb1ef`  |
+| 1881   | No file  | `eb13d96cb1ef`  |
+| 1871   | No file  | `eb13d96cb1ef`  |
+| 1866   | No file  | `eb13d96cb1ef`  |
+| 1862   | No file  | `eb13d96cb1ef`  |
+| 1854   | No file  | `eb13d96cb1ef`  |
+| 1846   | No file  | `eb13d96cb1ef`  |
+| 1838   | No file  | `eb13d96cb1ef`  |
+| 1832   | No file  | `eb13d96cb1ef`  |
+| 1826   | No file  | `eb13d96cb1ef`  |
+| 1822   | No file  | `eb13d96cb1ef`  |
+| 1818   | No file  | `eb13d96cb1ef`  |
+| 1804   | No file  | `eb13d96cb1ef`  |
+| 1794   | No file  | `eb13d96cb1ef`  |
+| 1790   | No file  | `eb13d96cb1ef`  |
+| 1784   | Layout 1 | `eb13d96cb1ef`  |
+| 1774   | No file  | `eb13d96cb1ef`  |
+| 1771   | No file  | `eb13d96cb1ef`  |
+| 1762   | No file  | `eb13d96cb1ef`  |
+| 1759   | No file  | `eb13d96cb1ef`  |
+| 1754   | No file  | `eb13d96cb1ef`  |
+| 1749   | No file  | `eb13d96cb1ef`  |
+| 1743   | No file  | `eb13d96cb1ef`  |
+| 1737   | No file  | `eb13d96cb1ef`  |
+| 1731   | No file  | `eb13d96cb1ef`  |
+| 1725   | No file  | `eb13d96cb1ef`  |
+| 1717   | No file  | `eb13d96cb1ef`  |
+| 1710   | No file  | `eb13d96cb1ef`  |
+| 1704   | No file  | `eb13d96cb1ef`  |
+| 1698   | No file  | `eb13d96cb1ef`  |
+| 1690   | No file  | `eb13d96cb1ef`  |
+| 1685   | No file  | `eb13d96cb1ef`  |
+| 1680   | No file  | `eb13d96cb1ef`  |
+| 1674   | No file  | `eb13d96cb1ef`  |
+| 1668   | No file  | `eb13d96cb1ef`  |
+| 1659   | No file  | `eb13d96cb1ef`  |
+| 1649   | No file  | `eb13d96cb1ef`  |
+| 1642   | No file  | `eb13d96cb1ef`  |
+| 1636   | No file  | `eb13d96cb1ef`  |
+| 1628   | No file  | `eb13d96cb1ef`  |
+| 1622   | No file  | `eb13d96cb1ef`  |
+| 1614   | No file  | `eb13d96cb1ef`  |
+| 1608   | No file  | `eb13d96cb1ef`  |
+| 1602   | No file  | `eb13d96cb1ef`  |
+| 1598   | No file  | `eb13d96cb1ef`  |
+| 1594   | No file  | `eb13d96cb1ef`  |
+| 1590   | No file  | `eb13d96cb1ef`  |
+| 1587   | No file  | `eb13d96cb1ef`  |
+| 1584   | No file  | `eb13d96cb1ef`  |
+| 1579   | No file  | `eb13d96cb1ef`  |
+| 1572   | No file  | `eb13d96cb1ef`  |
+| 1565   | No file  | `eb13d96cb1ef`  |
+| 1559   | No file  | `eb13d96cb1ef`  |
+| 1554   | No file  | `eb13d96cb1ef`  |
+| 1547   | No file  | `eb13d96cb1ef`  |
+| 1537   | No file  | `eb13d96cb1ef`  |
+| 1529   | No file  | `eb13d96cb1ef`  |
+| 1524   | No file  | `eb13d96cb1ef`  |
+| 1519   | No file  | `eb13d96cb1ef`  |
+| 1509   | No file  | `eb13d96cb1ef`  |
+| 1506   | No file  | `eb13d96cb1ef`  |
+| 1504   | No file  | `eb13d96cb1ef`  |
+| 1500   | No file  | `eb13d96cb1ef`  |
+| 1493   | No file  | `eb13d96cb1ef`  |
+| 1489   | No file  | `eb13d96cb1ef`  |
+| 1485   | No file  | `eb13d96cb1ef`  |
+| 1481   | No file  | `eb13d96cb1ef`  |
+| 1474   | No file  | `eb13d96cb1ef`  |
+| 1466   | No file  | `eb13d96cb1ef`  |
+| 1462   | No file  | `eb13d96cb1ef`  |
+| 1459   | No file  | `eb13d96cb1ef`  |
+| 1453   | No file  | `eb13d96cb1ef`  |
+| 1450   | No file  | `eb13d96cb1ef`  |
+| 1445   | No file  | `eb13d96cb1ef`  |
+| 1439   | No file  | `eb13d96cb1ef`  |
+| 1433   | No file  | `eb13d96cb1ef`  |
+| 1430   | No file  | `eb13d96cb1ef`  |
+| 1426   | No file  | `eb13d96cb1ef`  |
+| 1421   | No file  | `eb13d96cb1ef`  |
+| 1417   | No file  | `eb13d96cb1ef`  |
+| 1416   | No file  | `eb13d96cb1ef`  |
+| 1409   | No file  | `eb13d96cb1ef`  |
+| 1405   | No file  | `eb13d96cb1ef`  |
+| 1401   | No file  | `eb13d96cb1ef`  |
+| 1396   | No file  | `eb13d96cb1ef`  |
+| 1391   | No file  | `eb13d96cb1ef`  |
+| 1390   | No file  | `eb13d96cb1ef`  |
+| 1386   | No file  | `eb13d96cb1ef`  |
+| 1381   | No file  | `eb13d96cb1ef`  |
+| 1379   | No file  | `eb13d96cb1ef`  |
+| 1372   | No file  | `eb13d96cb1ef`  |
+| 1366   | No file  | `eb13d96cb1ef`  |
+| 1364   | No file  | `eb13d96cb1ef`  |
+| 1363   | No file  | `eb13d96cb1ef`  |
+| 1360   | No file  | `eb13d96cb1ef`  |
+| 1358   | No file  | `eb13d96cb1ef`  |
+| 1355   | No file  | `eb13d96cb1ef`  |
+| 1351   | No file  | `eb13d96cb1ef`  |
+| 1348   | No file  | `eb13d96cb1ef`  |
+| 1346   | No file  | `eb13d96cb1ef`  |
+| 1341   | No file  | `eb13d96cb1ef`  |
+| 1340   | No file  | `eb13d96cb1ef`  |
+| 1338   | No file  | `eb13d96cb1ef`  |
+| 1335   | No file  | `eb13d96cb1ef`  |
+| 1333   | No file  | `eb13d96cb1ef`  |
+| 1329   | No file  | `eb13d96cb1ef`  |
+| 1327   | No file  | `eb13d96cb1ef`  |
+| 1324   | No file  | `eb13d96cb1ef`  |
+| 1321   | No file  | `eb13d96cb1ef`  |
+| 1319   | No file  | `eb13d96cb1ef`  |
+| 1318   | No file  | `eb13d96cb1ef`  |
+| 1316   | No file  | `eb13d96cb1ef`  |
+| 1313   | No file  | `eb13d96cb1ef`  |
+| 1311   | No file  | `eb13d96cb1ef`  |
+| 1309   | No file  | `eb13d96cb1ef`  |
+| 1304   | No file  | `eb13d96cb1ef`  |
+| 1292   | No file  | `eb13d96cb1ef`  |
+| 1286   | No file  | `eb13d96cb1ef`  |
+| 1280   | No file  | `eb13d96cb1ef`  |
+| 1276   | No file  | `eb13d96cb1ef`  |
+| 1267   | No file  | `eb13d96cb1ef`  |
+| 1261   | No file  | `eb13d96cb1ef`  |
+| 1256   | No file  | `eb13d96cb1ef`  |
+| 1250   | No file  | `eb13d96cb1ef`  |
+| 1246   | No file  | `eb13d96cb1ef`  |
+| 1239   | No file  | `eb13d96cb1ef`  |
+| 1230   | No file  | `eb13d96cb1ef`  |
+| 1226   | No file  | `eb13d96cb1ef`  |
+| 1220   | No file  | `eb13d96cb1ef`  |
+| 1217   | No file  | `eb13d96cb1ef`  |
+| 1211   | No file  | `eb13d96cb1ef`  |
+| 1210   | No file  | `eb13d96cb1ef`  |
+| 1208   | No file  | `eb13d96cb1ef`  |
+| 1203   | No file  | `eb13d96cb1ef`  |
+| 1197   | No file  | `eb13d96cb1ef`  |
+| 1194   | No file  | `eb13d96cb1ef`  |
+| 1192   | No file  | `eb13d96cb1ef`  |
+| 1187   | No file  | `eb13d96cb1ef`  |
+| 1183   | No file  | `eb13d96cb1ef`  |
+| 1177   | No file  | `eb13d96cb1ef`  |
+| 1173   | No file  | `eb13d96cb1ef`  |
+| 1167   | No file  | `eb13d96cb1ef`  |
+| 1164   | No file  | `eb13d96cb1ef`  |
+| 1156   | No file  | `eb13d96cb1ef`  |
+| 1149   | No file  | `eb13d96cb1ef`  |
+| 1144   | No file  | `eb13d96cb1ef`  |
+| 1137   | No file  | `eb13d96cb1ef`  |
+| 1132   | No file  | `eb13d96cb1ef`  |
+| 1127   | No file  | `eb13d96cb1ef`  |
+| 1122   | No file  | `eb13d96cb1ef`  |
+| 1118   | No file  | `eb13d96cb1ef`  |
+| 1114   | No file  | `eb13d96cb1ef`  |
+| 1109   | No file  | `eb13d96cb1ef`  |
+| 1102   | No file  | `eb13d96cb1ef`  |
+| 1096   | No file  | `eb13d96cb1ef`  |
+| 1088   | No file  | `eb13d96cb1ef`  |
+| 1081   | No file  | `eb13d96cb1ef`  |
+| 1076   | No file  | `eb13d96cb1ef`  |
+| 1069   | No file  | `eb13d96cb1ef`  |
+| 1064   | No file  | `eb13d96cb1ef`  |
+| 1058   | No file  | `eb13d96cb1ef`  |
+| 1051   | No file  | `eb13d96cb1ef`  |
+| 1044   | No file  | `eb13d96cb1ef`  |
+| 1036   | No file  | `eb13d96cb1ef`  |
+| 1026   | No file  | `eb13d96cb1ef`  |
+| 1016   | No file  | `eb13d96cb1ef`  |
+| 1009   | No file  | `eb13d96cb1ef`  |
+| 1005   | No file  | `eb13d96cb1ef`  |
+| 1000   | No file  | `eb13d96cb1ef`  |
+| 998    | No file  | `eb13d96cb1ef`  |
+| 990    | No file  | `eb13d96cb1ef`  |
+| 979    | No file  | `eb13d96cb1ef`  |
+| 972    | No file  | `eb13d96cb1ef`  |
+| 963    | No file  | `eb13d96cb1ef`  |
+| 955    | No file  | `eb13d96cb1ef`  |
+| 946    | No file  | `eb13d96cb1ef`  |
+| 938    | No file  | `eb13d96cb1ef`  |
+| 927    | No file  | `eb13d96cb1ef`  |
+| 911    | No file  | `eb13d96cb1ef`  |
+| 904    | No file  | `eb13d96cb1ef`  |
+| 899    | No file  | `eb13d96cb1ef`  |
+| 894    | No file  | `eb13d96cb1ef`  |
+| 885    | No file  | `eb13d96cb1ef`  |
+| 879    | No file  | `eb13d96cb1ef`  |
+| 872    | No file  | `eb13d96cb1ef`  |
+| 864    | No file  | `eb13d96cb1ef`  |
+| 855    | No file  | `eb13d96cb1ef`  |
+| 853    | No file  | `eb13d96cb1ef`  |
+| 845    | No file  | `eb13d96cb1ef`  |
+| 837    | No file  | `eb13d96cb1ef`  |
+| 829    | No file  | `eb13d96cb1ef`  |
+| 822    | No file  | `eb13d96cb1ef`  |
+| 814    | No file  | `eb13d96cb1ef`  |
+| 805    | No file  | `eb13d96cb1ef`  |
+| 794    | No file  | `eb13d96cb1ef`  |
+| 787    | No file  | `eb13d96cb1ef`  |
+| 780    | No file  | `eb13d96cb1ef`  |
+| 771    | No file  | `eb13d96cb1ef`  |
+| 760    | No file  | `eb13d96cb1ef`  |
+| 748    | No file  | `eb13d96cb1ef`  |
+| 741    | No file  | `eb13d96cb1ef`  |
+| 736    | No file  | `eb13d96cb1ef`  |
+| 731    | No file  | `eb13d96cb1ef`  |
+| 723    | No file  | `eb13d96cb1ef`  |
+| 711    | No file  | `eb13d96cb1ef`  |
+| 707    | No file  | `eb13d96cb1ef`  |
+| 697    | No file  | `eb13d96cb1ef`  |
+| 689    | No file  | `eb13d96cb1ef`  |
+| 683    | No file  | `eb13d96cb1ef`  |
+| 678    | No file  | `eb13d96cb1ef`  |
+| 670    | No file  | `eb13d96cb1ef`  |
+| 661    | No file  | `eb13d96cb1ef`  |
+| 656    | No file  | `eb13d96cb1ef`  |
+| 652    | No file  | `eb13d96cb1ef`  |
+| 643    | No file  | `eb13d96cb1ef`  |
+| 637    | No file  | `eb13d96cb1ef`  |
+| 630    | No file  | `eb13d96cb1ef`  |
+| 627    | No file  | `eb13d96cb1ef`  |
+| 621    | No file  | `eb13d96cb1ef`  |
+| 617    | No file  | `eb13d96cb1ef`  |
+| 615    | No file  | `eb13d96cb1ef`  |
+| 606    | No file  | `eb13d96cb1ef`  |
+| 599    | No file  | `eb13d96cb1ef`  |
+| 592    | No file  | `eb13d96cb1ef`  |
+| 586    | No file  | `eb13d96cb1ef`  |
+| 577    | No file  | `eb13d96cb1ef`  |
+| 569    | No file  | `eb13d96cb1ef`  |
+| 561    | No file  | `eb13d96cb1ef`  |
+| 554    | No file  | `eb13d96cb1ef`  |
+| 542    | No file  | `eb13d96cb1ef`  |
+| 532    | No file  | `eb13d96cb1ef`  |
+| 531    | No file  | `eb13d96cb1ef`  |
+| 526    | No file  | `eb13d96cb1ef`  |
+| 521    | No file  | `eb13d96cb1ef`  |
+| 517    | No file  | `eb13d96cb1ef`  |
+| 510    | No file  | `eb13d96cb1ef`  |
+| 508    | No file  | `eb13d96cb1ef`  |
+| 504    | No file  | `eb13d96cb1ef`  |
+| 497    | No file  | `eb13d96cb1ef`  |
+| 491    | No file  | `eb13d96cb1ef`  |
+| 485    | No file  | `eb13d96cb1ef`  |
+| 478    | No file  | `eb13d96cb1ef`  |
+| 472    | No file  | `eb13d96cb1ef`  |
+| 466    | No file  | `eb13d96cb1ef`  |
+| 457    | No file  | `eb13d96cb1ef`  |
+| 452    | No file  | `eb13d96cb1ef`  |
+| 449    | No file  | `eb13d96cb1ef`  |
+| 435    | No file  | `eb13d96cb1ef`  |
 
 <!-- versions:end -->
 
@@ -538,7 +558,7 @@ All multi-byte values are little-endian. A `_ref` field is a u32 index into
 the PABR string table at the end of the file. Every hash here is lookup3
 `hashlittle` with seed `810718` (`0xC5EDE`) over the ASCII text.
 
-## Layout 2
+## Layout 5
 
 ### File Layout
 
@@ -584,21 +604,36 @@ the PABR string table at the end of the file. Every hash here is lookup3
 ### `pc_actionchartpackagepcraw.paac`
 
 `character/binaryactionchart/pc/pc_actionchartpackagepcraw.paac`, the shared
-tables of the class charts; Layout 1 has the whole file. On client 3483 the
-condition records read as on client 1784 (101,452 of them); the frame events
-after them do not yet (see Open Questions), so the rest of the file is one
-unknown block here.
+tables of the class charts (1784 loader `0x1417d3200`). It reads to its last
+byte with the structures of its client's layout. On client 3537 it holds
+102,055 condition records, 327,266 frame events and 102,748 elements in 3,347
+groups (134,919,848 bytes); client 3483's copy reads the same way (101,452
+records, 325,134 events, 102,434 elements in 3,346 groups). On client 1784 it
+holds 87,411 condition records, 299,518 frame events and 76,993 elements in
+585 groups (125,206,586 bytes).
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | char[4] | magic | ASCII `PABR` |
 | `+0x04` | u32 | version | `1` |
-| `+0x08` | u64 | condition_count | |
+| `+0x08` | u64 | condition_count | The records a class chart's Branch `condition_indexes` point at |
 | `+0x10` | Condition Record[condition_count] | conditions | |
-| `conditions+0x00` | u8[..table_start] | unknown_events_and_elements | The u32 event count, the frame events, the element groups and the trailing version `1` |
-| `unknown_events_and_elements+0x00` | String Table | string_table | |
+| `conditions+0x00` | u32 | event_count | |
+| `conditions+0x04` | Frame Event[event_count] | events | |
+| `events+0x00` | u64 | element_group_count | |
+| `events+0x08` | Element Group[element_group_count] | element_groups | |
+| `element_groups+0x00` | u32 | version_end | `1` |
+| `element_groups+0x04` | String Table | string_table | |
 | `EOF-0x08` | u32 | table_start | Offset of the string table |
 | `EOF-0x04` | u32 | zero | Always `0` |
+
+### Element Group (variable: 12 bytes + elements)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | key | 64 of the 585 keys are `pcactionpackagename.bss` package hashes (client 1784); a class chart Action's `element_group_key` |
+| `+0x04` | u64 | element_count | |
+| `+0x0C` | Element[element_count] | elements | |
 
 ### Animation (variable: 24 bytes + lists and events)
 
@@ -890,7 +925,7 @@ The 1784 client's `ge::ActionConditionSet_Client`.
 
 ### Frame Event (variable: 20 bytes + sets and type fields)
 
-The fields after the sets depend on `type`; see Frame Event Types. On client 3483 only the types with events in the last column of that table are checked; the others are read as on client 1784.
+The fields after the sets depend on `type`; see Frame Event Types. Every type with events in the last column of that table is checked on client 3537; the others are read as on client 1784.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
@@ -914,13 +949,14 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `switch_fields+0x00` | Switch Chain Fields if type = 9 | switch_chain_fields | |
 | `switch_chain_fields+0x00` | Switch Target Fields if type = 10 | switch_target_fields | |
 | `switch_target_fields+0x00` | Switch Change Fields if type = 12 | switch_change_fields | |
-| `switch_change_fields+0x00` | Data Fields if type = 14 or type = 15 or type = 16 or type = 17 or type = 27 or type = 40 or type = 41 or type = 42 or type = 43 or type = 44 or type = 45 or type = 75 or type = 76 or type = 85 or type = 87 or type = 88 or type = 89 or type = 90 or type = 92 or type = 93 or type = 94 or type = 125 or type = 130 or type = 144 or type = 165 or type = 166 or type = 167 | data_fields | |
+| `switch_change_fields+0x00` | Data Fields if type = 14 or type = 15 or type = 16 or type = 17 or type = 27 or type = 40 or type = 41 or type = 42 or type = 43 or type = 44 or type = 45 or type = 75 or type = 76 or type = 85 or type = 87 or type = 88 or type = 89 or type = 90 or type = 92 or type = 93 or type = 94 or type = 125 or type = 130 or type = 144 or type = 165 or type = 166 or type = 167 or type = 182 | data_fields | |
 | `data_fields+0x00` | Camera Motion Fields if type = 18 | camera_motion_fields | |
 | `camera_motion_fields+0x00` | Camera Pulse Fields if type = 19 | camera_pulse_fields | |
-| `camera_pulse_fields+0x00` | Name Fields if type = 20 or type = 21 or type = 22 or type = 74 | name_fields | |
+| `camera_pulse_fields+0x00` | Order Fields if type = 20 or type = 21 or type = 22 | order_fields | |
+| `order_fields+0x00` | Name Fields if type = 74 or type = 179 | name_fields | |
 | `name_fields+0x00` | Bubble Fields if type = 23 | bubble_fields | |
-| `bubble_fields+0x00` | Value Fields if type = 24 or type = 30 or type = 31 or type = 77 or type = 79 or type = 81 or type = 99 or type = 100 or type = 108 or type = 115 or type = 117 or type = 118 or type = 158 or type = 159 or type = 168 | value_fields | |
-| `value_fields+0x00` | Two Value Fields if type = 25 or type = 26 or type = 68 or type = 69 or type = 119 or type = 138 or type = 139 | two_value_fields | |
+| `bubble_fields+0x00` | Value Fields if type = 24 or type = 30 or type = 31 or type = 77 or type = 79 or type = 81 or type = 99 or type = 100 or type = 115 or type = 117 or type = 118 or type = 158 or type = 159 or type = 168 or type = 172 or type = 178 | value_fields | |
+| `value_fields+0x00` | Two Value Fields if type = 25 or type = 26 or type = 68 or type = 69 or type = 119 or type = 138 or type = 139 or type = 173 or type = 176 or type = 177 or type = 180 | two_value_fields | |
 | `two_value_fields+0x00` | Name Data Fields if type = 28 or type = 47 or type = 66 or type = 67 or type = 164 | name_data_fields | |
 | `name_data_fields+0x00` | Sword Trail Fields if type = 29 | sword_trail_fields | |
 | `sword_trail_fields+0x00` | Mesh Fields if type = 33 or type = 34 | mesh_fields | |
@@ -932,7 +968,7 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `sound_kill_fields+0x00` | Sound Fields if type = 49 or type = 50 or type = 51 or type = 53 or type = 54 or type = 55 or type = 56 or type = 57 or type = 58 or type = 59 or type = 60 or type = 61 or type = 62 or type = 63 or type = 64 or type = 65 | sound_fields | |
 | `sound_fields+0x00` | Sound External Fields if type = 52 | sound_external_fields | |
 | `sound_external_fields+0x00` | Camera Fields if type = 78 or type = 80 | camera_fields | |
-| `camera_fields+0x00` | Byte Fields if type = 82 or type = 84 or type = 116 or type = 124 or type = 128 or type = 157 | byte_fields | |
+| `camera_fields+0x00` | Byte Fields if type = 82 or type = 84 or type = 116 or type = 124 or type = 128 or type = 157 or type = 181 | byte_fields | |
 | `byte_fields+0x00` | Additive Fields if type = 83 | additive_fields | |
 | `additive_fields+0x00` | Two Byte Fields if type = 101 or type = 162 | two_byte_fields | |
 | `two_byte_fields+0x00` | Lua Event Fields if type = 111 | lua_event_fields | |
@@ -942,7 +978,7 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `weather_fields+0x00` | Pose Fields if type = 129 | pose_fields | |
 | `pose_fields+0x00` | Attack Bounds Fields if type = 134 | attack_bounds_fields | |
 | `attack_bounds_fields+0x00` | Cannon Predict Fields if type = 135 | cannon_predict_fields | |
-| `cannon_predict_fields+0x00` | Wave Fields if type = 137 | wave_fields | |
+| `cannon_predict_fields+0x00` | Wave Fields if type = 137 or type = 175 | wave_fields | |
 | `wave_fields+0x00` | Model Animation Fields if type = 140 | model_animation_fields | |
 | `model_animation_fields+0x00` | Attack Skill Simple Fields if type = 145 | attack_skill_simple_fields | |
 | `attack_skill_simple_fields+0x00` | Attack Arrow Skill Simple Fields if type = 146 | attack_arrow_skill_simple_fields | |
@@ -952,6 +988,7 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `grenade_path_fields+0x00` | Battle FX Fields if type = 161 | battle_fx_fields | |
 | `battle_fx_fields+0x00` | Cutscene Fields if type = 169 | cutscene_fields | |
 | `cutscene_fields+0x00` | Play Animation Fields if type = 171 | play_animation_fields | |
+| `play_animation_fields+0x00` | Casting Fields if type = 108 | casting_fields | |
 
 ### Client Attack Fields (38 bytes)
 
@@ -1042,7 +1079,7 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `unknown_third_data+0x00` | u64 | list_count | |
 | `unknown_third_data+0x08` | U32 List[list_count] | unknown_lists | |
 
-### Attack Catch Fields (variable: 33 bytes + data)
+### Attack Catch Fields (variable: 35 bytes + data)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
@@ -1055,6 +1092,7 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `unknown_first_data+0x00` | u32 | unknown_unknown_first_data_00 | |
 | `unknown_first_data+0x04` | u32 | unknown_unknown_first_data_04 | |
 | `unknown_first_data+0x08` | u8 | unknown_unknown_first_data_08 | |
+| `unknown_first_data+0x09` | u16 | unknown_unknown_first_data_09 | Values such as `0x16F5`; a u16 the 1784 reader does not have |
 
 ### Attack Skill Fields (variable: 33 bytes + data)
 
@@ -1095,12 +1133,13 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `+0x06` | u16 | unknown_06 | |
 | `+0x08` | u16 | unknown_08 | |
 
-### Battle FX Fields (16 bytes)
+### Battle FX Fields (20 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | bytes[12] | unknown_00 | |
 | `+0x0C` | u32 | unknown_0c | |
+| `+0x10` | f32 | unknown_10 | `0.5` on 328 of the 494 events of the client 3537 PcRaw file; not in the 1784 reader |
 
 ### Data Fields (variable: 8 bytes + data)
 
@@ -1253,7 +1292,7 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `unknown_str_refs+0x00` | u32 | unknown_unknown_str_refs_00 | |
 | `unknown_str_refs+0x04` | u8 | unknown_unknown_str_refs_04 | |
 
-### Model Animation Fields (28 bytes)
+### Model Animation Fields (29 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
@@ -1264,6 +1303,7 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `+0x10` | u32 | unknown_10 | |
 | `+0x14` | u32 | unknown_14 | |
 | `+0x18` | u32 | unknown_18 | |
+| `+0x1C` | u8 | unknown_1c | `0` or `1`; not in the 1784 reader |
 
 ### Play Animation Fields (20 bytes)
 
@@ -1317,6 +1357,22 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `+0x00` | u64 | first_data_size | |
 | `+0x08` | bytes[first_data_size] | unknown_first_data | |
 | `unknown_first_data+0x00` | u32 | unknown_unknown_first_data_00 | |
+
+### Order Fields (variable: 6 bytes + values)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | unknown_str_ref_00 | The 1784 reader stops here (Name Fields) |
+| `+0x04` | u16 | value_count | `0` on 582 of the 837 OrderToSummon events of the client 3537 PcRaw file, up to `11` |
+| `+0x06` | u16[value_count] | unknown_values | |
+
+### Casting Fields (9 bytes)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | f32 | unknown_00 | Such as `0.5`, `3.0` or `30.0`; the 1784 reader has only this field (Value Fields) |
+| `+0x04` | f32 | unknown_04 | `0` on all but one of the 17 events of the client 3537 PcRaw file |
+| `+0x08` | u8 | unknown_08 | `0` or `1` |
 
 ### Name Fields (4 bytes)
 
@@ -1539,10 +1595,44 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `unknown_sixth_rows+0x00` | u32 | unknown_sixth_rows_00 | |
 | `unknown_sixth_rows+0x04` | u32 | unknown_sixth_rows_04 | |
 | `unknown_sixth_rows+0x08` | u64 | first_data_size | `16` on every class chart action |
-| `unknown_sixth_rows+0x10` | bytes[first_data_size] | unknown_first_data | |
+| `unknown_sixth_rows+0x10` | Action Data if first_data_size = 16 | action_data | |
+| `action_data+0x00` | bytes[first_data_size] if first_data_size != 16 | unknown_first_data | |
 | `unknown_first_data+0x00` | u16 | unknown_first_data_00 | |
-| `unknown_first_data+0x02` | u64 | second_data_size | `18` on every class chart action (client 3483); `19` in Layout 1 |
-| `unknown_first_data+0x0A` | bytes[second_data_size] | unknown_second_data | Its first 16 bytes look like the Layout 1 Element Link (u32 `+0x04` is `0` on all 22,251 actions of `elfmanaction_noweapon.paac`, client 3483); not checked against the shared elements, which Layout 2 does not read yet |
+| `unknown_first_data+0x02` | u64 | second_data_size | `18` on every class chart action (client 3483); `19` in Layouts 1 to 3 |
+| `unknown_first_data+0x0A` | Element Link if second_data_size = 18 | element_link | |
+| `element_link+0x00` | bytes[second_data_size] if second_data_size != 18 | unknown_second_data | |
+
+### Action Data (16 bytes)
+
+The same in every layout. On client 3537, the 4,811 actions `elfaction_noweapon.paac`
+shares with client 1784 (same package path and action hash) keep their client
+1784 values: `move_speed` on 4,772 of them, `frame_count` on 4,636.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | f32 | move_speed | The summary's `MoveSpeed` on 439 of 492 / 458 of 509 (client 1784, see Layout 1) |
+| `+0x04` | f32 | move_speed_dup | Same value as `move_speed` on all 38,937 actions of the two client 1784 charts and all 23,399 of `elfaction_noweapon.paac` (client 3537) |
+| `+0x08` | f32 | frame_count | The action's length in frames at 30 fps: `frame_count * 1000 / 30` is the summary's `TotalFrame` in ms, within 1, on 4,038 of 4,126 / 4,901 of 5,046 (client 1784) |
+| `+0x0C` | u32 | unknown_0c | `0` on 20,476 of the 38,937 (client 1784) |
+
+### Element Link (18 bytes)
+
+The Layout 1 Element Link with one byte less at its end. On client 3537 every
+one of the 23,399 actions of `elfaction_noweapon.paac` names an element of
+the PcRaw file whose `action_name` hashes to the action's `action_hash`; on
+client 3483 the same holds for all 23,211 and 22,251 actions of
+`elfaction_noweapon.paac` and `elfmanaction_noweapon.paac`. On 829 charts
+outside `pc/` (client 3537), all 91,051 actions with an element of their own
+have `element_index` `0xFFFFFFFF`, and 75,156 of them their package hash as
+`element_group_key`.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | element_index | Index of the action's Element in its Element Group, counted in file order |
+| `+0x04` | u32 | unknown_04 | `0` on all 23,399 (client 3537) |
+| `+0x08` | u32 | weapon_type | Same value as on client 1784 for 4,728 of the 4,811 actions of `elfaction_noweapon.paac` both clients have under the same package and action hash |
+| `+0x0C` | u32 | element_group_key | The `key` of the Element Group in `pc_actionchartpackagepcraw.paac` |
+| `+0x10` | bytes[2] | unknown_10 | `0` on all 23,399 (client 3537) |
 
 ### Action Row A (8 bytes)
 
@@ -1572,28 +1662,83 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `+0x00` | Action | action | |
 | `action+0x00` | Element | element | |
 
-### Element (variable: 93 bytes + items and parameters)
+### Element (variable: 84 bytes + records, items and parameters)
+
+Layout 1's Element without the two strings at `+0x38`, with three item lists
+after the records. The 102,748 elements of the client 3537 PcRaw file and
+those of every chart that reads whole read with it.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u32 | action_name_ref | The action's name; its hash is the Action's `action_hash` |
 | `+0x04` | u32 | animation_ref | The name of an Animation of the same chart |
 | `+0x08` | u32[11] | unknown_str_refs_08 | |
-| `+0x34` | u32 | unknown_str_ref_34 | |
-| `+0x38` | bytes[12] | unknown_38 | |
-| `+0x44` | u32 | item_count | |
-| `+0x48` | Element Item[item_count] | unknown_items | |
-| `unknown_items+0x00` | u32 | unknown_items_00 | |
-| `unknown_items+0x04` | u64 | unknown_items_04 | |
-| `unknown_items+0x0C` | u8 | unknown_items_0c | `0x5F` on the elements checked |
-| `unknown_items+0x0D` | u64 | parameter_size | |
-| `unknown_items+0x15` | bytes[parameter_size] | unknown_parameters | |
+| `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
+| `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
+| `+0x40` | Element Record[record_count] | records | |
+| `records+0x00` | u32 | first_item_count | |
+| `records+0x04` | Element Float Item[first_item_count] | unknown_first_items | |
+| `unknown_first_items+0x00` | u32 | item_count | |
+| `unknown_first_items+0x04` | Element Item[item_count] | unknown_items | |
+| `unknown_items+0x00` | u32 | third_item_count | `1` on 102,732 of the 102,748 (client 3537 PcRaw file) |
+| `unknown_items+0x04` | Element Float Item[third_item_count] | unknown_third_items | |
+| `unknown_third_items+0x00` | u64 | parameter_size | `247` on all 102,748 (client 3537 PcRaw file); 337, 242, 245 and 246 in Layouts 1 to 4 |
+| `unknown_third_items+0x08` | Element Parameters if parameter_size = 247 | parameters | |
+| `parameters+0x00` | bytes[parameter_size] if parameter_size != 247 | unknown_parameters | |
+
+### Element Record (variable: 9 bytes + set and values)
+
+Layout 1's Element Record without its `unknown_set_00`.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | unknown_str_ref_00 | A name such as `PC_Common_Func` or `Basic_UnderWater_Func` |
+| `+0x04` | u32 | unknown_str_ref_04 | Empty text on the records checked |
+| `+0x08` | Condition Set | set | |
+| `set+0x00` | u8 | value_count | |
+| `set+0x01` | u8[value_count] | values | |
+
+### Element Parameters (247 bytes)
+
+The Layout 1 Element Parameters, rearranged. The fields were placed by value: the PcRaw files of clients 1784 and 3537 share 27,509 elements by action name and animation (where the pair names one element in each file), and each field's Notes count the elements on which it holds the Layout 1 field's value. `start_frame`, `end_frame` and `animation_speed` have no place found: the bytes after `rotation` hold one value on every element. The field meanings are Layout 1's.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x08` | f32 | rotation | Same value as on client 1784 on 27,501 |
+| `+0x0C` | bytes[80] | unknown_0c | |
+| `+0x5C` | u16 | skill_no | Same value as on client 1784 on 27,379; a u16 here, an i32 in Layout 1. All 19,075 non-zero values of the 102,748 elements of the client 3537 PcRaw file are keys of that client's skill table |
+| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x62` | i32 | apply_sp | Same value as on client 1784 on 26,694; 728 of the 815 others differ from it by a multiple of 50 (`200` to `150`) |
+| `+0x66` | bytes[71] | unknown_66 | |
+| `+0xAD` | u8 | action_type | Same value as on client 1784 on 27,112 |
+| `+0xAE` | u8 | move_direction | Same value as on client 1784 on 27,444 |
+| `+0xAF` | u8 | sp_use_type | Same value as on client 1784 on 26,685 |
+| `+0xB0` | bytes[4] | unknown_b0 | |
+| `+0xB4` | u8 | apply_speed_buff_type | Same value as on client 1784 on 26,409 |
+| `+0xB5` | bytes[27] | unknown_b5 | |
+| `+0xD0` | u8 | navigation_type | Same value as on client 1784 on 25,987 |
+| `+0xD1` | bytes[11] | unknown_d1 | |
+| `+0xDC` | u8 | item_access_level | Same value as on client 1784 on 26,604 |
+| `+0xDD` | bytes[26] | unknown_dd | |
 
 ### Element Item (17 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[17] | unknown_00 | |
+| `+0x00` | u8 | unknown_00 | `4`, `1` or `2` on most items |
+| `+0x01` | i64 | unknown_01 | `0` on most items |
+| `+0x09` | i64 | unknown_09 | `0x7FFFFFFFFFFFFFFF` on most items |
+
+### Element Float Item (9 bytes)
+
+The Element Item with f32 values.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u8 | unknown_00 | `0` to `5` on most items |
+| `+0x01` | f32 | unknown_01 | `0` on most items |
+| `+0x05` | f32 | unknown_05 | `0x5F000000` (2^63 as f32) on most items |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -1602,160 +1747,146 @@ The fields after the sets depend on `type`; see Frame Event Types. On client 348
 | `+0x00` | u32 | string_count | |
 | `+0x04` | pstr[string_count] | strings | Narrow (`is_wide` `0`) on the charts checked |
 
-## Layout 1
+## Layout 4
 
-Client 1784, the layout the 1784 loader reads. The structures below differ
-from Layout 2; every other structure is the same.
+Client 3258: Layout 5 with the Layout 1 readers of two frame event kinds,
+Attack Catch (`0x04`) and the sound types `0x31` to `0x41` (Sound External
+`0x34` aside), which are Data Fields, and one parameter byte less. Every
+other structure is Layout 5's. On client 3258, 936 of the 938 charts
+extracted from it and its PcRaw file read with it to their last byte.
 
-A class chart Action has no element of its own: its Element Link names the
-element in `pc_actionchartpackagepcraw.paac`. The named fields of the Action
-Data, Element Link and Element Parameters were matched against a private
-server's per-weapon summaries for client 1784, joined by action name, on
-`elfmanaction_noweapon.paac` (Archer, 4,126 actions with a summary entry) and
-`elfaction_noweapon.paac` (Ranger, 5,046). The counts in their Notes are
-"Archer / Ranger" and come from client 1784.
+### Frame Event (variable: 20 bytes + sets and type fields)
 
-### File Layout
+The fields after the sets depend on `type`; see Frame Event Types. Layout 5's table with the sound types as Data Fields.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | char[4] | magic | ASCII `PABR` |
-| `+0x04` | u32 | version | `1`; the 1784 loader stops on any other value |
-| `+0x08` | u8 | uses_shared_tables | See Layout 2 |
-| `+0x09` | u64 | animation_count | |
-| `+0x11` | Animation[animation_count] | animations | See Animation |
-| `animations+0x00` | List Block | unknown_list_block | |
-| `unknown_list_block+0x00` | u64 | skeleton_count | |
-| `unknown_list_block+0x08` | Skeleton[skeleton_count] | skeletons | See Skeleton |
-| `skeletons+0x00` | u64 | unknown_pair_count | |
-| `skeletons+0x08` | String Pair[unknown_pair_count] | unknown_pairs | |
-| `unknown_pairs+0x00` | u64 | mesh_group_count | |
-| `unknown_pairs+0x08` | Mesh Group[mesh_group_count] | mesh_groups | See Mesh Group |
-| `mesh_groups+0x00` | u64 | effect_count | |
-| `mesh_groups+0x08` | Effect[effect_count] | effects | |
-| `effects+0x00` | u64 | unknown_entry_count | |
-| `effects+0x08` | Keyed Entry[unknown_entry_count] | unknown_entries | |
-| `unknown_entries+0x00` | u64 | unknown_row_count | |
-| `unknown_entries+0x08` | Unknown Row[unknown_row_count] | unknown_rows | |
-| `unknown_rows+0x00` | u32 | unknown_str_ref | |
-| `unknown_rows+0x04` | u32 | unknown_rows_04 | |
-| `unknown_rows+0x08` | u8 | str_ref_count | |
-| `unknown_rows+0x09` | u32[str_ref_count] | unknown_str_refs | |
-| `unknown_str_refs+0x00` | u32 | unknown_str_refs_00 | |
-| `unknown_str_refs+0x04` | Slot Entry[32] | slots | 32 entries on client 1784 |
-| `slots+0x00` | u8 | has_hit_parts | |
-| `slots+0x01` | Hit Parts if has_hit_parts = 1 | hit_parts | |
-| `hit_parts+0x00` | u64 | condition_count | |
-| `hit_parts+0x08` | Condition Record[condition_count] | conditions | |
-| `conditions+0x00` | u32 | event_count | |
-| `conditions+0x04` | Frame Event[event_count] | events | See Frame Event |
-| `events+0x00` | u64 | package_count | |
-| `events+0x08` | Package[package_count] | packages | See Package |
-| `packages+0x00` | u32 | version_end | `1` |
-| `packages+0x04` | String Table | string_table | |
-| `EOF-0x08` | u32 | table_start | Offset of the string table |
-| `EOF-0x04` | u32 | zero | Always `0` |
+| `+0x00` | u8 | type | See Frame Event Types |
+| `+0x01` | u32 | unknown_str_ref_01 | |
+| `+0x05` | u64 | base_size | `7` on every event read |
+| `+0x0D` | f32 | unknown_0d | `1.0`, `12.0`, `20.0` |
+| `+0x11` | u8 | unknown_11 | |
+| `+0x12` | u8 | unknown_12 | |
+| `+0x13` | u8 | set_count | |
+| `+0x14` | Condition Set[set_count] | sets | |
+| `sets+0x00` | Attack Fields if type = 0 or type = 155 | attack_fields | |
+| `attack_fields+0x00` | Attack Skill Fields if type = 1 | attack_skill_fields | |
+| `attack_skill_fields+0x00` | Attack Arrow Fields if type = 2 | attack_arrow_fields | |
+| `attack_arrow_fields+0x00` | Attack Arrow Skill Fields if type = 3 | attack_arrow_skill_fields | |
+| `attack_arrow_skill_fields+0x00` | Attack Catch Fields if type = 4 | attack_catch_fields | |
+| `attack_catch_fields+0x00` | Attack Throw Fields if type = 5 | attack_throw_fields | |
+| `attack_throw_fields+0x00` | Effect Fields if type = 6 | effect_fields | |
+| `effect_fields+0x00` | Effect Ground Fields if type = 7 | effect_ground_fields | |
+| `effect_ground_fields+0x00` | Switch Fields if type = 8 | switch_fields | |
+| `switch_fields+0x00` | Switch Chain Fields if type = 9 | switch_chain_fields | |
+| `switch_chain_fields+0x00` | Switch Target Fields if type = 10 | switch_target_fields | |
+| `switch_target_fields+0x00` | Switch Change Fields if type = 12 | switch_change_fields | |
+| `switch_change_fields+0x00` | Data Fields if type = 14 or type = 15 or type = 16 or type = 17 or type = 27 or type = 40 or type = 41 or type = 42 or type = 43 or type = 44 or type = 45 or type = 49 or type = 50 or type = 51 or type = 53 or type = 54 or type = 55 or type = 56 or type = 57 or type = 58 or type = 59 or type = 60 or type = 61 or type = 62 or type = 63 or type = 64 or type = 65 or type = 75 or type = 76 or type = 85 or type = 87 or type = 88 or type = 89 or type = 90 or type = 92 or type = 93 or type = 94 or type = 125 or type = 130 or type = 144 or type = 165 or type = 166 or type = 167 or type = 182 | data_fields | |
+| `data_fields+0x00` | Camera Motion Fields if type = 18 | camera_motion_fields | |
+| `camera_motion_fields+0x00` | Camera Pulse Fields if type = 19 | camera_pulse_fields | |
+| `camera_pulse_fields+0x00` | Order Fields if type = 20 or type = 21 or type = 22 | order_fields | |
+| `order_fields+0x00` | Name Fields if type = 74 or type = 179 | name_fields | |
+| `name_fields+0x00` | Bubble Fields if type = 23 | bubble_fields | |
+| `bubble_fields+0x00` | Value Fields if type = 24 or type = 30 or type = 31 or type = 77 or type = 79 or type = 81 or type = 99 or type = 100 or type = 115 or type = 117 or type = 118 or type = 158 or type = 159 or type = 168 or type = 172 or type = 178 | value_fields | |
+| `value_fields+0x00` | Two Value Fields if type = 25 or type = 26 or type = 68 or type = 69 or type = 119 or type = 138 or type = 139 or type = 173 or type = 176 or type = 177 or type = 180 | two_value_fields | |
+| `two_value_fields+0x00` | Name Data Fields if type = 28 or type = 47 or type = 66 or type = 67 or type = 164 | name_data_fields | |
+| `name_data_fields+0x00` | Sword Trail Fields if type = 29 | sword_trail_fields | |
+| `sword_trail_fields+0x00` | Mesh Fields if type = 33 or type = 34 | mesh_fields | |
+| `mesh_fields+0x00` | Jump Fields if type = 35 | jump_fields | |
+| `jump_fields+0x00` | Weapon Fields if type = 36 or type = 37 | weapon_fields | |
+| `weapon_fields+0x00` | Weapon Mesh Fields if type = 38 or type = 39 | weapon_mesh_fields | |
+| `weapon_mesh_fields+0x00` | Glitter Fields if type = 46 | glitter_fields | |
+| `glitter_fields+0x00` | Sound Kill Fields if type = 48 | sound_kill_fields | |
+| `sound_kill_fields+0x00` | Sound External Fields if type = 52 | sound_external_fields | |
+| `sound_external_fields+0x00` | Camera Fields if type = 78 or type = 80 | camera_fields | |
+| `camera_fields+0x00` | Byte Fields if type = 82 or type = 84 or type = 116 or type = 124 or type = 128 or type = 157 or type = 181 | byte_fields | |
+| `byte_fields+0x00` | Additive Fields if type = 83 | additive_fields | |
+| `additive_fields+0x00` | Two Byte Fields if type = 101 or type = 162 | two_byte_fields | |
+| `two_byte_fields+0x00` | Lua Event Fields if type = 111 | lua_event_fields | |
+| `lua_event_fields+0x00` | Decal Fields if type = 112 | decal_fields | |
+| `decal_fields+0x00` | Light Fields if type = 120 or type = 123 or type = 142 | light_fields | |
+| `light_fields+0x00` | Weather Fields if type = 121 | weather_fields | |
+| `weather_fields+0x00` | Pose Fields if type = 129 | pose_fields | |
+| `pose_fields+0x00` | Attack Bounds Fields if type = 134 | attack_bounds_fields | |
+| `attack_bounds_fields+0x00` | Cannon Predict Fields if type = 135 | cannon_predict_fields | |
+| `cannon_predict_fields+0x00` | Wave Fields if type = 137 or type = 175 | wave_fields | |
+| `wave_fields+0x00` | Model Animation Fields if type = 140 | model_animation_fields | |
+| `model_animation_fields+0x00` | Attack Skill Simple Fields if type = 145 | attack_skill_simple_fields | |
+| `attack_skill_simple_fields+0x00` | Attack Arrow Skill Simple Fields if type = 146 | attack_arrow_skill_simple_fields | |
+| `attack_arrow_skill_simple_fields+0x00` | Client Attack Fields if type = 152 | client_attack_fields | |
+| `client_attack_fields+0x00` | Grenade Fields if type = 154 | grenade_fields | |
+| `grenade_fields+0x00` | Grenade Path Fields if type = 156 | grenade_path_fields | |
+| `grenade_path_fields+0x00` | Battle FX Fields if type = 161 | battle_fx_fields | |
+| `battle_fx_fields+0x00` | Cutscene Fields if type = 169 | cutscene_fields | |
+| `cutscene_fields+0x00` | Play Animation Fields if type = 171 | play_animation_fields | |
+| `play_animation_fields+0x00` | Casting Fields if type = 108 | casting_fields | |
 
-### `pc_actionchartpackagepcraw.paac`
-
-`character/binaryactionchart/pc/pc_actionchartpackagepcraw.paac`, the shared
-tables of the class charts (1784 loader `0x1417d3200`). On client 1784 it
-holds 87,411 condition records, 299,518 frame events and 76,993 elements in
-585 groups (125,206,586 bytes).
-
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | char[4] | magic | ASCII `PABR` |
-| `+0x04` | u32 | version | `1` |
-| `+0x08` | u64 | condition_count | The records a class chart's Branch `condition_indexes` point at |
-| `+0x10` | Condition Record[condition_count] | conditions | |
-| `conditions+0x00` | u32 | event_count | |
-| `conditions+0x04` | Frame Event[event_count] | events | |
-| `events+0x00` | u64 | element_group_count | |
-| `events+0x08` | Element Group[element_group_count] | element_groups | |
-| `element_groups+0x00` | u32 | version_end | `1` |
-| `element_groups+0x04` | String Table | string_table | |
-| `EOF-0x08` | u32 | table_start | Offset of the string table |
-| `EOF-0x04` | u32 | zero | Always `0` |
-
-### Element Group (variable: 12 bytes + elements)
-
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | u32 | key | 64 of the 585 keys are `pcactionpackagename.bss` package hashes (client 1784); a class chart Action's `element_group_key` |
-| `+0x04` | u64 | element_count | |
-| `+0x0C` | Element[element_count] | elements | |
-
-### Animation (variable: 20 bytes + lists and events)
+### Attack Catch Fields (variable: 33 bytes + data)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | u32 | name_hash | |
-| `+0x04` | u32 | name_ref | |
-| `+0x08` | u32 | clip_ref | |
-| `+0x0C` | u16 | unknown_10 | |
-| `+0x0E` | bytes[24] if unknown_10 != 0 | unknown_12 | |
-| `unknown_12+0x00` | u8 | has_u32_list | |
-| `unknown_12+0x01` | U32 List if has_u32_list = 1 | unknown_u32_list | |
-| `unknown_u32_list+0x00` | u8 | has_u64_list | |
-| `unknown_u32_list+0x01` | U64 List if has_u64_list = 1 | unknown_u64_list | |
-| `unknown_u64_list+0x00` | u32 | event_count | |
-| `unknown_u64_list+0x04` | Animation Event[event_count] | events | |
+| `+0x00` | u32 | unknown_str_ref_00 | |
+| `+0x04` | u32 | unknown_str_ref_04 | |
+| `+0x08` | u32 | unknown_str_ref_08 | |
+| `+0x0C` | u32 | unknown_0c | |
+| `+0x10` | u64 | first_data_size | |
+| `+0x18` | bytes[first_data_size] | unknown_first_data | |
+| `unknown_first_data+0x00` | u32 | unknown_unknown_first_data_00 | |
+| `unknown_first_data+0x04` | u32 | unknown_unknown_first_data_04 | |
+| `unknown_first_data+0x08` | u8 | unknown_unknown_first_data_08 | |
 
-### Animation Event (28 bytes)
+### Element (variable: 84 bytes + records, items and parameters)
 
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | u32 | unknown_00 | |
-| `+0x04` | u32 | unknown_04 | |
-| `+0x08` | u16 | unknown_08 | |
-| `+0x0A` | u16 | unknown_0a | |
-| `+0x0C` | u16 | unknown_0c | |
-| `+0x0E` | u32 | mesh_ref | |
-| `+0x12` | u16 | unknown_12 | |
-| `+0x14` | u32 | unknown_14 | |
-| `+0x18` | u32 | unknown_18 | |
-
-### Skeleton (variable: 28 bytes + rows and parameters)
+Layout 5's Element with 246-byte parameters.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | u32 | unknown_00 | |
-| `+0x04` | u32 | skeleton_ref | |
-| `+0x08` | u32 | unknown_str_ref_0c | |
-| `+0x0C` | u64 | row_count | |
-| `+0x14` | Skeleton Row[row_count] | rows | |
-| `rows+0x00` | u64 | parameter_size | |
-| `rows+0x08` | bytes[parameter_size] | unknown_parameters | |
+| `+0x00` | u32 | action_name_ref | The action's name; its hash is the Action's `action_hash` |
+| `+0x04` | u32 | animation_ref | The name of an Animation of the same chart |
+| `+0x08` | u32[11] | unknown_str_refs_08 | |
+| `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
+| `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
+| `+0x40` | Element Record[record_count] | records | |
+| `records+0x00` | u32 | first_item_count | |
+| `records+0x04` | Element Float Item[first_item_count] | unknown_first_items | |
+| `unknown_first_items+0x00` | u32 | item_count | |
+| `unknown_first_items+0x04` | Element Item[item_count] | unknown_items | |
+| `unknown_items+0x00` | u32 | third_item_count | `1` on 102,732 of the 102,748 (client 3537 PcRaw file) |
+| `unknown_items+0x04` | Element Float Item[third_item_count] | unknown_third_items | |
+| `unknown_third_items+0x00` | u64 | parameter_size | `247` on all 102,748 (client 3537 PcRaw file); 337, 242, 245 and 246 in Layouts 1 to 4 |
+| `unknown_third_items+0x08` | Element Parameters if parameter_size = 246 | parameters | |
+| `parameters+0x00` | bytes[parameter_size] if parameter_size != 246 | unknown_parameters | |
 
-### Mesh Group (variable: 20 bytes + parts and parameters)
+### Element Parameters (246 bytes)
 
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | u32 | unknown_00 | |
-| `+0x04` | u64 | part_count | |
-| `+0x0C` | Mesh Part[part_count] | parts | |
-| `parts+0x00` | u64 | parameter_size | |
-| `parts+0x08` | bytes[parameter_size] | unknown_parameters | |
-
-### Slot (100 bytes)
-
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | u32[8] | unknown_00 | |
-| `+0x20` | u8[32] | unknown_20 | |
-| `+0x40` | u8[32] | unknown_4a | |
-| `+0x60` | u8[4] | unknown_74 | |
-
-### Hit Part (25 bytes)
+Layout 5's Element Parameters one byte shorter: the byte Layout 5 has at `0xEF` is not there. Between the client 1784 and 3258 PcRaw files (27,777 elements shared), each named field holds the Layout 1 value on 26,385 (`navigation_type`) to 27,769 (`rotation`) of them.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | u32 | bone_ref | |
-| `+0x04` | f32 | unknown_04 | |
-| `+0x08` | bytes[12] | unknown_08 | |
-| `+0x14` | u32 | unknown_14 | |
-| `+0x18` | u8 | unknown_18 | |
+| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x08` | f32 | rotation | |
+| `+0x0C` | bytes[80] | unknown_0c | |
+| `+0x5C` | u16 | skill_no | |
+| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x62` | i32 | apply_sp | |
+| `+0x66` | bytes[71] | unknown_66 | |
+| `+0xAD` | u8 | action_type | |
+| `+0xAE` | u8 | move_direction | |
+| `+0xAF` | u8 | sp_use_type | |
+| `+0xB0` | bytes[4] | unknown_b0 | |
+| `+0xB4` | u8 | apply_speed_buff_type | |
+| `+0xB5` | bytes[27] | unknown_b5 | |
+| `+0xD0` | u8 | navigation_type | |
+| `+0xD1` | bytes[11] | unknown_d1 | |
+| `+0xDC` | u8 | item_access_level | |
+| `+0xDD` | bytes[25] | unknown_dd | |
+
+## Layout 3
+
+Client 2919: Layout 4 with three u8 in the Package head, a 19-byte Element
+Link, the Layout 1 readers of Effect, Effect Ground and StartCasting, and one
+parameter byte less. On client 2919, 918 of the 920 charts extracted from it
+and its PcRaw file read with it to their last byte.
 
 ### Package (variable: 151 bytes + groups, branches and actions)
 
@@ -1769,7 +1900,7 @@ holds 87,411 condition records, 299,518 frame events and 76,993 elements in
 | `+0x32` | u16 | unknown_32 | |
 | `+0x34` | u8 | unknown_34 | |
 | `+0x35` | u8 | unknown_35 | |
-| `+0x36` | u8 | unknown_after_unknown_35 | One of the three u8 here is gone on client 3483; which one is not known |
+| `+0x36` | u8 | unknown_after_unknown_35 | One of the three u8 here is gone by client 3258; which one is not known |
 | `+0x37` | u32 | unknown_36 | |
 | `+0x3B` | u64 | key_group_count | |
 | `+0x43` | Key Group[key_group_count] | key_groups | |
@@ -1809,15 +1940,6 @@ holds 87,411 condition records, 299,518 frame events and 76,993 elements in
 | `unknown_first_data+0x0A` | Element Link if second_data_size = 19 | element_link | |
 | `element_link+0x00` | bytes[second_data_size] if second_data_size != 19 | unknown_second_data | |
 
-### Action Data (16 bytes)
-
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | f32 | move_speed | The summary's `MoveSpeed` on 439 of 492 / 458 of 509 |
-| `+0x04` | f32 | move_speed_dup | Same value as `move_speed` on all 38,937 actions |
-| `+0x08` | f32 | frame_count | The action's length in frames at 30 fps: `frame_count * 1000 / 30` is the summary's `TotalFrame` in ms, within 1, on 4,038 of 4,126 / 4,901 of 5,046 |
-| `+0x0C` | u32 | unknown_0c | `0` on 20,476 of the 38,937 |
-
 ### Element Link (19 bytes)
 
 | Offset | Type | Field | Notes |
@@ -1827,6 +1949,391 @@ holds 87,411 condition records, 299,518 frame events and 76,993 elements in
 | `+0x08` | u32 | weapon_type | The summary's `WeaponType` on 1,333 of 1,333 / 2,224 of 2,224 |
 | `+0x0C` | u32 | element_group_key | The `key` of the Element Group in `pc_actionchartpackagepcraw.paac` |
 | `+0x10` | bytes[3] | unknown_10 | `0` on all 38,937 |
+
+### Frame Event (variable: 20 bytes + sets and type fields)
+
+The fields after the sets depend on `type`; see Frame Event Types. Layout 4's table with StartCasting (`0x6C`) as Value Fields.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u8 | type | See Frame Event Types |
+| `+0x01` | u32 | unknown_str_ref_01 | |
+| `+0x05` | u64 | base_size | `7` on every event read |
+| `+0x0D` | f32 | unknown_0d | `1.0`, `12.0`, `20.0` |
+| `+0x11` | u8 | unknown_11 | |
+| `+0x12` | u8 | unknown_12 | |
+| `+0x13` | u8 | set_count | |
+| `+0x14` | Condition Set[set_count] | sets | |
+| `sets+0x00` | Attack Fields if type = 0 or type = 155 | attack_fields | |
+| `attack_fields+0x00` | Attack Skill Fields if type = 1 | attack_skill_fields | |
+| `attack_skill_fields+0x00` | Attack Arrow Fields if type = 2 | attack_arrow_fields | |
+| `attack_arrow_fields+0x00` | Attack Arrow Skill Fields if type = 3 | attack_arrow_skill_fields | |
+| `attack_arrow_skill_fields+0x00` | Attack Catch Fields if type = 4 | attack_catch_fields | |
+| `attack_catch_fields+0x00` | Attack Throw Fields if type = 5 | attack_throw_fields | |
+| `attack_throw_fields+0x00` | Effect Fields if type = 6 | effect_fields | |
+| `effect_fields+0x00` | Effect Ground Fields if type = 7 | effect_ground_fields | |
+| `effect_ground_fields+0x00` | Switch Fields if type = 8 | switch_fields | |
+| `switch_fields+0x00` | Switch Chain Fields if type = 9 | switch_chain_fields | |
+| `switch_chain_fields+0x00` | Switch Target Fields if type = 10 | switch_target_fields | |
+| `switch_target_fields+0x00` | Switch Change Fields if type = 12 | switch_change_fields | |
+| `switch_change_fields+0x00` | Data Fields if type = 14 or type = 15 or type = 16 or type = 17 or type = 27 or type = 40 or type = 41 or type = 42 or type = 43 or type = 44 or type = 45 or type = 49 or type = 50 or type = 51 or type = 53 or type = 54 or type = 55 or type = 56 or type = 57 or type = 58 or type = 59 or type = 60 or type = 61 or type = 62 or type = 63 or type = 64 or type = 65 or type = 75 or type = 76 or type = 85 or type = 87 or type = 88 or type = 89 or type = 90 or type = 92 or type = 93 or type = 94 or type = 125 or type = 130 or type = 144 or type = 165 or type = 166 or type = 167 or type = 182 | data_fields | |
+| `data_fields+0x00` | Camera Motion Fields if type = 18 | camera_motion_fields | |
+| `camera_motion_fields+0x00` | Camera Pulse Fields if type = 19 | camera_pulse_fields | |
+| `camera_pulse_fields+0x00` | Order Fields if type = 20 or type = 21 or type = 22 | order_fields | |
+| `order_fields+0x00` | Name Fields if type = 74 or type = 179 | name_fields | |
+| `name_fields+0x00` | Bubble Fields if type = 23 | bubble_fields | |
+| `bubble_fields+0x00` | Value Fields if type = 24 or type = 30 or type = 31 or type = 77 or type = 79 or type = 81 or type = 99 or type = 100 or type = 108 or type = 115 or type = 117 or type = 118 or type = 158 or type = 159 or type = 168 or type = 172 or type = 178 | value_fields | |
+| `value_fields+0x00` | Two Value Fields if type = 25 or type = 26 or type = 68 or type = 69 or type = 119 or type = 138 or type = 139 or type = 173 or type = 176 or type = 177 or type = 180 | two_value_fields | |
+| `two_value_fields+0x00` | Name Data Fields if type = 28 or type = 47 or type = 66 or type = 67 or type = 164 | name_data_fields | |
+| `name_data_fields+0x00` | Sword Trail Fields if type = 29 | sword_trail_fields | |
+| `sword_trail_fields+0x00` | Mesh Fields if type = 33 or type = 34 | mesh_fields | |
+| `mesh_fields+0x00` | Jump Fields if type = 35 | jump_fields | |
+| `jump_fields+0x00` | Weapon Fields if type = 36 or type = 37 | weapon_fields | |
+| `weapon_fields+0x00` | Weapon Mesh Fields if type = 38 or type = 39 | weapon_mesh_fields | |
+| `weapon_mesh_fields+0x00` | Glitter Fields if type = 46 | glitter_fields | |
+| `glitter_fields+0x00` | Sound Kill Fields if type = 48 | sound_kill_fields | |
+| `sound_kill_fields+0x00` | Sound External Fields if type = 52 | sound_external_fields | |
+| `sound_external_fields+0x00` | Camera Fields if type = 78 or type = 80 | camera_fields | |
+| `camera_fields+0x00` | Byte Fields if type = 82 or type = 84 or type = 116 or type = 124 or type = 128 or type = 157 or type = 181 | byte_fields | |
+| `byte_fields+0x00` | Additive Fields if type = 83 | additive_fields | |
+| `additive_fields+0x00` | Two Byte Fields if type = 101 or type = 162 | two_byte_fields | |
+| `two_byte_fields+0x00` | Lua Event Fields if type = 111 | lua_event_fields | |
+| `lua_event_fields+0x00` | Decal Fields if type = 112 | decal_fields | |
+| `decal_fields+0x00` | Light Fields if type = 120 or type = 123 or type = 142 | light_fields | |
+| `light_fields+0x00` | Weather Fields if type = 121 | weather_fields | |
+| `weather_fields+0x00` | Pose Fields if type = 129 | pose_fields | |
+| `pose_fields+0x00` | Attack Bounds Fields if type = 134 | attack_bounds_fields | |
+| `attack_bounds_fields+0x00` | Cannon Predict Fields if type = 135 | cannon_predict_fields | |
+| `cannon_predict_fields+0x00` | Wave Fields if type = 137 or type = 175 | wave_fields | |
+| `wave_fields+0x00` | Model Animation Fields if type = 140 | model_animation_fields | |
+| `model_animation_fields+0x00` | Attack Skill Simple Fields if type = 145 | attack_skill_simple_fields | |
+| `attack_skill_simple_fields+0x00` | Attack Arrow Skill Simple Fields if type = 146 | attack_arrow_skill_simple_fields | |
+| `attack_arrow_skill_simple_fields+0x00` | Client Attack Fields if type = 152 | client_attack_fields | |
+| `client_attack_fields+0x00` | Grenade Fields if type = 154 | grenade_fields | |
+| `grenade_fields+0x00` | Grenade Path Fields if type = 156 | grenade_path_fields | |
+| `grenade_path_fields+0x00` | Battle FX Fields if type = 161 | battle_fx_fields | |
+| `battle_fx_fields+0x00` | Cutscene Fields if type = 169 | cutscene_fields | |
+| `cutscene_fields+0x00` | Play Animation Fields if type = 171 | play_animation_fields | |
+
+### Effect Fields (variable: 2 bytes + data)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | Effect Data | effect | |
+| `effect+0x00` | u8 | unknown_effect_00 | |
+| `effect+0x01` | u8 | unknown_effect_01 | |
+
+### Effect Ground Fields (variable: 10 bytes + data)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | Effect Data | effect | |
+| `effect+0x00` | u8 | unknown_effect_00 | |
+| `effect+0x01` | u8 | unknown_effect_01 | |
+| `effect+0x02` | u32 | unknown_effect_02 | |
+| `effect+0x06` | u32 | unknown_effect_06 | |
+
+### Element (variable: 84 bytes + records, items and parameters)
+
+Layout 5's Element with 245-byte parameters.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | action_name_ref | The action's name; its hash is the Action's `action_hash` |
+| `+0x04` | u32 | animation_ref | The name of an Animation of the same chart |
+| `+0x08` | u32[11] | unknown_str_refs_08 | |
+| `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
+| `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
+| `+0x40` | Element Record[record_count] | records | |
+| `records+0x00` | u32 | first_item_count | |
+| `records+0x04` | Element Float Item[first_item_count] | unknown_first_items | |
+| `unknown_first_items+0x00` | u32 | item_count | |
+| `unknown_first_items+0x04` | Element Item[item_count] | unknown_items | |
+| `unknown_items+0x00` | u32 | third_item_count | `1` on 102,732 of the 102,748 (client 3537 PcRaw file) |
+| `unknown_items+0x04` | Element Float Item[third_item_count] | unknown_third_items | |
+| `unknown_third_items+0x00` | u64 | parameter_size | `247` on all 102,748 (client 3537 PcRaw file); 337, 242, 245 and 246 in Layouts 1 to 4 |
+| `unknown_third_items+0x08` | Element Parameters if parameter_size = 245 | parameters | |
+| `parameters+0x00` | bytes[parameter_size] if parameter_size != 245 | unknown_parameters | |
+
+### Element Parameters (245 bytes)
+
+Layout 4's Element Parameters one byte shorter, at `0xEE`. Between the client 1784 and 2919 PcRaw files (27,995 elements shared), each named field holds the Layout 1 value on 27,074 (`apply_speed_buff_type`) to 27,988 (`rotation`) of them.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x08` | f32 | rotation | |
+| `+0x0C` | bytes[80] | unknown_0c | |
+| `+0x5C` | u16 | skill_no | |
+| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x62` | i32 | apply_sp | |
+| `+0x66` | bytes[71] | unknown_66 | |
+| `+0xAD` | u8 | action_type | |
+| `+0xAE` | u8 | move_direction | |
+| `+0xAF` | u8 | sp_use_type | |
+| `+0xB0` | bytes[4] | unknown_b0 | |
+| `+0xB4` | u8 | apply_speed_buff_type | |
+| `+0xB5` | bytes[27] | unknown_b5 | |
+| `+0xD0` | u8 | navigation_type | |
+| `+0xD1` | bytes[11] | unknown_d1 | |
+| `+0xDC` | u8 | item_access_level | |
+| `+0xDD` | bytes[24] | unknown_dd | |
+
+## Layout 2
+
+Client 2335: Layout 3 without the `DEFAULT` group strings, with 32 Slot
+Entries, the Layout 1 readers of every frame event but the Order and Sound
+Kill types and the types after `0xAB`, an Element without item lists and
+242-byte parameters. On client 2335, 885 of the 887 charts extracted from it
+and its PcRaw file read with it to their last byte.
+
+### File Layout
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | char[4] | magic | ASCII `PABR` |
+| `+0x04` | u32 | version | `1`; the 1784 loader stops on any other value |
+| `+0x08` | u8 | uses_shared_tables | See Layout 5 |
+| `+0x09` | u64 | animation_count | |
+| `+0x11` | Animation[animation_count] | animations | See Animation |
+| `animations+0x00` | List Block | unknown_list_block | |
+| `unknown_list_block+0x00` | u64 | skeleton_count | |
+| `unknown_list_block+0x08` | Skeleton[skeleton_count] | skeletons | See Skeleton |
+| `skeletons+0x00` | u64 | unknown_pair_count | |
+| `skeletons+0x08` | String Pair[unknown_pair_count] | unknown_pairs | |
+| `unknown_pairs+0x00` | u64 | mesh_group_count | |
+| `unknown_pairs+0x08` | Mesh Group[mesh_group_count] | mesh_groups | See Mesh Group |
+| `mesh_groups+0x00` | u64 | effect_count | |
+| `mesh_groups+0x08` | Effect[effect_count] | effects | |
+| `effects+0x00` | u64 | unknown_entry_count | |
+| `effects+0x08` | Keyed Entry[unknown_entry_count] | unknown_entries | |
+| `unknown_entries+0x00` | u64 | unknown_row_count | |
+| `unknown_entries+0x08` | Unknown Row[unknown_row_count] | unknown_rows | |
+| `unknown_rows+0x00` | u32 | unknown_str_ref | |
+| `unknown_rows+0x04` | u32 | unknown_rows_04 | |
+| `unknown_rows+0x08` | u8 | str_ref_count | |
+| `unknown_rows+0x09` | u32[str_ref_count] | unknown_str_refs | |
+| `unknown_str_refs+0x00` | u32 | unknown_str_refs_00 | |
+| `unknown_str_refs+0x04` | Slot Entry[32] | slots | 32 entries on client 1784 |
+| `slots+0x00` | u8 | has_hit_parts | |
+| `slots+0x01` | Hit Parts if has_hit_parts = 1 | hit_parts | |
+| `hit_parts+0x00` | u64 | condition_count | |
+| `hit_parts+0x08` | Condition Record[condition_count] | conditions | |
+| `conditions+0x00` | u32 | event_count | |
+| `conditions+0x04` | Frame Event[event_count] | events | See Frame Event |
+| `events+0x00` | u64 | package_count | |
+| `events+0x08` | Package[package_count] | packages | See Package |
+| `packages+0x00` | u32 | version_end | `1` |
+| `packages+0x04` | String Table | string_table | |
+| `EOF-0x08` | u32 | table_start | Offset of the string table |
+| `EOF-0x04` | u32 | zero | Always `0` |
+
+### Animation (variable: 20 bytes + lists and events)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | name_hash | |
+| `+0x04` | u32 | name_ref | |
+| `+0x08` | u32 | clip_ref | |
+| `+0x0C` | u16 | unknown_10 | |
+| `+0x0E` | bytes[24] if unknown_10 != 0 | unknown_12 | |
+| `unknown_12+0x00` | u8 | has_u32_list | |
+| `unknown_12+0x01` | U32 List if has_u32_list = 1 | unknown_u32_list | |
+| `unknown_u32_list+0x00` | u8 | has_u64_list | |
+| `unknown_u32_list+0x01` | U64 List if has_u64_list = 1 | unknown_u64_list | |
+| `unknown_u64_list+0x00` | u32 | event_count | |
+| `unknown_u64_list+0x04` | Animation Event[event_count] | events | |
+
+### Skeleton (variable: 28 bytes + rows and parameters)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | unknown_00 | |
+| `+0x04` | u32 | skeleton_ref | |
+| `+0x08` | u32 | unknown_str_ref_0c | |
+| `+0x0C` | u64 | row_count | |
+| `+0x14` | Skeleton Row[row_count] | rows | |
+| `rows+0x00` | u64 | parameter_size | |
+| `rows+0x08` | bytes[parameter_size] | unknown_parameters | |
+
+### Mesh Group (variable: 20 bytes + parts and parameters)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | unknown_00 | |
+| `+0x04` | u64 | part_count | |
+| `+0x0C` | Mesh Part[part_count] | parts | |
+| `parts+0x00` | u64 | parameter_size | |
+| `parts+0x08` | bytes[parameter_size] | unknown_parameters | |
+
+### Slot (100 bytes)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32[8] | unknown_00 | |
+| `+0x20` | u8[32] | unknown_20 | |
+| `+0x40` | u8[32] | unknown_4a | |
+| `+0x60` | u8[4] | unknown_74 | |
+
+### Frame Event (variable: 20 bytes + sets and type fields)
+
+The fields after the sets depend on `type`; see Frame Event Types. Layout 3's table with Attack Bounds (`0x86`) as Data Fields.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u8 | type | See Frame Event Types |
+| `+0x01` | u32 | unknown_str_ref_01 | |
+| `+0x05` | u64 | base_size | `7` on every event read |
+| `+0x0D` | f32 | unknown_0d | `1.0`, `12.0`, `20.0` |
+| `+0x11` | u8 | unknown_11 | |
+| `+0x12` | u8 | unknown_12 | |
+| `+0x13` | u8 | set_count | |
+| `+0x14` | Condition Set[set_count] | sets | |
+| `sets+0x00` | Attack Fields if type = 0 or type = 155 | attack_fields | |
+| `attack_fields+0x00` | Attack Skill Fields if type = 1 | attack_skill_fields | |
+| `attack_skill_fields+0x00` | Attack Arrow Fields if type = 2 | attack_arrow_fields | |
+| `attack_arrow_fields+0x00` | Attack Arrow Skill Fields if type = 3 | attack_arrow_skill_fields | |
+| `attack_arrow_skill_fields+0x00` | Attack Catch Fields if type = 4 | attack_catch_fields | |
+| `attack_catch_fields+0x00` | Attack Throw Fields if type = 5 | attack_throw_fields | |
+| `attack_throw_fields+0x00` | Effect Fields if type = 6 | effect_fields | |
+| `effect_fields+0x00` | Effect Ground Fields if type = 7 | effect_ground_fields | |
+| `effect_ground_fields+0x00` | Switch Fields if type = 8 | switch_fields | |
+| `switch_fields+0x00` | Switch Chain Fields if type = 9 | switch_chain_fields | |
+| `switch_chain_fields+0x00` | Switch Target Fields if type = 10 | switch_target_fields | |
+| `switch_target_fields+0x00` | Switch Change Fields if type = 12 | switch_change_fields | |
+| `switch_change_fields+0x00` | Data Fields if type = 14 or type = 15 or type = 16 or type = 17 or type = 27 or type = 40 or type = 41 or type = 42 or type = 43 or type = 44 or type = 45 or type = 49 or type = 50 or type = 51 or type = 53 or type = 54 or type = 55 or type = 56 or type = 57 or type = 58 or type = 59 or type = 60 or type = 61 or type = 62 or type = 63 or type = 64 or type = 65 or type = 75 or type = 76 or type = 85 or type = 87 or type = 88 or type = 89 or type = 90 or type = 92 or type = 93 or type = 94 or type = 125 or type = 130 or type = 134 or type = 144 or type = 165 or type = 166 or type = 167 or type = 182 | data_fields | |
+| `data_fields+0x00` | Camera Motion Fields if type = 18 | camera_motion_fields | |
+| `camera_motion_fields+0x00` | Camera Pulse Fields if type = 19 | camera_pulse_fields | |
+| `camera_pulse_fields+0x00` | Order Fields if type = 20 or type = 21 or type = 22 | order_fields | |
+| `order_fields+0x00` | Name Fields if type = 74 or type = 179 | name_fields | |
+| `name_fields+0x00` | Bubble Fields if type = 23 | bubble_fields | |
+| `bubble_fields+0x00` | Value Fields if type = 24 or type = 30 or type = 31 or type = 77 or type = 79 or type = 81 or type = 99 or type = 100 or type = 108 or type = 115 or type = 117 or type = 118 or type = 158 or type = 159 or type = 168 or type = 172 or type = 178 | value_fields | |
+| `value_fields+0x00` | Two Value Fields if type = 25 or type = 26 or type = 68 or type = 69 or type = 119 or type = 138 or type = 139 or type = 173 or type = 176 or type = 177 or type = 180 | two_value_fields | |
+| `two_value_fields+0x00` | Name Data Fields if type = 28 or type = 47 or type = 66 or type = 67 or type = 164 | name_data_fields | |
+| `name_data_fields+0x00` | Sword Trail Fields if type = 29 | sword_trail_fields | |
+| `sword_trail_fields+0x00` | Mesh Fields if type = 33 or type = 34 | mesh_fields | |
+| `mesh_fields+0x00` | Jump Fields if type = 35 | jump_fields | |
+| `jump_fields+0x00` | Weapon Fields if type = 36 or type = 37 | weapon_fields | |
+| `weapon_fields+0x00` | Weapon Mesh Fields if type = 38 or type = 39 | weapon_mesh_fields | |
+| `weapon_mesh_fields+0x00` | Glitter Fields if type = 46 | glitter_fields | |
+| `glitter_fields+0x00` | Sound Kill Fields if type = 48 | sound_kill_fields | |
+| `sound_kill_fields+0x00` | Sound External Fields if type = 52 | sound_external_fields | |
+| `sound_external_fields+0x00` | Camera Fields if type = 78 or type = 80 | camera_fields | |
+| `camera_fields+0x00` | Byte Fields if type = 82 or type = 84 or type = 116 or type = 124 or type = 128 or type = 157 or type = 181 | byte_fields | |
+| `byte_fields+0x00` | Additive Fields if type = 83 | additive_fields | |
+| `additive_fields+0x00` | Two Byte Fields if type = 101 or type = 162 | two_byte_fields | |
+| `two_byte_fields+0x00` | Lua Event Fields if type = 111 | lua_event_fields | |
+| `lua_event_fields+0x00` | Decal Fields if type = 112 | decal_fields | |
+| `decal_fields+0x00` | Light Fields if type = 120 or type = 123 or type = 142 | light_fields | |
+| `light_fields+0x00` | Weather Fields if type = 121 | weather_fields | |
+| `weather_fields+0x00` | Pose Fields if type = 129 | pose_fields | |
+| `pose_fields+0x00` | Cannon Predict Fields if type = 135 | cannon_predict_fields | |
+| `cannon_predict_fields+0x00` | Wave Fields if type = 137 or type = 175 | wave_fields | |
+| `wave_fields+0x00` | Model Animation Fields if type = 140 | model_animation_fields | |
+| `model_animation_fields+0x00` | Attack Skill Simple Fields if type = 145 | attack_skill_simple_fields | |
+| `attack_skill_simple_fields+0x00` | Attack Arrow Skill Simple Fields if type = 146 | attack_arrow_skill_simple_fields | |
+| `attack_arrow_skill_simple_fields+0x00` | Client Attack Fields if type = 152 | client_attack_fields | |
+| `client_attack_fields+0x00` | Grenade Fields if type = 154 | grenade_fields | |
+| `grenade_fields+0x00` | Grenade Path Fields if type = 156 | grenade_path_fields | |
+| `grenade_path_fields+0x00` | Battle FX Fields if type = 161 | battle_fx_fields | |
+| `battle_fx_fields+0x00` | Cutscene Fields if type = 169 | cutscene_fields | |
+| `cutscene_fields+0x00` | Play Animation Fields if type = 171 | play_animation_fields | |
+
+### Battle FX Fields (16 bytes)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | bytes[12] | unknown_00 | |
+| `+0x0C` | u32 | unknown_0c | |
+
+### Model Animation Fields (28 bytes)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | unknown_str_ref_00 | |
+| `+0x04` | u32 | unknown_str_ref_04 | |
+| `+0x08` | u32 | unknown_08 | |
+| `+0x0C` | u32 | unknown_0c | |
+| `+0x10` | u32 | unknown_10 | |
+| `+0x14` | u32 | unknown_14 | |
+| `+0x18` | u32 | unknown_18 | |
+
+### Element (variable: 72 bytes + records and parameters)
+
+Layout 5's Element without the three item lists, with 242-byte parameters.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | action_name_ref | The action's name; its hash is the Action's `action_hash` |
+| `+0x04` | u32 | animation_ref | The name of an Animation of the same chart |
+| `+0x08` | u32[11] | unknown_str_refs_08 | |
+| `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
+| `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
+| `+0x40` | Element Record[record_count] | records | |
+| `records+0x00` | u64 | parameter_size | `247` on all 102,748 (client 3537 PcRaw file); 337, 242, 245 and 246 in Layouts 1 to 4 |
+| `records+0x08` | Element Parameters if parameter_size = 242 | parameters | |
+| `parameters+0x00` | bytes[parameter_size] if parameter_size != 242 | unknown_parameters | |
+
+### Element Parameters (242 bytes)
+
+Layout 3's Element Parameters with four bytes less inside `unknown_66` and two more inside `unknown_b0`. Between the client 1784 and 2335 PcRaw files (30,139 elements shared), each named field holds the Layout 1 value on 29,182 (`item_access_level`) to 30,137 (`rotation`) of them.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x08` | f32 | rotation | |
+| `+0x0C` | bytes[80] | unknown_0c | |
+| `+0x5C` | u16 | skill_no | |
+| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x62` | i32 | apply_sp | |
+| `+0x66` | bytes[67] | unknown_66 | |
+| `+0xA9` | u8 | action_type | |
+| `+0xAA` | u8 | move_direction | |
+| `+0xAB` | u8 | sp_use_type | |
+| `+0xAC` | bytes[6] | unknown_b0 | |
+| `+0xB2` | u8 | apply_speed_buff_type | |
+| `+0xB3` | bytes[25] | unknown_b5 | |
+| `+0xCC` | u8 | navigation_type | |
+| `+0xCD` | bytes[11] | unknown_d1 | |
+| `+0xD8` | u8 | item_access_level | |
+| `+0xD9` | bytes[25] | unknown_dd | |
+
+## Layout 1
+
+Client 1784, the layout the 1784 loader reads. The structures below differ
+from Layout 2; every other structure is the same.
+
+A class chart Action has no element of its own: its Element Link names the
+element in `pc_actionchartpackagepcraw.paac`. The named fields of the Action
+Data (Layout 5), Element Link (Layout 3) and Element Parameters were matched against a private
+server's per-weapon summaries for client 1784, joined by action name, on
+`elfmanaction_noweapon.paac` (Archer, 4,126 actions with a summary entry) and
+`elfaction_noweapon.paac` (Ranger, 5,046). The counts in their Notes are
+"Archer / Ranger" and come from client 1784.
+
+### Animation Event (28 bytes)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | unknown_00 | |
+| `+0x04` | u32 | unknown_04 | |
+| `+0x08` | u16 | unknown_08 | |
+| `+0x0A` | u16 | unknown_0a | |
+| `+0x0C` | u16 | unknown_0c | |
+| `+0x0E` | u32 | mesh_ref | |
+| `+0x12` | u16 | unknown_12 | |
+| `+0x14` | u32 | unknown_14 | |
+| `+0x18` | u32 | unknown_18 | |
+
+### Hit Part (25 bytes)
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u32 | bone_ref | |
+| `+0x04` | f32 | unknown_04 | |
+| `+0x08` | bytes[12] | unknown_08 | |
+| `+0x14` | u32 | unknown_14 | |
+| `+0x18` | u8 | unknown_18 | |
 
 ### Frame Event (variable: 20 bytes + sets and type fields)
 
@@ -1889,24 +2396,6 @@ The fields after the sets depend on `type`; see Frame Event Types.
 | `grenade_path_fields+0x00` | Battle FX Fields if type = 161 | battle_fx_fields | |
 | `battle_fx_fields+0x00` | Cutscene Fields if type = 169 | cutscene_fields | |
 | `cutscene_fields+0x00` | Play Animation Fields if type = 171 | play_animation_fields | |
-
-### Effect Fields (variable: 2 bytes + data)
-
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | Effect Data | effect | |
-| `effect+0x00` | u8 | unknown_effect_00 | |
-| `effect+0x01` | u8 | unknown_effect_01 | |
-
-### Effect Ground Fields (variable: 10 bytes + data)
-
-| Offset | Type | Field | Notes |
-| --- | --- | --- | --- |
-| `+0x00` | Effect Data | effect | |
-| `effect+0x00` | u8 | unknown_effect_00 | |
-| `effect+0x01` | u8 | unknown_effect_01 | |
-| `effect+0x02` | u32 | unknown_effect_02 | |
-| `effect+0x06` | u32 | unknown_effect_06 | |
 
 ### Element (variable: 80 bytes + records and parameters)
 
@@ -1992,201 +2481,227 @@ The 1784 client names the classes (`ge::ActionChart_FrameEvent_*`, 172
 types from `0x00` to `0xAB`). Client 3483 uses the same ids: on 312 charts
 whose event lists have the same length on both clients, every event of
 client 3483 starts with the type of the event at the same place on client
-1784. Five readers changed between the two clients (Effect, Effect Ground,
-the sound types, Sound Kill and Attack Bounds); the other types checked on
-client 3483 have the 1784 fields. A type with no events in the last column
-is not checked on client 3483.
+1784. Layout 5 changed ten readers (Attack Catch, Effect, Effect Ground,
+the three Order types, Sound Kill, the sound types, StartCasting, Attack
+Bounds, Model Animation and Set Battle FX) and added twelve types after
+`0xAB`, which have no 1784 class name. The other types with events in the
+last column have the 1784 fields; a type with no events there is not checked
+in Layout 5. The layouts between took the changes in steps: Layout 2
+(client 2335) has the Order and Sound Kill readers and the types after
+`0xAB`, Layout 3 (client 2919) also Attack Bounds, Model Animation and Set
+Battle FX, Layout 4 (client 3258) also Effect, Effect Ground and
+StartCasting, and Layout 5 Attack Catch and the sound types.
 
-The fields on client 1784 are the 1784 loader's, and the 1784 PcRaw file
-and 724 of the 728 class and object charts of that client read with them
-to their last byte (see Notes for the other four).
+The Layout 1 fields are the 1784 loader's, and the 1784 PcRaw file and 724
+of the 728 class and object charts of that client read with them to their
+last byte (see Notes for the other four). The Layout 5 fields read the
+client 3537 PcRaw file and 8,088 of the 8,104 charts of that client to their
+last byte; the last column counts the events of those files.
 
-| Type | Class (1784 client) | Fields on client 1784 | Fields on client 3483 | Events in the 1784 PcRaw file | Events checked on client 3483 |
+| Type | Class (1784 client) | Layout 1 fields | Layout 5 fields | Events in the 1784 PcRaw file | Events on client 3537 |
 | --- | --- | --- | --- | --- | --- |
-| `0x00` | `ge::ActionChart_FrameEvent_Attack` | Attack Fields | Attack Fields | 1,081 | 4 |
-| `0x01` | `ge::ActionChart_FrameEvent_AttackSkill` | Attack Skill Fields | Attack Skill Fields | 98,088 | 424 |
-| `0x02` | `ge::ActionChart_FrameEvent_AttackArrow` | Attack Arrow Fields | Attack Arrow Fields | 686 | 0 |
-| `0x03` | `ge::ActionChart_FrameEvent_AttackArrowSkill` | Attack Arrow Skill Fields | Attack Arrow Skill Fields | 20,606 | 45 |
-| `0x04` | `ge::ActionChart_FrameEvent_AttackCatch` | Attack Catch Fields | Attack Catch Fields | 88 | 0 |
-| `0x05` | `ge::ActionChart_FrameEvent_AttackThrow` | Attack Throw Fields | Attack Throw Fields | 42 | 0 |
-| `0x06` | `ge::ActionChart_FrameEvent_Effect` | Effect Fields | Effect Fields | 93,658 | 3,786 |
-| `0x07` | `ge::ActionChart_FrameEvent_EffectGround` | Effect Ground Fields | Effect Ground Fields | 199 | 95 |
-| `0x08` | `ge::ActionChart_FrameEvent_EffectSwitch` | Switch Fields | Switch Fields | 3,100 | 217 |
-| `0x09` | `ge::ActionChart_FrameEvent_EffectSwitchChain` | Switch Chain Fields | Switch Chain Fields | 498 | 0 |
-| `0x0A` | `ge::ActionChart_FrameEvent_EffectSwitchTarget` | Switch Target Fields | Switch Target Fields | 18 | 0 |
-| `0x0B` | `ge::ActionChart_FrameEvent_EffectSwitchTargetAllOff` | none | none | 3 | 0 |
-| `0x0C` | `ge::ActionChart_FrameEvent_EffectSwitchChange` | Switch Change Fields | Switch Change Fields | 0 | 0 |
-| `0x0D` | `ge::ActionChart_FrameEvent_EffectSwitchAllOff` | none | none | 1 | 0 |
-| `0x0E` | `ge::ActionChart_FrameEvent_CharacterEffect` | Data Fields | Data Fields | 6,418 | 482 |
-| `0x0F` | `ge::ActionChart_FrameEvent_GrassShake` | Data Fields | Data Fields | 102 | 0 |
-| `0x10` | `ge::ActionChart_FrameEvent_CameraShake` | Data Fields | Data Fields | 6,073 | 435 |
-| `0x11` | `ge::ActionChart_FrameEvent_CameraDirShake` | Data Fields | Data Fields | 44 | 17 |
-| `0x12` | `ge::ActionChart_FrameEvent_CameraMotion` | Camera Motion Fields | Camera Motion Fields | 26 | 0 |
+| `0x00` | `ge::ActionChart_FrameEvent_Attack` | Attack Fields | Attack Fields | 1,081 | 4,055 |
+| `0x01` | `ge::ActionChart_FrameEvent_AttackSkill` | Attack Skill Fields | Attack Skill Fields | 98,088 | 143,632 |
+| `0x02` | `ge::ActionChart_FrameEvent_AttackArrow` | Attack Arrow Fields | Attack Arrow Fields | 686 | 1,228 |
+| `0x03` | `ge::ActionChart_FrameEvent_AttackArrowSkill` | Attack Arrow Skill Fields | Attack Arrow Skill Fields | 20,606 | 26,984 |
+| `0x04` | `ge::ActionChart_FrameEvent_AttackCatch` | Attack Catch Fields | Attack Catch Fields | 88 | 138 |
+| `0x05` | `ge::ActionChart_FrameEvent_AttackThrow` | Attack Throw Fields | Attack Throw Fields | 42 | 67 |
+| `0x06` | `ge::ActionChart_FrameEvent_Effect` | Effect Fields | Effect Fields | 93,658 | 727,789 |
+| `0x07` | `ge::ActionChart_FrameEvent_EffectGround` | Effect Ground Fields | Effect Ground Fields | 199 | 3,474 |
+| `0x08` | `ge::ActionChart_FrameEvent_EffectSwitch` | Switch Fields | Switch Fields | 3,100 | 93,741 |
+| `0x09` | `ge::ActionChart_FrameEvent_EffectSwitchChain` | Switch Chain Fields | Switch Chain Fields | 498 | 356 |
+| `0x0A` | `ge::ActionChart_FrameEvent_EffectSwitchTarget` | Switch Target Fields | Switch Target Fields | 18 | 16 |
+| `0x0B` | `ge::ActionChart_FrameEvent_EffectSwitchTargetAllOff` | none | none | 3 | 13 |
+| `0x0C` | `ge::ActionChart_FrameEvent_EffectSwitchChange` | Switch Change Fields | Switch Change Fields | 0 | 2 |
+| `0x0D` | `ge::ActionChart_FrameEvent_EffectSwitchAllOff` | none | none | 1 | 37 |
+| `0x0E` | `ge::ActionChart_FrameEvent_CharacterEffect` | Data Fields | Data Fields | 6,418 | 43,558 |
+| `0x0F` | `ge::ActionChart_FrameEvent_GrassShake` | Data Fields | Data Fields | 102 | 1,360 |
+| `0x10` | `ge::ActionChart_FrameEvent_CameraShake` | Data Fields | Data Fields | 6,073 | 53,124 |
+| `0x11` | `ge::ActionChart_FrameEvent_CameraDirShake` | Data Fields | Data Fields | 44 | 738 |
+| `0x12` | `ge::ActionChart_FrameEvent_CameraMotion` | Camera Motion Fields | Camera Motion Fields | 26 | 59 |
 | `0x13` | `ge::ActionChart_FrameEvent_CameraPulse` | Camera Pulse Fields | Camera Pulse Fields | 0 | 0 |
-| `0x14` | `ge::ActionChart_FrameEvent_OrderToSummon` | Name Fields | Name Fields | 471 | 0 |
-| `0x15` | `ge::ActionChart_FrameEvent_OrderToHorse` | Name Fields | Name Fields | 3 | 0 |
-| `0x16` | `ge::ActionChart_FrameEvent_OrderToRideVehicle` | Name Fields | Name Fields | 40 | 0 |
-| `0x17` | `ge::ActionChart_FrameEvent_ShowBubbleBox` | Bubble Fields | Bubble Fields | 43 | 4 |
-| `0x18` | `ge::ActionChart_FrameEvent_Delay` | Value Fields | Value Fields | 19 | 0 |
-| `0x19` | `ge::ActionChart_FrameEvent_AnimationSpeed` | Two Value Fields | Two Value Fields | 2,378 | 171 |
-| `0x1A` | `ge::ActionChart_FrameEvent_Speed` | Two Value Fields | Two Value Fields | 6,762 | 1,082 |
-| `0x1B` | `ge::ActionChart_FrameEvent_Rotate` | Data Fields | Data Fields | 179 | 134 |
-| `0x1C` | `ge::ActionChart_FrameEvent_Variable` | Name Data Fields | Name Data Fields | 961 | 58 |
-| `0x1D` | `ge::ActionChart_FrameEvent_SwordTrail` | Sword Trail Fields | Sword Trail Fields | 1,146 | 25 |
-| `0x1E` | `ge::ActionChart_FrameEvent_BounceBack` | Value Fields | Value Fields | 2 | 0 |
+| `0x14` | `ge::ActionChart_FrameEvent_OrderToSummon` | Name Fields | Order Fields | 471 | 889 |
+| `0x15` | `ge::ActionChart_FrameEvent_OrderToHorse` | Name Fields | Order Fields | 3 | 6 |
+| `0x16` | `ge::ActionChart_FrameEvent_OrderToRideVehicle` | Name Fields | Order Fields | 40 | 60 |
+| `0x17` | `ge::ActionChart_FrameEvent_ShowBubbleBox` | Bubble Fields | Bubble Fields | 43 | 3,227 |
+| `0x18` | `ge::ActionChart_FrameEvent_Delay` | Value Fields | Value Fields | 19 | 30 |
+| `0x19` | `ge::ActionChart_FrameEvent_AnimationSpeed` | Two Value Fields | Two Value Fields | 2,378 | 49,126 |
+| `0x1A` | `ge::ActionChart_FrameEvent_Speed` | Two Value Fields | Two Value Fields | 6,762 | 108,343 |
+| `0x1B` | `ge::ActionChart_FrameEvent_Rotate` | Data Fields | Data Fields | 179 | 29,924 |
+| `0x1C` | `ge::ActionChart_FrameEvent_Variable` | Name Data Fields | Name Data Fields | 961 | 1,766 |
+| `0x1D` | `ge::ActionChart_FrameEvent_SwordTrail` | Sword Trail Fields | Sword Trail Fields | 1,146 | 8,779 |
+| `0x1E` | `ge::ActionChart_FrameEvent_BounceBack` | Value Fields | Value Fields | 2 | 2 |
 | `0x1F` | `ge::ActionChart_FrameEvent_PushBack` | Value Fields | Value Fields | 0 | 0 |
-| `0x20` | `ge::ActionChart_FrameEvent_PickItemDropList` | none | none | 3 | 0 |
-| `0x21` | `ge::ActionChart_FrameEvent_MeshOn` | Mesh Fields | Mesh Fields | 654 | 291 |
-| `0x22` | `ge::ActionChart_FrameEvent_MeshOff` | Mesh Fields | Mesh Fields | 802 | 370 |
-| `0x23` | `ge::ActionChart_FrameEvent_Jump` | Jump Fields | Jump Fields | 355 | 6 |
-| `0x24` | `ge::ActionChart_FrameEvent_WeaponIn` | Weapon Fields | Weapon Fields | 403 | 0 |
-| `0x25` | `ge::ActionChart_FrameEvent_WeaponOut` | Weapon Fields | Weapon Fields | 359 | 0 |
-| `0x26` | `ge::ActionChart_FrameEvent_WeaponMeshOn` | Weapon Mesh Fields | Weapon Mesh Fields | 392 | 0 |
-| `0x27` | `ge::ActionChart_FrameEvent_WeaponMeshOff` | Weapon Mesh Fields | Weapon Mesh Fields | 371 | 0 |
-| `0x28` | `ge::ActionChart_FrameEvent_PointBlur` | Data Fields | Data Fields | 3,431 | 57 |
-| `0x29` | `ge::ActionChart_FrameEvent_ChromaticBlur` | Data Fields | Data Fields | 204 | 0 |
-| `0x2A` | `ge::ActionChart_FrameEvent_Blur` | Data Fields | Data Fields | 475 | 0 |
-| `0x2B` | `ge::ActionChart_FrameEvent_SlowMotion` | Data Fields | Data Fields | 688 | 0 |
-| `0x2C` | `ge::ActionChart_FrameEvent_ColorByPass` | Data Fields | Data Fields | 44 | 0 |
-| `0x2D` | `ge::ActionChart_FrameEvent_ColorBalance` | Data Fields | Data Fields | 18 | 0 |
-| `0x2E` | `ge::ActionChart_FrameEvent_Glitter` | Glitter Fields | Glitter Fields | 27 | 0 |
-| `0x2F` | `ge::ActionChart_FrameEvent_BoneScale` | Name Data Fields | Name Data Fields | 28 | 7 |
-| `0x30` | `ge::ActionChart_FrameEvent_SoundKill` | Data Fields | Sound Kill Fields | 76 | 10 |
+| `0x20` | `ge::ActionChart_FrameEvent_PickItemDropList` | none | none | 3 | 3 |
+| `0x21` | `ge::ActionChart_FrameEvent_MeshOn` | Mesh Fields | Mesh Fields | 654 | 45,157 |
+| `0x22` | `ge::ActionChart_FrameEvent_MeshOff` | Mesh Fields | Mesh Fields | 802 | 51,154 |
+| `0x23` | `ge::ActionChart_FrameEvent_Jump` | Jump Fields | Jump Fields | 355 | 832 |
+| `0x24` | `ge::ActionChart_FrameEvent_WeaponIn` | Weapon Fields | Weapon Fields | 403 | 2,624 |
+| `0x25` | `ge::ActionChart_FrameEvent_WeaponOut` | Weapon Fields | Weapon Fields | 359 | 2,434 |
+| `0x26` | `ge::ActionChart_FrameEvent_WeaponMeshOn` | Weapon Mesh Fields | Weapon Mesh Fields | 392 | 3,262 |
+| `0x27` | `ge::ActionChart_FrameEvent_WeaponMeshOff` | Weapon Mesh Fields | Weapon Mesh Fields | 371 | 2,894 |
+| `0x28` | `ge::ActionChart_FrameEvent_PointBlur` | Data Fields | Data Fields | 3,431 | 13,851 |
+| `0x29` | `ge::ActionChart_FrameEvent_ChromaticBlur` | Data Fields | Data Fields | 204 | 418 |
+| `0x2A` | `ge::ActionChart_FrameEvent_Blur` | Data Fields | Data Fields | 475 | 915 |
+| `0x2B` | `ge::ActionChart_FrameEvent_SlowMotion` | Data Fields | Data Fields | 688 | 1,047 |
+| `0x2C` | `ge::ActionChart_FrameEvent_ColorByPass` | Data Fields | Data Fields | 44 | 77 |
+| `0x2D` | `ge::ActionChart_FrameEvent_ColorBalance` | Data Fields | Data Fields | 18 | 65 |
+| `0x2E` | `ge::ActionChart_FrameEvent_Glitter` | Glitter Fields | Glitter Fields | 27 | 1,111 |
+| `0x2F` | `ge::ActionChart_FrameEvent_BoneScale` | Name Data Fields | Name Data Fields | 28 | 491 |
+| `0x30` | `ge::ActionChart_FrameEvent_SoundKill` | Data Fields | Sound Kill Fields | 76 | 768 |
 | `0x31` | `ge::ActionChart_FrameEvent_SoundBase` | Data Fields | Sound Fields | 0 | 0 |
-| `0x32` | `ge::ActionChart_FrameEvent_Sound` | Data Fields | Sound Fields | 7,814 | 2,633 |
-| `0x33` | `ge::ActionChart_FrameEvent_Voice` | Data Fields | Sound Fields | 4,080 | 365 |
+| `0x32` | `ge::ActionChart_FrameEvent_Sound` | Data Fields | Sound Fields | 7,814 | 228,656 |
+| `0x33` | `ge::ActionChart_FrameEvent_Voice` | Data Fields | Sound Fields | 4,080 | 48,025 |
 | `0x34` | `ge::ActionChart_FrameEvent_SoundExternal` | Sound External Fields | Sound External Fields | 0 | 0 |
-| `0x35` | `ge::ActionChart_FrameEvent_SoundWeaponSwing` | Data Fields | Sound Fields | 566 | 47 |
-| `0x36` | `ge::ActionChart_FrameEvent_SoundFootstep` | Data Fields | Sound Fields | 6,001 | 246 |
+| `0x35` | `ge::ActionChart_FrameEvent_SoundWeaponSwing` | Data Fields | Sound Fields | 566 | 5,355 |
+| `0x36` | `ge::ActionChart_FrameEvent_SoundFootstep` | Data Fields | Sound Fields | 6,001 | 63,270 |
 | `0x37` | `ge::ActionChart_FrameEvent_SoundJumpUp` | Data Fields | Sound Fields | 0 | 0 |
-| `0x38` | `ge::ActionChart_FrameEvent_SoundJumpLand` | Data Fields | Sound Fields | 111 | 19 |
-| `0x39` | `ge::ActionChart_FrameEvent_SoundMovement` | Data Fields | Sound Fields | 5,829 | 0 |
-| `0x3A` | `ge::ActionChart_FrameEvent_SoundWeaponIn` | Data Fields | Sound Fields | 12 | 2 |
-| `0x3B` | `ge::ActionChart_FrameEvent_SoundWeaponOut` | Data Fields | Sound Fields | 19 | 2 |
-| `0x3C` | `ge::ActionChart_FrameEvent_SoundImpact` | Data Fields | Sound Fields | 0 | 0 |
-| `0x3D` | `ge::ActionChart_FrameEvent_SoundCommon` | Data Fields | Sound Fields | 1,084 | 26 |
-| `0x3E` | `ge::ActionChart_FrameEvent_SoundBodyfall` | Data Fields | Sound Fields | 69 | 67 |
-| `0x3F` | `ge::ActionChart_FrameEvent_SoundMovementStop` | Data Fields | Sound Fields | 11 | 0 |
-| `0x40` | `ge::ActionChart_FrameEvent_SoundWeaponReady` | Data Fields | Sound Fields | 35 | 0 |
+| `0x38` | `ge::ActionChart_FrameEvent_SoundJumpLand` | Data Fields | Sound Fields | 111 | 665 |
+| `0x39` | `ge::ActionChart_FrameEvent_SoundMovement` | Data Fields | Sound Fields | 5,829 | 50,139 |
+| `0x3A` | `ge::ActionChart_FrameEvent_SoundWeaponIn` | Data Fields | Sound Fields | 12 | 250 |
+| `0x3B` | `ge::ActionChart_FrameEvent_SoundWeaponOut` | Data Fields | Sound Fields | 19 | 268 |
+| `0x3C` | `ge::ActionChart_FrameEvent_SoundImpact` | Data Fields | Sound Fields | 0 | 512 |
+| `0x3D` | `ge::ActionChart_FrameEvent_SoundCommon` | Data Fields | Sound Fields | 1,084 | 11,502 |
+| `0x3E` | `ge::ActionChart_FrameEvent_SoundBodyfall` | Data Fields | Sound Fields | 69 | 6,452 |
+| `0x3F` | `ge::ActionChart_FrameEvent_SoundMovementStop` | Data Fields | Sound Fields | 11 | 67 |
+| `0x40` | `ge::ActionChart_FrameEvent_SoundWeaponReady` | Data Fields | Sound Fields | 35 | 175 |
 | `0x41` | `ge::ActionChart_FrameEvent_SoundPassingGrass` | Data Fields | Sound Fields | 0 | 0 |
 | `0x42` | `ge::ActionChart_FrameEvent_SoundEvent` | Name Data Fields | Name Data Fields | 0 | 0 |
-| `0x43` | `ge::ActionChart_FrameEvent_FacialAnimation` | Name Data Fields | Name Data Fields | 726 | 0 |
-| `0x44` | `ge::ActionChart_FrameEvent_FacialAnimationWeight` | Two Value Fields | Two Value Fields | 535 | 0 |
-| `0x45` | `ge::ActionChart_FrameEvent_FaceMorphWeight` | Two Value Fields | Two Value Fields | 635 | 0 |
-| `0x46` | `ge::ActionChart_FrameEvent_KeepAimOn` | none | none | 40 | 0 |
-| `0x47` | `ge::ActionChart_FrameEvent_KeepAimOff` | none | none | 13 | 0 |
-| `0x48` | `ge::ActionChart_FrameEvent_Collect` | none | none | 3 | 0 |
-| `0x49` | `ge::ActionChart_FrameEvent_Product` | none | none | 1 | 0 |
-| `0x4A` | `ge::ActionChart_FrameEvent_ReTargetPosition` | Name Fields | Name Fields | 19 | 13 |
-| `0x4B` | `ge::ActionChart_FrameEvent_ChangeSpeedToTarget` | Data Fields | Data Fields | 114 | 0 |
-| `0x4C` | `ge::ActionChart_FrameEvent_FindTarget` | Data Fields | Data Fields | 188 | 0 |
-| `0x4D` | `ge::ActionChart_FrameEvent_SetFindedTarget` | Value Fields | Value Fields | 90 | 0 |
-| `0x4E` | `ge::ActionChart_FrameEvent_SetCameraFov` | Camera Fields | Camera Fields | 2,721 | 0 |
-| `0x4F` | `ge::ActionChart_FrameEvent_ResetCameraFov` | Value Fields | Value Fields | 942 | 0 |
-| `0x50` | `ge::ActionChart_FrameEvent_SetCameraPos` | Camera Fields | Camera Fields | 1,780 | 0 |
-| `0x51` | `ge::ActionChart_FrameEvent_ResetCameraPos` | Value Fields | Value Fields | 536 | 0 |
-| `0x52` | `ge::ActionChart_FrameEvent_RiderIK` | Byte Fields | Byte Fields | 34 | 0 |
-| `0x53` | `ge::ActionChart_FrameEvent_AdditiveAnimation` | Additive Fields | Additive Fields | 1 | 20 |
-| `0x54` | `ge::ActionChart_FrameEvent_LookAt` | Byte Fields | Byte Fields | 24 | 0 |
-| `0x55` | `ge::ActionChart_FrameEvent_StartCameraWave` | Data Fields | Data Fields | 0 | 0 |
-| `0x56` | `ge::ActionChart_FrameEvent_StopCameraWave` | none | none | 1 | 0 |
-| `0x57` | `ge::ActionChart_FrameEvent_MovePos` | Data Fields | Data Fields | 43 | 0 |
-| `0x58` | `ge::ActionChart_FrameEvent_VaryStat` | Data Fields | Data Fields | 8,572 | 0 |
-| `0x59` | `ge::ActionChart_FrameEvent_VaryVehicleStat` | Data Fields | Data Fields | 143 | 0 |
-| `0x5A` | `ge::ActionChart_FrameEvent_TowerAim` | Data Fields | Data Fields | 0 | 0 |
-| `0x5B` | `ge::ActionChart_FrameEvent_Fishing` | none | none | 1 | 0 |
-| `0x5C` | `ge::ActionChart_FrameEvent_SetHitPartHp` | Data Fields | Data Fields | 0 | 0 |
-| `0x5D` | `ge::ActionChart_FrameEvent_VaryHitPartHp` | Data Fields | Data Fields | 0 | 0 |
-| `0x5E` | `ge::ActionChart_FrameEvent_SetHitPartAvoid` | Data Fields | Data Fields | 0 | 0 |
-| `0x5F` | `ge::ActionChart_FrameEvent_BuildTent` | none | none | 1 | 0 |
-| `0x60` | `ge::ActionChart_FrameEvent_TakeDownTent` | none | none | 1 | 0 |
+| `0x43` | `ge::ActionChart_FrameEvent_FacialAnimation` | Name Data Fields | Name Data Fields | 726 | 10,780 |
+| `0x44` | `ge::ActionChart_FrameEvent_FacialAnimationWeight` | Two Value Fields | Two Value Fields | 535 | 6,844 |
+| `0x45` | `ge::ActionChart_FrameEvent_FaceMorphWeight` | Two Value Fields | Two Value Fields | 635 | 7,084 |
+| `0x46` | `ge::ActionChart_FrameEvent_KeepAimOn` | none | none | 40 | 44 |
+| `0x47` | `ge::ActionChart_FrameEvent_KeepAimOff` | none | none | 13 | 20 |
+| `0x48` | `ge::ActionChart_FrameEvent_Collect` | none | none | 3 | 4 |
+| `0x49` | `ge::ActionChart_FrameEvent_Product` | none | none | 1 | 1 |
+| `0x4A` | `ge::ActionChart_FrameEvent_ReTargetPosition` | Name Fields | Name Fields | 19 | 1,270 |
+| `0x4B` | `ge::ActionChart_FrameEvent_ChangeSpeedToTarget` | Data Fields | Data Fields | 114 | 181 |
+| `0x4C` | `ge::ActionChart_FrameEvent_FindTarget` | Data Fields | Data Fields | 188 | 389 |
+| `0x4D` | `ge::ActionChart_FrameEvent_SetFindedTarget` | Value Fields | Value Fields | 90 | 76 |
+| `0x4E` | `ge::ActionChart_FrameEvent_SetCameraFov` | Camera Fields | Camera Fields | 2,721 | 5,668 |
+| `0x4F` | `ge::ActionChart_FrameEvent_ResetCameraFov` | Value Fields | Value Fields | 942 | 1,908 |
+| `0x50` | `ge::ActionChart_FrameEvent_SetCameraPos` | Camera Fields | Camera Fields | 1,780 | 4,017 |
+| `0x51` | `ge::ActionChart_FrameEvent_ResetCameraPos` | Value Fields | Value Fields | 536 | 1,223 |
+| `0x52` | `ge::ActionChart_FrameEvent_RiderIK` | Byte Fields | Byte Fields | 34 | 38 |
+| `0x53` | `ge::ActionChart_FrameEvent_AdditiveAnimation` | Additive Fields | Additive Fields | 1 | 34 |
+| `0x54` | `ge::ActionChart_FrameEvent_LookAt` | Byte Fields | Byte Fields | 24 | 60 |
+| `0x55` | `ge::ActionChart_FrameEvent_StartCameraWave` | Data Fields | Data Fields | 0 | 4 |
+| `0x56` | `ge::ActionChart_FrameEvent_StopCameraWave` | none | none | 1 | 1 |
+| `0x57` | `ge::ActionChart_FrameEvent_MovePos` | Data Fields | Data Fields | 43 | 407 |
+| `0x58` | `ge::ActionChart_FrameEvent_VaryStat` | Data Fields | Data Fields | 8,572 | 7,880 |
+| `0x59` | `ge::ActionChart_FrameEvent_VaryVehicleStat` | Data Fields | Data Fields | 143 | 208 |
+| `0x5A` | `ge::ActionChart_FrameEvent_TowerAim` | Data Fields | Data Fields | 0 | 47 |
+| `0x5B` | `ge::ActionChart_FrameEvent_Fishing` | none | none | 1 | 33 |
+| `0x5C` | `ge::ActionChart_FrameEvent_SetHitPartHp` | Data Fields | Data Fields | 0 | 68 |
+| `0x5D` | `ge::ActionChart_FrameEvent_VaryHitPartHp` | Data Fields | Data Fields | 0 | 8 |
+| `0x5E` | `ge::ActionChart_FrameEvent_SetHitPartAvoid` | Data Fields | Data Fields | 0 | 265 |
+| `0x5F` | `ge::ActionChart_FrameEvent_BuildTent` | none | none | 1 | 1 |
+| `0x60` | `ge::ActionChart_FrameEvent_TakeDownTent` | none | none | 1 | 1 |
 | `0x61` | `ge::ActionChart_FrameEvent_RollRateDice` | none | none | 0 | 0 |
-| `0x62` | `ge::ActionChart_FrameEvent_Manufacture` | none | none | 1 | 0 |
-| `0x63` | `ge::ActionChart_FrameEvent_HideCharacter` | Value Fields | Value Fields | 129 | 11 |
-| `0x64` | `ge::ActionChart_FrameEvent_RevealCharacter` | Value Fields | Value Fields | 124 | 8 |
-| `0x65` | `ge::ActionChart_FrameEvent_HeadLineMessage` | Two Byte Fields | Two Byte Fields | 55 | 0 |
-| `0x66` | `ge::ActionChart_FrameEvent_RepairItem` | none | none | 1 | 0 |
-| `0x67` | `ge::ActionChart_FrameEvent_Campfire` | none | none | 1 | 0 |
-| `0x68` | `ge::ActionChart_FrameEvent_StartSitDownIk` | none | none | 2 | 0 |
-| `0x69` | `ge::ActionChart_FrameEvent_EndSitDownIk` | none | none | 1 | 0 |
-| `0x6A` | `ge::ActionChart_FrameEvent_Greet` | none | none | 1 | 0 |
-| `0x6B` | `ge::ActionChart_FrameEvent_Steal` | none | none | 1 | 0 |
-| `0x6C` | `ge::ActionChart_FrameEvent_StartCasting` | Value Fields | Value Fields | 10 | 0 |
-| `0x6D` | `ge::ActionChart_FrameEvent_CancelCasting` | none | none | 0 | 0 |
-| `0x6E` | `ge::ActionChart_FrameEvent_ReadBook` | none | none | 1 | 0 |
-| `0x6F` | `ge::ActionChart_FrameEvent_CallLuaEvent` | Lua Event Fields | Lua Event Fields | 291 | 5 |
-| `0x70` | `ge::ActionChart_FrameEvent_CreateDecal` | Decal Fields | Decal Fields | 960 | 3 |
+| `0x62` | `ge::ActionChart_FrameEvent_Manufacture` | none | none | 1 | 33 |
+| `0x63` | `ge::ActionChart_FrameEvent_HideCharacter` | Value Fields | Value Fields | 129 | 6,355 |
+| `0x64` | `ge::ActionChart_FrameEvent_RevealCharacter` | Value Fields | Value Fields | 124 | 4,345 |
+| `0x65` | `ge::ActionChart_FrameEvent_HeadLineMessage` | Two Byte Fields | Two Byte Fields | 55 | 65 |
+| `0x66` | `ge::ActionChart_FrameEvent_RepairItem` | none | none | 1 | 1 |
+| `0x67` | `ge::ActionChart_FrameEvent_Campfire` | none | none | 1 | 1 |
+| `0x68` | `ge::ActionChart_FrameEvent_StartSitDownIk` | none | none | 2 | 2 |
+| `0x69` | `ge::ActionChart_FrameEvent_EndSitDownIk` | none | none | 1 | 1 |
+| `0x6A` | `ge::ActionChart_FrameEvent_Greet` | none | none | 1 | 1 |
+| `0x6B` | `ge::ActionChart_FrameEvent_Steal` | none | none | 1 | 1 |
+| `0x6C` | `ge::ActionChart_FrameEvent_StartCasting` | Value Fields | Casting Fields | 10 | 17 |
+| `0x6D` | `ge::ActionChart_FrameEvent_CancelCasting` | none | none | 0 | 1 |
+| `0x6E` | `ge::ActionChart_FrameEvent_ReadBook` | none | none | 1 | 1 |
+| `0x6F` | `ge::ActionChart_FrameEvent_CallLuaEvent` | Lua Event Fields | Lua Event Fields | 291 | 518 |
+| `0x70` | `ge::ActionChart_FrameEvent_CreateDecal` | Decal Fields | Decal Fields | 960 | 3,480 |
 | `0x71` | `ge::ActionChart_FrameEvent_RetryActionMoveReady` | none | none | 0 | 0 |
-| `0x72` | `ge::ActionChart_FrameEvent_RetryActionMove` | none | none | 3 | 29 |
-| `0x73` | `ge::ActionChart_FrameEvent_WeaponType` | Value Fields | Value Fields | 169 | 0 |
-| `0x74` | `ge::ActionChart_FrameEvent_FishingFloatIK` | Byte Fields | Byte Fields | 3 | 0 |
+| `0x72` | `ge::ActionChart_FrameEvent_RetryActionMove` | none | none | 3 | 2,677 |
+| `0x73` | `ge::ActionChart_FrameEvent_WeaponType` | Value Fields | Value Fields | 169 | 307 |
+| `0x74` | `ge::ActionChart_FrameEvent_FishingFloatIK` | Byte Fields | Byte Fields | 3 | 67 |
 | `0x75` | `ge::ActionChart_FrameEvent_AdditionalDamageType` | Value Fields | Value Fields | 0 | 0 |
 | `0x76` | `ge::ActionChart_FrameEvent_UsePetSkill` | Value Fields | Value Fields | 0 | 0 |
-| `0x77` | `ge::ActionChart_FrameEvent_FlashBang` | Two Value Fields | Two Value Fields | 3 | 0 |
-| `0x78` | `ge::ActionChart_FrameEvent_Lighten` | Light Fields | Light Fields | 486 | 9 |
-| `0x79` | `ge::ActionChart_FrameEvent_Weather` | Weather Fields | Weather Fields | 0 | 0 |
-| `0x7A` | `ge::ActionChart_FrameEvent_Thunder` | none | none | 0 | 0 |
+| `0x77` | `ge::ActionChart_FrameEvent_FlashBang` | Two Value Fields | Two Value Fields | 3 | 2 |
+| `0x78` | `ge::ActionChart_FrameEvent_Lighten` | Light Fields | Light Fields | 486 | 1,784 |
+| `0x79` | `ge::ActionChart_FrameEvent_Weather` | Weather Fields | Weather Fields | 0 | 1 |
+| `0x7A` | `ge::ActionChart_FrameEvent_Thunder` | none | none | 0 | 2 |
 | `0x7B` | `ge::ActionChart_FrameEvent_CharacterParticle` | Light Fields | Light Fields | 0 | 0 |
-| `0x7C` | `ge::ActionChart_FrameEvent_SetBerserk` | Byte Fields | Byte Fields | 2 | 4 |
-| `0x7D` | `ge::ActionChart_FrameEvent_OperateCommonGauge` | Data Fields | Data Fields | 37 | 0 |
-| `0x7E` | `ge::ActionChart_FrameEvent_TakeDownCannon` | none | none | 1 | 0 |
-| `0x7F` | `ge::ActionChart_FrameEvent_SummonCharacter` | none | none | 6 | 0 |
-| `0x80` | `ge::ActionChart_FrameEvent_CannonAngle` | Byte Fields | Byte Fields | 4 | 0 |
+| `0x7C` | `ge::ActionChart_FrameEvent_SetBerserk` | Byte Fields | Byte Fields | 2 | 74 |
+| `0x7D` | `ge::ActionChart_FrameEvent_OperateCommonGauge` | Data Fields | Data Fields | 37 | 107 |
+| `0x7E` | `ge::ActionChart_FrameEvent_TakeDownCannon` | none | none | 1 | 1 |
+| `0x7F` | `ge::ActionChart_FrameEvent_SummonCharacter` | none | none | 6 | 7 |
+| `0x80` | `ge::ActionChart_FrameEvent_CannonAngle` | Byte Fields | Byte Fields | 4 | 4 |
 | `0x81` | `ge::ActionChart_FrameEvent_PoseFemale` | Pose Fields | Pose Fields | 0 | 0 |
-| `0x82` | `ge::ActionChart_FrameEvent_CameraRotate` | Data Fields | Data Fields | 37 | 0 |
-| `0x83` | `ge::ActionChart_FrameEvent_CommandRepair` | none | none | 1 | 0 |
-| `0x84` | `ge::ActionChart_FrameEvent_ActiveSkill` | none | none | 2 | 0 |
-| `0x85` | `ge::ActionChart_FrameEvent_BuildingUpgrade` | none | none | 1 | 0 |
-| `0x86` | `ge::ActionChart_FrameEvent_AttackBounds` | Data Fields | Attack Bounds Fields | 3 | 11 |
-| `0x87` | `ge::ActionChart_FrameEvent_PredictCannonAtkPos` | Cannon Predict Fields | Cannon Predict Fields | 1,808 | 0 |
-| `0x88` | `ge::ActionChart_FrameEvent_Banquet` | none | none | 1 | 0 |
-| `0x89` | `ge::ActionChart_FrameEvent_GenerateWave` | Wave Fields | Wave Fields | 11 | 0 |
-| `0x8A` | `ge::ActionChart_FrameEvent_WeaponBoneFlag` | Two Value Fields | Two Value Fields | 98 | 0 |
-| `0x8B` | `ge::ActionChart_FrameEvent_ActionTimer` | Two Value Fields | Two Value Fields | 8 | 0 |
-| `0x8C` | `ge::ActionChart_FrameEvent_ModelAnimation` | Model Animation Fields | Model Animation Fields | 48 | 0 |
-| `0x8D` | `ge::ActionChart_FrameEvent_Observer` | none | none | 25 | 0 |
+| `0x82` | `ge::ActionChart_FrameEvent_CameraRotate` | Data Fields | Data Fields | 37 | 128 |
+| `0x83` | `ge::ActionChart_FrameEvent_CommandRepair` | none | none | 1 | 1 |
+| `0x84` | `ge::ActionChart_FrameEvent_ActiveSkill` | none | none | 2 | 2 |
+| `0x85` | `ge::ActionChart_FrameEvent_BuildingUpgrade` | none | none | 1 | 1 |
+| `0x86` | `ge::ActionChart_FrameEvent_AttackBounds` | Data Fields | Attack Bounds Fields | 3 | 4,423 |
+| `0x87` | `ge::ActionChart_FrameEvent_PredictCannonAtkPos` | Cannon Predict Fields | Cannon Predict Fields | 1,808 | 2,481 |
+| `0x88` | `ge::ActionChart_FrameEvent_Banquet` | none | none | 1 | 1 |
+| `0x89` | `ge::ActionChart_FrameEvent_GenerateWave` | Wave Fields | Wave Fields | 11 | 216 |
+| `0x8A` | `ge::ActionChart_FrameEvent_WeaponBoneFlag` | Two Value Fields | Two Value Fields | 98 | 209 |
+| `0x8B` | `ge::ActionChart_FrameEvent_ActionTimer` | Two Value Fields | Two Value Fields | 8 | 16 |
+| `0x8C` | `ge::ActionChart_FrameEvent_ModelAnimation` | Model Animation Fields | Model Animation Fields | 48 | 2,270 |
+| `0x8D` | `ge::ActionChart_FrameEvent_Observer` | none | none | 25 | 25 |
 | `0x8E` | `ge::ActionChart_FrameEvent_Texture` | Light Fields | Light Fields | 0 | 0 |
-| `0x8F` | `ge::ActionChart_FrameEvent_ResetTargetList` | none | none | 23 | 0 |
-| `0x90` | `ge::ActionChart_FrameEvent_SummonCharacters` | Data Fields | Data Fields | 172 | 0 |
-| `0x91` | `ge::ActionChart_FrameEvent_AttackSkillSimple` | Attack Skill Simple Fields | Attack Skill Simple Fields | 0 | 0 |
-| `0x92` | `ge::ActionChart_FrameEvent_AttackArrowSkillSimple` | Attack Arrow Skill Simple Fields | Attack Arrow Skill Simple Fields | 0 | 0 |
-| `0x93` | `ge::ActionChart_FrameEvent_ResetGuard` | none | none | 1 | 0 |
+| `0x8F` | `ge::ActionChart_FrameEvent_ResetTargetList` | none | none | 23 | 34 |
+| `0x90` | `ge::ActionChart_FrameEvent_SummonCharacters` | Data Fields | Data Fields | 172 | 4,658 |
+| `0x91` | `ge::ActionChart_FrameEvent_AttackSkillSimple` | Attack Skill Simple Fields | Attack Skill Simple Fields | 0 | 1,538 |
+| `0x92` | `ge::ActionChart_FrameEvent_AttackArrowSkillSimple` | Attack Arrow Skill Simple Fields | Attack Arrow Skill Simple Fields | 0 | 1 |
+| `0x93` | `ge::ActionChart_FrameEvent_ResetGuard` | none | none | 1 | 1 |
 | `0x94` | `ge::ActionChart_FrameEvent_BaseMeshOff` | none | none | 0 | 0 |
 | `0x95` | `ge::ActionChart_FrameEvent_ControlApStack` | none | none | 0 | 0 |
 | `0x96` | `ge::ActionChart_FrameEvent_Ragdollize` | none | none | 0 | 0 |
 | `0x97` | `ge::ActionChart_FrameEvent_ReqGuildTeamBattle` | none | none | 3 | 0 |
-| `0x98` | `ge::ActionChart_FrameEvent_AtackForClient` | Client Attack Fields | Client Attack Fields | 976 | 0 |
+| `0x98` | `ge::ActionChart_FrameEvent_AtackForClient` | Client Attack Fields | Client Attack Fields | 976 | 1,308 |
 | `0x99` | `ge::ActionChart_FrameEvent_ResetUpper` | none | none | 0 | 0 |
-| `0x9A` | `ge::ActionChart_FrameEvent_ThrowGrenade` | Grenade Fields | Grenade Fields | 1 | 0 |
-| `0x9B` | `ge::ActionChart_FrameEvent_UnsafenGrenade` | Attack Fields | Attack Fields | 1 | 0 |
-| `0x9C` | `ge::ActionChart_FrameEvent_PredGrenadePath` | Grenade Path Fields | Grenade Path Fields | 2 | 0 |
-| `0x9D` | `ge::ActionChart_FrameEvent_MouseFocus` | Byte Fields | Byte Fields | 2 | 0 |
-| `0x9E` | `ge::ActionChart_FrameEvent_SetIgnoreAggroFlag` | Value Fields | Value Fields | 0 | 0 |
+| `0x9A` | `ge::ActionChart_FrameEvent_ThrowGrenade` | Grenade Fields | Grenade Fields | 1 | 1 |
+| `0x9B` | `ge::ActionChart_FrameEvent_UnsafenGrenade` | Attack Fields | Attack Fields | 1 | 1 |
+| `0x9C` | `ge::ActionChart_FrameEvent_PredGrenadePath` | Grenade Path Fields | Grenade Path Fields | 2 | 2 |
+| `0x9D` | `ge::ActionChart_FrameEvent_MouseFocus` | Byte Fields | Byte Fields | 2 | 2 |
+| `0x9E` | `ge::ActionChart_FrameEvent_SetIgnoreAggroFlag` | Value Fields | Value Fields | 0 | 2 |
 | `0x9F` | `ge::ActionChart_FrameEvent_UVAnimationSpeed` | Value Fields | Value Fields | 0 | 0 |
 | `0xA0` | `ge::ActionChart_FrameEvent_SpawnTotem` | none | none | 1 | 0 |
-| `0xA1` | `ge::ActionChart_FrameEvent_SetBattleFX` | Battle FX Fields | Battle FX Fields | 85 | 0 |
+| `0xA1` | `ge::ActionChart_FrameEvent_SetBattleFX` | Battle FX Fields | Battle FX Fields | 85 | 700 |
 | `0xA2` | `ge::ActionChart_FrameEvent_VehicleMeshOff` | Two Byte Fields | Two Byte Fields | 0 | 0 |
 | `0xA3` | `ge::ActionChart_FrameEvent_ClearRestriction` | none | none | 0 | 0 |
-| `0xA4` | `ge::ActionChart_FrameEvent_CannonAttackBounds` | Name Data Fields | Name Data Fields | 10 | 0 |
-| `0xA5` | `ge::ActionChart_FrameEvent_ReturnToPos` | Data Fields | Data Fields | 11 | 0 |
-| `0xA6` | `ge::ActionChart_FrameEvent_DecreaseSkillCoolTime` | Data Fields | Data Fields | 21 | 0 |
-| `0xA7` | `ge::ActionChart_FrameEvent_DecreaseSubResourcePoint` | Data Fields | Data Fields | 3 | 0 |
-| `0xA8` | `ge::ActionChart_FrameEvent_DecreaseAllSkillCoolTime` | Value Fields | Value Fields | 1 | 0 |
+| `0xA4` | `ge::ActionChart_FrameEvent_CannonAttackBounds` | Name Data Fields | Name Data Fields | 10 | 10 |
+| `0xA5` | `ge::ActionChart_FrameEvent_ReturnToPos` | Data Fields | Data Fields | 11 | 12 |
+| `0xA6` | `ge::ActionChart_FrameEvent_DecreaseSkillCoolTime` | Data Fields | Data Fields | 21 | 354 |
+| `0xA7` | `ge::ActionChart_FrameEvent_DecreaseSubResourcePoint` | Data Fields | Data Fields | 3 | 3 |
+| `0xA8` | `ge::ActionChart_FrameEvent_DecreaseAllSkillCoolTime` | Value Fields | Value Fields | 1 | 1 |
 | `0xA9` | `ge::ActionChart_FrameEvent_PlayCutscene` | Cutscene Fields | Cutscene Fields | 0 | 0 |
-| `0xAA` | `ge::ActionChart_FrameEvent_BuildTentKit` | none | none | 1 | 0 |
-| `0xAB` | `ge::ActionChart_FrameEvent_PlayAnimation` | Play Animation Fields | Play Animation Fields | 9 | 0 |
+| `0xAA` | `ge::ActionChart_FrameEvent_BuildTentKit` | none | none | 1 | 1 |
+| `0xAB` | `ge::ActionChart_FrameEvent_PlayAnimation` | Play Animation Fields | Play Animation Fields | 9 | 54 |
+| `0xAC` | not in the 1784 client | - | Value Fields | 0 | 13 |
+| `0xAD` | not in the 1784 client | - | Two Value Fields | 0 | 2 |
+| `0xAE` | not in the 1784 client | - | none | 0 | 1 |
+| `0xAF` | not in the 1784 client | - | Wave Fields | 0 | 10 |
+| `0xB0` | not in the 1784 client | - | Two Value Fields | 0 | 10 |
+| `0xB1` | not in the 1784 client | - | Two Value Fields | 0 | 1 |
+| `0xB2` | not in the 1784 client | - | Value Fields | 0 | 5 |
+| `0xB3` | not in the 1784 client | - | Name Fields | 0 | 4 |
+| `0xB4` | not in the 1784 client | - | Two Value Fields | 0 | 15 |
+| `0xB5` | not in the 1784 client | - | Byte Fields | 0 | 2 |
+| `0xB6` | not in the 1784 client | - | Data Fields | 0 | 1 |
+| `0xB7` | not in the 1784 client | - | none | 0 | 1 |
 
 ## Notes
 
-- On client 3483, 7,228 of the 8,030 charts (`pc_actionchartpackagepcraw.paac`
-  aside) read with Layout 2 to their last byte, the 33 class charts among
-  them. Six of the others still have Layout 1, among them
-  `object/t0050_characterselect_pnym_normal.paac`,
-  `summon/war_monster/m0002_ogre_war.paac` and
-  `summon/war_monster/m0119_cyclops_war.paac`. Their string 0 is not
-  `DEFAULT`, which every Layout 2 chart has; no version field tells the two
-  layouts apart. The rest break in a frame event or an element (see Open
-  Questions).
+- On client 3537, 8,088 of the 8,104 charts (`pc_actionchartpackagepcraw.paac`
+  aside) and the PcRaw file read with Layout 5 to their last byte, the 33
+  class charts among them. Seven more read with an older layout:
+  `cash/c0040_customizing_ceiling_crio_3_active.paac` and
+  `npc/npc_atoraxionknowledge_normal.paac` with Layout 4,
+  `npc/npc_social_pedu_moving.paac`, `_stand1`, `_stand2` and
+  `riding/monster/ridingmonster_desertogre_thorn_common.paac` with Layout 3,
+  and `pc_summon/wblanket_normal.paac` with Layout 2. The thorn chart is the
+  same file as on clients 2919 and 3258. The other 9 are in Open Questions.
+  No version field tells the layouts apart.
+- Client 3483 has no test client here. Its PcRaw file and 12 of 13 charts
+  extracted from it read with Layout 5 to their last byte; the other one is
+  `object/t0050_characterselect_pnym_normal.paac`, the same file as on
+  clients 2919, 3258 and 3537. The client 3483 row of Versions comes from
+  these copies of the three sample files.
 - On client 1784, 724 of the 728 charts in the archives of the doc's sample
   files read with Layout 1 to their last byte, together with the PcRaw file.
   The other four (`pc/10_pjw/kunoichiaction_noweapon.paac` and its
@@ -2196,30 +2711,57 @@ to their last byte (see Notes for the other four).
   parameters. Their attachment count sits at byte `0x67` of those 106
   bytes; the 1784 loader reads byte `0x70`, past their end, so it cannot
   read these four either.
-- Of the layouts in between, client 3258 has Layout 2; clients 2335 and
-  2919 fit neither.
+- Each class chart action links to an element of its client's PcRaw file
+  whose name hashes to the action's `action_hash`: all 23,062 actions of
+  `elfaction_noweapon.paac` on client 2335, 22,312 on client 2919 and
+  22,949 on client 3258.
 - A read past the end of the file leaves a field at its default in the
   client loader instead of failing, so a wrong layout reads on silently.
 
 ## Open Questions
 
-### Frame Events on Client 3483
+### Charts That Fit No Layout
 
-The 1784 ids still hold, and five readers changed (see Frame Event Types).
-Types that no checked chart of client 3483 uses are read with their 1784
-fields, which is not checked: the PcRaw file of client 3483 breaks at its
-24th event, a `0xA1` Set Battle FX event that carries 4 bytes more
-than on client 1784. Until every type is checked, Layout 2 leaves the PcRaw
-events and elements as one block, and a non-class chart reads past `events`
-only when its types are among the checked ones.
+On client 3537, 9 charts read with no layout:
+`summon/war_monster/m0002_ogre_war.paac`,
+`summon/war_monster/m0119_cyclops_war.paac`,
+`npc/terrmian_treasure_event.paac`,
+`riding/monster/ridingmonster_ancientbird_f_thorn_common.paac`,
+`object/t0050_characterselect_pnym_normal.paac`,
+`npc/npc_abyssone_interaction.paac`,
+`pc_summon/m0075_shaitreedummer_f_normal.paac`,
+`summon/summon_generalwardoor.paac` and
+`summon/summon_woodenfencefight.paac`. None of them has an entry in the
+client's [`actionchartheader.paach`](actionchartheader_paach.md); of the
+8,105 `.paac` files of client 3537, 35 have none, and every chart that
+reads with no layout is among them, as are the four unreadable charts of
+client 1784 (see Notes). The ancient bird thorn chart and the pnym chart are
+the same files as on client 2919, where they do not read either.
 
-### Elements on Client 3483
+They look like charts saved by clients between the test clients, none of
+which has `.paac` archives here. The first three read to their last byte
+with Layout 3 and the Layout 5 Package head (two u8), the pnym and abyssone
+charts with Layout 2 and 42 Slot Entries, and the gate and fence charts
+with 42 Slot Entries and three item lists of 9-byte items. No layout is written for these shapes: no client file shows
+them, and the client header does not list the charts.
 
-The Layout 2 Element reads the elements of the 7,228 client 3483 charts that
-read whole, but only its two names are tied to anything: what the 17-byte
-items are, and how the 1784 fields (a u32, two strings and the Element
-Records) map onto `unknown_str_ref_34`, `unknown_38` and the fields after
-the items, is not known.
+### Element Items in Layouts 3 to 5
+
+The Layout 3 to 5 Element keeps the Element Records of Layout 1 but has
+three item lists after them. An Element Item looks like a range (`0` to
+`0x7FFFFFFFFFFFFFFF` on most) and an Element Float Item like the same with
+f32 bounds (`0` to 2^63 on most), each with a u8 in front; what they limit
+is not known.
+
+### Where start_frame, end_frame and animation_speed Went
+
+The Layout 2 to 5 Element Parameters hold the other named Layout 1 fields,
+but no place matches `start_frame`, `end_frame` or `animation_speed`: on
+the 27,509 elements the client 1784 and 3537 PcRaw files share, the bytes
+`0x14` to `0x27` of the Layout 5 parameters are the same on every element
+(the f32 at `0x24` is `1.0` on all of them), where Layout 1's three fields
+vary. The Element Float Items (an f32 pair with a u8 in front) are a lead for
+the frame ranges.
 
 ### Which Field Holds StaminaSpeed
 

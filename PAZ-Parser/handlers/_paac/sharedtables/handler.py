@@ -1,8 +1,7 @@
 """`pc_actionchartpackagepcraw.paac` preview handler: one row per shared element.
 
-The class charts take their elements from this file. Only Layout 1 (client
-1784) reads it whole; the frame events of client 3483's copy are not decoded
-yet (docs/file-formats/other/actionchart_paac.md, Open Questions).
+The class charts take their elements from this file. It has the layout of the
+charts of its client (docs/file-formats/other/actionchart_paac.md).
 """
 
 from __future__ import annotations

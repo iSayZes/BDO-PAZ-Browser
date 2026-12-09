@@ -10,14 +10,14 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from .element_fields import action_data_fields, element_parameter_fields
+from .element_fields import action_data_fields, element_link_fields, element_parameter_fields
 from .events import skip_condition_set
 from .layouts import ChartLayout
 from .reader import ChartReader
 
 _STRINGS_AFTER_ANIMATION = 11
-_ELEMENT_ITEM_SIZE = 17
-_ELEMENT_BYTES_38 = 12
+# The item lists of a Layout 3 to 5 Element, in file order; their sizes are the layout's.
+_ITEM_LISTS = ("unknown_first_items", "unknown_items", "unknown_third_items")
 _PACKAGE_TAIL = 60
 _PACKAGE_NAMES = 10
 
@@ -41,12 +41,18 @@ def _values(reader: ChartReader, kind: str) -> list[int]:
     return list(struct.unpack(f"<{count}{kind}", reader.raw(struct.calcsize(kind) * count)))
 
 
-def _element_record(reader: ChartReader) -> dict:
+def _element_record(reader: ChartReader, layout: ChartLayout) -> dict:
     record: dict = {"unknown_str_ref_00": reader.string(), "unknown_str_ref_04": reader.string()}
     skip_condition_set(reader)
-    record["unknown_set_00"] = reader.u32()
+    if layout.record_set_u32:
+        record["unknown_set_00"] = reader.u32()
     record["values"] = list(reader.raw(reader.u8()))
     return record
+
+
+def _items(reader: ChartReader, size: int) -> list[str]:
+    """A u32 count, then that many items of `size` bytes, as hex."""
+    return [reader.raw(size).hex() for _ in range(reader.short_count())]
 
 
 def read_element(reader: ChartReader, layout: ChartLayout) -> dict:
@@ -55,21 +61,17 @@ def read_element(reader: ChartReader, layout: ChartLayout) -> dict:
         "animation": reader.string(),
         "unknown_str_refs_08": [reader.string() for _ in range(_STRINGS_AFTER_ANIMATION)],
     }
-    if layout.loader_element:
+    if layout.element_strings_38:
         element["unknown_34"] = reader.u32()
         element["unknown_str_refs_38"] = [reader.string(), reader.string()]
-        element["records"] = [_element_record(reader) for _ in range(reader.count())]
     else:
         element["unknown_34"] = reader.string()
-        element["unknown_38"] = reader.raw(_ELEMENT_BYTES_38).hex()
-        element["unknown_items"] = [reader.raw(_ELEMENT_ITEM_SIZE).hex() for _ in range(reader.short_count())]
-        element["unknown_items_00"] = reader.u32()
-        element["unknown_items_04"] = reader.u64()
-        element["unknown_items_0c"] = reader.u8()
+    element["records"] = [_element_record(reader, layout) for _ in range(reader.count())]
+    for name, size in zip(_ITEM_LISTS, layout.element_item_sizes):
+        element[name] = _items(reader, size)
     parameters = reader.block()
     element["unknown_parameters"] = parameters.hex()
-    if layout.loader_element:
-        element.update(element_parameter_fields(parameters))
+    element.update(element_parameter_fields(parameters, layout.parameters))
     return element
 
 
@@ -88,8 +90,8 @@ def _read_action(reader: ChartReader, layout: ChartLayout) -> dict:
     action["unknown_first_data_00"] = reader.u16()
     second_data = reader.block()
     action["unknown_second_data"] = second_data.hex()
-    if layout.loader_element:
-        action.update(action_data_fields(first_data, second_data))
+    action.update(action_data_fields(first_data))
+    action.update(element_link_fields(second_data, layout.element_link_size))
     return action
 
 

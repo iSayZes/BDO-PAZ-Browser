@@ -1,16 +1,28 @@
-"""The two action chart layouts of docs/file-formats/other/actionchart_paac.md.
+"""The five action chart layouts of docs/file-formats/other/actionchart_paac.md.
 
-Layout 2 is client 3258 and later, Layout 1 client 1784. The differences are
-data here, so one walk reads both.
+Layout 5 is client 3483 and later (checked on clients 3483 and 3537), Layout 4
+client 3258, Layout 3 client 2919, Layout 2 client 2335 and Layout 1 client
+1784. The differences are data here, so one walk reads all five.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from _common.client_versions import ClientRange
-from .events import TYPES_1784, TYPES_LIVE
+from .element_fields import (
+    PARAMETERS_1784,
+    PARAMETERS_2335,
+    PARAMETERS_2919,
+    PARAMETERS_3258,
+    PARAMETERS_LIVE,
+    ParameterTable,
+)
+from .events import TYPES_1784, TYPES_2335, TYPES_2919, TYPES_3258, TYPES_LIVE
+
+# The three item lists of a Layout 3 to 5 Element: float, integer and float items.
+_ITEM_SIZES = (9, 17, 9)
 
 
 @dataclass(frozen=True)
@@ -22,24 +34,53 @@ class ChartLayout:
     # Slot Entry count, and the size of each of a Slot's two byte arrays.
     slot_count: int
     hit_part_size: int
-    # u16, then three u8 (Layout 1) or two u8 (Layout 2), then a u32.
+    # u16, then three u8 (Layouts 1 to 3) or two u8 (Layouts 4 and 5), then a u32.
     package_header_u8_count: int
     event_types: Mapping[int, str]
-    # Layout 1 elements are the 1784 loader's; Layout 2 has 33 unknown middle bytes.
-    loader_element: bool
+    # Layout 1 elements (the 1784 loader's) have two strings before their records
+    # and a u32 in each record.
+    element_strings_38: bool
+    record_set_u32: bool
+    # Item sizes of the u32-counted lists after an element's records; none before Layout 3.
+    element_item_sizes: tuple[int, ...]
+    parameters: ParameterTable
+    # Element Link: 19 bytes (Layouts 1 to 3) or 18 (Layouts 4 and 5).
+    element_link_size: int
     clients: tuple[ClientRange, ...] = ()
 
 
-LAYOUT_2 = ChartLayout(
-    number=2,
+LAYOUT_5 = ChartLayout(
+    number=5,
     group_strings=True,
     animation_event_size=36,
     slot_count=42,
     hit_part_size=33,
     package_header_u8_count=2,
     event_types=TYPES_LIVE,
-    loader_element=False,
-    clients=(ClientRange(3258),),
+    element_strings_38=False,
+    record_set_u32=False,
+    element_item_sizes=_ITEM_SIZES,
+    parameters=PARAMETERS_LIVE,
+    element_link_size=18,
+    clients=(ClientRange(3483),),
+)
+
+# Layout 5 with the Attack Catch and sound event readers of client 1784, and one
+# parameter byte less.
+LAYOUT_4 = replace(
+    LAYOUT_5, number=4, event_types=TYPES_3258, parameters=PARAMETERS_3258, clients=(ClientRange(3258, 3258),)
+)
+
+# Layout 4 with three u8 in the package header, a 19-byte Element Link and the
+# 1784 Effect, Effect Ground and StartCasting readers.
+LAYOUT_3 = replace(
+    LAYOUT_4,
+    number=3,
+    package_header_u8_count=3,
+    event_types=TYPES_2919,
+    parameters=PARAMETERS_2919,
+    element_link_size=19,
+    clients=(ClientRange(2919, 2919),),
 )
 
 LAYOUT_1 = ChartLayout(
@@ -50,9 +91,27 @@ LAYOUT_1 = ChartLayout(
     hit_part_size=25,
     package_header_u8_count=3,
     event_types=TYPES_1784,
-    loader_element=True,
+    element_strings_38=True,
+    record_set_u32=True,
+    element_item_sizes=(),
+    parameters=PARAMETERS_1784,
+    element_link_size=19,
     clients=(ClientRange(1784, 1784),),
 )
 
+# Layout 1 with Layout 5's Animation Event and Hit Part sizes, Layout 5's Element
+# Records and no element strings at 0x38, and a few Layout 5 event readers.
+LAYOUT_2 = replace(
+    LAYOUT_1,
+    number=2,
+    animation_event_size=36,
+    hit_part_size=33,
+    event_types=TYPES_2335,
+    element_strings_38=False,
+    record_set_u32=False,
+    parameters=PARAMETERS_2335,
+    clients=(ClientRange(2335, 2335),),
+)
+
 # Newest first.
-LAYOUTS = (LAYOUT_2, LAYOUT_1)
+LAYOUTS = (LAYOUT_5, LAYOUT_4, LAYOUT_3, LAYOUT_2, LAYOUT_1)

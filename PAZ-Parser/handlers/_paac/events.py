@@ -1,6 +1,6 @@
 """Frame events of an action chart: a u8 type, a common base, then the type's fields.
 
-The fields per type are the "Fields on client 1784 / 3483" columns of Frame
+The fields per type are the "Layout 1 / Layout 5 fields" columns of Frame
 Event Types in docs/file-formats/other/actionchart_paac.md; each kind below is
 one of that doc's `... Fields` structures, written as a list of reads. The
 handler shows no event, so `skip_events()` only walks past them.
@@ -14,10 +14,14 @@ from .reader import ChartReader
 
 # One read each: "string" (u32 table index), "u8" / "u16" / "u32", "block" (u64
 # size + bytes), "rawN" (N bytes), "effect" (Effect Data), "names" (u8 count +
-# string indexes), "bytes" (u8 count + bytes), "lists" (u64 count of U32 Lists).
+# string indexes), "bytes" (u8 count + bytes), "u16s" (u16 count + u16 values),
+# "lists" (u64 count of U32 Lists).
 _ATTACK = ("string", "string", "string", "u32", "block")
 _ATTACK_ARROW = (*_ATTACK, *("string",) * 7, "block")
 _SWITCH = ("names", "u8", "u8")
+_ATTACK_CATCH = (*_ATTACK, "string", "string", "u8")
+_BATTLE_FX = ("raw12", "u32")
+_MODEL_ANIMATION = ("string", "string") + ("u32",) * 5
 
 KINDS: Mapping[str, tuple[str, ...]] = {
     "base": (),
@@ -25,7 +29,8 @@ KINDS: Mapping[str, tuple[str, ...]] = {
     "attack_skill": (*_ATTACK, "block", "u8"),
     "attack_arrow": _ATTACK_ARROW,
     "attack_arrow_skill": (*_ATTACK_ARROW, "block", "u8", "u8"),
-    "attack_catch": (*_ATTACK, "string", "string", "u8"),
+    "attack_catch_1784": _ATTACK_CATCH,
+    "attack_catch": (*_ATTACK_CATCH, "u16"),
     "attack_skill_simple": (*_ATTACK, "block", "lists"),
     "attack_arrow_skill_simple": (*_ATTACK_ARROW, "block", "lists"),
     "attack_throw": ("u16",) * 5,
@@ -41,6 +46,7 @@ KINDS: Mapping[str, tuple[str, ...]] = {
     "camera_motion": ("raw12",),
     "camera_pulse": ("raw84",),
     "name": ("string",),
+    "order": ("string", "u16s"),
     "bubble": ("string", "u8"),
     "value": ("u32",),
     "two_values": ("u32", "u32"),
@@ -63,21 +69,24 @@ KINDS: Mapping[str, tuple[str, ...]] = {
     "pose": ("u32",) * 6 + ("u8",),
     "cannon_predict": ("string", "string", "string", "u8", "raw16", "u32", "block"),
     "wave": ("u32",) * 6,
-    "model_animation": ("string", "string") + ("u32",) * 5,
+    "model_animation_1784": _MODEL_ANIMATION,
+    "model_animation": (*_MODEL_ANIMATION, "u8"),
     "client_attack": ("u8", "u32", "raw24", "raw8", "u8"),
     "grenade": ("string", "raw12", "u32", "u32", "u32", "raw12", "u32", "u32"),
     "grenade_path": ("string", "u32", "u32", "u32", "raw12", "u8"),
-    "battle_fx": ("raw12", "u32"),
+    "battle_fx_1784": _BATTLE_FX,
+    "battle_fx": (*_BATTLE_FX, "u32"),
     "cutscene": ("u8", "string", "u32"),
     "play_animation": ("u32",) * 5,
     "sound": ("string", "block"),
     "sound_kill": ("u8",),
+    "casting": ("u32", "u32", "u8"),
     "attack_bounds": ("block", "raw33"),
 }
 
 # Type id -> kind on client 1784, in id order (0x00 to 0xAB).
 _TYPES_1784 = (
-    "attack", "attack_skill", "attack_arrow", "attack_arrow_skill", "attack_catch", "attack_throw",
+    "attack", "attack_skill", "attack_arrow", "attack_arrow_skill", "attack_catch_1784", "attack_throw",
     "effect_1784", "effect_ground_1784", "switch", "switch_chain", "switch_target", "base",
     "switch_change", "base", "data", "data", "data", "data", "camera_motion", "camera_pulse",
     "name", "name", "name", "bubble", "value", "two_values", "two_values", "data", "name_data",
@@ -91,22 +100,68 @@ _TYPES_1784 = (
     "two_bytes", "base", "base", "base", "base", "base", "base", "value", "base", "base", "lua_event",
     "decal", "base", "base", "value", "byte", "value", "value", "two_values", "light", "weather",
     "base", "light", "byte", "data", "base", "base", "byte", "pose", "data", "base", "base", "base",
-    "data", "cannon_predict", "base", "wave", "two_values", "two_values", "model_animation", "base",
+    "data", "cannon_predict", "base", "wave", "two_values", "two_values", "model_animation_1784", "base",
     "light", "base", "data", "attack_skill_simple", "attack_arrow_skill_simple", "base", "base",
     "base", "base", "base", "client_attack", "base", "grenade", "attack", "grenade_path", "byte",
-    "value", "value", "base", "battle_fx", "two_bytes", "base", "name_data", "data", "data", "data",
+    "value", "value", "base", "battle_fx_1784", "two_bytes", "base", "name_data", "data", "data", "data",
     "value", "cutscene", "base", "play_animation",
 )
 TYPES_1784: Mapping[int, str] = dict(enumerate(_TYPES_1784))
 
-# Client 3483: the 1784 kinds with five changed readers. 0x34 is Sound External.
+# The twelve types after 0xAB, which have no 1784 class.
+_NEW_TYPES: Mapping[int, str] = {
+    0xAC: "value",
+    0xAD: "two_values",
+    0xAE: "base",
+    0xAF: "wave",
+    0xB0: "two_values",
+    0xB1: "two_values",
+    0xB2: "value",
+    0xB3: "name",
+    0xB4: "two_values",
+    0xB5: "byte",
+    0xB6: "data",
+    0xB7: "base",
+}
+
+# Layout 5 (client 3483 and later): the 1784 kinds with ten changed readers, and
+# the types after 0xAB. 0x34 is Sound External.
 TYPES_LIVE: Mapping[int, str] = {
     **TYPES_1784,
+    0x04: "attack_catch",
     0x06: "effect",
     0x07: "effect_ground",
+    **{kind: "order" for kind in range(0x14, 0x17)},
     0x30: "sound_kill",
     **{kind: "sound" for kind in range(0x31, 0x42) if kind != 0x34},
+    0x6C: "casting",
     0x86: "attack_bounds",
+    0x8C: "model_animation",
+    0xA1: "battle_fx",
+    **_NEW_TYPES,
+}
+
+# Layout 4 (client 3258): Layout 5's kinds with the 1784 Attack Catch and sound readers.
+TYPES_3258: Mapping[int, str] = {
+    **TYPES_LIVE,
+    0x04: "attack_catch_1784",
+    **{kind: "data" for kind in range(0x31, 0x42) if kind != 0x34},
+}
+
+# Layout 3 (client 2919): Layout 4's kinds with the 1784 Effect, Effect Ground and StartCasting readers.
+TYPES_2919: Mapping[int, str] = {
+    **TYPES_3258,
+    0x06: "effect_1784",
+    0x07: "effect_ground_1784",
+    0x6C: "value",
+}
+
+# Layout 2 (client 2335): the 1784 kinds with Layout 5's Order and Sound Kill readers and types after 0xAB.
+TYPES_2335: Mapping[int, str] = {
+    **TYPES_1784,
+    **{kind: "order" for kind in range(0x14, 0x17)},
+    0x30: "sound_kill",
+    **_NEW_TYPES,
 }
 
 _BASE_SIZE = 7
@@ -148,6 +203,8 @@ def _skip_read(reader: ChartReader, read: str) -> None:
         reader.raw(4 * reader.u8())
     elif read == "bytes":
         reader.raw(reader.u8())
+    elif read == "u16s":
+        reader.raw(2 * reader.u16())
     elif read == "lists":
         for _ in range(reader.count()):
             reader.raw(4 * reader.count())

@@ -25,6 +25,7 @@ from _dbss.mentalcard.parser import LAYOUTS as MENTALCARD_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
 from _dbss.quest.parser import _LAYOUTS as QUEST_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
+from _paac.layouts import LAYOUTS as PAAC_LAYOUTS
 
 
 _OLD = (ClientRange(1194, 1261),)
@@ -49,6 +50,7 @@ _HANDLER_LAYOUTS = {
     "pcgrowth.dbss": PCGROWTH_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
+    "*.paac": PAAC_LAYOUTS,
 }
 
 

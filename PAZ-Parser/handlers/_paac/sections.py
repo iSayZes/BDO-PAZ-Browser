@@ -30,7 +30,7 @@ class ChartHead:
 
 
 def _skip_animation(reader: ChartReader, layout: ChartLayout) -> None:
-    # name_hash, the group string (Layout 2), name_ref, clip_ref
+    # name_hash, the group string (Layouts 3 to 5), name_ref, clip_ref
     reader.raw(12 + (4 if layout.group_strings else 0))
     if reader.u16():
         reader.raw(24)

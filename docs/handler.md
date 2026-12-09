@@ -2145,7 +2145,8 @@ Handlers that do this: `privateskill.bss`, `sequencetriggerdata.bss`,
 `mentalcard.dbss`, `itemenchant.dbss`, `characterstatic.dbss`,
 `charactersimply.bss`, `buffsimply.bss`, `skill.dbss`, `buff.dbss`,
 `pcgrowth.dbss` and the `*.paac` action charts (`_paac/layouts.py`: the
-differences between client 1784 and 3483 are fields of one `ChartLayout`).
+differences between clients 1784, 2335, 2919, 3258 and 3483 are fields of one
+`ChartLayout`).
 A PABR value table (`_bss/pabr_values/`) lists its older layouts in
 `ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
 fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in

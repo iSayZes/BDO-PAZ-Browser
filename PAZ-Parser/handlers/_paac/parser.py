@@ -1,9 +1,8 @@
 """Read an action chart (`*.paac`) or the shared tables file with the layout that fits.
 
 `parse_chart()` reads a chart to its trailing version; `parse_shared_tables()`
-reads `pc/pc_actionchartpackagepcraw.paac` (Layout 1 only: the frame events of
-client 3483's copy are not decoded yet). Each tries the layout of the effective
-client first, then the other.
+reads `pc/pc_actionchartpackagepcraw.paac`. Each tries the layout of the
+effective client first, then the other.
 """
 
 from __future__ import annotations
@@ -14,7 +13,7 @@ from typing import TypeVar
 
 from _common.client_versions import client_order
 from .events import skip_events
-from .layouts import LAYOUT_1, LAYOUTS, ChartLayout
+from .layouts import LAYOUTS, ChartLayout
 from .packages import Package, read_element, read_package
 from .reader import ChartReader
 from .sections import ChartHead, read_head, skip_condition_record
@@ -90,5 +89,5 @@ def parse_chart(data: bytes, file_name: str) -> Chart:
 
 
 def parse_shared_tables(data: bytes) -> SharedTables:
-    """`pc_actionchartpackagepcraw.paac`. Raises ValueError when Layout 1 does not read it."""
-    return _first_fit(data, SHARED_TABLES_NAME, (LAYOUT_1,), _read_shared_tables)
+    """`pc_actionchartpackagepcraw.paac`. Raises ValueError when no layout reads it to its end."""
+    return _first_fit(data, SHARED_TABLES_NAME, LAYOUTS, _read_shared_tables)

@@ -84,10 +84,11 @@ def _family_stat_text(stats: list[FamilyStat]) -> str:
 def _quest_type_name(index: QuestIndex, hashes: KeyHashes, quest_category: int) -> str:
     """The quest window name of `quest_category`, the quest type; see quest_dbss.md.
 
-    Layout 2 numbers it as `__eQuestType`, Layout 1 (clients 1717 to 2000) as
-    `CppEnums.QuestType` of those clients' Lua.
+    Layouts 13 to 7 number it as `__eQuestType`, Layouts 6 to 1 (clients up to
+    2492) as `CppEnums.QuestType` of those clients' Lua.
     """
-    table = CPP_ENUMS_QUEST_TYPE_TABLE if isinstance(index, QuestIndexLayout1) else QUEST_TYPE_TABLE
+    uses_cpp_enum = isinstance(index, QuestIndexLayout1) or index.shape.cpp_quest_types
+    table = CPP_ENUMS_QUEST_TYPE_TABLE if uses_cpp_enum else QUEST_TYPE_TABLE
     return value_name(table, hashes, quest_category)
 
 

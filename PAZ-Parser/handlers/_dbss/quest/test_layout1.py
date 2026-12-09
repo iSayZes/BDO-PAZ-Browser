@@ -122,7 +122,9 @@ def test_layout1_icon_index_reads_each_record() -> None:
 def test_a_record_with_another_quest_id_fits_no_layout() -> None:
     data = _quest_file([_record(_FIRST_ID)])
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 1: .*allquestlist.bss lists"):
+    with pytest.raises(
+        ValueError, match=r"fits no known layout \(Layout 13: .*; Layout 2: .*; Layout 1: .*allquestlist.bss lists"
+    ):
         build_quest_index(data, [_SECOND_ID])
 
 

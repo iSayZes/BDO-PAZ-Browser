@@ -19,7 +19,10 @@ docs/file-formats/dbss/quest_dbss.md and guildquest_dbss.md.
 
 Client 1784 entries are 188 bytes (`REWARD_ENTRY_LAYOUT_1`): `unknown_9c` is
 10 bytes long and 4 zero bytes follow `season_no`. "Reward Entry (188 bytes)"
-in guildquest_dbss.md.
+in guildquest_dbss.md. `quest.dbss` shrinks the entry in two more steps
+before it reaches 178 bytes: 186 (`unknown_9c` 8 bytes, clients 2553 to
+2575) and 182 (`unknown_9c` 4 bytes, clients 2583 to 2919), both with the 4
+zero bytes after `season_no`; quest_dbss.md Layouts 8 and 9.
 """
 
 from __future__ import annotations
@@ -74,6 +77,10 @@ _TAIL = struct.Struct("<i2sB4s49s53s4sIIBBq")
 # The same members with the 10-byte unknown_9c; the 4 zero bytes after
 # season_no are skipped.
 _TAIL_LAYOUT_1 = struct.Struct("<i2sB4s49s53s10sIIBB4xq")
+# The quest.dbss steps between the two: unknown_9c 8 and 4 bytes long, the 4
+# zero bytes after season_no kept.
+_TAIL_186 = struct.Struct("<i2sB4s49s53s8sIIBB4xq")
+_TAIL_182 = struct.Struct("<i2sB4s49s53s4sIIBB4xq")
 _U32 = struct.Struct("<I")
 
 
@@ -90,6 +97,8 @@ class RewardEntryLayout:
 
 REWARD_ENTRY_LAYOUT_2 = RewardEntryLayout(_TAIL)
 REWARD_ENTRY_LAYOUT_1 = RewardEntryLayout(_TAIL_LAYOUT_1)
+REWARD_ENTRY_186 = RewardEntryLayout(_TAIL_186)
+REWARD_ENTRY_182 = RewardEntryLayout(_TAIL_182)
 
 
 class RewardEntry(TypedDict):

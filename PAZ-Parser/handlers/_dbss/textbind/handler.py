@@ -1,4 +1,4 @@
-"""Parsed preview handler for textbind.dbss and textbindoffset.dbss."""
+"""Parsed preview handler for textbind.dbss, textbindoffset.dbss and textbindstaticstatusmanager.bss."""
 from __future__ import annotations
 
 from pathlib import Path

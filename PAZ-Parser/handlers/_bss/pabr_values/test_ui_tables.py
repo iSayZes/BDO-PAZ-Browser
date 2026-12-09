@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import math
+import struct
+
+import pytest
 
 from tests.fixtures import load_binary_fixture
 
+from _bss.regioninfo.parser import parse_regioninfo_records
 from _common.contents_group import contents_group_key
 from _common.string_hash import ascii_key_hash
 from .handler import VALUE_BYTES_FIELD, PabrValuesBssHandler
@@ -17,7 +21,7 @@ from .ui_tables import UI_TABLES
 
 _TABLES = {value_table.file_name: value_table for value_table in UI_TABLES}
 _QUIZ = _TABLES["quizactionstaticstatus.bss"]
-_PHOTO_MODE = _TABLES["photomodestaticstatus.bss"]
+_PHOTO_MODE = _TABLES["photomodestaticstatusmanager.bss"]
 _WORLD_MAP = _TABLES["worldmapoptionstaticstatusmanager.bss"]
 # The GAME sheet key every photo mode weather name starts with (photomodestaticstatus_bss.md, Presets).
 _WEATHER_KEY_PREFIX = "LUA_PHOTOMODE_WEATHER_"
@@ -74,6 +78,40 @@ def test_every_weather_preset_names_a_photo_mode_weather_key() -> None:
 def test_each_weather_preset_keeps_its_position() -> None:
     records = _records(_PHOTO_MODE)
     assert [record[ROW_INDEX_FIELD] for record in records] == list(range(len(records)))
+
+
+def test_every_photo_mode_region_key_is_a_region() -> None:
+    records = _records(_PHOTO_MODE)
+    region_keys = {record["region_key"] for record in parse_regioninfo_records(load_binary_fixture("regioninfo.bss"))}
+    (stored,) = {tuple(record["unknown_region_keys"]) for record in records}
+    assert stored
+    assert set(stored) <= region_keys
+
+
+def _photo_mode_file(rows: list[tuple[int, int]], tail: bytes, strings: list[str]) -> bytes:
+    """A photo mode PABR file: the counted rows, `tail`, the UTF-8 string table and the trailer."""
+    values = struct.pack("<I", len(rows)) + b"".join(struct.pack("<II", *row) for row in rows) + tail
+    table = struct.pack("<I", len(strings)) + b"".join(b"\0" + struct.pack("<I", len(s)) + s.encode() for s in strings)
+    return b"PABR" + values + table + struct.pack("<II", 4 + len(values), 0)
+
+
+def test_the_photo_mode_table_reads_both_layouts() -> None:
+    names = ["LUA_PHOTOMODE_WEATHER_DEFAULT", "LUA_PHOTOMODE_WEATHER_CLOUDY"]
+    rows = [(0, 0), (1, 1)]
+
+    layout_1 = parse_value_table(_photo_mode_file(rows, b"", names), _PHOTO_MODE)
+    layout_2 = parse_value_table(_photo_mode_file(rows, struct.pack("<I2H", 2, 433, 436), names), _PHOTO_MODE)
+
+    assert [record["weather_name"] for record in layout_1] == names
+    assert all("unknown_region_keys" not in record for record in layout_1)
+    assert [record["weather_name"] for record in layout_2] == names
+    assert all(record["unknown_region_keys"] == [433, 436] for record in layout_2)
+
+
+def test_a_photo_mode_file_that_fits_no_layout_raises() -> None:
+    data = _photo_mode_file([(0, 0)], b"\0", ["LUA_PHOTOMODE_WEATHER_DEFAULT"])
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_value_table(data, _PHOTO_MODE)
 
 
 def test_each_world_map_row_stores_its_position_twice() -> None:

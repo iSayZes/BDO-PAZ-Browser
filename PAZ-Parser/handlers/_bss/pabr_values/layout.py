@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
+from _common.client_versions import ClientRange
 
 # The record key of a row's position, for a table with `index_column`.
 ROW_INDEX_FIELD = "index"
@@ -140,6 +141,12 @@ class ValueTable:
     (from 0), for a file whose rows hold no key: every record stores it under
     `ROW_INDEX_FIELD`, and its column comes first. `index_display` turns the
     position into its cell text, for a position that is an enum value.
+    `older_file_names` are the names older clients ship the same file as.
+    `older_layouts` are the file's older layouts, newest first, each with
+    the test clients it reads in `clients` (the doc's Versions table): a file
+    is read with the first of `layouts`, in client order, whose values fit
+    (`_common/client_versions.py`). An older layout holds every field this
+    one shows a column for.
     """
 
     file_name: str
@@ -152,6 +159,9 @@ class ValueTable:
     tail: tuple[ValueField, ...] = ()
     index_column: str | None = None
     index_display: Callable[[int], str] | None = None
+    older_file_names: tuple[str, ...] = ()
+    clients: tuple[ClientRange, ...] = ()
+    older_layouts: tuple[ValueTable, ...] = ()
 
     def __post_init__(self) -> None:
         if self.index_display is not None and self.index_column is None:
@@ -167,6 +177,16 @@ class ValueTable:
         missing = set(self.first_fields) - {field.name for field in self.all_fields}
         if missing:
             raise ValueError(f"{self.file_name}: no field {', '.join(sorted(missing))}")
+
+    @property
+    def file_names(self) -> tuple[str, ...]:
+        """`file_name`, then the names older clients ship the file as."""
+        return (self.file_name, *self.older_file_names)
+
+    @property
+    def layouts(self) -> tuple[ValueTable, ...]:
+        """This layout, then the older ones, newest first."""
+        return (self, *self.older_layouts)
 
     @property
     def all_fields(self) -> tuple[ValueField, ...]:

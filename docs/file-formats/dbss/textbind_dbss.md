@@ -9,26 +9,33 @@ record holds the text of one name in four variants. The English and other
 translations are LOC type 59 with the same key; this file is the Korean source
 and the fallback without LOC.
 
+Client 3537 ships the file as `textbindstaticstatusmanager.bss`, in the same
+Layout 1, and no longer ships `textbindoffset.dbss`. Clients up to 3483 ship
+`textbind.dbss` and its offset file.
+
 ## Versions
 
 <!-- versions:begin - written by the doc check from the PAZ folder; edits between the markers are overwritten -->
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                  | Bytes     | Records          | Row bytes                      |
-| ------ | -------------- | --------------------- | --------- | ---------------- | ------------------------------ |
-| 1      | 1584 and later | `textbind.dbss`       | 1,953,258 | 1,169 Record     | 64 to 12,716, 1,671 on average |
-| 1      | 1584 and later | `textbindoffset.dbss` | 14,032    | 1,169 Offset Row | 12                             |
+| Layout | Clients        | File                              | Bytes     | Records          | Row bytes                      |
+| ------ | -------------- | --------------------------------- | --------- | ---------------- | ------------------------------ |
+| 1      | 1584 and later | `textbind.dbss`                   | 1,953,258 | 1,169 Record     | 64 to 12,716, 1,671 on average |
+| 1      | 1584 and later | `textbindoffset.dbss`             | 14,032    | 1,169 Offset Row | 12                             |
+| 1      | 3537 and later | `textbindstaticstatusmanager.bss` | 1,977,816 | 1,181 Record     | 64 to 13,872, 1,675 on average |
 
-| Layout | File                  | Known               | Unknown        |
-| ------ | --------------------- | ------------------- | -------------- |
-| 1      | `textbind.dbss`       | 1,948,582 B (99.8%) | 4,676 B (0.2%) |
-| 1      | `textbindoffset.dbss` | 14,032 B (100.0%)   | 0 B (0.0%)     |
+| Layout | File                              | Known               | Unknown        |
+| ------ | --------------------------------- | ------------------- | -------------- |
+| 1      | `textbind.dbss`                   | 1,948,582 B (99.8%) | 4,676 B (0.2%) |
+| 1      | `textbindoffset.dbss`             | 14,032 B (100.0%)   | 0 B (0.0%)     |
+| 1      | `textbindstaticstatusmanager.bss` | 1,973,092 B (99.8%) | 4,724 B (0.2%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 1             | `f5a9566117b4`  |
 | 3483   | Layout 1             | `4552e8931946`  |
 | 3482   | Layout 1             | `4552e8931946`  |
 | 3474   | Layout 1             | `4552e8931946`  |

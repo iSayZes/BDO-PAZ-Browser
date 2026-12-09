@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -17,10 +18,14 @@ from tests.framework import (
     run_case,
 )
 
-from _dbss.worldmapmonster.parser import build_worldmap_marker_icon_index
+from _dbss.worldmapmonster.parser import (
+    MANAGER_FILE_NAME,
+    build_worldmap_marker_icon_index,
+    parse_worldmapmonster_manager_records,
+    parse_worldmapmonster_records,
+)
 
 
-_OFFSET_FILE = "worldmapmonsteroffset.dbss"
 _BOSS_DIR = "ui_texture/combine/etc/worldmapboss"
 _BASILISK_DEN = 36
 _BASILISK_DEN_HUNTING_GROUND = 35
@@ -28,14 +33,16 @@ _GOBLIN = 1
 # A Black Shrine boss: its unknown_ref is 0, which is no hunting ground.
 _BIHYUNG = 197
 
+# The live client ships worldmapmonster.dbss under its client 3537 name, in
+# Layout 3 without worldmapmonsteroffset.dbss.
 MARKER_CASE = HandlerCase(
-    handler_name="worldmapmonster.dbss",
-    data_file="worldmapmonster.dbss",
-    companion_files={_OFFSET_FILE: _OFFSET_FILE},
+    handler_name=MANAGER_FILE_NAME,
+    data_file=MANAGER_FILE_NAME,
+    companion_files={},
     loc_file="languagedata_en.loc",
     uses_loc=True,
     loc_fields=["name", "label", "detail", "hunting_ground"],
-    internal_path="gamecommondata/binary/worldmapmonster.dbss",
+    internal_path=f"gamecommondata/binary/{MANAGER_FILE_NAME}",
     tests=[
         SchemaTest(
             required_keys=[
@@ -48,10 +55,11 @@ MARKER_CASE = HandlerCase(
                 "pos_z",
                 "icon_path",
                 "condition",
-                "unknown_str",
                 "unknown_ref",
-                "unknown_kind",
                 "unknown_flag",
+                "unknown_condition_05",
+                "unknown_kind",
+                "unknown_end",
                 "name",
                 "label",
                 "detail",
@@ -60,7 +68,6 @@ MARKER_CASE = HandlerCase(
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=header_count(offset=0, companion=_OFFSET_FILE)),
         RangeTest(col="unknown_flag", min_val=0, max_val=1),
         TargetTest(
             col="key",
@@ -94,21 +101,6 @@ MARKER_CASE = HandlerCase(
     ],
 )
 
-OFFSET_CASE = HandlerCase(
-    handler_name=_OFFSET_FILE,
-    data_file=_OFFSET_FILE,
-    companion_files={},
-    loc_file=None,
-    uses_loc=False,
-    loc_fields=[],
-    internal_path=f"gamecommondata/binary/{_OFFSET_FILE}",
-    tests=[
-        SchemaTest(required_keys=["key", "offset", "size"]),
-        DeclaredCountTest(declared=header_count(offset=0)),
-        TargetTest(col="key", value=_BASILISK_DEN, expected={}),
-    ],
-)
-
 
 @pytest.fixture(scope="module")
 def marker_result(request: Any) -> HandlerResult:
@@ -119,23 +111,9 @@ def marker_result(request: Any) -> HandlerResult:
     return result
 
 
-@pytest.fixture(scope="module")
-def offset_result(request: Any) -> HandlerResult:
-    result = getattr(request.module, "_OFFSET_RESULT", None)
-    if result is None:
-        result = run_case(replace(OFFSET_CASE, tests=[]))
-        request.module._OFFSET_RESULT = result
-    return result
-
-
 @pytest.mark.parametrize("spec", MARKER_CASE.tests, ids=case_id)
-def test_worldmapmonster_dbss(spec: Any, marker_result: HandlerResult) -> None:
+def test_worldmapmonsterstaticstatusmanager_bss(spec: Any, marker_result: HandlerResult) -> None:
     marker_result.check(spec)
-
-
-@pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)
-def test_worldmapmonsteroffset_dbss(spec: Any, offset_result: HandlerResult) -> None:
-    offset_result.check(spec)
 
 
 def test_every_marker_has_a_name(marker_result: HandlerResult) -> None:
@@ -145,7 +123,36 @@ def test_every_marker_has_a_name(marker_result: HandlerResult) -> None:
 
 def test_marker_icon_index_matches_the_icon_column(marker_result: HandlerResult) -> None:
     """IndexKind.WORLDMAP_MARKER_ICON is this table's icons by key, without the empty ones."""
-    source = marker_result.source
-    index = build_worldmap_marker_icon_index(source.data, source.file(_OFFSET_FILE))
+    index = build_worldmap_marker_icon_index(marker_result.source.data)
 
     assert index == {r["key"]: r["icon_path"] for r in marker_result.records if r["icon_path"]}
+
+
+def _str16(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+def _marker_text(icon: str) -> bytes:
+    """line1_kr, line2_kr, name_kr, position, icon and an empty condition."""
+    return (
+        _str16("Lv 1") + _str16("Lv 1") + _str16("이름") + struct.pack("<3f", 1.0, 2.0, 3.0)
+        + struct.pack("<Q", len(icon)) + icon.encode("ascii") + _str16("")
+    )
+
+
+def test_layout_3_reads_the_records_back_to_back() -> None:
+    record = struct.pack("<H", 7) + _marker_text("Combine/A.dds") + struct.pack("<iBBBI", 35, 1, 0, 0, 0)
+    (marker,) = parse_worldmapmonster_manager_records(struct.pack("<I", 1) + record)
+
+    assert (marker["key"], marker["name_kr"], marker["unknown_ref"], marker["unknown_kind"]) == (7, "이름", 35, 0)
+    assert build_worldmap_marker_icon_index(struct.pack("<I", 1) + record) == {7: "ui_texture/combine/a.dds"}
+
+
+def test_layout_2_reads_the_records_through_the_offset_file() -> None:
+    marker = struct.pack("<H", 7) + _marker_text("Combine/A.dds") + _str16("") + struct.pack("<iBBx", 35, 0, 1)
+    data = struct.pack("<I", 1) + struct.pack("<H", 7) + marker
+    offset_data = struct.pack("<I", 1) + struct.pack("<HII", 7, 6, len(marker))
+    (record,) = parse_worldmapmonster_records(data, offset_data)
+
+    assert (record["key"], record["name_kr"], record["unknown_ref"], record["unknown_flag"]) == (7, "이름", 35, 1)
+    assert build_worldmap_marker_icon_index(data, offset_data) == {7: "ui_texture/combine/a.dds"}

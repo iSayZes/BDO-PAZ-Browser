@@ -1356,7 +1356,9 @@ Every index is one `IndexSpec(kind, sources, build)` in
 `INDEX_SPECS` (`_common/lookup_builders.py`). `build` receives the payloads of
 `sources` as positional arguments, in the order listed, and returns
 `{entity_id: value}`. `build_indexes()` reads each source once, so specs that
-share a table reuse its payload; a spec with a missing source is skipped. Adding
+share a table reuse its payload; a spec with a missing source is skipped. A
+table a later client renamed lists its new name in `sources` and the old one in
+`older_sources`, which `build_indexes()` reads when a source is missing. Adding
 an index is one `IndexKind` member plus one spec, both on the handler side: the
 app core only calls `build_indexes()`, so a new index needs no core change.
 
@@ -1404,11 +1406,11 @@ IDs (`LookupValue`).
 | `ITEM_KEY_ICON`  | `specialenchantitem.bss`                   | icon path      |
 | `ITEM_GRADE`     | `itemenchant.dbss`, `itemenchantoffset.dbss` | grade, 0 to 5 |
 | `ITEM_NAME_KR`   | `itemenchant.dbss`, `itemenchantoffset.dbss` | Korean name    |
-| `TEXT_BIND_KR`   | `textbind.dbss`                            | Korean PC text |
+| `TEXT_BIND_KR`   | `textbindstaticstatusmanager.bss`, before client 3537 `textbind.dbss` | Korean PC text |
 | `QUEST_ARTWORK_ICON` | `questjournalvideoinfo.bss`            | artwork path   |
 | `MANOR_PART_ICON` | `mansionpartinfo.bss`                     | icon path      |
 | `CUTSCENE_ICON`  | `groupcameradata.bss`                      | icon path      |
-| `WORLDMAP_MARKER_ICON` | `worldmapmonster.dbss`, `worldmapmonsteroffset.dbss` | icon path |
+| `WORLDMAP_MARKER_ICON` | `worldmapmonsterstaticstatusmanager.bss`, before client 3537 `worldmapmonster.dbss`, `worldmapmonsteroffset.dbss` | icon path |
 | `MENU_ICON`, `SUBMENU_ICON` | `menu.bss`, `submenu.bss`       | sprite sheet path |
 | `MENU_ICON_REGION`, `SUBMENU_ICON_REGION` | `menu.bss`, `submenu.bss` | `(x1, y1, x2, y2)` |
 | `PRODUCTION_ITEMS`, `PRODUCTION_LUCK_ITEMS` | `plantexchangegroup.bss`, `itemexchangesource.bss`, `itemmaingroup.bss`, `itemsubgroup.dbss`, `itemsubgroupoffset.dbss` | item keys (tuple) |
@@ -1520,7 +1522,9 @@ skills) that would otherwise show only an ID.
 `TEXT_BIND_KR` maps a TextBind key hash to its Korean variant 0 (PC) text in
 `textbind.dbss`. `_common/loc.py` fills a TextBind placeholder from it when LOC
 is not loaded or has no type 59 text for the name. The records follow the
-count back to back, so the spec reads `textbind.dbss` alone.
+count back to back, so the spec reads `textbind.dbss` alone. Client 3537
+renamed it `textbindstaticstatusmanager.bss`; the spec lists the old name in
+`older_sources`, which `build_indexes()` reads when a client lacks the new one.
 
 `BUFF_ICON` maps a buff ID to its icon. It reads
 [buffsimply.bss](file-formats/bss/buffsimply_bss.md), which stores the same icon
@@ -1788,8 +1792,9 @@ hunting grounds whose `monster_ids` list it, ascending, and
 characters; `hunting_ground_list_cell(keys, names, max_items)` links each zone
 to its row with a hoverable count of the rest. The
 [monstergroup.dbss](file-formats/dbss/monstergroup_dbss.md) Hunting Grounds column
-uses them, and the `worldmapmonster.dbss` Hunting Ground column names its
-zone with `hunting_ground_name()`.
+uses them, and the `worldmapmonster.dbss` (`worldmapmonsterstaticstatusmanager.bss`
+from client 3537 on) Hunting Ground column names its zone with
+`hunting_ground_name()`.
 
 ## Icons
 
@@ -1881,7 +1886,7 @@ exists. The cached `CHARACTER_ICON` index already holds the borrowed icons.
 | `QUEST_ARTWORK`     | `questjournalvideoinfo.bss` | 80  | none                      |
 | `MANOR_PART`        | `mansionpartinfo.bss`   | 9       | none                      |
 | `CUTSCENE`          | `groupcameradata.bss`   | 92      | none                      |
-| `WORLDMAP_MARKER`   | `worldmapmonster.dbss`  | 213     | none                      |
+| `WORLDMAP_MARKER`   | `worldmapmonster.dbss`; `worldmapmonsterstaticstatusmanager.bss` from client 3537 on | 213 | none |
 | `MENU`              | `menu.bss` (sprite)     | 12      | none                      |
 | `SUBMENU`           | `submenu.bss` (sprite)  | 155     | none                      |
 

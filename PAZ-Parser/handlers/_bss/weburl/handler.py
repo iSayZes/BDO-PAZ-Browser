@@ -1,4 +1,4 @@
-"""weburl.bss preview handler: one row per web address, with its insert points.
+"""weburl.bss and weburlstaticstatusmanager.bss preview handler: one row per web address, with its insert points.
 
 The URL column shows the text with `<insert_type>` where the client fills in
 a value; which value each type is stays open (weburl_bss.md, Open Questions).

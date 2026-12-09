@@ -388,6 +388,8 @@ def register_dbss_handlers() -> None:
     register_handler("socialaction.dbss", SocialActionHandler())
     register_handler("textbindoffset.dbss", text_bind_offset_handler())
     register_handler("textbind.dbss", TextBindHandler())
+    # Client 3537 renamed textbind.dbss to a .bss of the same layout, with no offset file.
+    register_handler("textbindstaticstatusmanager.bss", TextBindHandler())
     register_handler("mentalthemeoffset.dbss", mental_theme_offset_handler())
     register_handler("mentaltheme.dbss", MentalThemeHandler())
     register_handler("knowledgelearningoffset.dbss", knowledge_learning_offset_handler())
@@ -506,6 +508,8 @@ def register_dbss_handlers() -> None:
     register_handler("buff.dbss", BuffHandler())
     register_handler("worldmapmonsteroffset.dbss", world_map_monster_offset_handler())
     register_handler("worldmapmonster.dbss", WorldMapMonsterHandler())
+    # Client 3537 renamed worldmapmonster.dbss to a .bss with no offset file (Layout 3).
+    register_handler("worldmapmonsterstaticstatusmanager.bss", WorldMapMonsterHandler(has_offset_file=False))
     register_handler("teleportoffset.dbss", teleport_offset_handler())
     register_handler("teleport.dbss", TeleportHandler())
     register_handler("instancefieldoffset.dbss", instance_field_offset_handler())

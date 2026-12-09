@@ -99,6 +99,8 @@ SPECIALENCHANTITEM = f"{_BINARY}/specialenchantitem.bss"
 QUESTJOURNALVIDEOINFO = f"{_BINARY}/questjournalvideoinfo.bss"
 MANSIONPARTINFO = f"{_BINARY}/mansionpartinfo.bss"
 GROUPCAMERADATA = f"{_BINARY}/groupcameradata.bss"
+WORLDMAPMONSTER_MANAGER = f"{_BINARY}/worldmapmonsterstaticstatusmanager.bss"
+# WORLDMAPMONSTER_MANAGER up to client 3483, in Layout 2 with an offset file.
 WORLDMAPMONSTER = f"{_BINARY}/worldmapmonster.dbss"
 WORLDMAPMONSTER_OFFSET = f"{_BINARY}/worldmapmonsteroffset.dbss"
 MENU = f"{_BINARY}/menu.bss"
@@ -117,6 +119,8 @@ INSTANCEFIELD = f"{_BINARY}/instancefield.dbss"
 FIELDINFO = f"{_BINARY}/fieldinfo.bss"
 INSTANCEFIELDMAPINFO = f"{_BINARY}/instancefieldmapinfo.bss"
 STRINGTABLE = f"{_BINARY}/stringtable.bss"
+TEXTBIND_MANAGER = f"{_BINARY}/textbindstaticstatusmanager.bss"
+# TEXTBIND_MANAGER up to client 3483, same layout.
 TEXTBIND = f"{_BINARY}/textbind.dbss"
 DROPUIHUNTINGGROUNDINFO = f"{_BINARY}/dropuihuntinggroundinfo.bss"
 WORLDMAP = f"gamecommondata/waypoint_binary/{WORLDMAP_FILE}"
@@ -130,11 +134,16 @@ BuiltIndexes = dict[str, Mapping[int, LookupValue]]
 
 @dataclass(frozen=True)
 class IndexSpec:
-    """One index: `build` receives the payloads of `sources`, in that order."""
+    """One index: `build` receives the payloads of `sources`, in that order.
+
+    `older_sources` are the same files under the names older clients ship
+    them as, read when one of `sources` is missing.
+    """
 
     kind: IndexKind
     sources: tuple[str, ...]
     build: Callable[..., Mapping[int, LookupValue]]
+    older_sources: tuple[str, ...] = ()
 
 
 # Adding an index is one entry here plus its `IndexKind` member.
@@ -224,7 +233,7 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
     IndexSpec(IndexKind.SKILL_ICON, (SKILLTYPE, SKILLTYPE_OFFSET), build_skill_icon_index),
     IndexSpec(IndexKind.SKILL_NAME_KR, (SKILLTYPE, SKILLTYPE_OFFSET), build_skill_name_index),
     # Records follow the count back to back, so the offset companion is not needed.
-    IndexSpec(IndexKind.TEXT_BIND_KR, (TEXTBIND,), build_text_bind_kr_index),
+    IndexSpec(IndexKind.TEXT_BIND_KR, (TEXTBIND_MANAGER,), build_text_bind_kr_index, (TEXTBIND,)),
     # buffsimply.bss holds the buff.dbss icon paths in fixed rows, 1.4 MB against 12 MB.
     IndexSpec(IndexKind.BUFF_ICON, (BUFFSIMPLY,), build_buff_icon_index),
     # The client's own playable classes for the class labels, one 10-byte row per class type.
@@ -235,10 +244,12 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
     IndexSpec(IndexKind.QUEST_ARTWORK_ICON, (QUESTJOURNALVIDEOINFO,), build_quest_artwork_index),
     IndexSpec(IndexKind.MANOR_PART_ICON, (MANSIONPARTINFO,), build_manor_part_icon_index),
     IndexSpec(IndexKind.CUTSCENE_ICON, (GROUPCAMERADATA,), build_cutscene_icon_index),
+    # The build reads Layout 3 from the one new source, Layout 2 from the two older ones.
     IndexSpec(
         IndexKind.WORLDMAP_MARKER_ICON,
-        (WORLDMAPMONSTER, WORLDMAPMONSTER_OFFSET),
+        (WORLDMAPMONSTER_MANAGER,),
         build_worldmap_marker_icon_index,
+        (WORLDMAPMONSTER, WORLDMAPMONSTER_OFFSET),
     ),
     IndexSpec(IndexKind.MENU_ICON, (MENU,), build_menu_icon_index),
     IndexSpec(IndexKind.MENU_ICON_REGION, (MENU,), build_menu_icon_region_index),
@@ -320,6 +331,8 @@ def build_indexes(
     indexes: BuiltIndexes = {}
     for spec in specs:
         data = [load(path) for path in spec.sources]
+        if any(payload is None for payload in data) and spec.older_sources:
+            data = [load(path) for path in spec.older_sources]
         if any(payload is None for payload in data):
             continue
         try:

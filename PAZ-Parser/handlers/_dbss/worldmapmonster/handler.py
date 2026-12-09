@@ -1,3 +1,4 @@
+"""Preview handler for worldmapmonster.dbss, its offset file and worldmapmonsterstaticstatusmanager.bss."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -16,11 +17,10 @@ from _common.offset_table import (
     offset_records,
     size_column,
 )
-from .parser import parse_worldmapmonster_offset_rows, parse_worldmapmonster_records
+from .parser import OFFSET_FILE_NAME, parse_marker_records, parse_worldmapmonster_offset_rows
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
-_OFFSET_FILE = "worldmapmonsteroffset.dbss"
 _EMPTY = "-"
 
 # Keyed by marker key; str_id4 picks the string.
@@ -66,6 +66,15 @@ def world_map_monster_offset_handler() -> OffsetTableHandler:
 
 
 class WorldMapMonsterHandler(PreviewHandler):
+    """The markers of `worldmapmonster.dbss` (Layout 2), read through its offset file.
+
+    With `has_offset_file` False, the markers of
+    `worldmapmonsterstaticstatusmanager.bss` (Layout 3, client 3537 on), which has none.
+    """
+
+    def __init__(self, has_offset_file: bool = True) -> None:
+        self._has_offset_file = has_offset_file
+
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
         return [
@@ -82,8 +91,10 @@ class WorldMapMonsterHandler(PreviewHandler):
         return sort_keys(self._columns())
 
     def companions(self, entry: PazEntry) -> list[str]:
+        if not self._has_offset_file:
+            return []
         folder = entry.internal_path.rsplit("/", 1)[0]
-        return [f"{folder}/{_OFFSET_FILE}"]
+        return [f"{folder}/{OFFSET_FILE_NAME}"]
 
     def get_records(
         self,
@@ -91,12 +102,12 @@ class WorldMapMonsterHandler(PreviewHandler):
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> list[dict]:
-        offset_raw = companions.get(_OFFSET_FILE)
-        if offset_raw is None:
-            raise ValueError(f"{_OFFSET_FILE} companion not found.")
+        offset_raw = companions.get(OFFSET_FILE_NAME) if self._has_offset_file else None
+        if self._has_offset_file and offset_raw is None:
+            raise ValueError(f"{OFFSET_FILE_NAME} companion not found.")
 
         records: list[dict] = []
-        for record in parse_worldmapmonster_records(data, offset_raw):
+        for record in parse_marker_records(data, offset_raw):
             key = record["key"]
             label = _text(key, _LOC_LINE1, record["line1_kr"])
             detail = _text(key, _LOC_LINE2, record["line2_kr"])

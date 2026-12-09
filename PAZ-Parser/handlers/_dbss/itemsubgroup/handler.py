@@ -8,7 +8,6 @@ from bdo_preview import PreviewHandler
 from _common.html import Column, e, sort_keys, table
 from _common.item_key import item_key_list_cell, item_key_text
 from _common.lang import handler_text, load_handler_strings
-from _common.pabr_offset import parse_pabr_offset_rows
 from _common.offset_table import (
     OffsetColumn,
     OffsetTableHandler,
@@ -16,7 +15,7 @@ from _common.offset_table import (
     offset_records,
     size_column,
 )
-from .parser import parse_itemsubgroup_records
+from .parser import parse_itemsubgroup_offset_rows, parse_itemsubgroup_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -32,7 +31,7 @@ def item_subgroup_offset_handler() -> OffsetTableHandler:
             offset_column("offset", "dataOffset"),
             size_column("size", "size"),
         ],
-        offset_records(parse_pabr_offset_rows, "subgroup_key"),
+        offset_records(parse_itemsubgroup_offset_rows, "subgroup_key"),
     )
 
 

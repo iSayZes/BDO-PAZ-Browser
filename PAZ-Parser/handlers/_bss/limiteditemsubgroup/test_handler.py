@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from _common.pabr_strings import string_table_start
 from tests.framework import (
     CaseInput,
     DeclaredCountTest,
@@ -25,19 +26,36 @@ from .parser import FILE_NAME, KEY_FIELD, parse_limiteditemsubgroup_records
 _U32 = struct.Struct("<I")
 _ROW_COUNT_AT = 4
 _ROWS_AT = 8
-_ENTRY = struct.Struct("<HIBIBI")
+# Layout 3 (client 3537 on) entries hold a u32 subgroup_key, Layout 2 ones a u16.
+_ENTRY = struct.Struct("<IIBIBI")
+_LAYOUT_2_ENTRY = struct.Struct("<HIBIBI")
 
 
-def _declared_entries(source: CaseInput) -> int:
-    """The entry counts of every row the file declares, added up."""
-    data = source.data
+def _walk_entries(data: bytes, entry_size: int) -> tuple[int, int]:
+    """Where the rows end with `entry_size`-byte entries, and their entry counts added up."""
     (row_count,) = _U32.unpack_from(data, _ROW_COUNT_AT)
     pos, total = _ROWS_AT, 0
     for _ in range(row_count):
+        if pos + _U32.size > len(data):
+            break
         (entry_count,) = _U32.unpack_from(data, pos)
-        pos += _U32.size + entry_count * _ENTRY.size
+        pos += _U32.size + entry_count * entry_size
         total += entry_count
-    return total
+    return pos, total
+
+
+def _declared_entries(source: CaseInput) -> int:
+    """The entry counts of every row the file declares, added up.
+
+    Walks with the entry size whose rows end where the string table starts.
+    """
+    data = source.data
+    table_start = string_table_start(data)
+    for entry in (_ENTRY, _LAYOUT_2_ENTRY):
+        rows_end, total = _walk_entries(data, entry.size)
+        if rows_end == table_start:
+            return total
+    raise AssertionError(f"{FILE_NAME} rows end at the string table with no known entry size")
 
 
 CASE = HandlerCase(
@@ -56,7 +74,7 @@ CASE = HandlerCase(
                 "purchase_subject",
                 "purchase_count_limit",
                 "reset_type",
-                "unknown_0c",
+                "unknown_0e",
                 "item_name",
             ],
         ),
@@ -106,15 +124,21 @@ def test_a_row_reads_its_entries() -> None:
     records = parse_limiteditemsubgroup_records(_pabr(_U32.pack(1) + _U32.pack(2) + entries))
     assert records == [
         {KEY_FIELD: 51658, "item_key": 16001, "purchase_subject": 2, "purchase_count_limit": 10,
-         "reset_type": 1, "unknown_0c": 0},
+         "reset_type": 1, "unknown_0e": 0},
         {KEY_FIELD: 51658, "item_key": 4998, "purchase_subject": 2, "purchase_count_limit": 1,
-         "reset_type": 4, "unknown_0c": 0},
+         "reset_type": 4, "unknown_0e": 0},
     ]
+
+
+def test_a_layout_2_row_reads_its_u16_key() -> None:
+    entry = _LAYOUT_2_ENTRY.pack(51658, 16001, 2, 10, 1, 0)
+    records = parse_limiteditemsubgroup_records(_pabr(_U32.pack(1) + _U32.pack(1) + entry))
+    assert [(record[KEY_FIELD], record["item_key"]) for record in records] == [(51658, 16001)]
 
 
 def test_rows_that_stop_short_of_the_string_table_raise() -> None:
     body = _U32.pack(1) + _U32.pack(0) + b"\x00"
-    with pytest.raises(ValueError, match="string table starts"):
+    with pytest.raises(ValueError, match="fits no known layout"):
         parse_limiteditemsubgroup_records(_pabr(body))
 
 

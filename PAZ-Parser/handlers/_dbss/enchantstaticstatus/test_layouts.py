@@ -1,0 +1,78 @@
+"""Both documented Block layouts read back from a small built file."""
+
+from __future__ import annotations
+
+import struct
+
+import pytest
+
+from .parser import parse_enchantstaticstatus_records
+
+_KZARKA_GAUNTLET = 662
+_PRI = 16
+_CONCENTRATED_BLACK_STONE = 16004
+_HAMMER_OF_LOYALTY = 45077
+_MAX_DURABILITY = 100
+_LEVEL_SHIFT = 24
+# unknown_4e zero bytes per layout.
+_UNKNOWN_4E_SIZES = {2: 72, 1: 68}
+
+
+def _str16(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+def _block(layout: int) -> bytes:
+    """Kzarka Gauntlet PRI with one aid item, in the Block shape of `layout`."""
+    unknown_4e = bytes(_UNKNOWN_4E_SIZES[layout])
+    aids_and_footer = (
+        struct.pack("<II", 1, _HAMMER_OF_LOYALTY) + struct.pack("<BBH2x", 1, 1, 0)
+        if layout == 2
+        else struct.pack("<IBH2x", _HAMMER_OF_LOYALTY, 1, 0)
+    )
+    return (
+        struct.pack("<IBIQQQ8xII4xHHHBHf", _KZARKA_GAUNTLET, _PRI, _CONCENTRATED_BLACK_STONE, 1, 0, 11,
+                    117_647, 0, _MAX_DURABILITY, 10, 10, 0, 0, 0.0)
+        + struct.pack("<ifi", 0, 0.0, 0) + unknown_4e + struct.pack("<q8xB", 0, 2)
+        + struct.pack("<21f", *([0.0] * 21))
+        + struct.pack("<I", 0)
+        + _str16("") + _str16("ITEM_EFFECT();")
+        + struct.pack("<BBII2Bx", 1, 3, 1_000_000, 700_000, 1, 0)
+        + (_str16("1D5+85") + struct.pack("<f", 0.0)) * 3
+        + struct.pack("<12f", *([0.0] * 12))
+        + (struct.pack("<I", 1_000_000) if layout == 1 else b"")
+        + b"\xff" * 12
+        + struct.pack("<BBfBIqHq3fq4i", 15, 0, 0.0, 0, 0, 0, 0, 0, 0.0, 0.0, 0.0, 0, 0, 0, 0, 0)
+        + aids_and_footer
+    )
+
+
+def _files(layout: int, padding: int = 0) -> tuple[bytes, bytes]:
+    """The main file with one block, `padding` zero bytes longer, and its PABR offset file."""
+    block = _block(layout) + bytes(padding)
+    block_start = 4
+    data = struct.pack("<I", 1) + block
+    rows = struct.pack("<III", _PRI << _LEVEL_SHIFT | _KZARKA_GAUNTLET, block_start, len(block))
+    offset = b"PABR" + struct.pack("<I", 1) + rows + struct.pack("<III", 0, 8 + len(rows), 0)
+    return data, offset
+
+
+@pytest.mark.parametrize("layout", sorted(_UNKNOWN_4E_SIZES))
+def test_each_layout_reads_the_same_block(layout: int) -> None:
+    (record,) = parse_enchantstaticstatus_records(*_files(layout))
+
+    assert (record["enchant_key"], record["level"], record["material_item_id"], record["max_durability"]) == (
+        _KZARKA_GAUNTLET, _PRI, _CONCENTRATED_BLACK_STONE, _MAX_DURABILITY,
+    )
+    assert record["aid_item_ids"] == [_HAMMER_OF_LOYALTY]
+    assert record["is_guild_rental"] is True
+
+
+def test_only_layout_2_stores_is_cronable() -> None:
+    assert parse_enchantstaticstatus_records(*_files(2))[0]["is_cronable"] is True
+    assert parse_enchantstaticstatus_records(*_files(1))[0]["is_cronable"] is None
+
+
+def test_a_block_of_no_documented_shape_raises() -> None:
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_enchantstaticstatus_records(*_files(1, padding=4))

@@ -21,15 +21,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes      | Records                         | Row bytes               |
 | ------ | -------------- | -------------------------------- | ---------- | ------------------------------- | ----------------------- |
-| 2      | 3356 and later | `enchantstaticstatus.dbss`       | 23,776,392 | 100,512 Lane Dice, 33,504 Block | 18 to 28, 22 on average |
-| 2      | 3356 and later | `enchantstaticstatusoffset.dbss` | 402,068    | 33,504 Offset Row               | 12                      |
+| 2      | 3356 and later | `enchantstaticstatus.dbss`       | 23,793,371 | 100,599 Lane Dice, 33,533 Block | 18 to 28, 22 on average |
+| 2      | 3356 and later | `enchantstaticstatusoffset.dbss` | 402,416    | 33,533 Offset Row               | 12                      |
 | 1      | 1642 to 2783   | `enchantstaticstatus.dbss`       | 23,346,536 | 99,093 Lane Dice, 33,031 Block  | 18 to 28, 22 on average |
 | 1      | 1642 to 2783   | `enchantstaticstatusoffset.dbss` | 396,392    | 33,031 Offset Row               | 12                      |
 
 | Layout | File                             | Known                | Unknown             |
 | ------ | -------------------------------- | -------------------- | ------------------- |
-| 2      | `enchantstaticstatus.dbss`       | 19,621,896 B (82.5%) | 4,154,496 B (17.5%) |
-| 2      | `enchantstaticstatusoffset.dbss` | 402,068 B (100.0%)   | 0 B (0.0%)          |
+| 2      | `enchantstaticstatus.dbss`       | 19,635,279 B (82.5%) | 4,158,092 B (17.5%) |
+| 2      | `enchantstaticstatusoffset.dbss` | 402,416 B (100.0%)   | 0 B (0.0%)          |
 | 1      | `enchantstaticstatus.dbss`       | 19,250,692 B (82.5%) | 4,095,844 B (17.5%) |
 | 1      | `enchantstaticstatusoffset.dbss` | 396,392 B (100.0%)   | 0 B (0.0%)          |
 
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `25da64aa9e9d`  |
 | 3483   | Layout 2             | `25da64aa9e9d`  |
 | 3482   | Layout 2             | `25da64aa9e9d`  |
 | 3474   | Layout 2             | `25da64aa9e9d`  |
@@ -663,7 +664,7 @@ On client 1784 the block had 4 fewer zero bytes in `unknown_4e`, an
 extra u32 after the defense values, and one aid item with no count and no
 `is_cronable`. Only the Block differs from Layout 2. Field names keep
 Layout 2's offsets, so `skill_key` sits at `+0xF7` here. The parser reads
-only Layout 2.
+both layouts and leaves `is_cronable` empty on Layout 1.
 
 ### Block (variable: 418 bytes + strings)
 
@@ -705,7 +706,7 @@ only Layout 2.
 | `effects+0x0C`        | u8           | unknown_effects_0c      |       |
 | `effects+0x0D`        | Lane Dice[3] | dice_accuracy           |       |
 | `dice_accuracy+0x00`  | f32[3][4]    | defense                 |       |
-| `dice_accuracy+0x30`  | u32          | unknown_old_30          | 1,000,000 in all 33,805 blocks on client 1784 |
+| `dice_accuracy+0x30`  | u32          | unknown_old_30          | 1,000,000 in all 27,757 blocks on client 1784 |
 | `dice_accuracy+0x34`  | i32[3]       | unknown_dice_accuracy_30 |      |
 | `dice_accuracy+0x40`  | u8           | life_main_type          |       |
 | `dice_accuracy+0x41`  | u8           | life_sub_type           |       |
@@ -721,7 +722,7 @@ only Layout 2.
 | `dice_accuracy+0x69`  | i64          | varied_max_food         |       |
 | `dice_accuracy+0x71`  | i32          | varied_cannon_cool_time |       |
 | `dice_accuracy+0x75`  | i32[3]       | unknown_dice_accuracy_71 |      |
-| `dice_accuracy+0x81`  | u32[1]       | aid_item_ids            | One item or `0`; `45077` or `45078` on the 776 blocks that set it on client 1784 |
+| `dice_accuracy+0x81`  | u32[1]       | aid_item_ids            | One item or `0`; `45077` or `45078` on the 349 blocks that set it on client 1784 |
 | `dice_accuracy+0x85`  | u8           | is_guild_rental         | Matches Layout 2's `is_guild_rental` on every block both clients share |
 | `dice_accuracy+0x86`  | u16          | need_perfect_enchant_stack | |
 | `dice_accuracy+0x88`  | bytes[2]     | unknown_aid_item_ids_04 |       |

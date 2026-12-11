@@ -7,11 +7,12 @@
            | entry_count x entry
     entry: u32 unknown_00 (always 0) | u32 condition_ref | u32 subgroup_key
 
-`condition_ref` indexes the string table; string 0 is empty (no condition).
-Layout 3 (client 3537 on) stores `subgroup_key` as a u32, a 12-byte entry;
-Layout 2 (clients 2726 to 3483) as a u16, a 10-byte entry. A file is read with
-the first layout, in client order, whose groups end where the string table
-starts. Layout 1 (clients 805 to 2717) is not read. Full layout in
+`condition_ref` indexes the string table. String 0 is empty (no condition).
+Layout 3 (client 3537 on) stores `subgroup_key` as a u32, a 12-byte entry.
+Layout 2 (clients 2726 to 3483) stores it as a u16, a 10-byte entry.
+Layout 1 (clients 805 to 2717) also stores `group_id` as a u16, a 27-byte
+group head. A file is read with the first layout, in client order, whose
+groups end where the string table starts. Full layout in
 docs/file-formats/bss/itemmaingroup_bss.md.
 """
 
@@ -34,16 +35,19 @@ from _dbss.itemsubgroup.parser import ItemSubgroup
 _FILE_NAME = "itemmaingroup.bss"
 # PAZ path for links from tables that store a group ID (`characterfunction.dbss`).
 ITEMMAINGROUP_PATH = f"gamecommondata/binary/{_FILE_NAME}"
-_GROUP_HEAD_SIZE = 29
-_DO_SELECT_ONLY_ONE = 0x04
-_ENTRY_COUNT = 0x19
+# group_id, do_select_only_one, then entry_count. Skips unknown_05,
+# refresh_start_hour and unknown_11.
+_WIDE_HEAD = struct.Struct("<IB8x4x8xI")
+_NARROW_HEAD = struct.Struct("<HB8x4x8xI")
 
 
 @dataclass(frozen=True)
 class GroupLayout:
-    """One documented Entry shape. `number` is its Layout N in the doc."""
+    """One documented Group and Entry shape. `number` is its Layout N in the doc."""
 
     number: int
+    # Reads group_id, do_select_only_one and entry_count.
+    head: struct.Struct
     # Skips unknown_00, then condition_ref and subgroup_key.
     entry: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
@@ -51,10 +55,12 @@ class GroupLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 3537 widened subgroup_key from u16 to u32.
+# Newest first. Client 2726 widened group_id from u16 to u32, client 3537
+# subgroup_key.
 LAYOUTS = (
-    GroupLayout(3, struct.Struct("<4xII"), (ClientRange(3537),)),
-    GroupLayout(2, struct.Struct("<4xIH"), (ClientRange(2726, 3483),)),
+    GroupLayout(3, _WIDE_HEAD, struct.Struct("<4xII"), (ClientRange(3537),)),
+    GroupLayout(2, _WIDE_HEAD, struct.Struct("<4xIH"), (ClientRange(2726, 3483),)),
+    GroupLayout(1, _NARROW_HEAD, struct.Struct("<4xIH"), (ClientRange(805, 2717),)),
 )
 
 
@@ -107,16 +113,14 @@ def _read_groups(data: bytes, end: int, strings: list[str], layout: GroupLayout)
     pos = HEADER_SIZE
     groups: list[ItemMainGroup] = []
     for _ in range(u32(data, 4)):
-        if pos + _GROUP_HEAD_SIZE > end:
+        if pos + layout.head.size > end:
             raise ValueError(f"{_FILE_NAME} group at 0x{pos:X} runs into the string table")
-        group_id = u32(data, pos)
-        do_select_only_one = data[pos + _DO_SELECT_ONLY_ONE] != 0
-        entry_count = u32(data, pos + _ENTRY_COUNT)
-        first = pos + _GROUP_HEAD_SIZE
+        group_id, do_select_only_one, entry_count = layout.head.unpack_from(data, pos)
+        first = pos + layout.head.size
         pos = first + entry_count * entry_size
         if pos > end:
             raise ValueError(f"{_FILE_NAME} group {group_id} holds {entry_count:,} entries, more than fit")
-        groups.append(ItemMainGroup(group_id, do_select_only_one, tuple(
+        groups.append(ItemMainGroup(group_id, do_select_only_one != 0, tuple(
             _read_entry(data, offset, strings, group_id, layout)
             for offset in range(first, pos, entry_size)
         )))

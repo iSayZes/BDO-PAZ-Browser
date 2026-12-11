@@ -87,9 +87,12 @@ def _wide(text: str) -> bytes:
     return struct.pack("<BI", 1, len(payload)) + payload
 
 
-# Layout 3 (client 3537 on) entries hold a u32 subgroup_key, Layout 2 ones a u16.
+# Layout 3 (client 3537 on) entries hold a u32 subgroup_key, Layout 2 and 1 ones a u16.
 _LAYOUT_3_ENTRY = "<III"
 _LAYOUT_2_ENTRY = "<IIH"
+# Layout 1 (clients 805 to 2717) heads hold a u16 group_id, newer ones a u32.
+_WIDE_HEAD = "<IB8xi8xI"
+_LAYOUT_1_HEAD = "<HB8xi8xI"
 
 
 def _group(
@@ -97,8 +100,9 @@ def _group(
     entries: list[tuple[int, int]],
     do_select_only_one: bool = False,
     entry_format: str = _LAYOUT_3_ENTRY,
+    head_format: str = _WIDE_HEAD,
 ) -> bytes:
-    head = struct.pack("<IB8xi8xI", group_id, do_select_only_one, -1, len(entries))
+    head = struct.pack(head_format, group_id, do_select_only_one, -1, len(entries))
     return head + b"".join(struct.pack(entry_format, 0, ref, key) for ref, key in entries)
 
 
@@ -129,6 +133,18 @@ def test_parser_reads_layout_2_entries() -> None:
     data = _file([_group(7, entries, entry_format=_LAYOUT_2_ENTRY)], ["", "checkexplore(103, 1)"])
 
     assert parse_itemmaingroup_records(data)[0].subgroup_keys == (40189, 54001)
+
+
+def test_parser_reads_layout_1_groups() -> None:
+    groups = [
+        _group(7, [(0, 40189), (1, 54001)], True, _LAYOUT_2_ENTRY, _LAYOUT_1_HEAD),
+        _group(65535, [(0, 1)], False, _LAYOUT_2_ENTRY, _LAYOUT_1_HEAD),
+    ]
+
+    parsed = parse_itemmaingroup_records(_file(groups, ["", "checkexplore(103, 1)"]))
+
+    assert [(group.group_id, group.do_select_only_one) for group in parsed] == [(7, True), (65535, False)]
+    assert parsed[0].entries == (MainGroupEntry(40189, ""), MainGroupEntry(54001, "checkexplore(103, 1)"))
 
 
 def test_parser_reads_the_select_only_one_flag() -> None:

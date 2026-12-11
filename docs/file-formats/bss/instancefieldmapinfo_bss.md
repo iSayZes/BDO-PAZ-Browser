@@ -15,18 +15,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes  | Records    | Row bytes                  |
 | ------ | -------------- | -------------------------- | ------ | ---------- | -------------------------- |
-| 2      | 2503 and later | `instancefieldmapinfo.bss` | 44,266 | 193 Record | 196 to 228, 199 on average |
+| 2      | 2503 and later | `instancefieldmapinfo.bss` | 44,571 | 193 Record | 196 to 228, 199 on average |
 | 1      | 1685 to 2005   | `instancefieldmapinfo.bss` | 22,625 | 122 Record | 180                        |
 
 | Layout | File                       | Known            | Unknown          |
 | ------ | -------------------------- | ---------------- | ---------------- |
-| 2      | `instancefieldmapinfo.bss` | 18,924 B (42.8%) | 25,342 B (57.2%) |
+| 2      | `instancefieldmapinfo.bss` | 19,229 B (43.1%) | 25,342 B (56.9%) |
 | 1      | `instancefieldmapinfo.bss` | 7,253 B (32.1%)  | 15,372 B (67.9%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `86d60522894d`  |
 | 3483   | Layout 2             | `86d60522894d`  |
 | 3482   | Layout 2             | `86d60522894d`  |
 | 3474   | Layout 2             | `86d60522894d`  |

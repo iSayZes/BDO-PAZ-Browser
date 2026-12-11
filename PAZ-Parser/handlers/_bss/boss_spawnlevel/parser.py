@@ -5,15 +5,21 @@
     entry: u32 boss_key | u8 level | u16 | u16 | u32 reward_item_id
            | u32 image (string index) | u16 | u16 character_id
 
-`boss_key` is the key of `boss_spawn.bss`. Full layout in
+`boss_key` is the key of `boss_spawn.bss`. That is Layout 2 (client 3412
+on). A Layout 1 entry (clients 1280 to 3402) is 19 bytes and ends before
+`character_id`, which is None there. Nothing in the file names its layout,
+so it is read with the first layout, in client order, whose groups end where
+the string table starts. Layouts in
 docs/file-formats/bss/boss_spawnlevel_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import (
     HEADER_SIZE,
     check_rows_end,
@@ -28,14 +34,31 @@ from _common.ui_texture import ui_texture_path
 FILE_NAME = "boss_spawnlevel.bss"
 
 _COUNT = struct.Struct("<I")
-_ENTRY = struct.Struct("<IBHHIIHH")
+_ENTRY_HEAD = struct.Struct("<IBHHIIH")
+_CHARACTER = struct.Struct("<H")
 
 
-def _read_entry(reader: RecordReader, strings: list[str]) -> dict:
-    (
-        boss_key, level, unknown_05, unknown_07,
-        reward_item_id, image, unknown_11, character_id,
-    ) = reader.unpack(_ENTRY)
+@dataclass(frozen=True)
+class EntryLayout:
+    """One documented Entry shape. `number` is its Layout N in the doc."""
+
+    number: int
+    has_character: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 3412 added character_id to the end of an entry.
+LAYOUTS = (
+    EntryLayout(2, True, (ClientRange(3412),)),
+    EntryLayout(1, False, (ClientRange(1280, 3402),)),
+)
+
+
+def _read_entry(reader: RecordReader, strings: list[str], layout: EntryLayout) -> dict:
+    boss_key, level, unknown_05, unknown_07, reward_item_id, image, unknown_11 = reader.unpack(_ENTRY_HEAD)
+    character_id = reader.unpack(_CHARACTER)[0] if layout.has_character else None
     return {
         "boss_key": boss_key,
         "level": level,
@@ -48,31 +71,38 @@ def _read_entry(reader: RecordReader, strings: list[str]) -> dict:
     }
 
 
-def parse_boss_spawnlevel_records(data: bytes) -> list[dict]:
-    """Every entry of every group, in file order.
-
-    Raises ValueError on a bad magic, an entry running past the string table
-    or groups that do not end where the string table starts.
-    """
-    table_start = checked_string_table_start(data, FILE_NAME)
-    strings = read_string_table(data)
+def _read_groups(data: bytes, table_start: int, strings: list[str], layout: EntryLayout) -> list[dict]:
     reader = RecordReader(data, HEADER_SIZE, table_start, FILE_NAME)
     records: list[dict] = []
     for _ in range(u32(data, 4)):
         (entry_count,) = reader.unpack(_COUNT)
-        records.extend(_read_entry(reader, strings) for _ in range(entry_count))
+        records.extend(_read_entry(reader, strings, layout) for _ in range(entry_count))
     check_rows_end(data, reader.pos, f"{FILE_NAME} groups")
     return records
 
 
+def parse_boss_spawnlevel_records(data: bytes) -> list[dict]:
+    """Every entry of every group, in file order, read with the first layout
+    (in client order) whose groups end where the string table starts.
+
+    Raises ValueError on a bad magic, or, naming where each layout broke,
+    when no layout fits.
+    """
+    table_start = checked_string_table_start(data, FILE_NAME)
+    strings = read_string_table(data)
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_groups(data, table_start, strings, layout))
+
+
 def boss_characters(data: bytes) -> dict[int, int]:
-    """Boss key -> the boss character of its lowest level.
+    """Boss key -> the boss character of its lowest level. Empty on Layout 1,
+    which stores no character.
 
     Raises ValueError as `parse_boss_spawnlevel_records` does.
     """
     characters: dict[int, int] = {}
     for record in sorted(parse_boss_spawnlevel_records(data), key=lambda r: r["level"]):
-        characters.setdefault(record["boss_key"], record["character_id"])
+        if record["character_id"] is not None:
+            characters.setdefault(record["boss_key"], record["character_id"])
     return characters
 
 

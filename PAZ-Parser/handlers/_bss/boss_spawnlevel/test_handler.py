@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     HandlerCase,
@@ -16,7 +18,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME, boss_characters
+from .parser import FILE_NAME, boss_characters, parse_boss_spawnlevel_records
 
 _FERRID_KEY = 1
 _FERRID = 28856
@@ -74,3 +76,33 @@ def test_every_level_has_an_image(spawn_level_result: HandlerResult) -> None:
 
 def test_boss_characters_take_the_lowest_level() -> None:
     assert boss_characters(load_binary_fixture(FILE_NAME))[_FERRID_KEY] == _FERRID
+
+
+def _layout_1_file(boss_key: int, levels: int, extra: bytes = b"") -> bytes:
+    """A PABR file of one group with `levels` 19-byte Layout 1 entries and one image."""
+    entries = b"".join(
+        struct.pack("<IBHHIIH", boss_key, level, 1, 65316 - level, 756218 + level, 1, 27198 - level)
+        for level in range(levels)
+    )
+    body = b"PABR" + struct.pack("<II", 1, levels) + entries + extra
+    image = "icon/quest/guildboss_khan.dds".encode("ascii")
+    strings = struct.pack("<IBI", 2, 0, 0) + struct.pack("<BI", 0, len(image)) + image
+    return body + strings + struct.pack("<II", len(body), 0)
+
+
+def test_layout_1_entries_have_no_character() -> None:
+    records = parse_boss_spawnlevel_records(_layout_1_file(4, 2))
+
+    assert [r["level"] for r in records] == [0, 1]
+    assert records[1]["reward_item_id"] == 756219
+    assert records[1]["unknown_11"] == 27197
+    assert records[0]["image_path"].endswith("guildboss_khan.dds")
+    assert all(r["character_id"] is None for r in records)
+    assert boss_characters(_layout_1_file(4, 2)) == {}
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_boss_spawnlevel_records(_layout_1_file(4, 2, b"\x00"))

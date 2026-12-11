@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -18,7 +20,7 @@ from tests.framework import (
 )
 
 from _bss.boss_spawnlevel.parser import FILE_NAME as LEVEL_FILE, parse_boss_spawnlevel_records
-from .parser import FILE_NAME
+from .parser import FILE_NAME, parse_boss_spawn_records
 
 _GIANT_MUDSTER_KEY = 3
 
@@ -62,3 +64,32 @@ def test_max_level_matches_the_level_entries(spawn_result: HandlerResult) -> Non
         levels[entry["boss_key"]] = levels.get(entry["boss_key"], 0) + 1
     for r in spawn_result.records:
         assert levels.get(r["key"]) == r["max_level"]
+
+
+def _layout_1_file(rows: list[bytes]) -> bytes:
+    """A PABR file of 40-byte Layout 1 rows and an empty string table."""
+    body = b"PABR" + struct.pack("<I", len(rows)) + b"".join(rows)
+    return body + struct.pack("<III", 0, len(body), 0)
+
+
+def _layout_1_row(key: int, spawn_range: int) -> bytes:
+    return struct.pack("<III3fIIBB4xBx", key, 4, 1, 1.0, 2.0, 3.0, spawn_range, 8, 1, 1, 1)
+
+
+def test_layout_1_rows_end_before_unknown_28() -> None:
+    (record,) = parse_boss_spawn_records(_layout_1_file([_layout_1_row(4, 500)]))
+
+    assert record["key"] == 4
+    assert (record["x"], record["y"], record["z"]) == (1.0, 2.0, 3.0)
+    assert record["range"] == 500
+    assert record["unknown_26"] == 1
+    assert record["unknown_28"] is None
+    assert record["unknown_29"] is None
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+    data = _layout_1_file([_layout_1_row(4, 500) + b"\x00"])
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_boss_spawn_records(data)

@@ -49,7 +49,8 @@ def _display_fields(record: dict, hashes: KeyHashes) -> dict:
         "radius_m": record["radius"] / _CM_PER_M if record["radius"] else None,
         "entry_item_id": item_id,
         "entry_item": item_key_text(item_id) if item_id else None,
-        "spawn_count": len(record["spawns"]),
+        # Layout 1 stores no spawn list.
+        "spawn_count": None if record["spawns"] is None else len(record["spawns"]),
     }
 
 
@@ -127,7 +128,7 @@ class InstanceFieldMapInfoBssHandler(PreviewHandler):
                 _number_cell(r["radius_m"]),
                 _image_cell(r),
                 item_key_list_cell([r["entry_item_id"]], 1) if r["entry_item_id"] else _EMPTY,
-                e(r["spawn_count"]),
+                _number_cell(r["spawn_count"]),
                 flag_cell(r["is_season_only"]),
                 flag_cell(r["is_show_name_when_camouflage"]),
             ]

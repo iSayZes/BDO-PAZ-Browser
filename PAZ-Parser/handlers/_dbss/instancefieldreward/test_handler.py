@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -20,7 +21,13 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from .parser import FILE_NAME, ITEM_GROUP_COUNT, OFFSET_FILE, parse_instancefieldrewardoffset_rows
+from .parser import (
+    FILE_NAME,
+    ITEM_GROUP_COUNT,
+    OFFSET_FILE,
+    parse_instancefieldreward_records,
+    parse_instancefieldrewardoffset_rows,
+)
 
 
 _COUNT_SIZE = 4
@@ -105,3 +112,30 @@ def test_offset_rows_point_at_their_rows() -> None:
     rows = parse_instancefieldrewardoffset_rows(load_binary_fixture(OFFSET_FILE))
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"), lead=_KEY_SIZE)
     assert not problems, problems
+
+
+def _layout_1_row(key: int, item_groups: list[int], regions: list[int]) -> bytes:
+    """A Layout 1 row with u16 item groups, one empty push item and `regions`."""
+    return (
+        struct.pack(f"<HHI{ITEM_GROUP_COUNT}H", key, key, 0, *item_groups)
+        + struct.pack("<IIq", 1, 0, 0)
+        + struct.pack(f"<I{len(regions)}H", len(regions), *regions)
+    )
+
+
+def test_layout_1_reads_u16_item_groups() -> None:
+    groups = [10001, 10002, 10003, 10004, 10005]
+    (record,) = parse_instancefieldreward_records(struct.pack("<I", 1) + _layout_1_row(1, groups, [301]))
+
+    assert record["instance_dungeon_no"] == 1
+    assert record["item_groups"] == groups
+    assert record["push_items"] == [[0, 0]]
+    assert record["related_regions"] == [301]
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+    data = struct.pack("<I", 1) + _layout_1_row(1, [10001] * ITEM_GROUP_COUNT, [301]) + b"\x00"
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_instancefieldreward_records(data)

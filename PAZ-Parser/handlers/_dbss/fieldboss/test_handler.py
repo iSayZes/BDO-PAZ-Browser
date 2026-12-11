@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -119,3 +120,21 @@ def test_a_small_table_reads_back() -> None:
 def test_a_short_file_raises() -> None:
     with pytest.raises(ValueError):
         parse_fieldboss_records(struct.pack("<I", 2) + _row(_GARMOTH))
+
+
+def _layout_1_row(character_id: int) -> bytes:
+    """A 31-byte Layout 1 row: 13 zero bytes at the end."""
+    return struct.pack("<HBH12xB13x", character_id, 1, character_id, 1)
+
+
+def test_layout_1_reads_31_byte_rows() -> None:
+    assert parse_fieldboss_records(struct.pack("<I", 1) + _layout_1_row(_GARMOTH)) == [
+        {"key": _GARMOTH, "character_id": _GARMOTH, "unknown_02": 1, "unknown_11": 1},
+    ]
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_fieldboss_records(struct.pack("<I", 1) + _layout_1_row(_GARMOTH) + b"\x00")

@@ -2,41 +2,47 @@
 
 A u32 row count, then 33-byte rows with no `PABR` magic and no string
 table: the key, a byte, the character ID, 12 zero bytes, a byte and 15 zero
-bytes.
+bytes. That is Layout 2 (client 2726 on). Layout 1 (clients 1636 to 2717)
+ends the row with 13 zero bytes, so a row is 31 bytes. Nothing in the file
+names its layout, so it is read with the first layout, in client order,
+whose rows end at the last byte.
 `fieldbossoffset.dbss` points at each row's first byte after the key.
-Layout in docs/file-formats/dbss/fieldboss_dbss.md.
+Layouts in docs/file-formats/dbss/fieldboss_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
-from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.counted_rows import counted_row_values
 
 
 FILE_NAME = "fieldboss.dbss"
 OFFSET_FILE = "fieldbossoffset.dbss"
 
-_COUNT_SIZE = 4
-# key, unknown_02, character_id, unknown_05, unknown_11, unknown_12
-_ROW = struct.Struct("<HBH12xB15x")
+
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # key, unknown_02, character_id, unknown_05, unknown_11, unknown_12
+    row: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
 
 
-def parse_fieldboss_records(data: bytes) -> list[dict]:
-    """Every row, in file order.
+# Newest first. Client 2726 grew unknown_12 from 13 to 15 zero bytes.
+LAYOUTS = (
+    RowLayout(2, struct.Struct("<HBH12xB15x"), (ClientRange(2726),)),
+    RowLayout(1, struct.Struct("<HBH12xB13x"), (ClientRange(1636, 2717),)),
+)
 
-    Raises ValueError when the file is not exactly the count and its rows.
-    """
-    if len(data) < _COUNT_SIZE:
-        raise ValueError(f"{FILE_NAME} is too short to hold its row count")
 
-    count = u32(data, 0)
-    expected_size = _COUNT_SIZE + count * _ROW.size
-    if len(data) != expected_size:
-        raise ValueError(
-            f"{FILE_NAME} declares {count:,} rows ({expected_size:,} bytes) but holds {len(data):,} bytes"
-        )
-
+def _read_rows(data: bytes, layout: RowLayout) -> list[dict]:
     return [
         {
             "key": key,
@@ -44,5 +50,14 @@ def parse_fieldboss_records(data: bytes) -> list[dict]:
             "unknown_02": unknown_02,
             "unknown_11": unknown_11,
         }
-        for key, unknown_02, character_id, unknown_11 in _ROW.iter_unpack(data[_COUNT_SIZE:])
+        for key, unknown_02, character_id, unknown_11 in counted_row_values(data, layout.row, FILE_NAME)
     ]
+
+
+def parse_fieldboss_records(data: bytes) -> list[dict]:
+    """Every row in file order, read with the first layout (in client order)
+    whose rows end at the last byte of the file.
+
+    Raises ValueError, naming where each layout broke, when none fits.
+    """
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))

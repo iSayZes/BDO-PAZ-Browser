@@ -18,15 +18,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes  | Records        | Row bytes                 |
 | ------ | -------------- | ----------------- | ------ | -------------- | ------------------------- |
-| 2      | 1996 and later | `form.dbss`       | 76,275 | 297 Row        | 31 to 269, 257 on average |
-| 2      | 1996 and later | `formoffset.dbss` | 2,974  | 297 Offset Row | 10                        |
+| 2      | 1996 and later | `form.dbss`       | 77,620 | 302 Row        | 31 to 269, 257 on average |
+| 2      | 1996 and later | `formoffset.dbss` | 3,024  | 302 Offset Row | 10                        |
 | 1      | 1346 to 1991   | `form.dbss`       | 70,234 | 278 Row        | 27 to 265, 253 on average |
 | 1      | 1346 to 1991   | `formoffset.dbss` | 2,784  | 278 Offset Row | 10                        |
 
 | Layout | File              | Known             | Unknown    |
 | ------ | ----------------- | ----------------- | ---------- |
-| 2      | `form.dbss`       | 76,275 B (100.0%) | 0 B (0.0%) |
-| 2      | `formoffset.dbss` | 2,974 B (100.0%)  | 0 B (0.0%) |
+| 2      | `form.dbss`       | 77,620 B (100.0%) | 0 B (0.0%) |
+| 2      | `formoffset.dbss` | 3,024 B (100.0%)  | 0 B (0.0%) |
 | 1      | `form.dbss`       | 70,234 B (100.0%) | 0 B (0.0%) |
 | 1      | `formoffset.dbss` | 2,784 B (100.0%)  | 0 B (0.0%) |
 
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `d72a257aaa0e`  |
 | 3483   | Layout 2             | `d72a257aaa0e`  |
 | 3482   | Layout 2             | `d72a257aaa0e`  |
 | 3474   | Layout 2             | `d72a257aaa0e`  |

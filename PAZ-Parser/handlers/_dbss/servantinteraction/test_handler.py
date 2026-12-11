@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -18,6 +19,7 @@ from tests.framework import (
 
 from _common.pabr_offset import parse_bare_offset_rows
 from _dbss.servantbuff.parser import servant_buff_skills
+from bdo_preview import set_handler_client
 from _dbss.servantinteraction.parser import parse_servantinteraction_records
 
 
@@ -111,3 +113,19 @@ def test_repeated_character_id_must_match() -> None:
     data = (1).to_bytes(4, "little") + b"\x01\x00\x02\x00" + bytes(16)
     with pytest.raises(ValueError, match="repeats character 2, expected 1"):
         parse_servantinteraction_records(data)
+
+
+def test_layout_1_reads_u16_buff_keys() -> None:
+    record = struct.pack("<HHQQ", 9001, 9001, 1_200_000, 3) + struct.pack("<3H", 1, 2, 3)
+
+    assert parse_servantinteraction_records(struct.pack("<I", 1) + record) == [
+        {"character_id": 9001, "cool_time": 1_200_000, "buff_keys": [1, 2, 3]}
+    ]
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+    record = struct.pack("<HHQQ", 9001, 9001, 0, 1) + struct.pack("<H", 1)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_servantinteraction_records(struct.pack("<I", 1) + record + b"\x00")

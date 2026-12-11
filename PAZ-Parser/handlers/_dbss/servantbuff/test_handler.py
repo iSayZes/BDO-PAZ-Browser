@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -16,9 +17,9 @@ from tests.framework import (
     run_case,
 )
 
-from _common.pabr_offset import parse_bare_u32_offset_rows
+from bdo_preview import set_handler_client
 from _common.string_hash import ascii_key_hash
-from _dbss.servantbuff.parser import parse_servantbuff_records
+from _dbss.servantbuff.parser import parse_servantbuff_records, parse_servantbuffoffset_rows
 
 
 _OFFSET_FILE = "servantbuffoffset.dbss"
@@ -111,7 +112,7 @@ def test_hashes_are_the_ascii_key_hash_of_the_names(servantbuff_result: HandlerR
 def test_offset_rows_point_past_each_key(servantbuff_result: HandlerResult) -> None:
     # Checks the index: each row starts at key_dup, so the 4 bytes before it are the key.
     source = servantbuff_result.source
-    rows = parse_bare_u32_offset_rows(source.file(_OFFSET_FILE))
+    rows = parse_servantbuffoffset_rows(source.file(_OFFSET_FILE))
     assert sorted(row.entry_id for row in rows) == sorted(r["key"] for r in servantbuff_result.records)
     for row in rows:
         key_at = row.offset - _KEY_SIZE
@@ -123,3 +124,56 @@ def test_repeated_key_must_match() -> None:
     data = (1).to_bytes(4, "little") + (1).to_bytes(4, "little") + (2).to_bytes(4, "little")
     with pytest.raises(ValueError, match="repeats key 2, expected 1"):
         parse_servantbuff_records(data)
+
+
+def _text(text: str, *, wide: bool) -> bytes:
+    raw = text.encode("utf-16-le" if wide else "ascii")
+    return struct.pack("<Q", len(text)) + raw
+
+
+def _record(keys: bytes) -> bytes:
+    return (
+        keys
+        + _text("", wide=True)
+        + _text("VEHICLE_INTERACTION_HORSE_1", wide=False)
+        + struct.pack("<I", 11)
+        + _text("HORSE_INTERACTION_1", wide=False)
+        + struct.pack("<IH", 22, 220)
+    )
+
+
+def test_layout_1_reads_u16_keys() -> None:
+    (record,) = parse_servantbuff_records(struct.pack("<I", 1) + _record(struct.pack("<HH", 1, 1)))
+
+    assert record == {
+        "key": 1,
+        "condition": "",
+        "action_name": "VEHICLE_INTERACTION_HORSE_1",
+        "action_hash": 11,
+        "servant_action_name": "HORSE_INTERACTION_1",
+        "servant_action_hash": 22,
+        "skill_no": 220,
+    }
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_servantbuff_records(struct.pack("<I", 1) + _record(struct.pack("<HH", 1, 1)) + b"\x00")
+
+
+@pytest.mark.parametrize(
+    "row",
+    [struct.pack("<III", 3, 8, 90), struct.pack("<HII", 3, 6, 90)],
+    ids=["layout2", "layout1"],
+)
+def test_both_offset_row_widths_read_back(row: bytes) -> None:
+    (read,) = parse_servantbuffoffset_rows(struct.pack("<I", 1) + row)
+
+    assert (read.entry_id, read.size) == (3, 90)
+
+
+def test_offset_rows_that_leave_bytes_fit_no_layout() -> None:
+    with pytest.raises(ValueError, match="servantbuffoffset.dbss fits no known layout"):
+        parse_servantbuffoffset_rows(struct.pack("<I", 1) + bytes(11))

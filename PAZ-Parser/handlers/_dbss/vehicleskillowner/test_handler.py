@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -19,6 +20,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _common.pabr_offset import parse_pabr_offset_rows
 from _dbss.vehicleskill.parser import vehicle_skill_names_kr
 from _dbss.vehicleskillowner.parser import parse_vehicleskillowner_records
@@ -148,3 +150,25 @@ def test_repeated_character_id_must_match() -> None:
     data = (1).to_bytes(4, "little") + b"\x01\x00\x02\x00" + bytes(8)
     with pytest.raises(ValueError, match="repeats character 2, expected 1"):
         parse_vehicleskillowner_records(data)
+
+
+def test_layout_1_reads_u8_skill_keys_without_a_cant_learnable_rate() -> None:
+    record = struct.pack("<HHI", 9001, 9001, 1) + struct.pack("<BIIBBH", 20, 200_000, 2_500, 1, 0, 0)
+
+    assert parse_vehicleskillowner_records(struct.pack("<I", 1) + record) == [
+        {
+            "character_id": 9001,
+            "cant_learnable_rate": None,
+            "skills": [
+                {"skill_key": 20, "able": 200_000, "add_exp": 2_500, "is_learn": 1, "unknown_0d": 0, "unknown_0e": 0}
+            ],
+        }
+    ]
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+    record = struct.pack("<HHI", 9001, 9001, 0)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_vehicleskillowner_records(struct.pack("<I", 1) + record + b"\x00")

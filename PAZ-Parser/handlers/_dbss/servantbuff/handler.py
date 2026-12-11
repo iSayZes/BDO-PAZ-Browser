@@ -9,9 +9,8 @@ from _common.html import Column, e, record_link, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.lookup_builders import SKILL
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
-from _common.pabr_offset import parse_bare_u32_offset_rows
 from _common.skill import skill_name
-from .parser import parse_servantbuff_records
+from .parser import parse_servantbuff_records, parse_servantbuffoffset_rows
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -27,7 +26,7 @@ def servant_buff_offset_handler() -> OffsetTableHandler:
             offset_column("offset", "dataOffset"),
             size_column("size", "size"),
         ],
-        offset_records(parse_bare_u32_offset_rows, "key"),
+        offset_records(parse_servantbuffoffset_rows, "key"),
     )
 
 

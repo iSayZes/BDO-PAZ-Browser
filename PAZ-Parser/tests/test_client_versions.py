@@ -11,6 +11,7 @@ from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, r
 from _bss.barter_normal.parser import LAYOUTS as BARTER_NORMAL_LAYOUTS
 from _bss.barter_special.parser import LAYOUTS as BARTER_SPECIAL_LAYOUTS
 from _bss.bartersubgroup.parser import LAYOUTS as BARTERSUBGROUP_LAYOUTS
+from _bss.bdoservanttitless.parser import LAYOUTS as BDOSERVANTTITLESS_LAYOUTS
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
@@ -24,6 +25,7 @@ from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
+from _dbss.form.parser import LAYOUTS as FORM_LAYOUTS
 from _dbss.guildmanufacture.parser import LAYOUTS as GUILDMANUFACTURE_LAYOUTS
 from _dbss.guildquest.parser import LAYOUTS as GUILDQUEST_LAYOUTS, parse_guildquest_records
 from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
@@ -34,8 +36,13 @@ from _dbss.itemtradegrouptonpc.parser import LAYOUTS as ITEMTRADEGROUPTONPC_LAYO
 from _dbss.journalquest.parser import LAYOUTS as JOURNALQUEST_LAYOUTS
 from _dbss.mentalcard.parser import LAYOUTS as MENTALCARD_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
+from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
+from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
 from _dbss.quest.parser import _LAYOUTS as QUEST_LAYOUTS
+from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
+from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
+from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
 from _paac.layouts import LAYOUTS as PAAC_LAYOUTS
 
 
@@ -47,6 +54,7 @@ _HANDLER_LAYOUTS = {
     "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
     "barter_special.bss": BARTER_SPECIAL_LAYOUTS,
     "bartersubgroup.bss": BARTERSUBGROUP_LAYOUTS,
+    "bdoservanttitless.bss": BDOSERVANTTITLESS_LAYOUTS,
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
@@ -60,6 +68,7 @@ _HANDLER_LAYOUTS = {
     "auction.dbss": AUCTION_LAYOUTS,
     "buff.dbss": BUFF_LAYOUTS,
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
+    "form.dbss": FORM_LAYOUTS,
     "guildmanufacture.dbss": GUILDMANUFACTURE_LAYOUTS,
     "guildquest.dbss": GUILDQUEST_LAYOUTS,
     "houseinforeceipe.dbss": HOUSEINFORECEIPE_LAYOUTS,
@@ -70,8 +79,13 @@ _HANDLER_LAYOUTS = {
     "journalquest.dbss": JOURNALQUEST_LAYOUTS,
     "mentalcard.dbss": MENTALCARD_LAYOUTS,
     "pcgrowth.dbss": PCGROWTH_LAYOUTS,
+    "petchangelook.dbss": PETCHANGELOOK_LAYOUTS,
+    "petexp.dbss": PETEXP_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
+    "servantbuff.dbss": SERVANTBUFF_LAYOUTS,
+    "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
+    "vehicleskillowner.dbss": VEHICLESKILLOWNER_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,
 }
 

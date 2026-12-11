@@ -19,6 +19,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _bss.bdoservanttitless.handler import BdoServantTitlesBssHandler
 from _bss.bdoservanttitless.parser import CONTENTS_OPTION, parse_bdoservanttitless_records
 
@@ -101,12 +102,29 @@ def _pabr(rows: list[bytes], strings: list[str]) -> bytes:
 
 @pytest.mark.parametrize(
     ("row", "contents_option"),
-    [(struct.pack("<HI", 9953, 1), {}), (struct.pack("<HII", 9953, 1, 258), {CONTENTS_OPTION: 258})],
-    ids=["layout3", "layout2"],
+    [
+        (struct.pack("<HI", 9953, 1), {}),
+        (struct.pack("<HII", 9953, 1, 258), {CONTENTS_OPTION: 258}),
+        (struct.pack("<HHII", 9953, 9953, 1, 0), {CONTENTS_OPTION: 0}),
+    ],
+    ids=["layout3", "layout2", "layout1"],
 )
-def test_both_row_sizes_read_back(row: bytes, contents_option: dict) -> None:
+def test_every_row_size_reads_back(row: bytes, contents_option: dict) -> None:
     (record,) = parse_bdoservanttitless_records(_pabr([row], ["품종 1번", "품종 11번"]))
     assert record == {"character_id": 9953, "title_name": 1, "title_kr": "품종 11번", **contents_option}
+
+
+def test_layout_1_rejects_a_repeated_character_that_differs() -> None:
+    with pytest.raises(ValueError, match="repeats character 9952, expected 9953"):
+        parse_bdoservanttitless_records(_pabr([struct.pack("<HHII", 9953, 9952, 0, 0)], ["품종 1번"]))
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    # Rows of 7 bytes fit no layout.
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+        parse_bdoservanttitless_records(_pabr([bytes(7)], ["품종 1번"]))
 
 
 @pytest.mark.parametrize(("contents_option", "shown"), [({}, False), ({CONTENTS_OPTION: 258}, True)])

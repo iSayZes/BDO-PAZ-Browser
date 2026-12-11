@@ -20,6 +20,9 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
+from _dbss.petexp.parser import parse_petexp_records
+
 
 _OFFSET_FILE = "petexpoffset.dbss"
 _OFFSET_HEADER_SIZE = 4
@@ -123,3 +126,26 @@ def test_petexp_dbss(spec: Any, petexp_result: HandlerResult) -> None:
 @pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)
 def test_petexpoffset_dbss(spec: Any, offset_result: HandlerResult) -> None:
     offset_result.check(spec)
+
+
+def _files(exp_table_id: int, level_exp: list[int], capacity: int) -> tuple[bytes, bytes]:
+    """A one-table petexp.dbss with `capacity` level slots, and its offset table."""
+    payload = struct.pack("<HI", exp_table_id, len(level_exp))
+    payload += struct.pack(f"<{capacity}Q", *level_exp, *[0] * (capacity - len(level_exp)))
+    data = struct.pack("<IH", 1, exp_table_id) + payload
+    offsets = struct.pack("<IHII", 1, exp_table_id, 6, len(payload))
+    return data, offsets
+
+
+def test_layout_1_payloads_hold_40_levels() -> None:
+    records = parse_petexp_records(*_files(5, [100, 300], 40))
+
+    assert [(r["exp_table_id"], r["level"], r["required_exp"]) for r in records] == [(5, 1, 100), (5, 2, 300)]
+    assert all(r["data_size"] == 326 and r["key_match"] for r in records)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_petexp_records(*_files(5, [100], 30))

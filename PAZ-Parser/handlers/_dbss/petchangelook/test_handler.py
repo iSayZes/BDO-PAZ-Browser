@@ -19,6 +19,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _dbss.pet.joins import PET_FILE, PET_OFFSET_FILE
 from _dbss.pet.parser import parse_pet_records
 from .parser import (
@@ -173,3 +174,24 @@ def test_parser_reads_a_look_and_rejects_extra_or_missing_bytes() -> None:
         parse_petchangelook_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_petchangelook_records(data[:-1])
+
+
+def _text(value: str) -> bytes:
+    return struct.pack("<Q", len(value)) + value.encode("ascii")
+
+
+def test_layout_1_looks_end_after_the_skill() -> None:
+    look = struct.pack("<I", 6) + _text("a.dds") + _text("") + _text("") + struct.pack("<HH", 1, 49166)
+
+    (record,) = parse_petchangelook_records(struct.pack("<IHHI", 1, 25001, 25001, 1) + look)
+
+    assert (record["action_index"], record["icon_path"], record["skill_no"]) == (6, "a.dds", 49166)
+    assert record["skin_name_kr"] is None and record["unknown_icon_path_2_04"] is None
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+    look = struct.pack("<I", 6) + _text("") + _text("") + _text("") + struct.pack("<HH", 0, 0)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_petchangelook_records(struct.pack("<IHHI", 1, 1, 1, 1) + look + b"\x00")

@@ -21,6 +21,7 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
+from bdo_preview import set_handler_client
 from .parser import FILE_NAME, OFFSET_FILE, parse_form_records, parse_formoffset_rows
 
 
@@ -152,3 +153,19 @@ def test_parse_reads_the_character_key_list() -> None:
 def test_parse_rejects_a_list_past_the_file() -> None:
     with pytest.raises(ValueError):
         parse_form_records(struct.pack("<I", 1) + _row(1, [1, 2])[:-2])
+
+
+def test_layout_1_rows_have_no_character_key_list() -> None:
+    row = struct.pack("<HHBIH", 9, 9, 1, 0, 0) + _text("") + _text("")
+
+    (record,) = parse_form_records(struct.pack("<I", 1) + row)
+
+    assert record["index"] == 9
+    assert record["character_keys"] is None
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_form_records(struct.pack("<I", 1) + _row(1, []) + b"\x00")

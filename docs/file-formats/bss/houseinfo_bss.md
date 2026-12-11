@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `3225656f3398`  |
 | 3483   | Layout 2             | `3225656f3398`  |
 | 3482   | Layout 2             | `3225656f3398`  |
 | 3474   | Layout 2             | `3225656f3398`  |
@@ -580,7 +581,7 @@ the 823 rows hold receipe `0` (Residence) at level `1`, as their last craft.
 
 ## Layout 1
 
-Clients 1230 to 2107 have no product list: the string table follows the
+Clients 805 to 2163 have no product list: the string table follows the
 rows. The House Row ends after `crafts`, with no `unknown_after_crafts`.
 Only the File Layout and the House Row differ from Layout 2.
 
@@ -668,8 +669,8 @@ repeat a house. 110 rows have no entry.
   with Storage and Residence at level 1 only. The client Lua shows a manor
   land's contribution cost from `ToClient_getNeenPointMansion()` in place
   of `getNeedExplorePoint()` (`panel_window_explorepoint_usinginfo_1.luac`).
-- `unknown_after_crafts` and the product list first appear on client 2519;
-  client 2107 has neither.
+- `unknown_after_crafts` and the product list are in the client 2429 file
+  and not in the client 2163 file. Clients 2171 to 2421 fit neither layout.
 
 ## Open Questions
 

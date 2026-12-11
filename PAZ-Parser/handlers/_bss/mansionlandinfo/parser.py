@@ -1,4 +1,4 @@
-"""`mansionlandinfo.bss`: the rentable manors, one 93-byte row per manor land.
+"""`mansionlandinfo.bss`: the rentable manors, one fixed row per manor land.
 
     PABR | u32 count | count x row | string table | u32 table_start | u32 0
     row: u16 land_character_key | u16 building_character_key | u16 need_point
@@ -8,33 +8,82 @@
          | f32 unknown_40 | f32 unknown_44 | f32 unknown_48 | f32 unknown_4c
          | u8 unknown_50 | f32[3] unknown_51
 
-Full layout in docs/file-formats/bss/mansionlandinfo_bss.md.
+That is the 93-byte row of Layout 3 (clients 1602 to 1731 and 2644 on).
+Layout 2 (clients 2189 to 2601) has no `unknown_48` and no `unknown_51`, 77
+bytes. Layout 1 (clients 1737 to 2163) ends after `unknown_40`, 68 bytes. A
+file is read with the first layout, in client order, whose rows end where the
+string table starts. Full layout in docs/file-formats/bss/mansionlandinfo_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import whole_float
+from _common.client_versions import ClientRange, client_order
 from _common.pabr_strings import fixed_row_offsets
 
 
 FILE_NAME = "mansionlandinfo.bss"
 
-_ROW = struct.Struct("<HHHH3i3i3i3iHHIffffB3f")
-_ROW_SIZE = 93
-assert _ROW.size == _ROW_SIZE
+# land, building, need_point, region_key, sector_start, sector_end, unknown_20,
+# unknown_2c, condition_quest_chain_id, condition_quest_id, day_pay, unknown_40
+_HEAD = "<HHHH3i3i3i3iHHIf"
+_HEAD_VALUES = 20
+# The fields after unknown_40, in file order. Layout 3 stores all of them,
+# Layout 2 three, Layout 1 none. unknown_50 is a u8, unknown_51 an f32[3].
+_TAIL_FIELDS = ("unknown_44", "unknown_48", "unknown_4c", "unknown_50", "unknown_51")
+_TAIL_2 = ("unknown_44", "unknown_4c", "unknown_50")
+
+
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    row: struct.Struct
+    # The fields after unknown_40 this layout stores, in file order.
+    tail: tuple[str, ...]
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. The clients 1602 to 1731 files hold no row, so every layout fits them.
+LAYOUTS = (
+    RowLayout(3, struct.Struct(_HEAD + "fffB3f"), _TAIL_FIELDS, (ClientRange(1602, 1731), ClientRange(2644))),
+    RowLayout(2, struct.Struct(_HEAD + "ffB"), _TAIL_2, (ClientRange(2189, 2601),)),
+    RowLayout(1, struct.Struct(_HEAD), (), (ClientRange(1737, 2163),)),
+)
+assert [layout.row.size for layout in LAYOUTS] == [93, 77, 68]
 
 
 def _floats(values: tuple[float, ...]) -> list[float | int]:
     return [whole_float(value) for value in values]
 
 
-def _record(values: tuple) -> dict:
+def _tail(layout: RowLayout, values: tuple) -> dict:
+    """The fields after unknown_40, None where the layout does not store them."""
+    stored: dict = {}
+    position = _HEAD_VALUES
+    for field in layout.tail:
+        if field == "unknown_51":
+            stored[field] = _floats(values[position : position + 3])
+            position += 3
+        elif field == "unknown_50":
+            stored[field] = values[position]
+            position += 1
+        else:
+            stored[field] = whole_float(values[position])
+            position += 1
+    return {field: stored.get(field) for field in _TAIL_FIELDS}
+
+
+def _record(layout: RowLayout, values: tuple) -> dict:
     land, building, need_point, region_key = values[0:4]
     sector_start, sector_end, unknown_20, unknown_2c = (list(values[i : i + 3]) for i in range(4, 16, 3))
-    quest_chain_id, quest_id, day_pay = values[16:19]
-    unknown_40, unknown_44, unknown_48, unknown_4c, unknown_50 = values[19:24]
+    quest_chain_id, quest_id, day_pay, unknown_40 = values[16:20]
     return {
         "land_character_key": land,
         "building_character_key": building,
@@ -48,18 +97,26 @@ def _record(values: tuple) -> dict:
         "condition_quest_id": quest_id,
         "day_pay": day_pay,
         "unknown_40": whole_float(unknown_40),
-        "unknown_44": whole_float(unknown_44),
-        "unknown_48": whole_float(unknown_48),
-        "unknown_4c": whole_float(unknown_4c),
-        "unknown_50": unknown_50,
-        "unknown_51": _floats(values[24:27]),
+        **_tail(layout, values),
     }
+
+
+def _layout_offsets(data: bytes) -> tuple[RowLayout, range]:
+    """The first layout, in client order, whose rows end where the string table starts."""
+    breaks: list[str] = []
+    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
+        try:
+            return layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)
+        except ValueError as error:
+            breaks.append(f"Layout {layout.number}: {error}")
+    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
 
 
 def parse_mansionlandinfo_records(data: bytes) -> list[dict]:
     """Every manor land row in file order.
 
-    Raises ValueError on a bad magic, or when the rows do not end where the
+    Raises ValueError on a bad magic, or when no layout's rows end where the
     string table starts: then the row size has changed and every field is suspect.
     """
-    return [_record(_ROW.unpack_from(data, offset)) for offset in fixed_row_offsets(data, _ROW_SIZE, FILE_NAME)]
+    layout, offsets = _layout_offsets(data)
+    return [_record(layout, layout.row.unpack_from(data, offset)) for offset in offsets]

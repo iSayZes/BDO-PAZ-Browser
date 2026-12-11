@@ -10,14 +10,21 @@ from _common.client_versions import ClientRange, client_order
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
+from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
+from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
+from _bss.mansionpartinfo.parser import LAYOUTS as MANSIONPARTINFO_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
+from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
+from _dbss.guildmanufacture.parser import LAYOUTS as GUILDMANUFACTURE_LAYOUTS
 from _dbss.guildquest.parser import LAYOUTS as GUILDQUEST_LAYOUTS, parse_guildquest_records
+from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
+from _dbss.houseworking.parser import LAYOUTS as HOUSEWORKING_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
 from _dbss.journalquest.parser import LAYOUTS as JOURNALQUEST_LAYOUTS
@@ -35,14 +42,21 @@ _LAYOUTS = (("Layout 2", _LIVE), ("Layout 1", _OLD))
 _HANDLER_LAYOUTS = {
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
+    "houseinfo.bss": HOUSEINFO_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
+    "mansionlandinfo.bss": MANSIONLANDINFO_LAYOUTS,
+    "mansionpartinfo.bss": MANSIONPARTINFO_LAYOUTS,
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
+    "auction.dbss": AUCTION_LAYOUTS,
     "buff.dbss": BUFF_LAYOUTS,
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
+    "guildmanufacture.dbss": GUILDMANUFACTURE_LAYOUTS,
     "guildquest.dbss": GUILDQUEST_LAYOUTS,
+    "houseinforeceipe.dbss": HOUSEINFORECEIPE_LAYOUTS,
+    "houseworking.dbss": HOUSEWORKING_LAYOUTS,
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "journalquest.dbss": JOURNALQUEST_LAYOUTS,

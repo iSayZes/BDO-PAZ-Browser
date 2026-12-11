@@ -18,6 +18,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _dbss.houseinforeceipe.parser import FILE_NAME as RECEIPE_FILE
 from _dbss.houseinforeceipe.parser import parse_houseinforeceipe_records
 from .parser import FILE_NAME, parse_houseinfo, products_by_house
@@ -155,3 +156,22 @@ def test_parse_rejects_a_product_list_that_misses_the_string_table() -> None:
 
     with pytest.raises(ValueError):
         parse_houseinfo(bytes(data))
+
+
+def test_layout_1_has_no_product_list_and_no_byte_after_the_crafts() -> None:
+    rows = _house_row(10, [], [(2, 1)])[:-1] + _house_row(11, [10], [(2, 3)])[:-1]
+    body = b"PABR" + struct.pack("<I", 2) + rows
+
+    info = parse_houseinfo(body + struct.pack("<III", 0, len(body), 0))
+
+    assert [h["character_key"] for h in info.houses] == [10, 11]
+    assert info.houses[1]["crafts"] == [{"receipe_key": 2, "level": 3}]
+    assert [h["unknown_after_crafts"] for h in info.houses] == [None, None]
+    assert info.products == []
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_houseinfo(_file([_house_row(10, [], [(2, 1)]) + b"\x00"], []))

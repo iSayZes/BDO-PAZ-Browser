@@ -47,7 +47,8 @@ def _with_display_fields(record: dict) -> dict:
         **record,
         "name": loc_text(_LOC_TYPE_RECEIPE, record["receipe_key"]) or record["name_kr"],
         "house_use_type_name": enum_name(HOUSE_USE_TYPE_NAMES, record["house_use_type"]),
-        "icon_type_name": enum_name(HOUSE_ICON_TYPE_NAMES, record["icon_type"]),
+        # None on Layout 1, which stores no icon type, so its "-" cell sorts last.
+        "icon_type_name": None if record["icon_type"] is None else enum_name(HOUSE_ICON_TYPE_NAMES, record["icon_type"]),
         "level_count": sum(1 for keys in levels if keys),
         # None on a use with no exchanges, so its "-" cell sorts last.
         "exchange_count": exchange_count or None,
@@ -102,7 +103,7 @@ class HouseInfoReceipeHandler(PreviewHandler):
                 e(r["receipe_key"]),
                 e(r["name"]),
                 e(r["house_use_type_name"]),
-                e(r["icon_type_name"]),
+                e(r["icon_type_name"] or _EMPTY),
                 record_link(str(r["need_item_key"]), _HOUSEINFONEEDITEM, "need_item_key", r["need_item_key"], _LINK_CLASS),
                 e(r["level_count"]),
                 self._exchanges_cell(r["level_exchanges"]),

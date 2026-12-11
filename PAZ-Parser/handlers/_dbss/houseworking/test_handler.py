@@ -20,6 +20,7 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
+from bdo_preview import set_handler_client
 from .parser import FILE_NAME, OFFSET_FILE, parse_houseworking_records, parse_houseworkingoffset_rows
 
 
@@ -125,3 +126,18 @@ def test_parse_reads_the_key_after_the_works() -> None:
 def test_parse_rejects_a_work_list_past_the_file() -> None:
     with pytest.raises(ValueError):
         parse_houseworking_records(struct.pack("<I", 1) + struct.pack("<I", 2) + struct.pack("<II", 5001, 3))
+
+
+def test_layout_1_reads_u16_exchange_keys() -> None:
+    row = struct.pack("<I", 1) + struct.pack("<HI", 5001, 3) + struct.pack("<H", 1001)
+
+    (record,) = parse_houseworking_records(struct.pack("<I", 1) + row)
+
+    assert record == {"install_object_key": 1001, "works": [{"exchange_key": 5001, "unit_production": 3}]}
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_houseworking_records(struct.pack("<I", 1) + _row([(5001, 3)], 1001) + b"\x00")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -15,7 +16,8 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.mansionpartinfo.parser import build_manor_part_icon_index, manor_part_key
+from bdo_preview import set_handler_client
+from _bss.mansionpartinfo.parser import build_manor_part_icon_index, manor_part_key, parse_mansionpartinfo_records
 
 
 _HOUSING_DIR = "ui_texture/icon/new_icon/03_etc/06_housing"
@@ -90,3 +92,32 @@ def test_manor_part_icon_index_matches_the_icon_column(
 def test_manor_part_key_keeps_the_character_in_the_low_word() -> None:
     assert manor_part_key(_SHIMHYANGJE, 1) & 0xFFFF == _SHIMHYANGJE
     assert manor_part_key(_SHIMHYANGJE, 1) >> 16 == 1
+
+
+def _pabr_file(rows: bytes, row_count: int) -> bytes:
+    """`rows` in the PABR frame with an empty string table."""
+    body = b"PABR" + struct.pack("<I", row_count) + rows
+    return body + struct.pack("<III", 0, len(body), 0)
+
+
+def test_layout_1_opens_each_row_with_unknown_00() -> None:
+    rows = struct.pack("<IHBBII", 4, 3815, 1, 0, 0, 0) + struct.pack("<IHBBII", 5, 3815, 1, 1, 0, 0)
+
+    records = parse_mansionpartinfo_records(_pabr_file(rows, 2))
+
+    assert [(r["unknown_00"], r["character_id"], r["part_index"], r["unknown_02"]) for r in records] == [
+        (4, 3815, 0, 1),
+        (5, 3815, 1, 1),
+    ]
+
+
+def test_layout_2_has_no_unknown_00() -> None:
+    (record,) = parse_mansionpartinfo_records(_pabr_file(struct.pack("<HBBII", _SHIMHYANGJE, 1, 0, 0, 0), 1))
+    assert (record["character_id"], record["unknown_00"]) == (_SHIMHYANGJE, None)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_mansionpartinfo_records(_pabr_file(b"\x00" * 13, 1))

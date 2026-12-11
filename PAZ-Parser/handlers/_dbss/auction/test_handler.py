@@ -19,6 +19,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _common.pabr_offset import parse_pabr_offset_rows
 from .names import AUCTION_TYPE_NAMES
 from .parser import FILE_NAME, OFFSET_FILE, parse_auction_records
@@ -160,3 +161,27 @@ def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes() -> N
         parse_auction_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_auction_records(data[:-1])
+
+
+def test_layout_1_reads_the_territory_trade_good() -> None:
+    row = _row(109, "", [], [])
+    # Layout 1 holds territory_key and territory_lower_price after auction_type.
+    type_end = struct.calcsize("<HQQQ") + 1
+    layout_1_row = row[:type_end] + struct.pack("<hq", 0, 10000) + row[type_end:]
+
+    (record,) = parse_auction_records(struct.pack("<I", 1) + layout_1_row)
+
+    assert (record["auction_no"], record["territory_key"], record["territory_lower_price"]) == (109, 0, 10000)
+    assert record["houses"] == [] and record["items"] == []
+
+
+def test_layout_2_has_no_territory_trade_good() -> None:
+    (record,) = parse_auction_records(struct.pack("<I", 1) + _row(7, "", [], []))
+    assert (record["territory_key"], record["territory_lower_price"]) == (None, None)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_auction_records(struct.pack("<I", 1) + _row(7, "", [], []) + b"\x00")

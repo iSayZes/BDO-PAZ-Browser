@@ -24,8 +24,13 @@ def _size_text(size: float) -> str:
     return f"{size:g}"
 
 
-def _average_size(record: dict) -> float:
-    """The window's Average Size (`getAverageValue()`), matched on four fish."""
+def _average_size(record: dict) -> float | None:
+    """The window's Average Size (`getAverageValue()`), matched on four fish.
+
+    None for a Layout 1 row, which has no `unknown_10`.
+    """
+    if record["unknown_10"] is None:
+        return None
     return (record["base_size"] + record["unknown_10"]) / 2
 
 
@@ -92,7 +97,7 @@ class EncyclopediaBssHandler(PreviewHandler):
                 e(r["category_name"]),
                 e(r["rareness"]),
                 e(_size_text(r["base_size"])),
-                e(_size_text(r["average_size"])),
+                _EMPTY if r["average_size"] is None else e(_size_text(r["average_size"])),
                 pa_line_cell(r, "description"),
             ]
             for r in records[start : start + page_size]

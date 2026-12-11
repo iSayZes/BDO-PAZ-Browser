@@ -1,7 +1,13 @@
 """`exploration.bss`: the worldmap node table.
 
-    PABR | u32 count | count x (117-byte head + 7 counted u32 lists)
-    | footer (u32 count + 6-byte rows) | string table | u32 string_table_start | u32 0
+    PABR | u32 count | count x (head + 7 counted u32 lists)
+    | [footer (u32 count + 6-byte rows)] | string table | u32 string_table_start | u32 0
+
+Layout 2 (client 2130 on) has a 117-byte head and the footer. Layout 1
+(clients 1351 to 2122) has a 115-byte head with narrower fields before
+`radius` and no footer, so the same fields sit at other offsets. A file is
+read with the first layout, in client order, whose walk ends where the
+string table starts.
 
 Records tile the file exactly, so they are walked, not searched for. Node names
 come from LOC type 29 keyed by `node_key`; the string table holds the Korean
@@ -11,28 +17,49 @@ source names. Full layout in docs/file-formats/bss/exploration_bss.md.
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _bwp.waypoint.parser import is_waypoint_graph, neighbours, parse_waypoint_graph
 from _common.binary import u16, u32
-from _common.pabr_strings import TRAILER_SIZE, check_rows_end, read_string_table, string_at, string_table_start
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.pabr_strings import HEADER_SIZE, check_pabr, check_rows_end, read_string_table, string_at
 
 
-_MAGIC = b"PABR"
-_HEADER_SIZE = 8
-_HEAD_SIZE = 117
+FILE_NAME = "exploration.bss"
 _LIST_COUNT = 7
 # Lists 1 to 5 hold knowledge entry IDs; list 0 is a region hash, list 6 empty.
 _KNOWLEDGE_LISTS = range(1, 6)
+_FOOTER_ROW_SIZE = 6
 
-# Head field offsets.
+# Head field offsets both layouts share.
 _ENABLED = 0x04
 _NODE_KIND = 0x05
 _NAME_INDEX = 0x0A
-_RADIUS = 0x1F
-_MANAGER_ID = 0x2B
-_REPRESENTATIVE_ID = 0x2D
-_CONTRIBUTION = 0x5E
-_IS_SUB_NODE = 0x74
+
+
+@dataclass(frozen=True)
+class HeadLayout:
+    """One documented Node Head shape and file tail. `number` is its Layout N in the doc."""
+
+    number: int
+    head_size: int
+    radius: int
+    manager_id: int
+    representative_id: int
+    contribution: int
+    is_sub_node: int
+    has_footer: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 2130 widened sub_key and sub_key_copy to u32, added
+# grind_zone and grind_tier, dropped unknown_29 and added the footer.
+LAYOUTS = (
+    HeadLayout(2, 117, 0x1F, 0x2B, 0x2D, 0x5E, 0x74, True, (ClientRange(2130),)),
+    HeadLayout(1, 115, 0x19, 0x25, 0x27, 0x5A, 0x72, False, (ClientRange(1351, 2122),)),
+)
 
 # CppEnums.ExplorationNodeType from global_define_cpp_enum.luac, without the
 # "eExplorationNodeType_" prefix and in the client's spelling.
@@ -49,47 +76,52 @@ def _read_lists(data: bytes, pos: int) -> tuple[list[list[int]], int]:
         count = u32(data, pos)
         end = pos + 4 + 4 * count
         if end > len(data):
-            raise ValueError(f"exploration.bss list at 0x{pos:X} runs past the end of the file")
+            raise ValueError(f"{FILE_NAME} list at 0x{pos:X} runs past the end of the file")
         lists.append(list(struct.unpack_from(f"<{count}I", data, pos + 4)))
         pos = end
     return lists, pos
 
 
+def _read_record(data: bytes, head: int, strings: list[str], layout: HeadLayout) -> tuple[dict, int]:
+    """The node whose head starts at `head`, and where its lists end."""
+    lists, end = _read_lists(data, head + layout.head_size)
+    record = {
+        "node_key": u16(data, head),
+        "enabled": data[head + _ENABLED],
+        "node_kind": data[head + _NODE_KIND],
+        "name_kr": string_at(strings, u16(data, head + _NAME_INDEX)),
+        "is_sub_node": data[head + layout.is_sub_node],
+        "contribution": data[head + layout.contribution],
+        "manager_id": u16(data, head + layout.manager_id),
+        "representative_id": u16(data, head + layout.representative_id),
+        "radius": struct.unpack_from("<f", data, head + layout.radius)[0],
+        "knowledge_ids": [key for index in _KNOWLEDGE_LISTS for key in lists[index]],
+    }
+    return record, end
+
+
+def _parse_layout(data: bytes, strings: list[str], layout: HeadLayout) -> list[dict]:
+    pos = HEADER_SIZE
+    records: list[dict] = []
+    for _ in range(u32(data, 4)):
+        record, pos = _read_record(data, pos, strings, layout)
+        records.append(record)
+
+    if layout.has_footer:
+        pos += 4 + _FOOTER_ROW_SIZE * u32(data, pos)
+    check_rows_end(data, pos, f"{FILE_NAME} records")
+    return records
+
+
 def parse_exploration_records(data: bytes) -> list[dict]:
     """Every node in file order.
 
-    Raises ValueError on a bad magic, or when the walk does not end where the
+    Raises ValueError on a bad magic, or when no layout's walk ends where the
     string table starts: then the layout has changed and every field is suspect.
     """
-    if len(data) < _HEADER_SIZE + TRAILER_SIZE or data[:4] != _MAGIC:
-        raise ValueError("exploration.bss has invalid magic.")
-
+    check_pabr(data, FILE_NAME)
     strings = read_string_table(data)
-    count = u32(data, 4)
-    pos = _HEADER_SIZE
-    records: list[dict] = []
-
-    for _ in range(count):
-        head = pos
-        lists, pos = _read_lists(data, head + _HEAD_SIZE)
-        name_index = u16(data, head + _NAME_INDEX)
-        records.append({
-            "node_key": u16(data, head),
-            "enabled": data[head + _ENABLED],
-            "node_kind": data[head + _NODE_KIND],
-            "name_kr": string_at(strings, name_index),
-            "is_sub_node": data[head + _IS_SUB_NODE],
-            "contribution": data[head + _CONTRIBUTION],
-            "manager_id": u16(data, head + _MANAGER_ID),
-            "representative_id": u16(data, head + _REPRESENTATIVE_ID),
-            "radius": struct.unpack_from("<f", data, head + _RADIUS)[0],
-            "knowledge_ids": [key for index in _KNOWLEDGE_LISTS for key in lists[index]],
-        })
-
-    footer_count = u32(data, pos)
-    check_rows_end(data, pos + 4 + 6 * footer_count, "exploration.bss records")
-
-    return records
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_layout(data, strings, layout))
 
 
 def is_sea_node(record: dict) -> bool:

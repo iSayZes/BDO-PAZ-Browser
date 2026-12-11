@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -123,3 +124,35 @@ def test_dice_read_count_sides_and_bonus(encyclopedia_result: HandlerResult) -> 
 def test_bad_magic_raises() -> None:
     with pytest.raises(ValueError):
         parse_encyclopedia_records(b"XXXX" + bytes(16))
+
+
+def _pstr(text: str) -> bytes:
+    raw = text.encode("utf-16-le")
+    return struct.pack("<BI", 1, len(raw)) + raw
+
+
+def _layout_1_file(key: int, item_id: int) -> bytes:
+    """One 98-byte Layout 1 row: a u16 base_size and no unknown_10."""
+    head = struct.pack("<HIIBBHQIII", key, item_id, 0, 1, 3, 0, 0, 0, 0, 1)
+    row = head + _DICE.pack(1, 1, 0) * 5 + struct.pack("<I", 0)
+    body = b"PABR" + struct.pack("<I", 1) + row
+    strings = struct.pack("<I", 2) + _pstr("Desc") + _pstr("UI_Artwork/Encyclopedia/IC_08501.dds")
+    return body + strings + struct.pack("<II", len(body), 0)
+
+
+def test_layout_1_reads_a_u16_base_size_and_no_unknown_10() -> None:
+    (record,) = parse_encyclopedia_records(_layout_1_file(_MUDSKIPPER_KEY, _MUDSKIPPER_ITEM))
+
+    assert record["key"] == _MUDSKIPPER_KEY and record["item_id"] == _MUDSKIPPER_ITEM
+    assert record["category"] == 1 and record["rareness"] == 3
+    assert record["unknown_10"] is None
+    assert record["description_kr"] == "Desc"
+    assert record["image_path"] == "ui_texture/ui_artwork/encyclopedia/ic_08501.dds"
+    assert record["vary_sizes"][4] == {"count": 1, "sides": 1, "bonus": 0}
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_encyclopedia_records(b"PABR" + struct.pack("<I", 1) + bytes(_ROW_SIZE + 1) + struct.pack("<II", 0, 0))

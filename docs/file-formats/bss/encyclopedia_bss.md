@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `c6f2c8ad66e3`  |
 | 3483   | Layout 2             | `c6f2c8ad66e3`  |
 | 3482   | Layout 2             | `c6f2c8ad66e3`  |
 | 3474   | Layout 2             | `c6f2c8ad66e3`  |
@@ -633,7 +634,8 @@ fish, two of them with `unknown_10` below `base_size`:
 | Sunfish    | 280       | 99         | 189.500      |
 | Notch Jaw  | 25        | 9          | 17.000       |
 
-The handler shows that value as the Average Size column. What `unknown_10`
+The handler shows that value as the Average Size column. Layout 1 rows have
+no `unknown_10`, so the column stays empty for them. What `unknown_10`
 is on its own stays open; see Open Questions.
 
 ## Field Names

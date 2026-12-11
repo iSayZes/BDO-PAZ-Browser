@@ -1,16 +1,19 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from _bss.exploration.connections import connection_fields
 from _bss.exploration.parser import (
     NODE_KIND_NAMES,
     build_map_node_index,
     build_node_name_kr_index,
     build_node_parent_index,
+    parse_exploration_records,
 )
 from _bwp.waypoint.worldmap import WORLDMAP_FILE
 from tests.framework import (
@@ -251,3 +254,39 @@ def test_map_node_index_leaves_out_the_unreachable_second_duvencrune(exploration
     index = build_map_node_index(source.data, source.file(WORLDMAP_FILE))
     assert 1651 not in index
     assert 1649 in index
+
+
+def _layout_1_record(node_key: int, knowledge_id: int) -> bytes:
+    """A 115-byte Layout 1 head at its own offsets, then the seven lists."""
+    head = bytearray(115)
+    struct.pack_into("<H", head, 0x00, node_key)
+    head[0x04] = 1
+    head[0x05] = 2
+    struct.pack_into("<f", head, 0x19, 2700.0)
+    struct.pack_into("<HH", head, 0x25, 40001, 40002)
+    head[0x5A] = 3
+    head[0x72] = 1
+    lists = struct.pack("<I", 0) + struct.pack("<II", 1, knowledge_id) + struct.pack("<I", 0) * 5
+    return bytes(head) + lists
+
+
+def test_layout_1_reads_the_115_byte_head_and_no_footer() -> None:
+    body = b"PABR" + struct.pack("<I", 1) + _layout_1_record(1, 389)
+    data = body + struct.pack("<I", 0) + struct.pack("<II", len(body), 0)
+
+    (record,) = parse_exploration_records(data)
+
+    assert record["node_key"] == 1 and record["node_kind"] == 2 and record["enabled"] == 1
+    assert record["radius"] == 2700.0
+    assert (record["manager_id"], record["representative_id"]) == (40001, 40002)
+    assert record["contribution"] == 3 and record["is_sub_node"] == 1
+    assert record["knowledge_ids"] == [389]
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+    # One stray byte between the record and the string table.
+    body = b"PABR" + struct.pack("<I", 1) + _layout_1_record(1, 389) + b"\x00"
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_exploration_records(body + struct.pack("<I", 0) + struct.pack("<II", len(body), 0))

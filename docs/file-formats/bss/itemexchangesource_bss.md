@@ -12,18 +12,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes     | Records                     | Row bytes |
 | ------ | -------------- | ------------------------ | --------- | --------------------------- | --------- |
-| 2      | 2726 and later | `itemexchangesource.bss` | 3,214,251 | 34,801 Material, 14,217 Row | 12        |
+| 2      | 2726 and later | `itemexchangesource.bss` | 3,248,431 | 35,123 Material, 14,378 Row | 12        |
 | 1      | 1280 to 2717   | `itemexchangesource.bss` | 2,466,879 | 28,343 Material, 11,188 Row | 12        |
 
 | Layout | File                     | Known               | Unknown             |
 | ------ | ------------------------ | ------------------- | ------------------- |
-| 2      | `itemexchangesource.bss` | 1,433,466 B (44.6%) | 1,780,785 B (55.4%) |
+| 2      | `itemexchangesource.bss` | 1,447,521 B (44.6%) | 1,800,910 B (55.4%) |
 | 1      | `itemexchangesource.bss` | 1,065,083 B (43.2%) | 1,401,796 B (56.8%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `0b5aebaf1869`  |
 | 3483   | Layout 2             | `0b5aebaf1869`  |
 | 3482   | Layout 2             | `0b5aebaf1869`  |
 | 3474   | Layout 2             | `0b5aebaf1869`  |
@@ -579,7 +580,9 @@ The table has the shape of the [`itemmaingroup.bss` String Table](itemmaingroup_
 
 ## Layout 1
 
-Client 1784 stores `key`, `key_dup` and both drop keys as u16, so the row head is 4 bytes and the drop keys 4 bytes shorter. Only the Row differs from Layout 2.
+Layout 1 stores `key`, `key_dup` and both drop keys as u16, so the row head is 4 bytes and the drop keys 4 bytes shorter. Only the Row differs from Layout 2. On client 2717 the keys run up to `65,535`, the u16 limit, and client 2726 has 226 keys above it.
+
+The `ItemExchangeSource` sheet of a private server's `DataSheets.bexcel` on client 1784 has a row for each of the 7,053 keys of client 1784. Read with this layout, `exchange_type`, `product_category`, `luck_drop_key`, `craft_character_key`, `repeat_group_key`, `daily_working_count` and `first_working_index` match the sheet on all 7,053 rows, `product_time` on 7,051. `product_drop_key` matches `ItemDropID` on 6,890: the 163 misses are all the Gamble rows the file leaves at `0`.
 
 ### Row (variable: 188 bytes + materials and lists)
 

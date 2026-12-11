@@ -48,6 +48,7 @@ from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.challenge.parser import LAYOUTS as CHALLENGE_LAYOUTS
 from _dbss.characterfunction.layout import LAYOUTS as CHARACTERFUNCTION_LAYOUTS
+from _dbss.characterspawntype.parser import LAYOUTS as CHARACTERSPAWNTYPE_LAYOUTS
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
 from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
@@ -140,6 +141,7 @@ _HANDLER_LAYOUTS = {
     "buff.dbss": BUFF_LAYOUTS,
     "challenge.dbss": CHALLENGE_LAYOUTS,
     "characterfunction.dbss": CHARACTERFUNCTION_LAYOUTS,
+    "characterspawntype.dbss": CHARACTERSPAWNTYPE_LAYOUTS,
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
     "collect.dbss": COLLECT_LAYOUTS,
     "cultivationweather.dbss": CULTIVATIONWEATHER_LAYOUTS,

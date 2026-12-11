@@ -1,16 +1,23 @@
 """`characterspawntype.dbss`: one row of NPC role flags per character.
 
-    u32 count | count x (u16 character_id | u8[46] role flags)
+    u32 count | count x (u16 character_id | u8[role_count] role flags)
 
 Each flag byte is 0 or 1 and its index is the client's `CppEnums.SpawnType`
-value. Full layout in docs/file-formats/dbss/characterspawntype_dbss.md.
+value. Layout 2 (client 2335 on) has 46 flags, Layout 1 (clients 1421 to
+1892) the first 42. Nothing in the file names its layout, so it is read with
+the first layout, in client order, whose rows end at the last byte. Full
+layout in docs/file-formats/dbss/characterspawntype_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
-_RECORD_SIZE = 48
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.counted_rows import counted_row_values
+
+FILE_NAME = "characterspawntype.dbss"
 
 # CppEnums.SpawnType from luacscript/x64/include/global_define_cpp_enum.luac,
 # without the "eSpawnType_" prefix and in the client's spelling. The enum skips
@@ -29,27 +36,42 @@ SPAWN_TYPE_NAMES: tuple[str, ...] = (
 )
 ROLE_COUNT = len(SPAWN_TYPE_NAMES)
 
-_RECORD = struct.Struct(f"<H{ROLE_COUNT}s")
-assert _RECORD.size == _RECORD_SIZE
+
+@dataclass(frozen=True)
+class SpawnTypeLayout:
+    """One documented Record shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # Flags per record: SpawnType values 0 to role_count - 1.
+    role_count: int
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+    @property
+    def record(self) -> struct.Struct:
+        return struct.Struct(f"<H{self.role_count}s")
+
+
+# Newest first. Layout 1 stops before TraningVehicleShop (42).
+LAYOUTS = (
+    SpawnTypeLayout(2, ROLE_COUNT, (ClientRange(2335),)),
+    SpawnTypeLayout(1, 42, (ClientRange(1421, 1892),)),
+)
+
+
+def _parse_layout(data: bytes, layout: SpawnTypeLayout) -> list[dict]:
+    return [
+        {"character_id": character_id, "roles": list(roles)}
+        for character_id, roles in counted_row_values(data, layout.record, FILE_NAME)
+    ]
 
 
 def parse_characterspawntype_records(data: bytes) -> list[dict]:
-    """Every record in file order: `character_id` and its 46 role flags.
+    """Every record in file order: `character_id` and its role flags, one per
+    SpawnType value the record's layout holds (46 or 42).
 
-    Raises ValueError when the declared count does not fit the file.
+    Raises ValueError, naming where each layout broke, when no layout's rows
+    end at the last byte of the file.
     """
-    if len(data) < 4:
-        raise ValueError("characterspawntype.dbss is too short for its row count")
-
-    (count,) = struct.unpack_from("<I", data, 0)
-    end = 4 + count * _RECORD_SIZE
-    if end > len(data):
-        raise ValueError(
-            f"characterspawntype.dbss declares {count:,} rows but only has room "
-            f"for {(len(data) - 4) // _RECORD_SIZE:,}"
-        )
-
-    return [
-        {"character_id": character_id, "roles": list(roles)}
-        for character_id, roles in _RECORD.iter_unpack(data[4:end])
-    ]
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_layout(data, layout))

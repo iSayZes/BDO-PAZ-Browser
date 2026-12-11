@@ -12,15 +12,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes     | Records             | Row bytes |
 | ------ | -------------- | ------------------------------- | --------- | ------------------- | --------- |
-| 2      | 2335 and later | `characterspawntype.dbss`       | 1,173,364 | 24,445 Record       | 48        |
-| 2      | 2335 and later | `characterspawntypeoffset.dbss` | 244,470   | 24,445 Index Record | 10        |
+| 2      | 2335 and later | `characterspawntype.dbss`       | 1,178,068 | 24,543 Record       | 48        |
+| 2      | 2335 and later | `characterspawntypeoffset.dbss` | 245,450   | 24,543 Index Record | 10        |
 | 1      | 1421 to 1892   | `characterspawntype.dbss`       | 722,220   | 16,414 Record       | 44        |
 | 1      | 1421 to 1892   | `characterspawntypeoffset.dbss` | 164,160   | 16,414 Index Record | 10        |
 
 | Layout | File                            | Known                | Unknown    |
 | ------ | ------------------------------- | -------------------- | ---------- |
-| 2      | `characterspawntype.dbss`       | 1,173,364 B (100.0%) | 0 B (0.0%) |
-| 2      | `characterspawntypeoffset.dbss` | 244,470 B (100.0%)   | 0 B (0.0%) |
+| 2      | `characterspawntype.dbss`       | 1,178,068 B (100.0%) | 0 B (0.0%) |
+| 2      | `characterspawntypeoffset.dbss` | 245,450 B (100.0%)   | 0 B (0.0%) |
 | 1      | `characterspawntype.dbss`       | 722,220 B (100.0%)   | 0 B (0.0%) |
 | 1      | `characterspawntypeoffset.dbss` | 164,160 B (100.0%)   | 0 B (0.0%) |
 
@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `2344812ec7b5`  |
 | 3483   | Layout 2             | `2344812ec7b5`  |
 | 3482   | Layout 2             | `2344812ec7b5`  |
 | 3474   | Layout 2             | `2344812ec7b5`  |
@@ -555,10 +556,10 @@ A parallel lookup index with one entry per main-file record.
 ## Layout 1
 
 On client 1784 `roles` holds 42 bytes, `SpawnType` values `0` to `41`, and
-the record is 44 bytes; values `42` to `45` came later. On the 15,894
-characters both clients hold, each of the 42 bytes agrees with the same
-value on client 3473 for at least 15,852 of them. Only the Record differs
-from Layout 2; the index `size` is `44`.
+the record is 44 bytes. Values `42` to `45` came later. On the 15,449
+characters clients 1784 and 3473 both hold, each of the 42 bytes agrees
+with the same value on client 3473 for at least 15,422 of them. Only the
+Record differs from Layout 2. The index `size` is `44`.
 
 ### Record (44 bytes)
 
@@ -649,6 +650,13 @@ The roles fit the NPCs they are set on: stable keepers carry `Stable` and `Matin
 
 ## Open Questions
 
+### Clients 1897 to 2327
+
+Their records fit neither layout. The index `size` is `45` on client 1897
+and `47` on client 2327, so `roles` holds 43 and 45 bytes there. Which
+clients hold which size, and which `SpawnType` values the added bytes are,
+is not checked yet.
+
 ### Value 41
 
-The client enum skips `41`, but Miles (`59279`) sets it, together with `ItemRepairer`, `ImportantNpc` and `Grocery`. In game Miles gives the Grand Prix quests, so `41` is probably a Grand Prix (horse racing) role. As far as I know he is the only Grand Prix NPC (2026-09-27), which fits a single record, but there is no second case to confirm the name. The table labels the column Grand Prix (`roleLabels`); the parser keeps `Unknown41` because the client enum has no name for it.
+The client enum skips `41`, but Miles (`59279`) sets it, together with `ItemRepairer`, `ImportantNpc` and `Grocery`. In game Miles gives the Grand Prix quests, so `41` is probably a Grand Prix (horse racing) role. As far as I know he is the only Grand Prix NPC (2026-09-27), which fits a single record, but there is no second case to confirm the name. Client 1784 sets `41` on Miles alone too, with `ImportantNpc` and `Grocery`. The table labels the column Grand Prix (`roleLabels`); the parser keeps `Unknown41` because the client enum has no name for it.

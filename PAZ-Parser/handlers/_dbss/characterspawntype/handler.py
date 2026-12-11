@@ -31,6 +31,12 @@ def _role_field(idx: int) -> str:
     return f"{_ROLE_FIELD_PREFIX}{idx:02d}"
 
 
+def _role_flag(record: dict, idx: int) -> int:
+    # A Layout 1 record holds fewer flags than SPAWN_TYPE_NAMES has values.
+    roles = record["roles"]
+    return roles[idx] if idx < len(roles) else 0
+
+
 def _role_column(idx: int, label_overrides: Mapping[str, str]) -> Column:
     # The role's display name is the header; its enum name and value are on hover.
     label = role_label(idx, label_overrides)
@@ -68,7 +74,7 @@ class CharacterSpawnTypeHandler(PreviewHandler):
             return super().records_sort_order(records, sort)
 
         role = int(sort.field.removeprefix(_ROLE_FIELD_PREFIX))
-        return sort_order_by_values([r["roles"][role] for r in records], sort.descending)
+        return sort_order_by_values([_role_flag(r, role) for r in records], sort.descending)
 
     def get_records(
         self,
@@ -76,7 +82,6 @@ class CharacterSpawnTypeHandler(PreviewHandler):
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> list[dict]:
-        has_loc = is_loc_loaded()
         return [
             {
                 "character_id": r["character_id"],
@@ -92,7 +97,7 @@ class CharacterSpawnTypeHandler(PreviewHandler):
         page: int,
         page_size: int,
     ) -> str:
-        active = [i for i in range(ROLE_COUNT) if any(r["roles"][i] for r in records)]
+        active = [i for i in range(ROLE_COUNT) if any(_role_flag(r, i) for r in records)]
         has_loc = is_loc_loaded()
 
         start = page * page_size
@@ -105,7 +110,7 @@ class CharacterSpawnTypeHandler(PreviewHandler):
             if has_loc:
                 row.append(e(r["name"]))
             for i in active:
-                row.append(flag_cell(bool(r["roles"][i])))
+                row.append(flag_cell(bool(_role_flag(r, i))))
             rows.append(row)
 
         return table(meta, self._columns(active, has_loc), rows)

@@ -12,14 +12,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes     | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Row bytes                |
 | ------ | -------------- | ------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 2      | 2834 and later | `characterfunction.dbss`       | 1,804,650 | 2,146 Shop Slot, 2,146 Shop Sell Slot, 2,146 Guild Shop Slot, 2,146 Guild Shop Sell Slot, 2,146 Trade Slot, 2,146 Auction Slot, 2,146 Mating Slot, 2,146 Inn Slot, 2,146 Text Slot, 27,898 Button Slot, 2,146 Stable Slot, 2,146 Conversation Slot, 2,146 Node Management Slot, 2,146 Minor Lord Menu Slot, 4,292 Territory Slot, 2,146 Unknown 1aa Slot, 2,146 Crafting Delivery Slot, 2,146 Skill Addon Slot, 6,438 Condition First Slot, 2,146 Maritime Trade Slot, 2,146 Hire Sailor Slot, 2,146 Season Gift Slot, 2,146 Yar Slot, 2,146 Pet Training Slot, 2,146 Lightstone Slot, 2,146 Function Record, 2,146 Record | 17 to 637, 17 on average |
+| 2      | 2834 and later | `characterfunction.dbss`       | 1,804,742 | 2,146 Shop Slot, 2,146 Shop Sell Slot, 2,146 Guild Shop Slot, 2,146 Guild Shop Sell Slot, 2,146 Trade Slot, 2,146 Auction Slot, 2,146 Mating Slot, 2,146 Inn Slot, 2,146 Text Slot, 27,898 Button Slot, 2,146 Stable Slot, 2,146 Conversation Slot, 2,146 Node Management Slot, 2,146 Minor Lord Menu Slot, 4,292 Territory Slot, 2,146 Unknown 1aa Slot, 2,146 Crafting Delivery Slot, 2,146 Skill Addon Slot, 6,438 Condition First Slot, 2,146 Maritime Trade Slot, 2,146 Hire Sailor Slot, 2,146 Season Gift Slot, 2,146 Yar Slot, 2,146 Pet Training Slot, 2,146 Lightstone Slot, 2,146 Function Record, 2,146 Record | 17 to 637, 17 on average |
 | 2      | 2834 and later | `characterfunctionoffset.dbss` | 21,480    | 2,146 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 1      | 1680 to 1784   | `characterfunction.dbss`       | 1,276,360 | 1,458 Shop Slot, 1,458 Shop Sell Slot, 1,458 Guild Shop Slot, 1,458 Guild Shop Sell Slot, 1,458 Trade Slot, 1,458 Auction Slot, 1,458 Mating Slot, 1,458 Inn Slot, 1,458 Text Slot, 18,954 Button Slot, 1,458 Stable Slot, 1,458 Conversation Slot, 1,458 Node Management Slot, 1,458 Minor Lord Menu Slot, 2,916 Unknown 1aa Slot, 2,916 Territory Slot, 1,458 Crafting Delivery Slot, 1,458 Skill Addon Slot, 4,374 Condition First Slot, 1,458 Maritime Trade Slot, 1,458 Hire Sailor Slot, 1,458 Unknown 287 Slot, 1,458 Season Gift Slot, 1,458 Yar Slot, 1,458 Function Record, 1,458 Record                         | 17 to 289, 17 on average |
+| 1      | 1680 to 1784   | `characterfunction.dbss`       | 1,276,360 | 1,458 Shop Slot, 1,458 Shop Sell Slot, 1,458 Guild Shop Slot, 1,458 Guild Shop Sell Slot, 1,458 Trade Slot, 1,458 Auction Slot, 1,458 Mating Slot, 1,458 Inn Slot, 1,458 Text Slot, 18,954 Button Slot, 1,458 Stable Slot, 1,458 Conversation Slot, 1,458 Node Management Slot, 1,458 Minor Lord Menu Slot, 1,458 Unknown 18e Slot, 2,916 Territory Slot, 1,458 Unknown 1aa Slot, 1,458 Crafting Delivery Slot, 1,458 Skill Addon Slot, 4,374 Condition First Slot, 1,458 Maritime Trade Slot, 1,458 Hire Sailor Slot, 1,458 Unknown 287 Slot, 1,458 Season Gift Slot, 1,458 Yar Slot, 1,458 Function Record, 1,458 Record | 17 to 289, 17 on average |
 | 1      | 1680 to 1784   | `characterfunctionoffset.dbss` | 14,600    | 1,458 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
 
 | Layout | File                           | Known               | Unknown         |
 | ------ | ------------------------------ | ------------------- | --------------- |
-| 2      | `characterfunction.dbss`       | 1,772,460 B (98.2%) | 32,190 B (1.8%) |
+| 2      | `characterfunction.dbss`       | 1,774,698 B (98.3%) | 30,044 B (1.7%) |
 | 2      | `characterfunctionoffset.dbss` | 21,480 B (100.0%)   | 0 B (0.0%)      |
 | 1      | `characterfunction.dbss`       | 1,251,574 B (98.1%) | 24,786 B (1.9%) |
 | 1      | `characterfunctionoffset.dbss` | 14,600 B (100.0%)   | 0 B (0.0%)      |
@@ -28,475 +28,476 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `55b071d8c53e`  |
 | 3483   | Layout 2             | `4009e96c8f82`  |
-| 3482   | Layout 2             | `4009e96c8f82`  |
-| 3474   | Layout 2             | `4009e96c8f82`  |
-| 3473   | Layout 2             | `4009e96c8f82`  |
-| 3464   | Layout 2             | `4009e96c8f82`  |
-| 3458   | Layout 2             | `4009e96c8f82`  |
-| 3454   | Layout 2             | `4009e96c8f82`  |
-| 3444   | Layout 2             | `4009e96c8f82`  |
-| 3435   | Layout 2             | `4009e96c8f82`  |
-| 3426   | Layout 2             | `4009e96c8f82`  |
-| 3418   | Layout 2             | `4009e96c8f82`  |
-| 3412   | Layout 2             | `4009e96c8f82`  |
-| 3402   | Layout 2             | `4009e96c8f82`  |
-| 3396   | Layout 2             | `4009e96c8f82`  |
-| 3387   | Layout 2             | `4009e96c8f82`  |
-| 3381   | Layout 2             | `4009e96c8f82`  |
-| 3373   | Layout 2             | `4009e96c8f82`  |
-| 3364   | Layout 2             | `4009e96c8f82`  |
-| 3356   | Layout 2             | `4009e96c8f82`  |
-| 3349   | Layout 2             | `4009e96c8f82`  |
-| 3342   | Layout 2             | `4009e96c8f82`  |
-| 3335   | Layout 2             | `4009e96c8f82`  |
-| 3326   | Layout 2             | `4009e96c8f82`  |
-| 3321   | Layout 2             | `4009e96c8f82`  |
-| 3314   | Layout 2             | `4009e96c8f82`  |
-| 3303   | Layout 2             | `4009e96c8f82`  |
-| 3302   | Layout 2             | `4009e96c8f82`  |
-| 3293   | Layout 2             | `4009e96c8f82`  |
-| 3283   | Layout 2             | `4009e96c8f82`  |
-| 3275   | Layout 2             | `4009e96c8f82`  |
-| 3267   | Layout 2             | `4009e96c8f82`  |
-| 3258   | Layout 2             | `4009e96c8f82`  |
-| 3251   | Layout 2             | `4009e96c8f82`  |
-| 3242   | Layout 2             | `4009e96c8f82`  |
-| 3235   | Layout 2             | `4009e96c8f82`  |
-| 3229   | Layout 2             | `4009e96c8f82`  |
-| 3212   | Layout 2             | `4009e96c8f82`  |
-| 3203   | Layout 2             | `4009e96c8f82`  |
-| 3193   | Layout 2             | `4009e96c8f82`  |
-| 3186   | Layout 2             | `4009e96c8f82`  |
-| 3177   | Layout 2             | `4009e96c8f82`  |
-| 3169   | Layout 2             | `4009e96c8f82`  |
-| 3158   | Layout 2             | `4009e96c8f82`  |
-| 3151   | Layout 2             | `4009e96c8f82`  |
-| 3144   | Layout 2             | `4009e96c8f82`  |
-| 3133   | Layout 2             | `4009e96c8f82`  |
-| 3125   | Layout 2             | `4009e96c8f82`  |
-| 3118   | Layout 2             | `4009e96c8f82`  |
-| 3111   | Layout 2             | `4009e96c8f82`  |
-| 3103   | Layout 2             | `4009e96c8f82`  |
-| 3095   | Layout 2             | `4009e96c8f82`  |
-| 3086   | Layout 2             | `4009e96c8f82`  |
-| 3072   | Layout 2             | `4009e96c8f82`  |
-| 3062   | Layout 2             | `4009e96c8f82`  |
-| 3052   | Layout 2             | `4009e96c8f82`  |
-| 3045   | Layout 2             | `4009e96c8f82`  |
-| 3037   | Layout 2             | `4009e96c8f82`  |
-| 3030   | Layout 2             | `4009e96c8f82`  |
-| 3021   | Layout 2             | `4009e96c8f82`  |
-| 3012   | Layout 2             | `4009e96c8f82`  |
-| 3002   | Layout 2             | `4009e96c8f82`  |
-| 2995   | Layout 2             | `4009e96c8f82`  |
-| 2987   | Layout 2             | `4009e96c8f82`  |
-| 2978   | Layout 2             | `4009e96c8f82`  |
-| 2970   | Layout 2             | `4009e96c8f82`  |
-| 2959   | Layout 2             | `4009e96c8f82`  |
-| 2951   | Layout 2             | `4009e96c8f82`  |
-| 2942   | Layout 2             | `4009e96c8f82`  |
-| 2935   | Layout 2             | `4009e96c8f82`  |
-| 2932   | Layout 2             | `4009e96c8f82`  |
-| 2923   | Layout 2             | `4009e96c8f82`  |
-| 2919   | Layout 2             | `4009e96c8f82`  |
-| 2907   | Layout 2             | `4009e96c8f82`  |
-| 2900   | Layout 2             | `4009e96c8f82`  |
-| 2891   | Layout 2             | `4009e96c8f82`  |
-| 2882   | Layout 2             | `4009e96c8f82`  |
-| 2872   | Layout 2             | `4009e96c8f82`  |
-| 2863   | Layout 2             | `4009e96c8f82`  |
-| 2855   | Layout 2             | `4009e96c8f82`  |
-| 2849   | Layout 2             | `4009e96c8f82`  |
-| 2844   | Layout 2             | `4009e96c8f82`  |
-| 2834   | Layout 2             | `4009e96c8f82`  |
-| 2825   | No documented layout | `4009e96c8f82`  |
-| 2819   | No documented layout | `4009e96c8f82`  |
-| 2811   | No documented layout | `4009e96c8f82`  |
-| 2803   | No documented layout | `4009e96c8f82`  |
-| 2794   | No documented layout | `4009e96c8f82`  |
-| 2783   | No documented layout | `4009e96c8f82`  |
-| 2774   | No documented layout | `4009e96c8f82`  |
-| 2765   | No documented layout | `4009e96c8f82`  |
-| 2756   | No documented layout | `4009e96c8f82`  |
-| 2750   | No documented layout | `4009e96c8f82`  |
-| 2743   | No documented layout | `4009e96c8f82`  |
-| 2736   | No documented layout | `4009e96c8f82`  |
-| 2726   | No documented layout | `4009e96c8f82`  |
-| 2717   | No documented layout | `4009e96c8f82`  |
-| 2709   | No documented layout | `4009e96c8f82`  |
-| 2703   | No documented layout | `4009e96c8f82`  |
-| 2695   | No documented layout | `4009e96c8f82`  |
-| 2684   | No documented layout | `4009e96c8f82`  |
-| 2672   | No documented layout | `4009e96c8f82`  |
-| 2665   | No documented layout | `4009e96c8f82`  |
-| 2657   | No documented layout | `4009e96c8f82`  |
-| 2649   | No documented layout | `4009e96c8f82`  |
-| 2644   | No documented layout | `4009e96c8f82`  |
-| 2637   | No documented layout | `4009e96c8f82`  |
-| 2629   | No documented layout | `4009e96c8f82`  |
-| 2619   | No documented layout | `4009e96c8f82`  |
-| 2612   | No documented layout | `4009e96c8f82`  |
-| 2606   | No documented layout | `4009e96c8f82`  |
-| 2602   | No documented layout | `4009e96c8f82`  |
-| 2601   | No documented layout | `4009e96c8f82`  |
-| 2592   | No documented layout | `4009e96c8f82`  |
-| 2583   | No documented layout | `4009e96c8f82`  |
-| 2575   | No documented layout | `4009e96c8f82`  |
-| 2567   | No documented layout | `4009e96c8f82`  |
-| 2560   | No documented layout | `4009e96c8f82`  |
-| 2553   | No documented layout | `4009e96c8f82`  |
-| 2545   | No documented layout | `4009e96c8f82`  |
-| 2538   | No documented layout | `4009e96c8f82`  |
-| 2529   | No documented layout | `4009e96c8f82`  |
-| 2519   | No documented layout | `4009e96c8f82`  |
-| 2513   | No documented layout | `4009e96c8f82`  |
-| 2510   | No documented layout | `4009e96c8f82`  |
-| 2507   | No documented layout | `4009e96c8f82`  |
-| 2503   | No documented layout | `4009e96c8f82`  |
-| 2498   | No documented layout | `4009e96c8f82`  |
-| 2492   | No documented layout | `4009e96c8f82`  |
-| 2487   | No documented layout | `4009e96c8f82`  |
-| 2480   | No documented layout | `4009e96c8f82`  |
-| 2474   | No documented layout | `4009e96c8f82`  |
-| 2468   | No documented layout | `4009e96c8f82`  |
-| 2460   | No documented layout | `4009e96c8f82`  |
-| 2453   | No documented layout | `4009e96c8f82`  |
-| 2444   | No documented layout | `4009e96c8f82`  |
-| 2438   | No documented layout | `4009e96c8f82`  |
-| 2434   | No documented layout | `4009e96c8f82`  |
-| 2429   | No documented layout | `4009e96c8f82`  |
-| 2421   | No documented layout | `4009e96c8f82`  |
-| 2414   | No documented layout | `4009e96c8f82`  |
-| 2407   | No documented layout | `4009e96c8f82`  |
-| 2401   | No documented layout | `4009e96c8f82`  |
-| 2397   | No documented layout | `4009e96c8f82`  |
-| 2393   | No documented layout | `4009e96c8f82`  |
-| 2384   | No documented layout | `4009e96c8f82`  |
-| 2378   | No documented layout | `4009e96c8f82`  |
-| 2372   | No documented layout | `4009e96c8f82`  |
-| 2358   | No documented layout | `4009e96c8f82`  |
-| 2352   | No documented layout | `4009e96c8f82`  |
-| 2347   | No documented layout | `4009e96c8f82`  |
-| 2343   | No documented layout | `4009e96c8f82`  |
-| 2335   | No documented layout | `4009e96c8f82`  |
-| 2327   | No documented layout | `4009e96c8f82`  |
-| 2324   | No documented layout | `4009e96c8f82`  |
-| 2319   | No documented layout | `4009e96c8f82`  |
-| 2313   | No documented layout | `4009e96c8f82`  |
-| 2308   | No documented layout | `4009e96c8f82`  |
-| 2302   | No documented layout | `4009e96c8f82`  |
-| 2295   | No documented layout | `4009e96c8f82`  |
-| 2290   | No documented layout | `4009e96c8f82`  |
-| 2284   | No documented layout | `4009e96c8f82`  |
-| 2276   | No documented layout | `4009e96c8f82`  |
-| 2269   | No documented layout | `4009e96c8f82`  |
-| 2259   | No documented layout | `4009e96c8f82`  |
-| 2250   | No documented layout | `4009e96c8f82`  |
-| 2243   | No documented layout | `4009e96c8f82`  |
-| 2235   | No documented layout | `4009e96c8f82`  |
-| 2229   | No documented layout | `4009e96c8f82`  |
-| 2224   | No documented layout | `4009e96c8f82`  |
-| 2218   | No documented layout | `4009e96c8f82`  |
-| 2215   | No documented layout | `4009e96c8f82`  |
-| 2207   | No documented layout | `4009e96c8f82`  |
-| 2203   | No documented layout | `4009e96c8f82`  |
-| 2196   | No documented layout | `4009e96c8f82`  |
-| 2192   | No documented layout | `4009e96c8f82`  |
-| 2189   | No documented layout | `4009e96c8f82`  |
-| 2183   | No documented layout | `4009e96c8f82`  |
-| 2179   | No documented layout | `4009e96c8f82`  |
-| 2171   | No documented layout | `4009e96c8f82`  |
-| 2163   | No documented layout | `4009e96c8f82`  |
-| 2156   | No documented layout | `4009e96c8f82`  |
-| 2151   | No documented layout | `4009e96c8f82`  |
-| 2147   | No documented layout | `4009e96c8f82`  |
-| 2142   | No documented layout | `4009e96c8f82`  |
-| 2138   | No documented layout | `4009e96c8f82`  |
-| 2134   | No documented layout | `4009e96c8f82`  |
-| 2130   | No documented layout | `4009e96c8f82`  |
-| 2122   | No documented layout | `4009e96c8f82`  |
-| 2107   | No documented layout | `4009e96c8f82`  |
-| 2098   | No documented layout | `4009e96c8f82`  |
-| 2089   | No documented layout | `4009e96c8f82`  |
-| 2081   | No documented layout | `4009e96c8f82`  |
-| 2073   | No documented layout | `4009e96c8f82`  |
-| 2067   | No documented layout | `4009e96c8f82`  |
-| 2063   | No documented layout | `4009e96c8f82`  |
-| 2059   | No documented layout | `4009e96c8f82`  |
-| 2052   | No documented layout | `4009e96c8f82`  |
-| 2044   | No documented layout | `4009e96c8f82`  |
-| 2039   | No documented layout | `4009e96c8f82`  |
-| 2032   | No documented layout | `4009e96c8f82`  |
-| 2025   | No documented layout | `4009e96c8f82`  |
-| 2011   | No documented layout | `4009e96c8f82`  |
-| 2005   | No documented layout | `4009e96c8f82`  |
-| 2000   | No documented layout | `4009e96c8f82`  |
-| 1996   | No documented layout | `4009e96c8f82`  |
-| 1991   | No documented layout | `4009e96c8f82`  |
-| 1985   | No documented layout | `4009e96c8f82`  |
-| 1980   | No documented layout | `4009e96c8f82`  |
-| 1969   | No documented layout | `4009e96c8f82`  |
-| 1964   | No documented layout | `4009e96c8f82`  |
-| 1958   | No documented layout | `4009e96c8f82`  |
-| 1950   | No documented layout | `4009e96c8f82`  |
-| 1945   | No documented layout | `4009e96c8f82`  |
-| 1937   | No documented layout | `4009e96c8f82`  |
-| 1933   | No documented layout | `4009e96c8f82`  |
-| 1927   | No documented layout | `4009e96c8f82`  |
-| 1921   | No documented layout | `4009e96c8f82`  |
-| 1914   | No documented layout | `4009e96c8f82`  |
-| 1908   | No documented layout | `4009e96c8f82`  |
-| 1897   | No documented layout | `4009e96c8f82`  |
-| 1892   | No documented layout | `4009e96c8f82`  |
-| 1886   | No documented layout | `4009e96c8f82`  |
-| 1881   | No documented layout | `4009e96c8f82`  |
-| 1871   | No documented layout | `4009e96c8f82`  |
-| 1866   | No documented layout | `4009e96c8f82`  |
-| 1862   | No documented layout | `4009e96c8f82`  |
-| 1854   | No documented layout | `4009e96c8f82`  |
-| 1846   | No documented layout | `4009e96c8f82`  |
-| 1838   | No documented layout | `4009e96c8f82`  |
-| 1832   | No documented layout | `4009e96c8f82`  |
-| 1826   | No documented layout | `4009e96c8f82`  |
-| 1822   | No documented layout | `4009e96c8f82`  |
-| 1818   | No documented layout | `4009e96c8f82`  |
-| 1804   | No documented layout | `4009e96c8f82`  |
-| 1794   | No documented layout | `4009e96c8f82`  |
-| 1790   | No documented layout | `4009e96c8f82`  |
-| 1784   | Layout 1             | `4009e96c8f82`  |
-| 1774   | Layout 1             | `4009e96c8f82`  |
-| 1771   | Layout 1             | `4009e96c8f82`  |
-| 1762   | Layout 1             | `4009e96c8f82`  |
-| 1759   | Layout 1             | `4009e96c8f82`  |
-| 1754   | Layout 1             | `4009e96c8f82`  |
-| 1749   | Layout 1             | `4009e96c8f82`  |
-| 1743   | Layout 1             | `4009e96c8f82`  |
-| 1737   | Layout 1             | `4009e96c8f82`  |
-| 1731   | Layout 1             | `4009e96c8f82`  |
-| 1725   | Layout 1             | `4009e96c8f82`  |
-| 1717   | Layout 1             | `4009e96c8f82`  |
-| 1710   | Layout 1             | `4009e96c8f82`  |
-| 1704   | Layout 1             | `4009e96c8f82`  |
-| 1698   | Layout 1             | `4009e96c8f82`  |
-| 1690   | Layout 1             | `4009e96c8f82`  |
-| 1685   | Layout 1             | `4009e96c8f82`  |
-| 1680   | Layout 1             | `4009e96c8f82`  |
-| 1674   | No documented layout | `4009e96c8f82`  |
-| 1668   | No documented layout | `4009e96c8f82`  |
-| 1659   | No documented layout | `4009e96c8f82`  |
-| 1649   | No documented layout | `4009e96c8f82`  |
-| 1642   | No documented layout | `4009e96c8f82`  |
-| 1636   | No documented layout | `4009e96c8f82`  |
-| 1628   | No documented layout | `4009e96c8f82`  |
-| 1622   | No documented layout | `4009e96c8f82`  |
-| 1614   | No documented layout | `4009e96c8f82`  |
-| 1608   | No documented layout | `4009e96c8f82`  |
-| 1602   | No documented layout | `4009e96c8f82`  |
-| 1598   | No documented layout | `4009e96c8f82`  |
-| 1594   | No documented layout | `4009e96c8f82`  |
-| 1590   | No documented layout | `4009e96c8f82`  |
-| 1587   | No documented layout | `4009e96c8f82`  |
-| 1584   | No documented layout | `4009e96c8f82`  |
-| 1579   | No documented layout | `4009e96c8f82`  |
-| 1572   | No documented layout | `4009e96c8f82`  |
-| 1565   | No documented layout | `4009e96c8f82`  |
-| 1559   | No documented layout | `4009e96c8f82`  |
-| 1554   | No documented layout | `4009e96c8f82`  |
-| 1547   | No documented layout | `4009e96c8f82`  |
-| 1537   | No documented layout | `4009e96c8f82`  |
-| 1529   | No documented layout | `4009e96c8f82`  |
-| 1524   | No documented layout | `4009e96c8f82`  |
-| 1519   | No documented layout | `4009e96c8f82`  |
-| 1509   | No documented layout | `4009e96c8f82`  |
-| 1506   | No documented layout | `4009e96c8f82`  |
-| 1504   | No documented layout | `4009e96c8f82`  |
-| 1500   | No documented layout | `4009e96c8f82`  |
-| 1493   | No documented layout | `4009e96c8f82`  |
-| 1489   | No documented layout | `4009e96c8f82`  |
-| 1485   | No documented layout | `4009e96c8f82`  |
-| 1481   | No documented layout | `4009e96c8f82`  |
-| 1474   | No documented layout | `4009e96c8f82`  |
-| 1466   | No documented layout | `4009e96c8f82`  |
-| 1462   | No documented layout | `4009e96c8f82`  |
-| 1459   | No documented layout | `4009e96c8f82`  |
-| 1453   | No documented layout | `4009e96c8f82`  |
-| 1450   | No documented layout | `4009e96c8f82`  |
-| 1445   | No documented layout | `4009e96c8f82`  |
-| 1439   | No documented layout | `4009e96c8f82`  |
-| 1433   | No documented layout | `4009e96c8f82`  |
-| 1430   | No documented layout | `4009e96c8f82`  |
-| 1426   | No documented layout | `4009e96c8f82`  |
-| 1421   | No documented layout | `4009e96c8f82`  |
-| 1417   | No documented layout | `4009e96c8f82`  |
-| 1416   | No documented layout | `4009e96c8f82`  |
-| 1409   | No documented layout | `4009e96c8f82`  |
-| 1405   | No documented layout | `4009e96c8f82`  |
-| 1401   | No documented layout | `4009e96c8f82`  |
-| 1396   | No documented layout | `4009e96c8f82`  |
-| 1391   | No documented layout | `4009e96c8f82`  |
-| 1390   | No documented layout | `4009e96c8f82`  |
-| 1386   | No documented layout | `4009e96c8f82`  |
-| 1381   | No documented layout | `4009e96c8f82`  |
-| 1379   | No documented layout | `4009e96c8f82`  |
-| 1372   | No documented layout | `4009e96c8f82`  |
-| 1366   | No documented layout | `4009e96c8f82`  |
-| 1364   | No documented layout | `4009e96c8f82`  |
-| 1363   | No documented layout | `4009e96c8f82`  |
-| 1360   | No documented layout | `4009e96c8f82`  |
-| 1358   | No documented layout | `4009e96c8f82`  |
-| 1355   | No documented layout | `4009e96c8f82`  |
-| 1351   | No documented layout | `4009e96c8f82`  |
-| 1348   | No documented layout | `4009e96c8f82`  |
-| 1346   | No documented layout | `4009e96c8f82`  |
-| 1341   | No documented layout | `4009e96c8f82`  |
-| 1340   | No documented layout | `4009e96c8f82`  |
-| 1338   | No documented layout | `4009e96c8f82`  |
-| 1335   | No documented layout | `4009e96c8f82`  |
-| 1333   | No documented layout | `4009e96c8f82`  |
-| 1329   | No documented layout | `4009e96c8f82`  |
-| 1327   | No documented layout | `4009e96c8f82`  |
-| 1324   | No documented layout | `4009e96c8f82`  |
-| 1321   | No documented layout | `4009e96c8f82`  |
-| 1319   | No documented layout | `4009e96c8f82`  |
-| 1318   | No documented layout | `4009e96c8f82`  |
-| 1316   | No documented layout | `4009e96c8f82`  |
-| 1313   | No documented layout | `4009e96c8f82`  |
-| 1311   | No documented layout | `4009e96c8f82`  |
-| 1309   | No documented layout | `4009e96c8f82`  |
-| 1304   | No documented layout | `4009e96c8f82`  |
-| 1292   | No documented layout | `4009e96c8f82`  |
-| 1286   | No documented layout | `4009e96c8f82`  |
-| 1280   | No documented layout | `4009e96c8f82`  |
-| 1276   | No documented layout | `4009e96c8f82`  |
-| 1267   | No documented layout | `4009e96c8f82`  |
-| 1261   | No documented layout | `4009e96c8f82`  |
-| 1256   | No documented layout | `4009e96c8f82`  |
-| 1250   | No documented layout | `4009e96c8f82`  |
-| 1246   | No documented layout | `4009e96c8f82`  |
-| 1239   | No documented layout | `4009e96c8f82`  |
-| 1230   | No documented layout | `4009e96c8f82`  |
-| 1226   | No documented layout | `4009e96c8f82`  |
-| 1220   | No documented layout | `4009e96c8f82`  |
-| 1217   | No documented layout | `4009e96c8f82`  |
-| 1211   | No documented layout | `4009e96c8f82`  |
-| 1210   | No documented layout | `4009e96c8f82`  |
-| 1208   | No documented layout | `4009e96c8f82`  |
-| 1203   | No file              | `4009e96c8f82`  |
-| 1197   | No file              | `4009e96c8f82`  |
-| 1194   | No file              | `4009e96c8f82`  |
-| 1192   | No file              | `4009e96c8f82`  |
-| 1187   | No file              | `4009e96c8f82`  |
-| 1183   | No file              | `4009e96c8f82`  |
-| 1177   | No file              | `4009e96c8f82`  |
-| 1173   | No file              | `4009e96c8f82`  |
-| 1167   | No file              | `4009e96c8f82`  |
-| 1164   | No file              | `4009e96c8f82`  |
-| 1156   | No file              | `4009e96c8f82`  |
-| 1149   | No file              | `4009e96c8f82`  |
-| 1144   | No file              | `4009e96c8f82`  |
-| 1137   | No file              | `4009e96c8f82`  |
-| 1132   | No file              | `4009e96c8f82`  |
-| 1127   | No file              | `4009e96c8f82`  |
-| 1122   | No file              | `4009e96c8f82`  |
-| 1118   | No file              | `4009e96c8f82`  |
-| 1114   | No file              | `4009e96c8f82`  |
-| 1109   | No file              | `4009e96c8f82`  |
-| 1102   | No file              | `4009e96c8f82`  |
-| 1096   | No file              | `4009e96c8f82`  |
-| 1088   | No file              | `4009e96c8f82`  |
-| 1081   | No file              | `4009e96c8f82`  |
-| 1076   | No file              | `4009e96c8f82`  |
-| 1069   | No file              | `4009e96c8f82`  |
-| 1064   | No file              | `4009e96c8f82`  |
-| 1058   | No file              | `4009e96c8f82`  |
-| 1051   | No file              | `4009e96c8f82`  |
-| 1044   | No file              | `4009e96c8f82`  |
-| 1036   | No file              | `4009e96c8f82`  |
-| 1026   | No file              | `4009e96c8f82`  |
-| 1016   | No file              | `4009e96c8f82`  |
-| 1009   | No file              | `4009e96c8f82`  |
-| 1005   | No file              | `4009e96c8f82`  |
-| 1000   | No file              | `4009e96c8f82`  |
-| 998    | No file              | `4009e96c8f82`  |
-| 990    | No file              | `4009e96c8f82`  |
-| 979    | No file              | `4009e96c8f82`  |
-| 972    | No file              | `4009e96c8f82`  |
-| 963    | No file              | `4009e96c8f82`  |
-| 955    | No file              | `4009e96c8f82`  |
-| 946    | No file              | `4009e96c8f82`  |
-| 938    | No file              | `4009e96c8f82`  |
-| 927    | No file              | `4009e96c8f82`  |
-| 911    | No file              | `4009e96c8f82`  |
-| 904    | No file              | `4009e96c8f82`  |
-| 899    | No file              | `4009e96c8f82`  |
-| 894    | No file              | `4009e96c8f82`  |
-| 885    | No file              | `4009e96c8f82`  |
-| 879    | No file              | `4009e96c8f82`  |
-| 872    | No file              | `4009e96c8f82`  |
-| 864    | No file              | `4009e96c8f82`  |
-| 855    | No file              | `4009e96c8f82`  |
-| 853    | No file              | `4009e96c8f82`  |
-| 845    | No file              | `4009e96c8f82`  |
-| 837    | No file              | `4009e96c8f82`  |
-| 829    | No file              | `4009e96c8f82`  |
-| 822    | No file              | `4009e96c8f82`  |
-| 814    | No file              | `4009e96c8f82`  |
-| 805    | No file              | `4009e96c8f82`  |
-| 794    | No file              | `4009e96c8f82`  |
-| 787    | No file              | `4009e96c8f82`  |
-| 780    | No file              | `4009e96c8f82`  |
-| 771    | No file              | `4009e96c8f82`  |
-| 760    | No file              | `4009e96c8f82`  |
-| 748    | No file              | `4009e96c8f82`  |
-| 741    | No file              | `4009e96c8f82`  |
-| 736    | No file              | `4009e96c8f82`  |
-| 731    | No file              | `4009e96c8f82`  |
-| 723    | No file              | `4009e96c8f82`  |
-| 711    | No file              | `4009e96c8f82`  |
-| 707    | No file              | `4009e96c8f82`  |
-| 697    | No file              | `4009e96c8f82`  |
-| 689    | No file              | `4009e96c8f82`  |
-| 683    | No file              | `4009e96c8f82`  |
-| 678    | No file              | `4009e96c8f82`  |
-| 670    | No file              | `4009e96c8f82`  |
-| 661    | No file              | `4009e96c8f82`  |
-| 656    | No file              | `4009e96c8f82`  |
-| 652    | No file              | `4009e96c8f82`  |
-| 643    | No file              | `4009e96c8f82`  |
-| 637    | No file              | `4009e96c8f82`  |
-| 630    | No file              | `4009e96c8f82`  |
-| 627    | No file              | `4009e96c8f82`  |
-| 621    | No file              | `4009e96c8f82`  |
-| 617    | No file              | `4009e96c8f82`  |
-| 615    | No file              | `4009e96c8f82`  |
-| 606    | No file              | `4009e96c8f82`  |
-| 599    | No file              | `4009e96c8f82`  |
-| 592    | No file              | `4009e96c8f82`  |
-| 586    | No file              | `4009e96c8f82`  |
-| 577    | No file              | `4009e96c8f82`  |
-| 569    | No file              | `4009e96c8f82`  |
-| 561    | No file              | `4009e96c8f82`  |
-| 554    | No file              | `4009e96c8f82`  |
-| 542    | No file              | `4009e96c8f82`  |
-| 532    | No file              | `4009e96c8f82`  |
-| 531    | No file              | `4009e96c8f82`  |
-| 526    | No file              | `4009e96c8f82`  |
-| 521    | No file              | `4009e96c8f82`  |
-| 517    | No file              | `4009e96c8f82`  |
-| 510    | No file              | `4009e96c8f82`  |
-| 508    | No file              | `4009e96c8f82`  |
-| 504    | No file              | `4009e96c8f82`  |
-| 497    | No file              | `4009e96c8f82`  |
-| 491    | No file              | `4009e96c8f82`  |
-| 485    | No file              | `4009e96c8f82`  |
-| 478    | No file              | `4009e96c8f82`  |
-| 472    | No file              | `4009e96c8f82`  |
-| 466    | No file              | `4009e96c8f82`  |
-| 457    | No file              | `4009e96c8f82`  |
-| 452    | No file              | `4009e96c8f82`  |
-| 449    | No file              | `4009e96c8f82`  |
-| 435    | No file              | `4009e96c8f82`  |
+| 3482   | Layout 2             | `55b071d8c53e`  |
+| 3474   | Layout 2             | `55b071d8c53e`  |
+| 3473   | Layout 2             | `55b071d8c53e`  |
+| 3464   | Layout 2             | `55b071d8c53e`  |
+| 3458   | Layout 2             | `55b071d8c53e`  |
+| 3454   | Layout 2             | `55b071d8c53e`  |
+| 3444   | Layout 2             | `55b071d8c53e`  |
+| 3435   | Layout 2             | `55b071d8c53e`  |
+| 3426   | Layout 2             | `55b071d8c53e`  |
+| 3418   | Layout 2             | `55b071d8c53e`  |
+| 3412   | Layout 2             | `55b071d8c53e`  |
+| 3402   | Layout 2             | `55b071d8c53e`  |
+| 3396   | Layout 2             | `55b071d8c53e`  |
+| 3387   | Layout 2             | `55b071d8c53e`  |
+| 3381   | Layout 2             | `55b071d8c53e`  |
+| 3373   | Layout 2             | `55b071d8c53e`  |
+| 3364   | Layout 2             | `55b071d8c53e`  |
+| 3356   | Layout 2             | `55b071d8c53e`  |
+| 3349   | Layout 2             | `55b071d8c53e`  |
+| 3342   | Layout 2             | `55b071d8c53e`  |
+| 3335   | Layout 2             | `55b071d8c53e`  |
+| 3326   | Layout 2             | `55b071d8c53e`  |
+| 3321   | Layout 2             | `55b071d8c53e`  |
+| 3314   | Layout 2             | `55b071d8c53e`  |
+| 3303   | Layout 2             | `55b071d8c53e`  |
+| 3302   | Layout 2             | `55b071d8c53e`  |
+| 3293   | Layout 2             | `55b071d8c53e`  |
+| 3283   | Layout 2             | `55b071d8c53e`  |
+| 3275   | Layout 2             | `55b071d8c53e`  |
+| 3267   | Layout 2             | `55b071d8c53e`  |
+| 3258   | Layout 2             | `55b071d8c53e`  |
+| 3251   | Layout 2             | `55b071d8c53e`  |
+| 3242   | Layout 2             | `55b071d8c53e`  |
+| 3235   | Layout 2             | `55b071d8c53e`  |
+| 3229   | Layout 2             | `55b071d8c53e`  |
+| 3212   | Layout 2             | `55b071d8c53e`  |
+| 3203   | Layout 2             | `55b071d8c53e`  |
+| 3193   | Layout 2             | `55b071d8c53e`  |
+| 3186   | Layout 2             | `55b071d8c53e`  |
+| 3177   | Layout 2             | `55b071d8c53e`  |
+| 3169   | Layout 2             | `55b071d8c53e`  |
+| 3158   | Layout 2             | `55b071d8c53e`  |
+| 3151   | Layout 2             | `55b071d8c53e`  |
+| 3144   | Layout 2             | `55b071d8c53e`  |
+| 3133   | Layout 2             | `55b071d8c53e`  |
+| 3125   | Layout 2             | `55b071d8c53e`  |
+| 3118   | Layout 2             | `55b071d8c53e`  |
+| 3111   | Layout 2             | `55b071d8c53e`  |
+| 3103   | Layout 2             | `55b071d8c53e`  |
+| 3095   | Layout 2             | `55b071d8c53e`  |
+| 3086   | Layout 2             | `55b071d8c53e`  |
+| 3072   | Layout 2             | `55b071d8c53e`  |
+| 3062   | Layout 2             | `55b071d8c53e`  |
+| 3052   | Layout 2             | `55b071d8c53e`  |
+| 3045   | Layout 2             | `55b071d8c53e`  |
+| 3037   | Layout 2             | `55b071d8c53e`  |
+| 3030   | Layout 2             | `55b071d8c53e`  |
+| 3021   | Layout 2             | `55b071d8c53e`  |
+| 3012   | Layout 2             | `55b071d8c53e`  |
+| 3002   | Layout 2             | `55b071d8c53e`  |
+| 2995   | Layout 2             | `55b071d8c53e`  |
+| 2987   | Layout 2             | `55b071d8c53e`  |
+| 2978   | Layout 2             | `55b071d8c53e`  |
+| 2970   | Layout 2             | `55b071d8c53e`  |
+| 2959   | Layout 2             | `55b071d8c53e`  |
+| 2951   | Layout 2             | `55b071d8c53e`  |
+| 2942   | Layout 2             | `55b071d8c53e`  |
+| 2935   | Layout 2             | `55b071d8c53e`  |
+| 2932   | Layout 2             | `55b071d8c53e`  |
+| 2923   | Layout 2             | `55b071d8c53e`  |
+| 2919   | Layout 2             | `55b071d8c53e`  |
+| 2907   | Layout 2             | `55b071d8c53e`  |
+| 2900   | Layout 2             | `55b071d8c53e`  |
+| 2891   | Layout 2             | `55b071d8c53e`  |
+| 2882   | Layout 2             | `55b071d8c53e`  |
+| 2872   | Layout 2             | `55b071d8c53e`  |
+| 2863   | Layout 2             | `55b071d8c53e`  |
+| 2855   | Layout 2             | `55b071d8c53e`  |
+| 2849   | Layout 2             | `55b071d8c53e`  |
+| 2844   | Layout 2             | `55b071d8c53e`  |
+| 2834   | Layout 2             | `55b071d8c53e`  |
+| 2825   | No documented layout | `55b071d8c53e`  |
+| 2819   | No documented layout | `55b071d8c53e`  |
+| 2811   | No documented layout | `55b071d8c53e`  |
+| 2803   | No documented layout | `55b071d8c53e`  |
+| 2794   | No documented layout | `55b071d8c53e`  |
+| 2783   | No documented layout | `55b071d8c53e`  |
+| 2774   | No documented layout | `55b071d8c53e`  |
+| 2765   | No documented layout | `55b071d8c53e`  |
+| 2756   | No documented layout | `55b071d8c53e`  |
+| 2750   | No documented layout | `55b071d8c53e`  |
+| 2743   | No documented layout | `55b071d8c53e`  |
+| 2736   | No documented layout | `55b071d8c53e`  |
+| 2726   | No documented layout | `55b071d8c53e`  |
+| 2717   | No documented layout | `55b071d8c53e`  |
+| 2709   | No documented layout | `55b071d8c53e`  |
+| 2703   | No documented layout | `55b071d8c53e`  |
+| 2695   | No documented layout | `55b071d8c53e`  |
+| 2684   | No documented layout | `55b071d8c53e`  |
+| 2672   | No documented layout | `55b071d8c53e`  |
+| 2665   | No documented layout | `55b071d8c53e`  |
+| 2657   | No documented layout | `55b071d8c53e`  |
+| 2649   | No documented layout | `55b071d8c53e`  |
+| 2644   | No documented layout | `55b071d8c53e`  |
+| 2637   | No documented layout | `55b071d8c53e`  |
+| 2629   | No documented layout | `55b071d8c53e`  |
+| 2619   | No documented layout | `55b071d8c53e`  |
+| 2612   | No documented layout | `55b071d8c53e`  |
+| 2606   | No documented layout | `55b071d8c53e`  |
+| 2602   | No documented layout | `55b071d8c53e`  |
+| 2601   | No documented layout | `55b071d8c53e`  |
+| 2592   | No documented layout | `55b071d8c53e`  |
+| 2583   | No documented layout | `55b071d8c53e`  |
+| 2575   | No documented layout | `55b071d8c53e`  |
+| 2567   | No documented layout | `55b071d8c53e`  |
+| 2560   | No documented layout | `55b071d8c53e`  |
+| 2553   | No documented layout | `55b071d8c53e`  |
+| 2545   | No documented layout | `55b071d8c53e`  |
+| 2538   | No documented layout | `55b071d8c53e`  |
+| 2529   | No documented layout | `55b071d8c53e`  |
+| 2519   | No documented layout | `55b071d8c53e`  |
+| 2513   | No documented layout | `55b071d8c53e`  |
+| 2510   | No documented layout | `55b071d8c53e`  |
+| 2507   | No documented layout | `55b071d8c53e`  |
+| 2503   | No documented layout | `55b071d8c53e`  |
+| 2498   | No documented layout | `55b071d8c53e`  |
+| 2492   | No documented layout | `55b071d8c53e`  |
+| 2487   | No documented layout | `55b071d8c53e`  |
+| 2480   | No documented layout | `55b071d8c53e`  |
+| 2474   | No documented layout | `55b071d8c53e`  |
+| 2468   | No documented layout | `55b071d8c53e`  |
+| 2460   | No documented layout | `55b071d8c53e`  |
+| 2453   | No documented layout | `55b071d8c53e`  |
+| 2444   | No documented layout | `55b071d8c53e`  |
+| 2438   | No documented layout | `55b071d8c53e`  |
+| 2434   | No documented layout | `55b071d8c53e`  |
+| 2429   | No documented layout | `55b071d8c53e`  |
+| 2421   | No documented layout | `55b071d8c53e`  |
+| 2414   | No documented layout | `55b071d8c53e`  |
+| 2407   | No documented layout | `55b071d8c53e`  |
+| 2401   | No documented layout | `55b071d8c53e`  |
+| 2397   | No documented layout | `55b071d8c53e`  |
+| 2393   | No documented layout | `55b071d8c53e`  |
+| 2384   | No documented layout | `55b071d8c53e`  |
+| 2378   | No documented layout | `55b071d8c53e`  |
+| 2372   | No documented layout | `55b071d8c53e`  |
+| 2358   | No documented layout | `55b071d8c53e`  |
+| 2352   | No documented layout | `55b071d8c53e`  |
+| 2347   | No documented layout | `55b071d8c53e`  |
+| 2343   | No documented layout | `55b071d8c53e`  |
+| 2335   | No documented layout | `55b071d8c53e`  |
+| 2327   | No documented layout | `55b071d8c53e`  |
+| 2324   | No documented layout | `55b071d8c53e`  |
+| 2319   | No documented layout | `55b071d8c53e`  |
+| 2313   | No documented layout | `55b071d8c53e`  |
+| 2308   | No documented layout | `55b071d8c53e`  |
+| 2302   | No documented layout | `55b071d8c53e`  |
+| 2295   | No documented layout | `55b071d8c53e`  |
+| 2290   | No documented layout | `55b071d8c53e`  |
+| 2284   | No documented layout | `55b071d8c53e`  |
+| 2276   | No documented layout | `55b071d8c53e`  |
+| 2269   | No documented layout | `55b071d8c53e`  |
+| 2259   | No documented layout | `55b071d8c53e`  |
+| 2250   | No documented layout | `55b071d8c53e`  |
+| 2243   | No documented layout | `55b071d8c53e`  |
+| 2235   | No documented layout | `55b071d8c53e`  |
+| 2229   | No documented layout | `55b071d8c53e`  |
+| 2224   | No documented layout | `55b071d8c53e`  |
+| 2218   | No documented layout | `55b071d8c53e`  |
+| 2215   | No documented layout | `55b071d8c53e`  |
+| 2207   | No documented layout | `55b071d8c53e`  |
+| 2203   | No documented layout | `55b071d8c53e`  |
+| 2196   | No documented layout | `55b071d8c53e`  |
+| 2192   | No documented layout | `55b071d8c53e`  |
+| 2189   | No documented layout | `55b071d8c53e`  |
+| 2183   | No documented layout | `55b071d8c53e`  |
+| 2179   | No documented layout | `55b071d8c53e`  |
+| 2171   | No documented layout | `55b071d8c53e`  |
+| 2163   | No documented layout | `55b071d8c53e`  |
+| 2156   | No documented layout | `55b071d8c53e`  |
+| 2151   | No documented layout | `55b071d8c53e`  |
+| 2147   | No documented layout | `55b071d8c53e`  |
+| 2142   | No documented layout | `55b071d8c53e`  |
+| 2138   | No documented layout | `55b071d8c53e`  |
+| 2134   | No documented layout | `55b071d8c53e`  |
+| 2130   | No documented layout | `55b071d8c53e`  |
+| 2122   | No documented layout | `55b071d8c53e`  |
+| 2107   | No documented layout | `55b071d8c53e`  |
+| 2098   | No documented layout | `55b071d8c53e`  |
+| 2089   | No documented layout | `55b071d8c53e`  |
+| 2081   | No documented layout | `55b071d8c53e`  |
+| 2073   | No documented layout | `55b071d8c53e`  |
+| 2067   | No documented layout | `55b071d8c53e`  |
+| 2063   | No documented layout | `55b071d8c53e`  |
+| 2059   | No documented layout | `55b071d8c53e`  |
+| 2052   | No documented layout | `55b071d8c53e`  |
+| 2044   | No documented layout | `55b071d8c53e`  |
+| 2039   | No documented layout | `55b071d8c53e`  |
+| 2032   | No documented layout | `55b071d8c53e`  |
+| 2025   | No documented layout | `55b071d8c53e`  |
+| 2011   | No documented layout | `55b071d8c53e`  |
+| 2005   | No documented layout | `55b071d8c53e`  |
+| 2000   | No documented layout | `55b071d8c53e`  |
+| 1996   | No documented layout | `55b071d8c53e`  |
+| 1991   | No documented layout | `55b071d8c53e`  |
+| 1985   | No documented layout | `55b071d8c53e`  |
+| 1980   | No documented layout | `55b071d8c53e`  |
+| 1969   | No documented layout | `55b071d8c53e`  |
+| 1964   | No documented layout | `55b071d8c53e`  |
+| 1958   | No documented layout | `55b071d8c53e`  |
+| 1950   | No documented layout | `55b071d8c53e`  |
+| 1945   | No documented layout | `55b071d8c53e`  |
+| 1937   | No documented layout | `55b071d8c53e`  |
+| 1933   | No documented layout | `55b071d8c53e`  |
+| 1927   | No documented layout | `55b071d8c53e`  |
+| 1921   | No documented layout | `55b071d8c53e`  |
+| 1914   | No documented layout | `55b071d8c53e`  |
+| 1908   | No documented layout | `55b071d8c53e`  |
+| 1897   | No documented layout | `55b071d8c53e`  |
+| 1892   | No documented layout | `55b071d8c53e`  |
+| 1886   | No documented layout | `55b071d8c53e`  |
+| 1881   | No documented layout | `55b071d8c53e`  |
+| 1871   | No documented layout | `55b071d8c53e`  |
+| 1866   | No documented layout | `55b071d8c53e`  |
+| 1862   | No documented layout | `55b071d8c53e`  |
+| 1854   | No documented layout | `55b071d8c53e`  |
+| 1846   | No documented layout | `55b071d8c53e`  |
+| 1838   | No documented layout | `55b071d8c53e`  |
+| 1832   | No documented layout | `55b071d8c53e`  |
+| 1826   | No documented layout | `55b071d8c53e`  |
+| 1822   | No documented layout | `55b071d8c53e`  |
+| 1818   | No documented layout | `55b071d8c53e`  |
+| 1804   | No documented layout | `55b071d8c53e`  |
+| 1794   | No documented layout | `55b071d8c53e`  |
+| 1790   | No documented layout | `55b071d8c53e`  |
+| 1784   | Layout 1             | `55b071d8c53e`  |
+| 1774   | Layout 1             | `55b071d8c53e`  |
+| 1771   | Layout 1             | `55b071d8c53e`  |
+| 1762   | Layout 1             | `55b071d8c53e`  |
+| 1759   | Layout 1             | `55b071d8c53e`  |
+| 1754   | Layout 1             | `55b071d8c53e`  |
+| 1749   | Layout 1             | `55b071d8c53e`  |
+| 1743   | Layout 1             | `55b071d8c53e`  |
+| 1737   | Layout 1             | `55b071d8c53e`  |
+| 1731   | Layout 1             | `55b071d8c53e`  |
+| 1725   | Layout 1             | `55b071d8c53e`  |
+| 1717   | Layout 1             | `55b071d8c53e`  |
+| 1710   | Layout 1             | `55b071d8c53e`  |
+| 1704   | Layout 1             | `55b071d8c53e`  |
+| 1698   | Layout 1             | `55b071d8c53e`  |
+| 1690   | Layout 1             | `55b071d8c53e`  |
+| 1685   | Layout 1             | `55b071d8c53e`  |
+| 1680   | Layout 1             | `55b071d8c53e`  |
+| 1674   | No documented layout | `55b071d8c53e`  |
+| 1668   | No documented layout | `55b071d8c53e`  |
+| 1659   | No documented layout | `55b071d8c53e`  |
+| 1649   | No documented layout | `55b071d8c53e`  |
+| 1642   | No documented layout | `55b071d8c53e`  |
+| 1636   | No documented layout | `55b071d8c53e`  |
+| 1628   | No documented layout | `55b071d8c53e`  |
+| 1622   | No documented layout | `55b071d8c53e`  |
+| 1614   | No documented layout | `55b071d8c53e`  |
+| 1608   | No documented layout | `55b071d8c53e`  |
+| 1602   | No documented layout | `55b071d8c53e`  |
+| 1598   | No documented layout | `55b071d8c53e`  |
+| 1594   | No documented layout | `55b071d8c53e`  |
+| 1590   | No documented layout | `55b071d8c53e`  |
+| 1587   | No documented layout | `55b071d8c53e`  |
+| 1584   | No documented layout | `55b071d8c53e`  |
+| 1579   | No documented layout | `55b071d8c53e`  |
+| 1572   | No documented layout | `55b071d8c53e`  |
+| 1565   | No documented layout | `55b071d8c53e`  |
+| 1559   | No documented layout | `55b071d8c53e`  |
+| 1554   | No documented layout | `55b071d8c53e`  |
+| 1547   | No documented layout | `55b071d8c53e`  |
+| 1537   | No documented layout | `55b071d8c53e`  |
+| 1529   | No documented layout | `55b071d8c53e`  |
+| 1524   | No documented layout | `55b071d8c53e`  |
+| 1519   | No documented layout | `55b071d8c53e`  |
+| 1509   | No documented layout | `55b071d8c53e`  |
+| 1506   | No documented layout | `55b071d8c53e`  |
+| 1504   | No documented layout | `55b071d8c53e`  |
+| 1500   | No documented layout | `55b071d8c53e`  |
+| 1493   | No documented layout | `55b071d8c53e`  |
+| 1489   | No documented layout | `55b071d8c53e`  |
+| 1485   | No documented layout | `55b071d8c53e`  |
+| 1481   | No documented layout | `55b071d8c53e`  |
+| 1474   | No documented layout | `55b071d8c53e`  |
+| 1466   | No documented layout | `55b071d8c53e`  |
+| 1462   | No documented layout | `55b071d8c53e`  |
+| 1459   | No documented layout | `55b071d8c53e`  |
+| 1453   | No documented layout | `55b071d8c53e`  |
+| 1450   | No documented layout | `55b071d8c53e`  |
+| 1445   | No documented layout | `55b071d8c53e`  |
+| 1439   | No documented layout | `55b071d8c53e`  |
+| 1433   | No documented layout | `55b071d8c53e`  |
+| 1430   | No documented layout | `55b071d8c53e`  |
+| 1426   | No documented layout | `55b071d8c53e`  |
+| 1421   | No documented layout | `55b071d8c53e`  |
+| 1417   | No documented layout | `55b071d8c53e`  |
+| 1416   | No documented layout | `55b071d8c53e`  |
+| 1409   | No documented layout | `55b071d8c53e`  |
+| 1405   | No documented layout | `55b071d8c53e`  |
+| 1401   | No documented layout | `55b071d8c53e`  |
+| 1396   | No documented layout | `55b071d8c53e`  |
+| 1391   | No documented layout | `55b071d8c53e`  |
+| 1390   | No documented layout | `55b071d8c53e`  |
+| 1386   | No documented layout | `55b071d8c53e`  |
+| 1381   | No documented layout | `55b071d8c53e`  |
+| 1379   | No documented layout | `55b071d8c53e`  |
+| 1372   | No documented layout | `55b071d8c53e`  |
+| 1366   | No documented layout | `55b071d8c53e`  |
+| 1364   | No documented layout | `55b071d8c53e`  |
+| 1363   | No documented layout | `55b071d8c53e`  |
+| 1360   | No documented layout | `55b071d8c53e`  |
+| 1358   | No documented layout | `55b071d8c53e`  |
+| 1355   | No documented layout | `55b071d8c53e`  |
+| 1351   | No documented layout | `55b071d8c53e`  |
+| 1348   | No documented layout | `55b071d8c53e`  |
+| 1346   | No documented layout | `55b071d8c53e`  |
+| 1341   | No documented layout | `55b071d8c53e`  |
+| 1340   | No documented layout | `55b071d8c53e`  |
+| 1338   | No documented layout | `55b071d8c53e`  |
+| 1335   | No documented layout | `55b071d8c53e`  |
+| 1333   | No documented layout | `55b071d8c53e`  |
+| 1329   | No documented layout | `55b071d8c53e`  |
+| 1327   | No documented layout | `55b071d8c53e`  |
+| 1324   | No documented layout | `55b071d8c53e`  |
+| 1321   | No documented layout | `55b071d8c53e`  |
+| 1319   | No documented layout | `55b071d8c53e`  |
+| 1318   | No documented layout | `55b071d8c53e`  |
+| 1316   | No documented layout | `55b071d8c53e`  |
+| 1313   | No documented layout | `55b071d8c53e`  |
+| 1311   | No documented layout | `55b071d8c53e`  |
+| 1309   | No documented layout | `55b071d8c53e`  |
+| 1304   | No documented layout | `55b071d8c53e`  |
+| 1292   | No documented layout | `55b071d8c53e`  |
+| 1286   | No documented layout | `55b071d8c53e`  |
+| 1280   | No documented layout | `55b071d8c53e`  |
+| 1276   | No documented layout | `55b071d8c53e`  |
+| 1267   | No documented layout | `55b071d8c53e`  |
+| 1261   | No documented layout | `55b071d8c53e`  |
+| 1256   | No documented layout | `55b071d8c53e`  |
+| 1250   | No documented layout | `55b071d8c53e`  |
+| 1246   | No documented layout | `55b071d8c53e`  |
+| 1239   | No documented layout | `55b071d8c53e`  |
+| 1230   | No documented layout | `55b071d8c53e`  |
+| 1226   | No documented layout | `55b071d8c53e`  |
+| 1220   | No documented layout | `55b071d8c53e`  |
+| 1217   | No documented layout | `55b071d8c53e`  |
+| 1211   | No documented layout | `55b071d8c53e`  |
+| 1210   | No documented layout | `55b071d8c53e`  |
+| 1208   | No documented layout | `55b071d8c53e`  |
+| 1203   | No file              | `55b071d8c53e`  |
+| 1197   | No file              | `55b071d8c53e`  |
+| 1194   | No file              | `55b071d8c53e`  |
+| 1192   | No file              | `55b071d8c53e`  |
+| 1187   | No file              | `55b071d8c53e`  |
+| 1183   | No file              | `55b071d8c53e`  |
+| 1177   | No file              | `55b071d8c53e`  |
+| 1173   | No file              | `55b071d8c53e`  |
+| 1167   | No file              | `55b071d8c53e`  |
+| 1164   | No file              | `55b071d8c53e`  |
+| 1156   | No file              | `55b071d8c53e`  |
+| 1149   | No file              | `55b071d8c53e`  |
+| 1144   | No file              | `55b071d8c53e`  |
+| 1137   | No file              | `55b071d8c53e`  |
+| 1132   | No file              | `55b071d8c53e`  |
+| 1127   | No file              | `55b071d8c53e`  |
+| 1122   | No file              | `55b071d8c53e`  |
+| 1118   | No file              | `55b071d8c53e`  |
+| 1114   | No file              | `55b071d8c53e`  |
+| 1109   | No file              | `55b071d8c53e`  |
+| 1102   | No file              | `55b071d8c53e`  |
+| 1096   | No file              | `55b071d8c53e`  |
+| 1088   | No file              | `55b071d8c53e`  |
+| 1081   | No file              | `55b071d8c53e`  |
+| 1076   | No file              | `55b071d8c53e`  |
+| 1069   | No file              | `55b071d8c53e`  |
+| 1064   | No file              | `55b071d8c53e`  |
+| 1058   | No file              | `55b071d8c53e`  |
+| 1051   | No file              | `55b071d8c53e`  |
+| 1044   | No file              | `55b071d8c53e`  |
+| 1036   | No file              | `55b071d8c53e`  |
+| 1026   | No file              | `55b071d8c53e`  |
+| 1016   | No file              | `55b071d8c53e`  |
+| 1009   | No file              | `55b071d8c53e`  |
+| 1005   | No file              | `55b071d8c53e`  |
+| 1000   | No file              | `55b071d8c53e`  |
+| 998    | No file              | `55b071d8c53e`  |
+| 990    | No file              | `55b071d8c53e`  |
+| 979    | No file              | `55b071d8c53e`  |
+| 972    | No file              | `55b071d8c53e`  |
+| 963    | No file              | `55b071d8c53e`  |
+| 955    | No file              | `55b071d8c53e`  |
+| 946    | No file              | `55b071d8c53e`  |
+| 938    | No file              | `55b071d8c53e`  |
+| 927    | No file              | `55b071d8c53e`  |
+| 911    | No file              | `55b071d8c53e`  |
+| 904    | No file              | `55b071d8c53e`  |
+| 899    | No file              | `55b071d8c53e`  |
+| 894    | No file              | `55b071d8c53e`  |
+| 885    | No file              | `55b071d8c53e`  |
+| 879    | No file              | `55b071d8c53e`  |
+| 872    | No file              | `55b071d8c53e`  |
+| 864    | No file              | `55b071d8c53e`  |
+| 855    | No file              | `55b071d8c53e`  |
+| 853    | No file              | `55b071d8c53e`  |
+| 845    | No file              | `55b071d8c53e`  |
+| 837    | No file              | `55b071d8c53e`  |
+| 829    | No file              | `55b071d8c53e`  |
+| 822    | No file              | `55b071d8c53e`  |
+| 814    | No file              | `55b071d8c53e`  |
+| 805    | No file              | `55b071d8c53e`  |
+| 794    | No file              | `55b071d8c53e`  |
+| 787    | No file              | `55b071d8c53e`  |
+| 780    | No file              | `55b071d8c53e`  |
+| 771    | No file              | `55b071d8c53e`  |
+| 760    | No file              | `55b071d8c53e`  |
+| 748    | No file              | `55b071d8c53e`  |
+| 741    | No file              | `55b071d8c53e`  |
+| 736    | No file              | `55b071d8c53e`  |
+| 731    | No file              | `55b071d8c53e`  |
+| 723    | No file              | `55b071d8c53e`  |
+| 711    | No file              | `55b071d8c53e`  |
+| 707    | No file              | `55b071d8c53e`  |
+| 697    | No file              | `55b071d8c53e`  |
+| 689    | No file              | `55b071d8c53e`  |
+| 683    | No file              | `55b071d8c53e`  |
+| 678    | No file              | `55b071d8c53e`  |
+| 670    | No file              | `55b071d8c53e`  |
+| 661    | No file              | `55b071d8c53e`  |
+| 656    | No file              | `55b071d8c53e`  |
+| 652    | No file              | `55b071d8c53e`  |
+| 643    | No file              | `55b071d8c53e`  |
+| 637    | No file              | `55b071d8c53e`  |
+| 630    | No file              | `55b071d8c53e`  |
+| 627    | No file              | `55b071d8c53e`  |
+| 621    | No file              | `55b071d8c53e`  |
+| 617    | No file              | `55b071d8c53e`  |
+| 615    | No file              | `55b071d8c53e`  |
+| 606    | No file              | `55b071d8c53e`  |
+| 599    | No file              | `55b071d8c53e`  |
+| 592    | No file              | `55b071d8c53e`  |
+| 586    | No file              | `55b071d8c53e`  |
+| 577    | No file              | `55b071d8c53e`  |
+| 569    | No file              | `55b071d8c53e`  |
+| 561    | No file              | `55b071d8c53e`  |
+| 554    | No file              | `55b071d8c53e`  |
+| 542    | No file              | `55b071d8c53e`  |
+| 532    | No file              | `55b071d8c53e`  |
+| 531    | No file              | `55b071d8c53e`  |
+| 526    | No file              | `55b071d8c53e`  |
+| 521    | No file              | `55b071d8c53e`  |
+| 517    | No file              | `55b071d8c53e`  |
+| 510    | No file              | `55b071d8c53e`  |
+| 508    | No file              | `55b071d8c53e`  |
+| 504    | No file              | `55b071d8c53e`  |
+| 497    | No file              | `55b071d8c53e`  |
+| 491    | No file              | `55b071d8c53e`  |
+| 485    | No file              | `55b071d8c53e`  |
+| 478    | No file              | `55b071d8c53e`  |
+| 472    | No file              | `55b071d8c53e`  |
+| 466    | No file              | `55b071d8c53e`  |
+| 457    | No file              | `55b071d8c53e`  |
+| 452    | No file              | `55b071d8c53e`  |
+| 449    | No file              | `55b071d8c53e`  |
+| 435    | No file              | `55b071d8c53e`  |
 
 <!-- versions:end -->
 
@@ -623,7 +624,7 @@ Walking head, slots and tail ends exactly at `data_size` in all 2,146 records.
 | 33 | `+0x246` | `central_market` | 31 | 22 | 통합 거래소 | Central Market | u16 `territory_key` |
 | 34 | `+0x258` | `maritime_trade` | - | 91 | 해상 교역 | | u16 `barter_region_key` |
 | 35 | `+0x26A` | `hire_sailor` | 32 | 23 | 선원 고용 | Hire Sailor | u8 `employee_job`, u8 `has_button`, u8 `unknown_27c`, u16 `employee_key` |
-| 36 | `+0x27F` | `season_special_gift` | 34 | 1 | 시즌 특별 선물 | Season Special Gift | u8 `unknown_28f` |
+| 36 | `+0x27F` | `season_special_gift` | 34 | 1 | 시즌 특별 선물 | Season Special Gift | u8 `is_season_reward` |
 | 37 | `+0x290` | `hall_of_honor` | 35 | 1 | 영광의 전장 | Hall of Honor | u8 `has_button` |
 | 38 | `+0x2A1` | `yar` | 36 | 8 | 야르 | Yar, Yar! | u8 `unknown_2b1` |
 | 39 | `+0x2B2` | `pet_training` | 38 | 6 | 반려동물 5세대 훈련 | Tier 5 Pet Training | u8 `has_button`, u8 `unknown_2c3` |
@@ -836,7 +837,7 @@ The `season_special_gift` slot.
 | ---------------- | ----- | ----------- | ----- |
 | `+0x00`          | str16 | name        | Korean button text; `<Null>` in 2,139 records |
 | `name+0x00`      | str16 | condition   | Script that must pass for the button to show |
-| `condition+0x00` | u8    | unknown_28f | `1` only on the record with button text |
+| `condition+0x00` | u8    | is_season_reward | `1` only on the record with button text |
 
 The `<Null>` text is a placeholder: `season_special_gift` stores it as `name` in 2,139 records, and LOC type `32` index `34` holds `<Null>` for 138 of them. It is not a button.
 
@@ -897,13 +898,16 @@ Earlier versions of this doc called `string_count` the trailer's `unknown_00` an
 
 ## Layout 1
 
-On client 1784 the five item group fields were u16, a slot with a u16
-`0xFFFF` sat before `imperial_delivery`, a slot with the `checkEdanPass();`
-condition sat after `hire_sailor`, the `pet_training` and `lightstone`
-slots did not exist, and the tail was 5 bytes. The all-empty record is 724
-bytes. Field names keep Layout 2's positions; the two slots that exist only
-here are named by their position in the all-empty record of this layout.
-The parser reads only Layout 2.
+In this layout the five item group fields are u16, `minor_lord_menu` stores
+a u16 where Layout 2 has two u8, a slot with a u16 `0xFFFF` sits before
+`imperial_delivery`, a slot with the `checkEdanPass()` condition sits after
+`hire_sailor`, the `pet_training` and `lightstone` slots do not exist, and
+the tail is 5 bytes. The all-empty record is 724 bytes. Field names keep
+Layout 2's positions. The two slots that exist only here, and their fields,
+are named by their position in the all-empty record of this layout.
+
+Walking head, slots and tail ends exactly at `data_size` in all 1,458
+records of client 1784.
 
 ### Function Record (variable: 9 bytes + slots)
 
@@ -933,9 +937,9 @@ The parser reads only Layout 2.
 | `conversation+0x00`               | Button Slot            | create_guild               | |
 | `create_guild+0x00`               | Node Management Slot   | node_management            | |
 | `node_management+0x00`            | Button Slot            | lord_information           | |
-| `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
+| `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | See Minor Lord Menu Slot |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 1aa Slot       | unknown_18e                | Never set; its u16 is `0xFFFF` in all 1,561 records on client 1784 |
+| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | See Unknown 18e Slot |
 | `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
 | `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
 | `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
@@ -954,10 +958,10 @@ The parser reads only Layout 2.
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | u32                    | unknown_2d7                | Always `0` on client 1784 |
-| `yar+0x04`                        | u8                     | unknown_2db                | `1`, or `0` on 7 records on client 1784 |
+| `yar+0x04`                        | u8                     | unknown_2db                | `1`, or `0` on character 59276 only (client 1784) |
 
-The tail lines up with Layout 2's `unknown_2d7` and `unknown_2db` by value;
-the two u8 before them in Layout 2 have no counterpart here.
+The tail lines up with Layout 2's `unknown_2d7` and `unknown_2db` by value.
+The two u8 before them in Layout 2 have no counterpart here.
 
 ### Shop Slot (variable: 18 bytes + text)
 
@@ -999,17 +1003,34 @@ the two u8 before them in Layout 2 have no counterpart here.
 | `name+0x00`      | str16 | condition   | |
 | `condition+0x00` | u16   | trade_group | |
 
-The u16 equals Layout 2's u32 in 1,468 of the 1,557 records both clients
-share for `shop_buy_group` and 1,545 for `trade_group`.
+Clients 1784 and 3537 share 1,456 characters. The u16 on client 1784 equals
+the u32 on client 3537 in 1,415 of them for `shop_buy_group` and in 1,444 for
+`trade_group`.
+
+### Minor Lord Menu Slot (variable: 18 bytes + text)
+
+| Offset           | Type  | Field       | Notes |
+| ---------------- | ----- | ----------- | ----- |
+| `+0x00`          | str16 | name        | `거점 세금 정보` on 108 records, `1590` on character 50810 (client 1784) |
+| `name+0x00`      | str16 | condition   | `isContentsGroupOpen(0,21)` on the same 108 records |
+| `condition+0x00` | u16   | unknown_185 | A different value from `7` to `682` on each of the same 108 records, else `0` (client 1784) |
+
+### Unknown 18e Slot (variable: 18 bytes + text)
+
+| Offset           | Type  | Field       | Notes |
+| ---------------- | ----- | ----------- | ----- |
+| `+0x00`          | str16 | name        | Never set on client 1784 |
+| `name+0x00`      | str16 | condition   | Never set on client 1784 |
+| `condition+0x00` | u16   | unknown_19e | `0xFFFF` in all 1,458 records of client 1784 |
 
 ### Unknown 287 Slot (variable: 21 bytes + text)
 
 | Offset           | Type  | Field       | Notes |
 | ---------------- | ----- | ----------- | ----- |
-| `+0x00`          | str16 | name        | `임시` on 420 records on client 1784, empty on the rest |
-| `name+0x00`      | str16 | condition   | `checkEdanPass();` on the same 420 records |
+| `+0x00`          | str16 | name        | `임시` on 404 records of client 1784, empty on the rest |
+| `name+0x00`      | str16 | condition   | `checkEdanPass();isContentsGroupOpen(0,643);` on the same 404 records |
 | `condition+0x00` | u8    | has_button  | `1` exactly when `name` is not empty |
-| `condition+0x01` | u32   | unknown_298 | `0`, or one of 21 values from `1` to `1,691` on 21 records |
+| `condition+0x01` | u32   | unknown_298 | `0`, or a different value from `1` to `1,691` on 21 records with button text (client 1784) |
 
 ## Item Groups
 
@@ -1097,6 +1118,31 @@ Matches on client 3464 (1,318 shared characters):
 
 The `territory_key` fields hold `0xFFFF` where the server column is empty, and `employee_job` holds `2`. `is_smuggle_shop`, `servant_type`, `inn_key` and the slots `reward_explore`, `transport_person`, `minor_lord_menu` and `guild_supply_shop` have no server column with values; they are named from their place in the 2016 member order between matched fields. `servant_type` follows `gc::ServantType` (`0` Vehicle, `1` Ship, `2` Pet), which the stable records bear out (see Function Record). The old `auction` slot fields (`unknown_078` u32, 14 skipped bytes, `unknown_08a` u32, 32 skipped bytes) were the auction key and the empty Mating, Inn and RewardExplore slots read across.
 
+A private server's `CharacterFunction_Table` sheet on client 1784 has the
+2016 functions plus Gift, WeakenEnchant, DiceGame, NewItemMarket, Barter,
+Employee, Edan, SeasonReward, Wanted, IsCrew and Yarr. Its server reads them
+in Layout 1's slot order, Wanted after Repair. The fields below keep
+`unknown_*` names: their columns match on all 1,458 records of client 1784
+(or are empty there), but have no values to match on the live client, or
+match it on fewer than all shared records.
+
+| Field                                    | Slot          | `CharacterFunction_Table` column (client 1784)                     | Client 3537 (1,557 shared characters) |
+| ---------------------------------------- | ------------- | ------------------------------------------------------------------ | ------------------------------------- |
+| unknown_185                              | `minor_lord_menu` | `isMinorLordMenu`, the 2016 client's u16 `_minorLordRegionKey` | Slot holds two u8, always `0` |
+| name, condition, unknown_19e             | `unknown_18e` | `TerritoryTradeName`, `ConditionTerritoryTrade`, `TerritoryKeyForTerritoryTrade` | Slot does not exist |
+| name, condition, unknown_1ba             | `unknown_1aa` | `ItemMarketName`, `ConditionForItemMarket`, `TerritoryKeyForItemMarket` | Columns empty, nothing to match |
+| name, condition, has_button, unknown_298 | `unknown_287` | `EdanName`, `ConditionEdan`, `isEdanability`, `EdanWaypointkey`   | Slot does not exist |
+| unknown_2b1                              | `yar`         | `IsYarr`                                                           | 1,555 |
+
+The `TerritoryTrade` and `ItemMarket` columns are empty on every row, so
+`unknown_18e` and `unknown_1aa` rest on read order alone: the server reads
+TerritoryTrade, TerritorySupply and ItemMarket in that order, the same order
+as the 2016 client's members. `traces_of_blood` is the `Wanted` columns and
+`hall_of_honor` the `IsCrew` columns (`IsCrewBattle` is its `has_button`).
+`is_season_reward` matches `IsSeasonReward` on all 1,458 records of client
+1784 and all 1,557 shared characters of client 3537. The two tail fields have
+no column.
+
 ## Notes
 
 - 97 records have no button text in any slot.
@@ -1117,4 +1163,6 @@ The `territory_key` fields hold `0xFFFF` where the server column is empty, and `
 
 ### Slots Without Button Text
 
-`unknown_1aa` (`unknown_1ba` always `0xFFFF`) has no column match. By the LOC column order it is likely TerritoryTrade (`22`, next to TerritorySupply), but this file stores it after `imperial_delivery`, while the 2016 client stores TerritoryTrade first. `minor_lord_menu` stores `0` in both bytes, where the 2016 client had a u16 `_minorLordRegionKey`; the server still lists a region key for 155 characters.
+`unknown_1aa` (`unknown_1ba` always `0xFFFF`) has no column match. Layout 1 has a slot on each side of `imperial_delivery`, where the 2016 client and the server on client 1784 have TerritoryTrade before TerritorySupply and ItemMarket after it (see Field Names). That makes `unknown_1aa` the ItemMarket slot and Layout 2 the layout without TerritoryTrade, but both columns are empty, so the order is the only evidence.
+
+`minor_lord_menu` stores `0` in both bytes, where the 2016 client had a u16 `_minorLordRegionKey`. On client 1784 the slot holds that u16 (`unknown_185`, 108 records with a value), and the server on client 519 still lists a region key for 155 characters. Whether Layout 2's two bytes are that u16, always `0`, or a flag and a pad is open.

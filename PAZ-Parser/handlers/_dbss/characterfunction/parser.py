@@ -1,13 +1,14 @@
 """`characterfunction.dbss` records, located through `characterfunctionoffset.dbss`.
 
 The data file opens with a u32 record count. Each offset row points just past a
-u16 inline copy of the character ID; the record there is the head, the
-function slots of `layout.py` and the tail, read in order:
+u16 inline copy of the character ID. The record there is the head, the
+function slots and the tail of one layout in `layout.py`, read in order:
 
-    u8[4] head | 40 x (name, condition, slot fields) | u8, u8, u32, u8 tail
+    u8[4] head | 40 x (name, condition, slot fields) | tail
 
-Every record must end exactly at its row's size, so a changed layout fails
-loudly. Full layout in docs/file-formats/dbss/characterfunction_dbss.md.
+Nothing in the file names its layout. Every record must end exactly at its
+row's size, so the file is read with the first layout, in client order, whose
+records all fit. Full layout in docs/file-formats/dbss/characterfunction_dbss.md.
 """
 
 from __future__ import annotations
@@ -18,11 +19,14 @@ from dataclasses import dataclass
 from types import MappingProxyType
 
 from _common.binary import u16
+from _common.client_versions import parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow
 from _common.record_reader import RecordReader
-from .layout import HEAD_FIELDS, ITEM_GROUP_FIELDS, SLOTS, TAIL_FIELDS, FieldSpec, SlotSpec
+from .layout import HEAD_FIELDS, ITEM_GROUP_FIELDS, LAYOUTS, FieldSpec, FunctionLayout, SlotSpec
 
 FieldValue = int | tuple[int, ...]
+
+FILE_NAME = "characterfunction.dbss"
 
 _INLINE_ID_SIZE = 2
 _U8 = struct.Struct("<B")
@@ -91,26 +95,30 @@ def parse_characterfunction_records(
     data: bytes,
     rows: list[PabrOffsetRow],
 ) -> list[CharacterFunctionRecord]:
-    """Parse every record, in offset-table order.
+    """Parse every record, in offset-table order, with the first layout (in
+    client order) that reads every record to exactly its size.
 
-    Raises ValueError when a row's inline ID differs from its key or a record
-    does not end exactly at its size.
+    Raises ValueError, naming where each layout broke, when none fits.
     """
-    return [_parse_record(data, row) for row in rows]
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: [_parse_record(data, row, layout) for row in rows],
+    )
 
 
-def _parse_record(data: bytes, row: PabrOffsetRow) -> CharacterFunctionRecord:
+def _parse_record(data: bytes, row: PabrOffsetRow, layout: FunctionLayout) -> CharacterFunctionRecord:
     label = f"character {row.entry_id}"
     if row.offset < _INLINE_ID_SIZE or row.offset > len(data):
-        raise ValueError(f"{label} starts outside characterfunction.dbss")
+        raise ValueError(f"{label} starts outside {FILE_NAME}")
     inline_id = u16(data, row.offset - _INLINE_ID_SIZE)
     if inline_id != row.entry_id:
         raise ValueError(f"record at 0x{row.offset:X} holds character {inline_id}, not {row.entry_id}")
 
     reader = RecordReader(data, row.offset, row.offset + row.size, label)
     head = _read_fields(reader, HEAD_FIELDS)
-    slots = tuple(_read_slot(reader, spec) for spec in SLOTS)
-    tail = _read_fields(reader, TAIL_FIELDS)
+    slots = tuple(_read_slot(reader, spec) for spec in layout.slots)
+    tail = _read_fields(reader, layout.tail)
     if not reader.at_end():
         raise ValueError(f"{label} has {reader.remaining()} unread bytes")
     return CharacterFunctionRecord(row.entry_id, head, slots, tail)

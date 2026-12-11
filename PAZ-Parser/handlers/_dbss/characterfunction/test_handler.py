@@ -9,7 +9,7 @@ from _bss.exploration.parser import parse_exploration_records
 from _bss.itemmaingroup.parser import parse_itemmaingroup_records
 from _common.pabr_offset import parse_pabr_offset_rows
 from _common.vehicle_type import VEHICLE_TYPE_NAMES
-from _dbss.characterfunction.layout import ITEM_GROUP_FIELDS, SLOTS
+from _dbss.characterfunction.layout import ITEM_GROUP_FIELDS
 from _dbss.characterfunction.parser import CharacterFunctionRecord, parse_characterfunction_records
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
@@ -112,14 +112,11 @@ def _parsed_records(function_result: HandlerResult) -> list[CharacterFunctionRec
 
 def test_has_button_flags_match_the_button_text(function_result: HandlerResult) -> None:
     """Where a slot has the flag, it is 1 exactly when the slot has button text."""
-    records = _parsed_records(function_result)
-    flagged = {spec.key for spec in SLOTS if any(field.name == "has_button" for field in spec.fields)}
-
     mismatches = [
         (record.character_id, slot.key)
-        for record in records
+        for record in _parsed_records(function_result)
         for slot in record.slots
-        if slot.key in flagged and slot.fields["has_button"] != (1 if slot.name else 0)
+        if "has_button" in slot.fields and slot.fields["has_button"] != (1 if slot.name else 0)
     ]
 
     assert not mismatches
@@ -190,3 +187,4 @@ def test_servant_type_is_set_exactly_on_stables(function_result: HandlerResult) 
     ]
 
     assert not mismatches
+

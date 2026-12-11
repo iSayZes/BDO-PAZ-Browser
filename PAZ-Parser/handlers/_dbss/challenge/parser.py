@@ -14,17 +14,29 @@
 `key_prefix` repeats `challenge_key`. `challengeoffset.dbss` (u32 count, then
 u16 key, u32 offset and u32 size per row, no PABR magic) points past the key
 prefix. The reward entries are read by `_common/quest/reward_entry.py`.
-Layout 2 in docs/file-formats/dbss/challenge_dbss.md; the client 1784 rows with
-188-byte entries and `expected_price` (Layout 1) are not read.
+
+That is Layout 2 (client 2923 on). Layout 1 (clients 1598 to 2250) has
+188-byte reward entries and an i64 `expected_price` between
+`is_save_repository` and `optional_type`. Nothing in the file names its
+layout, so it is read with the first layout, in client order, whose rows end
+at the last byte (`LAYOUTS`). Both layouts in
+docs/file-formats/dbss/challenge_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
-from _common.quest.reward_entry import read_reward_list
+from _common.quest.reward_entry import (
+    REWARD_ENTRY_LAYOUT_1,
+    REWARD_ENTRY_LAYOUT_2,
+    RewardEntryLayout,
+    read_reward_list,
+)
 from _common.record_reader import RecordReader
 
 
@@ -35,13 +47,52 @@ KEY_FIELD = "challenge_key"
 _HEAD = struct.Struct("<HHI")
 # complete_condition_type, condition_param1, condition_param2, reset_type, reset_value
 _CONDITION = struct.Struct("<IiiIi")
-# unknown_select_rewards_00, unknown_select_rewards_04, is_reward_overlapable,
-# is_save_repository, optional_type, unknown_select_rewards_12, is_show_icon,
-# unknown_select_rewards_14
-_TAIL = struct.Struct("<IqBBIBBI")
+_TAIL_FIELDS_LAYOUT_2 = (
+    "unknown_select_rewards_00",
+    "unknown_select_rewards_04",
+    "is_reward_overlapable",
+    "is_save_repository",
+    "optional_type",
+    "unknown_select_rewards_12",
+    "is_show_icon",
+    "unknown_select_rewards_14",
+)
+# Layout 1 adds expected_price after is_save_repository.
+_TAIL_FIELDS_LAYOUT_1 = (*_TAIL_FIELDS_LAYOUT_2[:4], "expected_price", *_TAIL_FIELDS_LAYOUT_2[4:])
 
 
-def _read_row(reader: RecordReader) -> dict:
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc.
+
+    `tail` unpacks the fields after the select rewards, named by `tail_fields`.
+    """
+
+    number: int
+    reward_entry: RewardEntryLayout
+    tail: struct.Struct
+    tail_fields: tuple[str, ...]
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first.
+LAYOUTS = (
+    RowLayout(
+        2, REWARD_ENTRY_LAYOUT_2, struct.Struct("<IqBBIBBI"), _TAIL_FIELDS_LAYOUT_2, clients=(ClientRange(2923),)
+    ),
+    RowLayout(
+        1,
+        REWARD_ENTRY_LAYOUT_1,
+        struct.Struct("<IqBBqIBBI"),
+        _TAIL_FIELDS_LAYOUT_1,
+        clients=(ClientRange(1598, 2250),),
+    ),
+)
+
+
+def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     key_prefix, challenge_key, challenge_type = reader.unpack(_HEAD)
     if key_prefix != challenge_key:
         raise ValueError(f"{FILE_NAME} row {challenge_key} follows the key prefix {key_prefix}")
@@ -56,18 +107,9 @@ def _read_row(reader: RecordReader) -> dict:
         reset_type,
         reset_value,
     ) = reader.unpack(_CONDITION)
-    base_rewards = read_reward_list(reader)
-    select_rewards = read_reward_list(reader)
-    (
-        unknown_select_rewards_00,
-        unknown_select_rewards_04,
-        is_reward_overlapable,
-        is_save_repository,
-        optional_type,
-        unknown_select_rewards_12,
-        is_show_icon,
-        unknown_select_rewards_14,
-    ) = reader.unpack(_TAIL)
+    base_rewards = read_reward_list(reader, layout.reward_entry)
+    select_rewards = read_reward_list(reader, layout.reward_entry)
+    tail = dict(zip(layout.tail_fields, reader.unpack(layout.tail), strict=True))
     return {
         KEY_FIELD: challenge_key,
         "challenge_type": challenge_type,
@@ -84,24 +126,23 @@ def _read_row(reader: RecordReader) -> dict:
         "base_rewards": base_rewards,
         "select_reward_count": len(select_rewards),
         "select_rewards": select_rewards,
-        "unknown_select_rewards_00": unknown_select_rewards_00,
-        "unknown_select_rewards_04": unknown_select_rewards_04,
-        "is_reward_overlapable": is_reward_overlapable,
-        "is_save_repository": is_save_repository,
-        "optional_type": optional_type,
-        "unknown_select_rewards_12": unknown_select_rewards_12,
-        "is_show_icon": is_show_icon,
-        "unknown_select_rewards_14": unknown_select_rewards_14,
+        **tail,
     }
 
 
 def parse_challenge_records(data: bytes) -> list[dict]:
-    """Every challenge row in file order.
+    """Every challenge row in file order, read with the first layout (in
+    client order) whose rows end at the last byte of the file.
 
-    Raises ValueError when a row runs past the file, its key prefix differs
-    from its key, or the rows end before the last byte.
+    Raises ValueError, naming where each layout broke, when in every layout a
+    row runs past the file, its key prefix differs from its key, or the rows
+    end before the last byte.
     """
-    return read_counted_records(data, _read_row, FILE_NAME)
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: read_counted_records(data, lambda reader: _read_row(reader, layout), FILE_NAME),
+    )
 
 
 def parse_challengeoffset_rows(data: bytes) -> list[PabrOffsetRow]:

@@ -45,6 +45,7 @@ from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUT
 from _dbss.attendance.parser import LAYOUTS as ATTENDANCE_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
+from _dbss.challenge.parser import LAYOUTS as CHALLENGE_LAYOUTS
 from _dbss.characterfunction.layout import LAYOUTS as CHARACTERFUNCTION_LAYOUTS
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
 from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
@@ -135,6 +136,7 @@ _HANDLER_LAYOUTS = {
     "attendance.dbss": ATTENDANCE_LAYOUTS,
     "auction.dbss": AUCTION_LAYOUTS,
     "buff.dbss": BUFF_LAYOUTS,
+    "challenge.dbss": CHALLENGE_LAYOUTS,
     "characterfunction.dbss": CHARACTERFUNCTION_LAYOUTS,
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
     "collect.dbss": COLLECT_LAYOUTS,

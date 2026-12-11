@@ -19,15 +19,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes     | Records                                     | Row bytes |
 | ------ | -------------- | ---------------------- | --------- | ------------------------------------------- | --------- |
-| 2      | 2923 and later | `challenge.dbss`       | 1,432,422 | 3,723 Reward Entry, 1,779 Row, 1,779 Record | 178       |
-| 2      | 2923 and later | `challengeoffset.dbss` | 17,794    | 1,779 Offset Row                            | 10        |
+| 2      | 2923 and later | `challenge.dbss`       | 1,430,746 | 3,712 Reward Entry, 1,778 Row, 1,778 Record | 178       |
+| 2      | 2923 and later | `challengeoffset.dbss` | 17,784    | 1,778 Offset Row                            | 10        |
 | 1      | 1598 to 2250   | `challenge.dbss`       | 1,192,444 | 3,125 Reward Entry, 1,430 Row, 1,430 Record | 188       |
 | 1      | 1598 to 2250   | `challengeoffset.dbss` | 14,304    | 1,430 Offset Row                            | 10        |
 
 | Layout | File                   | Known               | Unknown           |
 | ------ | ---------------------- | ------------------- | ----------------- |
-| 2      | `challenge.dbss`       | 1,178,799 B (82.3%) | 253,623 B (17.7%) |
-| 2      | `challengeoffset.dbss` | 17,794 B (100.0%)   | 0 B (0.0%)        |
+| 2      | `challenge.dbss`       | 1,177,800 B (82.3%) | 252,946 B (17.7%) |
+| 2      | `challengeoffset.dbss` | 17,784 B (100.0%)   | 0 B (0.0%)        |
 | 1      | `challenge.dbss`       | 949,384 B (79.6%)   | 243,060 B (20.4%) |
 | 1      | `challengeoffset.dbss` | 14,304 B (100.0%)   | 0 B (0.0%)        |
 
@@ -35,6 +35,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `ba364580032e`  |
 | 3483   | Layout 2             | `ba364580032e`  |
 | 3482   | Layout 2             | `ba364580032e`  |
 | 3474   | Layout 2             | `ba364580032e`  |

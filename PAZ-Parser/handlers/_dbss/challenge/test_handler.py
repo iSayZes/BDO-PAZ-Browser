@@ -22,7 +22,7 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from _common.quest.reward_entry import REWARD_ENTRY_SIZE, REWARD_ITEM
+from _common.quest.reward_entry import REWARD_ENTRY_LAYOUT_1, REWARD_ENTRY_SIZE, REWARD_ITEM
 from .parser import FILE_NAME, OFFSET_FILE, parse_challenge_records, parse_challengeoffset_rows
 from .text import REWARD_COUPON, challenge_reward_texts, coupon_number
 
@@ -160,8 +160,10 @@ def _text(value: str) -> bytes:
     return struct.pack("<Q", len(value)) + value.encode("utf-16-le")
 
 
-def _reward(reward_type: int, *, item_key: int = 0, item_count: int = 0, coupon: int = 0) -> bytes:
-    entry = bytearray(REWARD_ENTRY_SIZE)
+def _reward(
+    reward_type: int, *, item_key: int = 0, item_count: int = 0, coupon: int = 0, size: int = REWARD_ENTRY_SIZE
+) -> bytes:
+    entry = bytearray(size)
     struct.pack_into("<I", entry, 0x00, reward_type)
     struct.pack_into("<IqHiiH", entry, 0x19, item_key, item_count, 0, 0, 0, coupon)
     return bytes(entry)
@@ -191,3 +193,21 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
         parse_challenge_records(data[:-1])
     with pytest.raises(ValueError):
         parse_challenge_records(struct.pack("<IH", 1, 3150) + row[2:])
+
+
+def test_parser_reads_a_layout_1_row_with_its_expected_price() -> None:
+    entry_size = REWARD_ENTRY_LAYOUT_1.size
+    row = struct.pack("<HHI", 8250, 8250, 3) + _text("가디언") + _text("") + _text("0") + _text("checkClass(5);")
+    row += struct.pack("<IiiIi", 2, 45, 5, 0, 0)
+    row += struct.pack("<I", 1) + _reward(REWARD_ITEM, item_key=9, item_count=2, size=entry_size)
+    row += struct.pack("<I", 1) + _reward(REWARD_ITEM, item_key=11, item_count=1, size=entry_size)
+    row += struct.pack("<IqBBqIBBI", 0, 0, 1, 1, 1, 77, 1, 0, 0)
+    data = struct.pack("<I", 1) + row
+
+    [record] = parse_challenge_records(data)
+    assert (record["challenge_key"], record["condition_param1"]) == (8250, 45)
+    assert [(r["item_key"], r["item_count"]) for r in record["base_rewards"]] == [(9, 2)]
+    assert [r["item_key"] for r in record["select_rewards"]] == [11]
+    assert (record["expected_price"], record["optional_type"], record["is_show_icon"]) == (1, 77, 0)
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 1: "):
+        parse_challenge_records(data + b"\x00")

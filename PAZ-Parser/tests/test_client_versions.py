@@ -34,6 +34,7 @@ from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
 from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
+from _bss.manufacture.parser import LAYOUTS as MANUFACTURE_LAYOUTS
 from _bss.mansionpartinfo.parser import LAYOUTS as MANSIONPARTINFO_LAYOUTS
 from _bss.midiinstrument.parser import LAYOUTS as MIDIINSTRUMENT_LAYOUTS
 from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
@@ -129,6 +130,7 @@ _HANDLER_LAYOUTS = {
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
     "mansionlandinfo.bss": MANSIONLANDINFO_LAYOUTS,
     "mansionpartinfo.bss": MANSIONPARTINFO_LAYOUTS,
+    "manufacture.bss": MANUFACTURE_LAYOUTS,
     "midiinstrument.bss": MIDIINSTRUMENT_LAYOUTS,
     "plantexchangegroup.bss": PLANTEXCHANGEGROUP_LAYOUTS,
     "privateskill.bss": PRIVATESKILL_LAYOUTS,

@@ -12,18 +12,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes   | Records                    | Row bytes |
 | ------ | -------------- | ----------------- | ------- | -------------------------- | --------- |
-| 2      | 2726 and later | `manufacture.bss` | 417,753 | 15,361 Material, 7,064 Row | 12        |
+| 2      | 2726 and later | `manufacture.bss` | 418,305 | 15,385 Material, 7,072 Row | 12        |
 | 1      | 805 to 2717    | `manufacture.bss` | 345,839 | 12,483 Material, 6,314 Row | 12        |
 
 | Layout | File              | Known              | Unknown    |
 | ------ | ----------------- | ------------------ | ---------- |
-| 2      | `manufacture.bss` | 417,753 B (100.0%) | 0 B (0.0%) |
+| 2      | `manufacture.bss` | 418,305 B (100.0%) | 0 B (0.0%) |
 | 1      | `manufacture.bss` | 345,839 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `28a446c89d8c`  |
 | 3483   | Layout 2             | `28a446c89d8c`  |
 | 3482   | Layout 2             | `28a446c89d8c`  |
 | 3474   | Layout 2             | `28a446c89d8c`  |
@@ -556,9 +557,13 @@ The entries of a row are in ascending `item_key` order on every row, so `first_i
 
 ## Layout 1
 
-On client 1784 `result_group` is a u16, the width of the struct member it
+Layout 1 stores `result_group` as a u16, the width of the struct member it
 fills (see [Field Names](#field-names)), so `material_count` sits at `+0x1B`
-and the fixed part is 31 bytes. Only the Row differs from Layout 2.
+and the fixed part is 31 bytes. Only the Row differs from Layout 2. On
+client 2717 `result_group` runs from `4,426` to `64,918`, and client 2726
+stores the same values as u32. The official client 1784 file is byte for
+byte the `manufacture.bss` of the private server on client 1784, so the
+client 1784 figures below and under Field Names hold for both.
 
 ### Row (variable: 31 bytes + materials)
 

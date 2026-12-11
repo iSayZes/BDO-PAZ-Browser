@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 6             | `af52924c6778`  |
 | 3483   | Layout 6             | `af52924c6778`  |
 | 3482   | Layout 6             | `af52924c6778`  |
 | 3474   | Layout 6             | `af52924c6778`  |
@@ -693,12 +694,17 @@ pair of the client 1784 sheet each slot matches:
 | 16   | `BankNo_NationSiegeStart`, `MusicIdx_NationSiegeStart` |
 | 17   | `BankNo_Undersea`, `MusicIdx_Undersea`               |
 
+The app's Bank:Music column lists the 18 pairs of a Layout 1 row as
+`bank:music` in this order.
+
 ## State Entry Count
 
-No field holds the number of state entries; it grew from 5 (clients 1866
-and 1886) to 8, 9 and 10 (client 2107 and later), one entry per new key,
-so each count is its own layout. A reader can only check a count by
-walking the rest of the file to the string table.
+No field holds the number of state entries. It grew from 5 (clients 1866
+to 1908) to 8 (1914), 9 (1958) and 10 (2000 and later), one entry per new
+key, so each count is its own layout. A reader can only check a count by
+walking the rest of the file to the string table. The parser tries the
+layouts in client order and keeps the first whose parts end at the string
+table.
 
 ## BGM State Slots
 

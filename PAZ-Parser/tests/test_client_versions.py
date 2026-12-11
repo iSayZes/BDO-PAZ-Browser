@@ -9,6 +9,7 @@ import pytest
 from bdo_preview import set_handler_client
 from _common.client_versions import ClientRange, client_order, parse_with_layouts
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
+from _bss.audioinfo.parser import LAYOUTS as AUDIOINFO_LAYOUTS
 from _bss.barter_normal.parser import LAYOUTS as BARTER_NORMAL_LAYOUTS
 from _bss.barter_special.parser import LAYOUTS as BARTER_SPECIAL_LAYOUTS
 from _bss.bartersubgroup.parser import LAYOUTS as BARTERSUBGROUP_LAYOUTS
@@ -19,6 +20,7 @@ from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
 from _bss.employeeexp.parser import LAYOUTS as EMPLOYEEEXP_LAYOUTS
 from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
+from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.instancedungeonskillinfo.parser import LAYOUTS as INSTANCEDUNGEONSKILLINFO_LAYOUTS
 from _bss.instancefieldmapinfo.parser import LAYOUTS as INSTANCEFIELDMAPINFO_LAYOUTS
@@ -27,6 +29,7 @@ from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOU
 from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
 from _bss.mansionpartinfo.parser import LAYOUTS as MANSIONPARTINFO_LAYOUTS
+from _bss.midiinstrument.parser import LAYOUTS as MIDIINSTRUMENT_LAYOUTS
 from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
@@ -63,6 +66,7 @@ from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
 from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
 from _dbss.skillawakeningability.parser import LAYOUTS as SKILLAWAKENINGABILITY_LAYOUTS
+from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
 from _dbss.weatheractor.parser import LAYOUTS as WEATHERACTOR_LAYOUTS
 from _paac.layouts import LAYOUTS as PAAC_LAYOUTS
@@ -83,6 +87,7 @@ class _TriedLayout:
 _TRIED_LAYOUTS = (_TriedLayout(3, _LIVE), _TriedLayout(2, _OLD), _TriedLayout(1, ()))
 _HANDLER_LAYOUTS = {
     "alchemystatdata.bss": ALCHEMY_MASTERY.layouts,
+    "audioinfo.bss": AUDIOINFO_LAYOUTS,
     "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
     "barter_special.bss": BARTER_SPECIAL_LAYOUTS,
     "bartersubgroup.bss": BARTERSUBGROUP_LAYOUTS,
@@ -93,6 +98,7 @@ _HANDLER_LAYOUTS = {
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
     "employeeexp.bss": EMPLOYEEEXP_LAYOUTS,
     "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
+    "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
     "instancedungeonskillinfo.bss": INSTANCEDUNGEONSKILLINFO_LAYOUTS,
     "instancefieldmapinfo.bss": INSTANCEFIELDMAPINFO_LAYOUTS,
@@ -100,6 +106,7 @@ _HANDLER_LAYOUTS = {
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
     "mansionlandinfo.bss": MANSIONLANDINFO_LAYOUTS,
     "mansionpartinfo.bss": MANSIONPARTINFO_LAYOUTS,
+    "midiinstrument.bss": MIDIINSTRUMENT_LAYOUTS,
     "plantexchangegroup.bss": PLANTEXCHANGEGROUP_LAYOUTS,
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
@@ -136,6 +143,7 @@ _HANDLER_LAYOUTS = {
     "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
     "skillawakeningability.dbss": SKILLAWAKENINGABILITY_LAYOUTS,
+    "socialaction.dbss": SOCIALACTION_LAYOUTS,
     "vehicleskillowner.dbss": VEHICLESKILLOWNER_LAYOUTS,
     "weatheractor.dbss": WEATHERACTOR_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,

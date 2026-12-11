@@ -4,6 +4,7 @@
     "section": "Часть",
     "stateGroup": "Группа состояний",
     "states": "Состояния BGM",
+    "music": "Банк:Музыка",
     "bankNoEnvironment": "Окружение",
     "channelName": "Канал",
     "eventName": "Событие"

@@ -22,6 +22,7 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
+from bdo_preview import set_handler_client
 from _common.contents_group import contents_group_key
 from _common.string_hash import ascii_key_hash, key_hash
 from .parser import FILE_NAME, OFFSET_FILE, parse_socialaction_records, parse_socialactionoffset_rows
@@ -130,16 +131,34 @@ def _text(value: str) -> bytes:
     return struct.pack("<Q", len(value)) + value.encode("utf-16-le")
 
 
-def test_parse_reads_one_row() -> None:
+def _row(last_byte: bytes) -> bytes:
+    """One row with the u32 after the contents groups, then `last_byte` (empty in Layout 1)."""
     action = b"SOCIAL_Bye"
-    row = (
+    return (
         struct.pack("<HH", 1, 1) + _text("손 흔들기") + _text("") + _text("손") + struct.pack("<I", 0)
         + _text("하이") + struct.pack("<Q", len(action)) + action + struct.pack("<I", 0)
-        + _text("Icon.dds") + _text("") + struct.pack("<II", 1, key_hash("0")) + struct.pack("<IB", 0, 1)
+        + _text("Icon.dds") + _text("") + struct.pack("<II", 1, key_hash("0")) + struct.pack("<I", 0) + last_byte
     )
 
-    (record,) = parse_socialaction_records(struct.pack("<I", 1) + row)
+
+def test_parse_reads_one_row() -> None:
+    (record,) = parse_socialaction_records(struct.pack("<I", 1) + _row(b"\x01"))
 
     assert record["action_name"] == "SOCIAL_Bye"
     assert record["contents_group_hashes"] == [key_hash("0")]
     assert record["unknown_contents_group_hashes_04"] == 1
+
+
+def test_layout_1_rows_end_after_the_zero_u32() -> None:
+    (record,) = parse_socialaction_records(struct.pack("<I", 1) + _row(b""))
+
+    assert record["contents_group_hashes"] == [key_hash("0")]
+    assert record["unknown_contents_group_hashes_00"] == 0
+    assert record["unknown_contents_group_hashes_04"] is None
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_socialaction_records(struct.pack("<I", 1) + b"\x01\x00")

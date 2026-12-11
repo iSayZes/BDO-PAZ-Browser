@@ -21,14 +21,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes  | Records       | Row bytes                    |
 | ------ | -------------- | ------------------------- | ------ | ------------- | ---------------------------- |
-| 2      | 3072 and later | `socialaction.dbss`       | 82,933 | 86 Row        | 199 to 3,888, 964 on average |
+| 2      | 3072 and later | `socialaction.dbss`       | 82,843 | 86 Row        | 199 to 3,888, 963 on average |
 | 2      | 3072 and later | `socialactionoffset.dbss` | 864    | 86 Offset Row | 10                           |
 | 1      | 1346 to 3062   | `socialaction.dbss`       | 49,041 | 73 Row        | 198 to 3,771, 672 on average |
 | 1      | 1346 to 3062   | `socialactionoffset.dbss` | 734    | 73 Offset Row | 10                           |
 
 | Layout | File                      | Known            | Unknown      |
 | ------ | ------------------------- | ---------------- | ------------ |
-| 2      | `socialaction.dbss`       | 82,503 B (99.5%) | 430 B (0.5%) |
+| 2      | `socialaction.dbss`       | 82,413 B (99.5%) | 430 B (0.5%) |
 | 2      | `socialactionoffset.dbss` | 864 B (100.0%)   | 0 B (0.0%)   |
 | 1      | `socialaction.dbss`       | 48,749 B (99.4%) | 292 B (0.6%) |
 | 1      | `socialactionoffset.dbss` | 734 B (100.0%)   | 0 B (0.0%)   |
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `7bd42dce2b00`  |
 | 3483   | Layout 2             | `7bd42dce2b00`  |
 | 3482   | Layout 2             | `7bd42dce2b00`  |
 | 3474   | Layout 2             | `7bd42dce2b00`  |

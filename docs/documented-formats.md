@@ -264,7 +264,7 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `greatseaoption.bss` | PABR Great Ocean and island barter options in one record: food use, explore cooldown, ship management and barter ranges, barter exchange and reset counts, discounts and EXP values | [greatseaoption](file-formats/bss/greatseaoption_bss.md) | 2 | 1 |
 | `grenadedata.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
 | `grenadedataoffset.dbss` | Empty offset companion for `grenadedata.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `groupcameradata.bss` | PABR cutscene skip summaries: scene ID, Korean title, recap and quote, and region symbol icon path (LOC type 97) | [groupcameradata](file-formats/bss/groupcameradata_bss.md) | 0 | 0 |
+| `groupcameradata.bss` | PABR cutscene skip summaries: scene ID, Korean title, recap and quote, and region symbol icon path (LOC type 97) | [groupcameradata](file-formats/bss/groupcameradata_bss.md) | 1 | 0 |
 | `growthpasscategory.dbss` | Growth Pass window tabs: key, Korean name (English in LOC type 107), icon texture key and the quest chain of the tab's grid | [growthpasscategory](file-formats/dbss/growthpasscategory_dbss.md) | 1 | 0 |
 | `growthpasscategoryoffset.dbss` | Index into `growthpasscategory.dbss`: bare count, then (u32 category key, offset, size) | [growthpasscategory](file-formats/dbss/growthpasscategory_dbss.md) | 1 | 0 |
 | `growthpasslinkdata.bss` | PABR Growth Pass guide links: per quest (packed quest ID) one entry per service resource type with up to three web links and their author names from the string table | [growthpasslinkdata](file-formats/bss/growthpasslinkdata_bss.md) | 1 | 0 |

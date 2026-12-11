@@ -19,6 +19,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _bss.midiinstrument.parser import FILE_NAME, KEY_FIELD, parse_midiinstrument, parse_midiinstrument_records
 
 
@@ -109,14 +110,22 @@ def _pstr(text: str) -> bytes:
     return struct.pack("<BI", 0, len(raw)) + raw
 
 
-def _file(articulations: list[int], ing_hashes: list[int], action_hashes: list[int], strings: list[str]) -> bytes:
-    row = (
+def _row(articulations: list[int], ing_hashes: list[int], layout: int = 4) -> bytes:
+    """One row as Layout `layout` stores it, with advanced_type 1, is_opened 1 and is_provided 1."""
+    tab = struct.pack("<BI", 1, 2) if layout >= 2 else b""
+    is_opened = b"\x01" if layout >= 3 else b""
+    last_bytes = bytes([2, 7, 0]) if layout >= 4 else b""
+    return (
         struct.pack("<BIIIQ", 7, 0, 0, 1, len(articulations))
         + bytes(articulations)
-        + struct.pack("<IIBIBI", 0x11, 0x22, 1, 2, 1, len(ing_hashes))
+        + struct.pack("<II", 0x11, 0x22) + tab + is_opened
+        + struct.pack("<I", len(ing_hashes))
         + struct.pack(f"<{len(ing_hashes)}I", *ing_hashes)
-        + bytes([1, 2, 7, 0])
+        + b"\x01" + last_bytes
     )
+
+
+def _file(row: bytes, action_hashes: list[int], strings: list[str]) -> bytes:
     body = b"PABR" + struct.pack("<I", 1) + row
     body += struct.pack(f"<I{len(action_hashes)}I", len(action_hashes), *action_hashes)
     table_start = len(body)
@@ -125,7 +134,7 @@ def _file(articulations: list[int], ing_hashes: list[int], action_hashes: list[i
 
 
 def test_parse_reads_lists_and_string_texts() -> None:
-    data = _file([0, 99], [0x33, 0x44], [0x11, 0x33, 0x44], ["Bank", "Name", "AUDIO_MIDI_TAB_ADVANCED"])
+    data = _file(_row([0, 99], [0x33, 0x44]), [0x11, 0x33, 0x44], ["Bank", "Name", "AUDIO_MIDI_TAB_ADVANCED"])
 
     records, hashes = parse_midiinstrument(data)
 
@@ -141,9 +150,32 @@ def test_parse_reads_lists_and_string_texts() -> None:
 
 def test_parse_rejects_a_hash_list_that_stops_before_the_string_table() -> None:
     action_hashes = [0x11, 0x33]
-    data = bytearray(_file([99], [0x33], action_hashes, ["Bank", "Name", "Tab"]))
+    data = bytearray(_file(_row([99], [0x33]), action_hashes, ["Bank", "Name", "Tab"]))
     (table_start,) = struct.unpack_from("<I", data, len(data) - 8)
     count_at = table_start - 4 * (len(action_hashes) + 1)
     struct.pack_into("<I", data, count_at, len(action_hashes) - 1)
     with pytest.raises(ValueError):
         parse_midiinstrument_records(bytes(data))
+
+
+_STRINGS = ["Bank", "Name", "AUDIO_MIDI_TAB_NOVICE"]
+
+
+@pytest.mark.parametrize(
+    ("layout", "advanced_type", "is_opened", "last_byte"),
+    [(3, 1, 1, None), (2, 1, None, None), (1, None, None, None)],
+)
+def test_older_layouts_read_their_rows(layout: int, advanced_type: int | None, is_opened: int | None, last_byte: int | None) -> None:
+    (record,) = parse_midiinstrument_records(_file(_row([99], [0x33], layout), [0x11, 0x33], _STRINGS))
+
+    assert record["ing_action_hashes"] == [0x33]
+    assert (record["advanced_type"], record["is_opened"], record["is_provided"]) == (advanced_type, is_opened, 1)
+    assert record["unknown_ing_action_hashes_02"] == last_byte
+    assert record["instrument_name_type_text"] == ("" if advanced_type is None else "AUDIO_MIDI_TAB_NOVICE")
+
+
+def test_client_1784_tries_layout_3_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 4: "):
+        parse_midiinstrument_records(_file(_row([99], [0x33], layout=3) + b"\x00", [0x11, 0x33], _STRINGS))

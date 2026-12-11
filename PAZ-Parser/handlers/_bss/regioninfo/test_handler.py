@@ -24,7 +24,7 @@ _FLAGS = (
     "is_desert", "is_safe_zone", "is_arena_zone", "is_sea", "is_not_dig", "is_ocean",
     "is_prison", "is_accessible_area", "is_node_access", "is_locator", "is_ancient_dungeon",
     "is_escape", "is_special_zone", "is_vehicle_dead_zone", "is_free_revival_area",
-    "is_world_boss_reward",
+    "is_world_boss_reward", "is_premium_character_possible_region",
 )
 
 CASE = HandlerCase(
@@ -74,6 +74,7 @@ CASE = HandlerCase(
                 "waypoint_key",
                 "is_free_revival_area",
                 "is_world_boss_reward",
+                "is_premium_character_possible_region",
                 "pc_delivery_region_keys",
                 "unknown_d2_vectors",
                 "max_participants",
@@ -172,3 +173,9 @@ def test_node_war_limits_are_real_values(regioninfo_result: HandlerResult) -> No
             continue
         assert record["siege_ap_limit"] < 3.0e38, record["region_key"]
         assert record["siege_dr_rate_limit"] != 0x7FFFFFFF, record["region_key"]
+
+
+def test_live_records_have_no_layout_1_fields(regioninfo_result: HandlerResult) -> None:
+    record = regioninfo_result.records[0]
+    assert "unknown_tail_list" not in record and "unknown_b8" not in record
+

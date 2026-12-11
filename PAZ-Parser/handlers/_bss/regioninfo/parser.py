@@ -1,7 +1,13 @@
 """`regioninfo.bss`: the world region table.
 
-    PABR | u32 count | count x (210-byte head + two counted lists + 171-byte tail)
+    PABR | u32 count | count x (head + two counted lists + tail)
     | string table | u32 string_table_start | u32 0
+
+Layout 2 (client 2978 on) has a 210-byte head and a 171-byte tail. Layout 1
+(clients 1762 to 1838) has a 361-byte head and a 139-byte tail with a counted
+list of region keys in it (`layouts.py`). Nothing in the file names its
+layout, so it is read with the first layout, in client order, whose records
+end where the string table starts. Field names are Layout 2 offsets in both.
 
 Records are byte-packed with no alignment, so they are walked, not searched
 for. Region names come from LOC type 17 keyed by `region_key`; the string table
@@ -11,15 +17,19 @@ holds the Korean source names. Full layout in docs/file-formats/bss/regioninfo_b
 from __future__ import annotations
 
 import struct
-from typing import NamedTuple
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass
+from functools import partial
 
-from _common.binary import f32, u16, u32
+from _common.binary import f32, u8, u16, u32, u64
+from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import check_pabr, check_rows_end, read_string_table, string_at, string_table_start
+from .layouts import LAYOUTS, TAIL_LIST, TAIL_LIST_COUNT, RegionLayout, Span, UnknownFields, moved
 
+
+FILE_NAME = "regioninfo.bss"
 
 _HEADER_SIZE = 8
-_HEAD_SIZE = 210
-_TAIL_SIZE = 171
 _KEY_SIZE = 2
 _VECTOR_SIZE = 12
 
@@ -86,32 +96,25 @@ _SIEGE_ACCURACY_LIMIT = 0x51
 _SIEGE_RESISTANCE_LIMITS = 0x59
 _RESISTANCE_COUNT = 4
 _IS_WORLD_BOSS_REWARD = 0x18
+# Region_Table.PremiumCharacterPossibleRegion on client 1784 and on the live client.
+_IS_PREMIUM_CHARACTER_POSSIBLE_REGION = 0x6D
+# Layout 2 only.
 _GUILD_WHARF_MANAGER = 0xA9
-
-
-class _UnknownLayout(NamedTuple):
-    """Offsets of unconfirmed fields in one block, grouped by type."""
-
-    u8: tuple[int, ...] = ()
-    u16: tuple[int, ...] = ()
-    u32: tuple[int, ...] = ()
-    f32: tuple[int, ...] = ()
-    f32_arrays: dict[int, int] = {}
-    u32_arrays: dict[int, int] = {}
 
 
 # Unconfirmed fields, kept on the record for search and CSV export. Head
 # fields are unknown_<offset>, tail fields unknown_tail_<offset> (relative to
-# the tail start). Spans that are zero in every record are not kept.
-_HEAD_UNKNOWNS = _UnknownLayout(
+# the tail start), both by their Layout 2 offset. Spans that are zero in every
+# record are not kept.
+_HEAD_UNKNOWNS = UnknownFields(
     u8=(0x0B, *range(0x13, 0x1B), 0x1F, 0x3A, 0x42, 0x52),
     u16=(0x1D,),
     u32=(0x20, 0x95, 0xAD, 0xB1, 0xB5),
     f32_arrays={0x77: 3, 0x99: 5},
     u32_arrays={0xB9: 6},
 )
-_TAIL_UNKNOWNS = _UnknownLayout(
-    u8=(0x15, 0x17, 0x45, 0x46, 0x6D, 0x86, 0x88, 0x89, 0x91),
+_TAIL_UNKNOWNS = UnknownFields(
+    u8=(0x15, 0x17, 0x45, 0x46, 0x86, 0x88, 0x89, 0x91),
     u16=(0x01, 0x4B),
     u32=(0x11, 0x47, 0x55, 0x69, 0x9A, 0xA2),
     f32=(0x39, 0x3D),
@@ -131,9 +134,35 @@ NODE_WAR_DAY_NAMES: tuple[str, ...] = (
     "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
 )
 
+_Read = Callable[[bytes, int], object]
+
+
+@dataclass(frozen=True)
+class _Block:
+    """Where one head or tail of a record holds each Layout 2 offset."""
+
+    start: int
+    spans: tuple[Span, ...]
+    # Bytes the tail list inserts before the Layout 2 offsets from TAIL_LIST on.
+    list_bytes: int = 0
+
+    def find(self, offset: int) -> int | None:
+        """File offset of the Layout 2 `offset`, or None when the layout lacks the field."""
+        pos = moved(self.spans, offset)
+        if pos is None:
+            return None
+        return self.start + pos + (self.list_bytes if offset >= TAIL_LIST else 0)
+
+    def at(self, offset: int) -> int:
+        """File offset of a field every layout has."""
+        pos = self.find(offset)
+        if pos is None:
+            raise LookupError(f"regioninfo.bss layout has no field at +0x{offset:02X}")
+        return pos
+
 
 def _list(data: bytes, pos: int, item_size: int, end: int) -> tuple[int, int]:
-    """Count and end offset of the counted list at `pos`."""
+    """Count and end offset of the u32-counted list at `pos`."""
     count = u32(data, pos)
     list_end = pos + 4 + item_size * count
     if list_end > end:
@@ -143,6 +172,10 @@ def _list(data: bytes, pos: int, item_size: int, end: int) -> tuple[int, int]:
 
 def _floats(data: bytes, offset: int, count: int) -> list[float]:
     return list(struct.unpack_from(f"<{count}f", data, offset))
+
+
+def _u32s(data: bytes, offset: int, count: int) -> list[int]:
+    return list(struct.unpack_from(f"<{count}I", data, offset))
 
 
 _NO_LIMITS: dict = {
@@ -155,108 +188,151 @@ _NO_LIMITS: dict = {
 }
 
 
-def _siege_fields(data: bytes, tail: int) -> dict:
+def _siege_fields(data: bytes, tail: _Block) -> dict:
     """Max participants and node war stat limits.
 
     Regions without node war store FLT_MAX, INT32_MAX or other filler in the
     limit fields (`+0x4D` holds 658), so their limits are None.
     """
-    max_participants = u16(data, tail + _MAX_PARTICIPANTS)
+    max_participants = u16(data, tail.at(_MAX_PARTICIPANTS))
     if not max_participants:
         return {"max_participants": 0, **_NO_LIMITS}
-    resistances = tail + _SIEGE_RESISTANCE_LIMITS
     return {
         "max_participants": max_participants,
-        "siege_ap_limit": f32(data, tail + _SIEGE_AP_LIMIT),
-        "siege_dr_limit": f32(data, tail + _SIEGE_DR_LIMIT),
-        "siege_evasion_limit": f32(data, tail + _SIEGE_EVASION_LIMIT),
-        "siege_accuracy_limit": f32(data, tail + _SIEGE_ACCURACY_LIMIT),
-        "siege_dr_rate_limit": u32(data, tail + _SIEGE_DR_RATE_LIMIT),
-        "siege_resistance_limits": list(struct.unpack_from(f"<{_RESISTANCE_COUNT}I", data, resistances)),
+        "siege_ap_limit": f32(data, tail.at(_SIEGE_AP_LIMIT)),
+        "siege_dr_limit": f32(data, tail.at(_SIEGE_DR_LIMIT)),
+        "siege_evasion_limit": f32(data, tail.at(_SIEGE_EVASION_LIMIT)),
+        "siege_accuracy_limit": f32(data, tail.at(_SIEGE_ACCURACY_LIMIT)),
+        "siege_dr_rate_limit": u32(data, tail.at(_SIEGE_DR_RATE_LIMIT)),
+        "siege_resistance_limits": _u32s(data, tail.at(_SIEGE_RESISTANCE_LIMITS), _RESISTANCE_COUNT),
     }
 
 
-def _color(data: bytes, head: int) -> str:
+def _color(data: bytes, head: _Block) -> str:
     """The region colour as `rrggbb` hex."""
-    return bytes(data[head + o] for o in (_COLOR_RED, _COLOR_GREEN, _COLOR_BLUE)).hex()
+    return bytes(data[head.at(o)] for o in (_COLOR_RED, _COLOR_GREEN, _COLOR_BLUE)).hex()
 
 
-def _named_head_fields(data: bytes, head: int) -> dict:
+def _named_head_fields(data: bytes, head: _Block) -> dict:
     """The confirmed head fields that `_parse_record` does not read itself."""
-    fields: dict = {name: data[head + o] for name, o in _HEAD_U8.items()}
-    fields.update({name: u16(data, head + o) for name, o in _HEAD_U16.items()})
-    fields.update({name: u32(data, head + o) for name, o in _HEAD_U32.items()})
+    fields: dict = {name: data[head.at(o)] for name, o in _HEAD_U8.items()}
+    fields.update({name: u16(data, head.at(o)) for name, o in _HEAD_U16.items()})
+    fields.update({name: u32(data, head.at(o)) for name, o in _HEAD_U32.items()})
     fields.update({
-        name: _floats(data, head + o, _POSITION_SIZE) for name, o in _HEAD_POSITIONS.items()
+        name: _floats(data, head.at(o), _POSITION_SIZE) for name, o in _HEAD_POSITIONS.items()
     })
     return fields
 
 
-def _unknown_fields(data: bytes, base: int, layout: _UnknownLayout, prefix: str) -> dict:
-    """The unconfirmed fields of the block at `base`, named `<prefix><offset>`."""
-    fields: dict = {f"{prefix}{o:02x}": data[base + o] for o in layout.u8}
-    fields.update({f"{prefix}{o:02x}": u16(data, base + o) for o in layout.u16})
-    fields.update({f"{prefix}{o:02x}": u32(data, base + o) for o in layout.u32})
-    fields.update({f"{prefix}{o:02x}": f32(data, base + o) for o in layout.f32})
-    fields.update({
-        f"{prefix}{o:02x}": _floats(data, base + o, n) for o, n in layout.f32_arrays.items()
-    })
-    fields.update({
-        f"{prefix}{o:02x}": list(struct.unpack_from(f"<{n}I", data, base + o))
-        for o, n in layout.u32_arrays.items()
-    })
+def _unknown_reads(layout: UnknownFields) -> Iterator[tuple[int, _Read]]:
+    """Each unconfirmed field's offset and reader, grouped by type."""
+    yield from ((o, u8) for o in layout.u8)
+    yield from ((o, u16) for o in layout.u16)
+    yield from ((o, u32) for o in layout.u32)
+    yield from ((o, f32) for o in layout.f32)
+    yield from ((o, partial(_floats, count=n)) for o, n in layout.f32_arrays.items())
+    yield from ((o, partial(_u32s, count=n)) for o, n in layout.u32_arrays.items())
+
+
+def _unknown_fields(data: bytes, block: _Block, layout: UnknownFields, prefix: str) -> dict:
+    """The unconfirmed fields the block holds, named `<prefix><Layout 2 offset>`."""
+    fields: dict = {}
+    for offset, read in _unknown_reads(layout):
+        pos = block.find(offset)
+        if pos is not None:
+            fields[f"{prefix}{offset:02x}"] = read(data, pos)
     return fields
 
 
-def _parse_record(data: bytes, head: int, end: int, strings: list[str]) -> tuple[dict, int]:
+def _extra_fields(data: bytes, start: int, extras: UnknownFields, prefix: str) -> dict:
+    """Fields only this layout has, named `<prefix><offset from start>`."""
+    return {f"{prefix}{offset:02x}": read(data, start + offset) for offset, read in _unknown_reads(extras)}
+
+
+def _tail_list(data: bytes, tail: int, end: int) -> list[int]:
+    """Layout 1's u64-counted region keys at tail +0x31."""
+    count = u64(data, tail + TAIL_LIST_COUNT)
+    if tail + TAIL_LIST + _KEY_SIZE * count > end:
+        raise ValueError(f"regioninfo.bss list at 0x{tail + TAIL_LIST_COUNT:X} runs past the records")
+    return list(struct.unpack_from(f"<{count}H", data, tail + TAIL_LIST))
+
+
+def _layout_fields(data: bytes, layout: RegionLayout, head: int, tail: _Block, tail_list: list[int]) -> dict:
+    """The fields only Layout 1 stores; empty for Layout 2."""
+    if not layout.has_tail_list:
+        return {}
+    list_end = tail.start + TAIL_LIST + tail.list_bytes
+    return {
+        **_extra_fields(data, head, layout.head_extras, "unknown_"),
+        "unknown_tail_list": tail_list,
+        **_extra_fields(data, list_end, layout.after_list_extras, "unknown_tail_list_"),
+    }
+
+
+def _parse_record(
+    data: bytes, start: int, end: int, strings: list[str], layout: RegionLayout,
+) -> tuple[dict, int]:
     """One record and the offset right after it."""
-    key_count, keys_end = _list(data, head + _HEAD_SIZE, _KEY_SIZE, end)
+    key_count, keys_end = _list(data, start + layout.head_size, _KEY_SIZE, end)
     vector_count, vectors_end = _list(data, keys_end, _VECTOR_SIZE, end)
-    tail = vectors_end
-    if tail + _TAIL_SIZE > end:
-        raise ValueError(f"regioninfo.bss record at 0x{head:X} runs past the records")
+    tail_list = _tail_list(data, vectors_end, end) if layout.has_tail_list else []
+    list_bytes = _KEY_SIZE * len(tail_list)
+    record_end = vectors_end + layout.tail_size + list_bytes
+    if record_end > end:
+        raise ValueError(f"regioninfo.bss record at 0x{start:X} runs past the records")
 
+    head = _Block(start, layout.head_spans)
+    tail = _Block(vectors_end, layout.tail_spans, list_bytes)
+    wharf_manager = tail.find(_GUILD_WHARF_MANAGER)
     record = {
-        "region_key": u16(data, head),
-        "name_kr": string_at(strings, u32(data, head + _NAME_INDEX)),
-        "region_type": data[head + _REGION_TYPE],
-        "node_war_day": data[head + _NODE_WAR_DAY],
-        "is_desert": data[head + _IS_DESERT],
-        "territory_key": data[head + _TERRITORY_KEY],
-        "capital_region_key": u16(data, head + _CAPITAL_REGION_KEY),
-        "region_group_key": u16(data, head + _REGION_GROUP_KEY),
-        "node_key": u16(data, head + _NODE_KEY),
-        "guild_wharf_manager_key": u16(data, tail + _GUILD_WHARF_MANAGER),
+        "region_key": u16(data, head.at(0)),
+        "name_kr": string_at(strings, u32(data, head.at(_NAME_INDEX))),
+        "region_type": data[head.at(_REGION_TYPE)],
+        "node_war_day": data[head.at(_NODE_WAR_DAY)],
+        "is_desert": data[head.at(_IS_DESERT)],
+        "territory_key": data[head.at(_TERRITORY_KEY)],
+        "capital_region_key": u16(data, head.at(_CAPITAL_REGION_KEY)),
+        "region_group_key": u16(data, head.at(_REGION_GROUP_KEY)),
+        "node_key": u16(data, head.at(_NODE_KEY)),
+        "guild_wharf_manager_key": None if wharf_manager is None else u16(data, wharf_manager),
         **_siege_fields(data, tail),
         "color": _color(data, head),
-        "return_position_name": string_at(strings, u32(data, head + _RETURN_POSITION_NAME_INDEX)),
+        "return_position_name": string_at(strings, u32(data, head.at(_RETURN_POSITION_NAME_INDEX))),
         **_named_head_fields(data, head),
-        "is_world_boss_reward": data[tail + _IS_WORLD_BOSS_REWARD],
+        "is_world_boss_reward": data[tail.at(_IS_WORLD_BOSS_REWARD)],
+        "is_premium_character_possible_region": data[tail.at(_IS_PREMIUM_CHARACTER_POSSIBLE_REGION)],
         **_unknown_fields(data, head, _HEAD_UNKNOWNS, "unknown_"),
-        "pc_delivery_region_keys": list(struct.unpack_from(f"<{key_count}H", data, head + _HEAD_SIZE + 4)),
+        "pc_delivery_region_keys": list(struct.unpack_from(f"<{key_count}H", data, start + layout.head_size + 4)),
         "unknown_d2_vectors": [
             _floats(data, keys_end + 4 + i * _VECTOR_SIZE, 3) for i in range(vector_count)
         ],
         **_unknown_fields(data, tail, _TAIL_UNKNOWNS, "unknown_tail_"),
+        **_layout_fields(data, layout, start, tail, tail_list),
     }
-    return record, tail + _TAIL_SIZE
+    return record, record_end
 
 
-def parse_regioninfo_records(data: bytes) -> list[dict]:
-    """Every region in file order.
-
-    Raises ValueError on a bad magic, or when the walk does not end where the
-    string table starts: then the layout has changed and every field is suspect.
-    """
-    check_pabr(data, "regioninfo.bss")
-
+def _parse_records(data: bytes, layout: RegionLayout) -> list[dict]:
     strings = read_string_table(data)
     end = string_table_start(data)
     pos = _HEADER_SIZE
     records: list[dict] = []
     for _ in range(u32(data, 4)):
-        record, pos = _parse_record(data, pos, end, strings)
+        record, pos = _parse_record(data, pos, end, strings, layout)
         records.append(record)
 
     check_rows_end(data, pos, "regioninfo.bss records")
     return records
+
+
+def parse_regioninfo_records(data: bytes) -> list[dict]:
+    """Every region in file order, read with the first layout (in client order)
+    whose walk ends where the string table starts.
+
+    Layout 1 records have no `guild_wharf_manager_key` (None) and add
+    `unknown_b8`, `unknown_tail_list`, `unknown_tail_list_0c` and
+    `unknown_tail_list_0d`. Raises ValueError on a bad magic, or when no
+    layout fits: then every field is suspect.
+    """
+    check_pabr(data, FILE_NAME)
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_records(data, layout))

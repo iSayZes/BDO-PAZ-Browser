@@ -9,7 +9,10 @@
 
 The first six files hold one group. The gathering and processing tables
 hold one group per type, numbered from 0, until the string table; some
-groups are empty. Full layout in docs/file-formats/bss/masterystatdata_bss.md.
+groups are empty. Clients 1338 to 2717 store three Alchemy fields as u16
+(Layout 1). Nothing in the file names its layout, so it is read with the
+first row shape, in client order, whose rows end at the string table. Full
+layout in docs/file-formats/bss/masterystatdata_bss.md.
 """
 
 from __future__ import annotations
@@ -17,8 +20,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from _common.binary import u32
+from _common.client_versions import client_order
 from _common.pabr_strings import HEADER_SIZE, check_pabr, check_rows_end, fixed_row_offsets, string_table_start
-from .spec import MasteryTable
+from .spec import MasteryTable, RowLayout
 
 # The u32 row count in front of each group.
 _GROUP_HEADER_SIZE = 4
@@ -47,24 +51,35 @@ def _group_row_offsets(data: bytes, row_size: int, file_name: str) -> Iterator[t
     check_rows_end(data, pos, f"{file_name} row groups")
 
 
-def _row_offsets(data: bytes, spec: MasteryTable) -> Iterator[tuple[int | None, int]]:
-    """`(group index or None, row start)` for every row in file order."""
+def _row_offsets(data: bytes, spec: MasteryTable, row_size: int) -> list[tuple[int | None, int]]:
+    """`(group index or None, row start)` for every row in file order.
+
+    Raises ValueError like `parse_mastery_records()`.
+    """
     if spec.sub_types is None:
-        for row_start in fixed_row_offsets(data, spec.row.size, spec.file_name):
-            yield None, row_start
-    else:
-        yield from _group_row_offsets(data, spec.row.size, spec.file_name)
+        return [(None, row_start) for row_start in fixed_row_offsets(data, row_size, spec.file_name)]
+    return list(_group_row_offsets(data, row_size, spec.file_name))
 
 
 def parse_mastery_records(data: bytes, spec: MasteryTable) -> list[dict]:
     """Every row in file order; rows of a grouped file carry their `sub_type`.
 
-    Raises ValueError on a missing magic or row counts that do not end where
-    the trailer says the string table starts.
+    Raises ValueError on a missing magic or, naming where each layout broke,
+    when no row shape ends where the trailer says the string table starts.
     """
-    row = spec.row
+    breaks: list[str] = []
+    for layout in client_order(spec.layouts, lambda layout: layout.clients):
+        try:
+            return _read_records(data, spec, layout)
+        except ValueError as error:
+            breaks.append(f"Layout {layout.number}: {error}")
+    raise ValueError(f"{spec.file_name} fits no known layout ({'; '.join(breaks)})")
+
+
+def _read_records(data: bytes, spec: MasteryTable, layout: RowLayout) -> list[dict]:
+    row = layout.row
     records: list[dict] = []
-    for sub_type, pos in _row_offsets(data, spec):
+    for sub_type, pos in _row_offsets(data, spec, row.size):
         mastery, *values = row.unpack_from(data, pos)
         group = {} if sub_type is None else {"sub_type": sub_type}
         record = {**group, "mastery": mastery, **dict(zip(spec.fields, values, strict=True))}

@@ -16,15 +16,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes  | Records        | Row bytes |
 | ------ | -------------- | -------------------- | ------ | -------------- | --------- |
-| 2      | 2726 and later | `collect.dbss`       | 48,556 | 714 Row        | 68        |
-| 2      | 2726 and later | `collectoffset.dbss` | 7,144  | 714 Offset Row | 10        |
+| 2      | 2726 and later | `collect.dbss`       | 48,624 | 715 Row        | 68        |
+| 2      | 2726 and later | `collectoffset.dbss` | 7,154  | 715 Offset Row | 10        |
 | 1      | 1346 to 2039   | `collect.dbss`       | 29,716 | 619 Row        | 48        |
 | 1      | 1346 to 2039   | `collectoffset.dbss` | 6,194  | 619 Offset Row | 10        |
 
 | Layout | File                 | Known             | Unknown         |
 | ------ | -------------------- | ----------------- | --------------- |
-| 2      | `collect.dbss`       | 39,988 B (82.4%)  | 8,568 B (17.6%) |
-| 2      | `collectoffset.dbss` | 7,144 B (100.0%)  | 0 B (0.0%)      |
+| 2      | `collect.dbss`       | 40,044 B (82.4%)  | 8,580 B (17.6%) |
+| 2      | `collectoffset.dbss` | 7,154 B (100.0%)  | 0 B (0.0%)      |
 | 1      | `collect.dbss`       | 29,716 B (100.0%) | 0 B (0.0%)      |
 | 1      | `collectoffset.dbss` | 6,194 B (100.0%)  | 0 B (0.0%)      |
 
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `2614241a0fe6`  |
 | 3483   | Layout 2             | `2614241a0fe6`  |
 | 3482   | Layout 2             | `2614241a0fe6`  |
 | 3474   | Layout 2             | `2614241a0fe6`  |

@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -160,3 +161,28 @@ def test_bytes_after_the_last_row_raise() -> None:
     data = struct.pack("<I", 1) + _row(45228, 821322, 30, "getLifeLevel(4)>10;", 45232, 3870)
     with pytest.raises(ValueError):
         parse_alchemystonechange_records(data + b"\x00")
+
+
+def _layout_1_row(item_id: int, main_group: int, break_rate: int, down_rate: int, down_group: int) -> bytes:
+    head = struct.pack("<IIHIIIIIH", item_id, item_id, main_group, _BLACK_STONE, 1, 0, break_rate, down_rate, down_group)
+    condition = "getLifeLevel(4)>10;"
+    return head + struct.pack("<Q", len(condition)) + condition.encode("utf-16-le")
+
+
+def test_layout_1_reads_the_sheet_fields_and_no_result() -> None:
+    data = struct.pack("<I", 1) + _layout_1_row(45213, 46013, 980_000, 700_000, 46085)
+
+    (record,) = parse_alchemystonechange_records(data)
+
+    assert (record["main_group"], record["break_rate"], record["down_rate"], record["down_group"]) == (
+        46013, 980_000, 700_000, 46085,
+    )
+    assert record["condition"] == "getLifeLevel(4)>10;"
+    assert record["result_item_id"] is None
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_alchemystonechange_records(struct.pack("<I", 1) + _layout_1_row(45213, 46013, 0, 0, 0) + b"\x00")

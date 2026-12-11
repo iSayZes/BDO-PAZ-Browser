@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     CaseInput,
@@ -272,3 +273,27 @@ def test_extra_item_tiers_split_the_event_drop_rate() -> None:
     assert rates["extra_basic_item_rate"] == pytest.approx(40_000)
     assert rates["extra_special_item_rate"] == pytest.approx(40_000)
     assert rates["extra_rare_item_rate"] == pytest.approx(20_000)
+
+
+def _alchemy_layout_1_file(rows: list[tuple]) -> bytes:
+    """An `alchemystatdata.bss` of 34-byte Layout 1 rows."""
+    (layout_1,) = (layout for layout in ALCHEMY.layouts if layout.number == 1)
+    body = b"PABR" + struct.pack("<I", len(rows)) + b"".join(layout_1.row.pack(*row) for row in rows)
+    return body + struct.pack("<III", 0, len(body), 0)
+
+
+def test_alchemy_layout_1_reads_u16_item_keys() -> None:
+    row = (2000.0, 500_000, 458_308, 15690, 1_000_000, 15691, 350_000, 15692, 40_000, 57_288)
+    (record,) = parse_mastery_records(_alchemy_layout_1_file([row]), ALCHEMY)
+
+    assert (record["unknown_0c"], record["unknown_14"], record["unknown_1c"]) == (15690, 15691, 15692)
+    assert record["event_drop_rate_2"] == 40_000
+    assert record["event_drop_rate"] == 57_288
+
+
+def test_client_1784_tries_alchemy_layout_1_first() -> None:
+    set_handler_client(1784)
+    data = _file(FISHING, [(50.0, 1)])
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_mastery_records(data, ALCHEMY)

@@ -17,14 +17,18 @@ from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
+from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
 from _bss.mansionpartinfo.parser import LAYOUTS as MANSIONPARTINFO_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
+from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
+from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
+from _dbss.floatfishing.parser import LAYOUTS as FLOATFISHING_LAYOUTS
 from _dbss.form.parser import LAYOUTS as FORM_LAYOUTS
 from _dbss.guildmanufacture.parser import LAYOUTS as GUILDMANUFACTURE_LAYOUTS
 from _dbss.guildquest.parser import LAYOUTS as GUILDQUEST_LAYOUTS, parse_guildquest_records
@@ -35,6 +39,8 @@ from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
 from _dbss.itemtradegrouptonpc.parser import LAYOUTS as ITEMTRADEGROUPTONPC_LAYOUTS
 from _dbss.journalquest.parser import LAYOUTS as JOURNALQUEST_LAYOUTS
 from _dbss.mentalcard.parser import LAYOUTS as MENTALCARD_LAYOUTS
+from _dbss.minigamefindtool.parser import LAYOUTS as MINIGAMEFINDTOOL_LAYOUTS
+from _dbss.minigamereward.parser import LAYOUTS as MINIGAMEREWARD_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
 from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
@@ -51,6 +57,7 @@ _LIVE = (ClientRange(1267),)
 # Newest first, as handlers list them.
 _LAYOUTS = (("Layout 2", _LIVE), ("Layout 1", _OLD))
 _HANDLER_LAYOUTS = {
+    "alchemystatdata.bss": ALCHEMY_MASTERY.layouts,
     "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
     "barter_special.bss": BARTER_SPECIAL_LAYOUTS,
     "bartersubgroup.bss": BARTERSUBGROUP_LAYOUTS,
@@ -65,9 +72,12 @@ _HANDLER_LAYOUTS = {
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
+    "alchemystonechange.dbss": ALCHEMYSTONECHANGE_LAYOUTS,
     "auction.dbss": AUCTION_LAYOUTS,
     "buff.dbss": BUFF_LAYOUTS,
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
+    "collect.dbss": COLLECT_LAYOUTS,
+    "floatfishing.dbss": FLOATFISHING_LAYOUTS,
     "form.dbss": FORM_LAYOUTS,
     "guildmanufacture.dbss": GUILDMANUFACTURE_LAYOUTS,
     "guildquest.dbss": GUILDQUEST_LAYOUTS,
@@ -78,6 +88,8 @@ _HANDLER_LAYOUTS = {
     "itemtradegrouptonpc.dbss": ITEMTRADEGROUPTONPC_LAYOUTS,
     "journalquest.dbss": JOURNALQUEST_LAYOUTS,
     "mentalcard.dbss": MENTALCARD_LAYOUTS,
+    "minigamefindtool.dbss": MINIGAMEFINDTOOL_LAYOUTS,
+    "minigamereward.dbss": MINIGAMEREWARD_LAYOUTS,
     "pcgrowth.dbss": PCGROWTH_LAYOUTS,
     "petchangelook.dbss": PETCHANGELOOK_LAYOUTS,
     "petexp.dbss": PETEXP_LAYOUTS,

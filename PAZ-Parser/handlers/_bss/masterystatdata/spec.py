@@ -1,7 +1,8 @@
 """Row fields and table columns of the life skill mastery tables.
 
 Every row is an f32 mastery threshold followed by 4-byte fields; only the
-fields differ per file. Rates are stored with 1,000,000 = 100%. The gathering
+fields differ per file. Older clients store some fields as u16
+(`OlderRow`). Rates are stored with 1,000,000 = 100%. The gathering
 and processing tables hold one row group per type (`sub_types`). Field names
 come from the client Lua that reads each table (see
 docs/file-formats/bss/masterystatdata_bss.md); fields the Lua does not name are
@@ -14,6 +15,8 @@ import struct
 from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
+
+from _common.client_versions import ClientRange
 
 from .alchemy import extra_item_rates
 from .sub_types import GATHERING_TYPES, PROCESSING_TYPES, SubTypeLabel
@@ -36,9 +39,35 @@ class ShownColumn:
 
 
 @dataclass(frozen=True)
+class OlderRow:
+    """An older row shape of one file: `u16_fields` are u16 there, every
+    other field keeps its type. `number` is its Layout N in the doc."""
+
+    number: int
+    u16_fields: frozenset[str]
+    # Test clients this row reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+
+@dataclass(frozen=True)
+class RowLayout:
+    """The row struct of one layout, as the parser tries it."""
+
+    number: int
+    row: struct.Struct
+    clients: tuple[ClientRange, ...] = ()
+
+
+# The doc's newest layout, the one every file has today.
+LIVE_LAYOUT = 2
+
+
+@dataclass(frozen=True)
 class MasteryTable:
     file_name: str
-    # Fields after the f32 mastery at +0x00, in row order, each 4 bytes.
+    # Fields after the f32 mastery at +0x00, in row order, each 4 bytes in
+    # the live row.
     fields: tuple[str, ...]
     # Columns after the Mastery column.
     columns: tuple[ShownColumn, ...]
@@ -49,11 +78,29 @@ class MasteryTable:
     # Group index -> type name, for files that hold one row group per type;
     # None for files with a single row list.
     sub_types: dict[int, SubTypeLabel] | None = None
+    # Older row shapes, newest first, and the clients of the live row when
+    # there are any.
+    older_rows: tuple[OlderRow, ...] = ()
+    live_clients: tuple[ClientRange, ...] = ()
+
+    def _row(self, u16_fields: frozenset[str]) -> struct.Struct:
+        codes = "".join(
+            "f" if name in self.float_fields else "H" if name in u16_fields else "I" for name in self.fields
+        )
+        return struct.Struct("<f" + codes)
 
     @property
     def row(self) -> struct.Struct:
-        codes = "".join("f" if name in self.float_fields else "I" for name in self.fields)
-        return struct.Struct("<f" + codes)
+        """The live row."""
+        return self._row(frozenset())
+
+    @property
+    def layouts(self) -> tuple[RowLayout, ...]:
+        """Every row shape, newest first."""
+        return (
+            RowLayout(LIVE_LAYOUT, self.row, self.live_clients),
+            *(RowLayout(older.number, self._row(older.u16_fields), older.clients) for older in self.older_rows),
+        )
 
 
 FISHING = MasteryTable(
@@ -116,6 +163,9 @@ ALCHEMY = MasteryTable(
         ShownColumn("add_royal_trade_bonus", "imperialProfit"),
     ),
     derive=extra_item_rates,
+    # Client 2726 widened the three item keys from u16 to u32.
+    older_rows=(OlderRow(1, frozenset({"unknown_0c", "unknown_14", "unknown_1c"}), (ClientRange(1338, 2717),)),),
+    live_clients=(ClientRange(2726),),
 )
 
 # The eight values from +0x0C follow CppEnums.ServantStatType; the Lua reads

@@ -6,14 +6,21 @@ ration and cannonball recovery prices, the restoration cost, 8 unknown
 bytes, the cannon and ship skill flags, the manual cannon fire values and a
 u64-prefixed UTF-16 condition script. `employeecharactershipoffset.dbss`
 points at each row start, so the walk from the start needs no index.
-Layout 2 in docs/file-formats/dbss/employeecharactership_dbss.md.
+That is Layout 2 (clients 1340 to 1481 and 3144 on). Layout 1 (clients 1485
+to 3133) ends each row with two more f32, `unknown_tail_00` and
+`unknown_tail_04`, which are None under Layout 2. Nothing in the file names
+its layout, so it is read with the first layout, in client order, whose rows
+end at the last byte. Layouts in
+docs/file-formats/dbss/employeecharactership_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import parse_bare_offset_rows
 from _common.record_reader import RecordReader
 
@@ -51,6 +58,28 @@ _FIXED_FIELDS = (
 _FLOAT_FIELDS = frozenset(
     name for name, code in zip(_FIXED_FIELDS, _FIXED.format.lstrip("<")) if code == "f"
 )
+_TAIL = struct.Struct("<ff")
+_TAIL_FIELDS = ("unknown_tail_00", "unknown_tail_04")
+
+
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Ship Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    has_tail: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 3144 dropped the two f32 after the condition, which
+# clients 1340 to 1481 did not have yet either.
+LAYOUTS = (
+    RowLayout(2, has_tail=False, clients=(ClientRange(1340, 1481), ClientRange(3144))),
+    RowLayout(1, has_tail=True, clients=(ClientRange(1485, 3133),)),
+)
+
 # f32 values hold at most 7 significant digits; more only shows rounding noise.
 _F32_DIGITS = 7
 
@@ -61,34 +90,41 @@ def _f32_value(value: float) -> float:
 
 
 def parse_employeecharactership_records(data: bytes) -> list[dict]:
-    """Every row, in file order.
+    """Every row, in file order, read with the first layout (in client order)
+    whose rows end at the last byte.
 
-    Raises ValueError when a row runs past the file or the rows do not end
-    where the file does.
+    Raises ValueError, naming where each layout broke, when none fits: a row
+    runs past the file or the rows do not end where the file does.
     """
     if len(data) < _COUNT_SIZE:
         raise ValueError(f"{FILE_NAME} is too short to hold its row count")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
 
+
+def _read_rows(data: bytes, layout: RowLayout) -> list[dict]:
     count = u32(data, 0)
     pos = _COUNT_SIZE
     records = []
     for _ in range(count):
         reader = RecordReader(data, pos, len(data), f"{FILE_NAME} row at 0x{pos:X}")
-        records.append(_read_row(reader))
+        records.append(_read_row(reader, layout))
         pos = reader.pos
     if pos != len(data):
         raise ValueError(f"{FILE_NAME} has {len(data) - pos:,} bytes after its {count:,} rows")
     return records
 
 
-def _read_row(reader: RecordReader) -> dict:
+def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     fixed = {
         name: _f32_value(value) if name in _FLOAT_FIELDS else value
         for name, value in zip(_FIXED_FIELDS, reader.unpack(_FIXED))
     }
+    condition = reader.text(wide=True)
+    tail = [_f32_value(value) for value in reader.unpack(_TAIL)] if layout.has_tail else [None, None]
     return {
         **fixed,
-        "manual_cannon_fire_decrease_cool_time_condition": reader.text(wide=True),
+        "manual_cannon_fire_decrease_cool_time_condition": condition,
+        **dict(zip(_TAIL_FIELDS, tail)),
     }
 
 

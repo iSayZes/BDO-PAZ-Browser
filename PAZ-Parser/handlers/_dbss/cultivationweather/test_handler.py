@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -21,7 +22,12 @@ from tests.framework import (
 from tests.offset_rows import offset_row_problems
 
 from .handler import WEATHER_KIND_FIELDS
-from .parser import FILE_NAME, OFFSET_FILE, parse_cultivationweatheroffset_rows
+from .parser import (
+    FILE_NAME,
+    OFFSET_FILE,
+    parse_cultivationweather_records,
+    parse_cultivationweatheroffset_rows,
+)
 
 
 _COUNT_SIZE = 4
@@ -106,3 +112,35 @@ def test_offset_rows_point_past_the_key_prefix() -> None:
         load_binary_fixture(FILE_NAME), rows, struct.Struct("<I"), lead=_KEY_PREFIX_SIZE
     )
     assert not problems, problems
+
+
+_PEPPER_KEY = 57001
+
+
+def _layout_1_record(key: int) -> bytes:
+    """A Layout 1 record with u16 keys and one water range."""
+    weather = struct.pack("<BI", 1, 1) + struct.pack("<ffi", 0.0, 100.0, 10000)
+    return struct.pack("<HHI", key, key, 1) + weather
+
+
+def test_layout_1_reads_u16_keys() -> None:
+    (record,) = parse_cultivationweather_records(struct.pack("<I", 1) + _layout_1_record(_PEPPER_KEY))
+
+    assert record["exchange_key"] == _PEPPER_KEY
+    assert record["weathers"] == [
+        {"weather_kind": 1, "ranges": [{"weather_start_rate": 0.0, "weather_end_rate": 100.0, "product_speed_rate": 10000}]}
+    ]
+
+
+def test_layout_1_offset_rows_hold_a_u16_key() -> None:
+    size = len(_layout_1_record(_PEPPER_KEY)) - 2
+    (row,) = parse_cultivationweatheroffset_rows(struct.pack("<IHII", 1, _PEPPER_KEY, 6, size))
+
+    assert (row.entry_id, row.offset, row.size) == (_PEPPER_KEY, 6, size)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_cultivationweather_records(struct.pack("<I", 1) + _layout_1_record(_PEPPER_KEY) + bytes(1))

@@ -15,12 +15,15 @@ from _bss.bartersubgroup.parser import LAYOUTS as BARTERSUBGROUP_LAYOUTS
 from _bss.bdoservanttitless.parser import LAYOUTS as BDOSERVANTTITLESS_LAYOUTS
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
+from _bss.employeeexp.parser import LAYOUTS as EMPLOYEEEXP_LAYOUTS
+from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
 from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
 from _bss.mansionpartinfo.parser import LAYOUTS as MANSIONPARTINFO_LAYOUTS
+from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
@@ -29,6 +32,8 @@ from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
 from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
+from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
+from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_LAYOUTS
 from _dbss.floatfishing.parser import LAYOUTS as FLOATFISHING_LAYOUTS
 from _dbss.form.parser import LAYOUTS as FORM_LAYOUTS
 from _dbss.guildmanufacture.parser import LAYOUTS as GUILDMANUFACTURE_LAYOUTS
@@ -45,11 +50,13 @@ from _dbss.minigamereward.parser import LAYOUTS as MINIGAMEREWARD_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
 from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
+from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
 from _dbss.quest.parser import _LAYOUTS as QUEST_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
 from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
+from _dbss.weatheractor.parser import LAYOUTS as WEATHERACTOR_LAYOUTS
 from _paac.layouts import LAYOUTS as PAAC_LAYOUTS
 
 
@@ -74,11 +81,14 @@ _HANDLER_LAYOUTS = {
     "bdoservanttitless.bss": BDOSERVANTTITLESS_LAYOUTS,
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
+    "employeeexp.bss": EMPLOYEEEXP_LAYOUTS,
+    "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
     "mansionlandinfo.bss": MANSIONLANDINFO_LAYOUTS,
     "mansionpartinfo.bss": MANSIONPARTINFO_LAYOUTS,
+    "plantexchangegroup.bss": PLANTEXCHANGEGROUP_LAYOUTS,
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
@@ -87,6 +97,8 @@ _HANDLER_LAYOUTS = {
     "buff.dbss": BUFF_LAYOUTS,
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
     "collect.dbss": COLLECT_LAYOUTS,
+    "cultivationweather.dbss": CULTIVATIONWEATHER_LAYOUTS,
+    "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "floatfishing.dbss": FLOATFISHING_LAYOUTS,
     "form.dbss": FORM_LAYOUTS,
     "guildmanufacture.dbss": GUILDMANUFACTURE_LAYOUTS,
@@ -103,11 +115,13 @@ _HANDLER_LAYOUTS = {
     "pcgrowth.dbss": PCGROWTH_LAYOUTS,
     "petchangelook.dbss": PETCHANGELOOK_LAYOUTS,
     "petexp.dbss": PETEXP_LAYOUTS,
+    "plantzone.dbss": PLANTZONE_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
     "servantbuff.dbss": SERVANTBUFF_LAYOUTS,
     "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
     "vehicleskillowner.dbss": VEHICLESKILLOWNER_LAYOUTS,
+    "weatheractor.dbss": WEATHERACTOR_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,
 }
 

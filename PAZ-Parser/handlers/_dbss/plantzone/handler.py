@@ -75,9 +75,9 @@ class PlantZoneHandler(PreviewHandler):
                 "node_name": node_name(record["record_id"]),
                 "work_animation": enum_name(WORK_ANI_TYPE_NAMES, record["work_ani_type"]),
                 # Not shown: the list is not a worker lock and its use is
-                # unknown. Kept for search and export.
+                # unknown. Kept for search and export. Layout 1 has no list.
                 "worker_species_text": ", ".join(
-                    enum_name(WORKER_SPECIES_NAMES, species) for species in record["worker_species"]
+                    enum_name(WORKER_SPECIES_NAMES, species) for species in record["worker_species"] or ()
                 ),
             }
             for record in parse_plantzone_records(data, offset_raw)

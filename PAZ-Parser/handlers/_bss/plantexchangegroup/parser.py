@@ -1,39 +1,67 @@
 """`plantexchangegroup.bss`: worker production groups.
 
-    PABR | u32 count | count x 94-byte row | string table | u32 string_table_start | u32 0
+    PABR | u32 count | count x row | string table | u32 string_table_start | u32 0
+    row: u16 production_key | u16 unknown_02 | u16 unknown_04 | u32 exchange_key
+         | zero bytes (exchange key slots 2 to N) | u32 name_ref
 
 Each row maps a production key (the `plantzone.dbss` join) to the
 `itemexchangesource.bss` exchange the node works, and carries a Korean
-"node - work type" label. Full layout in docs/file-formats/bss/plantexchangegroup_bss.md.
+"node - work type" label. That is Layout 2 (client 2726 on), a 94-byte row
+with 80 zero bytes. Layout 1 (clients 805 to 2717) has 38 zero bytes, a
+52-byte row. Nothing in the file names its layout, so it is read with the
+first layout, in client order, whose rows end where the string table starts.
+Layouts in docs/file-formats/bss/plantexchangegroup_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import fixed_row_offsets, read_string_table, string_at
 from _bss.itemexchangesource.parser import parse_itemexchangesource_records
 from _bss.itemmaingroup.drop_groups import DROP_GROUP_FILES, DropGroups, load_drop_groups
 
 
-# u16 production_key | u16 unknown_02 | u16 unknown_04 | u32 exchange_key
-# | 80 zero bytes (exchange key slots 2 to 21) | u32 name_ref
-_RECORD = struct.Struct("<HHHI80xI")
-_RECORD_SIZE = 94
-assert _RECORD.size == _RECORD_SIZE
+FILE_NAME = "plantexchangegroup.bss"
+
+
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Production Group Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # u16 production_key | u16 unknown_02 | u16 unknown_04 | u32 exchange_key
+    # | zero bytes (exchange key slots 2 to N) | u32 name_ref
+    row: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 2726 widened the zero exchange key slots from 38 to 80 bytes.
+LAYOUTS = (
+    RowLayout(2, struct.Struct("<HHHI80xI"), (ClientRange(2726),)),
+    RowLayout(1, struct.Struct("<HHHI38xI"), (ClientRange(805, 2717),)),
+)
+assert [layout.row.size for layout in LAYOUTS] == [94, 52]
 
 
 def parse_plantexchangegroup_records(data: bytes) -> list[dict]:
     """Every production group row in file order, with its label resolved.
 
-    Raises ValueError on a bad magic, or when the rows do not end where the
-    string table starts: then the row size has changed and every field is suspect.
+    Read with the first layout (in client order) whose rows end where the
+    string table starts. Raises ValueError on a bad magic, or naming where
+    each layout broke when none fits.
     """
-    offsets = fixed_row_offsets(data, _RECORD_SIZE, "plantexchangegroup.bss")
+    layout, offsets = parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: (layout, fixed_row_offsets(data, layout.row.size, FILE_NAME))
+    )
     strings = read_string_table(data)
     records: list[dict] = []
     for offset in offsets:
-        production_key, unknown_02, unknown_04, exchange_key, name_ref = _RECORD.unpack_from(data, offset)
+        production_key, unknown_02, unknown_04, exchange_key, name_ref = layout.row.unpack_from(data, offset)
         records.append({
             "production_key": production_key,
             "unknown_02": unknown_02,

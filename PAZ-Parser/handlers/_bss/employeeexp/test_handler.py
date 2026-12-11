@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from _bss.employeeexp.display import growth_text, top_levels
 from _bss.employeestaticstatus.display import stat_labels
 from _bss.employeeexp.parser import ABILITY_COUNT, parse_employeeexp_records
@@ -131,3 +132,38 @@ def test_rows_that_miss_the_string_table_raise(employeeexp_result: HandlerResult
 def test_bad_magic_raises() -> None:
     with pytest.raises(ValueError, match="magic"):
         parse_employeeexp_records(b"XXXX" + bytes(16))
+
+
+# Layout 1 ability slots (client 1784): two fewer than ABILITY_COUNT.
+_LAYOUT_1_SLOTS = 17
+
+
+def _layout_1_file(growth_slot: int, dice: str) -> bytes:
+    """One 81-byte Layout 1 row (sailor 23, level 1) whose `growth_slot` names
+    string 1, then the string table right after the rows and the trailer."""
+    refs = [0] * _LAYOUT_1_SLOTS
+    refs[growth_slot] = 1
+    row = struct.pack(f"<BHHII{_LAYOUT_1_SLOTS}I", 0, 1, 23, 1000, 0, *refs)
+    strings = b"".join(
+        struct.pack("<BI", 1, len(text.encode("utf-16-le"))) + text.encode("utf-16-le") for text in ("", dice)
+    )
+    table = struct.pack("<I", 2) + strings
+    return b"PABR" + struct.pack("<I", 1) + row + table + struct.pack("<II", 8 + len(row), 0)
+
+
+def test_layout_1_has_17_slots_and_no_unknown_after_rows() -> None:
+    (record,) = parse_employeeexp_records(_layout_1_file(6, "1D1"))
+
+    assert (record["employee_key"], record["level"], record["exp_to_next_level"]) == (23, 1, 1000)
+    assert len(record["growth_dice"]) == _LAYOUT_1_SLOTS
+    assert record["growth_dice"][6] == "1D1"
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    data = bytearray(_layout_1_file(6, "1D1"))
+    # A second row the file does not hold: no layout's rows end at the string table.
+    struct.pack_into("<I", data, 4, 2)
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_employeeexp_records(bytes(data))

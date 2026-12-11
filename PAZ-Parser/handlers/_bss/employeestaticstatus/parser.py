@@ -5,34 +5,67 @@
     | 64-byte block | string table | u32 string_table_start | u32 0
 
 Each row is one employee key at one level, with 19 (ability type, value)
-slots and the character whose name, title and icon the sailor uses. Full
-layout in docs/file-formats/bss/employeestaticstatus_bss.md.
+slots and the character whose name, title and icon the sailor uses. That is
+Layout 2 (client 2882 on). Layout 1 (clients 1340 to 2736) has 17 ability
+slots (a 120-byte row), no First Mate list and a 40-byte block. Nothing in
+the file names its layout, so it is read with the first layout, in client
+order, whose lists and block end where the string table starts. Layouts in
+docs/file-formats/bss/employeestaticstatus_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.pabr_strings import TRAILER_SIZE, check_rows_end, read_string_table, string_at, string_table_start
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.pabr_strings import check_pabr, check_rows_end, read_string_table, string_at
 
 
-_MAGIC = b"PABR"
+FILE_NAME = "employeestaticstatus.bss"
+
+_MAGIC_SIZE = 4
 _COUNT_SIZE = 4
-_LIST_COUNT = 2
-# The block between the second list and the string table; its fields are not decoded.
-_UNKNOWN_BLOCK_SIZE = 64
 
-# u8 job | u16 level | u16 employee_key | 19 x (u8 ability type | u32 value)
+# u8 job | u16 level | u16 employee_key | ability_slots x (u8 ability type | u32 value)
 _ROW_HEAD = struct.Struct("<BHH")
 _ABILITY = struct.Struct("<BI")
-_ABILITY_SLOTS = 19
 # u32 weight | u32 cabin_cost | u32 appetite | u32 max_condition | u32 unknown_74
 # | u32 icon_index | u16 character_id | u16 employee_key | u16 padding
 _ROW_TAIL = struct.Struct("<IIIIIIHHH")
-_ROW_SIZE = 130
-_TAIL_OFFSET = _ROW_HEAD.size + _ABILITY_SLOTS * _ABILITY.size
-assert _TAIL_OFFSET + _ROW_TAIL.size == _ROW_SIZE
+
+
+@dataclass(frozen=True)
+class FileLayout:
+    """One documented File Layout and Employee Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    ability_slots: int
+    # Counted lists: sailors, then First Mates from Layout 2 on.
+    list_count: int
+    # The block between the last list and the string table. Its fields are not decoded.
+    unknown_block_size: int
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+    @property
+    def tail_offset(self) -> int:
+        return _ROW_HEAD.size + self.ability_slots * _ABILITY.size
+
+    @property
+    def row_size(self) -> int:
+        return self.tail_offset + _ROW_TAIL.size
+
+
+# Newest first. By client 2882 rows had 19 ability slots, the First Mate list
+# and a 64-byte block. Clients 2743 to 2872 fit neither layout.
+LAYOUTS = (
+    FileLayout(2, ability_slots=19, list_count=2, unknown_block_size=64, clients=(ClientRange(2882),)),
+    FileLayout(1, ability_slots=17, list_count=1, unknown_block_size=40, clients=(ClientRange(1340, 2736),)),
+)
+assert [layout.row_size for layout in LAYOUTS] == [130, 120]
 
 # Three of the 19 slots carry this type, one past the highest used type, with value 0.
 _UNUSED_ABILITY_TYPE = 19
@@ -51,10 +84,10 @@ STAT_FIELDS: dict[int, str] = {
 }
 
 
-def _abilities(data: bytes, row_at: int) -> list[tuple[int, int]]:
+def _abilities(data: bytes, row_at: int, layout: FileLayout) -> list[tuple[int, int]]:
     """Non-zero `(type, value)` pairs in slot order; unused and zero slots are left out."""
     pairs: list[tuple[int, int]] = []
-    for slot in range(_ABILITY_SLOTS):
+    for slot in range(layout.ability_slots):
         kind, value = _ABILITY.unpack_from(data, row_at + _ROW_HEAD.size + slot * _ABILITY.size)
         if kind != _UNUSED_ABILITY_TYPE and value:
             pairs.append((kind, value))
@@ -79,15 +112,15 @@ def _ability_fields(pairs: list[tuple[int, int]]) -> dict:
     }
 
 
-def _parse_row(data: bytes, row_at: int, strings: list[str]) -> dict:
+def _parse_row(data: bytes, row_at: int, strings: list[str], layout: FileLayout) -> dict:
     job, level, employee_key = _ROW_HEAD.unpack_from(data, row_at)
     (
         weight, cabin_cost, appetite, max_condition, unknown_74,
         icon_index, character_id, tail_employee_key, _padding,
-    ) = _ROW_TAIL.unpack_from(data, row_at + _TAIL_OFFSET)
+    ) = _ROW_TAIL.unpack_from(data, row_at + layout.tail_offset)
     if tail_employee_key != employee_key:
         raise ValueError(
-            f"employeestaticstatus.bss row at 0x{row_at:X} repeats key "
+            f"{FILE_NAME} row at 0x{row_at:X} repeats key "
             f"{tail_employee_key}, expected {employee_key}"
         )
     return {
@@ -97,7 +130,7 @@ def _parse_row(data: bytes, row_at: int, strings: list[str]) -> dict:
         "character_id": character_id,
         "icon_index": icon_index,
         "icon_path": string_at(strings, icon_index),
-        **_ability_fields(_abilities(data, row_at)),
+        **_ability_fields(_abilities(data, row_at, layout)),
         "weight": weight,
         "cabin_cost": cabin_cost,
         "appetite": appetite,
@@ -107,26 +140,33 @@ def _parse_row(data: bytes, row_at: int, strings: list[str]) -> dict:
 
 
 def parse_employeestaticstatus_records(data: bytes) -> list[dict]:
-    """Every row of both lists in file order, icons resolved.
+    """Every row of every list in file order, icons resolved, read with the
+    first layout (in client order) whose lists and block end where the string
+    table starts.
 
-    Raises ValueError on a bad magic, or when the lists plus the 64-byte block
-    do not end where the string table starts: then the row size has changed
-    and every field is suspect.
+    Raises ValueError on a bad magic, or naming where each layout broke when
+    none fits: then the row size has changed and every field is suspect.
     """
-    if len(data) < len(_MAGIC) + _COUNT_SIZE + TRAILER_SIZE or data[:4] != _MAGIC:
-        raise ValueError("employeestaticstatus.bss has invalid magic.")
-
+    check_pabr(data, FILE_NAME)
     strings = read_string_table(data)
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_lists(data, strings, layout))
+
+
+def _parse_lists(data: bytes, strings: list[str], layout: FileLayout) -> list[dict]:
+    """Every row under `layout`. Raises ValueError where the layout breaks."""
     records: list[dict] = []
-    pos = len(_MAGIC)
-    for _ in range(_LIST_COUNT):
+    pos = _MAGIC_SIZE
+    for _ in range(layout.list_count):
+        if pos + _COUNT_SIZE > len(data):
+            raise ValueError(f"{FILE_NAME} list count at 0x{pos:X} is past the end of the file")
         count = u32(data, pos)
         pos += _COUNT_SIZE
-        rows_end = pos + count * _ROW_SIZE
+        rows_end = pos + count * layout.row_size
         if rows_end > len(data):
-            raise ValueError(f"employeestaticstatus.bss declares {count} rows past the end of the file")
-        records.extend(_parse_row(data, row_at, strings) for row_at in range(pos, rows_end, _ROW_SIZE))
+            raise ValueError(f"{FILE_NAME} declares {count} rows past the end of the file")
+        rows = range(pos, rows_end, layout.row_size)
+        records.extend(_parse_row(data, row_at, strings, layout) for row_at in rows)
         pos = rows_end
 
-    check_rows_end(data, pos + _UNKNOWN_BLOCK_SIZE, "employeestaticstatus.bss rows")
+    check_rows_end(data, pos + layout.unknown_block_size, f"{FILE_NAME} rows")
     return records

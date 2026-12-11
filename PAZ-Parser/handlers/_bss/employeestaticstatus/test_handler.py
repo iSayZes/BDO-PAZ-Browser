@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.case_input import CaseInput
 from tests.framework import (
     DeclaredCountTest,
@@ -133,3 +134,40 @@ def test_stat_and_weight_text() -> None:
 def test_bad_magic_raises() -> None:
     with pytest.raises(ValueError, match="invalid magic"):
         parse_employeestaticstatus_records(b"XXXX" + bytes(16))
+
+
+# Layout 1 (client 1784): 17 ability slots, no First Mate list, a 40-byte block.
+_LAYOUT_1_SLOTS = 17
+_LAYOUT_1_BLOCK_SIZE = 40
+_PACUNA = 23
+_PACUNA_CHARACTER = 59228
+
+
+def _layout_1_file(endurance: int) -> bytes:
+    """One 120-byte Layout 1 sailor row with `endurance` in slot 0, the block, one icon path and the trailer."""
+    slots = [(6, endurance)] + [(19, 0)] * (_LAYOUT_1_SLOTS - 1)
+    row = struct.pack("<BHH", 0, 1, _PACUNA)
+    row += b"".join(struct.pack("<BI", kind, value) for kind, value in slots)
+    row += struct.pack("<IIIIIIHHH", 1_000_000, 5, 80, 46, 5, 0, _PACUNA_CHARACTER, _PACUNA, 0)
+    rows_end = 8 + len(row) + _LAYOUT_1_BLOCK_SIZE
+    icon = f"{_ICON_FOLDER}Employee_{_PACUNA_CHARACTER}.dds".encode("utf-16-le")
+    table = struct.pack("<IBI", 1, 1, len(icon)) + icon
+    return b"PABR" + struct.pack("<I", 1) + row + bytes(_LAYOUT_1_BLOCK_SIZE) + table + struct.pack("<II", rows_end, 0)
+
+
+def test_layout_1_reads_a_120_byte_row_and_no_first_mate_list() -> None:
+    (record,) = parse_employeestaticstatus_records(_layout_1_file(5000))
+
+    assert (record["employee_key"], record["level"], record["character_id"]) == (_PACUNA, 1, _PACUNA_CHARACTER)
+    assert (record["endurance"], record["max_condition"]) == (5000, 46)
+    assert record["icon_path"] == f"{_ICON_FOLDER}Employee_{_PACUNA_CHARACTER}.dds"
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    data = bytearray(_layout_1_file(5000))
+    # A second row the file does not hold: no layout's lists end at the string table.
+    struct.pack_into("<I", data, 4, 2)
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_employeestaticstatus_records(bytes(data))

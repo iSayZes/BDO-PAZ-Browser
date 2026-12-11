@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -154,3 +155,28 @@ def test_parser_rejects_a_row_cut_short() -> None:
     data = struct.pack("<I", 1) + _row(_EPHERIA_CARAVEL, "")[:-1]
     with pytest.raises(ValueError):
         parse_employeecharactership_records(data)
+
+
+def _layout_1_row(character_key: int, condition: str) -> bytes:
+    """A Layout 1 row: the Layout 2 row, then the copies of the two recovery prices."""
+    return _row(character_key, condition) + struct.pack("<ff", 0.6, 1000.0)
+
+
+def test_layout_1_reads_the_two_f32_after_the_condition() -> None:
+    (record,) = parse_employeecharactership_records(struct.pack("<I", 1) + _layout_1_row(_EPHERIA_CARAVEL, ""))
+
+    assert record["character_key"] == _EPHERIA_CARAVEL
+    assert (record["unknown_tail_00"], record["unknown_tail_04"]) == (0.6, 1000.0)
+
+
+def test_layout_2_rows_have_no_tail() -> None:
+    (record,) = parse_employeecharactership_records(struct.pack("<I", 1) + _row(_EPHERIA_CARAVEL, ""))
+
+    assert (record["unknown_tail_00"], record["unknown_tail_04"]) == (None, None)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_employeecharactership_records(struct.pack("<I", 1) + _layout_1_row(_EPHERIA_CARAVEL, "") + b"\x00")

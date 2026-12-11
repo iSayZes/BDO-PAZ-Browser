@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from _common.lookup_index import IndexKind
+from .parser import parse_plantzone_records
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -137,3 +140,26 @@ def test_plantzone_dbss(spec: Any, plantzone_result: HandlerResult) -> None:
 @pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)
 def test_plantzoneoffset_dbss(spec: Any, offset_result: HandlerResult) -> None:
     offset_result.check(spec)
+
+
+def _layout_1_files(record_id: int, production_key: int) -> tuple[bytes, bytes]:
+    """`plantzone.dbss` with one 27-byte Layout 1 record, and its offset table."""
+    record = struct.pack("<IIIHBHHIHH", record_id, 2, 0, 2, 3, 101, 201, 1, production_key, 0)
+    offsets = struct.pack("<IIII", 1, record_id, 4, len(record))
+    return struct.pack("<I", 1) + record, offsets
+
+
+def test_layout_1_has_no_worker_species() -> None:
+    (record,) = parse_plantzone_records(*_layout_1_files(201, 1084))
+
+    assert (record["record_id"], record["production_key"], record["work_ani_type"]) == (201, 1084, 3)
+    assert record["worker_species"] is None
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    data, offsets = _layout_1_files(201, 1084)
+    set_handler_client(1784)
+
+    # One byte past the 27-byte record: neither layout ends there.
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_plantzone_records(data + bytes(1), offsets[:-4] + struct.pack("<I", 28))

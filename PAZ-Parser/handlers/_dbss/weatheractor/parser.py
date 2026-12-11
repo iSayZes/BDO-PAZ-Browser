@@ -4,15 +4,21 @@ A u32 row count, then 75-byte rows with no `PABR` magic and no string
 table: a u16 key, the character key, the weather type, the radius, rain,
 cloud and damage values, a skill key with its apply rate, and a few fields
 whose meaning is open. `weatheractoroffset.dbss`
-points 2 bytes into each row, past its key. Layout in
-docs/file-formats/dbss/weatheractor_dbss.md.
+points 2 bytes into each row, past its key. That is Layout 2 (client 1790
+on). Layout 1 (clients 1529 to 1784) holds 4 bytes (`unknown_old_2a`) where
+Layout 2 holds `unknown_2a`, `unknown_2e` and `unknown_32`, a 59-byte row.
+Nothing in the file names its layout, so it is read with the first layout,
+in client order, whose rows end at the last byte. A field the layout lacks
+is None. Layouts in docs/file-formats/dbss/weatheractor_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
 
 
 # gc::EWeatherType member names of the 2016 client (eWeatherType_ prefix
@@ -23,8 +29,7 @@ FILE_NAME = "weatheractor.dbss"
 OFFSET_FILE = "weatheractoroffset.dbss"
 
 _COUNT_SIZE = 4
-_ROW = struct.Struct("<HBHB7fIIIf12sHfH4sB")
-_FIELDS = (
+_HEAD_FIELDS = (
     "key",
     "unknown_02",
     "character_key",
@@ -38,33 +43,68 @@ _FIELDS = (
     "push_pull_speed",
     "skill_key",
     "skill_apply_rate",
-    "unknown_2a",
-    "unknown_2e",
-    "unknown_32",
-    "unknown_3e",
-    "unknown_40",
-    "unknown_44",
-    "unknown_46",
-    "unknown_4a",
 )
+_TAIL_FIELDS = ("unknown_3e", "unknown_40", "unknown_44", "unknown_46", "unknown_4a")
+_HEAD = "<HBHB7fII"
+_TAIL = "HfH4sB"
+
+
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    row: struct.Struct
+    fields: tuple[str, ...]
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 1790 replaced the 4 bytes after skill_apply_rate with 20.
+LAYOUTS = (
+    RowLayout(
+        2,
+        struct.Struct(_HEAD + "If12s" + _TAIL),
+        (*_HEAD_FIELDS, "unknown_2a", "unknown_2e", "unknown_32", *_TAIL_FIELDS),
+        (ClientRange(1790),),
+    ),
+    RowLayout(
+        1,
+        struct.Struct(_HEAD + "4s" + _TAIL),
+        (*_HEAD_FIELDS, "unknown_old_2a", *_TAIL_FIELDS),
+        (ClientRange(1529, 1784),),
+    ),
+)
+assert [layout.row.size for layout in LAYOUTS] == [75, 59]
+# Every field of any layout, so each record has the same keys.
+_FIELDS = (*_HEAD_FIELDS, "unknown_old_2a", "unknown_2a", "unknown_2e", "unknown_32", *_TAIL_FIELDS)
 
 
 def parse_weatheractor_records(data: bytes) -> list[dict]:
-    """Every row, in file order; byte runs become hex text.
+    """Every row, in file order, read with the first layout (in client order)
+    whose rows end at the last byte. Byte runs become hex text.
 
-    Raises ValueError when the file is not exactly the count and its rows.
+    Raises ValueError, naming where each layout broke, when none fits.
     """
     if len(data) < _COUNT_SIZE:
         raise ValueError(f"{FILE_NAME} is too short to hold its row count")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
 
+
+def _read_rows(data: bytes, layout: RowLayout) -> list[dict]:
+    """Every row under `layout`. Raises ValueError when the file is not exactly the count and its rows."""
     count = u32(data, 0)
-    expected_size = _COUNT_SIZE + count * _ROW.size
+    expected_size = _COUNT_SIZE + count * layout.row.size
     if len(data) != expected_size:
         raise ValueError(
             f"{FILE_NAME} declares {count:,} rows ({expected_size:,} bytes) but holds {len(data):,} bytes"
         )
-
+    empty = dict.fromkeys(_FIELDS)
     return [
-        {field: value.hex() if isinstance(value, bytes) else value for field, value in zip(_FIELDS, row)}
-        for row in _ROW.iter_unpack(data[_COUNT_SIZE:])
+        {
+            **empty,
+            **{field: value.hex() if isinstance(value, bytes) else value for field, value in zip(layout.fields, row)},
+        }
+        for row in layout.row.iter_unpack(data[_COUNT_SIZE:])
     ]

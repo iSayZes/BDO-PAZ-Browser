@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 3 | `f64fa6aded8f`  |
 | 3483   | Layout 3 | `f64fa6aded8f`  |
 | 3482   | Layout 3 | `f64fa6aded8f`  |
 | 3474   | Layout 3 | `f64fa6aded8f`  |
@@ -611,8 +612,11 @@ changed since.
 - No client Lua file of client 3482 names the table or a `BGM_STATE_*`
   string; the client code reads it.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/client_tables.py`, with
-  the event name.
+  this file with the layouts in `_bss/pabr_values/client_tables.py`, with
+  the event name. It reads every layout, trying first the one whose
+  Versions range holds the client. The columns are those of Layout 3, so
+  the bank name, `music_index` and `client_type` of the older layouts
+  stay in the records only.
 
 ## Open Questions
 

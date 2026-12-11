@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 5             | `02782f01cf71`  |
 | 3483   | Layout 5             | `02782f01cf71`  |
 | 3482   | Layout 5             | `02782f01cf71`  |
 | 3474   | Layout 5             | `02782f01cf71`  |
@@ -683,7 +684,8 @@ client 1784 and have no source; `unknown_51` is a u8 on clients 2313 to
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/siegeobject_tables.py`:
   one row with every named field and the outfit item with its icon and
-  name. It reads Layout 5 only.
+  name. It reads every layout, trying first the one whose Versions range
+  holds the client.
 
 ## Open Questions
 

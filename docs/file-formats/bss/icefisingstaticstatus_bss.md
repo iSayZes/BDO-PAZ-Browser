@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 2 | `e1d0c8f03c81`  |
 | 3483   | Layout 2 | `e1d0c8f03c81`  |
 | 3482   | Layout 2 | `e1d0c8f03c81`  |
 | 3474   | Layout 2 | `e1d0c8f03c81`  |
@@ -650,8 +651,9 @@ client files store `10` where the sheet has `10000` and `3` where it has
 
 - `icefising` is the client's spelling.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/lifeskill_tables.py`, one
-  row per mini-game group.
+  this file with the layouts in `_bss/pabr_values/lifeskill_tables.py`,
+  one row per mini-game group. It reads both layouts, trying first the one
+  whose Versions range holds the client.
 
 ## Open Questions
 

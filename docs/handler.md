@@ -2151,7 +2151,13 @@ A PABR value table (`_bss/pabr_values/`) lists its older layouts in
 `ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
 fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in
 `siege_tables.py`); a field a newer layout adds is missing from the records
-an older layout reads, and its cells show empty.
+an older layout reads, and its cells show empty. The columns are the newest
+layout's, so a field only an older layout has stays in the records without a
+column. `without_fields` and `fields_through` (`layout.py`) build an older
+layout's fields from a newer one's by field name (`greatseaoption.bss` in
+`greatsea_tables.py`). `test_older_layouts_take_older_client_ranges` in
+`_bss/pabr_values/test_handler.py` fails when an older layout's range does not
+end before the next newer one starts.
 `itemenchant.dbss` tries each layout on its first eight base blocks instead of
 the whole 194 MB file, then reads every block with the one that fits
 (`_dbss/itemenchant/layouts.py`); its lookup index builders pick the layout the

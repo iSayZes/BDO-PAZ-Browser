@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 2 | `2db35a81d57d`  |
 | 3483   | Layout 2 | `2db35a81d57d`  |
 | 3482   | Layout 2 | `2db35a81d57d`  |
 | 3474   | Layout 2 | `2db35a81d57d`  |
@@ -577,7 +578,9 @@ of every group, so it does not place the flag.
 - The cooldown lengths (`ReuseCycle` on the sheet) stay in the skill
   tables; this file holds none.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/world_tables.py`.
+  this file with the layouts in `_bss/pabr_values/world_tables.py`. It
+  reads both layouts, trying first the one whose Versions range holds the
+  client.
 
 ## Open Questions
 

@@ -10,7 +10,10 @@ the sheets of a private server's `DataSheets.bexcel` on client 1784
 
 from __future__ import annotations
 
-from .layout import RowCount, ValueField, ValueTable, unknown_fields
+from dataclasses import replace
+
+from _common.client_versions import ClientRange
+from .layout import Framing, RowCount, ValueField, ValueTable, unknown_fields
 from .names import map_color_text
 from .server_names import light_user_reward_text
 
@@ -21,16 +24,35 @@ LIGHT_USER_REWARD_SLOTS = 10
 _LIGHT_USER_REWARD = "qI"
 
 
-def _bitmap_drop_table(file_name: str) -> ValueTable:
-    """A colour key of a server bitmap and its unread drop bytes (waterinfo_bss.md, undergroundinfo_bss.md)."""
+def _bitmap_drop_layout(
+    file_name: str, drop_bytes: str, clients: ClientRange, framing: Framing = Framing.PABR
+) -> ValueTable:
+    """A colour key of a server bitmap and `drop_bytes` unread drop bytes."""
     return ValueTable(
         file_name,
         (
             ValueField("color_key", "3s", "color", display=map_color_text),
-            *unknown_fields((0x03, "B"), (0x04, "8s")),
+            *unknown_fields((0x03, "B"), (0x04, drop_bytes)),
         ),
         RowCount.COUNTED,
+        framing,
         count_key="colors",
+        clients=(clients,),
+    )
+
+
+def _bitmap_drop_table(file_name: str) -> ValueTable:
+    """The layouts of waterinfo_bss.md, which undergroundinfo_bss.md shares.
+
+    Layout 2 has six drop bytes, and Layout 1 is the Layout 2 rows with no
+    PABR magic, string table or trailer.
+    """
+    return replace(
+        _bitmap_drop_layout(file_name, "8s", ClientRange(2726)),
+        older_layouts=(
+            _bitmap_drop_layout(file_name, "6s", ClientRange(805, 2717)),
+            _bitmap_drop_layout(file_name, "6s", ClientRange(435, 794), Framing.BARE),
+        ),
     )
 
 

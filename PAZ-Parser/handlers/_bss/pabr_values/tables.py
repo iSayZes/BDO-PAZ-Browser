@@ -7,6 +7,9 @@ The layout types are in `layout.py`. Each file's doc is
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.rate import rate_percent
 from _common.town import town_name
@@ -62,6 +65,19 @@ __all__ = [
 # The SiegeStage_0 to SiegeStage_6 columns of siegemercenarylimitcount.bss.
 SIEGE_STAGE_COUNT = 7
 
+
+# musicoption_bss.md: Layout 2 adds unknown_08 after the distance.
+_MUSIC_OPTION_LAYOUT_1 = ValueTable(
+    "musicoption.bss",
+    (ValueField("playable_distance", "f", "playableDistance"),),
+    clients=(ClientRange(1348, 2372),),
+)
+_MUSIC_OPTION = replace(
+    _MUSIC_OPTION_LAYOUT_1,
+    fields=(*_MUSIC_OPTION_LAYOUT_1.fields, ValueField("unknown_08", "8s")),
+    clients=(ClientRange(2378),),
+    older_layouts=(_MUSIC_OPTION_LAYOUT_1,),
+)
 
 
 VALUE_TABLES: tuple[ValueTable, ...] = (
@@ -130,10 +146,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         ),
         framing=Framing.BARE,
     ),
-    ValueTable(
-        "musicoption.bss",
-        (ValueField("playable_distance", "f", "playableDistance"), ValueField("unknown_08", "8s")),
-    ),
+    _MUSIC_OPTION,
     ValueTable(
         "othertownnotmovableitem.bss",
         (

@@ -9,6 +9,9 @@ and `Leddevice`). `weburl.bss` has rows of its own size and its own handler
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+from _common.client_versions import ClientRange
 from .client_names import rgb_text
 from .fields import CHARACTER_KEY
 from .layout import RowCount, TextRef, ValueField, ValueTable
@@ -21,6 +24,77 @@ def _text(name: str, column: str) -> ValueField:
 
 # The row key of the two background music tables (bgmstate_bss.md, bgmstatesa_bss.md).
 _BGM_INDEX = ValueField("index", "H", "index")
+_BGM_EVENT_NAME = _text("event_name", "eventName")
+_BGM_PROCESSOR_TYPE = ValueField("processor_type", "B", "processorType")
+_BGM_LOBBY_MODE = ValueField("lobby_mode", "B", "lobbyMode")
+_BGM_GAME_CONDITION = _text("game_condition", "gameCondition")
+# The fields the older layouts of both tables have and the newest lack. The
+# handler shows the newest layout's columns, so these get none.
+_BGM_BANK_NAME = ValueField("bank_name_ref", "I", text=TextRef("bank_name"))
+_BGM_MUSIC_INDEX = ValueField("music_index", "I")
+
+
+def _bgm_table(
+    file_name: str, fields: tuple[ValueField, ...], count_key: str, clients: ClientRange
+) -> ValueTable:
+    return ValueTable(
+        file_name,
+        fields,
+        RowCount.COUNTED,
+        count_key=count_key,
+        first_fields=(_BGM_INDEX.name,),
+        clients=(clients,),
+    )
+
+
+# Layout 2 stores the key first and the bank name and music index next to
+# the event name, and Layout 1 has client_type and no music_index.
+_BGM_STATE = replace(
+    _bgm_table(
+        "bgmstate.bss",
+        (_BGM_EVENT_NAME, ValueField("unknown_04", "I"), _BGM_INDEX, _BGM_PROCESSOR_TYPE, _BGM_LOBBY_MODE),
+        "bgmStates",
+        ClientRange(1886),
+    ),
+    older_layouts=(
+        _bgm_table(
+            "bgmstate.bss",
+            (_BGM_INDEX, _BGM_PROCESSOR_TYPE, _BGM_LOBBY_MODE, _BGM_BANK_NAME, _BGM_EVENT_NAME, _BGM_MUSIC_INDEX),
+            "bgmStates",
+            ClientRange(1267, 1881),
+        ),
+        _bgm_table(
+            "bgmstate.bss",
+            (
+                _BGM_INDEX,
+                ValueField("client_type", "B"),
+                _BGM_PROCESSOR_TYPE,
+                _BGM_LOBBY_MODE,
+                _BGM_BANK_NAME,
+                _BGM_EVENT_NAME,
+            ),
+            "bgmStates",
+            ClientRange(1250, 1261),
+        ),
+    ),
+)
+# Layout 1 stores the key first, with the bank name and music index.
+_BGM_STATE_SA = replace(
+    _bgm_table(
+        "bgmstatesa.bss",
+        (_BGM_EVENT_NAME, ValueField("unknown_04", "I"), _BGM_GAME_CONDITION, _BGM_INDEX),
+        "gameConditions",
+        ClientRange(1886),
+    ),
+    older_layouts=(
+        _bgm_table(
+            "bgmstatesa.bss",
+            (_BGM_INDEX, _BGM_BANK_NAME, _BGM_EVENT_NAME, _BGM_MUSIC_INDEX, _BGM_GAME_CONDITION),
+            "gameConditions",
+            ClientRange(1267, 1881),
+        ),
+    ),
+)
 
 
 CLIENT_TABLES: tuple[ValueTable, ...] = (
@@ -34,31 +108,8 @@ CLIENT_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
         count_key="lobbyCharacters",
     ),
-    ValueTable(
-        "bgmstate.bss",
-        (
-            _text("event_name", "eventName"),
-            ValueField("unknown_04", "I"),
-            _BGM_INDEX,
-            ValueField("processor_type", "B", "processorType"),
-            ValueField("lobby_mode", "B", "lobbyMode"),
-        ),
-        RowCount.COUNTED,
-        count_key="bgmStates",
-        first_fields=(_BGM_INDEX.name,),
-    ),
-    ValueTable(
-        "bgmstatesa.bss",
-        (
-            _text("event_name", "eventName"),
-            ValueField("unknown_04", "I"),
-            _text("game_condition", "gameCondition"),
-            _BGM_INDEX,
-        ),
-        RowCount.COUNTED,
-        count_key="gameConditions",
-        first_fields=(_BGM_INDEX.name,),
-    ),
+    _BGM_STATE,
+    _BGM_STATE_SA,
     ValueTable(
         "sha_weburl.bss",
         (

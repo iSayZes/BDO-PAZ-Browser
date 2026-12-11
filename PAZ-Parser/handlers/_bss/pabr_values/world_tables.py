@@ -9,7 +9,10 @@ sheets on client 1784.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from _common.character import character_name
+from _common.client_versions import ClientRange
 from _common.item_key import item_key_icon_path, item_key_text_tagged, item_name_tagged
 from _common.knowledge import knowledge_name
 from _common.node import node_name
@@ -40,31 +43,67 @@ def _rewards(name: str, column: str) -> ValueField:
     return ValueField(name, _REWARD_ENTRY, column, display=reward_entry_text, is_counted_list=True)
 
 
+# The BatchSummonMonsterStaticStatus members of a private server on client 1784.
+_BATCH_SUMMON_FIELDS: tuple[ValueField, ...] = (
+    ValueField("summon_key", "I", "summonKey"),
+    ValueField(
+        "item_key",
+        "I",
+        "summonItemId",
+        NameLookup("item_name", "summonItem", item_name_tagged, is_tagged=True),
+        IconLookup("icon_path", "icon", item_icon_path),
+    ),
+    ValueField("summon_level", "I", "summonLevel"),
+    ValueField("added_dd", "f", "addedDd"),
+    ValueField("added_pv", "f", "addedPv"),
+    ValueField("added_dv", "f", "addedDv"),
+    ValueField("added_hit", "f", "addedHit"),
+    ValueField("added_hp", "f", "addedHp"),
+)
+_BATCH_SUMMON_CHARACTER = ValueField(
+    "character_key", "H", "monsterId", NameLookup("character_name", "monster", character_name)
+)
+# Layout 2 has an f32 after added_hp, and Layout 1 a u32 equal to the row
+# count before it (bdobatchsummonmonsterss_bss.md).
+_BATCH_SUMMON_LAYOUT_2 = ValueTable(
+    "bdobatchsummonmonsterss.bss",
+    (*_BATCH_SUMMON_FIELDS, ValueField("unknown_after_added_hp", "f"), _BATCH_SUMMON_CHARACTER),
+    RowCount.COUNTED,
+    clients=(ClientRange(1762, 2932),),
+)
+_BATCH_SUMMON = replace(
+    _BATCH_SUMMON_LAYOUT_2,
+    fields=(*_BATCH_SUMMON_FIELDS, _BATCH_SUMMON_CHARACTER),
+    clients=(ClientRange(2935),),
+    older_layouts=(
+        _BATCH_SUMMON_LAYOUT_2,
+        replace(_BATCH_SUMMON_LAYOUT_2, head=unknown_fields((0x04, "I")), clients=(ClientRange(1743, 1759),)),
+    ),
+)
+
+_IS_EXPIRED_IN_OFFLINE = ValueField("is_expired_in_offline", "B", "isExpiredInOffline")
+# Layout 1 has a u16 key and a u16 after the rows (reusegroup_bss.md).
+_REUSE_GROUP_LAYOUT_1 = ValueTable(
+    "reusegroup.bss",
+    (ValueField("reuse_group", "H", "reuseGroup"), _IS_EXPIRED_IN_OFFLINE),
+    RowCount.COUNTED,
+    count_key="reuseGroups",
+    tail=(ValueField("unknown_after_rows", "H"),),
+    clients=(ClientRange(1187, 3235),),
+)
+_REUSE_GROUP = replace(
+    _REUSE_GROUP_LAYOUT_1,
+    fields=(ValueField("reuse_group", "I", "reuseGroup"), _IS_EXPIRED_IN_OFFLINE),
+    tail=(),
+    clients=(ClientRange(3242),),
+    older_layouts=(_REUSE_GROUP_LAYOUT_1,),
+)
+
+
 WORLD_TABLES: tuple[ValueTable, ...] = (
     ValueTable("monstermanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"), (0x06, "I"))), RowCount.COUNTED),
     ValueTable("monsterselfmanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"))), RowCount.COUNTED),
-    # The BatchSummonMonsterStaticStatus members of a private server on client 1784.
-    ValueTable(
-        "bdobatchsummonmonsterss.bss",
-        (
-            ValueField("summon_key", "I", "summonKey"),
-            ValueField(
-                "item_key",
-                "I",
-                "summonItemId",
-                NameLookup("item_name", "summonItem", item_name_tagged, is_tagged=True),
-                IconLookup("icon_path", "icon", item_icon_path),
-            ),
-            ValueField("summon_level", "I", "summonLevel"),
-            ValueField("added_dd", "f", "addedDd"),
-            ValueField("added_pv", "f", "addedPv"),
-            ValueField("added_dv", "f", "addedDv"),
-            ValueField("added_hit", "f", "addedHit"),
-            ValueField("added_hp", "f", "addedHp"),
-            ValueField("character_key", "H", "monsterId", NameLookup("character_name", "monster", character_name)),
-        ),
-        RowCount.COUNTED,
-    ),
+    _BATCH_SUMMON,
     ValueTable(
         "bloodaltar.bss",
         (
@@ -134,13 +173,5 @@ WORLD_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
         count_key="teleports",
     ),
-    ValueTable(
-        "reusegroup.bss",
-        (
-            ValueField("reuse_group", "I", "reuseGroup"),
-            ValueField("is_expired_in_offline", "B", "isExpiredInOffline"),
-        ),
-        RowCount.COUNTED,
-        count_key="reuseGroups",
-    ),
+    _REUSE_GROUP,
 )

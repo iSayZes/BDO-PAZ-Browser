@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 3 | `4b12cd52ee21`  |
 | 3483   | Layout 3 | `4b12cd52ee21`  |
 | 3482   | Layout 3 | `4b12cd52ee21`  |
 | 3474   | Layout 3 | `4b12cd52ee21`  |
@@ -556,5 +557,6 @@ there.
   where the client 1784 sheet has drop IDs `10060` to `10077` and `10881`
   to `10890`, as in `waterinfo.bss`.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/server_tables.py`,
-  `color_key` as `rrggbb`.
+  this file with the layouts in `_bss/pabr_values/server_tables.py`,
+  `color_key` as `rrggbb`. It reads every layout, trying first the one
+  whose Versions range holds the client.

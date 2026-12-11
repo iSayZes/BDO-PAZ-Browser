@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 3 | `64a9d5cc85d6`  |
 | 3483   | Layout 3 | `64a9d5cc85d6`  |
 | 3482   | Layout 3 | `64a9d5cc85d6`  |
 | 3474   | Layout 3 | `64a9d5cc85d6`  |
@@ -599,8 +600,9 @@ the same four colours and drop IDs.
   `gc::BitmapDropInfo` (`_colorKey`, `_dropItemKey`) after it. On clients
   508, 794 and 1784 the six bytes are `0` on every row.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/server_tables.py`,
-  `color_key` as `rrggbb`.
+  this file with the layouts in `_bss/pabr_values/server_tables.py`,
+  `color_key` as `rrggbb`. It reads every layout, trying first the one
+  whose Versions range holds the client.
 
 ## Open Questions
 

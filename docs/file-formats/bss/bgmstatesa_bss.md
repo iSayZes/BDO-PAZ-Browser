@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 2 | `ccce9ebd38aa`  |
 | 3483   | Layout 2 | `ccce9ebd38aa`  |
 | 3482   | Layout 2 | `ccce9ebd38aa`  |
 | 3474   | Layout 2 | `ccce9ebd38aa`  |
@@ -596,8 +597,11 @@ and `unknown_04` is new. Rows `8` to `17` are newer than the sheet.
 - No client Lua file of client 3482 names the table or a
   `Set_State_SA_*` string.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/client_tables.py`, with
-  the event name and the game condition.
+  this file with the layouts in `_bss/pabr_values/client_tables.py`, with
+  the event name and the game condition. It reads every layout, trying
+  first the one whose Versions range holds the client. The columns are
+  those of Layout 2, so the bank name and `music_index` of Layout 1 stay
+  in the records only.
 
 ## Open Questions
 

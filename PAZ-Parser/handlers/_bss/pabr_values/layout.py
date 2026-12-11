@@ -216,3 +216,19 @@ class ValueTable:
 def unknown_fields(*layout: tuple[int, str]) -> tuple[ValueField, ...]:
     """`unknown_<offset>` fields from (offset, format) pairs."""
     return tuple(ValueField(f"unknown_{offset:02x}", fmt) for offset, fmt in layout)
+
+
+def without_fields(fields: tuple[ValueField, ...], *names: str) -> tuple[ValueField, ...]:
+    """`fields` without the named ones, for an older layout that lacks them."""
+    missing = set(names) - {field.name for field in fields}
+    if missing:
+        raise ValueError(f"no field {', '.join(sorted(missing))}")
+    return tuple(field for field in fields if field.name not in names)
+
+
+def fields_through(fields: tuple[ValueField, ...], last: str) -> tuple[ValueField, ...]:
+    """`fields` up to and including `last`, for an older layout whose values end there."""
+    names = [field.name for field in fields]
+    if last not in names:
+        raise ValueError(f"no field {last}")
+    return fields[: names.index(last) + 1]

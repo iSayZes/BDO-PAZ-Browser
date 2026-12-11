@@ -2,11 +2,21 @@
 
 from __future__ import annotations
 
+from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.rate import rate_percent
 from _common.skill import skill_name
 from .fields import CHARACTER_KEY
-from .layout import IconLookup, NameLookup, RowCount, ValueField, ValueTable, unknown_fields
+from .layout import (
+    IconLookup,
+    NameLookup,
+    RowCount,
+    ValueField,
+    ValueTable,
+    fields_through,
+    unknown_fields,
+    without_fields,
+)
 from .names import item_icon_path
 from .siege_names import territory_text
 
@@ -56,6 +66,32 @@ _REVIVE_VALUES: tuple[ValueField, ...] = (
     ValueField("siege_short_distance_revival_avoid", "Q", "shortDistanceRevivalAvoid"),
     *unknown_fields((0x50, "B"), (0x51, "I")),
 )
+# The twelve SiegeOption fields of Layout 2; Layout 1 holds four of them.
+_REVIVE_SHEET_VALUES = fields_through(_REVIVE_VALUES, "siege_short_distance_revival_avoid")
+
+
+def _revive_value(fields: tuple[ValueField, ...], clients: ClientRange) -> ValueTable:
+    return ValueTable("siegerevivevalue.bss", fields, clients=(clients,))
+
+
+# Layout 4 has no unknown_51 and Layout 3 stores it as a u8 (siegerevivevalue_bss.md).
+_REVIVE_VALUE = ValueTable(
+    "siegerevivevalue.bss",
+    _REVIVE_VALUES,
+    clients=(ClientRange(3203),),
+    older_layouts=(
+        _revive_value(without_fields(_REVIVE_VALUES, "unknown_51"), ClientRange(2736, 3193)),
+        _revive_value((*_REVIVE_SHEET_VALUES, *unknown_fields((0x50, "B"), (0x51, "B"))), ClientRange(2122, 2726)),
+        _revive_value(_REVIVE_SHEET_VALUES, ClientRange(1737, 2107)),
+        _revive_value(
+            fields_through(
+                without_fields(_REVIVE_SHEET_VALUES, "major_siege_recovery_revival_time"),
+                "siege_resource_revival_time",
+            ),
+            ClientRange(1391, 1659),
+        ),
+    ),
+)
 
 
 SIEGE_OBJECT_TABLES: tuple[ValueTable, ...] = (
@@ -69,7 +105,7 @@ SIEGE_OBJECT_TABLES: tuple[ValueTable, ...] = (
         (_TERRITORY_KEY, *_POSITION, *unknown_fields((0x0E, "f"))),
         RowCount.COUNTED,
     ),
-    ValueTable("siegerevivevalue.bss", _REVIVE_VALUES),
+    _REVIVE_VALUE,
     ValueTable(
         "siegeangerskill.bss",
         (

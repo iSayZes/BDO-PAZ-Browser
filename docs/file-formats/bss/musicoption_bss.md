@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 2 | `ef329a9952ab`  |
 | 3483   | Layout 2 | `ef329a9952ab`  |
 | 3482   | Layout 2 | `ef329a9952ab`  |
 | 3474   | Layout 2 | `ef329a9952ab`  |
@@ -559,8 +560,8 @@ float, and the client 1784 file is the Layout 1 file above with f32
 - The same workbook holds `MusicLevel` (`MusicLevel`, `MusicLevelEXPTable`,
   `IncreasingBarNumber`, `IncreasingNoteNumber`, `MusicRank`).
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews this
-  file with the shared layout table in `_bss/pabr_values/tables.py`. It reads
-  the newest layout and rejects the 20-byte Layout 1 file.
+  file with the layouts in `_bss/pabr_values/tables.py`. It reads both
+  layouts, trying first the one whose Versions range holds the client.
 
 ## Open Questions
 

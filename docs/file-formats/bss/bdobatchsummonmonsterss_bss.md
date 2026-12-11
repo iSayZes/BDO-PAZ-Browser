@@ -35,6 +35,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 3 | `bd2fee4aba33`  |
 | 3483   | Layout 3 | `bd2fee4aba33`  |
 | 3482   | Layout 3 | `bd2fee4aba33`  |
 | 3474   | Layout 3 | `bd2fee4aba33`  |
@@ -612,7 +613,9 @@ not in the client file.
   to 3 of `41583` summon Ancient Relic Crystal `22649`, levels 4 and 5 the
   Ancient Relic Crystal `22600`.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/world_tables.py`.
+  this file with the layouts in `_bss/pabr_values/world_tables.py`. It
+  reads every layout, trying first the one whose Versions range holds the
+  client.
 
 ## Open Questions
 

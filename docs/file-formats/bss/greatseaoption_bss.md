@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 5 | `f9c2854dd891`  |
 | 3483   | Layout 5 | `f9c2854dd891`  |
 | 3482   | Layout 5 | `f9c2854dd891`  |
 | 3474   | Layout 5 | `f9c2854dd891`  |
@@ -736,7 +737,8 @@ fields keep their `unknown_` names (see Open Questions).
   `ship_management_range` rises from `15000` to `20000` (client 3283).
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/greatsea_tables.py`: one
-  row with every named field. It reads Layout 5 only.
+  row with every named field. It reads every layout, trying first the one
+  whose Versions range holds the client.
 
 ## Open Questions
 

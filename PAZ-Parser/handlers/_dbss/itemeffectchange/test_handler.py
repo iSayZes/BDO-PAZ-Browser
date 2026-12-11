@@ -27,12 +27,17 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_itemeffectchange_records, pars
 
 _COUNT_SIZE = 4
 _INDEX_GROUP_HEAD_SIZE = 8
-_INDEX_ROW_SIZE = 12
 _ENTRY_HEAD = struct.Struct("<IBQ")
+# Layout 1 (clients 1276 to 3381) stores mesh_key as a u16 in both files.
+_LAYOUT_1_ENTRY_HEAD = struct.Struct("<HBQ")
+_LAYOUT_1_INDEX_GROUP_HEAD = struct.Struct("<IH")
+_INDEX_ROW = struct.Struct("<III")
 # A one-handed sword mesh: the EffectsChange sheet of client 1784 gives it 21
 # levels with this model at level 0.
 _SWORD_MESH = 336000
 _SWORD_MODEL = "1_pc/1_phm/weapon/1_onehandsword/phm_01_ohs_0017_r.pac"
+# Client 1784 stores mesh 336000 as its low 16 bits.
+_SWORD_MESH_LAYOUT_1 = _SWORD_MESH & 0xFFFF
 # Blackstar Longsword wears that mesh as a Warrior (itemenchant.dbss class entry).
 _BLACKSTAR_LONGSWORD = 715001
 _BLACKSTAR_LONGSWORD_NAME = "Blackstar Longsword"
@@ -45,9 +50,9 @@ def _index_rows(companion: str | None = None) -> Callable[[CaseInput], int]:
         raw = source.file(companion)
         (group_count,) = struct.unpack_from("<I", raw, 0)
         body = len(raw) - _COUNT_SIZE - group_count * _INDEX_GROUP_HEAD_SIZE
-        if body % _INDEX_ROW_SIZE:
-            raise AssertionError(f"{body} bytes after the group heads are not whole {_INDEX_ROW_SIZE}-byte rows")
-        return body // _INDEX_ROW_SIZE
+        if body % _INDEX_ROW.size:
+            raise AssertionError(f"{body} bytes after the group heads are not whole {_INDEX_ROW.size}-byte rows")
+        return body // _INDEX_ROW.size
 
     return read
 
@@ -154,3 +159,29 @@ def test_a_small_table_reads_back() -> None:
     ]
     with pytest.raises(ValueError):
         parse_itemeffectchange_records(data + b"\x00")
+
+
+def test_a_layout_1_table_reads_its_u16_mesh_key() -> None:
+    model = _SWORD_MODEL.encode()
+    entry = _LAYOUT_1_ENTRY_HEAD.pack(_SWORD_MESH_LAYOUT_1, 0, len(model)) + model
+    data = struct.pack("<II", 1, 1) + entry
+    assert parse_itemeffectchange_records(data) == [
+        {"mesh_key": _SWORD_MESH_LAYOUT_1, "enchant_level": 0, "entry_count": 1, "mesh_file": _SWORD_MODEL},
+    ]
+
+    group_start = _COUNT_SIZE + _COUNT_SIZE
+    index = (
+        struct.pack("<I", 1)
+        + _LAYOUT_1_INDEX_GROUP_HEAD.pack(1, _SWORD_MESH_LAYOUT_1)
+        + _INDEX_ROW.pack(0, group_start, len(entry))
+    )
+    assert parse_itemeffectchangeoffset_records(index) == [
+        {"mesh_key": _SWORD_MESH_LAYOUT_1, "enchant_level": 0, "offset": group_start, "size": len(entry)},
+    ]
+
+
+def test_groups_that_fit_no_layout_raise() -> None:
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_itemeffectchange_records(struct.pack("<II", 1, 1) + b"\x00")
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_itemeffectchangeoffset_records(struct.pack("<II", 1, 1) + b"\x00")

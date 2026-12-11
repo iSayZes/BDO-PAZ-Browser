@@ -23,6 +23,7 @@ from _bss.deliverer.parser import LAYOUTS as DELIVERER_LAYOUTS
 from _bss.employeeexp.parser import LAYOUTS as EMPLOYEEEXP_LAYOUTS
 from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
 from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
+from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
 from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
@@ -115,6 +116,7 @@ _HANDLER_LAYOUTS = {
     "employeeexp.bss": EMPLOYEEEXP_LAYOUTS,
     "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
     "encyclopedia.bss": ENCYCLOPEDIA_LAYOUTS,
+    "experience.bss": EXPERIENCE_LAYOUTS,
     "exploration.bss": EXPLORATION_LAYOUTS,
     "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,

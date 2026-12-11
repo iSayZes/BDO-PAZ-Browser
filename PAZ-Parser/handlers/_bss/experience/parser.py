@@ -1,69 +1,123 @@
 """`experience.bss`: character level rules per class type and level.
 
-    PABR | class_group* | byte[200] 0 | string table | u32 string_table_start | u32 0
-    class_group = u32 level_count | level_count x 236-byte level record
+    PABR | class_group* | zero run | string table | u32 string_table_start | u32 0
+    class_group = u32 level_count | level_count x level record
 
-There is no group count: the groups fill the space up to 200 zero bytes (one
-stat body) before the string table. Full layout in
-docs/file-formats/bss/experience_bss.md.
+There is no group count: the groups end at the first `level_count` of 0 or at
+the string table, and the bytes left before the string table are 0. Layout 2
+(client 2919 on) has 236-byte level records and a 200-byte zero run. Layout 1
+(clients 1519 to 2891) has 298-byte records with a u8 class type and a
+270-byte stat body, and a zero run of 0 bytes (up to client 2235) or 200 bytes
+(from client 2243). Nothing in the file names its layout, so it is read with
+the first layout, in client order, whose records hold their own class and
+level. Full layout in docs/file-formats/bss/experience_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import checked_string_table_start
 from _common.record_reader import RecordReader
-from .stat_body import STAT_BODY, STAT_BODY_SIZE, stat_fields
+from .stat_body import LAYOUT_1_STAT_BODY, STAT_BODY, stat_fields
 
 
 FILE_NAME = "experience.bss"
 _FIRST_GROUP = 0x04
-# The zero run between the last group and the string table, one stat body long.
-_PADDING_SIZE = STAT_BODY_SIZE
 _COUNT = struct.Struct("<I")
 
-# class_type, level, then 28 zero bytes before the stat body.
-_RECORD_HEAD = struct.Struct("<II28x")
+
+@dataclass(frozen=True)
+class ExperienceLayout:
+    """One documented level record shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # class_type and level, then the bytes before the stat body.
+    head: struct.Struct
+    body: struct.Struct
+    # The sizes the zero run between the last group and the string table takes.
+    zero_runs: tuple[int, ...]
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
 
 
-def _read_record(reader: RecordReader) -> dict:
-    class_type, level = reader.unpack(_RECORD_HEAD)
-    return {"class_type": class_type, "level": level, **stat_fields(reader.unpack(STAT_BODY))}
+# Newest first.
+LAYOUTS = (
+    # u32 class_type, u32 level, u64 unknown_08 and 20 zero bytes.
+    ExperienceLayout(
+        2, struct.Struct("<II28x"), STAT_BODY, (200,), (ClientRange(2919, 3021), ClientRange(3464))
+    ),
+    # u8 class_type, 3 bytes (byte 1 differs from build to build, see the doc),
+    # u32 level, u64 unknown_08 and 12 zero bytes.
+    ExperienceLayout(
+        1, struct.Struct("<B3xI20x"), LAYOUT_1_STAT_BODY, (0, 200), (ClientRange(1519, 2891),)
+    ),
+)
 
 
-def _read_group(reader: RecordReader, class_type: int) -> list[dict]:
-    """The level records of one class group, level 0 first.
+def _read_record(reader: RecordReader, layout: ExperienceLayout) -> dict:
+    class_type, level = reader.unpack(layout.head)
+    return {"class_type": class_type, "level": level, **stat_fields(reader.unpack(layout.body))}
 
-    Raises ValueError when a record names another class or level than its
-    place, which means the record size or the group layout has changed.
+
+def _read_group(reader: RecordReader, layout: ExperienceLayout, level_count: int, index: int) -> list[dict]:
+    """The level records of group `index`, level 0 first.
+
+    Raises ValueError when a record holds another class than the group's
+    first record or another level than its place, which means the record size
+    or the group layout has changed.
     """
-    (level_count,) = reader.unpack(_COUNT)
-    records = [_read_record(reader) for _ in range(level_count)]
+    records = [_read_record(reader, layout) for _ in range(level_count)]
+    class_type = records[0]["class_type"]
     for level, record in enumerate(records):
         if (record["class_type"], record["level"]) != (class_type, level):
             raise ValueError(
-                f"{FILE_NAME} group {class_type} record {level} holds class "
+                f"{FILE_NAME} group {index} record {level} holds class "
                 f"{record['class_type']} level {record['level']}"
             )
     return records
 
 
-def parse_experience_records(data: bytes) -> list[dict]:
-    """Every level record in file order, class type 0 first.
+def _read_groups(data: bytes, table_start: int, layout: ExperienceLayout) -> tuple[list[dict], int]:
+    """Every level record of the groups, and where the groups end.
 
-    Raises ValueError on a missing magic, a group that runs into the zero run
-    before the string table, or groups that stop short of it.
+    Raises ValueError when class types do not rise from group to group.
     """
-    groups_end = checked_string_table_start(data, FILE_NAME) - _PADDING_SIZE
-    if groups_end < _FIRST_GROUP:
-        raise ValueError(f"{FILE_NAME} is too short for its {_PADDING_SIZE}-byte zero run")
-    reader = RecordReader(data, _FIRST_GROUP, groups_end, FILE_NAME)
+    reader = RecordReader(data, _FIRST_GROUP, table_start, FILE_NAME)
     records: list[dict] = []
-    class_type = 0
+    index = 0
     while not reader.at_end():
-        records.extend(_read_group(reader, class_type))
-        class_type += 1
-    if any(data[groups_end:groups_end + _PADDING_SIZE]):
-        raise ValueError(f"{FILE_NAME} has data in the {_PADDING_SIZE} bytes before its string table")
+        (level_count,) = reader.unpack(_COUNT)
+        if level_count == 0:
+            return records, reader.pos - _COUNT.size
+        group = _read_group(reader, layout, level_count, index)
+        index += 1
+        if records and group[0]["class_type"] <= records[-1]["class_type"]:
+            raise ValueError(
+                f"{FILE_NAME} class {group[0]['class_type']} follows class {records[-1]['class_type']}"
+            )
+        records.extend(group)
+    return records, reader.pos
+
+
+def _parse(data: bytes, layout: ExperienceLayout) -> list[dict]:
+    table_start = checked_string_table_start(data, FILE_NAME)
+    records, groups_end = _read_groups(data, table_start, layout)
+    zero_run = table_start - groups_end
+    if zero_run not in layout.zero_runs:
+        raise ValueError(f"{FILE_NAME} groups end {zero_run} bytes before its string table")
+    if any(data[groups_end:table_start]):
+        raise ValueError(f"{FILE_NAME} has data in the {zero_run} bytes before its string table")
     return records
+
+
+def parse_experience_records(data: bytes) -> list[dict]:
+    """Every level record in file order, the lowest class type first, read
+    with the first layout (in client order) that fits.
+
+    Raises ValueError, naming where each layout broke, when none fits.
+    """
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse(data, layout))

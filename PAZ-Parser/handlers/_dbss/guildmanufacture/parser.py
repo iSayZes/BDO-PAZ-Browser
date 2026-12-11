@@ -19,7 +19,7 @@ import struct
 from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 
 
 FILE_NAME = "guildmanufacture.dbss"
@@ -122,10 +122,4 @@ def parse_guildmanufacture_records(data: bytes) -> list[dict]:
     if len(data) < _COUNT_SIZE:
         raise ValueError(f"{FILE_NAME} is too short to hold its row count")
 
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _parse_rows(data, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_rows(data, layout))

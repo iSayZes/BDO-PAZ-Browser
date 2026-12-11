@@ -16,7 +16,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import parse_counted_rows
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 
@@ -42,13 +42,13 @@ _KEY_FIELDS = (KEY_FIELD, "region_key_dup")
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Row shape; `number` is its Layout N in the doc."""
+    """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
     row: struct.Struct
     fields: tuple[str, ...]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -64,13 +64,11 @@ def parse_restrictcontentsregion_records(data: bytes) -> list[dict]:
 
     Layout 1 rows have no `unknown_0c`. Raises ValueError when no layout's rows fill the file.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return parse_counted_rows(data, layout.row, layout.fields, FILE_NAME)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: parse_counted_rows(data, layout.row, layout.fields, FILE_NAME),
+    )
 
 
 def parse_restrictcontentsregionoffset_rows(data: bytes) -> list[PabrOffsetRow]:

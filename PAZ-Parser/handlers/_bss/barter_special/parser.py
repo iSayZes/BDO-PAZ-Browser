@@ -17,8 +17,8 @@ from __future__ import annotations
 import struct
 
 from _bss.barter.exchange import read_exchange
-from _bss.barter.layouts import BarterLayout, barter_layouts, parse_with_layouts
-from _common.client_versions import ClientRange
+from _bss.barter.layouts import BarterLayout, barter_layouts
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, fixed_row_offsets
 
 FILE_NAME = "barter_special.bss"

@@ -22,7 +22,7 @@ import struct
 from dataclasses import dataclass
 
 from _bss.sequence_scripts.reader import SCRIPT_FIELDS, check_rows_end, open_table, read_position, read_string_refs
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 
 
 FILE_NAME = "videotriggerdata.bss"
@@ -35,13 +35,13 @@ _TAIL_TEXT = ("contents_group_open",)
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Row shape; `number` is its Layout N in the doc."""
+    """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
     # The string indices between the name hash and the position.
     head_text: tuple[str, ...]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -83,10 +83,4 @@ def parse_videotriggerdata_records(data: bytes) -> list[dict]:
     Raises ValueError on a bad magic, or when under no layout every string
     index is in range and the rows end where the string table starts.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _parse_with(data, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_with(data, layout))

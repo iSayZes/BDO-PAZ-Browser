@@ -26,7 +26,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, NamedTuple
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_structs
 from _common.pabr_strings import HEADER_SIZE, U32_SIZE, check_rows_end, checked_string_table_start, read_string_table, string_at
 from _common.record_reader import RecordReader
@@ -73,12 +73,12 @@ _FOOTPRINT_TIER_STRINGS = ("emblem_texture", "name")
 
 @dataclass(frozen=True)
 class SolareLayout:
-    """One documented layout; `number` is its Layout N in the doc."""
+    """One documented layout. `number` is its Layout N in the doc."""
 
     number: int
     has_footprint_tiers: bool
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -213,13 +213,7 @@ def parse_solareoption_file(data: bytes) -> SolareOptionFile:
     """
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _parse_with(data, end, strings, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_with(data, end, strings, layout))
 
 
 def tier_records(parsed: SolareOptionFile) -> list[dict]:

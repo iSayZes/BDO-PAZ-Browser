@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from _common.binary import u32
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 
 
@@ -77,13 +77,7 @@ def _keyed_lists(data: bytes, file_name: str, layouts: Sequence[TailLayout]) -> 
     if len(data) < _COUNT.size:
         raise ValueError(f"{file_name} is too short to hold its record count")
 
-    breaks: list[str] = []
-    for layout in client_order(layouts, lambda layout: layout.clients):
-        try:
-            return _walk(data, file_name, layout.tail)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{file_name} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(layouts, file_name, lambda layout: _walk(data, file_name, layout.tail))
 
 
 def _walk(data: bytes, file_name: str, tail: struct.Struct) -> list[_KeyedList]:

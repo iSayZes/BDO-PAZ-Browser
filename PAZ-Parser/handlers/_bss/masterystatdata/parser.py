@@ -20,7 +20,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from _common.binary import u32
-from _common.client_versions import client_order
+from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, check_pabr, check_rows_end, fixed_row_offsets, string_table_start
 from .spec import MasteryTable, RowLayout
 
@@ -67,13 +67,7 @@ def parse_mastery_records(data: bytes, spec: MasteryTable) -> list[dict]:
     Raises ValueError on a missing magic or, naming where each layout broke,
     when no row shape ends where the trailer says the string table starts.
     """
-    breaks: list[str] = []
-    for layout in client_order(spec.layouts, lambda layout: layout.clients):
-        try:
-            return _read_records(data, spec, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{spec.file_name} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(spec.layouts, spec.file_name, lambda layout: _read_records(data, spec, layout))
 
 
 def _read_records(data: bytes, spec: MasteryTable, layout: RowLayout) -> list[dict]:

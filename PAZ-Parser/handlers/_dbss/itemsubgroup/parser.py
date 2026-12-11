@@ -19,7 +19,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows, parse_pabr_u32_offset_rows
 from _common.pabr_strings import HEADER_SIZE, check_rows_end
 
@@ -33,7 +33,7 @@ _ENTRY_COUNT_SIZE = 4
 
 @dataclass(frozen=True)
 class SubgroupLayout:
-    """One documented Subgroup Record and Offset Row shape; `number` is its Layout N in the doc."""
+    """One documented Subgroup Record and Offset Row shape. `number` is its Layout N in the doc."""
 
     number: int
     # Bytes of the key in an index row: u32 or u16.
@@ -41,7 +41,7 @@ class SubgroupLayout:
     # Where entry_count sits in a record, after the key and the zero bytes.
     entry_count_at: int
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
     @property
@@ -75,16 +75,15 @@ def _layout_rows(offset_data: bytes) -> tuple[SubgroupLayout, list[PabrOffsetRow
 
     Raises ValueError when no layout's rows end there.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            rows = layout.parse_rows(offset_data)
-            rows_end = HEADER_SIZE + len(rows) * (layout.key_size + _INDEX_ROW_TAIL)
-            check_rows_end(offset_data, rows_end, f"{_OFFSET_FILE} rows")
-            return layout, rows
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{_OFFSET_FILE} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, _OFFSET_FILE, lambda layout: (layout, _offset_rows(offset_data, layout)))
+
+
+def _offset_rows(offset_data: bytes, layout: SubgroupLayout) -> list[PabrOffsetRow]:
+    """The index rows in the layout's key width. Raises ValueError unless they end where the trailer says."""
+    rows = layout.parse_rows(offset_data)
+    rows_end = HEADER_SIZE + len(rows) * (layout.key_size + _INDEX_ROW_TAIL)
+    check_rows_end(offset_data, rows_end, f"{_OFFSET_FILE} rows")
+    return rows
 
 
 def parse_itemsubgroup_offset_rows(offset_data: bytes) -> list[PabrOffsetRow]:

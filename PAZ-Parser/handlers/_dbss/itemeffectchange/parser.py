@@ -18,7 +18,7 @@ import struct
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.record_reader import RecordReader
 
@@ -88,15 +88,12 @@ def _read_first_fitting(
     group_reader: Callable[[MeshKeyLayout], Callable[[RecordReader], dict]],
 ) -> list[dict]:
     """The rows of every group, read with the first layout (in client order) that fits."""
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            groups = read_counted_records(data, group_reader(layout), file_name)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-            continue
-        return [row for group in groups for row in group["entries"]]
-    raise ValueError(f"{file_name} fits no known layout ({'; '.join(breaks)})")
+    groups = parse_with_layouts(
+        LAYOUTS,
+        file_name,
+        lambda layout: read_counted_records(data, group_reader(layout), file_name),
+    )
+    return [row for group in groups for row in group["entries"]]
 
 
 def parse_itemeffectchange_records(data: bytes) -> list[dict]:

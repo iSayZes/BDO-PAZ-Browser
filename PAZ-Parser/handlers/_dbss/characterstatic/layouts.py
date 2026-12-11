@@ -19,7 +19,7 @@ from _common.vehicle_type import NO_VEHICLE_TYPE, NO_VEHICLE_TYPE_OLD
 
 @dataclass(frozen=True)
 class RecordLayout:
-    """One documented Payload shape; `number` is its Layout N in the doc."""
+    """One documented Payload shape. `number` is its Layout N in the doc."""
 
     number: int
     # Bytes of the Character Fields block, from the end of condition_script.
@@ -44,7 +44,7 @@ class RecordLayout:
     # vehicle_type on every row that is not a vehicle (`_common/vehicle_type.py`).
     no_vehicle_type: int
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 

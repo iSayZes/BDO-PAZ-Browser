@@ -30,7 +30,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_u32_offset_rows
 from _common.record_reader import RecordReader
 from _common.skill import split_skill_key
@@ -62,7 +62,7 @@ _PATTERN_CONTROL_09_SIZE = 1
 
 @dataclass(frozen=True)
 class SkillTypeLayout:
-    """One documented Payload shape; `number` is its Layout N in the doc."""
+    """One documented Payload shape. `number` is its Layout N in the doc."""
 
     number: int
     # movie_path and unknown_after_movie_path after description.
@@ -75,7 +75,7 @@ class SkillTypeLayout:
     # The utf16 unknown_pattern_control_0a, from Layout 4 on.
     has_unknown_pattern_control_0a: bool
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -189,13 +189,11 @@ def parse_skilltype_records(data: bytes, offset_data: bytes) -> list[SkillTypeRe
     Raises ValueError, naming where each layout broke, when none fits.
     """
     rows = parse_pabr_u32_offset_rows(offset_data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return [_parse_record(data, row, layout) for row in rows]
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"skilltype.dbss fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        "skilltype.dbss",
+        lambda layout: [_parse_record(data, row, layout) for row in rows],
+    )
 
 
 def build_skill_icon_index(data: bytes, offset_data: bytes) -> dict[int, str]:

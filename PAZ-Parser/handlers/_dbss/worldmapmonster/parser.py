@@ -25,7 +25,7 @@ import struct
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 from _common.record_reader import RecordReader
@@ -103,13 +103,13 @@ def _read_layout_1_fields(reader: RecordReader) -> dict:
 
 @dataclass(frozen=True)
 class OffsetLayout:
-    """One documented Marker Record shape read through the offset file; `number` is its Layout N in the doc."""
+    """One documented Marker Record shape read through the offset file. `number` is its Layout N in the doc."""
 
     number: int
     # Reads the record's fields after its key.
     read_fields: Callable[[RecordReader], dict]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -155,13 +155,11 @@ def parse_worldmapmonster_records(data: bytes, offset_data: bytes) -> list[dict]
     offset row and stores its offset row's key.
     """
     rows = parse_worldmapmonster_offset_rows(offset_data)
-    breaks: list[str] = []
-    for layout in client_order(OFFSET_LAYOUTS, lambda layout: layout.clients):
-        try:
-            return [_parse_offset_record(data, row, layout) for row in rows]
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        OFFSET_LAYOUTS,
+        FILE_NAME,
+        lambda layout: [_parse_offset_record(data, row, layout) for row in rows],
+    )
 
 
 def parse_worldmapmonster_manager_records(data: bytes) -> list[dict]:

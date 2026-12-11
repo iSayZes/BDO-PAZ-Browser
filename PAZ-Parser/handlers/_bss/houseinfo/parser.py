@@ -23,7 +23,7 @@ import struct
 from dataclasses import dataclass
 from typing import NamedTuple
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, check_rows_end, checked_string_table_start
 from _common.record_reader import RecordReader
 
@@ -125,13 +125,7 @@ def parse_houseinfo(data: bytes) -> HouseInfo:
     ValueError on a bad magic, or, naming where each layout broke, when none fits.
     """
     rows_end = checked_string_table_start(data, FILE_NAME)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _parse_layout(data, rows_end, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_layout(data, rows_end, layout))
 
 
 def products_by_house(products: list[dict]) -> dict[int, list[int]]:

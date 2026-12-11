@@ -20,7 +20,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_structs
 from _common.pabr_strings import (
     HEADER_SIZE,
@@ -90,15 +90,8 @@ def parse_itembuildkit_entries(data: bytes) -> list[dict]:
     """
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            entries = _read_kits(data, end, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-            continue
-        return [_with_texts(entry, strings) for entry in entries]
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    entries = parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_kits(data, end, layout))
+    return [_with_texts(entry, strings) for entry in entries]
 
 
 def _read_kits(data: bytes, end: int, layout: EntryLayout) -> list[dict]:

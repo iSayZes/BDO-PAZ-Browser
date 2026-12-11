@@ -19,7 +19,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_structs
 from _common.pabr_offset import PABR_MAGIC
 from _common.pabr_strings import checked_string_table_start
@@ -51,7 +51,7 @@ def _class_mask(stored: int | bytes) -> int:
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Row shape; `number` is its Layout N in the doc.
+    """One documented Row shape. `number` is its Layout N in the doc.
 
     `class_slots` is how many class types the row's class set can hold.
     """
@@ -60,7 +60,7 @@ class RowLayout:
     row: struct.Struct
     class_slots: int
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -120,13 +120,7 @@ def parse_privateskill(data: bytes) -> PrivateSkillTable:
     end where the string table starts.
     """
     end = checked_string_table_start(data, FILE_NAME)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _table(layout, _read_rows(data, end, layout))
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _table(layout, _read_rows(data, end, layout)))
 
 
 def parse_privateskill_records(data: bytes) -> list[dict]:

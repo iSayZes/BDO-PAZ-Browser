@@ -26,7 +26,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import parse_bare_u8_offset_rows
 from _common.record_reader import RecordReader
 
@@ -53,7 +53,7 @@ _COLOR_SCALE = 255
 
 @dataclass(frozen=True)
 class PcGrowthLayout:
-    """One documented Class Record shape; `number` is its Layout N in the doc."""
+    """One documented Class Record shape. `number` is its Layout N in the doc."""
 
     number: int
     # Layout 2 only: u32 unknown_09 after the worker character key.
@@ -64,7 +64,7 @@ class PcGrowthLayout:
     # Layout 2 only: u32 unknown_37 after the start angles.
     has_unknown_37: bool
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -179,10 +179,8 @@ def parse_pcgrowth_records(data: bytes, offset_data: bytes) -> list[dict]:
     does not end exactly at its recorded size.
     """
     rows = parse_pcgrowthoffset_records(offset_data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return [_class_record(data, row, layout) for row in rows]
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"pcgrowth.dbss fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        "pcgrowth.dbss",
+        lambda layout: [_class_record(data, row, layout) for row in rows],
+    )

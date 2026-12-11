@@ -16,7 +16,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 
 
@@ -112,10 +112,4 @@ def parse_petexp_records(data: bytes, offset_data: bytes) -> list[dict]:
     payload fits every offset row.
     """
     offset_rows = parse_bare_offset_rows(offset_data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _read_layout(data, offset_rows, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"petexp.dbss fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, "petexp.dbss", lambda layout: _read_layout(data, offset_rows, layout))

@@ -18,7 +18,7 @@ import struct
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import COUNT_SIZE
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows, parse_bare_u32_offset_rows
 from _common.record_reader import RecordReader
@@ -83,8 +83,12 @@ def _parse_layout(data: bytes, layout: KeyLayout) -> list[dict]:
     return records
 
 
-def _fits_no_layout(file_name: str, breaks: list[str]) -> ValueError:
-    return ValueError(f"{file_name} fits no known layout ({'; '.join(breaks)})")
+def _parse_offset_layout(data: bytes, layout: KeyLayout) -> list[PabrOffsetRow]:
+    rows = layout.offset_rows(data)
+    rows_end = COUNT_SIZE + len(rows) * layout.offset_row_size
+    if rows_end != len(data):
+        raise ValueError(f"rows end at 0x{rows_end:X}, the file at 0x{len(data):X}")
+    return rows
 
 
 def parse_servantbuff_records(data: bytes) -> list[dict]:
@@ -95,13 +99,7 @@ def parse_servantbuff_records(data: bytes) -> list[dict]:
     record runs past the file, a `key_dup` differs from its `key`, or bytes
     follow the last declared record.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _parse_layout(data, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise _fits_no_layout(FILE_NAME, breaks)
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_layout(data, layout))
 
 
 def parse_servantbuffoffset_rows(data: bytes) -> list[PabrOffsetRow]:
@@ -109,18 +107,7 @@ def parse_servantbuffoffset_rows(data: bytes) -> list[PabrOffsetRow]:
 
     Raises ValueError when no layout's rows fill the file.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            rows = layout.offset_rows(data)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-            continue
-        rows_end = COUNT_SIZE + len(rows) * layout.offset_row_size
-        if rows_end == len(data):
-            return rows
-        breaks.append(f"Layout {layout.number}: rows end at 0x{rows_end:X}, the file at 0x{len(data):X}")
-    raise _fits_no_layout(OFFSET_FILE, breaks)
+    return parse_with_layouts(LAYOUTS, OFFSET_FILE, lambda layout: _parse_offset_layout(data, layout))
 
 
 def servant_buff_skills(data: bytes | None) -> dict[int, int]:

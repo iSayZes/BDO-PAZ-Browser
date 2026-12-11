@@ -23,7 +23,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_u32_offset_rows
 from _common.record_reader import RecordReader
 from _common.ui_texture import ui_texture_path
@@ -45,13 +45,13 @@ NO_MAP_STEP = 5
 
 @dataclass(frozen=True)
 class CardLayout:
-    """One documented Card shape; `number` is its Layout N in the doc."""
+    """One documented Card shape. `number` is its Layout N in the doc."""
 
     number: int
     # Zero bytes after the hash list.
     end_size: int
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -141,10 +141,4 @@ def parse_mentalcard_records(data: bytes, offset_data: bytes) -> list[MentalCard
     size, naming where each layout broke; later fields would be misread.
     """
     rows = parse_mentalcard_offset_records(offset_data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return [_parse_record(data, row, layout) for row in rows]
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: [_parse_record(data, row, layout) for row in rows])

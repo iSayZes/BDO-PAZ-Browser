@@ -25,7 +25,7 @@ from dataclasses import dataclass
 
 from _common.binary import u16, u32
 from _common.buff import buff_icon_path
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, client_order, parse_with_layouts
 from _common.inline_text import decode_inline_text
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows, parse_pabr_u32_offset_rows
 from _common.pabr_strings import HEADER_SIZE, check_rows_end
@@ -74,7 +74,7 @@ _PARAMS_STRUCT = struct.Struct(f"<{PARAM_COUNT}q")
 
 @dataclass(frozen=True)
 class BuffLayout:
-    """One documented Record shape; `number` is its Layout N in the doc."""
+    """One documented Record shape. `number` is its Layout N in the doc."""
 
     number: int
     # Bytes of buff_id in the record and in the index rows: u32 or u16.
@@ -84,7 +84,7 @@ class BuffLayout:
     # Whether the tail block holds stacking_category and is_exclusive.
     has_stacking: bool
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
     def read_id(self, data: bytes, offset: int) -> int:
@@ -193,14 +193,11 @@ def parse_buff_records(data: bytes, offset_data: bytes) -> list[dict]:
     layout has no resync point, so a bad length would silently misread every
     field after it.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            rows = _offset_rows(offset_data, layout)
-            return [_parse_record(data, row, layout) for row in rows]
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"buff.dbss fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        "buff.dbss",
+        lambda layout: [_parse_record(data, row, layout) for row in _offset_rows(offset_data, layout)],
+    )
 
 
 def _teleport_buffs(data: bytes, offset_data: bytes) -> list[dict]:

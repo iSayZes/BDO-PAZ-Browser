@@ -26,7 +26,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 
 
@@ -152,10 +152,4 @@ def parse_itemtradegrouptonpc_records(data: bytes) -> list[dict]:
 
     Raises ValueError, naming where each layout broke, when none fits.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return read_groups(data, FILE_NAME, layout.read_entry)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: read_groups(data, FILE_NAME, layout.read_entry))

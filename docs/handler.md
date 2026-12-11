@@ -2113,11 +2113,14 @@ folder load (`bdo_preview.set_handler_client`). It returns None when no folder i
 loaded or the exe predates the setter; read the file as the live client then.
 
 A handler with more than one layout keeps the first layout that reads the file to
-its end; the client only decides which layout it tries first. Each layout declares
+its end. The client only decides which layout it tries first. Each layout declares
 the test clients it reads as `ClientRange`s (`_common/client_versions.py`), taken
-from the Versions table of the format doc, which `check_docs.py` writes; a layout
-with no checked client declares none. Loop over `client_order()` instead of the
-layouts:
+from the Versions table of the format doc, which `check_docs.py` writes. A layout
+with no checked client declares none. Pass the layouts and a read function to
+`parse_with_layouts()`: it tries the layouts in `client_order()`, returns the
+first result that raises no ValueError, and otherwise raises
+`<file> fits no known layout (Layout 2: <error>; Layout 1: <error>)`. A layout
+only needs `number` and `clients`:
 
 ```python
 @dataclass(frozen=True)
@@ -2133,20 +2136,17 @@ LAYOUTS = (
     RowLayout(1, ..., clients=(ClientRange(1286, 2138),)),
 )
 
-for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-    try:
-        return _read_rows(data, layout)
-    except ValueError as error:
-        breaks.append(f"Layout {layout.number}: {error}")
+return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
 ```
 
-Handlers that do this: `privateskill.bss`, `sequencetriggerdata.bss`,
-`territoryinfo.bss`, `guildquest.dbss`, `journalquest.dbss`, `quest.dbss`,
-`mentalcard.dbss`, `itemenchant.dbss`, `characterstatic.dbss`,
-`charactersimply.bss`, `buffsimply.bss`, `skill.dbss`, `buff.dbss`,
-`pcgrowth.dbss` and the `*.paac` action charts (`_paac/layouts.py`: the
+The handlers whose try differs loop over `client_order()` themselves:
+`territoryinfo.bss` skips the layouts of the other container,
+`itemenchant.dbss` and `characterstatic.dbss` try a sample of the file (below),
+`minigamefindtool.dbss` checks the block size without a read,
+`buffoffset.dbss` and the PABR value tables (below) report each break without
+its layout number, and the `*.paac` action charts (`_paac/layouts.py`: the
 differences between clients 1784, 2335, 2919, 3258 and 3483 are fields of one
-`ChartLayout`).
+`ChartLayout`) report the breaks without the file name.
 A PABR value table (`_bss/pabr_values/`) lists its older layouts in
 `ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
 fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in

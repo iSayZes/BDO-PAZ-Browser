@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from functools import partial
 
 from _bss.allquestlist.parser import parse_allquestlist_records
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.ui_texture import ui_texture_path
 from .layout1 import QuestIndexLayout1, build_quest_index_layout1, parse_quest_record_layout1
 from .model import QuestRecord
@@ -47,7 +47,7 @@ class _Layout:
     number: int
     build_index: Callable[[bytes, list[int]], QuestIndex]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -80,13 +80,7 @@ def build_quest_index(data: bytes, allquestlist_ids: list[int]) -> QuestIndex:
 
     Raises ValueError, naming where each layout broke, when none fits.
     """
-    breaks: list[str] = []
-    for layout in client_order(_LAYOUTS, lambda layout: layout.clients):
-        try:
-            return layout.build_index(data, allquestlist_ids)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"quest.dbss fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(_LAYOUTS, "quest.dbss", lambda layout: layout.build_index(data, allquestlist_ids))
 
 
 def parse_quest_record(data: bytes, index: QuestIndex, row: int) -> QuestRecord:

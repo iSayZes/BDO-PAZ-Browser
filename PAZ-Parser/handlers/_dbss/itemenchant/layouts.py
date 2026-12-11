@@ -20,13 +20,13 @@ from .layout_2 import front_end
 
 @dataclass(frozen=True)
 class BlockLayout:
-    """One documented block shape; `number` is its Layout N in the doc."""
+    """One documented block shape. `number` is its Layout N in the doc."""
 
     number: int
     # Reads the block [start, end) of `data`; raises ValueError when it does not fit.
     check: Callable[[bytes, int, int], object]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 

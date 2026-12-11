@@ -25,7 +25,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from _common.binary import u32, u32_hi, u32_lo
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 
 
@@ -109,7 +109,7 @@ def _book_fields_layout_1(reader: RecordReader) -> dict:
 
 @dataclass(frozen=True)
 class BookLayout:
-    """One documented Book Record shape; `number` is its Layout N in the doc.
+    """One documented Book Record shape. `number` is its Layout N in the doc.
 
     `read_fields` reads the fields before page_count.
     """
@@ -117,7 +117,7 @@ class BookLayout:
     number: int
     read_fields: Callable[[RecordReader], dict]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -171,10 +171,4 @@ def parse_journalquest_records(data: bytes, offset_data: bytes) -> list[dict]:
     some record's fields do not end exactly at its indexed size.
     """
     offset_rows = parse_journalquest_offset_records(offset_data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _read_books(data, offset_rows, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"journalquest.dbss fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, "journalquest.dbss", lambda layout: _read_books(data, offset_rows, layout))

@@ -35,7 +35,7 @@ from _bss.sequence_scripts.reader import (
     read_position,
     read_string_refs,
 )
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import checked_string_table_start
 from _common.record_reader import RecordReader
 
@@ -74,7 +74,7 @@ _LAYOUT_6_FLAGS = tuple(field for field in FLAG_FIELDS if field != "character_sw
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Row shape; `number` is its Layout N in the doc.
+    """One documented Row shape. `number` is its Layout N in the doc.
 
     `has_region_count` is False for the layouts that store one u16 region
     key with no count before it.
@@ -85,7 +85,7 @@ class RowLayout:
     has_region_count: bool
     flag_fields: tuple[str, ...]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
     @cached_property
@@ -171,10 +171,4 @@ def parse_sequencetriggerdata_records(data: bytes) -> list[dict]:
     where the string table starts with every string index inside the table.
     """
     checked_string_table_start(data, FILE_NAME)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _read_rows(data, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))

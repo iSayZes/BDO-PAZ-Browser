@@ -16,7 +16,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import parse_counted_rows
 
 
@@ -52,10 +52,8 @@ def parse_minigamereward_records(data: bytes) -> list[dict]:
 
     Raises ValueError, naming where each layout broke, when none fits.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return parse_counted_rows(data, layout.row, _FIELDS, FILE_NAME)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: parse_counted_rows(data, layout.row, _FIELDS, FILE_NAME),
+    )

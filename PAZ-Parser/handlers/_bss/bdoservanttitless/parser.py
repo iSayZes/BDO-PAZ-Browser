@@ -19,7 +19,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import fixed_row_offsets, read_string_table, string_at
 
 
@@ -52,13 +52,11 @@ assert [layout.row.size for layout in LAYOUTS] == [6, 10, 12]
 
 def _layout_offsets(data: bytes) -> tuple[RowLayout, range]:
     """The first layout, in client order, whose rows end where the string table starts."""
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: (layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)),
+    )
 
 
 def parse_bdoservanttitless_records(data: bytes) -> list[dict]:

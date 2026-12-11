@@ -18,7 +18,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import counted_row_values
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 
@@ -64,13 +64,11 @@ def parse_floatfishing_records(data: bytes) -> list[dict]:
 
     Raises ValueError, naming where each layout broke, when none fits.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return [_record(values) for values in counted_row_values(data, layout.row, FILE_NAME)]
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: [_record(values) for values in counted_row_values(data, layout.row, FILE_NAME)],
+    )
 
 
 def parse_floatfishingoffset_rows(data: bytes) -> list[PabrOffsetRow]:

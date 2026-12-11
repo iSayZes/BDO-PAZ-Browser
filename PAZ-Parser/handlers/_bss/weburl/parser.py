@@ -25,7 +25,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_structs
 from _common.pabr_strings import checked_string_table_start, read_string_table, string_at
 from _common.record_reader import RecordReader
@@ -47,14 +47,14 @@ _INSERT_MARK = "<{}>"
 
 @dataclass(frozen=True)
 class UrlLayout:
-    """One documented Url shape; `number` is its Layout N in the doc."""
+    """One documented Url shape. `number` is its Layout N in the doc."""
 
     number: int
     insert_count: struct.Struct
     insert: struct.Struct
     # Layout 2 ends the URLs with `unknown_after_urls`; Layout 3 runs them up to the string table.
     has_end_value: bool
-    # Test clients this layout reads (the doc's Versions table); they only order the tries.
+    # Test clients this layout reads (the doc's Versions table). They only order the tries.
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -140,10 +140,4 @@ def parse_weburl_records(data: bytes) -> list[dict]:
     """
     table_start = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _read_layout(data, table_start, strings, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_layout(data, table_start, strings, layout))

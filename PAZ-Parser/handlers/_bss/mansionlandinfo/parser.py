@@ -21,7 +21,7 @@ import struct
 from dataclasses import dataclass
 
 from _common.binary import whole_float
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import fixed_row_offsets
 
 
@@ -103,13 +103,11 @@ def _record(layout: RowLayout, values: tuple) -> dict:
 
 def _layout_offsets(data: bytes) -> tuple[RowLayout, range]:
     """The first layout, in client order, whose rows end where the string table starts."""
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: (layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)),
+    )
 
 
 def parse_mansionlandinfo_records(data: bytes) -> list[dict]:

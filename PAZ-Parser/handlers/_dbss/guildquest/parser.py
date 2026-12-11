@@ -35,7 +35,7 @@ from _common.quest.reward_entry import (  # noqa: F401
     RewardEntryLayout,
     read_reward_list,
 )
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 
 
@@ -82,7 +82,7 @@ def _tail_layout_1(reader: RecordReader) -> dict:
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Row shape; `number` is its Layout N in the doc.
+    """One documented Row shape. `number` is its Layout N in the doc.
 
     `read_tail` reads the fields after `guild_quest_type`.
     """
@@ -91,7 +91,7 @@ class RowLayout:
     reward_entry: RewardEntryLayout
     read_tail: Callable[[RecordReader], dict]
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -158,10 +158,4 @@ def parse_guildquest_records(data: bytes) -> list[dict]:
     Raises ValueError, naming where each layout broke, when in every layout a
     row runs past the file or bytes follow the last of the counted rows.
     """
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _read_rows(data, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))

@@ -1,12 +1,13 @@
 """Client ranges of multi-layout handlers and the try order they give."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 
 import pytest
 
 from bdo_preview import set_handler_client
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, client_order, parse_with_layouts
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
 from _bss.barter_normal.parser import LAYOUTS as BARTER_NORMAL_LAYOUTS
 from _bss.barter_special.parser import LAYOUTS as BARTER_SPECIAL_LAYOUTS
@@ -56,6 +57,15 @@ _OLD = (ClientRange(1194, 1261),)
 _LIVE = (ClientRange(1267),)
 # Newest first, as handlers list them.
 _LAYOUTS = (("Layout 2", _LIVE), ("Layout 1", _OLD))
+
+
+@dataclass(frozen=True)
+class _TriedLayout:
+    number: int
+    clients: tuple[ClientRange, ...]
+
+
+_TRIED_LAYOUTS = (_TriedLayout(3, _LIVE), _TriedLayout(2, _OLD), _TriedLayout(1, ()))
 _HANDLER_LAYOUTS = {
     "alchemystatdata.bss": ALCHEMY_MASTERY.layouts,
     "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
@@ -160,3 +170,40 @@ def test_a_handler_tries_the_layout_of_its_client_first() -> None:
 
     with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
         parse_guildquest_records(b"\x01\x00")
+
+
+def _parse_fitting(fitting: set[int], tried: list[int]) -> Callable[[_TriedLayout], str]:
+    def parse(layout: _TriedLayout) -> str:
+        tried.append(layout.number)
+        if layout.number not in fitting:
+            raise ValueError(f"rows end before 0x{layout.number:X}")
+        return f"read as Layout {layout.number}"
+
+    return parse
+
+
+def test_parse_with_layouts_keeps_the_first_layout_that_fits() -> None:
+    tried: list[int] = []
+
+    assert parse_with_layouts(_TRIED_LAYOUTS, "table.bss", _parse_fitting({2, 1}, tried)) == "read as Layout 2"
+    assert tried == [3, 2]
+
+
+def test_parse_with_layouts_tries_the_layout_of_the_client_first() -> None:
+    set_handler_client(1200)  # Layout 2 covers 1194 to 1261
+    tried: list[int] = []
+
+    assert parse_with_layouts(_TRIED_LAYOUTS, "table.bss", _parse_fitting({3, 2, 1}, tried)) == "read as Layout 2"
+    assert tried == [2]
+
+
+def test_parse_with_layouts_names_every_layout_break_in_try_order() -> None:
+    set_handler_client(1200)
+
+    with pytest.raises(ValueError) as raised:
+        parse_with_layouts(_TRIED_LAYOUTS, "table.bss", _parse_fitting(set(), []))
+
+    assert str(raised.value) == (
+        "table.bss fits no known layout (Layout 2: rows end before 0x2; "
+        "Layout 3: rows end before 0x3; Layout 1: rows end before 0x1)"
+    )

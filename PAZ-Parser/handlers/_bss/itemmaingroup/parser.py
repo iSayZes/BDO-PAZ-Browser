@@ -22,7 +22,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import (
     HEADER_SIZE,
     check_rows_end,
@@ -41,13 +41,13 @@ _ENTRY_COUNT = 0x19
 
 @dataclass(frozen=True)
 class GroupLayout:
-    """One documented Entry shape; `number` is its Layout N in the doc."""
+    """One documented Entry shape. `number` is its Layout N in the doc."""
 
     number: int
     # Skips unknown_00, then condition_ref and subgroup_key.
     entry: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -98,13 +98,7 @@ def parse_itemmaingroup_records(data: bytes) -> list[ItemMainGroup]:
     """
     end = checked_string_table_start(data, _FILE_NAME)
     strings = read_string_table(data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _read_groups(data, end, strings, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{_FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, _FILE_NAME, lambda layout: _read_groups(data, end, strings, layout))
 
 
 def _read_groups(data: bytes, end: int, strings: list[str], layout: GroupLayout) -> list[ItemMainGroup]:

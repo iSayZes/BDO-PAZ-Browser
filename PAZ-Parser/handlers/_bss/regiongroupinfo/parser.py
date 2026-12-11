@@ -19,7 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from _common.binary import f32, u8, u16, u32
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import fixed_row_offsets
 
 
@@ -44,14 +44,14 @@ _AXIS_SIZE = 4
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Row shape; `number` is its Layout N in the doc."""
+    """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
     row_size: int
     # Layout 2 rows end with unknown_31 and unknown_32; Layout 1 rows end after varied_productivity.
     has_unknown_31: bool
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -91,13 +91,11 @@ def _parse_row(data: bytes, pos: int, layout: RowLayout) -> dict:
 
 def _layout_offsets(data: bytes) -> tuple[RowLayout, range]:
     """The first layout, in client order, whose rows end where the string table starts."""
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return layout, fixed_row_offsets(data, layout.row_size, FILE_NAME)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: (layout, fixed_row_offsets(data, layout.row_size, FILE_NAME)),
+    )
 
 
 def parse_regiongroupinfo_records(data: bytes) -> list[dict]:

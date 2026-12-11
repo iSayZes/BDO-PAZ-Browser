@@ -21,17 +21,13 @@ and barter_special_bss.md.
 from __future__ import annotations
 
 import struct
-from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import TypeVar
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange
 from .category import category_numbers
 
 _MASK = struct.Struct("<I")
 _NUMBER = struct.Struct("<B")
-
-Parsed = TypeVar("Parsed")
 
 
 @dataclass(frozen=True)
@@ -77,21 +73,3 @@ GROUP_LIST_LAYOUTS = barter_layouts(
     (ClientRange(1690, 2855),),
     (ClientRange(1351, 1685),),
 )
-
-
-def parse_with_layouts(
-    layouts: Sequence[BarterLayout],
-    file_name: str,
-    parse: Callable[[BarterLayout], Parsed],
-) -> Parsed:
-    """`parse` under the first layout, in client order, that reads the file without a ValueError.
-
-    Raises ValueError, naming where each layout broke, when none fits.
-    """
-    breaks: list[str] = []
-    for layout in client_order(layouts, lambda layout: layout.clients):
-        try:
-            return parse(layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{file_name} fits no known layout ({'; '.join(breaks)})")

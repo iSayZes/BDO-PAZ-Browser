@@ -21,7 +21,8 @@ import struct
 
 from _bss.barter.exchange import read_exchange
 from _bss.barter.group_lists import GroupSpan, group_spans
-from _bss.barter.layouts import GROUP_LIST_LAYOUTS, BarterLayout, parse_with_layouts
+from _bss.barter.layouts import GROUP_LIST_LAYOUTS, BarterLayout
+from _common.client_versions import parse_with_layouts
 
 FILE_NAME = "barter_normal.bss"
 LAYOUTS = GROUP_LIST_LAYOUTS

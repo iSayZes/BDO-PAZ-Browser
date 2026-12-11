@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 3             | `450d3b6666e9`  |
 | 3483   | Layout 3             | `450d3b6666e9`  |
 | 3482   | Layout 3             | `450d3b6666e9`  |
 | 3474   | Layout 3             | `450d3b6666e9`  |
@@ -634,4 +635,8 @@ this 70-byte row (67 bytes on client 1784) grouped by region:
 - The handler (`_bss/barter_special/`) shows one row per offer with its
   place in the file as the index, from `1`, the way the 1784 sheet
   numbers its rows. It reads the Exchange with the shared barter reader in
-  `_bss/barter/`.
+  `_bss/barter/`. It reads all three layouts (`_bss/barter/layouts.py`):
+  nothing in the file names its layout, so the parser keeps the first one,
+  in client order, whose rows end where the string table starts. The
+  Category column names the categories of the Layout 3 mask or the Layout 2
+  number, and shows `-` on Layout 1.

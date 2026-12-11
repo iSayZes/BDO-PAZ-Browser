@@ -22,6 +22,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _bss.stringtable.parser import parse_key_hashes
 from _dbss.itemenchant.parser import parse_itemenchant_records
 from _common.pabr_offset import parse_bare_offset_rows
@@ -35,6 +36,8 @@ from .parser import (
 )
 
 
+# The Layout 1 entry after its condition string.
+_LAYOUT_1_TAIL_SIZE = 0x6D
 # Bahar <Trade Manager> in Velia.
 _BAHAR = 40010
 _MUDSKIPPER = 8201
@@ -245,3 +248,37 @@ def test_trade_type_is_the_item_trade_type() -> None:
     }
 
     assert not differ, f"entries whose trade_type differs from the item's (item, entry, item's): {sorted(differ)[:10]}"
+
+
+def _layout_1_entry(character_id: int, item_id: int, condition: str, commerce_type: int) -> bytes:
+    encoded = condition.encode("utf-16-le")
+    tail = bytearray(_LAYOUT_1_TAIL_SIZE)
+    tail[0x29] = 1  # is_sell_to_npc
+    struct.pack_into("<H", tail, 0x5D, 111)  # territory_supply_no
+    tail[0x6B] = commerce_type
+    return struct.pack("<HIQ", character_id, item_id, len(encoded) // 2) + encoded + bytes(tail)
+
+
+def test_layout_1_entries_carry_their_condition() -> None:
+    data = _table(
+        _group(40010, _layout_1_entry(40010, 55102, "!checkTerritory(229)", 2)),
+        _group(40075, _layout_1_entry(40075, 8201, "", 8)),
+    )
+    records = parse_itemtradegrouptonpc_records(data)
+    assert [(r["character_id"], r["item_id"], r["condition"], r["commerce_type"]) for r in records] == [
+        (40010, 55102, "!checkTerritory(229)", 2),
+        (40075, 8201, "", 8),
+    ]
+    assert {(r["is_sell_to_npc"], r["territory_supply_no"]) for r in records} == {(1, 111)}
+
+
+def test_layout_2_does_not_store_the_layout_1_fields() -> None:
+    (record,) = parse_itemtradegrouptonpc_records(_table(_group(40010, _entry(40010, 810442, 2))))
+    assert (record["condition"], record["territory_trade_no"], record["is_for_magnate"]) == (None, None, None)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_itemtradegrouptonpc_records(struct.pack("<I", 1))

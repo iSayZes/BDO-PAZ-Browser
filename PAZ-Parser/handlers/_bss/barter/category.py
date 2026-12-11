@@ -1,6 +1,6 @@
 """Barter categories: the `barter_category` bit mask and the Barter window's filter names.
 
-Bit N of the mask is category N, the `__eBarterCategory_*` value whose label
+Bit N of the mask (Layout 3) is category N, the `__eBarterCategory_*` value whose label
 the Barter information window (`panel_window_barterinfosearch.luac`) reads
 from the GAME sheet key below. See docs/file-formats/bss/bartersubgroup_bss.md,
 "Barter Categories".
@@ -42,7 +42,7 @@ def category_name(category: int) -> str:
     return name or str(category)
 
 
-def category_names(mask: int) -> str | None:
-    """`Lv. 4 -> Lv. 5, Ocean Barter` for a mask, None when no bit is set."""
-    names = [category_name(category) for category in category_numbers(mask)]
+def category_names(categories: list[int]) -> str | None:
+    """`Lv. 4 -> Lv. 5, Ocean Barter` for a record's `barter_categories`, None when it has none."""
+    names = [category_name(category) for category in categories]
     return _NAME_SEPARATOR.join(names) or None

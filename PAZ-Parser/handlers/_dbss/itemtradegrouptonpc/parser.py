@@ -1,21 +1,33 @@
 """`itemtradegrouptonpc.dbss`: the trade goods listed under each trade NPC.
 
-A u32 group count, then one group per character key: the u16 key, a u32 item
-count and that many 127-byte item entries. Each entry repeats the key, then
-holds the u32 item ID, the trade group type (the code `itemtradeetc.bss`
-pairs for the desert buff), the sell-to-NPC flag, the territory supply number
-and three bytes the server copies from the item (`TradeType`, `CommerceType`,
-`PriceType`); the price and stock members between them are zero on the live
-client. No `PABR` magic and no string table. `itemtradegrouptonpcoffset.dbss`
-points at each group, so reading the groups in order needs no index. Layout
-in docs/file-formats/dbss/itemtradegrouptonpc_dbss.md.
+    u32 count | count x (u16 character_id | u32 item_count | item_count x entry)
+
+Each entry repeats the key, then holds the u32 item ID, the trade group type
+(the code `itemtradeetc.bss` pairs for the desert buff), the sell-to-NPC
+flag, the territory supply number and three bytes the server copies from the
+item (`TradeType`, `CommerceType`, `PriceType`). The price and stock members
+between them are zero on clients 1784 and 3474. No `PABR` magic and no string
+table. `itemtradegrouptonpcoffset.dbss` points at each group, so reading the
+groups in order needs no index.
+
+Layout 2 (client 2726 on) has a 127-byte entry. The Layout 1 entry (clients
+1329 to 2717) holds a counted `condition` string after the item ID and four
+more members after `territory_supply_no`, so it is 123 bytes plus the text.
+`itemtradegroupfromnpc.dbss` reads its entries with the same Layout 1 reader.
+Nothing in the file names its layout, so it is read with the first layout,
+in client order, whose groups end at the last byte. Layout in
+docs/file-formats/dbss/itemtradegrouptonpc_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from collections.abc import Callable
+from dataclasses import dataclass
 
 from _common.binary import u32
+from _common.client_versions import ClientRange, client_order
+from _common.record_reader import RecordReader
 
 
 FILE_NAME = "itemtradegrouptonpc.dbss"
@@ -24,61 +36,126 @@ OFFSET_FILE = "itemtradegrouptonpcoffset.dbss"
 COUNT_SIZE = 4
 # u16 character key, u32 item count.
 GROUP_HEADER = struct.Struct("<HI")
+
+# Layout 2: u16 character_id | u32 item_id | 48 bytes of price rate members
+# | u8 trade_group_type | u8 is_sell_to_npc | 51 bytes of price and stock members
+# | u16 territory_supply_no | bytes[15] unknown_6d | u8 trade_type
+# | u8 commerce_type | u8 price_type
+_LAYOUT_2_ENTRY = struct.Struct("<HI48xBB51xH15xBBB")
 ENTRY_SIZE = 127
+assert _LAYOUT_2_ENTRY.size == ENTRY_SIZE
 
-# u16 character key, u32 item ID at the start of an entry.
-_ENTRY_HEAD = struct.Struct("<HI")
-_TRADE_GROUP_TYPE = 0x36
-_IS_SELL_TO_NPC = 0x37
-_TERRITORY_SUPPLY_NO = struct.Struct("<H")
-_TERRITORY_SUPPLY_NO_OFFSET = 0x6B
-_TRADE_TYPE = 0x7C
-_COMMERCE_TYPE = 0x7D
-_PRICE_TYPE = 0x7E
+# Layout 1: u16 character_id | u32 item_id | str16 condition | tail
+_LAYOUT_1_HEAD = struct.Struct("<HI")
+# After condition: bytes[40] price rate members | u8 trade_group_type
+# | u8 is_sell_to_npc | bytes[51] price and stock members | u16 territory_supply_no
+# | u16 territory_trade_no | i32 get_selling_trade_exp_rate | i32 event_price_rate_per_sell
+# | u8 is_for_magnate | u8 trade_type | u8 commerce_type | u8 price_type
+_LAYOUT_1_TAIL = struct.Struct("<40xBB51xHH8xBBBB")
+_LAYOUT_1_TAIL_SIZE = 0x6D
+assert _LAYOUT_1_TAIL.size == _LAYOUT_1_TAIL_SIZE
+
+EntryReader = Callable[[RecordReader], dict]
 
 
-def parse_itemtradegrouptonpc_records(data: bytes) -> list[dict]:
-    """One record per item entry, in file order.
+def read_layout_2_entry(reader: RecordReader) -> dict:
+    """One 127-byte entry. Layout 2 does not store the three Layout 1-only fields, which are None."""
+    (
+        character_id, item_id, trade_group_type, is_sell_to_npc,
+        territory_supply_no, trade_type, commerce_type, price_type,
+    ) = reader.unpack(_LAYOUT_2_ENTRY)
+    return {
+        "character_id": character_id,
+        "item_id": item_id,
+        "condition": None,
+        "trade_group_type": trade_group_type,
+        "commerce_type": commerce_type,
+        "is_sell_to_npc": is_sell_to_npc,
+        "territory_supply_no": territory_supply_no,
+        "territory_trade_no": None,
+        "is_for_magnate": None,
+        "trade_type": trade_type,
+        "price_type": price_type,
+    }
+
+
+def read_layout_1_entry(reader: RecordReader) -> dict:
+    """One entry with its condition string, the shape of client 1784."""
+    character_id, item_id = reader.unpack(_LAYOUT_1_HEAD)
+    condition = reader.text(wide=True)
+    (
+        trade_group_type, is_sell_to_npc, territory_supply_no, territory_trade_no,
+        is_for_magnate, trade_type, commerce_type, price_type,
+    ) = reader.unpack(_LAYOUT_1_TAIL)
+    return {
+        "character_id": character_id,
+        "item_id": item_id,
+        "condition": condition,
+        "trade_group_type": trade_group_type,
+        "commerce_type": commerce_type,
+        "is_sell_to_npc": is_sell_to_npc,
+        "territory_supply_no": territory_supply_no,
+        "territory_trade_no": territory_trade_no,
+        "is_for_magnate": is_for_magnate,
+        "trade_type": trade_type,
+        "price_type": price_type,
+    }
+
+
+def read_groups(data: bytes, file_name: str, read_entry: EntryReader) -> list[dict]:
+    """One record per item entry, in file order, each read with `read_entry`.
 
     Raises ValueError when a group or entry runs past the file, an entry names
     another character than its group, or bytes follow the last group.
     """
     if len(data) < COUNT_SIZE:
-        raise ValueError(f"{FILE_NAME} is too short to hold its group count")
+        raise ValueError(f"{file_name} is too short to hold its group count")
 
+    reader = RecordReader(data, COUNT_SIZE, len(data), file_name)
     records: list[dict] = []
-    pos = COUNT_SIZE
-    for group in range(u32(data, 0)):
-        if pos + GROUP_HEADER.size > len(data):
-            raise ValueError(f"{FILE_NAME} group {group} starts past the end of the file")
-        character_id, item_count = GROUP_HEADER.unpack_from(data, pos)
-        pos += GROUP_HEADER.size
-        end = pos + item_count * ENTRY_SIZE
-        if end > len(data):
-            raise ValueError(
-                f"{FILE_NAME} group {group} (character {character_id}) declares {item_count:,} items past the end"
-            )
-        records.extend(_entry(data, start, character_id) for start in range(pos, end, ENTRY_SIZE))
-        pos = end
-
-    if pos != len(data):
-        raise ValueError(f"{FILE_NAME} groups end at {pos:,} but the file holds {len(data):,} bytes")
+    for _ in range(u32(data, 0)):
+        character_id, item_count = reader.unpack(GROUP_HEADER)
+        for _ in range(item_count):
+            start = reader.pos
+            record = read_entry(reader)
+            if record["character_id"] != character_id:
+                raise ValueError(
+                    f"{file_name} entry at 0x{start:X} names character {record['character_id']}, its group {character_id}"
+                )
+            records.append(record)
+    if not reader.at_end():
+        raise ValueError(f"{file_name} groups end at 0x{reader.pos:X} but the file holds {len(data):,} bytes")
     return records
 
 
-def _entry(data: bytes, start: int, group_character_id: int) -> dict:
-    character_id, item_id = _ENTRY_HEAD.unpack_from(data, start)
-    if character_id != group_character_id:
-        raise ValueError(
-            f"{FILE_NAME} entry at {start:,} names character {character_id}, its group {group_character_id}"
-        )
-    return {
-        "character_id": character_id,
-        "item_id": item_id,
-        "trade_group_type": data[start + _TRADE_GROUP_TYPE],
-        "commerce_type": data[start + _COMMERCE_TYPE],
-        "is_sell_to_npc": data[start + _IS_SELL_TO_NPC],
-        "territory_supply_no": _TERRITORY_SUPPLY_NO.unpack_from(data, start + _TERRITORY_SUPPLY_NO_OFFSET)[0],
-        "trade_type": data[start + _TRADE_TYPE],
-        "price_type": data[start + _PRICE_TYPE],
-    }
+@dataclass(frozen=True)
+class TradeGroupLayout:
+    """One documented Item Entry shape. `number` is its Layout N in the doc."""
+
+    number: int
+    read_entry: EntryReader
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 2726 dropped the condition text and changed the tail.
+LAYOUTS = (
+    TradeGroupLayout(2, read_layout_2_entry, (ClientRange(2726),)),
+    TradeGroupLayout(1, read_layout_1_entry, (ClientRange(1329, 2717),)),
+)
+
+
+def parse_itemtradegrouptonpc_records(data: bytes) -> list[dict]:
+    """One record per item entry, in file order, read with the first layout
+    (in client order) whose groups end at the last byte of the file.
+
+    Raises ValueError, naming where each layout broke, when none fits.
+    """
+    breaks: list[str] = []
+    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
+        try:
+            return read_groups(data, FILE_NAME, layout.read_entry)
+        except ValueError as error:
+            breaks.append(f"Layout {layout.number}: {error}")
+    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")

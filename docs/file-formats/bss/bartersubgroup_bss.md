@@ -39,6 +39,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 3             | `07251eefdcc0`  |
 | 3483   | Layout 3             | `07251eefdcc0`  |
 | 3482   | Layout 3             | `07251eefdcc0`  |
 | 3474   | Layout 3             | `07251eefdcc0`  |
@@ -707,6 +708,11 @@ for item `45505`. `exchange_max_count` is the
   categories with their LOC type 37 GAME text. Each entry carries
   `sub_group_ref` (`trade:12`, `material:3`), the field the
   `barter_normal.bss` sub group links open it by.
+- The parser reads all three layouts (`_bss/barter/layouts.py`) with the
+  first one, in client order, whose lists end where the string table
+  starts. `barter_category` keeps the stored value (None on Layout 1), and
+  `barter_categories` lists its category numbers: the set bits of the Layout
+  3 mask, or the Layout 2 number.
 
 ## Open Questions
 

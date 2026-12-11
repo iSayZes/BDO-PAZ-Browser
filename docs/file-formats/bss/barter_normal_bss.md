@@ -42,6 +42,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 3             | `2ef58a4cde3e`  |
 | 3483   | Layout 3             | `2ef58a4cde3e`  |
 | 3482   | Layout 3             | `2ef58a4cde3e`  |
 | 3474   | Layout 3             | `2ef58a4cde3e`  |
@@ -665,7 +666,11 @@ values in [Barter Categories](bartersubgroup_bss.md#barter-categories).
   the entry's place in its region from `1`. A sub group entry links to the
   first entry of its group in `bartersubgroup.bss`. The Exchange is read
   with the shared barter reader in `_bss/barter/`, which also walks the two
-  lists of `bartersubgroup.bss`.
+  lists of `bartersubgroup.bss`. Both tables read all three layouts
+  (`_bss/barter/layouts.py`) with the first one, in client order, whose
+  lists end where the string table starts. The Category column names the
+  categories of the Layout 3 mask or the Layout 2 number, and shows `-` on
+  Layout 1.
 
 ## Open Questions
 

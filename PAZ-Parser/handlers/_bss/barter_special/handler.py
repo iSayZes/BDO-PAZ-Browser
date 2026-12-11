@@ -46,7 +46,7 @@ class BarterSpecialBssHandler(PreviewHandler):
             {
                 **record,
                 **exchange_text_fields(record),
-                "category_names": category_names(record["barter_category"]),
+                "category_names": category_names(record["barter_categories"]),
             }
             for record in records
         ]

@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `fbd0d9e6b76a`  |
 | 3483   | Layout 2             | `fbd0d9e6b76a`  |
 | 3482   | Layout 2             | `fbd0d9e6b76a`  |
 | 3474   | Layout 2             | `fbd0d9e6b76a`  |
@@ -809,6 +810,11 @@ ours. The labels live in `_common/lang/` (`tradeGroups`).
 - `itemtradegroupfromnpc.dbss` and its offset table are empty on client
   3473 and hold groups of this file's Layout 1 shape on client 1784 (see
   [itemtradegroupfromnpc](itemtradegroupfromnpc_dbss.md)).
+- The parser reads both layouts. Nothing in the file names its layout, so
+  it keeps the first one, in client order, whose groups end at the last
+  byte. `condition`, `territory_trade_no` and `is_for_magnate` are None on
+  Layout 2, which does not store them. `itemtradegroupfromnpc.dbss` reads its
+  entries with the same Layout 1 reader (`read_layout_1_entry()`).
 
 ## Open Questions
 

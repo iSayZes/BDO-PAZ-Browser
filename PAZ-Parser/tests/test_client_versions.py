@@ -8,6 +8,9 @@ import pytest
 from bdo_preview import set_handler_client
 from _common.client_versions import ClientRange, client_order
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
+from _bss.barter_normal.parser import LAYOUTS as BARTER_NORMAL_LAYOUTS
+from _bss.barter_special.parser import LAYOUTS as BARTER_SPECIAL_LAYOUTS
+from _bss.bartersubgroup.parser import LAYOUTS as BARTERSUBGROUP_LAYOUTS
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
@@ -27,6 +30,7 @@ from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
 from _dbss.houseworking.parser import LAYOUTS as HOUSEWORKING_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
+from _dbss.itemtradegrouptonpc.parser import LAYOUTS as ITEMTRADEGROUPTONPC_LAYOUTS
 from _dbss.journalquest.parser import LAYOUTS as JOURNALQUEST_LAYOUTS
 from _dbss.mentalcard.parser import LAYOUTS as MENTALCARD_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
@@ -40,6 +44,9 @@ _LIVE = (ClientRange(1267),)
 # Newest first, as handlers list them.
 _LAYOUTS = (("Layout 2", _LIVE), ("Layout 1", _OLD))
 _HANDLER_LAYOUTS = {
+    "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
+    "barter_special.bss": BARTER_SPECIAL_LAYOUTS,
+    "bartersubgroup.bss": BARTERSUBGROUP_LAYOUTS,
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
@@ -59,6 +66,7 @@ _HANDLER_LAYOUTS = {
     "houseworking.dbss": HOUSEWORKING_LAYOUTS,
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
+    "itemtradegrouptonpc.dbss": ITEMTRADEGROUPTONPC_LAYOUTS,
     "journalquest.dbss": JOURNALQUEST_LAYOUTS,
     "mentalcard.dbss": MENTALCARD_LAYOUTS,
     "pcgrowth.dbss": PCGROWTH_LAYOUTS,

@@ -5,15 +5,14 @@
 PABR `.bss` tables the client ships with no records. Each is 20 bytes: the
 `PABR` magic, a record count of `0`, a string table with no strings and the
 8-byte PABR trailer. Every file below is that on client 3474. On the two
-older clients checked it is the same 20 bytes, not in the archive, or (two
-files) a table with records that this doc does not cover:
+older clients checked it is the same 20 bytes, not in the archive, or (one
+file) a table with records that this doc does not cover:
 
 | File                                  | Client 1784 | Client 1485 |
 | ------------------------------------- | ----------- | ----------- |
 | `audiorenewal.bss`                    | empty       | empty       |
 | `beginnerroadmaplinkurldata.bss`      | absent      | absent      |
 | `cashproduct_discountperiodcheck.bss` | empty       | empty       |
-| `cashproductcachedata.bss`            | records     | records     |
 | `commonskill.bss`                     | empty       | empty       |
 | `dropuiurlinfo.bss`                   | absent      | absent      |
 | `enchantlightstone.bss`               | absent      | absent      |
@@ -48,7 +47,6 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | 1      | 1208 and later | `audiorenewal.bss`                    | 20    | 1 String Table | 4         |
 | 1      | 2352 and later | `beginnerroadmaplinkurldata.bss`      | 20    | 1 String Table | 4         |
 | 1      | 1784 and later | `cashproduct_discountperiodcheck.bss` | 20    | 1 String Table | 4         |
-| 1      | 2352 and later | `cashproductcachedata.bss`            | 20    | 1 String Table | 4         |
 | 1      | 1784 and later | `commonskill.bss`                     | 20    | 1 String Table | 4         |
 | 1      | 2352 and later | `dropuiurlinfo.bss`                   | 20    | 1 String Table | 4         |
 | 1      | 2352 and later | `enchantlightstone.bss`               | 20    | 1 String Table | 4         |
@@ -71,7 +69,6 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | 1      | `audiorenewal.bss`                    | 20 B (100.0%) | 0 B (0.0%) |
 | 1      | `beginnerroadmaplinkurldata.bss`      | 20 B (100.0%) | 0 B (0.0%) |
 | 1      | `cashproduct_discountperiodcheck.bss` | 20 B (100.0%) | 0 B (0.0%) |
-| 1      | `cashproductcachedata.bss`            | 20 B (100.0%) | 0 B (0.0%) |
 | 1      | `commonskill.bss`                     | 20 B (100.0%) | 0 B (0.0%) |
 | 1      | `dropuiurlinfo.bss`                   | 20 B (100.0%) | 0 B (0.0%) |
 | 1      | `enchantlightstone.bss`               | 20 B (100.0%) | 0 B (0.0%) |
@@ -93,7 +90,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3537   | Layout 1             | `d923550d804f`  |
+| 3537   | Layout 1             | `5f2a7ee1ea35`  |
 | 3483   | Layout 1             | `0b6f6b5b003f`  |
 | 3482   | Layout 1             | `d923550d804f`  |
 | 3474   | Layout 1             | `d923550d804f`  |
@@ -647,13 +644,13 @@ On client 1784 the source sheet and the struct name agree with that:
 - The list comes from a scan of every `.bss` under `gamecommondata/binary/`
   on client 3474 for files of at most 40 bytes. The spawn grid files under
   `mapdata_*/spawnplacementfieldgrid/` are left out.
-- Two files with these 20 bytes on client 3474 hold records on an older
-  client: `cashproductcachedata.bss` (1,509,235 bytes on client 1784,
-  1,097.1 KB on client 1485) and `naktype.bss` (empty on client 1784, 455
-  bytes and count 4 on client 1485). The handler reads the live empty layout
-  and rejects the older files. Their record layouts wait for multi-version
-  support. Two more, empty on client 3474 and with rows on client 1784, have
-  their own docs: [equipitemchanage](equipitemchanage_bss.md) (37 rows) and
+- `naktype.bss` has these 20 bytes on client 3474 and holds records on an
+  older client (empty on client 1784, 455 bytes and count 4 on client
+  1485). The handler reads the live empty layout and rejects the older
+  file. Its record layout waits for multi-version support. Three more,
+  empty on client 3474 and with rows on client 1784, have their own docs:
+  [cashproductcachedata](cashproductcachedata_bss.md) (11,517 rows),
+  [equipitemchanage](equipitemchanage_bss.md) (37 rows) and
   [charactertrigger](charactertrigger_bss.md) (9 rows).
 - Two 20-byte PABR files are not empty tables: `cashproduct_newbieproduct.bss`
   holds `0x18CAD` at `+0x04` and `petfeedcount.bss` holds `10` there, each

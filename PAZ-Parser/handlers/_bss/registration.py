@@ -26,6 +26,7 @@ from .buildingsource.handler import BuildingSourceBssHandler
 from .carriagechar.handler import CarriageCharBssHandler
 from .cashproduct_grouplist.handler import CashProductGroupListHandler
 from .cashproduct_instant.handler import CashProductInstantHandler
+from .cashproductcachedata.handler import CashProductCacheDataHandler
 from .challengerewardlist.handler import ChallengeRewardListHandler
 from .charactersimply.handler import CharacterSimplyBssHandler
 from .charactertrigger.handler import CharacterTriggerBssHandler
@@ -496,6 +497,7 @@ def register_bss_handlers() -> None:
     register_handler("playercharacterstatic.bss", PlayerCharacterStaticBssHandler())
     register_handler("cashproduct_grouplist.bss", CashProductGroupListHandler())
     register_handler("cashproduct_instant.bss", CashProductInstantHandler())
+    register_handler("cashproductcachedata.bss", CashProductCacheDataHandler())
     register_handler("exchangecoin.bss", ExchangeCoinHandler())
     register_handler("instancedungeonskillinfo.bss", InstanceDungeonSkillInfoBssHandler())
     register_handler("rewardmarket.bss", RewardMarketHandler())

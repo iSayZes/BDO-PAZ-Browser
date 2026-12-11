@@ -1,0 +1,19 @@
+{
+  "columns": {
+    "productNo": "№ товара",
+    "name": "Название",
+    "category": "Категория",
+    "priceType": "Тип цены",
+    "price": "Цена",
+    "displayOrder": "Порядок показа",
+    "offerGroup": "Группа предложения",
+    "itemCount": "Предметов",
+    "firstItem": "Первый предмет",
+    "classes": "Классы",
+    "buyCondition": "Условие покупки"
+  },
+  "allClasses": "Все",
+  "meta": {
+    "count": "Товаров: {count}"
+  }
+}

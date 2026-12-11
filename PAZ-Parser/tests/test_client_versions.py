@@ -17,6 +17,7 @@ from _bss.bdoservanttitless.parser import LAYOUTS as BDOSERVANTTITLESS_LAYOUTS
 from _bss.boss_spawn.parser import LAYOUTS as BOSS_SPAWN_LAYOUTS
 from _bss.boss_spawnlevel.parser import LAYOUTS as BOSS_SPAWNLEVEL_LAYOUTS
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
+from _bss.cashproductcachedata.parser import LAYOUTS as CASHPRODUCTCACHEDATA_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
 from _bss.charactertrigger.parser import LAYOUTS as CHARACTERTRIGGER_LAYOUTS
 from _bss.deliverer.parser import LAYOUTS as DELIVERER_LAYOUTS
@@ -114,6 +115,7 @@ _HANDLER_LAYOUTS = {
     "boss_spawn.bss": BOSS_SPAWN_LAYOUTS,
     "boss_spawnlevel.bss": BOSS_SPAWNLEVEL_LAYOUTS,
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
+    "cashproductcachedata.bss": CASHPRODUCTCACHEDATA_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
     "charactertrigger.bss": CHARACTERTRIGGER_LAYOUTS,
     "deliverer.bss": DELIVERER_LAYOUTS,

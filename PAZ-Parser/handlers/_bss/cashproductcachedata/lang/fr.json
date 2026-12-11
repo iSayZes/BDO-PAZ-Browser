@@ -1,0 +1,19 @@
+{
+  "columns": {
+    "productNo": "N° de produit",
+    "name": "Nom",
+    "category": "Catégorie",
+    "priceType": "Type de prix",
+    "price": "Prix",
+    "displayOrder": "Ordre d'affichage",
+    "offerGroup": "Groupe d'offre",
+    "itemCount": "Objets",
+    "firstItem": "Premier objet",
+    "classes": "Classes",
+    "buyCondition": "Condition d'achat"
+  },
+  "allClasses": "Toutes",
+  "meta": {
+    "count": "{count} produits"
+  }
+}

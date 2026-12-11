@@ -5,21 +5,27 @@ no offset file:
 
     u32 count | count x record
 
-Layout 2, up to client 3483:
+Layouts 1 (clients 1565 to 1908) and 2 (clients 3251 to 3483):
 
     worldmapmonsteroffset.dbss: u32 count | count x (u16 key, u32 offset, u32 size)
     worldmapmonster.dbss:       u32 count | (u16 key copy | record) ...
 
 Each record holds two Korean label lines and a name, the world position, the
-marker illustration and an optional condition script. Layout 3 drops the key
-copy and `unknown_str` and reorders the tail. Full layouts in
+marker illustration and an optional condition script. Layout 1 records hold
+one label line and end after `unknown_str`, with no tail. Layout 3 drops the
+key copy and `unknown_str` and reorders the tail. A file with an offset file
+is read with the first of Layouts 2 and 1, in client order, whose records
+fill their offset rows. Full layouts in
 docs/file-formats/dbss/worldmapmonster_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from collections.abc import Callable
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, client_order
 from _common.counted_rows import read_counted_records
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 from _common.record_reader import RecordReader
@@ -43,18 +49,12 @@ def parse_worldmapmonster_offset_rows(data: bytes) -> list[PabrOffsetRow]:
     return parse_bare_offset_rows(data)
 
 
-def _read_marker_text(reader: RecordReader) -> dict:
-    """The fields both layouts share, from `line1_kr` to `condition`."""
-    line1_kr = reader.text(wide=True)
-    line2_kr = reader.text(wide=True)
-    name_kr = reader.text(wide=True)
+def _read_position_to_condition(reader: RecordReader) -> dict:
+    """The fields every layout holds after the name, from `position` to `condition`."""
     pos_x, pos_y, pos_z = reader.unpack(_POSITION)
     icon = reader.text(wide=False)
     condition = reader.text(wide=True)
     return {
-        "line1_kr": line1_kr,
-        "line2_kr": line2_kr,
-        "name_kr": name_kr,
         "pos_x": pos_x,
         "pos_y": pos_y,
         "pos_z": pos_z,
@@ -63,26 +63,73 @@ def _read_marker_text(reader: RecordReader) -> dict:
     }
 
 
-def _parse_layout_2_record(data: bytes, row: PabrOffsetRow) -> dict:
-    reader = RecordReader(data, row.offset, row.offset + row.size, f"marker {row.entry_id}")
-    (key,) = reader.unpack(_KEY)
-    if key != row.entry_id:
-        raise ValueError(f"marker {row.entry_id} stores key {key}")
+def _read_marker_text(reader: RecordReader) -> dict:
+    """The fields Layouts 2 and 3 share, from `line1_kr` to `condition`."""
+    line1_kr = reader.text(wide=True)
+    line2_kr = reader.text(wide=True)
+    name_kr = reader.text(wide=True)
+    return {
+        "line1_kr": line1_kr,
+        "line2_kr": line2_kr,
+        "name_kr": name_kr,
+        **_read_position_to_condition(reader),
+    }
 
+
+def _read_layout_2_fields(reader: RecordReader) -> dict:
     text = _read_marker_text(reader)
     unknown_str = reader.text(wide=True)
     unknown_ref, unknown_kind, unknown_flag = reader.unpack(_LAYOUT_2_TAIL)
-    if not reader.at_end():
-        raise ValueError(f"marker {key} has {reader.remaining()} bytes past its last field")
-
     return {
-        "key": key,
         **text,
         "unknown_str": unknown_str,
         "unknown_ref": unknown_ref,
         "unknown_kind": unknown_kind,
         "unknown_flag": unknown_flag,
     }
+
+
+def _read_layout_1_fields(reader: RecordReader) -> dict:
+    """One label line, and no tail after `unknown_str`."""
+    line1_kr = reader.text(wide=True)
+    name_kr = reader.text(wide=True)
+    return {
+        "line1_kr": line1_kr,
+        "name_kr": name_kr,
+        **_read_position_to_condition(reader),
+        "unknown_str": reader.text(wide=True),
+    }
+
+
+@dataclass(frozen=True)
+class OffsetLayout:
+    """One documented Marker Record shape read through the offset file; `number` is its Layout N in the doc."""
+
+    number: int
+    # Reads the record's fields after its key.
+    read_fields: Callable[[RecordReader], dict]
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs); they only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 1784 records have no line2_kr and no tail.
+OFFSET_LAYOUTS = (
+    OffsetLayout(2, _read_layout_2_fields, (ClientRange(3251, 3483),)),
+    OffsetLayout(1, _read_layout_1_fields, (ClientRange(1565, 1908),)),
+)
+
+
+def _parse_offset_record(data: bytes, row: PabrOffsetRow, layout: OffsetLayout) -> dict:
+    reader = RecordReader(data, row.offset, row.offset + row.size, f"marker {row.entry_id}")
+    (key,) = reader.unpack(_KEY)
+    if key != row.entry_id:
+        raise ValueError(f"marker {row.entry_id} stores key {key}")
+
+    fields = layout.read_fields(reader)
+    if not reader.at_end():
+        raise ValueError(f"marker {key} has {reader.remaining()} bytes past its last field")
+    return {"key": key, **fields}
 
 
 def _read_layout_3_record(reader: RecordReader) -> dict:
@@ -101,12 +148,20 @@ def _read_layout_3_record(reader: RecordReader) -> dict:
 
 
 def parse_worldmapmonster_records(data: bytes, offset_data: bytes) -> list[dict]:
-    """Layout 2: every marker in offset-table order.
+    """Layout 2 or 1: every marker in offset-table order, read with the first layout (in client order) that fits.
 
-    Raises ValueError when a record runs past its size, ends early, or stores a
-    key other than its offset row's: then the layout has changed.
+    Layout 1 records have no `line2_kr`, `unknown_ref`, `unknown_kind` or
+    `unknown_flag`. Raises ValueError when in no layout every record fills its
+    offset row and stores its offset row's key.
     """
-    return [_parse_layout_2_record(data, row) for row in parse_worldmapmonster_offset_rows(offset_data)]
+    rows = parse_worldmapmonster_offset_rows(offset_data)
+    breaks: list[str] = []
+    for layout in client_order(OFFSET_LAYOUTS, lambda layout: layout.clients):
+        try:
+            return [_parse_offset_record(data, row, layout) for row in rows]
+        except ValueError as error:
+            breaks.append(f"Layout {layout.number}: {error}")
+    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
 
 
 def parse_worldmapmonster_manager_records(data: bytes) -> list[dict]:
@@ -118,7 +173,7 @@ def parse_worldmapmonster_manager_records(data: bytes) -> list[dict]:
 
 
 def parse_marker_records(data: bytes, offset_data: bytes | None) -> list[dict]:
-    """Layout 2 with its `worldmapmonsteroffset.dbss`, Layout 3 without one."""
+    """Layout 2 or 1 with its `worldmapmonsteroffset.dbss`, Layout 3 without one."""
     if offset_data is None:
         return parse_worldmapmonster_manager_records(data)
     return parse_worldmapmonster_records(data, offset_data)

@@ -101,6 +101,35 @@ _TERRITORY_OPTION = replace(
 )
 
 
+_VILLAGE_SIEGE_REGION_KEYS = ValueField("region_keys", "H", "regionKeys", display=region_text, is_counted_list=True)
+# The value the worldmapsiegeregionforconquest.bss grid cells store (worldmapgrid_bss.md).
+_AREA_NUMBER = ValueField("area_number", "H", "areaNumber")
+
+# Layout 1 has a string-table index before area_number and a u32 after it
+# (villagesiegeinfo_bss.md); neither is named, so both stay off the table.
+_VILLAGE_SIEGE_INFO_LAYOUT_1 = ValueTable(
+    "villagesiegeinfo.bss",
+    (
+        *_MAP_COLOR_FIELDS,
+        _VILLAGE_SIEGE_REGION_KEYS,
+        ValueField("unknown_str_ref", "I"),
+        _AREA_NUMBER,
+        ValueField("unknown_region_keys_06", "I"),
+    ),
+    RowCount.COUNTED,
+    count_key="mapColors",
+    clients=(ClientRange(1276, 2970),),
+)
+
+_VILLAGE_SIEGE_INFO = ValueTable(
+    "villagesiegeinfo.bss",
+    (*_MAP_COLOR_FIELDS, _VILLAGE_SIEGE_REGION_KEYS, _AREA_NUMBER),
+    RowCount.COUNTED,
+    count_key="mapColors",
+    clients=(ClientRange(2978),),
+    older_layouts=(_VILLAGE_SIEGE_INFO_LAYOUT_1,),
+)
+
 SIEGE_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "siegeinfo.bss",
@@ -112,17 +141,7 @@ SIEGE_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
         count_key="mapColors",
     ),
-    ValueTable(
-        "villagesiegeinfo.bss",
-        (
-            *_MAP_COLOR_FIELDS,
-            ValueField("region_keys", "H", "regionKeys", display=region_text, is_counted_list=True),
-            # The value the worldmapsiegeregionforconquest.bss grid cells store (worldmapgrid_bss.md).
-            ValueField("area_number", "H", "areaNumber"),
-        ),
-        RowCount.COUNTED,
-        count_key="mapColors",
-    ),
+    _VILLAGE_SIEGE_INFO,
     ValueTable(
         "siegedayoption.bss",
         tuple(_day_territories(day) for day in _WEEK_DAYS),

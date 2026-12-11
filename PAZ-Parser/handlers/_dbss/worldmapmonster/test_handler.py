@@ -18,8 +18,12 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_models import PazEntry
+
+from _dbss.worldmapmonster.handler import WorldMapMonsterHandler
 from _dbss.worldmapmonster.parser import (
     MANAGER_FILE_NAME,
+    OFFSET_FILE_NAME,
     build_worldmap_marker_icon_index,
     parse_worldmapmonster_manager_records,
     parse_worldmapmonster_records,
@@ -156,3 +160,41 @@ def test_layout_2_reads_the_records_through_the_offset_file() -> None:
 
     assert (record["key"], record["name_kr"], record["unknown_ref"], record["unknown_flag"]) == (7, "이름", 35, 1)
     assert build_worldmap_marker_icon_index(data, offset_data) == {7: "ui_texture/combine/a.dds"}
+
+
+def _layout_1_files() -> tuple[bytes, bytes]:
+    """A client 1784 style marker file and its offset file with one marker, key 7."""
+    marker = (
+        struct.pack("<H", 7) + _str16("Lv 1") + _str16("이름") + struct.pack("<3f", 1.0, 2.0, 3.0)
+        + struct.pack("<Q", len("Combine/A.dds")) + b"Combine/A.dds" + _str16("") + _str16("")
+    )
+    data = struct.pack("<I", 1) + struct.pack("<H", 7) + marker
+    offset_data = struct.pack("<I", 1) + struct.pack("<HII", 7, 6, len(marker))
+    return data, offset_data
+
+
+def test_layout_1_reads_one_label_line_and_no_tail() -> None:
+    """Client 1784 records: line1_kr, name_kr, position, icon, condition and unknown_str only."""
+    data, offset_data = _layout_1_files()
+    (record,) = parse_worldmapmonster_records(data, offset_data)
+
+    assert (record["key"], record["line1_kr"], record["name_kr"]) == (7, "Lv 1", "이름")
+    assert "line2_kr" not in record
+    assert "unknown_kind" not in record
+    assert build_worldmap_marker_icon_index(data, offset_data) == {7: "ui_texture/combine/a.dds"}
+
+
+def test_a_layout_1_marker_has_no_detail_or_hunting_ground() -> None:
+    data, offset_data = _layout_1_files()
+    entry = PazEntry(
+        archive_name="",
+        internal_path="gamecommondata/binary/worldmapmonster.dbss",
+        offset=0,
+        compressed_size=0,
+        uncompressed_size=0,
+        compression_type=0,
+        encryption_type=0,
+    )
+    (record,) = WorldMapMonsterHandler().get_records(data, entry, {OFFSET_FILE_NAME: offset_data})
+
+    assert (record["detail"], record["hunting_ground_key"], record["hunting_ground"]) == ("", None, "")

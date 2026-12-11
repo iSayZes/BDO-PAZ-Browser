@@ -174,6 +174,14 @@ def test_empty_sections_keep_their_place() -> None:
     assert [(r["section"], r["key"]) for r in parse_teleport_records(data)] == [(0, 7), (2, 3)]
 
 
+def test_a_record_without_a_key_is_keyed_by_its_position() -> None:
+    """Client 1784 stores 0xFFFFFFFF as every key; a buff names such a point by its place in the section."""
+    no_key = 0xFFFFFFFF
+    data = struct.pack("<I", 2) + struct.pack("<I", 2) + _record(no_key, 0) + _record(no_key, 0)
+    data += struct.pack("<I", 1) + _record(no_key, 1)
+    assert [(r["section"], r["key"]) for r in parse_teleport_records(data)] == [(0, 0), (0, 1), (1, 0)]
+
+
 def test_record_in_the_wrong_section_is_rejected() -> None:
     with pytest.raises(ValueError, match="names section"):
         parse_teleport_records(_teleport_file([_record(7, 1)]))

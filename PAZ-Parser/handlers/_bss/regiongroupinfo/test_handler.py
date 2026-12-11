@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -101,3 +102,27 @@ def test_rows_that_miss_the_string_table_are_rejected() -> None:
 def test_productivity_flags_are_set_together(regiongroupinfo_result: HandlerResult) -> None:
     records = regiongroupinfo_result.records
     assert all(r["enable_corp_productivity"] == r["enable_fishing_productivity"] for r in records)
+
+
+def _layout_1_file(row: bytes) -> bytes:
+    """A PABR file with one Layout 1 (49-byte) row and an empty string table."""
+    header = b"PABR" + (1).to_bytes(4, "little")
+    table_start = len(header) + len(row)
+    return header + row + bytes(4) + table_start.to_bytes(4, "little") + bytes(4)
+
+
+def test_layout_1_rows_have_no_unknown_31() -> None:
+    # key 1 | blocked 0 | users 3000 | node 1 | three flags | position | changed 0
+    # | three productivities | three varied values
+    row = (
+        struct.pack("<HBHIBBB3fB", 1, 0, 3000, 1, 1, 1, 1, 10.0, 20.0, 30.0, 0)
+        + struct.pack("<3i3i", 1000000, 1000000, 1000000, 0, 0, 0)
+    )
+    assert len(row) == 49
+    (record,) = parse_regiongroupinfo_records(_layout_1_file(row))
+    assert record["region_group_key"] == 1
+    assert record["node_key"] == 1
+    assert record["concurrent_playable_user_count"] == 3000
+    assert (record["pos_x"], record["pos_y"], record["pos_z"]) == (10.0, 20.0, 30.0)
+    assert record["loyalty"] == 1000000
+    assert "unknown_31" not in record

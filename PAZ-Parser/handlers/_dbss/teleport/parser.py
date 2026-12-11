@@ -4,7 +4,9 @@
     record: u32 key | u8 section | f32 x | f32 y | f32 z | u8 destination
 
 A buff of effect type 23 names a point by section (`param_1`) and key
-(`param_2`). The offset file holds the same sections without a section count,
+(`param_2`). Client 1784 stores `0xFFFFFFFF` as every key: there a buff
+names a point by its position in its section, which the parser stores as
+the key. The offset file holds the same sections without a section count,
 as (index, offset, size) rows, where index is the record's position in its
 section, not its key.
 Full layout in docs/file-formats/dbss/teleport_dbss.md.
@@ -23,6 +25,8 @@ from .nearest import NamedNode, nearest_node
 _RECORD = struct.Struct("<IB3fB")
 _OFFSET_ROW = struct.Struct("<3I")
 _COUNT_SIZE = 4
+# The key of every client 1784 record. The point's position in its section stands in for it.
+_NO_KEY = 0xFFFFFFFF
 
 
 def _sections(data: bytes, pos: int, row_size: int, name: str, section_count: int | None) -> list[tuple[int, int]]:
@@ -49,7 +53,8 @@ def _sections(data: bytes, pos: int, row_size: int, name: str, section_count: in
 def parse_teleport_records(data: bytes) -> list[dict]:
     """Every point, section by section in file order.
 
-    Raises ValueError when the sections do not fill the file exactly or a
+    A record that stores no key (`0xFFFFFFFF`, client 1784) gets its position
+    in its section as `key`. Raises ValueError when the sections do not fill the file exactly or a
     record names another section than the one it sits in: then the layout has
     changed and every field is suspect.
     """
@@ -66,7 +71,7 @@ def parse_teleport_records(data: bytes) -> list[dict]:
                 )
             records.append({
                 "section": section,
-                "key": key,
+                "key": index if key == _NO_KEY else key,
                 "x": x,
                 "y": y,
                 "z": z,

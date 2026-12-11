@@ -73,6 +73,23 @@ def test_every_node_war_grid_value_is_an_area_number() -> None:
     assert set(cells) <= numbers
 
 
+def test_a_layout_1_village_siege_file_reads_its_two_extra_values() -> None:
+    """The live rows with a u32 before area_number and one after it read as Layout 1 (clients 1276 to 2970)."""
+    rows = parse_value_rows(load_binary_fixture(_VILLAGE_SIEGE_INFO), _TABLES[_VILLAGE_SIEGE_INFO])
+    area_size = struct.calcsize("<H")
+    layout_1_rows = [
+        raw[:-area_size] + struct.pack("<I", index) + raw[-area_size:] + struct.pack("<I", 0)
+        for index, raw in enumerate(bytes.fromhex(raw) for _, raw in rows)
+    ]
+    values = struct.pack("<I", len(rows)) + b"".join(layout_1_rows)
+    layout_1 = b"PABR" + values + struct.pack("<III", 0, PABR_VALUES_START + len(values), 0)
+
+    expected = [
+        {**record, "unknown_str_ref": index, "unknown_region_keys_06": 0} for index, (record, _) in enumerate(rows)
+    ]
+    assert parse_value_table(layout_1, _TABLES[_VILLAGE_SIEGE_INFO]) == expected
+
+
 def test_the_day_option_is_one_record_of_seven_day_lists() -> None:
     (record,) = _records(_DAY_OPTION)
     for day in _WEEK_DAYS:

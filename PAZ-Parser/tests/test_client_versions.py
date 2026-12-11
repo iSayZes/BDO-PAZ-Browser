@@ -75,6 +75,7 @@ from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
 from _dbss.quest.parser import _LAYOUTS as QUEST_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
+from _dbss.servantexperience.parser import LAYOUTS as SERVANTEXPERIENCE_LAYOUTS
 from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
 from _dbss.skillawakeningability.parser import LAYOUTS as SKILLAWAKENINGABILITY_LAYOUTS
@@ -164,6 +165,7 @@ _HANDLER_LAYOUTS = {
     "plantzone.dbss": PLANTZONE_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
     "servantbuff.dbss": SERVANTBUFF_LAYOUTS,
+    "servantexperience.dbss": SERVANTEXPERIENCE_LAYOUTS,
     "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
     "skillawakeningability.dbss": SKILLAWAKENINGABILITY_LAYOUTS,

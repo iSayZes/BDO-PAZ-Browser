@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `d222603f1d62`  |
 | 3483   | Layout 2             | `d222603f1d62`  |
 | 3482   | Layout 2             | `d222603f1d62`  |
 | 3474   | Layout 2             | `d222603f1d62`  |
@@ -575,7 +576,7 @@ byte shorter. Only the Record differs from Layout 2.
 | `+0x0C`           | u32[value_count] | results            |                                             |
 | `results+0x00`    | u32              | category           | `1` to `3` on client 1784                   |
 | `results+0x04`    | u32              | group              |                                             |
-| `results+0x08`    | u8               | is_default_display | `1` on 19 of the 95 records (client 1784)   |
+| `results+0x08`    | u8               | is_default_display | `1` on 18 of the 94 records (client 1784)   |
 
 ## Field Names
 
@@ -602,7 +603,8 @@ only and a `Grade` above 0.
 The private server's own file holds 95 of the sheet's 98 stones; on all 95
 the five `results`, `category`, `group` and `is_default_display` equal the
 sheet. On that build six stones (`4906` to `4911`) have a `result0` of
-10,000, 20,000 or 50,000; client 3474 has `1,000,000` in all 505 slots.
+10,000, 20,000 or 50,000, and so do the same six on the official client
+1784. Client 3474 has `1,000,000` in all 505 slots.
 
 ## Notes
 

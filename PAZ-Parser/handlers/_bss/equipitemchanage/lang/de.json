@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "itemId": "Gegenstands-ID",
+    "fromItem": "Ausgangsgegenstand",
+    "toItem": "Ergebnisgegenstand"
+  },
+  "meta": {
+    "count": "{count} Ausrüstungsänderungen"
+  }
+}

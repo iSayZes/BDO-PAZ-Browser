@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "itemId": "아이템 ID",
+    "fromItem": "변경 전 아이템",
+    "toItem": "변경 후 아이템"
+  },
+  "meta": {
+    "count": "장비 변경 {count}개"
+  }
+}

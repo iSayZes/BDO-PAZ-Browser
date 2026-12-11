@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "itemId": "Item ID",
+    "fromItem": "From Item",
+    "toItem": "To Item"
+  },
+  "meta": {
+    "count": "{count} equipment changes"
+  }
+}

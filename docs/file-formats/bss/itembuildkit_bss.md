@@ -20,13 +20,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes  | Records   | Row bytes |
 | ------ | -------------- | ------------------ | ------ | --------- | --------- |
-| 3      | 2507 and later | `itembuildkit.bss` | 41,439 | 103 Entry | 35        |
+| 3      | 2507 and later | `itembuildkit.bss` | 41,271 | 102 Entry | 35        |
 | 2      | 1704 to 2503   | `itembuildkit.bss` | 56,950 | 56 Entry  | 26        |
 | 1      | 1680 to 1698   | `itembuildkit.bss` | 2,770  | 56 Entry  | 22        |
 
 | Layout | File               | Known             | Unknown      |
 | ------ | ------------------ | ----------------- | ------------ |
-| 3      | `itembuildkit.bss` | 40,512 B (97.8%)  | 927 B (2.2%) |
+| 3      | `itembuildkit.bss` | 40,353 B (97.8%)  | 918 B (2.2%) |
 | 2      | `itembuildkit.bss` | 56,950 B (100.0%) | 0 B (0.0%)   |
 | 1      | `itembuildkit.bss` | 2,770 B (100.0%)  | 0 B (0.0%)   |
 
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 3 | `a3d7411f9eee`  |
 | 3483   | Layout 3 | `a3d7411f9eee`  |
 | 3482   | Layout 3 | `a3d7411f9eee`  |
 | 3474   | Layout 3 | `a3d7411f9eee`  |
@@ -621,7 +622,10 @@ fields Layout 3 adds.
   to `12790`) are the ones whose condition calls `checksiege2024groupno`.
 - The handler (`_bss/itembuildkit/`) shows one row per entry: the kit, the
   structure with its name, the condition, the contents event, the icon and
-  the description.
+  the description. It reads all three layouts: the one whose clients cover
+  the loaded client first, then the others newest first, and keeps the first
+  whose kits end where the string table starts. A Layout 1 entry has no
+  description, so its Description cell shows `-`.
 
 ## Open Questions
 

@@ -16,15 +16,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes   | Records         | Row bytes               |
 | ------ | -------------- | ---------------------------- | ------- | --------------- | ----------------------- |
-| 2      | 3258 and later | `itemimprovement.dbss`       | 174,276 | 3,904 Record    | 29 to 45, 45 on average |
-| 2      | 3258 and later | `itemimprovementoffset.dbss` | 46,852  | 3,904 Index Row | 12                      |
+| 2      | 3258 and later | `itemimprovement.dbss`       | 174,366 | 3,906 Record    | 29 to 45, 45 on average |
+| 2      | 3258 and later | `itemimprovementoffset.dbss` | 46,876  | 3,906 Index Row | 12                      |
 | 1      | 1346 to 2498   | `itemimprovement.dbss`       | 121,142 | 3,274 Record    | 37                      |
 | 1      | 1346 to 2498   | `itemimprovementoffset.dbss` | 39,292  | 3,274 Index Row | 12                      |
 
 | Layout | File                         | Known             | Unknown          |
 | ------ | ---------------------------- | ----------------- | ---------------- |
-| 2      | `itemimprovement.dbss`       | 127,428 B (73.1%) | 46,848 B (26.9%) |
-| 2      | `itemimprovementoffset.dbss` | 46,852 B (100.0%) | 0 B (0.0%)       |
+| 2      | `itemimprovement.dbss`       | 127,494 B (73.1%) | 46,872 B (26.9%) |
+| 2      | `itemimprovementoffset.dbss` | 46,876 B (100.0%) | 0 B (0.0%)       |
 | 1      | `itemimprovement.dbss`       | 108,046 B (89.2%) | 13,096 B (10.8%) |
 | 1      | `itemimprovementoffset.dbss` | 39,292 B (100.0%) | 0 B (0.0%)       |
 
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `ad1aac07ca5b`  |
 | 3483   | Layout 2             | `ad1aac07ca5b`  |
 | 3482   | Layout 2             | `ad1aac07ca5b`  |
 | 3474   | Layout 2             | `ad1aac07ca5b`  |
@@ -575,7 +576,7 @@ Only the Record differs from Layout 2.
 | Offset          | Type            | Field          | Notes                                       |
 | --------------- | --------------- | -------------- | ------------------------------------------- |
 | `+0x00`         | u32             | key            |                                             |
-| `+0x04`         | u64             | item_count     | `5` in all 2,081 records on client 1784     |
+| `+0x04`         | u64             | item_count     | `5` in all 2,006 records on client 1784     |
 | `+0x0C`         | u32[item_count] | item_ids       |                                             |
 | `item_ids+0x00` | u8              | unknown_tail_0 |                                             |
 | `item_ids+0x01` | u8              | group          |                                             |

@@ -171,3 +171,7 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
         parse_intimacyrelation_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_intimacyrelation_records(data[:-1])
+
+
+def test_live_records_have_no_npc_importance(intimacy_relation_result: HandlerResult) -> None:
+    assert "npc_importance" not in intimacy_relation_result.records[0]

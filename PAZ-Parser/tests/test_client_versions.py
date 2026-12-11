@@ -63,6 +63,7 @@ from _dbss.guildquest.parser import LAYOUTS as GUILDQUEST_LAYOUTS, parse_guildqu
 from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
 from _dbss.houseworking.parser import LAYOUTS as HOUSEWORKING_LAYOUTS
 from _dbss.instancefieldreward.parser import LAYOUTS as INSTANCEFIELDREWARD_LAYOUTS
+from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
 from _dbss.itemtradegrouptonpc.parser import LAYOUTS as ITEMTRADEGROUPTONPC_LAYOUTS
@@ -156,6 +157,7 @@ _HANDLER_LAYOUTS = {
     "houseinforeceipe.dbss": HOUSEINFORECEIPE_LAYOUTS,
     "houseworking.dbss": HOUSEWORKING_LAYOUTS,
     "instancefieldreward.dbss": INSTANCEFIELDREWARD_LAYOUTS,
+    "intimacyrelation.dbss": INTIMACYRELATION_LAYOUTS,
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "itemtradegrouptonpc.dbss": ITEMTRADEGROUPTONPC_LAYOUTS,

@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes   | Records                 | Row bytes                    |
 | ------ | -------------- | ----------------------------- | ------- | ----------------------- | ---------------------------- |
-| 3      | 2583 and later | `intimacyrelation.dbss`       | 748,525 | 2,206 Row, 2,206 Record | 136 to 1,504, 337 on average |
+| 3      | 2583 and later | `intimacyrelation.dbss`       | 742,265 | 2,206 Row, 2,206 Record | 136 to 1,504, 334 on average |
 | 3      | 2583 and later | `intimacyrelationoffset.dbss` | 22,064  | 2,206 Offset Row        | 10                           |
 | 2      | 1346 to 2575   | `intimacyrelation.dbss`       | 667,200 | 1,895 Row, 1,895 Record | 140 to 1,508, 350 on average |
 | 2      | 1346 to 2575   | `intimacyrelationoffset.dbss` | 18,954  | 1,895 Offset Row        | 10                           |
@@ -27,7 +27,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                          | Known             | Unknown        |
 | ------ | ----------------------------- | ----------------- | -------------- |
-| 3      | `intimacyrelation.dbss`       | 739,701 B (98.8%) | 8,824 B (1.2%) |
+| 3      | `intimacyrelation.dbss`       | 733,441 B (98.8%) | 8,824 B (1.2%) |
 | 3      | `intimacyrelationoffset.dbss` | 22,064 B (100.0%) | 0 B (0.0%)     |
 | 2      | `intimacyrelation.dbss`       | 659,620 B (98.9%) | 7,580 B (1.1%) |
 | 2      | `intimacyrelationoffset.dbss` | 18,954 B (100.0%) | 0 B (0.0%)     |
@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 3 | `5a4fdea8ba87`  |
 | 3483   | Layout 3 | `5a4fdea8ba87`  |
 | 3482   | Layout 3 | `5a4fdea8ba87`  |
 | 3474   | Layout 3 | `5a4fdea8ba87`  |
@@ -678,6 +679,11 @@ server still has a `gc::CheckFalse` class.
 
 ## Notes
 
+- The parser reads all three layouts. Nothing in the file names its
+  layout, so it keeps the first one, in client order, whose rows end at the
+  last byte. Layout 1 and 2 records add `npc_importance`. The client 1784
+  files of the official test client and of a private server are the same
+  bytes, so the client 1784 figures above hold for both.
 - `discover_function` names a knowledge with a LOC type 34 name on 2,177
   of the 2,178 rows that set it; on 2,153 rows that name is the NPC's own
   LOC type 6 name (client 3483).

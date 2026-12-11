@@ -82,7 +82,7 @@ class YachtGameBoardInfoHandler(PreviewHandler):
                 e(r["hand_rank_count"]),
                 text_list_cell(r["hand_rank_names"], HAND_RANKS_SHOWN) or _EMPTY,
                 e(r["roll_count_max"]),
-                flag_cell(bool(r["is_use_matching"])),
+                _EMPTY if r["is_use_matching"] is None else flag_cell(bool(r["is_use_matching"])),
                 e(r["icon_texture"] or _EMPTY),
                 e(r["big_texture"] or _EMPTY),
             ]

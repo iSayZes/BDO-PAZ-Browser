@@ -18,6 +18,8 @@ from _bss.boss_spawn.parser import LAYOUTS as BOSS_SPAWN_LAYOUTS
 from _bss.boss_spawnlevel.parser import LAYOUTS as BOSS_SPAWNLEVEL_LAYOUTS
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
+from _bss.charactertrigger.parser import LAYOUTS as CHARACTERTRIGGER_LAYOUTS
+from _bss.deliverer.parser import LAYOUTS as DELIVERER_LAYOUTS
 from _bss.employeeexp.parser import LAYOUTS as EMPLOYEEEXP_LAYOUTS
 from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
 from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
@@ -36,7 +38,9 @@ from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
+from _bss.yachtgameboardinfo.parser import LAYOUTS as YACHTGAMEBOARDINFO_LAYOUTS
 from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUTS
+from _dbss.attendance.parser import LAYOUTS as ATTENDANCE_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
@@ -46,6 +50,7 @@ from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_
 from _dbss.fieldboss.parser import LAYOUTS as FIELDBOSS_LAYOUTS
 from _dbss.floatfishing.parser import LAYOUTS as FLOATFISHING_LAYOUTS
 from _dbss.form.parser import LAYOUTS as FORM_LAYOUTS
+from _dbss.growthpasscategory.parser import LAYOUTS as GROWTHPASSCATEGORY_LAYOUTS
 from _dbss.guildmanufacture.parser import LAYOUTS as GUILDMANUFACTURE_LAYOUTS
 from _dbss.guildquest.parser import LAYOUTS as GUILDQUEST_LAYOUTS, parse_guildquest_records
 from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
@@ -55,6 +60,7 @@ from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
 from _dbss.itemtradegrouptonpc.parser import LAYOUTS as ITEMTRADEGROUPTONPC_LAYOUTS
 from _dbss.journalquest.parser import LAYOUTS as JOURNALQUEST_LAYOUTS
+from _dbss.maincategory.parser import LAYOUTS as MAINCATEGORY_LAYOUTS
 from _dbss.mentalcard.parser import LAYOUTS as MENTALCARD_LAYOUTS
 from _dbss.minigamefindtool.parser import LAYOUTS as MINIGAMEFINDTOOL_LAYOUTS
 from _dbss.minigamereward.parser import LAYOUTS as MINIGAMEREWARD_LAYOUTS
@@ -98,6 +104,8 @@ _HANDLER_LAYOUTS = {
     "boss_spawnlevel.bss": BOSS_SPAWNLEVEL_LAYOUTS,
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
+    "charactertrigger.bss": CHARACTERTRIGGER_LAYOUTS,
+    "deliverer.bss": DELIVERER_LAYOUTS,
     "employeeexp.bss": EMPLOYEEEXP_LAYOUTS,
     "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
     "encyclopedia.bss": ENCYCLOPEDIA_LAYOUTS,
@@ -115,7 +123,9 @@ _HANDLER_LAYOUTS = {
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
+    "yachtgameboardinfo.bss": YACHTGAMEBOARDINFO_LAYOUTS,
     "alchemystonechange.dbss": ALCHEMYSTONECHANGE_LAYOUTS,
+    "attendance.dbss": ATTENDANCE_LAYOUTS,
     "auction.dbss": AUCTION_LAYOUTS,
     "buff.dbss": BUFF_LAYOUTS,
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
@@ -125,6 +135,7 @@ _HANDLER_LAYOUTS = {
     "fieldboss.dbss": FIELDBOSS_LAYOUTS,
     "floatfishing.dbss": FLOATFISHING_LAYOUTS,
     "form.dbss": FORM_LAYOUTS,
+    "growthpasscategory.dbss": GROWTHPASSCATEGORY_LAYOUTS,
     "guildmanufacture.dbss": GUILDMANUFACTURE_LAYOUTS,
     "guildquest.dbss": GUILDQUEST_LAYOUTS,
     "houseinforeceipe.dbss": HOUSEINFORECEIPE_LAYOUTS,
@@ -134,6 +145,7 @@ _HANDLER_LAYOUTS = {
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "itemtradegrouptonpc.dbss": ITEMTRADEGROUPTONPC_LAYOUTS,
     "journalquest.dbss": JOURNALQUEST_LAYOUTS,
+    "maincategory.dbss": MAINCATEGORY_LAYOUTS,
     "mentalcard.dbss": MENTALCARD_LAYOUTS,
     "minigamefindtool.dbss": MINIGAMEFINDTOOL_LAYOUTS,
     "minigamereward.dbss": MINIGAMEREWARD_LAYOUTS,

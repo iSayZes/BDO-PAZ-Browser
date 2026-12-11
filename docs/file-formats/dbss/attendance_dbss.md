@@ -20,8 +20,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes   | Records               | Row bytes |
 | ------ | -------------- | ----------------------- | ------- | --------------------- | --------- |
-| 3      | 2235 and later | `attendance.dbss`       | 275,558 | 6,810 Reward, 298 Row | 25        |
-| 3      | 2235 and later | `attendanceoffset.dbss` | 2,984   | 298 Offset Row        | 10        |
+| 3      | 2235 and later | `attendance.dbss`       | 280,753 | 6,927 Reward, 304 Row | 25        |
+| 3      | 2235 and later | `attendanceoffset.dbss` | 3,044   | 304 Offset Row        | 10        |
 | 2      | 1749 to 2229   | `attendance.dbss`       | 175,848 | 4,524 Reward, 185 Row | 25        |
 | 2      | 1749 to 2229   | `attendanceoffset.dbss` | 1,854   | 185 Offset Row        | 10        |
 | 1      | 1250 to 1743   | `attendance.dbss`       | 97,195  | 3,269 Reward, 126 Row | 17        |
@@ -29,8 +29,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                    | Known             | Unknown         |
 | ------ | ----------------------- | ----------------- | --------------- |
-| 3      | `attendance.dbss`       | 261,254 B (94.8%) | 14,304 B (5.2%) |
-| 3      | `attendanceoffset.dbss` | 2,984 B (100.0%)  | 0 B (0.0%)      |
+| 3      | `attendance.dbss`       | 266,161 B (94.8%) | 14,592 B (5.2%) |
+| 3      | `attendanceoffset.dbss` | 3,044 B (100.0%)  | 0 B (0.0%)      |
 | 2      | `attendance.dbss`       | 166,968 B (95.0%) | 8,880 B (5.0%)  |
 | 2      | `attendanceoffset.dbss` | 1,854 B (100.0%)  | 0 B (0.0%)      |
 | 1      | `attendance.dbss`       | 91,147 B (93.8%)  | 6,048 B (6.2%)  |
@@ -40,6 +40,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 3 | `48e666f70906`  |
 | 3483   | Layout 3 | `48e666f70906`  |
 | 3482   | Layout 3 | `48e666f70906`  |
 | 3474   | Layout 3 | `48e666f70906`  |
@@ -596,9 +597,9 @@ The index rows are in another order than the file; on clients 1784 and
 
 ## Layout 2
 
-On clients 1784 to 2107 the row ends after `unknown_rewards_17`: there is
+On clients 1749 to 2229 the row ends after `unknown_rewards_17`: there is
 no `guild_level_count` and no `guild_level`. Only the Row differs from
-Layout 3.
+Layout 3. The handler shows no guild levels for these rows.
 
 ### Row (variable: 122 bytes + texts and rewards)
 
@@ -628,8 +629,8 @@ Layout 3.
 
 ## Layout 1
 
-On clients 1256 to 1636 a Reward has no `desc_kr`. Only the Reward
-differs from Layout 2; the Row is the same as there.
+On clients 1250 to 1743 a Reward has no `desc_kr`. Only the Reward
+differs from Layout 2. The Row is the same as there.
 
 ### Reward (17 bytes)
 

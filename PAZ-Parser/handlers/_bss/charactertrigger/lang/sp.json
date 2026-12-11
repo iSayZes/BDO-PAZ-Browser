@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "characterKey": "ID del personaje",
+    "name": "Nombre",
+    "triggerType": "Tipo de activador",
+    "script": "Script de activador",
+    "keptFar": "Se conserva lejos"
+  },
+  "types": {
+    "0": "Siempre",
+    "1": "Condicional"
+  },
+  "meta": {
+    "count": "{count} objetos activadores"
+  }
+}

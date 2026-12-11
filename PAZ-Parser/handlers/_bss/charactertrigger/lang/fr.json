@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "characterKey": "ID du personnage",
+    "name": "Nom",
+    "triggerType": "Type de déclencheur",
+    "script": "Script de déclencheur",
+    "keptFar": "Conservé à distance"
+  },
+  "types": {
+    "0": "Toujours",
+    "1": "Conditionnel"
+  },
+  "meta": {
+    "count": "{count} objets déclencheurs"
+  }
+}

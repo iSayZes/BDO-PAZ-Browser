@@ -14,6 +14,8 @@ from .parser import OFFSET_FILE, parse_maincategory_records, parse_maincategoryo
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+# The cell of a field the file's layout lacks.
+_EMPTY = "-"
 
 
 def main_category_offset_handler() -> OffsetTableHandler:
@@ -77,7 +79,7 @@ class MainCategoryHandler(PreviewHandler):
                 e(r["tab_image_no"]),
                 e(r["category_type"]),
                 e(r["event_category"]),
-                flag_cell(r["is_display"]),
+                _EMPTY if r["is_display"] is None else flag_cell(r["is_display"]),
                 icon_cell(r["_icon_file"]),
             ]
             for r in records[start : start + page_size]

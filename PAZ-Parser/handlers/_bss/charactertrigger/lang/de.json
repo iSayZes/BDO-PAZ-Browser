@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "characterKey": "Charakter-ID",
+    "name": "Name",
+    "triggerType": "Auslösertyp",
+    "script": "Auslöserskript",
+    "keptFar": "Bleibt bei Entfernung"
+  },
+  "types": {
+    "0": "Immer",
+    "1": "Bedingt"
+  },
+  "meta": {
+    "count": "{count} Auslöserobjekte"
+  }
+}

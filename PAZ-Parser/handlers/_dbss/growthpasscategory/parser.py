@@ -3,9 +3,13 @@
     u32 record_count | record_count x (u32 category_key | record body)
 
     record body: u32 category_key | name (UTF-16) | icon texture key (ASCII)
-                 | u16 quest_chain_id | 20 zero bytes
+                 | u16 quest_chain_id | tail
 
-Both strings carry a u64 length prefix (`RecordReader.text`).
+Both strings carry a u64 length prefix (`RecordReader.text`). The tail is 20
+zero bytes in Layout 2 (clients 1680 to 1698 and 3418 on) and 980 bytes in
+Layout 1 (clients 1717 to 2545). Nothing in the file names its layout, so it
+is read with the first layout, in client order, whose bodies end at their
+offset row's size.
 `growthpasscategoryoffset.dbss` (no magic, u32 keys) points at each body.
 Full layout in docs/file-formats/dbss/growthpasscategory_dbss.md.
 """
@@ -16,14 +20,35 @@ import struct
 from dataclasses import dataclass
 
 from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_bare_u32_offset_rows
 from _common.record_reader import RecordReader
 
 
+FILE_NAME = "growthpasscategory.dbss"
+
 _KEY_SIZE = 4
 _U32 = struct.Struct("<I")
 _U16 = struct.Struct("<H")
-_TAIL_SIZE = 20
+
+
+@dataclass(frozen=True)
+class BodyLayout:
+    """One documented Record Body shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # Bytes after quest_chain_id, all unknown.
+    tail_size: int
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Clients 1717 to 2545 end a body in 980 bytes, the others in 20.
+LAYOUTS = (
+    BodyLayout(2, tail_size=20, clients=(ClientRange(1680, 1698), ClientRange(3418))),
+    BodyLayout(1, tail_size=980, clients=(ClientRange(1717, 2545),)),
+)
 
 
 @dataclass(frozen=True)
@@ -35,14 +60,20 @@ class GrowthPassCategory:
 
 
 def parse_growthpasscategory_records(data: bytes, offset_data: bytes) -> list[GrowthPassCategory]:
-    """Every category in offset table order.
+    """Every category in offset table order, read with the first layout (in
+    client order) whose bodies all end at their offset row's size.
 
-    Raises ValueError when a record does not match its offset row.
+    Raises ValueError, naming where each layout broke, when none fits.
     """
-    return [_read_category(data, row) for row in parse_bare_u32_offset_rows(offset_data)]
+    rows = parse_bare_u32_offset_rows(offset_data)
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: [_read_category(data, row, layout) for row in rows],
+    )
 
 
-def _read_category(data: bytes, row: PabrOffsetRow) -> GrowthPassCategory:
+def _read_category(data: bytes, row: PabrOffsetRow, layout: BodyLayout) -> GrowthPassCategory:
     start, end = row.offset, row.offset + row.size
     if start < _KEY_SIZE or end > len(data):
         raise ValueError(f"category {row.entry_id} runs past the file")
@@ -57,7 +88,7 @@ def _read_category(data: bytes, row: PabrOffsetRow) -> GrowthPassCategory:
     name_kr = reader.text(wide=True)
     icon_texture = reader.text(wide=False)
     (quest_chain_id,) = reader.unpack(_U16)
-    reader.skip(_TAIL_SIZE)
+    reader.skip(layout.tail_size)
     if not reader.at_end():
         raise ValueError(f"category {row.entry_id}: {reader.remaining()} bytes left after the record")
 

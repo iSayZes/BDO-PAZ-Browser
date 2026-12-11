@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `baa131892627`  |
 | 3483   | Layout 2             | `baa131892627`  |
 | 3482   | Layout 2             | `baa131892627`  |
 | 3474   | Layout 2             | `baa131892627`  |
@@ -587,6 +588,14 @@ LOC type 107 names keys 1 to 9 (`Quest/`, `PvE`, `Gathering`, `Farming/`, `Hunti
 - `test_handler.py` checks that the records fill the file and that every icon key resolves; the layout tests check that each grid's quests are the chain its category names.
 
 ## Open Questions
+
+### Record Bodies on Clients 2553 to 3412
+
+No documented layout fits clients 2553 to 3412. Their eight record bodies
+have the Layout 1 head, but the bytes after `quest_chain_id` are 970 on
+client 2553 and 930 on clients 3002 and 3412, against 980 on client 1784.
+Each tail starts with the u32 values `5` and `3`, as on client 1784. Which
+of its fields shrank decides the layout these clients need.
 
 ### Unknown Tail
 

@@ -28,6 +28,7 @@ from .cashproduct_grouplist.handler import CashProductGroupListHandler
 from .cashproduct_instant.handler import CashProductInstantHandler
 from .challengerewardlist.handler import ChallengeRewardListHandler
 from .charactersimply.handler import CharacterSimplyBssHandler
+from .charactertrigger.handler import CharacterTriggerBssHandler
 from .classcooltimeuilist.handler import ClassCoolTimeUiListBssHandler
 from .classinputdata.handler import ClassInputDataBssHandler
 from .classskilllist.handler import ClassSkillListBssHandler
@@ -272,6 +273,7 @@ def register_bss_handlers() -> None:
     register_handler("carriagechar.bss", CarriageCharBssHandler())
     register_handler("challengerewardlist.bss", ChallengeRewardListHandler())
     register_handler("charactersimply.bss", CharacterSimplyBssHandler())
+    register_handler("charactertrigger.bss", CharacterTriggerBssHandler())
     register_handler("classcooltimeuilist.bss", ClassCoolTimeUiListBssHandler())
     register_handler("classinputdata.bss", ClassInputDataBssHandler())
     register_handler("classskilllist.bss", ClassSkillListBssHandler())

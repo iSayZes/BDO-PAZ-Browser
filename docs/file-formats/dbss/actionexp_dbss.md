@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `dfa599f0595c`  |
 | 3483   | Layout 2             | `dfa599f0595c`  |
 | 3482   | Layout 2             | `dfa599f0595c`  |
 | 3474   | Layout 2             | `dfa599f0595c`  |
@@ -569,7 +570,7 @@ The first row of class type 0 sits at `0x08`, after its block's `level_count` an
 
 ## Layout 1
 
-On client 1784 the Level Row holds nine i64 EXP fields (72 bytes) where Layout 2 has 80 bytes. The blocks keep their shape: 102 in the main file and 101 in `actionexpoffset.dbss`, 28 of them with 130 rows (class types 0 to 5, 7 to 12, 15 to 17 and 19 to 31), and `data_size` is `77`.
+The Level Row holds nine i64 EXP fields (72 bytes) where Layout 2 has 80 bytes, so `data_size` is `77`. The blocks keep their shape. On client 1784 the main file has 102 blocks and `actionexpoffset.dbss` 101, 25 of them with 130 rows (class types 0 to 5, 8 to 12, 16, 17, 19 to 29 and 31): 25 x (4 + 130 x 81) + 77 x 4 = 263,658 bytes and 3,250 rows. The server dump of a private server on client 1784 reads the row in this order, a u8, a u32 and nine 8-byte values (`ReadRecord_ActionExp`, VA `0x1405bc820`).
 
 ### Level Entry (81 bytes)
 
@@ -596,9 +597,9 @@ On client 1784 the Level Row holds nine i64 EXP fields (72 bytes) where Layout 2
 
 ## Field Names
 
-The 2016 `gc::ActionExpStaticStatus` (80 bytes in memory) holds `_class` (`gc::ClassType`, 1 byte), 3 bytes of alignment, `int _level` and nine `__int64` members `_questExp`, `_collectExp`, `_manufactureExp`, `_alchemytExp` (spelled so), `_fishingExp`, `_horseTamingExp`, `_studyExp`, `_tradeExp` and `_farmingExp`. The file packs these members without the alignment: 1 + 4 + 9 x 8 = 77 bytes, the client 1784 row size. The `ActionEXP_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 has the columns `Class`, `Level`, `Quest`, `Collect`, `Manufacture`, `Alchemy`, `Fishing`, `HorseTaming`, `Study`, `Trade` and `Farming` in the same order, and 3,640 rows (28 classes x 130 levels), as many as the client 1784 file.
+The 2016 `gc::ActionExpStaticStatus` (80 bytes in memory) holds `_class` (`gc::ClassType`, 1 byte), 3 bytes of alignment, `int _level` and nine `__int64` members `_questExp`, `_collectExp`, `_manufactureExp`, `_alchemytExp` (spelled so), `_fishingExp`, `_horseTamingExp`, `_studyExp`, `_tradeExp` and `_farmingExp`. The file packs these members without the alignment: 1 + 4 + 9 x 8 = 77 bytes, the client 1784 row size. The `ActionEXP_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 has the columns `Class`, `Level`, `Quest`, `Collect`, `Manufacture`, `Alchemy`, `Fishing`, `HorseTaming`, `Study`, `Trade` and `Farming` in the same order, and 3,640 rows, 130 levels for each of 28 class types (0 to 6, 8 to 12 and 16 to 31).
 
-Every EXP value is `0` in the sheet and in both client files, so the values cannot tell the slots apart; the Layout 1 names rest on the slot count and the member order. The sheet's class set differs from the client file's (it has classes 6 and 18 and lacks 7 and 15), a private server edit.
+Every EXP value is `0` in the sheet and in both client files, so the values cannot tell the slots apart. The Layout 1 names rest on the slot count and the member order. The official client 1784 file holds 25 of the sheet's class types, all but 6, 18 and 30.
 
 ## Enum Values
 

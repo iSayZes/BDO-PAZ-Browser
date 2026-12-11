@@ -28,6 +28,7 @@ _LEVEL_ROW_SIZE = 85
 _LEVEL_ENTRY_SIZE = _KEY_PREFIX_SIZE + _LEVEL_ROW_SIZE
 _OFFSET_ROW_SIZE = 12
 _U32 = struct.Struct("<I")
+_OFFSET_ROW = struct.Struct("<III")
 _WARRIOR = 0
 
 
@@ -142,3 +143,32 @@ def test_a_key_prefix_other_than_the_level_raises(actionexp_result: HandlerResul
 def test_offset_rows_past_the_file_end_raise() -> None:
     with pytest.raises(ValueError, match="rows exceed"):
         parse_actionexpoffset_records(_U32.pack(1) + bytes(4))
+
+
+def _layout_1_files(blocks: dict[int, int]) -> tuple[bytes, bytes]:
+    """A Layout 1 main file and its offset file. `blocks` maps a class type to
+    its level count. Every class type up to the highest gets a block."""
+    row = struct.Struct("<BI9q")
+    data = bytearray()
+    offsets = bytearray()
+    for class_type in range(max(blocks) + 1):
+        level_count = blocks.get(class_type, 0)
+        data += _U32.pack(level_count)
+        offsets += _U32.pack(level_count)
+        for level in range(1, level_count + 1):
+            data += _U32.pack(level)
+            offsets += _OFFSET_ROW.pack(level, len(data), row.size)
+            data += row.pack(class_type, level, *range(level, level + 9))
+    return bytes(data), bytes(offsets)
+
+
+
+def test_parser_reads_layout_1_rows() -> None:
+    data, offset_data = _layout_1_files({0: 2, 2: 1})
+
+    records = parse_actionexp_records(data, offset_data)
+
+    assert [(r["class_type"], r["level"]) for r in records] == [(0, 1), (0, 2), (2, 1)]
+    assert records[1]["quest_exp"] == 2
+    assert records[1]["farming_exp"] == 10
+    assert "unknown_05" not in records[1]

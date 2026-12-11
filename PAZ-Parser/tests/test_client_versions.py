@@ -43,6 +43,7 @@ from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.yachtgameboardinfo.parser import LAYOUTS as YACHTGAMEBOARDINFO_LAYOUTS
+from _dbss.actionexp.parser import LAYOUTS as ACTIONEXP_LAYOUTS
 from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUTS
 from _dbss.attendance.parser import LAYOUTS as ATTENDANCE_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
@@ -138,6 +139,7 @@ _HANDLER_LAYOUTS = {
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
     "yachtgameboardinfo.bss": YACHTGAMEBOARDINFO_LAYOUTS,
+    "actionexp.dbss": ACTIONEXP_LAYOUTS,
     "alchemystonechange.dbss": ALCHEMYSTONECHANGE_LAYOUTS,
     "attendance.dbss": ATTENDANCE_LAYOUTS,
     "auction.dbss": AUCTION_LAYOUTS,

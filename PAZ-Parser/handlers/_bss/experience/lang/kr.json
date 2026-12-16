@@ -3,6 +3,7 @@
     "classType": "직업 유형",
     "className": "직업",
     "level": "레벨",
+    "requireExp": "다음 레벨까지 경험치",
     "ap": "공격력",
     "dp": "방어력"
   },

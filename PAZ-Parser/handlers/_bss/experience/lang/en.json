@@ -3,6 +3,7 @@
     "classType": "Class Type",
     "className": "Class",
     "level": "Level",
+    "requireExp": "EXP to Next Level",
     "ap": "AP",
     "dp": "DP"
   },

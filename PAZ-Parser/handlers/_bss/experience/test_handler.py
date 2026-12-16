@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_models import PazEntry
 from tests.case_input import CaseInput
 from tests.framework import (
     DeclaredCountTest,
@@ -18,6 +19,7 @@ from tests.framework import (
     run_case,
 )
 
+from .handler import ExperienceBssHandler
 from .parser import FILE_NAME, parse_experience_records
 from .stat_body import STAT_FIELDS
 
@@ -26,6 +28,7 @@ _RECORD_SIZE = 236
 _PADDING_SIZE = 200
 _FIRST_GROUP = 0x04
 _COUNT = struct.Struct("<I")
+_ENTRY = PazEntry("", f"gamecommondata/binary/{FILE_NAME}", 0, 0, 0, 0, 0)
 
 
 def _declared_records(source: CaseInput) -> int:
@@ -49,7 +52,7 @@ CASE = HandlerCase(
     loc_fields=["class_name"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["class_type", "class_name", "level", *STAT_FIELDS]),
+        SchemaTest(required_keys=["class_type", "class_name", "level", "require_exp", *STAT_FIELDS]),
         DeclaredCountTest(declared=_declared_records),
         TargetTest(col="class_type", value=0, expected={"class_name": "Warrior", "level": 0}),
         TargetTest(col="class_type", value=25, expected={"class_name": "Kunoichi", "level": 0}),
@@ -77,8 +80,14 @@ def test_class_and_level_pairs_are_unique(experience_result: HandlerResult) -> N
     assert len(keys) == len(set(keys))
 
 
-def _record(class_type: int, level: int) -> bytes:
-    return struct.pack("<II", class_type, level) + bytes(_RECORD_SIZE - 8)
+def test_require_exp_never_falls_within_a_class(experience_result: HandlerResult) -> None:
+    for record, following in zip(experience_result.records, experience_result.records[1:]):
+        if record["class_type"] == following["class_type"]:
+            assert record["require_exp"] <= following["require_exp"], (record["class_type"], record["level"])
+
+
+def _record(class_type: int, level: int, require_exp: int = 0) -> bytes:
+    return struct.pack("<IIQ", class_type, level, require_exp) + bytes(_RECORD_SIZE - 16)
 
 
 def _file(*groups: bytes, padding: bytes = bytes(_PADDING_SIZE)) -> bytes:
@@ -95,6 +104,23 @@ def test_groups_are_read_until_the_zero_run() -> None:
     data = _file(_group(_record(0, 0), _record(0, 1)), _group(_record(1, 0), _record(1, 1)))
     records = parse_experience_records(data)
     assert [(r["class_type"], r["level"]) for r in records] == [(0, 0), (0, 1), (1, 0), (1, 1)]
+
+
+def test_require_exp_is_read_as_a_u64() -> None:
+    # Above the u32 range, as the live file holds from level 65.
+    require_exp = 5_000_000_000
+    (record,) = parse_experience_records(_file(_group(_record(0, 0, require_exp))))
+    assert record["require_exp"] == require_exp
+
+
+def test_a_zero_require_exp_shows_as_empty() -> None:
+    data = _file(_group(_record(0, 0, 0), _record(0, 1, 1_234)))
+    handler = ExperienceBssHandler()
+    records = handler.get_records(data, _ENTRY, {})
+    assert [record["require_exp"] for record in records] == [None, 1_234]
+    page = handler.render_records_page(records, 0, len(records))
+    assert ">1,234<" in page
+    assert ">-<" in page
 
 
 def test_a_record_out_of_place_is_rejected() -> None:

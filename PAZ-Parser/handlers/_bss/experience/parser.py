@@ -34,7 +34,7 @@ class ExperienceLayout:
     """One documented level record shape. `number` is its Layout N in the doc."""
 
     number: int
-    # class_type and level, then the bytes before the stat body.
+    # class_type, level and require_exp, then the zero bytes before the stat body.
     head: struct.Struct
     body: struct.Struct
     # The sizes the zero run between the last group and the string table takes.
@@ -46,21 +46,26 @@ class ExperienceLayout:
 
 # Newest first.
 LAYOUTS = (
-    # u32 class_type, u32 level, u64 unknown_08 and 20 zero bytes.
+    # u32 class_type, u32 level, u64 require_exp and 20 zero bytes.
     ExperienceLayout(
-        2, struct.Struct("<II28x"), STAT_BODY, (200,), (ClientRange(2919, 3021), ClientRange(3464))
+        2, struct.Struct("<IIQ20x"), STAT_BODY, (200,), (ClientRange(2919, 3021), ClientRange(3464))
     ),
     # u8 class_type, 3 bytes (byte 1 differs from build to build, see the doc),
-    # u32 level, u64 unknown_08 and 12 zero bytes.
+    # u32 level, u64 require_exp (0 on client 1784) and 12 zero bytes.
     ExperienceLayout(
-        1, struct.Struct("<B3xI20x"), LAYOUT_1_STAT_BODY, (0, 200), (ClientRange(1519, 2891),)
+        1, struct.Struct("<B3xIQ12x"), LAYOUT_1_STAT_BODY, (0, 200), (ClientRange(1519, 2891),)
     ),
 )
 
 
 def _read_record(reader: RecordReader, layout: ExperienceLayout) -> dict:
-    class_type, level = reader.unpack(layout.head)
-    return {"class_type": class_type, "level": level, **stat_fields(reader.unpack(layout.body))}
+    class_type, level, require_exp = reader.unpack(layout.head)
+    return {
+        "class_type": class_type,
+        "level": level,
+        "require_exp": require_exp,
+        **stat_fields(reader.unpack(layout.body)),
+    }
 
 
 def _read_group(reader: RecordReader, layout: ExperienceLayout, level_count: int, index: int) -> list[dict]:

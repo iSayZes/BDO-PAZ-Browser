@@ -4,8 +4,7 @@
 
 Character level rules per class and level: one 236-byte record for every
 class slot and every character level from 0 to 130. Two kinds of field
-change with level: the u64 `unknown_08`, which rises with level on client
-3473 and reads as the EXP to the next level (Open Questions), and the
+change with level: `require_exp`, the EXP from a level to the next, and the
 one-time AP and DP bonuses: DP `+1` from level 56 and AP `+1` from level 60,
 which the level-up window shows on those two levels. The file holds no HP, MP
 or weight growth.
@@ -24,14 +23,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File             | Known             | Unknown             |
 | ------ | ---------------- | ----------------- | ------------------- |
-| 2      | `experience.bss` | 320,379 B (22.0%) | 1,133,088 B (78.0%) |
-| 1      | `experience.bss` | 237,883 B (16.5%) | 1,206,903 B (83.5%) |
+| 2      | `experience.bss` | 369,635 B (25.4%) | 1,083,832 B (74.6%) |
+| 1      | `experience.bss` | 276,659 B (19.1%) | 1,168,127 B (80.9%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3537   | Layout 2             | `d29cd632f560`  |
+| 3537   | Layout 2             | `51d1a0686167`  |
 | 3483   | Layout 2             | `d54d8594c0a2`  |
 | 3482   | Layout 2             | `d29cd632f560`  |
 | 3474   | Layout 2             | `d29cd632f560`  |
@@ -106,7 +105,7 @@ Every client the doc check read, and the layout its files fit.
 | 2919   | Layout 2             | `d29cd632f560`  |
 | 2907   | No documented layout | `d29cd632f560`  |
 | 2900   | No documented layout | `d29cd632f560`  |
-| 2891   | Layout 1             | `d29cd632f560`  |
+| 2891   | Layout 1             | `51d1a0686167`  |
 | 2882   | Layout 1             | `d29cd632f560`  |
 | 2872   | Layout 1             | `d29cd632f560`  |
 | 2863   | Layout 1             | `d29cd632f560`  |
@@ -268,7 +267,7 @@ Every client the doc check read, and the layout its files fit.
 | 1804   | Layout 1             | `d29cd632f560`  |
 | 1794   | Layout 1             | `d29cd632f560`  |
 | 1790   | Layout 1             | `d29cd632f560`  |
-| 1784   | Layout 1             | `d29cd632f560`  |
+| 1784   | Layout 1             | `51d1a0686167`  |
 | 1774   | Layout 1             | `d29cd632f560`  |
 | 1771   | Layout 1             | `d29cd632f560`  |
 | 1762   | Layout 1             | `d29cd632f560`  |
@@ -561,7 +560,7 @@ before `table_start`.
 | ------- | --------- | ---------- | --------------------------------------------------------------- |
 | `+0x00` | u32       | class_type | Equals the group index; the class type `getClassType()` returns |
 | `+0x04` | u32       | level      | Equals the record index in the group                            |
-| `+0x08` | u64       | unknown_08 | Rises with level, the same in every group (Open Questions)      |
+| `+0x08` | u64       | require_exp | EXP from `level` to the next, the same in every group (EXP to the Next Level) |
 | `+0x10` | bytes[20] | unknown_10 | Always 0                                                        |
 | `+0x24` | Stat Body | stats      | See Stat Body                                                   |
 
@@ -629,7 +628,7 @@ types 0 to 36).
 | `+0x00` | u8        | class_type | The class type of the group |
 | `+0x01` | bytes[3]  | unknown_01 | Byte 0 is the same in every record of a file and differs from build to build (`0x7C` on client 1784, `0x95` on client 1594, `0x02` on client 2891). Bytes 1 and 2 are always 0 |
 | `+0x04` | u32       | level      | Equals the record index in the group |
-| `+0x08` | u64       | unknown_08 | Always 0 on client 1784     |
+| `+0x08` | u64       | require_exp | Always 0 on client 1784, see EXP to the Next Level |
 | `+0x10` | bytes[12] | unknown_10 | Always 0                    |
 | `+0x1C` | Stat Body | stats      | See Stat Body               |
 
@@ -700,7 +699,7 @@ zero run is not known. They are counted into `unknown_54`.
   strings at body `+0xA0`, the place of this file's string fields (The `1D1`
   String).
 - bdo-data-extractor describes 228-byte records with 20 reserved bytes and the
-  stat body at `+0x1C`. On client 3464 that run (`unknown_08` and `unknown_10`) is 28 bytes and the
+  stat body at `+0x1C`. On client 3464 that run (`require_exp` and `unknown_10`) is 28 bytes and the
   records are 236 bytes; with 228 the groups do not end before the string
   table. Its stat-relative `apBonus` (+116, `+0x74`) and `dpBonus` (+120,
   `+0x78`) are `ap_bonus` and `dp_bonus` here.
@@ -716,13 +715,19 @@ The names of the luck and speed limits and of `ap_bonus` and `dp_bonus` follow t
 
 Here all six limits hold `5`. [servantexperience.dbss](../dbss/servantexperience_dbss.md#field-names) tells them apart: its `Servant_Table` holds `5` in the four critical and luck columns and `10` in the three speed columns, and its body holds `5` at `+0x38` to `+0x44` and `10` at `+0x64`. The 2016 client's `gc::CharacterStatStaticStatus` lists `_maxCriticalHitPoint`, `_maxDropItemPoint`, `_maxFishingPoint` and `_maxCollectionPoint` in that order, which splits the four, and `_maxVariedSpeedPoint` as one array of three.
 
-`StunGauge` and `Suspension` (`100` on level 1, rising with level) are not in this file. `RequireEXP` is `0` on every sheet row, as is `unknown_08` in the private server's file on client 1784, so the sheet cannot name the u64 that client 3473 fills.
+`StunGauge` and `Suspension` (`100` on level 1, rising with level) are not in this file.
+
+`require_exp` is the `RequireEXP` column, which follows `Class` and `Level` in the `Pc_Table` developer sheet of client 1784 as the u64 follows `class_type` and `level` here.
+
+## EXP to the Next Level
+
+On client 3537 `require_exp` is the same in all 47 groups: 20 on levels 0 and 1, then 24, 28, 33, 39, 58 up to 14,313,752,948,579 on level 99, which levels 100 to 130 repeat. It never falls from one level to the next. Client 3473 holds the same values.
+
+Client 1784 holds 0 on every record because its developer sheet has the column as `%RequireEXP`, and the sheet compiler leaves `%` columns out of the client's file. The sheet fills it on all 4,192 (class, level) rows: 5, 5, 6, 12, 46, 70, 94 from level 0 up, the same for every class up to level 70 (279,116,481,945,600). I checked its use in the game code of client 1784: while a character's EXP reaches the value of its level, the server subtracts it and raises the level by one, and it sends the current level's value to the client. The client Lua reads that one through `getNeedExp_s64()` for the bar in `panel_selfplayerexpgage.luac`.
+
+The name on client 3537 rests on the place of the field and the shape of its curve: the values are lower than those of the 1784 sheet from level 4 up, so the two curves cannot be matched row by row.
 
 ## Open Questions
-
-### The Level `unknown_08`
-
-On client 3473 the u64 at `+0x08` rises with level and is the same in all 47 groups: 20 on levels 0 and 1, then 24, 28, 33, 39, 58 up to 14,313,752,948,579 on level 99, which levels 100 to 130 repeat. It never falls from one level to the next. That fits the EXP from a level to the next, as `exp` in [servantexperience.dbss](../dbss/servantexperience_dbss.md) reads. The bar in `panel_selfplayerexpgage.luac` reads the player's need through `getNeedExp_s64()` and no Lua function looks it up by level, so no client source ties the field to it yet. Client 1784 holds 0 there on every record.
 
 ### The Constant Fields
 

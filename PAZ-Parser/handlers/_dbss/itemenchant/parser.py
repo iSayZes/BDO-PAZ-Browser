@@ -39,6 +39,9 @@ _GRADE = 0x06
 _EQUIP_TYPE = 0x07
 # The equipment slot, an `__eEquipSlotNo*` value (`slot_labels.py`).
 _EQUIP_SLOT = 0x0E
+# Weight in 1/10,000 LT (i32).
+_WEIGHT = 0x3F
+_WEIGHT_STRUCT = struct.Struct("<i")
 # 1 when copies of the item share one inventory slot.
 _STACKABLE = 0x43
 # 1 when the item takes effect on receipt instead of going into the inventory.
@@ -68,11 +71,19 @@ _REQUIRED_LEVEL = 0x61
 # Highest character level that can use the item (i32, 2016 `_maxLevel`); the
 # tooltip shows it when `isMaxLevelRestricted()`. 0x7FFFFFFF when there is none.
 _MAX_LEVEL = 0x65
+# What an NPC shop asks and pays for the item (two i64), before the price
+# option of its itemsubgroup.dbss entry.
+_PRICES = 0x6E
+_PRICES_STRUCT = struct.Struct("<qq")
 # What using the item does, a `CppEnums.ContentsEventType` (u16,
 # `contents_event.py`), then its two i64 parameters.
 _CONTENTS_EVENT_TYPE = 0x86
 _CONTENTS_EVENT_PARAMS = 0x88
 _CONTENTS_EVENT_PARAMS_STRUCT = struct.Struct("<qq")
+# 1 on Pearl Shop items.
+_IS_CASH = 0xA4
+# 0 keeps the item out of the guild share storage (`getGuildStockLevel()`).
+_GUILD_STOCK_LEVEL = 0xA7
 # 0 when the item can never be dyed. 1 allows it, but only an item whose
 # model has dye parts can be dyed, and this file does not hold those.
 _DYEABLE = 0xA8
@@ -83,6 +94,9 @@ _CHARACTER_ID = 0xAA
 # Max durability one Memory Fragment restores (`_repairEnduranceCount` in the
 # repair window Lua); 0 on items it cannot repair.
 _REPAIR_ENDURANCE_COUNT = 0xAC
+
+# 1 when players can trade the item with each other.
+_PERSONAL_TRADE = 0xC4
 
 # 32,767 for items without durability.
 _MAX_DURABILITY = 0xC5
@@ -114,6 +128,8 @@ _FAMILY_INVENTORY = 0x0D
 # 19 Sovereign) and the group key of guaranteeenchantss.dbss; 0 when the item
 # has none.
 _ENHANCEMENT_TYPE_AFTER_MESSAGES = 0x0D
+# The `IsRemovable` item sheet column (u8).
+_IS_REMOVABLE_AFTER_MESSAGES = 0x11
 # The Life Skill gear kind and the Life Skill tab it is for (`life_slots.py`),
 # after the three strings; 37 and 15 on items that are not Life Skill gear.
 _LIFE_EQUIP_TYPE_AFTER_MESSAGES = 0x29
@@ -188,6 +204,7 @@ def _header_fields(data: bytes, start: int) -> dict:
     are indexed directly instead of through the bounds-checked `u8`.
     """
     late = _late_fields_at(data, start)
+    buy_price, sell_price = _PRICES_STRUCT.unpack_from(data, late + _PRICES)
     return {
         "grade": data[start + _GRADE],
         "equip_type": data[start + _EQUIP_TYPE],
@@ -197,7 +214,14 @@ def _header_fields(data: bytes, start: int) -> dict:
         "expiration_minutes": expiration_value(u32(data, start + _EXPIRATION_MINUTES)),
         "vested_type": data[start + _VESTED_TYPE],
         "family_bound": bool(data[start + _FAMILY_BOUND]),
+        "for_trade": bool(data[start + _FOR_TRADE]),
         "trade_type": trade_type_value(data[start + _FOR_TRADE], data[start + _TRADE_TYPE]),
+        "personal_trade": bool(data[late + _PERSONAL_TRADE]),
+        "weight": _WEIGHT_STRUCT.unpack_from(data, start + _WEIGHT)[0],
+        "buy_price": buy_price,
+        "sell_price": sell_price,
+        "is_cash": bool(data[late + _IS_CASH]),
+        "guild_stock_level": data[late + _GUILD_STOCK_LEVEL],
         "class_mask": u64(data, start + _CLASS_MASK),
         "servant_kinds": u32(data, start + _SERVANT_KINDS),
         "required_level": u32(data, late + _REQUIRED_LEVEL),
@@ -232,6 +256,7 @@ def _after_icon_fields(data: bytes, icon_end: int, end: int) -> dict:
     return {
         "marketable": bool(u8(data, icon_end + _MARKETABLE)),
         "family_inventory": family_inventory_value(u8(data, icon_end + _FAMILY_INVENTORY)),
+        "is_removable": bool(u8(data, tail + _IS_REMOVABLE_AFTER_MESSAGES)),
         "enhancement_type": u32(data, tail + _ENHANCEMENT_TYPE_AFTER_MESSAGES),
         "life_equip_type": u8(data, tail + _LIFE_EQUIP_TYPE_AFTER_MESSAGES),
         "life_restrict_type": u8(data, tail + _LIFE_RESTRICT_TYPE_AFTER_MESSAGES),

@@ -16,6 +16,7 @@ from _common.loc import LOC_NULL, loc_tagged, loc_text
 from _common.pa_text import pa_cell, pa_fields, pa_key, pa_line_cell, pa_list_cell, pa_list_fields
 from _common.skill import skill_buff_ids
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, size_column
+from _common.weight import weight_lt
 from _bss.jewelgroupstaticstatus.names import JewelGroup, jewel_groups
 from _bss.jewelgroupstaticstatus.parser import FILE_NAME as JEWEL_GROUP_FILE
 from _bss.lightstoneset.item_sets import item_set_ids, set_label_tagged
@@ -221,10 +222,13 @@ class ItemEnchantHandler(PreviewHandler):
             Column(cols["binding"], sort_key="binding"),
             Column(cols["durability"], "num", sort_key="max_durability"),
             Column(cols["memoryFragment"], "num", sort_key="repair_endurance_count"),
+            Column(cols["weight"], "num", sort_key="weight"),
             Column(cols["stackable"], sort_key="stackable"),
             Column(cols["instantUse"], sort_key="do_apply_directly"),
             # Sorts by the minutes; the cell shows them as a duration.
             Column(cols["timeLimit"], "num", sort_key="expiration_minutes"),
+            Column(cols["buyPrice"], "num", sort_key="buy_price"),
+            Column(cols["sellPrice"], "num", sort_key="sell_price"),
             Column(cols["marketable"], sort_key="marketable"),
             Column(cols["familyInventory"], sort_key="family_inventory"),
             Column(cols["trade"], sort_key="trade"),
@@ -325,9 +329,12 @@ class ItemEnchantHandler(PreviewHandler):
                 e(record["binding"] or _EMPTY),
                 _optional_cell(record["max_durability"]),
                 _optional_cell(record["repair_endurance_count"]),
+                e(f"{weight_lt(record['weight']):,}"),
                 flag_cell(record["stackable"]),
                 flag_cell(record["do_apply_directly"]),
                 e(record["time_limit"] or _EMPTY),
+                e(f"{record['buy_price']:,}"),
+                e(f"{record['sell_price']:,}"),
                 flag_cell(record["marketable"]),
                 flag_cell(record["family_inventory"]),
                 e(record["trade"] or _EMPTY),

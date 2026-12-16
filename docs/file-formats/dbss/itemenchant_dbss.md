@@ -21,15 +21,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes       | Records                                                                     | Row bytes |
 | ------ | -------------- | ------------------------ | ----------- | --------------------------------------------------------------------------- | --------- |
-| 2      | 3387 and later | `itemenchant.dbss`       | 203,042,002 | 276,167 Class Entry, 169,345 Icon Tail, 169,345 Message Tail, 169,345 Block | 5         |
-| 2      | 3387 and later | `itemenchantoffset.dbss` | 2,032,160   | 169,345 Offset Row                                                          | 12        |
+| 2      | 3387 and later | `itemenchant.dbss`       | 203,841,137 | 277,513 Class Entry, 170,053 Icon Tail, 170,053 Message Tail, 170,053 Block | 5         |
+| 2      | 3387 and later | `itemenchantoffset.dbss` | 2,040,656   | 170,053 Offset Row                                                          | 12        |
 | 1      | 1754 to 1784   | `itemenchant.dbss`       | 171,791,213 | 101,374 Tail, 101,374 Block                                                 | 25        |
 | 1      | 1754 to 1784   | `itemenchantoffset.dbss` | 1,216,508   | 101,374 Offset Row                                                          | 12        |
 
 | Layout | File                     | Known                 | Unknown               |
 | ------ | ------------------------ | --------------------- | --------------------- |
-| 2      | `itemenchant.dbss`       | 60,390,423 B (29.7%)  | 142,651,579 B (70.3%) |
-| 2      | `itemenchantoffset.dbss` | 2,032,160 B (100.0%)  | 0 B (0.0%)            |
+| 2      | `itemenchant.dbss`       | 60,665,818 B (29.8%)  | 143,175,319 B (70.2%) |
+| 2      | `itemenchantoffset.dbss` | 2,040,656 B (100.0%)  | 0 B (0.0%)            |
 | 1      | `itemenchant.dbss`       | 101,135,465 B (58.9%) | 70,655,748 B (41.1%)  |
 | 1      | `itemenchantoffset.dbss` | 1,216,508 B (100.0%)  | 0 B (0.0%)            |
 
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `6879c16ee802`  |
 | 3483   | Layout 2             | `6879c16ee802`  |
 | 3482   | Layout 2             | `37e1249bfa22`  |
 | 3474   | Layout 2             | `37e1249bfa22`  |
@@ -111,7 +112,7 @@ Every client the doc check read, and the layout its files fit.
 | 2919   | No documented layout | `37e1249bfa22`  |
 | 2907   | No documented layout | `37e1249bfa22`  |
 | 2900   | No documented layout | `37e1249bfa22`  |
-| 2891   | No documented layout | `37e1249bfa22`  |
+| 2891   | No documented layout | `6879c16ee802`  |
 | 2882   | No documented layout | `37e1249bfa22`  |
 | 2872   | No documented layout | `37e1249bfa22`  |
 | 2863   | No documented layout | `37e1249bfa22`  |
@@ -591,8 +592,8 @@ decoded.
 | `unknown_61+0x04`         | i32                           | max_level                   | Highest character level that can use the item; `0x7FFFFFFF` when there is none. The tooltip shows both levels (`PANEL_TOOLTIP_USEITEM_LIMIT`) when `isMaxLevelRestricted()` is true. Set on four base items on client 3464: HP and MP Potion (Beginner) `20`, Combat EXP Scroll (848) `61`, Deputy Token (65208) `99` |
 | `unknown_61+0x08`         | u8                            | life_exp_type               | Life skill of `life_min_level`, `CppEnums.LifeExperienceType` (`0` Gathering to `9` Sailing) |
 | `unknown_61+0x09`         | i32                           | life_min_level              | Life skill level needed to use the item; `0` when there is none (70,072 base items). The tooltip shows it with `PANEL_TOOLTIP_USELIMIT_LEVEL_VALUE` |
-| `unknown_61+0x0D`         | i64                           | buy_price                   |       |
-| `unknown_61+0x15`         | i64                           | sell_price                  |       |
+| `unknown_61+0x0D`         | i64                           | buy_price                   | What an NPC shop asks for the item, before the `price_option` of its [itemsubgroup.dbss](itemsubgroup_dbss.md#shop-prices) entry |
+| `unknown_61+0x15`         | i64                           | sell_price                  | What an NPC shop pays for the item, before the same `price_option` |
 | `unknown_61+0x1D`         | i64                           | repair_price                |       |
 | `unknown_61+0x25`         | u16                           | contents_event_type         | What using the item does, `CppEnums.ContentsEventType` (`6` ItemBox on 9,266 base items, `12` PetRegister, `22` Roulette, `25` SummonCharacter, `35` ConvertEnchantFailItemToCount); `171` when it does nothing (55,476). The Lua enum ends at `86`, but items store values up to `170` |
 | `unknown_61+0x27`         | i64                           | contents_event_param1       | First parameter of the contents event; on soul collectors (type `59`) the `characterstatic.dbss` `character_group` of the monsters it counts, see Soul Collectors |
@@ -1061,6 +1062,21 @@ higher-level blocks repeat the key of their base block.
 items, so the browser gives every Layout 1 row the values Layout 2 stores on
 items that are not Life Skill gear (`life_equip_type` `37`,
 `life_restrict_type` `15`).
+
+The `Item_Table` developer sheets of client 1784 hold 42,548 of the base items
+of client 1784 and 44,710 of client 3537. The fields below equal their column
+on that many of them:
+
+| Field | Column | Client 1784 | Client 3537 |
+| ----- | ------ | ----------: | ----------: |
+| `buy_price` | `OriginalPrice` | 42,398 | 43,426 |
+| `sell_price` | `SellPriceToNpc` | 42,523 | 44,520 |
+| `weight` | `Weight` | 41,369 | 42,374 |
+| `is_cash` | `IsCash` | 42,547 | 43,267 |
+| `guild_stock_level` | `isGuildStockable` | 42,534 | 44,709 |
+| `is_removable` | `IsRemovable` | 42,545 | 44,659 |
+| `for_trade` | `IsForTrade` | 42,548 | 44,710 |
+| `personal_trade` | `IsPersonalTrade` | 42,548 | 44,710 |
 
 The private server's `DataSheets.bexcel` on client 1784 holds `Item_Table`,
 the sheet its `itemenchant.dbss` was built from. Its 50,116 base items match
@@ -1702,8 +1718,8 @@ The current client Lua reads several of these by name: `_minLevel`, `_maxLevel` 
 
 The header fields named before also match their columns: `ItemType`, `GradeType`, `EquipType`, `Weight`, `IsStack`, `ExpirationPeriod`, `VestedType`, `IsUserVested`, `IsForTrade`, `TradeType`, `OriginalPrice`, `SellPriceToNpc`, `IsDyeable`, `Character_Key`, `EnduranceLimit`, `MarketCategory1` and `MarketCategory2`; the class columns `0` to `31` are the `class_mask` bits and `Pet_0` to `Pet_28` the `servant_kinds` bits. `marketable` (icon end `+0x00`) matches `isDisplayWorldMarket`.
 
-The client 1784 server dump reads `itemenchant.dbss` with its own record
-reader (VA `0x140b57130`), into the row its `Item_Table` loader fills. The
+The game code of client 1784 reads `itemenchant.dbss` with its own record
+reader, into the row its `Item_Table` loader fills. The
 Layout 1 fields below go into the row field of the column named; only that
 read and the private server's sheet name them, and client 3483 holds none of
 their values, so they keep their `unknown_*` names:

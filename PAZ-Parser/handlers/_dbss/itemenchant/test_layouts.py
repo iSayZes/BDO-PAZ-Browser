@@ -30,6 +30,17 @@ _CHARACTER = 2053
 _CUSTOMIZED_ITEM = 7
 # Three days, as the Inventory 30% DC Coupon stores (itemenchant_dbss.md).
 _EXPIRATION_MINUTES = 4_320
+# The price, weight and trade fields, with values that do not repeat.
+_SALE_FIELDS = {
+    "for_trade": True,
+    "personal_trade": True,
+    "weight": 1_000,
+    "buy_price": 5_000_000_000,
+    "sell_price": 1_551,
+    "is_cash": True,
+    "guild_stock_level": 6,
+    "is_removable": True,
+}
 
 
 def _str16(text: str) -> bytes:
@@ -47,10 +58,17 @@ def _layout_1_block(key: int) -> bytes:
     header[0x0E] = 32  # no slot
     struct.pack_into("<BI", header, 0x58, 1, _EXPIRATION_MINUTES)  # do_apply_directly, expiration_minutes
     struct.pack_into("<II", header, 0x74, 0, 0x7FFF_FFFF)  # required_level, max_level
+    struct.pack_into("<i", header, 0x53, _SALE_FIELDS["weight"])
+    header[0x60] = 1  # for_trade
+    header[0x81] = 1  # is_removable
+    struct.pack_into("<qq", header, 0x83, _SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"])
     event = bytearray(0x47)
+    event[0x2D] = 1  # is_cash
+    event[0x32] = _SALE_FIELDS["guild_stock_level"]
     struct.pack_into("<HiI", event, 0x0A, CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX, _CUSTOMIZED_ITEM, 0)
     struct.pack_into("<H", event, 0x38, _CHARACTER)
     market = bytearray(0x2E5)
+    market[0x22] = 1  # personal_trade
     struct.pack_into("<H", market, 0x31, 32_767)  # no durability
     # The same skill key at two class types (Warrior and Valkyrie).
     struct.pack_into("<I", market, 0x47, _SKILL_KEY)
@@ -77,11 +95,19 @@ def _layout_2_block(key: int) -> bytes:
     """A Layout 2 block with empty lists and no `unknown_5d` bytes, up to its crystal group."""
     header = bytearray(0xD4)
     struct.pack_into("<I", header, 0x00, key)
+    struct.pack_into("<i", header, 0x3F, _SALE_FIELDS["weight"])
+    header[0x4B] = 1  # for_trade
+    struct.pack_into("<qq", header, 0x6E, _SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"])
     struct.pack_into("<H", header, 0x86, NO_CONTENTS_EVENT)
+    header[0xA4] = 1  # is_cash
+    header[0xA7] = _SALE_FIELDS["guild_stock_level"]
+    header[0xC4] = 1  # personal_trade
+    message_tail = bytearray(91)
+    message_tail[0x11] = 1  # is_removable
     return b"".join((
         header, struct.pack("<IIII", 0, 0, 0, 0),
         struct.pack("<I", _ENCHANT_KEY), _str16(_NAME), _str8(_ICON),
-        bytes(0x12), _str16(""), _str16(""), _str16(""), bytes(91),
+        bytes(0x12), _str16(""), _str16(""), _str16(""), message_tail,
         struct.pack("<IH", key, 0xFFFF),
     ))
 
@@ -123,6 +149,14 @@ def test_both_layouts_give_the_same_fields_in_the_same_order() -> None:
     assert layout_2["contents_event_type"] == NO_CONTENTS_EVENT
     # Stored 0: applies on use, never expires.
     assert (layout_2["do_apply_directly"], layout_2["expiration_minutes"]) == (False, None)
+
+
+def test_both_layouts_read_the_price_weight_and_trade_fields() -> None:
+    (layout_1,) = parse_itemenchant_records(*_layout_1_files())
+    (layout_2,) = parse_itemenchant_records(*_files([(_ITEM, _layout_2_block(_ITEM))]))
+
+    for item in (layout_1, layout_2):
+        assert {field: item[field] for field in _SALE_FIELDS} == _SALE_FIELDS
 
 
 def test_layout_1_files_feed_the_lookup_indexes() -> None:

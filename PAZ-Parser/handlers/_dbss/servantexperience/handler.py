@@ -5,11 +5,11 @@ from pathlib import Path
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
 
-from _common.binary import whole_float
 from _common.character import character_name
 from _common.html import Column, e, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, size_column
+from _common.weight import weight_lt
 from .parser import (
     OFFSET_FILE,
     hp_dice,
@@ -22,10 +22,9 @@ from .parser import (
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
-# Stats are percent x 10,000 and weight is LT x 10,000, as the stable window
-# divides them (panel_dialog_servantinfo_all_1.luac).
+# Stats are percent x 10,000, as the stable window divides them
+# (panel_dialog_servantinfo_all_1.luac).
 _STAT_SCALE = 10_000
-_WEIGHT_SCALE = 10_000
 
 
 def servant_experience_offset_handler() -> OffsetTableHandler:
@@ -43,10 +42,6 @@ def servant_experience_offset_handler() -> OffsetTableHandler:
 
 def _stat_text(value: int) -> str:
     return f"{value / _STAT_SCALE:.1f}%"
-
-
-def _weight_lt(value: int) -> float | int:
-    return whole_float(value / _WEIGHT_SCALE)
 
 
 def _with_display_fields(record: dict, names: dict[int, str]) -> dict:
@@ -129,7 +124,7 @@ class ServantExperienceHandler(PreviewHandler):
                 e(f"{r['exp']:,}"),
                 e(f"{r['max_hp']:,}"),
                 e(f"{r['max_mp']:,}"),
-                e(f"{_weight_lt(r['max_weight']):,} {weight_unit}"),
+                e(f"{weight_lt(r['max_weight']):,} {weight_unit}"),
                 e(_stat_text(r["acceleration"])),
                 e(_stat_text(r["speed"])),
                 e(_stat_text(r["turn"])),

@@ -15,7 +15,7 @@ from _common.offset_table import (
     offset_records,
     size_column,
 )
-from .parser import parse_itemsubgroup_offset_rows, parse_itemsubgroup_records
+from .parser import ItemSubgroup, parse_itemsubgroup_offset_rows, parse_itemsubgroup_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -33,6 +33,20 @@ def item_subgroup_offset_handler() -> OffsetTableHandler:
         ],
         offset_records(parse_itemsubgroup_offset_rows, "subgroup_key"),
     )
+
+
+def _record(subgroup: ItemSubgroup) -> dict:
+    """The subgroup with one list per entry field, all in entry order."""
+    item_keys = list(subgroup.item_keys)
+    return {
+        "subgroup_key": subgroup.subgroup_key,
+        "entry_count": len(item_keys),
+        "item_keys": item_keys,
+        "items": [item_key_text(key) for key in item_keys],
+        "price_options": [entry.price_option for entry in subgroup.entries],
+        "intimacy_variations": [entry.intimacy_variation for entry in subgroup.entries],
+        "rent_times": [entry.rent_time for entry in subgroup.entries],
+    }
 
 
 class ItemSubgroupHandler(PreviewHandler):
@@ -62,15 +76,7 @@ class ItemSubgroupHandler(PreviewHandler):
         if offset_raw is None:
             raise ValueError(f"{_OFFSET_FILE} companion not found.")
 
-        return [
-            {
-                "subgroup_key": subgroup.subgroup_key,
-                "entry_count": len(subgroup.item_keys),
-                "item_keys": list(subgroup.item_keys),
-                "items": [item_key_text(key) for key in subgroup.item_keys],
-            }
-            for subgroup in parse_itemsubgroup_records(data, offset_raw)
-        ]
+        return [_record(subgroup) for subgroup in parse_itemsubgroup_records(data, offset_raw)]
 
     def render_records_page(
         self,

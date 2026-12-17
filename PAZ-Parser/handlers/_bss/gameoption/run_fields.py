@@ -1,8 +1,9 @@
-"""The field lists of the option runs past the head of `gameoption.bss`, in file order (Layout 6).
+"""The field lists of the option runs past the head of `gameoption.bss`, in file order (Layout 7, the live client).
 
 Each run follows its sheet loader's read order; a field the loader reads but
 no value on client 1784 confirms is `unknown_<offset>`. Offsets and the
 evidence for each name are in docs/file-formats/bss/gameoption_bss.md.
+`layouts.py` derives the runs of older clients from these lists.
 """
 
 from __future__ import annotations
@@ -119,9 +120,9 @@ MOVEMENT_VERIFY_OPTION = Run(
         RunField("action_verify_slow_value", "f"),
         RunField("action_verify_once", "i"),
         RunField("action_verify_stun_time", "Q"),
-        RunField("buff_speed_verify_active_check", "B"),
+        RunField("buff_speed_verify_active_check", "B", "", "flag"),
         RunField("buff_speed_verify_check_tick", "Q"),
-        RunField("is_rough_check_to_attack", "B"),
+        RunField("is_rough_check_to_attack", "B", "", "flag"),
         RunField("tolerance_to_attack_front_rate", "i"),
         RunField("tolerance_to_attack_back_value", "f"),
         RunField("speed_hack_check_count", "i"),
@@ -157,8 +158,8 @@ ETC_OPTION = Run(
         RunField("detect_player_price", "q"),
         RunField("tendency_from_seal", "i"),
         RunField("tendency_from_trade", "i"),
-        RunField("is_check_for_operation", "B"),
-        RunField("is_calculate_interior_point_all", "B"),
+        RunField("is_check_for_operation", "B", "", "flag"),
+        RunField("is_calculate_interior_point_all", "B", "", "flag"),
         RunField("limited_bid_count_for_house_auction", "h"),
         RunField("add_hit_by_knowledge", "f"),
         RunField("guard_pvp_rate", "f"),

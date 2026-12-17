@@ -553,7 +553,7 @@ Walking the records with this layout ends at `157283`, the footer ends at `15795
 | `+0x16` | u8        | grind_tier            | `2` on 11 records, `3` on Star's End 1704; meaning unconfirmed                                                                                        |
 | `+0x17` | u32       | sub_key               | Unique when nonzero (522 records, all main nodes); `0` on every sub-node                                                                              |
 | `+0x1B` | u32       | sub_key_copy          | Equals `sub_key` or is `0` (40 main nodes, e.g. Velia, Heidel, Glish)                                                                                 |
-| `+0x1F` | f32       | radius                | Examples `2700.0`, `9700.0`, `12700.0`; `0.0` only on Duvencrune 1651 (client 3464), a second Duvencrune far off the map that the Map view leaves out |
+| `+0x1F` | f32       | radius                | How near a player has to come to discover the node, in world cm: the sheet's `DiscoveryRange` minus 300 (see Field Names). `12700.0` on Velia, `0.0` only on Duvencrune 1651 (client 3464), a second Duvencrune far off the map that the Map view leaves out |
 | `+0x23` | f32       | radius_squared        | `radius²` in all records                                                                                                                              |
 | `+0x27` | u32       | description_index     | Index into `string_table`; 13 shared Korean descriptions, each maps 1:1 to LOC type 29 `str_id4=1`                                                    |
 | `+0x2B` | u16       | manager_family_id     | Character ID (LOC type 6) shared by a main node and its production nodes; `0` on 120 records                                                          |
@@ -711,6 +711,23 @@ Names come from the client's `CppEnums.ExplorationNodeType` in `global_define_cp
 | 40026 Severo Loggia    | Loggia Farm 26 plus Velia Beach 1898 as an extra main node            |
 
 Two main nodes have `contribution > 0` but no family: Duvencrune 1651 (1 CP, the live city is 1649) and `UnKnown` 1706 (3 CP).
+
+## Field Names
+
+I compared the client 1784 file with `Explore_Table`, the developer sheet of
+the same client. Its 816 rows have the same node keys as the 816 records:
+
+| Field          | Column                 | Rows equal                                                             |
+| -------------- | ---------------------- | ---------------------------------------------------------------------- |
+| `radius`       | `DiscoveryRange` - 300 | 816, with 22 values from `700` (sheet `1000`) to `54700` (`55000`)     |
+| `node_kind`    | `NodeKind`             | 815, node 1633 is `6` in the file and `4` in the sheet                 |
+| `contribution` | `NeedExplorePoint`     | 811, nodes 1755, 1756, 1762, 1763 and 1764 differ, all named `UnKnown` |
+| `is_sub_node`  | `isMainNode`, inverted | 816                                                                    |
+
+On client 3537 `radius` is still `DiscoveryRange` - 300 on 793 of the 806
+shared nodes. Why the file holds 300 less is open. The sheet's
+`isAutoDiscovery` (`1` on 481 nodes) and `ExploreResurrectionPointX`, `Y` and
+`Z` match no field the parser reads.
 
 ## Notes
 

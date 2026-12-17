@@ -98,6 +98,16 @@ _RESISTANCE_COUNT = 4
 _IS_WORLD_BOSS_REWARD = 0x18
 # Region_Table.PremiumCharacterPossibleRegion on client 1784 and on the live client.
 _IS_PREMIUM_CHARACTER_POSSIBLE_REGION = 0x6D
+# Region_Table.InstanceMapKey, 0xFFFF for none.
+_INSTANCE_MAP_KEY = 0x4B
+# The Region_Table columns EscapePoint, RevivePoint and TownPoint, (0, 0, 0)
+# for none. A player who dies in the region and picks the nearest node comes
+# back at revive_point, the nearest town at town_point.
+_TAIL_POSITIONS = {
+    "escape_point": 0x19,
+    "revive_point": 0x25,
+    "town_point": 0x6E,
+}
 # Layout 2 only.
 _GUILD_WHARF_MANAGER = 0xA9
 
@@ -115,10 +125,10 @@ _HEAD_UNKNOWNS = UnknownFields(
 )
 _TAIL_UNKNOWNS = UnknownFields(
     u8=(0x15, 0x17, 0x45, 0x46, 0x86, 0x88, 0x89, 0x91),
-    u16=(0x01, 0x4B),
+    u16=(0x01,),
     u32=(0x11, 0x47, 0x55, 0x69, 0x9A, 0xA2),
     f32=(0x39, 0x3D),
-    f32_arrays={0x19: 6, 0x6E: 3, 0x7A: 3},
+    f32_arrays={0x7A: 3},
 )
 
 # CppEnums.RegionType from global_define_cpp_enum.luac, without the
@@ -224,6 +234,16 @@ def _named_head_fields(data: bytes, head: _Block) -> dict:
     return fields
 
 
+def _named_tail_fields(data: bytes, tail: _Block) -> dict:
+    """The confirmed tail fields that neither `_parse_record` nor `_siege_fields` reads."""
+    return {
+        "is_world_boss_reward": data[tail.at(_IS_WORLD_BOSS_REWARD)],
+        "is_premium_character_possible_region": data[tail.at(_IS_PREMIUM_CHARACTER_POSSIBLE_REGION)],
+        "instance_map_key": u16(data, tail.at(_INSTANCE_MAP_KEY)),
+        **{name: _floats(data, tail.at(o), _POSITION_SIZE) for name, o in _TAIL_POSITIONS.items()},
+    }
+
+
 def _unknown_reads(layout: UnknownFields) -> Iterator[tuple[int, _Read]]:
     """Each unconfirmed field's offset and reader, grouped by type."""
     yield from ((o, u8) for o in layout.u8)
@@ -299,8 +319,7 @@ def _parse_record(
         "color": _color(data, head),
         "return_position_name": string_at(strings, u32(data, head.at(_RETURN_POSITION_NAME_INDEX))),
         **_named_head_fields(data, head),
-        "is_world_boss_reward": data[tail.at(_IS_WORLD_BOSS_REWARD)],
-        "is_premium_character_possible_region": data[tail.at(_IS_PREMIUM_CHARACTER_POSSIBLE_REGION)],
+        **_named_tail_fields(data, tail),
         **_unknown_fields(data, head, _HEAD_UNKNOWNS, "unknown_"),
         "pc_delivery_region_keys": list(struct.unpack_from(f"<{key_count}H", data, start + layout.head_size + 4)),
         "unknown_d2_vectors": [

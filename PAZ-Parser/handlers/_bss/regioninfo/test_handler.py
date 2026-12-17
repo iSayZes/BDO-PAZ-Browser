@@ -75,6 +75,10 @@ CASE = HandlerCase(
                 "is_free_revival_area",
                 "is_world_boss_reward",
                 "is_premium_character_possible_region",
+                "instance_map_key",
+                "escape_point",
+                "revive_point",
+                "town_point",
                 "pc_delivery_region_keys",
                 "unknown_d2_vectors",
                 "max_participants",
@@ -173,6 +177,15 @@ def test_node_war_limits_are_real_values(regioninfo_result: HandlerResult) -> No
             continue
         assert record["siege_ap_limit"] < 3.0e38, record["region_key"]
         assert record["siege_dr_rate_limit"] != 0x7FFFFFFF, record["region_key"]
+
+
+def test_an_instance_region_brings_the_dead_back_to_a_town(regioninfo_result: HandlerResult) -> None:
+    """Each region of an instance map has a town_point, and it is some region's return position."""
+    towns = {tuple(round(value) for value in record["return_position"]) for record in regioninfo_result.records}
+    instances = [record for record in regioninfo_result.records if record["instance_map_key"] != 0xFFFF]
+    assert instances
+    for record in instances:
+        assert tuple(round(value) for value in record["town_point"]) in towns, record["region_key"]
 
 
 def test_live_records_have_no_layout_1_fields(regioninfo_result: HandlerResult) -> None:

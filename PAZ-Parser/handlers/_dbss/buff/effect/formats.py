@@ -208,6 +208,9 @@ _BREATH_STRENGTH_HEALTH = {0: "Breath", 1: "Strength", 2: "Health"}
 # read it (`공격력 감소(근접)`, "AP down (melee)").
 _ATTACK_TYPES = {0: "Melee", 1: "Ranged", 2: "Magic", 3: "All"}
 
+# Type 45 `param_1`: the kinds the game code of client 1784 reads, without "All".
+_DAMAGE_KINDS = (0, 1, 2)
+
 # Type 60 `param_3`, from the client 1784 `Module_Table` and the Korean names:
 # `공헌도 포인트` (points), `공헌도 경험치` (EXP), `공헌도 회복` (used points back).
 _CONTRIBUTION = (
@@ -270,9 +273,20 @@ EFFECT_LINES: dict[int, tuple[EffectLine, ...]] = {
     40: kinds(1, "{kind} Accuracy", _ATTACK_TYPES, 2),
     41: kinds(1, "{kind} Evasion", _ATTACK_TYPES, 2),
     43: kinds(1, "{kind} Damage Reduction", _ATTACK_TYPES, 2),
-    # Summon, monster, siege and cannon damage as a share of attack; player
-    # skills do not use it. param_1 may be the attack type (2 on magic).
-    45: (EffectLine("Attack Damage", 4, PERCENT, is_signed=False),),
+    # Summon, monster, siege and cannon damage as a share of attack. Player
+    # skills do not use it. param_1 is the damage kind, checked in the game
+    # code of client 1784. Kind 3 is on three unused buffs (`미사용`) only.
+    45: tuple(
+        EffectLine(
+            "Attack Damage",
+            4,
+            PERCENT,
+            when={1: kind},
+            kind_labels={1: _ATTACK_TYPES[kind]},
+            is_signed=False,
+        )
+        for kind in _DAMAGE_KINDS
+    ),
     # Kind 5 is unused ("Not in Use"); kind 6 mixes hunting effects whose
     # amounts do not follow param_2, so both stay unlabelled.
     46: kinds(

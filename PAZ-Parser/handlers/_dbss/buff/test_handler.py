@@ -583,8 +583,10 @@ def test_korean_title_survives_without_loc() -> None:
         (148, [4, 6000, 30], "Auto-use from 30 selected items"),
         # Morning Star stores no parameters.
         (148, [], ""),
-        # An effect type that is not decoded.
+        # A type 45 buff without a damage factor.
         (45, [1, 2], ""),
+        # Type 45 kind 3 is on unused buffs only and reads no damage kind.
+        (45, [3, 0, 0, 1000000], ""),
     ],
 )
 def test_effect_text(effect_type: int, params: list[int], expected: str) -> None:
@@ -658,6 +660,7 @@ def test_over_time_text(
         (EffectInput(4, [250], tick_ms=10000), {1: "every 10 sec"}),
         (EffectInput(1, [-15], condition_type=4), {1: "when struck"}),
         (EffectInput(39, [0, 8]), {1: "Melee"}),
+        (EffectInput(45, [2, 0, 0, 5790000]), {1: "Magic", 4: "579%"}),
         (EffectInput(60, [0, 3, 2]), {3: "Recover Used"}),
         (EffectInput(16, [521]), {1: "Group"}),
         (EffectInput(72, [0, 8, 1, 0]), {1: "All Towns"}),

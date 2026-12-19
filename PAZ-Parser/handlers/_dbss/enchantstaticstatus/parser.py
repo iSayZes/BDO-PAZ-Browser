@@ -40,11 +40,15 @@ _VARIED = struct.Struct("<ifi72xq8xB")
 _VARIED_LAYOUT_1 = struct.Struct("<ifi68xq8xB")
 _U32 = struct.Struct("<I")
 _F32 = struct.Struct("<f")
-# Seven stats, three f32 each (melee, ranged, magic): added damage, one
-# unknown, AP min, AP max, AP display, damage reduction, evasion.
+# Seven stats, three f32 each (melee, ranged, magic): added damage, the
+# hidden values, AP min, AP max, AP display, damage reduction, evasion.
 _LANE_STATS = struct.Struct("<21f")
 _ADDED_DAMAGE, _AP_MIN, _AP_MAX, _EVASION = 0, 2, 3, 6
 _LANES = 3
+# Stat 1 is three single values, not one per lane: the HiddenMonsterDDD,
+# HiddenMonsterDPV and HiddenPcDDD columns. The client file stores 0 in all.
+_HIDDEN_STAT = 1
+_HIDDEN_MONSTER_DDD, _HIDDEN_MONSTER_DPV, _HIDDEN_PC_DDD = (_HIDDEN_STAT * _LANES + slot for slot in range(_LANES))
 # +0xFB: skill_key, `skill_no << 16 | level` as in skill.dbss; the SkillNo
 # column is the high half.
 _SKILL_NO_SHIFT = 16
@@ -58,14 +62,16 @@ FAIL_CANNOT_FAIL, FAIL_SAFE, FAIL_DESTROYED, FAIL_DOWNGRADE = 0, 1, 2, 3
 # Per lane: evasion, hidden evasion, damage reduction, hidden damage reduction.
 _DEFENSE = struct.Struct("<4f")
 _HIDDEN_EVASION, _DAMAGE_REDUCTION, _HIDDEN_DAMAGE_REDUCTION = 1, 2, 3
-# unknown_dice_accuracy_30 (three i32, always -1), then 65 bytes: life main and sub type, life stat,
-# group level, the new perfect enhancement item, count and durability loss,
-# prevent cron count, three adjust values, max food, four cannon values.
-_UNKNOWN_DICE_ACCURACY_30 = b"\xff" * 12
-_UNKNOWN_DICE_ACCURACY_30_FIELD = struct.Struct(f"{len(_UNKNOWN_DICE_ACCURACY_30)}s")
+# The ReservationExtraMaxRate, ReservationExtraGetRate and ReservationSellRate
+# columns (three i32, -1 is an empty cell, empty in every block), then 65
+# bytes: life main and sub type, life stat, group level, the new perfect
+# enhancement item, count and durability loss, prevent cron count, three
+# adjust values, max food, four cannon values.
+_EMPTY_RESERVATION_RATES = b"\xff" * 12
+_RESERVATION_RATES = struct.Struct(f"{len(_EMPTY_RESERVATION_RATES)}s")
 _LATE_FIELDS = struct.Struct("<BBfBIqHq3fq4i")
-# Layout 1 only: unknown_old_30, a u32 between the defense values and
-# unknown_dice_accuracy_30.
+# Layout 1 only: unknown_old_30, a u32 between the defense values and the
+# reservation rates.
 _UNKNOWN_OLD_30_SIZE = 4
 # cronable, guild_rental, need_perfect_enchant_stack, 2 zero bytes.
 _FOOTER = struct.Struct("<BBH2x")
@@ -200,11 +206,11 @@ def _read_aids_and_footer(reader: RecordReader, layout: BlockLayout) -> dict:
 
 
 def _read_late_fields(reader: RecordReader, layout: BlockLayout, label: str) -> dict:
-    """unknown_old_30 (Layout 1), the 65 bytes after unknown_dice_accuracy_30, the aid items and the footer."""
+    """unknown_old_30 (Layout 1), the reservation rates, the 65 bytes after them, the aid items and the footer."""
     if layout.has_unknown_old_30:
         reader.skip(_UNKNOWN_OLD_30_SIZE)
-    if reader.unpack(_UNKNOWN_DICE_ACCURACY_30_FIELD)[0] != _UNKNOWN_DICE_ACCURACY_30:
-        raise ValueError(f"{label}: unknown_dice_accuracy_30 is not three -1 values")
+    if reader.unpack(_RESERVATION_RATES)[0] != _EMPTY_RESERVATION_RATES:
+        raise ValueError(f"{label}: the reservation rates are not three -1 values")
     (life_main_type, life_sub_type, life_stat, group_level, new_perfect_item, new_perfect_count,
      new_perfect_loss, prevent_cron_count, adjust_strength, adjust_speed, adjust_health,
      max_food, cannon_cool_time, _cannon_accuracy, _cannon_max_length, _cannon_max_angle,
@@ -290,6 +296,9 @@ def _parse_block(data: bytes, layout: BlockLayout, row: dict) -> dict:
         # Ships and wagons show it as Max Durability, their HP.
         "max_hp": round(header.max_hp),
         "added_damage": _lane_max(lane_stats, _ADDED_DAMAGE),
+        "hidden_monster_ddd": lane_stats[_HIDDEN_MONSTER_DDD],
+        "hidden_monster_dpv": lane_stats[_HIDDEN_MONSTER_DPV],
+        "hidden_pc_ddd": lane_stats[_HIDDEN_PC_DDD],
         "effects": effects,
         "description_kr": description_kr,
         "skill_key": skill_key,

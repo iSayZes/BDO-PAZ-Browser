@@ -16,6 +16,9 @@ _MAX_DURABILITY = 100
 _LEVEL_SHIFT = 24
 # unknown_4e zero bytes per layout.
 _UNKNOWN_4E_SIZES = {2: 72, 1: 68}
+# Lane stat 1 (the three hidden values), set apart so a swap shows. The client
+# file stores 0 in all of them.
+_HIDDEN_VALUES = (1.0, 2.0, 3.0)
 
 
 def _str16(text: str) -> bytes:
@@ -34,7 +37,7 @@ def _block(layout: int) -> bytes:
         struct.pack("<IBIQQQ8xII4xHHHBHf", _KZARKA_GAUNTLET, _PRI, _CONCENTRATED_BLACK_STONE, 1, 0, 11,
                     117_647, 0, _MAX_DURABILITY, 10, 10, 0, 0, 0.0)
         + struct.pack("<ifi", 0, 0.0, 0) + unknown_4e + struct.pack("<q8xB", 0, 2)
-        + struct.pack("<21f", *([0.0] * 21))
+        + struct.pack("<21f", *([0.0] * 3), *_HIDDEN_VALUES, *([0.0] * 15))
         + struct.pack("<I", 0)
         + _str16("") + _str16("ITEM_EFFECT();")
         + struct.pack("<BBII2Bx", 1, 3, 1_000_000, 700_000, 1, 0)
@@ -66,6 +69,7 @@ def test_each_layout_reads_the_same_block(layout: int) -> None:
     )
     assert record["aid_item_ids"] == [_HAMMER_OF_LOYALTY]
     assert record["is_guild_rental"] is True
+    assert (record["hidden_monster_ddd"], record["hidden_monster_dpv"], record["hidden_pc_ddd"]) == _HIDDEN_VALUES
 
 
 def test_only_layout_2_stores_is_cronable() -> None:

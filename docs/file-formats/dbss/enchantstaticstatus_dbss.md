@@ -28,16 +28,16 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                             | Known                | Unknown             |
 | ------ | -------------------------------- | -------------------- | ------------------- |
-| 2      | `enchantstaticstatus.dbss`       | 19,635,279 B (82.5%) | 4,158,092 B (17.5%) |
+| 2      | `enchantstaticstatus.dbss`       | 20,037,675 B (84.2%) | 3,755,696 B (15.8%) |
 | 2      | `enchantstaticstatusoffset.dbss` | 402,416 B (100.0%)   | 0 B (0.0%)          |
-| 1      | `enchantstaticstatus.dbss`       | 19,250,692 B (82.5%) | 4,095,844 B (17.5%) |
+| 1      | `enchantstaticstatus.dbss`       | 19,647,064 B (84.2%) | 3,699,472 B (15.8%) |
 | 1      | `enchantstaticstatusoffset.dbss` | 396,392 B (100.0%)   | 0 B (0.0%)          |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3537   | Layout 2             | `25da64aa9e9d`  |
+| 3537   | Layout 2             | `36b1a14d60e0`  |
 | 3483   | Layout 2             | `25da64aa9e9d`  |
 | 3482   | Layout 2             | `25da64aa9e9d`  |
 | 3474   | Layout 2             | `25da64aa9e9d`  |
@@ -125,7 +125,7 @@ Every client the doc check read, and the layout its files fit.
 | 2811   | No documented layout | `25da64aa9e9d`  |
 | 2803   | No documented layout | `25da64aa9e9d`  |
 | 2794   | No documented layout | `25da64aa9e9d`  |
-| 2783   | Layout 1             | `25da64aa9e9d`  |
+| 2783   | Layout 1             | `36b1a14d60e0`  |
 | 2774   | Layout 1             | `25da64aa9e9d`  |
 | 2765   | Layout 1             | `25da64aa9e9d`  |
 | 2756   | Layout 1             | `25da64aa9e9d`  |
@@ -574,8 +574,10 @@ end with this layout.
 | `effects+0x0B`        | u8                    | market_filter_2         | `0`, `2`, `3` or `4` |
 | `effects+0x0C`        | u8                    | unknown_effects_0c      | Always `0` |
 | `effects+0x0D`        | Lane Dice[3]          | dice_accuracy           | Per lane: the AP roll as dice text (`1D5+85` is 86 to 90, `1D1-1` is none), then the accuracy; see Lane Dice |
-| `dice_accuracy+0x00`  | f32[3][4]             | defense                 | Per lane: evasion, hidden evasion, damage reduction, hidden damage reduction |
-| `dice_accuracy+0x30`  | i32[3]                | unknown_dice_accuracy_30 | Always `-1` |
+| `dice_accuracy+0x00`  | f32[3][4]             | defense                 | Per lane: evasion, hidden evasion, damage reduction, hidden damage reduction (the `DDV`, `HDDV`, `DPV` and `HDPV` columns and their `R` and `M` forms) |
+| `dice_accuracy+0x30`  | i32                   | reservation_extra_max_rate | The `ReservationExtraMaxRate` column. `-1` (an empty cell) in every block |
+| `dice_accuracy+0x34`  | i32                   | reservation_extra_get_rate | The `ReservationExtraGetRate` column. `-1` in every block |
+| `dice_accuracy+0x38`  | i32                   | reservation_sell_rate   | The `ReservationSellRate` column. `-1` in every block |
 | `dice_accuracy+0x3C`  | u8                    | life_main_type          | `15` on 31,056 blocks |
 | `dice_accuracy+0x3D`  | u8                    | life_sub_type           | |
 | `dice_accuracy+0x3E`  | f32                   | life_stat               | Set on life skill gear rows of the sheet |
@@ -600,19 +602,34 @@ end with this layout.
 Strings are a u64 UTF-16 code-unit count, then the text with no terminator.
 Counts in the rows from `is_notify_world` on are blocks on client 3473.
 
-Earlier versions of this doc called `unknown_dice_accuracy_30` `sentinels`.
+Earlier versions of this doc called the three reservation rates
+`unknown_dice_accuracy_30`, and before that `sentinels`. Lane stat 1 was one
+unknown lane triple.
 
 The seven lane stats, in order:
 
 | Index | Field         | Notes |
 | ----: | ------------- | ----- |
-| 0     | added_damage  | `AddedDDD`, `AddedRDD`, `AddedMDD`, see Field Names |
-| 1     | unknown       | `0` in every block |
-| 2     | ap_min        | Lowest AP |
-| 3     | ap_max        | Highest AP |
-| 4     | ap_display    | `round((ap_min + ap_max) / 2)` in every lane of every block |
-| 5     | damage_reduction | Equals the tail's lane value 2 in every block |
-| 6     | evasion       | Equals the tail's lane value 0 in every block |
+| 0     | added_damage  | `AddedDDD`, `AddedRDD`, `AddedMDD`, added to the attack roll of that lane |
+| 1     | hidden values | Three single values, not one per lane, see below |
+| 2     | ap_min        | Lowest AP. No sheet column |
+| 3     | ap_max        | Highest AP. No sheet column |
+| 4     | ap_display    | `round((ap_min + ap_max) / 2)` in every lane of every block. The item's AP, which the game code adds to the player's AP |
+| 5     | damage_reduction | Equals the tail's `DPV` (lane value 2) in every block |
+| 6     | evasion       | Equals the tail's `DDV` (lane value 0) in every block. The game code adds lane stats 5 and 6 into the player's DP |
+
+Lane stat 1 holds three f32 values that are not lanes:
+
+| Slot | Field              | Column              | Notes |
+| ---: | ------------------ | ------------------- | ----- |
+| 0    | hidden_monster_ddd | `HiddenMonsterDDD`  | Extra damage on monsters |
+| 1    | hidden_monster_dpv | `HiddenMonsterDPV`  | Extra damage reduction against monsters, for all three attack kinds |
+| 2    | hidden_pc_ddd      | `HiddenPcDDD`       | Extra damage on players |
+
+The client file stores `0` in all three in every block (33,533 blocks on
+client 3537, 27,757 on client 1784): the hidden values are left out of the
+client's copy. The parser reads them and the browser leaves them out of the
+table.
 
 A weapon fills the lanes it attacks with (Kzarka Gauntlet melee and magic, a
 bow ranged); accessories fill all three alike. The browser shows the highest
@@ -622,8 +639,8 @@ lane.
 
 | Offset         | Type  | Field    | Notes |
 | -------------- | ----- | -------- | ----- |
-| `+0x00`        | str16 | dice     | The AP roll as dice text |
-| `dice+0x00`    | f32   | accuracy | The lane's accuracy |
+| `+0x00`        | str16 | dice     | The AP roll as dice text, rolled per hit: the `DDD`, `RDD` and `MDD` columns |
+| `dice+0x00`    | f32   | accuracy | The lane's accuracy: the `DHIT`, `RHIT` and `MHIT` columns |
 
 ### `enchantstaticstatusoffset.dbss`
 
@@ -706,8 +723,10 @@ both layouts and leaves `is_cronable` empty on Layout 1.
 | `effects+0x0C`        | u8           | unknown_effects_0c      |       |
 | `effects+0x0D`        | Lane Dice[3] | dice_accuracy           |       |
 | `dice_accuracy+0x00`  | f32[3][4]    | defense                 |       |
-| `dice_accuracy+0x30`  | u32          | unknown_old_30          | 1,000,000 in all 27,757 blocks on client 1784 |
-| `dice_accuracy+0x34`  | i32[3]       | unknown_dice_accuracy_30 |      |
+| `dice_accuracy+0x30`  | u32          | unknown_old_30          | 1,000,000 in all 27,757 blocks on client 1784, see Open Questions |
+| `dice_accuracy+0x34`  | i32          | reservation_extra_max_rate | `-1` in every block on client 1784 |
+| `dice_accuracy+0x38`  | i32          | reservation_extra_get_rate | |
+| `dice_accuracy+0x3C`  | i32          | reservation_sell_rate   |       |
 | `dice_accuracy+0x40`  | u8           | life_main_type          |       |
 | `dice_accuracy+0x41`  | u8           | life_sub_type           |       |
 | `dice_accuracy+0x42`  | f32          | life_stat               |       |
@@ -893,6 +912,8 @@ The names follow the `Enchant_Weapon`, `Enchant_Armor`, `Enchant_Accessory`, `En
 
 The rest of the gap between columns is later rebalancing; the file sets several flags on more blocks than the sheet (`is_cronable` on 610). `AdJustStrenght` and `AdJustSpeed` hold the same value on every row, so their order, and the all-zero `AdJustHealth` after them, follow the sheet's column order. The sheet's `ItemProtecter` (`45077` J's Hammer of Loyalty, `45078` J's Hammer of Precision and others) is one of the `aid_item_ids` on 401 of its 404 rows; the file lists up to three.
 
+Checked in the game code of client 1784: the loader of the `Enchant_*` sheets stores each column at a fixed place in the record, and the binary reader fills the same places in the order of Layout 1. That names lane stat 1 (`HiddenMonsterDDD`, `HiddenMonsterDPV`, `HiddenPcDDD`), the three reservation rates, the dice and accuracy columns of Lane Dice and the `defense` columns. Lane stats 2 to 6 have no sheet column and come from the file only. Layout 2 keeps the same fields in the same order, so the names carry over.
+
 The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::EnchantStaticStatus` holds `_enchantNeedItemKey`, `_enchantNeedItemCount`, `_perfectEnchantNeedItemCount`, `_enchantNeedCountForItemMarket`, the success, broken and down rates, `_maxEndurance`, `_reduceMaxEnduranceAtFail`, `_recoverMaxEndurance`, `_reduceMaxEnduranceAtPerfectEnchant`, `_variedHp`, `_variedMp`, the regen values, the tribe, critical, luck and speed values, `_variedPossessableWeight`, `_variedSuspension`, `_socketCount`, the dice, the added damage, the min, max and average damage, `_pv`, `_dv`, `_skillKey`, `_description`, `_isNotifyWorld`, `_enchantType` and `_itemMarketAddedPricePercent`, in the order the fixed part and the bytes after the script store them. The sheet's tribe, critical, luck and speed columns are 0 on every row, which fits the 72 zero bytes at `+0x4E`; the data cannot place them one by one.
 
 `black_count_for_item_market` is the `BlackCountForItemMarket` column, the 2016 `_enchantNeedCountForItemMarket`. It is neither the Cron Stone count nor the Ancient Anvil count: Dim Tree Spirit's Armor needs 43, 131 and 493 Cron Stones at DUO, TRI and TET (bdocodex), and Garmoth's Ancient Anvil guide lists 15 for a TET Blackstar main weapon going to PEN, where Blackstar Longsword (enchant key 84) stores 3,670. The anvil counts are in [guaranteeenchantss.dbss](guaranteeenchantss_dbss.md). Kzarka Gauntlet stores 11, 12, 35, 182 and 1,330 for PRI to PEN.
@@ -905,4 +926,8 @@ Bytes 6 to 9 after the effect script hold 700,000 on 32,646 blocks and 200,000, 
 
 ### Remaining Unknown Fields
 
-`unknown_3b` and lane stat 1 are `0` in every block, as are the 8 bytes at `+0x21` and the 4 at `+0x31`. The 2016 struct has a broken rate between the success and down rates, but the sheet's `EnchantBrokenRate` and `EnchantDownRate` are `0` on every row, so the data cannot say whether `+0x2D` or `+0x31` is the 2016 `_enchantDownRate`; `+0x2D` reads as the down rate from the window Lua (Failure Results).
+`unknown_3b` is `0` in every block, as are the 8 bytes at `+0x21` and the 4 at `+0x31`. The 2016 struct has a broken rate between the success and down rates, but the sheet's `EnchantBrokenRate` and `EnchantDownRate` are `0` on every row, so the data cannot say whether `+0x2D` or `+0x31` is the 2016 `_enchantDownRate`. `+0x2D` reads as the down rate from the window Lua (Failure Results). Which of the two sheet columns the game code stores at `+0x2D` is not traced yet.
+
+### What `unknown_old_30` Holds
+
+Layout 1's u32 after the defense values is 1,000,000 in every block on client 1784. In the game code of client 1784 the same record type, filled from another table, keeps the scale of the dice roll (per million) at that place, so this is likely the roll scale. No `Enchant_*` column writes it, so the name stays open.

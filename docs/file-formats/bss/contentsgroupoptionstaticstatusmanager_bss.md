@@ -17,16 +17,17 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                         | Bytes  | Records     | Row bytes               |
 | ------ | -------------- | -------------------------------------------- | ------ | ----------- | ----------------------- |
-| 1      | 3062 and later | `contentsgroupoptionstaticstatusmanager.bss` | 53,056 | 2,463 Group | 14 to 22, 19 on average |
+| 1      | 3062 and later | `contentsgroupoptionstaticstatusmanager.bss` | 53,148 | 2,465 Group | 14 to 22, 19 on average |
 
 | Layout | File                                         | Known             | Unknown    |
 | ------ | -------------------------------------------- | ----------------- | ---------- |
-| 1      | `contentsgroupoptionstaticstatusmanager.bss` | 53,056 B (100.0%) | 0 B (0.0%) |
+| 1      | `contentsgroupoptionstaticstatusmanager.bss` | 53,148 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 1 | `958046f8abc5`  |
 | 3483   | Layout 1 | `958046f8abc5`  |
 | 3482   | Layout 1 | `958046f8abc5`  |
 | 3474   | Layout 1 | `958046f8abc5`  |
@@ -563,6 +564,9 @@ service column is `1` for the client's service.
 - The client 1784 test client has no `contentsgroupoptionstaticstatusmanager.bss`.
   The 2016 client names `gc::GameOptionManager::isContentsGroupOpen` and
   `ToClient_IsContentsGroupOpen`, but no loader for this file.
+  Up to client 3062 `gameoption.bss` holds the two lists, with a
+  string-table index in place of the key text (gameoption_bss.md, Contents
+  Groups).
 
 ## Open Questions
 

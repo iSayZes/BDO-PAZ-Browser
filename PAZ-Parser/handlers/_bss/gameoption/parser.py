@@ -6,9 +6,11 @@
 The head is the `BattleOption` loader's first columns. The runs after it
 (`ServantOption`, `MovementVerifyOption`, `EtcOption`, `GuildOption`,
 `ItemMarket` and the blocks between them) are read as far as the layout
-describes them; the rest of the record stays one byte run. The fields differ
-between clients (`layouts.py`) and nothing in the file names its layout, so it
-is read with the first layout, in client order, whose values pass `checks.py`.
+describes them. The rest of the record stays one byte run, except for the
+contents group lists of clients up to 3062 (`contents_groups.py`). The fields
+differ between clients (`layouts.py`) and nothing in the file names its
+layout, so it is read with the first layout, in client order, whose values
+pass `checks.py`.
 Layouts in docs/file-formats/bss/gameoption_bss.md.
 """
 
@@ -21,6 +23,7 @@ from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import checked_string_table_start, read_string_table
 from _common.record_reader import RecordReader
 from .checks import check_values
+from .contents_groups import ContentsGroups, find_contents_groups
 from .head_fields import HeadField
 from .layouts import LAYOUTS, GameOptionLayout
 from .runs import RunValue, read_run
@@ -47,13 +50,15 @@ class GameOption:
 
     `runs` holds every run field the layout describes. It is empty when a
     layout reads the head but none reads the bytes after it, and `body_error`
-    then says where each walk stopped. `undecoded_size` counts the bytes of
-    the record that no named field covers.
+    then says where each walk stopped. `contents_groups` is None on clients
+    whose record holds no contents group lists. `undecoded_size` counts the
+    bytes of the record that no named field covers.
     """
 
     head: tuple[FieldValue, ...]
     runs: tuple[RunValue, ...]
     body_error: str
+    contents_groups: ContentsGroups | None
     undecoded_size: int
     strings: tuple[str, ...]
 
@@ -72,14 +77,18 @@ def parse_gameoption(data: bytes) -> GameOption:
         body_error = str(ex)
         head = parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_head(_reader(data, table_start), layout))
         runs = ()
+    strings = tuple(read_string_table(data))
+    contents_groups = find_contents_groups(data, HEAD_START, table_start, strings)
     named_bytes = sum(struct.calcsize("<" + value.field.fmt) for value in head if not value.field.is_unknown)
     named_bytes += sum(value.size for value in runs if not value.field.is_unknown)
+    named_bytes += contents_groups.size if contents_groups else 0
     return GameOption(
         head=head,
         runs=runs,
         body_error=body_error,
+        contents_groups=contents_groups,
         undecoded_size=table_start - HEAD_START - named_bytes,
-        strings=tuple(read_string_table(data)),
+        strings=strings,
     )
 
 

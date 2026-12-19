@@ -7,6 +7,8 @@ import struct
 import pytest
 
 from _common.string_hash import ascii_key_hash
+from _paac.actionchart.transitions import condition_text, transition_text
+from _paac.conditions import QUEST_IN_PROGRESS_KIND, QUEST_STATE_KIND, decode_extra_condition, operator_text
 from _paac.element_fields import PARAMETERS_1784, element_parameter_fields
 from _paac.layouts import LAYOUT_1, LAYOUT_2, LAYOUT_3, LAYOUT_4, LAYOUT_5, ChartLayout
 from _paac.parser import parse_chart
@@ -30,14 +32,14 @@ def _animation(layout: ChartLayout) -> bytes:
     return names + struct.pack("<HBBI", 0, 0, 0, 1) + bytes(layout.animation_event_size)
 
 
-def _head(layout: ChartLayout, events: list[bytes]) -> bytes:
+def _head(layout: ChartLayout, events: list[bytes], conditions: tuple[bytes, ...] = ()) -> bytes:
     body = struct.pack("<BQ", 1, 1) + _animation(layout)  # uses_shared_tables, one animation
     body += struct.pack("<III", 0, 0, 0)                 # List Block
     body += struct.pack("<QQQQQ", 0, 0, 0, 0, 0)         # skeletons, pairs, mesh groups, effects, keyed entries
     body += struct.pack("<QIIBI", 0, _EMPTY, 0, 0, 0)    # unknown rows and the names after them
     body += bytes(layout.slot_count)                     # no slot
-    body += struct.pack("<BQI", 0, 0, len(events))       # no hit parts or conditions, then the events
-    return body + b"".join(events)
+    body += struct.pack("<BQ", 0, len(conditions)) + b"".join(conditions)  # no hit parts, then the conditions
+    return body + struct.pack("<I", len(events)) + b"".join(events)
 
 
 def _record(layout: ChartLayout, values: bytes) -> bytes:
@@ -57,9 +59,10 @@ def _element(layout: ChartLayout, parameters: bytes = b"", records: tuple[bytes,
     return names + middle + struct.pack("<Q", len(parameters)) + parameters
 
 
-def _action(first_data: bytes, second_data: bytes) -> bytes:
-    """`WAIT` with every list empty and the two data blocks given."""
-    head = struct.pack("<I6QII", ascii_key_hash("WAIT"), 0, 0, 0, 0, 0, 0, 0, 0)
+def _action(first_data: bytes, second_data: bytes, transitions: tuple[int, ...] = ()) -> bytes:
+    """`WAIT` with the transition indexes and the two data blocks given, every other list empty."""
+    head = struct.pack(f"<IQ{len(transitions)}i", ascii_key_hash("WAIT"), len(transitions), *transitions)
+    head += struct.pack("<5QII", 0, 0, 0, 0, 0, 0, 0)
     return head + struct.pack("<Q", len(first_data)) + first_data + struct.pack("<HQ", 0, len(second_data)) + second_data
 
 
@@ -72,14 +75,16 @@ def _chart(
     first_data: bytes = b"",
     second_data: bytes = b"",
     events: list[bytes] | None = None,
+    conditions: tuple[bytes, ...] = (),
+    transitions: tuple[int, ...] = (),
 ) -> bytes:
     flag = 0 if with_element else 1
     package = struct.pack("<IBBI", ascii_key_hash("test/chart"), flag, flag, _PATH) + struct.pack("<10I", *(_WAIT,) * 10)
     package += struct.pack("<H", 0) + bytes(layout.package_header_u8_count) + struct.pack("<I", 0)
     package += struct.pack("<QQQQ", 0, 0, 0, 1)
-    package += _action(first_data, second_data)
+    package += _action(first_data, second_data, transitions)
     package += (_element(layout, parameters, records) if with_element else b"") + bytes(60)
-    head = _head(layout, events or [])
+    head = _head(layout, events or [], conditions)
     body = b"PABR" + struct.pack("<I", 1) + head + struct.pack("<Q", 1) + package + struct.pack("<I", 1)
     table = struct.pack("<I", len(_STRINGS)) + b"".join(
         struct.pack("<BI", 0, len(text)) + text.encode("ascii") for text in _STRINGS
@@ -247,3 +252,55 @@ def test_a_link_to_an_element_of_another_action_is_dropped() -> None:
     [record] = _linked_records(LAYOUT_5, [{"action_name": "RUN", "animation": "Ani_Run"}] * 2)
     assert record["animation"] == ""
     assert "apply_sp" not in record
+
+
+# Quest chain 21117, quest 1: the packed quest key `86653`.
+_QUEST_KEY = (1 << 16) | 21117
+_QUEST_STRINGS = {"questState": "Quest {quest} state {operator} {value}", "questInProgress": "Quest {quest} in progress"}
+
+
+def _condition_record(entries: tuple[bytes, ...]) -> bytes:
+    """A Condition Record leading to `WAIT`: no Byte Sets, one Condition Set with the Extra Conditions given."""
+    condition_set = struct.pack("<IIQ", 0, 1, len(entries)) + b"".join(entries)
+    return struct.pack("<BB", 0, 1) + condition_set + struct.pack("<IIBQ", _WAIT, _EMPTY, 0, 0)
+
+
+def _extra_condition(kind: int, operand: int, operator: int, value: int) -> bytes:
+    return struct.pack("<B3xIB3xI", kind, operand, operator, value)
+
+
+@_LAYOUTS
+def test_each_layout_reads_an_action_s_transitions(layout: ChartLayout) -> None:
+    entry = _extra_condition(QUEST_STATE_KIND, _QUEST_KEY, 0, 4)
+    data = _chart(layout, conditions=(_condition_record(()), _condition_record((entry,))), transitions=(1, 0))
+    [record] = chart_records(parse_chart(data, "test.paac"), [])
+    assert record["transition_indexes"] == [1, 0]
+    first, second = record["transitions"]
+    assert (first["index"], first["target_action"], second["index"]) == (1, "WAIT", 0)
+    [condition] = first["sets"][0]["extra_condition_list"]
+    assert (condition["kind"], condition["operand"], condition["operator"], condition["value"]) == (0x61, _QUEST_KEY, 0, 4)
+
+
+def test_an_index_past_the_chart_s_records_has_no_transition() -> None:
+    [record] = chart_records(parse_chart(_chart(LAYOUT_1, transitions=(5,)), "test.paac"), [])
+    assert (record["transition_indexes"], record["transitions"]) == ([5], [])
+
+
+def test_a_quest_state_condition_reads_quest_chain_quest_operator_and_state() -> None:
+    text = condition_text(decode_extra_condition(_extra_condition(QUEST_STATE_KIND, _QUEST_KEY, 5, 2)), _QUEST_STRINGS)
+    assert text.startswith("Quest ") and text.endswith("(21117, 1) state <= 2")
+
+
+def test_a_quest_in_progress_condition_ignores_operator_and_value() -> None:
+    text = condition_text(decode_extra_condition(_extra_condition(QUEST_IN_PROGRESS_KIND, _QUEST_KEY, 1, 9)), _QUEST_STRINGS)
+    assert text.endswith("(21117, 1) in progress")
+
+
+def test_an_unnamed_kind_shows_its_raw_fields() -> None:
+    assert condition_text(decode_extra_condition(_extra_condition(0x25, 7, 0, 3)), _QUEST_STRINGS) == "0x25(7, 0, 3)"
+    assert operator_text(9) == "op9"
+
+
+def test_a_transition_without_extra_conditions_shows_its_target_alone() -> None:
+    transition = {"target_action": "WAIT", "sets": [{"condition_list": [1], "extra_condition_list": []}]}
+    assert transition_text(transition, _QUEST_STRINGS) == "WAIT"

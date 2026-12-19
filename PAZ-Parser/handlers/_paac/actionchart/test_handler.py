@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
+import re
+
 import pytest
 
 from _common.string_hash import ascii_key_hash
@@ -11,7 +13,7 @@ from tests.framework import HandlerCase, HandlerResult, SchemaTest, TargetTest, 
 
 _REQUIRED = [
     "action_hash", "action_name", "package_hash", "package_path", "animation",
-    "unknown_first_values", "unknown_second_values", "unknown_third_values", "unknown_fourth_rows",
+    "transitions", "transition_indexes", "unknown_second_values", "unknown_third_values", "unknown_fourth_rows",
     "unknown_fifth_rows", "unknown_sixth_rows", "unknown_first_data", "unknown_second_data",
 ]
 
@@ -131,3 +133,19 @@ def test_every_class_chart_action_takes_its_shared_element(class_shared_result: 
 def test_every_class_chart_action_has_the_named_parameters_and_action_data(class_shared_result: HandlerResult) -> None:
     fields = ("skill_no", "apply_sp", "sp_use_type", "action_type", "move_speed", "frame_count")
     assert all(all(field in r for field in fields) for r in class_shared_result.records)
+
+
+@pytest.mark.parametrize("slot", ["cash_result", "familyjob_result"])
+def test_every_transition_names_a_record_and_an_action_of_its_chart(slot: str, request: Any) -> None:
+    result: HandlerResult = request.getfixturevalue(slot)
+    names = {r["action_name"] for r in result.records}
+    assert any(r["transitions"] for r in result.records)
+    for r in result.records:
+        assert [t["index"] for t in r["transitions"]] == r["transition_indexes"]
+        for transition in r["transitions"]:
+            target = transition["target_action"]
+            assert target in names or any(re.fullmatch(rf"{re.escape(target)}_Idx\d+", name) for name in names)
+
+
+def test_a_class_chart_without_records_lists_no_transitions(class_result: HandlerResult) -> None:
+    assert not any(r["transitions"] for r in class_result.records)

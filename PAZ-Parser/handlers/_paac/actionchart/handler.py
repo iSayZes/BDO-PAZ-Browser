@@ -16,12 +16,13 @@ from pathlib import Path
 
 from bdo_models import PazEntry
 
-from _common.html import Column, e
+from _common.html import Column, e, html_list_cell
 from _common.lang import load_handler_strings
 from _common.pabr_strings import read_string_table
 from _common.row_table import RowTableHandler
 from ..parser import SHARED_TABLES_NAME, parse_chart, parse_shared_tables
 from ..records import chart_records, hash_cell, text_cell
+from .transitions import transition_text
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _CHART_ROOT = "character/binaryactionchart/"
@@ -61,6 +62,7 @@ class ActionChartHandler(RowTableHandler):
             Column(labels["skill"], "num", sort_key="skill_no"),
             Column(labels["staminaCost"], "num", sort_key="apply_sp"),
             Column(labels["staminaUse"], sort_key="sp_use_type"),
+            Column(labels["transitions"]),
         ]
 
     def companions(self, entry: PazEntry) -> list[str]:
@@ -82,6 +84,11 @@ class ActionChartHandler(RowTableHandler):
         uses: Mapping[str, str] = load_handler_strings(self.lang, self.lang_dir).get("staminaUse", {})
         return e(uses.get(str(value), str(value)))
 
+    def _transitions_cell(self, record: dict) -> str:
+        strings: Mapping[str, str] = load_handler_strings(self.lang, self.lang_dir)["conditions"]
+        lines = [transition_text(transition, strings) for transition in record["transitions"]]
+        return html_list_cell(lines, separator="<br>") or _EMPTY
+
     def cells(self, record: dict) -> list[str]:
         return [
             e(hash_cell(record["action_hash"])),
@@ -91,4 +98,5 @@ class ActionChartHandler(RowTableHandler):
             _count_cell(record, "skill_no"),
             _count_cell(record, "apply_sp"),
             self._stamina_use_cell(record),
+            self._transitions_cell(record),
         ]

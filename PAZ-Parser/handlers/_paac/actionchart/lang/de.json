@@ -6,7 +6,8 @@
     "animation": "Animation",
     "skill": "Talent",
     "staminaCost": "Ausdauerverbrauch",
-    "staminaUse": "Ausdauernutzung"
+    "staminaUse": "Ausdauernutzung",
+    "transitions": "Übergänge"
   },
   "meta": {
     "count": "{count} Aktionen"
@@ -18,5 +19,9 @@
     "3": "Stopp",
     "4": "Zurücksetzen",
     "5": "Keine"
+  },
+  "conditions": {
+    "questState": "Quest {quest} Status {operator} {value}",
+    "questInProgress": "Quest {quest} im Gange"
   }
 }

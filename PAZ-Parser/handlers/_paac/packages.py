@@ -77,7 +77,7 @@ def read_element(reader: ChartReader, layout: ChartLayout) -> dict:
 
 def _read_action(reader: ChartReader, layout: ChartLayout) -> dict:
     action: dict = {"action_hash": reader.u32()}
-    action["unknown_first_values"] = _values(reader, "i")
+    action["transition_indexes"] = _values(reader, "i")
     action["unknown_second_values"] = _values(reader, "I")
     action["unknown_third_values"] = _values(reader, "H")
     action["unknown_fourth_rows"] = _rows(reader, "HHI")

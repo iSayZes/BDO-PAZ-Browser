@@ -33,516 +33,516 @@ client loader the field notes come from; Layouts 2, 3 and 4 are clients 2335,
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                                                              | Bytes       | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Row bytes               |
-| ------ | -------------- | ----------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 5      | 3483 and later | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,103,834   | 2,452 Animation, 60 U32 List, 60 U64 List, 168 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 264 Mesh Part, 1,589 Effect Attachment, 1,604 Effect Data, 1,604 Effect, 245 Unknown Row, 42 Slot Entry, 26,040 Branch Row, 2,163 Branch, 61,993 Action Row B, 23,399 Action Data, 23,399 Element Link, 23,399 Action, 140 Package, 578 Key Pair, 5,737 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
-| 5      | 3483 and later | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 8,066,228   | 2,503 Animation, 61 U32 List, 61 U64 List, 129 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 272 Mesh Part, 1,589 Effect Attachment, 1,604 Effect Data, 1,604 Effect, 245 Unknown Row, 42 Slot Entry, 56,041 Action Row B, 22,439 Action Data, 22,439 Element Link, 22,439 Action, 140 Package, 832 Key Pair, 2,040 Branch, 25,816 Branch Row, 11,051 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 22                      |
-| 5      | 3483 and later | `pc_actionchartpackagepcraw.paac`                                 | 134,919,848 | 420,761 Wide List, 687,554 Condition Set, 102,055 Condition Record, 111,598 U16 List, 2,179 Name Data Fields, 327,266 Frame Event, 330 Lua Event Fields, 1,058 Weapon Fields, 3,242 Switch Fields, 268 Switch Chain Fields, 2,652 Mesh Fields, 1,163 Weapon Mesh Fields, 494 Battle FX Fields, 135,277 Effect Attachment, 128,546 Effect Data, 128,341 Effect Fields, 27,358 Sound Fields, 7,311 Camera Fields, 32,130 Data Fields, 66 Sound Kill Fields, 902 Order Fields, 108 Model Animation Fields, 12,949 Two Value Fields, 2,884 Value Fields, 45 Camera Motion Fields, 75,547 Attack Skill Fields, 561 Attack Fields, 205 Effect Ground Fields, 680 Jump Fields, 68 Byte Fields, 19,158 Attack Arrow Skill Fields, 65 Two Byte Fields, 1,106 Sword Trail Fields, 44 Bubble Fields, 17 Casting Fields, 10 Switch Target Fields, 595 Light Fields, 2 Grenade Path Fields, 493 Attack Arrow Fields, 1,010 Decal Fields, 136 Attack Catch Fields, 57 Attack Throw Fields, 30 Glitter Fields, 1,306 Client Attack Fields, 9 Play Animation Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 17 Name Fields, 47,890 Element Item, 188,960 Element Float Item, 102,748 Element Parameters, 102,748 Element, 3,347 Element Group, 436,193 Element Record | 8 to 304, 27 on average |
-| 4      | 3258           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,869,849   | 2,381 Animation, 56 U32 List, 56 U64 List, 157 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 256 Mesh Part, 1,520 Effect Attachment, 1,535 Effect Data, 1,535 Effect, 235 Unknown Row, 42 Slot Entry, 25,004 Branch Row, 2,098 Branch, 60,372 Action Row B, 22,949 Action Data, 22,949 Element Link, 22,949 Action, 137 Package, 568 Key Pair, 4,999 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
-| 4      | 3258           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,813,238   | 2,433 Animation, 57 U32 List, 57 U64 List, 122 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 264 Mesh Part, 1,520 Effect Attachment, 1,535 Effect Data, 1,535 Effect, 235 Unknown Row, 42 Slot Entry, 54,288 Action Row B, 21,974 Action Data, 21,974 Element Link, 21,974 Action, 137 Package, 818 Key Pair, 1,972 Branch, 24,754 Branch Row, 10,309 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 22                      |
-| 4      | 3258           | `pc_actionchartpackagepcraw.paac`                                 | 129,303,786 | 391,115 Wide List, 641,879 Condition Set, 100,948 Condition Record, 110,343 U16 List, 2,116 Name Data Fields, 319,321 Frame Event, 330 Lua Event Fields, 1,044 Weapon Fields, 3,111 Switch Fields, 267 Switch Chain Fields, 2,667 Mesh Fields, 1,090 Weapon Mesh Fields, 444 Battle FX Fields, 132,967 Effect Attachment, 126,301 Effect Data, 126,096 Effect Fields, 58,368 Data Fields, 7,182 Camera Fields, 65 Sound Kill Fields, 855 Order Fields, 110 Model Animation Fields, 12,686 Two Value Fields, 2,817 Value Fields, 45 Camera Motion Fields, 73,710 Attack Skill Fields, 989 Attack Fields, 205 Effect Ground Fields, 668 Jump Fields, 68 Byte Fields, 16,916 Attack Arrow Skill Fields, 69 Two Byte Fields, 1,095 Sword Trail Fields, 44 Bubble Fields, 14 Casting Fields, 10 Switch Target Fields, 590 Light Fields, 2 Grenade Path Fields, 505 Attack Arrow Fields, 987 Decal Fields, 89 Attack Catch Fields, 52 Attack Throw Fields, 30 Glitter Fields, 1,294 Client Attack Fields, 9 Play Animation Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 17 Name Fields, 45,788 Element Item, 179,333 Element Float Item, 98,650 Element Parameters, 98,650 Element, 3,323 Element Group, 398,602 Element Record                           | 8 to 304, 27 on average |
-| 3      | 2919           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,563,768   | 2,370 Animation, 56 U32 List, 56 U64 List, 140 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 254 Mesh Part, 1,429 Effect Attachment, 1,444 Effect Data, 1,444 Effect, 232 Unknown Row, 42 Slot Entry, 24,259 Branch Row, 2,080 Branch, 58,466 Action Row B, 22,312 Action Data, 22,312 Element Link, 22,312 Action, 136 Package, 563 Key Pair, 4,597 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
-| 3      | 2919           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,507,495   | 2,421 Animation, 57 U32 List, 57 U64 List, 109 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 262 Mesh Part, 1,429 Effect Attachment, 1,444 Effect Data, 1,444 Effect, 232 Unknown Row, 42 Slot Entry, 52,535 Action Row B, 21,351 Action Data, 21,351 Element Link, 21,351 Action, 136 Package, 813 Key Pair, 1,956 Branch, 24,078 Branch Row, 10,159 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 22                      |
-| 3      | 2919           | `pc_actionchartpackagepcraw.paac`                                 | 124,827,249 | 361,522 Wide List, 608,819 Condition Set, 96,766 Condition Record, 104,138 U16 List, 1,966 Name Data Fields, 309,769 Frame Event, 326 Lua Event Fields, 998 Weapon Fields, 4,723 Switch Fields, 430 Switch Chain Fields, 2,549 Mesh Fields, 1,023 Weapon Mesh Fields, 401 Battle FX Fields, 127,616 Effect Attachment, 121,409 Effect Data, 121,204 Effect Fields, 56,416 Data Fields, 6,877 Camera Fields, 64 Sound Kill Fields, 840 Order Fields, 12,286 Two Value Fields, 2,745 Value Fields, 45 Camera Motion Fields, 71,413 Attack Skill Fields, 1,026 Attack Fields, 205 Effect Ground Fields, 501 Jump Fields, 66 Byte Fields, 16,338 Attack Arrow Skill Fields, 61 Two Byte Fields, 1,085 Sword Trail Fields, 72 Model Animation Fields, 44 Bubble Fields, 20 Switch Target Fields, 581 Light Fields, 2 Grenade Path Fields, 509 Attack Arrow Fields, 968 Decal Fields, 87 Attack Catch Fields, 50 Attack Throw Fields, 30 Glitter Fields, 1,238 Client Attack Fields, 9 Play Animation Fields, 2,371 Cannon Predict Fields, 20 Wave Fields, 17 Name Fields, 44,518 Element Item, 175,052 Element Float Item, 97,374 Element Parameters, 97,374 Element, 3,311 Element Group, 378,639 Element Record                                                | 8 to 304, 27 on average |
-| 2      | 2335           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,576,722   | 2,267 Animation, 55 U32 List, 55 U64 List, 105 Animation Event, 4 List Pair, 3 List Entry, 2 List Weight, 2 List Group, 229 Mesh Part, 1,224 Effect Attachment, 1,239 Effect Data, 1,239 Effect, 219 Unknown Row, 32 Slot Entry, 718 Key Pair, 23,369 Branch Row, 2,175 Branch, 59,940 Action Row B, 23,062 Action Data, 23,062 Element Link, 23,062 Action, 163 Package, 5,092 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 2      | 2335           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,331,550   | 2,316 Animation, 56 U32 List, 56 U64 List, 79 Animation Event, 6 List Pair, 5 List Entry, 3 List Weight, 3 List Group, 237 Mesh Part, 1,224 Effect Attachment, 1,239 Effect Data, 1,239 Effect, 219 Unknown Row, 32 Slot Entry, 1,077 Key Pair, 23,594 Branch Row, 2,035 Branch, 51,916 Action Row B, 21,849 Action Data, 21,849 Element Link, 21,849 Action, 163 Package, 10,096 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
-| 2      | 2335           | `pc_actionchartpackagepcraw.paac`                                 | 131,414,437 | 367,472 Wide List, 595,838 Condition Set, 94,325 Condition Record, 105,396 U16 List, 767 Order Fields, 337,784 Frame Event, 416 Jump Fields, 120,843 Effect Attachment, 115,592 Effect Data, 115,389 Effect Fields, 54,910 Data Fields, 4,171 Switch Fields, 904 Weapon Fields, 840 Weapon Mesh Fields, 2,223 Mesh Fields, 11,509 Two Value Fields, 1,875 Name Data Fields, 5,476 Camera Fields, 108,188 Attack Skill Fields, 440 Switch Chain Fields, 2,425 Value Fields, 19,575 Attack Arrow Skill Fields, 203 Effect Ground Fields, 54 Two Byte Fields, 320 Lua Event Fields, 75 Sound Kill Fields, 86 Battle FX Fields, 44 Bubble Fields, 1,131 Attack Fields, 16 Switch Target Fields, 530 Light Fields, 2 Grenade Path Fields, 53 Camera Motion Fields, 1,155 Sword Trail Fields, 69 Byte Fields, 972 Decal Fields, 63 Model Animation Fields, 85 Attack Catch Fields, 46 Attack Throw Fields, 26 Glitter Fields, 1,123 Client Attack Fields, 9 Play Animation Fields, 1,891 Cannon Predict Fields, 15 Wave Fields, 20 Name Fields, 520 Attack Arrow Fields, 94,469 Element Parameters, 94,469 Element, 3,304 Element Group, 346,337 Element Record                                                                                                   | 8 to 250, 28 on average |
-| 1      | 1784           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,459,012   | 1,865 Animation, 54 U32 List, 54 U64 List, 90 Animation Event, 4 List Pair, 3 List Entry, 2 List Weight, 2 List Group, 120 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 553 Key Pair, 18,659 Branch Row, 1,877 Branch, 52,306 Action Row B, 20,012 Action Data, 20,012 Element Link, 20,012 Action, 127 Package, 5,172 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 1      | 1784           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 6,239,372   | 1,919 Animation, 55 U32 List, 55 U64 List, 64 Animation Event, 6 List Pair, 5 List Entry, 3 List Weight, 3 List Group, 129 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 776 Key Pair, 18,794 Branch Row, 1,742 Branch, 45,362 Action Row B, 18,925 Action Data, 18,925 Element Link, 18,925 Action, 127 Package, 10,935 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 22                      |
-| 1      | 1784           | `pc_actionchartpackagepcraw.paac`                                 | 125,206,586 | 97,419 U16 List, 551,095 Condition Set, 87,411 Condition Record, 348,729 Wide List, 3,100 Switch Fields, 299,518 Frame Event, 498 Switch Chain Fields, 1,456 Mesh Fields, 1,725 Name Data Fields, 52,727 Data Fields, 763 Weapon Mesh Fields, 96,747 Effect Attachment, 93,857 Effect Data, 93,658 Effect Fields, 291 Lua Event Fields, 85 Battle FX Fields, 10,419 Two Value Fields, 762 Weapon Fields, 4,501 Camera Fields, 199 Effect Ground Fields, 2,022 Value Fields, 98,088 Attack Skill Fields, 533 Name Fields, 355 Jump Fields, 43 Bubble Fields, 1,082 Attack Fields, 55 Two Byte Fields, 20,606 Attack Arrow Skill Fields, 18 Switch Target Fields, 486 Light Fields, 2 Grenade Path Fields, 26 Camera Motion Fields, 1,146 Sword Trail Fields, 69 Byte Fields, 960 Decal Fields, 27 Glitter Fields, 48 Model Animation Fields, 976 Client Attack Fields, 9 Play Animation Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 686 Attack Arrow Fields, 88 Attack Catch Fields, 42 Attack Throw Fields, 76,993 Element Parameters, 76,993 Element, 307,067 Element Record, 585 Element Group                                                                                                                                                   | 8 to 256, 28 on average |
+| Layout | Clients        | File                                                              | Bytes       | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Row bytes               |
+| ------ | -------------- | ----------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
+| 5      | 3483 and later | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,103,834   | 2,452 Animation, 60 U32 List, 60 U64 List, 168 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 264 Mesh Part, 1,589 Effect Attachment, 1,604 Effect Data, 1,604 Effect, 245 Unknown Row, 42 Slot Entry, 26,040 Branch Row, 2,163 Branch, 61,993 Action Row B, 23,399 Action Data, 23,399 Element Link, 23,399 Action, 140 Package, 578 Key Pair, 5,737 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
+| 5      | 3483 and later | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 8,066,228   | 2,503 Animation, 61 U32 List, 61 U64 List, 129 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 272 Mesh Part, 1,589 Effect Attachment, 1,604 Effect Data, 1,604 Effect, 245 Unknown Row, 42 Slot Entry, 56,041 Action Row B, 22,439 Action Data, 22,439 Element Link, 22,439 Action, 140 Package, 832 Key Pair, 2,040 Branch, 25,816 Branch Row, 11,051 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
+| 5      | 3483 and later | `pc_actionchartpackagepcraw.paac`                                 | 134,919,848 | 534,217 Extra Condition, 420,761 Wide List, 687,554 Condition Set, 102,055 Condition Record, 111,598 U16 List, 2,179 Name Data Fields, 327,266 Frame Event, 330 Lua Event Fields, 1,058 Weapon Fields, 3,242 Switch Fields, 268 Switch Chain Fields, 2,652 Mesh Fields, 1,163 Weapon Mesh Fields, 494 Battle FX Fields, 135,277 Effect Attachment, 128,546 Effect Data, 128,341 Effect Fields, 27,358 Sound Fields, 7,311 Camera Fields, 32,130 Data Fields, 66 Sound Kill Fields, 902 Order Fields, 108 Model Animation Fields, 12,949 Two Value Fields, 2,884 Value Fields, 45 Camera Motion Fields, 75,547 Attack Skill Fields, 561 Attack Fields, 205 Effect Ground Fields, 680 Jump Fields, 68 Byte Fields, 19,158 Attack Arrow Skill Fields, 65 Two Byte Fields, 1,106 Sword Trail Fields, 44 Bubble Fields, 17 Casting Fields, 10 Switch Target Fields, 595 Light Fields, 2 Grenade Path Fields, 493 Attack Arrow Fields, 1,010 Decal Fields, 136 Attack Catch Fields, 57 Attack Throw Fields, 30 Glitter Fields, 1,306 Client Attack Fields, 9 Play Animation Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 17 Name Fields, 47,890 Element Item, 188,960 Element Float Item, 102,748 Element Parameters, 102,748 Element, 3,347 Element Group, 436,193 Element Record | 8 to 304, 27 on average |
+| 4      | 3258           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,869,849   | 2,381 Animation, 56 U32 List, 56 U64 List, 157 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 256 Mesh Part, 1,520 Effect Attachment, 1,535 Effect Data, 1,535 Effect, 235 Unknown Row, 42 Slot Entry, 25,004 Branch Row, 2,098 Branch, 60,372 Action Row B, 22,949 Action Data, 22,949 Element Link, 22,949 Action, 137 Package, 568 Key Pair, 4,999 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
+| 4      | 3258           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,813,238   | 2,433 Animation, 57 U32 List, 57 U64 List, 122 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 264 Mesh Part, 1,520 Effect Attachment, 1,535 Effect Data, 1,535 Effect, 235 Unknown Row, 42 Slot Entry, 54,288 Action Row B, 21,974 Action Data, 21,974 Element Link, 21,974 Action, 137 Package, 818 Key Pair, 1,972 Branch, 24,754 Branch Row, 10,309 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
+| 4      | 3258           | `pc_actionchartpackagepcraw.paac`                                 | 129,303,786 | 501,268 Extra Condition, 391,115 Wide List, 641,879 Condition Set, 100,948 Condition Record, 110,343 U16 List, 2,116 Name Data Fields, 319,321 Frame Event, 330 Lua Event Fields, 1,044 Weapon Fields, 3,111 Switch Fields, 267 Switch Chain Fields, 2,667 Mesh Fields, 1,090 Weapon Mesh Fields, 444 Battle FX Fields, 132,967 Effect Attachment, 126,301 Effect Data, 126,096 Effect Fields, 58,368 Data Fields, 7,182 Camera Fields, 65 Sound Kill Fields, 855 Order Fields, 110 Model Animation Fields, 12,686 Two Value Fields, 2,817 Value Fields, 45 Camera Motion Fields, 73,710 Attack Skill Fields, 989 Attack Fields, 205 Effect Ground Fields, 668 Jump Fields, 68 Byte Fields, 16,916 Attack Arrow Skill Fields, 69 Two Byte Fields, 1,095 Sword Trail Fields, 44 Bubble Fields, 14 Casting Fields, 10 Switch Target Fields, 590 Light Fields, 2 Grenade Path Fields, 505 Attack Arrow Fields, 987 Decal Fields, 89 Attack Catch Fields, 52 Attack Throw Fields, 30 Glitter Fields, 1,294 Client Attack Fields, 9 Play Animation Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 17 Name Fields, 45,788 Element Item, 179,333 Element Float Item, 98,650 Element Parameters, 98,650 Element, 3,323 Element Group, 398,602 Element Record                           | 8 to 304, 27 on average |
+| 3      | 2919           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,563,768   | 2,370 Animation, 56 U32 List, 56 U64 List, 140 Animation Event, 8 List Pair, 15 List Entry, 14 List Weight, 4 List Group, 254 Mesh Part, 1,429 Effect Attachment, 1,444 Effect Data, 1,444 Effect, 232 Unknown Row, 42 Slot Entry, 24,259 Branch Row, 2,080 Branch, 58,466 Action Row B, 22,312 Action Data, 22,312 Element Link, 22,312 Action, 136 Package, 563 Key Pair, 4,597 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
+| 3      | 2919           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,507,495   | 2,421 Animation, 57 U32 List, 57 U64 List, 109 Animation Event, 10 List Pair, 17 List Entry, 15 List Weight, 5 List Group, 262 Mesh Part, 1,429 Effect Attachment, 1,444 Effect Data, 1,444 Effect, 232 Unknown Row, 42 Slot Entry, 52,535 Action Row B, 21,351 Action Data, 21,351 Element Link, 21,351 Action, 136 Package, 813 Key Pair, 1,956 Branch, 24,078 Branch Row, 10,159 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
+| 3      | 2919           | `pc_actionchartpackagepcraw.paac`                                 | 124,827,249 | 458,938 Extra Condition, 361,522 Wide List, 608,819 Condition Set, 96,766 Condition Record, 104,138 U16 List, 1,966 Name Data Fields, 309,769 Frame Event, 326 Lua Event Fields, 998 Weapon Fields, 4,723 Switch Fields, 430 Switch Chain Fields, 2,549 Mesh Fields, 1,023 Weapon Mesh Fields, 401 Battle FX Fields, 127,616 Effect Attachment, 121,409 Effect Data, 121,204 Effect Fields, 56,416 Data Fields, 6,877 Camera Fields, 64 Sound Kill Fields, 840 Order Fields, 12,286 Two Value Fields, 2,745 Value Fields, 45 Camera Motion Fields, 71,413 Attack Skill Fields, 1,026 Attack Fields, 205 Effect Ground Fields, 501 Jump Fields, 66 Byte Fields, 16,338 Attack Arrow Skill Fields, 61 Two Byte Fields, 1,085 Sword Trail Fields, 72 Model Animation Fields, 44 Bubble Fields, 20 Switch Target Fields, 581 Light Fields, 2 Grenade Path Fields, 509 Attack Arrow Fields, 968 Decal Fields, 87 Attack Catch Fields, 50 Attack Throw Fields, 30 Glitter Fields, 1,238 Client Attack Fields, 9 Play Animation Fields, 2,371 Cannon Predict Fields, 20 Wave Fields, 17 Name Fields, 44,518 Element Item, 175,052 Element Float Item, 97,374 Element Parameters, 97,374 Element, 3,311 Element Group, 378,639 Element Record                                                | 8 to 304, 27 on average |
+| 2      | 2335           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,576,722   | 2,267 Animation, 55 U32 List, 55 U64 List, 105 Animation Event, 4 List Pair, 3 List Entry, 2 List Weight, 2 List Group, 229 Mesh Part, 1,224 Effect Attachment, 1,239 Effect Data, 1,239 Effect, 219 Unknown Row, 32 Slot Entry, 718 Key Pair, 23,369 Branch Row, 2,175 Branch, 59,940 Action Row B, 23,062 Action Data, 23,062 Element Link, 23,062 Action, 163 Package, 5,092 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 22                      |
+| 2      | 2335           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,331,550   | 2,316 Animation, 56 U32 List, 56 U64 List, 79 Animation Event, 6 List Pair, 5 List Entry, 3 List Weight, 3 List Group, 237 Mesh Part, 1,224 Effect Attachment, 1,239 Effect Data, 1,239 Effect, 219 Unknown Row, 32 Slot Entry, 1,077 Key Pair, 23,594 Branch Row, 2,035 Branch, 51,916 Action Row B, 21,849 Action Data, 21,849 Element Link, 21,849 Action, 163 Package, 10,096 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
+| 2      | 2335           | `pc_actionchartpackagepcraw.paac`                                 | 131,414,437 | 466,462 Extra Condition, 367,472 Wide List, 595,838 Condition Set, 94,325 Condition Record, 105,396 U16 List, 767 Order Fields, 337,784 Frame Event, 416 Jump Fields, 120,843 Effect Attachment, 115,592 Effect Data, 115,389 Effect Fields, 54,910 Data Fields, 4,171 Switch Fields, 904 Weapon Fields, 840 Weapon Mesh Fields, 2,223 Mesh Fields, 11,509 Two Value Fields, 1,875 Name Data Fields, 5,476 Camera Fields, 108,188 Attack Skill Fields, 440 Switch Chain Fields, 2,425 Value Fields, 19,575 Attack Arrow Skill Fields, 203 Effect Ground Fields, 54 Two Byte Fields, 320 Lua Event Fields, 75 Sound Kill Fields, 86 Battle FX Fields, 44 Bubble Fields, 1,131 Attack Fields, 16 Switch Target Fields, 530 Light Fields, 2 Grenade Path Fields, 53 Camera Motion Fields, 1,155 Sword Trail Fields, 69 Byte Fields, 972 Decal Fields, 63 Model Animation Fields, 85 Attack Catch Fields, 46 Attack Throw Fields, 26 Glitter Fields, 1,123 Client Attack Fields, 9 Play Animation Fields, 1,891 Cannon Predict Fields, 15 Wave Fields, 20 Name Fields, 520 Attack Arrow Fields, 94,469 Element Parameters, 94,469 Element, 3,304 Element Group, 346,337 Element Record                                                                                                   | 8 to 250, 28 on average |
+| 1      | 1784           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,459,012   | 1,865 Animation, 54 U32 List, 54 U64 List, 90 Animation Event, 4 List Pair, 3 List Entry, 2 List Weight, 2 List Group, 120 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 553 Key Pair, 18,659 Branch Row, 1,877 Branch, 52,306 Action Row B, 20,012 Action Data, 20,012 Element Link, 20,012 Action, 127 Package, 5,172 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
+| 1      | 1784           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 6,239,372   | 1,919 Animation, 55 U32 List, 55 U64 List, 64 Animation Event, 6 List Pair, 5 List Entry, 3 List Weight, 3 List Group, 129 Mesh Part, 870 Effect Attachment, 885 Effect Data, 885 Effect, 195 Unknown Row, 32 Slot Entry, 776 Key Pair, 18,794 Branch Row, 1,742 Branch, 45,362 Action Row B, 18,925 Action Data, 18,925 Element Link, 18,925 Action, 127 Package, 10,935 Action Row A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 22                      |
+| 1      | 1784           | `pc_actionchartpackagepcraw.paac`                                 | 125,206,586 | 97,419 U16 List, 551,095 Condition Set, 87,411 Condition Record, 441,532 Extra Condition, 348,729 Wide List, 3,100 Switch Fields, 299,518 Frame Event, 498 Switch Chain Fields, 1,456 Mesh Fields, 1,725 Name Data Fields, 52,727 Data Fields, 763 Weapon Mesh Fields, 96,747 Effect Attachment, 93,857 Effect Data, 93,658 Effect Fields, 291 Lua Event Fields, 85 Battle FX Fields, 10,419 Two Value Fields, 762 Weapon Fields, 4,501 Camera Fields, 199 Effect Ground Fields, 2,022 Value Fields, 98,088 Attack Skill Fields, 533 Name Fields, 355 Jump Fields, 43 Bubble Fields, 1,082 Attack Fields, 55 Two Byte Fields, 20,606 Attack Arrow Skill Fields, 18 Switch Target Fields, 486 Light Fields, 2 Grenade Path Fields, 26 Camera Motion Fields, 1,146 Sword Trail Fields, 69 Byte Fields, 960 Decal Fields, 27 Glitter Fields, 48 Model Animation Fields, 976 Client Attack Fields, 9 Play Animation Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 686 Attack Arrow Fields, 88 Attack Catch Fields, 42 Attack Throw Fields, 76,993 Element Parameters, 76,993 Element, 307,067 Element Record, 585 Element Group                                                                                                                                                   | 8 to 256, 28 on average |
 
 | Layout | File                                                              | Known                | Unknown               |
 | ------ | ----------------------------------------------------------------- | -------------------- | --------------------- |
-| 5      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,636,392 B (32.5%)  | 5,467,442 B (67.5%)   |
-| 5      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,546,936 B (31.6%)  | 5,519,292 B (68.4%)   |
-| 5      | `pc_actionchartpackagepcraw.paac`                                 | 32,053,536 B (23.8%) | 102,866,312 B (76.2%) |
-| 4      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,577,718 B (32.8%)  | 5,292,131 B (67.2%)   |
-| 4      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,486,711 B (31.8%)  | 5,326,527 B (68.2%)   |
-| 4      | `pc_actionchartpackagepcraw.paac`                                 | 30,716,760 B (23.8%) | 98,587,026 B (76.2%)  |
-| 3      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,510,024 B (33.2%)  | 5,053,744 B (66.8%)   |
-| 3      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,420,604 B (32.2%)  | 5,086,891 B (67.8%)   |
-| 3      | `pc_actionchartpackagepcraw.paac`                                 | 29,158,889 B (23.4%) | 95,668,360 B (76.6%)  |
-| 2      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,551,872 B (33.7%)  | 5,024,850 B (66.3%)   |
-| 2      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,438,849 B (33.3%)  | 4,892,701 B (66.7%)   |
-| 2      | `pc_actionchartpackagepcraw.paac`                                 | 28,492,565 B (21.7%) | 102,921,872 B (78.3%) |
-| 1      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,189,832 B (33.9%)  | 4,269,180 B (66.1%)   |
-| 1      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,088,413 B (33.5%)  | 4,150,959 B (66.5%)   |
-| 1      | `pc_actionchartpackagepcraw.paac`                                 | 27,035,485 B (21.6%) | 98,171,101 B (78.4%)  |
+| 5      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,114,020 B (38.4%)  | 4,989,814 B (61.6%)   |
+| 5      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 3,014,228 B (37.4%)  | 5,052,000 B (62.6%)   |
+| 5      | `pc_actionchartpackagepcraw.paac`                                 | 29,256,454 B (21.7%) | 105,663,394 B (78.3%) |
+| 4      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,050,082 B (38.8%)  | 4,819,767 B (61.2%)   |
+| 4      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,948,471 B (37.7%)  | 4,864,767 B (62.3%)   |
+| 4      | `pc_actionchartpackagepcraw.paac`                                 | 28,112,944 B (21.7%) | 101,190,842 B (78.3%) |
+| 3      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,944,052 B (38.9%)  | 4,619,716 B (61.1%)   |
+| 3      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,844,340 B (37.9%)  | 4,663,155 B (62.1%)   |
+| 3      | `pc_actionchartpackagepcraw.paac`                                 | 26,792,325 B (21.5%) | 98,034,924 B (78.5%)  |
+| 2      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,013,816 B (39.8%)  | 4,562,906 B (60.2%)   |
+| 2      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,886,581 B (39.4%)  | 4,444,969 B (60.6%)   |
+| 2      | `pc_actionchartpackagepcraw.paac`                                 | 26,071,093 B (19.8%) | 105,343,344 B (80.2%) |
+| 1      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,597,784 B (40.2%)  | 3,861,228 B (59.8%)   |
+| 1      | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 2,485,277 B (39.8%)  | 3,754,095 B (60.2%)   |
+| 1      | `pc_actionchartpackagepcraw.paac`                                 | 24,735,937 B (19.8%) | 100,470,649 B (80.2%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
-| 3537   | Layout 5 | `eb13d96cb1ef`  |
+| 3537   | Layout 5 | `bb3e471f3b67`  |
 | 3483   | Layout 5 | `eb13d96cb1ef`  |
-| 3482   | No file  | `eb13d96cb1ef`  |
-| 3474   | No file  | `eb13d96cb1ef`  |
-| 3473   | No file  | `eb13d96cb1ef`  |
-| 3464   | No file  | `eb13d96cb1ef`  |
-| 3458   | No file  | `eb13d96cb1ef`  |
-| 3454   | No file  | `eb13d96cb1ef`  |
-| 3444   | No file  | `eb13d96cb1ef`  |
-| 3435   | No file  | `eb13d96cb1ef`  |
-| 3426   | No file  | `eb13d96cb1ef`  |
-| 3418   | No file  | `eb13d96cb1ef`  |
-| 3412   | No file  | `eb13d96cb1ef`  |
-| 3402   | No file  | `eb13d96cb1ef`  |
-| 3396   | No file  | `eb13d96cb1ef`  |
-| 3387   | No file  | `eb13d96cb1ef`  |
-| 3381   | No file  | `eb13d96cb1ef`  |
-| 3373   | No file  | `eb13d96cb1ef`  |
-| 3364   | No file  | `eb13d96cb1ef`  |
-| 3356   | No file  | `eb13d96cb1ef`  |
-| 3349   | No file  | `eb13d96cb1ef`  |
-| 3342   | No file  | `eb13d96cb1ef`  |
-| 3335   | No file  | `eb13d96cb1ef`  |
-| 3326   | No file  | `eb13d96cb1ef`  |
-| 3321   | No file  | `eb13d96cb1ef`  |
-| 3314   | No file  | `eb13d96cb1ef`  |
-| 3303   | No file  | `eb13d96cb1ef`  |
-| 3302   | No file  | `eb13d96cb1ef`  |
-| 3293   | No file  | `eb13d96cb1ef`  |
-| 3283   | No file  | `eb13d96cb1ef`  |
-| 3275   | No file  | `eb13d96cb1ef`  |
-| 3267   | No file  | `eb13d96cb1ef`  |
-| 3258   | Layout 4 | `eb13d96cb1ef`  |
-| 3251   | No file  | `eb13d96cb1ef`  |
-| 3242   | No file  | `eb13d96cb1ef`  |
-| 3235   | No file  | `eb13d96cb1ef`  |
-| 3229   | No file  | `eb13d96cb1ef`  |
-| 3212   | No file  | `eb13d96cb1ef`  |
-| 3203   | No file  | `eb13d96cb1ef`  |
-| 3193   | No file  | `eb13d96cb1ef`  |
-| 3186   | No file  | `eb13d96cb1ef`  |
-| 3177   | No file  | `eb13d96cb1ef`  |
-| 3169   | No file  | `eb13d96cb1ef`  |
-| 3158   | No file  | `eb13d96cb1ef`  |
-| 3151   | No file  | `eb13d96cb1ef`  |
-| 3144   | No file  | `eb13d96cb1ef`  |
-| 3133   | No file  | `eb13d96cb1ef`  |
-| 3125   | No file  | `eb13d96cb1ef`  |
-| 3118   | No file  | `eb13d96cb1ef`  |
-| 3111   | No file  | `eb13d96cb1ef`  |
-| 3103   | No file  | `eb13d96cb1ef`  |
-| 3095   | No file  | `eb13d96cb1ef`  |
-| 3086   | No file  | `eb13d96cb1ef`  |
-| 3072   | No file  | `eb13d96cb1ef`  |
-| 3062   | No file  | `eb13d96cb1ef`  |
-| 3052   | No file  | `eb13d96cb1ef`  |
-| 3045   | No file  | `eb13d96cb1ef`  |
-| 3037   | No file  | `eb13d96cb1ef`  |
-| 3030   | No file  | `eb13d96cb1ef`  |
-| 3021   | No file  | `eb13d96cb1ef`  |
-| 3012   | No file  | `eb13d96cb1ef`  |
-| 3002   | No file  | `eb13d96cb1ef`  |
-| 2995   | No file  | `eb13d96cb1ef`  |
-| 2987   | No file  | `eb13d96cb1ef`  |
-| 2978   | No file  | `eb13d96cb1ef`  |
-| 2970   | No file  | `eb13d96cb1ef`  |
-| 2959   | No file  | `eb13d96cb1ef`  |
-| 2951   | No file  | `eb13d96cb1ef`  |
-| 2942   | No file  | `eb13d96cb1ef`  |
-| 2935   | No file  | `eb13d96cb1ef`  |
-| 2932   | No file  | `eb13d96cb1ef`  |
-| 2923   | No file  | `eb13d96cb1ef`  |
-| 2919   | Layout 3 | `eb13d96cb1ef`  |
-| 2907   | No file  | `eb13d96cb1ef`  |
-| 2900   | No file  | `eb13d96cb1ef`  |
-| 2891   | No file  | `eb13d96cb1ef`  |
-| 2882   | No file  | `eb13d96cb1ef`  |
-| 2872   | No file  | `eb13d96cb1ef`  |
-| 2863   | No file  | `eb13d96cb1ef`  |
-| 2855   | No file  | `eb13d96cb1ef`  |
-| 2849   | No file  | `eb13d96cb1ef`  |
-| 2844   | No file  | `eb13d96cb1ef`  |
-| 2834   | No file  | `eb13d96cb1ef`  |
-| 2825   | No file  | `eb13d96cb1ef`  |
-| 2819   | No file  | `eb13d96cb1ef`  |
-| 2811   | No file  | `eb13d96cb1ef`  |
-| 2803   | No file  | `eb13d96cb1ef`  |
-| 2794   | No file  | `eb13d96cb1ef`  |
-| 2783   | No file  | `eb13d96cb1ef`  |
-| 2774   | No file  | `eb13d96cb1ef`  |
-| 2765   | No file  | `eb13d96cb1ef`  |
-| 2756   | No file  | `eb13d96cb1ef`  |
-| 2750   | No file  | `eb13d96cb1ef`  |
-| 2743   | No file  | `eb13d96cb1ef`  |
-| 2736   | No file  | `eb13d96cb1ef`  |
-| 2726   | No file  | `eb13d96cb1ef`  |
-| 2717   | No file  | `eb13d96cb1ef`  |
-| 2709   | No file  | `eb13d96cb1ef`  |
-| 2703   | No file  | `eb13d96cb1ef`  |
-| 2695   | No file  | `eb13d96cb1ef`  |
-| 2684   | No file  | `eb13d96cb1ef`  |
-| 2672   | No file  | `eb13d96cb1ef`  |
-| 2665   | No file  | `eb13d96cb1ef`  |
-| 2657   | No file  | `eb13d96cb1ef`  |
-| 2649   | No file  | `eb13d96cb1ef`  |
-| 2644   | No file  | `eb13d96cb1ef`  |
-| 2637   | No file  | `eb13d96cb1ef`  |
-| 2629   | No file  | `eb13d96cb1ef`  |
-| 2619   | No file  | `eb13d96cb1ef`  |
-| 2612   | No file  | `eb13d96cb1ef`  |
-| 2606   | No file  | `eb13d96cb1ef`  |
-| 2602   | No file  | `eb13d96cb1ef`  |
-| 2601   | No file  | `eb13d96cb1ef`  |
-| 2592   | No file  | `eb13d96cb1ef`  |
-| 2583   | No file  | `eb13d96cb1ef`  |
-| 2575   | No file  | `eb13d96cb1ef`  |
-| 2567   | No file  | `eb13d96cb1ef`  |
-| 2560   | No file  | `eb13d96cb1ef`  |
-| 2553   | No file  | `eb13d96cb1ef`  |
-| 2545   | No file  | `eb13d96cb1ef`  |
-| 2538   | No file  | `eb13d96cb1ef`  |
-| 2529   | No file  | `eb13d96cb1ef`  |
-| 2519   | No file  | `eb13d96cb1ef`  |
-| 2513   | No file  | `eb13d96cb1ef`  |
-| 2510   | No file  | `eb13d96cb1ef`  |
-| 2507   | No file  | `eb13d96cb1ef`  |
-| 2503   | No file  | `eb13d96cb1ef`  |
-| 2498   | No file  | `eb13d96cb1ef`  |
-| 2492   | No file  | `eb13d96cb1ef`  |
-| 2487   | No file  | `eb13d96cb1ef`  |
-| 2480   | No file  | `eb13d96cb1ef`  |
-| 2474   | No file  | `eb13d96cb1ef`  |
-| 2468   | No file  | `eb13d96cb1ef`  |
-| 2460   | No file  | `eb13d96cb1ef`  |
-| 2453   | No file  | `eb13d96cb1ef`  |
-| 2444   | No file  | `eb13d96cb1ef`  |
-| 2438   | No file  | `eb13d96cb1ef`  |
-| 2434   | No file  | `eb13d96cb1ef`  |
-| 2429   | No file  | `eb13d96cb1ef`  |
-| 2421   | No file  | `eb13d96cb1ef`  |
-| 2414   | No file  | `eb13d96cb1ef`  |
-| 2407   | No file  | `eb13d96cb1ef`  |
-| 2401   | No file  | `eb13d96cb1ef`  |
-| 2397   | No file  | `eb13d96cb1ef`  |
-| 2393   | No file  | `eb13d96cb1ef`  |
-| 2384   | No file  | `eb13d96cb1ef`  |
-| 2378   | No file  | `eb13d96cb1ef`  |
-| 2372   | No file  | `eb13d96cb1ef`  |
-| 2358   | No file  | `eb13d96cb1ef`  |
-| 2352   | No file  | `eb13d96cb1ef`  |
-| 2347   | No file  | `eb13d96cb1ef`  |
-| 2343   | No file  | `eb13d96cb1ef`  |
-| 2335   | Layout 2 | `eb13d96cb1ef`  |
-| 2327   | No file  | `eb13d96cb1ef`  |
-| 2324   | No file  | `eb13d96cb1ef`  |
-| 2319   | No file  | `eb13d96cb1ef`  |
-| 2313   | No file  | `eb13d96cb1ef`  |
-| 2308   | No file  | `eb13d96cb1ef`  |
-| 2302   | No file  | `eb13d96cb1ef`  |
-| 2295   | No file  | `eb13d96cb1ef`  |
-| 2290   | No file  | `eb13d96cb1ef`  |
-| 2284   | No file  | `eb13d96cb1ef`  |
-| 2276   | No file  | `eb13d96cb1ef`  |
-| 2269   | No file  | `eb13d96cb1ef`  |
-| 2259   | No file  | `eb13d96cb1ef`  |
-| 2250   | No file  | `eb13d96cb1ef`  |
-| 2243   | No file  | `eb13d96cb1ef`  |
-| 2235   | No file  | `eb13d96cb1ef`  |
-| 2229   | No file  | `eb13d96cb1ef`  |
-| 2224   | No file  | `eb13d96cb1ef`  |
-| 2218   | No file  | `eb13d96cb1ef`  |
-| 2215   | No file  | `eb13d96cb1ef`  |
-| 2207   | No file  | `eb13d96cb1ef`  |
-| 2203   | No file  | `eb13d96cb1ef`  |
-| 2196   | No file  | `eb13d96cb1ef`  |
-| 2192   | No file  | `eb13d96cb1ef`  |
-| 2189   | No file  | `eb13d96cb1ef`  |
-| 2183   | No file  | `eb13d96cb1ef`  |
-| 2179   | No file  | `eb13d96cb1ef`  |
-| 2171   | No file  | `eb13d96cb1ef`  |
-| 2163   | No file  | `eb13d96cb1ef`  |
-| 2156   | No file  | `eb13d96cb1ef`  |
-| 2151   | No file  | `eb13d96cb1ef`  |
-| 2147   | No file  | `eb13d96cb1ef`  |
-| 2142   | No file  | `eb13d96cb1ef`  |
-| 2138   | No file  | `eb13d96cb1ef`  |
-| 2134   | No file  | `eb13d96cb1ef`  |
-| 2130   | No file  | `eb13d96cb1ef`  |
-| 2122   | No file  | `eb13d96cb1ef`  |
-| 2107   | No file  | `eb13d96cb1ef`  |
-| 2098   | No file  | `eb13d96cb1ef`  |
-| 2089   | No file  | `eb13d96cb1ef`  |
-| 2081   | No file  | `eb13d96cb1ef`  |
-| 2073   | No file  | `eb13d96cb1ef`  |
-| 2067   | No file  | `eb13d96cb1ef`  |
-| 2063   | No file  | `eb13d96cb1ef`  |
-| 2059   | No file  | `eb13d96cb1ef`  |
-| 2052   | No file  | `eb13d96cb1ef`  |
-| 2044   | No file  | `eb13d96cb1ef`  |
-| 2039   | No file  | `eb13d96cb1ef`  |
-| 2032   | No file  | `eb13d96cb1ef`  |
-| 2025   | No file  | `eb13d96cb1ef`  |
-| 2011   | No file  | `eb13d96cb1ef`  |
-| 2005   | No file  | `eb13d96cb1ef`  |
-| 2000   | No file  | `eb13d96cb1ef`  |
-| 1996   | No file  | `eb13d96cb1ef`  |
-| 1991   | No file  | `eb13d96cb1ef`  |
-| 1985   | No file  | `eb13d96cb1ef`  |
-| 1980   | No file  | `eb13d96cb1ef`  |
-| 1969   | No file  | `eb13d96cb1ef`  |
-| 1964   | No file  | `eb13d96cb1ef`  |
-| 1958   | No file  | `eb13d96cb1ef`  |
-| 1950   | No file  | `eb13d96cb1ef`  |
-| 1945   | No file  | `eb13d96cb1ef`  |
-| 1937   | No file  | `eb13d96cb1ef`  |
-| 1933   | No file  | `eb13d96cb1ef`  |
-| 1927   | No file  | `eb13d96cb1ef`  |
-| 1921   | No file  | `eb13d96cb1ef`  |
-| 1914   | No file  | `eb13d96cb1ef`  |
-| 1908   | No file  | `eb13d96cb1ef`  |
-| 1897   | No file  | `eb13d96cb1ef`  |
-| 1892   | No file  | `eb13d96cb1ef`  |
-| 1886   | No file  | `eb13d96cb1ef`  |
-| 1881   | No file  | `eb13d96cb1ef`  |
-| 1871   | No file  | `eb13d96cb1ef`  |
-| 1866   | No file  | `eb13d96cb1ef`  |
-| 1862   | No file  | `eb13d96cb1ef`  |
-| 1854   | No file  | `eb13d96cb1ef`  |
-| 1846   | No file  | `eb13d96cb1ef`  |
-| 1838   | No file  | `eb13d96cb1ef`  |
-| 1832   | No file  | `eb13d96cb1ef`  |
-| 1826   | No file  | `eb13d96cb1ef`  |
-| 1822   | No file  | `eb13d96cb1ef`  |
-| 1818   | No file  | `eb13d96cb1ef`  |
-| 1804   | No file  | `eb13d96cb1ef`  |
-| 1794   | No file  | `eb13d96cb1ef`  |
-| 1790   | No file  | `eb13d96cb1ef`  |
-| 1784   | Layout 1 | `eb13d96cb1ef`  |
-| 1774   | No file  | `eb13d96cb1ef`  |
-| 1771   | No file  | `eb13d96cb1ef`  |
-| 1762   | No file  | `eb13d96cb1ef`  |
-| 1759   | No file  | `eb13d96cb1ef`  |
-| 1754   | No file  | `eb13d96cb1ef`  |
-| 1749   | No file  | `eb13d96cb1ef`  |
-| 1743   | No file  | `eb13d96cb1ef`  |
-| 1737   | No file  | `eb13d96cb1ef`  |
-| 1731   | No file  | `eb13d96cb1ef`  |
-| 1725   | No file  | `eb13d96cb1ef`  |
-| 1717   | No file  | `eb13d96cb1ef`  |
-| 1710   | No file  | `eb13d96cb1ef`  |
-| 1704   | No file  | `eb13d96cb1ef`  |
-| 1698   | No file  | `eb13d96cb1ef`  |
-| 1690   | No file  | `eb13d96cb1ef`  |
-| 1685   | No file  | `eb13d96cb1ef`  |
-| 1680   | No file  | `eb13d96cb1ef`  |
-| 1674   | No file  | `eb13d96cb1ef`  |
-| 1668   | No file  | `eb13d96cb1ef`  |
-| 1659   | No file  | `eb13d96cb1ef`  |
-| 1649   | No file  | `eb13d96cb1ef`  |
-| 1642   | No file  | `eb13d96cb1ef`  |
-| 1636   | No file  | `eb13d96cb1ef`  |
-| 1628   | No file  | `eb13d96cb1ef`  |
-| 1622   | No file  | `eb13d96cb1ef`  |
-| 1614   | No file  | `eb13d96cb1ef`  |
-| 1608   | No file  | `eb13d96cb1ef`  |
-| 1602   | No file  | `eb13d96cb1ef`  |
-| 1598   | No file  | `eb13d96cb1ef`  |
-| 1594   | No file  | `eb13d96cb1ef`  |
-| 1590   | No file  | `eb13d96cb1ef`  |
-| 1587   | No file  | `eb13d96cb1ef`  |
-| 1584   | No file  | `eb13d96cb1ef`  |
-| 1579   | No file  | `eb13d96cb1ef`  |
-| 1572   | No file  | `eb13d96cb1ef`  |
-| 1565   | No file  | `eb13d96cb1ef`  |
-| 1559   | No file  | `eb13d96cb1ef`  |
-| 1554   | No file  | `eb13d96cb1ef`  |
-| 1547   | No file  | `eb13d96cb1ef`  |
-| 1537   | No file  | `eb13d96cb1ef`  |
-| 1529   | No file  | `eb13d96cb1ef`  |
-| 1524   | No file  | `eb13d96cb1ef`  |
-| 1519   | No file  | `eb13d96cb1ef`  |
-| 1509   | No file  | `eb13d96cb1ef`  |
-| 1506   | No file  | `eb13d96cb1ef`  |
-| 1504   | No file  | `eb13d96cb1ef`  |
-| 1500   | No file  | `eb13d96cb1ef`  |
-| 1493   | No file  | `eb13d96cb1ef`  |
-| 1489   | No file  | `eb13d96cb1ef`  |
-| 1485   | No file  | `eb13d96cb1ef`  |
-| 1481   | No file  | `eb13d96cb1ef`  |
-| 1474   | No file  | `eb13d96cb1ef`  |
-| 1466   | No file  | `eb13d96cb1ef`  |
-| 1462   | No file  | `eb13d96cb1ef`  |
-| 1459   | No file  | `eb13d96cb1ef`  |
-| 1453   | No file  | `eb13d96cb1ef`  |
-| 1450   | No file  | `eb13d96cb1ef`  |
-| 1445   | No file  | `eb13d96cb1ef`  |
-| 1439   | No file  | `eb13d96cb1ef`  |
-| 1433   | No file  | `eb13d96cb1ef`  |
-| 1430   | No file  | `eb13d96cb1ef`  |
-| 1426   | No file  | `eb13d96cb1ef`  |
-| 1421   | No file  | `eb13d96cb1ef`  |
-| 1417   | No file  | `eb13d96cb1ef`  |
-| 1416   | No file  | `eb13d96cb1ef`  |
-| 1409   | No file  | `eb13d96cb1ef`  |
-| 1405   | No file  | `eb13d96cb1ef`  |
-| 1401   | No file  | `eb13d96cb1ef`  |
-| 1396   | No file  | `eb13d96cb1ef`  |
-| 1391   | No file  | `eb13d96cb1ef`  |
-| 1390   | No file  | `eb13d96cb1ef`  |
-| 1386   | No file  | `eb13d96cb1ef`  |
-| 1381   | No file  | `eb13d96cb1ef`  |
-| 1379   | No file  | `eb13d96cb1ef`  |
-| 1372   | No file  | `eb13d96cb1ef`  |
-| 1366   | No file  | `eb13d96cb1ef`  |
-| 1364   | No file  | `eb13d96cb1ef`  |
-| 1363   | No file  | `eb13d96cb1ef`  |
-| 1360   | No file  | `eb13d96cb1ef`  |
-| 1358   | No file  | `eb13d96cb1ef`  |
-| 1355   | No file  | `eb13d96cb1ef`  |
-| 1351   | No file  | `eb13d96cb1ef`  |
-| 1348   | No file  | `eb13d96cb1ef`  |
-| 1346   | No file  | `eb13d96cb1ef`  |
-| 1341   | No file  | `eb13d96cb1ef`  |
-| 1340   | No file  | `eb13d96cb1ef`  |
-| 1338   | No file  | `eb13d96cb1ef`  |
-| 1335   | No file  | `eb13d96cb1ef`  |
-| 1333   | No file  | `eb13d96cb1ef`  |
-| 1329   | No file  | `eb13d96cb1ef`  |
-| 1327   | No file  | `eb13d96cb1ef`  |
-| 1324   | No file  | `eb13d96cb1ef`  |
-| 1321   | No file  | `eb13d96cb1ef`  |
-| 1319   | No file  | `eb13d96cb1ef`  |
-| 1318   | No file  | `eb13d96cb1ef`  |
-| 1316   | No file  | `eb13d96cb1ef`  |
-| 1313   | No file  | `eb13d96cb1ef`  |
-| 1311   | No file  | `eb13d96cb1ef`  |
-| 1309   | No file  | `eb13d96cb1ef`  |
-| 1304   | No file  | `eb13d96cb1ef`  |
-| 1292   | No file  | `eb13d96cb1ef`  |
-| 1286   | No file  | `eb13d96cb1ef`  |
-| 1280   | No file  | `eb13d96cb1ef`  |
-| 1276   | No file  | `eb13d96cb1ef`  |
-| 1267   | No file  | `eb13d96cb1ef`  |
-| 1261   | No file  | `eb13d96cb1ef`  |
-| 1256   | No file  | `eb13d96cb1ef`  |
-| 1250   | No file  | `eb13d96cb1ef`  |
-| 1246   | No file  | `eb13d96cb1ef`  |
-| 1239   | No file  | `eb13d96cb1ef`  |
-| 1230   | No file  | `eb13d96cb1ef`  |
-| 1226   | No file  | `eb13d96cb1ef`  |
-| 1220   | No file  | `eb13d96cb1ef`  |
-| 1217   | No file  | `eb13d96cb1ef`  |
-| 1211   | No file  | `eb13d96cb1ef`  |
-| 1210   | No file  | `eb13d96cb1ef`  |
-| 1208   | No file  | `eb13d96cb1ef`  |
-| 1203   | No file  | `eb13d96cb1ef`  |
-| 1197   | No file  | `eb13d96cb1ef`  |
-| 1194   | No file  | `eb13d96cb1ef`  |
-| 1192   | No file  | `eb13d96cb1ef`  |
-| 1187   | No file  | `eb13d96cb1ef`  |
-| 1183   | No file  | `eb13d96cb1ef`  |
-| 1177   | No file  | `eb13d96cb1ef`  |
-| 1173   | No file  | `eb13d96cb1ef`  |
-| 1167   | No file  | `eb13d96cb1ef`  |
-| 1164   | No file  | `eb13d96cb1ef`  |
-| 1156   | No file  | `eb13d96cb1ef`  |
-| 1149   | No file  | `eb13d96cb1ef`  |
-| 1144   | No file  | `eb13d96cb1ef`  |
-| 1137   | No file  | `eb13d96cb1ef`  |
-| 1132   | No file  | `eb13d96cb1ef`  |
-| 1127   | No file  | `eb13d96cb1ef`  |
-| 1122   | No file  | `eb13d96cb1ef`  |
-| 1118   | No file  | `eb13d96cb1ef`  |
-| 1114   | No file  | `eb13d96cb1ef`  |
-| 1109   | No file  | `eb13d96cb1ef`  |
-| 1102   | No file  | `eb13d96cb1ef`  |
-| 1096   | No file  | `eb13d96cb1ef`  |
-| 1088   | No file  | `eb13d96cb1ef`  |
-| 1081   | No file  | `eb13d96cb1ef`  |
-| 1076   | No file  | `eb13d96cb1ef`  |
-| 1069   | No file  | `eb13d96cb1ef`  |
-| 1064   | No file  | `eb13d96cb1ef`  |
-| 1058   | No file  | `eb13d96cb1ef`  |
-| 1051   | No file  | `eb13d96cb1ef`  |
-| 1044   | No file  | `eb13d96cb1ef`  |
-| 1036   | No file  | `eb13d96cb1ef`  |
-| 1026   | No file  | `eb13d96cb1ef`  |
-| 1016   | No file  | `eb13d96cb1ef`  |
-| 1009   | No file  | `eb13d96cb1ef`  |
-| 1005   | No file  | `eb13d96cb1ef`  |
-| 1000   | No file  | `eb13d96cb1ef`  |
-| 998    | No file  | `eb13d96cb1ef`  |
-| 990    | No file  | `eb13d96cb1ef`  |
-| 979    | No file  | `eb13d96cb1ef`  |
-| 972    | No file  | `eb13d96cb1ef`  |
-| 963    | No file  | `eb13d96cb1ef`  |
-| 955    | No file  | `eb13d96cb1ef`  |
-| 946    | No file  | `eb13d96cb1ef`  |
-| 938    | No file  | `eb13d96cb1ef`  |
-| 927    | No file  | `eb13d96cb1ef`  |
-| 911    | No file  | `eb13d96cb1ef`  |
-| 904    | No file  | `eb13d96cb1ef`  |
-| 899    | No file  | `eb13d96cb1ef`  |
-| 894    | No file  | `eb13d96cb1ef`  |
-| 885    | No file  | `eb13d96cb1ef`  |
-| 879    | No file  | `eb13d96cb1ef`  |
-| 872    | No file  | `eb13d96cb1ef`  |
-| 864    | No file  | `eb13d96cb1ef`  |
-| 855    | No file  | `eb13d96cb1ef`  |
-| 853    | No file  | `eb13d96cb1ef`  |
-| 845    | No file  | `eb13d96cb1ef`  |
-| 837    | No file  | `eb13d96cb1ef`  |
-| 829    | No file  | `eb13d96cb1ef`  |
-| 822    | No file  | `eb13d96cb1ef`  |
-| 814    | No file  | `eb13d96cb1ef`  |
-| 805    | No file  | `eb13d96cb1ef`  |
-| 794    | No file  | `eb13d96cb1ef`  |
-| 787    | No file  | `eb13d96cb1ef`  |
-| 780    | No file  | `eb13d96cb1ef`  |
-| 771    | No file  | `eb13d96cb1ef`  |
-| 760    | No file  | `eb13d96cb1ef`  |
-| 748    | No file  | `eb13d96cb1ef`  |
-| 741    | No file  | `eb13d96cb1ef`  |
-| 736    | No file  | `eb13d96cb1ef`  |
-| 731    | No file  | `eb13d96cb1ef`  |
-| 723    | No file  | `eb13d96cb1ef`  |
-| 711    | No file  | `eb13d96cb1ef`  |
-| 707    | No file  | `eb13d96cb1ef`  |
-| 697    | No file  | `eb13d96cb1ef`  |
-| 689    | No file  | `eb13d96cb1ef`  |
-| 683    | No file  | `eb13d96cb1ef`  |
-| 678    | No file  | `eb13d96cb1ef`  |
-| 670    | No file  | `eb13d96cb1ef`  |
-| 661    | No file  | `eb13d96cb1ef`  |
-| 656    | No file  | `eb13d96cb1ef`  |
-| 652    | No file  | `eb13d96cb1ef`  |
-| 643    | No file  | `eb13d96cb1ef`  |
-| 637    | No file  | `eb13d96cb1ef`  |
-| 630    | No file  | `eb13d96cb1ef`  |
-| 627    | No file  | `eb13d96cb1ef`  |
-| 621    | No file  | `eb13d96cb1ef`  |
-| 617    | No file  | `eb13d96cb1ef`  |
-| 615    | No file  | `eb13d96cb1ef`  |
-| 606    | No file  | `eb13d96cb1ef`  |
-| 599    | No file  | `eb13d96cb1ef`  |
-| 592    | No file  | `eb13d96cb1ef`  |
-| 586    | No file  | `eb13d96cb1ef`  |
-| 577    | No file  | `eb13d96cb1ef`  |
-| 569    | No file  | `eb13d96cb1ef`  |
-| 561    | No file  | `eb13d96cb1ef`  |
-| 554    | No file  | `eb13d96cb1ef`  |
-| 542    | No file  | `eb13d96cb1ef`  |
-| 532    | No file  | `eb13d96cb1ef`  |
-| 531    | No file  | `eb13d96cb1ef`  |
-| 526    | No file  | `eb13d96cb1ef`  |
-| 521    | No file  | `eb13d96cb1ef`  |
-| 517    | No file  | `eb13d96cb1ef`  |
-| 510    | No file  | `eb13d96cb1ef`  |
-| 508    | No file  | `eb13d96cb1ef`  |
-| 504    | No file  | `eb13d96cb1ef`  |
-| 497    | No file  | `eb13d96cb1ef`  |
-| 491    | No file  | `eb13d96cb1ef`  |
-| 485    | No file  | `eb13d96cb1ef`  |
-| 478    | No file  | `eb13d96cb1ef`  |
-| 472    | No file  | `eb13d96cb1ef`  |
-| 466    | No file  | `eb13d96cb1ef`  |
-| 457    | No file  | `eb13d96cb1ef`  |
-| 452    | No file  | `eb13d96cb1ef`  |
-| 449    | No file  | `eb13d96cb1ef`  |
-| 435    | No file  | `eb13d96cb1ef`  |
+| 3482   | No file  | `bb3e471f3b67`  |
+| 3474   | No file  | `bb3e471f3b67`  |
+| 3473   | No file  | `bb3e471f3b67`  |
+| 3464   | No file  | `bb3e471f3b67`  |
+| 3458   | No file  | `bb3e471f3b67`  |
+| 3454   | No file  | `bb3e471f3b67`  |
+| 3444   | No file  | `bb3e471f3b67`  |
+| 3435   | No file  | `bb3e471f3b67`  |
+| 3426   | No file  | `bb3e471f3b67`  |
+| 3418   | No file  | `bb3e471f3b67`  |
+| 3412   | No file  | `bb3e471f3b67`  |
+| 3402   | No file  | `bb3e471f3b67`  |
+| 3396   | No file  | `bb3e471f3b67`  |
+| 3387   | No file  | `bb3e471f3b67`  |
+| 3381   | No file  | `bb3e471f3b67`  |
+| 3373   | No file  | `bb3e471f3b67`  |
+| 3364   | No file  | `bb3e471f3b67`  |
+| 3356   | No file  | `bb3e471f3b67`  |
+| 3349   | No file  | `bb3e471f3b67`  |
+| 3342   | No file  | `bb3e471f3b67`  |
+| 3335   | No file  | `bb3e471f3b67`  |
+| 3326   | No file  | `bb3e471f3b67`  |
+| 3321   | No file  | `bb3e471f3b67`  |
+| 3314   | No file  | `bb3e471f3b67`  |
+| 3303   | No file  | `bb3e471f3b67`  |
+| 3302   | No file  | `bb3e471f3b67`  |
+| 3293   | No file  | `bb3e471f3b67`  |
+| 3283   | No file  | `bb3e471f3b67`  |
+| 3275   | No file  | `bb3e471f3b67`  |
+| 3267   | No file  | `bb3e471f3b67`  |
+| 3258   | Layout 4 | `bb3e471f3b67`  |
+| 3251   | No file  | `bb3e471f3b67`  |
+| 3242   | No file  | `bb3e471f3b67`  |
+| 3235   | No file  | `bb3e471f3b67`  |
+| 3229   | No file  | `bb3e471f3b67`  |
+| 3212   | No file  | `bb3e471f3b67`  |
+| 3203   | No file  | `bb3e471f3b67`  |
+| 3193   | No file  | `bb3e471f3b67`  |
+| 3186   | No file  | `bb3e471f3b67`  |
+| 3177   | No file  | `bb3e471f3b67`  |
+| 3169   | No file  | `bb3e471f3b67`  |
+| 3158   | No file  | `bb3e471f3b67`  |
+| 3151   | No file  | `bb3e471f3b67`  |
+| 3144   | No file  | `bb3e471f3b67`  |
+| 3133   | No file  | `bb3e471f3b67`  |
+| 3125   | No file  | `bb3e471f3b67`  |
+| 3118   | No file  | `bb3e471f3b67`  |
+| 3111   | No file  | `bb3e471f3b67`  |
+| 3103   | No file  | `bb3e471f3b67`  |
+| 3095   | No file  | `bb3e471f3b67`  |
+| 3086   | No file  | `bb3e471f3b67`  |
+| 3072   | No file  | `bb3e471f3b67`  |
+| 3062   | No file  | `bb3e471f3b67`  |
+| 3052   | No file  | `bb3e471f3b67`  |
+| 3045   | No file  | `bb3e471f3b67`  |
+| 3037   | No file  | `bb3e471f3b67`  |
+| 3030   | No file  | `bb3e471f3b67`  |
+| 3021   | No file  | `bb3e471f3b67`  |
+| 3012   | No file  | `bb3e471f3b67`  |
+| 3002   | No file  | `bb3e471f3b67`  |
+| 2995   | No file  | `bb3e471f3b67`  |
+| 2987   | No file  | `bb3e471f3b67`  |
+| 2978   | No file  | `bb3e471f3b67`  |
+| 2970   | No file  | `bb3e471f3b67`  |
+| 2959   | No file  | `bb3e471f3b67`  |
+| 2951   | No file  | `bb3e471f3b67`  |
+| 2942   | No file  | `bb3e471f3b67`  |
+| 2935   | No file  | `bb3e471f3b67`  |
+| 2932   | No file  | `bb3e471f3b67`  |
+| 2923   | No file  | `bb3e471f3b67`  |
+| 2919   | Layout 3 | `bb3e471f3b67`  |
+| 2907   | No file  | `bb3e471f3b67`  |
+| 2900   | No file  | `bb3e471f3b67`  |
+| 2891   | No file  | `bb3e471f3b67`  |
+| 2882   | No file  | `bb3e471f3b67`  |
+| 2872   | No file  | `bb3e471f3b67`  |
+| 2863   | No file  | `bb3e471f3b67`  |
+| 2855   | No file  | `bb3e471f3b67`  |
+| 2849   | No file  | `bb3e471f3b67`  |
+| 2844   | No file  | `bb3e471f3b67`  |
+| 2834   | No file  | `bb3e471f3b67`  |
+| 2825   | No file  | `bb3e471f3b67`  |
+| 2819   | No file  | `bb3e471f3b67`  |
+| 2811   | No file  | `bb3e471f3b67`  |
+| 2803   | No file  | `bb3e471f3b67`  |
+| 2794   | No file  | `bb3e471f3b67`  |
+| 2783   | No file  | `bb3e471f3b67`  |
+| 2774   | No file  | `bb3e471f3b67`  |
+| 2765   | No file  | `bb3e471f3b67`  |
+| 2756   | No file  | `bb3e471f3b67`  |
+| 2750   | No file  | `bb3e471f3b67`  |
+| 2743   | No file  | `bb3e471f3b67`  |
+| 2736   | No file  | `bb3e471f3b67`  |
+| 2726   | No file  | `bb3e471f3b67`  |
+| 2717   | No file  | `bb3e471f3b67`  |
+| 2709   | No file  | `bb3e471f3b67`  |
+| 2703   | No file  | `bb3e471f3b67`  |
+| 2695   | No file  | `bb3e471f3b67`  |
+| 2684   | No file  | `bb3e471f3b67`  |
+| 2672   | No file  | `bb3e471f3b67`  |
+| 2665   | No file  | `bb3e471f3b67`  |
+| 2657   | No file  | `bb3e471f3b67`  |
+| 2649   | No file  | `bb3e471f3b67`  |
+| 2644   | No file  | `bb3e471f3b67`  |
+| 2637   | No file  | `bb3e471f3b67`  |
+| 2629   | No file  | `bb3e471f3b67`  |
+| 2619   | No file  | `bb3e471f3b67`  |
+| 2612   | No file  | `bb3e471f3b67`  |
+| 2606   | No file  | `bb3e471f3b67`  |
+| 2602   | No file  | `bb3e471f3b67`  |
+| 2601   | No file  | `bb3e471f3b67`  |
+| 2592   | No file  | `bb3e471f3b67`  |
+| 2583   | No file  | `bb3e471f3b67`  |
+| 2575   | No file  | `bb3e471f3b67`  |
+| 2567   | No file  | `bb3e471f3b67`  |
+| 2560   | No file  | `bb3e471f3b67`  |
+| 2553   | No file  | `bb3e471f3b67`  |
+| 2545   | No file  | `bb3e471f3b67`  |
+| 2538   | No file  | `bb3e471f3b67`  |
+| 2529   | No file  | `bb3e471f3b67`  |
+| 2519   | No file  | `bb3e471f3b67`  |
+| 2513   | No file  | `bb3e471f3b67`  |
+| 2510   | No file  | `bb3e471f3b67`  |
+| 2507   | No file  | `bb3e471f3b67`  |
+| 2503   | No file  | `bb3e471f3b67`  |
+| 2498   | No file  | `bb3e471f3b67`  |
+| 2492   | No file  | `bb3e471f3b67`  |
+| 2487   | No file  | `bb3e471f3b67`  |
+| 2480   | No file  | `bb3e471f3b67`  |
+| 2474   | No file  | `bb3e471f3b67`  |
+| 2468   | No file  | `bb3e471f3b67`  |
+| 2460   | No file  | `bb3e471f3b67`  |
+| 2453   | No file  | `bb3e471f3b67`  |
+| 2444   | No file  | `bb3e471f3b67`  |
+| 2438   | No file  | `bb3e471f3b67`  |
+| 2434   | No file  | `bb3e471f3b67`  |
+| 2429   | No file  | `bb3e471f3b67`  |
+| 2421   | No file  | `bb3e471f3b67`  |
+| 2414   | No file  | `bb3e471f3b67`  |
+| 2407   | No file  | `bb3e471f3b67`  |
+| 2401   | No file  | `bb3e471f3b67`  |
+| 2397   | No file  | `bb3e471f3b67`  |
+| 2393   | No file  | `bb3e471f3b67`  |
+| 2384   | No file  | `bb3e471f3b67`  |
+| 2378   | No file  | `bb3e471f3b67`  |
+| 2372   | No file  | `bb3e471f3b67`  |
+| 2358   | No file  | `bb3e471f3b67`  |
+| 2352   | No file  | `bb3e471f3b67`  |
+| 2347   | No file  | `bb3e471f3b67`  |
+| 2343   | No file  | `bb3e471f3b67`  |
+| 2335   | Layout 2 | `bb3e471f3b67`  |
+| 2327   | No file  | `bb3e471f3b67`  |
+| 2324   | No file  | `bb3e471f3b67`  |
+| 2319   | No file  | `bb3e471f3b67`  |
+| 2313   | No file  | `bb3e471f3b67`  |
+| 2308   | No file  | `bb3e471f3b67`  |
+| 2302   | No file  | `bb3e471f3b67`  |
+| 2295   | No file  | `bb3e471f3b67`  |
+| 2290   | No file  | `bb3e471f3b67`  |
+| 2284   | No file  | `bb3e471f3b67`  |
+| 2276   | No file  | `bb3e471f3b67`  |
+| 2269   | No file  | `bb3e471f3b67`  |
+| 2259   | No file  | `bb3e471f3b67`  |
+| 2250   | No file  | `bb3e471f3b67`  |
+| 2243   | No file  | `bb3e471f3b67`  |
+| 2235   | No file  | `bb3e471f3b67`  |
+| 2229   | No file  | `bb3e471f3b67`  |
+| 2224   | No file  | `bb3e471f3b67`  |
+| 2218   | No file  | `bb3e471f3b67`  |
+| 2215   | No file  | `bb3e471f3b67`  |
+| 2207   | No file  | `bb3e471f3b67`  |
+| 2203   | No file  | `bb3e471f3b67`  |
+| 2196   | No file  | `bb3e471f3b67`  |
+| 2192   | No file  | `bb3e471f3b67`  |
+| 2189   | No file  | `bb3e471f3b67`  |
+| 2183   | No file  | `bb3e471f3b67`  |
+| 2179   | No file  | `bb3e471f3b67`  |
+| 2171   | No file  | `bb3e471f3b67`  |
+| 2163   | No file  | `bb3e471f3b67`  |
+| 2156   | No file  | `bb3e471f3b67`  |
+| 2151   | No file  | `bb3e471f3b67`  |
+| 2147   | No file  | `bb3e471f3b67`  |
+| 2142   | No file  | `bb3e471f3b67`  |
+| 2138   | No file  | `bb3e471f3b67`  |
+| 2134   | No file  | `bb3e471f3b67`  |
+| 2130   | No file  | `bb3e471f3b67`  |
+| 2122   | No file  | `bb3e471f3b67`  |
+| 2107   | No file  | `bb3e471f3b67`  |
+| 2098   | No file  | `bb3e471f3b67`  |
+| 2089   | No file  | `bb3e471f3b67`  |
+| 2081   | No file  | `bb3e471f3b67`  |
+| 2073   | No file  | `bb3e471f3b67`  |
+| 2067   | No file  | `bb3e471f3b67`  |
+| 2063   | No file  | `bb3e471f3b67`  |
+| 2059   | No file  | `bb3e471f3b67`  |
+| 2052   | No file  | `bb3e471f3b67`  |
+| 2044   | No file  | `bb3e471f3b67`  |
+| 2039   | No file  | `bb3e471f3b67`  |
+| 2032   | No file  | `bb3e471f3b67`  |
+| 2025   | No file  | `bb3e471f3b67`  |
+| 2011   | No file  | `bb3e471f3b67`  |
+| 2005   | No file  | `bb3e471f3b67`  |
+| 2000   | No file  | `bb3e471f3b67`  |
+| 1996   | No file  | `bb3e471f3b67`  |
+| 1991   | No file  | `bb3e471f3b67`  |
+| 1985   | No file  | `bb3e471f3b67`  |
+| 1980   | No file  | `bb3e471f3b67`  |
+| 1969   | No file  | `bb3e471f3b67`  |
+| 1964   | No file  | `bb3e471f3b67`  |
+| 1958   | No file  | `bb3e471f3b67`  |
+| 1950   | No file  | `bb3e471f3b67`  |
+| 1945   | No file  | `bb3e471f3b67`  |
+| 1937   | No file  | `bb3e471f3b67`  |
+| 1933   | No file  | `bb3e471f3b67`  |
+| 1927   | No file  | `bb3e471f3b67`  |
+| 1921   | No file  | `bb3e471f3b67`  |
+| 1914   | No file  | `bb3e471f3b67`  |
+| 1908   | No file  | `bb3e471f3b67`  |
+| 1897   | No file  | `bb3e471f3b67`  |
+| 1892   | No file  | `bb3e471f3b67`  |
+| 1886   | No file  | `bb3e471f3b67`  |
+| 1881   | No file  | `bb3e471f3b67`  |
+| 1871   | No file  | `bb3e471f3b67`  |
+| 1866   | No file  | `bb3e471f3b67`  |
+| 1862   | No file  | `bb3e471f3b67`  |
+| 1854   | No file  | `bb3e471f3b67`  |
+| 1846   | No file  | `bb3e471f3b67`  |
+| 1838   | No file  | `bb3e471f3b67`  |
+| 1832   | No file  | `bb3e471f3b67`  |
+| 1826   | No file  | `bb3e471f3b67`  |
+| 1822   | No file  | `bb3e471f3b67`  |
+| 1818   | No file  | `bb3e471f3b67`  |
+| 1804   | No file  | `bb3e471f3b67`  |
+| 1794   | No file  | `bb3e471f3b67`  |
+| 1790   | No file  | `bb3e471f3b67`  |
+| 1784   | Layout 1 | `bb3e471f3b67`  |
+| 1774   | No file  | `bb3e471f3b67`  |
+| 1771   | No file  | `bb3e471f3b67`  |
+| 1762   | No file  | `bb3e471f3b67`  |
+| 1759   | No file  | `bb3e471f3b67`  |
+| 1754   | No file  | `bb3e471f3b67`  |
+| 1749   | No file  | `bb3e471f3b67`  |
+| 1743   | No file  | `bb3e471f3b67`  |
+| 1737   | No file  | `bb3e471f3b67`  |
+| 1731   | No file  | `bb3e471f3b67`  |
+| 1725   | No file  | `bb3e471f3b67`  |
+| 1717   | No file  | `bb3e471f3b67`  |
+| 1710   | No file  | `bb3e471f3b67`  |
+| 1704   | No file  | `bb3e471f3b67`  |
+| 1698   | No file  | `bb3e471f3b67`  |
+| 1690   | No file  | `bb3e471f3b67`  |
+| 1685   | No file  | `bb3e471f3b67`  |
+| 1680   | No file  | `bb3e471f3b67`  |
+| 1674   | No file  | `bb3e471f3b67`  |
+| 1668   | No file  | `bb3e471f3b67`  |
+| 1659   | No file  | `bb3e471f3b67`  |
+| 1649   | No file  | `bb3e471f3b67`  |
+| 1642   | No file  | `bb3e471f3b67`  |
+| 1636   | No file  | `bb3e471f3b67`  |
+| 1628   | No file  | `bb3e471f3b67`  |
+| 1622   | No file  | `bb3e471f3b67`  |
+| 1614   | No file  | `bb3e471f3b67`  |
+| 1608   | No file  | `bb3e471f3b67`  |
+| 1602   | No file  | `bb3e471f3b67`  |
+| 1598   | No file  | `bb3e471f3b67`  |
+| 1594   | No file  | `bb3e471f3b67`  |
+| 1590   | No file  | `bb3e471f3b67`  |
+| 1587   | No file  | `bb3e471f3b67`  |
+| 1584   | No file  | `bb3e471f3b67`  |
+| 1579   | No file  | `bb3e471f3b67`  |
+| 1572   | No file  | `bb3e471f3b67`  |
+| 1565   | No file  | `bb3e471f3b67`  |
+| 1559   | No file  | `bb3e471f3b67`  |
+| 1554   | No file  | `bb3e471f3b67`  |
+| 1547   | No file  | `bb3e471f3b67`  |
+| 1537   | No file  | `bb3e471f3b67`  |
+| 1529   | No file  | `bb3e471f3b67`  |
+| 1524   | No file  | `bb3e471f3b67`  |
+| 1519   | No file  | `bb3e471f3b67`  |
+| 1509   | No file  | `bb3e471f3b67`  |
+| 1506   | No file  | `bb3e471f3b67`  |
+| 1504   | No file  | `bb3e471f3b67`  |
+| 1500   | No file  | `bb3e471f3b67`  |
+| 1493   | No file  | `bb3e471f3b67`  |
+| 1489   | No file  | `bb3e471f3b67`  |
+| 1485   | No file  | `bb3e471f3b67`  |
+| 1481   | No file  | `bb3e471f3b67`  |
+| 1474   | No file  | `bb3e471f3b67`  |
+| 1466   | No file  | `bb3e471f3b67`  |
+| 1462   | No file  | `bb3e471f3b67`  |
+| 1459   | No file  | `bb3e471f3b67`  |
+| 1453   | No file  | `bb3e471f3b67`  |
+| 1450   | No file  | `bb3e471f3b67`  |
+| 1445   | No file  | `bb3e471f3b67`  |
+| 1439   | No file  | `bb3e471f3b67`  |
+| 1433   | No file  | `bb3e471f3b67`  |
+| 1430   | No file  | `bb3e471f3b67`  |
+| 1426   | No file  | `bb3e471f3b67`  |
+| 1421   | No file  | `bb3e471f3b67`  |
+| 1417   | No file  | `bb3e471f3b67`  |
+| 1416   | No file  | `bb3e471f3b67`  |
+| 1409   | No file  | `bb3e471f3b67`  |
+| 1405   | No file  | `bb3e471f3b67`  |
+| 1401   | No file  | `bb3e471f3b67`  |
+| 1396   | No file  | `bb3e471f3b67`  |
+| 1391   | No file  | `bb3e471f3b67`  |
+| 1390   | No file  | `bb3e471f3b67`  |
+| 1386   | No file  | `bb3e471f3b67`  |
+| 1381   | No file  | `bb3e471f3b67`  |
+| 1379   | No file  | `bb3e471f3b67`  |
+| 1372   | No file  | `bb3e471f3b67`  |
+| 1366   | No file  | `bb3e471f3b67`  |
+| 1364   | No file  | `bb3e471f3b67`  |
+| 1363   | No file  | `bb3e471f3b67`  |
+| 1360   | No file  | `bb3e471f3b67`  |
+| 1358   | No file  | `bb3e471f3b67`  |
+| 1355   | No file  | `bb3e471f3b67`  |
+| 1351   | No file  | `bb3e471f3b67`  |
+| 1348   | No file  | `bb3e471f3b67`  |
+| 1346   | No file  | `bb3e471f3b67`  |
+| 1341   | No file  | `bb3e471f3b67`  |
+| 1340   | No file  | `bb3e471f3b67`  |
+| 1338   | No file  | `bb3e471f3b67`  |
+| 1335   | No file  | `bb3e471f3b67`  |
+| 1333   | No file  | `bb3e471f3b67`  |
+| 1329   | No file  | `bb3e471f3b67`  |
+| 1327   | No file  | `bb3e471f3b67`  |
+| 1324   | No file  | `bb3e471f3b67`  |
+| 1321   | No file  | `bb3e471f3b67`  |
+| 1319   | No file  | `bb3e471f3b67`  |
+| 1318   | No file  | `bb3e471f3b67`  |
+| 1316   | No file  | `bb3e471f3b67`  |
+| 1313   | No file  | `bb3e471f3b67`  |
+| 1311   | No file  | `bb3e471f3b67`  |
+| 1309   | No file  | `bb3e471f3b67`  |
+| 1304   | No file  | `bb3e471f3b67`  |
+| 1292   | No file  | `bb3e471f3b67`  |
+| 1286   | No file  | `bb3e471f3b67`  |
+| 1280   | No file  | `bb3e471f3b67`  |
+| 1276   | No file  | `bb3e471f3b67`  |
+| 1267   | No file  | `bb3e471f3b67`  |
+| 1261   | No file  | `bb3e471f3b67`  |
+| 1256   | No file  | `bb3e471f3b67`  |
+| 1250   | No file  | `bb3e471f3b67`  |
+| 1246   | No file  | `bb3e471f3b67`  |
+| 1239   | No file  | `bb3e471f3b67`  |
+| 1230   | No file  | `bb3e471f3b67`  |
+| 1226   | No file  | `bb3e471f3b67`  |
+| 1220   | No file  | `bb3e471f3b67`  |
+| 1217   | No file  | `bb3e471f3b67`  |
+| 1211   | No file  | `bb3e471f3b67`  |
+| 1210   | No file  | `bb3e471f3b67`  |
+| 1208   | No file  | `bb3e471f3b67`  |
+| 1203   | No file  | `bb3e471f3b67`  |
+| 1197   | No file  | `bb3e471f3b67`  |
+| 1194   | No file  | `bb3e471f3b67`  |
+| 1192   | No file  | `bb3e471f3b67`  |
+| 1187   | No file  | `bb3e471f3b67`  |
+| 1183   | No file  | `bb3e471f3b67`  |
+| 1177   | No file  | `bb3e471f3b67`  |
+| 1173   | No file  | `bb3e471f3b67`  |
+| 1167   | No file  | `bb3e471f3b67`  |
+| 1164   | No file  | `bb3e471f3b67`  |
+| 1156   | No file  | `bb3e471f3b67`  |
+| 1149   | No file  | `bb3e471f3b67`  |
+| 1144   | No file  | `bb3e471f3b67`  |
+| 1137   | No file  | `bb3e471f3b67`  |
+| 1132   | No file  | `bb3e471f3b67`  |
+| 1127   | No file  | `bb3e471f3b67`  |
+| 1122   | No file  | `bb3e471f3b67`  |
+| 1118   | No file  | `bb3e471f3b67`  |
+| 1114   | No file  | `bb3e471f3b67`  |
+| 1109   | No file  | `bb3e471f3b67`  |
+| 1102   | No file  | `bb3e471f3b67`  |
+| 1096   | No file  | `bb3e471f3b67`  |
+| 1088   | No file  | `bb3e471f3b67`  |
+| 1081   | No file  | `bb3e471f3b67`  |
+| 1076   | No file  | `bb3e471f3b67`  |
+| 1069   | No file  | `bb3e471f3b67`  |
+| 1064   | No file  | `bb3e471f3b67`  |
+| 1058   | No file  | `bb3e471f3b67`  |
+| 1051   | No file  | `bb3e471f3b67`  |
+| 1044   | No file  | `bb3e471f3b67`  |
+| 1036   | No file  | `bb3e471f3b67`  |
+| 1026   | No file  | `bb3e471f3b67`  |
+| 1016   | No file  | `bb3e471f3b67`  |
+| 1009   | No file  | `bb3e471f3b67`  |
+| 1005   | No file  | `bb3e471f3b67`  |
+| 1000   | No file  | `bb3e471f3b67`  |
+| 998    | No file  | `bb3e471f3b67`  |
+| 990    | No file  | `bb3e471f3b67`  |
+| 979    | No file  | `bb3e471f3b67`  |
+| 972    | No file  | `bb3e471f3b67`  |
+| 963    | No file  | `bb3e471f3b67`  |
+| 955    | No file  | `bb3e471f3b67`  |
+| 946    | No file  | `bb3e471f3b67`  |
+| 938    | No file  | `bb3e471f3b67`  |
+| 927    | No file  | `bb3e471f3b67`  |
+| 911    | No file  | `bb3e471f3b67`  |
+| 904    | No file  | `bb3e471f3b67`  |
+| 899    | No file  | `bb3e471f3b67`  |
+| 894    | No file  | `bb3e471f3b67`  |
+| 885    | No file  | `bb3e471f3b67`  |
+| 879    | No file  | `bb3e471f3b67`  |
+| 872    | No file  | `bb3e471f3b67`  |
+| 864    | No file  | `bb3e471f3b67`  |
+| 855    | No file  | `bb3e471f3b67`  |
+| 853    | No file  | `bb3e471f3b67`  |
+| 845    | No file  | `bb3e471f3b67`  |
+| 837    | No file  | `bb3e471f3b67`  |
+| 829    | No file  | `bb3e471f3b67`  |
+| 822    | No file  | `bb3e471f3b67`  |
+| 814    | No file  | `bb3e471f3b67`  |
+| 805    | No file  | `bb3e471f3b67`  |
+| 794    | No file  | `bb3e471f3b67`  |
+| 787    | No file  | `bb3e471f3b67`  |
+| 780    | No file  | `bb3e471f3b67`  |
+| 771    | No file  | `bb3e471f3b67`  |
+| 760    | No file  | `bb3e471f3b67`  |
+| 748    | No file  | `bb3e471f3b67`  |
+| 741    | No file  | `bb3e471f3b67`  |
+| 736    | No file  | `bb3e471f3b67`  |
+| 731    | No file  | `bb3e471f3b67`  |
+| 723    | No file  | `bb3e471f3b67`  |
+| 711    | No file  | `bb3e471f3b67`  |
+| 707    | No file  | `bb3e471f3b67`  |
+| 697    | No file  | `bb3e471f3b67`  |
+| 689    | No file  | `bb3e471f3b67`  |
+| 683    | No file  | `bb3e471f3b67`  |
+| 678    | No file  | `bb3e471f3b67`  |
+| 670    | No file  | `bb3e471f3b67`  |
+| 661    | No file  | `bb3e471f3b67`  |
+| 656    | No file  | `bb3e471f3b67`  |
+| 652    | No file  | `bb3e471f3b67`  |
+| 643    | No file  | `bb3e471f3b67`  |
+| 637    | No file  | `bb3e471f3b67`  |
+| 630    | No file  | `bb3e471f3b67`  |
+| 627    | No file  | `bb3e471f3b67`  |
+| 621    | No file  | `bb3e471f3b67`  |
+| 617    | No file  | `bb3e471f3b67`  |
+| 615    | No file  | `bb3e471f3b67`  |
+| 606    | No file  | `bb3e471f3b67`  |
+| 599    | No file  | `bb3e471f3b67`  |
+| 592    | No file  | `bb3e471f3b67`  |
+| 586    | No file  | `bb3e471f3b67`  |
+| 577    | No file  | `bb3e471f3b67`  |
+| 569    | No file  | `bb3e471f3b67`  |
+| 561    | No file  | `bb3e471f3b67`  |
+| 554    | No file  | `bb3e471f3b67`  |
+| 542    | No file  | `bb3e471f3b67`  |
+| 532    | No file  | `bb3e471f3b67`  |
+| 531    | No file  | `bb3e471f3b67`  |
+| 526    | No file  | `bb3e471f3b67`  |
+| 521    | No file  | `bb3e471f3b67`  |
+| 517    | No file  | `bb3e471f3b67`  |
+| 510    | No file  | `bb3e471f3b67`  |
+| 508    | No file  | `bb3e471f3b67`  |
+| 504    | No file  | `bb3e471f3b67`  |
+| 497    | No file  | `bb3e471f3b67`  |
+| 491    | No file  | `bb3e471f3b67`  |
+| 485    | No file  | `bb3e471f3b67`  |
+| 478    | No file  | `bb3e471f3b67`  |
+| 472    | No file  | `bb3e471f3b67`  |
+| 466    | No file  | `bb3e471f3b67`  |
+| 457    | No file  | `bb3e471f3b67`  |
+| 452    | No file  | `bb3e471f3b67`  |
+| 449    | No file  | `bb3e471f3b67`  |
+| 435    | No file  | `bb3e471f3b67`  |
 
 <!-- versions:end -->
 
@@ -869,13 +869,20 @@ holds 87,411 condition records, 299,518 frame events and 76,993 elements in
 
 ### Condition Record (variable: 19 bytes + sets and data)
 
+A Condition Record is one transition of an action: an Action's
+`transition_indexes` name the records the client tries for it, and the
+record's `target_action` is the action it leads to when its Condition Sets
+hold (checked in the game code of client 1784). On client 3537 and client
+1784, every index of the `npc/` charts names a record of the same chart, and
+every `target_action` names an action of that chart (see Notes).
+
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u8 | has_byte_sets | |
 | `+0x01` | Byte Sets if has_byte_sets = 1 | byte_sets | |
 | `byte_sets+0x00` | u8 | set_count | |
 | `byte_sets+0x01` | Condition Set[set_count] | sets | |
-| `sets+0x00` | u32 | unknown_str_ref_a | An action name, such as `WAIT` |
+| `sets+0x00` | u32 | target_action | The action the transition leads to, by its base name (`WAIT`, `APPEAR`, `HIDE`, `CLEAR`) or by its full name (`HIDE_Idx20`). A chart with `<name>_Idx<n>` actions leads `X_Idx<n>` to `<target_action>_Idx<n>` (see Notes) |
 | `sets+0x04` | u32 | unknown_str_ref_b | An action name or empty text |
 | `sets+0x08` | u8 | has_unknown_extra | |
 | `sets+0x09` | bytes[12] if has_unknown_extra = 1 | unknown_extra | |
@@ -921,7 +928,35 @@ The 1784 client's `ge::ActionConditionSet_Client`.
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u64 | value_count | |
-| `+0x08` | u8[value_count][16] | values | 16 bytes each |
+| `+0x08` | Extra Condition[value_count] | values | See Extra Condition |
+
+### Extra Condition (16 bytes)
+
+One condition of a Condition Set's `extra_condition_list`. The client
+reads the fields after `kind` by kind. The field names are those of kind
+`0x61`, which compares the value `operand` names with `value` by `operator`
+(checked in the game code of client 1784).
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u8 | kind | See the kinds below |
+| `+0x01` | bytes[3] | unknown_01 | `0` on every entry of the `npc/` charts that read on clients 1784 and 3537 |
+| `+0x04` | u32 | operand | Kind `0x61` and `0x62`: a packed quest key, quest << 16 \| quest chain, as `packed_quest_id` in [`allquestlist.bss`](../bss/allquestlist_bss.md). `86653` (`0x0001527D`) is quest chain 21117, quest 1 |
+| `+0x08` | u8 | operator | Kind `0x61`: `0` `==`, `1` `!=`, `2` `>`, `3` `<`, `4` `>=`, `5` `<=`. Some other kinds compare by the same operators with the operator at `+0x04` and the value at `+0x08` (checked in the game code of client 1784) |
+| `+0x09` | bytes[3] | unknown_09 | `0` on every kind `0x61` entry of the `npc/` charts that read on clients 1784 and 3537 |
+| `+0x0C` | u32 | value | Kind `0x61`: a quest state, see below |
+
+| Kind | Meaning |
+| --- | --- |
+| `0x61` | The player's state of the quest `operand` names, compared with `value` by `operator` |
+| `0x62` | The player has the quest `operand` names in progress (state `2` or `3`). `operator` and `value` are not read |
+
+The quest state is a number from `0` to `4`. `0` is a quest the player has
+not taken, `2` one in progress and `4` a cleared one (checked in the game
+code of client 1784). `1` is a quest that is neither cleared nor in progress
+and whose accept condition holds, and `3` a quest in progress that passes
+one more check than state `2`. Neither has a name yet, see Open Questions.
+The other kinds are not known.
 
 ### Frame Event (variable: 20 bytes + sets and type fields)
 
@@ -1580,10 +1615,10 @@ The fields after the sets depend on `type`; see Frame Event Types. Every type wi
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u32 | action_hash | Hash of the action name (`WAIT` is `0x95E46D94`); the cash chart's 10 keys are the hashes of its 10 `CASHSHOP_*` and `WAIT` names |
-| `+0x04` | u64 | first_count | |
-| `+0x0C` | i32[first_count] | unknown_first_values | |
-| `unknown_first_values+0x00` | u64 | second_count | |
-| `unknown_first_values+0x08` | u32[second_count] | unknown_second_values | |
+| `+0x04` | u64 | transition_count | |
+| `+0x0C` | i32[transition_count] | transition_indexes | Indexes of the chart's Condition Records, in the order the client tries them. The first record whose Condition Sets hold is taken (checked in the game code of client 1784) |
+| `transition_indexes+0x00` | u64 | second_count | |
+| `transition_indexes+0x08` | u32[second_count] | unknown_second_values | |
 | `unknown_second_values+0x00` | u64 | third_count | |
 | `unknown_second_values+0x08` | u16[third_count] | unknown_third_values | |
 | `unknown_third_values+0x00` | u64 | fourth_count | |
@@ -1918,10 +1953,10 @@ and its PcRaw file read with it to their last byte.
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u32 | action_hash | |
-| `+0x04` | u64 | first_count | |
-| `+0x0C` | i32[first_count] | unknown_first_values | |
-| `unknown_first_values+0x00` | u64 | second_count | |
-| `unknown_first_values+0x08` | u32[second_count] | unknown_second_values | |
+| `+0x04` | u64 | transition_count | |
+| `+0x0C` | i32[transition_count] | transition_indexes | Indexes of the chart's Condition Records, in the order the client tries them. The first record whose Condition Sets hold is taken (checked in the game code of client 1784) |
+| `transition_indexes+0x00` | u64 | second_count | |
+| `transition_indexes+0x08` | u32[second_count] | unknown_second_values | |
 | `unknown_second_values+0x00` | u64 | third_count | |
 | `unknown_second_values+0x08` | u16[third_count] | unknown_third_values | |
 | `unknown_third_values+0x00` | u64 | fourth_count | |
@@ -2717,6 +2752,18 @@ last byte; the last column counts the events of those files.
   22,949 on client 3258.
 - A read past the end of the file leaves a field at its default in the
   client loader instead of failing, so a wrong layout reads on silently.
+- On client 3537, the 917 `npc/` charts that read hold 130,693 transition
+  indexes, and each names a Condition Record of its own chart. Each record's
+  `target_action` names an action of the chart: for an action `X_Idx<n>` it
+  is `<target_action>_Idx<n>` on 95,258 transitions and the full action name
+  on 17,040. The 574 `npc/` charts of client 1784 that read show the same
+  (50,862 indexes, 30,341 and 10,192 transitions).
+- On client 1784, `WAIT_Idx67` of `npc/quest/renewal/npc_main_quest.paac`
+  tries records 144 to 155, then record 12. Records 144 to 151 lead to `HIDE`
+  or `APPEAR` by the state of quests (21117, 14) and (21117, 2), records 152
+  to 155 to `APPEAR` by the state of quest (21117, 1), and record 12, with no
+  Extra Condition, back to `WAIT`. All 320 Extra Conditions of that chart are
+  kind `0x61` with operator `0` and states `1` to `4`.
 
 ## Open Questions
 
@@ -2762,6 +2809,29 @@ the 27,509 elements the client 1784 and 3537 PcRaw files share, the bytes
 (the f32 at `0x24` is `1.0` on all of them), where Layout 1's three fields
 vary. The Element Float Items (an f32 pair with a u8 in front) are a lead for
 the frame ranges.
+
+### Which `_Idx<n>` an NPC Takes
+
+A quest NPC's chart holds one copy of each action per `n` (`WAIT_Idx67`,
+`HIDE_Idx67`), and an `X_Idx<n>` action leads to the `_Idx<n>` action of its
+target. Which `n` an NPC starts in is not known. The lead is an action index
+per NPC: Edan would be `67`.
+
+### Quest States 1 and 3
+
+The game code of client 1784 sets state `1` for a quest that is neither
+cleared nor in progress and whose accept condition holds, and state `3` for
+a quest in progress that passes one more check than state `2`. Whether these are
+"can be accepted" and "objectives done" is not confirmed.
+
+### Other Condition Kinds
+
+Kinds other than `0x61` and `0x62` are not named. On client 3537 the `npc/`
+charts also use kinds `0x01`, `0x25`, `0x26`, `0x79` and `0xB0`, among
+others. How the Condition Sets of a record with two or three sets combine,
+and what the U16 List `condition_list` holds (`1` on every non-empty list
+of `npc/quest/renewal/npc_main_quest.paac`, clients 1784 and 3537), is not
+known either.
 
 ### Which Field Holds StaminaSpeed
 

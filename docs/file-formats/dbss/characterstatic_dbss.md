@@ -14,26 +14,27 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes      | Records                                                      | Row bytes |
 | ------ | -------------- | ---------------------------- | ---------- | ------------------------------------------------------------ | --------- |
-| 3      | 3464 and later | `characterstatic.dbss`       | 13,491,651 | 24,445 Character Fields, 24,445 Payload, 24,445 Stream Entry | 287       |
-| 3      | 3464 and later | `characterstaticoffset.dbss` | 244,470    | 24,445 Index Row                                             | 10        |
+| 3      | 3464 and later | `characterstatic.dbss`       | 13,545,590 | 24,543 Character Fields, 24,543 Payload, 24,543 Stream Entry | 287       |
+| 3      | 3464 and later | `characterstaticoffset.dbss` | 245,450    | 24,543 Index Row                                             | 10        |
 | 2      | 3335 to 3458   | `characterstatic.dbss`       | 13,339,244 | 24,551 Character Fields, 24,551 Payload, 24,551 Stream Entry | 279       |
 | 2      | 3335 to 3458   | `characterstaticoffset.dbss` | 245,530    | 24,551 Index Row                                             | 10        |
 | 1      | 1685 to 2011   | `characterstatic.dbss`       | 10,038,543 | 17,178 Character Fields, 17,178 Payload, 17,178 Stream Entry | 298       |
 | 1      | 1685 to 2011   | `characterstaticoffset.dbss` | 171,800    | 17,178 Index Row                                             | 10        |
 
-| Layout | File                         | Known               | Unknown             |
-| ------ | ---------------------------- | ------------------- | ------------------- |
-| 3      | `characterstatic.dbss`       | 9,996,016 B (74.1%) | 3,495,635 B (25.9%) |
-| 3      | `characterstaticoffset.dbss` | 244,470 B (100.0%)  | 0 B (0.0%)          |
-| 2      | `characterstatic.dbss`       | 9,705,696 B (72.8%) | 3,633,548 B (27.2%) |
-| 2      | `characterstaticoffset.dbss` | 245,530 B (100.0%)  | 0 B (0.0%)          |
-| 1      | `characterstatic.dbss`       | 6,740,367 B (67.1%) | 3,298,176 B (32.9%) |
-| 1      | `characterstaticoffset.dbss` | 171,800 B (100.0%)  | 0 B (0.0%)          |
+| Layout | File                         | Known                | Unknown             |
+| ------ | ---------------------------- | -------------------- | ------------------- |
+| 3      | `characterstatic.dbss`       | 10,134,113 B (74.8%) | 3,411,477 B (25.2%) |
+| 3      | `characterstaticoffset.dbss` | 245,450 B (100.0%)   | 0 B (0.0%)          |
+| 2      | `characterstatic.dbss`       | 9,705,696 B (72.8%)  | 3,633,548 B (27.2%) |
+| 2      | `characterstaticoffset.dbss` | 245,530 B (100.0%)   | 0 B (0.0%)          |
+| 1      | `characterstatic.dbss`       | 6,740,367 B (67.1%)  | 3,298,176 B (32.9%) |
+| 1      | `characterstaticoffset.dbss` | 171,800 B (100.0%)   | 0 B (0.0%)          |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 3             | `202060fc029d`  |
 | 3483   | Layout 3             | `1457284a7365`  |
 | 3482   | Layout 3             | `b25fd9f1471e`  |
 | 3474   | Layout 3             | `b25fd9f1471e`  |
@@ -270,7 +271,7 @@ Every client the doc check read, and the layout its files fit.
 | 1804   | Layout 1             | `b25fd9f1471e`  |
 | 1794   | Layout 1             | `b25fd9f1471e`  |
 | 1790   | Layout 1             | `b25fd9f1471e`  |
-| 1784   | Layout 1             | `b25fd9f1471e`  |
+| 1784   | Layout 1             | `202060fc029d`  |
 | 1774   | Layout 1             | `b25fd9f1471e`  |
 | 1771   | Layout 1             | `b25fd9f1471e`  |
 | 1762   | Layout 1             | `b25fd9f1471e`  |
@@ -614,8 +615,9 @@ The fixed block between `condition_script` and `ai_script`. Earlier versions of 
 | `+0x25`  | u32       | max_mp                          | `1` where the sheet cell is `0` |
 | `+0x29`  | u32       | sub_resource_point              | Non-zero on 80 rows |
 | `+0x2D`  | bytes[16] | unknown_2d                      | Always `0` |
-| `+0x3D`  | f32       | unknown_3d                      | `1.0` on 15,064 rows, else `0`; Stat Body `unknown_20` |
-| `+0x41`  | bytes[8]  | unknown_41                      | Always `0` |
+| `+0x3D`  | f32       | unknown_3d                      | `1.0` on the 15,064 rows whose `max_hp` is `1.0`, else `0`. Stat Body `unknown_20`, see [Stat Block Slots](#stat-block-slots) |
+| `+0x41`  | u32       | mp_regen                        | Always `0`, the `MPRegen` column |
+| `+0x45`  | u32       | unknown_45                      | Always `0` |
 | `+0x49`  | u32       | regen_sub_resource_point        | Non-zero on 75 rows |
 | `+0x4D`  | u32       | active_regen_sub_resource_point | Equal to `regen_sub_resource_point` on every row |
 | `+0x51`  | u32       | unknown_51                      | Non-zero on 13 rows (`1`, `10`, `20`, `100`) |
@@ -624,11 +626,11 @@ The fixed block between `condition_script` and `ai_script`. Earlier versions of 
 | `+0x5D`  | u32       | max_fishing_luck                | Always `5` |
 | `+0x61`  | u32       | max_collection_luck             | Always `5` |
 | `+0x65`  | i64       | max_weight                      | `1` on 14,403 rows, `100000` on 1,178; Stat Body `+0x48` |
-| `+0x6D`  | f32       | unknown_6d                      | Always `1.0`; Stat Body `unknown_50` |
+| `+0x6D`  | f32       | unknown_6d                      | Always `1.0`. Stat Body `unknown_50`, see [Stat Block Slots](#stat-block-slots) |
 | `+0x71`  | u32       | suspension                      | `10` on 12,197 rows, `200` on 2,867 |
-| `+0x75`  | u32[3]    | unknown_75                      | `5, 5, 5` on 9,535 rows, `9, 5, 5` on 1, else `0, 0, 0`; all `0` on client 1784 |
+| `+0x75`  | u32[3]    | unknown_75                      | `5, 5, 5` on 9,535 rows, `9, 5, 5` on 1, else `0, 0, 0`. Either `damage_resistance` or `varied_speed_rate` of Layout 1, see [Stat Block Slots](#stat-block-slots) |
 | `+0x81`  | u32[3]    | max_varied_speed                | Always `10, 10, 10`; attack, movement and casting speed limits as in [servantexperience.dbss](servantexperience_dbss.md) |
-| `+0x8D`  | f32       | unknown_8d                      | `1.0` on 15,064 rows, else `0`; Stat Body `unknown_70` |
+| `+0x8D`  | f32       | unknown_8d                      | Equal to `unknown_3d` on every row. Stat Body `unknown_70` |
 | `+0x91`  | bytes[12] | unknown_91                      | Always `0` |
 | `+0x9D`  | u8        | is_fixed                        | `1` on 4,534 rows |
 | `+0x9E`  | u8        | is_catchedable                  | `1` on 813 rows |
@@ -799,7 +801,8 @@ trying the layout whose Versions clients cover the loaded client first
 | `+0x29`  | u32       | sub_resource_point              |       |
 | `+0x2D`  | bytes[16] | unknown_2d                      |       |
 | `+0x3D`  | f32       | unknown_3d                      |       |
-| `+0x41`  | bytes[8]  | unknown_41                      |       |
+| `+0x41`  | u32       | mp_regen                        |       |
+| `+0x45`  | u32       | unknown_45                      |       |
 | `+0x49`  | u32       | regen_sub_resource_point        |       |
 | `+0x4D`  | u32       | active_regen_sub_resource_point |       |
 | `+0x51`  | u32       | unknown_51                      |       |
@@ -958,8 +961,9 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `+0x26`  | u32       | max_mp                          | |
 | `+0x2A`  | i16       | stun_gauge                      | Non-zero on 4 rows; `StunGauge` |
 | `+0x2C` | u32[5] | sub_resource_point | One 20-byte value in the client's reader; the sheet's `SubResourcePoint` is element 0, elements 1 to 4 are `0` on every row |
-| `+0x40`  | f32       | unknown_3d                      | |
-| `+0x44` | u32[2] | unknown_41 |  |
+| `+0x40`  | f32       | unknown_3d                      | `1.0` on the 9,487 records whose `max_hp` is `1.0`, else `0`. The `HPRegen` slot, see [Stat Block Slots](#stat-block-slots) |
+| `+0x44`  | u32       | mp_regen                        | Always `0`, the `MPRegen` column |
+| `+0x48`  | u32       | unknown_45                      | Always `0` |
 | `+0x4C`  | u32       | regen_sub_resource_point        | |
 | `+0x50`  | u32       | active_regen_sub_resource_point | |
 | `+0x54`  | u32       | unknown_51                      | Always `0` |
@@ -968,13 +972,13 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `+0x60`  | u32       | max_fishing_luck                | |
 | `+0x64`  | u32       | max_collection_luck             | |
 | `+0x68`  | i64       | max_weight                      | |
-| `+0x70`  | f32       | unknown_6d                      | |
+| `+0x70`  | f32       | unknown_6d                      | Always `1.0`. The `ProductionHit` slot of other stat sheets |
 | `+0x74`  | u32       | suspension                      | |
-| `+0x78`  | u32[3]    | unknown_75                      | Always `0` |
-| `+0x84` | u32[3] | unknown_old_84 | Always `0` |
+| `+0x78`  | u32[3]    | damage_resistance               | Always `0`, the `DDamageResistance`, `RDamageResistance` and `MDamageResistance` columns |
+| `+0x84`  | u32[3]    | varied_speed_rate               | Always `0`, the `VariedAttackSpeedRate`, `VariedMoveSpeedRate` and `VariedCastingSpeedRate` columns |
 | `+0x90`  | u32[3]    | max_varied_speed                | |
-| `+0x9C`  | f32       | unknown_8d                      | |
-| `+0xA0` | u32[2] | unknown_91 | Always `0` |
+| `+0x9C`  | f32       | unknown_8d                      | Equal to `unknown_3d` on every record. The `InjuryHPRegen` slot |
+| `+0xA0`  | u32[2]    | unknown_91                      | Always `0` |
 | `+0xA8`  | u8        | is_fixed                        | |
 | `+0xA9`  | u8        | is_catchedable                  | |
 | `+0xAA`  | u8        | unknown_9f                      | |
@@ -1183,15 +1187,56 @@ that is `0` on every row, `repair_resources` is a u64, `is_opti_monster` is a
 u32 holding `0`, `1` or `2`, and `unknown_a8` and two zero runs are u64. These
 fields have the same bytes in Layouts 2 and 3 and hold the same values on
 client 3483, so all three layouts read them this way. The reader also splits
-the stat block (`sub_resource_point` is the first of five u32, `unknown_41`
-and `unknown_91` are two u32 each); the Layout 2 and 3 tables keep their byte
-runs there, the same as the
+the stat block: `sub_resource_point` is the first of five u32 and
+`unknown_91` is two u32. The Layout 2 and 3 tables keep the byte runs of
+`unknown_2d` and `unknown_91`, the same as the
 [experience.bss Stat Body](../bss/experience_bss.md#stat-body-200-bytes).
 
 Sheet columns with no match in the file, such as `DropID`, `ExpectedPrice`,
 `AttackRange`, `ReSpawnType`, `IsEventSpawn` and the combat stat
 columns (`DDD`, `DPV`), are server data: they stay on zero bytes or match no
 offset at all.
+
+### Stat Block Slots
+
+I checked the stat block reads in the game code of client 1784. The client's
+record reader and the loader that fills the same block from the sheets read
+the slots in the same order, and the loader puts these columns there
+(offsets are Layout 1):
+
+| Offset | Field | Column the loader reads into the slot | Client 1784 file |
+| ------ | ----- | ------------------------------------- | ---------------- |
+| `+0x40` | unknown_3d | `HPRegen` (f32) | `1.0` on 9,487 records, `0.0` on 6,217 |
+| `+0x44` | mp_regen | `MPRegen` (i32) | `0` on every record |
+| `+0x48` | unknown_45 | none | `0` on every record |
+| `+0x70` | unknown_6d | `ProductionHit`, stored as at least `1.0`, read from `Pc_Table` and `Servant_Table` only | `1.0` on every record |
+| `+0x78` | damage_resistance | `DDamageResistance`, `RDamageResistance`, `MDamageResistance`, read from `Pc_Table` and `Servant_Table` only | `0` on every record |
+| `+0x84` | varied_speed_rate | `VariedAttackSpeedRate`, `VariedMoveSpeedRate`, `VariedCastingSpeedRate` | `0` on every record |
+| `+0x9C` | unknown_8d | `InjuryHPRegen` (f32) | equal to `unknown_3d` on every record |
+| `+0xA0` | unknown_91 | none | `0` on every record |
+
+Counts are from the 15,704 records of client 1784, all of which have a row in
+the private server's `Character_Table`. That sheet holds `0` in `MPRegen`,
+the three `*DamageResistance` columns and the three `Varied*SpeedRate`
+columns on all 17,471 rows, so `mp_regen`, `damage_resistance` and
+`varied_speed_rate` agree with it on 15,704 of 15,704 records. The values
+alone do not tell these zero columns apart, so the names rest on the game
+code and the value check only does not contradict them.
+
+`HPRegen` is also `0` on every sheet row and `InjuryHPRegen` is `0` or empty,
+but `unknown_3d` and `unknown_8d` hold `1.0` on exactly the 9,487 records
+whose `HP` cell is `0` (stored as `max_hp` `1.0`), so they agree with the
+column on only 6,217 of 15,704 and stay unnamed. On client 3474 the same
+holds: both are `1.0` on exactly the 15,064 records whose `max_hp` is `1.0`.
+`unknown_6d` has no `Character_Table` column. A `0` cell stored as at least
+`1.0` gives the constant `1.0` the file holds, but no sheet value confirms
+it. It is the `unknown_50` of the
+[experience.bss Stat Body](../bss/experience_bss.md#the-constant-fields).
+
+Layouts 2 and 3 have the same block up to `max_weight` (3 bytes lower, without
+`unknown_old_01` and `stun_gauge`), so `mp_regen` carries
+over to `+0x41`, `0` on every record of client 3474. They lack 12 of the bytes before `max_varied_speed`, see
+[Open Questions](#which-12-bytes-do-layouts-2-and-3-lack).
 
 ## `npc_kind` Values
 
@@ -1483,13 +1528,21 @@ Every member has a `characterstatic.dbss` record with `class_type` other than `1
   Bashim, `107` Protty Cave, `185` the Everfrost animals of Rumbling Marni's
   Stone (Square)). None is a [`monstergroup.dbss`](monstergroup_dbss.md) key
   (`1` to `36`).
-- Earlier names: `unknown_00` is the eight flags at `+0x00`, `tag` is `unknown_08`, `unknown_p` is `is_developing_contents`, `unknown_p3` is `character_group`, `unknown_p15` and `unknown_p167` are Character Fields `+0x0F` to `+0x11E` and the strings, `unknown_t23` is `repair_resources`, `unknown_t7` is `unknown_contents_group_hashes_11`, `unknown_tail_f32` is `reset_distance` and `unknown_t1` is `unknown_contents_group_hashes_17`. Later, `fusion_group_key` was `unknown_1b`, `is_canon` `unknown_a1`, `is_important_npc` `unknown_b6`, `is_taming` `unknown_bc`, and `unknown_voice_bank_01` was `unknown_voice_bank_04` (a u8 at `+0x04`); `unknown_contents_group_hashes_02`, `unknown_a9`, `unknown_10a`, `unknown_old_af` and Layout 1 `unknown_2d` are now part of the field before them.
+- Earlier names: `unknown_00` is the eight flags at `+0x00`, `tag` is `unknown_08`, `unknown_p` is `is_developing_contents`, `unknown_p3` is `character_group`, `unknown_p15` and `unknown_p167` are Character Fields `+0x0F` to `+0x11E` and the strings, `unknown_t23` is `repair_resources`, `unknown_t7` is `unknown_contents_group_hashes_11`, `unknown_tail_f32` is `reset_distance` and `unknown_t1` is `unknown_contents_group_hashes_17`. Later, `fusion_group_key` was `unknown_1b`, `is_canon` `unknown_a1`, `is_important_npc` `unknown_b6`, `is_taming` `unknown_bc`, and `unknown_voice_bank_01` was `unknown_voice_bank_04` (a u8 at `+0x04`); `unknown_contents_group_hashes_02`, `unknown_a9`, `unknown_10a`, `unknown_old_af` and Layout 1 `unknown_2d` are now part of the field before them. `unknown_41` is now `mp_regen` and `unknown_45` in every layout, and Layout 1 `unknown_75` and `unknown_old_84` are `damage_resistance` and `varied_speed_rate`.
 
 ## Open Questions
 
 ### What do the remaining flag bytes hold?
 
 The unnamed Character Fields bytes from `+0x9F` to `+0xC2` and the tail bytes `unknown_voice_bank_07`, `unknown_holdable_item_keys_08`, `unknown_contents_group_hashes_11` and `_17` match no `Character_Table` column. Most split by `npc_kind` (`unknown_be` is `1` on exactly the player characters; `unknown_a5`, `unknown_bd` and `unknown_c1` are set only on kind `3`), which points to values the compiler derives from other tables, such as `Servant_Table` for mounts. `unknown_b5` (`1` on 5,725 rows, mostly NPCs) is `1` exactly where the sheet's `TalkAble` is non-zero (15,704 of 15,704 client 1784 rows of `charactersimply.bss`, 16,051 of 16,058 on client 3474), but `TalkAble` holds a talk type (`1` to `3`), so the byte stays unnamed.
+
+### Which 12 bytes do Layouts 2 and 3 lack?
+
+Layout 1 holds `damage_resistance` and `varied_speed_rate` before `max_varied_speed`, both `0` on every record of client 1784. Layouts 2 and 3 have room for one of them, `unknown_75`, which holds `5, 5, 5` on 9,535 rows of client 3474. Of those, 9,488 are records with an `HP` of their own (`max_hp` above `1.0`). The client 1784 developer sheet holds `5` in the three `Varied*SpeedRate` columns on every `Character_Table` row it shares with the client 1784 file, which fits `varied_speed_rate`, but nothing in the client data tells the two apart.
+
+### What do `unknown_3d` and `unknown_8d` hold?
+
+The game code of client 1784 reads `HPRegen` and `InjuryHPRegen` into these slots, but both hold `1.0` on exactly the records whose `HP` cell is `0`, where every sheet row holds `0` (see [Stat Block Slots](#stat-block-slots)). The compiler may write a default stat block for characters without an `HP` of their own, the `1.0` floats of the [experience.bss Stat Body](../bss/experience_bss.md#the-constant-fields), or the client file was compiled from other cells than the private server's sheet.
 
 ### What is `unknown_c7`?
 

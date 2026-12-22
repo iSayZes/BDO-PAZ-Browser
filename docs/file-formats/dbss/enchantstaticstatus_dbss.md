@@ -632,8 +632,8 @@ client's copy. The parser reads them and the browser leaves them out of the
 table.
 
 A weapon fills the lanes it attacks with (Kzarka Gauntlet melee and magic, a
-bow ranged); accessories fill all three alike. The browser shows the highest
-lane.
+bow ranged); accessories fill all three alike. The table shows the highest
+lane. The per-lane fields are under Defense Lanes.
 
 ### Lane Dice (variable: 12 bytes + dice text)
 
@@ -745,6 +745,36 @@ both layouts and leaves `is_cronable` empty on Layout 1.
 | `dice_accuracy+0x85`  | u8           | is_guild_rental         | Matches Layout 2's `is_guild_rental` on every block both clients share |
 | `dice_accuracy+0x86`  | u16          | need_perfect_enchant_stack | |
 | `dice_accuracy+0x88`  | bytes[2]     | unknown_aid_item_ids_04 |       |
+
+## Defense Lanes
+
+The game code of client 1784 adds each lane of `defense` to the stat of its
+attack kind: lane 0 to melee, lane 1 to ranged, lane 2 to magic. Evasion and
+hidden evasion go into the evasion a hit is rolled against, damage reduction
+and hidden damage reduction into the defence. The DP is lane stats 5 and 6,
+without the hidden values.
+
+Most blocks store the same value in all three lanes, but not all. Blocks where
+at least one lane is not 0:
+
+| Value | Lanes differ, client 3537 | Lanes differ, client 1784 | Example (client 3537), melee / ranged / magic |
+| ----- | ------------------------- | ------------------------- | --------------------------------------------- |
+| evasion | 31 of 11,867 | 31 of 9,629 | enchant key 26506 level 10: 30 / 30 / 25 |
+| hidden evasion | 153 of 10,948 | 153 of 8,911 | enchant key 5122 level 14: 55 / 51 / 51 |
+| damage reduction | 50 of 14,970 | 46 of 12,163 | enchant key 26306 level 10: 90 / 90 / 70 |
+| hidden damage reduction | 10 of 4,214 | 7 of 3,648 | enchant key 6158 level 24: 28 / 30 / 30 |
+
+Damage reduction can be below 0 (37 blocks on client 3537, `-1` to `-15`: enchant keys
+8590, 8595, 12175, 12192, 12207 and ten keys from 60020 to 60158) and can end in
+`.5` (35 blocks, `33.5` on enchant key 25326 level 9). The other three values
+are whole and not negative on both clients.
+
+The parser returns every lane as stored, as `evasion_melee`,
+`evasion_ranged`, `evasion_magic` and the same three for `hidden_evasion`,
+`damage_reduction` and `hidden_damage_reduction`. The plain fields
+(`evasion`, ...) and the table hold the highest lane, rounded, which is the
+value of every kind only where the lanes are equal. With negative lanes it is
+the least negative one.
 
 ## The Link From Items
 

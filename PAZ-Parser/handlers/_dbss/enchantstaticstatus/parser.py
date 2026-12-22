@@ -43,8 +43,10 @@ _F32 = struct.Struct("<f")
 # Seven stats, three f32 each (melee, ranged, magic): added damage, the
 # hidden values, AP min, AP max, AP display, damage reduction, evasion.
 _LANE_STATS = struct.Struct("<21f")
-_ADDED_DAMAGE, _AP_MIN, _AP_MAX, _EVASION = 0, 2, 3, 6
+_ADDED_DAMAGE, _AP_MIN, _AP_MAX = 0, 2, 3
 _LANES = 3
+# The attack kinds of the three lanes, in file order. Per-lane fields end in these.
+_LANE_NAMES = ("melee", "ranged", "magic")
 # Stat 1 is three single values, not one per lane: the HiddenMonsterDDD,
 # HiddenMonsterDPV and HiddenPcDDD columns. The client file stores 0 in all.
 _HIDDEN_STAT = 1
@@ -60,8 +62,9 @@ _AFTER_SCRIPT = struct.Struct("<BBII2Bx")
 # stored on attempts that cannot fail.
 FAIL_CANNOT_FAIL, FAIL_SAFE, FAIL_DESTROYED, FAIL_DOWNGRADE = 0, 1, 2, 3
 # Per lane: evasion, hidden evasion, damage reduction, hidden damage reduction.
+# Lane stats 6 and 5 hold the same evasion and damage reduction in every block.
 _DEFENSE = struct.Struct("<4f")
-_HIDDEN_EVASION, _DAMAGE_REDUCTION, _HIDDEN_DAMAGE_REDUCTION = 1, 2, 3
+_DEFENSE_FIELDS = ("evasion", "hidden_evasion", "damage_reduction", "hidden_damage_reduction")
 # The ReservationExtraMaxRate, ReservationExtraGetRate and ReservationSellRate
 # columns (three i32, -1 is an empty cell, empty in every block), then 65
 # bytes: life main and sub type, life stat, group level, the new perfect
@@ -181,9 +184,20 @@ def _read_accuracy(reader: RecordReader) -> int:
     return round(accuracy)
 
 
-def _defense_max(defense: list[tuple[float, ...]], stat: int) -> int:
-    """The highest lane of one tail defense value, rounded."""
-    return round(max(lane[stat] for lane in defense))
+def _defense_fields(defense: list[tuple[float, ...]]) -> dict:
+    """Each defense value per lane as stored (`evasion_melee`, ...), and its
+    highest lane rounded under the plain name.
+
+    The lanes differ on a few blocks (shields, some armour), and damage
+    reduction can be below 0 or end in .5, so only the per-lane fields are
+    exact.
+    """
+    fields: dict = {}
+    for slot, name in enumerate(_DEFENSE_FIELDS):
+        lanes = [lane[slot] for lane in defense]
+        fields[name] = round(max(lanes))
+        fields.update({f"{name}_{lane_name}": value for lane_name, value in zip(_LANE_NAMES, lanes)})
+    return fields
 
 
 def _read_aids_and_footer(reader: RecordReader, layout: BlockLayout) -> dict:
@@ -289,10 +303,7 @@ def _parse_block(data: bytes, layout: BlockLayout, row: dict) -> dict:
         "ap_min": _lane_max(lane_stats, _AP_MIN),
         "ap_max": _lane_max(lane_stats, _AP_MAX),
         "accuracy": accuracy,
-        "evasion": _lane_max(lane_stats, _EVASION),
-        "hidden_evasion": _defense_max(defense, _HIDDEN_EVASION),
-        "damage_reduction": _defense_max(defense, _DAMAGE_REDUCTION),
-        "hidden_damage_reduction": _defense_max(defense, _HIDDEN_DAMAGE_REDUCTION),
+        **_defense_fields(defense),
         # Ships and wagons show it as Max Durability, their HP.
         "max_hp": round(header.max_hp),
         "added_damage": _lane_max(lane_stats, _ADDED_DAMAGE),

@@ -19,6 +19,15 @@ _UNKNOWN_4E_SIZES = {2: 72, 1: 68}
 # Lane stat 1 (the three hidden values), set apart so a swap shows. The client
 # file stores 0 in all of them.
 _HIDDEN_VALUES = (1.0, 2.0, 3.0)
+# The tail defense values (evasion, hidden evasion, damage reduction, hidden
+# damage reduction) of the melee, ranged and magic lanes. Each value differs per
+# lane and damage reduction has a negative and a half lane, as some client
+# blocks do.
+_DEFENSE_LANES = (
+    (16.0, 0.0, 3.0, 5.0),
+    (15.0, 30.0, -2.0, 3.0),
+    (14.0, 29.0, 33.5, 4.0),
+)
 
 
 def _str16(text: str) -> bytes:
@@ -42,7 +51,7 @@ def _block(layout: int) -> bytes:
         + _str16("") + _str16("ITEM_EFFECT();")
         + struct.pack("<BBII2Bx", 1, 3, 1_000_000, 700_000, 1, 0)
         + (_str16("1D5+85") + struct.pack("<f", 0.0)) * 3
-        + struct.pack("<12f", *([0.0] * 12))
+        + struct.pack("<12f", *(value for lane in _DEFENSE_LANES for value in lane))
         + (struct.pack("<I", 1_000_000) if layout == 1 else b"")
         + b"\xff" * 12
         + struct.pack("<BBfBIqHq3fq4i", 15, 0, 0.0, 0, 0, 0, 0, 0, 0.0, 0.0, 0.0, 0, 0, 0, 0, 0)
@@ -70,6 +79,16 @@ def test_each_layout_reads_the_same_block(layout: int) -> None:
     assert record["aid_item_ids"] == [_HAMMER_OF_LOYALTY]
     assert record["is_guild_rental"] is True
     assert (record["hidden_monster_ddd"], record["hidden_monster_dpv"], record["hidden_pc_ddd"]) == _HIDDEN_VALUES
+
+
+@pytest.mark.parametrize("layout", sorted(_UNKNOWN_4E_SIZES))
+def test_defense_values_keep_each_lane(layout: int) -> None:
+    (record,) = parse_enchantstaticstatus_records(*_files(layout))
+
+    for slot, name in enumerate(("evasion", "hidden_evasion", "damage_reduction", "hidden_damage_reduction")):
+        lanes = tuple(record[f"{name}_{lane}"] for lane in ("melee", "ranged", "magic"))
+        assert lanes == tuple(lane[slot] for lane in _DEFENSE_LANES)
+        assert record[name] == round(max(lanes))
 
 
 def test_only_layout_2_stores_is_cronable() -> None:

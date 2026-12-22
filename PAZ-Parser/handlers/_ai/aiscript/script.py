@@ -48,6 +48,8 @@ class AiState:
     cycle: str
     # Other attributes, as written.
     attrs: tuple[tuple[str, str], ...]
+    # Every attribute of the element, as written, in file order.
+    all_attrs: tuple[tuple[str, str], ...]
     # (attribute as written, target state) for the EDGE_ATTRS.
     edges: tuple[tuple[str, str], ...]
     # (phase, node) in file order within each phase: start, tick, end.
@@ -101,6 +103,7 @@ def _state(node: XmlNode, section: str, note: str) -> AiState:
         action=node.attr("action"),
         cycle=node.attr("callcycletime"),
         attrs=attrs,
+        all_attrs=tuple(node.attrs.items()),
         edges=edges,
         steps=_steps(node),
     )

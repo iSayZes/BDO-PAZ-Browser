@@ -2,12 +2,15 @@
 
 The plain fields (`runs`, `transitions`, `reached_from`, ...) are text for tab
 search and CSV; the `_` fields hold the same steps as dicts for the table.
+`_attributes` and `_elements` hold the state as written, for `--json`
+(`elements.py`).
 `_script` is one dict shared by every record, with what belongs to the whole
 script (macros, imports, the characters that run it), so the summary reads it
 on any page.
 """
 from __future__ import annotations
 
+from .elements import step_elements
 from .script import PHASE_END, PHASE_START, PHASE_TICK, AiScript, AiState
 from .steps import STEP_TRANSITION, hp_variables, step_dicts, step_text
 
@@ -43,6 +46,8 @@ def script_records(script: AiScript, strings: dict, users: list[tuple[int, str]]
             "_steps": steps,
             "_edges": [list(edge) for edge in state.edges],
             "_reached_from": sources,
+            "_attributes": dict(state.all_attrs),
+            "_elements": step_elements(state),
             "_script": shared,
         })
     return records

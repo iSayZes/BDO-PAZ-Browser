@@ -210,13 +210,21 @@ def condition_dict(node: XmlNode, hp_vars: frozenset[str], hp_label: str) -> dic
     }
 
 
+def dice_text(value: str) -> str:
+    """`dice 30%`: the chance the transition is taken each time it is checked.
+
+    A value that is not a number (a constant name) stays as written.
+    """
+    return f"dice {value}%" if _NUMBER.fullmatch(value.strip()) else f"dice {value}"
+
+
 def transition_text(step: dict) -> str:
-    """One transition as text: `Attack_SwingL findTarget dice 30 (distance ≤ 450, HP ≤ 70%)`."""
+    """One transition as text: `Attack_SwingL findTarget dice 30% (distance ≤ 450, HP ≤ 70%)`."""
     parts = [f"→ {step['to']}"]
     if step["tag"]:
         parts.append(step["tag"])
     if step["dice"]:
-        parts.append(f"dice {step['dice']}")
+        parts.append(dice_text(step["dice"]))
     if step["extra"]:
         parts.append(step["extra"])
     if step["conditions"]:

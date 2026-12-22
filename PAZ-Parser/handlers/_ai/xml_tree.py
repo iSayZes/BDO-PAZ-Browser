@@ -12,8 +12,10 @@ as written:
   `<changeState>`) is skipped.
 - A repeated attribute keeps its first value.
 
-How the client itself reads the malformed cases is not known; these are the
-browser's rules.
+The game code of client 1784 also keeps the first of a repeated attribute and
+compares names without case. Which element it closes on an unmatched end tag
+is not known (docs/file-formats/other/aiscript_ai.md, How the Game Reads
+Them).
 """
 from __future__ import annotations
 

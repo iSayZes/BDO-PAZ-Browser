@@ -228,13 +228,16 @@ their pages, links to other repo files to GitHub, and `#section` links work
 as on GitHub.
 
 The index opens with the client picker: a graph over every client the docs
-are checked against, newest on the left, of how many docs read it, how many
-have files no documented layout reads and how many are not checked yet. The
-slider over the graph, the version box and the buttons (Newest, and Last
-full check while that is an older client) pick a client.
+are checked against, newest on the left. Each client stacks the docs that
+are fully known on it (green), the docs that read it with an `unknown_*`
+field (red), those whose files no documented layout reads (orange) and those
+not tested (gray), mostly because a pruned test client lacks their archives.
+The height is how many docs the client has. The slider over the graph, the
+version box and the buttons (Newest, and Last full check while that is an
+older client) pick a client.
 The Known, Documented and Fully known tiles and the table's Known column
 then show that client: the layout its files fit with its known share,
-`no layout`, `not in client` or `not checked`. The page opens on the newest
+`no layout`, `not in client` or `not tested`. The page opens on the newest
 client at least 95% of the docs are checked against (`MOST_DOCS` in
 `PAZ-Parser/wiki/client_index.py`), and any other client goes in the URL
 (`index.html?client=2005`).

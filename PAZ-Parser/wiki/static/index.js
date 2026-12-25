@@ -41,7 +41,7 @@
       : W.num(total.known) + " of " + W.num(total.known + total.unknown) + " bytes";
     return '<span title="' + (isEstimate ? "Sizes come from the newest client each layout fits" : "Counted in this client's files") + '">' +
       bytes + " in the files the docs read on client " + PazClients.client() + "</span>" +
-      (PazClients.unchecked() ? ', <span class="sum-warn">' + PazClients.unchecked() + " docs not checked yet</span>" : "");
+      (PazClients.unchecked() ? ', <span class="sum-warn">' + PazClients.unchecked() + " docs not tested (files not downloaded)</span>" : "");
   }
 
   function megabytes(bytes) { return (bytes / 1e6).toFixed(1); }
@@ -95,7 +95,7 @@
   var STATE_CELLS = {
     nofile: '<span class="muted" title="None of the doc\'s files is in this client">not in client</span>',
     nolayout: '<span class="known-nolayout" title="The files are in this client, no layout of the doc reads them">no layout</span>',
-    unchecked: '<span class="muted" title="The doc is not checked against this client yet">not checked</span>'
+    unchecked: '<span class="muted" title="No result for this client: the doc check has not read its files, mostly because their archives are not downloaded">not tested</span>'
   };
 
   function knownCell(f, found) {

@@ -48,7 +48,7 @@ _BODY = """<main class="page">
       <tbody></tbody>
     </table>
   </div>
-  <p class="foot">Built from <code>docs/documented-formats.md</code> and <code>docs/file-formats/</code>. Known counts the bytes of the layout the picked client's files fit, every record included, in the newest client that layout fits. A doc without Versions counts its fixed-size fields, each structure once, and stays out of the total. Each share's tooltip says which.</p>
+  <p class="foot">Built from <code>docs/documented-formats.md</code> and <code>docs/file-formats/</code>. Known counts the bytes of the picked client's files, every record included. Where they were not counted, those of the newest client the layout fits stand in. A doc without Versions counts its fixed-size fields, each structure once, and stays out of the total. Each share's tooltip says which.</p>
 </main>"""
 
 

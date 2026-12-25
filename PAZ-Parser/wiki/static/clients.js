@@ -13,12 +13,26 @@ var PazClients = (function () {
   var results = {};
   // Per page the [known, unknown] bytes on each client of the axis, null where they were not counted.
   var bytes = {};
-  var counts = AXIS.map(function () { return { reads: 0, nolayout: 0, nofile: 0, unchecked: 0 }; });
+  // Docs per client. `known` and `unknown` split the docs that read it by whether their layout has an unknown_* field.
+  var counts = AXIS.map(function () { return { known: 0, unknown: 0, nolayout: 0, nofile: 0, unchecked: 0 }; });
+  // The graph's areas, from the bottom up.
+  var STACK = ["known", "unknown", "nolayout", "unchecked"];
   var selected = 0;
   var onChange = function () {};
 
   function byId(id) { return document.getElementById(id); }
   function stateOf(code) { return STATES[code] || "reads"; }
+
+  function hasUnknownField(page, layout) {
+    var size = CLIENTS.docs[page].sizes[layout];
+    return !size || size[3];
+  }
+
+  function kindOf(page, code) {
+    var state = stateOf(code);
+    if (state !== "reads") return state;
+    return hasUnknownField(page, code) ? "unknown" : "known";
+  }
 
   function decode() {
     pages.forEach(function (page) {
@@ -31,7 +45,7 @@ var PazClients = (function () {
       CLIENTS.docs[page].bytes.forEach(function (run) {
         for (var i = 0; i < run[0]; i++) bytes[page].push(run.length > 1 ? [run[1], run[2]] : null);
       });
-      codes.forEach(function (code, index) { counts[index][stateOf(code)]++; });
+      codes.forEach(function (code, index) { counts[index][kindOf(page, code)]++; });
     });
   }
 
@@ -78,10 +92,11 @@ var PazClients = (function () {
   function graph() {
     function y(n) { return (GRAPH_HEIGHT * (1 - n / pages.length)).toFixed(2); }
     var width = Math.max(AXIS.length - 1, 1);
+    // The docs of a client in the first `n` areas of the stack.
+    function below(count, n) { return STACK.slice(0, n).reduce(function (sum, kind) { return sum + count[kind]; }, 0); }
+    function edge(n) { return function (count) { return y(below(count, n)); }; }
     return '<svg viewBox="0 0 ' + width + " " + GRAPH_HEIGHT + '" preserveAspectRatio="none" aria-hidden="true">' +
-      area("reads", function () { return y(0); }, function (c) { return y(c.reads); }) +
-      area("nolayout", function (c) { return y(c.reads); }, function (c) { return y(c.reads + c.nolayout); }) +
-      area("unchecked", function (c) { return y(c.reads + c.nolayout); }, function (c) { return y(c.reads + c.nolayout + c.unchecked); }) +
+      STACK.map(function (kind, i) { return area(kind, edge(i), edge(i + 1)); }).join("") +
       "</svg>";
   }
 
@@ -110,13 +125,14 @@ var PazClients = (function () {
   function renderSelected() {
     var count = counts[selected], client = AXIS[selected], slider = byId("cpSlider");
     slider.value = selected;
-    slider.setAttribute("aria-valuetext", "Client " + client + ", " + count.reads + " of " + pages.length + " docs read it");
+    slider.setAttribute("aria-valuetext", "Client " + client + ", " + (count.known + count.unknown) + " of " + pages.length + " docs read it, " + count.known + " fully known");
     byId("cpInput").value = client;
     byId("cpCounts").innerHTML =
-      countText("reads", count.reads, count.reads === 1 ? "doc reads it" : "docs read it") +
+      countText("known", count.known, "fully known") +
+      countText("unknown", count.unknown, "with unknown fields") +
       countText("nolayout", count.nolayout, "no documented layout") +
       countText("nofile", count.nofile, "not in this client") +
-      countText("unchecked", count.unchecked, "not checked yet");
+      countText("unchecked", count.unchecked, "not tested (files not downloaded)");
     document.querySelectorAll("#clientPicker button[data-client]").forEach(function (btn) {
       btn.classList.toggle("active", Number(btn.dataset.client) === client);
     });

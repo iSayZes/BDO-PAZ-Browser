@@ -67,7 +67,7 @@ class TextRef:
     """The string a string-table index points to, stored on the record under `field`.
 
     `column` is None to keep the string off the table. `lookup` names the
-    string (a GAME sheet key to its LOC text); its column follows.
+    string (a GAME sheet key to its LOC text) and has its own column.
     """
 
     field: str

@@ -1,0 +1,35 @@
+{
+  "columns": {
+    "list": "Liste",
+    "instanceType": "Instanztyp",
+    "instanceMode": "Instanzmodus",
+    "ranking": "Platzierung",
+    "tier": "Rang",
+    "tierIcon": "Symbol",
+    "tierName": "Rangname",
+    "rankPoint": "Rangpunkte",
+    "tierPoint": "Stufenpunkte",
+    "addTierPoint": "Zusätzliche Stufenpunkte",
+    "sessionPoint": "Sitzungspunkte",
+    "rewardSilver": "Silber",
+    "tournamentWinPoint": "Punkte für Turniersieg",
+    "restoreBonusPoint": "Bonuspunkte für Wiederherstellung",
+    "championPoint": "Championpunkte",
+    "rivalWinPoint": "Punkte für Rivalensieg",
+    "rivalDirectKillPoint": "Punkte für direkten Rivalen-Kill",
+    "rivalTierGap": "Rivalen-Rangabstand",
+    "tournamentKillPoint": "Punkte pro Turnier-Kill",
+    "rewardItems": "Belohnungsgegenstände",
+    "tierParams": "Rangparameter",
+    "sessionParams": "Sitzungsparameter"
+  },
+  "kinds": {
+    "modeOption": "Modusoption",
+    "tierPoint": "Platzierungspunkte",
+    "tierCheck": "Rangprüfung",
+    "tier": "Rang"
+  },
+  "meta": {
+    "count": "{count} Zeilen"
+  }
+}

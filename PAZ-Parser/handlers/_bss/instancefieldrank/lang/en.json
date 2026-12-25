@@ -1,0 +1,35 @@
+{
+  "columns": {
+    "list": "List",
+    "instanceType": "Instance Type",
+    "instanceMode": "Instance Mode",
+    "ranking": "Placement",
+    "tier": "Tier",
+    "tierIcon": "Icon",
+    "tierName": "Tier Name",
+    "rankPoint": "Rank Points",
+    "tierPoint": "Tier Points",
+    "addTierPoint": "Added Tier Points",
+    "sessionPoint": "Session Points",
+    "rewardSilver": "Silver",
+    "tournamentWinPoint": "Tournament Win Points",
+    "restoreBonusPoint": "Restore Bonus Points",
+    "championPoint": "Champion Points",
+    "rivalWinPoint": "Rival Win Points",
+    "rivalDirectKillPoint": "Rival Direct Kill Points",
+    "rivalTierGap": "Rival Tier Gap",
+    "tournamentKillPoint": "Tournament Kill Points",
+    "rewardItems": "Reward Items",
+    "tierParams": "Tier Parameters",
+    "sessionParams": "Session Parameters"
+  },
+  "kinds": {
+    "modeOption": "Mode Option",
+    "tierPoint": "Placement Points",
+    "tierCheck": "Tier Check",
+    "tier": "Tier"
+  },
+  "meta": {
+    "count": "{count} rows"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "courseKey": "Clave de recorrido",
+    "start": "Posición inicial",
+    "destination": "Posición de destino",
+    "nodes": "Nodos"
+  },
+  "offsetColumns": {
+    "courseKey": "Clave de recorrido",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} circuitos de carreras"
+  }
+}

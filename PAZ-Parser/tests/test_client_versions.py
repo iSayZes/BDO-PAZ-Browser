@@ -30,6 +30,7 @@ from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.instancedungeonskillinfo.parser import LAYOUTS as INSTANCEDUNGEONSKILLINFO_LAYOUTS
 from _bss.instancefieldmapinfo.parser import LAYOUTS as INSTANCEFIELDMAPINFO_LAYOUTS
+from _bss.instancefieldrank.layouts import LAYOUTS as INSTANCEFIELDRANK_LAYOUTS
 from _bss.itemexchangesource.parser import LAYOUTS as ITEMEXCHANGESOURCE_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
@@ -65,7 +66,9 @@ from _dbss.guildmanufacture.parser import LAYOUTS as GUILDMANUFACTURE_LAYOUTS
 from _dbss.guildquest.parser import LAYOUTS as GUILDQUEST_LAYOUTS, parse_guildquest_records
 from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
 from _dbss.houseworking.parser import LAYOUTS as HOUSEWORKING_LAYOUTS
+from _dbss.instancedungeonpc.parser import LAYOUTS as INSTANCEDUNGEONPC_LAYOUTS
 from _dbss.instancefieldreward.parser import LAYOUTS as INSTANCEFIELDREWARD_LAYOUTS
+from _dbss.instancefieldscript.parser import LAYOUTS as INSTANCEFIELDSCRIPT_LAYOUTS
 from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
@@ -81,6 +84,7 @@ from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
 from _dbss.quest.layouts import LAYOUTS as QUEST_LAYOUTS
+from _dbss.racecourse.parser import LAYOUTS as RACECOURSE_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
 from _dbss.servantexperience.parser import LAYOUTS as SERVANTEXPERIENCE_LAYOUTS
 from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS
@@ -128,6 +132,7 @@ _HANDLER_LAYOUTS = {
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
     "instancedungeonskillinfo.bss": INSTANCEDUNGEONSKILLINFO_LAYOUTS,
     "instancefieldmapinfo.bss": INSTANCEFIELDMAPINFO_LAYOUTS,
+    "instancefieldrank.bss": INSTANCEFIELDRANK_LAYOUTS,
     "itemexchangesource.bss": ITEMEXCHANGESOURCE_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
@@ -162,7 +167,9 @@ _HANDLER_LAYOUTS = {
     "guildquest.dbss": GUILDQUEST_LAYOUTS,
     "houseinforeceipe.dbss": HOUSEINFORECEIPE_LAYOUTS,
     "houseworking.dbss": HOUSEWORKING_LAYOUTS,
+    "instancedungeonpc.dbss": INSTANCEDUNGEONPC_LAYOUTS,
     "instancefieldreward.dbss": INSTANCEFIELDREWARD_LAYOUTS,
+    "instancefieldscript.dbss": INSTANCEFIELDSCRIPT_LAYOUTS,
     "intimacyrelation.dbss": INTIMACYRELATION_LAYOUTS,
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
@@ -178,6 +185,7 @@ _HANDLER_LAYOUTS = {
     "petexp.dbss": PETEXP_LAYOUTS,
     "plantzone.dbss": PLANTZONE_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
+    "racecourse.dbss": RACECOURSE_LAYOUTS,
     "servantbuff.dbss": SERVANTBUFF_LAYOUTS,
     "servantexperience.dbss": SERVANTEXPERIENCE_LAYOUTS,
     "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,

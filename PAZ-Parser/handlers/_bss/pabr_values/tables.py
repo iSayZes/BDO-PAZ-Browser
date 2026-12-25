@@ -35,6 +35,7 @@ from .enchantshop_tables import ENCHANT_SHOP_TABLES
 from .greatsea_tables import GREAT_SEA_TABLES
 from .guild_tables import GUILD_TABLES
 from .hardcore_tables import HARDCORE_TABLES
+from .instancefield_tables import INSTANCE_FIELD_TABLES
 from .item_tables import ITEM_TABLES
 from .lifeskill_tables import LIFE_SKILL_TABLES
 from .majorsiege_tables import MAJOR_SIEGE_TABLES
@@ -264,6 +265,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *ROSE_WAR_TABLES,
     *GUILD_TABLES,
     *HARDCORE_TABLES,
+    *INSTANCE_FIELD_TABLES,
     *PVP_TABLES,
     *OCEAN_SIEGE_TABLES,
     *EDANIA_TABLES,

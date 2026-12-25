@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "instanceType": "인스턴스 타입",
+    "instanceMode": "인스턴스 모드",
+    "stage": "단계",
+    "name": "이름",
+    "shortName": "짧은 이름",
+    "energyCost": "기운 소모",
+    "knowledge": "클리어 필요 지식",
+    "open": "개방",
+    "directEntry": "직접 입장",
+    "coupon": "입장 쿠폰"
+  },
+  "offsetColumns": {
+    "instanceType": "인스턴스 타입",
+    "instanceMode": "인스턴스 모드",
+    "stage": "단계",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "단계 {count}개"
+  }
+}

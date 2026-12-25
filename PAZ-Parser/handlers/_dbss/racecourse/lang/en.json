@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "courseKey": "Course Key",
+    "start": "Start Position",
+    "destination": "Destination Position",
+    "nodes": "Nodes"
+  },
+  "offsetColumns": {
+    "courseKey": "Course Key",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} race courses"
+  }
+}

@@ -135,6 +135,7 @@ from .itemtradegroupfromnpc.parser import parse_itemtradegroupfromnpc_records
 from .growthpasspointshop.handler import GrowthPassPointShopHandler, growth_pass_point_shop_offset_handler
 from .producttool.handler import ProductToolHandler, product_tool_offset_handler
 from .instancedungeoninfo.handler import InstanceDungeonInfoHandler, instance_dungeon_info_offset_handler
+from .instancedungeonpc.handler import InstanceDungeonPcHandler, instance_dungeon_pc_offset_handler
 from .instancedungeonskillstatic.handler import (
     InstanceDungeonSkillStaticHandler,
     instance_dungeon_skill_static_offset_handler,
@@ -180,6 +181,7 @@ from .restrictcontentsregion.handler import (
     restrict_contents_region_offset_handler,
 )
 from .instancefieldreward.handler import InstanceFieldRewardHandler, instance_field_reward_offset_handler
+from .instancefieldscript.handler import InstanceFieldScriptHandler, instance_field_script_offset_handler
 from .eventcategory.handler import EventCategoryHandler, event_category_offset_handler
 from .greatseaevent.handler import GreatSeaEventHandler, great_sea_event_offset_handler
 from .guildmanufacture.handler import GuildManufactureHandler, guild_manufacture_offset_handler
@@ -257,6 +259,7 @@ from .form.handler import FormHandler, form_offset_handler
 from .marblegamediceitemgroup.handler import MarbleDiceItemGroupHandler, marble_dice_item_group_offset_handler
 from .marblegamediceitemkey.handler import MarbleDiceItemKeyHandler, marble_dice_item_key_offset_handler
 from .moonblessingss.handler import MoonBlessingHandler
+from .racecourse.handler import RaceCourseHandler, race_course_offset_handler
 from .seasonpass.handler import SeasonPassHandler, season_pass_offset_handler
 from .seasonreward.handler import SeasonRewardHandler, season_reward_offset_handler
 from .skillawakeningability.handler import SkillAwakeningAbilityHandler, skill_awakening_ability_offset_handler
@@ -368,6 +371,8 @@ def register_dbss_handlers() -> None:
     register_handler("restrictcontentsregion.dbss", RestrictContentsRegionHandler())
     register_handler("instancefieldrewardoffset.dbss", instance_field_reward_offset_handler())
     register_handler("instancefieldreward.dbss", InstanceFieldRewardHandler())
+    register_handler("instancefieldscriptoffset.dbss", instance_field_script_offset_handler())
+    register_handler("instancefieldscript.dbss", InstanceFieldScriptHandler())
     register_handler("eventcategoryoffset.dbss", event_category_offset_handler())
     register_handler("eventcategory.dbss", EventCategoryHandler())
     register_handler("greatseaeventoffset.dbss", great_sea_event_offset_handler())
@@ -422,6 +427,8 @@ def register_dbss_handlers() -> None:
     register_handler("producttool.dbss", ProductToolHandler())
     register_handler("instancedungeoninfooffset.dbss", instance_dungeon_info_offset_handler())
     register_handler("instancedungeoninfo.dbss", InstanceDungeonInfoHandler())
+    register_handler("instancedungeonpcoffset.dbss", instance_dungeon_pc_offset_handler())
+    register_handler("instancedungeonpc.dbss", InstanceDungeonPcHandler())
     register_handler("instancedungeonskillstaticoffset.dbss", instance_dungeon_skill_static_offset_handler())
     register_handler("instancedungeonskillstatic.dbss", InstanceDungeonSkillStaticHandler())
     register_handler("maincategoryoffset.dbss", main_category_offset_handler())
@@ -623,6 +630,8 @@ def register_dbss_handlers() -> None:
     register_handler("marblegamediceitemkeyoffset.dbss", marble_dice_item_key_offset_handler())
     register_handler("marblegamediceitemkey.dbss", MarbleDiceItemKeyHandler())
     register_handler("moonblessingss.dbss", MoonBlessingHandler())
+    register_handler("racecourse.dbss", RaceCourseHandler())
+    register_handler("racecourseoffset.dbss", race_course_offset_handler())
     register_handler("seasonpass.dbss", SeasonPassHandler())
     register_handler("seasonpassoffset.dbss", season_pass_offset_handler())
     register_handler("seasonreward.dbss", SeasonRewardHandler())

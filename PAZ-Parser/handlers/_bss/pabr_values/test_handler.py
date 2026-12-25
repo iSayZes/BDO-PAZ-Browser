@@ -356,7 +356,12 @@ def _case(value_table: ValueTable) -> HandlerCase:
     )
 
 
-CASES = {value_table.file_name: _case(value_table) for value_table in VALUE_TABLES}
+def _is_live(value_table: ValueTable) -> bool:
+    """Whether the live client ships the file: a table with closed client ranges has no fixture."""
+    return not value_table.clients or any(span.last is None for span in value_table.clients)
+
+
+CASES = {value_table.file_name: _case(value_table) for value_table in VALUE_TABLES if _is_live(value_table)}
 _RESULTS: dict[str, HandlerResult] = {}
 
 
@@ -396,7 +401,7 @@ def _named_values(value_table: ValueTable) -> list[tuple[str, NameLookup]]:
 
 
 @pytest.mark.parametrize(
-    "name", [name for name in _TABLES if _lookup_fields(name) and name not in _RETIRED_KEYS]
+    "name", [name for name in CASES if _lookup_fields(name) and name not in _RETIRED_KEYS]
 )
 def test_every_key_has_a_loc_name(name: str) -> None:
     """Every key but `0` (no character on a gimmick sanctum) has a name."""

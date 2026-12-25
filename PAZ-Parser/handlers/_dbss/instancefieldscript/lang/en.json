@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "instanceType": "Instance Type",
+    "instanceMode": "Instance Mode",
+    "stage": "Stage",
+    "name": "Name",
+    "shortName": "Short Name",
+    "energyCost": "Energy Cost",
+    "knowledge": "Knowledge to Clear",
+    "open": "Open",
+    "directEntry": "Direct Entry",
+    "coupon": "Entry Coupons"
+  },
+  "offsetColumns": {
+    "instanceType": "Instance Type",
+    "instanceMode": "Instance Mode",
+    "stage": "Stage",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} stages"
+  }
+}

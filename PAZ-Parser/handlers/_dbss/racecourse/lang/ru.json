@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "courseKey": "Ключ трассы",
+    "start": "Начальная позиция",
+    "destination": "Позиция финиша",
+    "nodes": "Узлы"
+  },
+  "offsetColumns": {
+    "courseKey": "Ключ трассы",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Скаковых трасс: {count}"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "columns": {
+    "list": "Lista",
+    "instanceType": "Tipo de instancia",
+    "instanceMode": "Modo de instancia",
+    "ranking": "Posición",
+    "tier": "Grado",
+    "tierIcon": "Icono",
+    "tierName": "Nombre del grado",
+    "rankPoint": "Puntos de rango",
+    "tierPoint": "Puntos de grado",
+    "addTierPoint": "Puntos de grado añadidos",
+    "sessionPoint": "Puntos de sesión",
+    "rewardSilver": "Plata",
+    "tournamentWinPoint": "Puntos por ganar el torneo",
+    "restoreBonusPoint": "Puntos extra de restauración",
+    "championPoint": "Puntos de campeón",
+    "rivalWinPoint": "Puntos por victoria de rival",
+    "rivalDirectKillPoint": "Puntos por muerte directa de rival",
+    "rivalTierGap": "Diferencia de grado del rival",
+    "tournamentKillPoint": "Puntos por muerte en torneo",
+    "rewardItems": "Objetos de recompensa",
+    "tierParams": "Parámetros de grado",
+    "sessionParams": "Parámetros de sesión"
+  },
+  "kinds": {
+    "modeOption": "Opción de modo",
+    "tierPoint": "Puntos por posición",
+    "tierCheck": "Comprobación de grado",
+    "tier": "Grado"
+  },
+  "meta": {
+    "count": "{count} filas"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "courseKey": "코스 키",
+    "start": "시작 위치",
+    "destination": "도착 위치",
+    "nodes": "거점"
+  },
+  "offsetColumns": {
+    "courseKey": "코스 키",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "경주 코스 {count}개"
+  }
+}

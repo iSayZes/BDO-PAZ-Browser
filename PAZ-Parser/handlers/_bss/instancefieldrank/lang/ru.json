@@ -1,0 +1,35 @@
+{
+  "columns": {
+    "list": "Список",
+    "instanceType": "Тип инстанса",
+    "instanceMode": "Режим инстанса",
+    "ranking": "Место",
+    "tier": "Ранг",
+    "tierIcon": "Значок",
+    "tierName": "Название ранга",
+    "rankPoint": "Очки ранга",
+    "tierPoint": "Очки за место",
+    "addTierPoint": "Доп. очки ранга",
+    "sessionPoint": "Очки сессии",
+    "rewardSilver": "Серебро",
+    "tournamentWinPoint": "Очки за победу в турнире",
+    "restoreBonusPoint": "Бонусные очки восстановления",
+    "championPoint": "Очки чемпиона",
+    "rivalWinPoint": "Очки за победу соперника",
+    "rivalDirectKillPoint": "Очки за убийство соперника",
+    "rivalTierGap": "Разница рангов соперника",
+    "tournamentKillPoint": "Очки за убийство в турнире",
+    "rewardItems": "Предметы награды",
+    "tierParams": "Параметры ранга",
+    "sessionParams": "Параметры сессии"
+  },
+  "kinds": {
+    "modeOption": "Настройка режима",
+    "tierPoint": "Очки за место",
+    "tierCheck": "Проверка ранга",
+    "tier": "Ранг"
+  },
+  "meta": {
+    "count": "Строк: {count}"
+  }
+}

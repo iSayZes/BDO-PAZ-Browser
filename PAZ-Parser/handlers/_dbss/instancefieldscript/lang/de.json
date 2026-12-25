@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "instanceType": "Instanztyp",
+    "instanceMode": "Instanzmodus",
+    "stage": "Stufe",
+    "name": "Name",
+    "shortName": "Kurzname",
+    "energyCost": "Energiekosten",
+    "knowledge": "Wissen zum Abschließen",
+    "open": "Offen",
+    "directEntry": "Direkter Zugang",
+    "coupon": "Zugangsgutscheine"
+  },
+  "offsetColumns": {
+    "instanceType": "Instanztyp",
+    "instanceMode": "Instanzmodus",
+    "stage": "Stufe",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Stufen"
+  }
+}

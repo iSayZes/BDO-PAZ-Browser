@@ -228,6 +228,7 @@ from .uiskilltreelayout.parser import SKILL_TREE_FILES
 from .contentsschedulerss.handler import ContentsSchedulerHandler
 from .employeejobslotstaticstatus.handler import EmployeeJobSlotHandler
 from .instancefieldcommon.handler import InstanceFieldCommonHandler
+from .instancefieldrank.handler import InstanceFieldRankHandler
 from .instancefieldranking.handler import InstanceFieldRankingHandler
 from .instancefieldrankingmanage.handler import InstanceFieldRankingManageHandler
 from .instancespawninfo.handler import InstanceSpawnInfoHandler
@@ -514,6 +515,7 @@ def register_bss_handlers() -> None:
     register_handler("contentsschedulerss.bss", ContentsSchedulerHandler())
     register_handler("employeejobslotstaticstatus.bss", EmployeeJobSlotHandler())
     register_handler("instancefieldcommon.bss", InstanceFieldCommonHandler())
+    register_handler("instancefieldrank.bss", InstanceFieldRankHandler())
     register_handler("instancefieldranking.bss", InstanceFieldRankingHandler())
     register_handler("instancefieldrankingmanage.bss", InstanceFieldRankingManageHandler())
     register_handler("instancespawninfo.bss", InstanceSpawnInfoHandler())

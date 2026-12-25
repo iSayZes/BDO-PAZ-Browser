@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "instanceType": "Тип инстанса",
+    "instanceMode": "Режим инстанса",
+    "stage": "Уровень",
+    "name": "Название",
+    "shortName": "Краткое название",
+    "energyCost": "Расход энергии",
+    "knowledge": "Знания для прохождения",
+    "open": "Открыто",
+    "directEntry": "Прямой вход",
+    "coupon": "Купоны для входа"
+  },
+  "offsetColumns": {
+    "instanceType": "Тип инстанса",
+    "instanceMode": "Режим инстанса",
+    "stage": "Уровень",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Уровней: {count}"
+  }
+}

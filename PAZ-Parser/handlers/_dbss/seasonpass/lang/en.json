@@ -8,6 +8,11 @@
     "changedTitle": "Changed Title",
     "changedDescription": "Changed Description"
   },
+  "offsetColumns": {
+    "passNo": "No.",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
   "meta": {
     "count": "{count} pass rows"
   }

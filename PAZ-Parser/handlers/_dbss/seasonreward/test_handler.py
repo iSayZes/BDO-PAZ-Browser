@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_models import PazEntry
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -16,12 +17,24 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import offset_row_problems
 
-from .parser import FILE_NAME, parse_seasonreward_records
+from .handler import season_reward_offset_handler
+from .parser import FILE_NAME, OFFSET_FILE, parse_seasonreward_records, parse_seasonrewardoffset_rows
 
 
 # The repeatable season of panel_window_seasonreward_all.luac (`_seasonNoRewardRepeatable`).
 _REPEATABLE_SEASON = 254
+
+_OFFSET_ENTRY = PazEntry(
+    archive_name="",
+    internal_path=f"gamecommondata/binary/{OFFSET_FILE}",
+    offset=0,
+    compressed_size=0,
+    uncompressed_size=0,
+    compression_type=0,
+    encryption_type=0,
+)
 
 CASE = HandlerCase(
     handler_name=FILE_NAME,
@@ -98,3 +111,27 @@ def test_a_reward_count_past_the_file_raises() -> None:
     row = struct.pack("<B", 1) + _text("") + _text("") + struct.pack("<I", 4)
     with pytest.raises(ValueError, match="runs past the end"):
         parse_seasonreward_records(struct.pack("<I", 1) + row)
+
+
+def _season(season_no: int, items: list[int]) -> bytes:
+    return struct.pack("<B", season_no) + _text("NAME") + _text("DESC") + struct.pack(f"<{len(items) + 1}I", len(items), *items)
+
+
+def _offset_file(*rows: tuple[int, int, int]) -> bytes:
+    return struct.pack("<I", len(rows)) + b"".join(struct.pack("<III", *row) for row in rows)
+
+
+def test_offset_rows_point_at_their_rows() -> None:
+    first, second = _season(1, [11]), _season(254, [])
+    data = struct.pack("<I", 2) + first + second
+    start = 4
+    index = _offset_file((1, start, len(first)), (254, start + len(first), len(second)))
+
+    assert not offset_row_problems(data, parse_seasonrewardoffset_rows(index), struct.Struct("<B"))
+    records = season_reward_offset_handler().get_records(index, _OFFSET_ENTRY, {})
+    assert records[1] == {"season_no": 254, "data_offset": start + len(first), "data_size": len(second)}
+
+
+def test_an_offset_count_past_the_file_raises() -> None:
+    with pytest.raises(ValueError, match="declares 2 rows"):
+        parse_seasonrewardoffset_rows(struct.pack("<I", 2) + bytes(12))

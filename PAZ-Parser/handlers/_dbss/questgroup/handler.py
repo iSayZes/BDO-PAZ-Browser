@@ -8,12 +8,18 @@ from bdo_preview import PreviewHandler
 from _common.html import Column, e, sort_keys, table, text_list_cell
 from _common.lang import handler_text, load_handler_strings
 from _common.loc import is_loc_loaded, loc_lookup, strip_pa_tags
+from _common.offset_table import OffsetTableHandler, keyed_offset_handler
 from _common.quest.quest import quest_title
-from .parser import parse_questgroup_records
+from .parser import parse_questgroup_records, parse_questgroupoffset_rows
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _LIST_PREVIEW_ITEMS = 8
+
+
+def quest_group_offset_handler() -> OffsetTableHandler:
+    """`questgroupoffset.dbss` of clients up to 2059: where each group's record sits."""
+    return keyed_offset_handler(_LANG_DIR, parse_questgroupoffset_rows, "group_id", "groupId")
 
 
 def _group_name_en(group_id: int) -> str:

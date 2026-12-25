@@ -13,10 +13,12 @@ from __future__ import annotations
 import struct
 
 from _common.counted_rows import read_counted_records, read_counted_u32s
+from _common.pabr_offset import PabrOffsetRow, parse_bare_u32_offset_rows
 from _common.record_reader import RecordReader
 
 
 FILE_NAME = "seasonreward.dbss"
+OFFSET_FILE = "seasonrewardoffset.dbss"
 KEY_FIELD = "season_no"
 
 _SEASON_NO = struct.Struct("<B")
@@ -35,3 +37,8 @@ def _read_row(reader: RecordReader) -> dict:
 def parse_seasonreward_records(data: bytes) -> list[dict]:
     """Every row in file order. Raises ValueError when a row runs past the file or the rows end early."""
     return read_counted_records(data, _read_row, FILE_NAME)
+
+
+def parse_seasonrewardoffset_rows(data: bytes) -> list[PabrOffsetRow]:
+    """Every index row. Raises ValueError on a count the file cannot hold."""
+    return parse_bare_u32_offset_rows(data)

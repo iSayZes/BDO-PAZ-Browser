@@ -8,6 +8,11 @@
     "changedTitle": "Изменённое название",
     "changedDescription": "Изменённое описание"
   },
+  "offsetColumns": {
+    "passNo": "№",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
   "meta": {
     "count": "Строк подписки: {count}"
   }

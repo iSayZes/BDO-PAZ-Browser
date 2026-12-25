@@ -30,8 +30,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `alchemycharge.dbss` | Alchemy stone recharge materials: per stone type group, rows of (stone type, material item ID, durability points) | [alchemycharge](file-formats/dbss/alchemycharge_dbss.md) | 2 | 1 |
 | `alchemychargeoffset.dbss` | Index into `alchemycharge.dbss`, same groups, maps (stone type, item ID) → offset/size | [alchemycharge](file-formats/dbss/alchemycharge_dbss.md) | 2 | 1 |
 | `alchemystatdata.bss` | PABR Alchemy Mastery table: per 50 mastery, max products chance, Imperial Delivery extra profit and the extra item chance with its special and rare shares | [masterystatdata](file-formats/bss/masterystatdata_bss.md) | 4 | 0 |
-| `alchemystatus.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `alchemystatusoffset.dbss` | Empty offset companion for `alchemystatus.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `alchemystatus.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `alchemystatusoffset.dbss` | Empty offset companion for `alchemystatus.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `alchemystonechange.dbss` | Growth recipes for alchemy stones, Hearts and Totems of the Sea: item, material item and count, inline `getLifeLevel` condition, result item | [alchemystonechange](file-formats/dbss/alchemystonechange_dbss.md) | 2 | 1 |
 | `alchemystonechangeoffset.dbss` | Index into `alchemystonechange.dbss`, maps item ID → offset/size | [alchemystonechange](file-formats/dbss/alchemystonechange_dbss.md) | 2 | 1 |
 | `alchemyupgrade.dbss` | Alchemy stone Polishing materials: per stone type group, rows of (stone type, material item ID, EXP per material as percent x 10,000) | [alchemyupgrade](file-formats/dbss/alchemyupgrade_dbss.md) | 1 | 1 |
@@ -75,8 +75,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `bossmonsterhpsyncstaticstatus.bss` | Three boss characters with a world sector box and two unknown numbers (Garmoth, Gift Box, Baby Vell) | [bossmonsterhpsyncstaticstatus](file-formats/bss/bossmonsterhpsyncstaticstatus_bss.md) | 2 | 0 |
 | `branchquest.bss` | PABR crossroad quest groups: per group the quest that opens the crossroad, the crossroad choices and a later quest, as 9-byte rows of group key, quest chain, quest ID and role | [branchquest](file-formats/bss/branchquest_bss.md) | 1 | 0 |
 | `buff.dbss` | Master buff table, internal Korean names, level, effect type, ten parameters, duration, icon and description | [buff](file-formats/dbss/buff_dbss.md) | 7 | 2 |
-| `buffcondition.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `buffconditionoffset.dbss` | Empty offset companion for `buffcondition.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `buffcondition.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `buffconditionoffset.dbss` | Empty offset companion for `buffcondition.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `buffitemautousestaticstatus.bss` | PABR list of the items the buff item auto-use can use: `autousebuffitemcategoryinfo.bss` category key, item key and a u8 (9-byte rows) | [buffitemautousestaticstatus](file-formats/bss/buffitemautousestaticstatus_bss.md) | 1 | 0 |
 | `buffoffset.dbss` | PABR index into `buff.dbss`, maps buff_id → offset/size | [buff](file-formats/dbss/buff_dbss.md) | 7 | 2 |
 | `buffsimply.bss` | PABR compact buff table, 32-byte rows with buff ID, icon path and `effect_name` string indices, `is_shown`, `is_debuff`, `remove_on_dead` and the equipment the buff needs | [buffsimply](file-formats/bss/buffsimply_bss.md) | 1 | 0 |
@@ -90,8 +90,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `carriagespecoffset.dbss` | Index into `carriagespec.dbss` with no magic: u8 carriage key, offset and size (9-byte rows) | [carriagespec](file-formats/dbss/carriagespec_dbss.md) | 3 | 0 |
 | `cashchoose.dbss` | Pearl Shop choice packs: per choose key up to ten `cashproduct.dbss` product IDs with a count each, how many the buyer picks, whether a pick may repeat, and an optional icon path (139-byte rows plus the path) | [cashchoose](file-formats/dbss/cashchoose_dbss.md) | 1 | 0 |
 | `cashchooseoffset.dbss` | Index into `cashchoose.dbss`, maps choose key → offset/size; no PABR magic | [cashchoose](file-formats/dbss/cashchoose_dbss.md) | 1 | 0 |
-| `cashforui.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `cashforuioffset.dbss` | Empty offset companion for `cashforui.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `cashforui.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `cashforuioffset.dbss` | Empty offset companion for `cashforui.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `cashitemmarketsetting.dbss` | PABR rows of 46 bytes: per Pearl Shop item its Central Market base price, max and min percent and register count, each stored twice | [cashitemmarketsetting](file-formats/dbss/cashitemmarketsetting_dbss.md) | 4 | 0 |
 | `cashitemmarketsettingoffset.dbss` | PABR index into `cashitemmarketsetting.dbss`, maps item ID → offset 4 bytes into its row; the size column is always 0 | [cashitemmarketsetting](file-formats/dbss/cashitemmarketsetting_dbss.md) | 4 | 0 |
 | `cashproduct.dbss` | Pearl Shop product catalog, Korean names, inline icon path, and the granted item ID; English names and descriptions in LOC type 50 | [cashproduct](file-formats/dbss/cashproduct_dbss.md) | 4 | 0 |
@@ -121,8 +121,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `characterstaticoffset.dbss`       | PABR index into `characterstatic.dbss`, maps character id_low16 → offset/size                                 | [characterstatic](file-formats/dbss/characterstatic_dbss.md)             | 5              | 0 |
 | `charactertrigger.bss` | PABR trigger objects: a character key, its trigger type, the trigger script it runs and whether it stays when the player is far (8-byte rows), empty on the live client | [charactertrigger](file-formats/bss/charactertrigger_bss.md) | 0 | 0 |
 | `charactervoice.bss` | PABR voice lists per character: u16 key, two u32-counted lists of voice name string indexes (appearance types 0 and 1) and two voice counts | [charactervoice](file-formats/bss/charactervoice_bss.md) | 0 | 0 |
-| `chinaspawnoption.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `chinaspawnoptionoffset.dbss` | Empty offset companion for `chinaspawnoption.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `chinaspawnoption.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `chinaspawnoptionoffset.dbss` | Empty offset companion for `chinaspawnoption.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `classcooltimeuilist.bss` | PABR skills the skill cooldown slot window adds or hides per class type, with no count: per class type (`0` to `100`) a u32-counted list of a u16 show type and a u16 skill number | [classcooltimeuilist](file-formats/bss/classcooltimeuilist_bss.md) | 1 | 0 |
 | `classinputdata.bss` | PABR key commands by index and `ClassNo`: per index a u32-counted list of class entries, each a u64-counted list of `CppEnums.ActionInputType` values (`10` WeaponInOut is TAB) | [classinputdata](file-formats/bss/classinputdata_bss.md) | 1 | 0 |
 | `classskilllist.bss` | PABR Skill Command list: per class type, the skill numbers (`skillcommand.dbss` keys) whose key commands the Skill Command panel can show | [classskilllist](file-formats/bss/classskilllist_bss.md) | 0 | 0 |
@@ -262,8 +262,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `greatseaevent.dbss` | Great Ocean sailing event results in groups: group key, index, Korean result text, image path (variable rows) | [greatseaevent](file-formats/dbss/greatseaevent_dbss.md) | 1 | 0 |
 | `greatseaeventoffset.dbss` | Index into `greatseaevent.dbss` per group: u16 group key, count, then u32 index, offset and size per event | [greatseaevent](file-formats/dbss/greatseaevent_dbss.md) | 1 | 0 |
 | `greatseaoption.bss` | PABR Great Ocean and island barter options in one record: food use, explore cooldown, ship management and barter ranges, barter exchange and reset counts, discounts and EXP values | [greatseaoption](file-formats/bss/greatseaoption_bss.md) | 2 | 1 |
-| `grenadedata.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `grenadedataoffset.dbss` | Empty offset companion for `grenadedata.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `grenadedata.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `grenadedataoffset.dbss` | Empty offset companion for `grenadedata.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `groupcameradata.bss` | PABR cutscene skip summaries: scene ID, Korean title, recap and quote, and region symbol icon path (LOC type 97) | [groupcameradata](file-formats/bss/groupcameradata_bss.md) | 1 | 0 |
 | `growthpasscategory.dbss` | Growth Pass window tabs: key, Korean name (English in LOC type 107), icon texture key and the quest chain of the tab's grid | [growthpasscategory](file-formats/dbss/growthpasscategory_dbss.md) | 1 | 0 |
 | `growthpasscategoryoffset.dbss` | Index into `growthpasscategory.dbss`: bare count, then (u32 category key, offset, size) | [growthpasscategory](file-formats/dbss/growthpasscategory_dbss.md) | 1 | 0 |
@@ -320,8 +320,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `icefisingstaticstatus.bss` | PABR ice fishing mini-game settings per mini-game group (`IceFishing` sheet): wait, game and tick times, fish HP and speed, critical and reward drop group (110-byte rows) | [icefisingstaticstatus](file-formats/bss/icefisingstaticstatus_bss.md) | 1 | 0 |
 | `innstaticstatus.dbss` | Inns and their room house characters: u16 inn key and a u32-counted u16 key list; one inn with every house character on client 3482 | [innstaticstatus](file-formats/dbss/innstaticstatus_dbss.md) | 1 | 0 |
 | `innstaticstatusoffset.dbss` | Index into `innstaticstatus.dbss`: bare count, then (u16 inn key, offset, size), 2 bytes past the row start | [innstaticstatus](file-formats/dbss/innstaticstatus_dbss.md) | 1 | 0 |
-| `installation.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `installationoffset.dbss` | Empty offset companion for `installation.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `installation.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `installationoffset.dbss` | Empty offset companion for `installation.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `instancedungeoninfo.dbss` | Instance dungeon entry points: record key, `Field_Table` field number, entry world position and facing in radians | [instancedungeoninfo](file-formats/dbss/instancedungeoninfo_dbss.md) | 1 | 0 |
 | `instancedungeoninfooffset.dbss` | Index into `instancedungeoninfo.dbss`, maps record key → offset/size | [instancedungeoninfo](file-formats/dbss/instancedungeoninfo_dbss.md) | 1 | 0 |
 | `instancedungeonskillinfo.bss` | PABR skill lists per class type: 20 u64-counted lists of skill keys per class row (no row count), then skill entries with u8 values; empty on client 3482 | [instancedungeonskillinfo](file-formats/bss/instancedungeonskillinfo_bss.md) | 2 | 0 |
@@ -543,15 +543,15 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `petgrade.dbss`                    | Pet species/variant grade table                                                                                | [petgrade](file-formats/dbss/petgrade_dbss.md)                           | 0              | 1 |
 | `petgradeoffset.dbss`              | Keyed offset index into `petgrade.dbss`, maps `(species << 8) \| variant` → offset/size                        | [petgrade](file-formats/dbss/petgrade_dbss.md)                           | 0              | 1 |
 | `petleaderbuff.bss` | Alpha pet bonus per pet tier with no PABR magic: u8 tier and the loot cooldown cut for active pets (`150000` for Tier 5 on client 3474) | [petleaderbuff](file-formats/bss/petleaderbuff_bss.md) | 1 | 0 |
-| `petmarketsetting.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `petmarketsettingoffset.dbss` | Empty offset companion for `petmarketsetting.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `petmarketsetting.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `petmarketsettingoffset.dbss` | Empty offset companion for `petmarketsetting.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `petoffset.dbss`                   | Keyed offset index into `pet.dbss`, maps pet ID → offset/size                                                 | [pet](file-formats/dbss/pet_dbss.md)                                     | 1              | 0 |
 | `petoldfusion.dbss` | Old pet exchange per fusion key (variant, species, tier): up to four result tiers with their chances (40-byte rows) | [petoldfusion](file-formats/dbss/petoldfusion_dbss.md) | 1 | 0 |
 | `petoldfusionoffset.dbss` | Index into `petoldfusion.dbss` with no magic: u32 fusion key, offset and size (12-byte rows) | [petoldfusion](file-formats/dbss/petoldfusion_dbss.md) | 1 | 0 |
 | `petpcroom.dbss` | The three equip skills of each PC room pet: u16 `pet.dbss` key and three Section 1 `equip_skill_id`s of `petequipskill.bss` (14-byte rows) | [petpcroom](file-formats/dbss/petpcroom_dbss.md) | 1 | 0 |
 | `petpcroomoffset.dbss` | Index into `petpcroom.dbss` with no magic: u16 pet key, offset and size (10-byte rows) | [petpcroom](file-formats/dbss/petpcroom_dbss.md) | 1 | 0 |
-| `petset.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `petsetoffset.dbss` | Empty offset companion for `petset.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `petset.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `petsetoffset.dbss` | Empty offset companion for `petset.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `petskill.dbss`                    | Pet skill levels keyed by pet skill ID: skill type (the pet window's skill name) and two effect parameters per level | [petskill](file-formats/dbss/petskill_dbss.md)                           | 2              | 0 |
 | `petskilloffset.dbss`              | Keyed offset index into `petskill.dbss`, maps pet_skill_id → offset/size                                       | [petskill](file-formats/dbss/petskill_dbss.md)                           | 2              | 0 |
 | `petupgrade.bss` | Tier 5 Pet Training cost per pet tier with no PABR magic: u8 tier, item and u64 count (one Royal Plume for Tier 4 on client 3474), two unnamed rates and a copy of the tier | [petupgrade](file-formats/bss/petupgrade_bss.md) | 1 | 0 |
@@ -582,6 +582,7 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `purchaselimitgroupoffset.dbss` | Index into `purchaselimitgroup.dbss`: bare count, then (u32 group number, offset, size) | [purchaselimitgroup](file-formats/dbss/purchaselimitgroup_dbss.md) | 2 | 0 |
 | `quest.dbss` | Quests: accept and complete dialog keys, scripts, Korean texts and NPC lines, quest type, repeat and time limits, guide positions, rewards and icon paths | [quest](file-formats/dbss/quest_dbss.md) | 9 | 0 |
 | `questgroup.dbss`                  | Quest chain/group table with Korean names and child quest ID links                                             | [questgroup](file-formats/dbss/questgroup_dbss.md)                       | 1              | 0 |
+| `questgroupoffset.dbss` | Index into `questgroup.dbss` on clients up to 2059: bare count, then (u16 group ID, offset, size) | [questgroup](file-formats/dbss/questgroup_dbss.md) | 1 | 0 |
 | `questjournalvideoinfo.bss` | PABR list of the Morning Light journal video pages: quest ID, Bink video name and full-size artwork path | [questjournalvideoinfo](file-formats/bss/questjournalvideoinfo_bss.md) | 1 | 0 |
 | `questoffset.dbss` | Index into `quest.dbss` on clients up to 2059: packed quest ID, offset and size of each record | [quest](file-formats/dbss/quest_dbss.md) | 9 | 0 |
 | `questprogressgroup.bss` | PABR groups of quest chains, each chain with its first quest and the quest that finishes it; groups 1 and 2 are the chains of the two Land of the Morning Light quest boards | [questprogressgroup](file-formats/bss/questprogressgroup_bss.md) | 1 | 0 |
@@ -615,10 +616,12 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `rosewarteamnostaticstatus.bss` | PABR Rose War team characters: character key and team number (`0` Kamasylvia, `1` O'dyllita) | [rosewarteamnostaticstatus](file-formats/bss/rosewarteamnostaticstatus_bss.md) | 0 | 0 |
 | `sailstatdata.bss` | PABR Sailing Mastery table: per 50 mastery, ship acceleration, speed, turn and brake bonus by `ServantStatType` | [masterystatdata](file-formats/bss/masterystatdata_bss.md) | 4 | 0 |
 | `seasonpass.dbss` | Black Spirit Pass rows: free and premium quest, season type, changed title and text with their condition quest, then the quest chain range of each pass season | [seasonpass](file-formats/dbss/seasonpass_dbss.md) | 1 | 0 |
+| `seasonpassoffset.dbss` | Index into `seasonpass.dbss` on clients up to 2059: bare count, then (u32 pass row number, offset, size) | [seasonpass](file-formats/dbss/seasonpass_dbss.md) | 1 | 0 |
 | `seasonpassquestlist.bss` | Black Spirit Pass quests: every free and premium quest, same layout as `allquestlist.bss` | [seasonpassquestlist](file-formats/bss/seasonpassquestlist_bss.md) | 1 | 0 |
 | `seasonpassquestlistforcash.bss` | Black Spirit Pass premium quest of each pass row, same layout | [seasonpassquestlist](file-formats/bss/seasonpassquestlist_bss.md) | 1 | 0 |
 | `seasonpassquestlistfornormal.bss` | Black Spirit Pass free quest of each pass row, same layout | [seasonpassquestlist](file-formats/bss/seasonpassquestlist_bss.md) | 1 | 0 |
 | `seasonreward.dbss` | Season server rewards per season: `GAME` sheet keys of the name and description and the packed item keys to pick from | [seasonreward](file-formats/dbss/seasonreward_dbss.md) | 0 | 0 |
+| `seasonrewardoffset.dbss` | Index into `seasonreward.dbss` on clients up to 2059: bare count, then (u32 season number, offset, size) | [seasonreward](file-formats/dbss/seasonreward_dbss.md) | 0 | 0 |
 | `selectbox.bss` | PABR choose-your-item boxes: per box key five type lists of entries (key, type, packed item key, u64 count, tab texture name index into a trailing string table); an item with contents event `114` names its box in `contents_event_param1` | [selectbox](file-formats/bss/selectbox_bss.md) | 1 | 0 |
 | `sequence_skill.bss` | PABR skill lists of tutorial sequences, same format as `cutscene_skill.bss` | [sequence_skill](file-formats/bss/sequence_skill_bss.md) | 0 | 1 |
 | `sequencedatatable.bss` | PABR cutscene starts: region key, cutscene file name and its hash, start condition and the start and end scripts (string table indexes), a unique u32 and a flag (27-byte rows) | [sequencedatatable](file-formats/bss/sequencedatatable_bss.md) | 2 | 0 |
@@ -627,8 +630,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `servant.bss` | Servant base table keyed by character ID: Korean name, servant kind and sub-kind, tier, grade, colors, breeding count, lifespan, price, the starting and stallion vehicle skill lists and the mix and breeding flags; `servant.dbss` with `servantoffset.dbss` on client 1784 | [servant](file-formats/bss/servant_bss.md) | 1 | 0 |
 | `servantbuff.dbss` | Horse Communion actions: class condition, player and horse action names with their hashes, and the skill number; keys widened from u16 (client 1784) to u32 | [servantbuff](file-formats/dbss/servantbuff_dbss.md) | 0 | 0 |
 | `servantbuffoffset.dbss` | Index into `servantbuff.dbss`, maps key → offset/size | [servantbuff](file-formats/dbss/servantbuff_dbss.md) | 0 | 0 |
-| `servantcategory.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
-| `servantcategoryoffset.dbss` | Empty offset companion for `servantcategory.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `servantcategory.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `servantcategoryoffset.dbss` | Empty offset companion for `servantcategory.dbss`: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `servantchecktitle.bss` | PABR title of a servant: an unnamed u16, the `title.dbss` title and the servant character key (Captain Epheria, Epheria Galleon) | [servantchecktitle](file-formats/bss/servantchecktitle_bss.md) | 1 | 0 |
 | `servantexperience.dbss` | Mount and ship level table keyed by `level << 16 \| character_id`: EXP to the next level, max HP, stamina and weight, the four movement stats by `ServantStatType`, luck and speed limits and six level-up bonus dice, around the `experience.bss` stat body | [servantexperience](file-formats/dbss/servantexperience_dbss.md) | 1 | 0 |
 | `servantexperiencemaxlevel.bss` | u32 count, then (u16 character ID, u16 top level) per servant; matches the levels of `servantexperience.dbss` | [servantexperiencemaxlevel](file-formats/bss/servantexperiencemaxlevel_bss.md) | 0 | 0 |
@@ -779,7 +782,8 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `worldmapsiegeregionforconquest.bss` | World map Node War area grid: 2,176 x 1,984 u8 cells, each a `villagesiegeinfo.bss` area number or `0` | [worldmapgrid](file-formats/bss/worldmapgrid_bss.md) | 3 | 0 |
 | `worldmapterritorytypedata.bss` | World map territory grid: PABR, then 2,176 x 1,984 u8 cells of 1,600 world units, each a `territoryinfo.bss` territory key | [worldmapgrid](file-formats/bss/worldmapgrid_bss.md) | 3 | 0 |
 | `worldmapterritorytypedataforconquest.bss` | World map Node War territory grid: 2,176 x 1,984 u8 cells, each a territory key + 1 or `255` | [worldmapgrid](file-formats/bss/worldmapgrid_bss.md) | 3 | 0 |
-| `worldquest.dbss` | Empty table: a u32 count of 0 and no records; no offset companion | [empty](file-formats/dbss/empty_dbss.md) | 1 | 0 |
+| `worldquest.dbss` | Empty table: a u32 count of 0 and no records | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
+| `worldquestoffset.dbss` | Empty offset companion for `worldquest.dbss` on clients up to 2059: a u32 count of 0 | [empty](file-formats/dbss/empty_dbss.md) | 2 | 0 |
 | `yachtautobubbletextinfo.bss` | PABR Yar! speech bubbles: the player's rows, then the NPCs' rows, each with its speaker, trigger condition or hand rank and up to six Korean lines | [yachtautobubbletextinfo](file-formats/bss/yachtautobubbletextinfo_bss.md) | 1 | 0 |
 | `yachtbasecard.dbss` | Yar! card faces: per card key a symbol, an eye value and its `UI_Artwork` image path | [yachtbasecard](file-formats/dbss/yachtbasecard_dbss.md) | 0 | 0 |
 | `yachtbasecardoffset.dbss` | Index into `yachtbasecard.dbss`: bare count, then (u32 card key, offset, size), 4 bytes past the row start | [yachtbasecard](file-formats/dbss/yachtbasecard_dbss.md) | 0 | 0 |

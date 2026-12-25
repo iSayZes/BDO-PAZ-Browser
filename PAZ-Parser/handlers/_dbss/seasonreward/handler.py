@@ -8,10 +8,11 @@ from _bss.stringtable.parser import GAME_SHEET
 from _bss.stringtable.text import ui_hash_tagged
 from _common.html import Column, e
 from _common.item_key import item_key_list_cell, item_key_text
+from _common.offset_table import OffsetTableHandler, keyed_offset_handler
 from _common.pa_text import pa_cell, pa_fields
 from _common.row_table import RowTableHandler
 from _common.string_hash import key_hash
-from .parser import FILE_NAME, KEY_FIELD, parse_seasonreward_records
+from .parser import FILE_NAME, KEY_FIELD, parse_seasonreward_records, parse_seasonrewardoffset_rows
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -25,6 +26,11 @@ def game_key_tagged(key: str) -> str:
     if not key:
         return ""
     return ui_hash_tagged(GAME_SHEET, key_hash(key)) or key
+
+
+def season_reward_offset_handler() -> OffsetTableHandler:
+    """`seasonrewardoffset.dbss` of clients up to 2059: where each season's record sits."""
+    return keyed_offset_handler(_LANG_DIR, parse_seasonrewardoffset_rows, KEY_FIELD, "seasonNo")
 
 
 class SeasonRewardHandler(RowTableHandler):

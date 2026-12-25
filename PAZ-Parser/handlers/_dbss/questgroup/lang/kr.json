@@ -5,6 +5,11 @@
     "quests": "의뢰",
     "questTitles": "의뢰 제목"
   },
+  "offsetColumns": {
+    "groupId": "그룹 ID",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
   "meta": {
     "count": "의뢰 그룹 {count}개 · 의뢰 연결 {total_links}개"
   }

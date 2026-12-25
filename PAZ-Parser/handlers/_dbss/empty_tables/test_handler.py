@@ -32,7 +32,9 @@ def _case(name: str) -> HandlerCase:
     )
 
 
-CASES = {name: _case(name) for name in EMPTY_TABLES}
+# Clients up to 2059 ship these, so the live client has no fixture for them.
+_GONE_TABLES = ("worldquestoffset.dbss",)
+CASES = {name: _case(name) for name in EMPTY_TABLES if name not in _GONE_TABLES}
 _RESULTS: dict[str, HandlerResult] = {}
 
 
@@ -48,6 +50,13 @@ def _result(name: str) -> HandlerResult:
 )
 def test_empty_tables(name: str, spec: Any) -> None:
     _result(name).check(spec)
+
+
+@pytest.mark.parametrize("name", _GONE_TABLES)
+def test_a_table_of_older_clients_shows_its_zero_count(name: str) -> None:
+    assert name in EMPTY_TABLES
+    (record,) = parse_empty_table(bytes(4), name, "No records")
+    assert (record["count"], record["extra_bytes"]) == (0, 0)
 
 
 def test_a_declared_record_raises() -> None:

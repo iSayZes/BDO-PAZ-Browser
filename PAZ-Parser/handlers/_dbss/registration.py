@@ -24,7 +24,7 @@ from .knowledgelearning.handler import (
 )
 from .npcpersonality.handler import NpcPersonalityHandler, npc_personality_offset_handler
 from .quest.handler import QuestDbssHandler, quest_offset_handler
-from .questgroup.handler import QuestGroupDbssHandler
+from .questgroup.handler import QuestGroupDbssHandler, quest_group_offset_handler
 from .empty_tables.tables import EMPTY_TABLES
 from .itemcouponreward.handler import ItemCouponRewardOffsetHandler
 from .worldmapmonster.handler import WorldMapMonsterHandler, world_map_monster_offset_handler
@@ -257,8 +257,8 @@ from .form.handler import FormHandler, form_offset_handler
 from .marblegamediceitemgroup.handler import MarbleDiceItemGroupHandler, marble_dice_item_group_offset_handler
 from .marblegamediceitemkey.handler import MarbleDiceItemKeyHandler, marble_dice_item_key_offset_handler
 from .moonblessingss.handler import MoonBlessingHandler
-from .seasonpass.handler import SeasonPassHandler
-from .seasonreward.handler import SeasonRewardHandler
+from .seasonpass.handler import SeasonPassHandler, season_pass_offset_handler
+from .seasonreward.handler import SeasonRewardHandler, season_reward_offset_handler
 from .skillawakeningability.handler import SkillAwakeningAbilityHandler, skill_awakening_ability_offset_handler
 from .attendance.handler import AttendanceHandler, attendance_offset_handler
 from .customizeditem.handler import CustomizedItemHandler, customized_item_offset_handler
@@ -399,6 +399,7 @@ def register_dbss_handlers() -> None:
     register_handler("quest.dbss", QuestDbssHandler())
     register_handler("questoffset.dbss", quest_offset_handler())
     register_handler("questgroup.dbss", QuestGroupDbssHandler())
+    register_handler("questgroupoffset.dbss", quest_group_offset_handler())
     for name in EMPTY_TABLES:
         register_handler(name, EmptyTableHandler(name))
     register_handler("itemcouponrewardoffset.dbss", ItemCouponRewardOffsetHandler())
@@ -623,7 +624,9 @@ def register_dbss_handlers() -> None:
     register_handler("marblegamediceitemkey.dbss", MarbleDiceItemKeyHandler())
     register_handler("moonblessingss.dbss", MoonBlessingHandler())
     register_handler("seasonpass.dbss", SeasonPassHandler())
+    register_handler("seasonpassoffset.dbss", season_pass_offset_handler())
     register_handler("seasonreward.dbss", SeasonRewardHandler())
+    register_handler("seasonrewardoffset.dbss", season_reward_offset_handler())
     register_handler("skillawakeningabilityoffset.dbss", skill_awakening_ability_offset_handler())
     register_handler("skillawakeningability.dbss", SkillAwakeningAbilityHandler())
     register_handler("attendanceoffset.dbss", attendance_offset_handler())

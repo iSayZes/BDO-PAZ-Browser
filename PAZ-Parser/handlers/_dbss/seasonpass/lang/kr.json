@@ -8,6 +8,11 @@
     "changedTitle": "변경된 제목",
     "changedDescription": "변경된 설명"
   },
+  "offsetColumns": {
+    "passNo": "번호",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
   "meta": {
     "count": "패스 {count}줄"
   }

@@ -25,4 +25,5 @@ EMPTY_TABLES: tuple[str, ...] = (
     "servantcategory.dbss",
     "servantcategoryoffset.dbss",
     "worldquest.dbss",
+    "worldquestoffset.dbss",
 )

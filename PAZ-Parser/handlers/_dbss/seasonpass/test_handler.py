@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_models import PazEntry
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -16,8 +17,10 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import offset_row_problems
 
-from .parser import FILE_NAME, parse_seasonpass_file
+from .handler import season_pass_offset_handler
+from .parser import FILE_NAME, OFFSET_FILE, parse_seasonpass_file, parse_seasonpassoffset_rows
 
 
 _QUEST_SHIFT = 16
@@ -25,6 +28,16 @@ _QUEST_SHIFT = 16
 _FIRST_CHAIN = 50000
 _FREE_QUEST = 1
 _PREMIUM_QUEST = 2
+
+_OFFSET_ENTRY = PazEntry(
+    archive_name="",
+    internal_path=f"gamecommondata/binary/{OFFSET_FILE}",
+    offset=0,
+    compressed_size=0,
+    uncompressed_size=0,
+    compression_type=0,
+    encryption_type=0,
+)
 
 CASE = HandlerCase(
     handler_name=FILE_NAME,
@@ -118,3 +131,23 @@ def test_bytes_after_the_ranges_raise() -> None:
     ranges = struct.pack("<HI", 0, 0) + b"\x00"
     with pytest.raises(ValueError, match="season ranges end"):
         parse_seasonpass_file(struct.pack("<I", 1) + _row(0) + ranges)
+
+
+def _offset_file(*rows: tuple[int, int, int]) -> bytes:
+    return struct.pack("<I", len(rows)) + b"".join(struct.pack("<III", *row) for row in rows)
+
+
+def test_offset_rows_point_at_their_rows() -> None:
+    first, second = _row(0, "T"), _row(1)
+    data = struct.pack("<I", 2) + first + second
+    start = 4
+    index = _offset_file((0, start, len(first)), (1, start + len(first), len(second)))
+
+    assert not offset_row_problems(data, parse_seasonpassoffset_rows(index), struct.Struct("<I"))
+    records = season_pass_offset_handler().get_records(index, _OFFSET_ENTRY, {})
+    assert records[1] == {"pass_no": 1, "data_offset": start + len(first), "data_size": len(second)}
+
+
+def test_an_offset_count_past_the_file_raises() -> None:
+    with pytest.raises(ValueError, match="declares 2 rows"):
+        parse_seasonpassoffset_rows(struct.pack("<I", 2) + bytes(12))

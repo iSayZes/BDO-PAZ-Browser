@@ -24,6 +24,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 1 | `daaca0977a82`  |
 | 3483   | Layout 1 | `daaca0977a82`  |
 | 3482   | Layout 1 | `daaca0977a82`  |
 | 3474   | Layout 1 | `daaca0977a82`  |
@@ -553,7 +554,7 @@ The parser takes the value count from the trailer: `(table_start - 4) / 4`.
 | 16    | `Edania_1`                | `LUA_QUESTLIST_HISTORY_TXT_REGION_17`  | Outer Edania                      |
 | 17    | `Edania_2`                | `LUA_QUESTLIST_HISTORY_TXT_REGION_20`  | Inner Edania                      |
 
-On client 1784 the 13 values add up to 12,361, the record count of that client's `quest.dbss`, and each equals the number of its records with that `quest_region` ([Layout 1](../dbss/quest_dbss.md#layout-1)). On client 3474 the 18 values add up to 18,980, 11 fewer than the 18,991 `quest.dbss` records (see Open Questions).
+On client 1784 the 13 values add up to 12,361, the record count of that client's `quest.dbss`, and each equals the number of its records with that `quest_region` ([Layout 1](../dbss/quest_dbss.md)). On client 3474 the 18 values add up to 18,980, 11 fewer than the 18,991 `quest.dbss` records (see Open Questions).
 
 ## Quest Types
 
@@ -584,7 +585,7 @@ On client 1784 the 13 values add up to 12,361, the record count of that client's
 
 `_typeString` has no key for the three Olvia Academy types; the handler shows their enum names. `LUA_QUESTLIST_HISTORY_TXT_TYPE_16` reads "Instant Clear", but the quest window names `DirectClear` "Etc.".
 
-The client 1784 file holds 17 values that add up to 12,361, the record count of that client's `quest.dbss`, and each equals the number of its records with that `quest_category` ([Layout 1](../dbss/quest_dbss.md#layout-1)). That client's Lua numbers quest types in another enum; see [Quest Types Before Client 2498](#quest-types-before-client-2498).
+The client 1784 file holds 17 values that add up to 12,361, the record count of that client's `quest.dbss`, and each equals the number of its records with that `quest_category` ([Layout 1](../dbss/quest_dbss.md)). That client's Lua numbers quest types in another enum; see [Quest Types Before Client 2498](#quest-types-before-client-2498).
 
 ### Quest Types Before Client 2498
 
@@ -603,7 +604,7 @@ On client 1784 the enum agrees with that client's `quest.dbss`: only 2,765 of th
 
 | Value | `CppEnums.QuestType` | Quests (client 1784) | Same quests as |
 | ----: | -------------------- | -------------------: | -------------- |
-| `6`   | `Repetition`         | 1,879 | 1,743 of them have an `unknown_list_04` repeat time; no other type has more than 114 |
+| `6`   | `Repetition`         | 1,879 | 1,743 of them have a `repeat_time`; no other type has more than 114 |
 | `10`  | `Special`            | 261   | The 261 quests of `specialquestlist.bss` |
 | `11`  | `RegionMonsterKill`  | 114   | The 114 quests of `regionmonsterkillquestlist.bss` |
 | `13`  | none                 | 100   | The 100 quests of `seasonpassquestlist.bss` |

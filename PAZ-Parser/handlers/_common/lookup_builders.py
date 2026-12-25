@@ -80,7 +80,6 @@ _BINARY = "gamecommondata/binary"
 ITEMENCHANT = f"{_BINARY}/itemenchant.dbss"
 ITEMENCHANT_OFFSET = f"{_BINARY}/itemenchantoffset.dbss"
 QUEST = f"{_BINARY}/quest.dbss"
-ALLQUESTLIST = f"{_BINARY}/allquestlist.bss"
 CHARACTEROBJECT = f"{_BINARY}/characterobject.dbss"
 CHARACTEROBJECT_OFFSET = f"{_BINARY}/characterobjectoffset.dbss"
 CHARACTERSTATIC = f"{_BINARY}/characterstatic.dbss"
@@ -173,7 +172,7 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
     ),
     # Item mesh key -> the items that wear it, for the itemeffectchange.dbss Items column.
     IndexSpec(IndexKind.MESH_KEY_ITEMS, (ITEMENCHANT, ITEMENCHANT_OFFSET), build_mesh_key_item_index),
-    IndexSpec(IndexKind.QUEST_ICON, (QUEST, ALLQUESTLIST), build_quest_icon_index),
+    IndexSpec(IndexKind.QUEST_ICON, (QUEST,), build_quest_icon_index),
     IndexSpec(
         IndexKind.CHARACTER_ICON,
         (CHARACTEROBJECT, CHARACTEROBJECT_OFFSET),

@@ -2,7 +2,12 @@
 
 ## Purpose
 
-Quest definition table. Each record stores the quest's accept and completion scripts, Korean objective text, a quest category, the packed quest ID, two counted lists of 178-byte reward entries (the base rewards, among them permanent Family stats, and the rewards the player picks one of), rich text payloads, the quest icon path, and a trailing ID echo.
+The quest table. One record per quest holds its accept and completion scripts,
+the Korean title, description, objective and NPC lines, the quest type, repeat
+and time limits, the guide positions, three counted lists of reward entries
+(the base rewards, among them permanent Family stats, the rewards the player
+picks one of, and the season rewards) and the icon paths. Clients up to 2059
+also have `questoffset.dbss`, which lists where every record sits.
 
 ## Versions
 
@@ -10,291 +15,527 @@ Quest definition table. Each record stores the quest's accept and completion scr
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients      | File         | Bytes      | Records                                                                     | Row bytes |
-| ------ | ------------ | ------------ | ---------- | --------------------------------------------------------------------------- | --------- |
-| 1      | 1717 to 2000 | `quest.dbss` | 27,738,057 | 36,318 Reward Entry, 14,254 Record, 15,062 Position, 51 Link, 51 Link Group | 188       |
+| Layout | Clients        | File               | Bytes      | Records                                                                                                                                                             | Row bytes |
+| ------ | -------------- | ------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 18     | 3537 and later | `quest.dbss`       | 34,132,290 | 18,523 Quest Start, 18,523 Quest Head, 41,637 Family Stat Union, 41,637 Reward Entry, 22,966 Position, 18,523 Quest Body, 18,523 Quest End, 18,523 Record, 476 Text | 53        |
+| 17     | 3095 to 3482   | `quest.dbss`       | 34,905,968 | 18,991 Quest Start, 18,991 Quest Head, 43,377 Family Stat Union, 43,377 Reward Entry, 23,970 Position, 18,991 Quest Body, 18,991 Quest End, 18,991 Record, 436 Text | 53        |
+| 16     | 2935 to 3086   | `quest.dbss`       | 39,497,093 | 20,566 Quest Start, 20,566 Quest Head, 46,047 Family Stat Union, 46,047 Reward Entry, 26,458 Position, 20,566 Quest Body, 20,566 Quest End, 20,566 Record, 170 Text | 53        |
+| 15     | 2923 to 2932   | `quest.dbss`       | 38,662,637 | 19,965 Quest Start, 19,965 Quest Head, 45,061 Family Stat Union, 45,061 Reward Entry, 25,525 Position, 19,965 Quest Body, 19,965 Quest End, 19,965 Record, 208 Text | 53        |
+| 14     | 2872 to 2919   | `quest.dbss`       | 38,815,776 | 19,954 Quest Start, 19,954 Quest Head, 45,046 Reward Entry, 25,510 Position, 19,954 Quest Body, 19,954 Quest End, 19,954 Record, 111 Text                           | 182       |
+| 13     | 2794 to 2863   | `quest.dbss`       | 38,646,978 | 19,919 Quest Start, 19,919 Quest Head, 44,882 Reward Entry, 19,919 Quest Body, 19,919 Quest End, 19,919 Record, 25,495 Position, 76 Text                            | 182       |
+| 12     | 2583 to 2783   | `quest.dbss`       | 38,340,031 | 19,796 Quest Start, 19,796 Quest Head, 44,649 Reward Entry, 25,235 Position, 19,796 Quest Body, 19,796 Quest End, 19,796 Record, 76 Text                            | 182       |
+| 11     | 2575           | `quest.dbss`       | 36,445,092 | 18,588 Quest Start, 18,588 Quest Head, 42,720 Reward Entry, 23,355 Position, 18,588 Quest Body, 18,588 Quest End, 18,588 Record                                     | 186       |
+| 10     | 2553 to 2567   | `quest.dbss`       | 36,007,652 | 18,588 Quest Start, 18,588 Quest Head, 42,720 Reward Entry, 23,355 Position, 18,588 Quest Body, 18,588 Quest End, 18,588 Record                                     | 186       |
+| 9      | 2498 to 2545   | `quest.dbss`       | 35,530,558 | 18,216 Quest Start, 18,216 Quest Head, 42,303 Reward Entry, 22,596 Position, 18,216 Quest Body, 18,216 Quest End, 18,216 Record                                     | 188       |
+| 8      | 2421 to 2492   | `quest.dbss`       | 35,630,113 | 18,179 Quest Start, 18,179 Quest Head, 42,346 Reward Entry, 22,563 Position, 18,179 Quest Body, 18,179 Quest End, 18,179 Record                                     | 188       |
+| 7      | 2352 to 2414   | `quest.dbss`       | 35,482,472 | 18,029 Quest Start, 18,029 Quest Head, 42,535 Reward Entry, 22,404 Position, 18,029 Quest Body, 18,029 Quest End, 18,029 Record                                     | 188       |
+| 6      | 2259 to 2347   | `quest.dbss`       | 32,959,680 | 17,072 Quest Start, 17,072 Quest Head, 41,479 Reward Entry, 20,660 Position, 17,072 Quest Body, 17,072 Quest End, 17,072 Record                                     | 188       |
+| 5      | 2073 to 2250   | `quest.dbss`       | 32,715,835 | 16,772 Quest Start, 16,772 Quest Head, 40,976 Reward Entry, 20,431 Position, 16,772 Quest Body, 16,772 Quest End, 16,772 Record                                     | 188       |
+| 4      | 2063 to 2067   | `quest.dbss`       | 29,287,403 | 15,040 Quest Start, 15,040 Quest Head, 37,570 Reward Entry, 15,040 Quest Body, 15,040 Quest End, 15,040 Record, 15,793 Position                                     | 188       |
+| 3      | 2059           | `quest.dbss`       | 29,245,743 | 37,391 Reward Entry, 14,947 Record, 15,733 Position                                                                                                                 | 188       |
+| 3      | 2059           | `questoffset.dbss` | 179,384    | 14,947 Offset Row                                                                                                                                                   | 12        |
+| 2      | 2005 to 2052   | `quest.dbss`       | 29,211,039 | 37,355 Reward Entry, 14,931 Record, 15,714 Position, 51 Link, 51 Link Group                                                                                         | 188       |
+| 2      | 2005 to 2052   | `questoffset.dbss` | 179,192    | 14,931 Offset Row                                                                                                                                                   | 12        |
+| 1      | 1717 to 2000   | `quest.dbss`       | 27,738,057 | 36,318 Reward Entry, 14,254 Record, 15,062 Position, 51 Link, 51 Link Group                                                                                         | 188       |
+| 1      | 1717 to 2000   | `questoffset.dbss` | 171,068    | 14,254 Offset Row                                                                                                                                                   | 12        |
 
-| Layout | File         | Known               | Unknown              |
-| ------ | ------------ | ------------------- | -------------------- |
-| 1      | `quest.dbss` | 9,593,154 B (34.6%) | 18,144,903 B (65.4%) |
+| Layout | File               | Known                | Unknown          |
+| ------ | ------------------ | -------------------- | ---------------- |
+| 18     | `quest.dbss`       | 33,780,512 B (99.0%) | 351,778 B (1.0%) |
+| 17     | `quest.dbss`       | 34,542,550 B (99.0%) | 363,418 B (1.0%) |
+| 16     | `quest.dbss`       | 39,107,245 B (99.0%) | 389,848 B (1.0%) |
+| 15     | `quest.dbss`       | 38,282,743 B (99.0%) | 379,894 B (1.0%) |
+| 14     | `quest.dbss`       | 38,436,052 B (99.0%) | 379,724 B (1.0%) |
+| 13     | `quest.dbss`       | 38,268,260 B (99.0%) | 378,718 B (1.0%) |
+| 12     | `quest.dbss`       | 37,983,271 B (99.1%) | 356,760 B (0.9%) |
+| 11     | `quest.dbss`       | 36,277,800 B (99.5%) | 167,292 B (0.5%) |
+| 10     | `quest.dbss`       | 35,840,360 B (99.5%) | 167,292 B (0.5%) |
+| 9      | `quest.dbss`       | 35,366,614 B (99.5%) | 163,944 B (0.5%) |
+| 8      | `quest.dbss`       | 35,466,502 B (99.5%) | 163,611 B (0.5%) |
+| 7      | `quest.dbss`       | 35,320,211 B (99.5%) | 162,261 B (0.5%) |
+| 6      | `quest.dbss`       | 32,823,104 B (99.6%) | 136,576 B (0.4%) |
+| 5      | `quest.dbss`       | 32,581,659 B (99.6%) | 134,176 B (0.4%) |
+| 4      | `quest.dbss`       | 29,167,083 B (99.6%) | 120,320 B (0.4%) |
+| 3      | `quest.dbss`       | 29,126,167 B (99.6%) | 119,576 B (0.4%) |
+| 3      | `questoffset.dbss` | 179,384 B (100.0%)   | 0 B (0.0%)       |
+| 2      | `quest.dbss`       | 29,091,591 B (99.6%) | 119,448 B (0.4%) |
+| 2      | `questoffset.dbss` | 179,192 B (100.0%)   | 0 B (0.0%)       |
+| 1      | `quest.dbss`       | 27,681,041 B (99.8%) | 57,016 B (0.2%)  |
+| 1      | `questoffset.dbss` | 171,068 B (100.0%)   | 0 B (0.0%)       |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 2052   | No documented layout | `3f81ca617c38`  |
-| 2044   | No documented layout | `3f81ca617c38`  |
-| 2039   | No documented layout | `3f81ca617c38`  |
-| 2032   | No documented layout | `3f81ca617c38`  |
-| 2025   | No documented layout | `3f81ca617c38`  |
-| 2011   | No documented layout | `3f81ca617c38`  |
-| 2005   | No documented layout | `3f81ca617c38`  |
-| 2000   | Layout 1             | `3f81ca617c38`  |
-| 1996   | Layout 1             | `3f81ca617c38`  |
-| 1991   | Layout 1             | `3f81ca617c38`  |
-| 1985   | Layout 1             | `3f81ca617c38`  |
-| 1980   | Layout 1             | `3f81ca617c38`  |
-| 1969   | Layout 1             | `3f81ca617c38`  |
-| 1964   | Layout 1             | `3f81ca617c38`  |
-| 1958   | Layout 1             | `3f81ca617c38`  |
-| 1950   | Layout 1             | `3f81ca617c38`  |
-| 1945   | Layout 1             | `3f81ca617c38`  |
-| 1937   | Layout 1             | `3f81ca617c38`  |
-| 1933   | Layout 1             | `3f81ca617c38`  |
-| 1927   | Layout 1             | `3f81ca617c38`  |
-| 1921   | Layout 1             | `3f81ca617c38`  |
-| 1914   | Layout 1             | `3f81ca617c38`  |
-| 1908   | Layout 1             | `3f81ca617c38`  |
-| 1897   | Layout 1             | `3f81ca617c38`  |
-| 1892   | Layout 1             | `3f81ca617c38`  |
-| 1886   | Layout 1             | `3f81ca617c38`  |
-| 1881   | Layout 1             | `3f81ca617c38`  |
-| 1871   | Layout 1             | `3f81ca617c38`  |
-| 1866   | Layout 1             | `3f81ca617c38`  |
-| 1862   | Layout 1             | `3f81ca617c38`  |
-| 1854   | Layout 1             | `3f81ca617c38`  |
-| 1846   | Layout 1             | `3f81ca617c38`  |
-| 1838   | Layout 1             | `3f81ca617c38`  |
-| 1832   | Layout 1             | `3f81ca617c38`  |
-| 1826   | Layout 1             | `3f81ca617c38`  |
-| 1822   | Layout 1             | `3f81ca617c38`  |
-| 1818   | Layout 1             | `3f81ca617c38`  |
-| 1804   | Layout 1             | `3f81ca617c38`  |
-| 1794   | Layout 1             | `3f81ca617c38`  |
-| 1790   | Layout 1             | `3f81ca617c38`  |
-| 1784   | Layout 1             | `3f81ca617c38`  |
-| 1774   | Layout 1             | `3f81ca617c38`  |
-| 1771   | Layout 1             | `3f81ca617c38`  |
-| 1762   | Layout 1             | `3f81ca617c38`  |
-| 1759   | Layout 1             | `3f81ca617c38`  |
-| 1754   | Layout 1             | `3f81ca617c38`  |
-| 1749   | Layout 1             | `3f81ca617c38`  |
-| 1743   | Layout 1             | `3f81ca617c38`  |
-| 1737   | Layout 1             | `3f81ca617c38`  |
-| 1731   | Layout 1             | `3f81ca617c38`  |
-| 1725   | Layout 1             | `3f81ca617c38`  |
-| 1717   | Layout 1             | `3f81ca617c38`  |
-| 1710   | No documented layout | `3f81ca617c38`  |
-| 1704   | No documented layout | `3f81ca617c38`  |
-| 1698   | No documented layout | `3f81ca617c38`  |
-| 1690   | No documented layout | `3f81ca617c38`  |
-| 1685   | No documented layout | `3f81ca617c38`  |
-| 1680   | No documented layout | `3f81ca617c38`  |
-| 1674   | No documented layout | `3f81ca617c38`  |
-| 1668   | No documented layout | `3f81ca617c38`  |
-| 1659   | No documented layout | `3f81ca617c38`  |
-| 1649   | No documented layout | `3f81ca617c38`  |
-| 1642   | No documented layout | `3f81ca617c38`  |
-| 1636   | No documented layout | `3f81ca617c38`  |
-| 1628   | No documented layout | `3f81ca617c38`  |
-| 1622   | No documented layout | `3f81ca617c38`  |
-| 1614   | No documented layout | `3f81ca617c38`  |
-| 1608   | No documented layout | `3f81ca617c38`  |
-| 1602   | No documented layout | `3f81ca617c38`  |
-| 1598   | No documented layout | `3f81ca617c38`  |
-| 1594   | No documented layout | `3f81ca617c38`  |
-| 1590   | No documented layout | `3f81ca617c38`  |
-| 1587   | No documented layout | `3f81ca617c38`  |
-| 1584   | No documented layout | `3f81ca617c38`  |
-| 1579   | No documented layout | `3f81ca617c38`  |
-| 1572   | No documented layout | `3f81ca617c38`  |
-| 1565   | No documented layout | `3f81ca617c38`  |
-| 1559   | No documented layout | `3f81ca617c38`  |
-| 1554   | No documented layout | `3f81ca617c38`  |
-| 1547   | No documented layout | `3f81ca617c38`  |
-| 1537   | No documented layout | `3f81ca617c38`  |
-| 1529   | No documented layout | `3f81ca617c38`  |
-| 1524   | No documented layout | `3f81ca617c38`  |
-| 1519   | No documented layout | `3f81ca617c38`  |
-| 1509   | No documented layout | `3f81ca617c38`  |
-| 1506   | No documented layout | `3f81ca617c38`  |
-| 1504   | No documented layout | `3f81ca617c38`  |
-| 1500   | No documented layout | `3f81ca617c38`  |
-| 1493   | No documented layout | `3f81ca617c38`  |
-| 1489   | No documented layout | `3f81ca617c38`  |
-| 1485   | No documented layout | `3f81ca617c38`  |
-| 1481   | No documented layout | `3f81ca617c38`  |
-| 1474   | No documented layout | `3f81ca617c38`  |
-| 1466   | No documented layout | `3f81ca617c38`  |
-| 1462   | No documented layout | `3f81ca617c38`  |
-| 1459   | No documented layout | `3f81ca617c38`  |
-| 1453   | No documented layout | `3f81ca617c38`  |
-| 1450   | No documented layout | `3f81ca617c38`  |
-| 1445   | No documented layout | `3f81ca617c38`  |
-| 1439   | No documented layout | `3f81ca617c38`  |
-| 1433   | No documented layout | `3f81ca617c38`  |
-| 1430   | No documented layout | `3f81ca617c38`  |
-| 1426   | No documented layout | `3f81ca617c38`  |
-| 1421   | No documented layout | `3f81ca617c38`  |
-| 1417   | No documented layout | `3f81ca617c38`  |
-| 1416   | No documented layout | `3f81ca617c38`  |
-| 1409   | No documented layout | `3f81ca617c38`  |
-| 1405   | No documented layout | `3f81ca617c38`  |
-| 1401   | No documented layout | `3f81ca617c38`  |
-| 1396   | No documented layout | `3f81ca617c38`  |
-| 1391   | No documented layout | `3f81ca617c38`  |
-| 1390   | No documented layout | `3f81ca617c38`  |
-| 1386   | No documented layout | `3f81ca617c38`  |
-| 1381   | No documented layout | `3f81ca617c38`  |
-| 1379   | No documented layout | `3f81ca617c38`  |
-| 1372   | No documented layout | `3f81ca617c38`  |
-| 1366   | No documented layout | `3f81ca617c38`  |
-| 1364   | No documented layout | `3f81ca617c38`  |
-| 1363   | No documented layout | `3f81ca617c38`  |
-| 1360   | No documented layout | `3f81ca617c38`  |
-| 1358   | No documented layout | `3f81ca617c38`  |
-| 1355   | No documented layout | `3f81ca617c38`  |
-| 1351   | No documented layout | `3f81ca617c38`  |
-| 1348   | No documented layout | `3f81ca617c38`  |
-| 1346   | No documented layout | `3f81ca617c38`  |
-| 1341   | No documented layout | `3f81ca617c38`  |
-| 1340   | No documented layout | `3f81ca617c38`  |
-| 1338   | No documented layout | `3f81ca617c38`  |
-| 1335   | No documented layout | `3f81ca617c38`  |
-| 1333   | No documented layout | `3f81ca617c38`  |
-| 1329   | No documented layout | `3f81ca617c38`  |
-| 1327   | No documented layout | `3f81ca617c38`  |
-| 1324   | No documented layout | `3f81ca617c38`  |
-| 1321   | No documented layout | `3f81ca617c38`  |
-| 1319   | No documented layout | `3f81ca617c38`  |
-| 1318   | No documented layout | `3f81ca617c38`  |
-| 1316   | No documented layout | `3f81ca617c38`  |
-| 1313   | No documented layout | `3f81ca617c38`  |
-| 1311   | No documented layout | `3f81ca617c38`  |
-| 1309   | No documented layout | `3f81ca617c38`  |
-| 1304   | No documented layout | `3f81ca617c38`  |
-| 1292   | No documented layout | `3f81ca617c38`  |
-| 1286   | No documented layout | `3f81ca617c38`  |
-| 1280   | No documented layout | `3f81ca617c38`  |
-| 1276   | No documented layout | `3f81ca617c38`  |
-| 1267   | No documented layout | `3f81ca617c38`  |
-| 1261   | No documented layout | `3f81ca617c38`  |
-| 1256   | No documented layout | `3f81ca617c38`  |
-| 1250   | No documented layout | `3f81ca617c38`  |
-| 1246   | No documented layout | `3f81ca617c38`  |
-| 1239   | No documented layout | `3f81ca617c38`  |
-| 1230   | No documented layout | `3f81ca617c38`  |
-| 1226   | No documented layout | `3f81ca617c38`  |
-| 1220   | No documented layout | `3f81ca617c38`  |
-| 1217   | No file              | `3f81ca617c38`  |
-| 1211   | No file              | `3f81ca617c38`  |
-| 1210   | No file              | `3f81ca617c38`  |
-| 1208   | No file              | `3f81ca617c38`  |
-| 1203   | No file              | `3f81ca617c38`  |
-| 1197   | No file              | `3f81ca617c38`  |
-| 1194   | No file              | `3f81ca617c38`  |
-| 1192   | No file              | `3f81ca617c38`  |
-| 1187   | No file              | `3f81ca617c38`  |
-| 1183   | No file              | `3f81ca617c38`  |
-| 1177   | No file              | `3f81ca617c38`  |
-| 1173   | No file              | `3f81ca617c38`  |
-| 1167   | No file              | `3f81ca617c38`  |
-| 1164   | No file              | `3f81ca617c38`  |
-| 1156   | No file              | `3f81ca617c38`  |
-| 1149   | No file              | `3f81ca617c38`  |
-| 1144   | No file              | `3f81ca617c38`  |
-| 1137   | No file              | `3f81ca617c38`  |
-| 1132   | No file              | `3f81ca617c38`  |
-| 1127   | No file              | `3f81ca617c38`  |
-| 1122   | No file              | `3f81ca617c38`  |
-| 1118   | No file              | `3f81ca617c38`  |
-| 1114   | No file              | `3f81ca617c38`  |
-| 1109   | No file              | `3f81ca617c38`  |
-| 1102   | No file              | `3f81ca617c38`  |
-| 1096   | No file              | `3f81ca617c38`  |
-| 1088   | No file              | `3f81ca617c38`  |
-| 1081   | No file              | `3f81ca617c38`  |
-| 1076   | No file              | `3f81ca617c38`  |
-| 1069   | No file              | `3f81ca617c38`  |
-| 1064   | No file              | `3f81ca617c38`  |
-| 1058   | No file              | `3f81ca617c38`  |
-| 1051   | No file              | `3f81ca617c38`  |
-| 1044   | No file              | `3f81ca617c38`  |
-| 1036   | No file              | `3f81ca617c38`  |
-| 1026   | No file              | `3f81ca617c38`  |
-| 1016   | No file              | `3f81ca617c38`  |
-| 1009   | No file              | `3f81ca617c38`  |
-| 1005   | No file              | `3f81ca617c38`  |
-| 1000   | No file              | `3f81ca617c38`  |
-| 998    | No file              | `3f81ca617c38`  |
-| 990    | No file              | `3f81ca617c38`  |
-| 979    | No file              | `3f81ca617c38`  |
-| 972    | No file              | `3f81ca617c38`  |
-| 963    | No file              | `3f81ca617c38`  |
-| 955    | No file              | `3f81ca617c38`  |
-| 946    | No file              | `3f81ca617c38`  |
-| 938    | No file              | `3f81ca617c38`  |
-| 927    | No file              | `3f81ca617c38`  |
-| 911    | No file              | `3f81ca617c38`  |
-| 904    | No file              | `3f81ca617c38`  |
-| 899    | No file              | `3f81ca617c38`  |
-| 894    | No file              | `3f81ca617c38`  |
-| 885    | No file              | `3f81ca617c38`  |
-| 879    | No file              | `3f81ca617c38`  |
-| 872    | No file              | `3f81ca617c38`  |
-| 864    | No file              | `3f81ca617c38`  |
-| 855    | No file              | `3f81ca617c38`  |
-| 853    | No file              | `3f81ca617c38`  |
-| 845    | No file              | `3f81ca617c38`  |
-| 837    | No file              | `3f81ca617c38`  |
-| 829    | No file              | `3f81ca617c38`  |
-| 822    | No file              | `3f81ca617c38`  |
-| 814    | No file              | `3f81ca617c38`  |
-| 805    | No file              | `3f81ca617c38`  |
-| 794    | No file              | `3f81ca617c38`  |
-| 787    | No file              | `3f81ca617c38`  |
-| 780    | No file              | `3f81ca617c38`  |
-| 771    | No file              | `3f81ca617c38`  |
-| 760    | No file              | `3f81ca617c38`  |
-| 748    | No file              | `3f81ca617c38`  |
-| 741    | No file              | `3f81ca617c38`  |
-| 736    | No file              | `3f81ca617c38`  |
-| 731    | No file              | `3f81ca617c38`  |
-| 723    | No file              | `3f81ca617c38`  |
-| 711    | No file              | `3f81ca617c38`  |
-| 707    | No file              | `3f81ca617c38`  |
-| 697    | No file              | `3f81ca617c38`  |
-| 689    | No file              | `3f81ca617c38`  |
-| 683    | No file              | `3f81ca617c38`  |
-| 678    | No file              | `3f81ca617c38`  |
-| 670    | No file              | `3f81ca617c38`  |
-| 661    | No file              | `3f81ca617c38`  |
-| 656    | No file              | `3f81ca617c38`  |
-| 652    | No file              | `3f81ca617c38`  |
-| 643    | No file              | `3f81ca617c38`  |
-| 637    | No file              | `3f81ca617c38`  |
-| 630    | No file              | `3f81ca617c38`  |
-| 627    | No file              | `3f81ca617c38`  |
-| 621    | No file              | `3f81ca617c38`  |
-| 617    | No file              | `3f81ca617c38`  |
-| 615    | No file              | `3f81ca617c38`  |
-| 606    | No file              | `3f81ca617c38`  |
-| 599    | No file              | `3f81ca617c38`  |
-| 592    | No file              | `3f81ca617c38`  |
-| 586    | No file              | `3f81ca617c38`  |
-| 577    | No file              | `3f81ca617c38`  |
-| 569    | No file              | `3f81ca617c38`  |
-| 561    | No file              | `3f81ca617c38`  |
-| 554    | No file              | `3f81ca617c38`  |
-| 542    | No file              | `3f81ca617c38`  |
-| 532    | No file              | `3f81ca617c38`  |
-| 531    | No file              | `3f81ca617c38`  |
-| 526    | No file              | `3f81ca617c38`  |
-| 521    | No file              | `3f81ca617c38`  |
-| 517    | No file              | `3f81ca617c38`  |
-| 510    | No file              | `3f81ca617c38`  |
-| 508    | No file              | `3f81ca617c38`  |
-| 504    | No file              | `3f81ca617c38`  |
-| 497    | No file              | `3f81ca617c38`  |
-| 491    | No file              | `3f81ca617c38`  |
-| 485    | No file              | `3f81ca617c38`  |
-| 478    | No file              | `3f81ca617c38`  |
-| 472    | No file              | `3f81ca617c38`  |
-| 466    | No file              | `3f81ca617c38`  |
-| 457    | No file              | `3f81ca617c38`  |
-| 452    | No file              | `3f81ca617c38`  |
-| 449    | No file              | `3f81ca617c38`  |
-| 435    | No file              | `3f81ca617c38`  |
+| 3537   | Layout 18            | `09f8f7f67af8`  |
+| 3482   | Layout 17            | `09f8f7f67af8`  |
+| 3474   | Layout 17            | `09f8f7f67af8`  |
+| 3473   | Layout 17            | `09f8f7f67af8`  |
+| 3464   | Layout 17            | `09f8f7f67af8`  |
+| 3458   | Layout 17            | `09f8f7f67af8`  |
+| 3454   | Layout 17            | `09f8f7f67af8`  |
+| 3444   | Layout 17            | `09f8f7f67af8`  |
+| 3435   | Layout 17            | `09f8f7f67af8`  |
+| 3426   | Layout 17            | `09f8f7f67af8`  |
+| 3418   | Layout 17            | `09f8f7f67af8`  |
+| 3412   | Layout 17            | `09f8f7f67af8`  |
+| 3402   | Layout 17            | `09f8f7f67af8`  |
+| 3396   | Layout 17            | `09f8f7f67af8`  |
+| 3387   | Layout 17            | `09f8f7f67af8`  |
+| 3381   | Layout 17            | `09f8f7f67af8`  |
+| 3373   | Layout 17            | `09f8f7f67af8`  |
+| 3364   | Layout 17            | `09f8f7f67af8`  |
+| 3356   | Layout 17            | `09f8f7f67af8`  |
+| 3349   | Layout 17            | `09f8f7f67af8`  |
+| 3342   | Layout 17            | `09f8f7f67af8`  |
+| 3335   | Layout 17            | `09f8f7f67af8`  |
+| 3326   | Layout 17            | `09f8f7f67af8`  |
+| 3321   | Layout 17            | `09f8f7f67af8`  |
+| 3314   | Layout 17            | `09f8f7f67af8`  |
+| 3303   | Layout 17            | `09f8f7f67af8`  |
+| 3302   | Layout 17            | `09f8f7f67af8`  |
+| 3293   | Layout 17            | `09f8f7f67af8`  |
+| 3283   | Layout 17            | `09f8f7f67af8`  |
+| 3275   | Layout 17            | `09f8f7f67af8`  |
+| 3267   | Layout 17            | `09f8f7f67af8`  |
+| 3258   | Layout 17            | `09f8f7f67af8`  |
+| 3251   | Layout 17            | `09f8f7f67af8`  |
+| 3242   | Layout 17            | `09f8f7f67af8`  |
+| 3235   | Layout 17            | `09f8f7f67af8`  |
+| 3229   | Layout 17            | `09f8f7f67af8`  |
+| 3212   | Layout 17            | `09f8f7f67af8`  |
+| 3203   | Layout 17            | `09f8f7f67af8`  |
+| 3193   | Layout 17            | `09f8f7f67af8`  |
+| 3186   | Layout 17            | `09f8f7f67af8`  |
+| 3177   | Layout 17            | `09f8f7f67af8`  |
+| 3169   | Layout 17            | `09f8f7f67af8`  |
+| 3158   | Layout 17            | `09f8f7f67af8`  |
+| 3151   | Layout 17            | `09f8f7f67af8`  |
+| 3144   | Layout 17            | `09f8f7f67af8`  |
+| 3133   | Layout 17            | `09f8f7f67af8`  |
+| 3125   | Layout 17            | `09f8f7f67af8`  |
+| 3118   | Layout 17            | `09f8f7f67af8`  |
+| 3111   | Layout 17            | `09f8f7f67af8`  |
+| 3103   | Layout 17            | `09f8f7f67af8`  |
+| 3095   | Layout 17            | `09f8f7f67af8`  |
+| 3086   | Layout 16            | `09f8f7f67af8`  |
+| 3072   | Layout 16            | `09f8f7f67af8`  |
+| 3062   | Layout 16            | `09f8f7f67af8`  |
+| 3052   | Layout 16            | `09f8f7f67af8`  |
+| 3045   | Layout 16            | `09f8f7f67af8`  |
+| 3037   | Layout 16            | `09f8f7f67af8`  |
+| 3030   | Layout 16            | `09f8f7f67af8`  |
+| 3021   | Layout 16            | `09f8f7f67af8`  |
+| 3012   | Layout 16            | `09f8f7f67af8`  |
+| 3002   | Layout 16            | `09f8f7f67af8`  |
+| 2995   | Layout 16            | `09f8f7f67af8`  |
+| 2987   | Layout 16            | `09f8f7f67af8`  |
+| 2978   | Layout 16            | `09f8f7f67af8`  |
+| 2970   | Layout 16            | `09f8f7f67af8`  |
+| 2959   | Layout 16            | `09f8f7f67af8`  |
+| 2951   | Layout 16            | `09f8f7f67af8`  |
+| 2942   | Layout 16            | `09f8f7f67af8`  |
+| 2935   | Layout 16            | `09f8f7f67af8`  |
+| 2932   | Layout 15            | `09f8f7f67af8`  |
+| 2923   | Layout 15            | `09f8f7f67af8`  |
+| 2919   | Layout 14            | `09f8f7f67af8`  |
+| 2907   | Layout 14            | `09f8f7f67af8`  |
+| 2900   | Layout 14            | `09f8f7f67af8`  |
+| 2891   | Layout 14            | `09f8f7f67af8`  |
+| 2882   | Layout 14            | `09f8f7f67af8`  |
+| 2872   | Layout 14            | `09f8f7f67af8`  |
+| 2863   | Layout 13            | `09f8f7f67af8`  |
+| 2855   | Layout 13            | `09f8f7f67af8`  |
+| 2849   | Layout 13            | `09f8f7f67af8`  |
+| 2844   | Layout 13            | `09f8f7f67af8`  |
+| 2834   | Layout 13            | `09f8f7f67af8`  |
+| 2825   | Layout 13            | `09f8f7f67af8`  |
+| 2819   | Layout 13            | `09f8f7f67af8`  |
+| 2811   | Layout 13            | `09f8f7f67af8`  |
+| 2803   | Layout 13            | `09f8f7f67af8`  |
+| 2794   | Layout 13            | `09f8f7f67af8`  |
+| 2783   | Layout 12            | `09f8f7f67af8`  |
+| 2774   | Layout 12            | `09f8f7f67af8`  |
+| 2765   | Layout 12            | `09f8f7f67af8`  |
+| 2756   | Layout 12            | `09f8f7f67af8`  |
+| 2750   | Layout 12            | `09f8f7f67af8`  |
+| 2743   | Layout 12            | `09f8f7f67af8`  |
+| 2736   | Layout 12            | `09f8f7f67af8`  |
+| 2726   | Layout 12            | `09f8f7f67af8`  |
+| 2717   | Layout 12            | `09f8f7f67af8`  |
+| 2709   | Layout 12            | `09f8f7f67af8`  |
+| 2703   | Layout 12            | `09f8f7f67af8`  |
+| 2695   | Layout 12            | `09f8f7f67af8`  |
+| 2684   | Layout 12            | `09f8f7f67af8`  |
+| 2672   | Layout 12            | `09f8f7f67af8`  |
+| 2665   | Layout 12            | `09f8f7f67af8`  |
+| 2657   | Layout 12            | `09f8f7f67af8`  |
+| 2649   | Layout 12            | `09f8f7f67af8`  |
+| 2644   | Layout 12            | `09f8f7f67af8`  |
+| 2637   | Layout 12            | `09f8f7f67af8`  |
+| 2629   | Layout 12            | `09f8f7f67af8`  |
+| 2619   | Layout 12            | `09f8f7f67af8`  |
+| 2612   | Layout 12            | `09f8f7f67af8`  |
+| 2606   | Layout 12            | `09f8f7f67af8`  |
+| 2602   | Layout 12            | `09f8f7f67af8`  |
+| 2601   | Layout 12            | `09f8f7f67af8`  |
+| 2592   | Layout 12            | `09f8f7f67af8`  |
+| 2583   | Layout 12            | `09f8f7f67af8`  |
+| 2575   | Layout 11            | `09f8f7f67af8`  |
+| 2567   | Layout 10            | `09f8f7f67af8`  |
+| 2560   | Layout 10            | `09f8f7f67af8`  |
+| 2553   | Layout 10            | `09f8f7f67af8`  |
+| 2545   | Layout 9             | `09f8f7f67af8`  |
+| 2538   | Layout 9             | `09f8f7f67af8`  |
+| 2529   | Layout 9             | `09f8f7f67af8`  |
+| 2519   | Layout 9             | `09f8f7f67af8`  |
+| 2513   | Layout 9             | `09f8f7f67af8`  |
+| 2510   | Layout 9             | `09f8f7f67af8`  |
+| 2507   | Layout 9             | `09f8f7f67af8`  |
+| 2503   | Layout 9             | `09f8f7f67af8`  |
+| 2498   | Layout 9             | `09f8f7f67af8`  |
+| 2492   | Layout 8             | `09f8f7f67af8`  |
+| 2487   | Layout 8             | `09f8f7f67af8`  |
+| 2480   | Layout 8             | `09f8f7f67af8`  |
+| 2474   | Layout 8             | `09f8f7f67af8`  |
+| 2468   | Layout 8             | `09f8f7f67af8`  |
+| 2460   | Layout 8             | `09f8f7f67af8`  |
+| 2453   | Layout 8             | `09f8f7f67af8`  |
+| 2444   | Layout 8             | `09f8f7f67af8`  |
+| 2438   | Layout 8             | `09f8f7f67af8`  |
+| 2434   | Layout 8             | `09f8f7f67af8`  |
+| 2429   | Layout 8             | `09f8f7f67af8`  |
+| 2421   | Layout 8             | `09f8f7f67af8`  |
+| 2414   | Layout 7             | `09f8f7f67af8`  |
+| 2407   | Layout 7             | `09f8f7f67af8`  |
+| 2401   | Layout 7             | `09f8f7f67af8`  |
+| 2397   | Layout 7             | `09f8f7f67af8`  |
+| 2393   | Layout 7             | `09f8f7f67af8`  |
+| 2384   | Layout 7             | `09f8f7f67af8`  |
+| 2378   | Layout 7             | `09f8f7f67af8`  |
+| 2372   | Layout 7             | `09f8f7f67af8`  |
+| 2358   | Layout 7             | `09f8f7f67af8`  |
+| 2352   | Layout 7             | `09f8f7f67af8`  |
+| 2347   | Layout 6             | `09f8f7f67af8`  |
+| 2343   | Layout 6             | `09f8f7f67af8`  |
+| 2335   | Layout 6             | `09f8f7f67af8`  |
+| 2327   | Layout 6             | `09f8f7f67af8`  |
+| 2324   | Layout 6             | `09f8f7f67af8`  |
+| 2319   | Layout 6             | `09f8f7f67af8`  |
+| 2313   | Layout 6             | `09f8f7f67af8`  |
+| 2308   | Layout 6             | `09f8f7f67af8`  |
+| 2302   | Layout 6             | `09f8f7f67af8`  |
+| 2295   | Layout 6             | `09f8f7f67af8`  |
+| 2290   | Layout 6             | `09f8f7f67af8`  |
+| 2284   | Layout 6             | `09f8f7f67af8`  |
+| 2276   | Layout 6             | `09f8f7f67af8`  |
+| 2269   | Layout 6             | `09f8f7f67af8`  |
+| 2259   | Layout 6             | `09f8f7f67af8`  |
+| 2250   | Layout 5             | `09f8f7f67af8`  |
+| 2243   | Layout 5             | `09f8f7f67af8`  |
+| 2235   | Layout 5             | `09f8f7f67af8`  |
+| 2229   | Layout 5             | `09f8f7f67af8`  |
+| 2224   | Layout 5             | `09f8f7f67af8`  |
+| 2218   | Layout 5             | `09f8f7f67af8`  |
+| 2215   | Layout 5             | `09f8f7f67af8`  |
+| 2207   | Layout 5             | `09f8f7f67af8`  |
+| 2203   | Layout 5             | `09f8f7f67af8`  |
+| 2196   | Layout 5             | `09f8f7f67af8`  |
+| 2192   | Layout 5             | `09f8f7f67af8`  |
+| 2189   | Layout 5             | `09f8f7f67af8`  |
+| 2183   | Layout 5             | `09f8f7f67af8`  |
+| 2179   | Layout 5             | `09f8f7f67af8`  |
+| 2171   | Layout 5             | `09f8f7f67af8`  |
+| 2163   | Layout 5             | `09f8f7f67af8`  |
+| 2156   | Layout 5             | `09f8f7f67af8`  |
+| 2151   | Layout 5             | `09f8f7f67af8`  |
+| 2147   | Layout 5             | `09f8f7f67af8`  |
+| 2142   | Layout 5             | `09f8f7f67af8`  |
+| 2138   | Layout 5             | `09f8f7f67af8`  |
+| 2134   | Layout 5             | `09f8f7f67af8`  |
+| 2130   | Layout 5             | `09f8f7f67af8`  |
+| 2122   | Layout 5             | `09f8f7f67af8`  |
+| 2107   | Layout 5             | `09f8f7f67af8`  |
+| 2098   | Layout 5             | `09f8f7f67af8`  |
+| 2089   | Layout 5             | `09f8f7f67af8`  |
+| 2081   | Layout 5             | `09f8f7f67af8`  |
+| 2073   | Layout 5             | `09f8f7f67af8`  |
+| 2067   | Layout 4             | `09f8f7f67af8`  |
+| 2063   | Layout 4             | `09f8f7f67af8`  |
+| 2059   | Layout 3             | `09f8f7f67af8`  |
+| 2052   | Layout 2             | `09f8f7f67af8`  |
+| 2044   | Layout 2             | `09f8f7f67af8`  |
+| 2039   | Layout 2             | `09f8f7f67af8`  |
+| 2032   | Layout 2             | `09f8f7f67af8`  |
+| 2025   | Layout 2             | `09f8f7f67af8`  |
+| 2011   | Layout 2             | `09f8f7f67af8`  |
+| 2005   | Layout 2             | `09f8f7f67af8`  |
+| 2000   | Layout 1             | `09f8f7f67af8`  |
+| 1996   | Layout 1             | `09f8f7f67af8`  |
+| 1991   | Layout 1             | `09f8f7f67af8`  |
+| 1985   | Layout 1             | `09f8f7f67af8`  |
+| 1980   | Layout 1             | `09f8f7f67af8`  |
+| 1969   | Layout 1             | `09f8f7f67af8`  |
+| 1964   | Layout 1             | `09f8f7f67af8`  |
+| 1958   | Layout 1             | `09f8f7f67af8`  |
+| 1950   | Layout 1             | `09f8f7f67af8`  |
+| 1945   | Layout 1             | `09f8f7f67af8`  |
+| 1937   | Layout 1             | `09f8f7f67af8`  |
+| 1933   | Layout 1             | `09f8f7f67af8`  |
+| 1927   | Layout 1             | `09f8f7f67af8`  |
+| 1921   | Layout 1             | `09f8f7f67af8`  |
+| 1914   | Layout 1             | `09f8f7f67af8`  |
+| 1908   | Layout 1             | `09f8f7f67af8`  |
+| 1897   | Layout 1             | `09f8f7f67af8`  |
+| 1892   | Layout 1             | `09f8f7f67af8`  |
+| 1886   | Layout 1             | `09f8f7f67af8`  |
+| 1881   | Layout 1             | `09f8f7f67af8`  |
+| 1871   | Layout 1             | `09f8f7f67af8`  |
+| 1866   | Layout 1             | `09f8f7f67af8`  |
+| 1862   | Layout 1             | `09f8f7f67af8`  |
+| 1854   | Layout 1             | `09f8f7f67af8`  |
+| 1846   | Layout 1             | `09f8f7f67af8`  |
+| 1838   | Layout 1             | `09f8f7f67af8`  |
+| 1832   | Layout 1             | `09f8f7f67af8`  |
+| 1826   | Layout 1             | `09f8f7f67af8`  |
+| 1822   | Layout 1             | `09f8f7f67af8`  |
+| 1818   | Layout 1             | `09f8f7f67af8`  |
+| 1804   | Layout 1             | `09f8f7f67af8`  |
+| 1794   | Layout 1             | `09f8f7f67af8`  |
+| 1790   | Layout 1             | `09f8f7f67af8`  |
+| 1784   | Layout 1             | `09f8f7f67af8`  |
+| 1774   | Layout 1             | `09f8f7f67af8`  |
+| 1771   | Layout 1             | `09f8f7f67af8`  |
+| 1762   | Layout 1             | `09f8f7f67af8`  |
+| 1759   | Layout 1             | `09f8f7f67af8`  |
+| 1754   | Layout 1             | `09f8f7f67af8`  |
+| 1749   | Layout 1             | `09f8f7f67af8`  |
+| 1743   | Layout 1             | `09f8f7f67af8`  |
+| 1737   | Layout 1             | `09f8f7f67af8`  |
+| 1731   | Layout 1             | `09f8f7f67af8`  |
+| 1725   | Layout 1             | `09f8f7f67af8`  |
+| 1717   | Layout 1             | `09f8f7f67af8`  |
+| 1710   | No documented layout | `09f8f7f67af8`  |
+| 1704   | No documented layout | `09f8f7f67af8`  |
+| 1698   | No documented layout | `09f8f7f67af8`  |
+| 1690   | No documented layout | `09f8f7f67af8`  |
+| 1685   | No documented layout | `09f8f7f67af8`  |
+| 1680   | No documented layout | `09f8f7f67af8`  |
+| 1674   | No documented layout | `09f8f7f67af8`  |
+| 1668   | No documented layout | `09f8f7f67af8`  |
+| 1659   | No documented layout | `09f8f7f67af8`  |
+| 1649   | No documented layout | `09f8f7f67af8`  |
+| 1642   | No documented layout | `09f8f7f67af8`  |
+| 1636   | No documented layout | `09f8f7f67af8`  |
+| 1628   | No documented layout | `09f8f7f67af8`  |
+| 1622   | No documented layout | `09f8f7f67af8`  |
+| 1614   | No documented layout | `09f8f7f67af8`  |
+| 1608   | No documented layout | `09f8f7f67af8`  |
+| 1602   | No documented layout | `09f8f7f67af8`  |
+| 1598   | No documented layout | `09f8f7f67af8`  |
+| 1594   | No documented layout | `09f8f7f67af8`  |
+| 1590   | No documented layout | `09f8f7f67af8`  |
+| 1587   | No documented layout | `09f8f7f67af8`  |
+| 1584   | No documented layout | `09f8f7f67af8`  |
+| 1579   | No documented layout | `09f8f7f67af8`  |
+| 1572   | No documented layout | `09f8f7f67af8`  |
+| 1565   | No documented layout | `09f8f7f67af8`  |
+| 1559   | No documented layout | `09f8f7f67af8`  |
+| 1554   | No documented layout | `09f8f7f67af8`  |
+| 1547   | No documented layout | `09f8f7f67af8`  |
+| 1537   | No documented layout | `09f8f7f67af8`  |
+| 1529   | No documented layout | `09f8f7f67af8`  |
+| 1524   | No documented layout | `09f8f7f67af8`  |
+| 1519   | No documented layout | `09f8f7f67af8`  |
+| 1509   | No documented layout | `09f8f7f67af8`  |
+| 1506   | No documented layout | `09f8f7f67af8`  |
+| 1504   | No documented layout | `09f8f7f67af8`  |
+| 1500   | No documented layout | `09f8f7f67af8`  |
+| 1493   | No documented layout | `09f8f7f67af8`  |
+| 1489   | No documented layout | `09f8f7f67af8`  |
+| 1485   | No documented layout | `09f8f7f67af8`  |
+| 1481   | No documented layout | `09f8f7f67af8`  |
+| 1474   | No documented layout | `09f8f7f67af8`  |
+| 1466   | No documented layout | `09f8f7f67af8`  |
+| 1462   | No documented layout | `09f8f7f67af8`  |
+| 1459   | No documented layout | `09f8f7f67af8`  |
+| 1453   | No documented layout | `09f8f7f67af8`  |
+| 1450   | No documented layout | `09f8f7f67af8`  |
+| 1445   | No documented layout | `09f8f7f67af8`  |
+| 1439   | No documented layout | `09f8f7f67af8`  |
+| 1433   | No documented layout | `09f8f7f67af8`  |
+| 1430   | No documented layout | `09f8f7f67af8`  |
+| 1426   | No documented layout | `09f8f7f67af8`  |
+| 1421   | No documented layout | `09f8f7f67af8`  |
+| 1417   | No documented layout | `09f8f7f67af8`  |
+| 1416   | No documented layout | `09f8f7f67af8`  |
+| 1409   | No documented layout | `09f8f7f67af8`  |
+| 1405   | No documented layout | `09f8f7f67af8`  |
+| 1401   | No documented layout | `09f8f7f67af8`  |
+| 1396   | No documented layout | `09f8f7f67af8`  |
+| 1391   | No documented layout | `09f8f7f67af8`  |
+| 1390   | No documented layout | `09f8f7f67af8`  |
+| 1386   | No documented layout | `09f8f7f67af8`  |
+| 1381   | No documented layout | `09f8f7f67af8`  |
+| 1379   | No documented layout | `09f8f7f67af8`  |
+| 1372   | No documented layout | `09f8f7f67af8`  |
+| 1366   | No documented layout | `09f8f7f67af8`  |
+| 1364   | No documented layout | `09f8f7f67af8`  |
+| 1363   | No documented layout | `09f8f7f67af8`  |
+| 1360   | No documented layout | `09f8f7f67af8`  |
+| 1358   | No documented layout | `09f8f7f67af8`  |
+| 1355   | No documented layout | `09f8f7f67af8`  |
+| 1351   | No documented layout | `09f8f7f67af8`  |
+| 1348   | No documented layout | `09f8f7f67af8`  |
+| 1346   | No documented layout | `09f8f7f67af8`  |
+| 1341   | No documented layout | `09f8f7f67af8`  |
+| 1340   | No documented layout | `09f8f7f67af8`  |
+| 1338   | No documented layout | `09f8f7f67af8`  |
+| 1335   | No documented layout | `09f8f7f67af8`  |
+| 1333   | No documented layout | `09f8f7f67af8`  |
+| 1329   | No documented layout | `09f8f7f67af8`  |
+| 1327   | No documented layout | `09f8f7f67af8`  |
+| 1324   | No documented layout | `09f8f7f67af8`  |
+| 1321   | No documented layout | `09f8f7f67af8`  |
+| 1319   | No documented layout | `09f8f7f67af8`  |
+| 1318   | No documented layout | `09f8f7f67af8`  |
+| 1316   | No documented layout | `09f8f7f67af8`  |
+| 1313   | No documented layout | `09f8f7f67af8`  |
+| 1311   | No documented layout | `09f8f7f67af8`  |
+| 1309   | No documented layout | `09f8f7f67af8`  |
+| 1304   | No documented layout | `09f8f7f67af8`  |
+| 1292   | No documented layout | `09f8f7f67af8`  |
+| 1286   | No documented layout | `09f8f7f67af8`  |
+| 1280   | No documented layout | `09f8f7f67af8`  |
+| 1276   | No documented layout | `09f8f7f67af8`  |
+| 1267   | No documented layout | `09f8f7f67af8`  |
+| 1261   | No documented layout | `09f8f7f67af8`  |
+| 1256   | No documented layout | `09f8f7f67af8`  |
+| 1250   | No documented layout | `09f8f7f67af8`  |
+| 1246   | No documented layout | `09f8f7f67af8`  |
+| 1239   | No documented layout | `09f8f7f67af8`  |
+| 1230   | No documented layout | `09f8f7f67af8`  |
+| 1226   | No documented layout | `09f8f7f67af8`  |
+| 1220   | No documented layout | `09f8f7f67af8`  |
+| 1217   | No file              | `09f8f7f67af8`  |
+| 1211   | No file              | `09f8f7f67af8`  |
+| 1210   | No file              | `09f8f7f67af8`  |
+| 1208   | No file              | `09f8f7f67af8`  |
+| 1203   | No file              | `09f8f7f67af8`  |
+| 1197   | No file              | `09f8f7f67af8`  |
+| 1194   | No file              | `09f8f7f67af8`  |
+| 1192   | No file              | `09f8f7f67af8`  |
+| 1187   | No file              | `09f8f7f67af8`  |
+| 1183   | No file              | `09f8f7f67af8`  |
+| 1177   | No file              | `09f8f7f67af8`  |
+| 1173   | No file              | `09f8f7f67af8`  |
+| 1167   | No file              | `09f8f7f67af8`  |
+| 1164   | No file              | `09f8f7f67af8`  |
+| 1156   | No file              | `09f8f7f67af8`  |
+| 1149   | No file              | `09f8f7f67af8`  |
+| 1144   | No file              | `09f8f7f67af8`  |
+| 1137   | No file              | `09f8f7f67af8`  |
+| 1132   | No file              | `09f8f7f67af8`  |
+| 1127   | No file              | `09f8f7f67af8`  |
+| 1122   | No file              | `09f8f7f67af8`  |
+| 1118   | No file              | `09f8f7f67af8`  |
+| 1114   | No file              | `09f8f7f67af8`  |
+| 1109   | No file              | `09f8f7f67af8`  |
+| 1102   | No file              | `09f8f7f67af8`  |
+| 1096   | No file              | `09f8f7f67af8`  |
+| 1088   | No file              | `09f8f7f67af8`  |
+| 1081   | No file              | `09f8f7f67af8`  |
+| 1076   | No file              | `09f8f7f67af8`  |
+| 1069   | No file              | `09f8f7f67af8`  |
+| 1064   | No file              | `09f8f7f67af8`  |
+| 1058   | No file              | `09f8f7f67af8`  |
+| 1051   | No file              | `09f8f7f67af8`  |
+| 1044   | No file              | `09f8f7f67af8`  |
+| 1036   | No file              | `09f8f7f67af8`  |
+| 1026   | No file              | `09f8f7f67af8`  |
+| 1016   | No file              | `09f8f7f67af8`  |
+| 1009   | No file              | `09f8f7f67af8`  |
+| 1005   | No file              | `09f8f7f67af8`  |
+| 1000   | No file              | `09f8f7f67af8`  |
+| 998    | No file              | `09f8f7f67af8`  |
+| 990    | No file              | `09f8f7f67af8`  |
+| 979    | No file              | `09f8f7f67af8`  |
+| 972    | No file              | `09f8f7f67af8`  |
+| 963    | No file              | `09f8f7f67af8`  |
+| 955    | No file              | `09f8f7f67af8`  |
+| 946    | No file              | `09f8f7f67af8`  |
+| 938    | No file              | `09f8f7f67af8`  |
+| 927    | No file              | `09f8f7f67af8`  |
+| 911    | No file              | `09f8f7f67af8`  |
+| 904    | No file              | `09f8f7f67af8`  |
+| 899    | No file              | `09f8f7f67af8`  |
+| 894    | No file              | `09f8f7f67af8`  |
+| 885    | No file              | `09f8f7f67af8`  |
+| 879    | No file              | `09f8f7f67af8`  |
+| 872    | No file              | `09f8f7f67af8`  |
+| 864    | No file              | `09f8f7f67af8`  |
+| 855    | No file              | `09f8f7f67af8`  |
+| 853    | No file              | `09f8f7f67af8`  |
+| 845    | No file              | `09f8f7f67af8`  |
+| 837    | No file              | `09f8f7f67af8`  |
+| 829    | No file              | `09f8f7f67af8`  |
+| 822    | No file              | `09f8f7f67af8`  |
+| 814    | No file              | `09f8f7f67af8`  |
+| 805    | No file              | `09f8f7f67af8`  |
+| 794    | No file              | `09f8f7f67af8`  |
+| 787    | No file              | `09f8f7f67af8`  |
+| 780    | No file              | `09f8f7f67af8`  |
+| 771    | No file              | `09f8f7f67af8`  |
+| 760    | No file              | `09f8f7f67af8`  |
+| 748    | No file              | `09f8f7f67af8`  |
+| 741    | No file              | `09f8f7f67af8`  |
+| 736    | No file              | `09f8f7f67af8`  |
+| 731    | No file              | `09f8f7f67af8`  |
+| 723    | No file              | `09f8f7f67af8`  |
+| 711    | No file              | `09f8f7f67af8`  |
+| 707    | No file              | `09f8f7f67af8`  |
+| 697    | No file              | `09f8f7f67af8`  |
+| 689    | No file              | `09f8f7f67af8`  |
+| 683    | No file              | `09f8f7f67af8`  |
+| 678    | No file              | `09f8f7f67af8`  |
+| 670    | No file              | `09f8f7f67af8`  |
+| 661    | No file              | `09f8f7f67af8`  |
+| 656    | No file              | `09f8f7f67af8`  |
+| 652    | No file              | `09f8f7f67af8`  |
+| 643    | No file              | `09f8f7f67af8`  |
+| 637    | No file              | `09f8f7f67af8`  |
+| 630    | No file              | `09f8f7f67af8`  |
+| 627    | No file              | `09f8f7f67af8`  |
+| 621    | No file              | `09f8f7f67af8`  |
+| 617    | No file              | `09f8f7f67af8`  |
+| 615    | No file              | `09f8f7f67af8`  |
+| 606    | No file              | `09f8f7f67af8`  |
+| 599    | No file              | `09f8f7f67af8`  |
+| 592    | No file              | `09f8f7f67af8`  |
+| 586    | No file              | `09f8f7f67af8`  |
+| 577    | No file              | `09f8f7f67af8`  |
+| 569    | No file              | `09f8f7f67af8`  |
+| 561    | No file              | `09f8f7f67af8`  |
+| 554    | No file              | `09f8f7f67af8`  |
+| 542    | No file              | `09f8f7f67af8`  |
+| 532    | No file              | `09f8f7f67af8`  |
+| 531    | No file              | `09f8f7f67af8`  |
+| 526    | No file              | `09f8f7f67af8`  |
+| 521    | No file              | `09f8f7f67af8`  |
+| 517    | No file              | `09f8f7f67af8`  |
+| 510    | No file              | `09f8f7f67af8`  |
+| 508    | No file              | `09f8f7f67af8`  |
+| 504    | No file              | `09f8f7f67af8`  |
+| 497    | No file              | `09f8f7f67af8`  |
+| 491    | No file              | `09f8f7f67af8`  |
+| 485    | No file              | `09f8f7f67af8`  |
+| 478    | No file              | `09f8f7f67af8`  |
+| 472    | No file              | `09f8f7f67af8`  |
+| 466    | No file              | `09f8f7f67af8`  |
+| 457    | No file              | `09f8f7f67af8`  |
+| 452    | No file              | `09f8f7f67af8`  |
+| 449    | No file              | `09f8f7f67af8`  |
+| 435    | No file              | `09f8f7f67af8`  |
 
 <!-- versions:end -->
 
@@ -302,7 +543,8 @@ Every client the doc check read, and the layout its files fit.
 
 | File                  | Required | Role                                                                 |
 | --------------------- | -------- | -------------------------------------------------------------------- |
-| `allquestlist.bss`    | Required | Packed quest ID of every record, in record order; the walk needs it  |
+| `questoffset.dbss`    | Optional | `packed_quest_id -> (data_offset, data_size)` of every record, on clients up to 2059; the records can be read without it |
+| `allquestlist.bss`    | Optional | Packed quest ID of every record, in record order; not needed to read the file |
 | `languagedata_en.loc` | Optional | English quest strings; raw `quest.dbss` stores Korean objective text |
 | `questgroup.dbss`     | Optional | Quest chain/group metadata; links group names to child quest IDs     |
 | `journalquest.dbss`   | Optional | Adventure-journal books whose pages are quest IDs of this file       |
@@ -310,11 +552,17 @@ Every client the doc check read, and the layout its files fit.
 
 All multi-byte values are little-endian.
 
-## Layout 13
+## Layout 18
 
-Layouts 2 to 13 share one Record. They differ in its Quest Head (the fields around `packed_quest_id`), its Record End (from the icon path to the next record) and the Reward Entry size; each older layout lists only the structures that differ from the layout above it. The doc check cannot walk these layouts (`bytes[scan]`), so their clients come from the parser's walk over every NAEU test client: each client reads by one layout only, and at each boundary every field holds the same value in both clients for all the quests they share, unless the layout says otherwise.
+Layouts 18 to 4 share one Record. They differ in its Quest Head (the fields
+around `packed_quest_id`), its Quest End (after the icons), the Reward Entry
+size, and the dialog variants and the period, which newer clients added. Each older
+layout lists only the structures that differ from the layout above it, with
+notes only where the values say something new.
 
-Layout 13 moved three fields from the Record End to the Quest Head, after `block_kind`: `unknown_list_0b` (the 8 bytes before the echo in Layout 12), `unknown_list_09` and `reset_limit_time` (Record End bytes after the echo). For all 18,239 quests clients 3482 and 3537 share, the three fields and the rest of the Record End hold the same values in both files.
+Layout 18 moved `is_user_base_quest`, `reset_limit_time` and `limit_time` from
+the Quest End to the Quest Head. For all 18,239 quests clients 3482 and 3537
+share, the three fields and the rest of the Quest End hold the same values.
 
 ### File Layout
 
@@ -323,70 +571,128 @@ Layout 13 moved three fields from the Record End to the Quest Head, after `block
 | `+0x00` | u32           | count   | Number of quest records; `18,523` on client 3537             |
 | `+0x04` | Record[count] | records | See Record                                                   |
 
-Records are stored back to back with no offset table and no padding. Record 0 starts at `+0x04`; every later record starts immediately after the previous Record End. Record `i` belongs to packed quest ID `allquestlist[i]`.
+Records are stored back to back with no offset table and no padding, in the
+order of `allquestlist.bss`. A read of every field in order takes `18,523` of
+`18,523` records on client 3537 and ends at the last byte of the file. Record
+sizes range from `512` to `11,651` bytes there.
 
-A sequential walk (read the strings, find the packed ID of `allquestlist[i]` right after the objective, then the ID echo and the rest of the Record End) consumes every byte of the file: on client 3537 it reads `18,523` of `18,523` records, and the last record ends exactly at end of file. Record sizes range from `512` to `11,651` bytes. The first three records start at `0x00000004`, `0x00000475` and `0x00000BDA`.
+### Record (variable: 15 bytes + texts and lists)
 
-### Record (variable: 64 bytes + text, lists and scanned parts)
+Strings are a u64 character count followed by UTF-16LE (`str16`) or ASCII
+(`str8`) code units, with no terminator. Counts in the Notes column are from
+client 3537 unless they name another client.
 
-Strings are a u64 character count (equivalently a u32 count plus a u32 zero) followed by UTF-16LE (`str16`) or ASCII (`str8`) code units, with no terminator. Counts in the Notes column are from client 3537 unless they name another client.
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_head+0x00`  | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
 
-| Offset                       | Type                              | Field                     | Notes |
-| ---------------------------- | --------------------------------- | ------------------------- | ----- |
-| `+0x00`                      | u32                               | accept_dialog_key         | `dialog_index << 16 \| npc_id` of the NPC dialog that gives the quest (`detail_dialog.dbss` key); `acceptquest.bss` row of the quest. `0` or `0x10000` without an NPC |
-| `+0x04`                      | u32                               | complete_dialog_key       | The same for the dialog that takes the quest; `completequest.bss` row of the quest |
-| `+0x08`                      | u32                               | unknown_08                | `0` in 18,450 of 18,523 |
-| `+0x0C`                      | str16                             | condition_script          | Accept/prerequisite expression, e.g. `getLevel()>30;<or>clearquest(654,4);` |
-| `condition_script+0x00`      | str16                             | action_script             | Completion expression, e.g. `killmonster(20007,10);`, `meet(npc_id,dialog_index)` |
-| `action_script+0x00`         | bytes[scan]                       | unknown_objective_gap     | 24 zero bytes in 17,650 records; up to 382 bytes in the other 873 (content not decoded). The parser finds its end as the lowest u64 count whose UTF-16 text ends exactly at the Quest Head, after finding `packed_quest_id` by searching for `allquestlist[i]`; see Notes |
-| `unknown_objective_gap+0x00` | str16                             | objective_text_kr         | Korean objective text shown in the quest UI; line breaks are stored as `\n` (28 on client 3458) and decoded by the parser |
-| `objective_text_kr+0x00`     | Quest Head                        | quest_head                | See Quest Head |
-| `quest_head+0x00`            | u32                               | base_reward_count         | `0` to `12` |
-| `quest_head+0x04`            | Reward Entry[base_reward_count]   | base_rewards              | See Reward Entry |
-| `base_rewards+0x00`          | u32                               | select_reward_count       | `0` in 17,157 records, up to `7` in the other 1,366 |
-| `base_rewards+0x04`          | Reward Entry[select_reward_count] | select_rewards            | The rewards the player picks one of; all 3,629 are items (`reward_type` `3`) |
-| `select_rewards+0x00`        | u32                               | unknown_select_rewards_00 | `0` in 18,487 records, `1` in 36. A count: in those 36 records one Reward Entry (an item) follows it, which puts `unknown_select_rewards_04` 178 bytes later; see Layout 1 `unknown_reward_count` |
-| `select_rewards+0x04`        | i64                               | unknown_select_rewards_04 | `0` in 13,590 records; also `13,500`, `100,000`, `200,000`, `300,000`, `1,000,000` and 942 more values |
-| `select_rewards+0x0C`        | bytes[scan]                       | unknown_payload           | Rich text (PAColor markup), more length-prefixed Korean strings, numeric config. Ends at the u64 count of `icon_path`, which the parser finds by scanning back from the echo; see Record End |
-| `unknown_payload+0x00`       | str8                              | icon_path                 | Quest icon path such as `Icon/Quest/Hadum08.dds`. 18,520 of 18,523 records have one; the other three store zero bytes here. See Notes |
-| `icon_path+0x00`             | Record End                        | record_end                | See Record End |
+### Quest Start (variable: 60 bytes + texts and lists)
 
-### Quest Head (variable: 35 bytes + list)
+| Offset                            | Type                                  | Field                           | Notes |
+| --------------------------------- | ------------------------------------- | ------------------------------- | ----- |
+| `+0x00`                           | u32                                   | accept_dialog_key               | `dialog_index << 16 \| npc_id` of the NPC dialog that gives the quest (`detail_dialog.dbss` key); `acceptquest.bss` row of the quest. `0` or `0x10000` without an NPC |
+| `+0x04`                           | u32                                   | complete_dialog_key             | The same for the dialog that takes the quest; `completequest.bss` row of the quest |
+| `+0x08`                           | u32                                   | remove_quest                    | Packed ID of a quest this one removes; `0` in 18,450 records |
+| `+0x0C`                           | str16                                 | condition_script                | Accept expression, e.g. `getLevel()>30;<or>clearquest(654,4);` |
+| `condition_script+0x00`           | str16                                 | action_script                   | Completion expression, e.g. `killmonster(20007,10);`, `meet(npc_id,dialog_index)` |
+| `action_script+0x00`              | u32                                   | accept_dialog_condition_count   | |
+| `action_script+0x04`              | Text[accept_dialog_condition_count]   | accept_dialog_conditions        | Conditions for the texts of `accept_dialog_texts_kr`, e.g. `checkclass(7);`; see [Dialog Variants](#dialog-variants) |
+| `accept_dialog_conditions+0x00`   | u32                                   | progress_dialog_condition_count | |
+| `accept_dialog_conditions+0x04`   | Text[progress_dialog_condition_count] | progress_dialog_conditions      | Conditions for the texts of `progress_dialog_texts_kr`, e.g. `checkclass(7);`; see [Dialog Variants](#dialog-variants) |
+| `progress_dialog_conditions+0x00` | u32                                   | complete_dialog_condition_count | |
+| `progress_dialog_conditions+0x04` | Text[complete_dialog_condition_count] | complete_dialog_conditions      | Conditions for the texts of `complete_dialog_texts_kr`, e.g. `checkclass(7);`; see [Dialog Variants](#dialog-variants) |
+| `complete_dialog_conditions+0x00` | u32                                   | period_count                    | `0` or `2` |
+| `complete_dialog_conditions+0x04` | i64[period_count]                     | period                          | Unix times in UTC, the first and the last moment the quest can be taken. `0` entries in 18,244 records, `2` in 279 |
+| `period+0x00`                     | str16                                 | do_guide                        | Empty in 18,020 records, else a script or `0` |
+| `do_guide+0x00`                   | str16                                 | objective_text_kr               | Korean objective text shown in the quest UI; line breaks are stored as `\n` and decoded by the parser |
 
-`unknown_q04` to `unknown_q07` count from `packed_quest_id`, the position the doc calls `Q`.
+### Quest Head (variable: 35 bytes + lists)
 
-| Offset              | Type                    | Field              | Notes |
-| ------------------- | ----------------------- | ------------------ | ----- |
-| `+0x00`             | u32                     | quest_category     | Formerly `link_type`; see [Quest Category](#quest-category) |
-| `+0x04`             | u32                     | packed_quest_id    | `(quest_id << 16) \| quest_chain_id`; equals `allquestlist[i]` for every record |
-| `+0x08`             | u8                      | unknown_q04        | `0` in 12,597 records, `1` in 5,926 |
-| `+0x09`             | u8                      | unknown_q05        | `0` in 14,744 records, `1` in 3,779 |
-| `+0x0A`             | u8                      | unknown_q06        | `1` in 18,010 records, `0` in 513 |
-| `+0x0B`             | u8                      | unknown_q07        | `0` in 18,501 records, `1` in 22 |
-| `+0x0C`             | u32                     | unknown_list_count | `0` in 18,333 records, `1` in 164, `2` in 11, `3` in 15 |
-| `+0x10`             | u16[unknown_list_count] | unknown_list       | e.g. `0x069C, 0x06BC, 0x06DB` in `74860`; see Open Questions |
-| `unknown_list+0x00` | u32                     | unknown_list_00    | `0` in every record |
-| `unknown_list+0x04` | u32                     | unknown_list_04    | `0` in 16,186 records; also `24` (1,598), `9999` (627), `22`, `168`, `72`, `1`, `25`; see Open Questions |
-| `unknown_list+0x08` | u8                      | block_kind         | `7` in 17,792 records, `4` in 731 |
-| `unknown_list+0x09` | u8                      | unknown_list_09    | `1` in 9,938 records, `0` in 8,585. Layout 1's field after `block_kind` holds the same value for 9,994 of the 10,085 quests clients 1784 and 3537 both have; see Open Questions |
-| `unknown_list+0x0A` | u8                      | reset_limit_time   | `1` in 29 records, the 29 with a non-zero `unknown_list_0b`; see [Field Names](#field-names) |
-| `unknown_list+0x0B` | u64                     | unknown_list_0b    | `0` in 18,494 records; `120` to `3,600` in the other 29, each a multiple of 60; see Open Questions |
+| Offset             | Type                  | Field                  | Notes |
+| ------------------ | --------------------- | ---------------------- | ----- |
+| `+0x00`            | u32                   | quest_category         | The quest type; see [Quest Category](#quest-category) |
+| `+0x04`            | u32                   | packed_quest_id        | `(quest_id << 16) \| quest_chain_id`; equals `allquestlist[i]` for every record |
+| `+0x08`            | u8                    | guide_force            | `1` in 5,926 records |
+| `+0x09`            | u8                    | is_main_quest          | `1` in 3,779 records |
+| `+0x0A`            | u8                    | guide_auto_erase       | `1` in 18,010 records |
+| `+0x0B`            | u8                    | unknown_q07            | `1` in 22 records, all of the chains `5901` and `5911`; see Open Questions |
+| `+0x0C`            | u32                   | region_key_count       | `0` in 18,333 records, `1` in 164, `2` in 11, `3` in 15 |
+| `+0x10`            | u16[region_key_count] | region_keys            | Region keys, e.g. `1692, 1724, 1755` in `74860` |
+| `region_keys+0x00` | u32                   | unknown_region_keys_00 | `0` in every record |
+| `region_keys+0x04` | u32                   | repeat_time            | Hours until the quest can be taken again: `24` (1,598), `9999` (627), `22`, `168`, `72`, `1`, `25`; `0` in 16,186 records |
+| `region_keys+0x08` | u8                    | repeat_day             | Day of the week the quest resets on; `7` (no day) in 17,792 records, `4` in 731 |
+| `region_keys+0x09` | u8                    | is_user_base_quest     | `1` in 9,938 records |
+| `region_keys+0x0A` | u8                    | reset_limit_time       | `1` in the 29 records with a `limit_time` |
+| `region_keys+0x0B` | u64                   | limit_time             | Time limit in seconds, `120` to `3,600`; `0` in 18,494 records |
 
-### Record End (variable: 15 bytes + scanned part)
+### Quest Body (variable: 104 bytes + texts and lists)
 
-| Offset                   | Type        | Field                | Notes |
-| ------------------------ | ----------- | -------------------- | ----- |
-| `+0x00`                  | bytes[scan] | unknown_post_icon    | 8 bytes in 18,296 records, 0 in 224. Ends at the echo, the next occurrence of `packed_quest_id` after which the next record parses. The parser finds `icon_path` as the highest u64 count whose ASCII text ends 8, then 0, bytes before the echo in `.dds`. Layout 1 stores a second icon path after `icon_path` (`unknown_old_icon_path_00`); see Open Questions |
-| `unknown_post_icon+0x00` | u32         | packed_quest_id_echo | Repeats `packed_quest_id` |
-| `unknown_post_icon+0x04` | u32         | quest_region         | Per value `0` to `17`, the record counts equal the values of client 3537's [`totalquestcountregion.bss`](../bss/totalquestcountregion_bss.md); 38 records hold `18`, past the file's 18 values. Layout 1's `quest_region` |
-| `unknown_post_icon+0x08` | u32         | unknown_end_08       | `0` in 18,224 records. Layout 1's field, the `AcceptPushItem` column of the client 1784 `Quest_Table`; it equals that column in 9,972 of the 9,997 quests the sheet and client 3537 share, 178 of the 195 non-zero values included |
-| `unknown_post_icon+0x0C` | u8          | unknown_end_0c       | `0` in 18,059 records, `2` in 455, `1` in 9 |
-| `unknown_post_icon+0x0D` | u8          | is_escort_quest      | `1` in 50 records, `0` in the others; see [Field Names](#field-names) |
-| `unknown_post_icon+0x0E` | u8          | is_hide_quest_count  | `1` in 2,441 records, `0` in the others; see [Field Names](#field-names); record ends here |
+| Offset                          | Type                              | Field                      | Notes |
+| ------------------------------- | --------------------------------- | -------------------------- | ----- |
+| `+0x00`                         | u32                               | base_reward_count          | `0` to `12` |
+| `+0x04`                         | Reward Entry[base_reward_count]   | base_rewards               | See Reward Entry |
+| `base_rewards+0x00`             | u32                               | select_reward_count        | `0` in 17,157 records, up to `7` in the other 1,366 |
+| `base_rewards+0x04`             | Reward Entry[select_reward_count] | select_rewards             | The rewards the player picks one of; all items (`reward_type` `3`) |
+| `select_rewards+0x00`           | u32                               | season_reward_count        | `0` in 18,487 records, `1` in 36 |
+| `select_rewards+0x04`           | Reward Entry[season_reward_count] | season_rewards             | An item in every filled record; `SeasonReward` on every record of client 1784 |
+| `season_rewards+0x00`           | i64                               | reward_sell_price          | Vendor value of the rewards; see [Reward Group Value](#reward-group-value) |
+| `season_rewards+0x08`           | u32                               | unknown_item_count         | |
+| `season_rewards+0x0C`           | Item[unknown_item_count]          | unknown_items              | One entry in one record; see Open Questions |
+| `unknown_items+0x00`            | u32                               | position_count             | `0` in 5,592 records |
+| `unknown_items+0x04`            | Position[position_count]          | positions                  | Where the quest guide points; `0` to `12` entries |
+| `positions+0x00`                | str16                             | complete_display_kr        | Korean name of the NPC who takes the quest |
+| `complete_display_kr+0x00`      | str16                             | title_kr                   | Korean title |
+| `title_kr+0x00`                 | str16                             | description_kr             | Korean description |
+| `description_kr+0x00`           | str16                             | complete_dialog_kr         | NPC line when the quest is handed in |
+| `complete_dialog_kr+0x00`       | str16                             | accept_dialog_kr           | NPC line when it is accepted |
+| `accept_dialog_kr+0x00`         | str16                             | progress_dialog_kr         | NPC line while it runs |
+| `progress_dialog_kr+0x00`       | u32                               | accept_dialog_text_count   | |
+| `progress_dialog_kr+0x04`       | Text[accept_dialog_text_count]    | accept_dialog_texts_kr     | Shown in place of `accept_dialog_kr` when the condition with the same index holds |
+| `accept_dialog_texts_kr+0x00`   | u32                               | progress_dialog_text_count | |
+| `accept_dialog_texts_kr+0x04`   | Text[progress_dialog_text_count]  | progress_dialog_texts_kr   | Shown in place of `progress_dialog_kr` when the condition with the same index holds |
+| `progress_dialog_texts_kr+0x00` | u32                               | complete_dialog_text_count | |
+| `progress_dialog_texts_kr+0x04` | Text[complete_dialog_text_count]  | complete_dialog_texts_kr   | Shown in place of `complete_dialog_kr` when the condition with the same index holds |
+| `complete_dialog_texts_kr+0x00` | str8                              | icon_path                  | Quest icon such as `Icon/Quest/Hadum08.dds`; empty in 227 records |
+| `icon_path+0x00`                | str8                              | growth_pass_icon_path      | Icon of a Progression Pass quest, e.g. `Icon/Quest/GrowthPass_Cook_20.dds`, in 224 records without an `icon_path` |
 
-Earlier versions of this doc called `accept_dialog_key` and `complete_dialog_key` `unknown_00` and `unknown_04`, and before that, with `unknown_08`, `lead_a`, `lead_b` and `lead_zero` (and `packed_quest_id_a` and `packed_quest_id_b`); `unknown_q08` was `reserved_q08`. `unknown_objective_gap` was `objective_gap`. `unknown_list_count`, `unknown_list` and `unknown_list_00` were one `bytes[8]` field `unknown_q08`, `unknown_list_04` was `unknown_q10`, and `base_reward_count` and `base_rewards` were `reward_entry_count` and `reward_entries`. That reading put `block_kind` at `Q+0x14` and found `0` there in the 191 records with `unknown_list`; their block starts 2, 4 or 6 bytes later. `unknown_q04` to `unknown_q07` were one u32 `unknown_q04`, and `quest_region`, `unknown_end_08` and `unknown_end_0c` were the 9-byte `unknown_trailer` (`trailer` before that).
+### Quest End (15 bytes)
 
-The split between the Record End and the next record's 12-byte lead is inferred from record 0 (12 bytes before its first string at `+0x0C`) and from the last record (11 bytes after its echo to end of file). [bdo-data-extractor](https://github.com/iDevelopThings/bdo-data-extractor) groups `packed_quest_id_echo`, the trailer and the next record's lead, scripts and objective into one "condition tail" of the earlier quest; our data shows those scripts belong to the next quest: on client 3474, in 8,107 of the 11,610 such blocks with a `clearquest` call it names the previous step of the next quest, versus 181 for the earlier quest.
+| Offset  | Type | Field                | Notes |
+| ------- | ---- | -------------------- | ----- |
+| `+0x00` | u32  | packed_quest_id_echo | Repeats `packed_quest_id` |
+| `+0x04` | u32  | quest_region         | Per value `0` to `17`, the record counts equal the values of client 3537's [`totalquestcountregion.bss`](../bss/totalquestcountregion_bss.md); 38 records hold `18`, past the file's 18 values |
+| `+0x08` | u32  | accept_push_item     | `0` in 18,224 records; see [Field Names](#field-names) |
+| `+0x0C` | u8   | unknown_end_0c       | `2` in 455 records, `1` in 9; see Open Questions |
+| `+0x0D` | u8   | is_escort_quest      | `1` in 50 records |
+| `+0x0E` | u8   | is_hide_quest_count  | `1` in 2,441 records |
+
+### Text (variable: 8 bytes + text)
+
+| Offset  | Type  | Field | Notes |
+| ------- | ----- | ----- | ----- |
+| `+0x00` | str16 | text  | |
+
+### Item (12 bytes)
+
+| Offset  | Type | Field      | Notes |
+| ------- | ---- | ---------- | ----- |
+| `+0x00` | u32  | item_key   | `9260` |
+| `+0x04` | i64  | item_count | `1` |
+
+### Position (16 bytes)
+
+The values of one `PositionAndRadius` entry of the client 1784 `Quest_Table`, in
+its order.
+
+| Offset  | Type | Field  | Notes |
+| ------- | ---- | ------ | ----- |
+| `+0x00` | f32  | x      | World position |
+| `+0x04` | f32  | y      | |
+| `+0x08` | f32  | z      | |
+| `+0x0C` | f32  | radius | `700.0` in the first record |
 
 ### Reward Entry (178 bytes)
 
@@ -439,63 +745,106 @@ Offsets relative to the union start `U`, `family_stat` of a base reward entry. F
 | `+0x31` | u16  | contribution       | Type `12`, only in test quests (chain `1627`); width unconfirmed |
 | `+0x33` | u16  | energy             | Type `13`, only in test quests (chain `1627`); width unconfirmed |
 
-## Layout 12
+## Layout 17
 
-The three fields Layout 13 keeps after `block_kind` sit in the Record End: `unknown_list_0b` right before the echo, `unknown_list_09` and `reset_limit_time` around `is_escort_quest` and `is_hide_quest_count`. The base rewards start right after `block_kind`. Counts are from client 3474.
+`is_user_base_quest`, `reset_limit_time` and `limit_time` sit in the Quest End, and the base rewards start right after `repeat_day`.
 
-### Quest Head (variable: 25 bytes + list)
+### Record (variable: 25 bytes + texts and lists)
 
-| Offset              | Type                    | Field              | Notes |
-| ------------------- | ----------------------- | ------------------ | ----- |
-| `+0x00`             | u32                     | quest_category     | |
-| `+0x04`             | u32                     | packed_quest_id    | |
-| `+0x08`             | u8                      | unknown_q04        | |
-| `+0x09`             | u8                      | unknown_q05        | |
-| `+0x0A`             | u8                      | unknown_q06        | |
-| `+0x0B`             | u8                      | unknown_q07        | |
-| `+0x0C`             | u32                     | unknown_list_count | `0` in 18,800 records, `1` in 166, `2` in 10, `3` in 15 |
-| `+0x10`             | u16[unknown_list_count] | unknown_list       | |
-| `unknown_list+0x00` | u32                     | unknown_list_00    | `0` in every record |
-| `unknown_list+0x04` | u32                     | unknown_list_04    | `0` in 16,643 records; also `24` (1,599), `9999` (635), `22`, `168`, `72`, `1`, `25` |
-| `unknown_list+0x08` | u8                      | block_kind         | `7` in 18,285 records, `4` in 706 |
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_head+0x00`  | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
 
-### Record End (variable: 25 bytes + scanned part)
+### Quest Head (variable: 25 bytes + lists)
 
-| Offset                   | Type        | Field                | Notes |
-| ------------------------ | ----------- | -------------------- | ----- |
-| `+0x00`                  | bytes[scan] | unknown_post_icon    | 8 bytes in 18,764 records, 0 in 224. The parser finds `icon_path` 16, then 8, bytes before the echo |
-| `unknown_post_icon+0x00` | u64         | unknown_list_0b      | `0` in 18,962 records |
-| `unknown_post_icon+0x08` | u32         | packed_quest_id_echo | |
-| `unknown_post_icon+0x0C` | u32         | quest_region         | |
-| `unknown_post_icon+0x10` | u32         | unknown_end_08       | |
-| `unknown_post_icon+0x14` | u8          | unknown_end_0c       | |
-| `unknown_post_icon+0x15` | u8          | unknown_list_09      | `1` in 9,682 records, `0` in 9,309 |
-| `unknown_post_icon+0x16` | u8          | is_escort_quest      | `1` in 51 records |
-| `unknown_post_icon+0x17` | u8          | is_hide_quest_count  | `1` in 2,422 records |
-| `unknown_post_icon+0x18` | u8          | reset_limit_time     | `1` in 29 records; record ends here |
+| Offset             | Type                  | Field                  | Notes |
+| ------------------ | --------------------- | ---------------------- | ----- |
+| `+0x00`            | u32                   | quest_category         | |
+| `+0x04`            | u32                   | packed_quest_id        | |
+| `+0x08`            | u8                    | guide_force            | |
+| `+0x09`            | u8                    | is_main_quest          | |
+| `+0x0A`            | u8                    | guide_auto_erase       | |
+| `+0x0B`            | u8                    | unknown_q07            | |
+| `+0x0C`            | u32                   | region_key_count       | |
+| `+0x10`            | u16[region_key_count] | region_keys            | |
+| `region_keys+0x00` | u32                   | unknown_region_keys_00 | |
+| `region_keys+0x04` | u32                   | repeat_time            | |
+| `region_keys+0x08` | u8                    | repeat_day             | |
 
-## Layout 11
+### Quest End (25 bytes)
 
-`unknown_list` is one u16 with no count: `0` where Layout 12 has an empty list, else the first value of Layout 12's list (20,560 of the 20,566 quests clients 3086 and 3095 share hold the same value).
+| Offset  | Type | Field                | Notes |
+| ------- | ---- | -------------------- | ----- |
+| `+0x00` | u64  | limit_time           | |
+| `+0x08` | u32  | packed_quest_id_echo | |
+| `+0x0C` | u32  | quest_region         | |
+| `+0x10` | u32  | accept_push_item     | |
+| `+0x14` | u8   | unknown_end_0c       | |
+| `+0x15` | u8   | is_user_base_quest   | |
+| `+0x16` | u8   | is_escort_quest      | |
+| `+0x17` | u8   | is_hide_quest_count  | |
+| `+0x18` | u8   | reset_limit_time     | |
+
+## Layout 16
+
+`region_key` is one u16 with no count: `0` where Layout 17 has an empty list, else the first value of its list (20,560 of the 20,566 quests clients 3086 and 3095 share hold the same value).
+
+Client 2935 has no quest with a period, so its file reads as Layout 15 too.
+
+### Record (variable: 48 bytes + texts and lists)
+
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_start+0x17` | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
 
 ### Quest Head (23 bytes)
 
-| Offset  | Type | Field           | Notes |
-| ------- | ---- | --------------- | ----- |
-| `+0x00` | u32  | quest_category  | |
-| `+0x04` | u32  | packed_quest_id | |
-| `+0x08` | u8   | unknown_q04     | |
-| `+0x09` | u8   | unknown_q05     | |
-| `+0x0A` | u8   | unknown_q06     | |
-| `+0x0B` | u8   | unknown_q07     | |
-| `+0x0C` | u16  | unknown_list    | |
-| `+0x0E` | u32  | unknown_list_00 | |
-| `+0x12` | u32  | unknown_list_04 | |
-| `+0x16` | u8   | block_kind      | |
+| Offset  | Type | Field                  | Notes |
+| ------- | ---- | ---------------------- | ----- |
+| `+0x00` | u32  | quest_category         | |
+| `+0x04` | u32  | packed_quest_id        | |
+| `+0x08` | u8   | guide_force            | |
+| `+0x09` | u8   | is_main_quest          | |
+| `+0x0A` | u8   | guide_auto_erase       | |
+| `+0x0B` | u8   | unknown_q07            | |
+| `+0x0C` | u16  | region_key             | |
+| `+0x0E` | u32  | unknown_region_keys_00 | |
+| `+0x12` | u32  | repeat_time            | |
+| `+0x16` | u8   | repeat_day             | |
 
-## Layout 10
+## Layout 15
 
-The Reward Entry is 182 bytes: Layout 13's entry with `battle_pass_point` after `season_no`, which moves `explore_exp` to `+0xAE`. On client 2919 the type `17` and `18` entries fill `+0xA0` to `+0xA9`, the type `9` entries `+0xAE`.
+The period is a list of texts, one per service region, instead of two Unix times. The 12 quests with a period on client 2932 hold the UTC times of its `NAEU` text on client 2942.
+
+### Quest Start (variable: 60 bytes + texts and lists)
+
+| Offset                            | Type                                  | Field                           | Notes |
+| --------------------------------- | ------------------------------------- | ------------------------------- | ----- |
+| `+0x00`                           | u32                                   | accept_dialog_key               | |
+| `+0x04`                           | u32                                   | complete_dialog_key             | |
+| `+0x08`                           | u32                                   | remove_quest                    | |
+| `+0x0C`                           | str16                                 | condition_script                | |
+| `condition_script+0x00`           | str16                                 | action_script                   | |
+| `action_script+0x00`              | u32                                   | accept_dialog_condition_count   | |
+| `action_script+0x04`              | Text[accept_dialog_condition_count]   | accept_dialog_conditions        | |
+| `accept_dialog_conditions+0x00`   | u32                                   | progress_dialog_condition_count | |
+| `accept_dialog_conditions+0x04`   | Text[progress_dialog_condition_count] | progress_dialog_conditions      | |
+| `progress_dialog_conditions+0x00` | u32                                   | complete_dialog_condition_count | |
+| `progress_dialog_conditions+0x04` | Text[complete_dialog_condition_count] | complete_dialog_conditions      | |
+| `complete_dialog_conditions+0x00` | u32                                   | period_text_count               | |
+| `complete_dialog_conditions+0x04` | Text[period_text_count]               | period_texts                    | |
+| `period_texts+0x00`               | str16                                 | do_guide                        | |
+| `do_guide+0x00`                   | str16                                 | objective_text_kr               | |
+
+## Layout 14
+
+The Reward Entry is 182 bytes: Layout 18's entry with `battle_pass_point` after `season_no`, which moves `explore_exp` to `+0xAE`. On client 2919 the type `17` and `18` entries fill `+0xA0` to `+0xA9`, the type `9` entries `+0xAE`.
 
 ### Reward Entry (182 bytes)
 
@@ -525,25 +874,56 @@ The Reward Entry is 182 bytes: Layout 13's entry with `battle_pass_point` after 
 | `+0xAA` | i32       | battle_pass_point       | Points of a type `19` reward |
 | `+0xAE` | i64       | explore_exp             | |
 
-## Layout 9
+## Layout 13
+
+The Record has no period.
+
+### Quest Start (variable: 56 bytes + texts and lists)
+
+| Offset                            | Type                                  | Field                           | Notes |
+| --------------------------------- | ------------------------------------- | ------------------------------- | ----- |
+| `+0x00`                           | u32                                   | accept_dialog_key               | |
+| `+0x04`                           | u32                                   | complete_dialog_key             | |
+| `+0x08`                           | u32                                   | remove_quest                    | |
+| `+0x0C`                           | str16                                 | condition_script                | |
+| `condition_script+0x00`           | str16                                 | action_script                   | |
+| `action_script+0x00`              | u32                                   | accept_dialog_condition_count   | |
+| `action_script+0x04`              | Text[accept_dialog_condition_count]   | accept_dialog_conditions        | |
+| `accept_dialog_conditions+0x00`   | u32                                   | progress_dialog_condition_count | |
+| `accept_dialog_conditions+0x04`   | Text[progress_dialog_condition_count] | progress_dialog_conditions      | |
+| `progress_dialog_conditions+0x00` | u32                                   | complete_dialog_condition_count | |
+| `progress_dialog_conditions+0x04` | Text[complete_dialog_condition_count] | complete_dialog_conditions      | |
+| `complete_dialog_conditions+0x00` | str16                                 | do_guide                        | |
+| `do_guide+0x00`                   | str16                                 | objective_text_kr               | |
+
+## Layout 12
 
 The Quest Head has no `unknown_q07`.
 
+### Record (variable: 47 bytes + texts and lists)
+
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_start+0x16` | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
+
 ### Quest Head (22 bytes)
 
-| Offset  | Type | Field           | Notes |
-| ------- | ---- | --------------- | ----- |
-| `+0x00` | u32  | quest_category  | |
-| `+0x04` | u32  | packed_quest_id | |
-| `+0x08` | u8   | unknown_q04     | |
-| `+0x09` | u8   | unknown_q05     | |
-| `+0x0A` | u8   | unknown_q06     | |
-| `+0x0B` | u16  | unknown_list    | |
-| `+0x0D` | u32  | unknown_list_00 | |
-| `+0x11` | u32  | unknown_list_04 | |
-| `+0x15` | u8   | block_kind      | |
+| Offset  | Type | Field                  | Notes |
+| ------- | ---- | ---------------------- | ----- |
+| `+0x00` | u32  | quest_category         | |
+| `+0x04` | u32  | packed_quest_id        | |
+| `+0x08` | u8   | guide_force            | |
+| `+0x09` | u8   | is_main_quest          | |
+| `+0x0A` | u8   | guide_auto_erase       | |
+| `+0x0B` | u16  | region_key             | |
+| `+0x0D` | u32  | unknown_region_keys_00 | |
+| `+0x11` | u32  | repeat_time            | |
+| `+0x15` | u8   | repeat_day             | |
 
-## Layout 8
+## Layout 11
 
 The Reward Entry is 186 bytes: it has `family_stat_point` and `bonus_money_rate` in place of `unknown_9c`, which moves the fever and season members 4 bytes later and `explore_exp` to `+0xB2`. On client 2575 the type `17` entries fill `+0xA4` to `+0xAC`, the type `18` entries `+0xAD`, the type `9` entries `+0xB2`.
 
@@ -576,7 +956,47 @@ The Reward Entry is 186 bytes: it has `family_stat_point` and `bonus_money_rate`
 | `+0xAE` | i32       | battle_pass_point       | Points of a type `19` reward |
 | `+0xB2` | i64       | explore_exp             | |
 
-## Layout 7
+## Layout 10
+
+The Record has no dialog variants: neither the three condition lists nor the three text lists.
+
+### Quest Start (variable: 44 bytes + texts)
+
+| Offset                  | Type  | Field               | Notes |
+| ----------------------- | ----- | ------------------- | ----- |
+| `+0x00`                 | u32   | accept_dialog_key   | |
+| `+0x04`                 | u32   | complete_dialog_key | |
+| `+0x08`                 | u32   | remove_quest        | |
+| `+0x0C`                 | str16 | condition_script    | |
+| `condition_script+0x00` | str16 | action_script       | |
+| `action_script+0x00`    | str16 | do_guide            | |
+| `do_guide+0x00`         | str16 | objective_text_kr   | |
+
+### Quest Body (variable: 92 bytes + texts and lists)
+
+| Offset                     | Type                              | Field                 | Notes |
+| -------------------------- | --------------------------------- | --------------------- | ----- |
+| `+0x00`                    | u32                               | base_reward_count     | |
+| `+0x04`                    | Reward Entry[base_reward_count]   | base_rewards          | |
+| `base_rewards+0x00`        | u32                               | select_reward_count   | |
+| `base_rewards+0x04`        | Reward Entry[select_reward_count] | select_rewards        | |
+| `select_rewards+0x00`      | u32                               | season_reward_count   | |
+| `select_rewards+0x04`      | Reward Entry[season_reward_count] | season_rewards        | |
+| `season_rewards+0x00`      | i64                               | reward_sell_price     | |
+| `season_rewards+0x08`      | u32                               | unknown_item_count    | |
+| `season_rewards+0x0C`      | Item[unknown_item_count]          | unknown_items         | |
+| `unknown_items+0x00`       | u32                               | position_count        | |
+| `unknown_items+0x04`       | Position[position_count]          | positions             | |
+| `positions+0x00`           | str16                             | complete_display_kr   | |
+| `complete_display_kr+0x00` | str16                             | title_kr              | |
+| `title_kr+0x00`            | str16                             | description_kr        | |
+| `description_kr+0x00`      | str16                             | complete_dialog_kr    | |
+| `complete_dialog_kr+0x00`  | str16                             | accept_dialog_kr      | |
+| `accept_dialog_kr+0x00`    | str16                             | progress_dialog_kr    | |
+| `progress_dialog_kr+0x00`  | str8                              | icon_path             | |
+| `icon_path+0x00`           | str8                              | growth_pass_icon_path | |
+
+## Layout 9
 
 The Reward Entry is 188 bytes, the entry of Layout 1, with `edan_pass_open` after `bonus_money_rate`. On client 2545 the type `17` entries fill `+0xA6` to `+0xAE`, the type `18` entries `+0xAF`, the type `9` entries `+0xB4`.
 
@@ -610,235 +1030,429 @@ The Reward Entry is 188 bytes, the entry of Layout 1, with `edan_pass_open` afte
 | `+0xB0` | i32       | battle_pass_point       | Points of a type `19` reward |
 | `+0xB4` | i64       | explore_exp             | |
 
-## Layout 6
+## Layout 8
 
-The Quest Head holds `unknown_old_texts_b_0e` between `quest_category` and `packed_quest_id`, and `quest_category` counts in `CppEnums.QuestType` (see [Quest Category](#quest-category)): only 3,824 of the 18,179 quests clients 2492 and 2498 share keep its value. The parser finds the objective 8 bytes before `packed_quest_id`.
+The Quest Head holds `select_type` between `quest_category` and `packed_quest_id`, and `quest_category` counts in `CppEnums.QuestType` (see [Quest Category](#quest-category)): only 3,824 of the 18,179 quests clients 2492 and 2498 share keep its value.
+
+### Record (variable: 51 bytes + texts and lists)
+
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_start+0x1A` | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
 
 ### Quest Head (26 bytes)
 
 | Offset  | Type | Field                  | Notes |
 | ------- | ---- | ---------------------- | ----- |
 | `+0x00` | u32  | quest_category         | |
-| `+0x04` | u32  | unknown_old_texts_b_0e | Layout 1's field (`SelectType`): the same value for 14,254 of the 14,254 quests clients 2000 and 2063 share, and in every layout from 6 down to 2 |
+| `+0x04` | u32  | select_type            | The same value as Layout 1's field for 12,342 of the 12,344 quests clients 1784 and 2063 share |
 | `+0x08` | u32  | packed_quest_id        | |
-| `+0x0C` | u8   | unknown_q04            | |
-| `+0x0D` | u8   | unknown_q05            | |
-| `+0x0E` | u8   | unknown_q06            | |
-| `+0x0F` | u16  | unknown_list           | |
-| `+0x11` | u32  | unknown_list_00        | |
-| `+0x15` | u32  | unknown_list_04        | |
-| `+0x19` | u8   | block_kind             | |
+| `+0x0C` | u8   | guide_force            | |
+| `+0x0D` | u8   | is_main_quest          | |
+| `+0x0E` | u8   | guide_auto_erase       | |
+| `+0x0F` | u16  | region_key             | |
+| `+0x11` | u32  | unknown_region_keys_00 | |
+| `+0x15` | u32  | repeat_time            | |
+| `+0x19` | u8   | repeat_day             | |
 
-## Layout 5
+## Layout 7
 
-`unknown_list_04` and `block_kind` sit in the Record End; the Quest Head ends with `unknown_list_00`.
+`repeat_time` and `repeat_day` sit in the Quest End.
+
+### Record (variable: 51 bytes + texts and lists)
+
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_start+0x15` | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
 
 ### Quest Head (21 bytes)
 
 | Offset  | Type | Field                  | Notes |
 | ------- | ---- | ---------------------- | ----- |
 | `+0x00` | u32  | quest_category         | |
-| `+0x04` | u32  | unknown_old_texts_b_0e | |
+| `+0x04` | u32  | select_type            | |
 | `+0x08` | u32  | packed_quest_id        | |
-| `+0x0C` | u8   | unknown_q04            | |
-| `+0x0D` | u8   | unknown_q05            | |
-| `+0x0E` | u8   | unknown_q06            | |
-| `+0x0F` | u16  | unknown_list           | |
-| `+0x11` | u32  | unknown_list_00        | |
+| `+0x0C` | u8   | guide_force            | |
+| `+0x0D` | u8   | is_main_quest          | |
+| `+0x0E` | u8   | guide_auto_erase       | |
+| `+0x0F` | u16  | region_key             | |
+| `+0x11` | u32  | unknown_region_keys_00 | |
 
-### Record End (variable: 30 bytes + scanned part)
+### Quest End (30 bytes)
 
-| Offset                   | Type        | Field                | Notes |
-| ------------------------ | ----------- | -------------------- | ----- |
-| `+0x00`                  | bytes[scan] | unknown_post_icon    | Ends at the echo, as in Layout 13 |
-| `unknown_post_icon+0x00` | u64         | unknown_list_0b      | |
-| `unknown_post_icon+0x08` | u32         | packed_quest_id_echo | |
-| `unknown_post_icon+0x0C` | u32         | unknown_list_04      | |
-| `unknown_post_icon+0x10` | u32         | quest_region         | |
-| `unknown_post_icon+0x14` | u32         | unknown_end_08       | |
-| `unknown_post_icon+0x18` | u8          | block_kind           | |
-| `unknown_post_icon+0x19` | u8          | unknown_end_0c       | |
-| `unknown_post_icon+0x1A` | u8          | unknown_list_09      | |
-| `unknown_post_icon+0x1B` | u8          | is_escort_quest      | |
-| `unknown_post_icon+0x1C` | u8          | is_hide_quest_count  | |
-| `unknown_post_icon+0x1D` | u8          | reset_limit_time     | |
+| Offset  | Type | Field                | Notes |
+| ------- | ---- | -------------------- | ----- |
+| `+0x00` | u64  | limit_time           | |
+| `+0x08` | u32  | packed_quest_id_echo | |
+| `+0x0C` | u32  | repeat_time          | |
+| `+0x10` | u32  | quest_region         | |
+| `+0x14` | u32  | accept_push_item     | |
+| `+0x18` | u8   | repeat_day           | |
+| `+0x19` | u8   | unknown_end_0c       | |
+| `+0x1A` | u8   | is_user_base_quest   | |
+| `+0x1B` | u8   | is_escort_quest      | |
+| `+0x1C` | u8   | is_hide_quest_count  | |
+| `+0x1D` | u8   | reset_limit_time     | |
+
+## Layout 6
+
+The Quest End has no `unknown_end_0c`.
+
+### Record (variable: 50 bytes + texts and lists)
+
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_start+0x15` | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
+
+### Quest End (29 bytes)
+
+| Offset  | Type | Field                | Notes |
+| ------- | ---- | -------------------- | ----- |
+| `+0x00` | u64  | limit_time           | |
+| `+0x08` | u32  | packed_quest_id_echo | |
+| `+0x0C` | u32  | repeat_time          | |
+| `+0x10` | u32  | quest_region         | |
+| `+0x14` | u32  | accept_push_item     | |
+| `+0x18` | u8   | repeat_day           | |
+| `+0x19` | u8   | is_user_base_quest   | |
+| `+0x1A` | u8   | is_escort_quest      | |
+| `+0x1B` | u8   | is_hide_quest_count  | |
+| `+0x1C` | u8   | reset_limit_time     | |
+
+## Layout 5
+
+The Record holds `not_accept_dialog_kr` before the icons, and the Quest End `expected_price`, `recommend_level` and `is_hidden_ui`.
+
+### Record (variable: 63 bytes + texts and lists)
+
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_start+0x15` | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
+
+### Quest Body (variable: 100 bytes + texts and lists)
+
+| Offset                      | Type                              | Field                 | Notes |
+| --------------------------- | --------------------------------- | --------------------- | ----- |
+| `+0x00`                     | u32                               | base_reward_count     | |
+| `+0x04`                     | Reward Entry[base_reward_count]   | base_rewards          | See Reward Entry |
+| `base_rewards+0x00`         | u32                               | select_reward_count   | |
+| `base_rewards+0x04`         | Reward Entry[select_reward_count] | select_rewards        | The rewards the player picks one of; all items (`reward_type` `3`) |
+| `select_rewards+0x00`       | u32                               | season_reward_count   | |
+| `select_rewards+0x04`       | Reward Entry[season_reward_count] | season_rewards        | An item in every filled record; `SeasonReward` on every record of client 1784 |
+| `season_rewards+0x00`       | i64                               | reward_sell_price     | Vendor value of the rewards; see [Reward Group Value](#reward-group-value) |
+| `season_rewards+0x08`       | u32                               | unknown_item_count    | |
+| `season_rewards+0x0C`       | Item[unknown_item_count]          | unknown_items         | One entry in one record; see Open Questions |
+| `unknown_items+0x00`        | u32                               | position_count        | |
+| `unknown_items+0x04`        | Position[position_count]          | positions             | Where the quest guide points; `0` to `12` entries |
+| `positions+0x00`            | str16                             | complete_display_kr   | |
+| `complete_display_kr+0x00`  | str16                             | title_kr              | |
+| `title_kr+0x00`             | str16                             | description_kr        | |
+| `description_kr+0x00`       | str16                             | complete_dialog_kr    | |
+| `complete_dialog_kr+0x00`   | str16                             | accept_dialog_kr      | |
+| `accept_dialog_kr+0x00`     | str16                             | progress_dialog_kr    | |
+| `progress_dialog_kr+0x00`   | str16                             | not_accept_dialog_kr  | NPC line when it is turned down |
+| `not_accept_dialog_kr+0x00` | str8                              | icon_path             | |
+| `icon_path+0x00`            | str8                              | growth_pass_icon_path | |
+
+### Quest End (42 bytes)
+
+| Offset  | Type | Field                | Notes |
+| ------- | ---- | -------------------- | ----- |
+| `+0x00` | u64  | expected_price       | The same value as Layout 1's field for all 12,344 quests clients 1784 and 2063 share |
+| `+0x08` | u64  | limit_time           | |
+| `+0x10` | u32  | packed_quest_id_echo | |
+| `+0x14` | u32  | repeat_time          | |
+| `+0x18` | u32  | recommend_level      | The same value as Layout 1's field for all 12,344 quests clients 1784 and 2063 share |
+| `+0x1C` | u32  | quest_region         | |
+| `+0x20` | u32  | accept_push_item     | |
+| `+0x24` | u8   | repeat_day           | |
+| `+0x25` | u8   | is_user_base_quest   | |
+| `+0x26` | u8   | is_escort_quest      | |
+| `+0x27` | u8   | is_hide_quest_count  | |
+| `+0x28` | u8   | is_hidden_ui         | `0` in every record |
+| `+0x29` | u8   | reset_limit_time     | |
 
 ## Layout 4
 
-The Record End has no `unknown_end_0c`.
+The Quest Head holds `guide_force` alone of the guide and main quest flags and no `select_type`; the Quest End holds `is_main_quest`, `guide_auto_erase` and `select_type`.
 
-### Record End (variable: 29 bytes + scanned part)
+### Record (variable: 63 bytes + texts and lists)
 
-| Offset                   | Type        | Field                | Notes |
-| ------------------------ | ----------- | -------------------- | ----- |
-| `+0x00`                  | bytes[scan] | unknown_post_icon    | Ends at the echo, as in Layout 13 |
-| `unknown_post_icon+0x00` | u64         | unknown_list_0b      | |
-| `unknown_post_icon+0x08` | u32         | packed_quest_id_echo | |
-| `unknown_post_icon+0x0C` | u32         | unknown_list_04      | |
-| `unknown_post_icon+0x10` | u32         | quest_region         | |
-| `unknown_post_icon+0x14` | u32         | unknown_end_08       | |
-| `unknown_post_icon+0x18` | u8          | block_kind           | |
-| `unknown_post_icon+0x19` | u8          | unknown_list_09      | |
-| `unknown_post_icon+0x1A` | u8          | is_escort_quest      | |
-| `unknown_post_icon+0x1B` | u8          | is_hide_quest_count  | |
-| `unknown_post_icon+0x1C` | u8          | reset_limit_time     | |
-
-## Layout 3
-
-The Record End holds `unknown_old_rewards_08` before `unknown_list_0b`, `unknown_old_08_00` after `unknown_list_04`, and a byte before `reset_limit_time`. The parser finds `icon_path` 24, then 16, bytes before the echo. `quest_category` keeps its value for 16,769 of the 16,772 quests clients 2250 and 2259 share, `quest_region` and `unknown_end_08` for 16,771.
-
-### Record End (variable: 42 bytes + scanned part)
-
-| Offset                   | Type        | Field                           | Notes |
-| ------------------------ | ----------- | ------------------------------- | ----- |
-| `+0x00`                  | bytes[scan] | unknown_post_icon               | Ends at the echo, as in Layout 13 |
-| `unknown_post_icon+0x00` | u64         | unknown_old_rewards_08          | Layout 1's field (`ExpectedPrice`): the same value for 14,254 of the 14,254 quests clients 2000 and 2063 share. `2,000` in 5,554 of the 16,772 quests clients 2250 and 2259 share |
-| `unknown_post_icon+0x08` | u64         | unknown_list_0b                 | |
-| `unknown_post_icon+0x10` | u32         | packed_quest_id_echo            | |
-| `unknown_post_icon+0x14` | u32         | unknown_list_04                 | |
-| `unknown_post_icon+0x18` | u32         | unknown_old_08_00               | Layout 1's field (`RecommendLevel`): the same value for 14,254 of the 14,254 quests clients 2000 and 2063 share |
-| `unknown_post_icon+0x1C` | u32         | quest_region                    | |
-| `unknown_post_icon+0x20` | u32         | unknown_end_08                  | |
-| `unknown_post_icon+0x24` | u8          | block_kind                      | |
-| `unknown_post_icon+0x25` | u8          | unknown_list_09                 | |
-| `unknown_post_icon+0x26` | u8          | is_escort_quest                 | |
-| `unknown_post_icon+0x27` | u8          | is_hide_quest_count             | |
-| `unknown_post_icon+0x28` | u8          | unknown_before_reset_limit_time | `0` in every record of client 2250 |
-| `unknown_post_icon+0x29` | u8          | reset_limit_time                | |
-
-## Layout 2
-
-The Quest Head holds `unknown_q04` alone of the `unknown_q` bytes and no `unknown_old_texts_b_0e`; the Record End holds `unknown_q05`, `unknown_q06` and `unknown_old_texts_b_0e`. The parser finds the objective 4 bytes before `packed_quest_id`.
+| Offset             | Type        | Field       | Notes |
+| ------------------ | ----------- | ----------- | ----- |
+| `+0x00`            | Quest Start | quest_start | See Quest Start |
+| `quest_start+0x00` | Quest Head  | quest_head  | See Quest Head |
+| `quest_start+0x0F` | Quest Body  | quest_body  | See Quest Body |
+| `quest_body+0x00`  | Quest End   | quest_end   | See Quest End |
 
 ### Quest Head (15 bytes)
 
-| Offset  | Type | Field           | Notes |
-| ------- | ---- | --------------- | ----- |
-| `+0x00` | u32  | quest_category  | |
-| `+0x04` | u32  | packed_quest_id | |
-| `+0x08` | u8   | unknown_q04     | |
-| `+0x09` | u16  | unknown_list    | |
-| `+0x0B` | u32  | unknown_list_00 | |
+| Offset  | Type | Field                  | Notes |
+| ------- | ---- | ---------------------- | ----- |
+| `+0x00` | u32  | quest_category         | |
+| `+0x04` | u32  | packed_quest_id        | |
+| `+0x08` | u8   | guide_force            | |
+| `+0x09` | u16  | region_key             | |
+| `+0x0B` | u32  | unknown_region_keys_00 | |
 
-### Record End (variable: 48 bytes + scanned part)
+### Quest End (48 bytes)
 
-| Offset                   | Type        | Field                           | Notes |
-| ------------------------ | ----------- | ------------------------------- | ----- |
-| `+0x00`                  | bytes[scan] | unknown_post_icon               | Ends at the echo, as in Layout 13 |
-| `unknown_post_icon+0x00` | u64         | unknown_old_rewards_08          | |
-| `unknown_post_icon+0x08` | u64         | unknown_list_0b                 | |
-| `unknown_post_icon+0x10` | u32         | packed_quest_id_echo            | |
-| `unknown_post_icon+0x14` | u32         | unknown_list_04                 | |
-| `unknown_post_icon+0x18` | u32         | unknown_old_08_00               | |
-| `unknown_post_icon+0x1C` | u32         | quest_region                    | Layout 1's field: the same value for 14,254 of the 14,254 quests clients 2000 and 2063 share |
-| `unknown_post_icon+0x20` | u32         | unknown_old_texts_b_0e          | |
-| `unknown_post_icon+0x24` | u32         | unknown_end_08                  | |
-| `unknown_post_icon+0x28` | u8          | block_kind                      | |
-| `unknown_post_icon+0x29` | u8          | unknown_list_09                 | |
-| `unknown_post_icon+0x2A` | u8          | is_escort_quest                 | |
-| `unknown_post_icon+0x2B` | u8          | is_hide_quest_count             | |
-| `unknown_post_icon+0x2C` | u8          | unknown_q06                     | |
-| `unknown_post_icon+0x2D` | u8          | unknown_before_reset_limit_time | |
-| `unknown_post_icon+0x2E` | u8          | unknown_q05                     | |
-| `unknown_post_icon+0x2F` | u8          | reset_limit_time                | |
+| Offset  | Type | Field                | Notes |
+| ------- | ---- | -------------------- | ----- |
+| `+0x00` | u64  | expected_price       | |
+| `+0x08` | u64  | limit_time           | |
+| `+0x10` | u32  | packed_quest_id_echo | |
+| `+0x14` | u32  | repeat_time          | |
+| `+0x18` | u32  | recommend_level      | |
+| `+0x1C` | u32  | quest_region         | |
+| `+0x20` | u32  | select_type          | The same value as Layout 1's field for 12,342 of the 12,344 quests clients 1784 and 2063 share |
+| `+0x24` | u32  | accept_push_item     | |
+| `+0x28` | u8   | repeat_day           | |
+| `+0x29` | u8   | is_user_base_quest   | |
+| `+0x2A` | u8   | is_escort_quest      | |
+| `+0x2B` | u8   | is_hide_quest_count  | |
+| `+0x2C` | u8   | guide_auto_erase     | |
+| `+0x2D` | u8   | is_hidden_ui         | |
+| `+0x2E` | u8   | is_main_quest        | |
+| `+0x2F` | u8   | reset_limit_time     | |
 
-## Layout 1
+## Layout 3
 
-On client 1784 every field has a fixed place in the read order: a record
-holds no scanned part, stores `packed_quest_id` once (near the end, with no
-echo), and its reward entries are 188 bytes. The parser reads it field by
-field. The order is that of the `quest.dbss` record reader of a private
-server's server executable on client 1784, and a read in that order takes
-12,361 of the 12,361 records of client 1784 (the `allquestlist.bss` count),
-gives each record its `allquestlist[i]` as `packed_quest_id` and ends at the
-last byte of the file. The first three records start at `0x00000004`,
-`0x00000BD1` and `0x000015C6`; records are 569 to 8,615 bytes long.
+Client 2059 has an order of its own, between Layouts 2 and 4: both icons and the repeat fields come before `packed_quest_id`, and the contents groups of Layout 1 follow it. The Reward Entry is that of Layout 9.
 
-The Notes name the column of `Quest_Table` in a private server's
-`DataSheets.bexcel` on client 1784 that holds the same value. The sheet has
-12,050 of the 12,361 quests; "every record" means all 12,050. Counts in
-this section are from client 1784.
+### Record (variable: 211 bytes + texts and lists)
 
-### Record (variable: 159 bytes + texts and lists)
+| Offset                       | Type                              | Field                  | Notes |
+| ---------------------------- | --------------------------------- | ---------------------- | ----- |
+| `+0x00`                      | u32                               | accept_dialog_key      | |
+| `+0x04`                      | u32                               | complete_dialog_key    | |
+| `+0x08`                      | u32                               | remove_quest           | |
+| `+0x0C`                      | str16                             | condition_script       | |
+| `condition_script+0x00`      | str16                             | action_script          | |
+| `action_script+0x00`         | str16                             | do_guide               | |
+| `do_guide+0x00`              | str16                             | objective_text_kr      | |
+| `objective_text_kr+0x00`     | str8                              | icon_path              | |
+| `icon_path+0x00`             | str8                              | growth_pass_icon_path  | |
+| `growth_pass_icon_path+0x00` | u32                               | quest_category         | |
+| `growth_pass_icon_path+0x04` | u8                                | is_user_base_quest     | |
+| `growth_pass_icon_path+0x05` | u32                               | repeat_time            | |
+| `growth_pass_icon_path+0x09` | u8                                | repeat_day             | |
+| `growth_pass_icon_path+0x0A` | u32                               | packed_quest_id        | |
+| `growth_pass_icon_path+0x0E` | u8                                | guide_force            | |
+| `growth_pass_icon_path+0x0F` | u16                               | region_key             | |
+| `growth_pass_icon_path+0x11` | u32                               | contents_group_count   | |
+| `growth_pass_icon_path+0x15` | u32[contents_group_count]         | contents_group_hashes  | |
+| `contents_group_hashes+0x00` | u32                               | unknown_region_keys_00 | |
+| `contents_group_hashes+0x04` | u32                               | base_reward_count      | |
+| `contents_group_hashes+0x08` | Reward Entry[base_reward_count]   | base_rewards           | |
+| `base_rewards+0x00`          | u32                               | select_reward_count    | |
+| `base_rewards+0x04`          | Reward Entry[select_reward_count] | select_rewards         | |
+| `select_rewards+0x00`        | u32                               | season_reward_count    | |
+| `select_rewards+0x04`        | Reward Entry[season_reward_count] | season_rewards         | |
+| `season_rewards+0x00`        | i64                               | reward_sell_price      | |
+| `season_rewards+0x08`        | u32                               | unknown_item_count     | |
+| `season_rewards+0x0C`        | Item[unknown_item_count]          | unknown_items          | |
+| `unknown_items+0x00`         | u32                               | position_count         | |
+| `unknown_items+0x04`         | Position[position_count]          | positions              | |
+| `positions+0x00`             | str16                             | complete_display_kr    | |
+| `complete_display_kr+0x00`   | str16                             | title_kr               | |
+| `title_kr+0x00`              | str16                             | description_kr         | |
+| `description_kr+0x00`        | str16                             | complete_dialog_kr     | |
+| `complete_dialog_kr+0x00`    | str16                             | accept_dialog_kr       | |
+| `accept_dialog_kr+0x00`      | str16                             | progress_dialog_kr     | |
+| `progress_dialog_kr+0x00`    | str16                             | not_accept_dialog_kr   | |
+| `not_accept_dialog_kr+0x00`  | u64                               | expected_price         | |
+| `not_accept_dialog_kr+0x08`  | u64                               | limit_time             | |
+| `not_accept_dialog_kr+0x10`  | u32                               | packed_quest_id_echo   | |
+| `not_accept_dialog_kr+0x14`  | u32                               | recommend_level        | |
+| `not_accept_dialog_kr+0x18`  | u32                               | quest_region           | |
+| `not_accept_dialog_kr+0x1C`  | u32                               | select_type            | |
+| `not_accept_dialog_kr+0x20`  | u32                               | accept_push_item       | |
+| `not_accept_dialog_kr+0x24`  | u8                                | is_escort_quest        | |
+| `not_accept_dialog_kr+0x25`  | u8                                | is_hide_quest_count    | |
+| `not_accept_dialog_kr+0x26`  | u8                                | guide_auto_erase       | |
+| `not_accept_dialog_kr+0x27`  | u8                                | is_hidden_ui           | |
+| `not_accept_dialog_kr+0x28`  | u8                                | is_main_quest          | |
+| `not_accept_dialog_kr+0x29`  | u8                                | reset_limit_time       | |
 
-| Offset                                 | Type                                     | Field                         | Notes |
-| -------------------------------------- | ---------------------------------------- | ----------------------------- | ----- |
-| `+0x00`                                | u32                                      | accept_dialog_key             | |
-| `+0x04`                                | u32                                      | complete_dialog_key           | |
-| `+0x08`                                | str16                                    | unknown_old_08                | Korean NPC name, e.g. `푸가르` in record 0; `CompleteDisplay` in 11,731 records |
-| `unknown_old_08+0x00`                  | u32                                      | unknown_old_08_00             | `0` in 10,838 records; `RecommendLevel` on every record |
-| `unknown_old_08+0x04`                  | str16                                    | condition_script              | `AcceptConditions` in 11,952 records |
-| `condition_script+0x00`                | str16                                    | action_script                 | `CompleteCondition` in 11,670 records |
-| `action_script+0x00`                   | str16                                    | objective_text_kr             | `CompleteConditionText` in 9,668 records |
-| `objective_text_kr+0x00`               | str16                                    | unknown_old_objective_00      | Empty in 12,004 records, a script in the others, e.g. `getLifeLevel(4)>20;clearquest(1200,130);`; `DoGuide` on every record |
-| `unknown_old_objective_00+0x00`        | u8                                       | is_escort_quest               | `0` in 12,309 records, `1` in 52; `IsEscortQuest` on every record. Layout 13's field for 10,085 of the 10,085 quests clients 1784 and 3537 both have |
-| `unknown_old_objective_00+0x01`        | u32                                      | base_reward_count             | `0` to `10` |
-| `unknown_old_objective_00+0x05`        | Reward Entry[base_reward_count]          | base_rewards                  | 188-byte entries; see Reward Entry below |
-| `base_rewards+0x00`                    | u32                                      | select_reward_count           | `0` in 10,784 records, up to `7` in the other 1,577 |
-| `base_rewards+0x04`                    | Reward Entry[select_reward_count]        | select_rewards                | |
-| `select_rewards+0x00`                  | u32                                      | unknown_reward_count          | `0` in 12,334 records, `1` in 27 |
-| `select_rewards+0x04`                  | Reward Entry[unknown_reward_count]       | unknown_rewards               | An item in all 27; `SeasonReward` on every record |
-| `unknown_rewards+0x00`                 | i64                                      | unknown_rewards_00            | Layout 12's `unknown_select_rewards_04` holds the same value for 9,823 of the 10,815 quests both clients have |
-| `unknown_rewards+0x08`                 | u64                                      | unknown_old_rewards_08        | `3000` in 3,911 records, `2000` in 3,540; `ExpectedPrice` on every record |
-| `unknown_rewards+0x10`                 | u32                                      | unknown_end_08                | `0` in 12,090 records; `AcceptPushItem` on every record. Layout 2's field for 14,253 of the 14,254 quests clients 2000 and 2063 share |
-| `unknown_rewards+0x14`                 | u32                                      | unknown_old_rewards_14        | `0` in 12,300 records |
-| `unknown_rewards+0x18`                 | u8                                       | unknown_old_rewards_18        | `1` in 12,038 records, `0` in 323; `GuideAutoErase` on every record |
-| `unknown_rewards+0x19`                 | str16[2]                                 | unknown_old_texts_a           | Korean quest title and description; `Title` and `Desc` on every record |
-| `unknown_old_texts_a+0x00`             | u32                                      | unknown_old_position_count    | `0` in 3,187 records |
-| `unknown_old_texts_a+0x04`             | Position[unknown_old_position_count]     | unknown_old_positions         | See Position; `PositionAndRadius` on every record |
-| `unknown_old_positions+0x00`           | str8                                     | icon_path                     | Empty in 214 records; `QuestIcon` on every record |
-| `icon_path+0x00`                       | str8                                     | unknown_old_icon_path_00      | Another `.dds` path in 211 records, e.g. `Icon/Quest/GrowthPass_Gather_20.dds`, empty in the others |
-| `unknown_old_icon_path_00+0x00`        | u32                                      | unknown_old_link_group_count  | `0` in 12,335 records |
-| `unknown_old_icon_path_00+0x04`        | Link Group[unknown_old_link_group_count] | unknown_old_link_groups       | See Link Group |
-| `unknown_old_link_groups+0x00`         | str16[4]                                 | unknown_old_texts_b           | Korean NPC lines; `AcceptDialog`, `NotAcceptDialog`, `CompleteDialog` and `ProgressDialog` on every record |
-| `unknown_old_texts_b+0x00`             | u32                                      | unknown_list_04               | The Layout 12 field: the same value for 10,704 of the 10,815 quests both clients have; `RepeatTime` in 12,037 records |
-| `unknown_old_texts_b+0x04`             | u8                                       | block_kind                    | `7` in 12,228 records, `4` in 133; the Layout 12 value for 10,769 of the 10,815 shared quests |
-| `unknown_old_texts_b+0x05`             | u8                                       | unknown_list_09               | `0` or `1`; `isUserBaseQuest` on every record. Layout 13's field for 9,994 of the 10,085 quests clients 1784 and 3537 both have |
-| `unknown_old_texts_b+0x06`             | u32                                      | quest_region                  | `0` in 6,706 records. The quest region: per value, the record counts equal the values of that client's [`totalquestcountregion.bss`](../bss/totalquestcountregion_bss.md). `Region` on every record |
-| `unknown_old_texts_b+0x0A`             | u32                                      | quest_category                | The quest type: per value, the record counts equal the values of that client's `totalquestcounttype.bss`. `QuestType` on every record. Numbered as `CppEnums.QuestType` of the client 1784 `global_define_cpp_enum.luac`, not as Layout 12's `__eQuestType`: only 2,765 of the 10,815 quests both clients have keep their value. The handler names these records by that enum; see [`totalquestcounttype.bss`](../bss/totalquestcountregion_bss.md#quest-types-before-client-2498) |
-| `unknown_old_texts_b+0x0E`             | u32                                      | unknown_old_texts_b_0e        | `0` in 7,702 records; `SelectType` on every record |
-| `unknown_old_texts_b+0x12`             | u32                                      | packed_quest_id               | Equals `allquestlist[i]` for every record |
-| `unknown_old_texts_b+0x16`             | u8                                       | unknown_old_texts_b_16              | `0` or `1`; Layout 12's `unknown_q04` for 10,591 of the 10,815 shared quests |
-| `unknown_old_texts_b+0x17`             | u16                                      | unknown_old_texts_b_17              | `0` in 12,247 records; the first key of `RegionKey` on every record, and Layout 12's first `unknown_list` value for 10,802 of the 10,815 shared quests |
-| `unknown_old_texts_b+0x19`             | u8                                       | unknown_old_texts_b_19              | `0` in every record |
-| `unknown_old_texts_b+0x1A`             | u8                                       | unknown_old_texts_b_1a              | `0` or `1`; Layout 12's `unknown_q05` for 10,624 of the 10,815 shared quests |
-| `unknown_old_texts_b+0x1B`             | u32                                      | contents_group_count          | `1` to `7` |
-| `unknown_old_texts_b+0x1F`             | u32[contents_group_count]                | contents_group_hashes         | Each value is the key hash of a contents group key's decimal text, as in [`characterstatic.dbss`](characterstatic_dbss.md); all values of the 12,361 records resolve. `ContentsGroupKey` on every record |
-| `contents_group_hashes+0x00`           | u64                                      | unknown_list_0b               | `0` in 12,333 records; `LimitTime` times 60 on every record. Layout 13's field for 10,073 of the 10,085 quests clients 1784 and 3537 both have |
-| `contents_group_hashes+0x08`           | u8                                       | reset_limit_time              | `0` in 12,333 records, `1` in 28; `ResetLimitTime` on every record. Layout 13's field for 10,085 of the 10,085 quests clients 1784 and 3537 both have |
-| `contents_group_hashes+0x09`           | u32                                      | unknown_old_contents_09       | `0` in every record |
-| `contents_group_hashes+0x0D`           | u8                                       | is_hide_quest_count           | `0` in 11,574 records, `1` in 787; `isHideQuestCount` on every record. Layout 13's field for 10,084 of the 10,085 quests clients 1784 and 3537 both have; record ends here |
+### `questoffset.dbss`
 
-`unknown_reward_count` is the u32 Layout 12 calls `unknown_select_rewards_00`,
-with the same value for 10,812 of the 10,815 quests both clients have. On
-client 3483 the 36 Layout 12 records where it is `1` also hold one Reward
-Entry after it, an item.
+One row per quest, not in record order. The rows cover `quest.dbss` from byte
+4 to its end without a gap on clients 1717, 1784, 2000, 2005, 2052 and 2059,
+and each equals the start and size the sequential read gives. The parser does
+not need the file. Clients from 2063 on do not ship it.
 
-### Position (16 bytes)
+| Offset    | Type              | Field        | Notes |
+| --------- | ----------------- | ------------ | ----- |
+| `+0x00`   | char[4]           | magic        | `PABR` |
+| `+0x04`   | u32               | row_count    | `12,361` on client 1784, the `count` of `quest.dbss` |
+| `+0x08`   | Offset Row[row_count] | rows     | See Offset Row |
+| `rows+0x00` | u32             | string_count | `0`; the PABR string table is empty |
+| `rows+0x04` | u32             | table_start  | Offset of `string_count` |
+| `rows+0x08` | u32             | zero         | |
 
-The values of one `PositionAndRadius` entry, in its order.
+### Offset Row (12 bytes)
 
-| Offset  | Type | Field              | Notes |
-| ------- | ---- | ------------------ | ----- |
-| `+0x00` | f32  | unknown_00         | |
-| `+0x04` | f32  | unknown_04         | |
-| `+0x08` | f32  | unknown_08         | |
-| `+0x0C` | f32  | unknown_0c         | `300.0` in 3,233 of the 13,194 entries |
+| Offset  | Type | Field          | Notes |
+| ------- | ---- | -------------- | ----- |
+| `+0x00` | u32  | packed_quest_id | |
+| `+0x04` | u32  | data_offset     | Start of the record in `quest.dbss` |
+| `+0x08` | u32  | data_size       | Its length |
+
+## Layout 2
+
+Layout 1 with `unknown_items` after `action_script`. No record of clients 2005 and 2052 fills the list.
+
+### Record (variable: 211 bytes + texts and lists)
+
+| Offset                       | Type                                    | Field                            | Notes |
+| ---------------------------- | --------------------------------------- | -------------------------------- | ----- |
+| `+0x00`                      | u32                                     | accept_dialog_key                | |
+| `+0x04`                      | u32                                     | complete_dialog_key              | |
+| `+0x08`                      | str16                                   | complete_display_kr              | |
+| `complete_display_kr+0x00`   | u32                                     | recommend_level                  | |
+| `complete_display_kr+0x04`   | str16                                   | condition_script                 | |
+| `condition_script+0x00`      | str16                                   | action_script                    | |
+| `action_script+0x00`         | u32                                     | unknown_item_count               | |
+| `action_script+0x04`         | Item[unknown_item_count]                | unknown_items                    | |
+| `unknown_items+0x00`         | str16                                   | objective_text_kr                | |
+| `objective_text_kr+0x00`     | str16                                   | do_guide                         | |
+| `do_guide+0x00`              | u8                                      | is_escort_quest                  | |
+| `do_guide+0x01`              | u32                                     | base_reward_count                | |
+| `do_guide+0x05`              | Reward Entry[base_reward_count]         | base_rewards                     | |
+| `base_rewards+0x00`          | u32                                     | select_reward_count              | |
+| `base_rewards+0x04`          | Reward Entry[select_reward_count]       | select_rewards                   | |
+| `select_rewards+0x00`        | u32                                     | season_reward_count              | |
+| `select_rewards+0x04`        | Reward Entry[season_reward_count]       | season_rewards                   | |
+| `season_rewards+0x00`        | i64                                     | reward_sell_price                | |
+| `season_rewards+0x08`        | u64                                     | expected_price                   | |
+| `season_rewards+0x10`        | u32                                     | accept_push_item                 | |
+| `season_rewards+0x14`        | u32                                     | remove_quest                     | |
+| `season_rewards+0x18`        | u8                                      | guide_auto_erase                 | |
+| `season_rewards+0x19`        | str16                                   | title_kr                         | |
+| `title_kr+0x00`              | str16                                   | description_kr                   | |
+| `description_kr+0x00`        | u32                                     | position_count                   | |
+| `description_kr+0x04`        | Position[position_count]                | positions                        | |
+| `positions+0x00`             | str8                                    | icon_path                        | |
+| `icon_path+0x00`             | str8                                    | growth_pass_icon_path            | |
+| `growth_pass_icon_path+0x00` | u32                                     | adventurer_note_group_count      | |
+| `growth_pass_icon_path+0x04` | Link Group[adventurer_note_group_count] | adventurer_notes                 | |
+| `adventurer_notes+0x00`      | str16                                   | accept_dialog_kr                 | |
+| `accept_dialog_kr+0x00`      | str16                                   | not_accept_dialog_kr             | |
+| `not_accept_dialog_kr+0x00`  | str16                                   | complete_dialog_kr               | |
+| `complete_dialog_kr+0x00`    | str16                                   | progress_dialog_kr               | |
+| `progress_dialog_kr+0x00`    | u32                                     | repeat_time                      | |
+| `progress_dialog_kr+0x04`    | u8                                      | repeat_day                       | |
+| `progress_dialog_kr+0x05`    | u8                                      | is_user_base_quest               | |
+| `progress_dialog_kr+0x06`    | u32                                     | quest_region                     | |
+| `progress_dialog_kr+0x0A`    | u32                                     | quest_category                   | |
+| `progress_dialog_kr+0x0E`    | u32                                     | select_type                      | |
+| `progress_dialog_kr+0x12`    | u32                                     | packed_quest_id                  | |
+| `progress_dialog_kr+0x16`    | u8                                      | guide_force                      | |
+| `progress_dialog_kr+0x17`    | u16                                     | region_key                       | |
+| `progress_dialog_kr+0x19`    | u8                                      | is_hidden_ui                     | |
+| `progress_dialog_kr+0x1A`    | u8                                      | is_main_quest                    | |
+| `progress_dialog_kr+0x1B`    | u32                                     | contents_group_count             | |
+| `progress_dialog_kr+0x1F`    | u32[contents_group_count]               | contents_group_hashes            | |
+| `contents_group_hashes+0x00` | u64                                     | limit_time                       | |
+| `contents_group_hashes+0x08` | u8                                      | reset_limit_time                 | |
+| `contents_group_hashes+0x09` | u32                                     | unknown_contents_group_hashes_09 | |
+| `contents_group_hashes+0x0D` | u8                                      | is_hide_quest_count              | |
 
 ### Link Group (variable: 5 bytes + links)
 
-| Offset  | Type             | Field      | Notes |
-| ------- | ---------------- | ---------- | ----- |
-| `+0x00` | u8               | unknown_00 | `7`, `6`, `18` or `2` in the 51 groups |
-| `+0x01` | u32              | link_count | `1` in every group |
-| `+0x05` | Link[link_count] | links      | See Link |
+| Offset  | Type             | Field                 | Notes |
+| ------- | ---------------- | --------------------- | ----- |
+| `+0x00` | u8               | service_resource_type | The language the links are for; `7`, `6`, `18` or `2` in the 51 groups. `PA_SERVICE_RESOURCE_TYPE` of the sheet `GrowthPass_Link` |
+| `+0x01` | u32              | link_count            | `1` in every group |
+| `+0x05` | Link[link_count] | links                 | See Link |
 
 ### Link (variable: 16 bytes + text)
 
-| Offset          | Type  | Field   | Notes |
-| --------------- | ----- | ------- | ----- |
-| `+0x00`         | str8  | url     | An official site Adventurer Notes page, e.g. `https://www.naeu.playblackdesert.com/de-DE/InGame/AdventurerNotes/CommunityDetail?_topicNo=72` |
-| `url+0x00`      | str16 | unknown_url_00 | The page's authors in the groups seen, e.g. `MissFox, Ragrador` |
+| Offset     | Type  | Field  | Notes |
+| ---------- | ----- | ------ | ----- |
+| `+0x00`    | str8  | url    | An official site Adventurer Notes page, e.g. `https://www.naeu.playblackdesert.com/de-DE/InGame/AdventurerNotes/CommunityDetail?_topicNo=72` |
+| `url+0x00` | str16 | author | The page's authors, e.g. `MissFox, Ragrador` |
+
+## Layout 1
+
+The order is that of the record reader in the game code of client 1784. The
+record stores `packed_quest_id` once, and a read takes 12,361 of the 12,361
+records of client 1784 and ends at the last byte of the file. The first three
+records start at `0x00000004`, `0x00000BD1` and `0x000015C6`; records are 569
+to 8,615 bytes long.
+
+The Notes name the column of `Quest_Table` in a private server's
+`DataSheets.bexcel` on client 1784 that holds the same value. The sheet has
+12,050 of the 12,361 quests, the sheets `GrowthPass_Data` and
+`Seasonpass_Data` hold the other 211 and 100. "Every record" means all 12,050.
+Counts in this section are from client 1784.
+
+### Record (variable: 207 bytes + texts and lists)
+
+| Offset                       | Type                                    | Field                            | Notes |
+| ---------------------------- | --------------------------------------- | -------------------------------- | ----- |
+| `+0x00`                      | u32                                     | accept_dialog_key                | |
+| `+0x04`                      | u32                                     | complete_dialog_key              | |
+| `+0x08`                      | str16                                   | complete_display_kr              | Korean NPC name, e.g. `푸가르` in record 0; `CompleteDisplay` in 11,731 records |
+| `complete_display_kr+0x00`   | u32                                     | recommend_level                  | `0` in 10,838 records; `RecommendLevel` on every record |
+| `complete_display_kr+0x04`   | str16                                   | condition_script                 | `AcceptConditions` in 11,952 records |
+| `condition_script+0x00`      | str16                                   | action_script                    | `CompleteCondition` in 11,670 records |
+| `action_script+0x00`         | str16                                   | objective_text_kr                | `CompleteConditionText` in 9,668 records |
+| `objective_text_kr+0x00`     | str16                                   | do_guide                         | Empty in 12,004 records, a script in the others, e.g. `getLifeLevel(4)>20;clearquest(1200,130);`; `DoGuide` on every record |
+| `do_guide+0x00`              | u8                                      | is_escort_quest                  | `1` in 52 records; `IsEscortQuest` on every record |
+| `do_guide+0x01`              | u32                                     | base_reward_count                | `0` to `10` |
+| `do_guide+0x05`              | Reward Entry[base_reward_count]         | base_rewards                     | See Reward Entry |
+| `base_rewards+0x00`          | u32                                     | select_reward_count              | |
+| `base_rewards+0x04`          | Reward Entry[select_reward_count]       | select_rewards                   | The rewards the player picks one of; all items (`reward_type` `3`) |
+| `select_rewards+0x00`        | u32                                     | season_reward_count              | `0` in 12,334 records, `1` in 27 |
+| `select_rewards+0x04`        | Reward Entry[season_reward_count]       | season_rewards                   | An item in every filled record; `SeasonReward` on every record of client 1784 |
+| `season_rewards+0x00`        | i64                                     | reward_sell_price                | Vendor value of the rewards; see [Reward Group Value](#reward-group-value) |
+| `season_rewards+0x08`        | u64                                     | expected_price                   | `3000` in 3,911 records, `2000` in 3,540; `ExpectedPrice` on every record |
+| `season_rewards+0x10`        | u32                                     | accept_push_item                 | `0` in 12,090 records; `AcceptPushItem` on every record |
+| `season_rewards+0x14`        | u32                                     | remove_quest                     | `0` in 12,300 records; the other 61 are the 61 filled `RemoveQuest` cells (`1001,56` is quest 56 of chain 1001) |
+| `season_rewards+0x18`        | u8                                      | guide_auto_erase                 | `1` in 12,038 records; `GuideAutoErase` on every record |
+| `season_rewards+0x19`        | str16                                   | title_kr                         | `Title` on every record |
+| `title_kr+0x00`              | str16                                   | description_kr                   | `Desc` on every record |
+| `description_kr+0x00`        | u32                                     | position_count                   | |
+| `description_kr+0x04`        | Position[position_count]                | positions                        | Where the quest guide points; `0` to `12` entries |
+| `positions+0x00`             | str8                                    | icon_path                        | Empty in 214 records; `QuestIcon` on every record |
+| `icon_path+0x00`             | str8                                    | growth_pass_icon_path            | In 211 records, e.g. `Icon/Quest/GrowthPass_Gather_20.dds`; the `QuestIcon_GrowthPass` column of the sheet `GrowthPass_Data` on all 211 |
+| `growth_pass_icon_path+0x00` | u32                                     | adventurer_note_group_count      | |
+| `growth_pass_icon_path+0x04` | Link Group[adventurer_note_group_count] | adventurer_notes                 | See Link Group; `0` in 12,335 records |
+| `adventurer_notes+0x00`      | str16                                   | accept_dialog_kr                 | `AcceptDialog` on every record |
+| `accept_dialog_kr+0x00`      | str16                                   | not_accept_dialog_kr             | `NotAcceptDialog` on every record; filled in 9 |
+| `not_accept_dialog_kr+0x00`  | str16                                   | complete_dialog_kr               | `CompleteDialog` on every record |
+| `complete_dialog_kr+0x00`    | str16                                   | progress_dialog_kr               | `ProgressDialog` on every record |
+| `progress_dialog_kr+0x00`    | u32                                     | repeat_time                      | `RepeatTime` in 12,037 records |
+| `progress_dialog_kr+0x04`    | u8                                      | repeat_day                       | `7` in 12,228 records, `4` in 133; `RepeatDay`, `7` for an empty cell |
+| `progress_dialog_kr+0x05`    | u8                                      | is_user_base_quest               | `isUserBaseQuest` on every record |
+| `progress_dialog_kr+0x06`    | u32                                     | quest_region                     | `0` in 6,706 records. Per value, the record counts equal the values of that client's [`totalquestcountregion.bss`](../bss/totalquestcountregion_bss.md). `Region` on every record |
+| `progress_dialog_kr+0x0A`    | u32                                     | quest_category                   | Per value, the record counts equal the values of that client's `totalquestcounttype.bss`. `QuestType` on every record. Numbered as `CppEnums.QuestType`; see [Quest Category](#quest-category) |
+| `progress_dialog_kr+0x0E`    | u32                                     | select_type                      | `0` in 7,702 records; `SelectType` on every record |
+| `progress_dialog_kr+0x12`    | u32                                     | packed_quest_id                  | Equals `allquestlist[i]` for every record |
+| `progress_dialog_kr+0x16`    | u8                                      | guide_force                      | `GuideForce` in 11,874 records |
+| `progress_dialog_kr+0x17`    | u16                                     | region_key                       | `0` in 12,247 records; the first key of `RegionKey` on every record |
+| `progress_dialog_kr+0x19`    | u8                                      | is_hidden_ui                     | `0` in every record; `IsHiddenUI`, read from its place in the game code of client 1784 |
+| `progress_dialog_kr+0x1A`    | u8                                      | is_main_quest                    | `1` in 2,657 records, the rows whose `IsMainQuest` cell is filled |
+| `progress_dialog_kr+0x1B`    | u32                                     | contents_group_count             | |
+| `progress_dialog_kr+0x1F`    | u32[contents_group_count]               | contents_group_hashes            | Each value is the key hash of a contents group key's decimal text, as in [`characterstatic.dbss`](characterstatic_dbss.md). `ContentsGroupKey` on every record of client 1784 |
+| `contents_group_hashes+0x00` | u64                                     | limit_time                       | `0` in 12,333 records; `LimitTime` times 60 on every record |
+| `contents_group_hashes+0x08` | u8                                      | reset_limit_time                 | `1` in 28 records; `ResetLimitTime` on every record |
+| `contents_group_hashes+0x09` | u32                                     | unknown_contents_group_hashes_09 | `0` in every record |
+| `contents_group_hashes+0x0D` | u8                                      | is_hide_quest_count              | `1` in 787 records; `isHideQuestCount` on every record |
 
 ### Reward Entry (188 bytes)
 
@@ -922,7 +1536,7 @@ In the game code of client 1784 `getMaxFeverPoint()` returns the first `feverpoi
 
 ## Reward Group Value
 
-The three reward lists (base, select and season rewards) end with an i64, called `unknown_select_rewards_04` in the scanned layouts here, `unknown_rewards_00` in Layout 1 and `reward_sell_price` in [`challenge.dbss`](challenge_dbss.md), [`guildquest.dbss`](guildquest_dbss.md) and [`growthpasscategory.dbss`](growthpasscategory_dbss.md). It is what a vendor pays for the reward items:
+The three reward lists (base, select and season rewards) end with an i64, called `reward_sell_price` here and in [`challenge.dbss`](challenge_dbss.md), [`guildquest.dbss`](guildquest_dbss.md) and [`growthpasscategory.dbss`](growthpasscategory_dbss.md). It is what a vendor pays for the reward items:
 
 ```
 sum over the base rewards of item_count * sell_price
@@ -935,7 +1549,7 @@ The first two lists are the sheet's `BaseReward` and `SelectReward`. The third i
 
 ## Quest Category
 
-The first u32 of the Quest Head. It is the quest type, `__eQuestType` of the client Lua: on client 3474 the per-category record counts below equal, value for value, the 20 totals of [`totalquestcounttype.bss`](../bss/totalquestcountregion_bss.md#quest-types), whose value N is quest type N. The enum names follow the `__eQuestType_*` order of `panel_window_quest_all.luac`, and the quest window names are the English LOC of its `_typeString` keys (none for the three Olvia Academy types). Counts from client 3474:
+`quest_category` is the quest type, `__eQuestType` of the client Lua: on client 3474 the per-category record counts below equal, value for value, the 20 totals of [`totalquestcounttype.bss`](../bss/totalquestcountregion_bss.md#quest-types), whose value N is quest type N. The enum names follow the `__eQuestType_*` order of `panel_window_quest_all.luac`, and the quest window names are the English LOC of its `_typeString` keys (none for the three Olvia Academy types). Counts from client 3474:
 
 | quest_category | Count | Quest type | Quest window name | Same quests as |
 | -------------: | ----: | ---------- | ----------------- | -------------- |
@@ -962,11 +1576,22 @@ The first u32 of the Quest Head. It is the quest type, `__eQuestType` of the cli
 
 The category `11`, `12` and `17` to `19` records are also exactly the quests of the lists in the last column.
 
-Layouts 6 to 2 (clients 2063 to 2492) number the quest type in `CppEnums.QuestType`, as Layout 1 does; see Layout 6.
+Layouts 8 to 1 (clients up to 2492) number the quest type in `CppEnums.QuestType`; see [Quest Types Before Client 2498](../bss/totalquestcountregion_bss.md#quest-types-before-client-2498).
 
-## Former "Canonical Link" Sub-record
+## Dialog Variants
 
-The earlier "magic marker `0x003BAE30`" is not a marker: `30 AE 3B 00` is the UTF-16LE text `기;` (U+AE30, `;`), the usual ending of a Korean objective such as `…처치하기;`. The following `link_type` and `canonical_quest_id` are `quest_category` and `packed_quest_id` of the same record. 16,570 of 18,991 objectives on client 3474 end in `기;`, which is why the scan finds only about 87% of records.
+From client 2575 on a quest can hold other texts for its NPC lines. Entry i of
+`accept_dialog_conditions` is a condition such as `checkclass(7);` or
+`clearquest(9303,217);`, and entry i of `accept_dialog_texts_kr` the text for
+it. The progress and complete lists pair up the same way. Each pair has the
+same number of entries in every record of client 3537, where 145 quests use
+them.
+
+Which list belongs to which line is read from the texts of client 3537: 107 of
+the 110 texts of the first list are closest to the quest's `accept_dialog_kr`,
+and 94 of the 97 of the third to its `complete_dialog_kr`. The second list is
+the one left, and the weakest: 19 of its 31 texts are closest to
+`progress_dialog_kr`, 11 to `accept_dialog_kr`.
 
 ## Family-Stat Union
 
@@ -995,22 +1620,30 @@ The first three records of client 3474:
 
 ## Field Names
 
-`reset_limit_time`, `is_escort_quest` and `is_hide_quest_count` are the
-`ResetLimitTime`, `IsEscortQuest` and `isHideQuestCount` columns of the
-`Quest_Table` sheet of a private server's `DataSheets.bexcel` on client 1784,
-matched by value against client 3537. The sheet and client 3537 share 9,997
-quests (keyed on `QuestGroup` and `QuestID`):
+The names come from the columns of `Quest_Table` in a private server's
+`DataSheets.bexcel` on client 1784 (Notes of Layout 1). Layouts 2
+to 18 keep the values. Of the quests a client shares with client 1784, this
+many hold the same value:
 
-| Field                 | Column             | Same value (client 3537) | `1` values matched |
-| --------------------- | ------------------ | ------------------------ | ------------------ |
-| `reset_limit_time`    | `ResetLimitTime`   | 9,997 of 9,997           | 28 of 28           |
-| `is_escort_quest`     | `IsEscortQuest`    | 9,997 of 9,997           | 49 of 49           |
-| `is_hide_quest_count` | `isHideQuestCount` | 9,996 of 9,997           | 286 of 287         |
+| Field                 | Client 2063 (12,344 shared) | Client 3537 (10,085 shared) |
+| --------------------- | --------------------------- | --------------------------- |
+| `remove_quest`        | 12,344 | 10,080 |
+| `do_guide`            | 12,344 | 10,073 |
+| `guide_force`         | 12,344 | 9,861  |
+| `is_main_quest`       | 12,344 | 9,939  |
+| `guide_auto_erase`    | 12,344 | 10,085 |
+| `region_key`, or the first of `region_keys` | 12,341 | 10,072 |
+| `repeat_time`         | 12,341 | 9,974  |
+| `repeat_day`          | 12,341 | 10,038 |
+| `is_user_base_quest`  | 12,344 | 9,994  |
+| `limit_time`          | 12,341 | 10,073 |
+| `reset_limit_time`    | 12,344 | 10,085 |
+| `accept_push_item`    | 12,340 | 10,074 |
+| `is_escort_quest`     | 12,344 | 10,085 |
+| `is_hide_quest_count` | 12,343 | 10,084 |
 
-The one `is_hide_quest_count` miss is a quest that holds `1` on client 3537
-where the sheet holds `0`. Layout 1 stores the same three fields; see its
-Notes column. `unknown_list_09` and `unknown_list_0b` moved with them and
-match a column only in part; see Open Questions.
+`is_hidden_ui` is `0` in every record, so on Layouts 3 to 5 only its place next
+to `is_main_quest` and `reset_limit_time` names it.
 
 ## Localization
 
@@ -1038,47 +1671,53 @@ titles/objectives.
 ## Notes
 
 - On client 3474 the file is `34,900,081` bytes with `18,991` records, on client 3537 `34,132,290` bytes with `18,523` records; the test fixture is the client 3537 file.
-- Parsed preview is a lazy handler: the walk builds a small index on open and each page parses only its own rows.
-- The parser walks the records in `allquestlist.bss` order, so that file is a required companion (and the second source of the `QUEST_ICON` lookup index). For each record it reads the two scripts, finds the record's own packed ID after them (the objective string must end at the `quest_category` right before it), then takes the next occurrence of that ID as the echo; the next record must parse right after the Record End, or end the file. A walk keeps a layout only when the reward lists of every record fit its Quest Head and Reward Entry size, each entry with `character_stat` opening on u32 `16`: Layouts 7 to 12 walk the same way and differ only there. Over the NAEU test clients each client reads by one layout: 2063 to 2067 by Layout 2, 2073 to 2250 by 3, 2259 to 2347 by 4, 2352 to 2414 by 5, 2421 to 2492 by 6, 2498 to 2545 by 7, 2553 to 2575 by 8, 2583 to 2783 by 9, 2794 to 2919 by 10, 2923 to 3086 by 11, 3095 to 3482 by 12 and 3537 by 13. With no client known, the parser tries Layout 13 first and takes up to 0.6 s to reach an older one. The walk takes about 0.35 s and reads every script: 18,991 of 18,991 records on client 3474. The earlier scan anchored rows on icon paths and on the `기;` pattern and decoded only 8,085 script rows.
-- The icon path is read through its u64 prefix, not a pattern match. That recovers paths the old `Icon/[A-Za-z0-9_./ -]+` pattern cut short or missed: `Icon/Quest/O'dylilta_820115.dds`, `UI_Artwork/IC_01245.dds`, and `New_Icon/03_ETC/...`, which the pattern read as `Icon/03_ETC/...`. Three records store no icon at all: `69183`, `69175` and `8456145`. The old scan-based icon index had given them, and about a hundred other quests (mostly O'dyllita and Sherekhan ones), a neighbouring record's icon or a truncated path.
-- The Quest Type column names `quest_category` with the quest window's label for that type (GAME sheet key via `stringtable.bss` and LOC type 37), else the enum name (the three Olvia Academy types), else nothing for a value past `19`. The names follow the client 3474 enum; the handler names Layout 13 to 7 records by it, and Layout 6 to 1 records by `CppEnums.QuestType` (see [Quest Category](#quest-category)).
+- The preview is a lazy handler: opening the file walks it once for the record starts (0.2 to 0.3 s), and each page parses only its own rows.
+- The parser reads every field in order and keeps the first layout whose records end at the last byte of the file and hold the same ID in `packed_quest_id` and `packed_quest_id_echo`. It tries the layout of the known client first. Each client of the Versions table reads by one layout, except client 2935 (Layouts 16 and 15).
+- The Icon column and the `QUEST_ICON` lookup index use `icon_path`, else `growth_pass_icon_path`. No record of client 3537 holds both, and three hold neither: `69183`, `69175` and `8456145`.
+- The Quest Type column names `quest_category` with the quest window's label for that type (GAME sheet key via `stringtable.bss` and LOC type 37), else the enum name (the three Olvia Academy types), else nothing for a value past `19`. The names follow the client 3474 enum; the handler names Layout 18 to 9 records by it, and Layout 8 to 1 records by `CppEnums.QuestType` (see [Quest Category](#quest-category)).
+- The Period column shows `period` as UTC dates. On Layouts 15 and 14 it shows the first entry of `period_texts` as stored, with its region, and the other regions on hover.
 - The Family Stat column lists the non-`16` unions of the base reward entries. On client 3474 that is 104 entries: the 98 real Family stats plus six entries of Family stat type `12` or `13` in the chain `1627` test quests, shown by type number only.
 - The Rewards and Selectable Rewards columns show `base_rewards` and `select_rewards` the way `panel_widget_questrewarditem.luac` names them, with the `GAME` sheet texts of its keys: `LUA_QUESTREWARD_SIMPLE_TOOLTIP_EXP`, `_SKILLEXP`, `_PRODUCTEXP` (with the life skill) and `_INTIMACY` (after the NPC name), items with their icon, name and count, a knowledge reward as `LUA_REWARDITEM_KNOWLEDGE` with the card's LOC type 34 name (`[Knowledge] Pet - Dog`), `LUA_QUESTREWARD_EXPLOREEXP` with `explore_exp`, `LUA_ACHIEVEMENT_REWARD_TYPE_MAXFEVERPOINT` or, without max points, `_ADDFEVERPOINT` for type `17`, and the labels `LUA_QUESTREWARD_SIMPLE_TOOLTIP_EXP_GRADE` ("Combat EXP"), `_SKILLEXP_GRADE` and `_COMPLETE_SEASON` alone, as the widget shows them; `exp_grade` and `season_no` stay on the record. A type `17` entry with neither fever member set and the Family stat type `12` have no text; the Family Stat column covers type `12`. The entry is read in `_common/quest/reward_entry.py`, shared with `guildquest.dbss`, and its text in `_common/quest/reward_text.py`.
-- `(file_size - 4) / count` is not integral, confirming variable-length records.
-- There is no step/canonical record split: `accept_dialog_key`/`complete_dialog_key` are not quest IDs, and the record's own ID is `packed_quest_id` in the fixed block.
 - `accept_dialog_key` and `complete_dialog_key` equal `dialog_index << 16 | npc_id` of the quest's `acceptquest.bss` and `completequest.bss` rows in all 19,267 quests of client 3464; those two files index the same values grouped by NPC. The two are equal in 11,519 quests. Quest `795132` (record 1 on client 3474) holds `65536` (`0x10000`): no NPC, dialog index `1`.
-- Some decoded rows have no direct LOC type 18 title (27 of 18,991 IDs on client 3474). In those cases the scripts may still reference localized display quests through `clearquest(chain,id)`.
-- No `questoffset.dbss` was found. `guildquestoffset.dbss` and `journalquestoffset.dbss` exist for related formats, but not for the main quest table.
+- 27 of 18,991 quests on client 3474 have no LOC type 18 title. The Title column shows `title_kr` for them.
 - Scripts use semicolon-separated calls and comparisons, `!` negation and markers such as `<or>`: `getLevel()>30`, `clearquest(group,id)`, `killmonster(id,count)`, `gatheritem(item_id,?,count)`, `meet(npc_id,dialog_index)`, `collectknowledge(id)`. The first argument of `checkequipitemgroup(group,min,max)` and `checkinventoryitemgroup(group,min,max)` is a group key in [itemequipgroup.bss](../bss/itemequipgroup_bss.md). The argument of `alreadyclearspecialquest(group)` (action scripts only) is a group key in [specialquestinfo.bss](../bss/specialquestinfo_bss.md). The first argument of `killMonsterGroup(group,count)` is a `character_group` key of [characterstatic.dbss](characterstatic_dbss.md#character-group), not a [monstergroup.dbss](monstergroup_dbss.md) key.
 - The Kill Groups column lists the `killMonsterGroup(group,count)` calls of the condition and action scripts, one line per call: the group key, the kill count and the distinct names of the group's characters from the `CHARACTER_GROUP_MEMBERS` lookup index (`70 (x10): Khala Commanding Officer, ...`), LOC names first, then Korean. The cell shows three names and a hoverable `... (+N)`; `kill_groups` keeps every name for search and CSV export. Scripts spell the call in any case (`KillMonsterGroup`), and 11 of the 878 calls on client 3474 put a space after the comma. All 878 are in action scripts.
 - [questprogressgroup.bss](../bss/questprogressgroup_bss.md) groups quest chains (the Land of the Morning Light quest boards, the `[Bonus] Skill Up` chains) and names the quest that finishes each chain's story; its IDs are `quest_chain_id`/`quest_id` pairs of this file.
 - [multiplequest.bss](../bss/multiplequest_bss.md) gives quest chains a range of quest IDs whose quests are versions of one quest (`[Beginner]` to `[Guru]`, one per contribution point band); no `condition_script` names a quest of its own range.
 - The second `meet()` argument is a dialog index of the NPC (`dialog_index << 16 | npc_id` is a `detail_dialog.dbss` key), not a count. On client 3464 the action scripts hold 15,948 `meet()` calls: 889 pass only the NPC key, and of the 3,929 two-argument calls whose NPC has `detail_dialog.dbss` records, 3,906 name one of its dialogs. Where the NPC has more than one dialog that is 1,973 of 1,977 calls, against 196 if the argument were always the NPC's lowest index. The 11,130 calls whose NPC has no dialog record pass `1` in 11,084 cases.
-- Journal-page records (`quest_category = 11`) all have `block_kind = 7`, an empty `unknown_list` and zero `unknown_list_04`; the 91 pages with a Family stat use base reward entry 0.
+- Journal-page records (`quest_category = 11`) all have `repeat_day = 7`, no `region_keys` and `repeat_time = 0`; the 91 pages with a Family stat use base reward entry 0.
 
 ## Open Questions
 
-### `unknown_list` Values
+### `unknown_q07`
 
-On client 3474, 191 records hold one to three u16 values in `unknown_list`, for example `0x025F` in `3550966` and `0x0625, 0x0628` in `140194`. What they key is not checked. The 2016 `gc::QuestStaticStatus` has one list of u16 keys, `_contentsGroupKey` (`gc::ContentsGroupKeyList`).
+First stored on client 2794. On client 3537 it is `1` in 22 quests, 18 of chain
+`5901` and 4 of chain `5911`; 17 of them test `gethardcorerankpoint()` in
+`condition_script`.
 
-### `unknown_list_09` and `unknown_list_0b`
+### `unknown_end_0c`
 
-`unknown_list_0b` equals the `LimitTime` column of the client 1784 `Quest_Table` times 60 in 9,985 of the 9,997 quests the sheet and client 3537 share. The 12 others are 12 of the 28 non-zero values (`360` where the sheet has `5` in `131867`, `300` where it has `10` in `590619`), so a time limit in seconds is not confirmed; `reset_limit_time` is `1` in exactly the 29 records of client 3537 with a non-zero value. `unknown_list_09` equals the `isUserBaseQuest` column in 9,898 of the 9,997 quests and Layout 1's field in 9,994 of the 10,085 quests clients 1784 and 3537 share; the misses are not checked.
+On client 3537 `2` in 455 quests and `1` in 9. 389 of the 464 have more than one
+`meet()` in `action_script`. It is not `select_type`.
 
-The client 3537 Lua names neither. The quest widgets (`panel_widget_checkedquest.luac`, `panel_widget_latestquest.luac`) count a timed quest down from `uiQuestInfo:getEndTime()`, an end time in server UTC seconds, and listen for `FromClient_ResetTimeAttackQuest`; they read no static limit. `panel_window_quest_all_2.luac` calls `getFamilyClearedUserBaseQuestCount()` on special quest info, which counts quests but reads no per-quest flag.
+### `unknown_items`
 
-### Clients 2005 to 2059
+One quest fills the list: `134517` holds item `9260` with count `1`, and its
+`action_script` starts with `gatheritem(9260,0,1);`. What the client does with
+the list is not known.
 
-No layout reads the files of clients 2005 to 2059. Client 2059 stores the record in an order between Layout 1 and Layout 2: `icon_path` and a second, empty path right after `objective_text_kr`, then `quest_category`, a u8, `unknown_list_04` and `block_kind` before `packed_quest_id`, and what reads as the Layout 1 contents group count and hashes after it; the echo is still there. Clients 2005 to 2052 store the Layout 1 Korean NPC name and its u32 after the dialog keys, but Layout 1 breaks at `0xD8` in record 0. Neither is decoded field by field.
+### `unknown_region_keys_00`
 
-### Second Icon Path
+`0` in every record. Client 2059 stores the same u32 after its contents groups,
+so it may be `unknown_contents_group_hashes_09` of Layout 1, which no sheet
+column fills.
 
-Layout 1 stores a second `str8` path after `icon_path` (`unknown_old_icon_path_00`, a path in 211 records of client 1784). In the scanned layouts `unknown_post_icon` is 8 zero bytes in most records, which fits an empty `str8` there; in the 224 records of client 3537 where it is 0 bytes long, the path the parser reads as `icon_path` may be that second path. Not checked.
+### `limit_time` of Client 3537
 
-### `unknown_list_04`
-
-The values `24`, `168`, `72`, `22`, `1`, `25` and `9999` read as hours. On client 1784 the `Quest_Table` `RepeatTime` column of a private server's `DataSheets.bexcel` holds the same values, and the 2016 `gc::QuestStaticStatus` has `_resetHour`. The field is not located in the Layout 1 record, so the column is not matched row by row.
+`limit_time` is the `LimitTime` column (minutes) times 60 on client 1784. On
+client 3537, 12 of the 28 limited quests both clients share hold another
+value, `360` where the sheet has `5` in `131867`. The client Lua reads no
+static limit: the quest widgets count down from `uiQuestInfo:getEndTime()`.
 
 ### Which Member the 182-byte Entry Dropped
 
@@ -1087,16 +1726,6 @@ The values `24`, `168`, `72`, `22`, `1`, `25` and `9999` read as hours. On clien
 ### Contribution and Energy Union Types
 
 Family stat types `12` and `13` occur only in chain `1627` "Contribution Point Reward Test" quests. The values sit at `U+0x31` and `U+0x33`, but their widths and whether real quests use them are unknown.
-
-### Unknown Payload After the Rewards
-
-The bytes between `unknown_select_rewards_04` and `icon_path` contain rich text, further length-prefixed Korean strings (e.g. `아이템`) and numeric config. Field boundaries are not yet decoded.
-
-### `unknown_objective_gap` Content
-
-The gap between `action_script` and `objective_text_kr` is 24 zero bytes in most records but longer (up to 382 bytes) in 851 on client 3474. bdo-data-extractor mentions a "short counted section" here; it is not decoded.
-
-On client 3473, 18,603 of 18,991 gaps read as three u64-counted UTF-16 strings, which are empty in the 24-zero-byte case. Other gaps hold u32-counted lists of such strings (`01 00 00 00`, then a count and `checkclass(1);`), and one holds a count of `2` followed by two values that read as Unix timestamps. Whether the gap is a fixed series of string lists is not checked.
 
 ### LOC Row Semantics
 
@@ -1109,4 +1738,4 @@ title/objective source.
 
 ### `questgroup.dbss` Coverage
 
-`questgroup.dbss` confirms one relationship to this file: each child link is a `(group_id, quest_no)` pair whose raw 4 bytes equal a `quest.dbss` packed quest ID. It does not explain the remaining variable-length payload fields in `quest.dbss`.
+`questgroup.dbss` confirms one relationship to this file: each child link is a `(group_id, quest_no)` pair whose raw 4 bytes equal a `quest.dbss` packed quest ID.

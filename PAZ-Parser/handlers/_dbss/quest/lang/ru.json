@@ -5,6 +5,7 @@
     "questId": "ID задания",
     "category": "Категория",
     "questType": "Тип заданий",
+    "period": "Период",
     "icon": "Значок",
     "titleName": "Название / имя",
     "acceptNpc": "НИП (Принять)",
@@ -16,6 +17,11 @@
     "rewards": "Награды",
     "selectRewards": "Награды на выбор",
     "familyStat": "Характеристика семьи"
+  },
+  "offsetColumns": {
+    "displayId": "ID отображения",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
   },
   "meta": {
     "count": "Заданий: {count}",

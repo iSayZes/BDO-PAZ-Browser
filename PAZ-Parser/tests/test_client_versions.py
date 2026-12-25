@@ -80,7 +80,7 @@ from _dbss.personalmonsterposition.parser import LAYOUTS as PERSONALMONSTERPOSIT
 from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
-from _dbss.quest.parser import _LAYOUTS as QUEST_LAYOUTS
+from _dbss.quest.layouts import LAYOUTS as QUEST_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
 from _dbss.servantexperience.parser import LAYOUTS as SERVANTEXPERIENCE_LAYOUTS
 from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS

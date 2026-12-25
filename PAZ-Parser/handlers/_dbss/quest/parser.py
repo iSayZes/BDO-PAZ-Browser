@@ -1,112 +1,125 @@
-"""`quest.dbss`: quest definitions, read in `allquestlist.bss` order.
+"""`quest.dbss`: quest definitions, read field by field from the first record on.
 
-Thirteen layouts, newest first: Layouts 13 (the live client) to 2 of clients
-2063 and later (`scanned.py`, `shapes.py`), whose walk scans for each record's
-packed quest ID, and Layout 1 of clients 1717 to 2000 (`layout1.py`), read
-field by field. `build_quest_index` keeps the first that reads the whole file;
-the other functions dispatch on the index it returns.
+A u32 count, then the records back to back. Each holds its packed quest ID, and
+from client 2059 on a second copy of it near its end, so the file needs no
+companion. `build_quest_index` keeps the first of the layouts (`layouts.py`)
+that reads the whole file; the other functions read single records through it.
 Full layouts in docs/file-formats/dbss/quest_dbss.md.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
+import struct
 from dataclasses import dataclass
 from functools import partial
+from typing import Any, cast
 
-from _bss.allquestlist.parser import parse_allquestlist_records
-from _common.client_versions import ClientRange, parse_with_layouts
+from _common.client_versions import parse_with_layouts
+from _common.inline_text import decode_inline_text
+from _common.record_reader import RecordReader
 from _common.ui_texture import ui_texture_path
-from .layout1 import QuestIndexLayout1, build_quest_index_layout1, parse_quest_record_layout1
+from .family_stat import family_stats
+from .layouts import LAYOUTS, QuestLayout
 from .model import QuestRecord
-from .scanned import ScannedQuestIndex, build_scanned_index, parse_quest_record_scanned, quest_icon_path_scanned
-from .shapes import (
-    LAYOUT_2_SHAPE,
-    LAYOUT_3_SHAPE,
-    LAYOUT_4_SHAPE,
-    LAYOUT_5_SHAPE,
-    LAYOUT_6_SHAPE,
-    LAYOUT_7_SHAPE,
-    LAYOUT_8_SHAPE,
-    LAYOUT_9_SHAPE,
-    LAYOUT_10_SHAPE,
-    LAYOUT_11_SHAPE,
-    LAYOUT_12_SHAPE,
-    LAYOUT_13_SHAPE,
-    ScanShape,
-)
 
 
-QuestIndex = ScannedQuestIndex | QuestIndexLayout1
+_COUNT = struct.Struct("<I")
+_ID_FIELDS = frozenset(("packed_quest_id", "packed_quest_id_echo"))
+_ICON_FIELDS = frozenset(("packed_quest_id", "icon_path", "growth_pass_icon_path"))
+# Every field of every layout, None until the file's own layout fills it.
+_NOT_STORED: dict[str, Any] = dict.fromkeys(sorted(frozenset().union(*(layout.names for layout in LAYOUTS))))
 
 
 @dataclass(frozen=True)
-class _Layout:
-    """One documented Record shape and the walk that indexes it."""
+class QuestIndex:
+    """Where each record starts; built once per file by one walk."""
 
-    number: int
-    build_index: Callable[[bytes, list[int]], QuestIndex]
-    # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs). They only order the tries (`client_versions.py`).
-    clients: tuple[ClientRange, ...] = ()
+    layout: QuestLayout
+    packed_quest_ids: list[int]
+    record_starts: list[int]
 
-
-def _scanned(number: int, shape: ScanShape, clients: ClientRange) -> _Layout:
-    return _Layout(number, partial(build_scanned_index, shape=shape), (clients,))
+    def __len__(self) -> int:
+        return len(self.record_starts)
 
 
-# Newest first. check_docs cannot walk the scanned fields of Layouts 2 to 13,
-# so their clients come from this walk over every NAEU test client: each
-# reads by its layout alone. Clients 2005 to 2059 fit no layout.
-_LAYOUTS = (
-    _scanned(13, LAYOUT_13_SHAPE, ClientRange(3537)),
-    _scanned(12, LAYOUT_12_SHAPE, ClientRange(3095, 3482)),
-    _scanned(11, LAYOUT_11_SHAPE, ClientRange(2923, 3086)),
-    _scanned(10, LAYOUT_10_SHAPE, ClientRange(2794, 2919)),
-    _scanned(9, LAYOUT_9_SHAPE, ClientRange(2583, 2783)),
-    _scanned(8, LAYOUT_8_SHAPE, ClientRange(2553, 2575)),
-    _scanned(7, LAYOUT_7_SHAPE, ClientRange(2498, 2545)),
-    _scanned(6, LAYOUT_6_SHAPE, ClientRange(2421, 2492)),
-    _scanned(5, LAYOUT_5_SHAPE, ClientRange(2352, 2414)),
-    _scanned(4, LAYOUT_4_SHAPE, ClientRange(2259, 2347)),
-    _scanned(3, LAYOUT_3_SHAPE, ClientRange(2073, 2250)),
-    _scanned(2, LAYOUT_2_SHAPE, ClientRange(2063, 2067)),
-    _Layout(1, build_quest_index_layout1, clients=(ClientRange(1717, 2000),)),
-)
+def _read_fields(reader: RecordReader, layout: QuestLayout, wanted: frozenset[str]) -> dict[str, Any]:
+    """The fields of the parts that hold a `wanted` name; the other parts are skipped."""
+    fields: dict[str, Any] = {}
+    for part in layout.parts:
+        if wanted.isdisjoint(part.names):
+            part.skip(reader)
+        else:
+            fields.update(part.read(reader))
+    return fields
 
 
-def build_quest_index(data: bytes, allquestlist_ids: list[int]) -> QuestIndex:
+def _reader(data: bytes, start: int, row: int) -> RecordReader:
+    return RecordReader(data, start, len(data), f"quest.dbss record {row} at 0x{start:X}")
+
+
+def _walk(data: bytes, layout: QuestLayout) -> QuestIndex:
+    """Find every record.
+
+    Raises ValueError when a field runs past the file, the two copies of a
+    packed quest ID differ, or the last record does not end the file.
+    """
+    if len(data) < _COUNT.size:
+        raise ValueError("quest.dbss is too small for its header")
+    (count,) = _COUNT.unpack_from(data)
+
+    ids: list[int] = []
+    starts: list[int] = []
+    start = _COUNT.size
+    for row in range(count):
+        reader = _reader(data, start, row)
+        fields = _read_fields(reader, layout, _ID_FIELDS)
+        packed_quest_id = fields["packed_quest_id"]
+        echo = fields.get("packed_quest_id_echo", packed_quest_id)
+        if echo != packed_quest_id:
+            raise ValueError(f"quest.dbss record {row} at 0x{start:X} holds the IDs {packed_quest_id} and {echo}")
+        ids.append(packed_quest_id)
+        starts.append(start)
+        start = reader.pos
+    if start != len(data):
+        raise ValueError(f"quest.dbss records end at 0x{start:X}, the file at 0x{len(data):X}")
+    return QuestIndex(layout, ids, starts)
+
+
+def build_quest_index(data: bytes) -> QuestIndex:
     """Walk every record with the first layout that reads the whole file.
 
     Raises ValueError, naming where each layout broke, when none fits.
     """
-    return parse_with_layouts(_LAYOUTS, "quest.dbss", lambda layout: layout.build_index(data, allquestlist_ids))
+    return parse_with_layouts(LAYOUTS, "quest.dbss", partial(_walk, data))
 
 
 def parse_quest_record(data: bytes, index: QuestIndex, row: int) -> QuestRecord:
-    if isinstance(index, QuestIndexLayout1):
-        return parse_quest_record_layout1(data, index, row)
-    return parse_quest_record_scanned(data, index, row)
+    start = index.record_starts[row]
+    reader = _reader(data, start, row)
+    fields = _read_fields(reader, index.layout, index.layout.names)
+    packed_quest_id = fields["packed_quest_id"]
+    return cast(QuestRecord, {
+        **_NOT_STORED,
+        **fields,
+        "row": row,
+        "offset": start,
+        "size": reader.pos - start,
+        "quest_chain_id": packed_quest_id & 0xFFFF,
+        "quest_id": packed_quest_id >> 16,
+        "objective_text_kr": decode_inline_text(fields["objective_text_kr"]),
+        "family_stats": family_stats(fields["base_rewards"]),
+    })
 
 
-def _quest_icon_path(data: bytes, index: QuestIndex, row: int) -> str:
-    if isinstance(index, QuestIndexLayout1):
-        return parse_quest_record_layout1(data, index, row)["icon_path"]
-    return quest_icon_path_scanned(data, index, row)
-
-
-def build_quest_icon_index(data: bytes, allquestlist_data: bytes) -> dict[int, str]:
-    """Map packed quest ID to icon path.
-
-    `allquestlist.bss` names the record order the walk needs.
-    """
-    ids = [record["packed_quest_id"] for record in parse_allquestlist_records(allquestlist_data)]
-    index = build_quest_index(data, ids)
+def build_quest_icon_index(data: bytes) -> dict[int, str]:
+    """Map packed quest ID to icon path; Growth Pass quests have only the second path."""
+    index = build_quest_index(data)
     icons: dict[int, str] = {}
-    for row, packed_quest_id in enumerate(index.packed_quest_ids):
-        icon = _quest_icon_path(data, index, row)
+    for row, start in enumerate(index.record_starts):
+        fields = _read_fields(_reader(data, start, row), index.layout, _ICON_FIELDS)
+        icon = fields["icon_path"] or fields["growth_pass_icon_path"]
         if icon:
             # A few stored paths carry a doubled separator, such as
             # "Icon/Quest//lost_wagon.dds", which can never match a PAZ entry.
-            icons[packed_quest_id] = ui_texture_path(icon.replace("//", "/"))
+            icons[fields["packed_quest_id"]] = ui_texture_path(icon.replace("//", "/"))
     return icons

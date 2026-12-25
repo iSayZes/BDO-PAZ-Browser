@@ -1388,7 +1388,7 @@ IDs (`LookupValue`).
 | Kind             | Sources                                    | Value          |
 | ---------------- | ------------------------------------------ | -------------- |
 | `ITEM_ICON`      | `itemenchant.dbss`, `itemenchantoffset.dbss` | icon path    |
-| `QUEST_ICON`     | `quest.dbss`, `allquestlist.bss` (record order) | icon path |
+| `QUEST_ICON`     | `quest.dbss` | icon path |
 | `CHARACTER_ICON` | `characterobject.dbss`, `characterobjectoffset.dbss` | icon path |
 | `CHARACTER_ITEM` | `itemenchant.dbss`, `itemenchantoffset.dbss` | item ID      |
 | `KNOWLEDGE_CHARACTERS` | `characterstatic.dbss`, `characterstaticoffset.dbss` | character IDs (tuple) |

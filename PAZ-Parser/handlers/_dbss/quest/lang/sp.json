@@ -5,6 +5,7 @@
     "questId": "ID de misión",
     "category": "Categoría",
     "questType": "Tipo de misión",
+    "period": "Periodo",
     "icon": "Icono",
     "titleName": "Título / nombre",
     "acceptNpc": "PNJ (Aceptar)",
@@ -16,6 +17,11 @@
     "rewards": "Recompensas",
     "selectRewards": "Recompensas a elegir",
     "familyStat": "Estadística de familia"
+  },
+  "offsetColumns": {
+    "displayId": "ID de visualización",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
   },
   "meta": {
     "count": "{count} misiones",

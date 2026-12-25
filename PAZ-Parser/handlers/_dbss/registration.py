@@ -23,7 +23,7 @@ from .knowledgelearning.handler import (
     knowledge_learning_offset_handler,
 )
 from .npcpersonality.handler import NpcPersonalityHandler, npc_personality_offset_handler
-from .quest.handler import QuestDbssHandler
+from .quest.handler import QuestDbssHandler, quest_offset_handler
 from .questgroup.handler import QuestGroupDbssHandler
 from .empty_tables.tables import EMPTY_TABLES
 from .itemcouponreward.handler import ItemCouponRewardOffsetHandler
@@ -397,6 +397,7 @@ def register_dbss_handlers() -> None:
     register_handler("npcpersonalityoffset.dbss", npc_personality_offset_handler())
     register_handler("npcpersonality.dbss", NpcPersonalityHandler())
     register_handler("quest.dbss", QuestDbssHandler())
+    register_handler("questoffset.dbss", quest_offset_handler())
     register_handler("questgroup.dbss", QuestGroupDbssHandler())
     for name in EMPTY_TABLES:
         register_handler(name, EmptyTableHandler(name))

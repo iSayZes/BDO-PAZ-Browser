@@ -21,7 +21,6 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.allquestlist.parser import parse_allquestlist_records
 from _dbss.quest.parser import build_quest_index, parse_quest_record
 from .handler import quest_count_records
 from .parser import FIRST_VALUE, parse_quest_counts
@@ -89,9 +88,8 @@ def test_totalquestcount_bss(name: str, spec: Any) -> None:
 def quest_categories() -> Counter[int]:
     """How many `quest.dbss` records hold each `quest_category`."""
     data = load_binary_fixture("quest.dbss")
-    ids = [r["packed_quest_id"] for r in parse_allquestlist_records(load_binary_fixture("allquestlist.bss"))]
-    index = build_quest_index(data, ids)
-    return Counter(parse_quest_record(data, index, row)["quest_category"] for row in range(len(ids)))
+    index = build_quest_index(data)
+    return Counter(parse_quest_record(data, index, row)["quest_category"] for row in range(len(index)))
 
 
 def test_type_counts_are_the_quest_categories_of_quest_dbss(quest_categories: Counter[int]) -> None:

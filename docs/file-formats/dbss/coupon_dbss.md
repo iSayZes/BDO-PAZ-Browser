@@ -19,18 +19,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes  | Records        | Row bytes                  |
 | ------ | -------------- | ------------------- | ------ | -------------- | -------------------------- |
-| 1      | 1256 and later | `coupon.dbss`       | 21,557 | 117 Row        | 155 to 239, 184 on average |
-| 1      | 1256 and later | `couponoffset.dbss` | 1,174  | 117 Offset Row | 10                         |
+| 1      | 1256 and later | `coupon.dbss`       | 22,634 | 122 Row        | 155 to 239, 185 on average |
+| 1      | 1256 and later | `couponoffset.dbss` | 1,224  | 122 Offset Row | 10                         |
 
 | Layout | File                | Known            | Unknown      |
 | ------ | ------------------- | ---------------- | ------------ |
-| 1      | `coupon.dbss`       | 20,972 B (97.3%) | 585 B (2.7%) |
-| 1      | `couponoffset.dbss` | 1,174 B (100.0%) | 0 B (0.0%)   |
+| 1      | `coupon.dbss`       | 22,024 B (97.3%) | 610 B (2.7%) |
+| 1      | `couponoffset.dbss` | 1,224 B (100.0%) | 0 B (0.0%)   |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `63fb2daa5b58`  |
+| 3537   | Layout 1 | `63fb2daa5b58`  |
 | 3483   | Layout 1 | `63fb2daa5b58`  |
 | 3482   | Layout 1 | `63fb2daa5b58`  |
 | 3474   | Layout 1 | `63fb2daa5b58`  |

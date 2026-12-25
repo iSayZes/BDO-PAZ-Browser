@@ -21,18 +21,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                              | Bytes | Records | Row bytes |
 | ------ | -------------- | --------------------------------- | ----- | ------- | --------- |
-| 2      | 2583 and later | `buffitemautousestaticstatus.bss` | 8,228 | 912 Row | 9         |
+| 2      | 2583 and later | `buffitemautousestaticstatus.bss` | 8,273 | 917 Row | 9         |
 | 1      | 1969 to 2575   | `buffitemautousestaticstatus.bss` | 4,980 | 620 Row | 8         |
 
 | Layout | File                              | Known            | Unknown       |
 | ------ | --------------------------------- | ---------------- | ------------- |
-| 2      | `buffitemautousestaticstatus.bss` | 7,316 B (88.9%)  | 912 B (11.1%) |
+| 2      | `buffitemautousestaticstatus.bss` | 7,356 B (88.9%)  | 917 B (11.1%) |
 | 1      | `buffitemautousestaticstatus.bss` | 4,980 B (100.0%) | 0 B (0.0%)    |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 2             | `23a2fafb947d`  |
+| 3537   | Layout 2             | `23a2fafb947d`  |
 | 3483   | Layout 2             | `23a2fafb947d`  |
 | 3482   | Layout 2             | `23a2fafb947d`  |
 | 3474   | Layout 2             | `23a2fafb947d`  |

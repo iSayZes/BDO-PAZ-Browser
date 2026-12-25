@@ -24,16 +24,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                              | Bytes   | Records   | Row bytes                 |
 | ------ | -------------- | --------------------------------- | ------- | --------- | ------------------------- |
-| 1      | 2218 and later | `itemviewstackenchantgroupss.bss` | 192,732 | 1,146 Row | 20 to 628, 168 on average |
+| 1      | 2218 and later | `itemviewstackenchantgroupss.bss` | 192,792 | 1,149 Row | 20 to 628, 168 on average |
 
 | Layout | File                              | Known             | Unknown        |
 | ------ | --------------------------------- | ----------------- | -------------- |
-| 1      | `itemviewstackenchantgroupss.bss` | 188,148 B (97.6%) | 4,584 B (2.4%) |
+| 1      | `itemviewstackenchantgroupss.bss` | 188,196 B (97.6%) | 4,596 B (2.4%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `52d5767bf248`  |
+| 3537   | Layout 1 | `52d5767bf248`  |
 | 3483   | Layout 1 | `52d5767bf248`  |
 | 3482   | Layout 1 | `52d5767bf248`  |
 | 3474   | Layout 1 | `52d5767bf248`  |

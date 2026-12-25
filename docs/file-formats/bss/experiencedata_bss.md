@@ -21,18 +21,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                 | Bytes   | Records   | Row bytes                 |
 | ------ | ------------- | -------------------- | ------- | --------- | ------------------------- |
-| 2      | 805 and later | `experiencedata.bss` | 247,896 | 1,608 Row | 17                        |
+| 2      | 805 and later | `experiencedata.bss` | 276,075 | 1,677 Row | 17                        |
 | 1      | 435 to 794    | `experiencedata.bss` | 88,330  | 502 Row   | 95 to 503, 176 on average |
 
 | Layout | File                 | Known              | Unknown    |
 | ------ | -------------------- | ------------------ | ---------- |
-| 2      | `experiencedata.bss` | 247,896 B (100.0%) | 0 B (0.0%) |
+| 2      | `experiencedata.bss` | 276,075 B (100.0%) | 0 B (0.0%) |
 | 1      | `experiencedata.bss` | 88,330 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `ef8f618f782b`  |
+| 3537   | Layout 2 | `ef8f618f782b`  |
 | 3483   | Layout 2 | `ef8f618f782b`  |
 | 3482   | Layout 2 | `ef8f618f782b`  |
 | 3474   | Layout 2 | `ef8f618f782b`  |

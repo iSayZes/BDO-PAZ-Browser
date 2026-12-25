@@ -19,16 +19,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                 | Bytes | Records | Row bytes               |
 | ------ | -------------- | ------------------------------------ | ----- | ------- | ----------------------- |
-| 1      | 3458 and later | `treasureinfostaicstatusmanager.bss` | 1,232 | 6 Row   | 23 to 43, 34 on average |
+| 1      | 3458 and later | `treasureinfostaicstatusmanager.bss` | 1,847 | 9 Row   | 23 to 47, 35 on average |
 
 | Layout | File                                 | Known            | Unknown    |
 | ------ | ------------------------------------ | ---------------- | ---------- |
-| 1      | `treasureinfostaicstatusmanager.bss` | 1,232 B (100.0%) | 0 B (0.0%) |
+| 1      | `treasureinfostaicstatusmanager.bss` | 1,847 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `e9726f7c2e87`  |
+| 3537   | Layout 1 | `e9726f7c2e87`  |
 | 3483   | Layout 1 | `e9726f7c2e87`  |
 | 3482   | Layout 1 | `e9726f7c2e87`  |
 | 3474   | Layout 1 | `e9726f7c2e87`  |

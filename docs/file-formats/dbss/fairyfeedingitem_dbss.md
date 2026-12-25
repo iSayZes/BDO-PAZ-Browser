@@ -14,18 +14,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes  | Records          | Row bytes |
 | ------ | -------------- | ----------------------------- | ------ | ---------------- | --------- |
-| 1      | 1346 and later | `fairyfeedingitem.dbss`       | 62,892 | 2,246 Record     | 28        |
-| 1      | 1346 and later | `fairyfeedingitemoffset.dbss` | 26,956 | 2,246 Offset Row | 12        |
+| 1      | 1346 and later | `fairyfeedingitem.dbss`       | 63,144 | 2,255 Record     | 28        |
+| 1      | 1346 and later | `fairyfeedingitemoffset.dbss` | 27,064 | 2,255 Offset Row | 12        |
 
 | Layout | File                          | Known             | Unknown          |
 | ------ | ----------------------------- | ----------------- | ---------------- |
-| 1      | `fairyfeedingitem.dbss`       | 44,924 B (71.4%)  | 17,968 B (28.6%) |
-| 1      | `fairyfeedingitemoffset.dbss` | 26,956 B (100.0%) | 0 B (0.0%)       |
+| 1      | `fairyfeedingitem.dbss`       | 45,104 B (71.4%)  | 18,040 B (28.6%) |
+| 1      | `fairyfeedingitemoffset.dbss` | 27,064 B (100.0%) | 0 B (0.0%)       |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `60e41ea0e9c5`  |
+| 3537   | Layout 1             | `60e41ea0e9c5`  |
 | 3483   | Layout 1             | `60e41ea0e9c5`  |
 | 3482   | Layout 1             | `60e41ea0e9c5`  |
 | 3474   | Layout 1             | `60e41ea0e9c5`  |

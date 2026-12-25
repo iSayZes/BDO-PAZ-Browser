@@ -20,15 +20,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records                          | Row bytes |
 | ------ | -------------- | ------------------------- | ------- | -------------------------------- | --------- |
-| 2      | 1324 and later | `tooltiptable.dbss`       | 885,245 | 4,615 Row, 3 Section             | 21        |
-| 2      | 1324 and later | `tooltiptableoffset.dbss` | 55,408  | 4,615 Index Row, 3 Index Section | 12        |
+| 2      | 1324 and later | `tooltiptable.dbss`       | 894,724 | 4,659 Row, 3 Section             | 21        |
+| 2      | 1324 and later | `tooltiptableoffset.dbss` | 55,936  | 4,659 Index Row, 3 Index Section | 12        |
 | 1      | 1230 to 1321   | `tooltiptable.dbss`       | 405,047 | 2,554 Row, 3 Section             | 17        |
 | 1      | 1230 to 1321   | `tooltiptableoffset.dbss` | 30,676  | 2,554 Index Row, 3 Index Section | 12        |
 
 | Layout | File                      | Known             | Unknown          |
 | ------ | ------------------------- | ----------------- | ---------------- |
-| 2      | `tooltiptable.dbss`       | 880,630 B (99.5%) | 4,615 B (0.5%)   |
-| 2      | `tooltiptableoffset.dbss` | 36,948 B (66.7%)  | 18,460 B (33.3%) |
+| 2      | `tooltiptable.dbss`       | 890,065 B (99.5%) | 4,659 B (0.5%)   |
+| 2      | `tooltiptableoffset.dbss` | 37,300 B (66.7%)  | 18,636 B (33.3%) |
 | 1      | `tooltiptable.dbss`       | 402,493 B (99.4%) | 2,554 B (0.6%)   |
 | 1      | `tooltiptableoffset.dbss` | 20,460 B (66.7%)  | 10,216 B (33.3%) |
 
@@ -36,6 +36,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `fff525ab805c`  |
+| 3537   | Layout 2 | `fff525ab805c`  |
 | 3483   | Layout 2 | `fff525ab805c`  |
 | 3482   | Layout 2 | `fff525ab805c`  |
 | 3474   | Layout 2 | `fff525ab805c`  |

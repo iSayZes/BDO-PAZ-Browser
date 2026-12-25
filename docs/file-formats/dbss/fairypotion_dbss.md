@@ -15,18 +15,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records       | Row bytes                  |
 | ------ | -------------- | ------------------------ | ----- | ------------- | -------------------------- |
-| 1      | 1261 and later | `fairypotion.dbss`       | 1,200 | 4 Potion List | 257 to 313, 299 on average |
+| 1      | 1261 and later | `fairypotion.dbss`       | 1,208 | 4 Potion List | 261 to 317, 301 on average |
 | 1      | 1261 and later | `fairypotionoffset.dbss` | 44    | 4 Offset Row  | 10                         |
 
 | Layout | File                     | Known            | Unknown    |
 | ------ | ------------------------ | ---------------- | ---------- |
-| 1      | `fairypotion.dbss`       | 1,200 B (100.0%) | 0 B (0.0%) |
+| 1      | `fairypotion.dbss`       | 1,208 B (100.0%) | 0 B (0.0%) |
 | 1      | `fairypotionoffset.dbss` | 44 B (100.0%)    | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `0f7df7ece813`  |
+| 3537   | Layout 1 | `0f7df7ece813`  |
 | 3483   | Layout 1 | `0f7df7ece813`  |
 | 3482   | Layout 1 | `0f7df7ece813`  |
 | 3474   | Layout 1 | `0f7df7ece813`  |

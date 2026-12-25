@@ -15,14 +15,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes  | Records                                 | Row bytes |
 | ------ | -------------- | --------------------- | ------ | --------------------------------------- | --------- |
-| 4      | 2142 and later | `groupcameradata.bss` | 25,147 | 92 Cutscene Row                         | 28        |
+| 4      | 2142 and later | `groupcameradata.bss` | 24,830 | 91 Cutscene Row                         | 28        |
 | 3      | 1886 to 2138   | `groupcameradata.bss` | 26,369 | 102 Cutscene Row                        | 24        |
 | 2      | 1790 to 1881   | `groupcameradata.bss` | 15,272 | 58 Cutscene Row                         | 20        |
 | 1      | 1579 to 1784   | `groupcameradata.bss` | 12,760 | 6 Cutscene Row, 170 Line, 12 Line Group | 16        |
 
 | Layout | File                  | Known             | Unknown      |
 | ------ | --------------------- | ----------------- | ------------ |
-| 4      | `groupcameradata.bss` | 24,411 B (97.1%)  | 736 B (2.9%) |
+| 4      | `groupcameradata.bss` | 24,102 B (97.1%)  | 728 B (2.9%) |
 | 3      | `groupcameradata.bss` | 25,961 B (98.5%)  | 408 B (1.5%) |
 | 2      | `groupcameradata.bss` | 15,272 B (100.0%) | 0 B (0.0%)   |
 | 1      | `groupcameradata.bss` | 12,760 B (100.0%) | 0 B (0.0%)   |
@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 4 | `982ae89784b9`  |
 | 3537   | Layout 4 | `982ae89784b9`  |
 | 3483   | Layout 4 | `982ae89784b9`  |
 | 3482   | Layout 4 | `982ae89784b9`  |

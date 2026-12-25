@@ -17,18 +17,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes  | Records        | Row bytes |
 | ------ | -------------- | ----------------------- | ------ | -------------- | --------- |
-| 1      | 1280 and later | `itempuzzle.dbss`       | 46,324 | 386 Row        | 120       |
-| 1      | 1280 and later | `itempuzzleoffset.dbss` | 3,864  | 386 Offset Row | 10        |
+| 1      | 1280 and later | `itempuzzle.dbss`       | 46,444 | 387 Row        | 120       |
+| 1      | 1280 and later | `itempuzzleoffset.dbss` | 3,874  | 387 Offset Row | 10        |
 
 | Layout | File                    | Known             | Unknown    |
 | ------ | ----------------------- | ----------------- | ---------- |
-| 1      | `itempuzzle.dbss`       | 46,324 B (100.0%) | 0 B (0.0%) |
-| 1      | `itempuzzleoffset.dbss` | 3,864 B (100.0%)  | 0 B (0.0%) |
+| 1      | `itempuzzle.dbss`       | 46,444 B (100.0%) | 0 B (0.0%) |
+| 1      | `itempuzzleoffset.dbss` | 3,874 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `c5a247e8a93f`  |
+| 3537   | Layout 1 | `c5a247e8a93f`  |
 | 3483   | Layout 1 | `c5a247e8a93f`  |
 | 3482   | Layout 1 | `c5a247e8a93f`  |
 | 3474   | Layout 1 | `c5a247e8a93f`  |

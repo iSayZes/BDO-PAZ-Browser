@@ -16,16 +16,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes  | Records | Row bytes |
 | ------ | -------------- | ------------------- | ------ | ------- | --------- |
-| 1      | 2073 and later | `binkaudioinfo.bss` | 11,349 | 161 Row | 15        |
+| 1      | 2073 and later | `binkaudioinfo.bss` | 11,401 | 162 Row | 15        |
 
 | Layout | File                | Known            | Unknown      |
 | ------ | ------------------- | ---------------- | ------------ |
-| 1      | `binkaudioinfo.bss` | 10,866 B (95.7%) | 483 B (4.3%) |
+| 1      | `binkaudioinfo.bss` | 10,915 B (95.7%) | 486 B (4.3%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `bf2f6ffb4d39`  |
+| 3537   | Layout 1             | `bf2f6ffb4d39`  |
 | 3483   | Layout 1             | `bf2f6ffb4d39`  |
 | 3482   | Layout 1             | `bf2f6ffb4d39`  |
 | 3474   | Layout 1             | `bf2f6ffb4d39`  |

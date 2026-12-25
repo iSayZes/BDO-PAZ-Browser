@@ -14,16 +14,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records   | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | --------- | --------- |
-| 1      | 1704 and later | `growthpassquestlist.bss` | 916   | 224 Entry | 4         |
+| 1      | 1704 and later | `growthpassquestlist.bss` | 1,012 | 248 Entry | 4         |
 
-| Layout | File                      | Known          | Unknown    |
-| ------ | ------------------------- | -------------- | ---------- |
-| 1      | `growthpassquestlist.bss` | 916 B (100.0%) | 0 B (0.0%) |
+| Layout | File                      | Known            | Unknown    |
+| ------ | ------------------------- | ---------------- | ---------- |
+| 1      | `growthpassquestlist.bss` | 1,012 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `afa1168a92da`  |
+| 3537   | Layout 1 | `afa1168a92da`  |
 | 3483   | Layout 1 | `afa1168a92da`  |
 | 3482   | Layout 1 | `afa1168a92da`  |
 | 3474   | Layout 1 | `afa1168a92da`  |

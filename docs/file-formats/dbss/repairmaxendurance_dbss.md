@@ -18,18 +18,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes   | Records                   | Row bytes |
 | ------ | -------------- | ------------------------------- | ------- | ------------------------- | --------- |
-| 1      | 1346 and later | `repairmaxendurance.dbss`       | 108,380 | 5,450 Material, 1,458 Row | 14        |
-| 1      | 1346 and later | `repairmaxenduranceoffset.dbss` | 17,500  | 1,458 Offset Row          | 12        |
+| 1      | 1346 and later | `repairmaxendurance.dbss`       | 108,828 | 5,471 Material, 1,465 Row | 14        |
+| 1      | 1346 and later | `repairmaxenduranceoffset.dbss` | 17,584  | 1,465 Offset Row          | 12        |
 
 | Layout | File                            | Known              | Unknown    |
 | ------ | ------------------------------- | ------------------ | ---------- |
-| 1      | `repairmaxendurance.dbss`       | 108,380 B (100.0%) | 0 B (0.0%) |
-| 1      | `repairmaxenduranceoffset.dbss` | 17,500 B (100.0%)  | 0 B (0.0%) |
+| 1      | `repairmaxendurance.dbss`       | 108,828 B (100.0%) | 0 B (0.0%) |
+| 1      | `repairmaxenduranceoffset.dbss` | 17,584 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `1f6976d6f901`  |
+| 3537   | Layout 1             | `1f6976d6f901`  |
 | 3483   | Layout 1             | `1f6976d6f901`  |
 | 3482   | Layout 1             | `1f6976d6f901`  |
 | 3474   | Layout 1             | `1f6976d6f901`  |

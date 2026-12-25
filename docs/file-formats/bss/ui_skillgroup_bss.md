@@ -20,13 +20,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes   | Records                                            | Row bytes             |
 | ------ | -------------- | ------------------------------ | ------- | -------------------------------------------------- | --------------------- |
-| 1      | 1363 and later | `ui_skillgroup_awakening.bss`  | 69,380  | 7,552 Cell, 32 Class Grid, 68 Tab, 32 Class Tabs   | 9 to 11, 9 on average |
+| 1      | 1363 and later | `ui_skillgroup_awakening.bss`  | 69,740  | 7,592 Cell, 32 Class Grid, 68 Tab, 32 Class Tabs   | 9 to 11, 9 on average |
 | 1      | 1363 and later | `ui_skillgroup_combat.bss`     | 242,103 | 26,224 Cell, 32 Class Grid, 160 Tab, 32 Class Tabs | 9 to 11, 9 on average |
 | 1      | 1363 and later | `ui_skillgroup_succession.bss` | 230     | 1 String Table                                     | 4                     |
 
 | Layout | File                           | Known             | Unknown          |
 | ------ | ------------------------------ | ----------------- | ---------------- |
-| 1      | `ui_skillgroup_awakening.bss`  | 61,498 B (88.6%)  | 7,882 B (11.4%)  |
+| 1      | `ui_skillgroup_awakening.bss`  | 61,818 B (88.6%)  | 7,922 B (11.4%)  |
 | 1      | `ui_skillgroup_combat.bss`     | 215,549 B (89.0%) | 26,554 B (11.0%) |
 | 1      | `ui_skillgroup_succession.bss` | 28 B (12.2%)      | 202 B (87.8%)    |
 
@@ -34,6 +34,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `78f64f17be33`  |
+| 3537   | Layout 1             | `78f64f17be33`  |
 | 3483   | Layout 1             | `78f64f17be33`  |
 | 3482   | Layout 1             | `78f64f17be33`  |
 | 3474   | Layout 1             | `78f64f17be33`  |

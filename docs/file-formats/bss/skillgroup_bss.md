@@ -15,16 +15,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes  | Records           | Row bytes               |
 | ------ | -------------- | ---------------- | ------ | ----------------- | ----------------------- |
-| 1      | 1338 and later | `skillgroup.bss` | 65,078 | 3,517 Skill Group | 14 to 90, 19 on average |
+| 1      | 1338 and later | `skillgroup.bss` | 65,532 | 3,544 Skill Group | 14 to 90, 18 on average |
 
 | Layout | File             | Known             | Unknown    |
 | ------ | ---------------- | ----------------- | ---------- |
-| 1      | `skillgroup.bss` | 65,078 B (100.0%) | 0 B (0.0%) |
+| 1      | `skillgroup.bss` | 65,532 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `95607b65fe5a`  |
+| 3537   | Layout 1 | `95607b65fe5a`  |
 | 3483   | Layout 1 | `95607b65fe5a`  |
 | 3482   | Layout 1 | `95607b65fe5a`  |
 | 3474   | Layout 1 | `95607b65fe5a`  |

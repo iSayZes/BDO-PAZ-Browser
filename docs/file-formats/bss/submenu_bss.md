@@ -15,16 +15,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File          | Bytes  | Records                  | Row bytes |
 | ------ | -------------- | ------------- | ------ | ------------------------ | --------- |
-| 1      | 1466 and later | `submenu.bss` | 12,882 | 155 Menu Entry, 12 Group | 49        |
+| 1      | 1466 and later | `submenu.bss` | 13,055 | 157 Menu Entry, 12 Group | 49        |
 
 | Layout | File          | Known            | Unknown         |
 | ------ | ------------- | ---------------- | --------------- |
-| 1      | `submenu.bss` | 11,487 B (89.2%) | 1,395 B (10.8%) |
+| 1      | `submenu.bss` | 11,642 B (89.2%) | 1,413 B (10.8%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `5cdeabc23a0d`  |
+| 3537   | Layout 1 | `5cdeabc23a0d`  |
 | 3483   | Layout 1 | `5cdeabc23a0d`  |
 | 3482   | Layout 1 | `5cdeabc23a0d`  |
 | 3474   | Layout 1 | `5cdeabc23a0d`  |

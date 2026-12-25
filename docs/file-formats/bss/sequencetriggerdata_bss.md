@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records   | Row bytes               |
 | ------ | -------------- | ------------------------- | ------- | --------- | ----------------------- |
-| 9      | 2156 and later | `sequencetriggerdata.bss` | 506,170 | 2,157 Row | 82 to 86, 83 on average |
+| 9      | 2156 and later | `sequencetriggerdata.bss` | 508,913 | 2,163 Row | 82 to 86, 83 on average |
 | 8      | 3242           | `sequencetriggerdata.bss` | 264,735 | 731 Row   | 85                      |
 | 7      | 3111 to 3212   | `sequencetriggerdata.bss` | 261,790 | 727 Row   | 83                      |
 | 6      | 2703 to 3103   | `sequencetriggerdata.bss` | 249,445 | 705 Row   | 75                      |
@@ -34,7 +34,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                      | Known              | Unknown      |
 | ------ | ------------------------- | ------------------ | ------------ |
-| 9      | `sequencetriggerdata.bss` | 506,170 B (100.0%) | 0 B (0.0%)   |
+| 9      | `sequencetriggerdata.bss` | 508,913 B (100.0%) | 0 B (0.0%)   |
 | 8      | `sequencetriggerdata.bss` | 264,004 B (99.7%)  | 731 B (0.3%) |
 | 7      | `sequencetriggerdata.bss` | 261,790 B (100.0%) | 0 B (0.0%)   |
 | 6      | `sequencetriggerdata.bss` | 249,445 B (100.0%) | 0 B (0.0%)   |
@@ -48,6 +48,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 9 | `c095f68491d9`  |
 | 3537   | Layout 9 | `c095f68491d9`  |
 | 3483   | Layout 9 | `c095f68491d9`  |
 | 3482   | Layout 9 | `c095f68491d9`  |

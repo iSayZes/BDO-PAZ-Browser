@@ -12,16 +12,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File               | Bytes  | Records      | Row bytes |
 | ------ | ------------- | ------------------ | ------ | ------------ | --------- |
-| 1      | 972 and later | `allquestlist.bss` | 75,984 | 18,991 Entry | 4         |
+| 1      | 972 and later | `allquestlist.bss` | 74,672 | 18,663 Entry | 4         |
 
 | Layout | File               | Known             | Unknown    |
 | ------ | ------------------ | ----------------- | ---------- |
-| 1      | `allquestlist.bss` | 75,984 B (100.0%) | 0 B (0.0%) |
+| 1      | `allquestlist.bss` | 74,672 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `210c7b5c748a`  |
+| 3537   | Layout 1 | `210c7b5c748a`  |
 | 3483   | Layout 1 | `210c7b5c748a`  |
 | 3482   | Layout 1 | `210c7b5c748a`  |
 | 3474   | Layout 1 | `210c7b5c748a`  |

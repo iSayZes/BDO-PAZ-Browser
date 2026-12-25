@@ -16,16 +16,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records    | Row bytes               |
 | ------ | -------------- | ------------------------ | ----- | ---------- | ----------------------- |
-| 1      | 2189 and later | `itemenchantpuzzle.dbss` | 4,184 | 284 Record | 14 to 40, 15 on average |
+| 1      | 2189 and later | `itemenchantpuzzle.dbss` | 4,198 | 285 Record | 14 to 40, 15 on average |
 
 | Layout | File                     | Known            | Unknown    |
 | ------ | ------------------------ | ---------------- | ---------- |
-| 1      | `itemenchantpuzzle.dbss` | 4,184 B (100.0%) | 0 B (0.0%) |
+| 1      | `itemenchantpuzzle.dbss` | 4,198 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `44501538f7a1`  |
+| 3537   | Layout 1 | `44501538f7a1`  |
 | 3483   | Layout 1 | `44501538f7a1`  |
 | 3482   | Layout 1 | `44501538f7a1`  |
 | 3474   | Layout 1 | `44501538f7a1`  |

@@ -15,16 +15,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes  | Records        | Row bytes |
 | ------ | -------------- | ---------------------------- | ------ | -------------- | --------- |
-| 1      | 1921 and later | `personalnotifyitemlist.bss` | 97,752 | 1 String Table | 4         |
+| 1      | 1921 and later | `personalnotifyitemlist.bss` | 98,832 | 1 String Table | 4         |
 
 | Layout | File                         | Known             | Unknown    |
 | ------ | ---------------------------- | ----------------- | ---------- |
-| 1      | `personalnotifyitemlist.bss` | 97,752 B (100.0%) | 0 B (0.0%) |
+| 1      | `personalnotifyitemlist.bss` | 98,832 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `5900dafeca10`  |
+| 3537   | Layout 1 | `5900dafeca10`  |
 | 3483   | Layout 1 | `5900dafeca10`  |
 | 3482   | Layout 1 | `5900dafeca10`  |
 | 3474   | Layout 1 | `5900dafeca10`  |

@@ -16,8 +16,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes     | Records                            | Row bytes                    |
 | ------ | -------------- | ------------------ | --------- | ---------------------------------- | ---------------------------- |
-| 3      | 3464 and later | `skill.dbss`       | 9,781,356 | 30,547 Skill Record, 30,547 Record | 210 to 1,540, 316 on average |
-| 3      | 3464 and later | `skilloffset.dbss` | 366,584   | 30,547 Index Row                   | 12                           |
+| 3      | 3464 and later | `skill.dbss`       | 9,836,988 | 30,698 Skill Record, 30,698 Record | 210 to 1,540, 316 on average |
+| 3      | 3464 and later | `skilloffset.dbss` | 368,396   | 30,698 Index Row                   | 12                           |
 | 2      | 3242 to 3458   | `skill.dbss`       | 9,128,941 | 30,424 Skill Record, 30,424 Record | 190 to 1,520, 296 on average |
 | 2      | 3242 to 3458   | `skilloffset.dbss` | 365,108   | 30,424 Index Row                   | 12                           |
 | 1      | 1481 to 2243   | `skill.dbss`       | 7,997,606 | 25,996 Skill Record, 25,996 Record | 190 to 1,320, 304 on average |
@@ -25,8 +25,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File               | Known               | Unknown          |
 | ------ | ------------------ | ------------------- | ---------------- |
-| 3      | `skill.dbss`       | 9,506,433 B (97.2%) | 274,923 B (2.8%) |
-| 3      | `skilloffset.dbss` | 366,584 B (100.0%)  | 0 B (0.0%)       |
+| 3      | `skill.dbss`       | 9,560,706 B (97.2%) | 276,282 B (2.8%) |
+| 3      | `skilloffset.dbss` | 368,396 B (100.0%)  | 0 B (0.0%)       |
 | 2      | `skill.dbss`       | 8,855,125 B (97.0%) | 273,816 B (3.0%) |
 | 2      | `skilloffset.dbss` | 365,108 B (100.0%)  | 0 B (0.0%)       |
 | 1      | `skill.dbss`       | 7,867,626 B (98.4%) | 129,980 B (1.6%) |
@@ -36,6 +36,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 3             | `211a0e78bebb`  |
+| 3537   | Layout 3             | `211a0e78bebb`  |
 | 3483   | Layout 3             | `211a0e78bebb`  |
 | 3482   | Layout 3             | `211a0e78bebb`  |
 | 3474   | Layout 3             | `211a0e78bebb`  |

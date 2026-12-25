@@ -12,18 +12,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes   | Records                    | Row bytes |
 | ------ | -------------- | ----------------- | ------- | -------------------------- | --------- |
-| 2      | 2726 and later | `manufacture.bss` | 418,305 | 15,385 Material, 7,072 Row | 12        |
+| 2      | 2726 and later | `manufacture.bss` | 418,908 | 15,405 Material, 7,083 Row | 12        |
 | 1      | 805 to 2717    | `manufacture.bss` | 345,839 | 12,483 Material, 6,314 Row | 12        |
 
 | Layout | File              | Known              | Unknown    |
 | ------ | ----------------- | ------------------ | ---------- |
-| 2      | `manufacture.bss` | 418,305 B (100.0%) | 0 B (0.0%) |
+| 2      | `manufacture.bss` | 418,908 B (100.0%) | 0 B (0.0%) |
 | 1      | `manufacture.bss` | 345,839 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 2             | `28a446c89d8c`  |
 | 3537   | Layout 2             | `28a446c89d8c`  |
 | 3483   | Layout 2             | `28a446c89d8c`  |
 | 3482   | Layout 2             | `28a446c89d8c`  |

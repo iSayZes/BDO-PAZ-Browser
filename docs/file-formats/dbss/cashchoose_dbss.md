@@ -18,8 +18,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes   | Records          | Row bytes                  |
 | ------ | -------------- | ----------------------- | ------- | ---------------- | -------------------------- |
-| 3      | 1590 and later | `cashchoose.dbss`       | 191,114 | 1,329 Row        | 139 to 168, 144 on average |
-| 3      | 1590 and later | `cashchooseoffset.dbss` | 13,294  | 1,329 Offset Row | 10                         |
+| 3      | 1590 and later | `cashchoose.dbss`       | 193,477 | 1,346 Row        | 139 to 168, 144 on average |
+| 3      | 1590 and later | `cashchooseoffset.dbss` | 13,464  | 1,346 Offset Row | 10                         |
 | 2      | 1327 to 1587   | `cashchoose.dbss`       | 52,142  | 398 Row          | 131                        |
 | 2      | 1327 to 1587   | `cashchooseoffset.dbss` | 3,984   | 398 Offset Row   | 10                         |
 | 1      | 1286 to 1324   | `cashchoose.dbss`       | 23,758  | 214 Row          | 111                        |
@@ -27,8 +27,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                    | Known              | Unknown    |
 | ------ | ----------------------- | ------------------ | ---------- |
-| 3      | `cashchoose.dbss`       | 191,114 B (100.0%) | 0 B (0.0%) |
-| 3      | `cashchooseoffset.dbss` | 13,294 B (100.0%)  | 0 B (0.0%) |
+| 3      | `cashchoose.dbss`       | 193,477 B (100.0%) | 0 B (0.0%) |
+| 3      | `cashchooseoffset.dbss` | 13,464 B (100.0%)  | 0 B (0.0%) |
 | 2      | `cashchoose.dbss`       | 52,142 B (100.0%)  | 0 B (0.0%) |
 | 2      | `cashchooseoffset.dbss` | 3,984 B (100.0%)   | 0 B (0.0%) |
 | 1      | `cashchoose.dbss`       | 23,758 B (100.0%)  | 0 B (0.0%) |
@@ -38,6 +38,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 3 | `91de3b48d3d5`  |
+| 3537   | Layout 3 | `91de3b48d3d5`  |
 | 3483   | Layout 3 | `91de3b48d3d5`  |
 | 3482   | Layout 3 | `91de3b48d3d5`  |
 | 3474   | Layout 3 | `91de3b48d3d5`  |

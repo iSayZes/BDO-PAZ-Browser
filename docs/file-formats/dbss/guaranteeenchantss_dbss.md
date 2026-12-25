@@ -16,16 +16,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | ------- | --------- |
-| 1      | 2444 and later | `guaranteeenchantss.dbss` | 2,307 | 329 Row | 7         |
+| 1      | 2444 and later | `guaranteeenchantss.dbss` | 2,517 | 359 Row | 7         |
 
 | Layout | File                      | Known            | Unknown    |
 | ------ | ------------------------- | ---------------- | ---------- |
-| 1      | `guaranteeenchantss.dbss` | 2,307 B (100.0%) | 0 B (0.0%) |
+| 1      | `guaranteeenchantss.dbss` | 2,517 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `c4884a6b5210`  |
+| 3537   | Layout 1 | `c4884a6b5210`  |
 | 3483   | Layout 1 | `c4884a6b5210`  |
 | 3482   | Layout 1 | `c4884a6b5210`  |
 | 3474   | Layout 1 | `c4884a6b5210`  |

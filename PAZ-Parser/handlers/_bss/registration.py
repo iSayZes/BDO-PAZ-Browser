@@ -181,6 +181,7 @@ from .siege2024revivepositionstaticstatus.parser import (
     parse_revive_position_records as parse_siege2024_revive_positions,
 )
 from .siegerewarddata.handler import SiegeRewardDataBssHandler
+from .siegeupgradedata.handler import SiegeUpgradeDataBssHandler
 from .skillexperiencemaxlevel.handler import SkillExperienceMaxLevelBssHandler
 from .skillgroup.handler import SkillGroupBssHandler
 from .snowboard.handler import SnowboardBssHandler
@@ -420,6 +421,7 @@ def register_bss_handlers() -> None:
     )
     register_handler("majorsiegerewardstaticstatus.bss", MajorSiegeRewardBssHandler())
     register_handler("siegerewarddata.bss", SiegeRewardDataBssHandler())
+    register_handler("siegeupgradedata.bss", SiegeUpgradeDataBssHandler())
     register_handler("tax.bss", TaxBssHandler())
     # One handler for the small option tables (PABR and bare), each with its own layout.
     for value_table in VALUE_TABLES:

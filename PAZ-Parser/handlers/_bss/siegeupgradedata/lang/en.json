@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "target": "Upgrade Target",
+    "type": "Upgrade Type",
+    "step": "Step",
+    "upgradeRate": "Success Rate",
+    "resources": "Resources",
+    "time": "Time"
+  },
+  "meta": {
+    "count": "{steps} upgrade steps, {slots} reward slots"
+  }
+}

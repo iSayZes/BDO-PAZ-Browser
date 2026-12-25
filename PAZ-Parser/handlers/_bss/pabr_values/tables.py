@@ -48,6 +48,7 @@ from .server_tables import SERVER_TABLES
 from .servant_tables import SERVANT_TABLES
 from .siege_tables import SIEGE_TABLES
 from .siegeobject_tables import SIEGE_OBJECT_TABLES
+from .siegeoption_tables import SIEGE_OPTION_TABLES
 from .ui_tables import UI_TABLES
 from .world_tables import WORLD_TABLES
 
@@ -285,4 +286,5 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *ITEM_TABLES,
     *ENCHANT_SHOP_TABLES,
     *SCENE_TABLES,
+    *SIEGE_OPTION_TABLES,
 )

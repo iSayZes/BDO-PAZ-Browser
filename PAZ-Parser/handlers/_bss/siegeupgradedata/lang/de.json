@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "target": "Verbesserungsziel",
+    "type": "Verbesserungstyp",
+    "step": "Stufe",
+    "upgradeRate": "Erfolgschance",
+    "resources": "Ressourcen",
+    "time": "Zeit"
+  },
+  "meta": {
+    "count": "{steps} Verbesserungsstufen, {slots} Belohnungsplätze"
+  }
+}

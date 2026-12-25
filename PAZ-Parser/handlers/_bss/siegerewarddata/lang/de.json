@@ -6,13 +6,15 @@
     "count": "Anzahl",
     "reward": "Belohnung",
     "tier": "Rang",
-    "tierGrid": "Rangraster",
     "block": "Block"
   },
   "slots": {
     "win": "Sieg",
     "lose": "Niederlage",
     "release": "Befreiung",
+    "winMedal": "Siegesmedaille",
+    "loseMedal": "Niederlagenmedaille",
+    "releaseMedal": "Befreiungsmedaille",
     "plusMedal": "Zusatzmedaille",
     "plusItem": "Zusatzgegenstand",
     "majorWin": "Eroberungskrieg: Sieg",

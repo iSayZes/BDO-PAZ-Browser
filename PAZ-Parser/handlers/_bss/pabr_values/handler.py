@@ -39,7 +39,7 @@ class _Shown(NamedTuple):
 
 def _cell(value: object, display: Callable[[Any], str] | None = None) -> str:
     """The cell text of a value: `display` of a number, byte run or entry list when the field has one."""
-    if display is not None and (isinstance(value, (int, list)) or (isinstance(value, str) and value)):
+    if display is not None and (isinstance(value, (int, float, list)) or (isinstance(value, str) and value)):
         return e(display(value))
     if value is None or value == "":
         return _EMPTY

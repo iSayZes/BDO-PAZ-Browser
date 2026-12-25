@@ -53,6 +53,7 @@ from _dbss.actionexp.parser import LAYOUTS as ACTIONEXP_LAYOUTS
 from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUTS
 from _dbss.attendance.parser import LAYOUTS as ATTENDANCE_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
+from _dbss.battletier.parser import LAYOUTS as BATTLETIER_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.challenge.parser import LAYOUTS as CHALLENGE_LAYOUTS
 from _dbss.characterfunction.layout import LAYOUTS as CHARACTERFUNCTION_LAYOUTS
@@ -77,6 +78,7 @@ from _dbss.instancefieldscript.parser import LAYOUTS as INSTANCEFIELDSCRIPT_LAYO
 from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemmesh.parser import LAYOUTS as ITEMMESH_LAYOUTS
+from _dbss.itemscore.parser import LAYOUTS as ITEMSCORE_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
 from _dbss.itemtradegrouptonpc.parser import LAYOUTS as ITEMTRADEGROUPTONPC_LAYOUTS
 from _dbss.journalquest.parser import LAYOUTS as JOURNALQUEST_LAYOUTS
@@ -124,6 +126,7 @@ _HANDLER_LAYOUTS = {
     "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
     "barter_special.bss": BARTER_SPECIAL_LAYOUTS,
     "bartersubgroup.bss": BARTERSUBGROUP_LAYOUTS,
+    "battletier.dbss": BATTLETIER_LAYOUTS,
     "bdoservanttitless.bss": BDOSERVANTTITLESS_LAYOUTS,
     "boss_spawn.bss": BOSS_SPAWN_LAYOUTS,
     "boss_spawnlevel.bss": BOSS_SPAWNLEVEL_LAYOUTS,
@@ -144,6 +147,7 @@ _HANDLER_LAYOUTS = {
     "instancefieldrank.bss": INSTANCEFIELDRANK_LAYOUTS,
     "itemexchangesource.bss": ITEMEXCHANGESOURCE_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
+    "itemscore.dbss": ITEMSCORE_LAYOUTS,
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
     "mansionlandinfo.bss": MANSIONLANDINFO_LAYOUTS,
     "mansionpartinfo.bss": MANSIONPARTINFO_LAYOUTS,

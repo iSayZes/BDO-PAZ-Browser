@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "characterId": "ID de personaje",
+    "character": "Personaje",
+    "grade": "Grado",
+    "classType": "Tipo de clase",
+    "hp": "Salud",
+    "hpPerLevelMin": "Salud por nivel (mín.)",
+    "hpPerLevelMax": "Salud por nivel (máx.)",
+    "ap": "Ataque",
+    "apPerLevelMin": "Ataque por nivel (mín.)",
+    "apPerLevelMax": "Ataque por nivel (máx.)",
+    "dp": "Defensa",
+    "dpPerLevelMin": "Defensa por nivel (mín.)",
+    "dpPerLevelMax": "Defensa por nivel (máx.)"
+  },
+  "offsetColumns": {
+    "characterId": "ID de personaje",
+    "grade": "Grado",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} grados de personaje"
+  }
+}

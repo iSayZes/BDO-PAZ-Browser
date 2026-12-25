@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "itemId": "ID de l'objet",
+    "item": "Objet",
+    "rankPoints": "Points de classement",
+    "rankPointRate": "Taux de points de classement"
+  },
+  "offsetColumns": {
+    "itemId": "ID de l'objet",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} objets"
+  }
+}

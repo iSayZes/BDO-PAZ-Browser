@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "level": "Stufe",
+    "requiredExp": "Erforderliche EP"
+  },
+  "offsetColumns": {
+    "level": "Stufe",
+    "dataOffset": "Datenoffset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Stufen"
+  }
+}

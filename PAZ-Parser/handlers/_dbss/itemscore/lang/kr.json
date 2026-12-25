@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "itemId": "아이템 ID",
+    "item": "아이템",
+    "rankPoints": "랭크 점수",
+    "rankPointRate": "랭크 점수 비율"
+  },
+  "offsetColumns": {
+    "itemId": "아이템 ID",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "아이템 {count}개"
+  }
+}

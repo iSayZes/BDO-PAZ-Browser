@@ -567,7 +567,15 @@
     "lowestRoomPoint": "최하위 방 입장 점수",
     "lowestRoomConstant": "최하위 방 입장 상수",
     "maxTime": "최대 시간",
-    "loserAction": "패자 액션"
+    "loserAction": "패자 액션",
+    "autoChessBattleTime": "전투 시간",
+    "autoChessStartTime": "시작 시간",
+    "autoChessSelectTime": "선택 시간",
+    "autoChessDelayTime": "대기 시간",
+    "autoChessMaxRounds": "최대 라운드 수",
+    "autoChessCharactersPerRound": "라운드당 최대 캐릭터 수",
+    "autoChessExp": "획득 경험치",
+    "autoChessCharactersPerGame": "게임당 최대 캐릭터 수"
   },
   "meta": {
     "count": "{count}개 항목",

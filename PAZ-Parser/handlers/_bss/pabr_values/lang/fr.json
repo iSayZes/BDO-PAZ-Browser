@@ -567,7 +567,15 @@
     "lowestRoomPoint": "Points pour la salle la plus basse",
     "lowestRoomConstant": "Constante de la salle la plus basse",
     "maxTime": "Durée max.",
-    "loserAction": "Action du perdant"
+    "loserAction": "Action du perdant",
+    "autoChessBattleTime": "Durée du combat",
+    "autoChessStartTime": "Durée de départ",
+    "autoChessSelectTime": "Durée de sélection",
+    "autoChessDelayTime": "Délai",
+    "autoChessMaxRounds": "Manches max.",
+    "autoChessCharactersPerRound": "Personnages max. par manche",
+    "autoChessExp": "EXP obtenue",
+    "autoChessCharactersPerGame": "Personnages max. par partie"
   },
   "meta": {
     "count": "{count} entrées",

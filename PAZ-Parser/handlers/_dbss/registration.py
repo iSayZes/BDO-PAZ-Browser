@@ -283,6 +283,11 @@ from .challenge.handler import ChallengeHandler, challenge_offset_handler
 from .commandtooltip.handler import CommandTooltipHandler, command_tooltip_offset_handler
 from .simplecommandtooltip.handler import SimpleCommandTooltipHandler, simple_command_tooltip_offset_handler
 from .tooltiptable.handler import TooltipTableHandler, tooltip_offset_handler
+from .autochessbuff.handler import AutoChessBuffHandler, auto_chess_buff_offset_handler
+from .autochesscharacter.handler import AutoChessCharacterHandler, auto_chess_character_offset_handler
+from .autochessexperience.handler import AutoChessExperienceHandler, auto_chess_experience_offset_handler
+from .battletier.handler import BattleTierHandler, battle_tier_offset_handler
+from .itemscore.handler import ItemScoreHandler, item_score_offset_handler
 
 
 def register_dbss_handlers() -> None:
@@ -687,3 +692,13 @@ def register_dbss_handlers() -> None:
     register_handler("simplecommandtooltip.dbss", SimpleCommandTooltipHandler())
     register_handler("tooltiptableoffset.dbss", tooltip_offset_handler())
     register_handler("tooltiptable.dbss", TooltipTableHandler())
+    register_handler("autochessbuffoffset.dbss", auto_chess_buff_offset_handler())
+    register_handler("autochessbuff.dbss", AutoChessBuffHandler())
+    register_handler("autochesscharacteroffset.dbss", auto_chess_character_offset_handler())
+    register_handler("autochesscharacter.dbss", AutoChessCharacterHandler())
+    register_handler("autochessexperienceoffset.dbss", auto_chess_experience_offset_handler())
+    register_handler("autochessexperience.dbss", AutoChessExperienceHandler())
+    register_handler("tieroffset.dbss", battle_tier_offset_handler())
+    register_handler("battletier.dbss", BattleTierHandler())
+    register_handler("itemscoreoffset.dbss", item_score_offset_handler())
+    register_handler("itemscore.dbss", ItemScoreHandler())

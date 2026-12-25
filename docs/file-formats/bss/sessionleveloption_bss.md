@@ -624,4 +624,4 @@ levels:
 | 6        | `0`       | `0`     | `1000000` |
 
 What the seven positions are is unknown. Shadow Arena has seven tier icons
-on client 1784 (`battletier.dbss`).
+on client 1784 ([`battletier.dbss`](../dbss/battletier_dbss.md)).

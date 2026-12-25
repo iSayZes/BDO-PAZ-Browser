@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "itemId": "Gegenstands-ID",
+    "item": "Gegenstand",
+    "rankPoints": "Rangpunkte",
+    "rankPointRate": "Rangpunkte-Rate"
+  },
+  "offsetColumns": {
+    "itemId": "Gegenstands-ID",
+    "dataOffset": "Datenoffset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Gegenstände"
+  }
+}

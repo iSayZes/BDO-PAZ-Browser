@@ -567,7 +567,15 @@
     "lowestRoomPoint": "Punkte für niedrigsten Raum",
     "lowestRoomConstant": "Konstante für niedrigsten Raum",
     "maxTime": "Max. Zeit",
-    "loserAction": "Aktion des Verlierers"
+    "loserAction": "Aktion des Verlierers",
+    "autoChessBattleTime": "Kampfzeit",
+    "autoChessStartTime": "Startzeit",
+    "autoChessSelectTime": "Auswahlzeit",
+    "autoChessDelayTime": "Verzögerungszeit",
+    "autoChessMaxRounds": "Max. Runden",
+    "autoChessCharactersPerRound": "Max. Charaktere pro Runde",
+    "autoChessExp": "Erhaltene EP",
+    "autoChessCharactersPerGame": "Max. Charaktere pro Spiel"
   },
   "meta": {
     "count": "{count} Einträge",

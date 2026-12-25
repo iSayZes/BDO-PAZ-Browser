@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "tier": "티어",
+    "upgradePoints": "승급 점수",
+    "minusPoints": "차감 점수",
+    "ratioMin": "최소 순위 비율",
+    "ratioMax": "최대 순위 비율",
+    "condition": "조건",
+    "icon": "아이콘",
+    "background": "배경",
+    "effect": "효과",
+    "effectBackground": "효과 배경",
+    "upgradeEffect": "승급 효과",
+    "upgradeEffectBackground": "승급 배경"
+  },
+  "offsetColumns": {
+    "tier": "티어",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "랭크 티어 {count}개"
+  }
+}

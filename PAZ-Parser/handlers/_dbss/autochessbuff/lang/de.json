@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "index": "Index",
+    "effect": "Effekt",
+    "description": "Beschreibung",
+    "condition": "Bedingung",
+    "skill": "Talent"
+  },
+  "offsetColumns": {
+    "index": "Index",
+    "dataOffset": "Datenoffset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Teameffekte"
+  }
+}

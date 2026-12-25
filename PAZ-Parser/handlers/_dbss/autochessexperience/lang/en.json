@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "level": "Level",
+    "requiredExp": "Required EXP"
+  },
+  "offsetColumns": {
+    "level": "Level",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} levels"
+  }
+}

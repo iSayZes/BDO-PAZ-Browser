@@ -567,7 +567,15 @@
     "lowestRoomPoint": "Очки для низшей комнаты",
     "lowestRoomConstant": "Константа низшей комнаты",
     "maxTime": "Макс. время",
-    "loserAction": "Действие проигравшего"
+    "loserAction": "Действие проигравшего",
+    "autoChessBattleTime": "Время боя",
+    "autoChessStartTime": "Время начала",
+    "autoChessSelectTime": "Время выбора",
+    "autoChessDelayTime": "Время задержки",
+    "autoChessMaxRounds": "Макс. раундов",
+    "autoChessCharactersPerRound": "Макс. персонажей за раунд",
+    "autoChessExp": "Получаемый опыт",
+    "autoChessCharactersPerGame": "Макс. персонажей за игру"
   },
   "meta": {
     "count": "Записей: {count}",

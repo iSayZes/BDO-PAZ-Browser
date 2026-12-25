@@ -29,6 +29,7 @@ from .names import (
     vehicle_skill_name,
 )
 from .abyssone_tables import ABYSS_ONE_TABLES
+from .autochess_tables import AUTO_CHESS_TABLES
 from .client_tables import CLIENT_TABLES
 from .edania_tables import EDANIA_TABLES
 from .enchantshop_tables import ENCHANT_SHOP_TABLES
@@ -291,4 +292,5 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *SIEGE_OPTION_TABLES,
     *WORKER_TRADE_TABLES,
     *SHADOW_ARENA_TABLES,
+    *AUTO_CHESS_TABLES,
 )

@@ -567,7 +567,15 @@
     "lowestRoomPoint": "Lowest Room Points",
     "lowestRoomConstant": "Lowest Room Constant",
     "maxTime": "Max Time",
-    "loserAction": "Loser Action"
+    "loserAction": "Loser Action",
+    "autoChessBattleTime": "Battle Time",
+    "autoChessStartTime": "Start Time",
+    "autoChessSelectTime": "Selection Time",
+    "autoChessDelayTime": "Delay Time",
+    "autoChessMaxRounds": "Max Rounds",
+    "autoChessCharactersPerRound": "Max Characters per Round",
+    "autoChessExp": "EXP Gained",
+    "autoChessCharactersPerGame": "Max Characters per Game"
   },
   "meta": {
     "count": "{count} entries",

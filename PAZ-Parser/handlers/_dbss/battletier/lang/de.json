@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "tier": "Rang",
+    "upgradePoints": "Aufstiegspunkte",
+    "minusPoints": "Verlorene Punkte",
+    "ratioMin": "Rangverhältnis Min.",
+    "ratioMax": "Rangverhältnis Max.",
+    "condition": "Bedingung",
+    "icon": "Symbol",
+    "background": "Hintergrund",
+    "effect": "Effekt",
+    "effectBackground": "Effekthintergrund",
+    "upgradeEffect": "Aufstiegseffekt",
+    "upgradeEffectBackground": "Aufstiegshintergrund"
+  },
+  "offsetColumns": {
+    "tier": "Rang",
+    "dataOffset": "Datenoffset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Ränge"
+  }
+}

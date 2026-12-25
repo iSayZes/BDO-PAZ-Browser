@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "index": "Индекс",
+    "effect": "Эффект",
+    "description": "Описание",
+    "condition": "Условие",
+    "skill": "Навык"
+  },
+  "offsetColumns": {
+    "index": "Индекс",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Командных эффектов: {count}"
+  }
+}

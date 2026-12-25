@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "itemId": "ID предмета",
+    "item": "Предмет",
+    "rankPoints": "Очки рейтинга",
+    "rankPointRate": "Бонус очков рейтинга"
+  },
+  "offsetColumns": {
+    "itemId": "ID предмета",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Предметов: {count}"
+  }
+}

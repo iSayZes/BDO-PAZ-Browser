@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "tier": "Rango",
+    "upgradePoints": "Puntos de ascenso",
+    "minusPoints": "Puntos perdidos",
+    "ratioMin": "Proporción de rango mín.",
+    "ratioMax": "Proporción de rango máx.",
+    "condition": "Condición",
+    "icon": "Icono",
+    "background": "Fondo",
+    "effect": "Efecto",
+    "effectBackground": "Fondo del efecto",
+    "upgradeEffect": "Efecto de ascenso",
+    "upgradeEffectBackground": "Fondo de ascenso"
+  },
+  "offsetColumns": {
+    "tier": "Rango",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} rangos"
+  }
+}

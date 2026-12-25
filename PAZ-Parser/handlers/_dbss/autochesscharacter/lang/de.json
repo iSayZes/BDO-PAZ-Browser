@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "characterId": "Charakter-ID",
+    "character": "Charakter",
+    "grade": "Grad",
+    "classType": "Klassentyp",
+    "hp": "LP",
+    "hpPerLevelMin": "LP pro Stufe (Min.)",
+    "hpPerLevelMax": "LP pro Stufe (Max.)",
+    "ap": "AK",
+    "apPerLevelMin": "AK pro Stufe (Min.)",
+    "apPerLevelMax": "AK pro Stufe (Max.)",
+    "dp": "VK",
+    "dpPerLevelMin": "VK pro Stufe (Min.)",
+    "dpPerLevelMax": "VK pro Stufe (Max.)"
+  },
+  "offsetColumns": {
+    "characterId": "Charakter-ID",
+    "grade": "Grad",
+    "dataOffset": "Datenoffset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Charaktergrade"
+  }
+}

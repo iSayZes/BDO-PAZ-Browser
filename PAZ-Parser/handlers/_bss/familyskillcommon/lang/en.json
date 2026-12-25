@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "section": "Section",
+    "key": "Key",
+    "value": "Value",
+    "text": "Text"
+  },
+  "sections": {
+    "max_skill_point": "Max family skill points",
+    "level_grades": "Point cap by character level",
+    "experiences": "EXP for the next point",
+    "skill_lines": "Skill levels, lowest first"
+  },
+  "meta": {
+    "count": "{count} rows"
+  }
+}

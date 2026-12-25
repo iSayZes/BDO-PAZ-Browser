@@ -61,6 +61,7 @@ from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
 from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_LAYOUTS
 from _dbss.enchantstaticstatus.parser import LAYOUTS as ENCHANTSTATICSTATUS_LAYOUTS
+from _dbss.familyskill.parser import LAYOUTS as FAMILYSKILL_LAYOUTS
 from _dbss.fieldboss.parser import LAYOUTS as FIELDBOSS_LAYOUTS
 from _dbss.floatfishing.parser import LAYOUTS as FLOATFISHING_LAYOUTS
 from _dbss.form.parser import LAYOUTS as FORM_LAYOUTS
@@ -171,6 +172,7 @@ _HANDLER_LAYOUTS = {
     "cultivationweather.dbss": CULTIVATIONWEATHER_LAYOUTS,
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "enchantstaticstatus.dbss": ENCHANTSTATICSTATUS_LAYOUTS,
+    "familyskill.dbss": FAMILYSKILL_LAYOUTS,
     "fieldboss.dbss": FIELDBOSS_LAYOUTS,
     "floatfishing.dbss": FLOATFISHING_LAYOUTS,
     "form.dbss": FORM_LAYOUTS,

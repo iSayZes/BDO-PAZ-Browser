@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "itemId": "Item ID",
+    "item": "Item",
+    "fusionGroup": "Fusion Group",
+    "resultItem": "Result Item",
+    "resultNeedPoint": "Points Needed",
+    "applyItem": "Applied Item",
+    "applyPoint": "Applied Points",
+    "incinerationHandler": "Burn Handler"
+  },
+  "offsetColumns": {
+    "itemId": "Item ID",
+    "fusionGroup": "Fusion Group",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} fusion items"
+  }
+}

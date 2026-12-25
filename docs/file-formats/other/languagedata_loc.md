@@ -91,6 +91,7 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 58       | `newquest.bss` group names (`str_id1` = group key, `str_id4=0`) and quest condition lines (`str_id1` = packed quest ID, `str_id2` = group key, `str_id4=1`); see Type 58 below |
 | 59       | TextBind text, `str_id1` = key hash of the TextBind name, `str_id4` = variant 0 to 3; see Type 59 below |
 | 63       | Journal quest adventure log metadata, `str_id1` = journal_key, `str_id2` = book_key         |
+| 69       | Family skill texts of older clients, `str_id1` = [`familyskill.dbss`](../dbss/familyskill_dbss.md) key 1 to 20, `str_id4` 0 name, 1 description; `str_id1` 99 = the window text of [`familyskillcommon.bss`](../bss/familyskillcommon_bss.md) (client 1784) |
 | 71       | Employee names, `str_id1` = `employeename.dbss` employee_name_id, `str_id3` = 12           |
 | 107      | Growth Pass category names (`"Game Tips"`, `"HYPERBOOST"`), `str_id1` = `growthpasscategory.dbss` key 1 to 9, `str_id2=0`; siege object descriptions sit in the same type under `str_id1 = 59791` |
 | 113      | Lightstone combination names with their effects (`"[Imperial Chef] Cooking Mastery +30"`, name and effect split by a newline), `str_id1` = `lightstoneset.bss` set ID, 1 to 182 |

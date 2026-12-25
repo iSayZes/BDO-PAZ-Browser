@@ -145,6 +145,7 @@ from .maincategory.handler import MainCategoryHandler, main_category_offset_hand
 from .alchemyupgrade.handler import AlchemyUpgradeHandler, alchemy_upgrade_offset_handler
 from .alchemystonechange.handler import AlchemyStoneChangeHandler, alchemy_stone_change_offset_handler
 from .waititem.handler import WaitItemHandler, wait_item_offset_handler
+from .familyskill.handler import FamilySkillHandler, family_skill_offset_handler
 from .fieldboss.handler import FieldBossHandler, field_boss_offset_handler
 from .weatheractor.handler import WeatherActorHandler, weather_actor_offset_handler
 from .cultivationweather.handler import CultivationWeatherHandler, cultivation_weather_offset_handler
@@ -232,6 +233,7 @@ from .personalmonsterposition.handler import (
 )
 from .petpcroom.handler import PetPcRoomHandler, pet_pc_room_offset_handler
 from .petchangelook.handler import PetChangeLookHandler, pet_change_look_offset_handler
+from .fusion.handler import FusionHandler, fusion_offset_handler
 from .petoldfusion.handler import PetOldFusionHandler, pet_old_fusion_offset_handler
 from .petfusionnew.handler import (
     PetFusionNewAddRateInfoHandler,
@@ -323,6 +325,8 @@ def register_dbss_handlers() -> None:
     register_handler("alchemystonechange.dbss", AlchemyStoneChangeHandler())
     register_handler("waititemoffset.dbss", wait_item_offset_handler())
     register_handler("waititem.dbss", WaitItemHandler())
+    register_handler("familyskilloffset.dbss", family_skill_offset_handler())
+    register_handler("familyskill.dbss", FamilySkillHandler())
     register_handler("fieldbossoffset.dbss", field_boss_offset_handler())
     register_handler("fieldboss.dbss", FieldBossHandler())
     register_handler("weatheractoroffset.dbss", weather_actor_offset_handler())
@@ -597,6 +601,8 @@ def register_dbss_handlers() -> None:
     register_handler("petfusionnewoffset.dbss", pet_fusion_new_offset_handler())
     register_handler("petfusionnew.dbss", PetFusionNewHandler())
     register_handler("petfusionnewaddrateinfo.dbss", PetFusionNewAddRateInfoHandler())
+    register_handler("fusionoffset.dbss", fusion_offset_handler())
+    register_handler("fusion.dbss", FusionHandler())
     register_handler("petoldfusionoffset.dbss", pet_old_fusion_offset_handler())
     register_handler("petoldfusion.dbss", PetOldFusionHandler())
     register_handler("petchangelookoffset.dbss", pet_change_look_offset_handler())

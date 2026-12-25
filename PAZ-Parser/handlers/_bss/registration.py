@@ -58,6 +58,7 @@ from .equipitemchanage.handler import EquipItemChanageBssHandler
 from .experience.handler import ExperienceBssHandler
 from .exploration.handler import ExplorationBssHandler
 from .explorepointexperiencenew.handler import ExplorePointExperienceBssHandler
+from .familyskillcommon.handler import FamilySkillCommonBssHandler
 from .fairyequipskill.handler import FairyEquipSkillBssHandler
 from .fairyfeedenchantfailcount.handler import (
     FairyFeedEnchantFailCountBssHandler,
@@ -315,6 +316,7 @@ def register_bss_handlers() -> None:
     register_handler("experience.bss", ExperienceBssHandler())
     register_handler("exploration.bss", ExplorationBssHandler())
     register_handler("explorepointexperiencenew.bss", ExplorePointExperienceBssHandler())
+    register_handler("familyskillcommon.bss", FamilySkillCommonBssHandler())
     register_handler("fairyequipskill.bss", FairyEquipSkillBssHandler())
     register_handler(
         "fairyfeedenchantfailcount.bss",

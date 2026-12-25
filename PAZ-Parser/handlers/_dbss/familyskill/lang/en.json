@@ -1,0 +1,27 @@
+{
+  "columns": {
+    "familySkillKey": "Family Skill Key",
+    "icon": "Icon",
+    "name": "Name",
+    "description": "Description",
+    "level": "Level",
+    "effect": "Effect",
+    "effectValue": "Effect Value",
+    "needPoint": "Points to Learn",
+    "limitGrade": "Points to Activate"
+  },
+  "offsetColumns": {
+    "familySkillKey": "Family Skill Key",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "modules": {
+    "0": "AP",
+    "1": "Damage Reduction",
+    "2": "Black Spirit's Rage Recovery",
+    "3": "Marketplace Fee Cut"
+  },
+  "meta": {
+    "count": "{count} family skills"
+  }
+}

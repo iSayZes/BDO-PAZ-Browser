@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "itemId": "Gegenstands-ID",
+    "item": "Gegenstand",
+    "fusionGroup": "Fusionsgruppe",
+    "resultItem": "Ergebnis",
+    "resultNeedPoint": "Benötigte Punkte",
+    "applyItem": "Zielgegenstand",
+    "applyPoint": "Angewandte Punkte",
+    "incinerationHandler": "Verbrennungs-Handler"
+  },
+  "offsetColumns": {
+    "itemId": "Gegenstands-ID",
+    "fusionGroup": "Fusionsgruppe",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Fusionsgegenstände"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "columns": {
+    "familySkillKey": "Familientalentschlüssel",
+    "icon": "Symbol",
+    "name": "Name",
+    "description": "Beschreibung",
+    "level": "Stufe",
+    "effect": "Effekt",
+    "effectValue": "Effektwert",
+    "needPoint": "Punkte zum Erlernen",
+    "limitGrade": "Punkte zum Freischalten"
+  },
+  "offsetColumns": {
+    "familySkillKey": "Familientalentschlüssel",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
+  "modules": {
+    "0": "AK",
+    "1": "Schadensreduktion",
+    "2": "Erholung vom Groll des Schwarzgeistes",
+    "3": "Marktgebührensenkung"
+  },
+  "meta": {
+    "count": "{count} Familientalente"
+  }
+}

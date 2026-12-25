@@ -1,0 +1,27 @@
+{
+  "columns": {
+    "familySkillKey": "Clave de habilidad de familia",
+    "icon": "Icono",
+    "name": "Nombre",
+    "description": "Descripción",
+    "level": "Nivel",
+    "effect": "Efecto",
+    "effectValue": "Valor del efecto",
+    "needPoint": "Puntos para aprender",
+    "limitGrade": "Puntos para activar"
+  },
+  "offsetColumns": {
+    "familySkillKey": "Clave de habilidad de familia",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "modules": {
+    "0": "Ataque",
+    "1": "Reducción de daño",
+    "2": "Recuperación de Furia oscura",
+    "3": "Reducción de la comisión del mercado"
+  },
+  "meta": {
+    "count": "{count} habilidades de familia"
+  }
+}

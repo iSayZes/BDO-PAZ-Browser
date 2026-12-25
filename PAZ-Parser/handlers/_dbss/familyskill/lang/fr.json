@@ -1,0 +1,27 @@
+{
+  "columns": {
+    "familySkillKey": "Clé de compétence de famille",
+    "icon": "Icône",
+    "name": "Nom",
+    "description": "Description",
+    "level": "Niveau",
+    "effect": "Effet",
+    "effectValue": "Valeur de l'effet",
+    "needPoint": "Points pour apprendre",
+    "limitGrade": "Points pour activer"
+  },
+  "offsetColumns": {
+    "familySkillKey": "Clé de compétence de famille",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "modules": {
+    "0": "PA",
+    "1": "Réduction des dégâts",
+    "2": "Récupération de rage occulte",
+    "3": "Réduction de la taxe du marché"
+  },
+  "meta": {
+    "count": "{count} compétences de famille"
+  }
+}

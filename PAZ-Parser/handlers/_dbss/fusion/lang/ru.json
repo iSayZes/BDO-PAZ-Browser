@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "itemId": "ID предмета",
+    "item": "Предмет",
+    "fusionGroup": "Группа слияния",
+    "resultItem": "Получаемый предмет",
+    "resultNeedPoint": "Нужно очков",
+    "applyItem": "Целевой предмет",
+    "applyPoint": "Начисляемые очки",
+    "incinerationHandler": "Обработчик сжигания"
+  },
+  "offsetColumns": {
+    "itemId": "ID предмета",
+    "fusionGroup": "Группа слияния",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Предметов слияния: {count}"
+  }
+}

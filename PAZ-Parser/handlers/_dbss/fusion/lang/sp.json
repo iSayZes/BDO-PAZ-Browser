@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "itemId": "ID de objeto",
+    "item": "Objeto",
+    "fusionGroup": "Grupo de fusión",
+    "resultItem": "Objeto resultante",
+    "resultNeedPoint": "Puntos necesarios",
+    "applyItem": "Objeto de aplicación",
+    "applyPoint": "Puntos aplicados",
+    "incinerationHandler": "Controlador de quema"
+  },
+  "offsetColumns": {
+    "itemId": "ID de objeto",
+    "fusionGroup": "Grupo de fusión",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} objetos de fusión"
+  }
+}

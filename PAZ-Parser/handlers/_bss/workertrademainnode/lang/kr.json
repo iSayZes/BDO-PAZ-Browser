@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "nodeKey": "거점 키",
+    "node": "거점",
+    "tradeItemKey": "무역품 키",
+    "tradeItem": "무역품",
+    "buyPrice": "구매 가격",
+    "sellPrice": "판매 가격"
+  },
+  "meta": {
+    "count": "무역품 가격 {count}개"
+  }
+}

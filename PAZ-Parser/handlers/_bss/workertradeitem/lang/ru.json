@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "tradeItemKey": "Ключ товара",
+    "icon": "Значок",
+    "name": "Название",
+    "standardPrice": "Стандартная цена",
+    "weight": "Вес"
+  },
+  "meta": {
+    "count": "Товаров: {count}"
+  }
+}

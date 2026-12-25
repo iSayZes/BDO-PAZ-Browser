@@ -2164,6 +2164,10 @@ layout's fields from a newer one's by field name (`greatseaoption.bss` in
 `greatsea_tables.py`). `test_older_layouts_take_older_client_ranges` in
 `_bss/pabr_values/test_handler.py` fails when an older layout's range does not
 end before the next newer one starts.
+A value table the live client no longer ships ends the `clients` of its newest
+layout (`workertradecompany.bss`, 805 to 3144). Its `is_live` is then False, the
+fixture tests leave it out, and its own test module builds the file
+(`test_workertrade_tables.py`).
 `itemenchant.dbss` tries each layout on its first eight base blocks instead of
 the whole 194 MB file, then reads every block with the one that fits
 (`_dbss/itemenchant/layouts.py`); its lookup index builders pick the layout the

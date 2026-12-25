@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "nodeKey": "Node Key",
+    "node": "Node",
+    "tradeItemKey": "Trade Item Key",
+    "tradeItem": "Trade Item",
+    "buyPrice": "Buy Price",
+    "sellPrice": "Sell Price"
+  },
+  "meta": {
+    "count": "{count} trade item prices"
+  }
+}

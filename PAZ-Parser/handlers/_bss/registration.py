@@ -201,6 +201,10 @@ from .ui_skillgroup.handler import UiSkillGroupBssHandler
 from .uigrowthpasslayout.handler import UiGrowthPassLayoutBssHandler
 from .usernpc.handler import UserNpcBssHandler
 from .weburl.handler import WebUrlBssHandler
+from .workertradeevent.handler import WorkerTradeEventBssHandler
+from .workertradeeventnode.handler import WorkerTradeEventNodeBssHandler
+from .workertradeitem.handler import WorkerTradeItemBssHandler
+from .workertrademainnode.handler import WorkerTradeMainNodeBssHandler
 from .worldmapdecostaticstatusmanager.handler import WorldmapDecoBssHandler
 from .worldmapgrid.handler import WorldMapGridHandler
 from .worldmapgrid.kinds import GRID_KINDS
@@ -487,6 +491,10 @@ def register_bss_handlers() -> None:
     register_handler("weburl.bss", WebUrlBssHandler())
     # Client 3537 renamed weburl.bss and widened its insert lists (Layout 3).
     register_handler("weburlstaticstatusmanager.bss", WebUrlBssHandler())
+    register_handler("workertradeevent.bss", WorkerTradeEventBssHandler())
+    register_handler("workertradeeventnode.bss", WorkerTradeEventNodeBssHandler())
+    register_handler("workertradeitem.bss", WorkerTradeItemBssHandler())
+    register_handler("workertrademainnode.bss", WorkerTradeMainNodeBssHandler())
     register_handler("worldmapdecostaticstatusmanager.bss", WorldmapDecoBssHandler())
     register_handler("worldmaphousedecostaticstatusmanager.bss", WorldmapHouseDecoBssHandler())
     register_handler("yachtautobubbletextinfo.bss", YachtAutoBubbleTextInfoHandler())

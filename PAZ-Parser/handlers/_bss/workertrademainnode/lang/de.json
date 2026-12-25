@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "nodeKey": "Postenschlüssel",
+    "node": "Posten",
+    "tradeItemKey": "Handelsware-Schlüssel",
+    "tradeItem": "Handelsware",
+    "buyPrice": "Kaufpreis",
+    "sellPrice": "Verkaufspreis"
+  },
+  "meta": {
+    "count": "{count} Handelswarenpreise"
+  }
+}

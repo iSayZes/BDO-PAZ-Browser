@@ -443,7 +443,25 @@
     "attackNoBattleWinBuff": "Бафф победы атаки без боя",
     "defenceWinBuffId": "ID баффа победы защиты",
     "defenceWinBuff": "Бафф победы защиты",
-    "ringoutTime": "Время вне арены"
+    "ringoutTime": "Время вне арены",
+    "carriagePrice": "Цена повозки",
+    "luckyCharmPrice": "Цена талисмана удачи",
+    "porterPrice": "Цена носильщика",
+    "guardPrice": "Цена охранника",
+    "silverToCoinRate": "Курс серебра к монетам",
+    "coinToSilverRate": "Курс монет к серебру",
+    "tradeCompanyPrice": "Цена торговой компании",
+    "companyMinSpeed": "Мин. скорость",
+    "companyMaxSpeed": "Макс. скорость",
+    "companySpeed": "Базовая скорость",
+    "companyCargo": "Базовый груз",
+    "companyLuck": "Базовая удача",
+    "companyDefense": "Базовая защита",
+    "cargoPerCarriage": "Груз за повозку",
+    "luckPerCharm": "Удача за талисман",
+    "defensePerGuard": "Защита за охранника",
+    "speedLossPerCarriage": "Потеря скорости за повозку",
+    "speedPerPorter": "Скорость за носильщика"
   },
   "meta": {
     "count": "Записей: {count}",
@@ -501,6 +519,7 @@
     "costTables": "Таблиц стоимости: {count}",
     "siegeObjectTypes": "Типов объектов: {count}",
     "policyPoints": "Очков политики территорий: {count}",
-    "teamBattleTerritories": "Арен: {count}"
+    "teamBattleTerritories": "Арен: {count}",
+    "tradeCompanySettings": "Настройки торговой компании"
   }
 }

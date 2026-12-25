@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "tradeItemKey": "Trade Item Key",
+    "icon": "Icon",
+    "name": "Name",
+    "standardPrice": "Standard Price",
+    "weight": "Weight"
+  },
+  "meta": {
+    "count": "{count} trade items"
+  }
+}

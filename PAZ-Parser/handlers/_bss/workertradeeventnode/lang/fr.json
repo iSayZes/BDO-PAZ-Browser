@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "nodeKey": "Clé du géopoint",
+    "node": "Géopoint",
+    "events": "Événements"
+  },
+  "meta": {
+    "count": "{count} géopoints avec événements commerciaux"
+  }
+}

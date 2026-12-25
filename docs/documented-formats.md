@@ -796,6 +796,11 @@ All formats are little-endian. Unknown fields are named `unknown_*`.
 | `weatheractoroffset.dbss` | Index into `weatheractor.dbss`, maps u16 character key → offset/size | [weatheractor](file-formats/dbss/weatheractor_dbss.md) | 2 | 0 |
 | `weburl.bss` | PABR web addresses of the game client with no count: per URL a string-table index and a u32-counted list of insert points (character offset, insert type), then a u32 `0` | [weburl](file-formats/bss/weburl_bss.md) | 3 | 0 |
 | `weburlstaticstatusmanager.bss` | `weburl.bss` from client 3537 on: a u64-counted insert list of two u32 values per insert point, URLs up to the string table | [weburl](file-formats/bss/weburl_bss.md) | 3 | 0 |
+| `workertradecompany.bss` | Settings of the worker trade company: prices, silver and trade coin rates, speed, cargo, luck and defense (clients 485 to 3144) | [workertradecompany](file-formats/bss/workertradecompany_bss.md) | 0 | 0 |
+| `workertradeevent.bss` | Road events of a worker trade company: type, chance, effect values and Korean text (clients 435 to 3144) | [workertradeevent](file-formats/bss/workertradeevent_bss.md) | 1 | 0 |
+| `workertradeeventnode.bss` | The `workertradeevent.bss` keys of each node (clients 435 to 3144) | [workertradeeventnode](file-formats/bss/workertradeeventnode_bss.md) | 1 | 0 |
+| `workertradeitem.bss` | Goods of the worker trade company: Korean name, icon, standard price and weight (clients 435 to 3144) | [workertradeitem](file-formats/bss/workertradeitem_bss.md) | 0 | 0 |
+| `workertrademainnode.bss` | Buy and sell price of each worker trade item per trade city (clients 435 to 3144) | [workertrademainnode](file-formats/bss/workertrademainnode_bss.md) | 0 | 0 |
 | `worldbossnonpkregion.bss` | PABR non-PK regions per world boss: u16 key, character key and a u32-counted list of u16 region keys | [worldbossnonpkregion](file-formats/bss/worldbossnonpkregion_bss.md) | 1 | 0 |
 | `worldmapdeco.dbss` | World map decoration models up to client 2978: key, `.pam` model name, world position, scale and rotation. Later clients ship `worldmapdecostaticstatusmanager.bss` | [worldmapdeco](file-formats/dbss/worldmapdeco_dbss.md) | 1 | 0 |
 | `worldmapdecooffset.dbss` | Index into `worldmapdeco.dbss`: bare count, then (u16 key, offset, size) | [worldmapdeco](file-formats/dbss/worldmapdeco_dbss.md) | 1 | 0 |

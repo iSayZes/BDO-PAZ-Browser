@@ -443,7 +443,25 @@
     "attackNoBattleWinBuff": "Buff de victoria sin combate (ataque)",
     "defenceWinBuffId": "ID del buff de victoria (defensa)",
     "defenceWinBuff": "Buff de victoria (defensa)",
-    "ringoutTime": "Tiempo fuera del área"
+    "ringoutTime": "Tiempo fuera del área",
+    "carriagePrice": "Precio del carruaje",
+    "luckyCharmPrice": "Precio del amuleto",
+    "porterPrice": "Precio del porteador",
+    "guardPrice": "Precio del escolta",
+    "silverToCoinRate": "Tasa de plata a monedas",
+    "coinToSilverRate": "Tasa de monedas a plata",
+    "tradeCompanyPrice": "Precio de la compañía",
+    "companyMinSpeed": "Velocidad mínima",
+    "companyMaxSpeed": "Velocidad máxima",
+    "companySpeed": "Velocidad base",
+    "companyCargo": "Carga base",
+    "companyLuck": "Suerte base",
+    "companyDefense": "Defensa base",
+    "cargoPerCarriage": "Carga por carruaje",
+    "luckPerCharm": "Suerte por amuleto",
+    "defensePerGuard": "Defensa por escolta",
+    "speedLossPerCarriage": "Velocidad perdida por carruaje",
+    "speedPerPorter": "Velocidad por porteador"
   },
   "meta": {
     "count": "{count} entradas",
@@ -501,6 +519,7 @@
     "costTables": "{count} tablas de costes",
     "siegeObjectTypes": "{count} tipos de objetos",
     "policyPoints": "{count} puntos de política de territorio",
-    "teamBattleTerritories": "{count} arenas"
+    "teamBattleTerritories": "{count} arenas",
+    "tradeCompanySettings": "Ajustes de la compañía comercial"
   }
 }

@@ -443,7 +443,25 @@
     "attackNoBattleWinBuff": "Attack Walkover Buff",
     "defenceWinBuffId": "Defense Win Buff ID",
     "defenceWinBuff": "Defense Win Buff",
-    "ringoutTime": "Ring-Out Time"
+    "ringoutTime": "Ring-Out Time",
+    "carriagePrice": "Carriage Price",
+    "luckyCharmPrice": "Lucky Charm Price",
+    "porterPrice": "Porter Price",
+    "guardPrice": "Guard Price",
+    "silverToCoinRate": "Silver to Coin Rate",
+    "coinToSilverRate": "Coin to Silver Rate",
+    "tradeCompanyPrice": "Trade Company Price",
+    "companyMinSpeed": "Min Speed",
+    "companyMaxSpeed": "Max Speed",
+    "companySpeed": "Base Speed",
+    "companyCargo": "Base Cargo",
+    "companyLuck": "Base Luck",
+    "companyDefense": "Base Defense",
+    "cargoPerCarriage": "Cargo per Carriage",
+    "luckPerCharm": "Luck per Charm",
+    "defensePerGuard": "Defense per Guard",
+    "speedLossPerCarriage": "Speed Loss per Carriage",
+    "speedPerPorter": "Speed per Porter"
   },
   "meta": {
     "count": "{count} entries",
@@ -501,6 +519,7 @@
     "costTables": "{count} cost tables",
     "siegeObjectTypes": "{count} object types",
     "policyPoints": "{count} territory policy points",
-    "teamBattleTerritories": "{count} arenas"
+    "teamBattleTerritories": "{count} arenas",
+    "tradeCompanySettings": "Worker trade company settings"
   }
 }

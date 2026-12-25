@@ -45,6 +45,8 @@ from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
+from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
+from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
 from _bss.yachtgameboardinfo.parser import LAYOUTS as YACHTGAMEBOARDINFO_LAYOUTS
 from _dbss.actionexp.parser import LAYOUTS as ACTIONEXP_LAYOUTS
 from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUTS
@@ -151,6 +153,10 @@ _HANDLER_LAYOUTS = {
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
+    "workertradeevent.bss": WORKERTRADE_LAYOUTS,
+    "workertradeeventnode.bss": WORKERTRADEEVENTNODE_LAYOUTS,
+    "workertradeitem.bss": WORKERTRADE_LAYOUTS,
+    "workertrademainnode.bss": WORKERTRADE_LAYOUTS,
     "yachtgameboardinfo.bss": YACHTGAMEBOARDINFO_LAYOUTS,
     "actionexp.dbss": ACTIONEXP_LAYOUTS,
     "alchemystonechange.dbss": ALCHEMYSTONECHANGE_LAYOUTS,

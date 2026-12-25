@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "eventKey": "Event Key",
+    "eventType": "Event Type",
+    "eventRate": "Chance",
+    "effect": "Effect",
+    "description": "Description"
+  },
+  "eventTypes": {
+    "1": "Goods break",
+    "2": "Price up",
+    "3": "Speed up",
+    "4": "Money gained",
+    "5": "Price down",
+    "6": "Speed down",
+    "7": "Item gained"
+  },
+  "meta": {
+    "count": "{count} trade events"
+  }
+}

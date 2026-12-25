@@ -443,7 +443,25 @@
     "attackNoBattleWinBuff": "Kampfloser-Sieg-Buff",
     "defenceWinBuffId": "Verteidigungssieg-Buff-ID",
     "defenceWinBuff": "Verteidigungssieg-Buff",
-    "ringoutTime": "Ring-Out-Zeit"
+    "ringoutTime": "Ring-Out-Zeit",
+    "carriagePrice": "Kutschenpreis",
+    "luckyCharmPrice": "Glücksbringer-Preis",
+    "porterPrice": "Trägerpreis",
+    "guardPrice": "Wachenpreis",
+    "silverToCoinRate": "Kurs Silber in Münzen",
+    "coinToSilverRate": "Kurs Münzen in Silber",
+    "tradeCompanyPrice": "Preis der Handelskompanie",
+    "companyMinSpeed": "Mindesttempo",
+    "companyMaxSpeed": "Höchsttempo",
+    "companySpeed": "Grundtempo",
+    "companyCargo": "Grundladung",
+    "companyLuck": "Grundglück",
+    "companyDefense": "Grundverteidigung",
+    "cargoPerCarriage": "Ladung je Kutsche",
+    "luckPerCharm": "Glück je Glücksbringer",
+    "defensePerGuard": "Verteidigung je Wache",
+    "speedLossPerCarriage": "Tempoverlust je Kutsche",
+    "speedPerPorter": "Tempo je Träger"
   },
   "meta": {
     "count": "{count} Einträge",
@@ -501,6 +519,7 @@
     "costTables": "{count} Kostentabellen",
     "siegeObjectTypes": "{count} Objekttypen",
     "policyPoints": "{count} Gebietspolitikpunkte",
-    "teamBattleTerritories": "{count} Arenen"
+    "teamBattleTerritories": "{count} Arenen",
+    "tradeCompanySettings": "Einstellungen der Handelskompanie"
   }
 }

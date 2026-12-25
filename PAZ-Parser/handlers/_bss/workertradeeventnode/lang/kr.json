@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "nodeKey": "거점 키",
+    "node": "거점",
+    "events": "이벤트"
+  },
+  "meta": {
+    "count": "무역 이벤트 거점 {count}개"
+  }
+}

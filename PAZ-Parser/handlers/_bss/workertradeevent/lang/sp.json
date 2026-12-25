@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "eventKey": "Clave de evento",
+    "eventType": "Tipo de evento",
+    "eventRate": "Probabilidad",
+    "effect": "Efecto",
+    "description": "Descripción"
+  },
+  "eventTypes": {
+    "1": "Mercancías rotas",
+    "2": "Precio sube",
+    "3": "Velocidad sube",
+    "4": "Dinero ganado",
+    "5": "Precio baja",
+    "6": "Velocidad baja",
+    "7": "Objeto obtenido"
+  },
+  "meta": {
+    "count": "{count} eventos comerciales"
+  }
+}

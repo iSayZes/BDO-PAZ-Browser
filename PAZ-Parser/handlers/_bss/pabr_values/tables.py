@@ -50,6 +50,7 @@ from .siege_tables import SIEGE_TABLES
 from .siegeobject_tables import SIEGE_OBJECT_TABLES
 from .siegeoption_tables import SIEGE_OPTION_TABLES
 from .ui_tables import UI_TABLES
+from .workertrade_tables import WORKER_TRADE_TABLES
 from .world_tables import WORLD_TABLES
 
 __all__ = [
@@ -287,4 +288,5 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *ENCHANT_SHOP_TABLES,
     *SCENE_TABLES,
     *SIEGE_OPTION_TABLES,
+    *WORKER_TRADE_TABLES,
 )

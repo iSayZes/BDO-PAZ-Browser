@@ -443,7 +443,25 @@
     "attackNoBattleWinBuff": "공격 부전승 버프",
     "defenceWinBuffId": "방어 승리 버프 ID",
     "defenceWinBuff": "방어 승리 버프",
-    "ringoutTime": "링아웃 시간"
+    "ringoutTime": "링아웃 시간",
+    "carriagePrice": "마차 가격",
+    "luckyCharmPrice": "행운부적 가격",
+    "porterPrice": "짐꾼 가격",
+    "guardPrice": "호위병 가격",
+    "silverToCoinRate": "은화→코인 비율",
+    "coinToSilverRate": "코인→은화 비율",
+    "tradeCompanyPrice": "상단 추가 가격",
+    "companyMinSpeed": "최소 이동속도",
+    "companyMaxSpeed": "최대 이동속도",
+    "companySpeed": "기본 이동속도",
+    "companyCargo": "기본 짐칸",
+    "companyLuck": "기본 행운",
+    "companyDefense": "기본 방어력",
+    "cargoPerCarriage": "마차당 적재량",
+    "luckPerCharm": "부적당 행운",
+    "defensePerGuard": "호위당 방어력",
+    "speedLossPerCarriage": "마차당 이동속도 감소",
+    "speedPerPorter": "짐꾼당 이동속도"
   },
   "meta": {
     "count": "{count}개 항목",
@@ -501,6 +519,7 @@
     "costTables": "비용 표 {count}개",
     "siegeObjectTypes": "오브젝트 타입 {count}개",
     "policyPoints": "영지 정책 포인트 {count}개",
-    "teamBattleTerritories": "경기장 {count}개"
+    "teamBattleTerritories": "경기장 {count}개",
+    "tradeCompanySettings": "일꾼 무역 상단 설정"
   }
 }

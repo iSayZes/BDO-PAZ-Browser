@@ -443,7 +443,25 @@
     "attackNoBattleWinBuff": "Bonus de victoire sans combat (attaque)",
     "defenceWinBuffId": "ID du bonus de victoire (défense)",
     "defenceWinBuff": "Bonus de victoire (défense)",
-    "ringoutTime": "Temps hors zone"
+    "ringoutTime": "Temps hors zone",
+    "carriagePrice": "Prix du chariot",
+    "luckyCharmPrice": "Prix du porte-bonheur",
+    "porterPrice": "Prix du porteur",
+    "guardPrice": "Prix du garde",
+    "silverToCoinRate": "Taux pièces d'argent en jetons",
+    "coinToSilverRate": "Taux jetons en pièces d'argent",
+    "tradeCompanyPrice": "Prix de la compagnie",
+    "companyMinSpeed": "Vitesse min.",
+    "companyMaxSpeed": "Vitesse max.",
+    "companySpeed": "Vitesse de base",
+    "companyCargo": "Chargement de base",
+    "companyLuck": "Chance de base",
+    "companyDefense": "Défense de base",
+    "cargoPerCarriage": "Chargement par chariot",
+    "luckPerCharm": "Chance par porte-bonheur",
+    "defensePerGuard": "Défense par garde",
+    "speedLossPerCarriage": "Perte de vitesse par chariot",
+    "speedPerPorter": "Vitesse par porteur"
   },
   "meta": {
     "count": "{count} entrées",
@@ -501,6 +519,7 @@
     "costTables": "{count} tables de coûts",
     "siegeObjectTypes": "{count} types d'objets",
     "policyPoints": "{count} points de politique de territoire",
-    "teamBattleTerritories": "{count} arènes"
+    "teamBattleTerritories": "{count} arènes",
+    "tradeCompanySettings": "Paramètres de la compagnie de commerce"
   }
 }

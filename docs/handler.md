@@ -425,6 +425,7 @@ PAZ-Parser/
 │   ├── case_input.py         # CaseInput: the data file and companion bytes a case parsed
 │   ├── models.py             # HandlerCase, HandlerResult
 │   ├── runner.py             # run_case(), load_case()
+│   ├── table_builders.py     # builds small files for tables the live client no longer ships
 │   ├── fixtures.py           # auto-fetches test inputs
 │   ├── fixture_sync.py       # refreshes fixtures when the client changes
 │   └── fixtures/             # gitignored cached binaries
@@ -434,6 +435,11 @@ PAZ-Parser/
             ├── handler.py
             └── test_handler.py
 ```
+
+A table that only older clients have gets no fixture, so its tests build a small
+file for each layout with `tests/table_builders.py` (`itemmesh/test_handler.py`)
+and read it with the registered handler through `file_records()`. They have no
+`HandlerCase`.
 
 `HandlerCase` describes one handler input and its assertions:
 

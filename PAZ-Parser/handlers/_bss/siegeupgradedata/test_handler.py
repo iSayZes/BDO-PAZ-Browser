@@ -7,7 +7,7 @@ import struct
 import pytest
 
 from bdo_models import PazEntry
-from tests.pabr_build import pabr_file
+from tests.table_builders import pabr_file
 
 from .handler import SiegeUpgradeDataBssHandler
 from .parser import FILE_NAME, UPGRADE_STEPS, parse_siege_upgrade_data, reward_slot_records

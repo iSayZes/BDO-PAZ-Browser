@@ -645,11 +645,9 @@ and `4_riding/` mesh and 1,746 of the 4,291 `weapon/` meshes.
   keys of client 3381 are gone on client 3483, and each of their paths is
   there under another key (`4465` became `70001`); client 3381 keys run up
   to `16821877`.
-- Client 1784 has no `itemmeshstaticstatus.bss`. It holds the table as
-  `itemmesh.dbss` with the index `itemmeshoffset.dbss`: a u16 key before
-  the path, `weapon_material`, `weapon_material_convert_key` (`0` on every
-  row), `armor_material`, the `effect_file` string, `adult` and
-  `effects_change_type`. It has no `unknown_effect_file_00`.
+- Clients up to 3045 have no `itemmeshstaticstatus.bss`. They hold the table
+  as [`itemmesh.dbss`](../dbss/itemmesh_dbss.md) with the index
+  `itemmeshoffset.dbss`, without `unknown_effect_file_00`.
 - The handler (`_bss/itemmeshstaticstatus/`) shows one row per mesh: the
   key, the items that wear it (from the `MESH_KEY_ITEMS` lookup index), the
   model path, the effect file and the five numbers.

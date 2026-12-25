@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "skillNo": "Skill ID",
+    "level": "Level",
+    "skill": "Skill",
+    "command": "Command"
+  },
+  "offsetColumns": {
+    "skillKey": "Skill Key",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} simple command tooltips"
+  }
+}

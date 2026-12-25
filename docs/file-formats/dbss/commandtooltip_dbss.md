@@ -35,6 +35,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `866eb676fec0`  |
 | 3483   | Layout 2             | `866eb676fec0`  |
 | 3482   | Layout 2             | `866eb676fec0`  |
 | 3474   | Layout 2             | `866eb676fec0`  |
@@ -622,9 +623,9 @@ set.
   rows have no `console_command_kr`.
 - On client 3483, 5,726 `pc_command_kr` and 5,623 `console_command_kr`
   texts hold a `{KeyBind:...}` placeholder.
-- Client 1784 also has `simplecommandtooltip.dbss` and its offset file
-  (sheet `SimpleCommandTooltip_Table`, columns `skillKey` and `Tooltip`);
-  client 3483 has neither.
+- Clients 1230 to 2250 also have
+  [`simplecommandtooltip.dbss`](simplecommandtooltip_dbss.md), a shorter text
+  per skill.
 - Client 1230, the first test client with the file, fits neither layout:
   its first row breaks at `pc_command_kr` (`+0x10` in the file).
 

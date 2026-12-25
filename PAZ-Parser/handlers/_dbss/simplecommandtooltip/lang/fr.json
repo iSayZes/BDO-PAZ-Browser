@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "skillNo": "ID de compétence",
+    "level": "Niveau",
+    "skill": "Compétence",
+    "command": "Commandes"
+  },
+  "offsetColumns": {
+    "skillKey": "Clé de compétence",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} infobulles de commandes simples"
+  }
+}

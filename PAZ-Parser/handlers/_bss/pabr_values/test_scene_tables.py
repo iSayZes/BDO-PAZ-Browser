@@ -6,7 +6,7 @@ import struct
 
 import pytest
 
-from tests.pabr_build import pabr_file
+from tests.table_builders import pabr_file
 
 from _common.string_hash import ascii_key_hash
 from .parser import parse_value_table

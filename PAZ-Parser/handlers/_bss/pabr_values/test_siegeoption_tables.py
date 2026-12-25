@@ -6,7 +6,7 @@ import struct
 
 import pytest
 
-from tests.pabr_build import pabr_file
+from tests.table_builders import pabr_file
 
 from .handler import PabrValuesBssHandler
 from .layout import ROW_INDEX_FIELD

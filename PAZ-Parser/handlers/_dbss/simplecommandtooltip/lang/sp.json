@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "skillNo": "ID de habilidad",
+    "level": "Nivel",
+    "skill": "Habilidad",
+    "command": "Comandos"
+  },
+  "offsetColumns": {
+    "skillKey": "Clave de habilidad",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} descripciones de comandos simples"
+  }
+}

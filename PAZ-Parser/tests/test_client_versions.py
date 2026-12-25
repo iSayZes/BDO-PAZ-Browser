@@ -72,6 +72,7 @@ from _dbss.instancefieldreward.parser import LAYOUTS as INSTANCEFIELDREWARD_LAYO
 from _dbss.instancefieldscript.parser import LAYOUTS as INSTANCEFIELDSCRIPT_LAYOUTS
 from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
+from _dbss.itemmesh.parser import LAYOUTS as ITEMMESH_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
 from _dbss.itemtradegrouptonpc.parser import LAYOUTS as ITEMTRADEGROUPTONPC_LAYOUTS
 from _dbss.journalquest.parser import LAYOUTS as JOURNALQUEST_LAYOUTS
@@ -177,6 +178,7 @@ _HANDLER_LAYOUTS = {
     "instancefieldscript.dbss": INSTANCEFIELDSCRIPT_LAYOUTS,
     "intimacyrelation.dbss": INTIMACYRELATION_LAYOUTS,
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
+    "itemmesh.dbss": ITEMMESH_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "itemtradegrouptonpc.dbss": ITEMTRADEGROUPTONPC_LAYOUTS,
     "journalquest.dbss": JOURNALQUEST_LAYOUTS,

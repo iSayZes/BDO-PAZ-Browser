@@ -82,7 +82,7 @@ rebuilds it from `docs/file-formats/` whenever a release changes the docs.
 ## Supported Formats
 
 - `.bss`: 422 of 428 files with a handler.
-- `.dbss`: 393 of 393 files with a handler.
+- `.dbss`: 397 of 397 files with a handler.
 - Other formats: 39 with a handler.
 
 ## Requirements

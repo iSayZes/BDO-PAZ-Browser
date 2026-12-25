@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | ------ | -------------- | ------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | 19     | 3561 and later | `quest.dbss`       | 34,677,111 | 18,663 Quest Start, 18,663 Quest Head, 42,074 Family Stat Union, 42,074 Reward Entry, 23,033 Position, 18,663 Quest Body, 18,663 Quest End, 18,663 Record, 480 Text | 53        |
 | 18     | 3537           | `quest.dbss`       | 34,132,290 | 18,523 Quest Start, 18,523 Quest Head, 41,637 Family Stat Union, 41,637 Reward Entry, 22,966 Position, 18,523 Quest Body, 18,523 Quest End, 18,523 Record, 476 Text | 53        |
-| 17     | 3095 to 3482   | `quest.dbss`       | 34,905,968 | 18,991 Quest Start, 18,991 Quest Head, 43,377 Family Stat Union, 43,377 Reward Entry, 23,970 Position, 18,991 Quest Body, 18,991 Quest End, 18,991 Record, 436 Text | 53        |
+| 17     | 3095 to 3483   | `quest.dbss`       | 34,905,968 | 18,991 Quest Start, 18,991 Quest Head, 43,377 Family Stat Union, 43,377 Reward Entry, 23,970 Position, 18,991 Quest Body, 18,991 Quest End, 18,991 Record, 436 Text | 53        |
 | 16     | 2935 to 3086   | `quest.dbss`       | 39,497,093 | 20,566 Quest Start, 20,566 Quest Head, 46,047 Family Stat Union, 46,047 Reward Entry, 26,458 Position, 20,566 Quest Body, 20,566 Quest End, 20,566 Record, 170 Text | 53        |
 | 15     | 2923 to 2932   | `quest.dbss`       | 38,662,637 | 19,965 Quest Start, 19,965 Quest Head, 45,061 Family Stat Union, 45,061 Reward Entry, 25,525 Position, 19,965 Quest Body, 19,965 Quest End, 19,965 Record, 208 Text | 53        |
 | 14     | 2872 to 2919   | `quest.dbss`       | 38,815,776 | 19,954 Quest Start, 19,954 Quest Head, 45,046 Reward Entry, 25,510 Position, 19,954 Quest Body, 19,954 Quest End, 19,954 Record, 111 Text                           | 182       |
@@ -71,6 +71,7 @@ Every client the doc check read, and the layout its files fit.
 | ------ | -------------------- | --------------- |
 | 3561   | Layout 19            | `d73cdcc281cb`  |
 | 3537   | Layout 18            | `d73cdcc281cb`  |
+| 3483   | Layout 17            | `d73cdcc281cb`  |
 | 3482   | Layout 17            | `d73cdcc281cb`  |
 | 3474   | Layout 17            | `d73cdcc281cb`  |
 | 3473   | Layout 17            | `d73cdcc281cb`  |

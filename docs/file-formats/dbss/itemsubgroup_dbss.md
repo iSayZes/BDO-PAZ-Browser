@@ -14,24 +14,25 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes      | Records                                    | Row bytes |
 | ------ | -------------- | ------------------------- | ---------- | ------------------------------------------ | --------- |
-| 2      | 3537 and later | `itemsubgroup.dbss`       | 14,353,139 | 103,797 Item Entry, 17,027 Subgroup Record | 135       |
-| 2      | 3537 and later | `itemsubgroupoffset.dbss` | 204,344    | 17,027 Offset Row                          | 12        |
+| 2      | 3537 and later | `itemsubgroup.dbss`       | 14,414,104 | 104,236 Item Entry, 17,112 Subgroup Record | 135       |
+| 2      | 3537 and later | `itemsubgroupoffset.dbss` | 205,364    | 17,112 Offset Row                          | 12        |
 | 1      | 1529 to 3483   | `itemsubgroup.dbss`       | 13,963,261 | 101,183 Item Entry, 16,864 Subgroup Record | 135       |
 | 1      | 1529 to 3483   | `itemsubgroupoffset.dbss` | 168,660    | 16,864 Offset Row                          | 10        |
 
-| Layout | File                      | Known                | Unknown              |
-| ------ | ------------------------- | -------------------- | -------------------- |
-| 2      | `itemsubgroup.dbss`       | 11,346,296 B (79.1%) | 3,006,843 B (20.9%)  |
-| 2      | `itemsubgroupoffset.dbss` | 204,336 B (100.0%)   | 8 B (0.0%)           |
-| 1      | `itemsubgroup.dbss`       | 3,170,406 B (22.7%)  | 10,792,855 B (77.3%) |
-| 1      | `itemsubgroupoffset.dbss` | 168,652 B (100.0%)   | 8 B (0.0%)           |
+| Layout | File                      | Known                | Unknown             |
+| ------ | ------------------------- | -------------------- | ------------------- |
+| 2      | `itemsubgroup.dbss`       | 11,394,388 B (79.1%) | 3,019,716 B (20.9%) |
+| 2      | `itemsubgroupoffset.dbss` | 205,356 B (100.0%)   | 8 B (0.0%)          |
+| 1      | `itemsubgroup.dbss`       | 11,062,680 B (79.2%) | 2,900,581 B (20.8%) |
+| 1      | `itemsubgroupoffset.dbss` | 168,652 B (100.0%)   | 8 B (0.0%)          |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 2             | `3a2546136de1`  |
 | 3537   | Layout 2             | `3a2546136de1`  |
-| 3483   | Layout 1             | `68734a5e9f51`  |
+| 3483   | Layout 1             | `3a2546136de1`  |
 | 3482   | Layout 1             | `3a2546136de1`  |
 | 3474   | Layout 1             | `788709df6c03`  |
 | 3473   | Layout 1             | `788709df6c03`  |

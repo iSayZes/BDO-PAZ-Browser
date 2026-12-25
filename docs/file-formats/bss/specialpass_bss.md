@@ -24,13 +24,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes  | Records                           | Row bytes |
 | ------ | -------------- | ----------------- | ------ | --------------------------------- | --------- |
-| 3      | 3537 and later | `specialpass.bss` | 43,021 | 32 Row, 448 Step, 32 Reward Track | 34        |
+| 3      | 3537 and later | `specialpass.bss` | 44,046 | 33 Row, 462 Step, 33 Reward Track | 34        |
 | 2      | 2844 to 3483   | `specialpass.bss` | 39,107 | 31 Row, 434 Step, 31 Reward Track | 34        |
 | 1      | 2059 to 2834   | `specialpass.bss` | 16,481 | 13 Row, 182 Step, 13 Reward Track | 26        |
 
 | Layout | File              | Known            | Unknown      |
 | ------ | ----------------- | ---------------- | ------------ |
-| 3      | `specialpass.bss` | 42,821 B (99.5%) | 200 B (0.5%) |
+| 3      | `specialpass.bss` | 43,845 B (99.5%) | 201 B (0.5%) |
 | 2      | `specialpass.bss` | 38,908 B (99.5%) | 199 B (0.5%) |
 | 1      | `specialpass.bss` | 16,429 B (99.7%) | 52 B (0.3%)  |
 
@@ -38,8 +38,9 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 3             | `acc95b2ef0f3`  |
 | 3537   | Layout 3             | `acc95b2ef0f3`  |
-| 3483   | Layout 2             | `ccf7ddd0bac0`  |
+| 3483   | Layout 2             | `acc95b2ef0f3`  |
 | 3482   | Layout 2             | `acc95b2ef0f3`  |
 | 3474   | Layout 2             | `acc95b2ef0f3`  |
 | 3473   | Layout 2             | `acc95b2ef0f3`  |

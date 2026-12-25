@@ -26,7 +26,7 @@ Every client the doc check read, and the layout its files fit.
 | ------ | -------------------- | --------------- |
 | 3561   | Layout 2             | `62288a8b5fb7`  |
 | 3537   | Layout 1             | `62288a8b5fb7`  |
-| 3483   | Layout 1             | `738d99ba7a77`  |
+| 3483   | Layout 1             | `62288a8b5fb7`  |
 | 3482   | Layout 1             | `62288a8b5fb7`  |
 | 3474   | Layout 1             | `62288a8b5fb7`  |
 | 3473   | Layout 1             | `62288a8b5fb7`  |

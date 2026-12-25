@@ -17,20 +17,21 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes     | Records    | Row bytes                |
 | ------ | -------------- | -------------------------- | --------- | ---------- | ------------------------ |
-| 2      | 3387 and later | `itemmeshstaticstatus.bss` | 2,115,511 | 25,889 Row | 71 to 108, 82 on average |
+| 2      | 3387 and later | `itemmeshstaticstatus.bss` | 2,127,086 | 26,032 Row | 71 to 108, 82 on average |
 | 1      | 3052 to 3381   | `itemmeshstaticstatus.bss` | 1,951,696 | 24,466 Row | 69 to 106, 80 on average |
 
 | Layout | File                       | Known               | Unknown           |
 | ------ | -------------------------- | ------------------- | ----------------- |
-| 2      | `itemmeshstaticstatus.bss` | 1,908,399 B (90.2%) | 207,112 B (9.8%)  |
+| 2      | `itemmeshstaticstatus.bss` | 1,918,830 B (90.2%) | 208,256 B (9.8%)  |
 | 1      | `itemmeshstaticstatus.bss` | 1,755,968 B (90.0%) | 195,728 B (10.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `fef844ec7ef7`  |
 | 3537   | Layout 2 | `fef844ec7ef7`  |
-| 3483   | Layout 2 | `557604698418`  |
+| 3483   | Layout 2 | `fef844ec7ef7`  |
 | 3482   | Layout 2 | `557604698418`  |
 | 3474   | Layout 2 | `557604698418`  |
 | 3473   | Layout 2 | `557604698418`  |

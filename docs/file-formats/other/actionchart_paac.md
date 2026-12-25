@@ -81,7 +81,7 @@ Every client the doc check read, and the layout its files fit.
 | ------ | -------- | --------------- |
 | 3561   | Layout 6 | `45c8519929b5`  |
 | 3537   | Layout 5 | `45c8519929b5`  |
-| 3483   | Layout 5 | `eb13d96cb1ef`  |
+| 3483   | Layout 5 | `45c8519929b5`  |
 | 3482   | No file  | `45c8519929b5`  |
 | 3474   | No file  | `45c8519929b5`  |
 | 3473   | No file  | `45c8519929b5`  |

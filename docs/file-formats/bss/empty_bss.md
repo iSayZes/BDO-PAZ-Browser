@@ -90,8 +90,9 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `5f2a7ee1ea35`  |
 | 3537   | Layout 1             | `5f2a7ee1ea35`  |
-| 3483   | Layout 1             | `0b6f6b5b003f`  |
+| 3483   | Layout 1             | `5f2a7ee1ea35`  |
 | 3482   | Layout 1             | `d923550d804f`  |
 | 3474   | Layout 1             | `d923550d804f`  |
 | 3473   | Layout 1             | `d923550d804f`  |

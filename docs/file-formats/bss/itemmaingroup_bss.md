@@ -12,13 +12,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes   | Records                    | Row bytes |
 | ------ | -------------- | ------------------- | ------- | -------------------------- | --------- |
-| 3      | 3537 and later | `itemmaingroup.bss` | 729,730 | 19,232 Entry, 16,827 Group | 12        |
+| 3      | 3537 and later | `itemmaingroup.bss` | 733,215 | 19,317 Entry, 16,912 Group | 12        |
 | 2      | 2726 to 3483   | `itemmaingroup.bss` | 684,909 | 19,069 Entry, 16,664 Group | 10        |
 | 1      | 805 to 2717    | `itemmaingroup.bss` | 537,650 | 15,679 Entry, 13,671 Group | 10        |
 
 | Layout | File                | Known             | Unknown           |
 | ------ | ------------------- | ----------------- | ----------------- |
-| 3      | `itemmaingroup.bss` | 383,570 B (52.6%) | 346,160 B (47.4%) |
+| 3      | `itemmaingroup.bss` | 385,355 B (52.6%) | 347,860 B (47.4%) |
 | 2      | `itemmaingroup.bss` | 342,009 B (49.9%) | 342,900 B (50.1%) |
 | 1      | `itemmaingroup.bss` | 256,198 B (47.7%) | 281,452 B (52.3%) |
 
@@ -26,8 +26,9 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 3             | `b0f991b3dbec`  |
 | 3537   | Layout 3             | `b0f991b3dbec`  |
-| 3483   | Layout 2             | `563c608b0a75`  |
+| 3483   | Layout 2             | `b0f991b3dbec`  |
 | 3482   | Layout 2             | `b0f991b3dbec`  |
 | 3474   | Layout 2             | `b0f991b3dbec`  |
 | 3473   | Layout 2             | `b0f991b3dbec`  |

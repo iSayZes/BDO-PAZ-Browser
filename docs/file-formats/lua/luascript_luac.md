@@ -21,23 +21,26 @@ every script shares.
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                                   | Bytes   | Records                                                 | Row bytes              |
-| ------ | -------------- | -------------------------------------- | ------- | ------------------------------------------------------- | ---------------------- |
-| 1      | 2134 and later | `panel_tooltip_item.luac`              | 245,350 | 2,146 Constant, 836 Local, 41 Function, 88 Upvalue Name | 1 to 70, 27 on average |
-| 1      | 2134 and later | `panel_window_barterinfosearch_2.luac` | 51,932  | 807 Constant, 47 Function, 224 Local                    | 1 to 82, 27 on average |
-| 1      | 2134 and later | `panel_window_inventory_all_4.luac`    | 82,107  | 1,243 Constant, 53 Function, 219 Local, 6 Upvalue Name  | 1 to 81, 29 on average |
+| Layout | Clients        | File                                       | Bytes   | Records                                                 | Row bytes               |
+| ------ | -------------- | ------------------------------------------ | ------- | ------------------------------------------------------- | ----------------------- |
+| 1      | 2134 and later | `panel_tooltip_item.luac`                  | 242,199 | 2,131 Constant, 837 Local, 41 Function, 88 Upvalue Name | 1 to 70, 27 on average  |
+| 1      | 2134 and later | `panel_window_barterinfosearch_2.luac`     | 51,932  | 807 Constant, 47 Function, 224 Local                    | 1 to 82, 27 on average  |
+| 1      | 2134 and later | `panel_window_inventory_all_4.luac`        | 82,294  | 1,246 Constant, 53 Function, 219 Local, 6 Upvalue Name  | 1 to 81, 29 on average  |
+| 1      | 3483 and later | `panel_window_villagesiegemenu_all_1.luac` | 86,073  | 1,134 Constant, 371 Local, 29 Function                  | 1 to 102, 27 on average |
 
-| Layout | File                                   | Known              | Unknown    |
-| ------ | -------------------------------------- | ------------------ | ---------- |
-| 1      | `panel_tooltip_item.luac`              | 245,350 B (100.0%) | 0 B (0.0%) |
-| 1      | `panel_window_barterinfosearch_2.luac` | 51,932 B (100.0%)  | 0 B (0.0%) |
-| 1      | `panel_window_inventory_all_4.luac`    | 82,107 B (100.0%)  | 0 B (0.0%) |
+| Layout | File                                       | Known              | Unknown    |
+| ------ | ------------------------------------------ | ------------------ | ---------- |
+| 1      | `panel_tooltip_item.luac`                  | 242,199 B (100.0%) | 0 B (0.0%) |
+| 1      | `panel_window_barterinfosearch_2.luac`     | 51,932 B (100.0%)  | 0 B (0.0%) |
+| 1      | `panel_window_inventory_all_4.luac`        | 82,294 B (100.0%)  | 0 B (0.0%) |
+| 1      | `panel_window_villagesiegemenu_all_1.luac` | 86,073 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
-| 3483   | Layout 1 | `22e3c7b99082`  |
+| 3561   | Layout 1 | `821ce618555a`  |
+| 3483   | Layout 1 | `821ce618555a`  |
 | 3482   | Layout 1 | `22e3c7b99082`  |
 | 3474   | Layout 1 | `22e3c7b99082`  |
 | 3473   | Layout 1 | `22e3c7b99082`  |

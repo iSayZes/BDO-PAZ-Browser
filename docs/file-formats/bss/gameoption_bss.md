@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | ------ | -------------- | ---------------- | ------- | --------------------------------------------------------------------- | ----------------------- |
 | 8      | 3561 and later | `gameoption.bss` | 124,525 | 12 Int Float Pair, 18 Byte Int Pair, 20 Character Value, 222 Key List | 12 to 40, 16 on average |
 | 7      | 3537           | `gameoption.bss` | 123,987 | 12 Int Float Pair, 18 Byte Int Pair, 218 Key List                     | 10 to 38, 14 on average |
-| 6      | 3464 to 3483   | `gameoption.bss` | 123,989 | 12 Int Float Pair, 18 Byte Int Pair                                   | 5                       |
+| 6      | 3464 to 3483   | `gameoption.bss` | 123,989 | 12 Int Float Pair, 18 Byte Int Pair, 212 Key List                     | 10 to 38, 14 on average |
 | 5      | 3435 to 3454   | `gameoption.bss` | 124,109 | 1 Servant Option, 1 Movement Verify Option, 1 String Table            | 430                     |
 | 4      | 3002           | `gameoption.bss` | 241,041 | 1 Servant Option, 1 Movement Verify Option, 1 String Table            | 430                     |
 | 3      | 2736           | `gameoption.bss` | 343,627 | 1 Servant Option, 1 Movement Verify Option, 1 String Table            | 434                     |
@@ -33,7 +33,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | ------ | ---------------- | ---------------- | ----------------- |
 | 8      | `gameoption.bss` | 3,732 B (3.0%)   | 120,793 B (97.0%) |
 | 7      | `gameoption.bss` | 3,650 B (2.9%)   | 120,337 B (97.1%) |
-| 6      | `gameoption.bss` | 3,590 B (2.9%)   | 120,399 B (97.1%) |
+| 6      | `gameoption.bss` | 3,650 B (2.9%)   | 120,339 B (97.1%) |
 | 5      | `gameoption.bss` | 2,176 B (1.8%)   | 121,933 B (98.2%) |
 | 4      | `gameoption.bss` | 31,689 B (13.1%) | 209,352 B (86.9%) |
 | 3      | `gameoption.bss` | 25,905 B (7.5%)  | 317,722 B (92.5%) |
@@ -46,7 +46,7 @@ Every client the doc check read, and the layout its files fit.
 | ------ | -------------------- | --------------- |
 | 3561   | Layout 8             | `d493087e6aae`  |
 | 3537   | Layout 7             | `d493087e6aae`  |
-| 3483   | Layout 6             | `1d96a417b5bf`  |
+| 3483   | Layout 6             | `d493087e6aae`  |
 | 3482   | Layout 6             | `d493087e6aae`  |
 | 3474   | Layout 6             | `d493087e6aae`  |
 | 3473   | Layout 6             | `d493087e6aae`  |

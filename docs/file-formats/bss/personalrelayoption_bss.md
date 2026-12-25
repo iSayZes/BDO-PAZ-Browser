@@ -32,7 +32,7 @@ Every client the doc check read, and the layout its files fit.
 | ------ | -------- | --------------- |
 | 3561   | Layout 2 | `a597988e3720`  |
 | 3537   | Layout 1 | `a597988e3720`  |
-| 3483   | Layout 1 | `750353d48fa7`  |
+| 3483   | Layout 1 | `a597988e3720`  |
 | 3482   | Layout 1 | `a597988e3720`  |
 | 3474   | Layout 1 | `a597988e3720`  |
 | 3473   | Layout 1 | `a597988e3720`  |

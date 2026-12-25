@@ -29,7 +29,7 @@ Every client the doc check read, and the layout its files fit.
 | ------ | -------- | --------------- |
 | 3561   | Layout 2 | `170c4729cd4c`  |
 | 3537   | Layout 1 | `170c4729cd4c`  |
-| 3483   | Layout 1 | `fc6d04d010a2`  |
+| 3483   | Layout 1 | `170c4729cd4c`  |
 | 3482   | Layout 1 | `170c4729cd4c`  |
 | 3474   | Layout 1 | `170c4729cd4c`  |
 | 3473   | Layout 1 | `170c4729cd4c`  |

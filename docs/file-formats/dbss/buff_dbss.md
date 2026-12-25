@@ -1039,18 +1039,35 @@ were checked in the game code of client 1784, which reads the sheet's
 | Field | Column | Meaning |
 | ----- | ------ | ------- |
 | param_1 | `Param0` | Damage kind: `0` melee, `1` ranged, `2` magic. It picks the attacker's AP and accuracy and the target's evasion and damage reduction of that kind. A buff with the sheet's `UseMaxAttackType` set takes the kind from the attacker's stats instead. The file does not hold `UseMaxAttackType` |
-| param_2 | `Param1` | Added to the attack roll before the target's damage reduction is taken off |
+| param_2 | `Param1` | Plain damage, added to the attack roll before the target's damage reduction is taken off |
 | param_4 | `Param3` | Damage factor per million, applied after damage reduction and the critical hit |
-| param_5 | `Param4` | Added to the critical hit rate |
+| param_5 | `Param4` | Added to the critical hit rate, per million |
 | param_6 | `Param5` | Who counts as the attacker: `0` the caster, `1` and `3` the caster's owner, `2` another actor the game code takes from the caster (not worked out) |
-| param_7 | `Param6` | A tribe the attack deals extra damage to |
-| param_8 | `Param7` | The extra damage against the `param_7` tribe |
-| param_9 | `Param8` | Passed on to the hit, meaning not worked out |
-| param_10 | `Param9` | Values above `1000000` or below `1000` start a special case, not worked out |
+| param_7 | `Param6` | Index of the tribe the attack deals extra damage to |
+| param_8 | `Param7` | The extra damage against the `param_7` tribe, as plain damage |
+| param_9 | `Param8` | Which weapon a player attacks with, see below |
+| param_10 | `Param9` | A special case, see below. `0` and `1000` to `1000000` do nothing |
 
 `param_3` is not read by the attack. The browser labels `param_1` and
-`param_4` only: the scale of `param_2`, `param_5` and `param_8` and the
-tribe numbers of `param_7` are not confirmed, so they stay unlabelled.
+`param_4` only.
+
+`param_9` picks the weapon dice of a player's hit and the gear whose AP counts
+for the AP damage bonus:
+
+| Value | Weapon dice | Gear AP |
+| ----- | ----------- | ------- |
+| `0` | Main weapon | All gear except the awakening weapon |
+| `1` | 0.7 of the awakening weapon and 0.3 of the main weapon | All gear except the main weapon |
+| `2` | 0.3 of the awakening weapon and 0.7 of the main weapon | All gear except the awakening weapon |
+
+`1` and `2` add no weapon dice without an awakening weapon. For `2` a check of
+the attacker can use the main weapon alone instead.
+
+`param_10` above `1000000` works only on players, monsters and one more kind
+of target. An odd value that is not a miss gives the target the ID
+`value % 1000` for `value / 1000` ms, so `10000001` is ID `1` for 10 seconds.
+An even value runs a check with that ID, which can cancel the hit. From `1`
+to `999` it replaces one value of the attack, not worked out.
 
 Layout 1 clients strip the values: on client 1784 all 8,332 type 45 buffs
 read no parameter, and only the `param_N_set` flags remain. Those flags
@@ -1073,6 +1090,8 @@ counts below are from client 3537):
   them, among them Rose War ballista buffs such as 41890 (`피해 : 장미
   발리스타 추가 피해 (부속/탑승물 피해)`, extra damage to attachments and
   mounts).
+- `param_9` is `0` on 4,723 buffs, `1` on 1,833 and `2` on 1,671.
+- `param_5` is `1000000` (100%) on 279 of the 362 buffs that set it.
 - `param_10` is `10000001` on 123 buffs and `10000002` on 6, all in the
   special-case range.
 
@@ -2040,15 +2059,12 @@ Module Names); a description counts here only where the buffs agree with it,
 since some are older than the data (type 23's "X, Y, Z" against the
 teleport section and key).
 
-### What do `param_9` and `param_10` of type 45 do?
+### What does the `param_10` ID of type 45 do?
 
-The game code of client 1784 passes `param_9` on to the hit as its last
-argument and treats a `param_10` above `1000000` or below `1000` as a
-special case that stores an ID and a timer. Neither was followed further.
-Client 3537 stores `param_9` `0`, `1` or `2`, and `param_10` `10000001` or
-`10000002` on 129 buffs, 123 of them unused (`미사용`). The tribe numbers of `param_7`
-and the scale of `param_2`, `param_5` and `param_8` are open as well (see
-Type 45 Parameters).
+The game code of client 1784 stores the ID, the attacker and an end time on
+the target (see Type 45 Parameters). What reads them is not traced, and
+neither is the value that `1` to `999` replaces. The tribe numbers of
+`param_7` are not named either.
 
 ### What does `unknown_01` do?
 

@@ -16,7 +16,7 @@ from .layouts import ChartLayout
 from .reader import ChartReader
 
 _STRINGS_AFTER_ANIMATION = 11
-# The item lists of a Layout 3 to 5 Element, in file order; their sizes are the layout's.
+# The item lists of a Layout 3 to 6 Element, in file order; their sizes are the layout's.
 _ITEM_LISTS = ("unknown_first_items", "unknown_items", "unknown_third_items")
 _PACKAGE_TAIL = 60
 _PACKAGE_NAMES = 10

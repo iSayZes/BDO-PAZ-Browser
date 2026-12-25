@@ -10,15 +10,15 @@ from _common.string_hash import ascii_key_hash
 from _paac.actionchart.transitions import condition_text, transition_text
 from _paac.conditions import QUEST_IN_PROGRESS_KIND, QUEST_STATE_KIND, decode_extra_condition, operator_text
 from _paac.element_fields import PARAMETERS_1784, element_parameter_fields
-from _paac.layouts import LAYOUT_1, LAYOUT_2, LAYOUT_3, LAYOUT_4, LAYOUT_5, ChartLayout
+from _paac.layouts import LAYOUT_1, LAYOUT_2, LAYOUT_3, LAYOUT_4, LAYOUT_5, LAYOUT_6, ChartLayout
 from _paac.parser import parse_chart
 from _paac.records import chart_records
 
 _STRINGS = ["", "WAIT", "Ani_Wait", "test/chart", "Test_Func"]
 _EMPTY, _WAIT, _ANI_WAIT, _PATH, _FUNC = range(len(_STRINGS))
-# Layout 4 differs from Layout 5 only in frame event readers and the parameter size; it has tests of its own.
+# Layouts 4 and 5 differ from Layout 6 only in frame event readers and Layout 4's parameter size; they have tests of their own.
 _LAYOUTS = pytest.mark.parametrize(
-    "layout", [LAYOUT_5, LAYOUT_3, LAYOUT_2, LAYOUT_1], ids=lambda layout: f"layout{layout.number}"
+    "layout", [LAYOUT_6, LAYOUT_3, LAYOUT_2, LAYOUT_1], ids=lambda layout: f"layout{layout.number}"
 )
 # 2^63 as an f32, the upper bound most Element Float Items hold.
 _FLOAT_MAX = float(2**63)
@@ -155,10 +155,18 @@ def test_layouts_1_and_5_read_their_own_frame_event_fields(layout: ChartLayout) 
     assert (chart.layout, chart.event_count) == (layout.number, len(events))
 
 
-def test_layout_5_reads_the_frame_event_types_after_0xab() -> None:
+@pytest.mark.parametrize(("layout", "key_format"), [(LAYOUT_6, "I"), (LAYOUT_5, "H")], ids=["layout6", "layout5"])
+def test_the_order_events_have_the_character_key_width_of_their_layout(layout: ChartLayout, key_format: str) -> None:
+    order = struct.pack(f"<IH2{key_format}", _FUNC, 2, 60177, 60208)
+    events = [_event(kind, order) for kind in (0x14, 0x15, 0x16)]
+    chart = parse_chart(_chart(layout, events=events), "test.paac")
+    assert (chart.layout, chart.event_count) == (layout.number, len(events))
+
+
+def test_layout_6_reads_the_frame_event_types_after_0xab() -> None:
     events = [_event(0xAE, b""), _event(0xB2, struct.pack("<I", 1)), _event(0xB3, struct.pack("<I", _FUNC))]
-    chart = parse_chart(_chart(LAYOUT_5, events=events), "test.paac")
-    assert (chart.layout, chart.event_count) == (5, len(events))
+    chart = parse_chart(_chart(LAYOUT_6, events=events), "test.paac")
+    assert (chart.layout, chart.event_count) == (6, len(events))
 
 
 def test_layout_4_reads_the_1784_attack_catch_and_sound_fields() -> None:
@@ -249,7 +257,7 @@ def test_a_class_chart_action_takes_the_element_its_link_points_at(layout: Chart
 
 
 def test_a_link_to_an_element_of_another_action_is_dropped() -> None:
-    [record] = _linked_records(LAYOUT_5, [{"action_name": "RUN", "animation": "Ani_Run"}] * 2)
+    [record] = _linked_records(LAYOUT_6, [{"action_name": "RUN", "animation": "Ani_Run"}] * 2)
     assert record["animation"] == ""
     assert "apply_sp" not in record
 

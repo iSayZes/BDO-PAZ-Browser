@@ -11,6 +11,7 @@ from format_docs import check_doc, check_run, read_layouts
 from format_docs.check_run import Client, Status, UnreadableFile, check_doc_file
 from format_docs.doc_fit import fit_layouts
 from format_docs.doc_index import doc_files, index_rows
+from format_docs.model import Layout
 from format_docs.versions import (
     ClientCheck,
     VersionRow,
@@ -378,6 +379,108 @@ def test_a_note_edit_keeps_the_clients_and_a_layout_edit_reads_each_one_again(tm
     assert (first.status, second.status) == (Status.UPDATED, Status.UPDATED)
     assert between[1784] == old[1784] != between[3473]
     assert _fingerprints(doc) == {1784: between[3473], 3473: between[3473]}
+
+
+LAYOUT_1 = "## Layout 1\n\n" + COUNTED + "\n" + ROW
+TRIMMED_1 = "## Layout 1\n\n" + ROW
+WIDE_ROW = _table("Row (12 bytes)", ("+0x00", "u32", "key"), ("+0x04", "u32", "unknown_04"), ("+0x08", "u32", "unknown_08"))
+SAME_SIZE_ROW = _table("Row (8 bytes)", ("+0x00", "u32", "key"), ("+0x04", "u16", "value"), ("+0x06", "u16", "unknown_06"))
+
+
+def _add_layout_2(doc: Path, row: str) -> None:
+    """Gives the doc a Layout 2 with its own Row, and Layout 1 only the Row that differs."""
+    text = doc.read_text(encoding="utf-8")
+    layout_2 = "## Layout 2\n\n" + COUNTED + "\n" + row
+    doc.write_text(text[: text.index("## Layout 1")] + layout_2 + "\n" + TRIMMED_1, encoding="utf-8")
+
+
+def _checked_doc(tmp_path: Path, client: Client) -> Path:
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(_doc(layouts=LAYOUT_1), encoding="utf-8")
+    check_doc_file(doc, ROWS_INDEX, client)
+    return doc
+
+
+def _layouts_walked(monkeypatch: pytest.MonkeyPatch) -> list[tuple[int, ...]]:
+    walked: list[tuple[int, ...]] = []
+
+    def spy(layouts: tuple[Layout, ...], files: dict[str, bytes]) -> LayoutFit | tuple[LayoutMiss, ...]:
+        walked.append(tuple(layout.number for layout in layouts))
+        return fit_layouts(layouts, files)
+
+    monkeypatch.setattr(check_run, "fit_layouts", spy)
+    return walked
+
+
+def test_a_new_layout_is_the_only_one_tried_on_a_client_checked_before(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    doc = _checked_doc(tmp_path, _client(3473))
+    _add_layout_2(doc, WIDE_ROW)
+    walked = _layouts_walked(monkeypatch)
+
+    outcome = check_doc_file(doc, ROWS_INDEX, _client(3473))
+    added = doc.read_text(encoding="utf-8")
+    full = check_doc_file(doc, ROWS_INDEX, _client(3473), recheck=True)
+
+    assert walked == [(2,), (2, 1)]
+    assert (outcome.status, full.status) == (Status.UPDATED, Status.OK)
+    assert read_clients(added) == (ClientCheck(3473, 1, True),)
+    assert "| 1      | 3473    | `test.bss`" in added
+
+
+def test_a_client_that_fits_the_old_and_the_new_layout_stops_the_check(tmp_path: Path) -> None:
+    doc = _checked_doc(tmp_path, _client(3473))
+    _add_layout_2(doc, SAME_SIZE_ROW)
+    before = doc.read_text(encoding="utf-8")
+
+    outcome = check_doc_file(doc, ROWS_INDEX, _client(3473))
+
+    assert outcome.status is Status.TWO_FIT and outcome.status.stops_commit
+    assert outcome.messages[0] == "client 3473 fits Layout 1 and the new Layout 2"
+    assert doc.read_text(encoding="utf-8") == before
+
+
+def test_a_table_without_rows_keeps_its_older_layout(tmp_path: Path) -> None:
+    empty = Client(3473, lambda name: struct.pack("<I", 0) if name == "test.bss" else None)
+    doc = _checked_doc(tmp_path, empty)
+    _add_layout_2(doc, WIDE_ROW)
+
+    assert check_doc_file(doc, ROWS_INDEX, empty).status is Status.UPDATED
+    assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(3473, 1, True),)
+
+
+def test_a_client_without_a_layout_takes_the_new_one_when_it_fits(tmp_path: Path) -> None:
+    wide = Client(3561, lambda name: struct.pack("<4I", 1, 1, 0, 0) if name == "test.bss" else None)
+    doc = _checked_doc(tmp_path, wide)
+    assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(3561, None, True),)
+    _add_layout_2(doc, WIDE_ROW)
+
+    assert check_doc_file(doc, ROWS_INDEX, wide).status is Status.UPDATED
+    text = doc.read_text(encoding="utf-8")
+    assert read_clients(text) == (ClientCheck(3561, 2, True),)
+    assert "| 2      | 3561 and later | `test.bss`" in text
+
+
+def test_a_client_without_the_file_is_not_opened_for_a_new_layout(tmp_path: Path) -> None:
+    doc = _checked_doc(tmp_path, Client(435, lambda name: None))
+    _add_layout_2(doc, WIDE_ROW)
+    reads: list[int] = []
+
+    assert check_doc_file(doc, ROWS_INDEX, _client(435, reads)).status is Status.UPDATED
+    assert reads == []
+    assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(435, None, False),)
+
+
+def test_a_change_to_an_older_layout_reads_every_layout_again(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    doc = _checked_doc(tmp_path, _client(3473))
+    _add_layout_2(doc, WIDE_ROW)
+    text = doc.read_text(encoding="utf-8")
+    start = text.index("## Layout 1")
+    doc.write_text(text[:start] + text[start:].replace("unknown_04", "value"), encoding="utf-8")
+    walked = _layouts_walked(monkeypatch)
+
+    check_doc_file(doc, ROWS_INDEX, _client(3473))
+
+    assert walked == [(2, 1)]
 
 
 def _sizes_block(sizes: str) -> str:

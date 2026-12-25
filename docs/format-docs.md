@@ -296,6 +296,13 @@ walks to its last byte by. Three tables follow:
   its old hash until a run reads that client again, so a stopped run goes on
   where it left off. A row from before the column (`-`) is read again once.
   The wiki leaves the column out.
+- A new newest layout does not send the older clients back to every layout.
+  Where a row holds the hash of the doc's other layouts, the client is read
+  by the new layout only, and its result stays when that one breaks
+  (`PAZ-Parser/format_docs/new_layout.py`). It also stays when the file holds
+  none of the structures the new layout changed, such as a table with no rows. A
+  client that fits both layouts stops the check with `fits two layouts`: give
+  the new layout a field that tells them apart (`u8 = 1`, see [Types](#types)).
 - `--recheck` reads the clients a run reaches whatever their row holds. A
   change to the walk or the coverage count raises `CHECK_VERSION` in
   `PAZ-Parser/format_docs/fingerprint.py`, which changes every doc's hash.

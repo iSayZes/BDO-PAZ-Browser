@@ -133,6 +133,7 @@ layout tables and the check leaves them alone.
 | `T[sum field]`                      | As many as the values of `field` add up to over every structure repeated earlier in the same structure (`Vertex[sum vertex_count]` after `Material[material_count]`); a repeat its condition leaves out adds 0 | total x size of T |
 | `bytes[rest]`                       | The bytes left in a structure whose size comes from an offset file | the rest |
 | `bytes[scan]`                       | Bytes whose end only a scan finds, in a structure with no size from outside; named `unknown_*`, the scan in Notes, later rows count from it | what the scan finds |
+| `T = V`                             | A whole number that holds `V` in every record, and the walk breaks on another value. Only for telling apart two layouts of the same size: `u8 = 1` on `has_ai_script` in [`charactersimply.bss`](file-formats/bss/charactersimply_bss.md) | size of T |
 | `T if field = V`, `T if field != V` | Present only when the condition holds; `size` names the structure's size from its offset file | T's size, or 0 |
 | `T if field ^= V`, `T if field !^= V` | Present only when the string `field` starts (or does not start) with `V` | T's size, or 0 |
 | `T if a ^= V or b = ""`, `T if a !^= V and b != ""` | Clauses joined by `and` and `or`, `and` first: present when every clause of any `or` group holds; `""` is the empty string | T's size, or 0 |

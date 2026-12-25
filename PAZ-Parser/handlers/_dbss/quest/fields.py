@@ -12,12 +12,14 @@ from dataclasses import dataclass
 from functools import cached_property
 from typing import Any
 
+from _common.quest.dialog_key import dialog_key
 from _common.quest.reward_entry import RewardEntryLayout, read_reward_group
 from _common.record_reader import RecordReader
 
 
 _U8 = struct.Struct("<B")
 _U32 = struct.Struct("<I")
+_NPC_DIALOG = struct.Struct("<IH")
 _I64_SIZE = 8
 # base_rewards, select_rewards and season_rewards.
 _REWARD_LISTS = 3
@@ -48,6 +50,22 @@ class Fixed:
 
     def skip(self, reader: RecordReader) -> None:
         reader.skip(self._struct.size)
+
+
+@dataclass(frozen=True)
+class DialogKeys:
+    """The accept and complete dialog from client 3561 on, each a u32 NPC ID and a u16 dialog index.
+
+    Older clients store the `detail_dialog.dbss` key itself, one u32 with a u16 NPC ID.
+    """
+
+    names: tuple[str, ...] = ("accept_dialog_key", "complete_dialog_key")
+
+    def read(self, reader: RecordReader) -> dict[str, Any]:
+        return {name: dialog_key(*reader.unpack(_NPC_DIALOG)) for name in self.names}
+
+    def skip(self, reader: RecordReader) -> None:
+        reader.skip(_NPC_DIALOG.size * len(self.names))
 
 
 @dataclass(frozen=True)
@@ -174,4 +192,4 @@ class Rewards:
         reader.skip(_I64_SIZE)
 
 
-QuestPart = Fixed | Texts | TextLists | ValueList | EntryList | LinkGroups | Rewards
+QuestPart = Fixed | DialogKeys | Texts | TextLists | ValueList | EntryList | LinkGroups | Rewards

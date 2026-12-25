@@ -205,9 +205,11 @@ def _trailer(body: bytes) -> bytes:
     return PABR_MAGIC + body + struct.pack("<III", 0, table_start, 0)
 
 
-def _spawn(*, character_key: int | None, waypoint_keys: tuple[int, ...], hours: tuple[int, int] | None) -> bytes:
+def _spawn(
+    *, character_key: int | None, waypoint_keys: tuple[int, ...], hours: tuple[int, int] | None, key_code: str = "H"
+) -> bytes:
     head = struct.pack("<BHhhBBfffHfH", 1, 7, 19, 2, 3, 0, 100.0, -5.0, 200.0, 0, 1.5, 0)
-    head += struct.pack("<BH", 1, character_key) if character_key is not None else struct.pack("<B", 0)
+    head += struct.pack(f"<B{key_code}", 1, character_key) if character_key is not None else struct.pack("<B", 0)
     body = struct.pack("<iiiHH", 0, 0, 0, 0, 0) + struct.pack("<III", 1, 0, 0) + b"\x00"
     body += struct.pack("<II", 120000, 30000) + b"\x01" + bytes(3) + struct.pack("<I", 0) + b"\x00"
     body += struct.pack("<III", 0, 0, 0) + struct.pack("<hIHI", -1, 17, 5, 0) + bytes(4)
@@ -230,6 +232,14 @@ def test_a_cell_reads_spawns_with_and_without_a_character() -> None:
     assert first["conditions"] == [{"unknown_00": 0, "spawn_start_hour": 2, "spawn_end_hour": 22}]
     assert (second["character_key"], second["waypoints"], second["go_home_type"]) == (None, [], 2)
     assert (second["grid_x"], second["grid_z"]) == (559, 369)
+
+
+def test_layout_2_reads_a_character_key_above_16_bits() -> None:
+    spawns = _spawn(character_key=70_001, waypoint_keys=(253,), hours=None, key_code="I")
+
+    (spawn,) = parse_cell_spawns(_trailer(struct.pack("<HHI", 559, 369, 1) + spawns), _SMALL_CELL)
+
+    assert (spawn["character_key"], spawn["action_index"], spawn["dialog_index"]) == (70_001, 17, 5)
 
 
 def test_an_empty_list_reads_as_no_pairs() -> None:

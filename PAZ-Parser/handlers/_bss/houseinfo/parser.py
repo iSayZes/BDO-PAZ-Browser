@@ -3,15 +3,16 @@
     PABR | u32 count | count x house row | u32 product_count | product_count x product
     | string table | u32 table_start | u32 0
     house row: i16 need_explore_point | u16 affiliated_town | u32 parent_node_key
-               | u16 character_key | u16 unknown_0a | u32 house_group | i32 house_floor
-               | u64 need_house_count | need_house_count x u16
+               | u32 character_key | u16 unknown_0a | u32 house_group | i32 house_floor
+               | u64 need_house_count | need_house_count x u32
                | u32 craft_count | craft_count x (u32 receipe_key, u32 level)
                | u8 unknown_after_crafts
-    product:   u32 item_key | u64 house_count | house_count x u16
+    product:   u32 item_key | u64 house_count | house_count x u32
 
 The product list maps an item to the houses whose uses make it. That is
-Layout 2 (client 2429 on). Layout 1 (clients 805 to 2163) has neither the
-product list nor `unknown_after_crafts`: the string table follows the rows.
+Layout 3 (client 3561 on). Layout 2 (clients 2429 to 3537) stores the house
+keys, which are character keys, as u16. Layout 1 (clients 805 to 2163) has neither the
+product list nor `unknown_after_crafts` either: the string table follows the rows.
 Nothing in the file names its layout, so it is read with the first layout, in
 client order, whose rows end where the string table starts. Full layout in
 docs/file-formats/bss/houseinfo_bss.md.
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import struct
 from dataclasses import dataclass
+from functools import cached_property
 from typing import NamedTuple
 
 from _common.client_versions import ClientRange, parse_with_layouts
@@ -33,10 +35,11 @@ FILE_NAME = "houseinfo.bss"
 _U8 = struct.Struct("<B")
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
-_HOUSE_HEAD = struct.Struct("<hHIHHIi")
+# need_explore_point, affiliated_town, parent_node_key, then the character key
+# (`HouseInfoLayout.key_code`), unknown_0a, house_group, house_floor.
+_HOUSE_HEAD_FORMAT = "<hHI{key_code}HIi"
 _CRAFT = struct.Struct("<II")
 _PRODUCT_HEAD = struct.Struct("<IQ")
-_HOUSE_KEY_SIZE = 2
 
 
 @dataclass(frozen=True)
@@ -44,17 +47,24 @@ class HouseInfoLayout:
     """One documented file shape. `number` is its Layout N in the doc."""
 
     number: int
-    # Layout 2 only: the u8 unknown_after_crafts of each row and the product list.
+    # From Layout 2 on: the u8 unknown_after_crafts of each row and the product list.
     has_products: bool
+    # struct code of a house key.
+    key_code: str
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
+    @cached_property
+    def house_head(self) -> struct.Struct:
+        return struct.Struct(_HOUSE_HEAD_FORMAT.format(key_code=self.key_code))
 
-# Newest first. Client 2429 added unknown_after_crafts and the product list.
+
+# Newest first. Client 3561 widened the house keys, client 2429 added unknown_after_crafts and the product list.
 LAYOUTS = (
-    HouseInfoLayout(2, has_products=True, clients=(ClientRange(2429),)),
-    HouseInfoLayout(1, has_products=False, clients=(ClientRange(805, 2163),)),
+    HouseInfoLayout(3, has_products=True, key_code="I", clients=(ClientRange(3561),)),
+    HouseInfoLayout(2, has_products=True, key_code="H", clients=(ClientRange(2429, 3537),)),
+    HouseInfoLayout(1, has_products=False, key_code="H", clients=(ClientRange(805, 2163),)),
 )
 
 
@@ -65,20 +75,20 @@ class HouseInfo(NamedTuple):
     products: list[dict]
 
 
-def _read_house_keys(reader: RecordReader, count: int) -> list[int]:
-    """`count` u16 house keys. Raises ValueError when they run past the rows."""
-    if count * _HOUSE_KEY_SIZE > reader.remaining():
+def _read_house_keys(reader: RecordReader, count: int, layout: HouseInfoLayout) -> list[int]:
+    """`count` house keys. Raises ValueError when they run past the rows."""
+    if count * struct.calcsize(layout.key_code) > reader.remaining():
         raise ValueError(f"{FILE_NAME}: list of {count:,} house keys runs past the rows")
-    return list(reader.unpack(struct.Struct(f"<{count}H")))
+    return list(reader.unpack(struct.Struct(f"<{count}{layout.key_code}")))
 
 
 def _read_house(reader: RecordReader, layout: HouseInfoLayout) -> dict:
     (
         need_explore_point, affiliated_town, parent_node_key, character_key,
         unknown_0a, house_group, house_floor,
-    ) = reader.unpack(_HOUSE_HEAD)
+    ) = reader.unpack(layout.house_head)
     (need_house_count,) = reader.unpack(_U64)
-    need_house_keys = _read_house_keys(reader, need_house_count)
+    need_house_keys = _read_house_keys(reader, need_house_count, layout)
     (craft_count,) = reader.unpack(_U32)
     crafts = [
         dict(zip(("receipe_key", "level"), reader.unpack(_CRAFT)))
@@ -100,9 +110,9 @@ def _read_house(reader: RecordReader, layout: HouseInfoLayout) -> dict:
     }
 
 
-def _read_product(reader: RecordReader) -> dict:
+def _read_product(reader: RecordReader, layout: HouseInfoLayout) -> dict:
     item_key, house_count = reader.unpack(_PRODUCT_HEAD)
-    return {"item_key": item_key, "house_keys": _read_house_keys(reader, house_count)}
+    return {"item_key": item_key, "house_keys": _read_house_keys(reader, house_count, layout)}
 
 
 def _parse_layout(data: bytes, rows_end: int, layout: HouseInfoLayout) -> HouseInfo:
@@ -112,7 +122,7 @@ def _parse_layout(data: bytes, rows_end: int, layout: HouseInfoLayout) -> HouseI
     products: list[dict] = []
     if layout.has_products:
         (product_count,) = reader.unpack(_U32)
-        products = [_read_product(reader) for _ in range(product_count)]
+        products = [_read_product(reader, layout) for _ in range(product_count)]
     check_rows_end(data, reader.pos, f"{FILE_NAME} {'products' if layout.has_products else 'rows'}")
     return HouseInfo(houses, products)
 
@@ -120,8 +130,8 @@ def _parse_layout(data: bytes, rows_end: int, layout: HouseInfoLayout) -> HouseI
 def parse_houseinfo(data: bytes) -> HouseInfo:
     """Every house row and every product entry (none on Layout 1).
 
-    Read with the first layout, in client order, under which the rows (and on
-    Layout 2 the product list) end where the string table starts. Raises
+    Read with the first layout, in client order, under which the rows (and from
+    Layout 2 on the product list) end where the string table starts. Raises
     ValueError on a bad magic, or, naming where each layout broke, when none fits.
     """
     rows_end = checked_string_table_start(data, FILE_NAME)

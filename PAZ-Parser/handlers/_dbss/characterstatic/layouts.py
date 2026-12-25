@@ -3,18 +3,19 @@
 The layouts differ only in where the read fields sit: the size of the
 Character Fields block and the offsets inside it, and the fixed runs of the
 part after `voice_bank`. The parser reads every record with the layout picked
-here. The pick tries the layouts in client order (`client_versions.py`) on the
+here. Layout 4 (client 3561 on) stores the character ID as a u32. The pick tries the layouts in client order (`client_versions.py`) on the
 first records and keeps the first that reads all of them; a record fits only
-when it repeats its own ID and ends exactly at its index size. Layouts 1 to 3
+when it repeats its own ID and ends exactly at its index size. Layouts 1 to 4
 in docs/file-formats/dbss/characterstatic_dbss.md.
 """
 
 from __future__ import annotations
 
+import struct
 from dataclasses import dataclass
 
 from _common.client_versions import ClientRange
-from _common.vehicle_type import NO_VEHICLE_TYPE, NO_VEHICLE_TYPE_OLD
+from _common.vehicle_type import NO_VEHICLE_TYPE, NO_VEHICLE_TYPE_65, NO_VEHICLE_TYPE_OLD
 
 
 @dataclass(frozen=True)
@@ -43,11 +44,25 @@ class RecordLayout:
     tail_size: int
     # vehicle_type on every row that is not a vehicle (`_common/vehicle_type.py`).
     no_vehicle_type: int
+    character_id_format: struct.Struct = struct.Struct("<H")
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
+# Layout 3 with a u32 character_id, 8 bytes more before and after max_varied_speed,
+# and one more member in the vehicle type enum.
+LAYOUT_4 = RecordLayout(
+    4,
+    character_fields_size=0x131,
+    character_id=0x01, character_group=0x05, npc_kind=0x07, grade=0x08,
+    tendency_on_dead=0x09, ocean_tendency=0x0D, max_hp=0x23, vehicle_type=0xB8, tribe_type=0xC5,
+    level=0xD5, body_size=0xED,
+    holdable_item_count=0x0E, contents_group_count=0x18, tail_size=0x18,
+    no_vehicle_type=NO_VEHICLE_TYPE,
+    character_id_format=struct.Struct("<I"),
+    clients=(ClientRange(3561),),
+)
 LAYOUT_3 = RecordLayout(
     3,
     character_fields_size=0x11F,
@@ -55,8 +70,8 @@ LAYOUT_3 = RecordLayout(
     tendency_on_dead=0x07, ocean_tendency=0x0B, max_hp=0x21, vehicle_type=0xA6, tribe_type=0xB3,
     level=0xC3, body_size=0xDB,
     holdable_item_count=0x0E, contents_group_count=0x18, tail_size=0x18,
-    no_vehicle_type=NO_VEHICLE_TYPE,
-    clients=(ClientRange(3464),),
+    no_vehicle_type=NO_VEHICLE_TYPE_65,
+    clients=(ClientRange(3464, 3537),),
 )
 # Layout 3 without unknown_c7 after level and without the last tail byte.
 LAYOUT_2 = RecordLayout(
@@ -66,7 +81,7 @@ LAYOUT_2 = RecordLayout(
     tendency_on_dead=0x07, ocean_tendency=0x0B, max_hp=0x21, vehicle_type=0xA6, tribe_type=0xB3,
     level=0xC3, body_size=0xD3,
     holdable_item_count=0x0E, contents_group_count=0x18, tail_size=0x17,
-    no_vehicle_type=NO_VEHICLE_TYPE,
+    no_vehicle_type=NO_VEHICLE_TYPE_65,
     clients=(ClientRange(3335, 3458),),
 )
 LAYOUT_1 = RecordLayout(
@@ -80,4 +95,4 @@ LAYOUT_1 = RecordLayout(
     clients=(ClientRange(1685, 2011),),
 )
 # Newest first.
-LAYOUTS = (LAYOUT_3, LAYOUT_2, LAYOUT_1)
+LAYOUTS = (LAYOUT_4, LAYOUT_3, LAYOUT_2, LAYOUT_1)

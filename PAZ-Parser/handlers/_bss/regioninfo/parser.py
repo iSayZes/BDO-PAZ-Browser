@@ -81,18 +81,20 @@ _HEAD_U16 = {
     "skill_level": 0x3A,
     "skill_level_2": 0x42,
     "night_skill_level": 0x52,
-    # The NPCs of the town: character keys, 0 for none.
+    "skill_no": 0x3C,
+    "skill_no_2": 0x44,
+    "night_skill_no": 0x54,
+    "trade_origin_region_key": 0x66,
+    "waypoint_key": 0x6B,
+}
+# The NPCs of the town: character keys, 0 for none. A u32 from Layout 3 on.
+_HEAD_NPC_KEYS = {
     "warehouse_npc_key": 0xB9,
     "worker_npc_key": 0xBD,
     "stable_npc_key": 0xC1,
     "wharf_npc_key": 0xC5,
     "item_market_npc_key": 0xC9,
     "delivery_npc_key": 0xCD,
-    "skill_no": 0x3C,
-    "skill_no_2": 0x44,
-    "night_skill_no": 0x54,
-    "trade_origin_region_key": 0x66,
-    "waypoint_key": 0x6B,
 }
 _HEAD_U32 = {
     "villain_respawn_node_key": 0x26,
@@ -155,7 +157,7 @@ _TAIL_POSITIONS = {
 # Layout 1 only, from the end of its tail list.
 _SIEGE_OCCUPY_GUILD_WAR = 0x0C
 _SIEGE_GUILD_TOTAL_COST = 0x0D
-# Layout 2 only.
+# From Layout 2 on.
 _GUILD_WHARF_MANAGER = 0xA9
 
 
@@ -277,10 +279,11 @@ def _color(data: bytes, head: _Block) -> str:
     return bytes(data[head.at(o)] for o in (_COLOR_RED, _COLOR_GREEN, _COLOR_BLUE)).hex()
 
 
-def _named_head_fields(data: bytes, head: _Block) -> dict:
+def _named_head_fields(data: bytes, head: _Block, npc_key: Callable[[bytes, int], int]) -> dict:
     """The confirmed head fields that `_parse_record` does not read itself."""
     fields: dict = {name: data[head.at(o)] for name, o in _HEAD_U8.items()}
     fields.update({name: u16(data, head.at(o)) for name, o in _HEAD_U16.items()})
+    fields.update({name: npc_key(data, head.at(o)) for name, o in _HEAD_NPC_KEYS.items()})
     fields.update({name: u32(data, head.at(o)) for name, o in _HEAD_U32.items()})
     fields.update({name: f32(data, head.at(o)) for name, o in _HEAD_F32.items()})
     fields.update({
@@ -337,12 +340,13 @@ def _tail_list(data: bytes, tail: int, end: int) -> list[int]:
 
 
 def _layout_fields(data: bytes, layout: RegionLayout, head: int, tail: _Block, tail_list: list[int]) -> dict:
-    """The fields only Layout 1 stores; empty for Layout 2."""
+    """The fields only this layout stores; empty for Layout 2."""
+    extras = _extra_fields(data, head, layout.head_extras, layout.head_extras_prefix)
     if not layout.has_tail_list:
-        return {}
+        return extras
     list_end = tail.start + TAIL_LIST + tail.list_bytes
     return {
-        **_extra_fields(data, head, layout.head_extras, "unknown_"),
+        **extras,
         "siege_node_link_region_keys": tail_list,
         "siege_occupy_guild_war": data[list_end + _SIEGE_OCCUPY_GUILD_WAR],
         "siege_guild_total_cost": f32(data, list_end + _SIEGE_GUILD_TOTAL_COST),
@@ -364,6 +368,7 @@ def _parse_record(
     head = _Block(start, layout.head_spans)
     tail = _Block(vectors_end, layout.tail_spans, list_bytes)
     wharf_manager = tail.find(_GUILD_WHARF_MANAGER)
+    npc_key = u32 if layout.has_u32_npc_keys else u16
     record = {
         "region_key": u16(data, head.at(0)),
         "name_kr": string_at(strings, u32(data, head.at(_NAME_INDEX))),
@@ -374,11 +379,11 @@ def _parse_record(
         "capital_region_key": u16(data, head.at(_CAPITAL_REGION_KEY)),
         "region_group_key": u16(data, head.at(_REGION_GROUP_KEY)),
         "node_key": u16(data, head.at(_NODE_KEY)),
-        "guild_wharf_manager_key": None if wharf_manager is None else u16(data, wharf_manager),
+        "guild_wharf_manager_key": None if wharf_manager is None else npc_key(data, wharf_manager),
         **_siege_fields(data, tail),
         "color": _color(data, head),
         "return_position_name": string_at(strings, u32(data, head.at(_RETURN_POSITION_NAME_INDEX))),
-        **_named_head_fields(data, head),
+        **_named_head_fields(data, head, npc_key),
         **_named_tail_fields(data, tail),
         **_unknown_fields(data, head, _HEAD_UNKNOWNS, "unknown_"),
         "pc_delivery_region_keys": list(struct.unpack_from(f"<{key_count}H", data, start + layout.head_size + 4)),

@@ -133,8 +133,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_id", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=4)),
-        # The first payload follows the data file's u32 count and its inline u16 ID.
-        TargetTest(col="offset", value=6, expected={}),
     ],
 )
 
@@ -256,3 +254,8 @@ def test_every_contents_group_hash_names_a_key(static_result: HandlerResult) -> 
         record["character_id"] for record in static_result.records if "0x" in record["contents_groups"]
     ]
     assert not unresolved
+
+
+def test_the_first_payload_follows_the_count_and_its_inline_id(offset_result: HandlerResult) -> None:
+    """The ID is a u16 up to client 3537 and a u32 from client 3561 on."""
+    assert min(record["offset"] for record in offset_result.records) in (4 + 2, 4 + 4)

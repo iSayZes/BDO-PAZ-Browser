@@ -519,6 +519,19 @@ def test_a_sum_count_over_no_parts_is_zero() -> None:
     assert isinstance(fit, LayoutFit)
 
 
+CONSTANT = _table("File Layout", ("+0x00", "u8 = 1", "is_set"), ("+0x01", "u8", "value"))
+
+
+@pytest.mark.parametrize(("is_set", "fits"), [(1, True), (0, False)])
+def test_a_constant_breaks_the_walk_on_another_value(is_set: int, fits: bool) -> None:
+    fit = _fit(_doc(CONSTANT), {"test.bss": bytes([is_set, 7])})
+
+    assert isinstance(fit, LayoutFit) == fits
+    if not fits:
+        assert isinstance(fit, tuple)
+        assert fit[0].error.message == "holds 0, not 1"
+
+
 TIED = _table(
     "File Layout", ("+0x00", "u32", "count"), ("+0x04", "u32", "copy"), ("+0x08", "Row[copy = count]", "rows")
 )

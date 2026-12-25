@@ -167,7 +167,10 @@ class _Walker:
             limit = self.size if end is None or end > self.size else end
             if pos + unit > limit:
                 self._need(structure, row, pos, unit, end)
-            values[row.field.name] = row.number.unpack_from(self.data, pos)[0]
+            value = row.number.unpack_from(self.data, pos)[0]
+            if spec.constant is not None and value != spec.constant:
+                raise WalkError(structure.name, row.field.name, pos, f"holds {value}, not {spec.constant}")
+            values[row.field.name] = value
             self.covered[row.cover_key] = self.covered.get(row.cover_key, 0) + unit
             return pos + unit
         size = self._array_bytes(structure, row, pos, end, values, unit)

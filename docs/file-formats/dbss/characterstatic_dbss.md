@@ -14,8 +14,10 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes      | Records                                                      | Row bytes |
 | ------ | -------------- | ---------------------------- | ---------- | ------------------------------------------------------------ | --------- |
-| 3      | 3464 and later | `characterstatic.dbss`       | 13,545,590 | 24,543 Character Fields, 24,543 Payload, 24,543 Stream Entry | 287       |
-| 3      | 3464 and later | `characterstaticoffset.dbss` | 245,450    | 24,543 Index Row                                             | 10        |
+| 4      | 3561 and later | `characterstatic.dbss`       | 14,023,088 | 24,516 Character Fields, 24,516 Payload, 24,516 Stream Entry | 305       |
+| 4      | 3561 and later | `characterstaticoffset.dbss` | 294,212    | 24,516 Index Row                                             | 12        |
+| 3      | 3464 to 3537   | `characterstatic.dbss`       | 13,545,590 | 24,543 Character Fields, 24,543 Payload, 24,543 Stream Entry | 287       |
+| 3      | 3464 to 3537   | `characterstaticoffset.dbss` | 245,450    | 24,543 Index Row                                             | 10        |
 | 2      | 3335 to 3458   | `characterstatic.dbss`       | 13,339,244 | 24,551 Character Fields, 24,551 Payload, 24,551 Stream Entry | 279       |
 | 2      | 3335 to 3458   | `characterstaticoffset.dbss` | 245,530    | 24,551 Index Row                                             | 10        |
 | 1      | 1685 to 2011   | `characterstatic.dbss`       | 10,038,543 | 17,178 Character Fields, 17,178 Payload, 17,178 Stream Entry | 298       |
@@ -23,6 +25,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                         | Known                | Unknown             |
 | ------ | ---------------------------- | -------------------- | ------------------- |
+| 4      | `characterstatic.dbss`       | 10,394,720 B (74.1%) | 3,628,368 B (25.9%) |
+| 4      | `characterstaticoffset.dbss` | 294,212 B (100.0%)   | 0 B (0.0%)          |
 | 3      | `characterstatic.dbss`       | 10,305,914 B (76.1%) | 3,239,676 B (23.9%) |
 | 3      | `characterstaticoffset.dbss` | 245,450 B (100.0%)   | 0 B (0.0%)          |
 | 2      | `characterstatic.dbss`       | 10,319,471 B (77.4%) | 3,019,773 B (22.6%) |
@@ -34,476 +38,477 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3537   | Layout 3             | `bffcdbaab43c`  |
+| 3561   | Layout 4             | `8f5d15ef20d5`  |
+| 3537   | Layout 3             | `8f5d15ef20d5`  |
 | 3483   | Layout 3             | `1457284a7365`  |
-| 3482   | Layout 3             | `bffcdbaab43c`  |
-| 3474   | Layout 3             | `bffcdbaab43c`  |
-| 3473   | Layout 3             | `bffcdbaab43c`  |
-| 3464   | Layout 3             | `bffcdbaab43c`  |
-| 3458   | Layout 2             | `bffcdbaab43c`  |
-| 3454   | Layout 2             | `bffcdbaab43c`  |
-| 3444   | Layout 2             | `bffcdbaab43c`  |
-| 3435   | Layout 2             | `bffcdbaab43c`  |
-| 3426   | Layout 2             | `bffcdbaab43c`  |
-| 3418   | Layout 2             | `bffcdbaab43c`  |
-| 3412   | Layout 2             | `bffcdbaab43c`  |
-| 3402   | Layout 2             | `bffcdbaab43c`  |
-| 3396   | Layout 2             | `bffcdbaab43c`  |
-| 3387   | Layout 2             | `bffcdbaab43c`  |
-| 3381   | Layout 2             | `bffcdbaab43c`  |
-| 3373   | Layout 2             | `bffcdbaab43c`  |
-| 3364   | Layout 2             | `bffcdbaab43c`  |
-| 3356   | Layout 2             | `bffcdbaab43c`  |
-| 3349   | Layout 2             | `bffcdbaab43c`  |
-| 3342   | Layout 2             | `bffcdbaab43c`  |
-| 3335   | Layout 2             | `bffcdbaab43c`  |
-| 3326   | No documented layout | `bffcdbaab43c`  |
-| 3321   | No documented layout | `bffcdbaab43c`  |
-| 3314   | No documented layout | `bffcdbaab43c`  |
-| 3303   | No documented layout | `bffcdbaab43c`  |
-| 3302   | No documented layout | `bffcdbaab43c`  |
-| 3293   | No documented layout | `bffcdbaab43c`  |
-| 3283   | No documented layout | `bffcdbaab43c`  |
-| 3275   | No documented layout | `bffcdbaab43c`  |
-| 3267   | No documented layout | `bffcdbaab43c`  |
-| 3258   | No documented layout | `bffcdbaab43c`  |
-| 3251   | No documented layout | `bffcdbaab43c`  |
-| 3242   | No documented layout | `bffcdbaab43c`  |
-| 3235   | No documented layout | `bffcdbaab43c`  |
-| 3229   | No documented layout | `bffcdbaab43c`  |
-| 3212   | No documented layout | `bffcdbaab43c`  |
-| 3203   | No documented layout | `bffcdbaab43c`  |
-| 3193   | No documented layout | `bffcdbaab43c`  |
-| 3186   | No documented layout | `bffcdbaab43c`  |
-| 3177   | No documented layout | `bffcdbaab43c`  |
-| 3169   | No documented layout | `bffcdbaab43c`  |
-| 3158   | No documented layout | `bffcdbaab43c`  |
-| 3151   | No documented layout | `bffcdbaab43c`  |
-| 3144   | No documented layout | `bffcdbaab43c`  |
-| 3133   | No documented layout | `bffcdbaab43c`  |
-| 3125   | No documented layout | `bffcdbaab43c`  |
-| 3118   | No documented layout | `bffcdbaab43c`  |
-| 3111   | No documented layout | `bffcdbaab43c`  |
-| 3103   | No documented layout | `bffcdbaab43c`  |
-| 3095   | No documented layout | `bffcdbaab43c`  |
-| 3086   | No documented layout | `bffcdbaab43c`  |
-| 3072   | No documented layout | `bffcdbaab43c`  |
-| 3062   | No documented layout | `bffcdbaab43c`  |
-| 3052   | No documented layout | `bffcdbaab43c`  |
-| 3045   | No documented layout | `bffcdbaab43c`  |
-| 3037   | No documented layout | `bffcdbaab43c`  |
-| 3030   | No documented layout | `bffcdbaab43c`  |
-| 3021   | No documented layout | `bffcdbaab43c`  |
-| 3012   | No documented layout | `bffcdbaab43c`  |
-| 3002   | No documented layout | `bffcdbaab43c`  |
-| 2995   | No documented layout | `bffcdbaab43c`  |
-| 2987   | No documented layout | `bffcdbaab43c`  |
-| 2978   | No documented layout | `bffcdbaab43c`  |
-| 2970   | No documented layout | `bffcdbaab43c`  |
-| 2959   | No documented layout | `bffcdbaab43c`  |
-| 2951   | No documented layout | `bffcdbaab43c`  |
-| 2942   | No documented layout | `bffcdbaab43c`  |
-| 2935   | No documented layout | `bffcdbaab43c`  |
-| 2932   | No documented layout | `bffcdbaab43c`  |
-| 2923   | No documented layout | `bffcdbaab43c`  |
-| 2919   | No documented layout | `bffcdbaab43c`  |
-| 2907   | No documented layout | `bffcdbaab43c`  |
-| 2900   | No documented layout | `bffcdbaab43c`  |
-| 2891   | No documented layout | `bffcdbaab43c`  |
-| 2882   | No documented layout | `bffcdbaab43c`  |
-| 2872   | No documented layout | `bffcdbaab43c`  |
-| 2863   | No documented layout | `bffcdbaab43c`  |
-| 2855   | No documented layout | `bffcdbaab43c`  |
-| 2849   | No documented layout | `bffcdbaab43c`  |
-| 2844   | No documented layout | `bffcdbaab43c`  |
-| 2834   | No documented layout | `bffcdbaab43c`  |
-| 2825   | No documented layout | `bffcdbaab43c`  |
-| 2819   | No documented layout | `bffcdbaab43c`  |
-| 2811   | No documented layout | `bffcdbaab43c`  |
-| 2803   | No documented layout | `bffcdbaab43c`  |
-| 2794   | No documented layout | `bffcdbaab43c`  |
-| 2783   | No documented layout | `bffcdbaab43c`  |
-| 2774   | No documented layout | `bffcdbaab43c`  |
-| 2765   | No documented layout | `bffcdbaab43c`  |
-| 2756   | No documented layout | `bffcdbaab43c`  |
-| 2750   | No documented layout | `bffcdbaab43c`  |
-| 2743   | No documented layout | `bffcdbaab43c`  |
-| 2736   | No documented layout | `bffcdbaab43c`  |
-| 2726   | No documented layout | `bffcdbaab43c`  |
-| 2717   | No documented layout | `bffcdbaab43c`  |
-| 2709   | No documented layout | `bffcdbaab43c`  |
-| 2703   | No documented layout | `bffcdbaab43c`  |
-| 2695   | No documented layout | `bffcdbaab43c`  |
-| 2684   | No documented layout | `bffcdbaab43c`  |
-| 2672   | No documented layout | `bffcdbaab43c`  |
-| 2665   | No documented layout | `bffcdbaab43c`  |
-| 2657   | No documented layout | `bffcdbaab43c`  |
-| 2649   | No documented layout | `bffcdbaab43c`  |
-| 2644   | No documented layout | `bffcdbaab43c`  |
-| 2637   | No documented layout | `bffcdbaab43c`  |
-| 2629   | No documented layout | `bffcdbaab43c`  |
-| 2619   | No documented layout | `bffcdbaab43c`  |
-| 2612   | No documented layout | `bffcdbaab43c`  |
-| 2606   | No documented layout | `bffcdbaab43c`  |
-| 2602   | No documented layout | `bffcdbaab43c`  |
-| 2601   | No documented layout | `bffcdbaab43c`  |
-| 2592   | No documented layout | `bffcdbaab43c`  |
-| 2583   | No documented layout | `bffcdbaab43c`  |
-| 2575   | No documented layout | `bffcdbaab43c`  |
-| 2567   | No documented layout | `bffcdbaab43c`  |
-| 2560   | No documented layout | `bffcdbaab43c`  |
-| 2553   | No documented layout | `bffcdbaab43c`  |
-| 2545   | No documented layout | `bffcdbaab43c`  |
-| 2538   | No documented layout | `bffcdbaab43c`  |
-| 2529   | No documented layout | `bffcdbaab43c`  |
-| 2519   | No documented layout | `bffcdbaab43c`  |
-| 2513   | No documented layout | `bffcdbaab43c`  |
-| 2510   | No documented layout | `bffcdbaab43c`  |
-| 2507   | No documented layout | `bffcdbaab43c`  |
-| 2503   | No documented layout | `bffcdbaab43c`  |
-| 2498   | No documented layout | `bffcdbaab43c`  |
-| 2492   | No documented layout | `bffcdbaab43c`  |
-| 2487   | No documented layout | `bffcdbaab43c`  |
-| 2480   | No documented layout | `bffcdbaab43c`  |
-| 2474   | No documented layout | `bffcdbaab43c`  |
-| 2468   | No documented layout | `bffcdbaab43c`  |
-| 2460   | No documented layout | `bffcdbaab43c`  |
-| 2453   | No documented layout | `bffcdbaab43c`  |
-| 2444   | No documented layout | `bffcdbaab43c`  |
-| 2438   | No documented layout | `bffcdbaab43c`  |
-| 2434   | No documented layout | `bffcdbaab43c`  |
-| 2429   | No documented layout | `bffcdbaab43c`  |
-| 2421   | No documented layout | `bffcdbaab43c`  |
-| 2414   | No documented layout | `bffcdbaab43c`  |
-| 2407   | No documented layout | `bffcdbaab43c`  |
-| 2401   | No documented layout | `bffcdbaab43c`  |
-| 2397   | No documented layout | `bffcdbaab43c`  |
-| 2393   | No documented layout | `bffcdbaab43c`  |
-| 2384   | No documented layout | `bffcdbaab43c`  |
-| 2378   | No documented layout | `bffcdbaab43c`  |
-| 2372   | No documented layout | `bffcdbaab43c`  |
-| 2358   | No documented layout | `bffcdbaab43c`  |
-| 2352   | No documented layout | `bffcdbaab43c`  |
-| 2347   | No documented layout | `bffcdbaab43c`  |
-| 2343   | No documented layout | `bffcdbaab43c`  |
-| 2335   | No documented layout | `bffcdbaab43c`  |
-| 2327   | No documented layout | `bffcdbaab43c`  |
-| 2324   | No documented layout | `bffcdbaab43c`  |
-| 2319   | No documented layout | `bffcdbaab43c`  |
-| 2313   | No documented layout | `bffcdbaab43c`  |
-| 2308   | No documented layout | `bffcdbaab43c`  |
-| 2302   | No documented layout | `bffcdbaab43c`  |
-| 2295   | No documented layout | `bffcdbaab43c`  |
-| 2290   | No documented layout | `bffcdbaab43c`  |
-| 2284   | No documented layout | `bffcdbaab43c`  |
-| 2276   | No documented layout | `bffcdbaab43c`  |
-| 2269   | No documented layout | `bffcdbaab43c`  |
-| 2259   | No documented layout | `bffcdbaab43c`  |
-| 2250   | No documented layout | `bffcdbaab43c`  |
-| 2243   | No documented layout | `bffcdbaab43c`  |
-| 2235   | No documented layout | `bffcdbaab43c`  |
-| 2229   | No documented layout | `bffcdbaab43c`  |
-| 2224   | No documented layout | `bffcdbaab43c`  |
-| 2218   | No documented layout | `bffcdbaab43c`  |
-| 2215   | No documented layout | `bffcdbaab43c`  |
-| 2207   | No documented layout | `bffcdbaab43c`  |
-| 2203   | No documented layout | `bffcdbaab43c`  |
-| 2196   | No documented layout | `bffcdbaab43c`  |
-| 2192   | No documented layout | `bffcdbaab43c`  |
-| 2189   | No documented layout | `bffcdbaab43c`  |
-| 2183   | No documented layout | `bffcdbaab43c`  |
-| 2179   | No documented layout | `bffcdbaab43c`  |
-| 2171   | No documented layout | `bffcdbaab43c`  |
-| 2163   | No documented layout | `bffcdbaab43c`  |
-| 2156   | No documented layout | `bffcdbaab43c`  |
-| 2151   | No documented layout | `bffcdbaab43c`  |
-| 2147   | No documented layout | `bffcdbaab43c`  |
-| 2142   | No documented layout | `bffcdbaab43c`  |
-| 2138   | No documented layout | `bffcdbaab43c`  |
-| 2134   | No documented layout | `bffcdbaab43c`  |
-| 2130   | No documented layout | `bffcdbaab43c`  |
-| 2122   | No documented layout | `bffcdbaab43c`  |
-| 2107   | No documented layout | `bffcdbaab43c`  |
-| 2098   | No documented layout | `bffcdbaab43c`  |
-| 2089   | No documented layout | `bffcdbaab43c`  |
-| 2081   | No documented layout | `bffcdbaab43c`  |
-| 2073   | No documented layout | `bffcdbaab43c`  |
-| 2067   | No documented layout | `bffcdbaab43c`  |
-| 2063   | No documented layout | `bffcdbaab43c`  |
-| 2059   | No documented layout | `bffcdbaab43c`  |
-| 2052   | No documented layout | `bffcdbaab43c`  |
-| 2044   | No documented layout | `bffcdbaab43c`  |
-| 2039   | No documented layout | `bffcdbaab43c`  |
-| 2032   | No documented layout | `bffcdbaab43c`  |
-| 2025   | No documented layout | `bffcdbaab43c`  |
-| 2011   | Layout 1             | `bffcdbaab43c`  |
-| 2005   | Layout 1             | `bffcdbaab43c`  |
-| 2000   | Layout 1             | `bffcdbaab43c`  |
-| 1996   | Layout 1             | `bffcdbaab43c`  |
-| 1991   | Layout 1             | `bffcdbaab43c`  |
-| 1985   | Layout 1             | `bffcdbaab43c`  |
-| 1980   | Layout 1             | `bffcdbaab43c`  |
-| 1969   | Layout 1             | `bffcdbaab43c`  |
-| 1964   | Layout 1             | `bffcdbaab43c`  |
-| 1958   | Layout 1             | `bffcdbaab43c`  |
-| 1950   | Layout 1             | `bffcdbaab43c`  |
-| 1945   | Layout 1             | `bffcdbaab43c`  |
-| 1937   | Layout 1             | `bffcdbaab43c`  |
-| 1933   | Layout 1             | `bffcdbaab43c`  |
-| 1927   | Layout 1             | `bffcdbaab43c`  |
-| 1921   | Layout 1             | `bffcdbaab43c`  |
-| 1914   | Layout 1             | `bffcdbaab43c`  |
-| 1908   | No documented layout | `bffcdbaab43c`  |
-| 1897   | Layout 1             | `bffcdbaab43c`  |
-| 1892   | Layout 1             | `bffcdbaab43c`  |
-| 1886   | Layout 1             | `bffcdbaab43c`  |
-| 1881   | Layout 1             | `bffcdbaab43c`  |
-| 1871   | Layout 1             | `bffcdbaab43c`  |
-| 1866   | Layout 1             | `bffcdbaab43c`  |
-| 1862   | Layout 1             | `bffcdbaab43c`  |
-| 1854   | Layout 1             | `bffcdbaab43c`  |
-| 1846   | Layout 1             | `bffcdbaab43c`  |
-| 1838   | Layout 1             | `bffcdbaab43c`  |
-| 1832   | Layout 1             | `bffcdbaab43c`  |
-| 1826   | Layout 1             | `bffcdbaab43c`  |
-| 1822   | Layout 1             | `bffcdbaab43c`  |
-| 1818   | Layout 1             | `bffcdbaab43c`  |
-| 1804   | Layout 1             | `bffcdbaab43c`  |
-| 1794   | Layout 1             | `bffcdbaab43c`  |
-| 1790   | Layout 1             | `bffcdbaab43c`  |
-| 1784   | Layout 1             | `bffcdbaab43c`  |
-| 1774   | Layout 1             | `bffcdbaab43c`  |
-| 1771   | Layout 1             | `bffcdbaab43c`  |
-| 1762   | Layout 1             | `bffcdbaab43c`  |
-| 1759   | Layout 1             | `bffcdbaab43c`  |
-| 1754   | Layout 1             | `bffcdbaab43c`  |
-| 1749   | Layout 1             | `bffcdbaab43c`  |
-| 1743   | Layout 1             | `bffcdbaab43c`  |
-| 1737   | Layout 1             | `bffcdbaab43c`  |
-| 1731   | Layout 1             | `bffcdbaab43c`  |
-| 1725   | Layout 1             | `bffcdbaab43c`  |
-| 1717   | Layout 1             | `bffcdbaab43c`  |
-| 1710   | Layout 1             | `bffcdbaab43c`  |
-| 1704   | Layout 1             | `bffcdbaab43c`  |
-| 1698   | Layout 1             | `bffcdbaab43c`  |
-| 1690   | Layout 1             | `bffcdbaab43c`  |
-| 1685   | Layout 1             | `bffcdbaab43c`  |
-| 1680   | No documented layout | `bffcdbaab43c`  |
-| 1674   | No documented layout | `bffcdbaab43c`  |
-| 1668   | No documented layout | `bffcdbaab43c`  |
-| 1659   | No documented layout | `bffcdbaab43c`  |
-| 1649   | No documented layout | `bffcdbaab43c`  |
-| 1642   | No documented layout | `bffcdbaab43c`  |
-| 1636   | No documented layout | `bffcdbaab43c`  |
-| 1628   | No documented layout | `bffcdbaab43c`  |
-| 1622   | No documented layout | `bffcdbaab43c`  |
-| 1614   | No documented layout | `bffcdbaab43c`  |
-| 1608   | No documented layout | `bffcdbaab43c`  |
-| 1602   | No documented layout | `bffcdbaab43c`  |
-| 1598   | No documented layout | `bffcdbaab43c`  |
-| 1594   | No documented layout | `bffcdbaab43c`  |
-| 1590   | No documented layout | `bffcdbaab43c`  |
-| 1587   | No documented layout | `bffcdbaab43c`  |
-| 1584   | No documented layout | `bffcdbaab43c`  |
-| 1579   | No documented layout | `bffcdbaab43c`  |
-| 1572   | No documented layout | `bffcdbaab43c`  |
-| 1565   | No documented layout | `bffcdbaab43c`  |
-| 1559   | No documented layout | `bffcdbaab43c`  |
-| 1554   | No documented layout | `bffcdbaab43c`  |
-| 1547   | No documented layout | `bffcdbaab43c`  |
-| 1537   | No documented layout | `bffcdbaab43c`  |
-| 1529   | No documented layout | `bffcdbaab43c`  |
-| 1524   | No documented layout | `bffcdbaab43c`  |
-| 1519   | No documented layout | `bffcdbaab43c`  |
-| 1509   | No documented layout | `bffcdbaab43c`  |
-| 1506   | No documented layout | `bffcdbaab43c`  |
-| 1504   | No documented layout | `bffcdbaab43c`  |
-| 1500   | No documented layout | `bffcdbaab43c`  |
-| 1493   | No documented layout | `bffcdbaab43c`  |
-| 1489   | No documented layout | `bffcdbaab43c`  |
-| 1485   | No documented layout | `bffcdbaab43c`  |
-| 1481   | No documented layout | `bffcdbaab43c`  |
-| 1474   | No documented layout | `bffcdbaab43c`  |
-| 1466   | No documented layout | `bffcdbaab43c`  |
-| 1462   | No documented layout | `bffcdbaab43c`  |
-| 1459   | No documented layout | `bffcdbaab43c`  |
-| 1453   | No documented layout | `bffcdbaab43c`  |
-| 1450   | No documented layout | `bffcdbaab43c`  |
-| 1445   | No documented layout | `bffcdbaab43c`  |
-| 1439   | No documented layout | `bffcdbaab43c`  |
-| 1433   | No documented layout | `bffcdbaab43c`  |
-| 1430   | No documented layout | `bffcdbaab43c`  |
-| 1426   | No documented layout | `bffcdbaab43c`  |
-| 1421   | No documented layout | `bffcdbaab43c`  |
-| 1417   | No documented layout | `bffcdbaab43c`  |
-| 1416   | No documented layout | `bffcdbaab43c`  |
-| 1409   | No documented layout | `bffcdbaab43c`  |
-| 1405   | No documented layout | `bffcdbaab43c`  |
-| 1401   | No documented layout | `bffcdbaab43c`  |
-| 1396   | No documented layout | `bffcdbaab43c`  |
-| 1391   | No documented layout | `bffcdbaab43c`  |
-| 1390   | No documented layout | `bffcdbaab43c`  |
-| 1386   | No documented layout | `bffcdbaab43c`  |
-| 1381   | No documented layout | `bffcdbaab43c`  |
-| 1379   | No documented layout | `bffcdbaab43c`  |
-| 1372   | No documented layout | `bffcdbaab43c`  |
-| 1366   | No documented layout | `bffcdbaab43c`  |
-| 1364   | No documented layout | `bffcdbaab43c`  |
-| 1363   | No documented layout | `bffcdbaab43c`  |
-| 1360   | No documented layout | `bffcdbaab43c`  |
-| 1358   | No documented layout | `bffcdbaab43c`  |
-| 1355   | No documented layout | `bffcdbaab43c`  |
-| 1351   | No documented layout | `bffcdbaab43c`  |
-| 1348   | No documented layout | `bffcdbaab43c`  |
-| 1346   | No documented layout | `bffcdbaab43c`  |
-| 1341   | No documented layout | `bffcdbaab43c`  |
-| 1340   | No documented layout | `bffcdbaab43c`  |
-| 1338   | No documented layout | `bffcdbaab43c`  |
-| 1335   | No documented layout | `bffcdbaab43c`  |
-| 1333   | No documented layout | `bffcdbaab43c`  |
-| 1329   | No documented layout | `bffcdbaab43c`  |
-| 1327   | No documented layout | `bffcdbaab43c`  |
-| 1324   | No documented layout | `bffcdbaab43c`  |
-| 1321   | No documented layout | `bffcdbaab43c`  |
-| 1319   | No documented layout | `bffcdbaab43c`  |
-| 1318   | No documented layout | `bffcdbaab43c`  |
-| 1316   | No documented layout | `bffcdbaab43c`  |
-| 1313   | No documented layout | `bffcdbaab43c`  |
-| 1311   | No documented layout | `bffcdbaab43c`  |
-| 1309   | No documented layout | `bffcdbaab43c`  |
-| 1304   | No documented layout | `bffcdbaab43c`  |
-| 1292   | No documented layout | `bffcdbaab43c`  |
-| 1286   | No documented layout | `bffcdbaab43c`  |
-| 1280   | No documented layout | `bffcdbaab43c`  |
-| 1276   | No documented layout | `bffcdbaab43c`  |
-| 1267   | No documented layout | `bffcdbaab43c`  |
-| 1261   | No documented layout | `bffcdbaab43c`  |
-| 1256   | No documented layout | `bffcdbaab43c`  |
-| 1250   | No documented layout | `bffcdbaab43c`  |
-| 1246   | No documented layout | `bffcdbaab43c`  |
-| 1239   | No documented layout | `bffcdbaab43c`  |
-| 1230   | No documented layout | `bffcdbaab43c`  |
-| 1226   | No documented layout | `bffcdbaab43c`  |
-| 1220   | No documented layout | `bffcdbaab43c`  |
-| 1217   | No documented layout | `bffcdbaab43c`  |
-| 1211   | No documented layout | `bffcdbaab43c`  |
-| 1210   | No documented layout | `bffcdbaab43c`  |
-| 1208   | No documented layout | `bffcdbaab43c`  |
-| 1203   | No file              | `bffcdbaab43c`  |
-| 1197   | No file              | `bffcdbaab43c`  |
-| 1194   | No file              | `bffcdbaab43c`  |
-| 1192   | No file              | `bffcdbaab43c`  |
-| 1187   | No file              | `bffcdbaab43c`  |
-| 1183   | No file              | `bffcdbaab43c`  |
-| 1177   | No file              | `bffcdbaab43c`  |
-| 1173   | No file              | `bffcdbaab43c`  |
-| 1167   | No file              | `bffcdbaab43c`  |
-| 1164   | No file              | `bffcdbaab43c`  |
-| 1156   | No file              | `bffcdbaab43c`  |
-| 1149   | No file              | `bffcdbaab43c`  |
-| 1144   | No file              | `bffcdbaab43c`  |
-| 1137   | No file              | `bffcdbaab43c`  |
-| 1132   | No file              | `bffcdbaab43c`  |
-| 1127   | No file              | `bffcdbaab43c`  |
-| 1122   | No file              | `bffcdbaab43c`  |
-| 1118   | No file              | `bffcdbaab43c`  |
-| 1114   | No file              | `bffcdbaab43c`  |
-| 1109   | No file              | `bffcdbaab43c`  |
-| 1102   | No file              | `bffcdbaab43c`  |
-| 1096   | No file              | `bffcdbaab43c`  |
-| 1088   | No file              | `bffcdbaab43c`  |
-| 1081   | No file              | `bffcdbaab43c`  |
-| 1076   | No file              | `bffcdbaab43c`  |
-| 1069   | No file              | `bffcdbaab43c`  |
-| 1064   | No file              | `bffcdbaab43c`  |
-| 1058   | No file              | `bffcdbaab43c`  |
-| 1051   | No file              | `bffcdbaab43c`  |
-| 1044   | No file              | `bffcdbaab43c`  |
-| 1036   | No file              | `bffcdbaab43c`  |
-| 1026   | No file              | `bffcdbaab43c`  |
-| 1016   | No file              | `bffcdbaab43c`  |
-| 1009   | No file              | `bffcdbaab43c`  |
-| 1005   | No file              | `bffcdbaab43c`  |
-| 1000   | No file              | `bffcdbaab43c`  |
-| 998    | No file              | `bffcdbaab43c`  |
-| 990    | No file              | `bffcdbaab43c`  |
-| 979    | No file              | `bffcdbaab43c`  |
-| 972    | No file              | `bffcdbaab43c`  |
-| 963    | No file              | `bffcdbaab43c`  |
-| 955    | No file              | `bffcdbaab43c`  |
-| 946    | No file              | `bffcdbaab43c`  |
-| 938    | No file              | `bffcdbaab43c`  |
-| 927    | No file              | `bffcdbaab43c`  |
-| 911    | No file              | `bffcdbaab43c`  |
-| 904    | No file              | `bffcdbaab43c`  |
-| 899    | No file              | `bffcdbaab43c`  |
-| 894    | No file              | `bffcdbaab43c`  |
-| 885    | No file              | `bffcdbaab43c`  |
-| 879    | No file              | `bffcdbaab43c`  |
-| 872    | No file              | `bffcdbaab43c`  |
-| 864    | No file              | `bffcdbaab43c`  |
-| 855    | No file              | `bffcdbaab43c`  |
-| 853    | No file              | `bffcdbaab43c`  |
-| 845    | No file              | `bffcdbaab43c`  |
-| 837    | No file              | `bffcdbaab43c`  |
-| 829    | No file              | `bffcdbaab43c`  |
-| 822    | No file              | `bffcdbaab43c`  |
-| 814    | No file              | `bffcdbaab43c`  |
-| 805    | No file              | `bffcdbaab43c`  |
-| 794    | No file              | `bffcdbaab43c`  |
-| 787    | No file              | `bffcdbaab43c`  |
-| 780    | No file              | `bffcdbaab43c`  |
-| 771    | No file              | `bffcdbaab43c`  |
-| 760    | No file              | `bffcdbaab43c`  |
-| 748    | No file              | `bffcdbaab43c`  |
-| 741    | No file              | `bffcdbaab43c`  |
-| 736    | No file              | `bffcdbaab43c`  |
-| 731    | No file              | `bffcdbaab43c`  |
-| 723    | No file              | `bffcdbaab43c`  |
-| 711    | No file              | `bffcdbaab43c`  |
-| 707    | No file              | `bffcdbaab43c`  |
-| 697    | No file              | `bffcdbaab43c`  |
-| 689    | No file              | `bffcdbaab43c`  |
-| 683    | No file              | `bffcdbaab43c`  |
-| 678    | No file              | `bffcdbaab43c`  |
-| 670    | No file              | `bffcdbaab43c`  |
-| 661    | No file              | `bffcdbaab43c`  |
-| 656    | No file              | `bffcdbaab43c`  |
-| 652    | No file              | `bffcdbaab43c`  |
-| 643    | No file              | `bffcdbaab43c`  |
-| 637    | No file              | `bffcdbaab43c`  |
-| 630    | No file              | `bffcdbaab43c`  |
-| 627    | No file              | `bffcdbaab43c`  |
-| 621    | No file              | `bffcdbaab43c`  |
-| 617    | No file              | `bffcdbaab43c`  |
-| 615    | No file              | `bffcdbaab43c`  |
-| 606    | No file              | `bffcdbaab43c`  |
-| 599    | No file              | `bffcdbaab43c`  |
-| 592    | No file              | `bffcdbaab43c`  |
-| 586    | No file              | `bffcdbaab43c`  |
-| 577    | No file              | `bffcdbaab43c`  |
-| 569    | No file              | `bffcdbaab43c`  |
-| 561    | No file              | `bffcdbaab43c`  |
-| 554    | No file              | `bffcdbaab43c`  |
-| 542    | No file              | `bffcdbaab43c`  |
-| 532    | No file              | `bffcdbaab43c`  |
-| 531    | No file              | `bffcdbaab43c`  |
-| 526    | No file              | `bffcdbaab43c`  |
-| 521    | No file              | `bffcdbaab43c`  |
-| 517    | No file              | `bffcdbaab43c`  |
-| 510    | No file              | `bffcdbaab43c`  |
-| 508    | No file              | `bffcdbaab43c`  |
-| 504    | No file              | `bffcdbaab43c`  |
-| 497    | No file              | `bffcdbaab43c`  |
-| 491    | No file              | `bffcdbaab43c`  |
-| 485    | No file              | `bffcdbaab43c`  |
-| 478    | No file              | `bffcdbaab43c`  |
-| 472    | No file              | `bffcdbaab43c`  |
-| 466    | No file              | `bffcdbaab43c`  |
-| 457    | No file              | `bffcdbaab43c`  |
-| 452    | No file              | `bffcdbaab43c`  |
-| 449    | No file              | `bffcdbaab43c`  |
-| 435    | No file              | `bffcdbaab43c`  |
+| 3482   | Layout 3             | `8f5d15ef20d5`  |
+| 3474   | Layout 3             | `8f5d15ef20d5`  |
+| 3473   | Layout 3             | `8f5d15ef20d5`  |
+| 3464   | Layout 3             | `8f5d15ef20d5`  |
+| 3458   | Layout 2             | `8f5d15ef20d5`  |
+| 3454   | Layout 2             | `8f5d15ef20d5`  |
+| 3444   | Layout 2             | `8f5d15ef20d5`  |
+| 3435   | Layout 2             | `8f5d15ef20d5`  |
+| 3426   | Layout 2             | `8f5d15ef20d5`  |
+| 3418   | Layout 2             | `8f5d15ef20d5`  |
+| 3412   | Layout 2             | `8f5d15ef20d5`  |
+| 3402   | Layout 2             | `8f5d15ef20d5`  |
+| 3396   | Layout 2             | `8f5d15ef20d5`  |
+| 3387   | Layout 2             | `8f5d15ef20d5`  |
+| 3381   | Layout 2             | `8f5d15ef20d5`  |
+| 3373   | Layout 2             | `8f5d15ef20d5`  |
+| 3364   | Layout 2             | `8f5d15ef20d5`  |
+| 3356   | Layout 2             | `8f5d15ef20d5`  |
+| 3349   | Layout 2             | `8f5d15ef20d5`  |
+| 3342   | Layout 2             | `8f5d15ef20d5`  |
+| 3335   | Layout 2             | `8f5d15ef20d5`  |
+| 3326   | No documented layout | `8f5d15ef20d5`  |
+| 3321   | No documented layout | `8f5d15ef20d5`  |
+| 3314   | No documented layout | `8f5d15ef20d5`  |
+| 3303   | No documented layout | `8f5d15ef20d5`  |
+| 3302   | No documented layout | `8f5d15ef20d5`  |
+| 3293   | No documented layout | `8f5d15ef20d5`  |
+| 3283   | No documented layout | `8f5d15ef20d5`  |
+| 3275   | No documented layout | `8f5d15ef20d5`  |
+| 3267   | No documented layout | `8f5d15ef20d5`  |
+| 3258   | No documented layout | `8f5d15ef20d5`  |
+| 3251   | No documented layout | `8f5d15ef20d5`  |
+| 3242   | No documented layout | `8f5d15ef20d5`  |
+| 3235   | No documented layout | `8f5d15ef20d5`  |
+| 3229   | No documented layout | `8f5d15ef20d5`  |
+| 3212   | No documented layout | `8f5d15ef20d5`  |
+| 3203   | No documented layout | `8f5d15ef20d5`  |
+| 3193   | No documented layout | `8f5d15ef20d5`  |
+| 3186   | No documented layout | `8f5d15ef20d5`  |
+| 3177   | No documented layout | `8f5d15ef20d5`  |
+| 3169   | No documented layout | `8f5d15ef20d5`  |
+| 3158   | No documented layout | `8f5d15ef20d5`  |
+| 3151   | No documented layout | `8f5d15ef20d5`  |
+| 3144   | No documented layout | `8f5d15ef20d5`  |
+| 3133   | No documented layout | `8f5d15ef20d5`  |
+| 3125   | No documented layout | `8f5d15ef20d5`  |
+| 3118   | No documented layout | `8f5d15ef20d5`  |
+| 3111   | No documented layout | `8f5d15ef20d5`  |
+| 3103   | No documented layout | `8f5d15ef20d5`  |
+| 3095   | No documented layout | `8f5d15ef20d5`  |
+| 3086   | No documented layout | `8f5d15ef20d5`  |
+| 3072   | No documented layout | `8f5d15ef20d5`  |
+| 3062   | No documented layout | `8f5d15ef20d5`  |
+| 3052   | No documented layout | `8f5d15ef20d5`  |
+| 3045   | No documented layout | `8f5d15ef20d5`  |
+| 3037   | No documented layout | `8f5d15ef20d5`  |
+| 3030   | No documented layout | `8f5d15ef20d5`  |
+| 3021   | No documented layout | `8f5d15ef20d5`  |
+| 3012   | No documented layout | `8f5d15ef20d5`  |
+| 3002   | No documented layout | `8f5d15ef20d5`  |
+| 2995   | No documented layout | `8f5d15ef20d5`  |
+| 2987   | No documented layout | `8f5d15ef20d5`  |
+| 2978   | No documented layout | `8f5d15ef20d5`  |
+| 2970   | No documented layout | `8f5d15ef20d5`  |
+| 2959   | No documented layout | `8f5d15ef20d5`  |
+| 2951   | No documented layout | `8f5d15ef20d5`  |
+| 2942   | No documented layout | `8f5d15ef20d5`  |
+| 2935   | No documented layout | `8f5d15ef20d5`  |
+| 2932   | No documented layout | `8f5d15ef20d5`  |
+| 2923   | No documented layout | `8f5d15ef20d5`  |
+| 2919   | No documented layout | `8f5d15ef20d5`  |
+| 2907   | No documented layout | `8f5d15ef20d5`  |
+| 2900   | No documented layout | `8f5d15ef20d5`  |
+| 2891   | No documented layout | `8f5d15ef20d5`  |
+| 2882   | No documented layout | `8f5d15ef20d5`  |
+| 2872   | No documented layout | `8f5d15ef20d5`  |
+| 2863   | No documented layout | `8f5d15ef20d5`  |
+| 2855   | No documented layout | `8f5d15ef20d5`  |
+| 2849   | No documented layout | `8f5d15ef20d5`  |
+| 2844   | No documented layout | `8f5d15ef20d5`  |
+| 2834   | No documented layout | `8f5d15ef20d5`  |
+| 2825   | No documented layout | `8f5d15ef20d5`  |
+| 2819   | No documented layout | `8f5d15ef20d5`  |
+| 2811   | No documented layout | `8f5d15ef20d5`  |
+| 2803   | No documented layout | `8f5d15ef20d5`  |
+| 2794   | No documented layout | `8f5d15ef20d5`  |
+| 2783   | No documented layout | `8f5d15ef20d5`  |
+| 2774   | No documented layout | `8f5d15ef20d5`  |
+| 2765   | No documented layout | `8f5d15ef20d5`  |
+| 2756   | No documented layout | `8f5d15ef20d5`  |
+| 2750   | No documented layout | `8f5d15ef20d5`  |
+| 2743   | No documented layout | `8f5d15ef20d5`  |
+| 2736   | No documented layout | `8f5d15ef20d5`  |
+| 2726   | No documented layout | `8f5d15ef20d5`  |
+| 2717   | No documented layout | `8f5d15ef20d5`  |
+| 2709   | No documented layout | `8f5d15ef20d5`  |
+| 2703   | No documented layout | `8f5d15ef20d5`  |
+| 2695   | No documented layout | `8f5d15ef20d5`  |
+| 2684   | No documented layout | `8f5d15ef20d5`  |
+| 2672   | No documented layout | `8f5d15ef20d5`  |
+| 2665   | No documented layout | `8f5d15ef20d5`  |
+| 2657   | No documented layout | `8f5d15ef20d5`  |
+| 2649   | No documented layout | `8f5d15ef20d5`  |
+| 2644   | No documented layout | `8f5d15ef20d5`  |
+| 2637   | No documented layout | `8f5d15ef20d5`  |
+| 2629   | No documented layout | `8f5d15ef20d5`  |
+| 2619   | No documented layout | `8f5d15ef20d5`  |
+| 2612   | No documented layout | `8f5d15ef20d5`  |
+| 2606   | No documented layout | `8f5d15ef20d5`  |
+| 2602   | No documented layout | `8f5d15ef20d5`  |
+| 2601   | No documented layout | `8f5d15ef20d5`  |
+| 2592   | No documented layout | `8f5d15ef20d5`  |
+| 2583   | No documented layout | `8f5d15ef20d5`  |
+| 2575   | No documented layout | `8f5d15ef20d5`  |
+| 2567   | No documented layout | `8f5d15ef20d5`  |
+| 2560   | No documented layout | `8f5d15ef20d5`  |
+| 2553   | No documented layout | `8f5d15ef20d5`  |
+| 2545   | No documented layout | `8f5d15ef20d5`  |
+| 2538   | No documented layout | `8f5d15ef20d5`  |
+| 2529   | No documented layout | `8f5d15ef20d5`  |
+| 2519   | No documented layout | `8f5d15ef20d5`  |
+| 2513   | No documented layout | `8f5d15ef20d5`  |
+| 2510   | No documented layout | `8f5d15ef20d5`  |
+| 2507   | No documented layout | `8f5d15ef20d5`  |
+| 2503   | No documented layout | `8f5d15ef20d5`  |
+| 2498   | No documented layout | `8f5d15ef20d5`  |
+| 2492   | No documented layout | `8f5d15ef20d5`  |
+| 2487   | No documented layout | `8f5d15ef20d5`  |
+| 2480   | No documented layout | `8f5d15ef20d5`  |
+| 2474   | No documented layout | `8f5d15ef20d5`  |
+| 2468   | No documented layout | `8f5d15ef20d5`  |
+| 2460   | No documented layout | `8f5d15ef20d5`  |
+| 2453   | No documented layout | `8f5d15ef20d5`  |
+| 2444   | No documented layout | `8f5d15ef20d5`  |
+| 2438   | No documented layout | `8f5d15ef20d5`  |
+| 2434   | No documented layout | `8f5d15ef20d5`  |
+| 2429   | No documented layout | `8f5d15ef20d5`  |
+| 2421   | No documented layout | `8f5d15ef20d5`  |
+| 2414   | No documented layout | `8f5d15ef20d5`  |
+| 2407   | No documented layout | `8f5d15ef20d5`  |
+| 2401   | No documented layout | `8f5d15ef20d5`  |
+| 2397   | No documented layout | `8f5d15ef20d5`  |
+| 2393   | No documented layout | `8f5d15ef20d5`  |
+| 2384   | No documented layout | `8f5d15ef20d5`  |
+| 2378   | No documented layout | `8f5d15ef20d5`  |
+| 2372   | No documented layout | `8f5d15ef20d5`  |
+| 2358   | No documented layout | `8f5d15ef20d5`  |
+| 2352   | No documented layout | `8f5d15ef20d5`  |
+| 2347   | No documented layout | `8f5d15ef20d5`  |
+| 2343   | No documented layout | `8f5d15ef20d5`  |
+| 2335   | No documented layout | `8f5d15ef20d5`  |
+| 2327   | No documented layout | `8f5d15ef20d5`  |
+| 2324   | No documented layout | `8f5d15ef20d5`  |
+| 2319   | No documented layout | `8f5d15ef20d5`  |
+| 2313   | No documented layout | `8f5d15ef20d5`  |
+| 2308   | No documented layout | `8f5d15ef20d5`  |
+| 2302   | No documented layout | `8f5d15ef20d5`  |
+| 2295   | No documented layout | `8f5d15ef20d5`  |
+| 2290   | No documented layout | `8f5d15ef20d5`  |
+| 2284   | No documented layout | `8f5d15ef20d5`  |
+| 2276   | No documented layout | `8f5d15ef20d5`  |
+| 2269   | No documented layout | `8f5d15ef20d5`  |
+| 2259   | No documented layout | `8f5d15ef20d5`  |
+| 2250   | No documented layout | `8f5d15ef20d5`  |
+| 2243   | No documented layout | `8f5d15ef20d5`  |
+| 2235   | No documented layout | `8f5d15ef20d5`  |
+| 2229   | No documented layout | `8f5d15ef20d5`  |
+| 2224   | No documented layout | `8f5d15ef20d5`  |
+| 2218   | No documented layout | `8f5d15ef20d5`  |
+| 2215   | No documented layout | `8f5d15ef20d5`  |
+| 2207   | No documented layout | `8f5d15ef20d5`  |
+| 2203   | No documented layout | `8f5d15ef20d5`  |
+| 2196   | No documented layout | `8f5d15ef20d5`  |
+| 2192   | No documented layout | `8f5d15ef20d5`  |
+| 2189   | No documented layout | `8f5d15ef20d5`  |
+| 2183   | No documented layout | `8f5d15ef20d5`  |
+| 2179   | No documented layout | `8f5d15ef20d5`  |
+| 2171   | No documented layout | `8f5d15ef20d5`  |
+| 2163   | No documented layout | `8f5d15ef20d5`  |
+| 2156   | No documented layout | `8f5d15ef20d5`  |
+| 2151   | No documented layout | `8f5d15ef20d5`  |
+| 2147   | No documented layout | `8f5d15ef20d5`  |
+| 2142   | No documented layout | `8f5d15ef20d5`  |
+| 2138   | No documented layout | `8f5d15ef20d5`  |
+| 2134   | No documented layout | `8f5d15ef20d5`  |
+| 2130   | No documented layout | `8f5d15ef20d5`  |
+| 2122   | No documented layout | `8f5d15ef20d5`  |
+| 2107   | No documented layout | `8f5d15ef20d5`  |
+| 2098   | No documented layout | `8f5d15ef20d5`  |
+| 2089   | No documented layout | `8f5d15ef20d5`  |
+| 2081   | No documented layout | `8f5d15ef20d5`  |
+| 2073   | No documented layout | `8f5d15ef20d5`  |
+| 2067   | No documented layout | `8f5d15ef20d5`  |
+| 2063   | No documented layout | `8f5d15ef20d5`  |
+| 2059   | No documented layout | `8f5d15ef20d5`  |
+| 2052   | No documented layout | `8f5d15ef20d5`  |
+| 2044   | No documented layout | `8f5d15ef20d5`  |
+| 2039   | No documented layout | `8f5d15ef20d5`  |
+| 2032   | No documented layout | `8f5d15ef20d5`  |
+| 2025   | No documented layout | `8f5d15ef20d5`  |
+| 2011   | Layout 1             | `8f5d15ef20d5`  |
+| 2005   | Layout 1             | `8f5d15ef20d5`  |
+| 2000   | Layout 1             | `8f5d15ef20d5`  |
+| 1996   | Layout 1             | `8f5d15ef20d5`  |
+| 1991   | Layout 1             | `8f5d15ef20d5`  |
+| 1985   | Layout 1             | `8f5d15ef20d5`  |
+| 1980   | Layout 1             | `8f5d15ef20d5`  |
+| 1969   | Layout 1             | `8f5d15ef20d5`  |
+| 1964   | Layout 1             | `8f5d15ef20d5`  |
+| 1958   | Layout 1             | `8f5d15ef20d5`  |
+| 1950   | Layout 1             | `8f5d15ef20d5`  |
+| 1945   | Layout 1             | `8f5d15ef20d5`  |
+| 1937   | Layout 1             | `8f5d15ef20d5`  |
+| 1933   | Layout 1             | `8f5d15ef20d5`  |
+| 1927   | Layout 1             | `8f5d15ef20d5`  |
+| 1921   | Layout 1             | `8f5d15ef20d5`  |
+| 1914   | Layout 1             | `8f5d15ef20d5`  |
+| 1908   | No documented layout | `8f5d15ef20d5`  |
+| 1897   | Layout 1             | `8f5d15ef20d5`  |
+| 1892   | Layout 1             | `8f5d15ef20d5`  |
+| 1886   | Layout 1             | `8f5d15ef20d5`  |
+| 1881   | Layout 1             | `8f5d15ef20d5`  |
+| 1871   | Layout 1             | `8f5d15ef20d5`  |
+| 1866   | Layout 1             | `8f5d15ef20d5`  |
+| 1862   | Layout 1             | `8f5d15ef20d5`  |
+| 1854   | Layout 1             | `8f5d15ef20d5`  |
+| 1846   | Layout 1             | `8f5d15ef20d5`  |
+| 1838   | Layout 1             | `8f5d15ef20d5`  |
+| 1832   | Layout 1             | `8f5d15ef20d5`  |
+| 1826   | Layout 1             | `8f5d15ef20d5`  |
+| 1822   | Layout 1             | `8f5d15ef20d5`  |
+| 1818   | Layout 1             | `8f5d15ef20d5`  |
+| 1804   | Layout 1             | `8f5d15ef20d5`  |
+| 1794   | Layout 1             | `8f5d15ef20d5`  |
+| 1790   | Layout 1             | `8f5d15ef20d5`  |
+| 1784   | Layout 1             | `8f5d15ef20d5`  |
+| 1774   | Layout 1             | `8f5d15ef20d5`  |
+| 1771   | Layout 1             | `8f5d15ef20d5`  |
+| 1762   | Layout 1             | `8f5d15ef20d5`  |
+| 1759   | Layout 1             | `8f5d15ef20d5`  |
+| 1754   | Layout 1             | `8f5d15ef20d5`  |
+| 1749   | Layout 1             | `8f5d15ef20d5`  |
+| 1743   | Layout 1             | `8f5d15ef20d5`  |
+| 1737   | Layout 1             | `8f5d15ef20d5`  |
+| 1731   | Layout 1             | `8f5d15ef20d5`  |
+| 1725   | Layout 1             | `8f5d15ef20d5`  |
+| 1717   | Layout 1             | `8f5d15ef20d5`  |
+| 1710   | Layout 1             | `8f5d15ef20d5`  |
+| 1704   | Layout 1             | `8f5d15ef20d5`  |
+| 1698   | Layout 1             | `8f5d15ef20d5`  |
+| 1690   | Layout 1             | `8f5d15ef20d5`  |
+| 1685   | Layout 1             | `8f5d15ef20d5`  |
+| 1680   | No documented layout | `8f5d15ef20d5`  |
+| 1674   | No documented layout | `8f5d15ef20d5`  |
+| 1668   | No documented layout | `8f5d15ef20d5`  |
+| 1659   | No documented layout | `8f5d15ef20d5`  |
+| 1649   | No documented layout | `8f5d15ef20d5`  |
+| 1642   | No documented layout | `8f5d15ef20d5`  |
+| 1636   | No documented layout | `8f5d15ef20d5`  |
+| 1628   | No documented layout | `8f5d15ef20d5`  |
+| 1622   | No documented layout | `8f5d15ef20d5`  |
+| 1614   | No documented layout | `8f5d15ef20d5`  |
+| 1608   | No documented layout | `8f5d15ef20d5`  |
+| 1602   | No documented layout | `8f5d15ef20d5`  |
+| 1598   | No documented layout | `8f5d15ef20d5`  |
+| 1594   | No documented layout | `8f5d15ef20d5`  |
+| 1590   | No documented layout | `8f5d15ef20d5`  |
+| 1587   | No documented layout | `8f5d15ef20d5`  |
+| 1584   | No documented layout | `8f5d15ef20d5`  |
+| 1579   | No documented layout | `8f5d15ef20d5`  |
+| 1572   | No documented layout | `8f5d15ef20d5`  |
+| 1565   | No documented layout | `8f5d15ef20d5`  |
+| 1559   | No documented layout | `8f5d15ef20d5`  |
+| 1554   | No documented layout | `8f5d15ef20d5`  |
+| 1547   | No documented layout | `8f5d15ef20d5`  |
+| 1537   | No documented layout | `8f5d15ef20d5`  |
+| 1529   | No documented layout | `8f5d15ef20d5`  |
+| 1524   | No documented layout | `8f5d15ef20d5`  |
+| 1519   | No documented layout | `8f5d15ef20d5`  |
+| 1509   | No documented layout | `8f5d15ef20d5`  |
+| 1506   | No documented layout | `8f5d15ef20d5`  |
+| 1504   | No documented layout | `8f5d15ef20d5`  |
+| 1500   | No documented layout | `8f5d15ef20d5`  |
+| 1493   | No documented layout | `8f5d15ef20d5`  |
+| 1489   | No documented layout | `8f5d15ef20d5`  |
+| 1485   | No documented layout | `8f5d15ef20d5`  |
+| 1481   | No documented layout | `8f5d15ef20d5`  |
+| 1474   | No documented layout | `8f5d15ef20d5`  |
+| 1466   | No documented layout | `8f5d15ef20d5`  |
+| 1462   | No documented layout | `8f5d15ef20d5`  |
+| 1459   | No documented layout | `8f5d15ef20d5`  |
+| 1453   | No documented layout | `8f5d15ef20d5`  |
+| 1450   | No documented layout | `8f5d15ef20d5`  |
+| 1445   | No documented layout | `8f5d15ef20d5`  |
+| 1439   | No documented layout | `8f5d15ef20d5`  |
+| 1433   | No documented layout | `8f5d15ef20d5`  |
+| 1430   | No documented layout | `8f5d15ef20d5`  |
+| 1426   | No documented layout | `8f5d15ef20d5`  |
+| 1421   | No documented layout | `8f5d15ef20d5`  |
+| 1417   | No documented layout | `8f5d15ef20d5`  |
+| 1416   | No documented layout | `8f5d15ef20d5`  |
+| 1409   | No documented layout | `8f5d15ef20d5`  |
+| 1405   | No documented layout | `8f5d15ef20d5`  |
+| 1401   | No documented layout | `8f5d15ef20d5`  |
+| 1396   | No documented layout | `8f5d15ef20d5`  |
+| 1391   | No documented layout | `8f5d15ef20d5`  |
+| 1390   | No documented layout | `8f5d15ef20d5`  |
+| 1386   | No documented layout | `8f5d15ef20d5`  |
+| 1381   | No documented layout | `8f5d15ef20d5`  |
+| 1379   | No documented layout | `8f5d15ef20d5`  |
+| 1372   | No documented layout | `8f5d15ef20d5`  |
+| 1366   | No documented layout | `8f5d15ef20d5`  |
+| 1364   | No documented layout | `8f5d15ef20d5`  |
+| 1363   | No documented layout | `8f5d15ef20d5`  |
+| 1360   | No documented layout | `8f5d15ef20d5`  |
+| 1358   | No documented layout | `8f5d15ef20d5`  |
+| 1355   | No documented layout | `8f5d15ef20d5`  |
+| 1351   | No documented layout | `8f5d15ef20d5`  |
+| 1348   | No documented layout | `8f5d15ef20d5`  |
+| 1346   | No documented layout | `8f5d15ef20d5`  |
+| 1341   | No documented layout | `8f5d15ef20d5`  |
+| 1340   | No documented layout | `8f5d15ef20d5`  |
+| 1338   | No documented layout | `8f5d15ef20d5`  |
+| 1335   | No documented layout | `8f5d15ef20d5`  |
+| 1333   | No documented layout | `8f5d15ef20d5`  |
+| 1329   | No documented layout | `8f5d15ef20d5`  |
+| 1327   | No documented layout | `8f5d15ef20d5`  |
+| 1324   | No documented layout | `8f5d15ef20d5`  |
+| 1321   | No documented layout | `8f5d15ef20d5`  |
+| 1319   | No documented layout | `8f5d15ef20d5`  |
+| 1318   | No documented layout | `8f5d15ef20d5`  |
+| 1316   | No documented layout | `8f5d15ef20d5`  |
+| 1313   | No documented layout | `8f5d15ef20d5`  |
+| 1311   | No documented layout | `8f5d15ef20d5`  |
+| 1309   | No documented layout | `8f5d15ef20d5`  |
+| 1304   | No documented layout | `8f5d15ef20d5`  |
+| 1292   | No documented layout | `8f5d15ef20d5`  |
+| 1286   | No documented layout | `8f5d15ef20d5`  |
+| 1280   | No documented layout | `8f5d15ef20d5`  |
+| 1276   | No documented layout | `8f5d15ef20d5`  |
+| 1267   | No documented layout | `8f5d15ef20d5`  |
+| 1261   | No documented layout | `8f5d15ef20d5`  |
+| 1256   | No documented layout | `8f5d15ef20d5`  |
+| 1250   | No documented layout | `8f5d15ef20d5`  |
+| 1246   | No documented layout | `8f5d15ef20d5`  |
+| 1239   | No documented layout | `8f5d15ef20d5`  |
+| 1230   | No documented layout | `8f5d15ef20d5`  |
+| 1226   | No documented layout | `8f5d15ef20d5`  |
+| 1220   | No documented layout | `8f5d15ef20d5`  |
+| 1217   | No documented layout | `8f5d15ef20d5`  |
+| 1211   | No documented layout | `8f5d15ef20d5`  |
+| 1210   | No documented layout | `8f5d15ef20d5`  |
+| 1208   | No documented layout | `8f5d15ef20d5`  |
+| 1203   | No file              | `8f5d15ef20d5`  |
+| 1197   | No file              | `8f5d15ef20d5`  |
+| 1194   | No file              | `8f5d15ef20d5`  |
+| 1192   | No file              | `8f5d15ef20d5`  |
+| 1187   | No file              | `8f5d15ef20d5`  |
+| 1183   | No file              | `8f5d15ef20d5`  |
+| 1177   | No file              | `8f5d15ef20d5`  |
+| 1173   | No file              | `8f5d15ef20d5`  |
+| 1167   | No file              | `8f5d15ef20d5`  |
+| 1164   | No file              | `8f5d15ef20d5`  |
+| 1156   | No file              | `8f5d15ef20d5`  |
+| 1149   | No file              | `8f5d15ef20d5`  |
+| 1144   | No file              | `8f5d15ef20d5`  |
+| 1137   | No file              | `8f5d15ef20d5`  |
+| 1132   | No file              | `8f5d15ef20d5`  |
+| 1127   | No file              | `8f5d15ef20d5`  |
+| 1122   | No file              | `8f5d15ef20d5`  |
+| 1118   | No file              | `8f5d15ef20d5`  |
+| 1114   | No file              | `8f5d15ef20d5`  |
+| 1109   | No file              | `8f5d15ef20d5`  |
+| 1102   | No file              | `8f5d15ef20d5`  |
+| 1096   | No file              | `8f5d15ef20d5`  |
+| 1088   | No file              | `8f5d15ef20d5`  |
+| 1081   | No file              | `8f5d15ef20d5`  |
+| 1076   | No file              | `8f5d15ef20d5`  |
+| 1069   | No file              | `8f5d15ef20d5`  |
+| 1064   | No file              | `8f5d15ef20d5`  |
+| 1058   | No file              | `8f5d15ef20d5`  |
+| 1051   | No file              | `8f5d15ef20d5`  |
+| 1044   | No file              | `8f5d15ef20d5`  |
+| 1036   | No file              | `8f5d15ef20d5`  |
+| 1026   | No file              | `8f5d15ef20d5`  |
+| 1016   | No file              | `8f5d15ef20d5`  |
+| 1009   | No file              | `8f5d15ef20d5`  |
+| 1005   | No file              | `8f5d15ef20d5`  |
+| 1000   | No file              | `8f5d15ef20d5`  |
+| 998    | No file              | `8f5d15ef20d5`  |
+| 990    | No file              | `8f5d15ef20d5`  |
+| 979    | No file              | `8f5d15ef20d5`  |
+| 972    | No file              | `8f5d15ef20d5`  |
+| 963    | No file              | `8f5d15ef20d5`  |
+| 955    | No file              | `8f5d15ef20d5`  |
+| 946    | No file              | `8f5d15ef20d5`  |
+| 938    | No file              | `8f5d15ef20d5`  |
+| 927    | No file              | `8f5d15ef20d5`  |
+| 911    | No file              | `8f5d15ef20d5`  |
+| 904    | No file              | `8f5d15ef20d5`  |
+| 899    | No file              | `8f5d15ef20d5`  |
+| 894    | No file              | `8f5d15ef20d5`  |
+| 885    | No file              | `8f5d15ef20d5`  |
+| 879    | No file              | `8f5d15ef20d5`  |
+| 872    | No file              | `8f5d15ef20d5`  |
+| 864    | No file              | `8f5d15ef20d5`  |
+| 855    | No file              | `8f5d15ef20d5`  |
+| 853    | No file              | `8f5d15ef20d5`  |
+| 845    | No file              | `8f5d15ef20d5`  |
+| 837    | No file              | `8f5d15ef20d5`  |
+| 829    | No file              | `8f5d15ef20d5`  |
+| 822    | No file              | `8f5d15ef20d5`  |
+| 814    | No file              | `8f5d15ef20d5`  |
+| 805    | No file              | `8f5d15ef20d5`  |
+| 794    | No file              | `8f5d15ef20d5`  |
+| 787    | No file              | `8f5d15ef20d5`  |
+| 780    | No file              | `8f5d15ef20d5`  |
+| 771    | No file              | `8f5d15ef20d5`  |
+| 760    | No file              | `8f5d15ef20d5`  |
+| 748    | No file              | `8f5d15ef20d5`  |
+| 741    | No file              | `8f5d15ef20d5`  |
+| 736    | No file              | `8f5d15ef20d5`  |
+| 731    | No file              | `8f5d15ef20d5`  |
+| 723    | No file              | `8f5d15ef20d5`  |
+| 711    | No file              | `8f5d15ef20d5`  |
+| 707    | No file              | `8f5d15ef20d5`  |
+| 697    | No file              | `8f5d15ef20d5`  |
+| 689    | No file              | `8f5d15ef20d5`  |
+| 683    | No file              | `8f5d15ef20d5`  |
+| 678    | No file              | `8f5d15ef20d5`  |
+| 670    | No file              | `8f5d15ef20d5`  |
+| 661    | No file              | `8f5d15ef20d5`  |
+| 656    | No file              | `8f5d15ef20d5`  |
+| 652    | No file              | `8f5d15ef20d5`  |
+| 643    | No file              | `8f5d15ef20d5`  |
+| 637    | No file              | `8f5d15ef20d5`  |
+| 630    | No file              | `8f5d15ef20d5`  |
+| 627    | No file              | `8f5d15ef20d5`  |
+| 621    | No file              | `8f5d15ef20d5`  |
+| 617    | No file              | `8f5d15ef20d5`  |
+| 615    | No file              | `8f5d15ef20d5`  |
+| 606    | No file              | `8f5d15ef20d5`  |
+| 599    | No file              | `8f5d15ef20d5`  |
+| 592    | No file              | `8f5d15ef20d5`  |
+| 586    | No file              | `8f5d15ef20d5`  |
+| 577    | No file              | `8f5d15ef20d5`  |
+| 569    | No file              | `8f5d15ef20d5`  |
+| 561    | No file              | `8f5d15ef20d5`  |
+| 554    | No file              | `8f5d15ef20d5`  |
+| 542    | No file              | `8f5d15ef20d5`  |
+| 532    | No file              | `8f5d15ef20d5`  |
+| 531    | No file              | `8f5d15ef20d5`  |
+| 526    | No file              | `8f5d15ef20d5`  |
+| 521    | No file              | `8f5d15ef20d5`  |
+| 517    | No file              | `8f5d15ef20d5`  |
+| 510    | No file              | `8f5d15ef20d5`  |
+| 508    | No file              | `8f5d15ef20d5`  |
+| 504    | No file              | `8f5d15ef20d5`  |
+| 497    | No file              | `8f5d15ef20d5`  |
+| 491    | No file              | `8f5d15ef20d5`  |
+| 485    | No file              | `8f5d15ef20d5`  |
+| 478    | No file              | `8f5d15ef20d5`  |
+| 472    | No file              | `8f5d15ef20d5`  |
+| 466    | No file              | `8f5d15ef20d5`  |
+| 457    | No file              | `8f5d15ef20d5`  |
+| 452    | No file              | `8f5d15ef20d5`  |
+| 449    | No file              | `8f5d15ef20d5`  |
+| 435    | No file              | `8f5d15ef20d5`  |
 
 <!-- versions:end -->
 
@@ -524,7 +529,12 @@ Related but not required:
 
 All multi-byte integer values observed in the DBSS payload are little-endian.
 
-## Layout 3
+## Layout 4
+
+Client 3561 widened `character_id` to a u32 and put 8 bytes before and 8 after
+`max_varied_speed`, `0` on every row. `vehicle_type` is `66` on a character that
+is no vehicle, `65` before, and `unknown_c2` went from `10` to `11` on those
+rows. The hex in an `unknown_<hex>` name is the offset in Layout 3.
 
 ### File Layout
 
@@ -535,18 +545,18 @@ All multi-byte integer values observed in the DBSS payload are little-endian.
 
 The stream is not fixed-width. Use `characterstaticoffset.dbss` to slice records.
 
-### Stream Entry (variable: 2 bytes + payload)
+### Stream Entry (variable: 4 bytes + payload)
 
-Each logical record occupies `2 + payload_size` bytes in the main stream.
+Each logical record occupies `4 + payload_size` bytes in the main stream.
 
 | Offset  | Type    | Field        | Notes |
 | ------- | ------- | ------------ | ----- |
-| `+0x00` | u16     | character_id | Matches the offset-table `character_id`; unique across observed records |
-| `+0x02` | Payload | payload      | Starts at the offset listed in `characterstaticoffset.dbss`; byte count is `payload_size` |
+| `+0x00` | u32     | character_id | Matches the offset-table `character_id`; unique across observed records |
+| `+0x04` | Payload | payload      | Starts at the offset listed in `characterstaticoffset.dbss`; byte count is `payload_size` |
 
-Offset-table `data_offset` values point to the payload, not to the inline `character_id`. In observed data, the two bytes immediately before every `data_offset` equal the row's `character_id`.
+Offset-table `data_offset` values point to the payload, not to the inline `character_id`. In observed data, the four bytes immediately before every `data_offset` equal the row's `character_id`.
 
-### Payload (variable: 430 bytes, size from `characterstaticoffset.dbss`)
+### Payload (variable: 448 bytes, size from `characterstaticoffset.dbss`)
 
 Offsets are relative to `data_offset`. Every string is a u64 count and then its text, so everything after the first script moves with the string lengths; the payload has no scan and no field at a guessed position. Counts on client 3474.
 
@@ -563,7 +573,7 @@ Offsets are relative to `data_offset`. Every string is a u64 count and then its 
 | `+0x09`                       | str16                           | action_script                     | UTF-16LE; empty on 18,733 rows, `getknowledge(<id>);` on 5,684 (client 3464). See [Script Values](#script-values) |
 | `action_script+0x00`          | str16                           | condition_script                  | UTF-16LE; non-empty on 403 rows (client 3464) |
 | `condition_script+0x00`       | Character Fields                | character_fields                  | See Character Fields |
-| `condition_script+0x11F`      | str8                            | ai_script                         | Stem of the character's `.ai` file; see [AI Script](#ai-script) |
+| `condition_script+0x131`      | str8                            | ai_script                         | Stem of the character's `.ai` file; see [AI Script](#ai-script) |
 | `ai_script+0x00`              | str8                            | model_path                        | Action-chart path, lower case; see [Model Path](#model-path) |
 | `model_path+0x00`             | str16                           | name_kr                           | See [Korean Strings](#korean-strings) |
 | `name_kr+0x00`                | str16                           | label_kr                          | Internal Korean label |
@@ -595,102 +605,104 @@ Offsets are relative to `data_offset`. Every string is a u64 count and then its 
 
 The payload ends at `unknown_contents_group_hashes_17` on every row. Observed `payload_size` ranges from `465` to `1042` bytes.
 
-### Character Fields (287 bytes)
+### Character Fields (305 bytes)
 
 The fixed block between `condition_script` and `ai_script`. Earlier versions of this doc wrote its offsets as `p+N` in decimal (`p+195` is `+0xC3`). From `max_hp` to `unknown_8d` the fields sit where the [experience.bss](../bss/experience_bss.md#stat-body-200-bytes) Stat Body has them, at Stat Body offset + `0x1D` (`max_hp` `+0x04` is `+0x21` here, `max_varied_speed` `+0x64` is `+0x81`). Counts on client 3474.
 
 | Offset   | Type      | Field                           | Notes |
 | -------- | --------- | ------------------------------- | ----- |
 | `+0x00`  | u8        | is_developing_contents          | `1` on 335 rows |
-| `+0x01`  | u16       | character_id                    | Equals the offset-table key on every row |
-| `+0x03`  | i16       | character_group                 | Non-zero on 2,450 rows; see [Character Group](#character-group) |
-| `+0x05`  | u8        | npc_kind                        | `gc::CharacterKind` of the 2016 client; see [`npc_kind` Values](#npc_kind-values) |
-| `+0x06`  | u8        | grade                           | `CppEnums.CharacterGradeType`; see [Grade](#grade) |
-| `+0x07`  | i32       | tendency_on_dead                | Karma change when the character dies; see [Karma](#karma) |
-| `+0x0B`  | i32       | ocean_tendency                  | Naval fame value on sea monsters and ships; see [Ocean Tendency](#ocean-tendency) |
-| `+0x0F`  | f32[3]    | box_size                        | `100.0, 100.0, 100.0` on most rows |
-| `+0x1B` | u32 | fusion_group_key | `1` on character `530` only, else `0`; the client's `isFusionCore()` is true where it is non-zero |
-| `+0x1F`  | u16       | collect_drop_id                 | Non-zero on 886 rows |
-| `+0x21`  | f32       | max_hp                          | `1.0` where the sheet cell is `0`; `10000.0` on Ehren (`47791`) |
-| `+0x25`  | u32       | max_mp                          | `1` where the sheet cell is `0` |
-| `+0x29`  | u32       | sub_resource_point              | Non-zero on 80 rows |
-| `+0x2D`  | bytes[16] | unknown_2d                      | Always `0` |
-| `+0x3D`  | f32       | unknown_3d                      | `1.0` on the 15,064 rows whose `max_hp` is `1.0`, else `0`. Stat Body `unknown_20`, see [Stat Block Slots](#stat-block-slots) |
-| `+0x41`  | u32       | mp_regen                        | Always `0`, the `MPRegen` column |
-| `+0x45`  | u32       | unknown_45                      | Always `0` |
-| `+0x49`  | u32       | regen_sub_resource_point        | Non-zero on 75 rows |
-| `+0x4D`  | u32       | active_regen_sub_resource_point | Equal to `regen_sub_resource_point` on every row |
-| `+0x51`  | u32       | unknown_51                      | Non-zero on 13 rows (`1`, `10`, `20`, `100`) |
-| `+0x55`  | u32       | max_critical_rate               | Always `5` |
-| `+0x59`  | u32       | max_drop_item_luck              | Always `5` |
-| `+0x5D`  | u32       | max_fishing_luck                | Always `5` |
-| `+0x61`  | u32       | max_collection_luck             | Always `5` |
-| `+0x65`  | i64       | max_weight                      | `1` on 14,403 rows, `100000` on 1,178; Stat Body `+0x48` |
-| `+0x6D`  | f32       | unknown_6d                      | Always `1.0`. Stat Body `unknown_50`, see [Stat Block Slots](#stat-block-slots) |
-| `+0x71`  | u32       | suspension                      | `10` on 12,197 rows, `200` on 2,867 |
-| `+0x75`  | u32[3]    | unknown_75                      | `5, 5, 5` on 9,535 rows, `9, 5, 5` on 1, else `0, 0, 0`. Either `damage_resistance` or `varied_speed_rate` of Layout 1, see [Stat Block Slots](#stat-block-slots) |
-| `+0x81`  | u32[3]    | max_varied_speed                | Always `10, 10, 10`; attack, movement and casting speed limits as in [servantexperience.dbss](servantexperience_dbss.md) |
-| `+0x8D`  | f32       | unknown_8d                      | Equal to `unknown_3d` on every row. Stat Body `unknown_70` |
-| `+0x91`  | bytes[12] | unknown_91                      | Always `0` |
-| `+0x9D`  | u8        | is_fixed                        | `1` on 4,534 rows |
-| `+0x9E`  | u8        | is_catchedable                  | `1` on 813 rows |
-| `+0x9F`  | u8        | unknown_9f                      | `1` on 24,344 rows, `0` on 209; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xA0`  | u8        | unknown_a0                      | `1` on 21,916 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xA1` | u8 | is_canon | `1` on 59 rows, all `npc_kind` `3`; the client's `isCanon()`. Follows from `vehicle_type`, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xA2`  | u8        | unknown_a2                      | `1` on 77 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xA3`  | u8        | is_guild_vehicle                | `1` on 85 rows |
-| `+0xA4`  | u8        | is_using_vehicle_in_siege       | `1` on 92 rows |
-| `+0xA5`  | u8        | unknown_a5                      | `1` on the 8 rows of `vehicle_type` `34` |
-| `+0xA6`  | u8        | vehicle_type                    | `CppEnums.VehicleType`; `65` when the character is not a vehicle. See [Vehicle Type](#vehicle-type) |
-| `+0xA7`  | u8        | vehicle_sub_type                | Non-zero on 100 rows (`1` to `4`) |
-| `+0xA8` | u64 | unknown_a8 | Non-zero on 153 rows (`1`, `2`, `8`, `12`), so a bit mask; the client 1784 game code reads the sheet's `VehicleAttributeType` into it, see [Read By The Game Code](#read-by-the-game-code) |
-| `+0xB0`  | u8        | vehicle_seat_count              | `1` on 3,034 rows, up to `15` |
-| `+0xB1`  | u8        | vehicle_driver_ridable          | `1` on 3,303 rows |
-| `+0xB2` | u8 | character_siege_using_type | `2` for an empty sheet cell (24,419 rows), `0` on 132, `1` on 2; the client's `isSummonedCharacterBySiegeObject()` is true exactly where it is `1` (client 1784) |
-| `+0xB3`  | u8        | tribe_type                      | See [Tribe Type](#tribe-type) |
-| `+0xB4`  | u8        | inventory_max                   | Non-zero on 507 rows |
-| `+0xB5`  | u8        | is_talkable                     | `1` where the sheet's `TalkAble` is not `0`: 5,725 rows, 5,549 of them `npc_kind` `2` |
-| `+0xB6` | u8 | is_important_npc | `1` where the sheet's `TalkAble` is `1`: 2,313 rows, 2,312 of them `npc_kind` `2`; the client's `isImportantNpc()` |
-| `+0xB7`  | u8        | unknown_b7                      | `1` where the sheet's `TalkAble` is `3`: 133 rows |
-| `+0xB8`  | u8        | unknown_b8                      | `1` on 1 row |
-| `+0xB9`  | u8        | unknown_b9                      | Always `0` |
-| `+0xBA`  | u8        | is_pushable                     | `1` on 1,705 rows |
-| `+0xBB`  | u8        | is_carrier                      | `1` on 368 rows |
-| `+0xBC` | u8 | is_taming | `1` on 334 rows; the client's `isTaming()`. See [Field Names](#field-names) |
-| `+0xBD`  | u8        | unknown_bd                      | `1` on 401 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xBE`  | u8        | is_player                       | `1` on exactly the 61 rows of `npc_kind` `0` (Player) |
-| `+0xBF`  | u8        | unknown_bf                      | `1` on 353 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xC0`  | u8        | unknown_c0                      | `1` on 24,493 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xC1`  | u8        | unknown_c1                      | `1` on 37 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xC2`  | u8        | unknown_c2                      | A vehicle group, `10` on 24,112 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xC3`  | u32       | level                           | `1` on 9,628 rows, `99` on 5,531, `60` on Garmoth (`29929`); see [Level](#level) |
-| `+0xC7`  | bytes[8]  | unknown_c7                      | New in client 3464; non-zero on 3,630 rows: bytes `+0xC7` and `+0xC8` vary, `+0xC9` is `1` to `5` on 210 rows, the rest `0` |
-| `+0xCF`  | u32       | is_live_collect                 | `-1` on 4 rows, `1` on 3, else `0`; see [Field Names](#field-names) |
-| `+0xD3`  | i64       | vanish_time                     | `30000` on Garmoth |
-| `+0xDB`  | f32       | body_size                       | |
-| `+0xDF`  | f32       | body_height                     | |
-| `+0xE3`  | u32       | body_weight                     | `1500000` on Garmoth |
-| `+0xE7`  | u32       | obstacle_type                   | `2` on 316 rows, `1` on 242 |
-| `+0xEB`  | u32       | overlap_check_type              | `1` on 5 rows |
-| `+0xEF`  | f32       | overlap_check_distance          | `500.0` on the 5 rows with an `overlap_check_type` |
-| `+0xF3`  | u32       | unknown_f3                      | Always `0` |
-| `+0xF7`  | u32       | unknown_f7                      | Always `1` |
-| `+0xFB`  | u32       | unknown_fb                      | Always `1` |
-| `+0xFF`  | u8        | is_giant                        | `2` on 992 rows, `1` on 421 |
-| `+0x100` | i16       | spawn_start_hour                | `-1` on 24,478 rows |
-| `+0x102` | i16       | spawn_end_hour                  | `-1` on 24,478 rows |
-| `+0x104` | u32       | voice_audio_count               | `1` on 113 rows |
-| `+0x108` | u8        | is_attacked_pvp_mode_only       | `1` on 1,290 rows |
-| `+0x109` | u32 | is_opti_monster | `1` on 54 rows, `2` on 13; one u32 in the client's reader, so a small enum and not a flag |
-| `+0x10D` | u8        | is_check_dps                    | `1` on 36 rows |
-| `+0x10E` | u16       | character_properties            | Non-zero on 1,703 rows |
-| `+0x110` | u16       | unknown_110                     | `1` to `3` on 42 rows |
-| `+0x112` | u16       | unknown_112                     | `1` to `3` on 42 rows |
-| `+0x114` | u8        | unknown_114                     | Always `0` |
-| `+0x115` | u8        | carrier_fishing_level           | `36` on 7 rows |
-| `+0x116` | u8        | is_client_ai                    | `1` on 3,582 rows |
-| `+0x117` | u32       | model_path_hash                 | Hash of `model_path`; see [Model Path](#model-path) |
-| `+0x11B` | u32       | simple_model_path_hash          | Hash of `<model_path>_simple`, set on exactly the 61 rows of `npc_kind` `0`; see [Model Path](#model-path) |
+| `+0x01`  | u32       | character_id                    | Equals the offset-table key on every row |
+| `+0x05`  | i16       | character_group                 | Non-zero on 2,450 rows; see [Character Group](#character-group) |
+| `+0x07`  | u8        | npc_kind                        | `gc::CharacterKind` of the 2016 client; see [`npc_kind` Values](#npc_kind-values) |
+| `+0x08`  | u8        | grade                           | `CppEnums.CharacterGradeType`; see [Grade](#grade) |
+| `+0x09`  | i32       | tendency_on_dead                | Karma change when the character dies; see [Karma](#karma) |
+| `+0x0D`  | i32       | ocean_tendency                  | Naval fame value on sea monsters and ships; see [Ocean Tendency](#ocean-tendency) |
+| `+0x11`  | f32[3]    | box_size                        | `100.0, 100.0, 100.0` on most rows |
+| `+0x1D` | u32 | fusion_group_key | `1` on character `530` only, else `0`; the client's `isFusionCore()` is true where it is non-zero |
+| `+0x21`  | u16       | collect_drop_id                 | Non-zero on 886 rows |
+| `+0x23`  | f32       | max_hp                          | `1.0` where the sheet cell is `0`; `10000.0` on Ehren (`47791`) |
+| `+0x27`  | u32       | max_mp                          | `1` where the sheet cell is `0` |
+| `+0x2B`  | u32       | sub_resource_point              | Non-zero on 80 rows |
+| `+0x2F`  | bytes[16] | unknown_2d                      | Always `0` |
+| `+0x3F`  | f32       | unknown_3d                      | `1.0` on the 15,064 rows whose `max_hp` is `1.0`, else `0`. Stat Body `unknown_20`, see [Stat Block Slots](#stat-block-slots) |
+| `+0x43`  | u32       | mp_regen                        | Always `0`, the `MPRegen` column |
+| `+0x47`  | u32       | unknown_45                      | Always `0` |
+| `+0x4B`  | u32       | regen_sub_resource_point        | Non-zero on 75 rows |
+| `+0x4F`  | u32       | active_regen_sub_resource_point | Equal to `regen_sub_resource_point` on every row |
+| `+0x53`  | u32       | unknown_51                      | Non-zero on 13 rows (`1`, `10`, `20`, `100`) |
+| `+0x57`  | u32       | max_critical_rate               | Always `5` |
+| `+0x5B`  | u32       | max_drop_item_luck              | Always `5` |
+| `+0x5F`  | u32       | max_fishing_luck                | Always `5` |
+| `+0x63`  | u32       | max_collection_luck             | Always `5` |
+| `+0x67`  | i64       | max_weight                      | `1` on 14,403 rows, `100000` on 1,178; Stat Body `+0x48` |
+| `+0x6F`  | f32       | unknown_6d                      | Always `1.0`. Stat Body `unknown_50`, see [Stat Block Slots](#stat-block-slots) |
+| `+0x73`  | u32       | suspension                      | `10` on 12,197 rows, `200` on 2,867 |
+| `+0x77`  | u32[3]    | unknown_75                      | `5, 5, 5` on 9,535 rows, `9, 5, 5` on 1, else `0, 0, 0`. Either `damage_resistance` or `varied_speed_rate` of Layout 1, see [Stat Block Slots](#stat-block-slots) |
+| `+0x83` | bytes[8] | unknown_layout_4_83 | Always `0` |
+| `+0x8B`  | u32[3]    | max_varied_speed                | Always `10, 10, 10`; attack, movement and casting speed limits as in [servantexperience.dbss](servantexperience_dbss.md) |
+| `+0x97` | bytes[8] | unknown_layout_4_97 | Always `0` |
+| `+0x9F`  | f32       | unknown_8d                      | Equal to `unknown_3d` on every row. Stat Body `unknown_70` |
+| `+0xA3`  | bytes[12] | unknown_91                      | Always `0` |
+| `+0xAF`  | u8        | is_fixed                        | `1` on 4,534 rows |
+| `+0xB0`  | u8        | is_catchedable                  | `1` on 813 rows |
+| `+0xB1`  | u8        | unknown_9f                      | `1` on 24,344 rows, `0` on 209; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xB2`  | u8        | unknown_a0                      | `1` on 21,916 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xB3` | u8 | is_canon | `1` on 59 rows, all `npc_kind` `3`; the client's `isCanon()`. Follows from `vehicle_type`, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xB4`  | u8        | unknown_a2                      | `1` on 77 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xB5`  | u8        | is_guild_vehicle                | `1` on 85 rows |
+| `+0xB6`  | u8        | is_using_vehicle_in_siege       | `1` on 92 rows |
+| `+0xB7`  | u8        | unknown_a5                      | `1` on the 8 rows of `vehicle_type` `34` |
+| `+0xB8`  | u8        | vehicle_type                    | `CppEnums.VehicleType`; `65` when the character is not a vehicle. See [Vehicle Type](#vehicle-type) |
+| `+0xB9`  | u8        | vehicle_sub_type                | Non-zero on 100 rows (`1` to `4`) |
+| `+0xBA` | u64 | unknown_a8 | Non-zero on 153 rows (`1`, `2`, `8`, `12`), so a bit mask; the client 1784 game code reads the sheet's `VehicleAttributeType` into it, see [Read By The Game Code](#read-by-the-game-code) |
+| `+0xC2`  | u8        | vehicle_seat_count              | `1` on 3,034 rows, up to `15` |
+| `+0xC3`  | u8        | vehicle_driver_ridable          | `1` on 3,303 rows |
+| `+0xC4` | u8 | character_siege_using_type | `2` for an empty sheet cell (24,419 rows), `0` on 132, `1` on 2; the client's `isSummonedCharacterBySiegeObject()` is true exactly where it is `1` (client 1784) |
+| `+0xC5`  | u8        | tribe_type                      | See [Tribe Type](#tribe-type) |
+| `+0xC6`  | u8        | inventory_max                   | Non-zero on 507 rows |
+| `+0xC7`  | u8        | is_talkable                     | `1` where the sheet's `TalkAble` is not `0`: 5,725 rows, 5,549 of them `npc_kind` `2` |
+| `+0xC8` | u8 | is_important_npc | `1` where the sheet's `TalkAble` is `1`: 2,313 rows, 2,312 of them `npc_kind` `2`; the client's `isImportantNpc()` |
+| `+0xC9`  | u8        | unknown_b7                      | `1` where the sheet's `TalkAble` is `3`: 133 rows |
+| `+0xCA`  | u8        | unknown_b8                      | `1` on 1 row |
+| `+0xCB`  | u8        | unknown_b9                      | Always `0` |
+| `+0xCC`  | u8        | is_pushable                     | `1` on 1,705 rows |
+| `+0xCD`  | u8        | is_carrier                      | `1` on 368 rows |
+| `+0xCE` | u8 | is_taming | `1` on 334 rows; the client's `isTaming()`. See [Field Names](#field-names) |
+| `+0xCF`  | u8        | unknown_bd                      | `1` on 401 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD0`  | u8        | is_player                       | `1` on exactly the 61 rows of `npc_kind` `0` (Player) |
+| `+0xD1`  | u8        | unknown_bf                      | `1` on 353 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD2`  | u8        | unknown_c0                      | `1` on 24,493 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD3`  | u8        | unknown_c1                      | `1` on 37 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD4`  | u8        | unknown_c2                      | A vehicle group, `10` on 24,112 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD5`  | u32       | level                           | `1` on 9,628 rows, `99` on 5,531, `60` on Garmoth (`29929`); see [Level](#level) |
+| `+0xD9`  | bytes[8]  | unknown_c7                      | New in client 3464; non-zero on 3,630 rows: bytes `+0xC7` and `+0xC8` vary, `+0xC9` is `1` to `5` on 210 rows, the rest `0` |
+| `+0xE1`  | u32       | is_live_collect                 | `-1` on 4 rows, `1` on 3, else `0`; see [Field Names](#field-names) |
+| `+0xE5`  | i64       | vanish_time                     | `30000` on Garmoth |
+| `+0xED`  | f32       | body_size                       | |
+| `+0xF1`  | f32       | body_height                     | |
+| `+0xF5`  | u32       | body_weight                     | `1500000` on Garmoth |
+| `+0xF9`  | u32       | obstacle_type                   | `2` on 316 rows, `1` on 242 |
+| `+0xFD`  | u32       | overlap_check_type              | `1` on 5 rows |
+| `+0x101`  | f32       | overlap_check_distance          | `500.0` on the 5 rows with an `overlap_check_type` |
+| `+0x105`  | u32       | unknown_f3                      | Always `0` |
+| `+0x109`  | u32       | unknown_f7                      | Always `1` |
+| `+0x10D`  | u32       | unknown_fb                      | Always `1` |
+| `+0x111`  | u8        | is_giant                        | `2` on 992 rows, `1` on 421 |
+| `+0x112` | i16       | spawn_start_hour                | `-1` on 24,478 rows |
+| `+0x114` | i16       | spawn_end_hour                  | `-1` on 24,478 rows |
+| `+0x116` | u32       | voice_audio_count               | `1` on 113 rows |
+| `+0x11A` | u8        | is_attacked_pvp_mode_only       | `1` on 1,290 rows |
+| `+0x11B` | u32 | is_opti_monster | `1` on 54 rows, `2` on 13; one u32 in the client's reader, so a small enum and not a flag |
+| `+0x11F` | u8        | is_check_dps                    | `1` on 36 rows |
+| `+0x120` | u16       | character_properties            | Non-zero on 1,703 rows |
+| `+0x122` | u16       | unknown_110                     | `1` to `3` on 42 rows |
+| `+0x124` | u16       | unknown_112                     | `1` to `3` on 42 rows |
+| `+0x126` | u8        | unknown_114                     | Always `0` |
+| `+0x127` | u8        | carrier_fishing_level           | `36` on 7 rows |
+| `+0x128` | u8        | is_client_ai                    | `1` on 3,582 rows |
+| `+0x129` | u32       | model_path_hash                 | Hash of `model_path`; see [Model Path](#model-path) |
+| `+0x12D` | u32       | simple_model_path_hash          | Hash of `<model_path>_simple`, set on exactly the 61 rows of `npc_kind` `0`; see [Model Path](#model-path) |
 
 `class_type` is a different ID from `character_id`: Warrior is character `1` / class `0`, Ranger `2` / `4`, Sorceress `3` / `8`, Berserker `4` / `12`, Tamer `5` / `16`, Musa `21` / `20`, Valkyrie `25` / `24`. The class number resolves through LOC `str_type=21` (class names) and is the value the client's `getClassType()` returns. bdo-data-extractor reads it as a u32; that fails on the 65 rows where `repair_resources` is `3`, so it is read here as a u8. Kunoichi and Ninja are separate classes (`25` and `26` in LOC type 21): character `26` Kunoichi has `25` and character `27` Ninja has `26`, but character `209`, also named Kunoichi with the same female model (`pc/13_pnw/ninjawomenaction_noweaponmain_w`), stores `26`. Whether that is a data slip or means something is not known; it cannot be seen in game.
 
@@ -707,13 +719,13 @@ Provides lookup rows for `characterstatic.dbss`. Rows sorted by `data_offset` co
 | `string_table+0x00` | u32              | table_start  | Equals the end offset of the offset-table rows |
 | `string_table+0x04` | u32              | zero         | Always `0` |
 
-### Index Row (10 bytes)
+### Index Row (12 bytes)
 
 | Offset  | Type | Field        | Notes |
 | ------- | ---- | ------------ | ----- |
-| `+0x00` | u16  | character_id | Matches the two inline ID bytes immediately before `data_offset` |
-| `+0x02` | u32  | data_offset  | Absolute byte offset into `characterstatic.dbss` payload data |
-| `+0x06` | u32  | payload_size | Payload byte count, excluding the two inline ID bytes |
+| `+0x00` | u32  | character_id | Matches the four inline ID bytes immediately before `data_offset` |
+| `+0x04` | u32  | data_offset  | Absolute byte offset into `characterstatic.dbss` payload data |
+| `+0x08` | u32  | payload_size | Payload byte count, excluding the four inline ID bytes |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -721,6 +733,166 @@ Provides lookup rows for `characterstatic.dbss`. Rows sorted by `data_offset` co
 | ------- | ------------------ | ------------ | ----- |
 | `+0x00` | u32                | string_count | `0` |
 | `+0x04` | pstr[string_count] | strings      | Shared PABR entries; none here |
+
+## Layout 3
+
+`character_id` is a u16, and `vehicle_type` is `65` on a character that is no
+vehicle.
+
+### Stream Entry (variable: 2 bytes + payload)
+
+| Offset  | Type    | Field        | Notes |
+| ------- | ------- | ------------ | ----- |
+| `+0x00` | u16     | character_id | |
+| `+0x02` | Payload | payload | |
+
+### Payload (variable: 430 bytes, size from `characterstaticoffset.dbss`)
+
+| Offset                        | Type                            | Field                             | Notes |
+| ----------------------------- | ------------------------------- | --------------------------------- | ----- |
+| `+0x00`                       | u8                              | is_hidden_name | |
+| `+0x01`                       | u8                              | is_hidden_hp | |
+| `+0x02`                       | u16                             | dialog_type | |
+| `+0x04`                       | u8                              | is_tamable | |
+| `+0x05`                       | u8                              | is_render_shadow | |
+| `+0x06`                       | u8                              | use_default_audio | |
+| `+0x07`                       | u8                              | absolute_interaction | |
+| `+0x08`                       | u8                              | unknown_08 | |
+| `+0x09`                       | str16                           | action_script | |
+| `action_script+0x00`          | str16                           | condition_script | |
+| `condition_script+0x00`       | Character Fields                | character_fields | |
+| `condition_script+0x11F`      | str8                            | ai_script | |
+| `ai_script+0x00`              | str8                            | model_path | |
+| `model_path+0x00`             | str16                           | name_kr | |
+| `name_kr+0x00`                | str16                           | label_kr | |
+| `label_kr+0x00`               | str16                           | title_kr | |
+| `title_kr+0x00`               | str8                            | voice_bank | |
+| `voice_bank+0x00` | u8 | carriage_type | |
+| `voice_bank+0x01` | u32 | unknown_voice_bank_01 | |
+| `voice_bank+0x05`             | i16                             | team_no | |
+| `voice_bank+0x07`             | u8                              | unknown_voice_bank_07 | |
+| `voice_bank+0x08`             | i16                             | time_attack_type | |
+| `voice_bank+0x0A`             | u32                             | time_attack_limit_minute | |
+| `voice_bank+0x0E`             | u32                             | holdable_item_count | |
+| `voice_bank+0x12`             | u32[holdable_item_count]        | holdable_item_keys | |
+| `holdable_item_keys+0x00` | u64 | unknown_holdable_item_keys_00 | |
+| `holdable_item_keys+0x08`     | u32                             | unknown_holdable_item_keys_08 | |
+| `holdable_item_keys+0x0C`     | u64                             | attribute_type_mask | |
+| `holdable_item_keys+0x14`     | u16                             | steal_drop_id | |
+| `holdable_item_keys+0x16`     | u16                             | unknown_holdable_item_keys_16 | |
+| `holdable_item_keys+0x18`     | u32                             | contents_group_count | |
+| `holdable_item_keys+0x1C`     | u32[contents_group_count]       | contents_group_hashes | |
+| `contents_group_hashes+0x00`  | u8                              | class_type | |
+| `contents_group_hashes+0x01` | u64 | repair_resources | |
+| `contents_group_hashes+0x09`  | u32                             | source_item_id | |
+| `contents_group_hashes+0x0D`  | bytes[4]                        | unknown_contents_group_hashes_0d | |
+| `contents_group_hashes+0x11`  | u8                              | unknown_contents_group_hashes_11 | |
+| `contents_group_hashes+0x12`  | u8                              | unknown_contents_group_hashes_12 | |
+| `contents_group_hashes+0x13`  | f32                             | reset_distance | |
+| `contents_group_hashes+0x17`  | u8                              | unknown_contents_group_hashes_17 | |
+
+### Character Fields (287 bytes)
+
+| Offset   | Type      | Field                           | Notes |
+| -------- | --------- | ------------------------------- | ----- |
+| `+0x00`  | u8        | is_developing_contents | |
+| `+0x01`  | u16       | character_id | |
+| `+0x03`  | i16       | character_group | |
+| `+0x05`  | u8        | npc_kind | |
+| `+0x06`  | u8        | grade | |
+| `+0x07`  | i32       | tendency_on_dead | |
+| `+0x0B`  | i32       | ocean_tendency | |
+| `+0x0F`  | f32[3]    | box_size | |
+| `+0x1B` | u32 | fusion_group_key | |
+| `+0x1F`  | u16       | collect_drop_id | |
+| `+0x21`  | f32       | max_hp | |
+| `+0x25`  | u32       | max_mp | |
+| `+0x29`  | u32       | sub_resource_point | |
+| `+0x2D`  | bytes[16] | unknown_2d | |
+| `+0x3D`  | f32       | unknown_3d | |
+| `+0x41`  | u32       | mp_regen | |
+| `+0x45`  | u32       | unknown_45 | |
+| `+0x49`  | u32       | regen_sub_resource_point | |
+| `+0x4D`  | u32       | active_regen_sub_resource_point | |
+| `+0x51`  | u32       | unknown_51 | |
+| `+0x55`  | u32       | max_critical_rate | |
+| `+0x59`  | u32       | max_drop_item_luck | |
+| `+0x5D`  | u32       | max_fishing_luck | |
+| `+0x61`  | u32       | max_collection_luck | |
+| `+0x65`  | i64       | max_weight | |
+| `+0x6D`  | f32       | unknown_6d | |
+| `+0x71`  | u32       | suspension | |
+| `+0x75`  | u32[3]    | unknown_75 | |
+| `+0x81`  | u32[3]    | max_varied_speed | |
+| `+0x8D`  | f32       | unknown_8d | |
+| `+0x91`  | bytes[12] | unknown_91 | |
+| `+0x9D`  | u8        | is_fixed | |
+| `+0x9E`  | u8        | is_catchedable | |
+| `+0x9F`  | u8        | unknown_9f | |
+| `+0xA0`  | u8        | unknown_a0 | |
+| `+0xA1` | u8 | is_canon | |
+| `+0xA2`  | u8        | unknown_a2 | |
+| `+0xA3`  | u8        | is_guild_vehicle | |
+| `+0xA4`  | u8        | is_using_vehicle_in_siege | |
+| `+0xA5`  | u8        | unknown_a5 | |
+| `+0xA6`  | u8        | vehicle_type | |
+| `+0xA7`  | u8        | vehicle_sub_type | |
+| `+0xA8` | u64 | unknown_a8 | |
+| `+0xB0`  | u8        | vehicle_seat_count | |
+| `+0xB1`  | u8        | vehicle_driver_ridable | |
+| `+0xB2` | u8 | character_siege_using_type | |
+| `+0xB3`  | u8        | tribe_type | |
+| `+0xB4`  | u8        | inventory_max | |
+| `+0xB5`  | u8        | is_talkable | |
+| `+0xB6` | u8 | is_important_npc | |
+| `+0xB7`  | u8        | unknown_b7 | |
+| `+0xB8`  | u8        | unknown_b8 | |
+| `+0xB9`  | u8        | unknown_b9 | |
+| `+0xBA`  | u8        | is_pushable | |
+| `+0xBB`  | u8        | is_carrier | |
+| `+0xBC` | u8 | is_taming | |
+| `+0xBD`  | u8        | unknown_bd | |
+| `+0xBE`  | u8        | is_player | |
+| `+0xBF`  | u8        | unknown_bf | |
+| `+0xC0`  | u8        | unknown_c0 | |
+| `+0xC1`  | u8        | unknown_c1 | |
+| `+0xC2`  | u8        | unknown_c2 | |
+| `+0xC3`  | u32       | level | |
+| `+0xC7`  | bytes[8]  | unknown_c7 | |
+| `+0xCF`  | u32       | is_live_collect | |
+| `+0xD3`  | i64       | vanish_time | |
+| `+0xDB`  | f32       | body_size | |
+| `+0xDF`  | f32       | body_height | |
+| `+0xE3`  | u32       | body_weight | |
+| `+0xE7`  | u32       | obstacle_type | |
+| `+0xEB`  | u32       | overlap_check_type | |
+| `+0xEF`  | f32       | overlap_check_distance | |
+| `+0xF3`  | u32       | unknown_f3 | |
+| `+0xF7`  | u32       | unknown_f7 | |
+| `+0xFB`  | u32       | unknown_fb | |
+| `+0xFF`  | u8        | is_giant | |
+| `+0x100` | i16       | spawn_start_hour | |
+| `+0x102` | i16       | spawn_end_hour | |
+| `+0x104` | u32       | voice_audio_count | |
+| `+0x108` | u8        | is_attacked_pvp_mode_only | |
+| `+0x109` | u32 | is_opti_monster | |
+| `+0x10D` | u8        | is_check_dps | |
+| `+0x10E` | u16       | character_properties | |
+| `+0x110` | u16       | unknown_110 | |
+| `+0x112` | u16       | unknown_112 | |
+| `+0x114` | u8        | unknown_114 | |
+| `+0x115` | u8        | carrier_fishing_level | |
+| `+0x116` | u8        | is_client_ai | |
+| `+0x117` | u32       | model_path_hash | |
+| `+0x11B` | u32       | simple_model_path_hash | |
+
+### Index Row (10 bytes)
+
+| Offset  | Type | Field        | Notes |
+| ------- | ---- | ------------ | ----- |
+| `+0x00` | u16  | character_id | |
+| `+0x02` | u32  | data_offset | |
+| `+0x06` | u32  | payload_size | |
 
 ## Layout 2
 
@@ -1132,7 +1304,7 @@ How the compiler writes a column:
 - `HP` and `MP` cells of `0` become `1.0` and `1` (6,398 of the 16,396
   client 1784 rows have an `HP` of their own).
 - A `VehicleType` of `-1` becomes the member count of the enum: `63` on
-  client 1784, `65` on client 3474, which has two more members.
+  client 1784, `65` on client 3474 and `66` on client 3561.
 - `AttributeType` is a list (`16, 46`); the file sets one bit per value.
 - `ContentsGroupKey` is a list (`6, 1448`); the file stores the client's string
   hash of each key, see [Contents Groups](#contents-groups).
@@ -1442,7 +1614,7 @@ The sheet column is `variedTendencyOnDead`. Client 3474 agrees with it on only 1
 
 `vehicle_type` is a `CppEnums.VehicleType` value (`global_define_cpp_enum.luac`). The enum is sparse (`0` to `63` with gaps), and the names fit the characters that store them on client 3464: `0` Horse on 319 rows (`9001` Beginner's Brown Horse), `30` Cat on 778 and `31` Dog on 1,682 (pets), `18` Boat (`9032` Rowboat), `34` SailingBoat (`9090` Galley), `47` CampingTent (`9999` Camp), `58` BossMonster (`31629` Skyrend), `60` Carrack (`31045` Epheria Carrack), `63` GuildDragon (`31125` Doomcaller).
 
-Every record of `npc_kind` `3` stores a vehicle type; every other record stores `65`, except two kind `2` Shrine Relics (`30122`, `30167`) with `5` Bomb. `65` is the sheet's `-1` written as the enum's member count (`63` on client 1784, before two members were added), so it reads as "not a vehicle". The data also holds values the Lua enum does not name: `6` (cranks, `35423`), `8` (Heuklang, `60076`), `20` (`59720` Fwuzzy), `21` and `23` (Catapults `9038`, `9039`) and `27` (`9046` Log). The 2016 client's `gc::VehicleType` names all six, and the names fit: `6` GateCrank, `8` Haetae, `20` QuestDonkey, `21` Catapult, `23` Catapult2, `27` LumberVerticalSaw. The browser uses those names for them (`_common/vehicle_type.py`). Where both enums name a value, the Lua wins (`26` Cow, 2016 MilkCow; `35` Train, 2016 Tank).
+Every record of `npc_kind` `3` stores a vehicle type; every other record stores `65` (client 3464), except two kind `2` Shrine Relics (`30122`, `30167`) with `5` Bomb. `65` is the sheet's `-1` written as the enum's member count (`63` on client 1784, `66` on client 3561), so it reads as "not a vehicle". The data also holds values the Lua enum does not name: `6` (cranks, `35423`), `8` (Heuklang, `60076`), `20` (`59720` Fwuzzy), `21` and `23` (Catapults `9038`, `9039`) and `27` (`9046` Log). The 2016 client's `gc::VehicleType` names all six, and the names fit: `6` GateCrank, `8` Haetae, `20` QuestDonkey, `21` Catapult, `23` Catapult2, `27` LumberVerticalSaw. The browser uses those names for them (`_common/vehicle_type.py`). Where both enums name a value, the Lua wins (`26` Cow, 2016 MilkCow; `35` Train, 2016 Tank).
 
 ## Attribute Types
 

@@ -29,6 +29,7 @@ from dataclasses import dataclass
 
 # REWARD_ENTRY_SIZE stays importable from here for the tests.
 from _common.quest.reward_entry import (  # noqa: F401
+    REWARD_ENTRY_180,
     REWARD_ENTRY_182,
     REWARD_ENTRY_186,
     REWARD_ENTRY_LAYOUT_1,
@@ -97,7 +98,8 @@ class RowLayout:
 
 # Newest first.
 LAYOUTS = (
-    RowLayout(5, REWARD_ENTRY_LAYOUT_2, _tail_with_values, clients=(ClientRange(2923),)),
+    RowLayout(6, REWARD_ENTRY_180, _tail_with_values, clients=(ClientRange(3561),)),
+    RowLayout(5, REWARD_ENTRY_LAYOUT_2, _tail_with_values, clients=(ClientRange(2923, 3537),)),
     RowLayout(4, REWARD_ENTRY_182, _tail_with_values, clients=(ClientRange(2849, 2919),)),
     RowLayout(3, REWARD_ENTRY_182, _tail_with_boss, clients=(ClientRange(2583, 2844),)),
     RowLayout(2, REWARD_ENTRY_186, _tail_with_boss, clients=(ClientRange(2553, 2575),)),

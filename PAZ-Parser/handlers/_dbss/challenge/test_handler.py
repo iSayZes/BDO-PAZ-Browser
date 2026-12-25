@@ -229,5 +229,5 @@ def test_parser_reads_a_layout_1_row_with_its_expected_price() -> None:
     assert [(r["item_key"], r["item_count"]) for r in record["base_rewards"]] == [(9, 2)]
     assert [r["item_key"] for r in record["select_rewards"]] == [11]
     assert (record["expected_price"], record["optional_type"], record["is_show_icon"]) == (1, 77, 0)
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 5: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 6: .*; Layout 1: "):
         parse_challenge_records(data + b"\x00")

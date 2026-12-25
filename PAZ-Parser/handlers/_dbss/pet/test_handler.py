@@ -20,8 +20,9 @@ from tests.framework import (
 
 _CAT = 9101
 _CAT_ICON = "New_UI_Common_forLua\\Window\\Stable\\Pet\\Pet_Cat_0991.dds"
-# A pet record is a 32-byte header, the icon path and a 94-byte footer.
-_PET_FIXED_SIZE = 32 + 94
+# A pet record is the ID (a u16, a u32 from client 3561 on), 30 bytes, the icon
+# path and a 94-byte footer.
+_PET_SIZES = tuple(id_size + 30 + len(_CAT_ICON) + 94 for id_size in (2, 4))
 # petexp.dbss stores at most 50 levels per EXP table.
 _MAX_PET_LEVEL = 50
 # Percents and rates in pet.dbss are millionths.
@@ -134,7 +135,6 @@ OFFSET_CASE = HandlerCase(
         DeclaredCountTest(declared=header_count()),
         # The u16 size and the zero u16 after it read as one u32.
         RangeTest(col="data_size", min_val=0, max_val=0xFFFF),
-        TargetTest(col="pet_id", value=_CAT, expected={"data_size": _PET_FIXED_SIZE + len(_CAT_ICON)}),
     ],
 )
 
@@ -261,6 +261,12 @@ def test_pet_has_ten_action_rates(pet_result: HandlerResult) -> None:
 @pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)
 def test_petoffset_dbss(spec: Any, offset_result: HandlerResult) -> None:
     offset_result.check(spec)
+
+
+def test_petoffset_sizes_a_record_by_its_icon_path(offset_result: HandlerResult) -> None:
+    (cat,) = (record for record in offset_result.records if record["pet_id"] == _CAT)
+
+    assert cat["data_size"] in _PET_SIZES
 
 
 @pytest.mark.parametrize("spec", GRADE_CASE.tests, ids=case_id)

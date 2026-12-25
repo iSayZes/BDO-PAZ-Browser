@@ -1,4 +1,4 @@
-"""The three documented Payload layouts read back from a small built file and its offset rows."""
+"""The documented Payload layouts read back from a small built file and its offset rows."""
 
 from __future__ import annotations
 
@@ -34,9 +34,11 @@ class _Shape:
     contents_group_count: int
     tail_size: int
     no_vehicle_type: int
+    id_format: str = "<H"
 
 
 _SHAPES = {
+    4: _Shape(0x131, 0x01, 0x07, 0x23, 0xB8, 0xD5, 0x0E, 0x18, 0x18, 66, "<I"),
     3: _Shape(0x11F, 0x01, 0x05, 0x21, 0xA6, 0xC3, 0x0E, 0x18, 0x18, 65),
     2: _Shape(0x117, 0x01, 0x05, 0x21, 0xA6, 0xC3, 0x0E, 0x18, 0x17, 65),
     1: _Shape(0x12A, 0x02, 0x06, 0x22, 0xB9, 0xD5, 0x1E, 0x28, 0x13, 63),
@@ -51,9 +53,9 @@ def _str8(text: str) -> bytes:
     return struct.pack("<Q", len(text)) + text.encode("ascii")
 
 
-def _payload(shape: _Shape, vehicle_type: int) -> bytes:
+def _payload(shape: _Shape, vehicle_type: int, character: int = _CHARACTER) -> bytes:
     fields = bytearray(shape.fields_size)
-    struct.pack_into("<H", fields, shape.character_id, _CHARACTER)
+    struct.pack_into(shape.id_format, fields, shape.character_id, character)
     fields[shape.npc_kind] = 3
     fields[shape.vehicle_type] = vehicle_type
     struct.pack_into("<f", fields, shape.max_hp, _MAX_HP)
@@ -73,10 +75,10 @@ def _payload(shape: _Shape, vehicle_type: int) -> bytes:
     )
 
 
-def _file(payload: bytes) -> tuple[bytes, list[PabrOffsetRow]]:
+def _file(payload: bytes, character: int = _CHARACTER, id_format: str = "<H") -> tuple[bytes, list[PabrOffsetRow]]:
     """`characterstatic.dbss` holding one record, and its offset row."""
-    data = struct.pack("<IH", 1, _CHARACTER) + payload
-    return data, [PabrOffsetRow(_CHARACTER, 6, len(payload))]
+    head = struct.pack("<I", 1) + struct.pack(id_format, character)
+    return head + payload, [PabrOffsetRow(character, len(head), len(payload))]
 
 
 @pytest.mark.parametrize("layout", sorted(_SHAPES))
@@ -98,6 +100,15 @@ def test_the_layouts_no_vehicle_value_reads_as_none(layout: int) -> None:
     assert record["vehicle_type"] is None
 
 
+def test_layout_4_reads_a_character_id_above_16_bits() -> None:
+    character = 70_001
+    payload = _payload(_SHAPES[4], _VEHICLE, character)
+
+    (record,) = parse_characterstatic_records(*_file(payload, character, "<I"))
+
+    assert (record["character_id"], record["level"], record["vehicle_type"]) == (character, _LEVEL, _VEHICLE)
+
+
 def test_client_1784_stores_63_for_no_vehicle_and_the_live_client_a_guild_dragon() -> None:
     (old,) = parse_characterstatic_records(*_file(_payload(_SHAPES[1], 63)))
     (live,) = parse_characterstatic_records(*_file(_payload(_SHAPES[3], 63)))
@@ -108,7 +119,7 @@ def test_client_1784_stores_63_for_no_vehicle_and_the_live_client_a_guild_dragon
 def test_a_record_with_a_byte_too_many_names_where_each_layout_broke() -> None:
     data, rows = _file(_payload(_SHAPES[3], _VEHICLE) + b"\x00")
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 2: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 4: .*; Layout 3: .*; Layout 2: .*; Layout 1: "):
         parse_characterstatic_records(data, rows)
 
 
@@ -116,5 +127,5 @@ def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
     data, rows = _file(bytes(64))
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 4: .*; Layout 3: .*; Layout 2: "):
         parse_characterstatic_records(data, rows)

@@ -12,6 +12,7 @@ from _bss.stringtable.text import LOC_UI_STRING
 from _common.knowledge import LOC_KNOWLEDGE
 from _common.quest.reward_entry import (
     FAMILY_STAT_OFFSET,
+    REWARD_ENTRY_180,
     REWARD_ENTRY_182,
     REWARD_ENTRY_186,
     REWARD_ENTRY_LAYOUT_1,
@@ -80,6 +81,18 @@ def _read(raw: bytes) -> dict:
 
 def _text(raw: bytes) -> str | None:
     return reward_text(read_reward_entry(RecordReader(raw, 0, len(raw), "entry")))
+
+
+def test_the_180_byte_entry_holds_a_u32_npc_and_the_same_tail() -> None:
+    old = _entry(REWARD_INTIMACY, npc=40_024, amity=30, tail=(("<q", _EXPLORE_EXP, 500),))
+    npc_at = struct.calcsize("<IqiiBiIq")
+    raw = old[:npc_at] + struct.pack("<I", 70_001) + old[npc_at + 2:]
+    reader = RecordReader(raw, 0, len(raw), "entry")
+
+    entry = read_reward_entry(reader, REWARD_ENTRY_180)
+
+    assert reader.at_end()
+    assert dict(entry) == {**_read(old), "intimacy_character": 70_001}
 
 
 def test_entry_members_sit_at_the_byte_packed_offsets() -> None:

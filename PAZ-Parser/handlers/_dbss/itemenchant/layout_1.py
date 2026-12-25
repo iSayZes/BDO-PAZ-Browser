@@ -55,7 +55,7 @@ _MAX_LEVEL = 0x78
 _IS_REMOVABLE = 0x81
 _BUY_PRICE = 0x83
 _SELL_PRICE = 0x8B
-# Layout 2 stores `NO_SLOT` instead.
+# The records hold `NO_SLOT` instead.
 _NO_SLOT = 32
 
 # The 16-byte entries of the first two lists.

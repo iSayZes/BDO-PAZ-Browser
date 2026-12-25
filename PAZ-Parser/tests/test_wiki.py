@@ -111,6 +111,12 @@ def test_a_type_cell_becomes_tokens_that_spell_it_and_text_outside_the_grammar_i
     assert type_html("Row[count]", allow_structures=False) is None
 
 
+def test_a_constant_spells_its_value() -> None:
+    html = type_html("u8 = 1")
+
+    assert html == '<span class="tk-num">u8</span> <span class="tk-op">=</span> <span class="tk-lit">1</span>'
+
+
 def test_a_tied_count_spells_both_fields() -> None:
     cell = "Reward Track[track_count = row_count]"
     html = type_html(cell)

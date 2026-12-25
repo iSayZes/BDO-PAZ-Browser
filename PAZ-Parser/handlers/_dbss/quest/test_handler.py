@@ -153,7 +153,7 @@ CASE = HandlerCase(
             },
         ),
         # An ordinary quest granting a Family stat from reward entry 1.
-        TargetTest(col="packed_quest_id", value=72350, expected={"family_stat_labels": ["DP"]}),
+        TargetTest(col="packed_quest_id", value=264204, expected={"family_stat_labels": ["DP"]}),
         # A journal page (category 11) with its Family stat in entry 0.
         TargetTest(
             col="packed_quest_id",

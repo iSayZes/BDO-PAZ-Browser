@@ -12,12 +12,13 @@ from functools import cached_property
 
 from _common.client_versions import ClientRange
 from _common.quest.reward_entry import (
+    REWARD_ENTRY_180,
     REWARD_ENTRY_182,
     REWARD_ENTRY_186,
     REWARD_ENTRY_LAYOUT_1,
     REWARD_ENTRY_LAYOUT_2,
 )
-from .fields import EntryList, Fixed, LinkGroups, QuestPart, Rewards, TextLists, Texts, ValueList
+from .fields import DialogKeys, EntryList, Fixed, LinkGroups, QuestPart, Rewards, TextLists, Texts, ValueList
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,8 @@ _POSITIONS = EntryList("positions", Fixed("4f", "x y z radius"))
 _ICONS = Texts("icon_path growth_pass_icon_path", wide=False)
 _DIALOGS = "complete_display_kr title_kr description_kr complete_dialog_kr accept_dialog_kr progress_dialog_kr"
 
+# Layout 19: the NPC of each dialog key is a u32.
+_LEAD_19 = (DialogKeys(), Fixed("I", "remove_quest"), Texts("condition_script action_script"))
 # Layouts 18 to 4: the record up to the Quest Head.
 _LEAD = (
     Fixed("III", "accept_dialog_key complete_dialog_key remove_quest"),
@@ -66,6 +69,8 @@ _HEAD_18 = (
     _REGION_KEYS,
     Fixed("IIBBBQ", f"{_REPEAT} is_user_base_quest reset_limit_time limit_time"),
 )
+# Seven bytes more after limit_time.
+_HEAD_19 = (*_HEAD_18, Fixed("BHI", "unknown_limit_time_08 unknown_limit_time_09 unknown_limit_time_0b"))
 _HEAD_17 = (*_HEAD_18[:2], Fixed("IIB", _REPEAT))
 _HEAD_16 = (
     Fixed(
@@ -132,6 +137,7 @@ _END_4 = (
 )
 
 _REWARDS_178 = Rewards(REWARD_ENTRY_LAYOUT_2)
+_REWARDS_180 = Rewards(REWARD_ENTRY_180)
 _REWARDS_182 = Rewards(REWARD_ENTRY_182)
 _REWARDS_186 = Rewards(REWARD_ENTRY_186)
 _REWARDS_188 = Rewards(REWARD_ENTRY_LAYOUT_1)
@@ -183,13 +189,17 @@ _TO_GOAL = (*_LEAD, *_GOAL)
 _TO_GOAL_WITH_CONDITIONS = (*_LEAD, *_DIALOG_CONDITIONS, *_GOAL)
 _TO_GOAL_WITH_PERIOD_TEXTS = (*_LEAD, *_DIALOG_CONDITIONS, *_PERIOD_TEXTS, *_GOAL)
 _TO_GOAL_WITH_PERIOD = (*_LEAD, *_DIALOG_CONDITIONS, *_PERIOD_TIMES, *_GOAL)
+_TO_GOAL_19 = (*_LEAD_19, *_DIALOG_CONDITIONS, *_PERIOD_TIMES, *_GOAL)
 _BODY_WITH_VARIANTS = (*_BODY, *_DIALOG_VARIANTS)
 _BODY_AND_ICONS = (*_BODY, _ICONS)
 
 # Newest first.
 LAYOUTS = (
+    QuestLayout(19, (*_TO_GOAL_19, *_HEAD_19, _REWARDS_180, *_BODY_WITH_VARIANTS, *_END_18), (ClientRange(3561),)),
     QuestLayout(
-        18, (*_TO_GOAL_WITH_PERIOD, *_HEAD_18, _REWARDS_178, *_BODY_WITH_VARIANTS, *_END_18), (ClientRange(3537),)
+        18,
+        (*_TO_GOAL_WITH_PERIOD, *_HEAD_18, _REWARDS_178, *_BODY_WITH_VARIANTS, *_END_18),
+        (ClientRange(3537, 3537),),
     ),
     QuestLayout(
         17, (*_TO_GOAL_WITH_PERIOD, *_HEAD_17, _REWARDS_178, *_BODY_WITH_VARIANTS, *_END_17), (ClientRange(3095, 3482),)

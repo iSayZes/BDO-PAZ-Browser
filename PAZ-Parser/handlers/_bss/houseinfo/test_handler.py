@@ -122,16 +122,16 @@ def test_products_are_sorted_and_unique(houseinfo_result: HandlerResult) -> None
     assert item_keys == sorted(set(item_keys))
 
 
-def _house_row(key: int, need: list[int], crafts: list[tuple[int, int]]) -> bytes:
-    head = struct.pack("<hHIHHIiQ", 2, 5, 1, key, 0xFFFF, 0, 0, len(need))
-    body = struct.pack(f"<{len(need)}H", *need) + struct.pack("<I", len(crafts))
+def _house_row(key: int, need: list[int], crafts: list[tuple[int, int]], code: str = "H") -> bytes:
+    head = struct.pack(f"<hHI{code}HIiQ", 2, 5, 1, key, 0xFFFF, 0, 0, len(need))
+    body = struct.pack(f"<{len(need)}{code}", *need) + struct.pack("<I", len(crafts))
     return head + body + b"".join(struct.pack("<II", *craft) for craft in crafts) + b"\x00"
 
 
-def _file(rows: list[bytes], products: list[tuple[int, list[int]]]) -> bytes:
+def _file(rows: list[bytes], products: list[tuple[int, list[int]]], code: str = "H") -> bytes:
     body = b"PABR" + struct.pack("<I", len(rows)) + b"".join(rows) + struct.pack("<I", len(products))
     for item_key, houses in products:
-        body += struct.pack("<IQ", item_key, len(houses)) + struct.pack(f"<{len(houses)}H", *houses)
+        body += struct.pack("<IQ", item_key, len(houses)) + struct.pack(f"<{len(houses)}{code}", *houses)
     return body + struct.pack("<III", 0, len(body), 0)
 
 
@@ -147,6 +147,16 @@ def test_parse_reads_rows_and_products() -> None:
     assert info.houses[1]["need_house_keys"] == [10]
     assert info.houses[1]["crafts"] == [{"receipe_key": 2, "level": 3}, {"receipe_key": 15, "level": 2}]
     assert products_by_house(info.products) == {11: [5000], 10: [5000]}
+
+
+def test_layout_3_reads_house_keys_above_16_bits() -> None:
+    rows = [_house_row(70_001, [], [(2, 1)], "I"), _house_row(70_002, [70_001], [(2, 3)], "I")]
+
+    info = parse_houseinfo(_file(rows, [(5000, [70_002])], "I"))
+
+    assert [h["character_key"] for h in info.houses] == [70_001, 70_002]
+    assert info.houses[1]["need_house_keys"] == [70_001]
+    assert products_by_house(info.products) == {70_002: [5000]}
 
 
 def test_parse_rejects_a_product_list_that_misses_the_string_table() -> None:
@@ -173,5 +183,5 @@ def test_layout_1_has_no_product_list_and_no_byte_after_the_crafts() -> None:
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_houseinfo(_file([_house_row(10, [], [(2, 1)]) + b"\x00"], []))

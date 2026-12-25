@@ -16,8 +16,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes      | Records                                              | Row bytes |
 | ------ | -------------- | ----------------- | ---------- | ---------------------------------------------------- | --------- |
-| 3      | 3464 and later | `buff.dbss`       | 12,551,894 | 44,660 Stats Block, 44,660 Tail Block, 44,660 Record | 133       |
-| 3      | 3464 and later | `buffoffset.dbss` | 535,940    | 44,660 Index Row                                     | 12        |
+| 3      | 3464 and later | `buff.dbss`       | 12,582,393 | 44,768 Stats Block, 44,768 Tail Block, 44,768 Record | 133       |
+| 3      | 3464 and later | `buffoffset.dbss` | 537,236    | 44,768 Index Row                                     | 12        |
 | 2      | 2932 to 3458   | `buff.dbss`       | 12,442,807 | 44,645 Stats Block, 44,645 Tail Block, 44,645 Record | 133       |
 | 2      | 2932 to 3458   | `buffoffset.dbss` | 446,470    | 44,645 Index Row                                     | 10        |
 | 1      | 1774 to 1937   | `buff.dbss`       | 10,062,603 | 38,135 Stats Block, 38,135 Tail Block, 38,135 Record | 133       |
@@ -25,8 +25,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File              | Known                | Unknown             |
 | ------ | ----------------- | -------------------- | ------------------- |
-| 3      | `buff.dbss`       | 11,212,094 B (89.3%) | 1,339,800 B (10.7%) |
-| 3      | `buffoffset.dbss` | 535,940 B (100.0%)   | 0 B (0.0%)          |
+| 3      | `buff.dbss`       | 11,239,353 B (89.3%) | 1,343,040 B (10.7%) |
+| 3      | `buffoffset.dbss` | 537,236 B (100.0%)   | 0 B (0.0%)          |
 | 2      | `buff.dbss`       | 11,103,457 B (89.2%) | 1,339,350 B (10.8%) |
 | 2      | `buffoffset.dbss` | 446,470 B (100.0%)   | 0 B (0.0%)          |
 | 1      | `buff.dbss`       | 8,956,688 B (89.0%)  | 1,105,915 B (11.0%) |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 3             | `e6ed09a49f83`  |
 | 3537   | Layout 3             | `e6ed09a49f83`  |
 | 3483   | Layout 3             | `e6ed09a49f83`  |
 | 3482   | Layout 3             | `e6ed09a49f83`  |
@@ -605,7 +606,7 @@ The block starts at the end of the name string.
 | `+0x7E` | u8      | unknown_7e      | In the `itemenchant.dbss` `+0x0B` place; `1` in 44,588 rows (client 3464) |
 | `+0x7F` | u8      | unknown_7f      | `itemenchant.dbss` `+0x0C`; always `2`                                |
 | `+0x80` | u8      | unknown_80      | `itemenchant.dbss` `+0x0D`; always `0`                                |
-| `+0x81` | u8      | need_equip_slot | `itemenchant.dbss` `equip_slot`; `46` (no slot) in every row but buff 2078 (`6`) |
+| `+0x81` | u8      | need_equip_slot | `itemenchant.dbss` `equip_slot`; the slot count for none, `46` and `47` from client 3561 on, in every row but buff 2078 (`6`) |
 | `+0x82` | u8      | unknown_82      | `itemenchant.dbss` `+0x0F`; `2` in every row but buff 2078 (`1`)      |
 | `+0x83` | u8      | remove_on_dead  | `1` when dying ends the buff; 33,944 rows                             |
 | `+0x84` | u8      | only_apply_to_character | `1` in 24,541 rows                                            |

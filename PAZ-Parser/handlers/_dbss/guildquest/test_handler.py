@@ -300,5 +300,5 @@ def test_parser_reads_the_rows_with_boss_fields(entry: RewardEntryLayout) -> Non
 def test_a_file_that_fits_no_layout_names_where_each_broke() -> None:
     data = struct.pack("<I", 1) + _row_with_boss(1, [(_SILVER, 1)], [], (0, 0)) + b"\x00"
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 5: .*; Layout 1: 1 bytes follow"):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 6: .*; Layout 1: 1 bytes follow"):
         parse_guildquest_records(data)

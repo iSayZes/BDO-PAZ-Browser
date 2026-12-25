@@ -30,6 +30,7 @@ from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 from _common.quest.reward_entry import (
+    REWARD_ENTRY_180,
     REWARD_ENTRY_182,
     REWARD_ENTRY_186,
     REWARD_ENTRY_LAYOUT_1,
@@ -79,7 +80,8 @@ class RowLayout:
 
 # Newest first.
 LAYOUTS = (
-    RowLayout(5, REWARD_ENTRY_LAYOUT_2, clients=(ClientRange(2923),)),
+    RowLayout(6, REWARD_ENTRY_180, clients=(ClientRange(3561),)),
+    RowLayout(5, REWARD_ENTRY_LAYOUT_2, clients=(ClientRange(2923, 3537),)),
     RowLayout(4, REWARD_ENTRY_182, clients=(ClientRange(2583, 2919),)),
     RowLayout(3, REWARD_ENTRY_186, clients=(ClientRange(2553, 2575),)),
     RowLayout(2, REWARD_ENTRY_LAYOUT_1, clients=(ClientRange(2259, 2545),)),

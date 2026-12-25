@@ -25,7 +25,8 @@ members and left the rest in place:
     186 bytes  2553 to 2575       no edan_pass_open
     182 bytes  2583 to 2919       one i32 (unknown_9c) in place of
                                   family_stat_point and bonus_money_rate
-    178 bytes  2923 on            no battle_pass_point
+    178 bytes  2923 to 3537       no battle_pass_point
+    180 bytes  3561 on            u32 intimacy_character
 
 A list is a u32 count and the entries back to back. A reward group is three
 lists (base, select and season rewards) and an i64, the vendor value of the
@@ -36,7 +37,7 @@ docs/file-formats/dbss/quest_dbss.md.
 from __future__ import annotations
 
 import struct
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, TypedDict
 
 from _common.record_reader import RecordReader
@@ -78,7 +79,9 @@ REWARD_TYPE_NAMES = {
 # Start of the Family Stat Union (`quest.dbss`).
 FAMILY_STAT_OFFSET = 0x67
 
+# intimacy_character is a u16, a u32 from client 3561 on.
 _HEAD = struct.Struct("<IqiiBiIqHi")
+_HEAD_U32_CHARACTER = struct.Struct("<IqiiBiIqIi")
 # The members after the head, up to the family stat union.
 _STAT_FORMAT = "iHBI49s53s"
 _STAT_FIELDS = (
@@ -98,10 +101,11 @@ class RewardEntryLayout:
 
     tail: struct.Struct
     tail_fields: tuple[str, ...]
+    head: struct.Struct = _HEAD
 
     @property
     def size(self) -> int:
-        return _HEAD.size + self.tail.size
+        return self.head.size + self.tail.size
 
 
 def _entry_layout(middle: dict[str, str], has_battle_pass_point: bool) -> RewardEntryLayout:
@@ -118,6 +122,8 @@ REWARD_ENTRY_LAYOUT_1 = _entry_layout({**_POINT_AND_RATE, "edan_pass_open": "H"}
 REWARD_ENTRY_186 = _entry_layout(_POINT_AND_RATE, has_battle_pass_point=True)
 REWARD_ENTRY_182 = _entry_layout({"unknown_9c": "i"}, has_battle_pass_point=True)
 REWARD_ENTRY_LAYOUT_2 = _entry_layout({"unknown_9c": "i"}, has_battle_pass_point=False)
+# Client 3561 on.
+REWARD_ENTRY_180 = replace(REWARD_ENTRY_LAYOUT_2, head=_HEAD_U32_CHARACTER)
 
 
 class RewardEntry(TypedDict):
@@ -187,7 +193,7 @@ def read_reward_entry(reader: RecordReader, layout: RewardEntryLayout = REWARD_E
         item_count,
         intimacy_character,
         intimacy_value,
-    ) = reader.unpack(_HEAD)
+    ) = reader.unpack(layout.head)
     tail: dict[str, Any] = dict.fromkeys(_OPTIONAL_FIELDS) | dict(zip(layout.tail_fields, reader.unpack(layout.tail), strict=True))
     return RewardEntry(
         reward_type=reward_type,

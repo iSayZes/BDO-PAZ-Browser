@@ -54,7 +54,7 @@ _IS_DEBUFF = 0x63
 _REMOVE_ON_DEAD = 0x83
 # The equipment the buff needs, from its `_needEquipType` copy of an
 # itemenchant.dbss equip type: the `equip_type` (0 for none) and the
-# `equip_slot` (46 for none).
+# `equip_slot` (46 for none, 47 from client 3561 on).
 _NEED_EQUIP_TYPE = 0x7A
 _NEED_EQUIP_SLOT = 0x81
 

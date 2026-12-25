@@ -1,4 +1,4 @@
-"""The variable-length parts of an itemenchant.dbss Layout 2 block, read front to back.
+"""The variable-length parts of an itemenchant.dbss Layout 2 or 3 block, read front to back.
 
 Two counted parts move everything after them (itemenchant_dbss.md, Layout 2
 Block):
@@ -12,11 +12,16 @@ Block):
 After the icon come 18 bytes, three UTF-16 strings and the Message Tail.
 `itemenchantbackendtest.dbss` stores each block up to Message Tail `+0x2B`
 (`front_end`), and `itemenchantbackend.dbss` the rest of it.
+
+The offsets are those of Layout 2. A `BlockShape` says how far Layout 3 (client
+3561 on) moves them: it has one more equipment slot, so `extended_slots` is a
+byte longer, and a u32 `character_id`.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 from typing import NamedTuple
 
 from _common.prefixed_string import read_prefixed_at
@@ -48,6 +53,31 @@ _MESSAGE_COUNT = 3
 _FRONT_MESSAGE_TAIL = 0x2B
 
 
+@dataclass(frozen=True)
+class BlockShape:
+    """What a block layout stores in another size than Layout 2."""
+
+    # Bytes of `extended_slots`, one per slot. The same number is the "no slot" value.
+    slot_count: int
+    character_id: struct.Struct
+
+    @property
+    def slot_shift(self) -> int:
+        """How far the fields after `extended_slots` sit from their Layout 2 offset."""
+        return self.slot_count - _LAYOUT_2_SLOTS
+
+    @property
+    def character_shift(self) -> int:
+        """How much further the fields after `character_id` sit."""
+        return self.character_id.size - _LAYOUT_2_CHARACTER_ID_SIZE
+
+
+_LAYOUT_2_SLOTS = 46
+_LAYOUT_2_CHARACTER_ID_SIZE = 2
+SHAPE_2 = BlockShape(_LAYOUT_2_SLOTS, struct.Struct("<H"))
+SHAPE_3 = BlockShape(47, struct.Struct("<I"))
+
+
 class BlockStrings(NamedTuple):
     # The enchantstaticstatus.dbss key; 0 when the item has no enhancement data.
     enchant_key: int
@@ -58,9 +88,9 @@ class BlockStrings(NamedTuple):
     icon_end: int
 
 
-def header_shift(data: bytes, start: int) -> int:
-    """How far the header fields after `unknown_5d` sit from their usual offset."""
-    return _U32(data, start + _UNKNOWN_5D)[0]
+def header_shift(data: bytes, start: int, shape: BlockShape) -> int:
+    """How far the header fields from `unknown_5d` up to `character_id` sit from their Layout 2 offset."""
+    return shape.slot_shift + _U32(data, start + _UNKNOWN_5D + shape.slot_shift)[0]
 
 
 def _skip_list(data: bytes, pos: int, entry_size: int) -> int:
@@ -68,7 +98,7 @@ def _skip_list(data: bytes, pos: int, entry_size: int) -> int:
     return pos + _COUNT_SIZE + entry_size * _U32(data, pos)[0]
 
 
-def read_block_strings(data: bytes, start: int, end: int) -> BlockStrings:
+def read_block_strings(data: bytes, start: int, end: int, shape: BlockShape) -> BlockStrings:
     """Walk the block `[start, end)` from the end of its header to the end of its icon.
 
     The block must lie inside `data`. Raises ValueError when a count runs the
@@ -76,7 +106,7 @@ def read_block_strings(data: bytes, start: int, end: int) -> BlockStrings:
     wrong place.
     """
     try:
-        pos = start + HEADER_END + header_shift(data, start)
+        pos = start + HEADER_END + header_shift(data, start, shape) + shape.character_shift
         pos = _skip_list(data, pos, _ENTRY_SIZE)
         pos = _skip_list(data, pos, _ENTRY_SIZE)
         pos = _skip_list(data, pos + _GAP_SIZE, _VALUE_SIZE)
@@ -103,13 +133,13 @@ def messages_end(data: bytes, icon_end: int, end: int) -> int:
     return pos
 
 
-def front_end(data: bytes, start: int, end: int) -> int:
+def front_end(data: bytes, start: int, end: int, shape: BlockShape) -> int:
     """Where the part of the block at `start` that `itemenchantbackendtest.dbss` stores ends.
 
     `end` bounds the walk: the block end, or the file end when only the front
     part is stored. Raises ValueError when the walk runs past it.
     """
-    strings = read_block_strings(data, start, end)
+    strings = read_block_strings(data, start, end, shape)
     front = messages_end(data, strings.icon_end, end) + _FRONT_MESSAGE_TAIL
     if front > end:
         raise ValueError(f"block at 0x{start:X}: the Message Tail runs past its end")

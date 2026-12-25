@@ -1,20 +1,56 @@
+"""`pet.dbss`, `petgrade.dbss` and their offset companions.
+
+    pet.dbss: u32 count | count x (pet_id | header | icon path | 94-byte footer)
+    header = pet_id | 30 bytes, the last 8 the length of the icon path
+
+`pet_id` is a character key: a u32 from client 3561 on (Layout 2), a u16
+before (Layout 1). Full layouts in docs/file-formats/dbss/pet_dbss.md.
+"""
+
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import parse_bare_offset_rows, parse_bare_u32_offset_rows
 
 
-_PET_HEADER_SIZE = 32
+_FILE_NAME = "pet.dbss"
+# The header after pet_id: variant to unknown_06, then max_level to icon_path_len.
+_PET_HEADER = struct.Struct("<BBBBBiiHBIHQ")
 _PET_FOOTER_SIZE = 94
 _PETGRADE_HEADER_SIZE = 4
 _PETGRADE_RECORD_SIZE = 12
+
+
+@dataclass(frozen=True)
+class PetLayout:
+    """One documented record. `number` is its Layout N in the doc."""
+
+    number: int
+    pet_id: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+    @property
+    def header_size(self) -> int:
+        return self.pet_id.size + _PET_HEADER.size
+
+
+# Newest first.
+PET_LAYOUTS = (
+    PetLayout(2, struct.Struct("<I"), (ClientRange(3561),)),
+    PetLayout(1, struct.Struct("<H"), (ClientRange(1685, 3537),)),
+)
+
 # Each petgrade.dbss offset points past the record's 4-byte key prefix.
 _PETGRADE_KEY_PREFIX_SIZE = 4
 
 
 def parse_petoffset_records(data: bytes) -> list[dict]:
-    """The offset rows; the u16 size and the zero u16 after it read as one u32."""
+    """The offset rows; before client 3561 the u16 size and the zero u16 after it read as one u32."""
     return [
         {"pet_id": row.entry_id, "data_offset": row.offset, "data_size": row.size}
         for row in parse_bare_offset_rows(data)
@@ -106,20 +142,20 @@ def build_petgrade_map(data: bytes | None) -> dict[tuple[int, int], int]:
     }
 
 
-def _read_icon_path(block: bytes, icon_len: int) -> str:
-    start = _PET_HEADER_SIZE
+def _read_icon_path(block: bytes, start: int, icon_len: int) -> str:
     end = start + icon_len
     if end > len(block):
         raise ValueError("pet record icon path exceeds record size")
     return block[start:end].decode("ascii", errors="replace")
 
 
-def _parse_pet_header(block: bytes) -> dict:
-    """The 32 bytes before the icon path; names follow the Pet_Table sheet (see the doc)."""
-    pet_id, variant, species, unknown_04, tier, unknown_06 = struct.unpack_from("<HBBBBB", block, 0)
-    max_level, max_hunger, exp_key, is_indexed, default_action_index, change_look_key, icon_path_len = (
-        struct.unpack_from("<iiHBIHQ", block, 0x07)
-    )
+def _parse_pet_header(block: bytes, layout: PetLayout) -> dict:
+    """The fields before the icon path; names follow the Pet_Table sheet (see the doc)."""
+    (pet_id,) = layout.pet_id.unpack_from(block, 0)
+    (
+        variant, species, unknown_04, tier, unknown_06,
+        max_level, max_hunger, exp_key, is_indexed, default_action_index, change_look_key, icon_path_len,
+    ) = _PET_HEADER.unpack_from(block, layout.pet_id.size)
     return {
         "pet_id": pet_id,
         "pet_id_hex": f"0x{pet_id:04X}",
@@ -166,14 +202,16 @@ def _parse_pet_footer(footer: bytes) -> dict:
     }
 
 
-def _parse_pet_payload(row: int, offset_record: dict, block: bytes, grade_map: dict[tuple[int, int], int]) -> dict:
-    if len(block) < _PET_HEADER_SIZE + _PET_FOOTER_SIZE:
+def _parse_pet_payload(
+    row: int, offset_record: dict, block: bytes, grade_map: dict[tuple[int, int], int], layout: PetLayout
+) -> dict:
+    if len(block) < layout.header_size + _PET_FOOTER_SIZE:
         raise ValueError(f"pet record {row} is too small")
 
-    header = _parse_pet_header(block)
+    header = _parse_pet_header(block, layout)
     icon_path_len = header["icon_path_len"]
-    icon_path = _read_icon_path(block, icon_path_len)
-    footer_start = _PET_HEADER_SIZE + icon_path_len
+    icon_path = _read_icon_path(block, layout.header_size, icon_path_len)
+    footer_start = layout.header_size + icon_path_len
     footer_end = footer_start + _PET_FOOTER_SIZE
     if footer_end > len(block):
         raise ValueError(f"pet record {row} footer exceeds record size")
@@ -190,6 +228,16 @@ def _parse_pet_payload(row: int, offset_record: dict, block: bytes, grade_map: d
 
 
 def parse_pet_records(data: bytes, offset_data: bytes, grade_data: bytes | None = None) -> list[dict]:
+    """Every pet by ID, read with the first layout, in client order, that fits.
+
+    Raises ValueError, naming where each layout broke, when none does.
+    """
+    return parse_with_layouts(
+        PET_LAYOUTS, _FILE_NAME, lambda layout: _parse_pets(data, offset_data, grade_data, layout)
+    )
+
+
+def _parse_pets(data: bytes, offset_data: bytes, grade_data: bytes | None, layout: PetLayout) -> list[dict]:
     records: list[dict] = []
     offsets = parse_petoffset_records(offset_data)
     grade_map = build_petgrade_map(grade_data)
@@ -197,13 +245,15 @@ def parse_pet_records(data: bytes, offset_data: bytes, grade_data: bytes | None 
     for row, offset_record in enumerate(offsets):
         data_offset = offset_record["data_offset"]
         data_size = offset_record["data_size"]
-        prefix_offset = data_offset - 2
+        prefix_offset = data_offset - layout.pet_id.size
         if prefix_offset < 0 or data_offset + data_size > len(data):
             raise ValueError(f"pet record {row} exceeds file size")
 
-        prefix_pet_id = struct.unpack_from("<H", data, prefix_offset)[0]
+        (prefix_pet_id,) = layout.pet_id.unpack_from(data, prefix_offset)
         block = data[data_offset:data_offset + data_size]
-        record = _parse_pet_payload(row, offset_record, block, grade_map)
+        record = _parse_pet_payload(row, offset_record, block, grade_map, layout)
+        if prefix_pet_id != record["pet_id"]:
+            raise ValueError(f"pet record {row} has key prefix {prefix_pet_id} and pet_id {record['pet_id']}")
         record["prefix_pet_id"] = prefix_pet_id
         record["pet_id_match"] = prefix_pet_id == record["pet_id"] == offset_record["pet_id"]
         records.append(record)

@@ -14,25 +14,19 @@ from tests.framework import (
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
 
 from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
-from _common.pabr_offset import parse_bare_u32_offset_rows
-from _common.quest.dialog import dialog_key
+from _common.quest.dialog_key import DIALOG_KEY_U16, DIALOG_KEY_U32, DialogKeyLayout, bare_dialog_offset_rows, dialog_key
 from _dbss.itemexchangebynpc.parser import FILE_NAME as EXCHANGE_FILE, parse_itemexchangebynpc_records
 from .parser import FILE_NAME, OFFSET_FILE, parse_displayexchangeitemnpc_records
 
 
 _COUNT_OFFSET = 0
 _COUNT_SIZE = 4
-_OFFSET_ROW_SIZE = 12
-# npc_character_key and dialog_index, before the list count
-_ROW_HEAD_SIZE = 4
-# the list count, and the key pair again after the list
-_ROW_FIXED_SIZE = _ROW_HEAD_SIZE + 8 + 4
+_LIST_COUNT_SIZE = 8
 _EXCHANGE_KEY_SIZE = 2
 # Quina in Altinova, the NPC whose single exchange dialog has a row since client 1784.
 _QUINA = 44010
@@ -72,7 +66,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["dialog_key", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
-        DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
     ],
 )
 
@@ -133,19 +126,21 @@ def test_exchange_lines_follow_the_keys(display_exchange_result: HandlerResult) 
 def test_offset_rows_point_past_the_key_pair() -> None:
     """Each index row starts at a row's list count and covers the rest of the row."""
     records = parse_displayexchangeitemnpc_records(load_binary_fixture(FILE_NAME))
+    layout, rows = bare_dialog_offset_rows(load_binary_fixture(OFFSET_FILE))
     expected = {}
     row_start = _COUNT_SIZE
     for r in records:
-        row_size = _ROW_FIXED_SIZE + r["item_exchange_count"] * _EXCHANGE_KEY_SIZE
+        list_size = _LIST_COUNT_SIZE + r["item_exchange_count"] * _EXCHANGE_KEY_SIZE
+        size = list_size + layout.record_key.size
         key = dialog_key(r["npc_character_key"], r["dialog_index"])
-        expected[key] = (row_start + _ROW_HEAD_SIZE, row_size - _ROW_HEAD_SIZE)
-        row_start += row_size
-    rows = parse_bare_u32_offset_rows(load_binary_fixture(OFFSET_FILE))
+        expected[key] = (row_start + layout.key.size, size)
+        row_start += layout.key.size + size
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    row = struct.pack("<HHQ3HHH", _QUINA, 1, 3, 16, 17, 18, _QUINA, 1)
+@pytest.mark.parametrize("keys", [DIALOG_KEY_U16, DIALOG_KEY_U32], ids=["layout1", "layout2"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(keys: DialogKeyLayout) -> None:
+    row = keys.key.pack(_QUINA, 1) + struct.pack("<Q3H", 3, 16, 17, 18) + keys.record_key.pack(_QUINA, 1)
     data = struct.pack("<I", 1) + row
     record = parse_displayexchangeitemnpc_records(data)[0]
     assert record["npc_character_key"] == _QUINA

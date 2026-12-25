@@ -28,8 +28,8 @@ FILE_NAME = "buffsimply.bss"
 # | u8 is_debuff | u32 unknown_12_ref | u8 remove_on_dead | u8 is_shown
 # | u32 unknown_18 | u32 icon_ref
 # The bytes from need_equip_type to unknown_0c copy the buff.dbss
-# `_needEquipType`, an itemenchant.dbss equip type; 46 is the `equip_slot` of
-# no slot. unknown_12_ref is a string-table index like icon_ref (the client
+# `_needEquipType`, an itemenchant.dbss equip type; 46 (47 from client 3561 on)
+# is the `equip_slot` of no slot. unknown_12_ref is a string-table index like icon_ref (the client
 # 1784 reader reads both with its 8-bit string reader).
 _AFTER_BUFF_ID = "B2xBBBxBBIBIBBII"
 

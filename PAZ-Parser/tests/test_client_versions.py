@@ -36,17 +36,20 @@ from _bss.instancefieldrank.layouts import LAYOUTS as INSTANCEFIELDRANK_LAYOUTS
 from _bss.itemexchangesource.parser import LAYOUTS as ITEMEXCHANGESOURCE_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
-from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
-from _bss.manufacture.parser import LAYOUTS as MANUFACTURE_LAYOUTS
 from _bss.mansionpartinfo.parser import LAYOUTS as MANSIONPARTINFO_LAYOUTS
+from _bss.manufacture.parser import LAYOUTS as MANUFACTURE_LAYOUTS
+from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.midiinstrument.parser import LAYOUTS as MIDIINSTRUMENT_LAYOUTS
+from _bss.npcsimply.parser import LAYOUTS as NPCSIMPLY_LAYOUTS
 from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
+from _bss.questnpc.parser import LAYOUTS as QUESTNPC_LAYOUTS
 from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
+from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
 from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
@@ -63,6 +66,7 @@ from _dbss.characterspawntype.parser import LAYOUTS as CHARACTERSPAWNTYPE_LAYOUT
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
 from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
+from _dbss.displayexchangeitemnpc.parser import LAYOUTS as DISPLAYEXCHANGEITEMNPC_LAYOUTS
 from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_LAYOUTS
 from _dbss.enchantstaticstatus.parser import LAYOUTS as ENCHANTSTATICSTATUS_LAYOUTS
 from _dbss.familyskill.parser import LAYOUTS as FAMILYSKILL_LAYOUTS
@@ -81,6 +85,8 @@ from _dbss.instancefieldreward.parser import LAYOUTS as INSTANCEFIELDREWARD_LAYO
 from _dbss.instancefieldscript.parser import LAYOUTS as INSTANCEFIELDSCRIPT_LAYOUTS
 from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
+from _dbss.itemenchantbackend.layout import LAYOUTS as ITEMENCHANTBACKEND_LAYOUTS
+from _dbss.itemenchantbackendtest.parser import LAYOUTS as ITEMENCHANTBACKENDTEST_LAYOUTS
 from _dbss.itemmesh.parser import LAYOUTS as ITEMMESH_LAYOUTS
 from _dbss.itemscore.parser import LAYOUTS as ITEMSCORE_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
@@ -92,6 +98,7 @@ from _dbss.minigamefindtool.parser import LAYOUTS as MINIGAMEFINDTOOL_LAYOUTS
 from _dbss.minigamereward.parser import LAYOUTS as MINIGAMEREWARD_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
 from _dbss.personalmonsterposition.parser import LAYOUTS as PERSONALMONSTERPOSITION_LAYOUTS
+from _dbss.pet.parser import PET_LAYOUTS
 from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
@@ -126,6 +133,7 @@ class _TriedLayout:
 
 _TRIED_LAYOUTS = (_TriedLayout(3, _LIVE), _TriedLayout(2, _OLD), _TriedLayout(1, ()))
 _HANDLER_LAYOUTS = {
+    "acceptquest.bss": QUESTNPC_LAYOUTS,
     "alchemystatdata.bss": ALCHEMY_MASTERY.layouts,
     "audioinfo.bss": AUDIOINFO_LAYOUTS,
     "autoquest.bss": AUTOQUEST_LAYOUTS,
@@ -160,6 +168,7 @@ _HANDLER_LAYOUTS = {
     "mansionpartinfo.bss": MANSIONPARTINFO_LAYOUTS,
     "manufacture.bss": MANUFACTURE_LAYOUTS,
     "midiinstrument.bss": MIDIINSTRUMENT_LAYOUTS,
+    "npcsimply.bss": NPCSIMPLY_LAYOUTS,
     "plantexchangegroup.bss": PLANTEXCHANGEGROUP_LAYOUTS,
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "regioninfo.bss": REGIONINFO_LAYOUTS,
@@ -172,6 +181,7 @@ _HANDLER_LAYOUTS = {
     "workertradeitem.bss": WORKERTRADE_LAYOUTS,
     "workertrademainnode.bss": WORKERTRADE_LAYOUTS,
     "yachtgameboardinfo.bss": YACHTGAMEBOARDINFO_LAYOUTS,
+    "{x}_{y}.bss": SPAWNPLACEMENTFIELDGRID_LAYOUTS,
     "actionexp.dbss": ACTIONEXP_LAYOUTS,
     "alchemystonechange.dbss": ALCHEMYSTONECHANGE_LAYOUTS,
     "attendance.dbss": ATTENDANCE_LAYOUTS,
@@ -183,6 +193,7 @@ _HANDLER_LAYOUTS = {
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
     "collect.dbss": COLLECT_LAYOUTS,
     "cultivationweather.dbss": CULTIVATIONWEATHER_LAYOUTS,
+    "displayexchangeitemnpc.dbss": DISPLAYEXCHANGEITEMNPC_LAYOUTS,
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "enchantstaticstatus.dbss": ENCHANTSTATICSTATUS_LAYOUTS,
     "familyskill.dbss": FAMILYSKILL_LAYOUTS,
@@ -202,6 +213,8 @@ _HANDLER_LAYOUTS = {
     "instancefieldscript.dbss": INSTANCEFIELDSCRIPT_LAYOUTS,
     "intimacyrelation.dbss": INTIMACYRELATION_LAYOUTS,
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
+    "itemenchantbackend.dbss": ITEMENCHANTBACKEND_LAYOUTS,
+    "itemenchantbackendtest.dbss": ITEMENCHANTBACKENDTEST_LAYOUTS,
     "itemmesh.dbss": ITEMMESH_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "itemtradegrouptonpc.dbss": ITEMTRADEGROUPTONPC_LAYOUTS,
@@ -212,6 +225,7 @@ _HANDLER_LAYOUTS = {
     "minigamereward.dbss": MINIGAMEREWARD_LAYOUTS,
     "pcgrowth.dbss": PCGROWTH_LAYOUTS,
     "personalmonsterposition.dbss": PERSONALMONSTERPOSITION_LAYOUTS,
+    "pet.dbss": PET_LAYOUTS,
     "petchangelook.dbss": PETCHANGELOOK_LAYOUTS,
     "petexp.dbss": PETEXP_LAYOUTS,
     "plantzone.dbss": PLANTZONE_LAYOUTS,

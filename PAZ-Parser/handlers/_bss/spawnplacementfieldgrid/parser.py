@@ -6,7 +6,8 @@
     fileinfo.bss       PABR | (u16 cell_x | u16 cell_z) up to table_start | string table | trailer
 
 The string table is empty in every file of client 3482. A spawn is a
-variable-size record: a character key only when `has_character` is 1, then
+variable-size record: a character key only when `has_character` is 1 (a u32
+from client 3561 on, a u16 before), then
 counted waypoint, index position and spawn condition lists. Layouts in
 docs/file-formats/bss/x_y_bss.md, fieldgridinfo_bss.md and fileinfo_bss.md.
 """
@@ -14,7 +15,9 @@ docs/file-formats/bss/x_y_bss.md, fieldgridinfo_bss.md and fileinfo_bss.md.
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PABR_MAGIC
 from _common.pabr_strings import TRAILER_SIZE, U32_SIZE, read_string_table, string_table_start
 from _common.record_reader import RecordReader
@@ -35,6 +38,7 @@ _PAIR = struct.Struct("<HH")
 _SQUARE_HEAD = struct.Struct("<HHI")
 _U8 = struct.Struct("<B")
 _U16 = struct.Struct("<H")
+_U32 = struct.Struct("<I")
 
 # (record key, struct code) runs of the spawn record, split where a variable part follows.
 _KEY_TO_CHARACTER_FLAG = (
@@ -125,9 +129,27 @@ def _read_list(reader: RecordReader, count: int, run: tuple[struct.Struct, tuple
     return [_read(reader, run) for _ in range(count)]
 
 
-def _read_spawn(reader: RecordReader) -> dict:
+@dataclass(frozen=True)
+class CellLayout:
+    """One documented cell file. `number` is its Layout N in x_y_bss.md."""
+
+    number: int
+    character_key: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+
+# Newest first.
+LAYOUTS = (
+    CellLayout(2, _U32, (ClientRange(3561),)),
+    CellLayout(1, _U16, (ClientRange(805, 3537),)),
+)
+
+
+def _read_spawn(reader: RecordReader, character_key: struct.Struct) -> dict:
     spawn = _read(reader, _HEAD_RUN)
-    spawn["character_key"] = reader.unpack(_U16)[0] if spawn["has_character"] == 1 else None
+    spawn["character_key"] = reader.unpack(character_key)[0] if spawn["has_character"] == 1 else None
     spawn.update(_read(reader, _BODY_RUN))
     spawn["waypoints"] = _read_list(reader, spawn["waypoint_count"], _WAYPOINT_RUN)
     spawn.update(_read(reader, _TAIL_RUN))
@@ -160,13 +182,17 @@ def parse_cell_spawns(data: bytes, file_name: str) -> list[dict]:
     string table, or a non-empty string table.
     """
     rows_end = _rows_end(data, file_name)
+    return parse_with_layouts(LAYOUTS, file_name, lambda layout: _cell_spawns(data, rows_end, file_name, layout))
+
+
+def _cell_spawns(data: bytes, rows_end: int, file_name: str, layout: CellLayout) -> list[dict]:
     spawns: list[dict] = []
     pos = _MAGIC_SIZE
     while pos < rows_end:
         reader = RecordReader(data, pos, rows_end, f"{file_name} square at 0x{pos:X}")
         grid_x, grid_z, spawn_count = reader.unpack(_SQUARE_HEAD)
         for _ in range(spawn_count):
-            spawn = _read_spawn(reader)
+            spawn = _read_spawn(reader, layout.character_key)
             spawns.append({"grid_x": grid_x, "grid_z": grid_z, **spawn})
         pos = reader.pos
     return spawns

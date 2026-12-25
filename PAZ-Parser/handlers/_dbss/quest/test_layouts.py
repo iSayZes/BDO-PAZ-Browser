@@ -8,9 +8,10 @@ from typing import Any
 import pytest
 
 from bdo_models import PazEntry
-from _common.quest.reward_entry import FAMILY_STAT_OFFSET, REWARD_FAMILY_STAT, REWARD_ITEM
+from _common.quest.dialog_key import split_dialog_key
+from _common.quest.reward_entry import REWARD_FAMILY_STAT, REWARD_ITEM, RewardEntryLayout
 
-from .fields import EntryList, Fixed, LinkGroups, QuestPart, Rewards, TextLists, Texts, ValueList
+from .fields import DialogKeys, EntryList, Fixed, LinkGroups, QuestPart, Rewards, TextLists, Texts, ValueList
 from .handler import QuestDbssHandler, quest_offset_handler
 from .layouts import LAYOUTS, QuestLayout
 from .parser import build_quest_icon_index, build_quest_index, parse_quest_record
@@ -19,7 +20,9 @@ from .parser import build_quest_icon_index, build_quest_index, parse_quest_recor
 _FOLDER = "gamecommondata/binary"
 _NO_LIFE_SKILL = 15
 _NO_STAT = 16
-_CHARACTER_STAT_OFFSET = 0x36
+# Past the 2016 members at the front of a Reward Entry.
+_CHARACTER_STAT_AFTER_HEAD = 0x0B
+_FAMILY_STAT_AFTER_HEAD = 0x3C
 _HP_TYPE = 2
 _HP_OFFSET = 0x0C
 _HP = 40.0
@@ -64,22 +67,23 @@ def _counted(entries: list[bytes]) -> bytes:
     return struct.pack("<I", len(entries)) + b"".join(entries)
 
 
-def _entry(size: int, reward_type: int, *, item_key: int = 0, item_count: int = 0, hp: float = 0.0) -> bytes:
-    """One Reward Entry of `size` bytes; `hp` sets an HP Family stat."""
-    head = struct.pack("<IqiiBiIqHi", reward_type, 0, 0, 0, _NO_LIFE_SKILL, 0, item_key, item_count, 0, 0)
-    entry = bytearray(head + bytes(size - len(head)))
-    struct.pack_into("<I", entry, _CHARACTER_STAT_OFFSET, _NO_STAT)
-    struct.pack_into("<I", entry, FAMILY_STAT_OFFSET, _HP_TYPE if hp else _NO_STAT)
-    struct.pack_into("<f", entry, FAMILY_STAT_OFFSET + _HP_OFFSET, hp)
+def _entry(layout: RewardEntryLayout, reward_type: int, *, item_key: int = 0, item_count: int = 0, hp: float = 0.0) -> bytes:
+    """One Reward Entry; `hp` sets an HP Family stat."""
+    head = layout.head.pack(reward_type, 0, 0, 0, _NO_LIFE_SKILL, 0, item_key, item_count, 0, 0)
+    entry = bytearray(head + bytes(layout.tail.size))
+    family_stat = len(head) + _FAMILY_STAT_AFTER_HEAD
+    struct.pack_into("<I", entry, len(head) + _CHARACTER_STAT_AFTER_HEAD, _NO_STAT)
+    struct.pack_into("<I", entry, family_stat, _HP_TYPE if hp else _NO_STAT)
+    struct.pack_into("<f", entry, family_stat + _HP_OFFSET, hp)
     return bytes(entry)
 
 
-def _rewards(size: int) -> bytes:
+def _rewards(layout: RewardEntryLayout) -> bytes:
     """An item and a Family stat, one item to pick, one season item, then the vendor value."""
     return b"".join((
-        _counted([_entry(size, REWARD_ITEM, item_key=55, item_count=1), _entry(size, REWARD_FAMILY_STAT, hp=_HP)]),
-        _counted([_entry(size, REWARD_ITEM, item_key=184, item_count=2)]),
-        _counted([_entry(size, REWARD_ITEM, item_key=56467, item_count=1)]),
+        _counted([_entry(layout, REWARD_ITEM, item_key=55, item_count=1), _entry(layout, REWARD_FAMILY_STAT, hp=_HP)]),
+        _counted([_entry(layout, REWARD_ITEM, item_key=184, item_count=2)]),
+        _counted([_entry(layout, REWARD_ITEM, item_key=56467, item_count=1)]),
         struct.pack("<q", 1500),
     ))
 
@@ -94,6 +98,8 @@ def _part(part: QuestPart, values: dict[str, Any], position: int) -> bytes:
     match part:
         case Fixed():
             return _fixed(part, values, position)
+        case DialogKeys():
+            return b"".join(struct.pack("<IH", *split_dialog_key(values[name])) for name in part.names)
         case Texts():
             return b"".join(_text(values.get(name, name), wide=part.wide) for name in part.names)
         case TextLists():
@@ -109,7 +115,7 @@ def _part(part: QuestPart, values: dict[str, Any], position: int) -> bytes:
                 for group in values[part.name]
             ])
         case Rewards():
-            return _rewards(part.entry.size)
+            return _rewards(part.entry)
     raise TypeError(part)
 
 

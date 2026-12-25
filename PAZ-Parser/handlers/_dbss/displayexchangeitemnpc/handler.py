@@ -19,8 +19,8 @@ from _common.character_link import (
 from _common.html import Column, e, error, html_list_cell, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
-from _common.pabr_offset import parse_bare_u32_offset_rows
-from _common.quest.dialog import dialog_cell, dialog_key, dialog_name
+from _common.quest.dialog import dialog_cell, dialog_name
+from _common.quest.dialog_key import bare_dialog_offset_rows, dialog_key
 from _dbss.itemexchangebynpc.exchange import exchange_cell, exchange_text, exchanges_by_key
 from _dbss.itemexchangebynpc.parser import FILE_NAME as EXCHANGE_FILE
 from .parser import FILE_NAME, parse_displayexchangeitemnpc_records
@@ -38,7 +38,7 @@ def display_exchange_item_npc_offset_handler() -> OffsetTableHandler:
             offset_column("data_offset", "dataOffset"),
             size_column("data_size", "size"),
         ],
-        offset_records(parse_bare_u32_offset_rows, "dialog_key", "data_offset", "data_size"),
+        offset_records(lambda data: bare_dialog_offset_rows(data)[1], "dialog_key", "data_offset", "data_size"),
     )
 
 

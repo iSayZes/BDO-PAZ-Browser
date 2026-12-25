@@ -1,4 +1,4 @@
-"""Both documented block layouts read back from a small built file and its offset file."""
+"""The documented block layouts read back from a small built file and its offset file."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import pytest
 
 from bdo_preview import set_handler_client
 from .contents_event import CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX, NO_CONTENTS_EVENT
+from .layout_2 import SHAPE_2, SHAPE_3, BlockShape
 from .parser import (
     build_character_item_index,
     build_customized_item_box_index,
@@ -27,6 +28,8 @@ _ICON = "New_Icon/06_PC_EquipItem/00_Common/01_Weapon/00010011.dds"
 _SECOND_STRING = "ITEM_BIC_HIT_1"
 _SKILL_KEY = 0x1234
 _CHARACTER = 2053
+# Above 16 bits, which only Layout 3 can hold.
+_WIDE_CHARACTER = 70_001
 _CUSTOMIZED_ITEM = 7
 # Three days, as the Inventory 30% DC Coupon stores (itemenchant_dbss.md).
 _EXPIRATION_MINUTES = 4_320
@@ -91,10 +94,11 @@ def _layout_1_block(key: int) -> bytes:
     ))
 
 
-def _layout_2_block(key: int) -> bytes:
-    """A Layout 2 block with empty lists and no `unknown_5d` bytes, up to its crystal group."""
+def _shaped_block(key: int, shape: BlockShape, equip_slot: int, character: int) -> bytes:
+    """A Layout 2 or 3 block with empty lists and no `unknown_5d` bytes, up to its crystal group."""
     header = bytearray(0xD4)
     struct.pack_into("<I", header, 0x00, key)
+    header[0x0E] = equip_slot
     struct.pack_into("<i", header, 0x3F, _SALE_FIELDS["weight"])
     header[0x4B] = 1  # for_trade
     struct.pack_into("<qq", header, 0x6E, _SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"])
@@ -102,14 +106,27 @@ def _layout_2_block(key: int) -> bytes:
     header[0xA4] = 1  # is_cash
     header[0xA7] = _SALE_FIELDS["guild_stock_level"]
     header[0xC4] = 1  # personal_trade
+    # The slot list follows +0x10 in the header and +0x2B in the tail.
+    after_character = 0xAA + 2
+    header[0xAA:after_character] = shape.character_id.pack(character)
+    header[0x10:0x10 + 46] = bytes([shape.slot_count]) * shape.slot_count
     message_tail = bytearray(91)
     message_tail[0x11] = 1  # is_removable
+    message_tail[0x2B:0x2B + 46] = b"\x78" * shape.slot_count
     return b"".join((
         header, struct.pack("<IIII", 0, 0, 0, 0),
         struct.pack("<I", _ENCHANT_KEY), _str16(_NAME), _str8(_ICON),
         bytes(0x12), _str16(""), _str16(""), _str16(""), message_tail,
         struct.pack("<IH", key, 0xFFFF),
     ))
+
+
+def _layout_2_block(key: int) -> bytes:
+    return _shaped_block(key, SHAPE_2, equip_slot=46, character=_CHARACTER)
+
+
+def _layout_3_block(key: int) -> bytes:
+    return _shaped_block(key, SHAPE_3, equip_slot=47, character=_WIDE_CHARACTER)
 
 
 def _files(blocks: list[tuple[int, bytes]]) -> tuple[bytes, bytes]:
@@ -141,21 +158,30 @@ def test_layout_1_items_read_with_the_meanings_of_layout_2() -> None:
     assert (item["do_apply_directly"], item["expiration_minutes"]) == (True, _EXPIRATION_MINUTES)
 
 
-def test_both_layouts_give_the_same_fields_in_the_same_order() -> None:
+def test_the_layouts_give_the_same_fields_in_the_same_order() -> None:
+    (layout_1,) = parse_itemenchant_records(*_layout_1_files())
+    for build in (_layout_2_block, _layout_3_block):
+        (item,) = parse_itemenchant_records(*_files([(_ITEM, build(_ITEM))]))
+
+        assert list(layout_1) == list(item)
+        assert (item["equip_slot"], item["contents_event_type"]) == (NO_SLOT, NO_CONTENTS_EVENT)
+        assert (item["enchant_key"], item["name_kr"]) == (_ENCHANT_KEY, _NAME)
+        # Stored 0: applies on use, never expires.
+        assert (item["do_apply_directly"], item["expiration_minutes"]) == (False, None)
+
+
+def test_layout_3_items_hold_a_character_id_above_16_bits() -> None:
+    index = build_character_item_index(*_files([(_ITEM, _layout_3_block(_ITEM))]))
+
+    assert index == {_WIDE_CHARACTER: _ITEM}
+
+
+def test_the_layouts_read_the_price_weight_and_trade_fields() -> None:
     (layout_1,) = parse_itemenchant_records(*_layout_1_files())
     (layout_2,) = parse_itemenchant_records(*_files([(_ITEM, _layout_2_block(_ITEM))]))
+    (layout_3,) = parse_itemenchant_records(*_files([(_ITEM, _layout_3_block(_ITEM))]))
 
-    assert list(layout_1) == list(layout_2)
-    assert layout_2["contents_event_type"] == NO_CONTENTS_EVENT
-    # Stored 0: applies on use, never expires.
-    assert (layout_2["do_apply_directly"], layout_2["expiration_minutes"]) == (False, None)
-
-
-def test_both_layouts_read_the_price_weight_and_trade_fields() -> None:
-    (layout_1,) = parse_itemenchant_records(*_layout_1_files())
-    (layout_2,) = parse_itemenchant_records(*_files([(_ITEM, _layout_2_block(_ITEM))]))
-
-    for item in (layout_1, layout_2):
+    for item in (layout_1, layout_2, layout_3):
         assert {field: item[field] for field in _SALE_FIELDS} == _SALE_FIELDS
 
 
@@ -173,7 +199,7 @@ def test_layout_1_files_feed_the_lookup_indexes() -> None:
 def test_a_block_with_a_byte_too_many_names_where_each_layout_broke() -> None:
     data, offsets = _files([(_ITEM, _layout_1_block(_ITEM) + b"\x00")])
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 1: .*before the block end"):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 2: .*; Layout 1: .*before the block end"):
         parse_itemenchant_records(data, offsets)
 
 
@@ -181,5 +207,5 @@ def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
     data, offsets = _files([(_ITEM, bytes(64))])
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_itemenchant_records(data, offsets)

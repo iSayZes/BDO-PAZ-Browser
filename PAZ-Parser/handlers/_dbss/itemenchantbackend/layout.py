@@ -3,7 +3,9 @@
 A block holds six counted lists and three strings, so every field after the
 first list moves with the counts before it. `read_block` walks them all and
 checks that the walk ends at the packed key and crystal group the block ends
-with. The offsets below are the ones in a block whose lists are empty.
+with. The offsets below are the ones of Layout 1 in a block whose lists are
+empty. Layout 2 (client 3561 on) has one more equipment slot, which moves
+everything from `item_access_level` on by a byte.
 """
 
 from __future__ import annotations
@@ -11,7 +13,30 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
+from _common.client_versions import ClientRange
 from _common.prefixed_string import read_prefixed_at
+
+
+@dataclass(frozen=True)
+class BackendLayout:
+    """One documented block. `number` is its Layout N in the doc."""
+
+    number: int
+    # Where `item_access_level` starts.
+    head_at: int
+    # Bytes per entry of the character list at `+0xCE`: a character ID and a
+    # number, both u16 in Layout 1 and u32 in Layout 2.
+    character_entry_size: int
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+
+# Newest first.
+LAYOUTS = (
+    BackendLayout(2, 0x30, 8, (ClientRange(3561),)),
+    BackendLayout(1, 0x2F, 4, (ClientRange(3412, 3537),)),
+)
 
 
 @dataclass(frozen=True)
@@ -57,9 +82,8 @@ _U8 = struct.Struct("<B").unpack_from
 _U32 = struct.Struct("<I").unpack_from
 _U64 = struct.Struct("<Q").unpack_from
 
-# `+0x2F` to `+0x9A`: the access level, price fields and three unknown i64.
+# From `BackendLayout.head_at`, 107 bytes: the access level, price fields and three unknown i64.
 _HEAD = struct.Struct("<B6iqqqqqiiqH24x")
-_HEAD_AT = 0x2F
 _COUNT32 = 4
 _COUNT64 = 8
 _JEWEL_NEED_ITEM = struct.Struct("<I4xq")
@@ -68,7 +92,7 @@ _MIDDLE = struct.Struct("<BBiBq4xhBBB4x4x")
 _POPUP_RESULT_ITEM = struct.Struct("<qI")
 _UNKNOWN_C6_SIZE = 8
 _LIST_VALUE_SIZE = 4
-# `unknown_d6` to `unknown_f8`, after the u32 list at `+0xCE`.
+# `unknown_d6` to `unknown_f8`, after the character list at `+0xCE`.
 _LATE = struct.Struct("<H7xBBiqiBB4xBx")
 # `unknown_101` to `fairy_feed_key`, after the u32 list at `+0xF9`.
 _FAIRY_FEED_KEY_AT = 0x0C
@@ -87,23 +111,23 @@ def _counted(data: bytes, pos: int, count_size: int, entry_size: int, end: int) 
     return count, start
 
 
-def read_block(data: bytes, start: int, end: int) -> BackendBlock:
+def read_block(data: bytes, start: int, end: int, layout: BackendLayout) -> BackendBlock:
     """Walk the block `[start, end)`.
 
     Raises ValueError when a count or string runs past the block, or the walk
     does not end 6 bytes before `end`, where the key and crystal group sit.
     """
     try:
-        return _read(data, start, end)
+        return _read(data, start + layout.head_at, end, layout.character_entry_size)
     except struct.error as error:
         raise ValueError(f"block at 0x{start:X}: a field runs past the data") from error
 
 
-def _read(data: bytes, start: int, end: int) -> BackendBlock:
+def _read(data: bytes, head: int, end: int, character_entry_size: int) -> BackendBlock:
     (access_level, *_rates, repair_time, _p1, _p2, _p3, _p4, maxest, minest, base_price, max_register) = (
-        _HEAD.unpack_from(data, start + _HEAD_AT)
+        _HEAD.unpack_from(data, head)
     )
-    pos = start + _HEAD_AT + _HEAD.size
+    pos = head + _HEAD.size
 
     count, pos = _counted(data, pos, _COUNT64, _JEWEL_NEED_ITEM.size, end)
     jewel_need_items = tuple(_JEWEL_NEED_ITEM.iter_unpack(data[pos:pos + count * _JEWEL_NEED_ITEM.size]))
@@ -118,8 +142,8 @@ def _read(data: bytes, start: int, end: int) -> BackendBlock:
     popup = tuple((item, amount) for amount, item in entries)
     pos += count * _POPUP_RESULT_ITEM.size + _UNKNOWN_C6_SIZE
 
-    count, pos = _counted(data, pos, _COUNT64, _LIST_VALUE_SIZE, end)
-    pos += count * _LIST_VALUE_SIZE
+    count, pos = _counted(data, pos, _COUNT64, character_entry_size, end)
+    pos += count * character_entry_size
 
     (_d6, difficulty, period_type, period_param1, period_param2, connect_ui, filter_1, filter_2,
      item_properties) = _LATE.unpack_from(data, pos)
@@ -141,7 +165,7 @@ def _read(data: bytes, start: int, end: int) -> BackendBlock:
     pos += count * _END_VALUE_SIZE + _AFTER_END_LIST
 
     if pos + _TAIL.size != end:
-        raise ValueError(f"block at 0x{start:X}: the walk ends {end - pos - _TAIL.size:+,} bytes from the key")
+        raise ValueError(f"block with its access level at 0x{head:X}: the walk ends {end - pos - _TAIL.size:+,} bytes from the key")
     key, crystal_group = _TAIL.unpack_from(data, pos)
 
     return BackendBlock(

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -19,6 +20,7 @@ from tests.framework import (
 )
 from tests.runner import load_case
 
+from _bss.npcsimply.parser import parse_npcsimply_records
 from _bss.npcsimply.leases import character_leases
 from _common.lease import Lease
 from _common.loc import LOC_NULL
@@ -173,3 +175,14 @@ def test_npcsimply_loc_null_title_reads_as_no_role(npcsimply_result: HandlerResu
     """LOC keeps `<null>` for a character without a title; the role stays empty."""
     nulls = [record["character_id"] for record in npcsimply_result.records if record["role"] == LOC_NULL]
     assert not nulls, f"<null> shown as a role on characters {nulls[:5]}"
+
+
+@pytest.mark.parametrize(("key_code", "character_id"), [("H", 40_024), ("I", 70_001)], ids=["layout1", "layout2"])
+def test_each_layout_reads_its_character_id(key_code: str, character_id: int) -> None:
+    row = struct.pack(f"<{key_code}BBIIIHHBIII", character_id, 1, 0, 2, 0, 58_010, 3, 4, 1, 0, 0, 0)
+    body = b"PABR" + struct.pack("<I", 1) + row
+    data = body + struct.pack("<IBI", 1, 1, 0) + struct.pack("<II", len(body), 0)
+
+    (record,) = parse_npcsimply_records(data)
+
+    assert (record["character_id"], record["lease_item_id"], record["lease_cost"]) == (character_id, 58_010, 3)

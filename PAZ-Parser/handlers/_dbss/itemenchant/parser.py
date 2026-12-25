@@ -13,8 +13,9 @@ from _common.ui_texture import UI_TEXTURE_ICON_ROOT
 from _dbss.skill.parser import build_skill_buff_index
 from .contents_event import CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX, CONTENTS_EVENT_MARBLE_DICE
 from .layout_1 import Layout1Block, read_block as read_layout_1_block
-from .layout_2 import BlockStrings, header_shift, messages_end, read_block_strings
-from .layouts import LAYOUT_1, block_layout
+from .layout_2 import BlockShape, BlockStrings, header_shift, messages_end, read_block_strings
+from .layouts import block_layout
+from .slot_labels import NO_SLOT
 from .stored_values import (
     durability_value,
     expiration_value,
@@ -37,6 +38,9 @@ _GRADE = 0x06
 # The equipment type; 0 on items that are not equipment. Weapon types are
 # named after their Central Market subcategory (`weapon_types.py`).
 _EQUIP_TYPE = 0x07
+# The offsets are those of Layout 2. `BlockShape` (`layout_2.py`) moves the ones
+# after `extended_slots` and after `character_id` in Layout 3.
+
 # The equipment slot, an `__eEquipSlotNo*` value (`slot_labels.py`).
 _EQUIP_SLOT = 0x0E
 # Weight in 1/10,000 LT (i32).
@@ -172,11 +176,11 @@ def base_rows(offset_rows: list[dict]) -> Iterator[dict]:
     return (row for row in offset_rows if not row["enchant_level"])
 
 
-def _block_strings(data: bytes, row: dict, file_name: str = _FILE_NAME) -> BlockStrings:
+def _block_strings(data: bytes, row: dict, shape: BlockShape, file_name: str = _FILE_NAME) -> BlockStrings:
     """The enchant key, Korean name and icon of an offset row's block."""
     start = row["data_offset"]
     try:
-        return read_block_strings(data, start, start + row["data_size"])
+        return read_block_strings(data, start, start + row["data_size"], shape)
     except ValueError as error:
         raise ValueError(f"{file_name} block for key {row['key']}: {error}") from error
 
@@ -192,50 +196,63 @@ def _second_string(data: bytes, icon_end: int, end: int) -> str:
     return strings[0][1] if strings else ""
 
 
-def _late_fields_at(data: bytes, start: int) -> int:
-    """The base for the header fields after `unknown_5d`: `start`, moved by its count."""
-    return start + header_shift(data, start)
+def _late_fields_at(data: bytes, start: int, shape: BlockShape) -> int:
+    """The base for the header fields after `unknown_5d`: `start`, moved by its count and the longer slot list."""
+    return start + header_shift(data, start, shape)
 
 
-def _header_fields(data: bytes, start: int) -> dict:
+def _last_fields_at(data: bytes, start: int, shape: BlockShape) -> int:
+    """The base for the header fields after `character_id`."""
+    return _late_fields_at(data, start, shape) + shape.character_shift
+
+
+def _equip_slot(data: bytes, start: int, shape: BlockShape) -> int:
+    """The equipment slot, `NO_SLOT` when it holds the slot count of its layout."""
+    equip_slot = data[start + _EQUIP_SLOT]
+    return NO_SLOT if equip_slot == shape.slot_count else equip_slot
+
+
+def _header_fields(data: bytes, start: int, shape: BlockShape) -> dict:
     """The confirmed header fields of the block at `start`; itemenchant_dbss.md has the evidence.
 
     The block must lie inside `data`: this runs once per item, so the bytes
     are indexed directly instead of through the bounds-checked `u8`.
     """
-    late = _late_fields_at(data, start)
+    mid = start + shape.slot_shift
+    late = _late_fields_at(data, start, shape)
+    last = _last_fields_at(data, start, shape)
     buy_price, sell_price = _PRICES_STRUCT.unpack_from(data, late + _PRICES)
     return {
         "grade": data[start + _GRADE],
         "equip_type": data[start + _EQUIP_TYPE],
-        "equip_slot": data[start + _EQUIP_SLOT],
-        "stackable": bool(data[start + _STACKABLE]),
-        "do_apply_directly": bool(data[start + _DO_APPLY_DIRECTLY]),
-        "expiration_minutes": expiration_value(u32(data, start + _EXPIRATION_MINUTES)),
-        "vested_type": data[start + _VESTED_TYPE],
-        "family_bound": bool(data[start + _FAMILY_BOUND]),
-        "for_trade": bool(data[start + _FOR_TRADE]),
-        "trade_type": trade_type_value(data[start + _FOR_TRADE], data[start + _TRADE_TYPE]),
-        "personal_trade": bool(data[late + _PERSONAL_TRADE]),
-        "weight": _WEIGHT_STRUCT.unpack_from(data, start + _WEIGHT)[0],
+        "equip_slot": _equip_slot(data, start, shape),
+        "stackable": bool(data[mid + _STACKABLE]),
+        "do_apply_directly": bool(data[mid + _DO_APPLY_DIRECTLY]),
+        "expiration_minutes": expiration_value(u32(data, mid + _EXPIRATION_MINUTES)),
+        "vested_type": data[mid + _VESTED_TYPE],
+        "family_bound": bool(data[mid + _FAMILY_BOUND]),
+        "for_trade": bool(data[mid + _FOR_TRADE]),
+        "trade_type": trade_type_value(data[mid + _FOR_TRADE], data[mid + _TRADE_TYPE]),
+        "personal_trade": bool(data[last + _PERSONAL_TRADE]),
+        "weight": _WEIGHT_STRUCT.unpack_from(data, mid + _WEIGHT)[0],
         "buy_price": buy_price,
         "sell_price": sell_price,
         "is_cash": bool(data[late + _IS_CASH]),
         "guild_stock_level": data[late + _GUILD_STOCK_LEVEL],
-        "class_mask": u64(data, start + _CLASS_MASK),
-        "servant_kinds": u32(data, start + _SERVANT_KINDS),
+        "class_mask": u64(data, mid + _CLASS_MASK),
+        "servant_kinds": u32(data, mid + _SERVANT_KINDS),
         "required_level": u32(data, late + _REQUIRED_LEVEL),
         "contents_event_type": u16(data, late + _CONTENTS_EVENT_TYPE),
         **_contents_event_params(data, late),
         "dyeable": bool(data[late + _DYEABLE]),
-        "character_id": u16(data, late + _CHARACTER_ID),
+        "character_id": shape.character_id.unpack_from(data, late + _CHARACTER_ID)[0],
         "max_level": max_level_value(u32(data, late + _MAX_LEVEL)),
         # None sorts last and exports empty.
-        "repair_endurance_count": data[late + _REPAIR_ENDURANCE_COUNT] or None,
-        "max_durability": durability_value(u16(data, late + _MAX_DURABILITY)),
-        "market_category": data[late + _MARKET_CATEGORY],
-        "market_sub_category": data[late + _MARKET_SUB_CATEGORY],
-        "skill_keys": list(_skill_keys(data, late)),
+        "repair_endurance_count": data[last + _REPAIR_ENDURANCE_COUNT] or None,
+        "max_durability": durability_value(u16(data, last + _MAX_DURABILITY)),
+        "market_category": data[last + _MARKET_CATEGORY],
+        "market_sub_category": data[last + _MARKET_SUB_CATEGORY],
+        "skill_keys": list(_skill_keys(data, last)),
     }
 
 
@@ -272,28 +289,29 @@ def crystal_group_before(data: bytes, end: int) -> int | None:
     return None if group == _NO_CRYSTAL_GROUP else group
 
 
-def _skill_keys(data: bytes, late: int) -> tuple[int, ...]:
-    """The non-zero skill keys of a block, in slot order; `late` is from `_late_fields_at`."""
-    return tuple(key for key in _SKILL_KEYS_STRUCT.unpack_from(data, late + _SKILL_KEYS) if key)
+def _skill_keys(data: bytes, last: int) -> tuple[int, ...]:
+    """The non-zero skill keys of a block, in slot order; `last` is from `_last_fields_at`."""
+    return tuple(key for key in _SKILL_KEYS_STRUCT.unpack_from(data, last + _SKILL_KEYS) if key)
 
 
-def _mesh_keys(data: bytes, late: int, end: int) -> set[int]:
-    """The item mesh keys of a block's class entries; `late` is from `_late_fields_at`.
+def _mesh_keys(data: bytes, last: int, end: int) -> set[int]:
+    """The item mesh keys of a block's class entries; `last` is from `_last_fields_at`.
 
     Raises ValueError when the list runs past `end`, the end of the block.
     """
-    count = u32(data, late + _CLASS_ENTRY_COUNT)
-    first = late + _CLASS_ENTRY_COUNT + _COUNT_SIZE
-    last = first + count * _CLASS_ENTRY_STRUCT.size
-    if last > end:
+    count = u32(data, last + _CLASS_ENTRY_COUNT)
+    first = last + _CLASS_ENTRY_COUNT + _COUNT_SIZE
+    entries_end = first + count * _CLASS_ENTRY_STRUCT.size
+    if entries_end > end:
         raise ValueError(f"itemenchant.dbss: {count:,} class entries at {first:,} run past the block end {end:,}")
-    return {mesh_key for _, mesh_key in _CLASS_ENTRY_STRUCT.iter_unpack(data[first:last])}
+    return {mesh_key for _, mesh_key in _CLASS_ENTRY_STRUCT.iter_unpack(data[first:entries_end])}
 
 
 def base_records(
     data: bytes,
     offset_rows: list[dict],
     file_name: str,
+    shape: BlockShape,
 ) -> Iterator[tuple[dict, dict, BlockStrings]]:
     """Each level-0 row of `offset_rows` with its front fields and block strings.
 
@@ -312,7 +330,7 @@ def base_records(
                 f"{end:,} but the file is {len(data):,} bytes."
             )
 
-        strings = _block_strings(data, row, file_name)
+        strings = _block_strings(data, row, shape, file_name)
         fields = {
             "item_id": row["item_id"],
             "name_kr": strings.name_kr,
@@ -320,7 +338,7 @@ def base_records(
             # None sorts last and exports empty.
             "enchant_key": strings.enchant_key or None,
             "icon_path": _icon_path(strings.icon),
-            **_header_fields(data, start),
+            **_header_fields(data, start, shape),
             **_after_icon_fields(data, strings.icon_end, end),
         }
         yield row, fields, strings
@@ -367,11 +385,12 @@ def parse_itemenchant_records(data: bytes, offset_data: bytes) -> list[dict]:
     or a block breaks the layout of the file.
     """
     offset_rows = parse_itemenchantoffset_records(offset_data)
-    if block_layout(data, list(base_rows(offset_rows))) is LAYOUT_1:
+    shape = block_layout(data, list(base_rows(offset_rows))).shape
+    if shape is None:
         return list(_layout_1_records(data, offset_rows))
 
     records: list[dict] = []
-    for row, fields, strings in base_records(data, offset_rows, _FILE_NAME):
+    for row, fields, strings in base_records(data, offset_rows, _FILE_NAME, shape):
         end = row["data_offset"] + row["data_size"]
         records.append({
             **fields,
@@ -387,12 +406,12 @@ def parse_itemenchant_records(data: bytes, offset_data: bytes) -> list[dict]:
 def _base_values(
     data: bytes,
     offset_data: bytes,
-    read_layout_2: Callable[[bytes, dict], Value],
+    read_layout_2: Callable[[bytes, dict, BlockShape], Value],
     read_layout_1: Callable[[Layout1Block], Value] | None,
 ) -> Iterator[tuple[int, Value]]:
     """(item ID, value) of each level-0 block inside the file, read with the file's layout.
 
-    `read_layout_2` reads the value from a Layout 2 block's offset row;
+    `read_layout_2` reads the value from a Layout 2 or 3 block's offset row;
     `read_layout_1` takes it from a Layout 1 block, and is None when Layout 1
     does not store it. Blocks that run past the file are skipped.
     """
@@ -401,9 +420,10 @@ def _base_values(
         for row in base_rows(parse_itemenchantoffset_records(offset_data))
         if row["data_offset"] + row["data_size"] <= len(data)
     ]
-    if block_layout(data, rows) is not LAYOUT_1:
+    shape = block_layout(data, rows).shape
+    if shape is not None:
         for row in rows:
-            yield row["item_id"], read_layout_2(data, row)
+            yield row["item_id"], read_layout_2(data, row, shape)
     elif read_layout_1 is not None:
         for row in rows:
             yield row["item_id"], read_layout_1(_layout_1_block(data, row))
@@ -428,7 +448,7 @@ def build_item_icon_index(data: bytes, offset_data: bytes) -> dict[int, str]:
     return dict(_base_values(
         data,
         offset_data,
-        lambda data, row: _icon_path(_block_strings(data, row).icon),
+        lambda data, row, shape: _icon_path(_block_strings(data, row, shape).icon),
         lambda block: _icon_path(block.icon),
     ))
 
@@ -442,14 +462,14 @@ def build_enchant_key_item_index(data: bytes, offset_data: bytes) -> dict[int, t
     return _items_by_value(_base_values(
         data,
         offset_data,
-        lambda data, row: _block_strings(data, row).enchant_key,
+        lambda data, row, shape: _block_strings(data, row, shape).enchant_key,
         lambda block: block.enchant_key,
     ))
 
 
-def _layout_2_enhancement_type(data: bytes, row: dict) -> int:
+def _layout_2_enhancement_type(data: bytes, row: dict, shape: BlockShape) -> int:
     end = row["data_offset"] + row["data_size"]
-    return _enhancement_type(data, _block_strings(data, row).icon_end, end)
+    return _enhancement_type(data, _block_strings(data, row, shape).icon_end, end)
 
 
 def build_enhancement_type_item_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:
@@ -461,8 +481,8 @@ def build_enhancement_type_item_index(data: bytes, offset_data: bytes) -> dict[i
     return _items_by_value(_base_values(data, offset_data, _layout_2_enhancement_type, None))
 
 
-def _layout_2_contents_event(data: bytes, row: dict) -> tuple[int, int]:
-    late = _late_fields_at(data, row["data_offset"])
+def _layout_2_contents_event(data: bytes, row: dict, shape: BlockShape) -> tuple[int, int]:
+    late = _late_fields_at(data, row["data_offset"], shape)
     return u16(data, late + _CONTENTS_EVENT_TYPE), _contents_event_params(data, late)["contents_event_param1"]
 
 
@@ -510,7 +530,7 @@ def build_item_name_kr_index(data: bytes, offset_data: bytes) -> dict[int, str]:
     names = _base_values(
         data,
         offset_data,
-        lambda data, row: _block_strings(data, row).name_kr.strip(),
+        lambda data, row, shape: _block_strings(data, row, shape).name_kr.strip(),
         lambda block: block.name_kr.strip(),
     )
     return {item_id: name for item_id, name in names if name}
@@ -533,8 +553,9 @@ def build_item_grade_index(data: bytes, offset_data: bytes) -> dict[int, int]:
     return index
 
 
-def _layout_2_character_id(data: bytes, row: dict) -> int:
-    return u16(data, _late_fields_at(data, row["data_offset"]) + _CHARACTER_ID)
+def _layout_2_character_id(data: bytes, row: dict, shape: BlockShape) -> int:
+    late = _late_fields_at(data, row["data_offset"], shape)
+    return shape.character_id.unpack_from(data, late + _CHARACTER_ID)[0]
 
 
 def build_character_item_index(data: bytes, offset_data: bytes) -> dict[int, int]:
@@ -551,9 +572,9 @@ def build_character_item_index(data: bytes, offset_data: bytes) -> dict[int, int
     }
 
 
-def _layout_2_mesh_keys(data: bytes, row: dict) -> set[int]:
+def _layout_2_mesh_keys(data: bytes, row: dict, shape: BlockShape) -> set[int]:
     start = row["data_offset"]
-    return _mesh_keys(data, _late_fields_at(data, start), start + row["data_size"])
+    return _mesh_keys(data, _last_fields_at(data, start, shape), start + row["data_size"])
 
 
 def build_mesh_key_item_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:
@@ -571,8 +592,8 @@ def build_mesh_key_item_index(data: bytes, offset_data: bytes) -> dict[int, tupl
     return {mesh_key: tuple(sorted(items)) for mesh_key, items in items_by_mesh.items()}
 
 
-def _layout_2_skill_keys(data: bytes, row: dict) -> tuple[int, ...]:
-    return _skill_keys(data, _late_fields_at(data, row["data_offset"]))
+def _layout_2_skill_keys(data: bytes, row: dict, shape: BlockShape) -> tuple[int, ...]:
+    return _skill_keys(data, _last_fields_at(data, row["data_offset"], shape))
 
 
 def build_buff_item_index(

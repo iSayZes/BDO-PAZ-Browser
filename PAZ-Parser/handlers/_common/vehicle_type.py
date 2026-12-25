@@ -12,8 +12,10 @@ from __future__ import annotations
 
 # vehicle_type of a character that is not a vehicle: the sheet's -1 written as
 # the enum's member count. The enum had two members fewer on clients 1784
-# and 2553, which store 63; on the live client 63 is GuildDragon.
-NO_VEHICLE_TYPE = 65
+# and 2553, which store 63, and one fewer on clients 3335 to 3537, which
+# store 65. On the live client 63 is GuildDragon.
+NO_VEHICLE_TYPE = 66
+NO_VEHICLE_TYPE_65 = 65
 NO_VEHICLE_TYPE_OLD = 63
 
 VEHICLE_TYPE_NAMES: dict[int, str] = {

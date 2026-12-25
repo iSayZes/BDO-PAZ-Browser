@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from _common.character import character_name
+from _common.character_key import CHARACTER_KEY_LIMIT
 from _common.item_key import item_name_tagged
 from _common.title import title_name
 from .layout import IconLookup, NameLookup, ValueField
@@ -11,6 +12,8 @@ from .names import item_icon_path, map_color_text
 
 CHARACTER_NAME = NameLookup("character_name", "character", character_name)
 CHARACTER_KEY = ValueField("character_key", "H", "characterId", CHARACTER_NAME)
+# The key from client 3561 on.
+WIDE_CHARACTER_KEY = ValueField("character_key", "I", "characterId", CHARACTER_NAME, limit=CHARACTER_KEY_LIMIT)
 _ITEM_NAME = NameLookup("item_name", "item", item_name_tagged, is_tagged=True)
 _ITEM_ICON = IconLookup("icon_path", "icon", item_icon_path)
 

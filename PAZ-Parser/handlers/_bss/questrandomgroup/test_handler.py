@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -16,7 +17,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME
+from .parser import FILE_NAME, parse_questrandomgroup_records
 
 
 # PABR magic, then the u32 row count.
@@ -38,7 +39,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "group_key", "quest_count", "quest_chain_id", "draw_count",
-            "unknown_00", "unknown_12", "unknown_14", "unknown_18",
+            "unknown_00", "unknown_0d", "unknown_12", "unknown_14", "unknown_18", "unknown_1a",
         ]),
         DeclaredCountTest(declared=header_count(offset=_ROW_COUNT_OFFSET)),
         TargetTest(
@@ -72,3 +73,11 @@ def test_group_keys_are_unique(questrandomgroup_result: HandlerResult) -> None:
 def test_every_group_has_quests(questrandomgroup_result: HandlerResult) -> None:
     empty = [r["group_key"] for r in questrandomgroup_result.records if r["quest_count"] == 0]
     assert not empty, f"groups without quest slots: {empty}"
+
+
+def test_the_byte_after_the_quest_count_is_not_part_of_it() -> None:
+    row = struct.pack("<QIBBHHHIH6s", 0, 1, 37, 0x74, 2322, 3, 110, 168, 4, b"r\0n\0i\0")
+    data = b"PABR" + struct.pack("<I", 1) + row + struct.pack("<III", 0, 8 + len(row), 0)
+    (record,) = parse_questrandomgroup_records(data)
+    assert record["quest_count"] == 37
+    assert record["unknown_0d"] == 0x74

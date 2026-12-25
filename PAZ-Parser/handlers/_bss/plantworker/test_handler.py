@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -25,6 +26,8 @@ from _common.worker import (
     worker_grade,
     worker_name_cell,
 )
+
+from .parser import LAYOUTS, RowLayout, parse_plantworker_records
 
 
 _ICON_FOLDER = "New_UI_Common_forLua/Widget/WorldMap/WorkerIcon/"
@@ -143,3 +146,23 @@ def test_format_stat_uses_the_in_game_scales() -> None:
     assert format_stat(200, MOVE_SPEED_SCALE) == "2.00"
     assert format_stat(50_000, LUCK_SCALE) == "5.00"
     assert format_stat(None, LUCK_SCALE) == "-"
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_every_layout_reads_the_same_worker(layout: RowLayout) -> None:
+    row = layout.row.pack(7502, 7551, 0, 28023, 28028, 200, 25, 50_000, 0, 1, 30_000_000)
+    icons = b"".join(struct.pack("<BI", 0, len(path)) + path for path in (b"a.dds\0", b"b.dds\0"))
+    data = b"PABR" + struct.pack("<I", 1) + row + struct.pack("<I", 2) + icons + struct.pack("<II", 8 + len(row), 0)
+    assert parse_plantworker_records(data) == [{
+        "slot": 0,
+        "worker_id": 7502,
+        "next_worker_id": 7551,
+        "grade_class": 28023,
+        "unknown_0a": 28028,
+        "move_speed": 200,
+        "stamina": 25,
+        "luck": 50_000,
+        "icon_index": 1,
+        "icon_path": "b.dds",
+        "base_work_speed": 30_000_000,
+    }]

@@ -97,7 +97,8 @@ class ValueField:
     entry as a list. `fixed_count` reads a list of that many entries with no
     count before it. `display` then draws each entry on its own line, and
     `list_display` draws the whole list as one text. `text` reads the value
-    as a string-table index.
+    as a string-table index. A value of `limit` or more raises, for a layout
+    whose rows a file of an older layout would also fill.
     """
 
     name: str
@@ -111,6 +112,7 @@ class ValueField:
     text: TextRef | None = None
     list_display: Callable[[list[Any]], str] | None = None
     fixed_count: int | None = None
+    limit: int | None = None
 
     def __post_init__(self) -> None:
         if self.is_counted_list and self.fixed_count is not None:

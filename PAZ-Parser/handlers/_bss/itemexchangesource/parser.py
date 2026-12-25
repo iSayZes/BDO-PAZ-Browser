@@ -6,7 +6,7 @@
           | u32 material_count | material_count x material
           | material source_item (copy of the first) | u8 product_category | 12 zero bytes
           | u64 product_time | i16 unknown_materials_21 | u32 product_drop_key
-          | u32 luck_drop_key | u16 craft_character_key | u32 icon_ref
+          | u32 luck_drop_key | u32 craft_character_key | u32 icon_ref
           | u32 description_ref | u32 detail_description_ref | 60 zero bytes
           | u8 work_ani_type | i32 unknown_materials_76
           | u32 unknown_list_count | unknown_list_count x u16
@@ -15,7 +15,8 @@
           | contents_group_count x u32 hash | u32 unknown_end
     material: u32 item_key | u64 count
 
-That is Layout 2 (client 2726 on). Layout 1 (clients 1280 to 2717) stores
+That is Layout 3 (client 3561 on). `craft_character_key` is a u16 in Layout 2
+(clients 2726 to 3537), and Layout 1 (clients 1280 to 2717) also stores
 key, key_dup, product_drop_key and luck_drop_key as u16. Nothing in the file
 names its layout, so it is read with the first layout, in client order, whose
 rows end where the string table starts.
@@ -59,20 +60,22 @@ class RowLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-def _row_layout(number: int, key_format: str, clients: tuple[ClientRange, ...]) -> RowLayout:
-    """`key_format` is the struct code of key, key_dup and both drop keys."""
+def _row_layout(number: int, key_format: str, character_format: str, clients: tuple[ClientRange, ...]) -> RowLayout:
+    """`key_format` is the struct code of key, key_dup and both drop keys, `character_format` that of craft_character_key."""
     return RowLayout(
         number,
         struct.Struct(f"<{key_format * 2}BB36xI"),
-        struct.Struct(f"<12xB12xQh{key_format * 2}HIII60xBiI"),
+        struct.Struct(f"<12xB12xQh{key_format * 2}{character_format}III60xBiI"),
         clients,
     )
 
 
-# Newest first. Client 2726 widened the keys and both drop keys from u16 to u32.
+# Newest first. Client 2726 widened the keys and both drop keys from u16 to u32,
+# client 3561 craft_character_key.
 LAYOUTS = (
-    _row_layout(2, "I", (ClientRange(2726),)),
-    _row_layout(1, "H", (ClientRange(1280, 2717),)),
+    _row_layout(3, "I", "I", (ClientRange(3561),)),
+    _row_layout(2, "I", "H", (ClientRange(2726, 3537),)),
+    _row_layout(1, "H", "H", (ClientRange(1280, 2717),)),
 )
 
 

@@ -2,9 +2,9 @@
 
     PABR | u32 count | count x row | string table | u32 string_table_start | u32 0
 
-    row (32 bytes): u64 unknown_00 | u32 group_key | u16 quest_count
-        | u16 quest_chain_id | u16 draw_count | u16 unknown_12 | u32 unknown_14
-        | bytes[8] unknown_18
+    row (32 bytes): u64 unknown_00 | u32 group_key | u8 quest_count
+        | u8 unknown_0d | u16 quest_chain_id | u16 draw_count | u16 unknown_12
+        | u32 unknown_14 | u16 unknown_18 | bytes[6] unknown_1a
 
 The string table is empty. Layout in docs/file-formats/bss/questrandomgroup_bss.md.
 """
@@ -18,7 +18,7 @@ from _common.pabr_strings import fixed_row_offsets
 
 FILE_NAME = "questrandomgroup.bss"
 
-ROW = struct.Struct("<QIHHHHI8s")
+ROW = struct.Struct("<QIBBHHHIH6s")
 
 
 def parse_questrandomgroup_records(data: bytes) -> list[dict]:
@@ -33,11 +33,13 @@ def parse_questrandomgroup_records(data: bytes) -> list[dict]:
             unknown_00,
             group_key,
             quest_count,
+            unknown_0d,
             quest_chain_id,
             draw_count,
             unknown_12,
             unknown_14,
             unknown_18,
+            unknown_1a,
         ) = ROW.unpack_from(data, pos)
         records.append({
             "group_key": group_key,
@@ -45,8 +47,10 @@ def parse_questrandomgroup_records(data: bytes) -> list[dict]:
             "quest_chain_id": quest_chain_id,
             "draw_count": draw_count,
             "unknown_00": unknown_00,
+            "unknown_0d": unknown_0d,
             "unknown_12": unknown_12,
             "unknown_14": unknown_14,
-            "unknown_18": unknown_18.hex(),
+            "unknown_18": unknown_18,
+            "unknown_1a": unknown_1a.hex(),
         })
     return records

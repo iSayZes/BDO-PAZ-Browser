@@ -1,66 +1,80 @@
+"""`npcpersonality.dbss` and its index `npcpersonalityoffset.dbss`.
+
+    u32 count | count x (personality_id | 3 x (u16 group_id, u16 need_count)
+                         | personality_id_dup | f32 interest_min, interest_max,
+                         favor_min, favor_max | u16 personality_type)
+    offset: u32 count | count x (personality_id | u32 data_offset | u16 data_size | u16)
+
+`personality_id` is the NPC's character ID: a u32 in Layout 2 (client 3561 on)
+and a u16 in Layout 1. Layouts in docs/file-formats/dbss/npcpersonality_dbss.md.
+"""
+
 from __future__ import annotations
 
-from _common.binary import f32 as _f32, u16 as _u16, u32 as _u32
+import struct
+
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
+from _common.counted_rows import counted_row_values
 from .model import NpcPersonalityOffsetRecord, NpcPersonalityRecord
 
-_RECORD_SIZE = 34
-_OFFSET_RECORD_SIZE = 10
+FILE_NAME = "npcpersonality.dbss"
+OFFSET_FILE_NAME = "npcpersonalityoffset.dbss"
+
+LAYOUTS = character_key_layouts(2, first_client=1346)
 
 
 def parse_npcpersonality_records(data: bytes) -> list[NpcPersonalityRecord]:
-    records: list[NpcPersonalityRecord] = []
+    """Every record in file order. Raises ValueError when the file size fits neither layout."""
+    rows = parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: counted_row_values(data, struct.Struct(f"<{layout.code}6H{layout.code}4fH"), FILE_NAME),
+    )
+    return [_personality(index, *values) for index, values in enumerate(rows)]
 
-    if len(data) < 4:
-        return records
 
-    count = _u32(data, 0)
-    expected_size = 4 + count * _RECORD_SIZE
-
-    if len(data) < expected_size:
-        count = (len(data) - 4) // _RECORD_SIZE
-
-    for index in range(count):
-        base = 4 + index * _RECORD_SIZE
-
-        records.append(NpcPersonalityRecord(
-            row=index,
-            personality_id=_u16(data, base + 0x00),
-            group_a_id=_u16(data, base + 0x02),
-            group_a_need_count=_u16(data, base + 0x04),
-            group_b_id=_u16(data, base + 0x06),
-            group_b_need_count=_u16(data, base + 0x08),
-            group_c_id=_u16(data, base + 0x0A),
-            group_c_need_count=_u16(data, base + 0x0C),
-            interest_min=_f32(data, base + 0x10),
-            interest_max=_f32(data, base + 0x14),
-            favor_min=_f32(data, base + 0x18),
-            favor_max=_f32(data, base + 0x1C),
-            personality_type=_u16(data, base + 0x20),
-        ))
-
-    return records
+def _personality(
+    row: int,
+    personality_id: int,
+    group_a_id: int,
+    group_a_need_count: int,
+    group_b_id: int,
+    group_b_need_count: int,
+    group_c_id: int,
+    group_c_need_count: int,
+    _personality_id_dup: int,
+    interest_min: float,
+    interest_max: float,
+    favor_min: float,
+    favor_max: float,
+    personality_type: int,
+) -> NpcPersonalityRecord:
+    return NpcPersonalityRecord(
+        row=row,
+        personality_id=personality_id,
+        group_a_id=group_a_id,
+        group_a_need_count=group_a_need_count,
+        group_b_id=group_b_id,
+        group_b_need_count=group_b_need_count,
+        group_c_id=group_c_id,
+        group_c_need_count=group_c_need_count,
+        interest_min=interest_min,
+        interest_max=interest_max,
+        favor_min=favor_min,
+        favor_max=favor_max,
+        personality_type=personality_type,
+    )
 
 
 def parse_npcpersonalityoffset_records(data: bytes) -> list[NpcPersonalityOffsetRecord]:
-    records: list[NpcPersonalityOffsetRecord] = []
-
-    if len(data) < 4:
-        return records
-
-    count = _u32(data, 0)
-    expected_size = 4 + count * _OFFSET_RECORD_SIZE
-
-    if len(data) < expected_size:
-        count = (len(data) - 4) // _OFFSET_RECORD_SIZE
-
-    for index in range(count):
-        base = 4 + index * _OFFSET_RECORD_SIZE
-
-        records.append(NpcPersonalityOffsetRecord(
-            row=index,
-            personality_id=_u16(data, base + 0x00),
-            data_offset=_u32(data, base + 0x02),
-            data_size=_u16(data, base + 0x06),
-        ))
-
-    return records
+    """Every index row in file order. Raises ValueError when the file size fits neither layout."""
+    rows = parse_with_layouts(
+        LAYOUTS,
+        OFFSET_FILE_NAME,
+        lambda layout: counted_row_values(data, struct.Struct(f"<{layout.code}IHH"), OFFSET_FILE_NAME),
+    )
+    return [
+        NpcPersonalityOffsetRecord(row=index, personality_id=personality_id, data_offset=data_offset, data_size=data_size)
+        for index, (personality_id, data_offset, data_size, _unknown_08) in enumerate(rows)
+    ]

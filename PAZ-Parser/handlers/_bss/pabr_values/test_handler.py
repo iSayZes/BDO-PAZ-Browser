@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import contextlib
 import struct
 from collections.abc import Callable
 from dataclasses import replace
@@ -85,11 +86,21 @@ def _row_count_at(value_table: ValueTable) -> int:
     return _values_start(value_table) + head_size
 
 
+def _layout_that_reads(data: bytes, value_table: ValueTable) -> ValueTable:
+    """The newest layout of `value_table` that reads the file."""
+    for layout in value_table.layouts:
+        with contextlib.suppress(ValueError):
+            parse_value_table(data, replace(layout, older_layouts=()))
+            return layout
+    raise AssertionError(f"no layout of {value_table.file_name} reads the file")
+
+
 def _rows_to_table_start(value_table: ValueTable) -> Callable[[CaseInput], int]:
     """The fixed-size rows of `value_table` between the magic and the trailer's `table_start`."""
-    row_size = struct.calcsize("<" + "".join(field.fmt for field in value_table.fields))
 
     def declared(source: CaseInput) -> int:
+        layout = _layout_that_reads(source.data, value_table)
+        row_size = struct.calcsize("<" + "".join(field.fmt for field in layout.fields))
         (table_start,) = _U32.unpack_from(source.data, _TABLE_START_AT)
         return (table_start - PABR_VALUES_START) // row_size
 

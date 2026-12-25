@@ -12,8 +12,10 @@ sheets of a private server's `DataSheets.bexcel` on client 1784:
 from __future__ import annotations
 
 from _common.character import character_name
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
+from _common.client_versions import ClientRange
 from _common.rate import rate_percent
-from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLOR
+from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLOR, WIDE_CHARACTER_KEY
 from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable
 from .names import vehicle_skill_name
 from .servant_names import servant_kind_text
@@ -56,11 +58,20 @@ SERVANT_TABLES: tuple[ValueTable, ...] = (
     ),
     ValueTable(
         "delegateservant.bss",
-        (CHARACTER_KEY,),
+        (WIDE_CHARACTER_KEY,),
         RowCount.TO_TABLE_START,
         count_key="servantKinds",
         index_column="servantKind",
         index_display=servant_kind_text,
+        clients=(ClientRange(WIDE_KEY_CLIENT),),
+        older_layouts=(
+            ValueTable(
+                "delegateservant.bss",
+                (CHARACTER_KEY,),
+                RowCount.TO_TABLE_START,
+                clients=(ClientRange(1230, LAST_NARROW_KEY_CLIENT),),
+            ),
+        ),
     ),
     ValueTable(
         "vehicletraining.bss",

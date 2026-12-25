@@ -1,12 +1,13 @@
 """`boss_spawnlevel.bss`: the difficulty levels of the Guild Boss Summon window.
 
     PABR | u32 count | count x group | string table | u32 table_start | u32 0
-    group: u32 entry_count | entry_count x 21-byte entry
+    group: u32 entry_count | entry_count x 25-byte entry
     entry: u32 boss_key | u8 level | u16 | u16 | u32 reward_item_id
-           | u32 image (string index) | u16 | u16 character_id
+           | u32 image (string index) | u32 | u32 character_id
 
-`boss_key` is the key of `boss_spawn.bss`. That is Layout 2 (client 3412
-on). A Layout 1 entry (clients 1280 to 3402) is 19 bytes and ends before
+`boss_key` is the key of `boss_spawn.bss`. That is Layout 3 (client 3561
+on). The last two fields are u16 in Layout 2 (clients 3412 to 3537), a 21-byte
+entry. A Layout 1 entry (clients 1280 to 3402) is 19 bytes and ends before
 `character_id`, which is None there. Nothing in the file names its layout,
 so it is read with the first layout, in client order, whose groups end where
 the string table starts. Layouts in
@@ -34,8 +35,7 @@ from _common.ui_texture import ui_texture_path
 FILE_NAME = "boss_spawnlevel.bss"
 
 _COUNT = struct.Struct("<I")
-_ENTRY_HEAD = struct.Struct("<IBHHIIH")
-_CHARACTER = struct.Struct("<H")
+_ENTRY_HEAD = struct.Struct("<IBHHII")
 
 
 @dataclass(frozen=True)
@@ -43,26 +43,28 @@ class EntryLayout:
     """One documented Entry shape. `number` is its Layout N in the doc."""
 
     number: int
-    has_character: bool
+    # unknown_11, then character_id.
+    tail: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 3412 added character_id to the end of an entry.
+# Newest first. Client 3412 added character_id to the end of an entry, client 3561 widened both fields.
 LAYOUTS = (
-    EntryLayout(2, True, (ClientRange(3412),)),
-    EntryLayout(1, False, (ClientRange(1280, 3402),)),
+    EntryLayout(3, struct.Struct("<II"), (ClientRange(3561),)),
+    EntryLayout(2, struct.Struct("<HH"), (ClientRange(3412, 3537),)),
+    EntryLayout(1, struct.Struct("<H"), (ClientRange(1280, 3402),)),
 )
 
 
 def _read_entry(reader: RecordReader, strings: list[str], layout: EntryLayout) -> dict:
-    boss_key, level, unknown_05, unknown_07, reward_item_id, image, unknown_11 = reader.unpack(_ENTRY_HEAD)
-    character_id = reader.unpack(_CHARACTER)[0] if layout.has_character else None
+    boss_key, level, unknown_05, unknown_07, reward_item_id, image = reader.unpack(_ENTRY_HEAD)
+    unknown_11, *characters = reader.unpack(layout.tail)
     return {
         "boss_key": boss_key,
         "level": level,
-        "character_id": character_id,
+        "character_id": characters[0] if characters else None,
         "reward_item_id": reward_item_id,
         "image_path": ui_texture_path(string_at(strings, image)),
         "unknown_05": unknown_05,

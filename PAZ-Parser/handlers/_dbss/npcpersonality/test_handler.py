@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
+from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -17,11 +19,13 @@ from tests.framework import (
     run_case,
 )
 
+from .parser import parse_npcpersonality_records, parse_npcpersonalityoffset_records
 
-# Each offset row points 2 bytes into its 34-byte record, past the personality ID.
+
 _HEADER_SIZE = 4
-_RECORD_SIZE = 34
-_ID_SIZE = 2
+
+# Size of the personality ID by the data_size of its offset rows: Layout 2, then Layout 1.
+_ID_SIZE_BY_DATA_SIZE = {34: 4, 32: 2}
 
 # personality_type is (major * 100) + variant, majors 1-12, variants 1-2.
 _FIRST_PERSONALITY_TYPE = 101
@@ -115,10 +119,25 @@ def test_npcpersonalityoffset_indexes_every_record_once(
     personality_result: HandlerResult,
     offset_result: HandlerResult,
 ) -> None:
+    # Each offset row points past the personality ID at the start of its record, and data_size is the rest of it.
+    (data_size,) = {row["data_size"] for row in parse_npcpersonalityoffset_records(load_binary_fixture("npcpersonalityoffset.dbss"))}
+    id_size = _ID_SIZE_BY_DATA_SIZE[data_size]
     id_by_offset = {
-        _HEADER_SIZE + record["row"] * _RECORD_SIZE + _ID_SIZE: record["personality_id"]
+        _HEADER_SIZE + record["row"] * (id_size + data_size) + id_size: record["personality_id"]
         for record in personality_result.records
     }
     indexed = {row["data_offset"]: row["personality_id"] for row in offset_result.records}
     assert len(indexed) == len(offset_result.records), "two offset rows point at one record"
     assert indexed == id_by_offset
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_record(key: str) -> None:
+    record = struct.pack(f"<{key}6H{key}4fH", 47727, 30949, 5, 24202, 6, 25012, 7, 47727, 11.0, 23.0, 10.0, 14.0, 301)
+    (read,) = parse_npcpersonality_records(struct.pack("<I", 1) + record)
+    assert (read["personality_id"], read["group_c_need_count"], read["interest_min"], read["personality_type"]) == (47727, 7, 11.0, 301)
+
+
+def test_a_cut_file_raises() -> None:
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_npcpersonality_records(struct.pack("<I", 2) + bytes(34))

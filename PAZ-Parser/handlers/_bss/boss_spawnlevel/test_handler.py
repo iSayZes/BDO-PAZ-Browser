@@ -80,8 +80,14 @@ def test_boss_characters_take_the_lowest_level() -> None:
 
 def _layout_1_file(boss_key: int, levels: int, extra: bytes = b"") -> bytes:
     """A PABR file of one group with `levels` 19-byte Layout 1 entries and one image."""
+    return _file(boss_key, levels, "H", extra)
+
+
+def _file(boss_key: int, levels: int, tail_format: str, extra: bytes = b"") -> bytes:
+    """One group whose entries end with a character key per code of `tail_format`."""
     entries = b"".join(
-        struct.pack("<IBHHIIH", boss_key, level, 1, 65316 - level, 756218 + level, 1, 27198 - level)
+        struct.pack("<IBHHII", boss_key, level, 1, 65316 - level, 756218 + level, 1)
+        + struct.pack(f"<{tail_format}", *(27198 - level - 100 * index for index in range(len(tail_format))))
         for level in range(levels)
     )
     body = b"PABR" + struct.pack("<II", 1, levels) + entries + extra
@@ -101,8 +107,15 @@ def test_layout_1_entries_have_no_character() -> None:
     assert boss_characters(_layout_1_file(4, 2)) == {}
 
 
+@pytest.mark.parametrize("tail_format", ["II", "HH"], ids=["layout 3", "layout 2"])
+def test_both_character_key_widths_read_the_same_entries(tail_format: str) -> None:
+    records = parse_boss_spawnlevel_records(_file(4, 2, tail_format))
+
+    assert [(r["unknown_11"], r["character_id"]) for r in records] == [(27198, 27098), (27197, 27097)]
+
+
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_boss_spawnlevel_records(_layout_1_file(4, 2, b"\x00"))

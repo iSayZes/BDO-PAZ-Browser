@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -78,3 +79,17 @@ def test_entries_are_keyed_in_order() -> None:
 def test_bad_magic_raises() -> None:
     with pytest.raises(ValueError):
         parse_employeejobslot_file(b"XXXX" + bytes(16))
+
+
+def _job_slot_file(key_format: str, ships: int, entries: int) -> bytes:
+    rows = b"".join(struct.pack(f"<{key_format}8H", 31001 + ship, *range(JOB_COUNT)) for ship in range(ships))
+    body = b"PABR" + struct.pack("<I", ships) + rows + b"".join(struct.pack("<HB", entry, 1) for entry in range(entries))
+    return body + struct.pack("<III", 0, len(body), 0)
+
+
+# With 3 ships the wider keys take the bytes of 2 entries, so the size alone fits both layouts.
+@pytest.mark.parametrize("key_format", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_ships(key_format: str) -> None:
+    read = parse_employeejobslot_file(_job_slot_file(key_format, ships=3, entries=5))
+    assert [row["character_key"] for row in read.rows] == [31001, 31002, 31003]
+    assert [entry["unknown_00"] for entry in read.entries] == list(range(5))

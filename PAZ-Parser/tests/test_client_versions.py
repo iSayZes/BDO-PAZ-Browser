@@ -12,17 +12,20 @@ from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, r
 from _bss.audioinfo.parser import LAYOUTS as AUDIOINFO_LAYOUTS
 from _bss.autoquest.parser import LAYOUTS as AUTOQUEST_LAYOUTS
 from _bss.barter_normal.parser import LAYOUTS as BARTER_NORMAL_LAYOUTS
+from _bss.barter_npclist.parser import LAYOUTS as BARTER_NPCLIST_LAYOUTS
 from _bss.barter_special.parser import LAYOUTS as BARTER_SPECIAL_LAYOUTS
 from _bss.bartersubgroup.parser import LAYOUTS as BARTERSUBGROUP_LAYOUTS
 from _bss.bdoservanttitless.parser import LAYOUTS as BDOSERVANTTITLESS_LAYOUTS
 from _bss.boss_spawn.parser import LAYOUTS as BOSS_SPAWN_LAYOUTS
 from _bss.boss_spawnlevel.parser import LAYOUTS as BOSS_SPAWNLEVEL_LAYOUTS
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
+from _bss.carriagechar.parser import LAYOUTS as CARRIAGECHAR_LAYOUTS
 from _bss.cashproductcachedata.parser import LAYOUTS as CASHPRODUCTCACHEDATA_LAYOUTS
 from _bss.charactersimply.parser import LAYOUTS as CHARACTERSIMPLY_LAYOUTS
 from _bss.charactertrigger.parser import LAYOUTS as CHARACTERTRIGGER_LAYOUTS
 from _bss.deliverer.parser import LAYOUTS as DELIVERER_LAYOUTS
 from _bss.employeeexp.parser import LAYOUTS as EMPLOYEEEXP_LAYOUTS
+from _bss.employeejobslotstaticstatus.parser import LAYOUTS as EMPLOYEEJOBSLOTSTATICSTATUS_LAYOUTS
 from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
 from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
 from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
@@ -43,6 +46,8 @@ from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.midiinstrument.parser import LAYOUTS as MIDIINSTRUMENT_LAYOUTS
 from _bss.npcsimply.parser import LAYOUTS as NPCSIMPLY_LAYOUTS
 from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
+from _bss.plantworker.parser import LAYOUTS as PLANTWORKER_LAYOUTS
+from _bss.plantworkerselect.parser import LAYOUTS as PLANTWORKERSELECT_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.questnpc.parser import LAYOUTS as QUESTNPC_LAYOUTS
 from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
@@ -96,6 +101,8 @@ from _dbss.maincategory.parser import LAYOUTS as MAINCATEGORY_LAYOUTS
 from _dbss.mentalcard.parser import LAYOUTS as MENTALCARD_LAYOUTS
 from _dbss.minigamefindtool.parser import LAYOUTS as MINIGAMEFINDTOOL_LAYOUTS
 from _dbss.minigamereward.parser import LAYOUTS as MINIGAMEREWARD_LAYOUTS
+from _dbss.npcgift.parser import LAYOUTS as NPCGIFT_LAYOUTS
+from _dbss.npcpersonality.parser import LAYOUTS as NPCPERSONALITY_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
 from _dbss.personalmonsterposition.parser import LAYOUTS as PERSONALMONSTERPOSITION_LAYOUTS
 from _dbss.pet.parser import PET_LAYOUTS
@@ -138,6 +145,7 @@ _HANDLER_LAYOUTS = {
     "audioinfo.bss": AUDIOINFO_LAYOUTS,
     "autoquest.bss": AUTOQUEST_LAYOUTS,
     "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
+    "barter_npclist.bss": BARTER_NPCLIST_LAYOUTS,
     "barter_special.bss": BARTER_SPECIAL_LAYOUTS,
     "bartersubgroup.bss": BARTERSUBGROUP_LAYOUTS,
     "battletier.dbss": BATTLETIER_LAYOUTS,
@@ -145,11 +153,13 @@ _HANDLER_LAYOUTS = {
     "boss_spawn.bss": BOSS_SPAWN_LAYOUTS,
     "boss_spawnlevel.bss": BOSS_SPAWNLEVEL_LAYOUTS,
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
+    "carriagechar.bss": CARRIAGECHAR_LAYOUTS,
     "cashproductcachedata.bss": CASHPRODUCTCACHEDATA_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
     "charactertrigger.bss": CHARACTERTRIGGER_LAYOUTS,
     "deliverer.bss": DELIVERER_LAYOUTS,
     "employeeexp.bss": EMPLOYEEEXP_LAYOUTS,
+    "employeejobslotstaticstatus.bss": EMPLOYEEJOBSLOTSTATICSTATUS_LAYOUTS,
     "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
     "encyclopedia.bss": ENCYCLOPEDIA_LAYOUTS,
     "experience.bss": EXPERIENCE_LAYOUTS,
@@ -170,6 +180,8 @@ _HANDLER_LAYOUTS = {
     "midiinstrument.bss": MIDIINSTRUMENT_LAYOUTS,
     "npcsimply.bss": NPCSIMPLY_LAYOUTS,
     "plantexchangegroup.bss": PLANTEXCHANGEGROUP_LAYOUTS,
+    "plantworker.bss": PLANTWORKER_LAYOUTS,
+    "plantworkerselect.bss": PLANTWORKERSELECT_LAYOUTS,
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "regioninfo.bss": REGIONINFO_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
@@ -223,6 +235,8 @@ _HANDLER_LAYOUTS = {
     "mentalcard.dbss": MENTALCARD_LAYOUTS,
     "minigamefindtool.dbss": MINIGAMEFINDTOOL_LAYOUTS,
     "minigamereward.dbss": MINIGAMEREWARD_LAYOUTS,
+    "npcgift.dbss": NPCGIFT_LAYOUTS,
+    "npcpersonality.dbss": NPCPERSONALITY_LAYOUTS,
     "pcgrowth.dbss": PCGROWTH_LAYOUTS,
     "personalmonsterposition.dbss": PERSONALMONSTERPOSITION_LAYOUTS,
     "pet.dbss": PET_LAYOUTS,

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import struct
+
 import pytest
 
 from bdo_models import PazEntry
@@ -131,3 +133,16 @@ def test_every_vehicle_character_has_one_type_name() -> None:
 def test_every_mount_table_renders(value_table: ValueTable) -> None:
     records = _handler_records(value_table)
     assert _render(value_table, records).count("<tr") >= len(records)
+
+
+def _delegate_file(key_format: str, keys: tuple[int, ...]) -> bytes:
+    body = b"PABR" + struct.pack(f"<{len(keys)}{key_format}", *keys)
+    return body + struct.pack("<III", 0, len(body), 0)
+
+
+@pytest.mark.parametrize("key_format", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_delegate_key_widths_read_the_same_characters(key_format: str) -> None:
+    # An even count of u16 keys also fills the file as u32 keys, all over the limit of one.
+    keys = (_DELEGATE_HORSE, 9010, 9113, 9052)
+    records = parse_value_table(_delegate_file(key_format, keys), _DELEGATE)
+    assert [record["character_key"] for record in records] == list(keys)

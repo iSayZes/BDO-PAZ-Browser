@@ -1115,6 +1115,7 @@ _common/
 ├── buff.py              # buff icon paths and LOC type 5 buff text
 ├── challenge.py         # challenge titles and descriptions (LOC type 48 keyed by the challenge.dbss key)
 ├── character.py         # character names and titles (LOC type 6, else CHARACTER_NAME_KR / CHARACTER_TITLE_KR)
+├── character_key.py     # character_key_layouts(): the two layouts of a table whose only change is the u32 character key of client 3561
 ├── character_link.py    # a character key as a characterstatic.dbss link, plain text without a row
 ├── character_group.py   # a characterstatic.dbss character_group as its key and member names (CHARACTER_GROUP_MEMBERS)
 ├── class_type.py        # class types: LOC type 21 names, class bit masks
@@ -2163,7 +2164,9 @@ an older layout reads, and its cells show empty. The columns are the newest
 layout's, so a field only an older layout has stays in the records without a
 column. `without_fields` and `fields_through` (`layout.py`) build an older
 layout's fields from a newer one's by field name (`greatseaoption.bss` in
-`greatsea_tables.py`). `test_older_layouts_take_older_client_ranges` in
+`greatsea_tables.py`). `ValueField.limit` rejects a value of `limit` or more, for
+a layout whose rows a file of an older layout would also fill
+(`delegateservant.bss`). `test_older_layouts_take_older_client_ranges` in
 `_bss/pabr_values/test_handler.py` fails when an older layout's range does not
 end before the next newer one starts.
 A value table the live client no longer ships ends the `clients` of its newest

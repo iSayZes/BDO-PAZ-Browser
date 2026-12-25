@@ -34,7 +34,7 @@ _LAYOUT_2_FIELDS: tuple[tuple[str | None, str], ...] = (
     ("spawn_end_hour", "h"),
     ("is_fixed", "B"),
     ("collect_drop_id", "H"),
-    ("unknown_0a", "B"),
+    ("is_siege_tent", "B"),
     ("unknown_0b", "B"),
     ("is_client_ai", "B"),
     ("model_path_ref", "I"),
@@ -45,32 +45,31 @@ _LAYOUT_2_FIELDS: tuple[tuple[str | None, str], ...] = (
     ("body_size", "f"),
     ("max_hp", "f"),
     ("attribute_type_mask", "Q"),
-    ("unknown_2b", "B"),
-    ("unknown_2c", "B"),
+    ("loads_ai_script", "B"),
+    ("is_talkable", "B"),
     ("is_tamable", "B"),
-    ("is_opti_monster", "B"),
-    (None, "3x"),
+    ("is_opti_monster", "I"),
     ("is_render_shadow", "B"),
     ("use_default_audio", "B"),
     ("voice_bank_ref", "I"),
-    ("unknown_38", "B"),
+    ("has_char_navigation", "B"),
     ("is_carrier", "B"),
     ("vehicle_type", "B"),
     ("team_no", "h"),
-    ("unknown_3d", "B"),
+    ("is_canon", "B"),
     ("is_hidden_name", "B"),
     ("is_live_collect", "i"),
-    ("unknown_43", "B"),
+    ("has_ai_script", "B"),
     ("name_kr_ref", "I"),
     ("title_kr_ref", "I"),
-    ("unknown_4c", "B"),
+    ("has_condition", "B"),
     ("grade", "B"),
     ("is_hidden_hp", "B"),
     ("level", "I"),
     ("character_group", "h"),
     ("fusion_group_key", "I"),
     ("unknown_59", "B"),
-    ("unknown_5a", "B"),
+    ("character_siege_using_type", "B"),
     ("unknown_5b", "B"),
     ("unknown_5c", "B"),
     ("action_script_ref", "I"),
@@ -104,7 +103,7 @@ def _layout_1_fields() -> tuple[tuple[str | None, str], ...]:
             continue
         fields.append((key, code))
         if key == "model_path_hash":
-            fields.append(("unknown_after_model_path_hash", "I"))
+            fields.append(("simple_model_path_hash", "I"))
         elif key == "absolute_interaction":
             fields.append((None, "x"))
     return tuple(fields)

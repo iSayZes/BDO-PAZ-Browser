@@ -399,7 +399,19 @@
     "productTag": "Product Tag",
     "tagOrder": "Tag Order",
     "rentalDiscounts": "Rental Discount",
-    "returnPercents": "Return Rate"
+    "returnPercents": "Return Rate",
+    "radius": "Radius",
+    "paramType": "Parameter Type",
+    "param0": "Parameter",
+    "coolTime": "Cooldown",
+    "movieContentsType": "Content Type",
+    "binkPath": "Bink Movie",
+    "webPath": "Web Movie",
+    "cutsceneHash": "File Name Hash",
+    "cutsceneFile": "Cutscene",
+    "startCondition": "Start Condition",
+    "startExecute": "Start Action",
+    "endExecute": "End Action"
   },
   "meta": {
     "count": "{count} entries",
@@ -449,6 +461,10 @@
     "reforgeStones": "{count} reforge stones",
     "drawItems": "{count} draw prizes",
     "challengeGroupRows": "{count} challenge group rows",
-    "productTags": "{count} product tags"
+    "productTags": "{count} product tags",
+    "areaEvents": "{count} area events",
+    "loadingMovies": "{count} loading movies",
+    "cutscenes": "{count} cutscenes",
+    "dropRegions": "{count} drop regions"
   }
 }

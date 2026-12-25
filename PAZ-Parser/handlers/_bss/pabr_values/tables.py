@@ -43,6 +43,7 @@ from .oceansiege_tables import OCEAN_SIEGE_TABLES
 from .personalmonster_tables import PERSONAL_MONSTER_TABLES
 from .pvp_tables import PVP_TABLES
 from .rosewar_tables import ROSE_WAR_TABLES
+from .scene_tables import SCENE_TABLES
 from .server_tables import SERVER_TABLES
 from .servant_tables import SERVANT_TABLES
 from .siege_tables import SIEGE_TABLES
@@ -283,4 +284,5 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *LIFE_SKILL_TABLES,
     *ITEM_TABLES,
     *ENCHANT_SHOP_TABLES,
+    *SCENE_TABLES,
 )

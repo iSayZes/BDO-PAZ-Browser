@@ -1,0 +1,18 @@
+{
+  "columns": {
+    "regionKey": "지역 키",
+    "index": "인덱스",
+    "regions": "지역",
+    "items": "아이템",
+    "itemCount": "아이템 수",
+    "needAttackPoint": "필요 공격력"
+  },
+  "meta": {
+    "count": "드랍 지역 {count}개"
+  },
+  "offsetColumns": {
+    "regionKey": "지역 키",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  }
+}

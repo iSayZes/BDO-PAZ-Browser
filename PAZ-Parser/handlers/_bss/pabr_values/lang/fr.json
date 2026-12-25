@@ -399,7 +399,19 @@
     "productTag": "Étiquette de produit",
     "tagOrder": "Ordre d'étiquette",
     "rentalDiscounts": "Remise de location",
-    "returnPercents": "Taux de remboursement"
+    "returnPercents": "Taux de remboursement",
+    "radius": "Rayon",
+    "paramType": "Type de paramètre",
+    "param0": "Paramètre",
+    "coolTime": "Temps de recharge",
+    "movieContentsType": "Type de contenu",
+    "binkPath": "Vidéo Bink",
+    "webPath": "Vidéo web",
+    "cutsceneHash": "Hachage du nom de fichier",
+    "cutsceneFile": "Cinématique",
+    "startCondition": "Condition de départ",
+    "startExecute": "Action de départ",
+    "endExecute": "Action de fin"
   },
   "meta": {
     "count": "{count} entrées",
@@ -449,6 +461,10 @@
     "reforgeStones": "{count} pierres de reforge",
     "drawItems": "{count} lots de tirage",
     "challengeGroupRows": "{count} lignes de groupes de défis",
-    "productTags": "{count} étiquettes de produit"
+    "productTags": "{count} étiquettes de produit",
+    "areaEvents": "{count} événements de zone",
+    "loadingMovies": "{count} vidéos de chargement",
+    "cutscenes": "{count} cinématiques",
+    "dropRegions": "{count} régions de butin"
   }
 }

@@ -399,7 +399,19 @@
     "productTag": "상품 태그",
     "tagOrder": "태그 순서",
     "rentalDiscounts": "임대 할인",
-    "returnPercents": "반환 비율"
+    "returnPercents": "반환 비율",
+    "radius": "반경",
+    "paramType": "파라미터 타입",
+    "param0": "파라미터",
+    "coolTime": "재사용 대기 시간",
+    "movieContentsType": "콘텐츠 타입",
+    "binkPath": "Bink 영상",
+    "webPath": "웹 영상",
+    "cutsceneHash": "파일 이름 해시",
+    "cutsceneFile": "컷신",
+    "startCondition": "시작 조건",
+    "startExecute": "시작 실행",
+    "endExecute": "종료 실행"
   },
   "meta": {
     "count": "{count}개 항목",
@@ -449,6 +461,10 @@
     "reforgeStones": "재련석 {count}개",
     "drawItems": "뽑기 보상 {count}개",
     "challengeGroupRows": "도전과제 그룹 행 {count}개",
-    "productTags": "상품 태그 {count}개"
+    "productTags": "상품 태그 {count}개",
+    "areaEvents": "지역 이벤트 {count}개",
+    "loadingMovies": "로딩 영상 {count}개",
+    "cutscenes": "컷신 {count}개",
+    "dropRegions": "드랍 지역 {count}개"
   }
 }

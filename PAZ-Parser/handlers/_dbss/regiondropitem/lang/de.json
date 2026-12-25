@@ -1,0 +1,18 @@
+{
+  "columns": {
+    "regionKey": "Regionsschlüssel",
+    "index": "Index",
+    "regions": "Regionen",
+    "items": "Gegenstände",
+    "itemCount": "Anzahl Gegenstände",
+    "needAttackPoint": "Benötigte AK"
+  },
+  "meta": {
+    "count": "{count} Beuteregionen"
+  },
+  "offsetColumns": {
+    "regionKey": "Regionsschlüssel",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  }
+}

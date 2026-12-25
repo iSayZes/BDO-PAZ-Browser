@@ -240,6 +240,9 @@ from .petfusionnew.handler import (
 from .maid.handler import MaidHandler, maid_offset_handler
 from .auction.handler import AuctionHandler, auction_offset_handler
 from .monstergroup.handler import MonsterGroupHandler, monster_group_offset_handler
+from .regiondropitem.handler import RegionDropItemHandler, region_drop_item_offset_handler
+from .worldmapdeco.handler import WorldMapDecoDbssHandler, world_map_deco_offset_handler
+from .worldmaphousedeco.handler import WorldMapHouseDecoDbssHandler, world_map_house_deco_offset_handler
 from .yachtbasecard.handler import YachtBaseCardHandler, yacht_base_card_offset_handler
 from .yachtclasstypetextureinfo.handler import (
     YachtClassTypeTextureInfoHandler,
@@ -248,6 +251,7 @@ from .yachtclasstypetextureinfo.handler import (
 from .yachtdice.handler import YachtDiceHandler, yacht_dice_offset_handler
 from .yachtdicecard.handler import YachtDiceCardHandler, yacht_dice_card_offset_handler
 from .yachtdicepreset.handler import YachtDicePresetHandler, yacht_dice_preset_offset_handler
+from .yachtnpcdiceinfo.handler import YachtNpcDiceInfoDbssHandler, yacht_npc_dice_info_offset_handler
 from .houseinfoviewposition.handler import HouseInfoViewPositionHandler, house_info_view_position_offset_handler
 from .mansiondata.handler import MansionDataHandler, mansion_data_offset_handler
 from .innstaticstatus.handler import InnStaticStatusHandler, inn_static_status_offset_handler
@@ -609,6 +613,15 @@ def register_dbss_handlers() -> None:
     register_handler("yachtdicecard.dbss", YachtDiceCardHandler())
     register_handler("yachtdicepresetoffset.dbss", yacht_dice_preset_offset_handler())
     register_handler("yachtdicepreset.dbss", YachtDicePresetHandler())
+    # Tables the live client ships as a .bss (or not at all: regiondropitem.dbss).
+    register_handler("yachtnpcdiceinfooffset.dbss", yacht_npc_dice_info_offset_handler())
+    register_handler("yachtnpcdiceinfo.dbss", YachtNpcDiceInfoDbssHandler())
+    register_handler("worldmapdecooffset.dbss", world_map_deco_offset_handler())
+    register_handler("worldmapdeco.dbss", WorldMapDecoDbssHandler())
+    register_handler("worldmaphousedecooffset.dbss", world_map_house_deco_offset_handler())
+    register_handler("worldmaphousedeco.dbss", WorldMapHouseDecoDbssHandler())
+    register_handler("regiondropitemoffset.dbss", region_drop_item_offset_handler())
+    register_handler("regiondropitem.dbss", RegionDropItemHandler())
     register_handler("houseinfoviewpositionoffset.dbss", house_info_view_position_offset_handler())
     register_handler("houseinfoviewposition.dbss", HouseInfoViewPositionHandler())
     register_handler("mansiondataoffset.dbss", mansion_data_offset_handler())

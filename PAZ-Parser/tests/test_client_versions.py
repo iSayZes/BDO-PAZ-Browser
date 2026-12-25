@@ -93,6 +93,9 @@ from _dbss.skillawakeningability.parser import LAYOUTS as SKILLAWAKENINGABILITY_
 from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
 from _dbss.weatheractor.parser import LAYOUTS as WEATHERACTOR_LAYOUTS
+from _dbss.worldmapdeco.parser import LAYOUTS as WORLDMAPDECO_LAYOUTS
+from _dbss.worldmaphousedeco.parser import LAYOUTS as WORLDMAPHOUSEDECO_LAYOUTS
+from _dbss.yachtnpcdiceinfo.parser import LAYOUTS as YACHTNPCDICEINFO_LAYOUTS
 from _paac.layouts import LAYOUTS as PAAC_LAYOUTS
 
 
@@ -194,6 +197,9 @@ _HANDLER_LAYOUTS = {
     "socialaction.dbss": SOCIALACTION_LAYOUTS,
     "vehicleskillowner.dbss": VEHICLESKILLOWNER_LAYOUTS,
     "weatheractor.dbss": WEATHERACTOR_LAYOUTS,
+    "worldmapdeco.dbss": WORLDMAPDECO_LAYOUTS,
+    "worldmaphousedeco.dbss": WORLDMAPHOUSEDECO_LAYOUTS,
+    "yachtnpcdiceinfo.dbss": YACHTNPCDICEINFO_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,
 }
 

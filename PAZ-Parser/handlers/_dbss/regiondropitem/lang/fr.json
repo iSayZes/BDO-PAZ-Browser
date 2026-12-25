@@ -1,0 +1,18 @@
+{
+  "columns": {
+    "regionKey": "Clé de région",
+    "index": "Index",
+    "regions": "Régions",
+    "items": "Objets",
+    "itemCount": "Nombre d'objets",
+    "needAttackPoint": "PA requis"
+  },
+  "meta": {
+    "count": "{count} régions de butin"
+  },
+  "offsetColumns": {
+    "regionKey": "Clé de région",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  }
+}

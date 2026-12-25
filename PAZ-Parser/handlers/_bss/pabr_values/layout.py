@@ -147,7 +147,8 @@ class ValueTable:
     is read with the first of `layouts`, in client order, whose values fit
     (`_common/client_versions.py`). A field a newer layout adds is missing
     from the records an older layout reads, and its cells show empty
-    (`handler.py`).
+    (`handler.py`). A table the live client no longer ships also names the
+    `clients` of its newest layout, all with an end (`is_live`).
     """
 
     file_name: str
@@ -188,6 +189,11 @@ class ValueTable:
     def layouts(self) -> tuple[ValueTable, ...]:
         """This layout, then the older ones, newest first."""
         return (self, *self.older_layouts)
+
+    @property
+    def is_live(self) -> bool:
+        """False for a file the live client no longer ships: the newest layout's `clients` all end."""
+        return not self.clients or any(span.last is None for span in self.clients)
 
     @property
     def all_fields(self) -> tuple[ValueField, ...]:

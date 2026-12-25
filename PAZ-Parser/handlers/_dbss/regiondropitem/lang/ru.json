@@ -1,0 +1,18 @@
+{
+  "columns": {
+    "regionKey": "Ключ региона",
+    "index": "Индекс",
+    "regions": "Регионы",
+    "items": "Предметы",
+    "itemCount": "Количество предметов",
+    "needAttackPoint": "Требуемая атака"
+  },
+  "meta": {
+    "count": "Регионов с добычей: {count}"
+  },
+  "offsetColumns": {
+    "regionKey": "Ключ региона",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  }
+}

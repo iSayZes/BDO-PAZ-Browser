@@ -3,8 +3,8 @@
 Most `.dbss` tables with an `*offset.dbss` index have this shape; the index
 only says where each row sits, so the rows can be read from the count.
 `parse_counted_rows()` reads rows of one fixed size, `read_counted_records()`
-rows with lists in them. `read_counted_structs()` and `read_counted_u32s()`
-read such a list inside a row or after the rows.
+rows with lists in them. `read_counted_structs()`, `read_counted_values()` and
+`read_counted_u32s()` read such a list inside a row or after the rows.
 """
 
 from __future__ import annotations
@@ -74,9 +74,19 @@ def read_counted_structs(
     return [dict(zip(fields, reader.unpack(item), strict=True)) for _ in range(count)]
 
 
+def read_counted_values(
+    reader: RecordReader,
+    item: struct.Struct,
+    what: str,
+    count_struct: struct.Struct = _U32,
+) -> list[int]:
+    """A `count_struct` count (u32 by default), then that many single `item` values.
+
+    Raises ValueError like `read_counted_structs()`.
+    """
+    return [entry["value"] for entry in read_counted_structs(reader, item, ("value",), what, count_struct)]
+
+
 def read_counted_u32s(reader: RecordReader, what: str) -> list[int]:
     """A u32 count, then that many u32 values. Raises ValueError like `read_counted_structs()`."""
-    (count,) = reader.unpack(_U32)
-    if count * _U32.size > reader.remaining():
-        raise ValueError(f"{what} count {count:,} at 0x{reader.pos - _U32.size:X} runs past the end")
-    return list(reader.unpack(struct.Struct(f"<{count}I")))
+    return read_counted_values(reader, _U32, what)

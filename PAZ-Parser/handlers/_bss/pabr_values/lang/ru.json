@@ -399,7 +399,19 @@
     "productTag": "Метка товара",
     "tagOrder": "Порядок метки",
     "rentalDiscounts": "Скидка на аренду",
-    "returnPercents": "Доля возврата"
+    "returnPercents": "Доля возврата",
+    "radius": "Радиус",
+    "paramType": "Тип параметра",
+    "param0": "Параметр",
+    "coolTime": "Перезарядка",
+    "movieContentsType": "Тип контента",
+    "binkPath": "Видео Bink",
+    "webPath": "Веб-видео",
+    "cutsceneHash": "Хеш имени файла",
+    "cutsceneFile": "Видеосцена",
+    "startCondition": "Условие начала",
+    "startExecute": "Действие в начале",
+    "endExecute": "Действие в конце"
   },
   "meta": {
     "count": "Записей: {count}",
@@ -449,6 +461,10 @@
     "reforgeStones": "Камней перековки: {count}",
     "drawItems": "Призов розыгрыша: {count}",
     "challengeGroupRows": "Строк групп достижений: {count}",
-    "productTags": "Меток товаров: {count}"
+    "productTags": "Меток товаров: {count}",
+    "areaEvents": "Событий области: {count}",
+    "loadingMovies": "Видео загрузки: {count}",
+    "cutscenes": "Видеосцен: {count}",
+    "dropRegions": "Регионов с добычей: {count}"
   }
 }

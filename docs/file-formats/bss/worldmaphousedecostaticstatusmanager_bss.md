@@ -25,6 +25,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 1 | `94cfe44f8a78`  |
 | 3483   | Layout 1 | `94cfe44f8a78`  |
 | 3482   | Layout 1 | `94cfe44f8a78`  |
 | 3474   | Layout 1 | `94cfe44f8a78`  |
@@ -540,5 +541,7 @@ match on 5 of 5 keys (client 3482), and both u16 values equal
 
 ## Notes
 
-- Client 3002 is the first test client with the file; client 2959 and
-  older have none.
+- Client 3002 is the first test client with the file. Clients 1256 to 2995
+  ship the table as
+  [`worldmaphousedeco.dbss`](../dbss/worldmaphousedeco_dbss.md) with an index
+  file.

@@ -356,12 +356,9 @@ def _case(value_table: ValueTable) -> HandlerCase:
     )
 
 
-def _is_live(value_table: ValueTable) -> bool:
-    """Whether the live client ships the file: a table with closed client ranges has no fixture."""
-    return not value_table.clients or any(span.last is None for span in value_table.clients)
-
-
-CASES = {value_table.file_name: _case(value_table) for value_table in VALUE_TABLES if _is_live(value_table)}
+# A table the live client no longer ships has no fixture. Its own test module builds the bytes.
+_LIVE_TABLES = [value_table for value_table in VALUE_TABLES if value_table.is_live]
+CASES = {value_table.file_name: _case(value_table) for value_table in _LIVE_TABLES}
 _RESULTS: dict[str, HandlerResult] = {}
 
 

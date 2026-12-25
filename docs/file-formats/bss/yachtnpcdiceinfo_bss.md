@@ -22,6 +22,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 1 | `b6d079311da1`  |
 | 3483   | Layout 1 | `b6d079311da1`  |
 | 3482   | Layout 1 | `b6d079311da1`  |
 | 3474   | Layout 1 | `b6d079311da1`  |
@@ -570,4 +571,4 @@ The `NPC_DiceList` sheet of a private server's `datasheet_minigame.xlsm` on clie
 - The client Lua reads the hand ranks through `ToClient_getYachtHandRankKeyList` and the roll limit through `ToClient_getMiniGameYachtCurrentGameRollCountMax` (`panel_window_minigame_yachtdice_1.luac`).
 - Every `dice_preset_key` on client 3474 is a key of `yachtdicepresetoffset.dbss`; `test_handler.py` checks it.
 - The quote in Purpose is LOC type 37 text from a Narangerel quest: "Yar! is a minigame inspired by Poker and Yacht, and you can challenge various NPCs in the world of Black Desert."
-- Client 1784 has no `yachtnpcdiceinfo.bss`. It ships `yachtnpcdiceinfo.dbss` with `yachtnpcdiceinfooffset.dbss` instead: a u32 count, then each row as here with a u32 copy of its key in front, in reverse key order (7 down to 1). The offset file lists key, offset and size per row (`0x30` for row 7, the size this doc's Row gives for 6 hand ranks). Its 7 rows hold the same values as rows 1 to 7 of the client 3474 file.
+- Client 1790 is the first test client with the file. Clients 1614 to 1784 ship the table as [`yachtnpcdiceinfo.dbss`](../dbss/yachtnpcdiceinfo_dbss.md) with an index file. The 7 rows of client 1784 hold the same values as rows 1 to 7 of the client 3474 file.

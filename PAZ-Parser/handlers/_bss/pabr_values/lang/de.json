@@ -399,7 +399,19 @@
     "productTag": "Produktmarkierung",
     "tagOrder": "Markierungsreihenfolge",
     "rentalDiscounts": "Mietrabatt",
-    "returnPercents": "Rückgaberate"
+    "returnPercents": "Rückgaberate",
+    "radius": "Radius",
+    "paramType": "Parametertyp",
+    "param0": "Parameter",
+    "coolTime": "Abklingzeit",
+    "movieContentsType": "Inhaltstyp",
+    "binkPath": "Bink-Video",
+    "webPath": "Web-Video",
+    "cutsceneHash": "Dateinamen-Hash",
+    "cutsceneFile": "Zwischensequenz",
+    "startCondition": "Startbedingung",
+    "startExecute": "Startaktion",
+    "endExecute": "Endaktion"
   },
   "meta": {
     "count": "{count} Einträge",
@@ -449,6 +461,10 @@
     "reforgeStones": "{count} Umschmiedesteine",
     "drawItems": "{count} Ziehungspreise",
     "challengeGroupRows": "{count} Zeilen von Herausforderungsgruppen",
-    "productTags": "{count} Produktmarkierungen"
+    "productTags": "{count} Produktmarkierungen",
+    "areaEvents": "{count} Gebietsereignisse",
+    "loadingMovies": "{count} Ladevideos",
+    "cutscenes": "{count} Zwischensequenzen",
+    "dropRegions": "{count} Beuteregionen"
   }
 }

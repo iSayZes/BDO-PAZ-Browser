@@ -1,4 +1,4 @@
-"""check_docs.py picking test client folders for --version, and its worker processes."""
+"""check_docs.py picking test client folders for --versions, and its worker processes."""
 from __future__ import annotations
 
 import struct
@@ -38,30 +38,30 @@ def paz(root: Path, region: str, client: int) -> tuple[int, Path]:
 
 
 def test_all_takes_every_numbered_folder_with_a_paz_folder_of_every_region_newest_first(test_clients: Path) -> None:
-    found = client_folders(test_clients, "all")
+    found = client_folders(test_clients, None)
 
     assert found == [paz(test_clients, "NAEU", 3251), paz(test_clients, "KR", 1230), paz(test_clients, "NAEU", 794)]
 
 
-def test_a_number_takes_that_folder_from_its_region_and_a_missing_one_or_other_text_is_an_error(test_clients: Path) -> None:
-    assert client_folders(test_clients, "1230") == [paz(test_clients, "KR", 1230)]
-    for version in ("2107", "latest"):
-        with pytest.raises(CheckError):
-            client_folders(test_clients, version)
+def test_a_list_takes_those_folders_newest_first_and_a_missing_one_is_an_error(test_clients: Path) -> None:
+    assert client_folders(test_clients, [1230]) == [paz(test_clients, "KR", 1230)]
+    assert client_folders(test_clients, [794, 3251]) == [paz(test_clients, "NAEU", 3251), paz(test_clients, "NAEU", 794)]
+    with pytest.raises(CheckError, match="2107"):
+        client_folders(test_clients, [3251, 2107])
 
 
 def test_all_from_a_number_starts_at_that_client_and_goes_on_to_older_ones(test_clients: Path) -> None:
-    assert client_folders(test_clients, "all", 3000) == [paz(test_clients, "KR", 1230), paz(test_clients, "NAEU", 794)]
-    assert client_folders(test_clients, "all", 1230)[0] == paz(test_clients, "KR", 1230)
+    assert client_folders(test_clients, None, 3000) == [paz(test_clients, "KR", 1230), paz(test_clients, "NAEU", 794)]
+    assert client_folders(test_clients, None, 1230)[0] == paz(test_clients, "KR", 1230)
     with pytest.raises(CheckError):
-        client_folders(test_clients, "all", 500)
+        client_folders(test_clients, None, 500)
 
 
 def test_all_to_a_number_stops_at_that_client_and_with_from_takes_the_range(test_clients: Path) -> None:
-    assert client_folders(test_clients, "all", last=1000) == [paz(test_clients, "NAEU", 3251), paz(test_clients, "KR", 1230)]
-    assert client_folders(test_clients, "all", 3000, 1230) == [paz(test_clients, "KR", 1230)]
+    assert client_folders(test_clients, None, last=1000) == [paz(test_clients, "NAEU", 3251), paz(test_clients, "KR", 1230)]
+    assert client_folders(test_clients, None, 3000, 1230) == [paz(test_clients, "KR", 1230)]
     with pytest.raises(CheckError):
-        client_folders(test_clients, "all", 3000, 2000)
+        client_folders(test_clients, None, 3000, 2000)
 
 
 def test_all_starts_with_the_live_client_unless_the_run_resumes_at_an_older_one(
@@ -77,7 +77,7 @@ def test_all_starts_with_the_live_client_unless_the_run_resumes_at_an_older_one(
     )
 
     def numbers(*flags: str) -> list[int]:
-        sources = check_docs._each_client(check_docs._arguments(["--all", "--version", "all", *flags]))
+        sources = check_docs._each_client(check_docs._arguments(["--files", "all", "--versions", "all", *flags]), 1)
         return [source.number for source in sources if source is not None]
 
     assert numbers() == [3483, 3251, 1230, 794]
@@ -85,21 +85,71 @@ def test_all_starts_with_the_live_client_unless_the_run_resumes_at_an_older_one(
     assert numbers("--to", "1230") == [3483, 3251, 1230]
 
 
+def test_a_versions_list_runs_newest_first_with_live_in_its_place(test_clients: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(check_docs, "TEST_CLIENTS", test_clients)
+    monkeypatch.setattr(check_docs, "_meta_client", lambda folder: int(folder.parent.name))
+    monkeypatch.setattr(check_docs, "_source", lambda folder, number, docs_only: PazSource("live", 3000))
+
+    def numbers(*versions: str) -> list[int]:
+        args = check_docs._arguments(["--files", "all", "--versions", *versions])
+        return [source.number for source in check_docs._each_client(args, 1) if source is not None]
+
+    assert numbers("794,live,3251") == [3251, 3000, 794]
+    assert numbers("794", "3251") == [3251, 794]
+    with pytest.raises(CheckError, match="2107"):
+        numbers("3251,2107")
+
+
+def test_a_versions_list_stops_before_the_first_check_on_a_folder_with_another_client(
+    test_clients: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(check_docs, "TEST_CLIENTS", test_clients)
+    monkeypatch.setattr(check_docs, "_meta_client", lambda folder: 3251)
+
+    with pytest.raises(CheckError, match="794: its .meta says client 3251"):
+        next(check_docs._each_client(check_docs._arguments(["--files", "all", "--versions", "3251,794"]), 1))
+
+
+def test_files_and_versions_take_commas_or_spaces() -> None:
+    for files in (["a_bss.md,b_bss.md"], ["a_bss.md", "b_bss.md"], ["a_bss.md,", "b_bss.md"]):
+        args = check_docs._arguments(["--files", *files, "--versions", "live"])
+        assert (args.files, args.versions) == (["a_bss.md", "b_bss.md"], ["live"])
+
+
+@pytest.mark.parametrize(
+    ("argv", "message"),
+    [
+        (["--all"], "--all is now --files all"),
+        (["--files", "all", "--version", "all"], "--version is now --versions"),
+        (["--files", "all", "--version=2107"], "--version is now --versions"),
+        (["buffsimply_bss.md"], "--files buffsimply_bss.md"),
+        ([], "pass --files or --staged"),
+        (["--files", "all,buffsimply_bss.md"], "not both"),
+        (["--files", "all", "--versions", "latest"], "not latest"),
+        (["--files", "all", "--versions", "3251", "--from", "3000"], "--from needs --versions all"),
+    ],
+)
+def test_an_old_or_wrong_command_names_what_to_type(argv: list[str], message: str, capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        check_docs._arguments(argv)
+    assert message in capsys.readouterr().err
+
+
 def test_one_number_in_two_regions_or_a_client_outside_a_region_is_an_error(test_clients: Path, tmp_path: Path) -> None:
     (test_clients / "KR" / "3251" / "Paz").mkdir(parents=True)
     with pytest.raises(CheckError, match="3251 is in"):
-        client_folders(test_clients, "all")
+        client_folders(test_clients, None)
 
     loose = tmp_path / "loose"
     (loose / "1784" / "Paz").mkdir(parents=True)
     with pytest.raises(CheckError, match="not a region"):
-        client_folders(loose, "1784")
+        client_folders(loose, [1784])
 
 
 def test_jobs_takes_at_least_one_worker() -> None:
     with pytest.raises(SystemExit):
-        check_docs._arguments(["--all", "--jobs", "0"])
-    assert check_docs._arguments(["--all", "--jobs", "1"]).jobs == 1
+        check_docs._arguments(["--files", "all", "--jobs", "0"])
+    assert check_docs._arguments(["--files", "all", "--jobs", "1"]).jobs == 1
 
 
 def test_the_paz_index_is_read_from_the_folder_without_opening_the_archives(tmp_path: Path) -> None:

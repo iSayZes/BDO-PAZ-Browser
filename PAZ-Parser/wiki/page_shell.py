@@ -8,6 +8,7 @@ DISCORD_NAME = "sayzes"
 INDEX_PAGE = "index.html"
 STATIC_DIR = "static"
 FORMATS_SCRIPT = "formats.js"
+CLIENTS_SCRIPT = "clients.js"
 FAVICON = "favicon.ico"
 
 

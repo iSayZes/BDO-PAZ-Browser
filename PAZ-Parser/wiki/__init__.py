@@ -1,7 +1,8 @@
 """Builds the format docs wiki: a static site from docs/file-formats/<group>/.
 
-`render_site` renders an index page, one page per doc and `formats.js` with
-the list both page kinds show; `build_site` writes them with the static CSS
+`render_site` renders an index page, one page per doc, `formats.js` with
+the list both page kinds show and `clients.js` with each doc's result per
+client for the index page; `build_site` writes them with the static CSS
 and JS and the app's favicon. See "Format Docs Wiki" in docs/format-docs.md.
 """
 from __future__ import annotations
@@ -16,11 +17,12 @@ from format_docs import format_doc_paths
 from format_docs.doc_index import index_rows
 from format_docs.versions import read_clients, read_rows
 
+from .client_index import clients_script
 from .doc_page import doc_page
 from .doc_source import read_doc
 from .format_list import documented_counts, format_entry, formats_script, game_totals
 from .index_page import index_page
-from .page_shell import FAVICON, FORMATS_SCRIPT, INDEX_PAGE, REPO_URL, STATIC_DIR
+from .page_shell import CLIENTS_SCRIPT, FAVICON, FORMATS_SCRIPT, INDEX_PAGE, REPO_URL, STATIC_DIR
 
 __all__ = ["BuildResult", "RenderedSite", "build_site", "render_site"]
 
@@ -40,7 +42,7 @@ class BuildResult:
 
 @dataclass(frozen=True)
 class RenderedSite:
-    """The generated files by name: `index.html`, `formats.js` and one page per doc."""
+    """The generated files by name: `index.html`, `formats.js`, `clients.js` and one page per doc."""
 
     files: dict[str, str]
     doc_pages: int
@@ -59,6 +61,7 @@ def render_site(docs_dir: Path) -> RenderedSite:
     axis = _timeline_axis(doc.text for doc in docs)
     files = {
         FORMATS_SCRIPT: formats_script(entries, documented_counts(rows), totals),
+        CLIENTS_SCRIPT: clients_script(docs),
         INDEX_PAGE: index_page(),
         **{doc.page: doc_page(doc, _links(pages, _repo_path(docs_dir, doc.path.parent)), axis) for doc in docs},
     }

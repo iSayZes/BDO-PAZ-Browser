@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from wiki import build_site, render_site
+from wiki.client_index import NO_FILE_CODE, NO_LAYOUT_CODE, NOT_CHECKED_CODE, client_runs, start_client
 from wiki.format_list import game_totals
 from wiki.markdown_html import render_inline, render_markdown
 from format_docs import format_doc_paths
@@ -143,7 +144,7 @@ def test_the_site_has_an_index_a_page_per_doc_and_the_static_files(docs_dir: Pat
     assert {"index.html", "formats.js", "static", "test_bss.html", "other_dbss.html"} <= names
     assert "_template.html" not in names
     assert (result.pages, result.converted) == (2, 1)
-    assert {path.name for path in (tmp_path / "site" / "static").iterdir()} == {"wiki.css", "common.js", "index.js", "doc.js", "fonts", "favicon.ico"}
+    assert {path.name for path in (tmp_path / "site" / "static").iterdir()} == {"wiki.css", "clients.js", "common.js", "index.js", "doc.js", "fonts", "favicon.ico"}
     for page_name in ("index.html", "test_bss.html"):
         assert '<link rel="icon" href="static/favicon.ico">' in (tmp_path / "site" / page_name).read_text(encoding="utf-8")
 
@@ -234,6 +235,34 @@ def test_a_doc_with_versions_shows_them_and_shares_from_the_game_files(docs_dir:
     entry = _formats(tmp_path / "site")["test_bss.html"]
     assert "client 3464 and later, sizes from client 3473" in page
     assert (entry["known"], entry["unknown"], entry["client"]) == (404, 400, 3473)
+
+
+def test_clients_js_holds_each_docs_result_per_client_and_the_bytes_of_its_layouts(docs_dir: Path, tmp_path: Path) -> None:
+    doc = docs_dir / "file-formats" / "bss" / "test_bss.md"
+    marker = "<!-- versions:begin - written by the doc check from the PAZ folder; edits between the markers are overwritten -->"
+    doc.write_text(CONVERTED_DOC.replace(f"{marker}\n\n<!-- versions:end -->", VERSIONS_BLOCK), encoding="utf-8")
+
+    build_site(docs_dir, tmp_path / "site")
+
+    script = (tmp_path / "site" / "clients.js").read_text(encoding="utf-8")
+    clients = json.loads(script.removeprefix("var CLIENTS = ").rstrip().rstrip(";"))
+    assert (clients["axis"], clients["start"]) == ([3473, 3464, 1230], 3473)
+    assert clients["docs"] == {"test_bss.html": {"runs": [[2, 1], [1, NO_FILE_CODE]], "sizes": {"1": [404, 400, 3473]}}}
+
+
+def test_client_runs_tell_no_layout_no_file_and_not_checked_apart() -> None:
+    checks = [ClientCheck(40, 2, True), ClientCheck(30, 2, True), ClientCheck(20, None, True), ClientCheck(10, None, False)]
+
+    assert client_runs([50, 40, 30, 20, 10], checks) == [[1, NOT_CHECKED_CODE], [2, 2], [1, NO_LAYOUT_CODE], [1, NO_FILE_CODE]]
+
+
+def test_the_index_opens_on_the_newest_client_nearly_every_doc_is_checked_against() -> None:
+    full = [ClientCheck(20, 1, True), ClientCheck(10, 1, True)]
+    ahead = [ClientCheck(30, 1, True), *full]
+
+    assert start_client([30, 20, 10], [ahead, full]) == 20
+    assert start_client([30, 20], [[ClientCheck(30, 1, True)], [ClientCheck(20, 1, True)]]) == 30
+    assert start_client([], []) is None
 
 
 def test_a_versions_card_without_layout_rows_leaves_out_the_checked_against_column(docs_dir: Path, tmp_path: Path) -> None:

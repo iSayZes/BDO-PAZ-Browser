@@ -4,23 +4,26 @@
   var W = PazWiki;
   var state = { q: "", ext: "", onlyQ: false, onlyIg: false, sort: "name", dir: 1 };
 
+  // Known counts the picked client; the open questions and in-game checks belong to the docs, whatever the client.
   function renderSummary() {
-    var known = 0, unknown = 0, oq = 0, ig = 0, withQ = 0, withIg = 0, full = 0, clients = [];
+    var total = { known: 0, unknown: 0 }, full = 0, isEstimate = false, oq = 0, ig = 0, withQ = 0, withIg = 0;
     FORMATS.forEach(function (f) {
       oq += f.oq; ig += f.ig;
       if (f.oq) withQ++;
       if (f.ig) withIg++;
-      if (!f.converted) return;
-      if (!f.unknown) full++;
-      if (!f.client) return;
-      known += f.known; unknown += f.unknown;
-      if (clients.indexOf(f.client) === -1) clients.push(f.client);
+      var found = PazClients.at(f);
+      if (!found || !found.size) return;
+      total.known += found.size.known;
+      total.unknown += found.size.unknown;
+      if (!found.size.unknown) full++;
+      if (found.size.client !== PazClients.client()) isEstimate = true;
     });
-    var s = W.share({ known: known, unknown: unknown });
+    var s = W.share(total), hasBytes = total.known + total.unknown > 0;
     document.getElementById("summary").innerHTML =
       '<div class="sum overall"><span class="sum-label">Known</span>' +
-      '<span class="sum-value" style="color:' + W.doneColor(s) + '">' + (s * 100).toFixed(1) + "%</span>" + W.bar(known, unknown) +
-      '<span class="sum-sub">' + coveredText(known, unknown, clients) + "</span></div>" +
+      '<span class="sum-value"' + (hasBytes ? ' style="color:' + W.doneColor(s) + '">' + (s * 100).toFixed(1) + "%" : ">-") + "</span>" +
+      W.bar(total.known, total.unknown) +
+      '<span class="sum-sub">' + (hasBytes ? coveredText(total, isEstimate) : "No game files checked yet") + "</span></div>" +
       documentedTile() +
       '<div class="sum"><span class="sum-label">Fully known</span><span class="sum-value">' + full + "</span>" +
       '<span class="sum-sub">no <code>unknown_*</code> field</span></div>' +
@@ -30,15 +33,19 @@
       '<span class="sum-sub">in ' + withIg + " docs</span></div>";
   }
 
-  // How many of the game's .bss and .dbss files have a doc, by type.
-  // Docs can be checked on different clients; the line names every one the sum spans.
-  function coveredText(known, unknown, clients) {
-    if (!clients.length) return "No game files checked yet";
-    clients.sort(function (a, b) { return a - b; });
-    var named = clients.length === 1 ? "client " + clients[0] : "clients " + clients[0] + " to " + clients[clients.length - 1];
-    return W.num(known) + " of " + W.num(known + unknown) + " bytes of the game files the docs cover, " + named;
+  // Versions keep a layout's bytes from the newest client it fits, so the total of an older client is an estimate.
+  function coveredText(total, isEstimate) {
+    var bytes = isEstimate
+      ? "About " + megabytes(total.known) + " of " + megabytes(total.known + total.unknown) + " MB"
+      : W.num(total.known) + " of " + W.num(total.known + total.unknown) + " bytes";
+    return '<span title="' + (isEstimate ? "Sizes come from the newest client each layout fits" : "Counted in this client's files") + '">' +
+      bytes + " in the files the docs read on client " + PazClients.client() + "</span>" +
+      (PazClients.unchecked() ? ', <span class="sum-warn">' + PazClients.unchecked() + " docs not checked yet</span>" : "");
   }
 
+  function megabytes(bytes) { return (bytes / 1e6).toFixed(1); }
+
+  // How many of the live game's .bss and .dbss files have a doc, by type.
   function documentedTile() {
     var documented = 0, total = 0, parts = [];
     ["bss", "dbss"].forEach(function (ext) {
@@ -50,7 +57,7 @@
     });
     var value = total ? documented + '<span class="sum-of"> of ' + W.num(total) + "</span>" : String(documented);
     return '<div class="sum"><span class="sum-label">Documented</span><span class="sum-value">' + value + "</span>" +
-      '<span class="sum-sub">formats in the game: ' + parts.join(", ") + "</span></div>";
+      '<span class="sum-sub">formats in the live game: ' + parts.join(", ") + "</span></div>";
   }
 
   function matches(f) {
@@ -62,8 +69,19 @@
     return hay.indexOf(state.q) !== -1;
   }
 
-  // Unconverted docs sort below every converted one when sorting by the known share.
-  function knownKey(f) { return f.converted ? W.share(f) : -1; }
+  // The share the table shows for a doc: the picked client's, or the doc's own when it names no client.
+  // Null when there is none.
+  function shownShare(f) {
+    var found = PazClients.at(f);
+    if (found) return found.size;
+    return f.converted ? f : null;
+  }
+
+  // Docs without a share sort below every other one.
+  function knownKey(f) {
+    var shown = shownShare(f);
+    return shown ? W.share(shown) : -1;
+  }
 
   function compare(a, b) {
     var x, y;
@@ -76,11 +94,20 @@
     return W.sortName(a).localeCompare(W.sortName(b));
   }
 
-  function knownCell(f) {
+  var STATE_CELLS = {
+    nofile: '<span class="muted" title="None of the doc\'s files is in this client">not in client</span>',
+    nolayout: '<span class="known-nolayout" title="The files are in this client, no layout of the doc reads them">no layout</span>',
+    unchecked: '<span class="muted" title="The doc is not checked against this client yet">not checked</span>'
+  };
+
+  function knownCell(f, found) {
     if (!f.converted) return '<span class="muted" title="Not in the layout format yet">not converted</span>';
-    var s = W.share(f);
-    var tip = W.shareTip(f);
-    return '<div class="known-cell" title="' + tip + '">' + W.bar(f.known, f.unknown) +
+    if (found && STATE_CELLS[found.state]) return STATE_CELLS[found.state];
+    var shown = shownShare(f);
+    if (!shown) return '<span class="muted">no sizes</span>';
+    var s = W.share(shown);
+    var layout = found && found.hasLayouts ? '<span class="known-layout">Layout ' + found.layout + "</span>" : "<span></span>";
+    return '<div class="known-cell" title="' + W.shareTip(shown) + '">' + layout + W.bar(shown.known, shown.unknown) +
       '<span class="known-pct" style="color:' + W.doneColor(s) + '">' + Math.round(s * 100) + "%</span></div>";
   }
 
@@ -88,8 +115,9 @@
     var files = f.others.length
       ? '<div class="fmt-files">' + f.others.map(function (o) { return "<span>" + W.esc(o) + "</span>"; }).join("") + "</div>"
       : "";
-    return '<tr><td><a class="fmt-name" href="' + W.esc(f.page) + '">' + W.esc(f.name) + "</a>" + files +
-      '</td><td class="desc">' + W.inline(f.desc) + '</td><td class="num">' + knownCell(f) + "</td>" +
+    var found = PazClients.at(f);
+    return "<tr" + (found && found.state === "nofile" ? ' class="absent"' : "") + '><td><a class="fmt-name" href="' + W.esc(f.page) + '">' + W.esc(f.name) + "</a>" + files +
+      '</td><td class="desc">' + W.inline(f.desc) + '</td><td class="num">' + knownCell(f, found) + "</td>" +
       '<td class="num">' + W.countChip(f.oq, "q", "?", "open question", "open questions") + "</td>" +
       '<td class="num">' + W.countChip(f.ig, "ig", "⌖", "in-game check", "in-game checks") + "</td></tr>";
   }
@@ -153,6 +181,7 @@
     });
   }
 
+  PazClients.init(function () { renderSummary(); render(); });
   renderSummary();
   init();
   render();

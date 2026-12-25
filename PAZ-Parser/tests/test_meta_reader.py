@@ -12,7 +12,7 @@ import pytest
 
 from bdo_models import PazEntry
 from paz.bdo_ice import BDO_ICE_KEY, IceCipher
-from paz.bdo_meta_reader import read_meta_entries
+from paz.bdo_meta_reader import read_meta_entries, read_meta_file_names
 from paz.bdo_paz_extract import find_single_meta_file
 from paz.bdo_paz_reader import parse_paz_files
 
@@ -74,6 +74,10 @@ def test_each_row_becomes_an_entry_named_from_its_folder_and_name(tmp_path: Path
         PazEntry(f"pad{archive:05d}.paz", _FOLDERS[folder] + name, offset, compressed, original, 0, 0)
         for folder, name, archive, offset, compressed, original in _FILES
     ]
+
+
+def test_the_file_names_are_those_of_the_entries_in_lower_case(tmp_path: Path) -> None:
+    assert read_meta_file_names(_write(tmp_path, _meta_bytes())) == {name.lower() for _folder, name, *_rest in _FILES}
 
 
 def test_bytes_after_the_name_block_are_an_error(tmp_path: Path) -> None:

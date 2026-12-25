@@ -666,3 +666,18 @@ def test_a_pattern_row_reads_the_sample_files_named_after_it() -> None:
     assert doc_files("mesh_pam.md", (), rows) == ("a.pam", "b.pam")
     assert doc_files("aiscript_ai.md", (), rows) == ()
     assert doc_files("quest_bss.md", (), rows) == ("quest.bss",)
+
+
+def test_a_listed_file_without_its_archive_leaves_the_client_unchecked(tmp_path: Path) -> None:
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(_doc(COUNTED, ROW), encoding="utf-8")
+    before = doc.read_text(encoding="utf-8")
+
+    for listed in ("test.bss", "#na#test.bss"):
+        outcome = check_doc_file(doc, ROWS_INDEX, Client(3482, lambda name: None, listed.__eq__))
+        assert outcome.status is Status.SKIPPED
+        assert "archives" in outcome.messages[0]
+        assert doc.read_text(encoding="utf-8") == before
+
+    check_doc_file(doc, ROWS_INDEX, Client(3482, lambda name: None, lambda name: False))
+    assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(3482, None, False),)

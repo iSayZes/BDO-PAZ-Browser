@@ -1,12 +1,24 @@
-"""The wiki's index page; index.js fills the summary and the table from formats.js."""
+"""The wiki's index page; index.js fills the summary and the table from formats.js,
+clients.js the client picker above them."""
 from __future__ import annotations
 
-from .page_shell import FORMATS_SCRIPT, STATIC_DIR, page
+from .page_shell import CLIENTS_SCRIPT, FORMATS_SCRIPT, STATIC_DIR, page
 
 _BODY = """<main class="page">
   <section class="head">
     <h1>Format docs</h1>
     <p class="lead">Every format the browser documents, with how much of it is known and what is still open. Pick a format to read its layout.</p>
+  </section>
+  <section class="cp" aria-labelledby="cpTitle" id="clientPicker" hidden>
+    <div class="cp-head">
+      <h2 id="cpTitle">Client</h2>
+      <input class="cp-input" id="cpInput" type="text" inputmode="numeric" aria-label="Client version" autocomplete="off">
+      <span class="cp-note" id="cpNote" aria-live="polite"></span>
+      <div class="segmented" role="group" aria-label="Go to a client" id="cpShortcuts"></div>
+    </div>
+    <div class="cp-graph"><div id="cpGraph"></div><input type="range" id="cpSlider" min="0" value="0" aria-label="Client version, newest first"></div>
+    <div class="cp-ticks" id="cpTicks" aria-hidden="true"></div>
+    <div class="cp-counts" id="cpCounts"></div>
   </section>
   <section class="summary" aria-label="Summary" id="summary"></section>
   <section class="filters" aria-label="Filters">
@@ -36,7 +48,7 @@ _BODY = """<main class="page">
       <tbody></tbody>
     </table>
   </div>
-  <p class="foot">Built from <code>docs/documented-formats.md</code> and <code>docs/file-formats/</code>. Known counts the bytes of a doc's newest layout in the game files its Versions section names, every record included; a doc without Versions counts its fixed-size fields, each structure once. Each share's tooltip says which.</p>
+  <p class="foot">Built from <code>docs/documented-formats.md</code> and <code>docs/file-formats/</code>. Known counts the bytes of the layout the picked client's files fit, every record included, in the newest client that layout fits. A doc without Versions counts its fixed-size fields, each structure once, and stays out of the total. Each share's tooltip says which.</p>
 </main>"""
 
 
@@ -46,5 +58,5 @@ def index_page() -> str:
         "",
         "index-page",
         _BODY,
-        (FORMATS_SCRIPT, f"{STATIC_DIR}/common.js", f"{STATIC_DIR}/index.js"),
+        (FORMATS_SCRIPT, CLIENTS_SCRIPT, f"{STATIC_DIR}/common.js", f"{STATIC_DIR}/clients.js", f"{STATIC_DIR}/index.js"),
     )

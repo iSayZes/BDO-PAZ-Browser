@@ -95,6 +95,8 @@ class Client:
 
     number: int
     read_file: FileReader
+    # Whether the client's `.meta` lists a file, also when its archive is not on disk; None when there is no `.meta` to ask.
+    lists_file: Callable[[str], bool] | None = None
 
     def read_doc_file(self, name: str) -> bytes | None:
         """`name`, else for a table its NA copy (`#na#eventmanagement.bss`), which some clients ship in its place.
@@ -102,6 +104,13 @@ class Client:
         The rule lives in `paz/na_copy.py`, which the browser's lookups share.
         """
         return find_or_na_copy(self.read_file, name)
+
+    def has_doc_file(self, name: str) -> bool:
+        """True when the client has `name` or its NA copy, whether or not its archive is on disk."""
+        lists_file = self.lists_file
+        if lists_file is None:
+            return False
+        return find_or_na_copy(lambda wanted: lists_file(wanted) or None, name) is not None
 
 
 def check_doc_file(
@@ -112,7 +121,8 @@ def check_doc_file(
     A doc not in the layout format yet is skipped: the doc rules do not apply to it. Each client
     goes into the Clients table: the layout its files fit, `No documented layout` when they fit
     none, or `No file` when none of the doc's files is in it, under its name or as its NA copy
-    (`Client.read_doc_file`). A file the reader cannot pick
+    (`Client.read_doc_file`). When none can be read but the client's `.meta` lists one, its archive
+    is missing (a pruned test client): that skips the game check. A file the reader cannot pick also
     skips the game check for this doc and client and leaves Versions as they are. A client the
     table already holds, read against the same layouts, is not read again unless `recheck` is set;
     one read against all but the newest layout is read by that one only (`_check_newest`).
@@ -155,6 +165,9 @@ def check_doc_file(
             files[name] = data
     newest = layouts[0].number
     if not files:
+        unarchived = [name for name in missing if client.has_doc_file(name)]
+        if unarchived:
+            return DocOutcome(path, Status.SKIPPED, (f"the archives of its files are not in the PAZ folder ({', '.join(unarchived)})",))
         reason = f"none of its files is in the PAZ folder ({', '.join(missing) or 'no files listed'})"
         if not missing or not write:
             return DocOutcome(path, Status.SKIPPED, (reason,))

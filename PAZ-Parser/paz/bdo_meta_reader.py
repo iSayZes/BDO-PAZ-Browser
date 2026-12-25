@@ -54,19 +54,7 @@ def read_meta_entries(meta_path: Path) -> list[PazEntry]:
     so a client's file list is known from the `.meta` alone. Names are decoded
     as the archive headers are (UTF-8, invalid bytes replaced).
     """
-    data = meta_path.read_bytes()
-    _version, paz_count = _unpack(_HEADER, data, 0, meta_path)
-    rows_start = _HEADER.size + paz_count * _PAZ_ROW.size + _COUNT.size
-    (file_count,) = _unpack(_COUNT, data, rows_start - _COUNT.size, meta_path)
-    rows_end = rows_start + file_count * _FILE_ROW.size
-    if rows_end > len(data):
-        raise ValueError(f"File table runs past the end of {meta_path}")
-
-    folder_block, names_start = _encrypted_block(data, rows_end, meta_path)
-    name_block, end = _encrypted_block(data, names_start, meta_path)
-    if end != len(data):
-        raise ValueError(f"{len(data) - end} bytes after the name block in {meta_path}")
-
+    rows, folder_block, name_block = _file_table(meta_path.read_bytes(), meta_path)
     folders = _folder_paths(folder_block)
     names = [name.decode("utf-8", errors="replace") for name in name_block.split(b"\x00")]
     try:
@@ -81,10 +69,35 @@ def read_meta_entries(meta_path: Path) -> list[PazEntry]:
                 encryption_type=0,
             )
             for _path_hash, folder, name, archive, offset, compressed_size, original_size
-            in _FILE_ROW.iter_unpack(data[rows_start:rows_end])
+            in _FILE_ROW.iter_unpack(rows)
         ]
     except IndexError as error:
         raise ValueError(f"A file row points past the folder or name block in {meta_path}") from error
+
+
+def read_meta_file_names(meta_path: Path) -> frozenset[str]:
+    """The lower-case name, without its folder, of every file the `.meta` lists.
+
+    A quarter of the time of `read_meta_entries`, for asking only whether a client has a file.
+    """
+    _rows, _folder_block, name_block = _file_table(meta_path.read_bytes(), meta_path)
+    return frozenset(name_block.decode("utf-8", errors="replace").lower().split("\x00")) - {""}
+
+
+def _file_table(data: bytes, meta_path: Path) -> tuple[bytes, bytes, bytes]:
+    """The file rows, the folder block and the name block of a `.meta`."""
+    _version, paz_count = _unpack(_HEADER, data, 0, meta_path)
+    rows_start = _HEADER.size + paz_count * _PAZ_ROW.size + _COUNT.size
+    (file_count,) = _unpack(_COUNT, data, rows_start - _COUNT.size, meta_path)
+    rows_end = rows_start + file_count * _FILE_ROW.size
+    if rows_end > len(data):
+        raise ValueError(f"File table runs past the end of {meta_path}")
+
+    folder_block, names_start = _encrypted_block(data, rows_end, meta_path)
+    name_block, end = _encrypted_block(data, names_start, meta_path)
+    if end != len(data):
+        raise ValueError(f"{len(data) - end} bytes after the name block in {meta_path}")
+    return data[rows_start:rows_end], folder_block, name_block
 
 
 def _unpack(layout: struct.Struct, data: bytes, offset: int, meta_path: Path) -> tuple[int, ...]:

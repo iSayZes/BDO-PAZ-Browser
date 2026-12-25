@@ -11,8 +11,10 @@
     "resetValue": "Rücksetzwert",
     "rewards": "Belohnungen",
     "selectRewards": "Wählbare Belohnungen",
+    "rewardSellPrice": "Verkaufspreis der Belohnungen",
     "optionalType": "Belohnungsgruppe",
     "isRewardOverlapable": "Belohnungen stapeln",
+    "isPossibleAllReceive": "Alle erhalten",
     "isShowIcon": "Fortschrittshinweis",
     "description": "Beschreibung"
   },

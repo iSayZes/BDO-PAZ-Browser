@@ -11,8 +11,10 @@
     "resetValue": "Reset Value",
     "rewards": "Rewards",
     "selectRewards": "Selectable Rewards",
+    "rewardSellPrice": "Rewards Sell Price",
     "optionalType": "Reward Group",
     "isRewardOverlapable": "Stacks Rewards",
+    "isPossibleAllReceive": "Receive All",
     "isShowIcon": "Progress Alert",
     "description": "Description"
   },

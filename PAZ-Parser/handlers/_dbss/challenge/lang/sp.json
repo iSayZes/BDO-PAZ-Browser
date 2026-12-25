@@ -11,8 +11,10 @@
     "resetValue": "Valor de reinicio",
     "rewards": "Recompensas",
     "selectRewards": "Recompensas a elegir",
+    "rewardSellPrice": "Precio de venta de las recompensas",
     "optionalType": "Grupo de recompensas",
     "isRewardOverlapable": "Acumula recompensas",
+    "isPossibleAllReceive": "Recibir todo",
     "isShowIcon": "Aviso de progreso",
     "description": "Descripción"
   },

@@ -12,6 +12,7 @@ from _common.loc import loc_tagged
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
 from _common.pa_text import pa_cell, pa_fields
 from _common.pabr_offset import parse_bare_u32_offset_rows
+from _common.quest.reward_text import reward_texts
 from _common.texture_string import TEXTURE_STRING_COMBINE, TEXTURE_STRING_COMBINE_PATH, icon_fields, parse_texture_regions
 from .parser import parse_growthpasscategory_records
 
@@ -68,6 +69,7 @@ class GrowthPassCategoryHandler(PreviewHandler):
         )
         records: list[dict] = []
         for category in categories:
+            rewards = category.rewards
             name = loc_tagged(_NAME_LOC_TYPE, category.category_key) or category.name_kr
             records.append({
                 "category_key": category.category_key,
@@ -76,6 +78,11 @@ class GrowthPassCategoryHandler(PreviewHandler):
                 "icon_texture": category.icon_texture,
                 **icon_fields(textures, category.icon_texture),
                 "quest_chain_id": category.quest_chain_id,
+                # Clients 1717 to 3412 only, so the table has no column for them.
+                "base_rewards": rewards["base_rewards"] if rewards else None,
+                "base_reward_texts": reward_texts(rewards["base_rewards"]) if rewards else None,
+                "reward_sell_price": rewards["reward_sell_price"] if rewards else None,
+                "clear_counts": list(category.clear_counts) if category.clear_counts else None,
             })
         return records
 

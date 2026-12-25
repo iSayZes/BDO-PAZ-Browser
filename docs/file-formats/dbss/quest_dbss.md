@@ -405,15 +405,15 @@ The same entry as in [`guildquest.dbss`](guildquest_dbss.md#reward-entry-178-byt
 | `+0x25` | u16               | intimacy_character   | NPC character key of type `4` (Amity) |
 | `+0x27` | i32               | intimacy_value       | Amity points of type `4` |
 | `+0x2B` | i32               | mental_card_key      | Knowledge of type `5`, a [`mentalcard.dbss`](mentalcard_dbss.md) card ID (all 1,660); `0` in every other entry |
-| `+0x2F` | bytes[2]          | unknown_2f           | Zero in every entry |
+| `+0x2F` | u16               | coupon               | Coupon number of a type `6` reward. `0` on every entry |
 | `+0x31` | u8                | exp_grade            | `expgrade()` argument of type `7`; `0` in every other entry |
-| `+0x32` | bytes[4]          | unknown_32           | Zero in every entry |
-| `+0x36` | bytes[49]         | unknown_36           | u32 `16`, then 45 zero bytes, in every entry; see Open Questions |
+| `+0x32` | u32               | instance_contents_point | Points of a type `10` reward. `0` on every entry |
+| `+0x36` | bytes[49]         | character_stat       | Character stat of a type `11` reward: a u32 stat type (`16` = none) and the values, see [Reward Types](#reward-types). `16`, then zeros, on every entry |
 | `+0x67` | Family Stat Union | family_stat          | See Family Stat Union |
-| `+0x9C` | bytes[4]          | unknown_9c           | Zero in every entry |
+| `+0x9C` | i32               | unknown_9c           | `family_stat_point` or `bonus_money_rate` of the 188-byte entry, which one is open. `0` on every entry |
 | `+0xA0` | u32               | max_fever_point      | Agris Fever max points of type `17`; `0` in every other entry; see Open Questions |
 | `+0xA4` | u32               | add_fever_point      | Agris Fever daily recovery points of type `17`; `0` in every other entry |
-| `+0xA8` | u8                | unknown_a8           | `1` in the type `17` entry of `328514` ("Book of Margahan Chapter 5"), `0` in every other entry; see Open Questions |
+| `+0xA8` | u8                | has_add_fever_drop_rate | `1` when the third `feverpoint()` argument of a type `17` reward is above 0. `1` in the entry of `328514` ("Book of Margahan Chapter 5") |
 | `+0xA9` | u8                | season_no            | Season of type `18`; `0` in every other entry |
 | `+0xAA` | i64               | explore_exp          | Contribution EXP of type `9`; `0` in every other entry; ends the entry |
 
@@ -495,7 +495,7 @@ The three fields Layout 13 keeps after `block_kind` sit in the Record End: `unkn
 
 ## Layout 10
 
-The Reward Entry is 182 bytes: Layout 13's entry with 4 zero bytes after `season_no`, which moves `explore_exp` to `+0xAE`. On client 2919 the type `17` and `18` entries fill `+0xA0` to `+0xA9`, the type `9` entries `+0xAE`.
+The Reward Entry is 182 bytes: Layout 13's entry with `battle_pass_point` after `season_no`, which moves `explore_exp` to `+0xAE`. On client 2919 the type `17` and `18` entries fill `+0xA0` to `+0xA9`, the type `9` entries `+0xAE`.
 
 ### Reward Entry (182 bytes)
 
@@ -512,17 +512,17 @@ The Reward Entry is 182 bytes: Layout 13's entry with 4 zero bytes after `season
 | `+0x25` | u16       | intimacy_character      | |
 | `+0x27` | i32       | intimacy_value          | |
 | `+0x2B` | i32       | mental_card_key         | |
-| `+0x2F` | bytes[2]  | unknown_2f              | |
+| `+0x2F` | u16       | coupon                  | Coupon number of a type `6` reward |
 | `+0x31` | u8        | exp_grade               | |
-| `+0x32` | bytes[4]  | unknown_32              | |
-| `+0x36` | bytes[49] | unknown_36              | |
+| `+0x32` | u32       | instance_contents_point | Points of a type `10` reward |
+| `+0x36` | bytes[49] | character_stat          | Character stat of a type `11` reward: a u32 stat type (`16` = none) and the values, see [Reward Types](#reward-types) |
 | `+0x67` | bytes[53] | family_stat             | See Family Stat Union |
-| `+0x9C` | bytes[4]  | unknown_9c              | |
+| `+0x9C` | i32       | unknown_9c              | `family_stat_point` or `bonus_money_rate` of the 188-byte entry, which one is open |
 | `+0xA0` | u32       | max_fever_point         | |
 | `+0xA4` | u32       | add_fever_point         | |
-| `+0xA8` | u8        | unknown_a8              | |
+| `+0xA8` | u8        | has_add_fever_drop_rate | `1` when the third `feverpoint()` argument of a type `17` reward is above 0 |
 | `+0xA9` | u8        | season_no               | |
-| `+0xAA` | bytes[4]  | unknown_after_season_no | |
+| `+0xAA` | i32       | battle_pass_point       | Points of a type `19` reward |
 | `+0xAE` | i64       | explore_exp             | |
 
 ## Layout 9
@@ -545,7 +545,7 @@ The Quest Head has no `unknown_q07`.
 
 ## Layout 8
 
-The Reward Entry is 186 bytes: `unknown_9c` is 8 bytes long, which moves the fever and season members 4 bytes later and `explore_exp` to `+0xB2`. On client 2575 the type `17` entries fill `+0xA4` to `+0xAC`, the type `18` entries `+0xAD`, the type `9` entries `+0xB2`.
+The Reward Entry is 186 bytes: it has `family_stat_point` and `bonus_money_rate` in place of `unknown_9c`, which moves the fever and season members 4 bytes later and `explore_exp` to `+0xB2`. On client 2575 the type `17` entries fill `+0xA4` to `+0xAC`, the type `18` entries `+0xAD`, the type `9` entries `+0xB2`.
 
 ### Reward Entry (186 bytes)
 
@@ -562,22 +562,23 @@ The Reward Entry is 186 bytes: `unknown_9c` is 8 bytes long, which moves the fev
 | `+0x25` | u16       | intimacy_character      | |
 | `+0x27` | i32       | intimacy_value          | |
 | `+0x2B` | i32       | mental_card_key         | |
-| `+0x2F` | bytes[2]  | unknown_2f              | |
+| `+0x2F` | u16       | coupon                  | Coupon number of a type `6` reward |
 | `+0x31` | u8        | exp_grade               | |
-| `+0x32` | bytes[4]  | unknown_32              | |
-| `+0x36` | bytes[49] | unknown_36              | |
+| `+0x32` | u32       | instance_contents_point | Points of a type `10` reward |
+| `+0x36` | bytes[49] | character_stat          | Character stat of a type `11` reward: a u32 stat type (`16` = none) and the values, see [Reward Types](#reward-types) |
 | `+0x67` | bytes[53] | family_stat             | See Family Stat Union |
-| `+0x9C` | bytes[8]  | unknown_9c              | |
+| `+0x9C` | i32       | family_stat_point       | Points of a type `13` reward |
+| `+0xA0` | i32       | bonus_money_rate        | Rate of a type `15` reward |
 | `+0xA4` | u32       | max_fever_point         | |
 | `+0xA8` | u32       | add_fever_point         | |
-| `+0xAC` | u8        | unknown_a8              | |
+| `+0xAC` | u8        | has_add_fever_drop_rate | `1` when the third `feverpoint()` argument of a type `17` reward is above 0 |
 | `+0xAD` | u8        | season_no               | |
-| `+0xAE` | bytes[4]  | unknown_after_season_no | |
+| `+0xAE` | i32       | battle_pass_point       | Points of a type `19` reward |
 | `+0xB2` | i64       | explore_exp             | |
 
 ## Layout 7
 
-The Reward Entry is 188 bytes, the entry of Layout 1: `unknown_9c` is 10 bytes long. On client 2545 the type `17` entries fill `+0xA6` to `+0xAE`, the type `18` entries `+0xAF`, the type `9` entries `+0xB4`.
+The Reward Entry is 188 bytes, the entry of Layout 1, with `edan_pass_open` after `bonus_money_rate`. On client 2545 the type `17` entries fill `+0xA6` to `+0xAE`, the type `18` entries `+0xAF`, the type `9` entries `+0xB4`.
 
 ### Reward Entry (188 bytes)
 
@@ -594,17 +595,19 @@ The Reward Entry is 188 bytes, the entry of Layout 1: `unknown_9c` is 10 bytes l
 | `+0x25` | u16       | intimacy_character      | |
 | `+0x27` | i32       | intimacy_value          | |
 | `+0x2B` | i32       | mental_card_key         | |
-| `+0x2F` | bytes[2]  | unknown_2f              | |
+| `+0x2F` | u16       | coupon                  | Coupon number of a type `6` reward |
 | `+0x31` | u8        | exp_grade               | |
-| `+0x32` | bytes[4]  | unknown_32              | |
-| `+0x36` | bytes[49] | unknown_36              | |
+| `+0x32` | u32       | instance_contents_point | Points of a type `10` reward |
+| `+0x36` | bytes[49] | character_stat          | Character stat of a type `11` reward: a u32 stat type (`16` = none) and the values, see [Reward Types](#reward-types) |
 | `+0x67` | bytes[53] | family_stat             | See Family Stat Union |
-| `+0x9C` | bytes[10] | unknown_9c              | |
+| `+0x9C` | i32       | family_stat_point       | Points of a type `13` reward |
+| `+0xA0` | i32       | bonus_money_rate        | Rate of a type `15` reward |
+| `+0xA4` | u16       | edan_pass_open          | Argument of a type `16` reward |
 | `+0xA6` | u32       | max_fever_point         | |
 | `+0xAA` | u32       | add_fever_point         | |
-| `+0xAE` | u8        | unknown_a8              | |
+| `+0xAE` | u8        | has_add_fever_drop_rate | `1` when the third `feverpoint()` argument of a type `17` reward is above 0 |
 | `+0xAF` | u8        | season_no               | |
-| `+0xB0` | bytes[4]  | unknown_after_season_no | |
+| `+0xB0` | i32       | battle_pass_point       | Points of a type `19` reward |
 | `+0xB4` | i64       | explore_exp             | |
 
 ## Layout 6
@@ -841,10 +844,11 @@ The values of one `PositionAndRadius` entry, in its order.
 
 The [`guildquest.dbss`](guildquest_dbss.md#reward-entry-188-bytes) Layout 1
 entry. Members `+0x00` to `+0x9B` are those of the 178-byte entry; the 10
-extra bytes lie after the Family Stat Union: `unknown_9c` is 10 bytes long,
-which moves `max_fever_point`, `add_fever_point`, `unknown_a8` and
-`season_no` to `+0xA6` to `+0xAF`, and 4 zero bytes follow `season_no`,
-which puts `explore_exp` at `+0xB4`. The Family Stat Union is the same, so
+extra bytes lie after the Family Stat Union: `family_stat_point`,
+`bonus_money_rate` and `edan_pass_open` take 10 bytes in place of the 4 of
+`unknown_9c`, which moves `max_fever_point`, `add_fever_point`,
+`has_add_fever_drop_rate` and `season_no` to `+0xA6` to `+0xAF`, and
+`battle_pass_point` follows `season_no`, which puts `explore_exp` at `+0xB4`. The Family Stat Union is the same, so
 the parser reads Family stats from both entry sizes.
 
 | Offset  | Type      | Field                   | Notes |
@@ -860,17 +864,19 @@ the parser reads Family stats from both entry sizes.
 | `+0x25` | u16       | intimacy_character      | |
 | `+0x27` | i32       | intimacy_value          | |
 | `+0x2B` | i32       | mental_card_key         | |
-| `+0x2F` | bytes[2]  | unknown_2f              | |
+| `+0x2F` | u16       | coupon                  | Coupon number of a type `6` reward |
 | `+0x31` | u8        | exp_grade               | |
-| `+0x32` | bytes[4]  | unknown_32              | |
-| `+0x36` | bytes[49] | unknown_36              | |
+| `+0x32` | u32       | instance_contents_point | Points of a type `10` reward |
+| `+0x36` | bytes[49] | character_stat          | Character stat of a type `11` reward: a u32 stat type (`16` = none) and the values, see [Reward Types](#reward-types) |
 | `+0x67` | bytes[53] | family_stat             | See Family Stat Union |
-| `+0x9C` | bytes[10] | unknown_9c              | |
+| `+0x9C` | i32       | family_stat_point       | Points of a type `13` reward |
+| `+0xA0` | i32       | bonus_money_rate        | Rate of a type `15` reward |
+| `+0xA4` | u16       | edan_pass_open          | Argument of a type `16` reward |
 | `+0xA6` | u32       | max_fever_point         | |
 | `+0xAA` | u32       | add_fever_point         | |
-| `+0xAE` | u8        | unknown_a8              | |
+| `+0xAE` | u8        | has_add_fever_drop_rate | `1` when the third `feverpoint()` argument of a type `17` reward is above 0 |
 | `+0xAF` | u8        | season_no               | |
-| `+0xB0` | bytes[4]  | unknown_after_season_no | |
+| `+0xB0` | i32       | battle_pass_point       | Points of a type `19` reward |
 | `+0xB4` | i64       | explore_exp             | |
 
 ## Reward Types
@@ -887,19 +893,45 @@ The later types are not in the 2016 enum, and the 2016 `gc::QuestRewardElement` 
 | `3`   | `eRewardItem`     | `__eRewardItem`          | `item`          | `item_key`, `item_count`           | 21,716 |
 | `4`   | `eRewardIntimacy` | `__eRewardIntimacy`      | `intimacy`      | `intimacy_character`, `intimacy_value` | 1,599 |
 | `5`   |                   | `__eRewardKnowledge`     | `knowledge`     | `mental_card_key`                  | 1,660  |
+| `6`   |                   |                          | `coupon`        | `coupon`                           | 0      |
 | `7`   |                   | `__eRewardExpGrade`      | `expgrade`      | `exp_grade`                        | 3,016  |
 | `8`   |                   | `__eRewardSkillExpGrade` | `skillexpgrade` | none                               | 360    |
 | `9`   |                   | `__eRewardExploreExp`    | `exploreexp`    | `explore_exp`                      | 13,383 |
+| `10`  |                   |                          | `instancecontentspoint` | `instance_contents_point`          | 0      |
+| `11`  |                   | `__eRewardCharacterStat` | `characterstat` | `character_stat`                   | 0      |
 | `12`  |                   | `__eRewardFamilyStat`    | `familystat`    | `family_stat`                      | 104    |
+| `13`  |                   |                          | `familystatpoint` | `family_stat_point`                | 0      |
 | `14`  |                   |                          | `growstep`      | none                               | 0      |
-| `17`  |                   | `__eeRewardFeverPoint`   | `feverpoint`    | `max_fever_point`, `add_fever_point`, `unknown_a8` | 10 |
+| `15`  |                   |                          | `bonusmoneyrate` | `bonus_money_rate`                 | 0      |
+| `16`  |                   |                          | `edanpassopen`  | `edan_pass_open`                   | 0      |
+| `17`  |                   | `__eeRewardFeverPoint`   | `feverpoint`    | `max_fever_point`, `add_fever_point`, `has_add_fever_drop_rate` | 10 |
 | `18`  |                   | `__eRewardSeasonReward`  | `seasonreward`  | `season_no`                        | 5      |
+| `19`  |                   |                          | `battlepasspoint` | `battle_pass_point`                | 0      |
+
+Types `6`, `10`, `11`, `13`, `15`, `16` and `19` occur in no quest of clients 1784 and 3474. Their members come from the game code of client 1784: the reader of the entry reads the widths of the 188-byte entry in this order, and the parser of the reward scripts stores each call's argument in the member of its row. `coupon` is also confirmed by [`challenge.dbss`](challenge_dbss.md#field-names), whose nine coupon entries on client 1784 hold the sheet's `coupon(n)` numbers.
+
+`character_stat` has the shape of the Family Stat Union without its last two u16: a u32 stat type, six 4-byte values, a u8 for the slots and five 4-byte values.
 
 Type `14` occurs on client 1784 only. The type `12` entries are exactly the entries whose Family Stat Union holds a stat (`family_stat_type` other than `16`). Each type sets only its own members; every other member holds `0` (`15` for `life_experience_type`, `16` for `family_stat_type`) in every entry of client 3474 and in the 31,498 entries of client 1784 that pair with a sheet call.
 
 The tail members were placed on client 1784, where each equals the call argument of its entry: `knowledge(key)` at `+0x2B` in 730 of 730 entries, `expgrade(n)` at `+0x31` in 2,852 of 2,852, `exploreexp(n)` at `+0xB4` in 9,226 of 9,226, `feverpoint(a,b,c)` at `+0xA6`, `+0xAA` and `+0xAE` in 10 of 10 and `seasonreward(n)` at `+0xAF` in 6 of 6. On client 3474 the same types fill `+0x2B` and `+0x31`, the fever and season members 6 bytes earlier and `explore_exp` 10 bytes earlier (the last 8 bytes of both entry sizes). `skillexpgrade(n)` and `growstep(n)` leave all 188 bytes at their unset values. The widths follow the spacing: `explore_exp` is the last 8 bytes, `season_no` sits between `unknown_a8` and `explore_exp`, and the 2016 `gc::MentalCard` key is a `KeyType<int>`.
 
 The member names come from the client Lua. `panel_widget_questrewarditem.luac`, `panel_window_questinfo_all_1.luac` and `panel_dialog_quest_all_1.luac` branch on the `__eReward*` globals of the table and read `getMentalCardKey()` for `__eRewardKnowledge` (passed to `ToClinet_getMentalCardStaticStatus()`; every type `5` key of client 3474 is a `mentalcard.dbss` card), `_exploreExp` and `getExploreExperience()` (an int64) for `__eRewardExploreExp`, `_season` and `getSeasonNo()` for `__eRewardSeasonReward`, and `getMaxFeverPoint()`, `getAddFeverPoint()` and `getAddFeverDropRate()` for `__eeRewardFeverPoint`. They read no value for `__eRewardExpGrade` and `__eRewardSkillExpGrade`. The getters do not say which fever member is which; the Agris Fever tooltip does. It starts a family at 3,000 recovery points a day up to 10,000 (`TEXTBIND_PANEL_FEVERPOINT_ICON`, client 3474), and the ten "Book of Margahan" entries of client 3474 add 50,000 at `+0xA0` and 5,000 at `+0xA4`. Read the other way round, a family would recover 53,000 points a day toward a cap of 15,000. The Lua holds no numbers for the globals; the values pair with them through the call names and the members their getters read.
+
+In the game code of client 1784 `getMaxFeverPoint()` returns the first `feverpoint()` argument and `getAddFeverPoint()` the second, which confirms the order of the two members. The third argument is stored as a flag, `1` when it is above 0. `getAddFeverDropRate()` returns a rate of the game options when the flag is set, so the `1` is not a rate of 0.0001%.
+
+## Reward Group Value
+
+The three reward lists (base, select and season rewards) end with an i64, called `unknown_select_rewards_04` in the scanned layouts here, `unknown_rewards_00` in Layout 1 and `reward_sell_price` in [`challenge.dbss`](challenge_dbss.md), [`guildquest.dbss`](guildquest_dbss.md) and [`growthpasscategory.dbss`](growthpasscategory_dbss.md). It is what a vendor pays for the reward items:
+
+```
+sum over the base rewards of item_count * sell_price
++ sum over the select rewards of item_count * sell_price / number of select rewards, rounded down
+```
+
+`sell_price` is the field of [`itemenchant.dbss`](itemenchant_dbss.md) in the same client. An enchanted reward counts with the price of the unenchanted item, so the enchant level in the top byte of `item_key` is dropped first. Rewards that are no item count as 0. In the 2016 `gc::QuestRewardGroup` the i64 in this place is `_expectedPrice`. The sheet column `ExpectedPrice` is another field.
+
+The first two lists are the sheet's `BaseReward` and `SelectReward`. The third is `SeasonReward`, read by the same function in the game code of client 1784.
 
 ## Quest Category
 
@@ -1007,7 +1039,7 @@ titles/objectives.
 
 - On client 3474 the file is `34,900,081` bytes with `18,991` records, on client 3537 `34,132,290` bytes with `18,523` records; the test fixture is the client 3537 file.
 - Parsed preview is a lazy handler: the walk builds a small index on open and each page parses only its own rows.
-- The parser walks the records in `allquestlist.bss` order, so that file is a required companion (and the second source of the `QUEST_ICON` lookup index). For each record it reads the two scripts, finds the record's own packed ID after them (the objective string must end at the `quest_category` right before it), then takes the next occurrence of that ID as the echo; the next record must parse right after the Record End, or end the file. A walk keeps a layout only when the reward lists of every record fit its Quest Head and Reward Entry size, each entry with `unknown_36` opening on u32 `16`: Layouts 7 to 12 walk the same way and differ only there. Over the NAEU test clients each client reads by one layout: 2063 to 2067 by Layout 2, 2073 to 2250 by 3, 2259 to 2347 by 4, 2352 to 2414 by 5, 2421 to 2492 by 6, 2498 to 2545 by 7, 2553 to 2575 by 8, 2583 to 2783 by 9, 2794 to 2919 by 10, 2923 to 3086 by 11, 3095 to 3482 by 12 and 3537 by 13. With no client known, the parser tries Layout 13 first and takes up to 0.6 s to reach an older one. The walk takes about 0.35 s and reads every script: 18,991 of 18,991 records on client 3474. The earlier scan anchored rows on icon paths and on the `기;` pattern and decoded only 8,085 script rows.
+- The parser walks the records in `allquestlist.bss` order, so that file is a required companion (and the second source of the `QUEST_ICON` lookup index). For each record it reads the two scripts, finds the record's own packed ID after them (the objective string must end at the `quest_category` right before it), then takes the next occurrence of that ID as the echo; the next record must parse right after the Record End, or end the file. A walk keeps a layout only when the reward lists of every record fit its Quest Head and Reward Entry size, each entry with `character_stat` opening on u32 `16`: Layouts 7 to 12 walk the same way and differ only there. Over the NAEU test clients each client reads by one layout: 2063 to 2067 by Layout 2, 2073 to 2250 by 3, 2259 to 2347 by 4, 2352 to 2414 by 5, 2421 to 2492 by 6, 2498 to 2545 by 7, 2553 to 2575 by 8, 2583 to 2783 by 9, 2794 to 2919 by 10, 2923 to 3086 by 11, 3095 to 3482 by 12 and 3537 by 13. With no client known, the parser tries Layout 13 first and takes up to 0.6 s to reach an older one. The walk takes about 0.35 s and reads every script: 18,991 of 18,991 records on client 3474. The earlier scan anchored rows on icon paths and on the `기;` pattern and decoded only 8,085 script rows.
 - The icon path is read through its u64 prefix, not a pattern match. That recovers paths the old `Icon/[A-Za-z0-9_./ -]+` pattern cut short or missed: `Icon/Quest/O'dylilta_820115.dds`, `UI_Artwork/IC_01245.dds`, and `New_Icon/03_ETC/...`, which the pattern read as `Icon/03_ETC/...`. Three records store no icon at all: `69183`, `69175` and `8456145`. The old scan-based icon index had given them, and about a hundred other quests (mostly O'dyllita and Sherekhan ones), a neighbouring record's icon or a truncated path.
 - The Quest Type column names `quest_category` with the quest window's label for that type (GAME sheet key via `stringtable.bss` and LOC type 37), else the enum name (the three Olvia Academy types), else nothing for a value past `19`. The names follow the client 3474 enum; the handler names Layout 13 to 7 records by it, and Layout 6 to 1 records by `CppEnums.QuestType` (see [Quest Category](#quest-category)).
 - The Family Stat column lists the non-`16` unions of the base reward entries. On client 3474 that is 104 entries: the 98 real Family stats plus six entries of Family stat type `12` or `13` in the chain `1627` test quests, shown by type number only.
@@ -1048,27 +1080,9 @@ Layout 1 stores a second `str8` path after `icon_path` (`unknown_old_icon_path_0
 
 The values `24`, `168`, `72`, `22`, `1`, `25` and `9999` read as hours. On client 1784 the `Quest_Table` `RepeatTime` column of a private server's `DataSheets.bexcel` holds the same values, and the 2016 `gc::QuestStaticStatus` has `_resetHour`. The field is not located in the Layout 1 record, so the column is not matched row by row.
 
-### Reward Entry Tail
+### Which Member the 182-byte Entry Dropped
 
-Four parts of the tail hold nothing a reward type fills. `unknown_36` is a u32 `16` and 45 zero bytes in every entry of both files on clients 1784 and 3474. It is 49 bytes, 4 fewer than the Family Stat Union, and it ends where that union starts, with `16` where the union keeps its "no stat" type; the client Lua reads a Character stat reward (`__eRewardCharacterStat`) through `getCharacterStatType()` and the same stat getters as a Family stat (`getCharacterStatHp()`), but no entry of either client has that type, so the reading is not checked. `unknown_2f`, `unknown_32` and `unknown_9c` (10 bytes on client 1784) are zero in every entry; `exp_grade` may be wider than one byte. The `skillexpgrade()` and `growstep()` arguments are stored in none of the 188 bytes of client 1784.
-
-### Agris Fever Max and Recovery Order
-
-The getters `getMaxFeverPoint()` and `getAddFeverPoint()` name the two
-type `17` members but not their order. `+0xA0` is read as
-`max_fever_point` and `+0xA4` as `add_fever_point` only from the sizes:
-the Book of Margahan entries of client 3474 add 50,000 at `+0xA0` and
-5,000 at `+0xA4`, and the client 3474 Agris Fever tooltip starts a family
-at 3,000 recovery points a day up to 10,000. Which of the two the reward
-window shows for a Book of Margahan chapter is not checked.
-
-### Third Agris Fever Argument
-
-`unknown_a8` holds the third `feverpoint()` argument: `1` in "Book of Margahan Chapter 5" (`328514`) on client 3474 and the same quest on client 1784, `0` in the other type `17` entries. The reward widgets read a third value through `getAddFeverDropRate()` and show it divided by 10,000 as `LUA_ACHIEVEMENT_REWARD_TYPE_FEVERDROPRATE` (`Item Drop Amount +{feverDropRate}%`), which makes `1` a 0.0001% bonus, while the Agris Fever tooltip of client 3474 states a 50% bonus. The same tooltip says Agris Fever activates on completing "Adventure Log: Agris, the Ancient Secret"; whether the byte is that unlock is not checked.
-
-### Fields After the Select Rewards
-
-The 2016 `gc::QuestRewardGroup` is `_baseReward`, `_selectReward` and `_expectedPrice` (`__int64`), and `unknown_select_rewards_04` is an i64 in that place. On client 1784 it equals the sheet's `ExpectedPrice` column in 18 of the 12,050 records with a sheet row, so the name does not carry over; that column is the u64 8 bytes later in Layout 1 (`unknown_old_rewards_08`). `unknown_select_rewards_00` is the count of a third reward list, Layout 1's `unknown_reward_count`.
+`family_stat_point` and `bonus_money_rate` are two i32 in the 188 and 186-byte entries, and the 182-byte entry of client 2583 has one i32 left in their place (`unknown_9c`). Both are `0` in every entry, so the files cannot tell which one went. That `edan_pass_open` went on client 2553 and `battle_pass_point` on client 2923 is read from the sizes, since these are `0` everywhere too.
 
 ### Contribution and Energy Union Types
 

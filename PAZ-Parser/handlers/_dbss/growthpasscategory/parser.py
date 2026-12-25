@@ -5,11 +5,12 @@
     record body: u32 category_key | name (UTF-16) | icon texture key (ASCII)
                  | u16 quest_chain_id | tail
 
-Both strings carry a u64 length prefix (`RecordReader.text`). The tail is 20
-zero bytes in Layout 2 (clients 1680 to 1698 and 3418 on) and 980 bytes in
-Layout 1 (clients 1717 to 2545). Nothing in the file names its layout, so it
-is read with the first layout, in client order, whose bodies end at their
-offset row's size.
+Both strings carry a u64 length prefix (`RecordReader.text`). The tail is a
+reward group (`_common/quest/reward_entry.py`) and u32 clear_counts[5] in
+Layouts 1 to 4 (clients 1717 to 3412), one layout per reward entry size, and
+20 zero bytes in Layout 5 (clients 1680 to 1698 and 3418 on). Nothing in the
+file names its layout, so it is read with the first layout, in client order,
+whose bodies end at their offset row's size.
 `growthpasscategoryoffset.dbss` (no magic, u32 keys) points at each body.
 Full layout in docs/file-formats/dbss/growthpasscategory_dbss.md.
 """
@@ -22,6 +23,15 @@ from dataclasses import dataclass
 from _common.binary import u32
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_bare_u32_offset_rows
+from _common.quest.reward_entry import (
+    REWARD_ENTRY_182,
+    REWARD_ENTRY_186,
+    REWARD_ENTRY_LAYOUT_1,
+    REWARD_ENTRY_LAYOUT_2,
+    RewardEntryLayout,
+    RewardGroup,
+    read_reward_group,
+)
 from _common.record_reader import RecordReader
 
 
@@ -30,6 +40,10 @@ FILE_NAME = "growthpasscategory.dbss"
 _KEY_SIZE = 4
 _U32 = struct.Struct("<I")
 _U16 = struct.Struct("<H")
+# One step of the category's reward row each.
+_CLEAR_COUNTS = struct.Struct("<5I")
+# Layout 5 ends in zero bytes: too few for a reward group and the clear counts.
+_EMPTY_TAIL_SIZE = 20
 
 
 @dataclass(frozen=True)
@@ -37,17 +51,20 @@ class BodyLayout:
     """One documented Record Body shape. `number` is its Layout N in the doc."""
 
     number: int
-    # Bytes after quest_chain_id, all unknown.
-    tail_size: int
+    # Entry size of the reward group after quest_chain_id; None for the 20 zero bytes.
+    reward_entry: RewardEntryLayout | None
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Clients 1717 to 2545 end a body in 980 bytes, the others in 20.
+# Newest first.
 LAYOUTS = (
-    BodyLayout(2, tail_size=20, clients=(ClientRange(1680, 1698), ClientRange(3418))),
-    BodyLayout(1, tail_size=980, clients=(ClientRange(1717, 2545),)),
+    BodyLayout(5, reward_entry=None, clients=(ClientRange(1680, 1698), ClientRange(3418))),
+    BodyLayout(4, REWARD_ENTRY_LAYOUT_2, clients=(ClientRange(2923, 3412),)),
+    BodyLayout(3, REWARD_ENTRY_182, clients=(ClientRange(2583, 2919),)),
+    BodyLayout(2, REWARD_ENTRY_186, clients=(ClientRange(2553, 2575),)),
+    BodyLayout(1, REWARD_ENTRY_LAYOUT_1, clients=(ClientRange(1717, 2545),)),
 )
 
 
@@ -57,6 +74,9 @@ class GrowthPassCategory:
     name_kr: str
     icon_texture: str
     quest_chain_id: int
+    # None in Layout 5.
+    rewards: RewardGroup | None
+    clear_counts: tuple[int, ...] | None
 
 
 def parse_growthpasscategory_records(data: bytes, offset_data: bytes) -> list[GrowthPassCategory]:
@@ -88,8 +108,14 @@ def _read_category(data: bytes, row: PabrOffsetRow, layout: BodyLayout) -> Growt
     name_kr = reader.text(wide=True)
     icon_texture = reader.text(wide=False)
     (quest_chain_id,) = reader.unpack(_U16)
-    reader.skip(layout.tail_size)
+    rewards: RewardGroup | None = None
+    clear_counts: tuple[int, ...] | None = None
+    if layout.reward_entry is None:
+        reader.skip(_EMPTY_TAIL_SIZE)
+    else:
+        rewards = read_reward_group(reader, layout.reward_entry)
+        clear_counts = reader.unpack(_CLEAR_COUNTS)
     if not reader.at_end():
         raise ValueError(f"category {row.entry_id}: {reader.remaining()} bytes left after the record")
 
-    return GrowthPassCategory(row.entry_id, name_kr, icon_texture, quest_chain_id)
+    return GrowthPassCategory(row.entry_id, name_kr, icon_texture, quest_chain_id, rewards, clear_counts)

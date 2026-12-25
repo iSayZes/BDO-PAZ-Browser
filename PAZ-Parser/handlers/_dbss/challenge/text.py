@@ -41,8 +41,7 @@ COMPLETE_CONDITION_TYPE_NAMES = (
 # gc::ChallengeResetType of the 2016 client; later values have no name.
 RESET_TYPE_NAMES = ("None", "Immediately", "Day", "CumulatedMinute")
 
-# reward_type of a `coupon(n)` reward; `n` is the u16 at +0x2F of the entry,
-# which the shared reader keeps as the hex text `unknown_2f`.
+# reward_type of a `coupon(n)` reward; `n` is the entry's `coupon`.
 REWARD_COUPON = 6
 
 
@@ -71,17 +70,12 @@ def description_tagged(challenge_key: int, description_kr: str) -> str:
     return _tagged(challenge_key, DESCRIPTION_SLOT, description_kr)
 
 
-def coupon_number(reward: RewardEntry) -> int:
-    """The `coupon(n)` argument of a coupon reward."""
-    return int.from_bytes(bytes.fromhex(reward["unknown_2f"]), "little")
-
-
 def challenge_reward_texts(rewards: Sequence[RewardEntry], coupon_label: str) -> list[str]:
     """The text of every reward, in entry order; a coupon as `coupon_label` filled with its number."""
     texts = []
     for reward in rewards:
         if reward["reward_type"] == REWARD_COUPON:
-            texts.append(coupon_label.format(number=coupon_number(reward)))
+            texts.append(coupon_label.format(number=reward["coupon"]))
         elif (text := reward_text(reward)) is not None:
             texts.append(text)
     return texts
@@ -89,6 +83,6 @@ def challenge_reward_texts(rewards: Sequence[RewardEntry], coupon_label: str) ->
 
 def challenge_rewards_cell(rewards: Sequence[RewardEntry], coupon_label: str) -> str:
     """The rewards with icons, then the coupons as text, comma-separated, or ''."""
-    coupons = [coupon_label.format(number=coupon_number(r)) for r in rewards if r["reward_type"] == REWARD_COUPON]
+    coupons = [coupon_label.format(number=r["coupon"]) for r in rewards if r["reward_type"] == REWARD_COUPON]
     cells = [cell for cell in (rewards_cell(rewards),) if cell]
     return html_list_cell([*cells, *(e(text) for text in coupons)])

@@ -47,8 +47,10 @@ class ChallengeHandler(RowTableHandler):
             # List columns: they would only sort by their string form.
             Column(labels["rewards"]),
             Column(labels["selectRewards"]),
+            Column(labels["rewardSellPrice"], "num", sort_key="reward_sell_price"),
             Column(labels["optionalType"], "num", sort_key="optional_type"),
             Column(labels["isRewardOverlapable"], sort_key="is_reward_overlapable"),
+            Column(labels["isPossibleAllReceive"], sort_key="is_possible_all_receive"),
             Column(labels["isShowIcon"], sort_key="is_show_icon"),
             Column(labels["description"], sort_key="description"),
         ]
@@ -90,8 +92,10 @@ class ChallengeHandler(RowTableHandler):
             e(f"{record['reset_value']:,}"),
             challenge_rewards_cell(record["base_rewards"], coupon_label) or _EMPTY,
             challenge_rewards_cell(record["select_rewards"], coupon_label) or _EMPTY,
+            e(f"{record['reward_sell_price']:,}"),
             e(f"{record['optional_type']:,}"),
             flag_cell(bool(record["is_reward_overlapable"])),
+            flag_cell(bool(record["is_possible_all_receive"])),
             flag_cell(bool(record["is_show_icon"])),
             pa_line_cell(record, "description"),
         ]

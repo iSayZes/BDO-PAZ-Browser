@@ -22,9 +22,15 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from _common.quest.reward_entry import REWARD_ENTRY_LAYOUT_1, REWARD_ENTRY_SIZE, REWARD_ITEM
+from _common.quest.reward_entry import (
+    REWARD_ENTRY_182,
+    REWARD_ENTRY_186,
+    REWARD_ENTRY_LAYOUT_1,
+    REWARD_ENTRY_SIZE,
+    REWARD_ITEM,
+)
 from .parser import FILE_NAME, OFFSET_FILE, parse_challenge_records, parse_challengeoffset_rows
-from .text import REWARD_COUPON, challenge_reward_texts, coupon_number
+from .text import REWARD_COUPON, challenge_reward_texts
 
 
 _COUNT_SIZE = 4
@@ -63,14 +69,15 @@ CASE = HandlerCase(
                 "base_rewards",
                 "select_reward_count",
                 "select_rewards",
-                "unknown_select_rewards_00",
-                "unknown_select_rewards_04",
+                "season_reward_count",
+                "season_rewards",
+                "reward_sell_price",
                 "is_reward_overlapable",
                 "is_save_repository",
                 "optional_type",
-                "unknown_select_rewards_12",
+                "is_possible_all_receive",
                 "is_show_icon",
-                "unknown_select_rewards_14",
+                "unknown_season_rewards_10",
                 "title",
                 "description",
                 "challenge_type_name",
@@ -95,7 +102,7 @@ CASE = HandlerCase(
         RangeTest(col="is_reward_overlapable", min_val=0, max_val=1),
         RangeTest(col="is_save_repository", min_val=0, max_val=1),
         RangeTest(col="is_show_icon", min_val=0, max_val=1),
-        RangeTest(col="unknown_select_rewards_12", min_val=0, max_val=1),
+        RangeTest(col="is_possible_all_receive", min_val=0, max_val=1),
         PaFieldTest(field="description"),
     ],
 )
@@ -174,7 +181,7 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
     row += struct.pack("<IiiIi", 2, 10, 0, 0, 0)
     row += struct.pack("<I", 2) + _reward(REWARD_COUPON, coupon=5) + _reward(REWARD_ITEM, item_key=1, item_count=7)
     row += struct.pack("<I", 0)
-    row += struct.pack("<IqBBIBBI", 0, 0, 1, 1, 0, 1, 0, 0)
+    row += struct.pack("<IqBBIBBI", 0, 700, 1, 1, 0, 1, 0, 0)
     data = struct.pack("<I", 1) + row
 
     [record] = parse_challenge_records(data)
@@ -183,16 +190,29 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
     assert (record["title_kr"], record["progress_condition"]) == ("쿠폰", "0")
     assert (record["complete_condition_type"], record["condition_param1"]) == (2, 10)
     assert [r["reward_type"] for r in record["base_rewards"]] == [REWARD_COUPON, REWARD_ITEM]
-    assert coupon_number(record["base_rewards"][0]) == 5
+    assert record["base_rewards"][0]["coupon"] == 5
     assert challenge_reward_texts(record["base_rewards"][:1], _COUPON_LABEL) == ["Coupon 5"]
     assert record["select_rewards"] == []
-    assert (record["is_reward_overlapable"], record["unknown_select_rewards_12"], record["is_show_icon"]) == (1, 1, 0)
+    assert (record["is_reward_overlapable"], record["is_possible_all_receive"], record["is_show_icon"]) == (1, 1, 0)
     with pytest.raises(ValueError):
         parse_challenge_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_challenge_records(data[:-1])
     with pytest.raises(ValueError):
         parse_challenge_records(struct.pack("<IH", 1, 3150) + row[2:])
+
+
+@pytest.mark.parametrize("entry_size", [REWARD_ENTRY_182.size, REWARD_ENTRY_186.size, REWARD_ENTRY_LAYOUT_1.size])
+def test_parser_reads_the_longer_reward_entries_without_an_expected_price(entry_size: int) -> None:
+    row = struct.pack("<HHI", 8250, 8250, 3) + _text("가디언") + _text("") + _text("0") + _text("")
+    row += struct.pack("<IiiIi", 2, 45, 5, 0, 0)
+    row += struct.pack("<I", 1) + _reward(REWARD_ITEM, item_key=9, item_count=2, size=entry_size)
+    row += struct.pack("<IIqBBIBBI", 0, 0, 700, 1, 1, 77, 1, 0, 0)
+
+    [record] = parse_challenge_records(struct.pack("<I", 1) + row)
+
+    assert (record["reward_sell_price"], record["optional_type"], record["is_possible_all_receive"]) == (700, 77, 1)
+    assert "expected_price" not in record
 
 
 def test_parser_reads_a_layout_1_row_with_its_expected_price() -> None:
@@ -209,5 +229,5 @@ def test_parser_reads_a_layout_1_row_with_its_expected_price() -> None:
     assert [(r["item_key"], r["item_count"]) for r in record["base_rewards"]] == [(9, 2)]
     assert [r["item_key"] for r in record["select_rewards"]] == [11]
     assert (record["expected_price"], record["optional_type"], record["is_show_icon"]) == (1, 77, 0)
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 5: .*; Layout 1: "):
         parse_challenge_records(data + b"\x00")

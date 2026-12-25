@@ -11,8 +11,10 @@
     "resetValue": "Значение сброса",
     "rewards": "Награды",
     "selectRewards": "Награды на выбор",
+    "rewardSellPrice": "Цена продажи наград",
     "optionalType": "Группа наград",
     "isRewardOverlapable": "Накопление наград",
+    "isPossibleAllReceive": "Получить все",
     "isShowIcon": "Уведомление о прогрессе",
     "description": "Описание"
   },

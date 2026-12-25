@@ -13,6 +13,7 @@
     "needItem": "Coste de aceptación",
     "isPreoccupancy": "Preocupación",
     "rewards": "Recompensas",
+    "rewardSellPrice": "Precio de venta de las recompensas",
     "contentsGroups": "Grupos de contenido"
   },
   "offsetColumns": {

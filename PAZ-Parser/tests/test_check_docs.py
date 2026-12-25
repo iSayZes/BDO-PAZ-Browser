@@ -184,20 +184,47 @@ def test_a_worker_keeps_the_clients_in_flight_open_and_lets_the_oldest_go(tmp_pa
 
 
 def test_pending_docs_merge_each_clients_change_and_write_them_on_flush(tmp_path: Path) -> None:
-    from format_docs.check_run import check_doc_file
+    from format_docs.check_run import check_and_measure
+    from format_docs.client_files import ClientFiles, DocBytes, read_client_files
     from format_docs.versions import ClientCheck, read_clients
 
     doc = tmp_path / "test_bss.md"
     doc.write_text(DOC, encoding="utf-8")
     before = doc.read_text(encoding="utf-8")
     rows = {"test_bss.md": [("test.bss", "Rows")]}
-    pending = check_docs.PendingDocs(flush_seconds=3600)
+    client_files = tmp_path / "client-files.json"
+    pending = check_docs.PendingDocs(ClientFiles(), client_files, flush_seconds=3600)
 
     for number in (1784, 3473):
         client = Client(number, lambda name: ROW_FILE if name == "test.bss" else None)
-        pending.add([check_doc_file(doc, rows, client, defer_write=True)])
+        pending.add([check_and_measure(doc, rows, client)], number)
         pending.flush_if_due()
 
     assert doc.read_text(encoding="utf-8") == before
     pending.flush()
     assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(3473, 1, True), ClientCheck(1784, 1, True))
+    measured = read_client_files(client_files)
+    assert [measured.doc_bytes("test_bss.md", number) for number in (3473, 1784)] == [DocBytes(8, 4), DocBytes(8, 4)]
+
+
+def test_a_client_checked_before_is_walked_again_only_while_its_bytes_are_missing(tmp_path: Path) -> None:
+    from format_docs.check_run import check_and_measure, check_doc_file
+    from format_docs.client_files import DocBytes
+
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(DOC, encoding="utf-8")
+    rows = {"test_bss.md": [("test.bss", "Rows")]}
+    read: list[str] = []
+
+    def read_file(name: str) -> bytes | None:
+        read.append(name)
+        return ROW_FILE if name == "test.bss" else None
+
+    client = Client(1784, read_file)
+    check_doc_file(doc, rows, client)
+    read.clear()
+
+    kept = check_and_measure(doc, rows, client, is_measured=True)
+    assert (kept.status, kept.measured, read) == (Status.CHECKED_BEFORE, None, [])
+    missing = check_and_measure(doc, rows, client)
+    assert (missing.status, missing.measured, read) == (Status.CHECKED_BEFORE, DocBytes(8, 4), ["test.bss"])

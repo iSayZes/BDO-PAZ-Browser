@@ -7,10 +7,11 @@ layout takes every structure it does not list from the next newer one.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
 from format_docs import read_layouts, shared_layout_path, structure_sizes
+from format_docs.doc_fit import top_structure
 from format_docs.markdown import numbered_lines, sections
 from format_docs.model import Field, Layout, Structure
 from format_docs.names import UNKNOWN_PREFIX
@@ -66,6 +67,27 @@ class LayoutView:
     @property
     def unknown(self) -> int:
         return sum(view.unknown for view in self.structures)
+
+    def has_unknown_field(self, files: Iterable[str]) -> bool:
+        """True when a structure that `files` lead to has an `unknown_*` field, also one a client's files leave empty.
+
+        An inherited structure that only another file uses does not count.
+        """
+        views = {view.structure.name: view for view in self.structures}
+        structures = {name: view.structure for name, view in views.items()}
+        tops = (top_structure(structures, file) for file in files)
+        pending = [top.name for top in tops if top is not None]
+        seen: set[str] = set()
+        while pending:
+            name = pending.pop()
+            if name in seen or name not in views:
+                continue
+            seen.add(name)
+            fields = views[name].fields
+            if any(field.state == "unknown" for field in fields):
+                return True
+            pending.extend(field.ref for field in fields if field.ref is not None)
+        return False
 
 
 def layout_views(doc: DocSource) -> tuple[LayoutView, ...]:

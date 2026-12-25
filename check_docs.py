@@ -13,11 +13,11 @@
 
 `--files` and `--versions` take lists with commas or spaces. Without
 --versions or --paz-folder the check reads only the PAZ folder last opened in
-the app, the installed game. It writes each doc's `## Versions` section and exits 1 when
-it changed one, so the hook stops the commit for a review. A staged or named
+the app, the installed game. It writes each doc's `## Versions` section and
+docs/client-files.json, and exits 1 when it changed one, so the hook stops the commit for a review. A staged or named
 doc not in the layout format yet is listed as skipped and never stops it.
 Several docs are checked on worker processes, sixteen (fewer on a smaller machine) unless --jobs says otherwise.
-A client a doc's Versions already lists, read against the same layouts, is skipped;
+A client a doc's Versions already lists, read against the same layouts, is skipped once its bytes are in client-files.json;
 --recheck reads it again (after a change to the walk, for one client or with
 --versions all for every one).
 See "Versions" in docs/format-docs.md.
@@ -56,15 +56,18 @@ from format_docs.check_run import (  # noqa: E402
     UnreadableFile,
     VersionsUpdate,
     apply_updates,
+    check_and_measure,
     check_doc_file,
     write_doc,
 )
+from format_docs.client_files import ClientFiles, DocBytes, read_client_files, table_keys, write_client_files  # noqa: E402
 from format_docs.doc_index import IndexRows, index_rows  # noqa: E402
 
 DOCS_DIR = ROOT / "docs" / "file-formats"
 # Next to the archives, not in them (docs/file-formats/other/pad00000_meta.md).
 PAZ_INDEX_FILE = "pad00000.meta"
 DOCUMENTED = ROOT / "docs" / "documented-formats.md"
+CLIENT_FILES = ROOT / "docs" / "client-files.json"
 _HANDLER_PARSER = ("PAZ-Parser/handlers/_bss/", "PAZ-Parser/handlers/_dbss/")
 # A private server or leaked client's .meta holds this in place of its client number.
 _UNNUMBERED_CLIENT = 1
@@ -115,7 +118,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         _warn_parser_without_doc()
     rows = index_rows(DOCUMENTED.read_text(encoding="utf-8"))
     pool = _pool(args, rows, len(docs))
-    pending = PendingDocs()
+    pending = PendingDocs(read_client_files(CLIENT_FILES), CLIENT_FILES)
     is_stopped = False
     try:
         is_stopped = _check_clients(docs, rows, _each_client(args, len(docs)), args, pool, pending)
@@ -126,11 +129,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         if pool is not None:
             pool.shutdown(cancel_futures=True)
         pending.flush()
-    return 1 if is_stopped else 0
+    return 1 if is_stopped or pending.has_new_client_files else 0
 
 
 class PendingDocs:
-    """The Versions changes the workers hand back, kept here and written every `FLUSH_SECONDS`.
+    """The Versions changes and doc bytes the checks hand back, kept here and written every `FLUSH_SECONDS`.
 
     Each client's changes are only collected; `flush` merges a doc's changes in one go and writes
     it, also when the run stops, so a stopped run loses at most `FLUSH_SECONDS` of clients, which the
@@ -138,15 +141,32 @@ class PendingDocs:
     between clients, which held up the workers.
     """
 
-    def __init__(self, flush_seconds: float = FLUSH_SECONDS) -> None:
+    def __init__(self, client_files: ClientFiles, client_files_path: Path, flush_seconds: float = FLUSH_SECONDS) -> None:
+        self.has_new_client_files = False
+        self._client_files = client_files
+        self._client_files_path = client_files_path
         self._updates: dict[Path, list[VersionsUpdate]] = {}
+        # Per doc file name the bytes on each client read since the last flush; None where no layout fits any more.
+        self._measured: dict[str, dict[int, DocBytes | None]] = {}
         self._flush_seconds = flush_seconds
         self._last_flush = time.monotonic()
 
-    def add(self, outcomes: Sequence[DocOutcome]) -> None:
+    def add(self, outcomes: Sequence[DocOutcome], client: int) -> None:
         for outcome in outcomes:
             if outcome.update is not None:
                 self._updates.setdefault(outcome.doc, []).append(outcome.update)
+            fits_none = outcome.update is not None and outcome.update.check.layout is None
+            if outcome.measured is not None or fits_none:
+                self._measured.setdefault(outcome.doc.name, {})[client] = outcome.measured
+
+    def add_tables(self, source: PazSource) -> None:
+        """Keeps the tables the client's `.meta` lists, unless client-files.json has them."""
+        if source.number not in self._client_files.tables:
+            self._client_files = self._client_files.with_tables(source.number, table_keys(_meta_file_names(source)))
+
+    def is_measured(self, doc: Path, client: int) -> bool:
+        """True when client-files.json has the bytes of `doc` on `client`."""
+        return self._client_files.doc_bytes(doc.name, client) is not None
 
     def flush_if_due(self) -> None:
         if time.monotonic() - self._last_flush >= self._flush_seconds:
@@ -156,6 +176,12 @@ class PendingDocs:
         for doc, updates in self._updates.items():
             write_doc(doc, apply_updates(doc.read_text(encoding="utf-8"), updates))
         self._updates.clear()
+        for name, measured in self._measured.items():
+            self._client_files = self._client_files.with_doc_bytes(name, measured)
+        self._measured.clear()
+        if self._client_files.clients and write_client_files(self._client_files_path, self._client_files):
+            self.has_new_client_files = True
+            print(f"check_docs: {self._client_files_path.name} updated, check and `git add` it", file=sys.stderr)
         self._last_flush = time.monotonic()
 
 
@@ -185,9 +211,13 @@ def _check_clients(
     in_flight: deque[tuple[PazSource, list[Future[DocOutcome]]]] = deque()
     for source in sources:
         if pool is None or source is None:
-            is_stopped |= _finish_client(docs, source, _outcomes(docs, rows, source, write, args.recheck, pool), pending)
+            is_stopped |= _finish_client(docs, source, _outcomes(docs, rows, source, write, args.recheck, pending), pending)
             continue
-        futures = [pool.submit(_check_in_worker, doc, source, write, args.recheck) for doc in docs]
+        futures = [
+            pool.submit(_check_in_worker, doc, source, write, args.recheck, pending.is_measured(doc, source.number)) for doc in docs
+        ]
+        if write:
+            pending.add_tables(source)
         in_flight.append((source, futures))
         if len(in_flight) >= CLIENTS_IN_FLIGHT:
             is_stopped |= _finish_queued(docs, in_flight.popleft(), pending)
@@ -203,7 +233,8 @@ def _finish_queued(docs: Sequence[Path], queued: tuple[PazSource, list[Future[Do
 
 def _finish_client(docs: Sequence[Path], source: PazSource | None, outcomes: Sequence[DocOutcome], pending: PendingDocs) -> bool:
     """Reports one client's outcomes and keeps their Versions changes; True when one of them stops the commit."""
-    pending.add(outcomes)
+    if source is not None:
+        pending.add(outcomes, source.number)
     pending.flush_if_due()
     for outcome in outcomes:
         _report(outcome)
@@ -218,16 +249,16 @@ def _finish_client(docs: Sequence[Path], source: PazSource | None, outcomes: Seq
 
 
 def _outcomes(
-    docs: Sequence[Path], rows: IndexRows, source: PazSource | None, write: bool, recheck: bool, pool: ProcessPoolExecutor | None
+    docs: Sequence[Path], rows: IndexRows, source: PazSource | None, write: bool, recheck: bool, pending: PendingDocs
 ) -> list[DocOutcome]:
-    """Each doc's outcome on `source`, in `docs` order; on the pool's workers when there is a pool."""
+    """Each doc's outcome on `source`, in `docs` order, checked in this process."""
     if source is None:
         return [check_doc_file(doc, rows, None, write=write) for doc in docs]
-    if pool is None:
-        client = _open_client(source)
-        return [check_doc_file(doc, rows, client, write=write, recheck=recheck) for doc in docs]
-    # The workers hand their changes back (PendingDocs): a worker may read any doc as another doc's shared layout.
-    return [future.result() for future in [pool.submit(_check_in_worker, doc, source, write, recheck) for doc in docs]]
+    client = _open_client(source)
+    if not write:
+        return [check_doc_file(doc, rows, client, write=False, recheck=recheck) for doc in docs]
+    pending.add_tables(source)
+    return [check_and_measure(doc, rows, client, recheck=recheck, is_measured=pending.is_measured(doc, source.number)) for doc in docs]
 
 
 def _start_worker(rows: IndexRows) -> None:
@@ -245,12 +276,15 @@ def _exit_with(parent: BaseProcess) -> None:
     os._exit(1)
 
 
-def _check_in_worker(doc: Path, source: PazSource, write: bool, recheck: bool = False) -> DocOutcome:
+def _check_in_worker(doc: Path, source: PazSource, write: bool, recheck: bool = False, is_measured: bool = False) -> DocOutcome:
     """Checks one doc in a worker process, which keeps the clients in flight open and its progress lines quiet.
 
     The doc's Versions change comes back in the outcome for the main process to merge and write.
     """
-    return check_doc_file(doc, _worker_rows, _worker_client(source), write=write, recheck=recheck, defer_write=True)
+    client = _worker_client(source)
+    if not write:
+        return check_doc_file(doc, _worker_rows, client, write=False, recheck=recheck)
+    return check_and_measure(doc, _worker_rows, client, recheck=recheck, is_measured=is_measured)
 
 
 def _worker_client(source: PazSource) -> Client:
@@ -495,6 +529,17 @@ def _meta_client(paz: Path) -> int:
         raise CheckError(f"cannot read the client number of {paz}: {error}") from error
 
 
+def _meta_file_names(source: PazSource) -> frozenset[str]:
+    """The lower-case name of every file the client's `.meta` lists."""
+    from paz.bdo_meta_reader import read_meta_file_names
+    from paz.bdo_paz_extract import find_single_meta_file
+
+    try:
+        return read_meta_file_names(find_single_meta_file(Path(source.root)))
+    except (OSError, ValueError) as error:
+        raise CheckError(f"cannot read the file list of {source.root}: {error}") from error
+
+
 def _source(paz_folder: str | None, number: int | None, docs_only: bool) -> PazSource | None:
     """The PAZ folder to fit the docs to, found without loading its archives, or None to run the doc rules only."""
     if docs_only:
@@ -525,8 +570,6 @@ def _open_client(source: PazSource, quiet: bool = False) -> Client:
     """
     from cli.errors import CliError
     from cli.game_files import GameFiles
-    from paz.bdo_meta_reader import read_meta_file_names
-    from paz.bdo_paz_extract import find_single_meta_file
     from paz.bdo_payload_cache import clear_payload_cache
 
     opened: list[GameFiles] = []
@@ -550,10 +593,7 @@ def _open_client(source: PazSource, quiet: bool = False) -> Client:
 
     def lists_file(name: str) -> bool:
         if not listed:
-            try:
-                listed.append(read_meta_file_names(find_single_meta_file(Path(source.root))))
-            except (OSError, ValueError) as error:
-                raise CheckError(f"cannot read the file list of {source.root}: {error}") from error
+            listed.append(_meta_file_names(source))
         # By file name alone, as most docs name their files. A path whose name another folder
         # holds too counts as listed, so the client stays unchecked instead of reading No file.
         return name.rsplit("/", 1)[-1].lower() in listed[0]

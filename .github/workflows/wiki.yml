@@ -11,6 +11,7 @@ on:
     paths:
       - "docs/file-formats/**"
       - docs/documented-formats.md
+      - docs/client-files.json
       - "PAZ-Parser/wiki/**"
       - "PAZ-Parser/format_docs/**"
       - PAZ-Parser/ui/favicon.ico

@@ -11,6 +11,8 @@ var PazClients = (function () {
   var STATES = { "0": "nofile", "-1": "nolayout", "-2": "unchecked" };
   var pages = Object.keys(CLIENTS.docs);
   var results = {};
+  // Per page the [known, unknown] bytes on each client of the axis, null where they were not counted.
+  var bytes = {};
   var counts = AXIS.map(function () { return { reads: 0, nolayout: 0, nofile: 0, unchecked: 0 }; });
   var selected = 0;
   var onChange = function () {};
@@ -25,6 +27,10 @@ var PazClients = (function () {
         for (var i = 0; i < run[0]; i++) codes.push(run[1]);
       });
       results[page] = codes;
+      bytes[page] = [];
+      CLIENTS.docs[page].bytes.forEach(function (run) {
+        for (var i = 0; i < run[0]; i++) bytes[page].push(run.length > 1 ? [run[1], run[2]] : null);
+      });
       codes.forEach(function (code, index) { counts[index][stateOf(code)]++; });
     });
   }
@@ -35,11 +41,18 @@ var PazClients = (function () {
     if (!codes) return null;
     var code = codes[selected], state = stateOf(code);
     var size = state === "reads" ? CLIENTS.docs[f.page].sizes[code] : null;
+    // The client's own bytes, else those of the newest client the layout fits.
+    var own = bytes[f.page][selected];
     return {
       state: state,
       layout: state === "reads" ? code : null,
       hasLayouts: Object.keys(CLIENTS.docs[f.page].sizes).length > 1,
-      size: size ? { known: size[0], unknown: size[1], client: size[2] } : null
+      size: size ? {
+        known: own ? own[0] : size[0],
+        unknown: own ? own[1] : size[1],
+        client: own ? AXIS[selected] : size[2],
+        hasUnknownField: size[3]
+      } : null
     };
   }
 
@@ -176,6 +189,8 @@ var PazClients = (function () {
   return {
     init: init,
     at: at,
+    // [documented, shipped] for its .bss and its .dbss tables; null when the client's file list was not read.
+    tables: function () { return AXIS.length ? CLIENTS.tables[selected] : null; },
     client: function () { return AXIS.length ? AXIS[selected] : null; },
     unchecked: function () { return AXIS.length ? counts[selected].unchecked : 0; }
   };

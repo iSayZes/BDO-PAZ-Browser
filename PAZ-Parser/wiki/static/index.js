@@ -4,18 +4,19 @@
   var W = PazWiki;
   var state = { q: "", ext: "", onlyQ: false, onlyIg: false, sort: "name", dir: 1 };
 
-  // Known counts the picked client; the open questions and in-game checks belong to the docs, whatever the client.
+  // Known, Documented and Fully known count the picked client; the open questions and in-game checks belong to the docs, whatever the client.
   function renderSummary() {
-    var total = { known: 0, unknown: 0 }, full = 0, isEstimate = false, oq = 0, ig = 0, withQ = 0, withIg = 0;
+    var total = { known: 0, unknown: 0 }, full = 0, sized = 0, isEstimate = false, oq = 0, ig = 0, withQ = 0, withIg = 0;
     FORMATS.forEach(function (f) {
       oq += f.oq; ig += f.ig;
       if (f.oq) withQ++;
       if (f.ig) withIg++;
       var found = PazClients.at(f);
       if (!found || !found.size) return;
+      sized++;
       total.known += found.size.known;
       total.unknown += found.size.unknown;
-      if (!found.size.unknown) full++;
+      if (!found.size.hasUnknownField) full++;
       if (found.size.client !== PazClients.client()) isEstimate = true;
     });
     var s = W.share(total), hasBytes = total.known + total.unknown > 0;
@@ -25,15 +26,15 @@
       W.bar(total.known, total.unknown) +
       '<span class="sum-sub">' + (hasBytes ? coveredText(total, isEstimate) : "No game files checked yet") + "</span></div>" +
       documentedTile() +
-      '<div class="sum"><span class="sum-label">Fully known</span><span class="sum-value">' + full + "</span>" +
-      '<span class="sum-sub">no <code>unknown_*</code> field</span></div>' +
+      '<div class="sum"><span class="sum-label">Fully known</span><span class="sum-value">' + full + '<span class="sum-of"> of ' + W.num(sized) + "</span></span>" +
+      '<span class="sum-sub">docs without an <code>unknown_*</code> field' + (sized ? " on client " + PazClients.client() : "") + "</span></div>" +
       '<div class="sum"><span class="sum-label">Open questions</span><span class="sum-value">' + oq + "</span>" +
       '<span class="sum-sub">in ' + withQ + " docs</span></div>" +
       '<div class="sum"><span class="sum-label">In-game checks</span><span class="sum-value">' + ig + "</span>" +
       '<span class="sum-sub">in ' + withIg + " docs</span></div>";
   }
 
-  // Versions keep a layout's bytes from the newest client it fits, so the total of an older client is an estimate.
+  // An estimate when a doc's bytes were not counted on this client: the layout's bytes on its newest client stand in.
   function coveredText(total, isEstimate) {
     var bytes = isEstimate
       ? "About " + megabytes(total.known) + " of " + megabytes(total.known + total.unknown) + " MB"
@@ -45,19 +46,16 @@
 
   function megabytes(bytes) { return (bytes / 1e6).toFixed(1); }
 
-  // How many of the live game's .bss and .dbss files have a doc, by type.
+  // How many of the picked client's .bss and .dbss tables have a doc.
   function documentedTile() {
-    var documented = 0, total = 0, parts = [];
-    ["bss", "dbss"].forEach(function (ext) {
-      var count = SUMMARY.documented[ext] || 0;
-      var all = SUMMARY.totals[ext];
-      documented += count;
-      total += all || 0;
-      parts.push("." + ext + " " + count + (all ? "/" + all : ""));
-    });
-    var value = total ? documented + '<span class="sum-of"> of ' + W.num(total) + "</span>" : String(documented);
+    var tables = PazClients.tables(), value = "-", sub = "No file list for this client";
+    if (tables) {
+      var bss = tables[0], dbss = tables[1];
+      value = W.num(bss[0] + dbss[0]) + '<span class="sum-of"> of ' + W.num(bss[1] + dbss[1]) + "</span>";
+      sub = "tables of client " + PazClients.client() + ": .bss " + bss[0] + "/" + bss[1] + ", .dbss " + dbss[0] + "/" + dbss[1];
+    }
     return '<div class="sum"><span class="sum-label">Documented</span><span class="sum-value">' + value + "</span>" +
-      '<span class="sum-sub">formats in the live game: ' + parts.join(", ") + "</span></div>";
+      '<span class="sum-sub">' + sub + "</span></div>";
   }
 
   function matches(f) {

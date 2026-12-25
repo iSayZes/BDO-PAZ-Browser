@@ -47,6 +47,10 @@ def _rate(value: int) -> str:
     return f"{value / _RATE_PER_PERCENT:g}%"
 
 
+def _rate_limit(value: int | None) -> str:
+    return _EMPTY if value is None else _rate(value)
+
+
 def _resistance_limit(values: list[int] | None) -> str:
     """One rate when all four resistances share it (every region so far), else each."""
     if values is None:
@@ -91,6 +95,8 @@ def _display_fields(record: dict, region_by_name_kr: dict[str, int]) -> dict:
         "guild_wharf_manager": _named_key(record["guild_wharf_manager_key"], character_name),
         # 0 participants means no node war; sorts last.
         "max_participants_sort": record["max_participants"] or None,
+        # Regions without a node war store a filler 5.
+        "max_war_heroes": record["siege_volunteer_limit"] if record["max_participants"] else None,
         "siege_resistance_limit_sort": (record["siege_resistance_limits"] or [None])[0],
     }
 
@@ -114,11 +120,14 @@ class RegionInfoBssHandler(PreviewHandler):
             Column(cols["returnPoint"], sort_key="return_point"),
             Column(cols["guildWharfManager"], sort_key="guild_wharf_manager"),
             Column(cols["maxParticipants"], "num", sort_key="max_participants_sort"),
+            Column(cols["maxWarHeroes"], "num", sort_key="max_war_heroes"),
             Column(cols["apLimit"], "num", sort_key="siege_ap_limit"),
             Column(cols["drLimit"], "num", sort_key="siege_dr_limit"),
             Column(cols["accuracyLimit"], "num", sort_key="siege_accuracy_limit"),
             Column(cols["evasionLimit"], "num", sort_key="siege_evasion_limit"),
             Column(cols["drRateLimit"], "num", sort_key="siege_dr_rate_limit"),
+            Column(cols["accuracyRateLimit"], "num", sort_key="siege_accuracy_rate_limit"),
+            Column(cols["evasionRateLimit"], "num", sort_key="siege_evasion_rate_limit"),
             Column(cols["resistanceLimit"], "num", sort_key="siege_resistance_limit_sort"),
         ]
 
@@ -166,11 +175,14 @@ class RegionInfoBssHandler(PreviewHandler):
                 e(record["return_point"] or _EMPTY),
                 e(record["guild_wharf_manager"] or _EMPTY),
                 e(record["max_participants"] or _EMPTY),
+                e(_EMPTY if record["max_war_heroes"] is None else record["max_war_heroes"]),
                 e(_flat_limit(record["siege_ap_limit"])),
                 e(_flat_limit(record["siege_dr_limit"])),
                 e(_flat_limit(record["siege_accuracy_limit"])),
                 e(_flat_limit(record["siege_evasion_limit"])),
-                e(_EMPTY if record["siege_dr_rate_limit"] is None else _rate(record["siege_dr_rate_limit"])),
+                e(_rate_limit(record["siege_dr_rate_limit"])),
+                e(_rate_limit(record["siege_accuracy_rate_limit"])),
+                e(_rate_limit(record["siege_evasion_rate_limit"])),
                 e(_resistance_limit(record["siege_resistance_limits"])),
             ]
             for record in slice_

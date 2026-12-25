@@ -3,9 +3,9 @@
 Field offsets in `parser.py` are Layout 2 (client 2978 on) offsets, which name
 the unconfirmed fields. A layout maps each of them to where it sits in its own
 head or tail, through `Span`s. Layout 1 (clients 1762 to 1838) has no
-`unknown_16`, stores 152 more head bytes (`unknown_b8`) before `unknown_b9`,
+`unknown_16`, stores 152 more head bytes (`unknown_b8`) before `warehouse_npc_key`,
 a counted list of region keys at tail `+0x31` and two more tail fields before
-`unknown_tail_45`, and ends its tail after `unknown_tail_7a`.
+`is_pve_arena_zone`, and ends its tail after `siege_freecam_position`.
 Full layouts in docs/file-formats/bss/regioninfo_bss.md.
 """
 
@@ -51,8 +51,6 @@ class RegionLayout:
     has_tail_list: bool = False
     # Unconfirmed fields only this layout has, by their offset in its own head.
     head_extras: UnknownFields = UnknownFields()
-    # The same after the tail list, by their offset from the list end.
-    after_list_extras: UnknownFields = UnknownFields()
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -64,18 +62,16 @@ TAIL_LIST = 0x39
 
 _LAYOUT_2_HEAD_SIZE = 0xD2
 _LAYOUT_2_TAIL_SIZE = 0xAB
-# Layout 1 head: no unknown_16, then 38 u32 (unknown_b8) before unknown_b9.
+# Layout 1 head: no unknown_16, then 38 u32 (unknown_b8) before warehouse_npc_key.
 _UNKNOWN_16 = 0x16
-_UNKNOWN_B9 = 0xB9
+_WAREHOUSE_NPC_KEY = 0xB9
 _UNKNOWN_B8_COUNT = 38
-_UNKNOWN_B8 = _UNKNOWN_B9 - 1
+_UNKNOWN_B8 = _WAREHOUSE_NPC_KEY - 1
 _B8_BYTES = 4 * _UNKNOWN_B8_COUNT
-# Layout 1 tail: a u8 and an f32 more before unknown_tail_45, nothing from unknown_tail_86 on.
-_UNKNOWN_TAIL_45 = 0x45
+# Layout 1 tail: a u8 and an f32 more before is_pve_arena_zone, nothing from unknown_tail_86 on.
+_IS_PVE_ARENA_ZONE = 0x45
 _UNKNOWN_TAIL_86 = 0x86
 _AFTER_LIST_EXTRA_BYTES = 5
-_AFTER_LIST_U8 = 0x0C
-_AFTER_LIST_F32 = 0x0D
 
 # Newest first.
 LAYOUTS = (
@@ -92,18 +88,17 @@ LAYOUTS = (
         _LAYOUT_2_HEAD_SIZE - 1 + _B8_BYTES,
         (
             Span(0, _UNKNOWN_16),
-            Span(_UNKNOWN_16 + 1, _UNKNOWN_B9, -1),
-            Span(_UNKNOWN_B9, _LAYOUT_2_HEAD_SIZE, _B8_BYTES - 1),
+            Span(_UNKNOWN_16 + 1, _WAREHOUSE_NPC_KEY, -1),
+            Span(_WAREHOUSE_NPC_KEY, _LAYOUT_2_HEAD_SIZE, _B8_BYTES - 1),
         ),
         _UNKNOWN_TAIL_86 + _AFTER_LIST_EXTRA_BYTES,
         (
             Span(0, TAIL_LIST_COUNT),
-            Span(TAIL_LIST, _UNKNOWN_TAIL_45),
-            Span(_UNKNOWN_TAIL_45, _UNKNOWN_TAIL_86, _AFTER_LIST_EXTRA_BYTES),
+            Span(TAIL_LIST, _IS_PVE_ARENA_ZONE),
+            Span(_IS_PVE_ARENA_ZONE, _UNKNOWN_TAIL_86, _AFTER_LIST_EXTRA_BYTES),
         ),
         has_tail_list=True,
         head_extras=UnknownFields(u32_arrays={_UNKNOWN_B8: _UNKNOWN_B8_COUNT}),
-        after_list_extras=UnknownFields(u8=(_AFTER_LIST_U8,), f32=(_AFTER_LIST_F32,)),
         clients=(ClientRange(1762, 1838),),
     ),
 )

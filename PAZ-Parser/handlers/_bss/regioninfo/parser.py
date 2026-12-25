@@ -50,6 +50,14 @@ _NODE_KEY = 0x6F
 # Named head fields by type. The names are the Region_Table columns (and the
 # 2016 client's gc::RegionInfo members) whose values match these offsets.
 _HEAD_U8 = {
+    # RegionInfo getConquestSiegeType() and the war and town getters of the client Lua.
+    "conquest_siege_type": 0x0B,
+    "is_village_war_zone": 0x15,
+    "is_king_or_lord_war_zone": 0x17,
+    "is_main_town": 0x18,
+    "is_minor_town": 0x19,
+    "is_main_or_minor_town": 0x1A,
+    "village_tax_level": 0x1D,
     "is_safe_zone": 0x0C,
     "is_arena_zone": 0x0D,
     "is_sea": 0x0E,
@@ -68,6 +76,18 @@ _HEAD_U8 = {
     "is_free_revival_area": 0xD1,
 }
 _HEAD_U16 = {
+    "village_tax_rate": 0x1E,
+    # Each skill is one u32, the skill number above its level.
+    "skill_level": 0x3A,
+    "skill_level_2": 0x42,
+    "night_skill_level": 0x52,
+    # The NPCs of the town: character keys, 0 for none.
+    "warehouse_npc_key": 0xB9,
+    "worker_npc_key": 0xBD,
+    "stable_npc_key": 0xC1,
+    "wharf_npc_key": 0xC5,
+    "item_market_npc_key": 0xC9,
+    "delivery_npc_key": 0xCD,
     "skill_no": 0x3C,
     "skill_no_2": 0x44,
     "night_skill_no": 0x54,
@@ -79,10 +99,22 @@ _HEAD_U32 = {
     "skill_apply_rate": 0x3E,
     "skill_apply_rate_2": 0x46,
     "night_skill_apply_rate": 0x56,
+    "rain_tick_ready": 0xAD,
+    "rain_tick_keep": 0xB1,
+}
+# The region's RegionWeather_Table row.
+_HEAD_F32 = {
+    "temperature": 0x99,
+    "humidity": 0x9D,
+    "oil_rate": 0xA1,
+    "water_rate": 0xA5,
+    "rain_amount": 0xA9,
 }
 _HEAD_POSITIONS = {
     "villain_respawn_position": 0x2A,
     "return_position": 0x83,
+    # The mean position of a territory's nodes, on its capital only.
+    "territory_center": 0x77,
 }
 _POSITION_SIZE = 3
 # Tail field offsets. The siege fields are node war stat limits: flat stats are
@@ -91,10 +123,21 @@ _MAX_PARTICIPANTS = 0x03
 _SIEGE_AP_LIMIT = 0x05
 _SIEGE_DR_LIMIT = 0x09
 _SIEGE_EVASION_LIMIT = 0x0D
+_SIEGE_EVASION_RATE_LIMIT = 0x11
+_SIEGE_HORSE_AP_LIMIT = 0x39
+_SIEGE_SHIP_AP_LIMIT = 0x3D
 _SIEGE_DR_RATE_LIMIT = 0x4D
 _SIEGE_ACCURACY_LIMIT = 0x51
+_SIEGE_ACCURACY_RATE_LIMIT = 0x55
 _SIEGE_RESISTANCE_LIMITS = 0x59
+# Stun, grapple, knockdown and knockback.
 _RESISTANCE_COUNT = 4
+_SIEGE_SPECIAL_EVASION_LIMIT = 0x69
+# SiegeGuildVolunteerLimitCount: the war heroes a guild may bring.
+_SIEGE_VOLUNTEER_LIMIT = 0x15
+_SIEGE_OPTION_TYPE = 0x17
+_IS_PVE_ARENA_ZONE = 0x45
+_VILLAGE_SIEGE_SCORE = 0x47
 _IS_WORLD_BOSS_REWARD = 0x18
 # Region_Table.PremiumCharacterPossibleRegion on client 1784 and on the live client.
 _IS_PREMIUM_CHARACTER_POSSIBLE_REGION = 0x6D
@@ -107,7 +150,11 @@ _TAIL_POSITIONS = {
     "escape_point": 0x19,
     "revive_point": 0x25,
     "town_point": 0x6E,
+    "siege_freecam_position": 0x7A,
 }
+# Layout 1 only, from the end of its tail list.
+_SIEGE_OCCUPY_GUILD_WAR = 0x0C
+_SIEGE_GUILD_TOTAL_COST = 0x0D
 # Layout 2 only.
 _GUILD_WHARF_MANAGER = 0xA9
 
@@ -117,18 +164,15 @@ _GUILD_WHARF_MANAGER = 0xA9
 # the tail start), both by their Layout 2 offset. Spans that are zero in every
 # record are not kept.
 _HEAD_UNKNOWNS = UnknownFields(
-    u8=(0x0B, *range(0x13, 0x1B), 0x1F, 0x3A, 0x42, 0x52),
-    u16=(0x1D,),
-    u32=(0x20, 0x95, 0xAD, 0xB1, 0xB5),
-    f32_arrays={0x77: 3, 0x99: 5},
-    u32_arrays={0xB9: 6},
+    u8=(0x13, 0x14, 0x16, 0x95),
+    # One after each NPC key.
+    u16=(0xBB, 0xBF, 0xC3, 0xC7, 0xCB, 0xCF),
+    u32=(0x20, 0xB5),
 )
 _TAIL_UNKNOWNS = UnknownFields(
-    u8=(0x15, 0x17, 0x45, 0x46, 0x86, 0x88, 0x89, 0x91),
+    u8=(0x46, 0x86, 0x88, 0x89, 0x91),
     u16=(0x01,),
-    u32=(0x11, 0x47, 0x55, 0x69, 0x9A, 0xA2),
-    f32=(0x39, 0x3D),
-    f32_arrays={0x7A: 3},
+    u32=(0x9A, 0xA2),
 )
 
 # CppEnums.RegionType from global_define_cpp_enum.luac, without the
@@ -193,6 +237,11 @@ _NO_LIMITS: dict = {
     "siege_dr_limit": None,
     "siege_evasion_limit": None,
     "siege_accuracy_limit": None,
+    "siege_evasion_rate_limit": None,
+    "siege_accuracy_rate_limit": None,
+    "siege_horse_ap_limit": None,
+    "siege_ship_ap_limit": None,
+    "siege_special_evasion_limit": None,
     "siege_dr_rate_limit": None,
     "siege_resistance_limits": None,
 }
@@ -213,6 +262,11 @@ def _siege_fields(data: bytes, tail: _Block) -> dict:
         "siege_dr_limit": f32(data, tail.at(_SIEGE_DR_LIMIT)),
         "siege_evasion_limit": f32(data, tail.at(_SIEGE_EVASION_LIMIT)),
         "siege_accuracy_limit": f32(data, tail.at(_SIEGE_ACCURACY_LIMIT)),
+        "siege_evasion_rate_limit": u32(data, tail.at(_SIEGE_EVASION_RATE_LIMIT)),
+        "siege_accuracy_rate_limit": u32(data, tail.at(_SIEGE_ACCURACY_RATE_LIMIT)),
+        "siege_horse_ap_limit": f32(data, tail.at(_SIEGE_HORSE_AP_LIMIT)),
+        "siege_ship_ap_limit": f32(data, tail.at(_SIEGE_SHIP_AP_LIMIT)),
+        "siege_special_evasion_limit": u32(data, tail.at(_SIEGE_SPECIAL_EVASION_LIMIT)),
         "siege_dr_rate_limit": u32(data, tail.at(_SIEGE_DR_RATE_LIMIT)),
         "siege_resistance_limits": _u32s(data, tail.at(_SIEGE_RESISTANCE_LIMITS), _RESISTANCE_COUNT),
     }
@@ -228,6 +282,7 @@ def _named_head_fields(data: bytes, head: _Block) -> dict:
     fields: dict = {name: data[head.at(o)] for name, o in _HEAD_U8.items()}
     fields.update({name: u16(data, head.at(o)) for name, o in _HEAD_U16.items()})
     fields.update({name: u32(data, head.at(o)) for name, o in _HEAD_U32.items()})
+    fields.update({name: f32(data, head.at(o)) for name, o in _HEAD_F32.items()})
     fields.update({
         name: _floats(data, head.at(o), _POSITION_SIZE) for name, o in _HEAD_POSITIONS.items()
     })
@@ -239,6 +294,10 @@ def _named_tail_fields(data: bytes, tail: _Block) -> dict:
     return {
         "is_world_boss_reward": data[tail.at(_IS_WORLD_BOSS_REWARD)],
         "is_premium_character_possible_region": data[tail.at(_IS_PREMIUM_CHARACTER_POSSIBLE_REGION)],
+        "siege_volunteer_limit": u16(data, tail.at(_SIEGE_VOLUNTEER_LIMIT)),
+        "siege_option_type": data[tail.at(_SIEGE_OPTION_TYPE)],
+        "is_pve_arena_zone": data[tail.at(_IS_PVE_ARENA_ZONE)],
+        "village_siege_score": u32(data, tail.at(_VILLAGE_SIEGE_SCORE)),
         "instance_map_key": u16(data, tail.at(_INSTANCE_MAP_KEY)),
         **{name: _floats(data, tail.at(o), _POSITION_SIZE) for name, o in _TAIL_POSITIONS.items()},
     }
@@ -284,8 +343,9 @@ def _layout_fields(data: bytes, layout: RegionLayout, head: int, tail: _Block, t
     list_end = tail.start + TAIL_LIST + tail.list_bytes
     return {
         **_extra_fields(data, head, layout.head_extras, "unknown_"),
-        "unknown_tail_list": tail_list,
-        **_extra_fields(data, list_end, layout.after_list_extras, "unknown_tail_list_"),
+        "siege_node_link_region_keys": tail_list,
+        "siege_occupy_guild_war": data[list_end + _SIEGE_OCCUPY_GUILD_WAR],
+        "siege_guild_total_cost": f32(data, list_end + _SIEGE_GUILD_TOTAL_COST),
     }
 
 
@@ -308,7 +368,7 @@ def _parse_record(
         "region_key": u16(data, head.at(0)),
         "name_kr": string_at(strings, u32(data, head.at(_NAME_INDEX))),
         "region_type": data[head.at(_REGION_TYPE)],
-        "node_war_day": data[head.at(_NODE_WAR_DAY)],
+        "node_war_day": u32(data, head.at(_NODE_WAR_DAY)),
         "is_desert": data[head.at(_IS_DESERT)],
         "territory_key": data[head.at(_TERRITORY_KEY)],
         "capital_region_key": u16(data, head.at(_CAPITAL_REGION_KEY)),
@@ -349,8 +409,8 @@ def parse_regioninfo_records(data: bytes) -> list[dict]:
     whose walk ends where the string table starts.
 
     Layout 1 records have no `guild_wharf_manager_key` (None) and add
-    `unknown_b8`, `unknown_tail_list`, `unknown_tail_list_0c` and
-    `unknown_tail_list_0d`. Raises ValueError on a bad magic, or when no
+    `unknown_b8`, `siege_node_link_region_keys`, `siege_occupy_guild_war` and
+    `siege_guild_total_cost`. Raises ValueError on a bad magic, or when no
     layout fits: then every field is suspect.
     """
     check_pabr(data, FILE_NAME)

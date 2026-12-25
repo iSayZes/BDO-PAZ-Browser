@@ -21,483 +21,483 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File             | Known             | Unknown           |
 | ------ | ---------------- | ----------------- | ----------------- |
-| 2      | `regioninfo.bss` | 307,088 B (47.7%) | 336,581 B (52.3%) |
-| 1      | `regioninfo.bss` | 202,524 B (36.4%) | 353,448 B (63.6%) |
+| 2      | `regioninfo.bss` | 495,298 B (76.9%) | 148,371 B (23.1%) |
+| 1      | `regioninfo.bss` | 333,769 B (60.0%) | 222,203 B (40.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3537   | Layout 2             | `f0cf265abd7e`  |
+| 3537   | Layout 2             | `1231bb1c81b3`  |
 | 3483   | Layout 2             | `a17e5f1d2955`  |
-| 3482   | Layout 2             | `f0cf265abd7e`  |
-| 3474   | Layout 2             | `f0cf265abd7e`  |
-| 3473   | Layout 2             | `f0cf265abd7e`  |
-| 3464   | Layout 2             | `f0cf265abd7e`  |
-| 3458   | Layout 2             | `f0cf265abd7e`  |
-| 3454   | Layout 2             | `f0cf265abd7e`  |
-| 3444   | Layout 2             | `f0cf265abd7e`  |
-| 3435   | Layout 2             | `f0cf265abd7e`  |
-| 3426   | Layout 2             | `f0cf265abd7e`  |
-| 3418   | Layout 2             | `f0cf265abd7e`  |
-| 3412   | Layout 2             | `f0cf265abd7e`  |
-| 3402   | Layout 2             | `f0cf265abd7e`  |
-| 3396   | Layout 2             | `f0cf265abd7e`  |
-| 3387   | Layout 2             | `f0cf265abd7e`  |
-| 3381   | Layout 2             | `f0cf265abd7e`  |
-| 3373   | Layout 2             | `f0cf265abd7e`  |
-| 3364   | Layout 2             | `f0cf265abd7e`  |
-| 3356   | Layout 2             | `f0cf265abd7e`  |
-| 3349   | Layout 2             | `f0cf265abd7e`  |
-| 3342   | Layout 2             | `f0cf265abd7e`  |
-| 3335   | Layout 2             | `f0cf265abd7e`  |
-| 3326   | Layout 2             | `f0cf265abd7e`  |
-| 3321   | Layout 2             | `f0cf265abd7e`  |
-| 3314   | Layout 2             | `f0cf265abd7e`  |
-| 3303   | Layout 2             | `f0cf265abd7e`  |
-| 3302   | Layout 2             | `f0cf265abd7e`  |
-| 3293   | Layout 2             | `f0cf265abd7e`  |
-| 3283   | Layout 2             | `f0cf265abd7e`  |
-| 3275   | Layout 2             | `f0cf265abd7e`  |
-| 3267   | Layout 2             | `f0cf265abd7e`  |
-| 3258   | Layout 2             | `f0cf265abd7e`  |
-| 3251   | Layout 2             | `f0cf265abd7e`  |
-| 3242   | Layout 2             | `f0cf265abd7e`  |
-| 3235   | Layout 2             | `f0cf265abd7e`  |
-| 3229   | Layout 2             | `f0cf265abd7e`  |
-| 3212   | Layout 2             | `f0cf265abd7e`  |
-| 3203   | Layout 2             | `f0cf265abd7e`  |
-| 3193   | Layout 2             | `f0cf265abd7e`  |
-| 3186   | Layout 2             | `f0cf265abd7e`  |
-| 3177   | Layout 2             | `f0cf265abd7e`  |
-| 3169   | Layout 2             | `f0cf265abd7e`  |
-| 3158   | Layout 2             | `f0cf265abd7e`  |
-| 3151   | Layout 2             | `f0cf265abd7e`  |
-| 3144   | Layout 2             | `f0cf265abd7e`  |
-| 3133   | Layout 2             | `f0cf265abd7e`  |
-| 3125   | Layout 2             | `f0cf265abd7e`  |
-| 3118   | Layout 2             | `f0cf265abd7e`  |
-| 3111   | Layout 2             | `f0cf265abd7e`  |
-| 3103   | Layout 2             | `f0cf265abd7e`  |
-| 3095   | Layout 2             | `f0cf265abd7e`  |
-| 3086   | Layout 2             | `f0cf265abd7e`  |
-| 3072   | Layout 2             | `f0cf265abd7e`  |
-| 3062   | Layout 2             | `f0cf265abd7e`  |
-| 3052   | Layout 2             | `f0cf265abd7e`  |
-| 3045   | Layout 2             | `f0cf265abd7e`  |
-| 3037   | Layout 2             | `f0cf265abd7e`  |
-| 3030   | Layout 2             | `f0cf265abd7e`  |
-| 3021   | Layout 2             | `f0cf265abd7e`  |
-| 3012   | Layout 2             | `f0cf265abd7e`  |
-| 3002   | Layout 2             | `f0cf265abd7e`  |
-| 2995   | Layout 2             | `f0cf265abd7e`  |
-| 2987   | Layout 2             | `f0cf265abd7e`  |
-| 2978   | Layout 2             | `f0cf265abd7e`  |
-| 2970   | No documented layout | `f0cf265abd7e`  |
-| 2959   | No documented layout | `f0cf265abd7e`  |
-| 2951   | No documented layout | `f0cf265abd7e`  |
-| 2942   | No documented layout | `f0cf265abd7e`  |
-| 2935   | No documented layout | `f0cf265abd7e`  |
-| 2932   | No documented layout | `f0cf265abd7e`  |
-| 2923   | No documented layout | `f0cf265abd7e`  |
-| 2919   | No documented layout | `f0cf265abd7e`  |
-| 2907   | No documented layout | `f0cf265abd7e`  |
-| 2900   | No documented layout | `f0cf265abd7e`  |
-| 2891   | No documented layout | `f0cf265abd7e`  |
-| 2882   | No documented layout | `f0cf265abd7e`  |
-| 2872   | No documented layout | `f0cf265abd7e`  |
-| 2863   | No documented layout | `f0cf265abd7e`  |
-| 2855   | No documented layout | `f0cf265abd7e`  |
-| 2849   | No documented layout | `f0cf265abd7e`  |
-| 2844   | No documented layout | `f0cf265abd7e`  |
-| 2834   | No documented layout | `f0cf265abd7e`  |
-| 2825   | No documented layout | `f0cf265abd7e`  |
-| 2819   | No documented layout | `f0cf265abd7e`  |
-| 2811   | No documented layout | `f0cf265abd7e`  |
-| 2803   | No documented layout | `f0cf265abd7e`  |
-| 2794   | No documented layout | `f0cf265abd7e`  |
-| 2783   | No documented layout | `f0cf265abd7e`  |
-| 2774   | No documented layout | `f0cf265abd7e`  |
-| 2765   | No documented layout | `f0cf265abd7e`  |
-| 2756   | No documented layout | `f0cf265abd7e`  |
-| 2750   | No documented layout | `f0cf265abd7e`  |
-| 2743   | No documented layout | `f0cf265abd7e`  |
-| 2736   | No documented layout | `f0cf265abd7e`  |
-| 2726   | No documented layout | `f0cf265abd7e`  |
-| 2717   | No documented layout | `f0cf265abd7e`  |
-| 2709   | No documented layout | `f0cf265abd7e`  |
-| 2703   | No documented layout | `f0cf265abd7e`  |
-| 2695   | No documented layout | `f0cf265abd7e`  |
-| 2684   | No documented layout | `f0cf265abd7e`  |
-| 2672   | No documented layout | `f0cf265abd7e`  |
-| 2665   | No documented layout | `f0cf265abd7e`  |
-| 2657   | No documented layout | `f0cf265abd7e`  |
-| 2649   | No documented layout | `f0cf265abd7e`  |
-| 2644   | No documented layout | `f0cf265abd7e`  |
-| 2637   | No documented layout | `f0cf265abd7e`  |
-| 2629   | No documented layout | `f0cf265abd7e`  |
-| 2619   | No documented layout | `f0cf265abd7e`  |
-| 2612   | No documented layout | `f0cf265abd7e`  |
-| 2606   | No documented layout | `f0cf265abd7e`  |
-| 2602   | No documented layout | `f0cf265abd7e`  |
-| 2601   | No documented layout | `f0cf265abd7e`  |
-| 2592   | No documented layout | `f0cf265abd7e`  |
-| 2583   | No documented layout | `f0cf265abd7e`  |
-| 2575   | No documented layout | `f0cf265abd7e`  |
-| 2567   | No documented layout | `f0cf265abd7e`  |
-| 2560   | No documented layout | `f0cf265abd7e`  |
-| 2553   | No documented layout | `f0cf265abd7e`  |
-| 2545   | No documented layout | `f0cf265abd7e`  |
-| 2538   | No documented layout | `f0cf265abd7e`  |
-| 2529   | No documented layout | `f0cf265abd7e`  |
-| 2519   | No documented layout | `f0cf265abd7e`  |
-| 2513   | No documented layout | `f0cf265abd7e`  |
-| 2510   | No documented layout | `f0cf265abd7e`  |
-| 2507   | No documented layout | `f0cf265abd7e`  |
-| 2503   | No documented layout | `f0cf265abd7e`  |
-| 2498   | No documented layout | `f0cf265abd7e`  |
-| 2492   | No documented layout | `f0cf265abd7e`  |
-| 2487   | No documented layout | `f0cf265abd7e`  |
-| 2480   | No documented layout | `f0cf265abd7e`  |
-| 2474   | No documented layout | `f0cf265abd7e`  |
-| 2468   | No documented layout | `f0cf265abd7e`  |
-| 2460   | No documented layout | `f0cf265abd7e`  |
-| 2453   | No documented layout | `f0cf265abd7e`  |
-| 2444   | No documented layout | `f0cf265abd7e`  |
-| 2438   | No documented layout | `f0cf265abd7e`  |
-| 2434   | No documented layout | `f0cf265abd7e`  |
-| 2429   | No documented layout | `f0cf265abd7e`  |
-| 2421   | No documented layout | `f0cf265abd7e`  |
-| 2414   | No documented layout | `f0cf265abd7e`  |
-| 2407   | No documented layout | `f0cf265abd7e`  |
-| 2401   | No documented layout | `f0cf265abd7e`  |
-| 2397   | No documented layout | `f0cf265abd7e`  |
-| 2393   | No documented layout | `f0cf265abd7e`  |
-| 2384   | No documented layout | `f0cf265abd7e`  |
-| 2378   | No documented layout | `f0cf265abd7e`  |
-| 2372   | No documented layout | `f0cf265abd7e`  |
-| 2358   | No documented layout | `f0cf265abd7e`  |
-| 2352   | No documented layout | `f0cf265abd7e`  |
-| 2347   | No documented layout | `f0cf265abd7e`  |
-| 2343   | No documented layout | `f0cf265abd7e`  |
-| 2335   | No documented layout | `f0cf265abd7e`  |
-| 2327   | No documented layout | `f0cf265abd7e`  |
-| 2324   | No documented layout | `f0cf265abd7e`  |
-| 2319   | No documented layout | `f0cf265abd7e`  |
-| 2313   | No documented layout | `f0cf265abd7e`  |
-| 2308   | No documented layout | `f0cf265abd7e`  |
-| 2302   | No documented layout | `f0cf265abd7e`  |
-| 2295   | No documented layout | `f0cf265abd7e`  |
-| 2290   | No documented layout | `f0cf265abd7e`  |
-| 2284   | No documented layout | `f0cf265abd7e`  |
-| 2276   | No documented layout | `f0cf265abd7e`  |
-| 2269   | No documented layout | `f0cf265abd7e`  |
-| 2259   | No documented layout | `f0cf265abd7e`  |
-| 2250   | No documented layout | `f0cf265abd7e`  |
-| 2243   | No documented layout | `f0cf265abd7e`  |
-| 2235   | No documented layout | `f0cf265abd7e`  |
-| 2229   | No documented layout | `f0cf265abd7e`  |
-| 2224   | No documented layout | `f0cf265abd7e`  |
-| 2218   | No documented layout | `f0cf265abd7e`  |
-| 2215   | No documented layout | `f0cf265abd7e`  |
-| 2207   | No documented layout | `f0cf265abd7e`  |
-| 2203   | No documented layout | `f0cf265abd7e`  |
-| 2196   | No documented layout | `f0cf265abd7e`  |
-| 2192   | No documented layout | `f0cf265abd7e`  |
-| 2189   | No documented layout | `f0cf265abd7e`  |
-| 2183   | No documented layout | `f0cf265abd7e`  |
-| 2179   | No documented layout | `f0cf265abd7e`  |
-| 2171   | No documented layout | `f0cf265abd7e`  |
-| 2163   | No documented layout | `f0cf265abd7e`  |
-| 2156   | No documented layout | `f0cf265abd7e`  |
-| 2151   | No documented layout | `f0cf265abd7e`  |
-| 2147   | No documented layout | `f0cf265abd7e`  |
-| 2142   | No documented layout | `f0cf265abd7e`  |
-| 2138   | No documented layout | `f0cf265abd7e`  |
-| 2134   | No documented layout | `f0cf265abd7e`  |
-| 2130   | No documented layout | `f0cf265abd7e`  |
-| 2122   | No documented layout | `f0cf265abd7e`  |
-| 2107   | No documented layout | `f0cf265abd7e`  |
-| 2098   | No documented layout | `f0cf265abd7e`  |
-| 2089   | No documented layout | `f0cf265abd7e`  |
-| 2081   | No documented layout | `f0cf265abd7e`  |
-| 2073   | No documented layout | `f0cf265abd7e`  |
-| 2067   | No documented layout | `f0cf265abd7e`  |
-| 2063   | No documented layout | `f0cf265abd7e`  |
-| 2059   | No documented layout | `f0cf265abd7e`  |
-| 2052   | No documented layout | `f0cf265abd7e`  |
-| 2044   | No documented layout | `f0cf265abd7e`  |
-| 2039   | No documented layout | `f0cf265abd7e`  |
-| 2032   | No documented layout | `f0cf265abd7e`  |
-| 2025   | No documented layout | `f0cf265abd7e`  |
-| 2011   | No documented layout | `f0cf265abd7e`  |
-| 2005   | No documented layout | `f0cf265abd7e`  |
-| 2000   | No documented layout | `f0cf265abd7e`  |
-| 1996   | No documented layout | `f0cf265abd7e`  |
-| 1991   | No documented layout | `f0cf265abd7e`  |
-| 1985   | No documented layout | `f0cf265abd7e`  |
-| 1980   | No documented layout | `f0cf265abd7e`  |
-| 1969   | No documented layout | `f0cf265abd7e`  |
-| 1964   | No documented layout | `f0cf265abd7e`  |
-| 1958   | No documented layout | `f0cf265abd7e`  |
-| 1950   | No documented layout | `f0cf265abd7e`  |
-| 1945   | No documented layout | `f0cf265abd7e`  |
-| 1937   | No documented layout | `f0cf265abd7e`  |
-| 1933   | No documented layout | `f0cf265abd7e`  |
-| 1927   | No documented layout | `f0cf265abd7e`  |
-| 1921   | No documented layout | `f0cf265abd7e`  |
-| 1914   | No documented layout | `f0cf265abd7e`  |
-| 1908   | No documented layout | `f0cf265abd7e`  |
-| 1897   | No documented layout | `f0cf265abd7e`  |
-| 1892   | No documented layout | `f0cf265abd7e`  |
-| 1886   | No documented layout | `f0cf265abd7e`  |
-| 1881   | No documented layout | `f0cf265abd7e`  |
-| 1871   | No documented layout | `f0cf265abd7e`  |
-| 1866   | No documented layout | `f0cf265abd7e`  |
-| 1862   | No documented layout | `f0cf265abd7e`  |
-| 1854   | No documented layout | `f0cf265abd7e`  |
-| 1846   | No documented layout | `f0cf265abd7e`  |
-| 1838   | Layout 1             | `f0cf265abd7e`  |
-| 1832   | Layout 1             | `f0cf265abd7e`  |
-| 1826   | Layout 1             | `f0cf265abd7e`  |
-| 1822   | Layout 1             | `f0cf265abd7e`  |
-| 1818   | Layout 1             | `f0cf265abd7e`  |
-| 1804   | Layout 1             | `f0cf265abd7e`  |
-| 1794   | Layout 1             | `f0cf265abd7e`  |
-| 1790   | Layout 1             | `f0cf265abd7e`  |
-| 1784   | Layout 1             | `f0cf265abd7e`  |
-| 1774   | Layout 1             | `f0cf265abd7e`  |
-| 1771   | Layout 1             | `f0cf265abd7e`  |
-| 1762   | Layout 1             | `f0cf265abd7e`  |
-| 1759   | No documented layout | `f0cf265abd7e`  |
-| 1754   | No documented layout | `f0cf265abd7e`  |
-| 1749   | No documented layout | `f0cf265abd7e`  |
-| 1743   | No documented layout | `f0cf265abd7e`  |
-| 1737   | No documented layout | `f0cf265abd7e`  |
-| 1731   | No documented layout | `f0cf265abd7e`  |
-| 1725   | No documented layout | `f0cf265abd7e`  |
-| 1717   | No documented layout | `f0cf265abd7e`  |
-| 1710   | No documented layout | `f0cf265abd7e`  |
-| 1704   | No documented layout | `f0cf265abd7e`  |
-| 1698   | No documented layout | `f0cf265abd7e`  |
-| 1690   | No documented layout | `f0cf265abd7e`  |
-| 1685   | No documented layout | `f0cf265abd7e`  |
-| 1680   | No documented layout | `f0cf265abd7e`  |
-| 1674   | No documented layout | `f0cf265abd7e`  |
-| 1668   | No documented layout | `f0cf265abd7e`  |
-| 1659   | No documented layout | `f0cf265abd7e`  |
-| 1649   | No documented layout | `f0cf265abd7e`  |
-| 1642   | No documented layout | `f0cf265abd7e`  |
-| 1636   | No documented layout | `f0cf265abd7e`  |
-| 1628   | No documented layout | `f0cf265abd7e`  |
-| 1622   | No documented layout | `f0cf265abd7e`  |
-| 1614   | No documented layout | `f0cf265abd7e`  |
-| 1608   | No documented layout | `f0cf265abd7e`  |
-| 1602   | No documented layout | `f0cf265abd7e`  |
-| 1598   | No documented layout | `f0cf265abd7e`  |
-| 1594   | No documented layout | `f0cf265abd7e`  |
-| 1590   | No documented layout | `f0cf265abd7e`  |
-| 1587   | No documented layout | `f0cf265abd7e`  |
-| 1584   | No documented layout | `f0cf265abd7e`  |
-| 1579   | No documented layout | `f0cf265abd7e`  |
-| 1572   | No documented layout | `f0cf265abd7e`  |
-| 1565   | No documented layout | `f0cf265abd7e`  |
-| 1559   | No documented layout | `f0cf265abd7e`  |
-| 1554   | No documented layout | `f0cf265abd7e`  |
-| 1547   | No documented layout | `f0cf265abd7e`  |
-| 1537   | No documented layout | `f0cf265abd7e`  |
-| 1529   | No documented layout | `f0cf265abd7e`  |
-| 1524   | No documented layout | `f0cf265abd7e`  |
-| 1519   | No documented layout | `f0cf265abd7e`  |
-| 1509   | No documented layout | `f0cf265abd7e`  |
-| 1506   | No documented layout | `f0cf265abd7e`  |
-| 1504   | No documented layout | `f0cf265abd7e`  |
-| 1500   | No documented layout | `f0cf265abd7e`  |
-| 1493   | No documented layout | `f0cf265abd7e`  |
-| 1489   | No documented layout | `f0cf265abd7e`  |
-| 1485   | No documented layout | `f0cf265abd7e`  |
-| 1481   | No documented layout | `f0cf265abd7e`  |
-| 1474   | No documented layout | `f0cf265abd7e`  |
-| 1466   | No documented layout | `f0cf265abd7e`  |
-| 1462   | No documented layout | `f0cf265abd7e`  |
-| 1459   | No documented layout | `f0cf265abd7e`  |
-| 1453   | No documented layout | `f0cf265abd7e`  |
-| 1450   | No documented layout | `f0cf265abd7e`  |
-| 1445   | No documented layout | `f0cf265abd7e`  |
-| 1439   | No documented layout | `f0cf265abd7e`  |
-| 1433   | No documented layout | `f0cf265abd7e`  |
-| 1430   | No documented layout | `f0cf265abd7e`  |
-| 1426   | No documented layout | `f0cf265abd7e`  |
-| 1421   | No documented layout | `f0cf265abd7e`  |
-| 1417   | No documented layout | `f0cf265abd7e`  |
-| 1416   | No documented layout | `f0cf265abd7e`  |
-| 1409   | No documented layout | `f0cf265abd7e`  |
-| 1405   | No documented layout | `f0cf265abd7e`  |
-| 1401   | No documented layout | `f0cf265abd7e`  |
-| 1396   | No documented layout | `f0cf265abd7e`  |
-| 1391   | No documented layout | `f0cf265abd7e`  |
-| 1390   | No documented layout | `f0cf265abd7e`  |
-| 1386   | No documented layout | `f0cf265abd7e`  |
-| 1381   | No documented layout | `f0cf265abd7e`  |
-| 1379   | No documented layout | `f0cf265abd7e`  |
-| 1372   | No documented layout | `f0cf265abd7e`  |
-| 1366   | No documented layout | `f0cf265abd7e`  |
-| 1364   | No documented layout | `f0cf265abd7e`  |
-| 1363   | No documented layout | `f0cf265abd7e`  |
-| 1360   | No documented layout | `f0cf265abd7e`  |
-| 1358   | No documented layout | `f0cf265abd7e`  |
-| 1355   | No documented layout | `f0cf265abd7e`  |
-| 1351   | No documented layout | `f0cf265abd7e`  |
-| 1348   | No documented layout | `f0cf265abd7e`  |
-| 1346   | No documented layout | `f0cf265abd7e`  |
-| 1341   | No documented layout | `f0cf265abd7e`  |
-| 1340   | No documented layout | `f0cf265abd7e`  |
-| 1338   | No documented layout | `f0cf265abd7e`  |
-| 1335   | No documented layout | `f0cf265abd7e`  |
-| 1333   | No documented layout | `f0cf265abd7e`  |
-| 1329   | No documented layout | `f0cf265abd7e`  |
-| 1327   | No documented layout | `f0cf265abd7e`  |
-| 1324   | No documented layout | `f0cf265abd7e`  |
-| 1321   | No documented layout | `f0cf265abd7e`  |
-| 1319   | No documented layout | `f0cf265abd7e`  |
-| 1318   | No documented layout | `f0cf265abd7e`  |
-| 1316   | No documented layout | `f0cf265abd7e`  |
-| 1313   | No documented layout | `f0cf265abd7e`  |
-| 1311   | No documented layout | `f0cf265abd7e`  |
-| 1309   | No documented layout | `f0cf265abd7e`  |
-| 1304   | No documented layout | `f0cf265abd7e`  |
-| 1292   | No documented layout | `f0cf265abd7e`  |
-| 1286   | No documented layout | `f0cf265abd7e`  |
-| 1280   | No documented layout | `f0cf265abd7e`  |
-| 1276   | No documented layout | `f0cf265abd7e`  |
-| 1267   | No documented layout | `f0cf265abd7e`  |
-| 1261   | No documented layout | `f0cf265abd7e`  |
-| 1256   | No documented layout | `f0cf265abd7e`  |
-| 1250   | No documented layout | `f0cf265abd7e`  |
-| 1246   | No documented layout | `f0cf265abd7e`  |
-| 1239   | No documented layout | `f0cf265abd7e`  |
-| 1230   | No documented layout | `f0cf265abd7e`  |
-| 1226   | No documented layout | `f0cf265abd7e`  |
-| 1220   | No documented layout | `f0cf265abd7e`  |
-| 1217   | No documented layout | `f0cf265abd7e`  |
-| 1211   | No documented layout | `f0cf265abd7e`  |
-| 1210   | No documented layout | `f0cf265abd7e`  |
-| 1208   | No documented layout | `f0cf265abd7e`  |
-| 1203   | No documented layout | `f0cf265abd7e`  |
-| 1197   | No documented layout | `f0cf265abd7e`  |
-| 1194   | No documented layout | `f0cf265abd7e`  |
-| 1192   | No documented layout | `f0cf265abd7e`  |
-| 1187   | No documented layout | `f0cf265abd7e`  |
-| 1183   | No documented layout | `f0cf265abd7e`  |
-| 1177   | No documented layout | `f0cf265abd7e`  |
-| 1173   | No documented layout | `f0cf265abd7e`  |
-| 1167   | No documented layout | `f0cf265abd7e`  |
-| 1164   | No documented layout | `f0cf265abd7e`  |
-| 1156   | No documented layout | `f0cf265abd7e`  |
-| 1149   | No documented layout | `f0cf265abd7e`  |
-| 1144   | No documented layout | `f0cf265abd7e`  |
-| 1137   | No documented layout | `f0cf265abd7e`  |
-| 1132   | No documented layout | `f0cf265abd7e`  |
-| 1127   | No documented layout | `f0cf265abd7e`  |
-| 1122   | No documented layout | `f0cf265abd7e`  |
-| 1118   | No documented layout | `f0cf265abd7e`  |
-| 1114   | No documented layout | `f0cf265abd7e`  |
-| 1109   | No documented layout | `f0cf265abd7e`  |
-| 1102   | No documented layout | `f0cf265abd7e`  |
-| 1096   | No documented layout | `f0cf265abd7e`  |
-| 1088   | No documented layout | `f0cf265abd7e`  |
-| 1081   | No documented layout | `f0cf265abd7e`  |
-| 1076   | No documented layout | `f0cf265abd7e`  |
-| 1069   | No documented layout | `f0cf265abd7e`  |
-| 1064   | No documented layout | `f0cf265abd7e`  |
-| 1058   | No documented layout | `f0cf265abd7e`  |
-| 1051   | No documented layout | `f0cf265abd7e`  |
-| 1044   | No documented layout | `f0cf265abd7e`  |
-| 1036   | No documented layout | `f0cf265abd7e`  |
-| 1026   | No documented layout | `f0cf265abd7e`  |
-| 1016   | No documented layout | `f0cf265abd7e`  |
-| 1009   | No documented layout | `f0cf265abd7e`  |
-| 1005   | No documented layout | `f0cf265abd7e`  |
-| 1000   | No documented layout | `f0cf265abd7e`  |
-| 998    | No documented layout | `f0cf265abd7e`  |
-| 990    | No documented layout | `f0cf265abd7e`  |
-| 979    | No documented layout | `f0cf265abd7e`  |
-| 972    | No documented layout | `f0cf265abd7e`  |
-| 963    | No documented layout | `f0cf265abd7e`  |
-| 955    | No documented layout | `f0cf265abd7e`  |
-| 946    | No documented layout | `f0cf265abd7e`  |
-| 938    | No documented layout | `f0cf265abd7e`  |
-| 927    | No documented layout | `f0cf265abd7e`  |
-| 911    | No documented layout | `f0cf265abd7e`  |
-| 904    | No documented layout | `f0cf265abd7e`  |
-| 899    | No documented layout | `f0cf265abd7e`  |
-| 894    | No documented layout | `f0cf265abd7e`  |
-| 885    | No documented layout | `f0cf265abd7e`  |
-| 879    | No documented layout | `f0cf265abd7e`  |
-| 872    | No documented layout | `f0cf265abd7e`  |
-| 864    | No documented layout | `f0cf265abd7e`  |
-| 855    | No documented layout | `f0cf265abd7e`  |
-| 853    | No documented layout | `f0cf265abd7e`  |
-| 845    | No documented layout | `f0cf265abd7e`  |
-| 837    | No documented layout | `f0cf265abd7e`  |
-| 829    | No documented layout | `f0cf265abd7e`  |
-| 822    | No documented layout | `f0cf265abd7e`  |
-| 814    | No documented layout | `f0cf265abd7e`  |
-| 805    | No documented layout | `f0cf265abd7e`  |
-| 794    | No documented layout | `f0cf265abd7e`  |
-| 787    | No documented layout | `f0cf265abd7e`  |
-| 780    | No documented layout | `f0cf265abd7e`  |
-| 771    | No documented layout | `f0cf265abd7e`  |
-| 760    | No documented layout | `f0cf265abd7e`  |
-| 748    | No documented layout | `f0cf265abd7e`  |
-| 741    | No documented layout | `f0cf265abd7e`  |
-| 736    | No documented layout | `f0cf265abd7e`  |
-| 731    | No documented layout | `f0cf265abd7e`  |
-| 723    | No documented layout | `f0cf265abd7e`  |
-| 711    | No documented layout | `f0cf265abd7e`  |
-| 707    | No documented layout | `f0cf265abd7e`  |
-| 697    | No documented layout | `f0cf265abd7e`  |
-| 689    | No documented layout | `f0cf265abd7e`  |
-| 683    | No documented layout | `f0cf265abd7e`  |
-| 678    | No documented layout | `f0cf265abd7e`  |
-| 670    | No documented layout | `f0cf265abd7e`  |
-| 661    | No documented layout | `f0cf265abd7e`  |
-| 656    | No documented layout | `f0cf265abd7e`  |
-| 652    | No documented layout | `f0cf265abd7e`  |
-| 643    | No documented layout | `f0cf265abd7e`  |
-| 637    | No documented layout | `f0cf265abd7e`  |
-| 630    | No documented layout | `f0cf265abd7e`  |
-| 627    | No documented layout | `f0cf265abd7e`  |
-| 621    | No documented layout | `f0cf265abd7e`  |
-| 617    | No documented layout | `f0cf265abd7e`  |
-| 615    | No documented layout | `f0cf265abd7e`  |
-| 606    | No documented layout | `f0cf265abd7e`  |
-| 599    | No documented layout | `f0cf265abd7e`  |
-| 592    | No documented layout | `f0cf265abd7e`  |
-| 586    | No documented layout | `f0cf265abd7e`  |
-| 577    | No documented layout | `f0cf265abd7e`  |
-| 569    | No documented layout | `f0cf265abd7e`  |
-| 561    | No documented layout | `f0cf265abd7e`  |
-| 554    | No documented layout | `f0cf265abd7e`  |
-| 542    | No documented layout | `f0cf265abd7e`  |
-| 532    | No documented layout | `f0cf265abd7e`  |
-| 531    | No documented layout | `f0cf265abd7e`  |
-| 526    | No documented layout | `f0cf265abd7e`  |
-| 521    | No documented layout | `f0cf265abd7e`  |
-| 517    | No documented layout | `f0cf265abd7e`  |
-| 510    | No documented layout | `f0cf265abd7e`  |
-| 508    | No documented layout | `f0cf265abd7e`  |
-| 504    | No documented layout | `f0cf265abd7e`  |
-| 497    | No documented layout | `f0cf265abd7e`  |
-| 491    | No documented layout | `f0cf265abd7e`  |
-| 485    | No documented layout | `f0cf265abd7e`  |
-| 478    | No documented layout | `f0cf265abd7e`  |
-| 472    | No documented layout | `f0cf265abd7e`  |
-| 466    | No documented layout | `f0cf265abd7e`  |
-| 457    | No documented layout | `f0cf265abd7e`  |
-| 452    | No documented layout | `f0cf265abd7e`  |
-| 449    | No documented layout | `f0cf265abd7e`  |
-| 435    | No documented layout | `f0cf265abd7e`  |
+| 3482   | Layout 2             | `1231bb1c81b3`  |
+| 3474   | Layout 2             | `1231bb1c81b3`  |
+| 3473   | Layout 2             | `1231bb1c81b3`  |
+| 3464   | Layout 2             | `1231bb1c81b3`  |
+| 3458   | Layout 2             | `1231bb1c81b3`  |
+| 3454   | Layout 2             | `1231bb1c81b3`  |
+| 3444   | Layout 2             | `1231bb1c81b3`  |
+| 3435   | Layout 2             | `1231bb1c81b3`  |
+| 3426   | Layout 2             | `1231bb1c81b3`  |
+| 3418   | Layout 2             | `1231bb1c81b3`  |
+| 3412   | Layout 2             | `1231bb1c81b3`  |
+| 3402   | Layout 2             | `1231bb1c81b3`  |
+| 3396   | Layout 2             | `1231bb1c81b3`  |
+| 3387   | Layout 2             | `1231bb1c81b3`  |
+| 3381   | Layout 2             | `1231bb1c81b3`  |
+| 3373   | Layout 2             | `1231bb1c81b3`  |
+| 3364   | Layout 2             | `1231bb1c81b3`  |
+| 3356   | Layout 2             | `1231bb1c81b3`  |
+| 3349   | Layout 2             | `1231bb1c81b3`  |
+| 3342   | Layout 2             | `1231bb1c81b3`  |
+| 3335   | Layout 2             | `1231bb1c81b3`  |
+| 3326   | Layout 2             | `1231bb1c81b3`  |
+| 3321   | Layout 2             | `1231bb1c81b3`  |
+| 3314   | Layout 2             | `1231bb1c81b3`  |
+| 3303   | Layout 2             | `1231bb1c81b3`  |
+| 3302   | Layout 2             | `1231bb1c81b3`  |
+| 3293   | Layout 2             | `1231bb1c81b3`  |
+| 3283   | Layout 2             | `1231bb1c81b3`  |
+| 3275   | Layout 2             | `1231bb1c81b3`  |
+| 3267   | Layout 2             | `1231bb1c81b3`  |
+| 3258   | Layout 2             | `1231bb1c81b3`  |
+| 3251   | Layout 2             | `1231bb1c81b3`  |
+| 3242   | Layout 2             | `1231bb1c81b3`  |
+| 3235   | Layout 2             | `1231bb1c81b3`  |
+| 3229   | Layout 2             | `1231bb1c81b3`  |
+| 3212   | Layout 2             | `1231bb1c81b3`  |
+| 3203   | Layout 2             | `1231bb1c81b3`  |
+| 3193   | Layout 2             | `1231bb1c81b3`  |
+| 3186   | Layout 2             | `1231bb1c81b3`  |
+| 3177   | Layout 2             | `1231bb1c81b3`  |
+| 3169   | Layout 2             | `1231bb1c81b3`  |
+| 3158   | Layout 2             | `1231bb1c81b3`  |
+| 3151   | Layout 2             | `1231bb1c81b3`  |
+| 3144   | Layout 2             | `1231bb1c81b3`  |
+| 3133   | Layout 2             | `1231bb1c81b3`  |
+| 3125   | Layout 2             | `1231bb1c81b3`  |
+| 3118   | Layout 2             | `1231bb1c81b3`  |
+| 3111   | Layout 2             | `1231bb1c81b3`  |
+| 3103   | Layout 2             | `1231bb1c81b3`  |
+| 3095   | Layout 2             | `1231bb1c81b3`  |
+| 3086   | Layout 2             | `1231bb1c81b3`  |
+| 3072   | Layout 2             | `1231bb1c81b3`  |
+| 3062   | Layout 2             | `1231bb1c81b3`  |
+| 3052   | Layout 2             | `1231bb1c81b3`  |
+| 3045   | Layout 2             | `1231bb1c81b3`  |
+| 3037   | Layout 2             | `1231bb1c81b3`  |
+| 3030   | Layout 2             | `1231bb1c81b3`  |
+| 3021   | Layout 2             | `1231bb1c81b3`  |
+| 3012   | Layout 2             | `1231bb1c81b3`  |
+| 3002   | Layout 2             | `1231bb1c81b3`  |
+| 2995   | Layout 2             | `1231bb1c81b3`  |
+| 2987   | Layout 2             | `1231bb1c81b3`  |
+| 2978   | Layout 2             | `1231bb1c81b3`  |
+| 2970   | No documented layout | `1231bb1c81b3`  |
+| 2959   | No documented layout | `1231bb1c81b3`  |
+| 2951   | No documented layout | `1231bb1c81b3`  |
+| 2942   | No documented layout | `1231bb1c81b3`  |
+| 2935   | No documented layout | `1231bb1c81b3`  |
+| 2932   | No documented layout | `1231bb1c81b3`  |
+| 2923   | No documented layout | `1231bb1c81b3`  |
+| 2919   | No documented layout | `1231bb1c81b3`  |
+| 2907   | No documented layout | `1231bb1c81b3`  |
+| 2900   | No documented layout | `1231bb1c81b3`  |
+| 2891   | No documented layout | `1231bb1c81b3`  |
+| 2882   | No documented layout | `1231bb1c81b3`  |
+| 2872   | No documented layout | `1231bb1c81b3`  |
+| 2863   | No documented layout | `1231bb1c81b3`  |
+| 2855   | No documented layout | `1231bb1c81b3`  |
+| 2849   | No documented layout | `1231bb1c81b3`  |
+| 2844   | No documented layout | `1231bb1c81b3`  |
+| 2834   | No documented layout | `1231bb1c81b3`  |
+| 2825   | No documented layout | `1231bb1c81b3`  |
+| 2819   | No documented layout | `1231bb1c81b3`  |
+| 2811   | No documented layout | `1231bb1c81b3`  |
+| 2803   | No documented layout | `1231bb1c81b3`  |
+| 2794   | No documented layout | `1231bb1c81b3`  |
+| 2783   | No documented layout | `1231bb1c81b3`  |
+| 2774   | No documented layout | `1231bb1c81b3`  |
+| 2765   | No documented layout | `1231bb1c81b3`  |
+| 2756   | No documented layout | `1231bb1c81b3`  |
+| 2750   | No documented layout | `1231bb1c81b3`  |
+| 2743   | No documented layout | `1231bb1c81b3`  |
+| 2736   | No documented layout | `1231bb1c81b3`  |
+| 2726   | No documented layout | `1231bb1c81b3`  |
+| 2717   | No documented layout | `1231bb1c81b3`  |
+| 2709   | No documented layout | `1231bb1c81b3`  |
+| 2703   | No documented layout | `1231bb1c81b3`  |
+| 2695   | No documented layout | `1231bb1c81b3`  |
+| 2684   | No documented layout | `1231bb1c81b3`  |
+| 2672   | No documented layout | `1231bb1c81b3`  |
+| 2665   | No documented layout | `1231bb1c81b3`  |
+| 2657   | No documented layout | `1231bb1c81b3`  |
+| 2649   | No documented layout | `1231bb1c81b3`  |
+| 2644   | No documented layout | `1231bb1c81b3`  |
+| 2637   | No documented layout | `1231bb1c81b3`  |
+| 2629   | No documented layout | `1231bb1c81b3`  |
+| 2619   | No documented layout | `1231bb1c81b3`  |
+| 2612   | No documented layout | `1231bb1c81b3`  |
+| 2606   | No documented layout | `1231bb1c81b3`  |
+| 2602   | No documented layout | `1231bb1c81b3`  |
+| 2601   | No documented layout | `1231bb1c81b3`  |
+| 2592   | No documented layout | `1231bb1c81b3`  |
+| 2583   | No documented layout | `1231bb1c81b3`  |
+| 2575   | No documented layout | `1231bb1c81b3`  |
+| 2567   | No documented layout | `1231bb1c81b3`  |
+| 2560   | No documented layout | `1231bb1c81b3`  |
+| 2553   | No documented layout | `1231bb1c81b3`  |
+| 2545   | No documented layout | `1231bb1c81b3`  |
+| 2538   | No documented layout | `1231bb1c81b3`  |
+| 2529   | No documented layout | `1231bb1c81b3`  |
+| 2519   | No documented layout | `1231bb1c81b3`  |
+| 2513   | No documented layout | `1231bb1c81b3`  |
+| 2510   | No documented layout | `1231bb1c81b3`  |
+| 2507   | No documented layout | `1231bb1c81b3`  |
+| 2503   | No documented layout | `1231bb1c81b3`  |
+| 2498   | No documented layout | `1231bb1c81b3`  |
+| 2492   | No documented layout | `1231bb1c81b3`  |
+| 2487   | No documented layout | `1231bb1c81b3`  |
+| 2480   | No documented layout | `1231bb1c81b3`  |
+| 2474   | No documented layout | `1231bb1c81b3`  |
+| 2468   | No documented layout | `1231bb1c81b3`  |
+| 2460   | No documented layout | `1231bb1c81b3`  |
+| 2453   | No documented layout | `1231bb1c81b3`  |
+| 2444   | No documented layout | `1231bb1c81b3`  |
+| 2438   | No documented layout | `1231bb1c81b3`  |
+| 2434   | No documented layout | `1231bb1c81b3`  |
+| 2429   | No documented layout | `1231bb1c81b3`  |
+| 2421   | No documented layout | `1231bb1c81b3`  |
+| 2414   | No documented layout | `1231bb1c81b3`  |
+| 2407   | No documented layout | `1231bb1c81b3`  |
+| 2401   | No documented layout | `1231bb1c81b3`  |
+| 2397   | No documented layout | `1231bb1c81b3`  |
+| 2393   | No documented layout | `1231bb1c81b3`  |
+| 2384   | No documented layout | `1231bb1c81b3`  |
+| 2378   | No documented layout | `1231bb1c81b3`  |
+| 2372   | No documented layout | `1231bb1c81b3`  |
+| 2358   | No documented layout | `1231bb1c81b3`  |
+| 2352   | No documented layout | `1231bb1c81b3`  |
+| 2347   | No documented layout | `1231bb1c81b3`  |
+| 2343   | No documented layout | `1231bb1c81b3`  |
+| 2335   | No documented layout | `1231bb1c81b3`  |
+| 2327   | No documented layout | `1231bb1c81b3`  |
+| 2324   | No documented layout | `1231bb1c81b3`  |
+| 2319   | No documented layout | `1231bb1c81b3`  |
+| 2313   | No documented layout | `1231bb1c81b3`  |
+| 2308   | No documented layout | `1231bb1c81b3`  |
+| 2302   | No documented layout | `1231bb1c81b3`  |
+| 2295   | No documented layout | `1231bb1c81b3`  |
+| 2290   | No documented layout | `1231bb1c81b3`  |
+| 2284   | No documented layout | `1231bb1c81b3`  |
+| 2276   | No documented layout | `1231bb1c81b3`  |
+| 2269   | No documented layout | `1231bb1c81b3`  |
+| 2259   | No documented layout | `1231bb1c81b3`  |
+| 2250   | No documented layout | `1231bb1c81b3`  |
+| 2243   | No documented layout | `1231bb1c81b3`  |
+| 2235   | No documented layout | `1231bb1c81b3`  |
+| 2229   | No documented layout | `1231bb1c81b3`  |
+| 2224   | No documented layout | `1231bb1c81b3`  |
+| 2218   | No documented layout | `1231bb1c81b3`  |
+| 2215   | No documented layout | `1231bb1c81b3`  |
+| 2207   | No documented layout | `1231bb1c81b3`  |
+| 2203   | No documented layout | `1231bb1c81b3`  |
+| 2196   | No documented layout | `1231bb1c81b3`  |
+| 2192   | No documented layout | `1231bb1c81b3`  |
+| 2189   | No documented layout | `1231bb1c81b3`  |
+| 2183   | No documented layout | `1231bb1c81b3`  |
+| 2179   | No documented layout | `1231bb1c81b3`  |
+| 2171   | No documented layout | `1231bb1c81b3`  |
+| 2163   | No documented layout | `1231bb1c81b3`  |
+| 2156   | No documented layout | `1231bb1c81b3`  |
+| 2151   | No documented layout | `1231bb1c81b3`  |
+| 2147   | No documented layout | `1231bb1c81b3`  |
+| 2142   | No documented layout | `1231bb1c81b3`  |
+| 2138   | No documented layout | `1231bb1c81b3`  |
+| 2134   | No documented layout | `1231bb1c81b3`  |
+| 2130   | No documented layout | `1231bb1c81b3`  |
+| 2122   | No documented layout | `1231bb1c81b3`  |
+| 2107   | No documented layout | `1231bb1c81b3`  |
+| 2098   | No documented layout | `1231bb1c81b3`  |
+| 2089   | No documented layout | `1231bb1c81b3`  |
+| 2081   | No documented layout | `1231bb1c81b3`  |
+| 2073   | No documented layout | `1231bb1c81b3`  |
+| 2067   | No documented layout | `1231bb1c81b3`  |
+| 2063   | No documented layout | `1231bb1c81b3`  |
+| 2059   | No documented layout | `1231bb1c81b3`  |
+| 2052   | No documented layout | `1231bb1c81b3`  |
+| 2044   | No documented layout | `1231bb1c81b3`  |
+| 2039   | No documented layout | `1231bb1c81b3`  |
+| 2032   | No documented layout | `1231bb1c81b3`  |
+| 2025   | No documented layout | `1231bb1c81b3`  |
+| 2011   | No documented layout | `1231bb1c81b3`  |
+| 2005   | No documented layout | `1231bb1c81b3`  |
+| 2000   | No documented layout | `1231bb1c81b3`  |
+| 1996   | No documented layout | `1231bb1c81b3`  |
+| 1991   | No documented layout | `1231bb1c81b3`  |
+| 1985   | No documented layout | `1231bb1c81b3`  |
+| 1980   | No documented layout | `1231bb1c81b3`  |
+| 1969   | No documented layout | `1231bb1c81b3`  |
+| 1964   | No documented layout | `1231bb1c81b3`  |
+| 1958   | No documented layout | `1231bb1c81b3`  |
+| 1950   | No documented layout | `1231bb1c81b3`  |
+| 1945   | No documented layout | `1231bb1c81b3`  |
+| 1937   | No documented layout | `1231bb1c81b3`  |
+| 1933   | No documented layout | `1231bb1c81b3`  |
+| 1927   | No documented layout | `1231bb1c81b3`  |
+| 1921   | No documented layout | `1231bb1c81b3`  |
+| 1914   | No documented layout | `1231bb1c81b3`  |
+| 1908   | No documented layout | `1231bb1c81b3`  |
+| 1897   | No documented layout | `1231bb1c81b3`  |
+| 1892   | No documented layout | `1231bb1c81b3`  |
+| 1886   | No documented layout | `1231bb1c81b3`  |
+| 1881   | No documented layout | `1231bb1c81b3`  |
+| 1871   | No documented layout | `1231bb1c81b3`  |
+| 1866   | No documented layout | `1231bb1c81b3`  |
+| 1862   | No documented layout | `1231bb1c81b3`  |
+| 1854   | No documented layout | `1231bb1c81b3`  |
+| 1846   | No documented layout | `1231bb1c81b3`  |
+| 1838   | Layout 1             | `1231bb1c81b3`  |
+| 1832   | Layout 1             | `1231bb1c81b3`  |
+| 1826   | Layout 1             | `1231bb1c81b3`  |
+| 1822   | Layout 1             | `1231bb1c81b3`  |
+| 1818   | Layout 1             | `1231bb1c81b3`  |
+| 1804   | Layout 1             | `1231bb1c81b3`  |
+| 1794   | Layout 1             | `1231bb1c81b3`  |
+| 1790   | Layout 1             | `1231bb1c81b3`  |
+| 1784   | Layout 1             | `1231bb1c81b3`  |
+| 1774   | Layout 1             | `1231bb1c81b3`  |
+| 1771   | Layout 1             | `1231bb1c81b3`  |
+| 1762   | Layout 1             | `1231bb1c81b3`  |
+| 1759   | No documented layout | `1231bb1c81b3`  |
+| 1754   | No documented layout | `1231bb1c81b3`  |
+| 1749   | No documented layout | `1231bb1c81b3`  |
+| 1743   | No documented layout | `1231bb1c81b3`  |
+| 1737   | No documented layout | `1231bb1c81b3`  |
+| 1731   | No documented layout | `1231bb1c81b3`  |
+| 1725   | No documented layout | `1231bb1c81b3`  |
+| 1717   | No documented layout | `1231bb1c81b3`  |
+| 1710   | No documented layout | `1231bb1c81b3`  |
+| 1704   | No documented layout | `1231bb1c81b3`  |
+| 1698   | No documented layout | `1231bb1c81b3`  |
+| 1690   | No documented layout | `1231bb1c81b3`  |
+| 1685   | No documented layout | `1231bb1c81b3`  |
+| 1680   | No documented layout | `1231bb1c81b3`  |
+| 1674   | No documented layout | `1231bb1c81b3`  |
+| 1668   | No documented layout | `1231bb1c81b3`  |
+| 1659   | No documented layout | `1231bb1c81b3`  |
+| 1649   | No documented layout | `1231bb1c81b3`  |
+| 1642   | No documented layout | `1231bb1c81b3`  |
+| 1636   | No documented layout | `1231bb1c81b3`  |
+| 1628   | No documented layout | `1231bb1c81b3`  |
+| 1622   | No documented layout | `1231bb1c81b3`  |
+| 1614   | No documented layout | `1231bb1c81b3`  |
+| 1608   | No documented layout | `1231bb1c81b3`  |
+| 1602   | No documented layout | `1231bb1c81b3`  |
+| 1598   | No documented layout | `1231bb1c81b3`  |
+| 1594   | No documented layout | `1231bb1c81b3`  |
+| 1590   | No documented layout | `1231bb1c81b3`  |
+| 1587   | No documented layout | `1231bb1c81b3`  |
+| 1584   | No documented layout | `1231bb1c81b3`  |
+| 1579   | No documented layout | `1231bb1c81b3`  |
+| 1572   | No documented layout | `1231bb1c81b3`  |
+| 1565   | No documented layout | `1231bb1c81b3`  |
+| 1559   | No documented layout | `1231bb1c81b3`  |
+| 1554   | No documented layout | `1231bb1c81b3`  |
+| 1547   | No documented layout | `1231bb1c81b3`  |
+| 1537   | No documented layout | `1231bb1c81b3`  |
+| 1529   | No documented layout | `1231bb1c81b3`  |
+| 1524   | No documented layout | `1231bb1c81b3`  |
+| 1519   | No documented layout | `1231bb1c81b3`  |
+| 1509   | No documented layout | `1231bb1c81b3`  |
+| 1506   | No documented layout | `1231bb1c81b3`  |
+| 1504   | No documented layout | `1231bb1c81b3`  |
+| 1500   | No documented layout | `1231bb1c81b3`  |
+| 1493   | No documented layout | `1231bb1c81b3`  |
+| 1489   | No documented layout | `1231bb1c81b3`  |
+| 1485   | No documented layout | `1231bb1c81b3`  |
+| 1481   | No documented layout | `1231bb1c81b3`  |
+| 1474   | No documented layout | `1231bb1c81b3`  |
+| 1466   | No documented layout | `1231bb1c81b3`  |
+| 1462   | No documented layout | `1231bb1c81b3`  |
+| 1459   | No documented layout | `1231bb1c81b3`  |
+| 1453   | No documented layout | `1231bb1c81b3`  |
+| 1450   | No documented layout | `1231bb1c81b3`  |
+| 1445   | No documented layout | `1231bb1c81b3`  |
+| 1439   | No documented layout | `1231bb1c81b3`  |
+| 1433   | No documented layout | `1231bb1c81b3`  |
+| 1430   | No documented layout | `1231bb1c81b3`  |
+| 1426   | No documented layout | `1231bb1c81b3`  |
+| 1421   | No documented layout | `1231bb1c81b3`  |
+| 1417   | No documented layout | `1231bb1c81b3`  |
+| 1416   | No documented layout | `1231bb1c81b3`  |
+| 1409   | No documented layout | `1231bb1c81b3`  |
+| 1405   | No documented layout | `1231bb1c81b3`  |
+| 1401   | No documented layout | `1231bb1c81b3`  |
+| 1396   | No documented layout | `1231bb1c81b3`  |
+| 1391   | No documented layout | `1231bb1c81b3`  |
+| 1390   | No documented layout | `1231bb1c81b3`  |
+| 1386   | No documented layout | `1231bb1c81b3`  |
+| 1381   | No documented layout | `1231bb1c81b3`  |
+| 1379   | No documented layout | `1231bb1c81b3`  |
+| 1372   | No documented layout | `1231bb1c81b3`  |
+| 1366   | No documented layout | `1231bb1c81b3`  |
+| 1364   | No documented layout | `1231bb1c81b3`  |
+| 1363   | No documented layout | `1231bb1c81b3`  |
+| 1360   | No documented layout | `1231bb1c81b3`  |
+| 1358   | No documented layout | `1231bb1c81b3`  |
+| 1355   | No documented layout | `1231bb1c81b3`  |
+| 1351   | No documented layout | `1231bb1c81b3`  |
+| 1348   | No documented layout | `1231bb1c81b3`  |
+| 1346   | No documented layout | `1231bb1c81b3`  |
+| 1341   | No documented layout | `1231bb1c81b3`  |
+| 1340   | No documented layout | `1231bb1c81b3`  |
+| 1338   | No documented layout | `1231bb1c81b3`  |
+| 1335   | No documented layout | `1231bb1c81b3`  |
+| 1333   | No documented layout | `1231bb1c81b3`  |
+| 1329   | No documented layout | `1231bb1c81b3`  |
+| 1327   | No documented layout | `1231bb1c81b3`  |
+| 1324   | No documented layout | `1231bb1c81b3`  |
+| 1321   | No documented layout | `1231bb1c81b3`  |
+| 1319   | No documented layout | `1231bb1c81b3`  |
+| 1318   | No documented layout | `1231bb1c81b3`  |
+| 1316   | No documented layout | `1231bb1c81b3`  |
+| 1313   | No documented layout | `1231bb1c81b3`  |
+| 1311   | No documented layout | `1231bb1c81b3`  |
+| 1309   | No documented layout | `1231bb1c81b3`  |
+| 1304   | No documented layout | `1231bb1c81b3`  |
+| 1292   | No documented layout | `1231bb1c81b3`  |
+| 1286   | No documented layout | `1231bb1c81b3`  |
+| 1280   | No documented layout | `1231bb1c81b3`  |
+| 1276   | No documented layout | `1231bb1c81b3`  |
+| 1267   | No documented layout | `1231bb1c81b3`  |
+| 1261   | No documented layout | `1231bb1c81b3`  |
+| 1256   | No documented layout | `1231bb1c81b3`  |
+| 1250   | No documented layout | `1231bb1c81b3`  |
+| 1246   | No documented layout | `1231bb1c81b3`  |
+| 1239   | No documented layout | `1231bb1c81b3`  |
+| 1230   | No documented layout | `1231bb1c81b3`  |
+| 1226   | No documented layout | `1231bb1c81b3`  |
+| 1220   | No documented layout | `1231bb1c81b3`  |
+| 1217   | No documented layout | `1231bb1c81b3`  |
+| 1211   | No documented layout | `1231bb1c81b3`  |
+| 1210   | No documented layout | `1231bb1c81b3`  |
+| 1208   | No documented layout | `1231bb1c81b3`  |
+| 1203   | No documented layout | `1231bb1c81b3`  |
+| 1197   | No documented layout | `1231bb1c81b3`  |
+| 1194   | No documented layout | `1231bb1c81b3`  |
+| 1192   | No documented layout | `1231bb1c81b3`  |
+| 1187   | No documented layout | `1231bb1c81b3`  |
+| 1183   | No documented layout | `1231bb1c81b3`  |
+| 1177   | No documented layout | `1231bb1c81b3`  |
+| 1173   | No documented layout | `1231bb1c81b3`  |
+| 1167   | No documented layout | `1231bb1c81b3`  |
+| 1164   | No documented layout | `1231bb1c81b3`  |
+| 1156   | No documented layout | `1231bb1c81b3`  |
+| 1149   | No documented layout | `1231bb1c81b3`  |
+| 1144   | No documented layout | `1231bb1c81b3`  |
+| 1137   | No documented layout | `1231bb1c81b3`  |
+| 1132   | No documented layout | `1231bb1c81b3`  |
+| 1127   | No documented layout | `1231bb1c81b3`  |
+| 1122   | No documented layout | `1231bb1c81b3`  |
+| 1118   | No documented layout | `1231bb1c81b3`  |
+| 1114   | No documented layout | `1231bb1c81b3`  |
+| 1109   | No documented layout | `1231bb1c81b3`  |
+| 1102   | No documented layout | `1231bb1c81b3`  |
+| 1096   | No documented layout | `1231bb1c81b3`  |
+| 1088   | No documented layout | `1231bb1c81b3`  |
+| 1081   | No documented layout | `1231bb1c81b3`  |
+| 1076   | No documented layout | `1231bb1c81b3`  |
+| 1069   | No documented layout | `1231bb1c81b3`  |
+| 1064   | No documented layout | `1231bb1c81b3`  |
+| 1058   | No documented layout | `1231bb1c81b3`  |
+| 1051   | No documented layout | `1231bb1c81b3`  |
+| 1044   | No documented layout | `1231bb1c81b3`  |
+| 1036   | No documented layout | `1231bb1c81b3`  |
+| 1026   | No documented layout | `1231bb1c81b3`  |
+| 1016   | No documented layout | `1231bb1c81b3`  |
+| 1009   | No documented layout | `1231bb1c81b3`  |
+| 1005   | No documented layout | `1231bb1c81b3`  |
+| 1000   | No documented layout | `1231bb1c81b3`  |
+| 998    | No documented layout | `1231bb1c81b3`  |
+| 990    | No documented layout | `1231bb1c81b3`  |
+| 979    | No documented layout | `1231bb1c81b3`  |
+| 972    | No documented layout | `1231bb1c81b3`  |
+| 963    | No documented layout | `1231bb1c81b3`  |
+| 955    | No documented layout | `1231bb1c81b3`  |
+| 946    | No documented layout | `1231bb1c81b3`  |
+| 938    | No documented layout | `1231bb1c81b3`  |
+| 927    | No documented layout | `1231bb1c81b3`  |
+| 911    | No documented layout | `1231bb1c81b3`  |
+| 904    | No documented layout | `1231bb1c81b3`  |
+| 899    | No documented layout | `1231bb1c81b3`  |
+| 894    | No documented layout | `1231bb1c81b3`  |
+| 885    | No documented layout | `1231bb1c81b3`  |
+| 879    | No documented layout | `1231bb1c81b3`  |
+| 872    | No documented layout | `1231bb1c81b3`  |
+| 864    | No documented layout | `1231bb1c81b3`  |
+| 855    | No documented layout | `1231bb1c81b3`  |
+| 853    | No documented layout | `1231bb1c81b3`  |
+| 845    | No documented layout | `1231bb1c81b3`  |
+| 837    | No documented layout | `1231bb1c81b3`  |
+| 829    | No documented layout | `1231bb1c81b3`  |
+| 822    | No documented layout | `1231bb1c81b3`  |
+| 814    | No documented layout | `1231bb1c81b3`  |
+| 805    | No documented layout | `1231bb1c81b3`  |
+| 794    | No documented layout | `1231bb1c81b3`  |
+| 787    | No documented layout | `1231bb1c81b3`  |
+| 780    | No documented layout | `1231bb1c81b3`  |
+| 771    | No documented layout | `1231bb1c81b3`  |
+| 760    | No documented layout | `1231bb1c81b3`  |
+| 748    | No documented layout | `1231bb1c81b3`  |
+| 741    | No documented layout | `1231bb1c81b3`  |
+| 736    | No documented layout | `1231bb1c81b3`  |
+| 731    | No documented layout | `1231bb1c81b3`  |
+| 723    | No documented layout | `1231bb1c81b3`  |
+| 711    | No documented layout | `1231bb1c81b3`  |
+| 707    | No documented layout | `1231bb1c81b3`  |
+| 697    | No documented layout | `1231bb1c81b3`  |
+| 689    | No documented layout | `1231bb1c81b3`  |
+| 683    | No documented layout | `1231bb1c81b3`  |
+| 678    | No documented layout | `1231bb1c81b3`  |
+| 670    | No documented layout | `1231bb1c81b3`  |
+| 661    | No documented layout | `1231bb1c81b3`  |
+| 656    | No documented layout | `1231bb1c81b3`  |
+| 652    | No documented layout | `1231bb1c81b3`  |
+| 643    | No documented layout | `1231bb1c81b3`  |
+| 637    | No documented layout | `1231bb1c81b3`  |
+| 630    | No documented layout | `1231bb1c81b3`  |
+| 627    | No documented layout | `1231bb1c81b3`  |
+| 621    | No documented layout | `1231bb1c81b3`  |
+| 617    | No documented layout | `1231bb1c81b3`  |
+| 615    | No documented layout | `1231bb1c81b3`  |
+| 606    | No documented layout | `1231bb1c81b3`  |
+| 599    | No documented layout | `1231bb1c81b3`  |
+| 592    | No documented layout | `1231bb1c81b3`  |
+| 586    | No documented layout | `1231bb1c81b3`  |
+| 577    | No documented layout | `1231bb1c81b3`  |
+| 569    | No documented layout | `1231bb1c81b3`  |
+| 561    | No documented layout | `1231bb1c81b3`  |
+| 554    | No documented layout | `1231bb1c81b3`  |
+| 542    | No documented layout | `1231bb1c81b3`  |
+| 532    | No documented layout | `1231bb1c81b3`  |
+| 531    | No documented layout | `1231bb1c81b3`  |
+| 526    | No documented layout | `1231bb1c81b3`  |
+| 521    | No documented layout | `1231bb1c81b3`  |
+| 517    | No documented layout | `1231bb1c81b3`  |
+| 510    | No documented layout | `1231bb1c81b3`  |
+| 508    | No documented layout | `1231bb1c81b3`  |
+| 504    | No documented layout | `1231bb1c81b3`  |
+| 497    | No documented layout | `1231bb1c81b3`  |
+| 491    | No documented layout | `1231bb1c81b3`  |
+| 485    | No documented layout | `1231bb1c81b3`  |
+| 478    | No documented layout | `1231bb1c81b3`  |
+| 472    | No documented layout | `1231bb1c81b3`  |
+| 466    | No documented layout | `1231bb1c81b3`  |
+| 457    | No documented layout | `1231bb1c81b3`  |
+| 452    | No documented layout | `1231bb1c81b3`  |
+| 449    | No documented layout | `1231bb1c81b3`  |
+| 435    | No documented layout | `1231bb1c81b3`  |
 
 <!-- versions:end -->
 
@@ -545,9 +545,8 @@ Offsets are hex; the extractor's decimal offset is in the notes where it named t
 | `+0x02` | u8[3]     | color              | Region colour stored blue, green, red; the parser returns `rrggbb` (Velia `820000`). `edaniaregioninfo.bss` stores the same value for the five first-group Edania castles |
 | `+0x05` | u8        | color_alpha        | Always `0`; the alpha byte of `color`, which the 2016 PDB types as a 4-byte `pa::Color` (`_colorKey`) |
 | `+0x06` | u8        | region_type        | `CppEnums.RegionType`; see Enum Values |
-| `+0x07` | u8        | node_war_day       | `CppEnums.VillageSiegeType`, Sunday `0` to Saturday `6`; `7` (the enum's `_Count`) for no node war |
-| `+0x08` | bytes[3]  | unknown_08         | Always `0` |
-| `+0x0B` | u8        | unknown_0b         | Values `0`, `1`, `3`, `4`; `3` on Velia, Heidel, Altinova and Valencia City, `4` on the Margoria islands |
+| `+0x07` | u32 | node_war_day | `CppEnums.VillageSiegeType`, Sunday `0` to Saturday `6`; `7` (the enum's `_Count`) for no node war |
+| `+0x0B` | u8 | conquest_siege_type | The client's `getConquestSiegeType()`: `0`, `1`, `3`, `4`; `3` on Velia, Heidel, Altinova and Valencia City, `1` where `is_village_war_zone` is set, `4` where `unknown_16` is |
 | `+0x0C` | u8        | is_safe_zone       | Set on 318 regions, among them Velia, Glish, Ossuary, Heidel Castle and Lake Flondor |
 | `+0x0D` | u8        | is_arena_zone      | Set on the 9 arena regions. Named from the 2016 member order (`_isArenaZone` between `_isSafeZone` and `_isSea`); the client Lua reads `isArenaZone` |
 | `+0x0E` | u8        | is_sea             | Set on 199 regions, mostly islands and sea. The extractor calls it `ocean` |
@@ -555,20 +554,20 @@ Offsets are hex; the extractor's decimal offset is in the notes where it named t
 | `+0x10` | u8        | is_not_dig         | Set on 8 desert regions: Aakman Temple, Scarlet Sand Chamber, Ibellab Oasis, Hystria Ruins, Roud Sulfur Mine, Pila Ku Jail, Muiquun, Jail. The extractor calls it `prison`. Likely turns off Shabby Shovel digging, see Notes |
 | `+0x11` | u8        | is_ocean           | Set on 62 regions: Sea, Margoria, Oquilla's Eye, Crow Merchants' Vessel. The extractor calls it `sea`; the client Lua has `isOceanZone` next to the sea checks |
 | `+0x12` | u8        | is_prison          | Set on Jail (697) only |
-| `+0x13` | u8        | unknown_13         | Several mirror `region_type` (`0x13` = Siege or CastleInSiege, `0x14` = Fortress, `0x18` = MainTown, `0x19` = MinorTown, `0x1A` = either town); see Open Questions |
-| `+0x14` | u8        | unknown_14         | Mirrors `region_type` Fortress; see `unknown_13` |
-| `+0x15` | u8        | unknown_15         | See `unknown_13` |
-| `+0x16` | u8        | unknown_16         | See `unknown_13` |
-| `+0x17` | u8        | unknown_17         | See `unknown_13` |
-| `+0x18` | u8        | unknown_18         | Mirrors `region_type` MainTown; see `unknown_13` |
-| `+0x19` | u8        | unknown_19         | Mirrors `region_type` MinorTown; see `unknown_13` |
-| `+0x1A` | u8        | unknown_1a         | Set on either town type; see `unknown_13` |
+| `+0x13` | u8 | unknown_13 | `1` on region types Siege and CastleInSiege; see [Town and War Flags](#town-and-war-flags) |
+| `+0x14` | u8 | unknown_14 | `1` on region type Fortress; see [Town and War Flags](#town-and-war-flags) |
+| `+0x15` | u8 | is_village_war_zone | The client's `isVillageWarZone()`; 36 of the 63 node war regions on client 3537 |
+| `+0x16` | u8 | unknown_16 | `1` on the other 27 node war regions of client 3537, the ones with `conquest_siege_type` `4` |
+| `+0x17` | u8 | is_king_or_lord_war_zone | `isKingOrLordWarZone()`: region types Siege, Fortress and CastleInSiege |
+| `+0x18` | u8 | is_main_town | `isMainTown()`: region type MainTown |
+| `+0x19` | u8 | is_minor_town | `isMinorTown()`: region type MinorTown |
+| `+0x1A` | u8 | is_main_or_minor_town | `isMainOrMinorTown()`: either town type |
 | `+0x1B` | u8        | is_accessible_area | Set on 1514 regions. The extractor calls it `locator`; the client Lua reads `isAccessibleArea` |
 | `+0x1C` | u8        | is_node_access     | Set on 118 regions |
-| `+0x1D` | u16       | unknown_1d         | |
-| `+0x1F` | u8        | unknown_1f         | Set on 54 regions (Rameda Island, Altar of Agris, Western Guard Camp) |
-| `+0x20` | u32       | unknown_20         | `22950` in every record (the extractor saw `19950`), so it changes between patches |
-| `+0x24` | u8        | unknown_24         | Always `0` |
+| `+0x1D` | u8 | village_tax_level | `1` to `3` on the node war regions, `5` to `7` on the four siege capitals; see [Tax Level](#tax-level) |
+| `+0x1E` | u16 | village_tax_rate | `250`, `300` or `400` by `village_tax_level`, `0` elsewhere |
+| `+0x20` | u32 | unknown_20 | One value in every record, new with each patch (`22950` on client 3458). The client 1784 game code keeps only the last record's value, in one global |
+| `+0x24` | u8 | unknown_24 | Always `0`; the client's `getDropGroupRerollCountOfSieger()` |
 | `+0x25` | u8        | is_locator         | |
 | `+0x26` | u32       | villain_respawn_node_key | Exploration node key where an outlaw respawns. Set on 204 records, all exploration node keys (Muiquun for several desert regions) |
 | `+0x2A` | f32[3]    | villain_respawn_position | The position paired with `villain_respawn_node_key`. Named from the 2016 member order (`_villainRespawnPosition` follows the key); no server column to check it against |
@@ -576,17 +575,14 @@ Offsets are hex; the extractor's decimal offset is in the notes where it named t
 | `+0x37` | u8        | is_escape          | Set on most regions; clear on Atoraxion, the arenas and battlefields, Oquilla's Eye, Kamasylvia, Duvencrune, Muiquun and a few caves |
 | `+0x38` | u8        | is_special_zone    | Set on Atoraxion, the arenas and battlefields, Sea Palace, Mountain of Eternal Winter, Pit of the Undying, Aakman Temple, Hystria Ruins, Ruins of Tzol |
 | `+0x39` | u8        | is_vehicle_dead_zone | Set only on `is_special_zone` regions |
-| `+0x3A` | u8        | unknown_3a         | |
-| `+0x3B` | u8        | unknown_3b         | Always `0` |
+| `+0x3A` | u16 | skill_level | `1` where `skill_no` is set. The two are one u32, the skill number above its level |
 | `+0x3C` | u16       | skill_no           | Region buff skill by day; see Notes |
 | `+0x3E` | u32       | skill_apply_rate   | Apply rate of `skill_no` |
-| `+0x42` | u8        | unknown_42         | |
-| `+0x43` | u8        | unknown_43         | Always `0` |
+| `+0x42` | u16 | skill_level_2 | `1` where `skill_no_2` is set. The two are one u32, the skill number above its level |
 | `+0x44` | u16       | skill_no_2         | A second region skill; set on the Margoria regions only |
 | `+0x46` | u32       | skill_apply_rate_2 | Apply rate of `skill_no_2` |
-| `+0x4A` | bytes[8]  | unknown_4a         | Always `0` |
-| `+0x52` | u8        | unknown_52         | |
-| `+0x53` | u8        | unknown_53         | Always `0` |
+| `+0x4A` | bytes[8] | unknown_4a | Always `0`; a third skill in the client 1784 game code, the sheet's `SkillNo3` and `SkillApplyRate3` |
+| `+0x52` | u16 | night_skill_level | `1` where `night_skill_no` is set. The two are one u32, the skill number above its level |
 | `+0x54` | u16       | night_skill_no     | Region buff skill at night; see Notes |
 | `+0x56` | u32       | night_skill_apply_rate | Apply rate of `night_skill_no` |
 | `+0x5A` | u8        | territory_key      | Territory 0 to 13; LOC `str_type=12`, `str_id4=1` names it (Balenos, Serendia ... Inner Edania). The key of `territoryinfo.bss` |
@@ -603,17 +599,33 @@ Offsets are hex; the extractor's decimal offset is in the notes where it named t
 | `+0x71` | bytes[2]  | unknown_71         | Always `0` |
 | `+0x73` | u8        | region_attribute_type | `1` on Velia (5) and Velia Beach (444), `0` elsewhere (client 3464) |
 | `+0x74` | bytes[3]  | unknown_74         | Always `0` |
-| `+0x77` | f32[3]    | unknown_77         | Extractor: waypoint position. Zero on 1580 records |
+| `+0x77` | f32[3] | territory_center | Mean position of a territory's nodes, on its capital region only; see [Territory Center](#territory-center) |
 | `+0x83` | f32[3]    | return_position    | The return point's world position, shared by many regions; pairs with `return_position_name`, see Notes. The extractor calls it the region position, which it is not |
 | `+0x8F` | bytes[4]  | unknown_8f         | Always `0` |
 | `+0x93` | u8        | exploration_point  | `1` except on Velia (1), Sea (2), Deep Sea (175) and Valencia City (229) (client 3464) |
 | `+0x94` | u8        | unknown_94         | Always `0` |
-| `+0x95` | u32       | unknown_95         | |
-| `+0x99` | f32[5]    | unknown_99         | Velia: `45, 38, 0, 55, 0.6` |
-| `+0xAD` | u32       | unknown_ad         | |
-| `+0xB1` | u32       | unknown_b1         | |
-| `+0xB5` | u32       | unknown_b5         | `0xFFFFFFFF` in every record |
-| `+0xB9` | u32[6]    | unknown_b9         | Set mainly on towns; Velia `105580, 105554, 105551, 105607, 105547, 105580` |
+| `+0x95` | u8 | unknown_95 | Always `1`: the region has a `RegionWeather_Table` row |
+| `+0x96` | bytes[3] | unknown_96 | Not set by the loader, one odd value per client version |
+| `+0x99` | f32 | temperature | `-100` to `85`; Velia `45` |
+| `+0x9D` | f32 | humidity | `0` to `100`; Velia `38` |
+| `+0xA1` | f32 | oil_rate | Velia `0` |
+| `+0xA5` | f32 | water_rate | Velia `55` |
+| `+0xA9` | f32 | rain_amount | Velia `0.6` |
+| `+0xAD` | u32 | rain_tick_ready |  |
+| `+0xB1` | u32 | rain_tick_keep |  |
+| `+0xB5` | i32 | unknown_b5 | `-1` in every record; the sheet's `SelectWeatherTime`, empty on every row |
+| `+0xB9` | u16 | warehouse_npc_key | Character key of the storage keeper, `0` for none; `hasWareHouseNpc()`; see [Town NPCs](#town-npcs) |
+| `+0xBB` | u16 | unknown_bb | `1` with most NPCs, `0` without one |
+| `+0xBD` | u16 | worker_npc_key | Work supervisor; `hasNpcWorkerNpc()` |
+| `+0xBF` | u16 | unknown_bf | As `unknown_bb` |
+| `+0xC1` | u16 | stable_npc_key | Stable keeper; `hasStableNpc()` |
+| `+0xC3` | u16 | unknown_c3 | As `unknown_bb` |
+| `+0xC5` | u16 | wharf_npc_key | Wharf manager; no Lua getter, named from the titles of its NPCs |
+| `+0xC7` | u16 | unknown_c7 | As `unknown_bb` |
+| `+0xC9` | u16 | item_market_npc_key | Marketplace director; `hasItemMarketNpc()` |
+| `+0xCB` | u16 | unknown_cb | As `unknown_bb` |
+| `+0xCD` | u16 | delivery_npc_key | NPC that takes deliveries, a storage keeper; `hasDeliveryNpc()` |
+| `+0xCF` | u16 | unknown_cf | As `unknown_bb` |
 | `+0xD1` | u8        | is_free_revival_area | The client Lua reads `isFreeRevivalArea` |
 
 ### Region Tail (171 bytes)
@@ -626,35 +638,34 @@ I walked the extractor's tail list (`unknownTail1` to `unknownTail162`, 46 value
 
 | Offset  | Type      | Field                   | Notes |
 | ------- | --------- | ----------------------- | ----- |
-| `+0x00` | u8        | unknown_tail_00         | Always `0` |
-| `+0x01` | u16       | unknown_tail_01         | `0xFFFF` in every record |
+| `+0x00` | u8 | unknown_tail_00 | Always `0`; the sheet's `IsChallengeSiege` |
+| `+0x01` | u16 | unknown_tail_01 | `0xFFFF` in every record; the client's `getMinMemberAtSiege()` |
 | `+0x03` | u16       | max_participants        | Node war participant cap: `0` except on the siege regions, `30` to `80` on node war regions, `100` on the four capitals. Matches the published per-node participant table on all 24 Calpheon, Ulukita, Valencia and Edania nodes; the game can override it (City of the Dead: `35` here and in that table, `40` in its tooltip) |
 | `+0x05` | f32       | siege_ap_limit          | Node war AP limit; `FLT_MAX` (no limit) except on the siege regions. See Notes for the five sets |
 | `+0x09` | f32       | siege_dr_limit          | Node war damage reduction (DP) limit |
 | `+0x0D` | f32       | siege_evasion_limit     | Node war evasion limit |
-| `+0x11` | u32       | unknown_tail_11         | `0x7FFFFFFF` except on the siege regions: `150000`, `200000` or `1000000`, `0` on Velia and Heidel. The accuracy rate or the evasion rate limit; always equal to `unknown_tail_55`, so which is which is open |
-| `+0x15` | u8        | unknown_tail_15         | `3` on the 63 node war regions, `5` elsewhere. Possibly the max war heroes, which the node tooltip shows as 3 |
-| `+0x16` | u8        | unknown_tail_16         | Always `0` |
-| `+0x17` | u8        | unknown_tail_17         | `3` in every record |
+| `+0x11` | u32 | siege_evasion_rate_limit | Node war evasion rate limit, `1000000` = 100%: `150000`, `200000` or `1000000`, `0` on Velia and Heidel; `0x7FFFFFFF` except on the siege regions. Always equal to `siege_accuracy_rate_limit` |
+| `+0x15` | u16 | siege_volunteer_limit | Max war heroes of a guild: `3` on the 63 node war regions, `5` elsewhere |
+| `+0x17` | u8 | siege_option_type | The client's `getSiegeOptionTypeByRegion()`; `3`, the value of an empty cell, in every record |
 | `+0x18` | u8        | is_world_boss_reward    | Set on Margoria (Vell's Realm) (871) only |
 | `+0x19` | f32[3]    | escape_point            | World position, `(0, 0, 0)` for none. Set on 116 regions (client 3537). `Region_Table.EscapePoint` |
 | `+0x25` | f32[3]    | revive_point            | World position, `(0, 0, 0)` for none. Set on 86 regions, equal to `escape_point` on 84 of them (client 3537). A player who dies in the region and picks the nearest node comes back here. `Region_Table.RevivePoint` |
-| `+0x31` | u64       | unknown_tail_31         | Always `0` |
-| `+0x39` | f32       | unknown_tail_39         | `FLT_MAX`, or on the siege regions the same value as `siege_ap_limit` |
-| `+0x3D` | f32       | unknown_tail_3d         | `FLT_MAX`, or `100000000` on the siege regions |
+| `+0x31` | u64 | siege_node_link_count | Always `0`: no list follows |
+| `+0x39` | f32 | siege_horse_ap_limit | `FLT_MAX`, or on the siege regions the same value as `siege_ap_limit` |
+| `+0x3D` | f32 | siege_ship_ap_limit | `FLT_MAX`, or `100000000` on the siege regions |
 | `+0x41` | u32       | unknown_tail_41         | Always `0` |
-| `+0x45` | u8        | unknown_tail_45         | Set on exactly the region type 7 records (Pit of the Undying 950 and 1070) |
+| `+0x45` | u8 | is_pve_arena_zone | The client's `isPVEArenaZone()`; set on exactly the region type 7 records (Pit of the Undying 950 and 1070) |
 | `+0x46` | u8        | unknown_tail_46         | Set on exactly the region type 8 record (Battle Arena 1072) |
-| `+0x47` | u32       | unknown_tail_47         | `10011` on the 63 node war regions, `0` elsewhere |
+| `+0x47` | u32 | village_siege_score | `10011` on the 63 node war regions, `0` elsewhere |
 | `+0x4B` | u16       | instance_map_key        | Key of [`instancefieldmapinfo.bss`](instancefieldmapinfo_bss.md), `0xFFFF` for none. Set on the 40 Atoraxion regions: `151` on Vaha's areas, `153` on Syca's, `155` on Yolu's, `157` on Orze's; two dungeon regions break the pattern (Sycrakea `151`, Orzekea `153`). `Region_Table.InstanceMapKey` |
 | `+0x4D` | u32       | siege_dr_rate_limit     | Node war damage reduction rate limit, `1000000` = 100%. `658` on every other region |
 | `+0x51` | f32       | siege_accuracy_limit    | Node war accuracy limit |
-| `+0x55` | u32       | unknown_tail_55         | The other one of the accuracy rate and evasion rate limits, see `unknown_tail_11` |
-| `+0x59` | u32[4]    | siege_resistance_limits | Node war resistance limits, `1000000` = 100%; the four values are equal in every record (likely stun, grapple, knockdown and knockback, order unconfirmed) |
-| `+0x69` | u32       | unknown_tail_69         | `0x7FFFFFFF`, or `0` on the siege regions |
+| `+0x55` | u32 | siege_accuracy_rate_limit | Node war accuracy rate limit, see `siege_evasion_rate_limit` |
+| `+0x59` | u32[4]    | siege_resistance_limits | Node war resistance limits, `1000000` = 100%; stun, grapple, knockdown and knockback; the four values are equal in every record |
+| `+0x69` | u32 | siege_special_evasion_limit | `0x7FFFFFFF`, or `0` on the siege regions |
 | `+0x6D` | u8        | is_premium_character_possible_region | Set on 7 separated PvP areas: both Battle Arenas of type 6 (436, 437), Battle Arena 1072, Arena of Arsha, Battlefield of Honor, The Red Battlefield, Undiscovered Area (435) |
 | `+0x6E` | f32[3]    | town_point              | World position on 49 instance regions, `(0, 0, 0)` for none. A player who dies in the region and picks the nearest town comes back here: all Atoraxion regions point to Velia's `(-1226, -7012, 81647)`, the Oquilla's Eye regions and the Land of the Morning Light houses to their own town. `Region_Table.TownPoint` |
-| `+0x7A` | f32[3]    | unknown_tail_7a         | A distinct world position on 36 node war regions, Altinova and Valencia City |
+| `+0x7A` | f32[3] | siege_freecam_position | A distinct world position on 36 node war regions, Altinova and Valencia City |
 | `+0x86` | u8        | unknown_tail_86         | On the siege regions only: `100` on the capitals; on node war regions `0`, `5` or `15` |
 | `+0x87` | u8        | unknown_tail_87         | Always `0` |
 | `+0x88` | u8        | unknown_tail_88         | Set on the 63 node war regions |
@@ -679,17 +690,17 @@ I walked the extractor's tail list (`unknownTail1` to `unknownTail162`, 46 value
 ## Layout 1
 
 On client 1784 the head has no `unknown_16`, so the fields from
-`unknown_17` sit 1 byte earlier, and 152 bytes (`unknown_b8`) sit between
-`unknown_b5` and `unknown_b9`. In the tail, `unknown_tail_31` (always `0`
+`is_king_or_lord_war_zone` sit 1 byte earlier, and 152 bytes (`unknown_b8`) sit between
+`unknown_b5` and `warehouse_npc_key`. In the tail, `siege_node_link_count` (always `0`
 in Layout 2) counts a list of u16 region keys that follows it, and the
-fields after the list have a u8 and an f32 more before `unknown_tail_45`
-and end after `unknown_tail_7a`, without the 37 bytes from
+fields after the list have a u8 and an f32 more before `is_pve_arena_zone`
+and end after `siege_freecam_position`, without the 37 bytes from
 `unknown_tail_86` to `guild_wharf_manager_key`.
 
 The parser reads both layouts and names every field by its Layout 2 offset,
 so a field keeps its name in both. A Layout 1 record has
-`guild_wharf_manager_key` None and adds `unknown_b8`, `unknown_tail_list`,
-`unknown_tail_list_0c` and `unknown_tail_list_0d`.
+`guild_wharf_manager_key` None and adds `unknown_b8`, `siege_node_link_region_keys`,
+`siege_occupy_guild_war` and `siege_guild_total_cost`.
 
 ### Region (variable: 369 bytes + key and vector lists)
 
@@ -710,9 +721,8 @@ so a field keeps its name in both. A Layout 1 record has
 | `+0x02`  | u8[3]     | color                    |  |
 | `+0x05`  | u8        | color_alpha              |  |
 | `+0x06`  | u8        | region_type              |  |
-| `+0x07`  | u8        | node_war_day             |  |
-| `+0x08`  | bytes[3]  | unknown_08               |  |
-| `+0x0B`  | u8        | unknown_0b               |  |
+| `+0x07`  | u32 | node_war_day |  |
+| `+0x0B`  | u8 | conquest_siege_type |  |
 | `+0x0C`  | u8        | is_safe_zone             |  |
 | `+0x0D`  | u8        | is_arena_zone            |  |
 | `+0x0E`  | u8        | is_sea                   |  |
@@ -720,19 +730,19 @@ so a field keeps its name in both. A Layout 1 record has
 | `+0x10`  | u8        | is_not_dig               |  |
 | `+0x11`  | u8        | is_ocean                 |  |
 | `+0x12`  | u8        | is_prison                |  |
-| `+0x13`  | u8        | unknown_13               |  |
-| `+0x14`  | u8        | unknown_14               |  |
-| `+0x15`  | u8        | unknown_15               |  |
-| `+0x16`  | u8        | unknown_17               |  |
-| `+0x17`  | u8        | unknown_18               |  |
-| `+0x18`  | u8        | unknown_19               |  |
-| `+0x19`  | u8        | unknown_1a               |  |
+| `+0x13`  | u8 | unknown_13 |  |
+| `+0x14`  | u8 | unknown_14 |  |
+| `+0x15`  | u8 | is_village_war_zone |  |
+| `+0x16`  | u8 | is_king_or_lord_war_zone |  |
+| `+0x17`  | u8 | is_main_town |  |
+| `+0x18`  | u8 | is_minor_town |  |
+| `+0x19`  | u8 | is_main_or_minor_town |  |
 | `+0x1A`  | u8        | is_accessible_area       |  |
 | `+0x1B`  | u8        | is_node_access           |  |
-| `+0x1C`  | u16       | unknown_1d               |  |
-| `+0x1E`  | u8        | unknown_1f               |  |
-| `+0x1F`  | u32       | unknown_20               | `22130` in every record on client 1784 |
-| `+0x23`  | u8        | unknown_24               |  |
+| `+0x1C`  | u8 | village_tax_level |  |
+| `+0x1D` | u16 | village_tax_rate |  |
+| `+0x1F`  | u32 | unknown_20 | `22130` in every record on client 1784 |
+| `+0x23`  | u8 | unknown_24 |  |
 | `+0x24`  | u8        | is_locator               |  |
 | `+0x25`  | u32       | villain_respawn_node_key |  |
 | `+0x29`  | f32[3]    | villain_respawn_position |  |
@@ -740,17 +750,14 @@ so a field keeps its name in both. A Layout 1 record has
 | `+0x36`  | u8        | is_escape                |  |
 | `+0x37`  | u8        | is_special_zone          |  |
 | `+0x38`  | u8        | is_vehicle_dead_zone     |  |
-| `+0x39`  | u8        | unknown_3a               |  |
-| `+0x3A`  | u8        | unknown_3b               |  |
+| `+0x39`  | u16 | skill_level |  |
 | `+0x3B`  | u16       | skill_no                 |  |
 | `+0x3D`  | u32       | skill_apply_rate         |  |
-| `+0x41`  | u8        | unknown_42               |  |
-| `+0x42`  | u8        | unknown_43               |  |
+| `+0x41`  | u16 | skill_level_2 |  |
 | `+0x43`  | u16       | skill_no_2               |  |
 | `+0x45`  | u32       | skill_apply_rate_2       |  |
-| `+0x49`  | bytes[8]  | unknown_4a               |  |
-| `+0x51`  | u8        | unknown_52               |  |
-| `+0x52`  | u8        | unknown_53               |  |
+| `+0x49`  | bytes[8] | unknown_4a |  |
+| `+0x51`  | u16 | night_skill_level |  |
 | `+0x53`  | u16       | night_skill_no           |  |
 | `+0x55`  | u32       | night_skill_apply_rate   |  |
 | `+0x59`  | u8        | territory_key            |  |
@@ -767,18 +774,34 @@ so a field keeps its name in both. A Layout 1 record has
 | `+0x70`  | bytes[2]  | unknown_71               |  |
 | `+0x72`  | u8        | region_attribute_type    |  |
 | `+0x73`  | bytes[3]  | unknown_74               |  |
-| `+0x76`  | f32[3]    | unknown_77               |  |
+| `+0x76`  | f32[3] | territory_center |  |
 | `+0x82`  | f32[3]    | return_position          |  |
 | `+0x8E`  | bytes[4]  | unknown_8f               |  |
 | `+0x92`  | u8        | exploration_point        |  |
 | `+0x93`  | u8        | unknown_94               |  |
-| `+0x94`  | u32       | unknown_95               |  |
-| `+0x98`  | f32[5]    | unknown_99               |  |
-| `+0xAC`  | u32       | unknown_ad               |  |
-| `+0xB0`  | u32       | unknown_b1               |  |
-| `+0xB4`  | u32       | unknown_b5               |  |
+| `+0x94`  | u8 | unknown_95 |  |
+| `+0x95` | bytes[3] | unknown_96 |  |
+| `+0x98`  | f32 | temperature |  |
+| `+0x9C` | f32 | humidity |  |
+| `+0xA0` | f32 | oil_rate |  |
+| `+0xA4` | f32 | water_rate |  |
+| `+0xA8` | f32 | rain_amount |  |
+| `+0xAC`  | u32 | rain_tick_ready |  |
+| `+0xB0`  | u32 | rain_tick_keep |  |
+| `+0xB4`  | i32 | unknown_b5 |  |
 | `+0xB8`  | u32[38]   | unknown_b8               | Not in Layout 2; see below |
-| `+0x150` | u32[6]    | unknown_b9               |  |
+| `+0x150` | u16 | warehouse_npc_key |  |
+| `+0x152` | u16 | unknown_bb |  |
+| `+0x154` | u16 | worker_npc_key |  |
+| `+0x156` | u16 | unknown_bf |  |
+| `+0x158` | u16 | stable_npc_key |  |
+| `+0x15A` | u16 | unknown_c3 |  |
+| `+0x15C` | u16 | wharf_npc_key |  |
+| `+0x15E` | u16 | unknown_c7 |  |
+| `+0x160` | u16 | item_market_npc_key |  |
+| `+0x162` | u16 | unknown_cb |  |
+| `+0x164` | u16 | delivery_npc_key |  |
+| `+0x166` | u16 | unknown_cf |  |
 | `+0x168` | u8        | is_free_revival_area     |  |
 
 `unknown_b8` is 38 u32: one from `0` to `43`, 18 values of the form
@@ -790,42 +813,41 @@ track columns of a private server's `Region_Table`, see Field Names.
 
 | Offset                   | Type                 | Field                   | Notes |
 | ------------------------ | -------------------- | ----------------------- | ----- |
-| `+0x00`                  | u8                   | unknown_tail_00         |  |
-| `+0x01`                  | u16                  | unknown_tail_01         |  |
+| `+0x00`                  | u8 | unknown_tail_00 |  |
+| `+0x01`                  | u16 | unknown_tail_01 |  |
 | `+0x03`                  | u16                  | max_participants        |  |
 | `+0x05`                  | f32                  | siege_ap_limit          |  |
 | `+0x09`                  | f32                  | siege_dr_limit          |  |
 | `+0x0D`                  | f32                  | siege_evasion_limit     |  |
-| `+0x11`                  | u32                  | unknown_tail_11         |  |
-| `+0x15`                  | u8                   | unknown_tail_15         |  |
-| `+0x16`                  | u8                   | unknown_tail_16         |  |
-| `+0x17`                  | u8                   | unknown_tail_17         |  |
+| `+0x11`                  | u32 | siege_evasion_rate_limit |  |
+| `+0x15`                  | u16 | siege_volunteer_limit |  |
+| `+0x17`                  | u8 | siege_option_type |  |
 | `+0x18`                  | u8                   | is_world_boss_reward    |  |
 | `+0x19`                  | f32[3]               | escape_point            |  |
 | `+0x25`                  | f32[3]               | revive_point            |  |
-| `+0x31`                  | u64                  | unknown_tail_31         | Count of `unknown_tail_list`; `0` to `7` on client 1784 |
-| `+0x39`                  | u16[unknown_tail_31] | unknown_tail_list       | Region keys, mostly neighbours: region 214 holds `211, 212, 213`; set on 77 regions. Matches `SiegeNodeLink`, see Field Names |
-| `unknown_tail_list+0x00` | f32                  | unknown_tail_39         |  |
-| `unknown_tail_list+0x04` | f32                  | unknown_tail_3d         |  |
-| `unknown_tail_list+0x08` | u32                  | unknown_tail_41         |  |
-| `unknown_tail_list+0x0C` | u8                   | unknown_tail_list_0c    | Set on regions 78, 203 and 230 |
-| `unknown_tail_list+0x0D` | f32                  | unknown_tail_list_0d    | `1000.0` on 82 regions, all with `node_war_day` `7`, else `0` |
-| `unknown_tail_list+0x11` | u8                   | unknown_tail_45         | Set on regions 950 and 1070 |
-| `unknown_tail_list+0x12` | u8                   | unknown_tail_46         | Set on region 1072 |
-| `unknown_tail_list+0x13` | u32                  | unknown_tail_47         | `0`, `100`, `1001`, `10011` or `100111` |
-| `unknown_tail_list+0x17` | u16                  | instance_map_key        | `151` and `153` on client 1784 |
-| `unknown_tail_list+0x19` | u32                  | siege_dr_rate_limit     |  |
-| `unknown_tail_list+0x1D` | f32                  | siege_accuracy_limit    |  |
-| `unknown_tail_list+0x21` | u32                  | unknown_tail_55         |  |
-| `unknown_tail_list+0x25` | u32[4]               | siege_resistance_limits |  |
-| `unknown_tail_list+0x35` | u32                  | unknown_tail_69         |  |
-| `unknown_tail_list+0x39` | u8                   | is_premium_character_possible_region |  |
-| `unknown_tail_list+0x3A` | f32[3]               | town_point              |  |
-| `unknown_tail_list+0x46` | f32[3]               | unknown_tail_7a         |  |
+| `+0x31`                  | u64 | siege_node_link_count | Count of `siege_node_link_region_keys`; `0` to `7` on client 1784 |
+| `+0x39`                  | u16[siege_node_link_count] | siege_node_link_region_keys       | Region keys, mostly neighbours: region 214 holds `211, 212, 213`; set on 77 regions. Matches `SiegeNodeLink`, see Field Names |
+| `siege_node_link_region_keys+0x00` | f32 | siege_horse_ap_limit |  |
+| `siege_node_link_region_keys+0x04` | f32 | siege_ship_ap_limit |  |
+| `siege_node_link_region_keys+0x08` | u32                  | unknown_tail_41         |  |
+| `siege_node_link_region_keys+0x0C` | u8                   | siege_occupy_guild_war    | Set on regions 78, 203 and 230 |
+| `siege_node_link_region_keys+0x0D` | f32                  | siege_guild_total_cost    | `1000.0` on 82 regions, all with `node_war_day` `7`, else `0` |
+| `siege_node_link_region_keys+0x11` | u8 | is_pve_arena_zone | Set on regions 950 and 1070 |
+| `siege_node_link_region_keys+0x12` | u8                   | unknown_tail_46         | Set on region 1072 |
+| `siege_node_link_region_keys+0x13` | u32 | village_siege_score | `0`, `100`, `1001`, `10011` or `100111` |
+| `siege_node_link_region_keys+0x17` | u16                  | instance_map_key        | `151` and `153` on client 1784 |
+| `siege_node_link_region_keys+0x19` | u32                  | siege_dr_rate_limit     |  |
+| `siege_node_link_region_keys+0x1D` | f32                  | siege_accuracy_limit    |  |
+| `siege_node_link_region_keys+0x21` | u32 | siege_accuracy_rate_limit |  |
+| `siege_node_link_region_keys+0x25` | u32[4]               | siege_resistance_limits |  |
+| `siege_node_link_region_keys+0x35` | u32 | siege_special_evasion_limit |  |
+| `siege_node_link_region_keys+0x39` | u8                   | is_premium_character_possible_region |  |
+| `siege_node_link_region_keys+0x3A` | f32[3]               | town_point              |  |
+| `siege_node_link_region_keys+0x46` | f32[3] | siege_freecam_position |  |
 
 On client 1784 the file holds 1,062 records. Of the 1,056 region keys it
 shares with client 3473, at least 932 hold the same value in each field
-named here, apart from the string indices, `unknown_20`, `unknown_95` and
+named here, apart from the string indices, `unknown_20`, `unknown_96` and
 `siege_dr_rate_limit`.
 
 ## Field Names
@@ -873,7 +895,7 @@ Matches on client 3464 (896 shared region keys). The mismatches are regions chan
 | `+0xD1`     | is_free_revival_area      | `FreeRevivalArea`          | 884              |
 | tail `+0x18`| is_world_boss_reward      | `WorldBossReward`          | 896              |
 
-`villain_respawn_node_key` matches less often because the node keys were renumbered: the server's `1001` is `1727` here. The server's `ReturnPositionZ` column holds place-name text, so only X and Y were compared. Columns with no match in this file: the music columns (`BankNo_*`, `MusicIdx_*`), `Temperature`, `Humility`, `WindDir`, `OilRate`, `WaterRate` (constant on the server), `VillageTaxLevel`, `IsChallengeSiege`, `LimitMemberAtSiege`, `MonsterGroupForTotem` and the node war day (`VillageSiegeType`, changed since 2021; `node_war_day` stays on the client Lua enum).
+`villain_respawn_node_key` matches less often because the node keys were renumbered: the server's `1001` is `1727` here. The server's `ReturnPositionZ` column holds place-name text, so only X and Y were compared. Columns with no match in this file: the music columns (`BankNo_*`, `MusicIdx_*`), `Temperature`, `Humility`, `WindDir`, `OilRate`, `WaterRate` (the file takes its weather from another sheet, see [Weather](#weather)), `VillageTaxLevel`, `IsChallengeSiege`, `LimitMemberAtSiege`, `MonsterGroupForTotem` and the node war day (`VillageSiegeType`, changed since 2021; `node_war_day` stays on the client Lua enum).
 
 `is_arena_zone` (`+0x0D`) and `villain_respawn_position` (`+0x2A`) have no column; they are named from their place in the 2016 member order between two matched fields.
 
@@ -896,26 +918,88 @@ region key) and matches the node war fields: `siege_ap_limit` is
 `SiegeMaxDD`, `siege_dr_limit` `SiegeMaxPV`, `siege_evasion_limit`
 `SiegeMaxDV`, `siege_accuracy_limit` `SiegeMaxHit`, `siege_dr_rate_limit`
 `SiegeDamageReduction` and `siege_resistance_limits` the four
-`SiegeMaxResist*` columns (equal in every row, so their order stays open).
+`SiegeMaxResist*` columns (equal in every row).
 Where a row is empty the file holds the `FLT_MAX` or `0x7FFFFFFF` filler.
 
-The same sheets match these unconfirmed fields on every row of client 1784.
-The names rest on the private server's sheets only, so the fields keep their
-`unknown_*` names:
+The names below come from the same sheets and from the game code of client
+1784, where I checked that the reader stores each field in the slot the sheet
+loader fills with that column. Rows are the ones with a filled cell:
 
-| Field                              | Sheet               | Column                                         | Rows  |
-| ---------------------------------- | ------------------- | ---------------------------------------------- | ----- |
-| `unknown_b8[0]`                    | `Region_Table`      | `BankNo_Environment`                           | 1,062 |
-| `unknown_b8[1]` to `[18]`          | `Region_Table`      | `BankNo_<slot>`, slots in the order below      | 1,062 |
-| `unknown_b8[19]` to `[36]`         | `Region_Table`      | `MusicIdx_<slot>`, the same order              | 1,062 |
-| `unknown_tail_list_0c`             | `Region_Table`      | `SiegeOccupyGuildWar`                          | 1,062 |
-| `unknown_tail_list`                | `SiegeOptionRegion` | `SiegeNodeLink`                                | 82    |
-| `unknown_tail_list_0d`             | `SiegeOptionRegion` | `SiegeGuildTotalCost` (`1000`, `0` without a row) | 82 |
-| `unknown_tail_11`, `unknown_tail_55` | `SiegeOptionRegion` | `SiegeMaxHitRate`, `SiegeMaxDVRate` (equal in every row) | 82 |
-| `unknown_tail_39`                  | `SiegeOptionRegion` | `SiegeMaxDD`, `SiegeVehicleMaxDD`, `SiegeHorseMaxDD` (equal in every row) | 82 |
-| `unknown_tail_3d`                  | `SiegeOptionRegion` | `SiegeShipMaxDD` (`99999999`, stored as the f32 `100000000`) | 82 |
-| `unknown_tail_69`                  | `SiegeOptionRegion` | `SiegeSpecialAvoidance`                        | 82    |
-| `unknown_tail_7a`                  | `SiegeOptionRegion` | `SiegeFreecamPosition`                         | 82    |
+| Field | Sheet | Column | Rows equal (client 1784) |
+| ----- | ----- | ------ | ------------------------ |
+| `siege_evasion_rate_limit` | `SiegeOptionRegion` | `SiegeMaxDVRate` | 81 of 81 |
+| `siege_accuracy_rate_limit` | `SiegeOptionRegion` | `SiegeMaxHitRate` | 81 of 81 |
+| `siege_resistance_limits` | `SiegeOptionRegion` | `SiegeMaxResistStun`, `Catch`, `Knockdown`, `Knockback` | 81 of 81 |
+| `siege_horse_ap_limit` | `SiegeOptionRegion` | `SiegeHorseMaxDD` | 81 of 81 |
+| `siege_ship_ap_limit` | `SiegeOptionRegion` | `SiegeShipMaxDD` (`99999999`, stored as the f32 `100000000`) | 81 of 81 |
+| `siege_special_evasion_limit` | `SiegeOptionRegion` | `SiegeSpecialAvoidance` | 81 of 81 |
+| `siege_option_type` | `SiegeOptionRegion` | `SiegeOptionType`, `3` for an empty cell | 21 of 21 |
+| `siege_guild_total_cost` | `SiegeOptionRegion` | `SiegeGuildTotalCost` (`1000`, `0` without a row) | 82 of 82 |
+| `siege_node_link_region_keys` | `SiegeOptionRegion` | `SiegeNodeLink` | 82 of 82 |
+| `siege_freecam_position` | `SiegeOptionRegion` | `SiegeFreecamPosition` | 82 of 82 |
+| `siege_volunteer_limit` | `SiegeOptionRegion` | `SiegeGuildVolunteerLimitCount` | 25 of 82 |
+| `village_tax_level` | `SiegeOptionRegion` | `VillageTaxLevel` | 43 of 82 |
+| `village_tax_rate` | `SiegeOptionRegion` | `VillageTaxRateByLevel` | 38 of 77 |
+| `village_siege_score` | `SiegeOptionRegion` | `VillageSiegeScore` | 38 of 77 |
+| `siege_occupy_guild_war` | `Region_Table` | `SiegeOccupyGuildWar` | 3 of 3 |
+
+The evasion rate and accuracy rate limits hold the same value in every row,
+and so do the horse limit and `siege_ap_limit`, so the order in the game code
+tells them apart, not the values. The last four `SiegeOptionRegion` columns
+differ on many rows because the private server changed them. `siege_volunteer_limit`
+also holds the 3 max war heroes the node tooltip shows, on all 63 node war
+regions of client 3537.
+
+### Tax Level
+
+`village_tax_level`, `village_tax_rate` and `village_siege_score` move
+together on client 1784:
+
+| Level | Rate | Score | Regions (client 1784) |
+| ----- | ---- | ----- | --------------------- |
+| `0` | `120` or `180` | `100` | 20 |
+| `1` | `250` | `1001` | 13 |
+| `2` | `300` | `10011` | 15 |
+| `3` | `400` | `100111` | 28 |
+
+On client 3537 the 63 node war regions keep the rates `250`, `300` and `400`
+of levels `1` to `3`, but all store the score `10011`. The four siege capitals
+hold levels `5` to `7` and rate `0`.
+
+### Weather
+
+The 36 bytes from `unknown_95` to `unknown_b5` are the region's row of
+`RegionWeather_Table`, not of `Region_Table`. `temperature`, `humidity`
+(`Humility`), `oil_rate`, `water_rate`, `rain_amount`, `rain_tick_ready` and
+`rain_tick_keep` match their columns on all 1,062 rows of client 1784.
+`SelectWeatherTime` is empty in the sheet, so `unknown_b5` stays unnamed.
+
+### Town NPCs
+
+`warehouse_npc_key` to `delivery_npc_key` are character keys. The client reads
+them through `hasWareHouseNpc()`, `hasNpcWorkerNpc()`, `hasStableNpc()`,
+`hasItemMarketNpc()` and `hasDeliveryNpc()`, and no getter reads the fourth.
+The Korean titles of the NPCs agree on clients 1784 and 3537: storage keepers
+(`창고지기`), work supervisors (`작업감독관`), stable keepers (`마구간지기`),
+wharf managers (`나루터지기`), marketplace directors (`거래소장`) and storage
+keepers again. The u16 after each key is `1`, except on a few NPCs of client
+3537 (`8` to `149`), and has no name.
+
+### Territory Center
+
+`territory_center` is set only on regions that are their own
+`capital_region_key`: 10 on client 1784 and 14 on client 3537. No sheet column
+holds it. The game code of client 1784 works it out from all regions with that
+capital, as the mean of
+
+- the position of each region's own waypoint, when it has one, and
+- the position of every node inside the region, the same waypoint included.
+
+So a region's main node counts twice. The world map moves to this point when
+the player picks a territory. On client 1784 the rule gives the stored
+position within 0.3 units on 7 of the 10 capitals, on 4 of them only after
+counting one node differently. See
+[Open Questions](#which-nodes-does-territory_center-count).
 
 The music slots of `unknown_b8` run `NormaiDay`, `NormaiNight`, `CombatLv1`,
 `CombatLv2`, `CombatNightLv1`, `CombatNightLv2`, `CombatBoss`, `CombatHpLow`,
@@ -966,7 +1050,7 @@ Names from `global_define_cpp_enum.luac`, without the `eRegionType_` prefix. The
 | 4   | Fortress      | 8       | Balenos Forest, Southern Neutral Zone, Naga Marsh |
 | 5   | CastleInSiege | 13      | Calpheon Castle, Mediah Castle, Kamasylvia Castle, Duvencrune |
 | 6   | Arena         | 8       | Velia Duel Arena, Battle Arena, Valencia Arena |
-| 7   | (not in enum) | 2       | Pit of the Undying (950, 1070); `unknown_tail_45` is set on exactly these |
+| 7   | (not in enum) | 2       | Pit of the Undying (950, 1070); `is_pve_arena_zone` is set on exactly these |
 | 8   | (not in enum) | 1       | Battle Arena (1072); `unknown_tail_46` is set on exactly this one |
 
 ### `node_war_day` (`CppEnums.VillageSiegeType`)
@@ -979,10 +1063,11 @@ Names from `global_define_cpp_enum.luac`, without the `eRegionType_` prefix. The
 - **`region_info.xml`** (`gamecommondata/`) keys its boxes by the same region key: `<box region_index=...>` matches `region_key`, and every one of its 183 region keys exists here. It is not a box per region: it holds 721 boxes (AABB plus an oriented box, `fieldNo="1"` on all) for 183 regions, nearly all caves, interiors and other small enclosed regions (Ossuary, Coastal Cave, Imp Cave, Secret Cave, Basement Cellar). Each box has a `property_index` into a 187-entry `propertyArray` of `WeatherTable`/`WeatherTime` values, and a `binArray` of 10626 grid cells indexes the boxes spatially. The `return_position` falls inside the region's own boxes for only 18 of the 183, so it is not the region position.
 - **The return point.** `return_position_name` and `return_position` are `Region_Table`'s `ReturnPositionName` and `ReturnPositionX/Y/Z` (`_returnRegionName` and `_returnPosition` in the 2016 client). Grouping the records by the position gives 230 groups, and 214 of them share a single name: 90 regions point to `벨리아 마을` (Velia) at `(-1226, -7012, 81647)`, 107 to `하킨자 성전` (Hakinza Sanctuary), 81 to `알티노바` (Altinova). The name is often the territory capital or the `trade_origin_region_key` region, but matches neither consistently (463 and 470 of 1594, client 3458).
 - The node war regions are field regions plus a few castles and towns: each day from Sunday to Thursday lists one region from each of six territories, for example Sunday holds Forest of Plunder, Orc Camp, Quint Hill, Valencia Castle, Neruda Plain and Neftak Outpost.
-- Several flag bytes repeat `region_type` (see `unknown_13` .. `unknown_1a`), so they may be the client's per-type properties expanded into the record. The tail does the same for the two types past the enum: `unknown_tail_45` marks type 7 and `unknown_tail_46` type 8.
+- Several flag bytes repeat `region_type` (see [Town and War Flags](#town-and-war-flags)). The tail does the same for the two types past the enum: `is_pve_arena_zone` marks type 7 and `unknown_tail_46` type 8.
+- Earlier names: `conquest_siege_type` was `unknown_0b`, `is_village_war_zone` `unknown_15`, `is_king_or_lord_war_zone` `unknown_17`, `is_main_town` `unknown_18`, `is_minor_town` `unknown_19`, `is_main_or_minor_town` `unknown_1a`, `territory_center` `unknown_77` and the weather fields `unknown_99`, `unknown_ad` and `unknown_b1`. `unknown_1d` and `unknown_1f` are now `village_tax_level` and `village_tax_rate`, the u32[6] `unknown_b9` is now the six NPC keys, and `unknown_3a`, `unknown_42` and `unknown_52` are the skill levels. In the tail, `unknown_tail_11`, `_15`, `_17`, `_39`, `_3d`, `_45`, `_47`, `_55`, `_69` and `_7a` are the fields now at those offsets.
 - **Region buff skills.** `skill_no` applies by day and `night_skill_no` at night, each with its apply rate. On client 3464 the set records are: the Valencia desert regions with `40338` Debuff Desert Morning (rate `50000`) by day and `40339` Debuff Desert Evening (`45000`) at night; Mountain of Eternal Winter with `41517` (no LOC skill name) by day and `40339` at night; the Margoria regions and the Crow Merchants' Vessel with `40434` Summon Phantom Ship by day and night, plus `40452` Summon Margoria Grim Reaper in `skill_no_2`. The scale of the apply rates is not known.
 - **`is_not_dig` and the Shabby Shovel.** The Shabby Shovel (item `16139`, sold by the Valencia material vendors) says "You can dig the sand with this in the desert" and yields a Bag of Muddy Water (`6657`). Every `is_not_dig` region also has `is_desert` set, and all eight are enclosed or special spots inside the desert (temples, ruins, a mine, two jails, the Ibellab Oasis, Muiquun). So the flag likely turns off shovel digging where `is_desert` would allow it. Neither the client Lua nor the server code reads it, so this rests on the region list; see In-Game Checks.
-- **The siege block in the tail.** `max_participants`, the `siege_*` limits and `unknown_tail_11`, `_39`, `_3d`, `_55`, `_86`, `_9a` and `_a2` are filled only on the 63 node war regions and the four capitals Velia, Heidel, Altinova and Valencia City; every other region carries `FLT_MAX`, `0x7FFFFFFF` or `0` there, and `+0x4D` holds `658`; the parser leaves every `siege_*` limit `None` where `max_participants` is 0. The client reads the same limits per region through `ToClient_getLimitSiegeDDByRegionKey`, `...HitByRegionKey`, `...DVByRegionKey`, `...PVByRegionKey`, `...DVRateByRegionKey`, `...HitRateByRegionKey` and `...StunResistByRegionKey` (`panel_worldmap_nodetooltip_villagewar_all_1.luac`, `new_worldmap_territorytooltip.luac`), and the participant cap through `getMaxMemberAtSiege`.
+- **The siege block in the tail.** `max_participants`, the `siege_*` limits and `unknown_tail_86`, `_9a` and `_a2` are filled only on the 63 node war regions and the four capitals Velia, Heidel, Altinova and Valencia City; every other region carries `FLT_MAX`, `0x7FFFFFFF` or `0` there, and `+0x4D` holds `658`; the parser leaves every `siege_*` limit `None` where `max_participants` is 0. The client reads the same limits per region through `ToClient_getLimitSiegeDDByRegionKey`, `...HitByRegionKey`, `...DVByRegionKey`, `...PVByRegionKey`, `...DVRateByRegionKey`, `...HitRateByRegionKey` and `...StunResistByRegionKey` (`panel_worldmap_nodetooltip_villagewar_all_1.luac`, `new_worldmap_territorytooltip.luac`), and the participant cap through `getMaxMemberAtSiege`.
 - **How the limit fields were mapped.** The node war regions use five fixed limit sets:
 
   | AP   | DR   | Evasion | Accuracy | DR rate | Acc. / eva. rate | Resistance |
@@ -1012,25 +1097,21 @@ Several values the node tooltip shows are not in this file, or differ from it:
 
 The remaining tooltip limits may be among the unnamed tail values of [`siegeterritoryoptionstaticstatus.bss`](siegeterritoryoptionstaticstatus_bss.md).
 
-### Max war heroes
-
-Every node tooltip shows 3 max war heroes. `unknown_tail_15` is `3` on every node war region and `5` elsewhere, which makes it the only candidate, but a node with a different hero count is needed to confirm it.
-
-### Accuracy rate or evasion rate
-
-`unknown_tail_11` and `unknown_tail_55` are the accuracy rate and evasion rate limits, but they hold the same value in every set, so which offset is which cannot be told from the data. A patch that gives the two different values, checked against a node tooltip, would settle it. The client 1784 sheets do not settle it either: they match the two offsets to `SiegeMaxHitRate` and `SiegeMaxDVRate`, which are equal in all 82 `SiegeOptionRegion` rows (Field Names).
-
 ### Other tail fields
 
-`unknown_tail_47` (`10011`), `unknown_tail_89` (`10`) and `unknown_tail_91` (`49`) are constant across the node war regions; `unknown_tail_86` (`0`, `5`, `15`) follows the territory pairs (see Notes) and `unknown_tail_9a` / `unknown_tail_a2` (silver-sized amounts) vary by node. `unknown_tail_39` repeats `siege_ap_limit` and `unknown_tail_3d` is `100000000` on every siege region; both may be limits the current node wars do not use. `unknown_tail_7a` is a world position. None of these has a name in the client yet. On client 1784 a private server's sheets match `unknown_tail_39`, `unknown_tail_3d` and `unknown_tail_7a` to columns (`SiegeMaxDD`, `SiegeShipMaxDD`, `SiegeFreecamPosition`, see Field Names), but none of them matches on the live client.
+`unknown_tail_89` (`10`) and `unknown_tail_91` (`49`) are constant across the node war regions. `unknown_tail_86` (`0`, `5`, `15`) follows the territory pairs (see Notes) and `unknown_tail_9a` / `unknown_tail_a2` (silver-sized amounts) vary by node. Client 1784 does not have any of them. `unknown_tail_41` is always `0`, and no client getter reads `unknown_tail_46`.
 
 ### Town and War Flags
 
-`unknown_13` .. `unknown_1a` have no `Region_Table` column. The 2016 `gc::RegionInfo` has seven computed flags at this place: `_isKingWarZoneOnly`, `_isLordWarZoneOnly`, `_isVillageWarZone`, `_isKingOrLordWarZone`, `_isMainTown`, `_isMinorTown` and `_isMainOrMinorTown`. That fits what the bytes hold (`0x13` on Siege and CastleInSiege, `0x14` on Fortress, `0x18` to `0x1A` on the towns), but this file has eight bytes for the seven, so which one is new is open. The client Lua reads `isVillageWarZone` and `isKingOrLordWarZone`.
+The 2016 `gc::RegionInfo` has seven flags at this place: `_isKingWarZoneOnly`, `_isLordWarZoneOnly`, `_isVillageWarZone`, `_isKingOrLordWarZone`, `_isMainTown`, `_isMinorTown` and `_isMainOrMinorTown`. Client 1784 has the same seven, and its Lua getters name the last five. `unknown_13` and `unknown_14` fit the first two (region types Siege and CastleInSiege, and Fortress), but no getter reads them. Layout 2 adds `unknown_16`, which marks the node war regions with `conquest_siege_type` `4`.
+
+### Which nodes does `territory_center` count?
+
+On client 1784 the rule in [Territory Center](#territory-center) misses the stored position of Calpheon City by 332 units, Velia by 4,785 and Port Ratt by 14,117. Velia and Port Ratt have the sea nodes, so the set of nodes counted there most likely differs.
 
 ### Remaining Unknown Head Fields
 
-`unknown_0b`, `unknown_1d`, `unknown_1f`, `unknown_20`, `unknown_3a`, `unknown_42`, `unknown_52`, `unknown_77`, `unknown_95`, `unknown_99`, `unknown_ad`, `unknown_b1`, `unknown_b5` and `unknown_b9` match no `Region_Table` column. `unknown_0b` (`3` on the capitals) does not match `VillageTaxLevel` either. `unknown_99` holds five values that look like `Temperature`, `Humility`, `WindDir`, `OilRate` and `WaterRate` (Velia `45, 38, 0, 55, 0.6`), but on client 1784 its first value equals `Temperature` on only 78 of 1,062 rows. `unknown_77` is none of the three points `EscapePoint`, `RevivePoint` and `TownPoint`.
+`unknown_20`, `unknown_95`, `unknown_b5`, the u16 after each NPC key and the last value of `unknown_b8` (`257`) have no confirmed name.
 
 ## In-Game Checks
 

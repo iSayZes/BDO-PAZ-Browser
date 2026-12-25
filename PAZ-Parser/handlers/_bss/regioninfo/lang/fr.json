@@ -15,11 +15,14 @@
     "returnPoint": "Point de retour",
     "guildWharfManager": "Boute-à-port de guilde",
     "maxParticipants": "Participants max.",
+    "maxWarHeroes": "Mercenaires d'élite max.",
     "apLimit": "PA max.",
     "drLimit": "Réduction des dégâts max.",
     "accuracyLimit": "Précision max.",
     "evasionLimit": "Esquive max.",
     "drRateLimit": "Taux de réduction des dégâts max.",
+    "accuracyRateLimit": "Taux de précision max.",
+    "evasionRateLimit": "Taux d'esquive max.",
     "resistanceLimit": "Résistance max."
   },
   "meta": {

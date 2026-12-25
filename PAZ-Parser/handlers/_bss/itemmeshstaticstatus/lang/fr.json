@@ -5,6 +5,7 @@
     "model": "Modèle",
     "effectFile": "Fichier d'effet",
     "weaponMaterial": "Matériau d'arme",
+    "weaponMaterialConvert": "Clé de conversion du matériau d'arme",
     "armorMaterial": "Matériau d'armure",
     "adult": "Adulte",
     "effectsChange": "Changement d'effet"

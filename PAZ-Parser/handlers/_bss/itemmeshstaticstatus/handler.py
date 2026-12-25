@@ -17,7 +17,13 @@ from .parser import FILE_NAME, KEY_FIELD, parse_itemmesh_records
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
-_NUMBER_FIELDS = ("weapon_material", "armor_material", "adult", "effects_change_type")
+_NUMBER_FIELDS = (
+    "weapon_material",
+    "weapon_material_convert_key",
+    "armor_material",
+    "adult",
+    "effects_change_type",
+)
 
 
 def _with_items(record: dict) -> dict:
@@ -40,6 +46,7 @@ class ItemMeshStaticStatusBssHandler(RowTableHandler):
             Column(labels["model"], sort_key="mesh_file"),
             Column(labels["effectFile"], sort_key="effect_file"),
             Column(labels["weaponMaterial"], "num", sort_key="weapon_material"),
+            Column(labels["weaponMaterialConvert"], "num", sort_key="weapon_material_convert_key"),
             Column(labels["armorMaterial"], "num", sort_key="armor_material"),
             Column(labels["adult"], "num", sort_key="adult"),
             Column(labels["effectsChange"], "num", sort_key="effects_change_type"),

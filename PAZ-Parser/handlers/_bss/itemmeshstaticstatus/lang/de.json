@@ -5,6 +5,7 @@
     "model": "Modell",
     "effectFile": "Effektdatei",
     "weaponMaterial": "Waffenmaterial",
+    "weaponMaterialConvert": "Waffenmaterial-Umwandlungsschlüssel",
     "armorMaterial": "Rüstungsmaterial",
     "adult": "Ab 18",
     "effectsChange": "Effektwechsel"

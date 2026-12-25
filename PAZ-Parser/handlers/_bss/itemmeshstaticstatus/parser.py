@@ -2,8 +2,8 @@
 
     u32 row_count | row_count x Row
     Row: str8 mesh_file | str8 effect_file | u64 unknown_effect_file_00
-    | u32 mesh_key | u8 weapon_material | u8 unknown_effect_file_0d
-    | u8 armor_material | u8 adult | u8 effects_change_type
+    | u32 mesh_key | u8 weapon_material
+    | u8 weapon_material_convert_key | u8 armor_material | u8 adult | u8 effects_change_type
 
 No PABR magic and no string table. `mesh_key` is the `item_mesh_key` of
 the itemenchant.dbss class entries, `mesh_file` a `.pac` path under
@@ -26,7 +26,7 @@ _TAIL_FIELDS = (
     "unknown_effect_file_00",
     KEY_FIELD,
     "weapon_material",
-    "unknown_effect_file_0d",
+    "weapon_material_convert_key",
     "armor_material",
     "adult",
     "effects_change_type",

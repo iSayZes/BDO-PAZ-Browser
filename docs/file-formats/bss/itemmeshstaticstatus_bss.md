@@ -17,18 +17,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes     | Records    | Row bytes                |
 | ------ | -------------- | -------------------------- | --------- | ---------- | ------------------------ |
-| 2      | 3387 and later | `itemmeshstaticstatus.bss` | 2,104,179 | 25,749 Row | 71 to 108, 82 on average |
+| 2      | 3387 and later | `itemmeshstaticstatus.bss` | 2,115,511 | 25,889 Row | 71 to 108, 82 on average |
 | 1      | 3052 to 3381   | `itemmeshstaticstatus.bss` | 1,951,696 | 24,466 Row | 69 to 106, 80 on average |
 
 | Layout | File                       | Known               | Unknown           |
 | ------ | -------------------------- | ------------------- | ----------------- |
-| 2      | `itemmeshstaticstatus.bss` | 1,872,438 B (89.0%) | 231,741 B (11.0%) |
+| 2      | `itemmeshstaticstatus.bss` | 1,908,399 B (90.2%) | 207,112 B (9.8%)  |
 | 1      | `itemmeshstaticstatus.bss` | 1,755,968 B (90.0%) | 195,728 B (10.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 2 | `fef844ec7ef7`  |
 | 3483   | Layout 2 | `557604698418`  |
 | 3482   | Layout 2 | `557604698418`  |
 | 3474   | Layout 2 | `557604698418`  |
@@ -527,14 +528,14 @@ All multi-byte values are little-endian.
 | `effect_file+0x00`     | u64  | unknown_effect_file_00 | `0` on every row (client 3483)                                                            |
 | `effect_file+0x08`     | u32  | mesh_key               | Item mesh key, unique per row; the `item_mesh_key` of `itemenchant.dbss`                  |
 | `effect_file+0x0C`     | u8   | weapon_material        | Weapon material; set only on `weapon/` meshes (see Materials)                             |
-| `effect_file+0x0D`     | u8   | unknown_effect_file_0d | `1` on 11 rows, `0` on the rest (client 3483)                                             |
+| `effect_file+0x0D`     | u8   | weapon_material_convert_key | `1` on 11 rows, `0` on the rest (clients 3483 and 3537)                              |
 | `effect_file+0x0E`     | u8   | armor_material         | Armor material; also set on shields (see Materials)                                       |
 | `effect_file+0x0F`     | u8   | adult                  | Age rating: `0` all ages, `1` age 19 and over (see Field Names)                           |
 | `effect_file+0x10`     | u8   | effects_change_type    | `1` when `itemeffectchange.dbss` has a model per enhancement level for the mesh, else `0` |
 
 ## Layout 1
 
-The row has no `weapon_material` and no `unknown_effect_file_0d`. Only the
+The row has no `weapon_material` and no `weapon_material_convert_key`. Only the
 Row differs from Layout 2.
 
 ### Row (variable: 31 bytes + mesh and effect file text)
@@ -588,6 +589,15 @@ and two more numbers, `WeaponMaterialConvertKey` and
 `IsDevelopingContents`, both `0` on every sheet row. Neither bone column
 has a non-empty match in the file.
 
+The values cannot place `weapon_material_convert_key`, so its name comes from
+the game code of client 1784: the loader of the sheet stores
+`WeaponMaterialConvertKey` between `WeaponMaterial` and `ArmorMaterial`, and
+the reader of `itemmesh.dbss` fills the same place from the byte between the
+two materials. The byte sits between them here too. The developer comment
+calls it the key of the weapon draw sound. It is `1` on the 11 upper-body
+meshes with keys `44622`, `44625`, `44628`, `44631`, `44635`, `44639`,
+`44643`, `44649`, `44653`, `44657` and `44661` (client 3537).
+
 ## Materials
 
 The values of client 3483, with the model folders that hold most of each.
@@ -637,30 +647,20 @@ and `4_riding/` mesh and 1,746 of the 4,291 `weapon/` meshes.
   to `16821877`.
 - Client 1784 has no `itemmeshstaticstatus.bss`. It holds the table as
   `itemmesh.dbss` with the index `itemmeshoffset.dbss`: a u16 key before
-  the path, `weapon_material`, a byte that is `0` on every row,
-  `armor_material`, the `effect_file` string, `adult` and
+  the path, `weapon_material`, `weapon_material_convert_key` (`0` on every
+  row), `armor_material`, the `effect_file` string, `adult` and
   `effects_change_type`. It has no `unknown_effect_file_00`.
 - The handler (`_bss/itemmeshstaticstatus/`) shows one row per mesh: the
   key, the items that wear it (from the `MESH_KEY_ITEMS` lookup index), the
-  model path, the effect file and the four numbers.
+  model path, the effect file and the five numbers.
 
 ## Open Questions
 
 ### What `unknown_effect_file_00` Holds
 
 The eight bytes after `effect_file` are `0` on every row of clients 3052,
-3381 and 3483, and client 1784's `itemmesh.dbss` has nothing in their
-place. They may be the u64 count of a third string, such as one of the sheet's `BoneName` or
-`BoneFileName` columns left empty in the client build; a row with a
-non-zero value would tell.
-
-### What `unknown_effect_file_0d` Holds
-
-The byte between `weapon_material` and `armor_material` is `1` on the 11
-upper-body meshes with keys `44622` to `44661` (`pkow_00_ub_0267.pac`,
-`pqw_10_ub_0007.pac` and others) and `0` on every other row. Client 1784
-has a byte in the same place that is `0` on every row. The sheet columns
-that are not matched yet, `WeaponMaterialConvertKey` (the developer comment
-calls it the key of the weapon draw sound) and `IsDevelopingContents`
-(`1` hides content still in development), are both `0` on every sheet
-row, so neither can be matched by value.
+3381, 3483 and 3537, and client 1784's `itemmesh.dbss` has nothing in their
+place. They are most likely one u64 and not the count of a third string: in
+the game code of client 1784 the mesh record has a u64 right after the effect
+file string, which the code only sets to `0`, and no third string there. What
+the u64 is for is open.

@@ -5,6 +5,7 @@
     "model": "모델",
     "effectFile": "이펙트 파일",
     "weaponMaterial": "무기 재질",
+    "weaponMaterialConvert": "무기 재질 변환 키",
     "armorMaterial": "방어구 재질",
     "adult": "성인",
     "effectsChange": "이펙트 변경"

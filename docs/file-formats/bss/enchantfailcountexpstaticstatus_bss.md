@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `0837094b2ea7`  |
 | 3483   | Layout 2             | `0837094b2ea7`  |
 | 3482   | Layout 2             | `0837094b2ea7`  |
 | 3474   | Layout 2             | `0837094b2ea7`  |
@@ -594,8 +595,8 @@ The entry is unaligned: `unknown_01` starts at an odd offset.
 On client 3474 every record holds the same nine (`fairy_feed_key`,
 `enchant_level`) pairs, in the order of the nine entries of
 `fairyfeedenchantfailcount.bss`. For each pair, `unknown_01` is non-zero
-exactly when `stack` is at least that entry's `feed_value` and below its
-`equip_exp`: 0 misses over the 3,600 values. Within a range the value never
+exactly when `stack` is at least that entry's `start_stack` and below its
+`end_stack`: 0 misses over the 3,600 values. Within a range the value never
 rises as `stack` rises. Keys 1 and 2 hold the same values at every stack.
 
 | `stack` (client 3474) | Key 1, 2 TET | Key 1, 2 PEN | Key 3 | Key 4 | Key 5 | Key 6 | Key 7 |
@@ -621,11 +622,10 @@ values directly.
 
 ## Field Names
 
-The server dump of a private server on client 1784
-(`Instance_dumpFull.exe`) inserts this table's rows into
-`EnchantFailCountExpStaticStatusManager` at VA `0x140b70a20`, which logs
-"Insert Fail Stack(%#) , NeedExp(%#)". The `FairyFeed_Range` sheet of the
-same server's `DataSheets.bexcel` has the columns `Stack` and `StackExp`:
+The server code of a private server on client 1784 loads this table into
+`EnchantFailCountExpStaticStatusManager` and logs "Insert Fail Stack(%#) ,
+NeedExp(%#)". The `FairyFeed_Range` sheet of the same server's
+`DataSheets.bexcel` has the columns `Stack` and `StackExp`:
 the client 1784 `.dbss` matches it on 251 of 251 rows, both columns.
 
 On client 3474 the record key is again a u64 stack, 0 to 399, so it keeps

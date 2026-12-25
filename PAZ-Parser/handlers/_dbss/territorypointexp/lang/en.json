@@ -1,0 +1,19 @@
+{
+  "columns": {
+    "territoryKey": "Territory Key",
+    "territory": "Territory",
+    "exploreLevels": "Contribution Points: EXP to Next Point",
+    "supportLevels": "Support Points: EXP to Next Point"
+  },
+  "offsetColumns": {
+    "territoryKey": "Territory Key",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "cells": {
+    "level": "{points}: {exp} EXP"
+  },
+  "meta": {
+    "count": "{count} territories"
+  }
+}

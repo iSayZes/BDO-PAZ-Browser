@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "mainId": "메인 ID",
+    "subId": "서브 ID",
+    "icon": "아이콘",
+    "title": "제목",
+    "type": "종류"
+  },
+  "meta": {
+    "count": "의뢰 {count}개"
+  }
+}

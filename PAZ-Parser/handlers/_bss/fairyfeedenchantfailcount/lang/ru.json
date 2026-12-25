@@ -3,9 +3,17 @@
     "fairyFeedKey": "Ключ кормления",
     "enchantLevel": "Уровень усиления",
     "feedValue": "Значение кормления",
-    "equipExp": "Опыт снаряжения"
+    "equipExp": "Опыт снаряжения",
+    "startStack": "Начальный стек",
+    "endStack": "Конечный стек"
+  },
+  "offsetColumns": {
+    "fairyFeedKey": "Ключ кормления",
+    "enchantLevel": "Уровень усиления",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
   },
   "meta": {
-    "count": "Значений: {count} · записей: {record_count}"
+    "count": "Записей: {count} · ключей кормления: {key_count}"
   }
 }

@@ -1,8 +1,9 @@
 """The quest reward entry and the reward group around it.
 
-`quest.dbss`, `challenge.dbss`, `guildquest.dbss`, `growthpasscategory.dbss`
-and `moonblessingss.dbss` store the same entry. It opens with the 2016
-`gc::QuestRewardElement` members, byte-packed with the pointer dropped:
+`quest.dbss`, `challenge.dbss`, `guildquest.dbss`, `growthpasscategory.dbss`,
+`growthpasstotalreward.dbss` and `moonblessingss.dbss` store the same entry.
+It opens with the 2016 `gc::QuestRewardElement` members, byte-packed with the
+pointer dropped:
 
     u32 reward_type | i64 experience | i32 skill_experience
     | i32 product_experience | u8 life_experience_type | i32 life_experience

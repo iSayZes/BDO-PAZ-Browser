@@ -846,7 +846,9 @@ start of every fixed-size row, raising when the rows do not end where the string
 table starts; `check_rows_end(data, rows_end, what)` does that last check for
 records walked by hand; `u32_rows(data, file_name)` returns the values of a file
 whose rows are one u32 each; `checked_string_table_start(data, file_name)` returns the
-bound for a variable-size walk; `check_pabr(data, file_name)` checks the magic only.
+bound for a variable-size walk; `read_pabr_records(data, read_row, file_name)` does
+that walk, reading each row from one `RecordReader` (`_dbss/growthpasstotalreward/`);
+`check_pabr(data, file_name)` checks the magic only.
 
 Example:
 

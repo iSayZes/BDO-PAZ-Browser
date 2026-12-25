@@ -25,6 +25,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3537   | Layout 1 | `e8d56e6b50ee`  |
 | 3483   | Layout 1 | `e8d56e6b50ee`  |
 | 3482   | Layout 1 | `e8d56e6b50ee`  |
 | 3474   | Layout 1 | `e8d56e6b50ee`  |
@@ -554,6 +555,7 @@ four bytes of `exp` are 0 in every row.
   before, and call 600+ the "practical maximum limit". The rows at 525 to
   600 are 1.6x the row before on client 3464. The same notes say the 500 to
   525 band costs the same total EXP as the old single step from 500 to 501.
-- Client 3464 has no `explorepointexperience.bss` without `new`; this is the
-  only contribution EXP table in the PAZ index, so a file of the old name is
-  not read by the current client.
+- Up to client 2575 the table is
+  [`explorepointexperience.dbss`](../dbss/explorepointexperience_dbss.md),
+  with one curve per territory. The 20 rows of this file on client 2583 equal
+  the 20 levels of its territory 0 (Balenos) on client 2575.

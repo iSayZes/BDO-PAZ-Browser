@@ -1,0 +1,19 @@
+{
+  "columns": {
+    "territoryKey": "Ключ территории",
+    "territory": "Территория",
+    "exploreLevels": "Очки влияния: опыт до след. очка",
+    "supportLevels": "Очки поддержки: опыт до след. очка"
+  },
+  "offsetColumns": {
+    "territoryKey": "Ключ территории",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "cells": {
+    "level": "{points}: {exp} опыта"
+  },
+  "meta": {
+    "count": "Территорий: {count}"
+  }
+}

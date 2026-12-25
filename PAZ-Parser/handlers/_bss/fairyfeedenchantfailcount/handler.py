@@ -1,41 +1,68 @@
-"""fairyfeedenchantfailcount.bss parsed preview handler."""
+"""fairyfeedenchantfailcount.bss preview handler, also for the `.dbss` form older clients ship."""
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from bdo_models import PazEntry
-from bdo_preview import PreviewHandler
-
 from _common.enchant_level import enchant_level_text
-from _common.html import Column, e, sort_keys, table
+from _common.html import Column, e, table
 from _common.lang import handler_text, load_handler_strings
-from .parser import parse_fairyfeedenchantfailcount_records
+from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, size_column
+from _common.row_table import ERROR_FIELD, RowTableHandler
+from .parser import (
+    VALUE_FIELDS,
+    parse_fairyfeedenchantfailcount_records,
+    parse_fairyfeedenchantfailcountoffset_records,
+)
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+_VALUE_LABELS = {
+    "feed_value": "feedValue",
+    "equip_exp": "equipExp",
+    "start_stack": "startStack",
+    "end_stack": "endStack",
+}
 
 
-class FairyFeedEnchantFailCountBssHandler(PreviewHandler):
-    def _columns(self) -> list[Column]:
-        cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
+def fairy_feed_enchant_fail_count_offset_handler() -> OffsetTableHandler:
+    return OffsetTableHandler(
+        _LANG_DIR,
+        [
+            OffsetColumn("fairy_feed_key", "fairyFeedKey"),
+            OffsetColumn("enchant_level", "enchantLevel"),
+            offset_column("data_offset", "dataOffset"),
+            size_column("data_size", "size"),
+        ],
+        parse_fairyfeedenchantfailcountoffset_records,
+    )
+
+
+class FairyFeedEnchantFailCountHandler(RowTableHandler):
+    """One row per feed key and enhancement level, with the value columns the file's client has."""
+
+    lang_dir = _LANG_DIR
+
+    def __init__(self, file_name: str) -> None:
+        self.file_name = file_name
+
+    def columns(self, labels: Mapping[str, str], values: Sequence[str] = VALUE_FIELDS) -> list[Column]:
         return [
-            Column(cols["fairyFeedKey"], "num", sort_key="fairy_feed_key"),
+            Column(labels["fairyFeedKey"], "num", sort_key="fairy_feed_key"),
             # Sorts by level so TET and PEN keep game order.
-            Column(cols["enchantLevel"], sort_key="enchant_level"),
-            Column(cols["feedValue"], "num", sort_key="feed_value"),
-            Column(cols["equipExp"], "num", sort_key="equip_exp"),
+            Column(labels["enchantLevel"], sort_key="enchant_level"),
+            *(Column(labels[_VALUE_LABELS[field]], "num", sort_key=field) for field in values),
         ]
 
-    def sortable_fields(self) -> tuple[str, ...]:
-        return sort_keys(self._columns())
-
-    def get_records(
-        self,
-        data: bytes,
-        entry: PazEntry,
-        companions: dict[str, bytes],
-    ) -> list[dict]:
+    def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         return parse_fairyfeedenchantfailcount_records(data)
+
+    def cells(self, record: dict, values: Sequence[str] = VALUE_FIELDS) -> list[str]:
+        return [
+            e(record["fairy_feed_key"]),
+            e(enchant_level_text(record["enchant_level"]) or record["enchant_level"]),
+            *(e(f"{record[field]:,}") for field in values),
+        ]
 
     def render_records_page(
         self,
@@ -43,19 +70,13 @@ class FairyFeedEnchantFailCountBssHandler(PreviewHandler):
         page: int,
         page_size: int,
     ) -> str:
+        if records and ERROR_FIELD in records[0]:
+            return super().render_records_page(records, page, page_size)
+
+        # Every entry of a file has the same fields.
+        values = [field for field in VALUE_FIELDS if records and records[0][field] is not None]
         start = page * page_size
-        slice_ = records[start : start + page_size]
-        record_count = len({record["record"] for record in records})
-        meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records), record_count=record_count)
-
-        rows = [
-            [
-                e(record["fairy_feed_key"]),
-                e(enchant_level_text(record["enchant_level"]) or record["enchant_level"]),
-                e(f"{record['feed_value']:,}"),
-                e(f"{record['equip_exp']:,}"),
-            ]
-            for record in slice_
-        ]
-
-        return table(meta, self._columns(), rows)
+        rows = [self.cells(record, values) for record in records[start : start + page_size]]
+        key_count = len({record["fairy_feed_key"] for record in records})
+        meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records), key_count=key_count)
+        return table(meta, self.columns(load_handler_strings(self.lang, _LANG_DIR)["columns"], values), rows)

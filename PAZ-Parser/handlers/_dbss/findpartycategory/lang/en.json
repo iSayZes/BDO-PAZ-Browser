@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "categoryKey": "Category Key",
+    "name": "Name"
+  },
+  "offsetColumns": {
+    "categoryKey": "Category Key",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} categories"
+  }
+}

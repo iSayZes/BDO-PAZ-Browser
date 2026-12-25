@@ -10,6 +10,7 @@ from bdo_preview import set_handler_client
 from _common.client_versions import ClientRange, client_order, parse_with_layouts
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
 from _bss.audioinfo.parser import LAYOUTS as AUDIOINFO_LAYOUTS
+from _bss.autoquest.parser import LAYOUTS as AUTOQUEST_LAYOUTS
 from _bss.barter_normal.parser import LAYOUTS as BARTER_NORMAL_LAYOUTS
 from _bss.barter_special.parser import LAYOUTS as BARTER_SPECIAL_LAYOUTS
 from _bss.bartersubgroup.parser import LAYOUTS as BARTERSUBGROUP_LAYOUTS
@@ -26,6 +27,7 @@ from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAY
 from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
 from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
+from _bss.fairyfeedenchantfailcount.parser import LAYOUTS as FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS
 from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.instancedungeonskillinfo.parser import LAYOUTS as INSTANCEDUNGEONSKILLINFO_LAYOUTS
@@ -65,9 +67,11 @@ from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_
 from _dbss.enchantstaticstatus.parser import LAYOUTS as ENCHANTSTATICSTATUS_LAYOUTS
 from _dbss.familyskill.parser import LAYOUTS as FAMILYSKILL_LAYOUTS
 from _dbss.fieldboss.parser import LAYOUTS as FIELDBOSS_LAYOUTS
+from _dbss.findpartycategory.parser import LAYOUTS as FINDPARTYCATEGORY_LAYOUTS
 from _dbss.floatfishing.parser import LAYOUTS as FLOATFISHING_LAYOUTS
 from _dbss.form.parser import LAYOUTS as FORM_LAYOUTS
 from _dbss.growthpasscategory.parser import LAYOUTS as GROWTHPASSCATEGORY_LAYOUTS
+from _dbss.growthpasstotalreward.parser import LAYOUTS as GROWTHPASSTOTALREWARD_LAYOUTS
 from _dbss.guildmanufacture.parser import LAYOUTS as GUILDMANUFACTURE_LAYOUTS
 from _dbss.guildquest.parser import LAYOUTS as GUILDQUEST_LAYOUTS, parse_guildquest_records
 from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
@@ -99,6 +103,7 @@ from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUT
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
 from _dbss.skillawakeningability.parser import LAYOUTS as SKILLAWAKENINGABILITY_LAYOUTS
 from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
+from _dbss.territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
 from _dbss.weatheractor.parser import LAYOUTS as WEATHERACTOR_LAYOUTS
 from _dbss.worldmapdeco.parser import LAYOUTS as WORLDMAPDECO_LAYOUTS
@@ -123,6 +128,7 @@ _TRIED_LAYOUTS = (_TriedLayout(3, _LIVE), _TriedLayout(2, _OLD), _TriedLayout(1,
 _HANDLER_LAYOUTS = {
     "alchemystatdata.bss": ALCHEMY_MASTERY.layouts,
     "audioinfo.bss": AUDIOINFO_LAYOUTS,
+    "autoquest.bss": AUTOQUEST_LAYOUTS,
     "barter_normal.bss": BARTER_NORMAL_LAYOUTS,
     "barter_special.bss": BARTER_SPECIAL_LAYOUTS,
     "bartersubgroup.bss": BARTERSUBGROUP_LAYOUTS,
@@ -140,6 +146,7 @@ _HANDLER_LAYOUTS = {
     "encyclopedia.bss": ENCYCLOPEDIA_LAYOUTS,
     "experience.bss": EXPERIENCE_LAYOUTS,
     "exploration.bss": EXPLORATION_LAYOUTS,
+    "fairyfeedenchantfailcount.bss": FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS,
     "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
     "instancedungeonskillinfo.bss": INSTANCEDUNGEONSKILLINFO_LAYOUTS,
@@ -179,10 +186,13 @@ _HANDLER_LAYOUTS = {
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "enchantstaticstatus.dbss": ENCHANTSTATICSTATUS_LAYOUTS,
     "familyskill.dbss": FAMILYSKILL_LAYOUTS,
+    "explorepointexperience.dbss": EXPLORE_POINT.layouts,
     "fieldboss.dbss": FIELDBOSS_LAYOUTS,
+    "findpartymaincategory.dbss": FINDPARTYCATEGORY_LAYOUTS,
     "floatfishing.dbss": FLOATFISHING_LAYOUTS,
     "form.dbss": FORM_LAYOUTS,
     "growthpasscategory.dbss": GROWTHPASSCATEGORY_LAYOUTS,
+    "growthpasstotalreward.dbss": GROWTHPASSTOTALREWARD_LAYOUTS,
     "guildmanufacture.dbss": GUILDMANUFACTURE_LAYOUTS,
     "guildquest.dbss": GUILDQUEST_LAYOUTS,
     "houseinforeceipe.dbss": HOUSEINFORECEIPE_LAYOUTS,
@@ -213,6 +223,7 @@ _HANDLER_LAYOUTS = {
     "skill.dbss": SKILL_LAYOUTS,
     "skillawakeningability.dbss": SKILLAWAKENINGABILITY_LAYOUTS,
     "socialaction.dbss": SOCIALACTION_LAYOUTS,
+    "supportpointexperience.dbss": SUPPORT_POINT.layouts,
     "vehicleskillowner.dbss": VEHICLESKILLOWNER_LAYOUTS,
     "weatheractor.dbss": WEATHERACTOR_LAYOUTS,
     "worldmapdeco.dbss": WORLDMAPDECO_LAYOUTS,

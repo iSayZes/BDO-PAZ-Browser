@@ -3,9 +3,17 @@
     "fairyFeedKey": "Clave de alimentación",
     "enchantLevel": "Nivel de refuerzo",
     "feedValue": "Valor de alimentación",
-    "equipExp": "Exp. de equipo"
+    "equipExp": "Exp. de equipo",
+    "startStack": "Acumulación inicial",
+    "endStack": "Acumulación final"
+  },
+  "offsetColumns": {
+    "fairyFeedKey": "Clave de alimentación",
+    "enchantLevel": "Nivel de refuerzo",
+    "dataOffset": "Desplazamiento de datos",
+    "size": "Tamaño"
   },
   "meta": {
-    "count": "{count} entradas en {record_count} registros"
+    "count": "{count} entradas para {key_count} claves de alimentación"
   }
 }

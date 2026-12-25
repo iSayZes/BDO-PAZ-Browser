@@ -54,7 +54,7 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 0        | Item text, `str_id1` = item ID; see Type 0 below                                           |
 | 1        | Title names + requirements                                                                 |
 | 2        | Skill command text, `str_id1` = skill number; `str_id4=0` name, `1` and `2` key-binding combos |
-| 4        | Territory names                                                                            |
+| 4        | Territory names, `str_id1` = `explorepointexperience.dbss` territory_key 0 to 11 (`1` is `North Serendia Territory`) |
 | 5        | Buff descriptions, `str_id1` = `buff.dbss` buff_id; see Type 5 below                       |
 | 6        | Character names (NPCs, monsters, gathering nodes, objects, houses), `str_id1` = character ID; `str_id4=1` is a secondary label such as `<Open>` |
 | 7        | Zodiac sign data, `str_id1` = zodiac_id (1–12), `str_id4` selects sub-field                |
@@ -64,6 +64,7 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 11       | City names, with some node names mixed in                                                  |
 | 12       | Territory names, `str_id1` = territory 0 to 13; `str_id4=0` nation or realm, `1` territory; see Type 12 below |
 | 13       | Skill rank texts, `str_id1` = skill number, `str_id2` = level; English of the `skill.dbss` `description`, see Type 13 below |
+| 14       | Territory names, `str_id1` = `supportpointexperience.dbss` territory_key 0 to 11 (`1` is `Serendia Territory`) |
 | 15       | Emote/pose/placeable interaction names                                                     |
 | 16       | House/facility type names                                                                  |
 | 17       | Region names, `str_id1` = `region_key` from `regioninfo.bss`; the `plantworkerselect.bss` selection IDs and the towns of the `buff.dbss` worker contracts and storage expansions are region keys; see Type 17 below |

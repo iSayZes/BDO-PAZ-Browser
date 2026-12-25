@@ -12,7 +12,7 @@ from _common.icon_index import IconKind, icon_path
 from _common.lang import handler_text, load_handler_strings
 from _common.loc import is_loc_loaded
 from _common.pa_text import pa_cell, pa_fields
-from _common.quest.quest import quest_title_tagged
+from _common.quest.quest import pack_quest_id, quest_title_tagged
 from .links import LINKS_FIELD, cell_links, read_quest_links
 from .parser import parse_uigrowthpasslayout
 
@@ -45,7 +45,7 @@ CELL_TYPE_NAMES: dict[int, str] = {
 def _quest_fields(chain: int, quest: int, has_loc: bool) -> dict:
     if not chain:
         return {**pa_fields("title", ""), "packed_quest_id": None, "icon_path": ""}
-    packed = (quest << 16) | chain
+    packed = pack_quest_id(chain, quest)
     title = quest_title_tagged(chain, quest) if has_loc else ""
     return {**pa_fields("title", title), "packed_quest_id": packed, "icon_path": icon_path(IconKind.QUEST, packed)}
 

@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "categoryKey": "Ключ категории",
+    "name": "Имя"
+  },
+  "offsetColumns": {
+    "categoryKey": "Ключ категории",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Категорий: {count}"
+  }
+}

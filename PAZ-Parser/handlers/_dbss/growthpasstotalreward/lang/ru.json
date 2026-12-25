@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "totalRewardKey": "Ключ награды",
+    "totalClearCount": "Выполнено заданий",
+    "rewards": "Награды",
+    "rewardSellPrice": "Цена продажи наград"
+  },
+  "meta": {
+    "count": "Общих наград: {count}"
+  }
+}

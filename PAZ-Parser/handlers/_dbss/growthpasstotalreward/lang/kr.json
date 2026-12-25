@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "totalRewardKey": "보상 키",
+    "totalClearCount": "완료 의뢰 수",
+    "rewards": "보상",
+    "rewardSellPrice": "보상 판매가"
+  },
+  "meta": {
+    "count": "누적 보상 {count}개"
+  }
+}

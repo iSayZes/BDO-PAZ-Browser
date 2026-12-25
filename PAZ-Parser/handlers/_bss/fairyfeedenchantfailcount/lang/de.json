@@ -3,9 +3,17 @@
     "fairyFeedKey": "Fütterungsschlüssel",
     "enchantLevel": "Verstärkungsstufe",
     "feedValue": "Fütterungswert",
-    "equipExp": "Ausrüstungs-EP"
+    "equipExp": "Ausrüstungs-EP",
+    "startStack": "Startstapel",
+    "endStack": "Endstapel"
+  },
+  "offsetColumns": {
+    "fairyFeedKey": "Fütterungsschlüssel",
+    "enchantLevel": "Verstärkungsstufe",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
   },
   "meta": {
-    "count": "{count} Einträge in {record_count} Datensätzen"
+    "count": "{count} Einträge für {key_count} Fütterungsschlüssel"
   }
 }

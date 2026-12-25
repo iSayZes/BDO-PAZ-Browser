@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "totalRewardKey": "Reward Key",
+    "totalClearCount": "Completed Quests",
+    "rewards": "Rewards",
+    "rewardSellPrice": "Rewards Sell Price"
+  },
+  "meta": {
+    "count": "{count} total rewards"
+  }
+}

@@ -258,6 +258,11 @@ from .yachtnpcdiceinfo.handler import YachtNpcDiceInfoDbssHandler, yacht_npc_dic
 from .houseinfoviewposition.handler import HouseInfoViewPositionHandler, house_info_view_position_offset_handler
 from .mansiondata.handler import MansionDataHandler, mansion_data_offset_handler
 from .innstaticstatus.handler import InnStaticStatusHandler, inn_static_status_offset_handler
+from .findpartycategory.handler import FindPartyCategoryHandler, find_party_category_offset_handler
+from .findpartycategory.parser import MAIN_CATEGORY, SUB_CATEGORY
+from .growthpasstotalreward.handler import GrowthPassTotalRewardHandler
+from .territorypointexp.handler import TerritoryPointExpHandler, territory_point_exp_offset_handler
+from .territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
 from .houseworking.handler import HouseWorkingHandler, house_working_offset_handler
 from .interiorrelationpoint.handler import InteriorRelationPointHandler, interior_relation_point_offset_handler
 from .guildhouseinfo.handler import GuildHouseInfoHandler, guild_house_info_offset_handler
@@ -438,6 +443,7 @@ def register_dbss_handlers() -> None:
     register_handler("guaranteeenchantss.dbss", GuaranteeEnchantHandler())
     register_handler("growthpasscategoryoffset.dbss", growth_pass_category_offset_handler())
     register_handler("growthpasscategory.dbss", GrowthPassCategoryHandler())
+    register_handler("growthpasstotalreward.dbss", GrowthPassTotalRewardHandler())
     register_handler("growthpasspointshopoffset.dbss", growth_pass_point_shop_offset_handler())
     register_handler("growthpasspointshop.dbss", GrowthPassPointShopHandler())
     register_handler("producttooloffset.dbss", product_tool_offset_handler())
@@ -643,6 +649,15 @@ def register_dbss_handlers() -> None:
     register_handler("mansiondata.dbss", MansionDataHandler())
     register_handler("innstaticstatusoffset.dbss", inn_static_status_offset_handler())
     register_handler("innstaticstatus.dbss", InnStaticStatusHandler())
+    # Clients up to 1246 ship the territory tables as `.bss`, clients up to 1261 the party finder ones.
+    for point_table in (EXPLORE_POINT, SUPPORT_POINT):
+        register_handler(point_table.old_file_name, TerritoryPointExpHandler(point_table))
+        register_handler(point_table.file_name, TerritoryPointExpHandler(point_table))
+        register_handler(point_table.offset_file, territory_point_exp_offset_handler())
+    for category in (MAIN_CATEGORY, SUB_CATEGORY):
+        for file_name in (f"{category}.bss", f"{category}.dbss"):
+            register_handler(file_name, FindPartyCategoryHandler(file_name))
+        register_handler(f"{category}offset.dbss", find_party_category_offset_handler())
     register_handler("houseworkingoffset.dbss", house_working_offset_handler())
     register_handler("houseworking.dbss", HouseWorkingHandler())
     register_handler("interiorrelationpointoffset.dbss", interior_relation_point_offset_handler())

@@ -9,6 +9,7 @@ from .allquestlist.handler import AllQuestListBssHandler
 from .allquestlist.olvia_academy import LIST_PLACES as OLVIA_LIST_PLACES
 from .abyssoneaudioinfo.handler import AbyssOneAudioInfoBssHandler
 from .audioinfo.handler import AudioInfoBssHandler
+from .autoquest.handler import AutoQuestBssHandler
 from .autoseasonclosechangeitemstaticstatus.handler import AutoSeasonCloseChangeItemHandler
 from .barter_normal.handler import BarterNormalBssHandler
 from .barter_npclist.handler import BarterNpcListBssHandler
@@ -61,7 +62,8 @@ from .explorepointexperiencenew.handler import ExplorePointExperienceBssHandler
 from .familyskillcommon.handler import FamilySkillCommonBssHandler
 from .fairyequipskill.handler import FairyEquipSkillBssHandler
 from .fairyfeedenchantfailcount.handler import (
-    FairyFeedEnchantFailCountBssHandler,
+    FairyFeedEnchantFailCountHandler,
+    fairy_feed_enchant_fail_count_offset_handler,
 )
 from .fairyupgraderate.handler import FairyUpgradeRateBssHandler
 from .feverquestdatatable.handler import FeverQuestDataTableBssHandler
@@ -279,6 +281,7 @@ def register_bss_handlers() -> None:
     register_handler("buffitemautousestaticstatus.bss", BuffItemAutoUseBssHandler())
     register_handler("buffsimply.bss", BuffSimplyBssHandler())
     register_handler("buildingsource.bss", BuildingSourceBssHandler())
+    register_handler("autoquest.bss", AutoQuestBssHandler())
     register_handler("autoseasonclosechangeitemstaticstatus.bss", AutoSeasonCloseChangeItemHandler())
     register_handler("carriagechar.bss", CarriageCharBssHandler())
     register_handler("challengerewardlist.bss", ChallengeRewardListHandler())
@@ -320,10 +323,9 @@ def register_bss_handlers() -> None:
     register_handler("explorepointexperiencenew.bss", ExplorePointExperienceBssHandler())
     register_handler("familyskillcommon.bss", FamilySkillCommonBssHandler())
     register_handler("fairyequipskill.bss", FairyEquipSkillBssHandler())
-    register_handler(
-        "fairyfeedenchantfailcount.bss",
-        FairyFeedEnchantFailCountBssHandler(),
-    )
+    for file_name in ("fairyfeedenchantfailcount.bss", "fairyfeedenchantfailcount.dbss"):
+        register_handler(file_name, FairyFeedEnchantFailCountHandler(file_name))
+    register_handler("fairyfeedenchantfailcountoffset.dbss", fairy_feed_enchant_fail_count_offset_handler())
     register_handler("fairyupgraderate.bss", FairyUpgradeRateBssHandler())
     register_handler("feverquestdatatable.bss", FeverQuestDataTableBssHandler())
     register_handler("fevertimeskill.bss", FeverTimeSkillBssHandler())

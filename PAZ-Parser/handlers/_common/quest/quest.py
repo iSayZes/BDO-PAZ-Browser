@@ -15,6 +15,11 @@ def split_packed_quest_id(packed_quest_id: int) -> tuple[int, int]:
     return packed_quest_id & _QUEST_CHAIN_MASK, packed_quest_id >> _QUEST_ID_SHIFT
 
 
+def pack_quest_id(quest_chain_id: int, quest_id: int) -> int:
+    """The packed quest ID of a chain and a quest, the reverse of `split_packed_quest_id()`."""
+    return quest_id << _QUEST_ID_SHIFT | quest_chain_id
+
+
 def quest_text_tagged(str_id1: int, str_id2: int, str_id4: int = 0) -> str:
     """One LOC type 18 text with its PA tags and TextBind placeholders filled
     (`loc_lookup()` fills them), or ''.

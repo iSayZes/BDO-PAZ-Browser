@@ -29,6 +29,15 @@ _DEFENSE_LANES = (
     (14.0, 29.0, 33.5, 4.0),
 )
 
+# Kzarka Gauntlet PRI has no ranged AP. The magic lane is changed so all three
+# differ and its middle ends in .5.
+_ADDED_DAMAGE_LANES = (10.0, 0.0, 1.0)
+_AP_MIN_LANES = (96.0, 0.0, 28.0)
+_AP_MAX_LANES = (100.0, 0.0, 33.0)
+_AP_DISPLAY_LANES = (98.0, 0.0, 30.5)
+_DICE_LANES = ("1D5+85", "1D1-1", "1D6+26")
+_ACCURACY_LANES = (20.0, 0.0, 21.0)
+
 
 def _str16(text: str) -> bytes:
     return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
@@ -46,11 +55,12 @@ def _block(layout: int) -> bytes:
         struct.pack("<IBIQQQ8xII4xHHHBHf", _KZARKA_GAUNTLET, _PRI, _CONCENTRATED_BLACK_STONE, 1, 0, 11,
                     117_647, 0, _MAX_DURABILITY, 10, 10, 0, 0, 0.0)
         + struct.pack("<ifi", 0, 0.0, 0) + unknown_4e + struct.pack("<q8xB", 0, 2)
-        + struct.pack("<21f", *([0.0] * 3), *_HIDDEN_VALUES, *([0.0] * 15))
+        + struct.pack("<21f", *_ADDED_DAMAGE_LANES, *_HIDDEN_VALUES, *_AP_MIN_LANES, *_AP_MAX_LANES,
+                      *_AP_DISPLAY_LANES, *([0.0] * 6))
         + struct.pack("<I", 0)
         + _str16("") + _str16("ITEM_EFFECT();")
         + struct.pack("<BBII2Bx", 1, 3, 1_000_000, 700_000, 1, 0)
-        + (_str16("1D5+85") + struct.pack("<f", 0.0)) * 3
+        + b"".join(_str16(dice) + struct.pack("<f", value) for dice, value in zip(_DICE_LANES, _ACCURACY_LANES))
         + struct.pack("<12f", *(value for lane in _DEFENSE_LANES for value in lane))
         + (struct.pack("<I", 1_000_000) if layout == 1 else b"")
         + b"\xff" * 12
@@ -89,6 +99,24 @@ def test_defense_values_keep_each_lane(layout: int) -> None:
         lanes = tuple(record[f"{name}_{lane}"] for lane in ("melee", "ranged", "magic"))
         assert lanes == tuple(lane[slot] for lane in _DEFENSE_LANES)
         assert record[name] == round(max(lanes))
+
+
+@pytest.mark.parametrize("layout", sorted(_UNKNOWN_4E_SIZES))
+def test_attack_values_keep_each_lane(layout: int) -> None:
+    (record,) = parse_enchantstaticstatus_records(*_files(layout))
+
+    expected = {
+        "added_damage": _ADDED_DAMAGE_LANES,
+        "ap_min": _AP_MIN_LANES,
+        "ap_max": _AP_MAX_LANES,
+        "ap_display": _AP_DISPLAY_LANES,
+        "accuracy": _ACCURACY_LANES,
+        "dice": _DICE_LANES,
+    }
+    for name, lanes in expected.items():
+        assert tuple(record[f"{name}_{lane}"] for lane in ("melee", "ranged", "magic")) == lanes
+    for name in ("added_damage", "ap_min", "ap_max", "accuracy"):
+        assert record[name] == round(max(expected[name]))
 
 
 def test_only_layout_2_stores_is_cronable() -> None:

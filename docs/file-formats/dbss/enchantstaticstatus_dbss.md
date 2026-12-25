@@ -612,9 +612,9 @@ The seven lane stats, in order:
 | ----: | ------------- | ----- |
 | 0     | added_damage  | `AddedDDD`, `AddedRDD`, `AddedMDD`, added to the attack roll of that lane |
 | 1     | hidden values | Three single values, not one per lane, see below |
-| 2     | ap_min        | Lowest AP. No sheet column |
-| 3     | ap_max        | Highest AP. No sheet column |
-| 4     | ap_display    | `round((ap_min + ap_max) / 2)` in every lane of every block. The item's AP, which the game code adds to the player's AP |
+| 2     | ap_min        | Lowest AP, computed from the dice, see Attack Lanes. No sheet column |
+| 3     | ap_max        | Highest AP, computed from the dice, see Attack Lanes. No sheet column |
+| 4     | ap_display    | `(ap_min + ap_max) / 2`, not rounded, in every lane of every block. The item's AP, which the game code adds to the player's AP |
 | 5     | damage_reduction | Equals the tail's `DPV` (lane value 2) in every block |
 | 6     | evasion       | Equals the tail's `DDV` (lane value 0) in every block. The game code adds lane stats 5 and 6 into the player's DP |
 
@@ -633,7 +633,7 @@ table.
 
 A weapon fills the lanes it attacks with (Kzarka Gauntlet melee and magic, a
 bow ranged); accessories fill all three alike. The table shows the highest
-lane. The per-lane fields are under Defense Lanes.
+lane. The per-lane fields are under Attack Lanes and Defense Lanes.
 
 ### Lane Dice (variable: 12 bytes + dice text)
 
@@ -745,6 +745,42 @@ both layouts and leaves `is_cronable` empty on Layout 1.
 | `dice_accuracy+0x85`  | u8           | is_guild_rental         | Matches Layout 2's `is_guild_rental` on every block both clients share |
 | `dice_accuracy+0x86`  | u16          | need_perfect_enchant_stack | |
 | `dice_accuracy+0x88`  | bytes[2]     | unknown_aid_item_ids_04 |       |
+
+## Attack Lanes
+
+A hit uses the lane of its attack kind, so the highest lane is wrong for the
+other kinds. Blocks where at least one lane is not 0:
+
+| Value | Lanes differ, client 3537 | Lanes differ, client 1784 | Example (both clients), melee / ranged / magic |
+| ----- | ------------------------- | ------------------------- | ---------------------------------------------- |
+| added damage | 5,629 of 11,357 | 3,744 of 8,132 | enchant key 1001 level 0: 10 / 0 / 0 |
+| AP min and AP max | 12,386 of 19,355 | 10,268 of 15,540 | enchant key 3488 level 20: 126 / 0 / 126 and 128 / 0 / 128 |
+| accuracy | 7,492 of 12,582 | 6,061 of 9,856 | enchant key 1 level 0: 20 / 0 / 0 |
+
+`ap_min` and `ap_max` follow from the lane's dice text `nDs+m` and its added
+damage:
+
+```
+ap_min = n + m + added_damage
+ap_max = n * s + m + added_damage
+```
+
+This holds in every lane of every block on clients 3537 (100,599 lanes) and
+1784 (83,271 lanes). An empty lane has the dice `1D1-1`, which gives 0. The
+game code of client 1784 rolls `nDs+m` as one whole number from `n` to
+`n * s`, plus `m`. It does not add up `n` separate dice.
+
+`ap_display` is the exact middle of the two. It ends in `.5` on 3,825 blocks of
+client 3537 and 3,431 of client 1784 (enchant key 1 level 0: 26 and 33, stored
+`29.5`). The game code of client 1784 adds up the stored values of the worn
+items and cuts the total to a whole number, so rounding each item first gives a
+wrong AP.
+
+The parser returns every lane as stored, as `ap_min_melee`, `ap_min_ranged`,
+`ap_min_magic` and the same three for `ap_max`, `ap_display`, `accuracy`,
+`added_damage` and `dice`. The plain fields `ap_min`, `ap_max`, `accuracy` and
+`added_damage` hold the highest lane, rounded. `ap_display` and `dice` have no
+plain field.
 
 ## Defense Lanes
 
@@ -941,6 +977,8 @@ The names follow the `Enchant_Weapon`, `Enchant_Armor`, `Enchant_Accessory`, `En
 | `NeedPerfectEnchantStack` | `need_perfect_enchant_stack` | 7 of 7 |
 
 The rest of the gap between columns is later rebalancing; the file sets several flags on more blocks than the sheet (`is_cronable` on 610). `AdJustStrenght` and `AdJustSpeed` hold the same value on every row, so their order, and the all-zero `AdJustHealth` after them, follow the sheet's column order. The sheet's `ItemProtecter` (`45077` J's Hammer of Loyalty, `45078` J's Hammer of Precision and others) is one of the `aid_item_ids` on 401 of its 404 rows; the file lists up to three.
+
+Against the client 1784 file the same sheets agree lane by lane. `DHIT`, `RHIT` and `MHIT` equal the accuracy on all 18,856 non-zero cells, and `AddedDDD`, `AddedRDD` and `AddedMDD` equal lane stat 0 on 17,585 of 17,639. The other 54 are enchant keys 12193 to 12195, levels 0 to 5, where the file is 1 lower. The dice agree everywhere, except that 512 lanes have a plain `0` in the sheet and `1D1` in the file, which gives AP 1.
 
 Checked in the game code of client 1784: the loader of the `Enchant_*` sheets stores each column at a fixed place in the record, and the binary reader fills the same places in the order of Layout 1. That names lane stat 1 (`HiddenMonsterDDD`, `HiddenMonsterDPV`, `HiddenPcDDD`), the three reservation rates, the dice and accuracy columns of Lane Dice and the `defense` columns. Lane stats 2 to 6 have no sheet column and come from the file only. Layout 2 keeps the same fields in the same order, so the names carry over.
 

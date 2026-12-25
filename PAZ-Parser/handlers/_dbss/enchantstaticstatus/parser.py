@@ -15,6 +15,7 @@ Layouts and evidence are in docs/file-formats/dbss/enchantstaticstatus_dbss.md.
 from __future__ import annotations
 
 import struct
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from _common.client_versions import ClientRange, parse_with_layouts
@@ -43,7 +44,7 @@ _F32 = struct.Struct("<f")
 # Seven stats, three f32 each (melee, ranged, magic): added damage, the
 # hidden values, AP min, AP max, AP display, damage reduction, evasion.
 _LANE_STATS = struct.Struct("<21f")
-_ADDED_DAMAGE, _AP_MIN, _AP_MAX = 0, 2, 3
+_ADDED_DAMAGE, _AP_MIN, _AP_MAX, _AP_DISPLAY = 0, 2, 3, 4
 _LANES = 3
 # The attack kinds of the three lanes, in file order. Per-lane fields end in these.
 _LANE_NAMES = ("melee", "ranged", "magic")
@@ -169,34 +170,40 @@ def _read_header(
     }
 
 
-def _lane_max(values: tuple[float, ...], stat: int) -> int:
-    """The highest of a stat's three lanes, rounded; hybrids fill two lanes alike."""
-    return round(max(values[stat * _LANES:(stat + 1) * _LANES]))
+def _stat_lanes(lane_stats: tuple[float, ...], stat: int) -> tuple[float, ...]:
+    """The melee, ranged and magic value of one lane stat."""
+    return lane_stats[stat * _LANES:(stat + 1) * _LANES]
 
 
-def _read_accuracy(reader: RecordReader) -> int:
-    """Three (AP dice text, accuracy) pairs; the highest accuracy, rounded."""
-    accuracy = 0.0
+def _per_lane(name: str, lanes: Sequence[float | str]) -> dict:
+    """The three lanes as stored: `<name>_melee`, `<name>_ranged`, `<name>_magic`."""
+    return {f"{name}_{lane_name}": value for lane_name, value in zip(_LANE_NAMES, lanes, strict=True)}
+
+
+def _lane_fields(name: str, lanes: Sequence[float]) -> dict:
+    """The highest lane rounded under the plain name, then each lane as stored.
+
+    The lanes differ on many blocks (a bow has only ranged AP) and some values
+    are below 0 or end in .5, so only the per-lane fields are exact.
+    """
+    return {name: round(max(lanes)), **_per_lane(name, lanes)}
+
+
+def _read_dice_and_accuracy(reader: RecordReader) -> dict:
+    """Three (AP dice text, accuracy) pairs, one per lane."""
+    dice: list[str] = []
+    accuracy: list[float] = []
     for _ in range(_LANES):
-        reader.text(wide=True)
-        (value,) = reader.unpack(_F32)
-        accuracy = max(accuracy, value)
-    return round(accuracy)
+        dice.append(reader.text(wide=True))
+        accuracy.extend(reader.unpack(_F32))
+    return {**_lane_fields("accuracy", accuracy), **_per_lane("dice", dice)}
 
 
 def _defense_fields(defense: list[tuple[float, ...]]) -> dict:
-    """Each defense value per lane as stored (`evasion_melee`, ...), and its
-    highest lane rounded under the plain name.
-
-    The lanes differ on a few blocks (shields, some armour), and damage
-    reduction can be below 0 or end in .5, so only the per-lane fields are
-    exact.
-    """
+    """The four defense values, each with its lanes."""
     fields: dict = {}
     for slot, name in enumerate(_DEFENSE_FIELDS):
-        lanes = [lane[slot] for lane in defense]
-        fields[name] = round(max(lanes))
-        fields.update({f"{name}_{lane_name}": value for lane_name, value in zip(_LANE_NAMES, lanes)})
+        fields.update(_lane_fields(name, [lane[slot] for lane in defense]))
     return fields
 
 
@@ -290,7 +297,7 @@ def _parse_block(data: bytes, layout: BlockLayout, row: dict) -> dict:
     effects = reader.text(wide=True)
     (is_notify_world, fail_result, item_market_added_price, _unknown_after_script,
      market_filter_1, market_filter_2) = reader.unpack(_AFTER_SCRIPT)
-    accuracy = _read_accuracy(reader)
+    dice_and_accuracy = _read_dice_and_accuracy(reader)
     defense = [reader.unpack(_DEFENSE) for _ in range(_LANES)]
     late = _read_late_fields(reader, layout, label)
     return {
@@ -300,13 +307,15 @@ def _parse_block(data: bytes, layout: BlockLayout, row: dict) -> dict:
         "level": level,
         **_enhancement_fields(header, level, fail_result),
         "max_durability": header.max_durability,
-        "ap_min": _lane_max(lane_stats, _AP_MIN),
-        "ap_max": _lane_max(lane_stats, _AP_MAX),
-        "accuracy": accuracy,
+        **_lane_fields("ap_min", _stat_lanes(lane_stats, _AP_MIN)),
+        **_lane_fields("ap_max", _stat_lanes(lane_stats, _AP_MAX)),
+        # Ends in .5 on many blocks, so it has no rounded plain field.
+        **_per_lane("ap_display", _stat_lanes(lane_stats, _AP_DISPLAY)),
+        **dice_and_accuracy,
         **_defense_fields(defense),
         # Ships and wagons show it as Max Durability, their HP.
         "max_hp": round(header.max_hp),
-        "added_damage": _lane_max(lane_stats, _ADDED_DAMAGE),
+        **_lane_fields("added_damage", _stat_lanes(lane_stats, _ADDED_DAMAGE)),
         "hidden_monster_ddd": lane_stats[_HIDDEN_MONSTER_DDD],
         "hidden_monster_dpv": lane_stats[_HIDDEN_MONSTER_DPV],
         "hidden_pc_ddd": lane_stats[_HIDDEN_PC_DDD],

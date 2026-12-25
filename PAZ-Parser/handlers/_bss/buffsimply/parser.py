@@ -17,7 +17,7 @@ import struct
 from dataclasses import dataclass
 
 from _common.buff import buff_icon_path
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import fixed_row_offsets, read_string_table, string_at
 
 FILE_NAME = "buffsimply.bss"
@@ -28,20 +28,20 @@ FILE_NAME = "buffsimply.bss"
 # | u8 is_debuff | u32 unknown_12_ref | u8 remove_on_dead | u8 is_shown
 # | u32 unknown_18 | u32 icon_ref
 # The bytes from need_equip_type to unknown_0c copy the buff.dbss
-# `_needEquipType`, an itemenchant.dbss equip type; 46 is the `equip_slot` of
-# no slot. unknown_12_ref is a string-table index like icon_ref (the client
+# `_needEquipType`, an itemenchant.dbss equip type; 46 (47 from client 3561 on)
+# is the `equip_slot` of no slot. unknown_12_ref is a string-table index like icon_ref (the client
 # 1784 reader reads both with its 8-bit string reader).
 _AFTER_BUFF_ID = "B2xBBBxBBIBIBBII"
 
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Buff Row shape; `number` is its Layout N in the doc."""
+    """One documented Buff Row shape. `number` is its Layout N in the doc."""
 
     number: int
     row: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -55,13 +55,11 @@ assert [layout.row.size for layout in LAYOUTS] == [32, 30]
 
 def _layout_offsets(data: bytes) -> tuple[RowLayout, range]:
     """The first layout, in client order, whose rows end where the string table starts."""
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: (layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)),
+    )
 
 
 def parse_buffsimply_records(data: bytes) -> list[dict]:

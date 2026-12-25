@@ -135,7 +135,8 @@ def test_a_record_reads_back() -> None:
     }]
 
 
-@pytest.mark.parametrize("size_change", [-1, 1], ids=["row_too_short", "row_too_long"])
+# One byte short is a Layout 1 record (no is_display), so the short row is two bytes short.
+@pytest.mark.parametrize("size_change", [-2, 1], ids=["row_too_short", "row_too_long"])
 def test_a_record_that_does_not_fill_its_row_raises(size_change: int) -> None:
     record = _record(1, b"a.dds")
     data, offsets = _tables(record + b"\x00", len(record) + size_change)

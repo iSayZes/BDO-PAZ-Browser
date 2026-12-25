@@ -12,11 +12,12 @@ from dataclasses import dataclass
 from typing import TypeVar
 
 from _common.client_versions import client_order
+from .conditions import skip_condition_record
 from .events import skip_events
 from .layouts import LAYOUTS, ChartLayout
 from .packages import Package, read_element, read_package
 from .reader import ChartReader
-from .sections import ChartHead, read_head, skip_condition_record
+from .sections import ChartHead, read_head
 
 SHARED_TABLES_NAME = "pc_actionchartpackagepcraw.paac"
 

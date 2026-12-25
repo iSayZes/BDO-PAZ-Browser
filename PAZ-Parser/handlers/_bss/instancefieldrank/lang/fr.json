@@ -1,0 +1,35 @@
+{
+  "columns": {
+    "list": "Liste",
+    "instanceType": "Type d'instance",
+    "instanceMode": "Mode d'instance",
+    "ranking": "Position",
+    "tier": "Tier",
+    "tierIcon": "Icône",
+    "tierName": "Nom du tier",
+    "rankPoint": "Points de rang",
+    "tierPoint": "Points de tier",
+    "addTierPoint": "Points de tier ajoutés",
+    "sessionPoint": "Points de session",
+    "rewardSilver": "Argent",
+    "tournamentWinPoint": "Points de victoire en tournoi",
+    "restoreBonusPoint": "Points bonus de restauration",
+    "championPoint": "Points de champion",
+    "rivalWinPoint": "Points de victoire du rival",
+    "rivalDirectKillPoint": "Points d'élimination directe du rival",
+    "rivalTierGap": "Écart de tier du rival",
+    "tournamentKillPoint": "Points d'élimination en tournoi",
+    "rewardItems": "Objets de récompense",
+    "tierParams": "Paramètres de tier",
+    "sessionParams": "Paramètres de session"
+  },
+  "kinds": {
+    "modeOption": "Option de mode",
+    "tierPoint": "Points de position",
+    "tierCheck": "Contrôle de tier",
+    "tier": "Tier"
+  },
+  "meta": {
+    "count": "{count} lignes"
+  }
+}

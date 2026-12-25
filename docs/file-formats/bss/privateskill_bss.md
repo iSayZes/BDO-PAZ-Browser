@@ -18,18 +18,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes   | Records    | Row bytes |
 | ------ | -------------- | ------------------ | ------- | ---------- | --------- |
-| 2      | 1267 and later | `privateskill.bss` | 183,552 | 15,294 Row | 12        |
+| 2      | 1267 and later | `privateskill.bss` | 184,368 | 15,362 Row | 12        |
 | 1      | 1194 to 1261   | `privateskill.bss` | 302,892 | 8,413 Row  | 36        |
 
 | Layout | File               | Known              | Unknown    |
 | ------ | ------------------ | ------------------ | ---------- |
-| 2      | `privateskill.bss` | 183,552 B (100.0%) | 0 B (0.0%) |
+| 2      | `privateskill.bss` | 184,368 B (100.0%) | 0 B (0.0%) |
 | 1      | `privateskill.bss` | 302,892 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `fe79e8d2483d`  |
+| 3537   | Layout 2 | `fe79e8d2483d`  |
 | 3483   | Layout 2 | `fe79e8d2483d`  |
 | 3482   | Layout 2 | `fe79e8d2483d`  |
 | 3474   | Layout 2 | `fe79e8d2483d`  |

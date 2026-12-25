@@ -20,7 +20,7 @@ from tests.framework import (
 
 from _bss.fieldinfo.maps import MAP_INDEX_FIELDS, MAPS_FIELD, image_field, map_image_fields
 from _bss.fieldinfo.names import field_label
-from _bss.fieldinfo.parser import ROW_SIZE, build_field_name_index, parse_fieldinfo_records
+from _bss.fieldinfo.parser import LAYOUTS, ROW_SIZE, build_field_name_index, parse_fieldinfo_records
 from _bss.instancefieldmapinfo.parser import build_instance_field_title_index
 from _bss.regionmapinfo.parser import map_images
 from _common.lookup_index import IndexKind, clear_indexes, init_index
@@ -143,6 +143,29 @@ def test_rows_that_miss_the_string_table_are_rejected() -> None:
     data += (8).to_bytes(4, "little") + bytes(4)
     with pytest.raises(ValueError, match="string table starts"):
         parse_fieldinfo_records(data)
+
+
+def _one_row_file(row: bytes, names: list[str]) -> bytes:
+    """A PABR file with one row and its UTF-8 strings."""
+    header = b"PABR" + (1).to_bytes(4, "little")
+    table = len(names).to_bytes(4, "little") + b"".join(
+        b"\x00" + len(name).to_bytes(4, "little") + name.encode() for name in names
+    )
+    table_start = len(header) + len(row)
+    return header + row + table + table_start.to_bytes(4, "little") + bytes(4)
+
+
+def test_layout_1_rows_lack_the_newer_map_keys() -> None:
+    layout_1 = LAYOUTS[-1]
+    values = {key: 0 for key in layout_1.keys}
+    values.update(field_no=1, field_name_ref=0, resource_name_ref=1, display_name_ref=2, horse_race_course_map_index=9)
+    row = layout_1.row.pack(*(values[key] for key in layout_1.keys))
+    (record,) = parse_fieldinfo_records(_one_row_file(row, ["world", "_real", ""]))
+    assert record["field_no"] == 1
+    assert (record["field_name"], record["resource_name"]) == ("world", "_real")
+    assert record["horse_race_course_map_index"] == 9
+    assert "unknown_73" not in record
+    assert "unknown_9b" not in record
 
 
 def test_map_keys_resolve_to_regionmapinfo_images(fieldinfo_result: HandlerResult) -> None:

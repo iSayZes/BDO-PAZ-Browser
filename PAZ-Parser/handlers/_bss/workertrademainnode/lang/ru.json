@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "nodeKey": "Ключ узла",
+    "node": "Узел",
+    "tradeItemKey": "Ключ товара",
+    "tradeItem": "Товар",
+    "buyPrice": "Цена покупки",
+    "sellPrice": "Цена продажи"
+  },
+  "meta": {
+    "count": "Цен на товары: {count}"
+  }
+}

@@ -13,6 +13,9 @@ from paz.bdo_paz_extract import find_single_meta_file
 from .errors import CliError
 from .session import open_session, resolve_paz_root
 
+_X86_FOLDER = "/x86/"
+_X64_FOLDER = "/x64/"
+
 
 def base_copies(entries: list[PazEntry]) -> list[PazEntry]:
     """The entries with the fewest folders in their path.
@@ -26,6 +29,23 @@ def base_copies(entries: list[PazEntry]) -> list[PazEntry]:
         return entries
     depth = min(_norm(entry.internal_path).count("/") for entry in entries)
     return [entry for entry in entries if _norm(entry.internal_path).count("/") == depth]
+
+
+def x64_copies(entries: list[PazEntry]) -> list[PazEntry]:
+    """`entries` without each 32-bit copy that has a 64-bit twin.
+
+    Clients up to 2130 ship every UI script twice, as
+    `luacscript/x64/widget/tooltip/panel_tooltip_item.luac` and under
+    `luacscript/x86/`. The 64-bit one is the format later clients keep.
+    """
+    paths = {_norm(entry.internal_path).lower() for entry in entries}
+    return [entry for entry in entries if _x64_twin(entry) not in paths]
+
+
+def _x64_twin(entry: PazEntry) -> str | None:
+    """The path of `entry` with its `x86` folder read as `x64`, or None outside an `x86` folder."""
+    path = _norm(entry.internal_path).lower()
+    return path.replace(_X86_FOLDER, _X64_FOLDER) if _X86_FOLDER in path else None
 
 
 @dataclass(frozen=True)
@@ -57,14 +77,14 @@ class GameFiles:
         A `name` with a `/` is a full PAZ path, for a file whose name several
         folders share (`mapdata_real/spawnplacementfieldgrid/1/7/fileinfo.bss`).
         Without one, a copy in a language folder loses to the base copy (see
-        `base_copies`).
+        `base_copies`) and a 32-bit script to its 64-bit twin (`x64_copies`).
         """
         wanted = _norm(name).lower()
         if "/" in wanted:
             file_name = wanted.rsplit("/", 1)[-1]
             entries = [e for e in self.by_name.get(file_name, []) if _norm(e.internal_path).lower() == wanted]
         else:
-            entries = base_copies(self.by_name.get(wanted, []))
+            entries = x64_copies(base_copies(self.by_name.get(wanted, [])))
         if not entries:
             return None
         if len(entries) > 1:

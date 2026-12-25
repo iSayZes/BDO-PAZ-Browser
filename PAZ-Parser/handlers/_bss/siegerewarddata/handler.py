@@ -29,9 +29,9 @@ def _number_cell(value: int | None) -> str:
 
 
 class SiegeRewardDataBssHandler(PreviewHandler):
-    """One row per reward slot: the item and its count, the reward it is, its tier, tier grid and block."""
+    """One row per reward slot: the item and its count, the reward it is, its tier and block."""
 
-    def _columns(self) -> list[Column]:
+    def _reward_columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
         return [
             Column(cols["itemId"], "num", sort_key="item_id"),
@@ -40,9 +40,11 @@ class SiegeRewardDataBssHandler(PreviewHandler):
             Column(cols["count"], "num", sort_key="count"),
             Column(cols["reward"], sort_key="reward"),
             Column(cols["tier"], "num", sort_key="tier"),
-            Column(cols["tierGrid"], "num", sort_key="tier_grid"),
             Column(cols["block"], "num", sort_key="block"),
         ]
+
+    def _columns(self) -> list[Column]:
+        return self._reward_columns()
 
     def sortable_fields(self) -> tuple[str, ...]:
         return sort_keys(self._columns())
@@ -57,6 +59,10 @@ class SiegeRewardDataBssHandler(PreviewHandler):
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> list[dict]:
+        return self._named_rewards(parse_reward_records(data))
+
+    def _named_rewards(self, slot_records: list[dict]) -> list[dict]:
+        """The slots with the reward's label and the item's icon and name."""
         slots = load_handler_strings(self.lang, _LANG_DIR)["slots"]
         return [
             {
@@ -65,7 +71,18 @@ class SiegeRewardDataBssHandler(PreviewHandler):
                 "icon_path": icon_path(IconKind.ITEM, record["item_id"]),
                 **pa_fields("item_name", item_name_tagged(record["item_id"])),
             }
-            for record in parse_reward_records(data)
+            for record in slot_records
+        ]
+
+    def _reward_cells(self, record: dict) -> list[str]:
+        return [
+            e(record["item_id"]),
+            icon_cell(record["icon_path"]),
+            pa_cell(record, "item_name"),
+            _number_cell(record["count"]),
+            e(record["reward"]),
+            _number_cell(record["tier"]),
+            e(record["block"]),
         ]
 
     def render_records_page(
@@ -76,17 +93,5 @@ class SiegeRewardDataBssHandler(PreviewHandler):
     ) -> str:
         start = page * page_size
         meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records))
-        rows = [
-            [
-                e(r["item_id"]),
-                icon_cell(r["icon_path"]),
-                pa_cell(r, "item_name"),
-                _number_cell(r["count"]),
-                e(r["reward"]),
-                _number_cell(r["tier"]),
-                _number_cell(r["tier_grid"]),
-                e(r["block"]),
-            ]
-            for r in records[start : start + page_size]
-        ]
+        rows = [self._reward_cells(record) for record in records[start : start + page_size]]
         return table(meta, self._columns(), rows)

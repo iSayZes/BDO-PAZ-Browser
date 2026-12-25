@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -112,3 +113,15 @@ def test_slot_groups_exist_in_the_pattern_table(find_result: HandlerResult) -> N
 def test_grid_counts_fit_the_grid(field: str, find_result: HandlerResult) -> None:
     for r in find_result.records:
         assert all(0 <= value <= max(r["col"], r["row"]) for value in r[field]), r
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_lakiaro(key: str) -> None:
+    rate = struct.pack(f"<{key}I4HIBIBH", 34001, 0, 1, 2, 3, 4, 0, 5, 1_000_000, 3, 10)
+    body = b"PABR" + struct.pack("<II", 0, 1) + rate
+    image = "Lakiaro.dds".encode("ascii")
+    data = body + struct.pack("<IBI", 1, 0, len(image)) + image + struct.pack("<II", len(body), 0)
+
+    (record,) = parse_minigamefind(data).collect_rates
+    assert (record["character_key"], record["slot_coordinate"], record["image_file"]) == (34001, [1, 2, 3, 4], "Lakiaro.dds")
+    assert (record["main_game_type"], record["collect_rate"], record["depth"], record["vary_wp"]) == (5, 1_000_000, 3, 10)

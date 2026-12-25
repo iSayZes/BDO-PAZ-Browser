@@ -19,6 +19,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _common.pabr_offset import parse_pabr_offset_rows
 from .names import AUCTION_TYPE_NAMES
 from .parser import FILE_NAME, OFFSET_FILE, parse_auction_records
@@ -135,10 +136,16 @@ def test_offset_rows_tile_the_main_file() -> None:
     assert position == len(data)
 
 
-def _row(auction_no: int, desc: str, houses: list[tuple[int, int]], items: list[tuple[int, int, str, str]]) -> bytes:
+def _row(
+    auction_no: int,
+    desc: str,
+    houses: list[tuple[int, int]],
+    items: list[tuple[int, int, str, str]],
+    key_code: str = "I",
+) -> bytes:
     body = struct.pack("<HQQQ", auction_no, 1, 2, len(desc)) + desc.encode("utf-16-le")
     body += struct.pack("<BII", 6, 0, len(houses))
-    body += b"".join(struct.pack("<Hq", key, price) for key, price in houses)
+    body += b"".join(struct.pack(f"<{key_code}q", key, price) for key, price in houses)
     body += struct.pack("<I", len(items))
     for item_key, price, exhibitor, description in items:
         body += struct.pack("<IqQ", item_key, price, len(exhibitor)) + exhibitor.encode("utf-16-le")
@@ -146,8 +153,9 @@ def _row(auction_no: int, desc: str, houses: list[tuple[int, int]], items: list[
     return body + struct.pack("<I", 0)
 
 
-def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<I", 1) + _row(7, "빌라", [(_KUNID_VILLA, 1000)], [(320009, 5, "리베", "설명")])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack("<I", 1) + _row(7, "빌라", [(_KUNID_VILLA, 1000)], [(320009, 5, "리베", "설명")], key)
     (record,) = parse_auction_records(data)
     assert record["auction_no"] == 7
     assert record["desc_kr"] == "빌라"
@@ -160,3 +168,27 @@ def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes() -> N
         parse_auction_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_auction_records(data[:-1])
+
+
+def test_layout_1_reads_the_territory_trade_good() -> None:
+    row = _row(109, "", [], [])
+    # Layout 1 holds territory_key and territory_lower_price after auction_type.
+    type_end = struct.calcsize("<HQQQ") + 1
+    layout_1_row = row[:type_end] + struct.pack("<hq", 0, 10000) + row[type_end:]
+
+    (record,) = parse_auction_records(struct.pack("<I", 1) + layout_1_row)
+
+    assert (record["auction_no"], record["territory_key"], record["territory_lower_price"]) == (109, 0, 10000)
+    assert record["houses"] == [] and record["items"] == []
+
+
+def test_newer_layouts_have_no_territory_trade_good() -> None:
+    (record,) = parse_auction_records(struct.pack("<I", 1) + _row(7, "", [], []))
+    assert (record["territory_key"], record["territory_lower_price"]) == (None, None)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_auction_records(struct.pack("<I", 1) + _row(7, "", [], []) + b"\x00")

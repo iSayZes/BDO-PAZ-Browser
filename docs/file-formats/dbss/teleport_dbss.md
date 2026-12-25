@@ -15,18 +15,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes  | Records                          | Row bytes |
 | ------ | -------------- | --------------------- | ------ | -------------------------------- | --------- |
-| 1      | 1280 and later | `teleport.dbss`       | 11,278 | 625 Record, 6 Section            | 18        |
-| 1      | 1280 and later | `teleportoffset.dbss` | 7,524  | 625 Offset Row, 6 Offset Section | 12        |
+| 1      | 1280 and later | `teleport.dbss`       | 11,944 | 662 Record, 6 Section            | 18        |
+| 1      | 1280 and later | `teleportoffset.dbss` | 7,968  | 662 Offset Row, 6 Offset Section | 12        |
 
 | Layout | File                  | Known             | Unknown    |
 | ------ | --------------------- | ----------------- | ---------- |
-| 1      | `teleport.dbss`       | 11,278 B (100.0%) | 0 B (0.0%) |
-| 1      | `teleportoffset.dbss` | 7,524 B (100.0%)  | 0 B (0.0%) |
+| 1      | `teleport.dbss`       | 11,944 B (100.0%) | 0 B (0.0%) |
+| 1      | `teleportoffset.dbss` | 7,968 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `8b0dc75fd560`  |
+| 3537   | Layout 1 | `8b0dc75fd560`  |
 | 3483   | Layout 1 | `8b0dc75fd560`  |
 | 3482   | Layout 1 | `8b0dc75fd560`  |
 | 3474   | Layout 1 | `8b0dc75fd560`  |
@@ -610,7 +612,12 @@ Valencia and the Gyfin Rhasia Temple.
 
 On client 1784 the server writes `0xFFFFFFFF` for `key` and drops the
 sheet's `Index`: all 170 records of that build store `0xFFFFFFFF`, so a
-1784 record is found by its position in the section. On client 3474 `key`
+1784 record is found by its position in the section. The client 1784 test
+client's `teleport.dbss` stores `0xFFFFFFFF` on all 149 of its records too,
+and each record's position in its section equals the `Index` of the sheet
+row with the same `Type` and position on all 149. The parser stores that
+position as `key` for a record whose `key` is `0xFFFFFFFF`, so the buff
+lookup and the Key column work on client 1784. On client 3474 `key`
 equals the sheet's `Index` on the 148 shared rows whose position did not
 move.
 

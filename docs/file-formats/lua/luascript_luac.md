@@ -21,23 +21,27 @@ every script shares.
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                                   | Bytes   | Records                                                 | Row bytes              |
-| ------ | -------------- | -------------------------------------- | ------- | ------------------------------------------------------- | ---------------------- |
-| 1      | 2134 and later | `panel_tooltip_item.luac`              | 245,350 | 2,146 Constant, 836 Local, 41 Function, 88 Upvalue Name | 1 to 70, 27 on average |
-| 1      | 2134 and later | `panel_window_barterinfosearch_2.luac` | 51,932  | 807 Constant, 47 Function, 224 Local                    | 1 to 82, 27 on average |
-| 1      | 2134 and later | `panel_window_inventory_all_4.luac`    | 82,107  | 1,243 Constant, 53 Function, 219 Local, 6 Upvalue Name  | 1 to 81, 29 on average |
+| Layout | Clients        | File                                       | Bytes   | Records                                                 | Row bytes               |
+| ------ | -------------- | ------------------------------------------ | ------- | ------------------------------------------------------- | ----------------------- |
+| 1      | 435 and later  | `panel_tooltip_item.luac`                  | 242,199 | 2,131 Constant, 837 Local, 41 Function, 88 Upvalue Name | 1 to 70, 27 on average  |
+| 1      | 1203 and later | `panel_window_barterinfosearch_2.luac`     | 51,932  | 807 Constant, 47 Function, 224 Local                    | 1 to 82, 27 on average  |
+| 1      | 1327 and later | `panel_window_inventory_all_4.luac`        | 82,294  | 1,246 Constant, 53 Function, 219 Local, 6 Upvalue Name  | 1 to 81, 29 on average  |
+| 1      | 3483 and later | `panel_window_villagesiegemenu_all_1.luac` | 86,073  | 1,134 Constant, 371 Local, 29 Function                  | 1 to 102, 27 on average |
 
-| Layout | File                                   | Known              | Unknown    |
-| ------ | -------------------------------------- | ------------------ | ---------- |
-| 1      | `panel_tooltip_item.luac`              | 245,350 B (100.0%) | 0 B (0.0%) |
-| 1      | `panel_window_barterinfosearch_2.luac` | 51,932 B (100.0%)  | 0 B (0.0%) |
-| 1      | `panel_window_inventory_all_4.luac`    | 82,107 B (100.0%)  | 0 B (0.0%) |
+| Layout | File                                       | Known              | Unknown    |
+| ------ | ------------------------------------------ | ------------------ | ---------- |
+| 1      | `panel_tooltip_item.luac`                  | 242,199 B (100.0%) | 0 B (0.0%) |
+| 1      | `panel_window_barterinfosearch_2.luac`     | 51,932 B (100.0%)  | 0 B (0.0%) |
+| 1      | `panel_window_inventory_all_4.luac`        | 82,294 B (100.0%)  | 0 B (0.0%) |
+| 1      | `panel_window_villagesiegemenu_all_1.luac` | 86,073 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
-| 3483   | Layout 1 | `22e3c7b99082`  |
+| 3561   | Layout 1 | `821ce618555a`  |
+| 3537   | Layout 1 | `821ce618555a`  |
+| 3483   | Layout 1 | `821ce618555a`  |
 | 3482   | Layout 1 | `22e3c7b99082`  |
 | 3474   | Layout 1 | `22e3c7b99082`  |
 | 3473   | Layout 1 | `22e3c7b99082`  |
@@ -223,6 +227,280 @@ Every client the doc check read, and the layout its files fit.
 | 2142   | Layout 1 | `22e3c7b99082`  |
 | 2138   | Layout 1 | `22e3c7b99082`  |
 | 2134   | Layout 1 | `22e3c7b99082`  |
+| 2130   | Layout 1 | `821ce618555a`  |
+| 2122   | Layout 1 | `821ce618555a`  |
+| 2107   | Layout 1 | `821ce618555a`  |
+| 2098   | Layout 1 | `821ce618555a`  |
+| 2089   | Layout 1 | `821ce618555a`  |
+| 2081   | Layout 1 | `821ce618555a`  |
+| 2073   | Layout 1 | `821ce618555a`  |
+| 2067   | Layout 1 | `821ce618555a`  |
+| 2063   | Layout 1 | `821ce618555a`  |
+| 2059   | Layout 1 | `821ce618555a`  |
+| 2052   | Layout 1 | `821ce618555a`  |
+| 2044   | Layout 1 | `821ce618555a`  |
+| 2039   | Layout 1 | `821ce618555a`  |
+| 2032   | Layout 1 | `821ce618555a`  |
+| 2025   | Layout 1 | `821ce618555a`  |
+| 2011   | Layout 1 | `821ce618555a`  |
+| 2005   | Layout 1 | `821ce618555a`  |
+| 2000   | Layout 1 | `821ce618555a`  |
+| 1996   | Layout 1 | `821ce618555a`  |
+| 1991   | Layout 1 | `821ce618555a`  |
+| 1985   | Layout 1 | `821ce618555a`  |
+| 1980   | Layout 1 | `821ce618555a`  |
+| 1969   | Layout 1 | `821ce618555a`  |
+| 1964   | Layout 1 | `821ce618555a`  |
+| 1958   | Layout 1 | `821ce618555a`  |
+| 1950   | Layout 1 | `821ce618555a`  |
+| 1945   | Layout 1 | `821ce618555a`  |
+| 1937   | Layout 1 | `821ce618555a`  |
+| 1933   | Layout 1 | `821ce618555a`  |
+| 1927   | Layout 1 | `821ce618555a`  |
+| 1921   | Layout 1 | `821ce618555a`  |
+| 1914   | Layout 1 | `821ce618555a`  |
+| 1908   | Layout 1 | `821ce618555a`  |
+| 1897   | Layout 1 | `821ce618555a`  |
+| 1892   | Layout 1 | `821ce618555a`  |
+| 1886   | Layout 1 | `821ce618555a`  |
+| 1881   | Layout 1 | `821ce618555a`  |
+| 1871   | Layout 1 | `821ce618555a`  |
+| 1866   | Layout 1 | `821ce618555a`  |
+| 1862   | Layout 1 | `821ce618555a`  |
+| 1854   | Layout 1 | `821ce618555a`  |
+| 1846   | Layout 1 | `821ce618555a`  |
+| 1838   | Layout 1 | `821ce618555a`  |
+| 1832   | Layout 1 | `821ce618555a`  |
+| 1826   | Layout 1 | `821ce618555a`  |
+| 1822   | Layout 1 | `821ce618555a`  |
+| 1818   | Layout 1 | `821ce618555a`  |
+| 1804   | Layout 1 | `821ce618555a`  |
+| 1794   | Layout 1 | `821ce618555a`  |
+| 1790   | Layout 1 | `821ce618555a`  |
+| 1784   | Layout 1 | `821ce618555a`  |
+| 1774   | Layout 1 | `821ce618555a`  |
+| 1771   | Layout 1 | `821ce618555a`  |
+| 1762   | Layout 1 | `821ce618555a`  |
+| 1759   | Layout 1 | `821ce618555a`  |
+| 1754   | Layout 1 | `821ce618555a`  |
+| 1749   | Layout 1 | `821ce618555a`  |
+| 1743   | Layout 1 | `821ce618555a`  |
+| 1737   | Layout 1 | `821ce618555a`  |
+| 1731   | Layout 1 | `821ce618555a`  |
+| 1725   | Layout 1 | `821ce618555a`  |
+| 1717   | Layout 1 | `821ce618555a`  |
+| 1710   | Layout 1 | `821ce618555a`  |
+| 1704   | Layout 1 | `821ce618555a`  |
+| 1698   | Layout 1 | `821ce618555a`  |
+| 1690   | Layout 1 | `821ce618555a`  |
+| 1685   | Layout 1 | `821ce618555a`  |
+| 1680   | Layout 1 | `821ce618555a`  |
+| 1674   | Layout 1 | `821ce618555a`  |
+| 1668   | Layout 1 | `821ce618555a`  |
+| 1659   | Layout 1 | `821ce618555a`  |
+| 1649   | Layout 1 | `821ce618555a`  |
+| 1642   | Layout 1 | `821ce618555a`  |
+| 1636   | Layout 1 | `821ce618555a`  |
+| 1628   | Layout 1 | `821ce618555a`  |
+| 1622   | Layout 1 | `821ce618555a`  |
+| 1614   | Layout 1 | `821ce618555a`  |
+| 1608   | Layout 1 | `821ce618555a`  |
+| 1602   | Layout 1 | `821ce618555a`  |
+| 1598   | Layout 1 | `821ce618555a`  |
+| 1594   | Layout 1 | `821ce618555a`  |
+| 1590   | Layout 1 | `821ce618555a`  |
+| 1587   | Layout 1 | `821ce618555a`  |
+| 1584   | Layout 1 | `821ce618555a`  |
+| 1579   | Layout 1 | `821ce618555a`  |
+| 1572   | Layout 1 | `821ce618555a`  |
+| 1565   | Layout 1 | `821ce618555a`  |
+| 1559   | Layout 1 | `821ce618555a`  |
+| 1554   | Layout 1 | `821ce618555a`  |
+| 1547   | Layout 1 | `821ce618555a`  |
+| 1537   | Layout 1 | `821ce618555a`  |
+| 1529   | Layout 1 | `821ce618555a`  |
+| 1524   | Layout 1 | `821ce618555a`  |
+| 1519   | Layout 1 | `821ce618555a`  |
+| 1509   | Layout 1 | `821ce618555a`  |
+| 1506   | Layout 1 | `821ce618555a`  |
+| 1504   | Layout 1 | `821ce618555a`  |
+| 1500   | Layout 1 | `821ce618555a`  |
+| 1493   | Layout 1 | `821ce618555a`  |
+| 1489   | Layout 1 | `821ce618555a`  |
+| 1485   | Layout 1 | `821ce618555a`  |
+| 1481   | Layout 1 | `821ce618555a`  |
+| 1474   | Layout 1 | `821ce618555a`  |
+| 1466   | Layout 1 | `821ce618555a`  |
+| 1462   | Layout 1 | `821ce618555a`  |
+| 1459   | Layout 1 | `821ce618555a`  |
+| 1453   | Layout 1 | `821ce618555a`  |
+| 1450   | Layout 1 | `821ce618555a`  |
+| 1445   | Layout 1 | `821ce618555a`  |
+| 1439   | Layout 1 | `821ce618555a`  |
+| 1433   | Layout 1 | `821ce618555a`  |
+| 1430   | Layout 1 | `821ce618555a`  |
+| 1426   | Layout 1 | `821ce618555a`  |
+| 1421   | Layout 1 | `821ce618555a`  |
+| 1417   | Layout 1 | `821ce618555a`  |
+| 1416   | Layout 1 | `821ce618555a`  |
+| 1409   | Layout 1 | `821ce618555a`  |
+| 1405   | Layout 1 | `821ce618555a`  |
+| 1401   | Layout 1 | `821ce618555a`  |
+| 1396   | Layout 1 | `821ce618555a`  |
+| 1391   | Layout 1 | `821ce618555a`  |
+| 1390   | Layout 1 | `821ce618555a`  |
+| 1386   | Layout 1 | `821ce618555a`  |
+| 1381   | Layout 1 | `821ce618555a`  |
+| 1379   | Layout 1 | `821ce618555a`  |
+| 1372   | Layout 1 | `821ce618555a`  |
+| 1366   | Layout 1 | `821ce618555a`  |
+| 1364   | Layout 1 | `821ce618555a`  |
+| 1363   | Layout 1 | `821ce618555a`  |
+| 1360   | Layout 1 | `821ce618555a`  |
+| 1358   | Layout 1 | `821ce618555a`  |
+| 1355   | Layout 1 | `821ce618555a`  |
+| 1351   | Layout 1 | `821ce618555a`  |
+| 1348   | Layout 1 | `821ce618555a`  |
+| 1346   | Layout 1 | `821ce618555a`  |
+| 1341   | Layout 1 | `821ce618555a`  |
+| 1340   | Layout 1 | `821ce618555a`  |
+| 1338   | Layout 1 | `821ce618555a`  |
+| 1335   | Layout 1 | `821ce618555a`  |
+| 1333   | Layout 1 | `821ce618555a`  |
+| 1329   | Layout 1 | `821ce618555a`  |
+| 1327   | Layout 1 | `821ce618555a`  |
+| 1324   | Layout 1 | `821ce618555a`  |
+| 1321   | Layout 1 | `821ce618555a`  |
+| 1319   | Layout 1 | `821ce618555a`  |
+| 1318   | Layout 1 | `821ce618555a`  |
+| 1316   | Layout 1 | `821ce618555a`  |
+| 1313   | Layout 1 | `821ce618555a`  |
+| 1311   | Layout 1 | `821ce618555a`  |
+| 1309   | Layout 1 | `821ce618555a`  |
+| 1304   | Layout 1 | `821ce618555a`  |
+| 1292   | Layout 1 | `821ce618555a`  |
+| 1286   | Layout 1 | `821ce618555a`  |
+| 1280   | Layout 1 | `821ce618555a`  |
+| 1276   | Layout 1 | `821ce618555a`  |
+| 1267   | Layout 1 | `821ce618555a`  |
+| 1261   | Layout 1 | `821ce618555a`  |
+| 1256   | Layout 1 | `821ce618555a`  |
+| 1250   | Layout 1 | `821ce618555a`  |
+| 1246   | Layout 1 | `821ce618555a`  |
+| 1239   | Layout 1 | `821ce618555a`  |
+| 1230   | Layout 1 | `821ce618555a`  |
+| 1226   | Layout 1 | `821ce618555a`  |
+| 1220   | Layout 1 | `821ce618555a`  |
+| 1217   | Layout 1 | `821ce618555a`  |
+| 1211   | Layout 1 | `821ce618555a`  |
+| 1210   | Layout 1 | `821ce618555a`  |
+| 1208   | Layout 1 | `821ce618555a`  |
+| 1203   | Layout 1 | `821ce618555a`  |
+| 1197   | Layout 1 | `821ce618555a`  |
+| 1194   | Layout 1 | `821ce618555a`  |
+| 1192   | Layout 1 | `821ce618555a`  |
+| 1187   | Layout 1 | `821ce618555a`  |
+| 1183   | Layout 1 | `821ce618555a`  |
+| 1177   | Layout 1 | `821ce618555a`  |
+| 1173   | Layout 1 | `821ce618555a`  |
+| 1167   | Layout 1 | `821ce618555a`  |
+| 1164   | Layout 1 | `821ce618555a`  |
+| 1156   | Layout 1 | `821ce618555a`  |
+| 1149   | Layout 1 | `821ce618555a`  |
+| 1144   | Layout 1 | `821ce618555a`  |
+| 1137   | Layout 1 | `821ce618555a`  |
+| 1132   | Layout 1 | `821ce618555a`  |
+| 1127   | Layout 1 | `821ce618555a`  |
+| 1122   | Layout 1 | `821ce618555a`  |
+| 1118   | Layout 1 | `821ce618555a`  |
+| 1114   | Layout 1 | `821ce618555a`  |
+| 1109   | Layout 1 | `821ce618555a`  |
+| 1102   | Layout 1 | `821ce618555a`  |
+| 1096   | Layout 1 | `821ce618555a`  |
+| 1088   | Layout 1 | `821ce618555a`  |
+| 1081   | Layout 1 | `821ce618555a`  |
+| 1076   | Layout 1 | `821ce618555a`  |
+| 1069   | Layout 1 | `821ce618555a`  |
+| 1064   | Layout 1 | `821ce618555a`  |
+| 1058   | Layout 1 | `821ce618555a`  |
+| 1051   | Layout 1 | `821ce618555a`  |
+| 1044   | Layout 1 | `821ce618555a`  |
+| 1036   | Layout 1 | `821ce618555a`  |
+| 1026   | Layout 1 | `821ce618555a`  |
+| 1016   | Layout 1 | `821ce618555a`  |
+| 1009   | Layout 1 | `821ce618555a`  |
+| 1005   | Layout 1 | `821ce618555a`  |
+| 1000   | Layout 1 | `821ce618555a`  |
+| 998    | Layout 1 | `821ce618555a`  |
+| 990    | Layout 1 | `821ce618555a`  |
+| 979    | Layout 1 | `821ce618555a`  |
+| 972    | Layout 1 | `821ce618555a`  |
+| 963    | Layout 1 | `821ce618555a`  |
+| 955    | Layout 1 | `821ce618555a`  |
+| 946    | Layout 1 | `821ce618555a`  |
+| 938    | Layout 1 | `821ce618555a`  |
+| 927    | Layout 1 | `821ce618555a`  |
+| 911    | Layout 1 | `821ce618555a`  |
+| 904    | Layout 1 | `821ce618555a`  |
+| 899    | Layout 1 | `821ce618555a`  |
+| 894    | Layout 1 | `821ce618555a`  |
+| 885    | Layout 1 | `821ce618555a`  |
+| 879    | Layout 1 | `821ce618555a`  |
+| 872    | Layout 1 | `821ce618555a`  |
+| 864    | Layout 1 | `821ce618555a`  |
+| 855    | Layout 1 | `821ce618555a`  |
+| 853    | Layout 1 | `821ce618555a`  |
+| 845    | Layout 1 | `821ce618555a`  |
+| 837    | Layout 1 | `821ce618555a`  |
+| 829    | Layout 1 | `821ce618555a`  |
+| 822    | Layout 1 | `821ce618555a`  |
+| 814    | Layout 1 | `821ce618555a`  |
+| 805    | Layout 1 | `821ce618555a`  |
+| 794    | Layout 1 | `821ce618555a`  |
+| 787    | Layout 1 | `821ce618555a`  |
+| 780    | Layout 1 | `821ce618555a`  |
+| 771    | Layout 1 | `821ce618555a`  |
+| 760    | Layout 1 | `821ce618555a`  |
+| 748    | Layout 1 | `821ce618555a`  |
+| 741    | Layout 1 | `821ce618555a`  |
+| 736    | Layout 1 | `821ce618555a`  |
+| 731    | Layout 1 | `821ce618555a`  |
+| 723    | Layout 1 | `821ce618555a`  |
+| 711    | Layout 1 | `821ce618555a`  |
+| 707    | Layout 1 | `821ce618555a`  |
+| 697    | Layout 1 | `821ce618555a`  |
+| 689    | Layout 1 | `821ce618555a`  |
+| 683    | Layout 1 | `821ce618555a`  |
+| 678    | Layout 1 | `821ce618555a`  |
+| 670    | Layout 1 | `821ce618555a`  |
+| 661    | Layout 1 | `821ce618555a`  |
+| 656    | Layout 1 | `821ce618555a`  |
+| 652    | Layout 1 | `821ce618555a`  |
+| 643    | Layout 1 | `821ce618555a`  |
+| 637    | Layout 1 | `821ce618555a`  |
+| 630    | Layout 1 | `821ce618555a`  |
+| 627    | Layout 1 | `821ce618555a`  |
+| 621    | Layout 1 | `821ce618555a`  |
+| 617    | Layout 1 | `821ce618555a`  |
+| 615    | Layout 1 | `821ce618555a`  |
+| 606    | Layout 1 | `821ce618555a`  |
+| 599    | Layout 1 | `821ce618555a`  |
+| 592    | Layout 1 | `821ce618555a`  |
+| 586    | Layout 1 | `821ce618555a`  |
+| 577    | Layout 1 | `821ce618555a`  |
+| 532    | Layout 1 | `821ce618555a`  |
+| 531    | Layout 1 | `821ce618555a`  |
+| 504    | Layout 1 | `821ce618555a`  |
+| 497    | Layout 1 | `821ce618555a`  |
+| 491    | Layout 1 | `821ce618555a`  |
+| 485    | Layout 1 | `821ce618555a`  |
+| 478    | Layout 1 | `821ce618555a`  |
+| 472    | Layout 1 | `821ce618555a`  |
+| 466    | Layout 1 | `821ce618555a`  |
+| 457    | Layout 1 | `821ce618555a`  |
+| 452    | Layout 1 | `821ce618555a`  |
+| 449    | Layout 1 | `821ce618555a`  |
+| 435    | Layout 1 | `821ce618555a`  |
 
 <!-- versions:end -->
 

@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "skillNo": "ID навыка",
+    "level": "Уровень",
+    "skill": "Навык",
+    "command": "Управление"
+  },
+  "offsetColumns": {
+    "skillKey": "Ключ навыка",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Простых подсказок управления: {count}"
+  }
+}

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from bdo_models import PazEntry
-from cli.game_files import base_copies
+from cli.game_files import base_copies, x64_copies
 
 
 def _entry(path: str) -> PazEntry:
@@ -21,3 +21,18 @@ def test_copies_at_the_same_depth_stay_ambiguous() -> None:
     second = _entry("mapdata_real/spawnplacementfieldgrid/2/fileinfo.bss")
 
     assert base_copies([first, second]) == [first, second]
+
+
+def test_the_64_bit_script_wins_over_its_32_bit_twin() -> None:
+    x64 = _entry("luacscript/x64/widget/tooltip/panel_tooltip_item.luac")
+    x86 = _entry("luacscript/x86/widget/tooltip/panel_tooltip_item.luac")
+
+    assert x64_copies([x86, x64]) == [x64]
+
+
+def test_a_32_bit_script_without_a_twin_at_its_path_stays() -> None:
+    x86 = _entry("luacscript/x86/widget/tooltip/panel_tooltip_item.luac")
+    elsewhere = _entry("luacscript/x64/window/panel_tooltip_item.luac")
+
+    assert x64_copies([x86]) == [x86]
+    assert x64_copies([x86, elsewhere]) == [x86, elsewhere]

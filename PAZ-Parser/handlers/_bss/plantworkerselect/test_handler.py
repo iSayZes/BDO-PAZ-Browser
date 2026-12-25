@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -20,22 +21,27 @@ from tests.framework import (
 
 from _common.worker import WorkerGrade
 
+from .parser import parse_plantworkerselect_records
+
 
 _ICON_FOLDER = "New_UI_Common_forLua/Widget/WorldMap/WorkerIcon/"
-_ENTRY_SIZE = 0x10
+# Layout 2 and Layout 1.
+_ENTRY_SIZES = (18, 16)
 
 
 def _entry_rows() -> DeclaredCount:
     """Entries in the file: its bytes after the group count and each group's
-    u32 entry count, 16 bytes per entry."""
+    u32 entry count, by the entry size that adds up."""
 
     def read(source: CaseInput) -> int:
         raw = source.file(None)
         group_count = int.from_bytes(raw[:4], "little")
         entry_bytes = len(raw) - 4 - 4 * group_count
-        if entry_bytes < 0 or entry_bytes % _ENTRY_SIZE:
-            raise AssertionError(f"{len(raw)} bytes do not hold {group_count} groups of 16-byte entries")
-        return entry_bytes // _ENTRY_SIZE
+        # The first group's entry count and hire price tell the layouts apart: no price is 0.
+        entry_size = next(size for size in _ENTRY_SIZES if any(raw[8 + size - 8 : 8 + size - 4]))
+        if entry_bytes < 0 or entry_bytes % entry_size:
+            raise AssertionError(f"{len(raw)} bytes do not hold {group_count} groups of {entry_size}-byte entries")
+        return entry_bytes // entry_size
 
     return read
 
@@ -133,3 +139,18 @@ def test_plantworkerselect_bss(
     plantworkerselect_result: HandlerResult,
 ) -> None:
     plantworkerselect_result.check(spec)
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_entries(key: str) -> None:
+    entries = b"".join(struct.pack(f"<H{key}III", 77, worker, 0, 1500, 0) for worker in (7501, 7502))
+    records = parse_plantworkerselect_records(struct.pack("<II", 1, 2) + entries)
+    assert [(record["selection_id"], record["worker_id"], record["hire_cost"]) for record in records] == [
+        (77, 7501, 1500),
+        (77, 7502, 1500),
+    ]
+
+
+def test_a_cut_file_raises() -> None:
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_plantworkerselect_records(struct.pack("<II", 1, 2) + bytes(20))

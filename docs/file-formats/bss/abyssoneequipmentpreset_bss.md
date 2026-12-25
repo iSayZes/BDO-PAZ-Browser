@@ -19,16 +19,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes | Records            | Row bytes |
 | ------ | -------------- | ----------------------------- | ----- | ------------------ | --------- |
-| 1      | 2011 and later | `abyssoneequipmentpreset.bss` | 2,221 | 113 Preset, 14 Row | 19        |
+| 1      | 2011 and later | `abyssoneequipmentpreset.bss` | 2,240 | 114 Preset, 14 Row | 19        |
 
 | Layout | File                          | Known           | Unknown       |
 | ------ | ----------------------------- | --------------- | ------------- |
-| 1      | `abyssoneequipmentpreset.bss` | 1,543 B (69.5%) | 678 B (30.5%) |
+| 1      | `abyssoneequipmentpreset.bss` | 1,556 B (69.5%) | 684 B (30.5%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `513714d2457c`  |
+| 3537   | Layout 1             | `513714d2457c`  |
 | 3483   | Layout 1             | `513714d2457c`  |
 | 3482   | Layout 1             | `513714d2457c`  |
 | 3474   | Layout 1             | `513714d2457c`  |

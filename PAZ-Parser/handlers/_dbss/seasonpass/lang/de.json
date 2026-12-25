@@ -8,6 +8,11 @@
     "changedTitle": "Geänderter Titel",
     "changedDescription": "Geänderte Beschreibung"
   },
+  "offsetColumns": {
+    "passNo": "Nr.",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
   "meta": {
     "count": "{count} Pass-Zeilen"
   }

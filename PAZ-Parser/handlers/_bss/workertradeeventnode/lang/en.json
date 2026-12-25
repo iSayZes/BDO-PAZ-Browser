@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "nodeKey": "Node Key",
+    "node": "Node",
+    "events": "Events"
+  },
+  "meta": {
+    "count": "{count} nodes with trade events"
+  }
+}

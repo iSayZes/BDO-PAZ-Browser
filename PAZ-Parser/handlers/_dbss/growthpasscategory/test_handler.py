@@ -23,8 +23,7 @@ _OFFSET_FILE = "growthpasscategoryoffset.dbss"
 # Each record opens with a copy of its key; the offset row points just past it.
 _COUNT_SIZE = 4
 _KEY_COPY_SIZE = 4
-# `_hyperBoostCategoryKeyList = {9}` in panel_window_growthpass.luac.
-_HYPERBOOST_KEY = 9
+_GAME_TIPS_KEY = 7
 
 CASE = HandlerCase(
     handler_name="growthpasscategory.dbss",
@@ -37,7 +36,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["category_key", "name", "name_kr", "icon_texture", "quest_chain_id"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        TargetTest(col="category_key", value=_HYPERBOOST_KEY, expected={"name": "HYPERBOOST"}),
+        TargetTest(col="category_key", value=_GAME_TIPS_KEY, expected={"name": "Game Tips"}),
     ],
 )
 

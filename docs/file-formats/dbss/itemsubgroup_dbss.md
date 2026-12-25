@@ -14,25 +14,26 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes      | Records                                    | Row bytes |
 | ------ | -------------- | ------------------------- | ---------- | ------------------------------------------ | --------- |
-| 2      | 3537 and later | `itemsubgroup.dbss`       | 14,353,139 | 103,797 Item Entry, 17,027 Subgroup Record | 135       |
-| 2      | 3537 and later | `itemsubgroupoffset.dbss` | 204,344    | 17,027 Offset Row                          | 12        |
+| 2      | 3537 and later | `itemsubgroup.dbss`       | 14,414,104 | 104,236 Item Entry, 17,112 Subgroup Record | 135       |
+| 2      | 3537 and later | `itemsubgroupoffset.dbss` | 205,364    | 17,112 Offset Row                          | 12        |
 | 1      | 1529 to 3483   | `itemsubgroup.dbss`       | 13,963,261 | 101,183 Item Entry, 16,864 Subgroup Record | 135       |
 | 1      | 1529 to 3483   | `itemsubgroupoffset.dbss` | 168,660    | 16,864 Offset Row                          | 10        |
 
-| Layout | File                      | Known               | Unknown              |
-| ------ | ------------------------- | ------------------- | -------------------- |
-| 2      | `itemsubgroup.dbss`       | 3,250,130 B (22.6%) | 11,103,009 B (77.4%) |
-| 2      | `itemsubgroupoffset.dbss` | 204,336 B (100.0%)  | 8 B (0.0%)           |
-| 1      | `itemsubgroup.dbss`       | 3,170,406 B (22.7%) | 10,792,855 B (77.3%) |
-| 1      | `itemsubgroupoffset.dbss` | 168,652 B (100.0%)  | 8 B (0.0%)           |
+| Layout | File                      | Known                | Unknown             |
+| ------ | ------------------------- | -------------------- | ------------------- |
+| 2      | `itemsubgroup.dbss`       | 11,394,388 B (79.1%) | 3,019,716 B (20.9%) |
+| 2      | `itemsubgroupoffset.dbss` | 205,356 B (100.0%)   | 8 B (0.0%)          |
+| 1      | `itemsubgroup.dbss`       | 11,062,680 B (79.2%) | 2,900,581 B (20.8%) |
+| 1      | `itemsubgroupoffset.dbss` | 168,652 B (100.0%)   | 8 B (0.0%)          |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3537   | Layout 2             | `788709df6c03`  |
-| 3483   | Layout 1             | `68734a5e9f51`  |
-| 3482   | Layout 1             | `788709df6c03`  |
+| 3561   | Layout 2             | `3a2546136de1`  |
+| 3537   | Layout 2             | `3a2546136de1`  |
+| 3483   | Layout 1             | `3a2546136de1`  |
+| 3482   | Layout 1             | `3a2546136de1`  |
 | 3474   | Layout 1             | `788709df6c03`  |
 | 3473   | Layout 1             | `788709df6c03`  |
 | 3464   | Layout 1             | `788709df6c03`  |
@@ -105,7 +106,7 @@ Every client the doc check read, and the layout its files fit.
 | 2919   | Layout 1             | `788709df6c03`  |
 | 2907   | Layout 1             | `788709df6c03`  |
 | 2900   | Layout 1             | `788709df6c03`  |
-| 2891   | Layout 1             | `788709df6c03`  |
+| 2891   | Layout 1             | `3a2546136de1`  |
 | 2882   | Layout 1             | `788709df6c03`  |
 | 2872   | Layout 1             | `788709df6c03`  |
 | 2863   | Layout 1             | `788709df6c03`  |
@@ -267,7 +268,7 @@ Every client the doc check read, and the layout its files fit.
 | 1804   | Layout 1             | `788709df6c03`  |
 | 1794   | Layout 1             | `788709df6c03`  |
 | 1790   | Layout 1             | `788709df6c03`  |
-| 1784   | Layout 1             | `788709df6c03`  |
+| 1784   | Layout 1             | `3a2546136de1`  |
 | 1774   | Layout 1             | `788709df6c03`  |
 | 1771   | Layout 1             | `788709df6c03`  |
 | 1762   | Layout 1             | `788709df6c03`  |
@@ -536,33 +537,36 @@ Sorted by `data_offset`, the offset rows cover every byte from `+0x04` to EOF wi
 
 ### Item Entry (135 bytes)
 
-97,808 entries in total. Most set only `item_key` and `select_rate`; every offset not named is zero on every entry.
+103,797 entries on client 3537, which the counts below come from. Most set only `item_key` and `price_option`. Field Names has the source of each name.
 
 | Offset  | Type      | Field      | Notes                                                                  |
 | ------- | --------- | ---------- | ---------------------------------------------------------------------- |
 | `+0x00` | u32       | item_key   | `(enchant_level << 24) \| item_id`, the same packing as the `itemenchant.dbss` key; see `item_key` Packing |
 | `+0x04` | bytes[12] | unknown_04 | Always `0`                                                             |
-| `+0x10` | u8        | unknown_10 | `1` on one entry, else `0`                                             |
+| `+0x10` | u8        | do_pet_add_drop | `1` on one entry (subgroup 4181, item 65741), else `0` |
 | `+0x11` | u8        | unknown_11 | `1` on the 247 entries of subgroups 54001 and 55000, else `0`          |
-| `+0x12` | i64       | min_count  | `-1` on 21,168 entries (subgroup bands 32xxx, 50xxx-52xxx, 55xxx), else `0`; see Field Names |
+| `+0x12` | i64       | min_count  | `-1` on 21,199 entries (subgroups 32xxx, 50xxx to 52xxx, 54001, 55xxx and 1300001), else `0`. See Field Names |
 | `+0x1A` | i64       | max_count  | Same as `min_count` on every entry                                     |
-| `+0x22` | i32       | intimacy_variation | `0` on 96,887 entries; negative on 921 (`-200` on 426, then `-370`, `-470`, `-50`, `-25`, `-100`, `-500`, `-300` and a few others) |
-| `+0x26` | u8        | unknown_26 | `2` or `4` on the 247 entries of subgroups 54001 and 55000, else `0`; in 55000 `4` is every packaged dried fish, `2` everything else |
+| `+0x22` | i32       | intimacy_variation | Amity change of the purchase: `0` on 102,876 entries, negative on 921 (`-200` on 426, then `-370`, `-470`, `-50`, `-25`, `-100`, `-500`, `-300` and a few others) |
+| `+0x26` | u8        | exploration_point | `2` or `4` on the 247 entries of subgroups 54001 and 55000, else `0`. In 55000 `4` is every packaged dried fish, `2` everything else |
 | `+0x27` | bytes[7]  | unknown_27 | Always `0`                                                             |
 | `+0x2E` | u8        | is_apply_random_price | `1` on 794 entries, else `0`                                |
 | `+0x2F` | u8        | rent_time  | `1`, `2` or `3` on three entries, else `0`                             |
 | `+0x30` | bytes[3]  | unknown_30 | Always `0`                                                             |
-| `+0x33` | u32       | select_rate | Selection weight; `1,000,000` on 96,952 entries; `0` on the 247 entries that set `unknown_83`; 226 below and 383 above one million (up to `9,000,000`); unaligned |
+| `+0x33` | u32       | price_option | The item's price in this list, in millionths of its [itemenchant.dbss](itemenchant_dbss.md) price (Shop Prices): `1,000,000` on 102,941 entries, 226 below and 383 above it (up to `9,000,000`), and `0` on the 247 trade goods entries. Unaligned |
 | `+0x37` | u8        | unknown_37 | `1` on the 247 entries of subgroups 54001 and 55000, else `0`          |
 | `+0x38` | u8        | unknown_38 | Same as `unknown_37`                                                   |
 | `+0x39` | bytes[2]  | unknown_39 | Always `0`                                                             |
-| `+0x3B` | i64       | unknown_3b | Set on the same 247 entries, e.g. `1800` for Pepper Crate; the other price-like fields are fixed shares of it |
-| `+0x43` | i64       | unknown_43 | Same entries; exactly 30%, 65%, 75%, 85% or 95% of `unknown_3b` (`1350` for Pepper Crate) |
-| `+0x4B` | i64       | unknown_4b | Same entries; exactly 130% of `unknown_3b` on all of them (`2340` for Pepper Crate) |
-| `+0x53` | i64       | unknown_53 | Same entries; its size is a fixed share of `unknown_3b` per floor group (65% floor: 6%, 75%: 6.5%, 85%: 7.5%, 95%: 5.8%; the 30% group mixes 6%-9%); the sign alternates +, - down the entries sorted by item ID |
-| `+0x5B` | u8        | unknown_5b | Same entries; exactly 1% of `unknown_3b` (`18` for `1800`)             |
-| `+0x5C` | bytes[39] | unknown_5c | Always `0`                                                             |
-| `+0x83` | u32       | unknown_83 | Same entries; roughly inverse to `unknown_3b` (`unknown_3b x unknown_83` mostly 900-1,200 million), capped at `1,000,000` on all 119 entries with `unknown_3b = 900`; unaligned |
+| `+0x3B` | i64       | need_amount_for_stock | Stock at which the price is 100% (`1800` for Pepper Crate). Set on the 247 trade goods entries only, as are the next four fields and `get_exp_rate`. See Trade Goods Stock |
+| `+0x43` | i64       | min_remain_amount_for_stock | Lowest stock: 30%, 65%, 75%, 85% or 95% of `need_amount_for_stock` (`1350` for Pepper Crate) |
+| `+0x4B` | i64       | max_remain_amount_for_stock | Highest stock: 130% of `need_amount_for_stock` in 55000 (`2340` for Pepper Crate), 110% on the one entry of 54001 |
+| `+0x53` | i64       | varied_amount_per_tick_for_stock | Stock change per tick (`117` for Pepper Crate, `-78` for Garlic Crate). The sign alternates +, - down the entries sorted by item ID |
+| `+0x5B` | i64       | trading_count_unit_for_stock | Stock change that moves the price by 1%, always 1% of `need_amount_for_stock` (`18` for Pepper Crate) |
+| `+0x63` | i64       | max_count_of_buy_from_npc_for_stock | Always `0` |
+| `+0x6B` | i64       | reverse_amount_for_stock | Always `0` |
+| `+0x73` | i64       | min_steady_amount_for_stock | Always `0` |
+| `+0x7B` | i64       | max_steady_amount_for_stock | Always `0` |
+| `+0x83` | u32       | get_exp_rate | EXP rate of the trade good (`640000` for Pepper Crate), `1,000,000` at most. Unaligned |
 
 ### `itemsubgroupoffset.dbss`
 
@@ -626,43 +630,62 @@ enchant_level = item_key >> 24
 
 `enchant_level` is `0` on 95,166 entries and `1`-`20` on the other 2,642: the entry hands out the item at that enhancement level. All 2,642 non-zero keys exist as `itemenchant.dbss` keys, and the levels fit the items: Manos Necklace at `1`-`5` (PRI to PEN), Kzarka Longsword at `15`, Blackstar Helmet at `19` (TET), Dim Tree Spirit's Armor at `20` (PEN).
 
+## Shop Prices
+
+An NPC shop sells an item for `trunc(price_option / 1,000,000 x buy_price)` and buys one for `trunc(price_option / 1,000,000 x sell_price)`, with `buy_price` and `sell_price` from the item's [itemenchant.dbss](itemenchant_dbss.md) block. I checked this in the game code of client 1784.
+
+`price_option` is not a drop weight. The weights (`SelectRate_0` to `SelectRate_2`) are server-only columns of the same sheet and are not in this file (Field Names).
+
+## Trade Goods Stock
+
+The trade goods of subgroups 54001 and 55000 are priced by stock. The comment columns of their sheet give the rule: `trading_count_unit_for_stock` is the stock change for a 1% price change, so the price runs between these two limits, which match the sheet's own maximum and minimum on all 271 rows:
+
+```text
+highest price % = 100 + (need_amount_for_stock - min_remain_amount_for_stock) / trading_count_unit_for_stock
+lowest price %  = 100 - (max_remain_amount_for_stock - need_amount_for_stock) / trading_count_unit_for_stock
+```
+
+Pepper Crate (`1800`, `1350`, `2340`, `18`) runs from 70% to 125%, Ancient Gold Coin (`900`, `270`, `1170`, `9`) from 70% to 170%.
+
 ## Notes
 
-- Worker production subgroups use one entry shape only: `enchant_level=0`, `select_rate=1,000,000`, every other field zero (815 entries in 364 subgroups). 278 of their 281 distinct item IDs have an English LOC type 0 name; 4016, 4017 and 4415 have none.
-- Subgroup 55000 (246 entries) lists trade goods: crates such as Pepper Crate (7401) and Garlic Crate (7402), packaged dried fish such as Packaged Dried Dace (55947), and items such as Mansha Goblin Mask (55026), and 54001 holds one entry (item 55151). They are the only subgroups that set `unknown_37` to `unknown_83`; the i64 fields look like a price range (`unknown_43 < unknown_3b < unknown_4b`), but that is not confirmed.
+- Worker production subgroups use one entry shape only: `enchant_level=0`, `price_option=1,000,000`, every other field zero (815 entries in 364 subgroups). 278 of their 281 distinct item IDs have an English LOC type 0 name; 4016, 4017 and 4415 have none.
+- Subgroup 55000 (246 entries) lists trade goods: crates such as Pepper Crate (7401) and Garlic Crate (7402), packaged dried fish such as Packaged Dried Dace (55947), and items such as Mansha Goblin Mask (55026), and 54001 holds one entry (item 55151). They are the only subgroups that set `exploration_point`, the stock fields and `get_exp_rate`, and the only ones with a `price_option` of `0`.
 - The largest subgroups are 52001 (11,560 entries), 32001 (707) and 52003 (391).
 - The 36 subgroup keys that `plantzone.dbss` zones reach but this index lacks (41208-41212, 43183-43195, 44059, 44060, 44860-44874, 45018) have no record in `bartersubgroup.bss` or `limiteditemsubgroup.bss` either (45018 matches bytes in `limiteditemsubgroup.bss` only inside unrelated rows). They are item exchange keys, not subgroup keys: each exchange's drop key is an [`itemmaingroup.bss`](../bss/itemmaingroup_bss.md) group, which lists the subgroups (see [`plantexchangegroup.bss` Field Names](../bss/plantexchangegroup_bss.md#field-names)). 44059 and 44060 are also group IDs themselves, pointing at subgroups 42339 and 42340 (client 3464).
 
 ## Field Names
 
-The entry fields are named from two sources. The 2016 client (build of 2016-01-11) ships with debug symbols, and its `gc::ItemGroupValue` holds `_itemKey`, `_selectRate`, a condition, `_isPetAddDrop`, `_minCount` (i64), `_maxCount` (i64), `_intimacy`, `_explorationExperience`, `_isApplyRandomPrice`, four more flags, nine i64 stock fields (`_needAmountForStock`, `_minRemainAmountForStock`, `_maxRemainAmountForStock`, `_variedAmountPerTickForStock`, `_tradingCountUnitForStock`, `_maxCountOfBuyFromNpcForStock`, `_reverseAmountForStock`, `_minSteadyAmountForStock`, `_maxSteadyAmountForStock`) and `_experience`. Its `gc::ItemSubGroupStaticStatus` keeps a `_totalPercent` next to the entry list, which is why `select_rate` reads as a weight against the subgroup's total. The server-side `ItemSubGroup_Table` of a private server on client 519 has one row per subgroup, item and enchant level; 23,750 of them match an entry of client 3464:
+The entry fields are named from two sources. The 2016 client (build of 2016-01-11) ships with debug symbols, and its `gc::ItemGroupValue` holds `_itemKey`, `_selectRate`, a condition, `_isPetAddDrop`, `_minCount` (i64), `_maxCount` (i64), `_intimacy`, `_explorationExperience`, `_isApplyRandomPrice`, four more flags, nine i64 stock fields (`_needAmountForStock`, `_minRemainAmountForStock`, `_maxRemainAmountForStock`, `_variedAmountPerTickForStock`, `_tradingCountUnitForStock`, `_maxCountOfBuyFromNpcForStock`, `_reverseAmountForStock`, `_minSteadyAmountForStock`, `_maxSteadyAmountForStock`) and `_experience`. Its `gc::ItemSubGroupStaticStatus` keeps a `_totalPercent` next to the entry list. `_selectRate` and `_totalPercent` are not in this file.
 
-| Field                 | `ItemSubGroup_Table` column | Matching rows                                    |
-| --------------------- | --------------------------- | ------------------------------------------------ |
-| `item_key` low 24 bits, high byte | `ItemKey`, `EnchantLevel` | the join key                             |
-| select_rate           | `SelectRate_0`              | 17,594 of 23,730 non-zero; the server also stores weights above one million (up to `3,000,000` on 1,648 rows) |
-| intimacy_variation    | `IntimacyVariation`         | 964 of 964 non-zero                              |
-| is_apply_random_price | `ApplyRandomPrice`          | 18 of 18 non-zero                                |
-| rent_time             | `RentTime`                  | 3 of 3 non-zero                                  |
-| min_count, max_count  | `MinCount_0`, `MaxCount_0`  | 6,720 rows where the server has `-1`; where the server has a count (`1`, `20` to `40` ...) this file stores `0` |
+The names and meanings come from the developer sheets of client 1784, joined on subgroup, item and enchant level. `ItemSubGroup_Table` sits in one workbook per use (shops, drops, house crafting, quest rewards and more). The trade goods are in `TradeItemGroup_Table`. A `%` before a column name marks it server-only: the sheet compiler leaves it out of the client's file.
 
-`min_count` and `max_count` sit where the 2016 struct has `_minCount` and `_maxCount`, just before `_intimacy`, and hold the server's `-1`. The server's counts above zero are not in the client file.
+| Field                 | `ItemSubGroup_Table` column | Client 1784 rows  | Client 3537 rows |
+| --------------------- | --------------------------- | ----------------- | ---------------- |
+| price_option          | `PriceOption`               | 49,666 of 49,666  | 46,103 of 46,113 |
+| intimacy_variation    | `IntimacyVariation`         | 49,665 of 49,666  | 46,112 of 46,113 |
+| is_apply_random_price | `ApplyRandomPrice`          | 49,654 of 49,666  | 46,103 of 46,113 |
+| rent_time             | `RentTime`                  | 49,666 of 49,666  | 46,113 of 46,113 |
+| do_pet_add_drop       | `DoPetAddDrop`              | 49,666 of 49,666  | 46,113 of 46,113 |
+
+`%SelectRate_0` differs from `PriceOption` on 14,298 of the client 1784 rows, and the file holds `PriceOption` on every one of them. The `ApplyRandomPrice` misses are rows of subgroup 64037, where the sheet counts up from `2` and the file holds `1`.
+
+| Field                            | `TradeItemGroup_Table` column            |
+| -------------------------------- | ---------------------------------------- |
+| exploration_point                | `ExplorationPoint`                       |
+| need_amount_for_stock            | `NeedAmountForStock`                     |
+| min_remain_amount_for_stock      | `MinRemainAmountForStock`                |
+| max_remain_amount_for_stock      | `MaxRemainAmountForStock`                |
+| varied_amount_per_tick_for_stock | `VariedAmountPerTickForStock`            |
+| trading_count_unit_for_stock     | a comment column, "stock change (1% price change)" |
+| get_exp_rate                     | `GetExpRate`                             |
+
+These seven match on all 271 trade goods rows of client 1784 and all 247 of client 3537. The nine i64 stock members of the 2016 struct fill `+0x3B` to `+0x82` in their member order, and `_experience` is the u32 after them. The four that are always `0` are named by that order. The sheet has `%ReverseAmountForStock`, `%MinSteadyAmountForStock` and `%MaxSteadyAmountForStock` as server-only columns, which fits the zeros.
+
+`min_count` and `max_count` sit where the 2016 struct has `_minCount` and `_maxCount`, just before `_intimacy`. The `ItemSubGroup_Table` of a private server on client 519 has `-1` in `MinCount_0` and `MaxCount_0` on 6,720 rows where this file does too (client 3464). Where that sheet has a count (`1`, `20` to `40` ...) this file stores `0`: the client 1784 sheets mark both columns server-only.
 
 ## Open Questions
 
-### Subgroup 55000 Fields
+### The Trade Goods Flags
 
-The trade goods entries set a block of i64 values that behave like a price band around `unknown_3b`: the top is always 130%, the floor is one of five shares per item group (Ancient coins 30%; Garlic, Onion, Grape crates and most dried fish 65%; Pepper, Strawberry crates 75%; Potato, Barley, Wheat crates 85%; Witch's Poison Herb and some dried fish 95%), and `unknown_5b` is a 1% step. The trade sell price is `Base Value x Distance Bonus x Trading Bonus x Bargain - Material Cost`, so `unknown_3b` would be the original Base Value and the band the range the current Base Value moves in; In-Game Checks has the test. What `unknown_53`, `unknown_26` and `unknown_83` control is open. `unknown_53` looks like a price swing size with a direction set per row. These entries leave `select_rate` at `0` and set `unknown_83` instead, so `unknown_83` may play the same role: a per-item weight, higher for cheaper goods. The 2016 stock fields (see Field Names) are nine i64 values in the same part of the entry; `unknown_3b`, `unknown_43`, `unknown_4b` and `unknown_53` may be the first four (need amount, minimum and maximum remain amount, varied amount per tick), but no server column holds them, so they keep their offsets.
-
-## In-Game Checks
-
-### Subgroup 55000 Price Band
-
-Needs item (all):
-
-- [Pepper Crate](https://bdocodex.com/us/item/7401/)
-- [Ancient Gold Coin](https://bdocodex.com/us/item/55001/)
-
-Needs NPC: any Trade Manager
-
-Pepper Crate stores `unknown_3b` 1,800, `unknown_43` 1,350 (75%) and `unknown_4b` 2,340 (130%); Ancient Gold Coin stores 900, 270 (30%) and 1,170. Read the current Base Value the Trade Manager shows for both over several days. If Pepper Crate stays between 1,350 and 2,340 and Ancient Gold Coin drops below 585 (65% of 900), `unknown_3b` is the original Base Value and `unknown_43` and `unknown_4b` are the floor and ceiling of the current one. A Pepper Crate price outside 1,350 to 2,340 rules the band out.
+`unknown_11`, `unknown_37` and `unknown_38` are `1` on every entry of subgroups 54001 and 55000 and `0` everywhere else. The sheet's `isBuyItem` is `1` on the same rows, and `isSellingItem` is `0`, so the data does not tell which of the three is `isBuyItem` and what the other two are.

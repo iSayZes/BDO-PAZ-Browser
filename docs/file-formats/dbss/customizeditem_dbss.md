@@ -22,18 +22,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                        | Bytes   | Records                 | Row bytes               |
 | ------ | -------------- | --------------------------- | ------- | ----------------------- | ----------------------- |
-| 1      | 1346 and later | `customizeditem.dbss`       | 763,556 | 18,295 Item, 879 Record | 40 to 54, 41 on average |
-| 1      | 1346 and later | `customizeditemoffset.dbss` | 8,794   | 879 Index Row           | 10                      |
+| 1      | 1346 and later | `customizeditem.dbss`       | 777,570 | 18,631 Item, 887 Record | 40 to 54, 41 on average |
+| 1      | 1346 and later | `customizeditemoffset.dbss` | 8,874   | 887 Index Row           | 10                      |
 
 | Layout | File                        | Known              | Unknown    |
 | ------ | --------------------------- | ------------------ | ---------- |
-| 1      | `customizeditem.dbss`       | 763,556 B (100.0%) | 0 B (0.0%) |
-| 1      | `customizeditemoffset.dbss` | 8,794 B (100.0%)   | 0 B (0.0%) |
+| 1      | `customizeditem.dbss`       | 777,570 B (100.0%) | 0 B (0.0%) |
+| 1      | `customizeditemoffset.dbss` | 8,874 B (100.0%)   | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `eb5daf22ab2f`  |
+| 3537   | Layout 1             | `eb5daf22ab2f`  |
 | 3483   | Layout 1             | `eb5daf22ab2f`  |
 | 3482   | Layout 1             | `eb5daf22ab2f`  |
 | 3474   | Layout 1             | `eb5daf22ab2f`  |

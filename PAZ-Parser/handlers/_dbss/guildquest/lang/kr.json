@@ -13,6 +13,7 @@
     "needItem": "수락 비용",
     "isPreoccupancy": "선점",
     "rewards": "보상",
+    "rewardSellPrice": "보상 판매가",
     "contentsGroups": "콘텐츠 그룹"
   },
   "offsetColumns": {

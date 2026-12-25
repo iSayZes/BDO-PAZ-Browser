@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "section": "구분",
+    "key": "키",
+    "value": "값",
+    "text": "텍스트"
+  },
+  "sections": {
+    "max_skill_point": "가문 기술 포인트 최대치",
+    "level_grades": "캐릭터 레벨별 포인트 한도",
+    "experiences": "다음 포인트 필요 경험치",
+    "skill_lines": "기술 레벨 순서"
+  },
+  "meta": {
+    "count": "{count}행"
+  }
+}

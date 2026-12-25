@@ -17,18 +17,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                                                    | Bytes | Records    | Row bytes |
 | ------ | ------------- | ------------------------------------------------------- | ----- | ---------- | --------- |
-| 1      | 805 and later | `mapdata_real/spawnplacementfieldgrid/1/7/fileinfo.bss` | 5,736 | 1,430 Cell | 4         |
+| 1      | 805 and later | `mapdata_real/spawnplacementfieldgrid/1/7/fileinfo.bss` | 5,752 | 1,434 Cell | 4         |
 
 | Layout | File                                                    | Known            | Unknown    |
 | ------ | ------------------------------------------------------- | ---------------- | ---------- |
-| 1      | `mapdata_real/spawnplacementfieldgrid/1/7/fileinfo.bss` | 5,736 B (100.0%) | 0 B (0.0%) |
+| 1      | `mapdata_real/spawnplacementfieldgrid/1/7/fileinfo.bss` | 5,752 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `4075c4d1f87f`  |
+| 3537   | Layout 1             | `4075c4d1f87f`  |
 | 3483   | Layout 1             | `4075c4d1f87f`  |
-| 3482   | No file              | `4075c4d1f87f`  |
 | 3474   | Layout 1             | `4075c4d1f87f`  |
 | 3473   | Layout 1             | `4075c4d1f87f`  |
 | 3464   | Layout 1             | `4075c4d1f87f`  |

@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "mainId": "Haupt-ID",
+    "subId": "Unter-ID",
+    "icon": "Symbol",
+    "title": "Titel"
+  },
+  "meta": {
+    "count": "{count} Quests"
+  }
+}

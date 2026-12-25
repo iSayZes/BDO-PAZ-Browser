@@ -6,7 +6,12 @@ from typing import Any
 
 import pytest
 
-from _dbss.itemsubgroup.parser import ItemSubgroup, parse_itemsubgroup_offset_rows, parse_itemsubgroup_records
+from _dbss.itemsubgroup.parser import (
+    ItemSubgroup,
+    SubgroupEntry,
+    parse_itemsubgroup_offset_rows,
+    parse_itemsubgroup_records,
+)
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -39,7 +44,12 @@ CASE = HandlerCase(
     loc_fields=["Item Names"],
     internal_path="gamecommondata/binary/itemsubgroup.dbss",
     tests=[
-        SchemaTest(required_keys=["subgroup_key", "entry_count", "item_keys", "items"]),
+        SchemaTest(
+            required_keys=[
+                "subgroup_key", "entry_count", "item_keys", "items",
+                "price_options", "intimacy_variations", "rent_times",
+            ]
+        ),
         DeclaredCountTest(declared=header_count(offset=0)),
         RangeTest(col="subgroup_key", min_val=0, max_val=_MAX_SUBGROUP_KEY),
         RangeTest(col="entry_count", min_val=1, max_val=_MAX_ENTRIES),
@@ -119,13 +129,35 @@ def test_records_fill_the_file(itemsubgroup_result: HandlerResult) -> None:
     assert position == len(source.data)
 
 
+def test_entry_lists_have_one_value_per_item(itemsubgroup_result: HandlerResult) -> None:
+    for record in itemsubgroup_result.records:
+        for field in ("item_keys", "items", "price_options", "intimacy_variations", "rent_times"):
+            assert len(record[field]) == record["entry_count"], f"{field} of subgroup {record['subgroup_key']}"
+
+
 _ENTRY_SIZE = 135
+_FULL_PRICE = 1_000_000
+# Two shop items: one at half price that costs 200 Amity, one rented at full price.
+_AMITY_ENTRY = SubgroupEntry(45197, intimacy_variation=-200, rent_time=0, price_option=500_000)
+_RENT_ENTRY = SubgroupEntry(721003, intimacy_variation=0, rent_time=3, price_option=_FULL_PRICE)
 
 
-def _subgroup_files(key: int, item_keys: list[int], key_format: str, zero_bytes: int) -> tuple[bytes, bytes]:
+def _entry(entry: SubgroupEntry) -> bytes:
+    """The 135 bytes of an entry, every other byte 0xFF so a field read off its place shows."""
+    block = bytearray(b"\xff" * _ENTRY_SIZE)
+    struct.pack_into("<I", block, 0x00, entry.item_key)
+    struct.pack_into("<i", block, 0x22, entry.intimacy_variation)
+    struct.pack_into("<B", block, 0x2F, entry.rent_time)
+    struct.pack_into("<I", block, 0x33, entry.price_option)
+    return bytes(block)
+
+
+def _subgroup_files(
+    key: int, entries: tuple[SubgroupEntry, ...], key_format: str, zero_bytes: int
+) -> tuple[bytes, bytes]:
     """One subgroup record and its offset table: `key_format` is the index key, `zero_bytes` the record's zero block."""
-    entries = b"".join(struct.pack("<I", item_key).ljust(_ENTRY_SIZE, b"\0") for item_key in item_keys)
-    record = struct.pack("<I", key) + bytes(zero_bytes) + struct.pack("<I", len(item_keys)) + entries
+    blocks = b"".join(_entry(entry) for entry in entries)
+    record = struct.pack("<I", key) + bytes(zero_bytes) + struct.pack("<I", len(entries)) + blocks
     data = struct.pack("<I", 1) + record
     row = struct.pack(f"<{key_format}II", key, _COUNT_SIZE, len(record))
     rows_end = 8 + len(row)
@@ -134,16 +166,20 @@ def _subgroup_files(key: int, item_keys: list[int], key_format: str, zero_bytes:
 
 
 def test_layout_2_reads_a_u32_key() -> None:
-    data, offset_data = _subgroup_files(4_100_000_000, [45197, 721003], "I", 12)
-    assert parse_itemsubgroup_records(data, offset_data) == [ItemSubgroup(4_100_000_000, (45197, 721003))]
+    entries = (_AMITY_ENTRY, _RENT_ENTRY)
+    data, offset_data = _subgroup_files(4_100_000_000, entries, "I", 12)
+    (subgroup,) = parse_itemsubgroup_records(data, offset_data)
+    assert subgroup == ItemSubgroup(4_100_000_000, entries)
+    assert subgroup.item_keys == (45197, 721003)
 
 
 def test_layout_1_reads_a_u16_key() -> None:
-    data, offset_data = _subgroup_files(42356, [4611, 5005], "H", 10)
-    assert parse_itemsubgroup_records(data, offset_data) == [ItemSubgroup(42356, (4611, 5005))]
+    entries = (_AMITY_ENTRY, _RENT_ENTRY)
+    data, offset_data = _subgroup_files(42356, entries, "H", 10)
+    assert parse_itemsubgroup_records(data, offset_data) == [ItemSubgroup(42356, entries)]
 
 
 def test_an_index_that_fits_no_layout_raises() -> None:
-    data, offset_data = _subgroup_files(42356, [4611], "H", 10)
+    data, offset_data = _subgroup_files(42356, (_AMITY_ENTRY,), "H", 10)
     with pytest.raises(ValueError, match="fits no known layout"):
         parse_itemsubgroup_records(data, offset_data[:-12] + bytes(12))

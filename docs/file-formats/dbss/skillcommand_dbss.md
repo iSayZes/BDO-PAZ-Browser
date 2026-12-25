@@ -20,8 +20,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records        | Row bytes                  |
 | ------ | -------------- | ------------------------- | ------- | -------------- | -------------------------- |
-| 4      | 1950 and later | `skillcommand.dbss`       | 211,258 | 626 Row        | 187 to 705, 337 on average |
-| 4      | 1950 and later | `skillcommandoffset.dbss` | 6,264   | 626 Offset Row | 10                         |
+| 4      | 1950 and later | `skillcommand.dbss`       | 215,161 | 637 Row        | 187 to 705, 338 on average |
+| 4      | 1950 and later | `skillcommandoffset.dbss` | 6,374   | 637 Offset Row | 10                         |
 | 3      | 1559 to 1945   | `skillcommand.dbss`       | 118,968 | 421 Row        | 186 to 546, 283 on average |
 | 3      | 1559 to 1945   | `skillcommandoffset.dbss` | 4,214   | 421 Offset Row | 10                         |
 | 2      | 1346 to 1554   | `skillcommand.dbss`       | 70,914  | 349 Row        | 176 to 280, 203 on average |
@@ -31,8 +31,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                      | Known             | Unknown        |
 | ------ | ------------------------- | ----------------- | -------------- |
-| 4      | `skillcommand.dbss`       | 208,754 B (98.8%) | 2,504 B (1.2%) |
-| 4      | `skillcommandoffset.dbss` | 6,264 B (100.0%)  | 0 B (0.0%)     |
+| 4      | `skillcommand.dbss`       | 212,613 B (98.8%) | 2,548 B (1.2%) |
+| 4      | `skillcommandoffset.dbss` | 6,374 B (100.0%)  | 0 B (0.0%)     |
 | 3      | `skillcommand.dbss`       | 117,284 B (98.6%) | 1,684 B (1.4%) |
 | 3      | `skillcommandoffset.dbss` | 4,214 B (100.0%)  | 0 B (0.0%)     |
 | 2      | `skillcommand.dbss`       | 69,518 B (98.0%)  | 1,396 B (2.0%) |
@@ -44,6 +44,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 4 | `ceb9b0483321`  |
+| 3537   | Layout 4 | `ceb9b0483321`  |
 | 3483   | Layout 4 | `ceb9b0483321`  |
 | 3482   | Layout 4 | `ceb9b0483321`  |
 | 3474   | Layout 4 | `ceb9b0483321`  |

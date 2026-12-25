@@ -20,13 +20,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                  | Bytes | Records   | Row bytes |
 | ------ | -------------- | ------------------------------------- | ----- | --------- | --------- |
-| 1      | 3314 and later | `olviaacademycurriculumquestlist.bss` | 692   | 168 Entry | 4         |
+| 1      | 3314 and later | `olviaacademycurriculumquestlist.bss` | 676   | 164 Entry | 4         |
 | 1      | 3144 and later | `olviaacademypassquestlist.bss`       | 740   | 180 Entry | 4         |
 | 1      | 3186 and later | `olviaacademyrewardquestlist.bss`     | 360   | 85 Entry  | 4         |
 
 | Layout | File                                  | Known          | Unknown    |
 | ------ | ------------------------------------- | -------------- | ---------- |
-| 1      | `olviaacademycurriculumquestlist.bss` | 692 B (100.0%) | 0 B (0.0%) |
+| 1      | `olviaacademycurriculumquestlist.bss` | 676 B (100.0%) | 0 B (0.0%) |
 | 1      | `olviaacademypassquestlist.bss`       | 740 B (100.0%) | 0 B (0.0%) |
 | 1      | `olviaacademyrewardquestlist.bss`     | 360 B (100.0%) | 0 B (0.0%) |
 
@@ -34,6 +34,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `d126946b11e2`  |
+| 3537   | Layout 1 | `d126946b11e2`  |
 | 3483   | Layout 1 | `d126946b11e2`  |
 | 3482   | Layout 1 | `d126946b11e2`  |
 | 3474   | Layout 1 | `d126946b11e2`  |

@@ -7,7 +7,7 @@ reward lists and have their own handlers.
 from __future__ import annotations
 
 from _common.rate import rate_percent
-from .fields import CHARACTER_KEY
+from .fields import CHARACTER_KEY, with_narrow_keys
 from .layout import RowCount, ValueField, ValueTable, unknown_fields
 
 
@@ -21,12 +21,15 @@ MAJOR_SIEGE_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
     ),
     # The file name keeps the client's spelling "seige".
-    ValueTable(
-        "majorseigereleaseobjectpoint.bss",
-        (
-            CHARACTER_KEY,
-            ValueField("object_point", "I", "objectPoint"),
+    with_narrow_keys(
+        ValueTable(
+            "majorseigereleaseobjectpoint.bss",
+            (
+                CHARACTER_KEY,
+                ValueField("object_point", "I", "objectPoint"),
+            ),
+            RowCount.COUNTED,
         ),
-        RowCount.COUNTED,
+        1690,
     ),
 )

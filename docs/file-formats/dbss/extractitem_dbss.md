@@ -15,18 +15,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes   | Records         | Row bytes |
 | ------ | -------------- | ------------------------ | ------- | --------------- | --------- |
-| 1      | 1280 and later | `extractitem.dbss`       | 112,132 | 2,336 Row       | 48        |
-| 1      | 1280 and later | `extractitemoffset.dbss` | 28,036  | 2,336 Index Row | 12        |
+| 1      | 1280 and later | `extractitem.dbss`       | 113,524 | 2,365 Row       | 48        |
+| 1      | 1280 and later | `extractitemoffset.dbss` | 28,384  | 2,365 Index Row | 12        |
 
 | Layout | File                     | Known              | Unknown    |
 | ------ | ------------------------ | ------------------ | ---------- |
-| 1      | `extractitem.dbss`       | 112,132 B (100.0%) | 0 B (0.0%) |
-| 1      | `extractitemoffset.dbss` | 28,036 B (100.0%)  | 0 B (0.0%) |
+| 1      | `extractitem.dbss`       | 113,524 B (100.0%) | 0 B (0.0%) |
+| 1      | `extractitemoffset.dbss` | 28,384 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `732ea3f5167c`  |
+| 3537   | Layout 1 | `732ea3f5167c`  |
 | 3483   | Layout 1 | `732ea3f5167c`  |
 | 3482   | Layout 1 | `732ea3f5167c`  |
 | 3474   | Layout 1 | `732ea3f5167c`  |

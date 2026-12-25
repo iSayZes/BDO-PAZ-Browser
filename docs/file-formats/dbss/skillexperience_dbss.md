@@ -24,6 +24,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `a9a5f55e6b40`  |
+| 3537   | Layout 1 | `a9a5f55e6b40`  |
 | 3483   | Layout 1 | `a9a5f55e6b40`  |
 | 3482   | Layout 1 | `a9a5f55e6b40`  |
 | 3474   | Layout 1 | `a9a5f55e6b40`  |
@@ -521,10 +523,10 @@ The rows fill the file exactly: 4 + 2,001 x 16 = 32,020 bytes on client 3464.
 | Offset  | Type | Field                   | Notes                                                    |
 | ------- | ---- | ----------------------- | -------------------------------------------------------- |
 | `+0x00` | u16  | level                   | Skill point level; equals the offset row's key           |
-| `+0x02` | u16  | acquired_point          | `0` on every row (client 3474)                           |
+| `+0x02` | u16  | acquired_point          | Skill points for leaving `level`. `0` on every row (client 3474), see Server-Only Fields |
 | `+0x04` | u32  | exp                     | EXP to go from `level` to `level + 1` (Notes)            |
-| `+0x08` | u32  | require_exp_limit       | `0` on every row (client 3474)                           |
-| `+0x0C` | u32  | quest_require_exp_limit | `0` on every row (client 3474)                           |
+| `+0x08` | u32  | require_exp_limit       | Most Skill EXP one kill gives at `level`. `0` on every row (client 3474) |
+| `+0x0C` | u32  | quest_require_exp_limit | Most Skill EXP one quest reward gives at `level`. `0` on every row (client 3474) |
 
 The server rejects a row whose `exp`, `require_exp_limit` or `quest_require_exp_limit` is below 0 (Field Names), so the three fit an i32.
 
@@ -549,7 +551,7 @@ Neither file keeps level order: the offset rows start with levels 0, 399, 1052, 
 
 ## Field Names
 
-The names come from the server dump of a private server on client 1784 (`Instance_dumpFull.exe`). It loads the row twice into one static status: from the client's `skillexperience.dbss` (row reader at VA `0x140c84990`) and from the `SkillPointEXP_Table_New` developer sheet (column reads at VA `0x1408c2c87` to `0x1408c2d39`). Both write the same members:
+The names come from the game code of client 1784. It loads the row twice into one static status: from the client's `skillexperience.dbss` and from the `SkillPointEXP_Table_New` developer sheet. Both write the same members:
 
 | Field                     | Member  | Read from the file | Sheet column           |
 | ------------------------- | ------- | ------------------ | ---------------------- |
@@ -559,20 +561,28 @@ The names come from the server dump of a private server on client 1784 (`Instanc
 | `require_exp_limit`       | `+0x08` | u32                | `RequireSkillExpLimit` |
 | `quest_require_exp_limit` | `+0x0C` | u32                | `QuestRequireExpLimit` |
 
-The row check (from VA `0x140c84702`) stores the key, then tests the three EXP members in member order and logs, for the first one below 0, "skill point level key(%#): (%#) EXP is not defined", "... the current level's max (%#) EXP is not defined" or "... the current level's quest max (%#) EXP is not defined". Only a row that passes gets a flag at member `+0x10`, which the file does not store. [guildskillexperience](guildskillexperience_dbss.md) and [productexperience](productexperience_dbss.md) store that flag as their last byte (`is_exp_defined`).
+The row check stores the key, then tests the three EXP members in member order and logs, for the first one below 0, "skill point level key(%#): (%#) EXP is not defined", "... the current level's max (%#) EXP is not defined" or "... the current level's quest max (%#) EXP is not defined". Only a row that passes gets a flag at member `+0x10`, which the file does not store. [guildskillexperience](guildskillexperience_dbss.md) and [productexperience](productexperience_dbss.md) store that flag as their last byte (`is_exp_defined`).
 
-The sheet and the private server's own `skillexperience.dbss` hold the same 2,001 rows as client 3474: `exp` matches on every level, and `AquiredPoint`, `RequireSkillExpLimit` and `QuestRequireExpLimit` are `0` on every row of all three. Earlier versions of this doc read `+0x00` as a u32 level and `+0x04` as a u64 EXP; with those zero fields the values are the same, so only the field bounds changed.
+`exp` equals the sheet's `RequireEXP` on all 2,001 rows of clients 1784 and 3537. Earlier versions of this doc read `+0x00` as a u32 level and `+0x04` as a u64 EXP; with those zero fields the values are the same, so only the field bounds changed.
+
+## Server-Only Fields
+
+`acquired_point`, `require_exp_limit` and `quest_require_exp_limit` are `0` in the client's file because their sheet columns are server-only: the developer sheet of client 1784 writes them `%AquiredPoint`, `%RequireSkillExpLimit` and `%QuestRequireExpLimit`, and the sheet compiler leaves `%` columns out of the client's file. The sheet has them on every level:
+
+| Field                     | Levels 0 to 500 | Levels 501 to 1501 | Levels 1502 to 2000 |
+| ------------------------- | --------------- | ------------------ | ------------------- |
+| `acquired_point`          | 3               | 1                  | 1                   |
+| `require_exp_limit`       | 10% of `exp`    | 10% of `exp`       | 1% of `exp`         |
+| `quest_require_exp_limit` | 35% of `exp`    | 35% of `exp`       | 3.5% of `exp`       |
+
+From level 1502 `exp` is ten times higher and both limits keep their level 1501 value.
+
+I checked their use in the game code of client 1784. While the character's Skill EXP reaches `exp`, the level-up loop subtracts `exp`, adds `acquired_point` skill points and raises the level by one. `require_exp_limit` caps the Skill EXP of one kill and `quest_require_exp_limit` that of one quest reward, both at the current level. Rewards that give Skill EXP by grade skip both caps.
 
 ## Notes
 
 - The client has three skill point pools, numbered by `ToClient_getSkillPointInfo(type)`: `0` combat skill points (`panel_window_skillgroup_all_1.luac`), `2` life skill points (`panel_selfplayerexpgage.luac`) and `3` guild points (`panel_guildskill_all_1.luac`). `acquire.luac` names the matching level-up notices `GainCombatSkillPoint`, `GainProductSkillPoint` and `GainGuildSkillPoint`, shown with the `GAME` keys `ACQUIRE_OBJECTMESSAGE_2` ("Combat Skill Points Obtained"), `_1` ("Life Skill Points Obtained") and `_3` ("Guild Points Obtained"). The file stems follow the same names: `skillexperience`, `productexperience`, `guildskillexperience`.
-- The skill window draws the bar as `getSkillPointExperience() / getSkillPointNeedExperience()`, and the guild window as `_currentExp / _nextLevelExp`, so the EXP restarts at 0 on every level, as in [lifeexp](lifeexp_dbss.md). The row direction (row N is the EXP from N to N + 1) follows `lifeexp.dbss`, where a packet capture confirmed it; a capture of the Skill EXP message against this table would flip it if the client divides by the level N + 1 row instead.
+- The skill window draws the bar as `getSkillPointExperience() / getSkillPointNeedExperience()`, and the guild window as `_currentExp / _nextLevelExp`, so the EXP restarts at 0 on every level, as in [lifeexp](lifeexp_dbss.md). The row direction (row N is the EXP from N to N + 1) is the one of `lifeexp.dbss`, and the level-up loop of client 1784 reads the row of the current level (Server-Only Fields).
 - Quest rewards of type `__eRewardSkillExp` give `_skillExperience` (`panel_dialog_quest_all_1.luac`), shown as "Skill EXP" (`LUA_QUESTREWARD_SIMPLE_TOOLTIP_SKILLEXP`).
 - Curve on client 3464: level N needs 430 + 1,120 x N x (N + 1) EXP up to level 249 (69,720,430), then 557,760 more per level up to level 500 (209,718,190). Levels 501 to 1501 hold that same 209,718,190, and levels 1502 to 2000 ten times it, 2,097,181,900.
 - Unlike `lifeexp.dbss` the file has no blocks and the rows open with a u16 level instead of a type byte; the offset table is the bare 10-byte layout that `petexpoffset.dbss` also uses.
-
-## Open Questions
-
-### What the Two EXP Limits Cap
-
-`require_exp_limit` and `quest_require_exp_limit` are `0` on every row of client 3474 and of the 1784 sheet, and the skill window Lua reads only the current and needed EXP (`getSkillPointExperience()`, `getSkillPointNeedExperience()`). The Korean check messages call them the current level's max EXP and quest max EXP; what a non-zero value would cap needs a client where one is set.

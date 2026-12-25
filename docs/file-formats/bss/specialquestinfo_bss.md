@@ -14,16 +14,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes | Records  | Row bytes                |
 | ------ | -------------- | ---------------------- | ----- | -------- | ------------------------ |
-| 1      | 1717 and later | `specialquestinfo.bss` | 1,556 | 36 Group | 12 to 140, 43 on average |
+| 1      | 1717 and later | `specialquestinfo.bss` | 1,516 | 36 Group | 12 to 140, 42 on average |
 
 | Layout | File                   | Known            | Unknown    |
 | ------ | ---------------------- | ---------------- | ---------- |
-| 1      | `specialquestinfo.bss` | 1,556 B (100.0%) | 0 B (0.0%) |
+| 1      | `specialquestinfo.bss` | 1,516 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `59de010f8dd4`  |
+| 3537   | Layout 1 | `59de010f8dd4`  |
 | 3483   | Layout 1 | `59de010f8dd4`  |
 | 3482   | Layout 1 | `59de010f8dd4`  |
 | 3474   | Layout 1 | `59de010f8dd4`  |

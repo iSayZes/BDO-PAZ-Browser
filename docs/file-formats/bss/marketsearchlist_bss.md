@@ -27,18 +27,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes   | Records    | Row bytes |
 | ------ | -------------- | ---------------------- | ------- | ---------- | --------- |
-| 2      | 1319 and later | `marketsearchlist.bss` | 556,961 | 12,842 Row | 12        |
+| 2      | 1319 and later | `marketsearchlist.bss` | 558,692 | 12,879 Row | 12        |
 | 1      | 979 to 1318    | `marketsearchlist.bss` | 285,016 | 7,594 Row  | 8         |
 
 | Layout | File                   | Known              | Unknown         |
 | ------ | ---------------------- | ------------------ | --------------- |
-| 2      | `marketsearchlist.bss` | 505,593 B (90.8%)  | 51,368 B (9.2%) |
+| 2      | `marketsearchlist.bss` | 507,176 B (90.8%)  | 51,516 B (9.2%) |
 | 1      | `marketsearchlist.bss` | 285,016 B (100.0%) | 0 B (0.0%)      |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `74462d33c6db`  |
+| 3537   | Layout 2 | `74462d33c6db`  |
 | 3483   | Layout 2 | `74462d33c6db`  |
 | 3482   | Layout 2 | `74462d33c6db`  |
 | 3474   | Layout 2 | `74462d33c6db`  |

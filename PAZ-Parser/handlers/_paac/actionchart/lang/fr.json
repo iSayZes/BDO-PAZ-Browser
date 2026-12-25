@@ -6,7 +6,8 @@
     "animation": "Animation",
     "skill": "Compétence",
     "staminaCost": "Coût d'endurance",
-    "staminaUse": "Usage de l'endurance"
+    "staminaUse": "Usage de l'endurance",
+    "transitions": "Transitions"
   },
   "meta": {
     "count": "{count} actions"
@@ -18,5 +19,9 @@
     "3": "Arrêt",
     "4": "Réinitialisation",
     "5": "Aucun"
+  },
+  "conditions": {
+    "questState": "Quête {quest} état {operator} {value}",
+    "questInProgress": "Quête {quest} en cours"
   }
 }

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -79,3 +80,14 @@ def test_entries_repeat_their_keys(group_result: HandlerResult) -> None:
 def test_short_file_raises() -> None:
     with pytest.raises(ValueError):
         parse_monsterbuffzonegroup_records((1).to_bytes(4, "little"))
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_entry(key: str) -> None:
+    entry = struct.pack(f"<{key}B{key}HI2{key}", 31001, 1, 31001, 88, 2, 20001, 20002)
+    (record,) = parse_monsterbuffzonegroup_records(struct.pack("<IHIBI", 1, 88, 0, 0, 1) + entry)
+
+    assert (record["region_key"], record["entry_count"]) == (88, 1)
+    (read,) = record["entries"]
+    assert (read["character_key"], read["character_key_dup"], read["unknown_05"]) == (31001, 31001, 88)
+    assert read["character_keys"] == [20001, 20002]

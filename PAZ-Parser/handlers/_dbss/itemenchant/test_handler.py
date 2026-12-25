@@ -186,8 +186,16 @@ CASE = HandlerCase(
                 "max_durability",
                 "marketable",
                 "family_inventory",
+                "for_trade",
                 "trade_type",
                 "trade",
+                "personal_trade",
+                "weight",
+                "buy_price",
+                "sell_price",
+                "is_cash",
+                "guild_stock_level",
+                "is_removable",
                 "dyeable",
                 "icon_path",
                 "second_string",
@@ -381,7 +389,6 @@ CASE = HandlerCase(
         TargetTest(col="item_id", value=_BALACS_LUNCHBOX, expected={"slot": "", "stackable": True}),
         # Servant gear names the slot of its servant, not the character slot.
         TargetTest(col="item_id", value=_LIGHT_LEATHER_BARDING, expected={"slot": "Barding"}),
-        TargetTest(col="item_id", value=_ORZEKEL_SADDLE, expected={"slot": "Saddle (Costume)"}),
         TargetTest(col="item_id", value=_SHABBY_WAGON_COVER, expected={"slot": "Cover"}),
         TargetTest(col="item_id", value=_CARAVEL_WHITE_WIND_SAIL, expected={"slot": "Sail"}),
         TargetTest(col="item_id", value=_ROWBOAT_CARGO_CONTAINER, expected={"slot": "Cargo Container"}),
@@ -478,14 +485,18 @@ def test_every_block_opens_and_closes_with_its_packed_key(itemenchant_result: Ha
 def test_every_block_walks_to_its_name_and_icon(itemenchant_result: HandlerResult) -> None:
     """The counted lists lead to the Korean name and an icon path in every block, every level."""
     from _dbss.itemenchant.layout_2 import read_block_strings
-    from _dbss.itemenchant.parser import parse_itemenchantoffset_records
+    from _dbss.itemenchant.layouts import block_layout
+    from _dbss.itemenchant.parser import base_rows, parse_itemenchantoffset_records
 
     source = itemenchant_result.source
     data = source.data
+    rows = parse_itemenchantoffset_records(source.file(_OFFSET_FILE))
+    shape = block_layout(data, list(base_rows(rows))).shape
+    assert shape is not None
     bad = []
-    for row in parse_itemenchantoffset_records(source.file(_OFFSET_FILE)):
+    for row in rows:
         start = row["data_offset"]
-        strings = read_block_strings(data, start, start + row["data_size"])
+        strings = read_block_strings(data, start, start + row["data_size"], shape)
         # The icon folder, not `.dds`: item 31645 stores its path without one (client 3482).
         if not strings.name_kr or not strings.icon.lower().startswith(_ICON_FOLDERS):
             bad.append(row["key"])

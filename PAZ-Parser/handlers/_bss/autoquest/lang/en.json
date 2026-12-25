@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "mainId": "Main ID",
+    "subId": "Sub ID",
+    "icon": "Icon",
+    "title": "Title",
+    "type": "Type"
+  },
+  "meta": {
+    "count": "{count} quests"
+  }
+}

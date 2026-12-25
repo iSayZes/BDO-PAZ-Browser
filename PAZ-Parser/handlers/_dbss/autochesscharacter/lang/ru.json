@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "characterId": "ID персонажа",
+    "character": "Персонаж",
+    "grade": "Класс",
+    "classType": "Тип класса",
+    "hp": "HP",
+    "hpPerLevelMin": "HP за уровень (мин.)",
+    "hpPerLevelMax": "HP за уровень (макс.)",
+    "ap": "Атака",
+    "apPerLevelMin": "Атака за уровень (мин.)",
+    "apPerLevelMax": "Атака за уровень (макс.)",
+    "dp": "Защита",
+    "dpPerLevelMin": "Защита за уровень (мин.)",
+    "dpPerLevelMax": "Защита за уровень (макс.)"
+  },
+  "offsetColumns": {
+    "characterId": "ID персонажа",
+    "grade": "Класс",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Классов персонажей: {count}"
+  }
+}

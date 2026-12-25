@@ -24,7 +24,12 @@ from tests.framework import (
 
 from _common.contents_group import contents_group_key
 from _common.lookup_index import IndexKind
-from _common.quest.reward_entry import REWARD_ENTRY_LAYOUT_1, RewardEntryLayout
+from _common.quest.reward_entry import (
+    REWARD_ENTRY_182,
+    REWARD_ENTRY_186,
+    REWARD_ENTRY_LAYOUT_1,
+    RewardEntryLayout,
+)
 from .parser import FILE_NAME, OFFSET_FILE, REWARD_ENTRY_SIZE, parse_guildquest_records
 
 
@@ -221,7 +226,7 @@ def _row_head(quest_no: int, rewards: list[tuple[int, int]], groups: list[int], 
             struct.pack("<IIqB", 120, _SILVER, 50_000, 0),
             struct.pack("<I", len(rewards)),
             *(_reward(key, count, entry_size) for key, count in rewards),
-            # An empty select reward list, then unknown_select_rewards_00 and _04.
+            # Empty select and season reward lists, then reward_sell_price.
             struct.pack("<IIq", 0, 0, 6_800_000),
             struct.pack(f"<I{len(groups)}I", len(groups), *groups),
             struct.pack("<B", _SUBJUGATION),
@@ -229,18 +234,21 @@ def _row_head(quest_no: int, rewards: list[tuple[int, int]], groups: list[int], 
     )
 
 
-def _row(quest_no: int, rewards: list[tuple[int, int]], groups: list[int], values: list[int]) -> bytes:
+def _row(
+    quest_no: int, rewards: list[tuple[int, int]], groups: list[int], values: list[int],
+    entry_size: int = REWARD_ENTRY_SIZE,
+) -> bytes:
     """A Layout 2 row."""
     return b"".join(
         [
-            _row_head(quest_no, rewards, groups, REWARD_ENTRY_SIZE),
+            _row_head(quest_no, rewards, groups, entry_size),
             struct.pack(f"<I{len(values)}I", len(values), *values),
             struct.pack("<II", 1 if values else 0, 0),
         ]
     )
 
 
-def _row_layout_1(
+def _row_with_boss(
     quest_no: int, rewards: list[tuple[int, int]], groups: list[int], boss: tuple[int, int],
     entry: RewardEntryLayout = REWARD_ENTRY_LAYOUT_1,
 ) -> bytes:
@@ -260,15 +268,24 @@ def test_parser_reads_rows_and_rejects_bytes_after_them() -> None:
         parse_guildquest_records(data + b"\x00")
 
 
+def test_parser_reads_a_182_byte_entry_with_unknown_values() -> None:
+    row = _row(7, [(_SILVER, 1_000)], [11], [1, 2, 3, 5], REWARD_ENTRY_182.size)
+
+    (record,) = parse_guildquest_records(struct.pack("<I", 1) + row)
+
+    assert (record["unknown_values"], record["reward_sell_price"]) == ([1, 2, 3, 5], 6_800_000)
+
+
 def test_parser_rejects_a_row_cut_short() -> None:
     row = _row(7, [(_SILVER, 1)], [], [])
     with pytest.raises(ValueError):
         parse_guildquest_records(struct.pack("<I", 1) + row[:-1])
 
 
-def test_parser_reads_layout_1_rows_with_their_boss_fields() -> None:
-    data = struct.pack("<I", 2) + _row_layout_1(1, [(_SILVER, 1_000), (9, 3)], [11], (3, 1)) + _row_layout_1(
-        2, [], [], (0, 0)
+@pytest.mark.parametrize("entry", [REWARD_ENTRY_182, REWARD_ENTRY_186, REWARD_ENTRY_LAYOUT_1])
+def test_parser_reads_the_rows_with_boss_fields(entry: RewardEntryLayout) -> None:
+    data = struct.pack("<I", 2) + _row_with_boss(1, [(_SILVER, 1_000), (9, 3)], [11], (3, 1), entry) + _row_with_boss(
+        2, [], [], (0, 0), entry
     )
 
     records = parse_guildquest_records(data)
@@ -281,7 +298,7 @@ def test_parser_reads_layout_1_rows_with_their_boss_fields() -> None:
 
 
 def test_a_file_that_fits_no_layout_names_where_each_broke() -> None:
-    data = struct.pack("<I", 1) + _row_layout_1(1, [(_SILVER, 1)], [], (0, 0)) + b"\x00"
+    data = struct.pack("<I", 1) + _row_with_boss(1, [(_SILVER, 1)], [], (0, 0)) + b"\x00"
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 1: 1 bytes follow"):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 6: .*; Layout 1: 1 bytes follow"):
         parse_guildquest_records(data)

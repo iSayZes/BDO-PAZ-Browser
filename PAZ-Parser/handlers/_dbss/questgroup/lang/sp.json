@@ -5,6 +5,11 @@
     "quests": "Misiones",
     "questTitles": "Títulos de misiones"
   },
+  "offsetColumns": {
+    "groupId": "ID de grupo",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
   "meta": {
     "count": "{count} grupos de misiones · {total_links} enlaces de misiones"
   }

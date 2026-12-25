@@ -5,6 +5,11 @@
     "quests": "Задания",
     "questTitles": "Названия заданий"
   },
+  "offsetColumns": {
+    "groupId": "ID группы",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
   "meta": {
     "count": "Групп заданий: {count} · ссылок на задания: {total_links}"
   }

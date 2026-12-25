@@ -12,6 +12,7 @@ from .parser import parse_experience_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+_EMPTY = "-"
 
 
 class ExperienceBssHandler(PreviewHandler):
@@ -21,6 +22,7 @@ class ExperienceBssHandler(PreviewHandler):
             Column(cols["classType"], "num", sort_key="class_type"),
             Column(cols["className"], sort_key="class_name"),
             Column(cols["level"], "num", sort_key="level"),
+            Column(cols["requireExp"], "num", sort_key="require_exp"),
             Column(cols["ap"], "num", sort_key="ap_bonus"),
             Column(cols["dp"], "num", sort_key="dp_bonus"),
         ]
@@ -37,7 +39,16 @@ class ExperienceBssHandler(PreviewHandler):
         records = parse_experience_records(data)
         # One LOC lookup per class, not one per level record.
         names = {class_type: class_name(class_type) for class_type in {r["class_type"] for r in records}}
-        return [{**record, "class_name": names[record["class_type"]]} for record in records]
+        return [
+            {
+                **record,
+                # 0 on every record of client 1784, whose file leaves the values
+                # out. None sorts last and exports empty.
+                "require_exp": record["require_exp"] or None,
+                "class_name": names[record["class_type"]],
+            }
+            for record in records
+        ]
 
     def render_records_page(
         self,
@@ -58,6 +69,7 @@ class ExperienceBssHandler(PreviewHandler):
                 e(r["class_type"]),
                 e(r["class_name"]),
                 e(r["level"]),
+                _EMPTY if r["require_exp"] is None else e(f"{r['require_exp']:,}"),
                 e(r["ap_bonus"]),
                 e(r["dp_bonus"]),
             ]

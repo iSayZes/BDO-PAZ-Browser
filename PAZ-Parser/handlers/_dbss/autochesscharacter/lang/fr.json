@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "characterId": "ID du personnage",
+    "character": "Personnage",
+    "grade": "Grade",
+    "classType": "Type de classe",
+    "hp": "PV",
+    "hpPerLevelMin": "PV par niveau (min.)",
+    "hpPerLevelMax": "PV par niveau (max.)",
+    "ap": "PA",
+    "apPerLevelMin": "PA par niveau (min.)",
+    "apPerLevelMax": "PA par niveau (max.)",
+    "dp": "PD",
+    "dpPerLevelMin": "PD par niveau (min.)",
+    "dpPerLevelMax": "PD par niveau (max.)"
+  },
+  "offsetColumns": {
+    "characterId": "ID du personnage",
+    "grade": "Grade",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} grades de personnage"
+  }
+}

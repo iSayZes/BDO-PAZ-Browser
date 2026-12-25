@@ -4,10 +4,12 @@
 
 Each row repeats a subset of the character's `characterstatic.dbss` fields
 in another order and points into the string table for the model path, the
-voice bank, the Korean name and title and the two scripts. Rows are 119
-bytes in Layout 2 (client 3464 on) and 121 in Layout 1 (clients 1762 to
-2553); a file is read with the first layout, in client order, whose rows end
-where the string table starts. Full layout in
+voice bank, the Korean name and title and the two scripts. Rows are 121
+bytes in Layout 3 (client 3561 on, with a u32 character ID), 119 in Layout 2
+(clients 3464 to 3537) and 121 in Layout 1 (clients 1762 to 2553). A file is
+read with the first layout, in client order, whose rows end where the string
+table starts and whose indexes point into it. The second check tells the two
+121-byte rows apart. Full layout in
 docs/file-formats/bss/charactersimply_bss.md.
 """
 
@@ -17,10 +19,10 @@ import struct
 from dataclasses import dataclass
 
 from _common.binary import whole_float
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.knowledge_script import knowledge_id_of
-from _common.pabr_strings import fixed_row_offsets, read_string_table, string_at
-from _common.vehicle_type import NO_VEHICLE_TYPE, NO_VEHICLE_TYPE_OLD
+from _common.pabr_strings import check_pabr, fixed_row_offsets, read_string_table, string_at
+from _common.vehicle_type import NO_VEHICLE_TYPE, NO_VEHICLE_TYPE_65, NO_VEHICLE_TYPE_OLD
 
 FILE_NAME = "charactersimply.bss"
 
@@ -34,7 +36,7 @@ _LAYOUT_2_FIELDS: tuple[tuple[str | None, str], ...] = (
     ("spawn_end_hour", "h"),
     ("is_fixed", "B"),
     ("collect_drop_id", "H"),
-    ("unknown_0a", "B"),
+    ("is_siege_tent", "B"),
     ("unknown_0b", "B"),
     ("is_client_ai", "B"),
     ("model_path_ref", "I"),
@@ -45,32 +47,31 @@ _LAYOUT_2_FIELDS: tuple[tuple[str | None, str], ...] = (
     ("body_size", "f"),
     ("max_hp", "f"),
     ("attribute_type_mask", "Q"),
-    ("unknown_2b", "B"),
-    ("unknown_2c", "B"),
+    ("loads_ai_script", "B"),
+    ("is_talkable", "B"),
     ("is_tamable", "B"),
-    ("is_opti_monster", "B"),
-    (None, "3x"),
+    ("is_opti_monster", "I"),
     ("is_render_shadow", "B"),
     ("use_default_audio", "B"),
     ("voice_bank_ref", "I"),
-    ("unknown_38", "B"),
+    ("has_char_navigation", "B"),
     ("is_carrier", "B"),
     ("vehicle_type", "B"),
     ("team_no", "h"),
-    ("unknown_3d", "B"),
+    ("is_canon", "B"),
     ("is_hidden_name", "B"),
     ("is_live_collect", "i"),
-    ("unknown_43", "B"),
+    ("has_ai_script", "B"),
     ("name_kr_ref", "I"),
     ("title_kr_ref", "I"),
-    ("unknown_4c", "B"),
+    ("has_condition", "B"),
     ("grade", "B"),
     ("is_hidden_hp", "B"),
     ("level", "I"),
     ("character_group", "h"),
     ("fusion_group_key", "I"),
     ("unknown_59", "B"),
-    ("unknown_5a", "B"),
+    ("character_siege_using_type", "B"),
     ("unknown_5b", "B"),
     ("unknown_5c", "B"),
     ("action_script_ref", "I"),
@@ -90,7 +91,7 @@ _LAYOUT_2_FIELDS: tuple[tuple[str | None, str], ...] = (
     (None, "4x"),
     ("unknown_76", "B"),
 )
-# Layout 2 fields that Layout 1 rows do not store; their records hold None.
+# Layout 2 and 3 fields that Layout 1 rows do not store; their records hold None.
 _LAYOUT_2_ONLY = ("unknown_76",)
 
 
@@ -104,7 +105,7 @@ def _layout_1_fields() -> tuple[tuple[str | None, str], ...]:
             continue
         fields.append((key, code))
         if key == "model_path_hash":
-            fields.append(("unknown_after_model_path_hash", "I"))
+            fields.append(("simple_model_path_hash", "I"))
         elif key == "absolute_interaction":
             fields.append((None, "x"))
     return tuple(fields)
@@ -112,7 +113,7 @@ def _layout_1_fields() -> tuple[tuple[str | None, str], ...]:
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Row shape; `number` is its Layout N in the doc."""
+    """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
     row: struct.Struct
@@ -120,7 +121,7 @@ class RowLayout:
     # vehicle_type of a character that is not a vehicle (`_common/vehicle_type.py`).
     no_vehicle_type: int
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -139,12 +140,16 @@ def _row_layout(
     )
 
 
+# Layout 2 with a u32 character ID.
+_LAYOUT_3_FIELDS = (("character_id", "I"), *_LAYOUT_2_FIELDS[1:])
+
 # Newest first.
 LAYOUTS = (
-    _row_layout(2, _LAYOUT_2_FIELDS, NO_VEHICLE_TYPE, (ClientRange(3464),)),
+    _row_layout(3, _LAYOUT_3_FIELDS, NO_VEHICLE_TYPE, (ClientRange(3561),)),
+    _row_layout(2, _LAYOUT_2_FIELDS, NO_VEHICLE_TYPE_65, (ClientRange(3464, 3537),)),
     _row_layout(1, _layout_1_fields(), NO_VEHICLE_TYPE_OLD, (ClientRange(1762, 2553),)),
 )
-assert [layout.row.size for layout in LAYOUTS] == [119, 121]
+assert [layout.row.size for layout in LAYOUTS] == [121, 119, 121]
 
 _REF_SUFFIX = "_ref"
 _FLOAT_KEYS = frozenset({"body_height", "body_size", "max_hp"})
@@ -166,23 +171,26 @@ def _record(values: tuple, strings: list[str], layout: RowLayout) -> dict:
     return record
 
 
-def _layout_offsets(data: bytes) -> tuple[RowLayout, range]:
-    """The first layout, in client order, whose rows end where the string table starts."""
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return layout, fixed_row_offsets(data, layout.row.size, FILE_NAME)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+def _checked_rows(data: bytes, string_count: int, layout: RowLayout) -> tuple[RowLayout, list[tuple]]:
+    """`layout` and the values of every row. Raises ValueError when the rows do not fit it."""
+    rows = [layout.row.unpack_from(data, offset) for offset in fixed_row_offsets(data, layout.row.size, FILE_NAME)]
+    ref_positions = [index for index, key in enumerate(layout.keys) if key.endswith(_REF_SUFFIX)]
+    for row in rows:
+        if any(row[position] >= string_count for position in ref_positions):
+            raise ValueError(f"character {row[0]} points past the {string_count:,} strings")
+    return layout, rows
 
 
 def parse_charactersimply_records(data: bytes) -> list[dict]:
     """Every row in file order, its string-table indexes resolved to text.
 
     Raises ValueError on a bad magic, or when no layout's rows end where the
-    string table starts: then the row size has changed and every field is suspect.
+    string table starts and point into it: then the row has changed and every
+    field is suspect.
     """
-    layout, offsets = _layout_offsets(data)
+    check_pabr(data, FILE_NAME)
     strings = read_string_table(data)
-    return [_record(layout.row.unpack_from(data, offset), strings, layout) for offset in offsets]
+    layout, rows = parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: _checked_rows(data, len(strings), layout)
+    )
+    return [_record(row, strings, layout) for row in rows]

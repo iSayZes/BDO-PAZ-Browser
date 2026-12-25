@@ -3,6 +3,7 @@
     "classType": "Tipo de clase",
     "className": "Clase",
     "level": "Nivel",
+    "requireExp": "Exp. para el siguiente nivel",
     "ap": "Ataque",
     "dp": "Defensa"
   },

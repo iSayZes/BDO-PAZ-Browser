@@ -34,6 +34,8 @@ def _tokens(spec: TypeSpec) -> list[Token]:
     if spec.inner is not None:
         inner = ("lit", str(spec.inner)) if isinstance(spec.inner, int) else ("field", spec.inner)
         tokens += [("punct", "["), inner, ("punct", "]")]
+    if spec.constant is not None:
+        tokens += [(None, " "), ("op", "="), (None, " "), ("lit", str(spec.constant))]
     if spec.condition is not None:
         tokens += [(None, " "), ("kw", "if"), (None, " ")]
         for group_index, group in enumerate(spec.condition.groups):

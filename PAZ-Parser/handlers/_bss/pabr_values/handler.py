@@ -39,7 +39,7 @@ class _Shown(NamedTuple):
 
 def _cell(value: object, display: Callable[[Any], str] | None = None) -> str:
     """The cell text of a value: `display` of a number, byte run or entry list when the field has one."""
-    if display is not None and (isinstance(value, (int, list)) or (isinstance(value, str) and value)):
+    if display is not None and (isinstance(value, (int, float, list)) or (isinstance(value, str) and value)):
         return e(display(value))
     if value is None or value == "":
         return _EMPTY
@@ -75,10 +75,10 @@ def _name_column(lookup: NameLookup, cols: dict[str, str]) -> _Shown:
 
 
 def _text_columns(text: TextRef, cols: dict[str, str]) -> list[_Shown]:
-    """The string column of a string-table index, then its name column."""
-    if text.column is None:
-        return []
-    shown = [_Shown(Column(cols[text.column], sort_key=text.field), lambda r: _cell(r.get(text.field)))]
+    """The string column of a string-table index when it has one, then its name column."""
+    shown: list[_Shown] = []
+    if text.column is not None:
+        shown.append(_Shown(Column(cols[text.column], sort_key=text.field), lambda r: _cell(r.get(text.field))))
     if text.lookup is not None:
         shown.append(_name_column(text.lookup, cols))
     return shown

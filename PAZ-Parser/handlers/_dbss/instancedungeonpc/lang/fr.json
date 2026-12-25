@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "classType": "Type de classe",
+    "class": "Classe",
+    "maxHp": "PV max.",
+    "maxMp": "PM max.",
+    "hpRegen": "Récupération des PV",
+    "mpRegen": "Récupération des PM",
+    "attack": "Dés d'attaque (mêlée / distance / magie)",
+    "accuracy": "Précision (mêlée / distance / magie)",
+    "evasion": "Esquive (mêlée / distance / magie)",
+    "hiddenEvasion": "Esquive cachée (mêlée / distance / magie)",
+    "damageReduction": "Réduction des dégâts (mêlée / distance / magie)",
+    "hiddenDamageReduction": "Réduction des dégâts cachée (mêlée / distance / magie)"
+  },
+  "offsetColumns": {
+    "classType": "Type de classe",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} types de classe"
+  }
+}

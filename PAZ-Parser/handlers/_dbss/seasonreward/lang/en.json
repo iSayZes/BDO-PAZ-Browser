@@ -5,6 +5,11 @@
     "description": "Description",
     "rewards": "Rewards"
   },
+  "offsetColumns": {
+    "seasonNo": "Season No.",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
   "meta": {
     "count": "{count} seasons"
   }

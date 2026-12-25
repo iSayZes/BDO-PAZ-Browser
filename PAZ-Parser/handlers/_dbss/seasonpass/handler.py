@@ -5,9 +5,10 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from _common.html import Column, e
+from _common.offset_table import OffsetTableHandler, keyed_offset_handler
 from _common.quest.quest import quest_title, split_packed_quest_id
 from _common.row_table import RowTableHandler
-from .parser import FILE_NAME, KEY_FIELD, parse_seasonpass_file
+from .parser import FILE_NAME, KEY_FIELD, parse_seasonpass_file, parse_seasonpassoffset_rows
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -30,6 +31,11 @@ def quest_text(packed_quest_id: int) -> str:
 
 def _text_cell(text: str) -> str:
     return e(text) if text else _EMPTY
+
+
+def season_pass_offset_handler() -> OffsetTableHandler:
+    """`seasonpassoffset.dbss` of clients up to 2059: where each pass row's record sits."""
+    return keyed_offset_handler(_LANG_DIR, parse_seasonpassoffset_rows, KEY_FIELD, "passNo")
 
 
 class SeasonPassHandler(RowTableHandler):

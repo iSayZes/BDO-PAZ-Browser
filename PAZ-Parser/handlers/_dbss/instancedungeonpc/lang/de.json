@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "classType": "Klassentyp",
+    "class": "Klasse",
+    "maxHp": "Max. LP",
+    "maxMp": "Max. MP",
+    "hpRegen": "LP-Regeneration",
+    "mpRegen": "MP-Regeneration",
+    "attack": "Angriffswürfel (Nah / Fern / Magie)",
+    "accuracy": "Präzision (Nah / Fern / Magie)",
+    "evasion": "Ausweichen (Nah / Fern / Magie)",
+    "hiddenEvasion": "Verstecktes Ausweichen (Nah / Fern / Magie)",
+    "damageReduction": "Schadensreduktion (Nah / Fern / Magie)",
+    "hiddenDamageReduction": "Versteckte Schadensreduktion (Nah / Fern / Magie)"
+  },
+  "offsetColumns": {
+    "classType": "Klassentyp",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Klassentypen"
+  }
+}

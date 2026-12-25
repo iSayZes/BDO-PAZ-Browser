@@ -1,7 +1,7 @@
 """The NPC dialog that gives or takes a quest, shared by `quest.dbss` and the
 `acceptquest.bss` / `completequest.bss` view.
 
-A dialog key is `dialog_index << 16 | npc_id`, the `detail_dialog.dbss` key.
+A dialog key is the `detail_dialog.dbss` key (`dialog_key.py`).
 `quest.dbss` stores one for accepting and one for completing each quest, and
 the two `.bss` files index the same pairs by NPC. NPC `0` has dialogs too:
 dialog `0` is the Black Spirit's. A key with a `detail_dialog.dbss` row (the
@@ -16,22 +16,11 @@ from _common.loc import loc_lookup
 from _common.lookup_builders import DETAIL_DIALOG
 from _common.lookup_index import IndexKind, lookup
 from _common.pa_text import strip_pa_tags
+from _common.quest.dialog_key import split_dialog_key
 
 # base_dialog.dbss text, keyed (character_id, dialog_index, 0, 0) for the name
 # the dialog shows, which can differ from the character's LOC type 6 name.
 LOC_DIALOG_NAME = 38
-_NPC_BITS = 16
-_NPC_MASK = 0xFFFF
-
-
-def split_dialog_key(key: int) -> tuple[int, int]:
-    """(npc_id, dialog_index) of a `detail_dialog.dbss` key."""
-    return key & _NPC_MASK, key >> _NPC_BITS
-
-
-def dialog_key(npc_id: int, dialog_index: int) -> int:
-    """The `detail_dialog.dbss` key of one NPC dialog."""
-    return dialog_index << _NPC_BITS | npc_id
 
 
 def dialog_name(npc_id: int, dialog_index: int) -> str:

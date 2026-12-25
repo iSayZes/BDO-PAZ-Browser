@@ -5,6 +5,7 @@
     "questId": "의뢰 ID",
     "category": "카테고리",
     "questType": "의뢰 타입",
+    "period": "기간",
     "icon": "아이콘",
     "titleName": "제목 / 이름",
     "acceptNpc": "NPC (수락)",
@@ -16,6 +17,11 @@
     "rewards": "보상",
     "selectRewards": "선택 보상",
     "familyStat": "가문 능력치"
+  },
+  "offsetColumns": {
+    "displayId": "표시 ID",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
   },
   "meta": {
     "count": "의뢰 {count}개",

@@ -15,18 +15,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                         | Bytes  | Records | Row bytes |
 | ------ | ------------- | ---------------------------- | ------ | ------- | --------- |
-| 2      | 805 and later | `skillawakeningability2.bss` | 83,648 | 909 Row | 92        |
+| 2      | 805 and later | `skillawakeningability2.bss` | 84,752 | 921 Row | 92        |
 | 1      | 435 to 794    | `skillawakeningability2.bss` | 14,044 | 390 Row | 36        |
 
 | Layout | File                         | Known             | Unknown    |
 | ------ | ---------------------------- | ----------------- | ---------- |
-| 2      | `skillawakeningability2.bss` | 83,648 B (100.0%) | 0 B (0.0%) |
+| 2      | `skillawakeningability2.bss` | 84,752 B (100.0%) | 0 B (0.0%) |
 | 1      | `skillawakeningability2.bss` | 14,044 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `9a88bb022ecd`  |
+| 3537   | Layout 2 | `9a88bb022ecd`  |
 | 3483   | Layout 2 | `9a88bb022ecd`  |
 | 3482   | Layout 2 | `9a88bb022ecd`  |
 | 3474   | Layout 2 | `9a88bb022ecd`  |

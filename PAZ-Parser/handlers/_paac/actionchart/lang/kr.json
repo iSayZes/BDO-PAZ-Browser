@@ -6,7 +6,8 @@
     "animation": "애니메이션",
     "skill": "기술",
     "staminaCost": "지구력 소모량",
-    "staminaUse": "지구력 소모 방식"
+    "staminaUse": "지구력 소모 방식",
+    "transitions": "전환"
   },
   "meta": {
     "count": "동작 {count}개"
@@ -18,5 +19,9 @@
     "3": "정지",
     "4": "초기화",
     "5": "없음"
+  },
+  "conditions": {
+    "questState": "의뢰 {quest} 상태 {operator} {value}",
+    "questInProgress": "의뢰 {quest} 진행중"
   }
 }

@@ -37,5 +37,5 @@
     "label": "Verhalten",
     "shown": "{shown} von {total} Zeilen auf dieser Seite"
   },
-  "footnote": "Alle Bedingungen eines Übergangs müssen erfüllt sein. dice steht wie in der Datei; ob es eine Chance in Prozent oder eine Gewichtung ist, ist nicht bestätigt. LP ist eine Variable, die das Skript mit getHpRate() füllt, ihr Wert ist also Prozent der max. LP. Die graue Zeile unter einem Zustand ist der Entwicklerkommentar darüber in der Datei. Eine untere und eine obere Grenze desselben Werts stehen als ein Bereich. Die Verhaltens-Chips filtern die Zeilen der angezeigten Seite und bleiben beim Blättern aktiv."
+  "footnote": "Alle Bedingungen eines Übergangs müssen erfüllt sein. dice ist eine Chance in Prozent, die bei jeder Prüfung des Übergangs für sich gewürfelt wird. callCount N lässt einen Übergang ab dem N-ten Durchlauf seines Zustands zu. LP ist eine Variable, die das Skript mit getHpRate() füllt, ihr Wert ist also Prozent der max. LP. Die graue Zeile unter einem Zustand ist der Entwicklerkommentar darüber in der Datei. Eine untere und eine obere Grenze desselben Werts stehen als ein Bereich. Die Verhaltens-Chips filtern die Zeilen der angezeigten Seite und bleiben beim Blättern aktiv."
 }

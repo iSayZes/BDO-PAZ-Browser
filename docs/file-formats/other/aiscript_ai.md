@@ -55,9 +55,28 @@ On client 3464, 4,428 of the 7,070 files fail a strict XML parser even after `<`
 | mismatched tag             | 454   | an end tag in other case (`</findTarget>` for `<findtarget>`), a typo (`</change>`), or one `</state>` too many |
 | duplicate attribute        | 81    | the same attribute twice on one element (`CallCycleTime="1000" CallCycleTime="1000"`) |
 
-The handler reads them with `handlers/_ai/xml_tree.py`, which never fails: quoted values are read whole, tag names match without case, an end tag closes the nearest open element of its name (and everything inside it), an end tag with no such element is skipped, and a repeated attribute keeps its first value. How the client resolves these cases is not known.
+The handler reads them with `handlers/_ai/xml_tree.py`, which never fails: quoted values are read whole, tag names match without case, an end tag closes the nearest open element of its name (and everything inside it), an end tag with no such element is skipped, and a repeated attribute keeps its first value.
 
 Tag and attribute names vary in case across files: `findTarget` / `findtarget` / `FindTarget`, `State`, `CallCycleTime` / `callcycletime`, `TargetLost` / `Targetlost`. The handler compares both without case.
+
+### How the Game Reads Them
+
+Checked in the game code of client 1784, in the loader that reads the scripts for the side that runs monster AI (the server side). The client's own reader was not checked. The loader uses rapidxml.
+
+| Case | What the game does |
+| ---- | ------------------ |
+| Repeated attribute | Every copy is kept and each lookup takes the first, as in the handler |
+| Attribute name case | Compared without case, except in the AI constant block, which matches `ActionIndex` and `Value` exactly |
+| Element name case | Lower-cased before the compare (`changestate`, `findtarget`, `variable`, `compute`, ...) |
+| `<start>` / `<end>` | Found without case by the state loader, but the body loader skips only the exact `start` and `end`, so a `<Start>` is also offered to the body loader, which ignores it |
+| Unknown element | Ignored |
+| A child that fails to load | Dropped |
+| Unknown `behavior` | Logged as a script code error (`스크립트 코드 오류 behavior=...`), the state is not created |
+| `exit` or transition to a missing state | Logged (`...상태가 AI 스크립트에 없습니다`, the state is not in the AI script), that transition is not linked |
+| Two `InitialState` or `TerminateState` | Logged as duplicated |
+| `changeState` without `state` | Dropped |
+| `<variable>` outside `InitialState` | Logged, and that body fails to load. A second variable of the same name is logged and rejected |
+| State names | Lower-cased, the state ID is a hash of the lower-cased name |
 
 ## Record Structure
 
@@ -66,7 +85,7 @@ Tag and attribute names vary in case across files: `findTarget` / `findtarget` /
 | Attribute       | Notes |
 | --------------- | ----- |
 | `name`          | State name; the target of transitions. On client 3464 every file starts with `InitialState` |
-| `behavior`      | `idle`, `walk`, `chase`, `return`, `escape`, `action`, `dead`, `none`, ... |
+| `behavior`      | One of `none`, `idle`, `dead`, `recovery`, `revive`, `walk`, `chase`, `escape`, `turn`, `action` (also `skill`, `attack`), `knockback`, `around`, `return`, `trace`, `noaction`, `normal` (the game code of client 1784 knows these) |
 | `action`        | Animation action key (`BATTLE_WAIT`, `ATTACK_SWING_R`) |
 | `CallCycleTime` | Milliseconds between runs of the state's every-cycle children |
 | `exit`          | State to go to when the action ends; on every state |
@@ -84,9 +103,20 @@ On client 3464, 236,995 `exit` values name a state of the same file and 1,161 do
 | `<end>` | Its children, once on leaving |
 | anything else | Every `CallCycleTime` ms |
 
-A child with a `state` attribute is a transition to that state. On client 3464: `changeState` 242,421 (all spellings of the case), `findTarget` 24,143, `findTargetInAggro` 3,338, `getTargetFromSenderInfo` 854, `sender_info` 470, `findCharacter` 422, and a few others. Its children are conditions that must all hold. Transition attributes besides `state`: `dice`, `blendTime` (animation blend in seconds), `callCount`, `target`.
+A child with a `state` attribute is a transition to that state. On client 3464: `changeState` 242,421 (all spellings of the case), `findTarget` 24,143, `findTargetInAggro` 3,338, `getTargetFromSenderInfo` 854, `sender_info` 470, `findCharacter` 422, and a few others. Its children are conditions that must all hold. Transition attributes besides `state`:
 
-Conditions compare a subject with `cmp` (`<`, `<=`, `==`, `!=`, `>=`, `>`) and `value`, or give a `min`/`max` range: `distance`, `angle`, `target_hp`, `heightdiff`, `origin`, `level`, `state` (`value="Wait|Move_Random"`), `variable` (`name`), `target_characterKey`, `obstacle` (no attributes), ...
+| Attribute | Meaning |
+| --------- | ------- |
+| `dice` | Percent chance the transition is taken, rolled on its own each time it is checked: it passes when a random number modulo 100 is below `dice`. It is not a weight shared with the other transitions. Missing means always, 100 or more always passes |
+| `callCount` | The transition can fire from the N-th run of the state on. The run counter is 0 on entering the state, goes up by 1 each cycle the state stays, and only a change of state resets it. A fox's `changeState state="Move_Random" callCount="5"` from Wait at `CallCycleTime="1000"` needs 4 cycles, about 4 s. Missing means any run |
+| `blendTime` | Animation blend in seconds |
+| `target` | Not traced |
+
+The game code of client 1784 checks a transition in this order: a transition to the current state does nothing, then the conditions (stopping at the first that fails), then `callCount`, then `dice`.
+
+Conditions compare a subject with `cmp` and `value`, or give a `min`/`max` range: `distance`, `angle`, `target_hp`, `heightdiff`, `origin`, `level`, `state` (`value="Wait|Move_Random"`), `variable` (`name`), `target_characterKey`, `obstacle` (no attributes), ... A `variable` condition takes `=` or `==`, `!=`, `<>` or `><`, `>`, `<`, `>=` or `=>`, `<=` or `=<`. Any other `cmp` fails the load.
+
+The `dice` condition (`<dice value="30"/>`) works like the transition attribute: true when a random number modulo 100 is below `value`, rolled again on every check. It ignores `cmp`, and a missing `value` is 100. Some scripts give a constant name instead of a number (`<dice value="AI_RandomMove">`).
 
 Other children are actions: `compute dest="_HP" expr="getHpRate()"`, `variable name="_X" value="0"` (declares a script variable; all 51,859 on client 3464 are in `InitialState`), `teleport`, `summonCharacter`, `use_skill`, `send_command`, `aggro`, `setTimer`, `InstanceNotifier`, ...
 
@@ -98,24 +128,28 @@ Other children are actions: `compute dest="_HP" expr="getHpRate()"`, `variable n
 
 Most states have a Korean developer comment on the line above (`<!-- 대기 -->`). Comments with `■` or a run of three `-`, `=`, `*`, `#` or `~` title a section (`<!-- ■■■ 비전투 상태 ■■■ -->`, `<!-- 비 전투 상태 ------ -->`); the handler strips the decoration and shows the title on the first state under it. A comment on the same line after an element belongs to that element and is not used.
 
+## Structured Export
+
+`browser.py --records <file>.ai --json` gives each state two fields with the script as written, next to the display text:
+
+| Field | Holds |
+| ----- | ----- |
+| `_attributes` | Every attribute of the `<state>` or `<handler>` element, names spelled as in the file |
+| `_elements` | Each child in run order (`start`, then every cycle, then `end`): `phase`, `tag`, `attributes`, nested `children`, and for a transition a `transition` object with `state`, `dice`, `call_count`, `blend_time` and `target` (null when not written). A transition's `children` are its conditions |
+
+Values stay text, since some are constant names or expressions. CSV and tab search leave both fields out.
+
 ## Notes
 
 - 5,420 of 271,686 transitions on client 3464 name a state that is not in the file. The three `<import>` elements pull states from other scripts, which covers some of them.
 - `level cmp="<=" value="5"` and `self_combinePoint` are shown as written.
+- `AggroType` is read in lower case and compared with `aggroNormal` and `aggroProtect`, which have capitals, so in the game code of client 1784 it never matches and is always type 2.
 
 ## Open Questions
 
-### `dice`
+### Unmatched End Tags
 
-`dice="30"` on a transition: a percent chance, or a weight among the transitions whose conditions hold. Shown as written.
-
-### `callCount`
-
-`changeState state="Move_Random" callCount="20"` may mean after 20 runs of the state. Shown as written.
-
-### Malformed Files in the Client
-
-Which element an unmatched end tag closes, and which value of a repeated attribute wins, in the client's own reader.
+Which element an unmatched end tag closes in the game's reader. It depends on the rapidxml parse flags, which were not traced.
 
 ### Scripts the Client Does Not Ship
 

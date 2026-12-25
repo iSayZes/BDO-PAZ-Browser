@@ -3,6 +3,7 @@
     "classType": "Klassentyp",
     "className": "Klasse",
     "level": "Stufe",
+    "requireExp": "EP bis zur nächsten Stufe",
     "ap": "AK",
     "dp": "VK"
   },

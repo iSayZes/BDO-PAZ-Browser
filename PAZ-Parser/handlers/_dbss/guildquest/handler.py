@@ -63,6 +63,7 @@ class GuildQuestHandler(PreviewHandler):
             Column(cols["isPreoccupancy"], sort_key="is_preoccupancy"),
             # A list column: it would only sort by its string form.
             Column(cols["rewards"]),
+            Column(cols["rewardSellPrice"], "num", sort_key="reward_sell_price"),
             Column(cols["contentsGroups"], sort_key="contents_groups"),
         ]
 
@@ -115,6 +116,7 @@ class GuildQuestHandler(PreviewHandler):
             icon_html_label_cell(item_key_icon_path(r["need_item_key"]), need_item),
             flag_cell(bool(r["is_preoccupancy"])),
             rewards_cell(r["base_rewards"]) or _EMPTY,
+            e(f"{r['reward_sell_price']:,}"),
             e(r["contents_groups"]) or _EMPTY,
         ]
 

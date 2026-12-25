@@ -17,18 +17,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes  | Records       | Row bytes                  |
 | ------ | -------------- | ---------------------- | ------ | ------------- | -------------------------- |
-| 1      | 1267 and later | `setoption.dbss`       | 12,114 | 75 Row        | 146 to 198, 161 on average |
-| 1      | 1267 and later | `setoptionoffset.dbss` | 754    | 75 Offset Row | 10                         |
+| 1      | 1267 and later | `setoption.dbss`       | 12,264 | 76 Row        | 146 to 198, 161 on average |
+| 1      | 1267 and later | `setoptionoffset.dbss` | 764    | 76 Offset Row | 10                         |
 
 | Layout | File                   | Known             | Unknown    |
 | ------ | ---------------------- | ----------------- | ---------- |
-| 1      | `setoption.dbss`       | 12,114 B (100.0%) | 0 B (0.0%) |
-| 1      | `setoptionoffset.dbss` | 754 B (100.0%)    | 0 B (0.0%) |
+| 1      | `setoption.dbss`       | 12,264 B (100.0%) | 0 B (0.0%) |
+| 1      | `setoptionoffset.dbss` | 764 B (100.0%)    | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `89d6d8167d11`  |
+| 3537   | Layout 1 | `89d6d8167d11`  |
 | 3483   | Layout 1 | `89d6d8167d11`  |
 | 3482   | Layout 1 | `89d6d8167d11`  |
 | 3474   | Layout 1 | `89d6d8167d11`  |

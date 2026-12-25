@@ -3,9 +3,9 @@
 Offsets are the doc's Action Data, Element Link and Element Parameters
 (docs/file-formats/other/actionchart_paac.md). The Action Data is the same in
 every layout and the Element Link differs only in its size (19 bytes in Layouts
-1 to 3, 18 in Layouts 4 and 5). The parameters are 337 bytes in Layout 1, 242
-in Layout 2, 245 in Layout 3, 246 in Layout 4 and 247 in Layout 5; Layouts 3
-to 5 share their named fields.
+1 to 3, 18 in Layouts 4 to 6). The parameters are 337 bytes in Layout 1, 242
+in Layout 2, 245 in Layout 3, 246 in Layout 4 and 247 in Layouts 5 and 6.
+Layouts 3 to 6 share their named fields.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ PARAMETERS_2335 = ParameterTable(
     ),
 )
 
-# Layouts 3 (245 bytes), 4 (246) and 5 (247) grew after every named field, at 0xEE and 0xEF.
+# Layouts 3 (245 bytes), 4 (246), 5 and 6 (247) grew after every named field, at 0xEE and 0xEF.
 _LATER_FIELDS: tuple[tuple[str, str, int], ...] = (
     ("rotation", "f", 0x08),
     ("skill_no", "H", 0x5C),

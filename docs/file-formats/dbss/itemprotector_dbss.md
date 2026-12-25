@@ -16,16 +16,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes | Records | Row bytes |
 | ------ | -------------- | -------------------- | ----- | ------- | --------- |
-| 1      | 1466 and later | `itemprotector.dbss` | 85    | 13 Row  | 5         |
+| 1      | 1466 and later | `itemprotector.dbss` | 100   | 16 Row  | 5         |
 
-| Layout | File                 | Known         | Unknown    |
-| ------ | -------------------- | ------------- | ---------- |
-| 1      | `itemprotector.dbss` | 85 B (100.0%) | 0 B (0.0%) |
+| Layout | File                 | Known          | Unknown    |
+| ------ | -------------------- | -------------- | ---------- |
+| 1      | `itemprotector.dbss` | 100 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `093981321696`  |
+| 3537   | Layout 1 | `093981321696`  |
 | 3483   | Layout 1 | `093981321696`  |
 | 3482   | Layout 1 | `093981321696`  |
 | 3474   | Layout 1 | `093981321696`  |

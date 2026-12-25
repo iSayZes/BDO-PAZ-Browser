@@ -104,13 +104,21 @@ def test_each_grid_holds_its_categorys_quest_chain(layout_result: HandlerResult)
 
 
 def test_every_linked_quest_is_a_quest_cell(layout_result: HandlerResult) -> None:
-    """growthpasslinkdata.bss keys its links by the quest of a grid cell."""
+    """growthpasslinkdata.bss keys its links by the quest of a grid cell.
+
+    It can keep the links of a category the grid no longer has (chain 4472 on
+    client 3561), so a few links may lead to a chain outside the grid. The
+    others must hit a cell.
+    """
     links = quest_link_addresses(layout_result.source.file(_LINK_FILE))
     quest_cells = {
         (r["quest_chain_id"], r["quest_id"]) for r in layout_result.records if r["cell_type"] == _QUEST
     }
-    assert links
-    assert set(links) <= quest_cells
+    grid_chains = {chain for chain, _quest in quest_cells}
+    links_into_grid = {quest for quest in links if quest[0] in grid_chains}
+    assert links_into_grid
+    assert len(set(links) - links_into_grid) * 10 <= len(set(links))
+    assert links_into_grid <= quest_cells
 
 
 def test_quest_cells_show_their_links(layout_result: HandlerResult) -> None:

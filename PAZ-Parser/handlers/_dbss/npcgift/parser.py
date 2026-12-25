@@ -1,14 +1,39 @@
+"""The NPC gift tables, all keyed by the NPC's character ID.
+
+    npcgift.dbss:      u32 count | count x (npc_id | u32 gift_count
+                       | gift_count x (u32 item_id, amity_a, amity_b))
+    npcgiftdata.dbss:  u32 count | count x (npc_id | u32 unknown_02
+                       | u64 length + UTF-16LE text | u16 | u16)
+    *offset.dbss:      u32 count | count x (npc_id | u32 data_offset | u16 data_size | u16)
+
+`npc_id` is a u32 in Layout 2 (client 3561 on) and a u16 in Layout 1. Full
+layouts in docs/file-formats/dbss/npcgift_dbss.md and npcgiftdata_dbss.md.
+"""
+
 from __future__ import annotations
 
-from _common.binary import u16 as _u16, u32 as _u32
+import struct
+
 from _common.character import character_name
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
+from _common.counted_rows import counted_row_values, read_counted_records, read_counted_structs
 from _common.item_key import item_name
 from _common.loc import is_loc_loaded, loc_lookup_prefix, strip_pa_tags
+from _common.record_reader import RecordReader
 
 from .model import NpcGiftDataRecord, NpcGiftFlatRecord, NpcGiftOffsetRecord
 
-_OFFSET_RECORD_SIZE = 10  # u16 npc_id + u32 data_offset + u16 data_size + u16 unknown_08
-_GIFT_ROW_SIZE = 12       # u32 item_id + u32 amity_a + u32 amity_b
+GIFT_FILE_NAME = "npcgift.dbss"
+GIFT_DATA_FILE_NAME = "npcgiftdata.dbss"
+_OFFSET_TABLE_NAME = "NPC gift offset table"
+
+LAYOUTS = character_key_layouts(2, first_client=1346)
+
+_GIFT = struct.Struct("<III")
+# amity_b repeats amity_a.
+_GIFT_FIELDS = ("item_id", "amity_a", "amity_b")
+_DIALOGUE_TAIL_SIZE = 4
 
 
 def _dialogue_en(npc_id: int) -> str:
@@ -21,112 +46,77 @@ def _dialogue_en(npc_id: int) -> str:
 
 
 def parse_gift_offset_records(data: bytes) -> list[NpcGiftOffsetRecord]:
-    if len(data) < 4:
-        return []
+    """Every row of `npcgiftoffset.dbss` or `npcgiftdataoffset.dbss`.
 
-    count = _u32(data, 0)
-    records: list[NpcGiftOffsetRecord] = []
-    pos = 4
-
-    for _ in range(count):
-        if pos + _OFFSET_RECORD_SIZE > len(data):
-            break
-        records.append(NpcGiftOffsetRecord(
-            npc_id=_u16(data, pos),
-            data_offset=_u32(data, pos + 2),
-            data_size=_u16(data, pos + 6),
-            unknown_08=_u16(data, pos + 8),
-        ))
-        pos += _OFFSET_RECORD_SIZE
-
-    return records
+    Raises ValueError when the file size fits neither row.
+    """
+    rows = parse_with_layouts(
+        LAYOUTS,
+        _OFFSET_TABLE_NAME,
+        lambda layout: counted_row_values(data, struct.Struct(f"<{layout.code}IHH"), _OFFSET_TABLE_NAME),
+    )
+    return [
+        NpcGiftOffsetRecord(npc_id=npc_id, data_offset=data_offset, data_size=data_size, unknown_08=unknown_08)
+        for npc_id, data_offset, data_size, unknown_08 in rows
+    ]
 
 
 def parse_npcgift_records(data: bytes) -> list[NpcGiftFlatRecord]:
-    """Parse npcgift.dbss sequentially, yielding one flat row per gift item."""
-    if len(data) < 4:
-        return []
+    """One flat row per gift item, read with the first layout, in client order, that fits.
 
-    count = _u32(data, 0)
-    records: list[NpcGiftFlatRecord] = []
-    pos = 4
-    loc = is_loc_loaded()
+    Raises ValueError when under neither layout the records end at the last byte.
+    """
+    is_named = is_loc_loaded()
+    npcs = parse_with_layouts(LAYOUTS, GIFT_FILE_NAME, lambda layout: _read_gifts(data, struct.Struct(f"<{layout.code}")))
+    return [
+        NpcGiftFlatRecord(
+            npc_id=npc["npc_id"],
+            npc_name=npc["npc_name"],
+            item_id=gift["item_id"],
+            item_name=item_name(gift["item_id"]) if is_named else "",
+            amity=gift["amity_a"],
+        )
+        for npc in ({**record, "npc_name": character_name(record["npc_id"])} for record in npcs)
+        for gift in npc["gifts"]
+    ]
 
-    for _ in range(count):
-        if pos + 6 > len(data):
-            break
 
-        npc_id     = _u16(data, pos)
-        gift_count = _u32(data, pos + 2)
-        pos += 6
+def _read_gifts(data: bytes, npc_key: struct.Struct) -> list[dict]:
+    def read_npc(reader: RecordReader) -> dict:
+        (npc_id,) = reader.unpack(npc_key)
+        return {"npc_id": npc_id, "gifts": read_counted_structs(reader, _GIFT, _GIFT_FIELDS, f"NPC {npc_id} gift")}
 
-        npc_name = character_name(npc_id)
-
-        for _ in range(gift_count):
-            if pos + _GIFT_ROW_SIZE > len(data):
-                break
-
-            item_id = _u32(data, pos)
-            amity_a = _u32(data, pos + 4)
-            # amity_b at pos+8 is a duplicate of amity_a in all observed rows
-            pos += _GIFT_ROW_SIZE
-
-            records.append(NpcGiftFlatRecord(
-                npc_id=npc_id,
-                npc_name=npc_name,
-                item_id=item_id,
-                item_name=item_name(item_id) if loc else "",
-                amity=amity_a,
-            ))
-
-    return records
+    return read_counted_records(data, read_npc, GIFT_FILE_NAME)
 
 
 def parse_npcgiftdata_records(data: bytes) -> list[NpcGiftDataRecord]:
-    """Parse npcgiftdata.dbss sequentially, resolving English dialogue from LOC type 54."""
-    if len(data) < 4:
-        return []
+    """One row per NPC with its thank-you line: from LOC type 54 when loaded, else the inline Korean text.
 
-    count = _u32(data, 0)
-    records: list[NpcGiftDataRecord] = []
-    pos = 4
-    loc = is_loc_loaded()
+    Raises ValueError when under neither layout the records end at the last byte.
+    """
+    records = parse_with_layouts(
+        LAYOUTS, GIFT_DATA_FILE_NAME, lambda layout: _read_dialogues(data, struct.Struct(f"<{layout.code}I"))
+    )
+    return [_dialogue_record(record) for record in records]
 
-    for _ in range(count):
-        # Record header: u16(2) + u32(4) + u32(4) + u32(4) = 14 bytes
-        if pos + 14 > len(data):
-            break
 
-        npc_id        = _u16(data, pos)
-        unknown_02    = _u32(data, pos + 2)
-        text_len      = _u32(data, pos + 6)
-        # zero field at pos+10 is always 0, skip
-        pos += 14
+def _read_dialogues(data: bytes, head: struct.Struct) -> list[dict]:
+    def read_dialogue(reader: RecordReader) -> dict:
+        npc_id, unknown_02 = reader.unpack(head)
+        inline_text = reader.text(wide=True)
+        reader.skip(_DIALOGUE_TAIL_SIZE)
+        return {"npc_id": npc_id, "unknown_02": unknown_02, "inline_text": inline_text}
 
-        text_bytes = text_len * 2
-        # +4 for the two trailing u16 tail values
-        if pos + text_bytes + 4 > len(data):
-            break
+    return read_counted_records(data, read_dialogue, GIFT_DATA_FILE_NAME)
 
-        inline_text = data[pos:pos + text_bytes].decode("utf-16-le", errors="replace")
-        pos += text_bytes + 4
 
-        npc_name = character_name(npc_id)
-
-        en_text = _dialogue_en(npc_id) if loc else ""
-        if en_text:
-            dialogue = en_text
-            source = "loc"
-        else:
-            dialogue = inline_text
-            source = "inline"
-
-        records.append(NpcGiftDataRecord(
-            npc_id=npc_id,
-            npc_name=npc_name,
-            unknown_02=unknown_02,
-            dialogue=dialogue,
-            dialogue_source=source,
-        ))
-
-    return records
+def _dialogue_record(record: dict) -> NpcGiftDataRecord:
+    npc_id = record["npc_id"]
+    loc_text = _dialogue_en(npc_id) if is_loc_loaded() else ""
+    return NpcGiftDataRecord(
+        npc_id=npc_id,
+        npc_name=character_name(npc_id),
+        unknown_02=record["unknown_02"],
+        dialogue=loc_text or record["inline_text"],
+        dialogue_source="loc" if loc_text else "inline",
+    )

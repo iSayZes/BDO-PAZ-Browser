@@ -15,487 +15,491 @@ dig depth. On client 3482 the file holds 18 game types in four chains (1 to
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients       | File               | Bytes | Records                          | Row bytes |
-| ------ | ------------- | ------------------ | ----- | -------------------------------- | --------- |
-| 1      | 805 and later | `minigamefind.bss` | 2,296 | 18 Type Row, 19 Collect Rate Row | 26        |
+| Layout | Clients        | File               | Bytes | Records                          | Row bytes |
+| ------ | -------------- | ------------------ | ----- | -------------------------------- | --------- |
+| 2      | 3561 and later | `minigamefind.bss` | 2,334 | 18 Type Row, 19 Collect Rate Row | 28        |
+| 1      | 805 to 3537    | `minigamefind.bss` | 2,296 | 18 Type Row, 19 Collect Rate Row | 26        |
 
 | Layout | File               | Known           | Unknown     |
 | ------ | ------------------ | --------------- | ----------- |
+| 2      | `minigamefind.bss` | 2,258 B (96.7%) | 76 B (3.3%) |
 | 1      | `minigamefind.bss` | 2,220 B (96.7%) | 76 B (3.3%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3483   | Layout 1             | `426bf7b32ef4`  |
-| 3482   | Layout 1             | `426bf7b32ef4`  |
-| 3474   | Layout 1             | `426bf7b32ef4`  |
-| 3473   | Layout 1             | `426bf7b32ef4`  |
-| 3464   | Layout 1             | `426bf7b32ef4`  |
-| 3458   | Layout 1             | `426bf7b32ef4`  |
-| 3454   | Layout 1             | `426bf7b32ef4`  |
-| 3444   | Layout 1             | `426bf7b32ef4`  |
-| 3435   | Layout 1             | `426bf7b32ef4`  |
-| 3426   | Layout 1             | `426bf7b32ef4`  |
-| 3418   | Layout 1             | `426bf7b32ef4`  |
-| 3412   | Layout 1             | `426bf7b32ef4`  |
-| 3402   | Layout 1             | `426bf7b32ef4`  |
-| 3396   | Layout 1             | `426bf7b32ef4`  |
-| 3387   | Layout 1             | `426bf7b32ef4`  |
-| 3381   | Layout 1             | `426bf7b32ef4`  |
-| 3373   | Layout 1             | `426bf7b32ef4`  |
-| 3364   | Layout 1             | `426bf7b32ef4`  |
-| 3356   | Layout 1             | `426bf7b32ef4`  |
-| 3349   | Layout 1             | `426bf7b32ef4`  |
-| 3342   | Layout 1             | `426bf7b32ef4`  |
-| 3335   | Layout 1             | `426bf7b32ef4`  |
-| 3326   | Layout 1             | `426bf7b32ef4`  |
-| 3321   | Layout 1             | `426bf7b32ef4`  |
-| 3314   | Layout 1             | `426bf7b32ef4`  |
-| 3303   | Layout 1             | `426bf7b32ef4`  |
-| 3302   | Layout 1             | `426bf7b32ef4`  |
-| 3293   | Layout 1             | `426bf7b32ef4`  |
-| 3283   | Layout 1             | `426bf7b32ef4`  |
-| 3275   | Layout 1             | `426bf7b32ef4`  |
-| 3267   | Layout 1             | `426bf7b32ef4`  |
-| 3258   | Layout 1             | `426bf7b32ef4`  |
-| 3251   | Layout 1             | `426bf7b32ef4`  |
-| 3242   | Layout 1             | `426bf7b32ef4`  |
-| 3235   | Layout 1             | `426bf7b32ef4`  |
-| 3229   | Layout 1             | `426bf7b32ef4`  |
-| 3212   | Layout 1             | `426bf7b32ef4`  |
-| 3203   | Layout 1             | `426bf7b32ef4`  |
-| 3193   | Layout 1             | `426bf7b32ef4`  |
-| 3186   | Layout 1             | `426bf7b32ef4`  |
-| 3177   | Layout 1             | `426bf7b32ef4`  |
-| 3169   | Layout 1             | `426bf7b32ef4`  |
-| 3158   | Layout 1             | `426bf7b32ef4`  |
-| 3151   | Layout 1             | `426bf7b32ef4`  |
-| 3144   | Layout 1             | `426bf7b32ef4`  |
-| 3133   | Layout 1             | `426bf7b32ef4`  |
-| 3125   | Layout 1             | `426bf7b32ef4`  |
-| 3118   | Layout 1             | `426bf7b32ef4`  |
-| 3111   | Layout 1             | `426bf7b32ef4`  |
-| 3103   | Layout 1             | `426bf7b32ef4`  |
-| 3095   | Layout 1             | `426bf7b32ef4`  |
-| 3086   | Layout 1             | `426bf7b32ef4`  |
-| 3072   | Layout 1             | `426bf7b32ef4`  |
-| 3062   | Layout 1             | `426bf7b32ef4`  |
-| 3052   | Layout 1             | `426bf7b32ef4`  |
-| 3045   | Layout 1             | `426bf7b32ef4`  |
-| 3037   | Layout 1             | `426bf7b32ef4`  |
-| 3030   | Layout 1             | `426bf7b32ef4`  |
-| 3021   | Layout 1             | `426bf7b32ef4`  |
-| 3012   | Layout 1             | `426bf7b32ef4`  |
-| 3002   | Layout 1             | `426bf7b32ef4`  |
-| 2995   | Layout 1             | `426bf7b32ef4`  |
-| 2987   | Layout 1             | `426bf7b32ef4`  |
-| 2978   | Layout 1             | `426bf7b32ef4`  |
-| 2970   | Layout 1             | `426bf7b32ef4`  |
-| 2959   | Layout 1             | `426bf7b32ef4`  |
-| 2951   | Layout 1             | `426bf7b32ef4`  |
-| 2942   | Layout 1             | `426bf7b32ef4`  |
-| 2935   | Layout 1             | `426bf7b32ef4`  |
-| 2932   | Layout 1             | `426bf7b32ef4`  |
-| 2923   | Layout 1             | `426bf7b32ef4`  |
-| 2919   | Layout 1             | `426bf7b32ef4`  |
-| 2907   | Layout 1             | `426bf7b32ef4`  |
-| 2900   | Layout 1             | `426bf7b32ef4`  |
-| 2891   | Layout 1             | `426bf7b32ef4`  |
-| 2882   | Layout 1             | `426bf7b32ef4`  |
-| 2872   | Layout 1             | `426bf7b32ef4`  |
-| 2863   | Layout 1             | `426bf7b32ef4`  |
-| 2855   | Layout 1             | `426bf7b32ef4`  |
-| 2849   | Layout 1             | `426bf7b32ef4`  |
-| 2844   | Layout 1             | `426bf7b32ef4`  |
-| 2834   | Layout 1             | `426bf7b32ef4`  |
-| 2825   | Layout 1             | `426bf7b32ef4`  |
-| 2819   | Layout 1             | `426bf7b32ef4`  |
-| 2811   | Layout 1             | `426bf7b32ef4`  |
-| 2803   | Layout 1             | `426bf7b32ef4`  |
-| 2794   | Layout 1             | `426bf7b32ef4`  |
-| 2783   | Layout 1             | `426bf7b32ef4`  |
-| 2774   | Layout 1             | `426bf7b32ef4`  |
-| 2765   | Layout 1             | `426bf7b32ef4`  |
-| 2756   | Layout 1             | `426bf7b32ef4`  |
-| 2750   | Layout 1             | `426bf7b32ef4`  |
-| 2743   | Layout 1             | `426bf7b32ef4`  |
-| 2736   | Layout 1             | `426bf7b32ef4`  |
-| 2726   | Layout 1             | `426bf7b32ef4`  |
-| 2717   | Layout 1             | `426bf7b32ef4`  |
-| 2709   | Layout 1             | `426bf7b32ef4`  |
-| 2703   | Layout 1             | `426bf7b32ef4`  |
-| 2695   | Layout 1             | `426bf7b32ef4`  |
-| 2684   | Layout 1             | `426bf7b32ef4`  |
-| 2672   | Layout 1             | `426bf7b32ef4`  |
-| 2665   | Layout 1             | `426bf7b32ef4`  |
-| 2657   | Layout 1             | `426bf7b32ef4`  |
-| 2649   | Layout 1             | `426bf7b32ef4`  |
-| 2644   | Layout 1             | `426bf7b32ef4`  |
-| 2637   | Layout 1             | `426bf7b32ef4`  |
-| 2629   | Layout 1             | `426bf7b32ef4`  |
-| 2619   | Layout 1             | `426bf7b32ef4`  |
-| 2612   | Layout 1             | `426bf7b32ef4`  |
-| 2606   | Layout 1             | `426bf7b32ef4`  |
-| 2602   | Layout 1             | `426bf7b32ef4`  |
-| 2601   | Layout 1             | `426bf7b32ef4`  |
-| 2592   | Layout 1             | `426bf7b32ef4`  |
-| 2583   | Layout 1             | `426bf7b32ef4`  |
-| 2575   | Layout 1             | `426bf7b32ef4`  |
-| 2567   | Layout 1             | `426bf7b32ef4`  |
-| 2560   | Layout 1             | `426bf7b32ef4`  |
-| 2553   | Layout 1             | `426bf7b32ef4`  |
-| 2545   | Layout 1             | `426bf7b32ef4`  |
-| 2538   | Layout 1             | `426bf7b32ef4`  |
-| 2529   | Layout 1             | `426bf7b32ef4`  |
-| 2519   | Layout 1             | `426bf7b32ef4`  |
-| 2513   | Layout 1             | `426bf7b32ef4`  |
-| 2510   | Layout 1             | `426bf7b32ef4`  |
-| 2507   | Layout 1             | `426bf7b32ef4`  |
-| 2503   | Layout 1             | `426bf7b32ef4`  |
-| 2498   | Layout 1             | `426bf7b32ef4`  |
-| 2492   | Layout 1             | `426bf7b32ef4`  |
-| 2487   | Layout 1             | `426bf7b32ef4`  |
-| 2480   | Layout 1             | `426bf7b32ef4`  |
-| 2474   | Layout 1             | `426bf7b32ef4`  |
-| 2468   | Layout 1             | `426bf7b32ef4`  |
-| 2460   | Layout 1             | `426bf7b32ef4`  |
-| 2453   | Layout 1             | `426bf7b32ef4`  |
-| 2444   | Layout 1             | `426bf7b32ef4`  |
-| 2438   | Layout 1             | `426bf7b32ef4`  |
-| 2434   | Layout 1             | `426bf7b32ef4`  |
-| 2429   | Layout 1             | `426bf7b32ef4`  |
-| 2421   | Layout 1             | `426bf7b32ef4`  |
-| 2414   | Layout 1             | `426bf7b32ef4`  |
-| 2407   | Layout 1             | `426bf7b32ef4`  |
-| 2401   | Layout 1             | `426bf7b32ef4`  |
-| 2397   | Layout 1             | `426bf7b32ef4`  |
-| 2393   | Layout 1             | `426bf7b32ef4`  |
-| 2384   | Layout 1             | `426bf7b32ef4`  |
-| 2378   | Layout 1             | `426bf7b32ef4`  |
-| 2372   | Layout 1             | `426bf7b32ef4`  |
-| 2358   | Layout 1             | `426bf7b32ef4`  |
-| 2352   | Layout 1             | `426bf7b32ef4`  |
-| 2347   | Layout 1             | `426bf7b32ef4`  |
-| 2343   | Layout 1             | `426bf7b32ef4`  |
-| 2335   | Layout 1             | `426bf7b32ef4`  |
-| 2327   | Layout 1             | `426bf7b32ef4`  |
-| 2324   | Layout 1             | `426bf7b32ef4`  |
-| 2319   | Layout 1             | `426bf7b32ef4`  |
-| 2313   | Layout 1             | `426bf7b32ef4`  |
-| 2308   | Layout 1             | `426bf7b32ef4`  |
-| 2302   | Layout 1             | `426bf7b32ef4`  |
-| 2295   | Layout 1             | `426bf7b32ef4`  |
-| 2290   | Layout 1             | `426bf7b32ef4`  |
-| 2284   | Layout 1             | `426bf7b32ef4`  |
-| 2276   | Layout 1             | `426bf7b32ef4`  |
-| 2269   | Layout 1             | `426bf7b32ef4`  |
-| 2259   | Layout 1             | `426bf7b32ef4`  |
-| 2250   | Layout 1             | `426bf7b32ef4`  |
-| 2243   | Layout 1             | `426bf7b32ef4`  |
-| 2235   | Layout 1             | `426bf7b32ef4`  |
-| 2229   | Layout 1             | `426bf7b32ef4`  |
-| 2224   | Layout 1             | `426bf7b32ef4`  |
-| 2218   | Layout 1             | `426bf7b32ef4`  |
-| 2215   | Layout 1             | `426bf7b32ef4`  |
-| 2207   | Layout 1             | `426bf7b32ef4`  |
-| 2203   | Layout 1             | `426bf7b32ef4`  |
-| 2196   | Layout 1             | `426bf7b32ef4`  |
-| 2192   | Layout 1             | `426bf7b32ef4`  |
-| 2189   | Layout 1             | `426bf7b32ef4`  |
-| 2183   | Layout 1             | `426bf7b32ef4`  |
-| 2179   | Layout 1             | `426bf7b32ef4`  |
-| 2171   | Layout 1             | `426bf7b32ef4`  |
-| 2163   | Layout 1             | `426bf7b32ef4`  |
-| 2156   | Layout 1             | `426bf7b32ef4`  |
-| 2151   | Layout 1             | `426bf7b32ef4`  |
-| 2147   | Layout 1             | `426bf7b32ef4`  |
-| 2142   | Layout 1             | `426bf7b32ef4`  |
-| 2138   | Layout 1             | `426bf7b32ef4`  |
-| 2134   | Layout 1             | `426bf7b32ef4`  |
-| 2130   | Layout 1             | `426bf7b32ef4`  |
-| 2122   | Layout 1             | `426bf7b32ef4`  |
-| 2107   | Layout 1             | `426bf7b32ef4`  |
-| 2098   | Layout 1             | `426bf7b32ef4`  |
-| 2089   | Layout 1             | `426bf7b32ef4`  |
-| 2081   | Layout 1             | `426bf7b32ef4`  |
-| 2073   | Layout 1             | `426bf7b32ef4`  |
-| 2067   | Layout 1             | `426bf7b32ef4`  |
-| 2063   | Layout 1             | `426bf7b32ef4`  |
-| 2059   | Layout 1             | `426bf7b32ef4`  |
-| 2052   | Layout 1             | `426bf7b32ef4`  |
-| 2044   | Layout 1             | `426bf7b32ef4`  |
-| 2039   | Layout 1             | `426bf7b32ef4`  |
-| 2032   | Layout 1             | `426bf7b32ef4`  |
-| 2025   | Layout 1             | `426bf7b32ef4`  |
-| 2011   | Layout 1             | `426bf7b32ef4`  |
-| 2005   | Layout 1             | `426bf7b32ef4`  |
-| 2000   | Layout 1             | `426bf7b32ef4`  |
-| 1996   | Layout 1             | `426bf7b32ef4`  |
-| 1991   | Layout 1             | `426bf7b32ef4`  |
-| 1985   | Layout 1             | `426bf7b32ef4`  |
-| 1980   | Layout 1             | `426bf7b32ef4`  |
-| 1969   | Layout 1             | `426bf7b32ef4`  |
-| 1964   | Layout 1             | `426bf7b32ef4`  |
-| 1958   | Layout 1             | `426bf7b32ef4`  |
-| 1950   | Layout 1             | `426bf7b32ef4`  |
-| 1945   | Layout 1             | `426bf7b32ef4`  |
-| 1937   | Layout 1             | `426bf7b32ef4`  |
-| 1933   | Layout 1             | `426bf7b32ef4`  |
-| 1927   | Layout 1             | `426bf7b32ef4`  |
-| 1921   | Layout 1             | `426bf7b32ef4`  |
-| 1914   | Layout 1             | `426bf7b32ef4`  |
-| 1908   | Layout 1             | `426bf7b32ef4`  |
-| 1897   | Layout 1             | `426bf7b32ef4`  |
-| 1892   | Layout 1             | `426bf7b32ef4`  |
-| 1886   | Layout 1             | `426bf7b32ef4`  |
-| 1881   | Layout 1             | `426bf7b32ef4`  |
-| 1871   | Layout 1             | `426bf7b32ef4`  |
-| 1866   | Layout 1             | `426bf7b32ef4`  |
-| 1862   | Layout 1             | `426bf7b32ef4`  |
-| 1854   | Layout 1             | `426bf7b32ef4`  |
-| 1846   | Layout 1             | `426bf7b32ef4`  |
-| 1838   | Layout 1             | `426bf7b32ef4`  |
-| 1832   | Layout 1             | `426bf7b32ef4`  |
-| 1826   | Layout 1             | `426bf7b32ef4`  |
-| 1822   | Layout 1             | `426bf7b32ef4`  |
-| 1818   | Layout 1             | `426bf7b32ef4`  |
-| 1804   | Layout 1             | `426bf7b32ef4`  |
-| 1794   | Layout 1             | `426bf7b32ef4`  |
-| 1790   | Layout 1             | `426bf7b32ef4`  |
-| 1784   | Layout 1             | `426bf7b32ef4`  |
-| 1774   | Layout 1             | `426bf7b32ef4`  |
-| 1771   | Layout 1             | `426bf7b32ef4`  |
-| 1762   | Layout 1             | `426bf7b32ef4`  |
-| 1759   | Layout 1             | `426bf7b32ef4`  |
-| 1754   | Layout 1             | `426bf7b32ef4`  |
-| 1749   | Layout 1             | `426bf7b32ef4`  |
-| 1743   | Layout 1             | `426bf7b32ef4`  |
-| 1737   | Layout 1             | `426bf7b32ef4`  |
-| 1731   | Layout 1             | `426bf7b32ef4`  |
-| 1725   | Layout 1             | `426bf7b32ef4`  |
-| 1717   | Layout 1             | `426bf7b32ef4`  |
-| 1710   | Layout 1             | `426bf7b32ef4`  |
-| 1704   | Layout 1             | `426bf7b32ef4`  |
-| 1698   | Layout 1             | `426bf7b32ef4`  |
-| 1690   | Layout 1             | `426bf7b32ef4`  |
-| 1685   | Layout 1             | `426bf7b32ef4`  |
-| 1680   | Layout 1             | `426bf7b32ef4`  |
-| 1674   | Layout 1             | `426bf7b32ef4`  |
-| 1668   | Layout 1             | `426bf7b32ef4`  |
-| 1659   | Layout 1             | `426bf7b32ef4`  |
-| 1649   | Layout 1             | `426bf7b32ef4`  |
-| 1642   | Layout 1             | `426bf7b32ef4`  |
-| 1636   | Layout 1             | `426bf7b32ef4`  |
-| 1628   | Layout 1             | `426bf7b32ef4`  |
-| 1622   | Layout 1             | `426bf7b32ef4`  |
-| 1614   | Layout 1             | `426bf7b32ef4`  |
-| 1608   | Layout 1             | `426bf7b32ef4`  |
-| 1602   | Layout 1             | `426bf7b32ef4`  |
-| 1598   | Layout 1             | `426bf7b32ef4`  |
-| 1594   | Layout 1             | `426bf7b32ef4`  |
-| 1590   | Layout 1             | `426bf7b32ef4`  |
-| 1587   | Layout 1             | `426bf7b32ef4`  |
-| 1584   | Layout 1             | `426bf7b32ef4`  |
-| 1579   | Layout 1             | `426bf7b32ef4`  |
-| 1572   | Layout 1             | `426bf7b32ef4`  |
-| 1565   | Layout 1             | `426bf7b32ef4`  |
-| 1559   | Layout 1             | `426bf7b32ef4`  |
-| 1554   | Layout 1             | `426bf7b32ef4`  |
-| 1547   | Layout 1             | `426bf7b32ef4`  |
-| 1537   | Layout 1             | `426bf7b32ef4`  |
-| 1529   | Layout 1             | `426bf7b32ef4`  |
-| 1524   | Layout 1             | `426bf7b32ef4`  |
-| 1519   | Layout 1             | `426bf7b32ef4`  |
-| 1509   | Layout 1             | `426bf7b32ef4`  |
-| 1506   | Layout 1             | `426bf7b32ef4`  |
-| 1504   | Layout 1             | `426bf7b32ef4`  |
-| 1500   | Layout 1             | `426bf7b32ef4`  |
-| 1493   | Layout 1             | `426bf7b32ef4`  |
-| 1489   | Layout 1             | `426bf7b32ef4`  |
-| 1485   | Layout 1             | `426bf7b32ef4`  |
-| 1481   | Layout 1             | `426bf7b32ef4`  |
-| 1474   | Layout 1             | `426bf7b32ef4`  |
-| 1466   | Layout 1             | `426bf7b32ef4`  |
-| 1462   | Layout 1             | `426bf7b32ef4`  |
-| 1459   | Layout 1             | `426bf7b32ef4`  |
-| 1453   | Layout 1             | `426bf7b32ef4`  |
-| 1450   | Layout 1             | `426bf7b32ef4`  |
-| 1445   | Layout 1             | `426bf7b32ef4`  |
-| 1439   | Layout 1             | `426bf7b32ef4`  |
-| 1433   | Layout 1             | `426bf7b32ef4`  |
-| 1430   | Layout 1             | `426bf7b32ef4`  |
-| 1426   | Layout 1             | `426bf7b32ef4`  |
-| 1421   | Layout 1             | `426bf7b32ef4`  |
-| 1417   | Layout 1             | `426bf7b32ef4`  |
-| 1416   | Layout 1             | `426bf7b32ef4`  |
-| 1409   | Layout 1             | `426bf7b32ef4`  |
-| 1405   | Layout 1             | `426bf7b32ef4`  |
-| 1401   | Layout 1             | `426bf7b32ef4`  |
-| 1396   | Layout 1             | `426bf7b32ef4`  |
-| 1391   | Layout 1             | `426bf7b32ef4`  |
-| 1390   | Layout 1             | `426bf7b32ef4`  |
-| 1386   | Layout 1             | `426bf7b32ef4`  |
-| 1381   | Layout 1             | `426bf7b32ef4`  |
-| 1379   | Layout 1             | `426bf7b32ef4`  |
-| 1372   | Layout 1             | `426bf7b32ef4`  |
-| 1366   | Layout 1             | `426bf7b32ef4`  |
-| 1364   | Layout 1             | `426bf7b32ef4`  |
-| 1363   | Layout 1             | `426bf7b32ef4`  |
-| 1360   | Layout 1             | `426bf7b32ef4`  |
-| 1358   | Layout 1             | `426bf7b32ef4`  |
-| 1355   | Layout 1             | `426bf7b32ef4`  |
-| 1351   | Layout 1             | `426bf7b32ef4`  |
-| 1348   | Layout 1             | `426bf7b32ef4`  |
-| 1346   | Layout 1             | `426bf7b32ef4`  |
-| 1341   | Layout 1             | `426bf7b32ef4`  |
-| 1340   | Layout 1             | `426bf7b32ef4`  |
-| 1338   | Layout 1             | `426bf7b32ef4`  |
-| 1335   | Layout 1             | `426bf7b32ef4`  |
-| 1333   | Layout 1             | `426bf7b32ef4`  |
-| 1329   | Layout 1             | `426bf7b32ef4`  |
-| 1327   | Layout 1             | `426bf7b32ef4`  |
-| 1324   | Layout 1             | `426bf7b32ef4`  |
-| 1321   | Layout 1             | `426bf7b32ef4`  |
-| 1319   | Layout 1             | `426bf7b32ef4`  |
-| 1318   | Layout 1             | `426bf7b32ef4`  |
-| 1316   | Layout 1             | `426bf7b32ef4`  |
-| 1313   | Layout 1             | `426bf7b32ef4`  |
-| 1311   | Layout 1             | `426bf7b32ef4`  |
-| 1309   | Layout 1             | `426bf7b32ef4`  |
-| 1304   | Layout 1             | `426bf7b32ef4`  |
-| 1292   | Layout 1             | `426bf7b32ef4`  |
-| 1286   | Layout 1             | `426bf7b32ef4`  |
-| 1280   | Layout 1             | `426bf7b32ef4`  |
-| 1276   | Layout 1             | `426bf7b32ef4`  |
-| 1267   | Layout 1             | `426bf7b32ef4`  |
-| 1261   | Layout 1             | `426bf7b32ef4`  |
-| 1256   | Layout 1             | `426bf7b32ef4`  |
-| 1250   | Layout 1             | `426bf7b32ef4`  |
-| 1246   | Layout 1             | `426bf7b32ef4`  |
-| 1239   | Layout 1             | `426bf7b32ef4`  |
-| 1230   | Layout 1             | `426bf7b32ef4`  |
-| 1226   | Layout 1             | `426bf7b32ef4`  |
-| 1220   | Layout 1             | `426bf7b32ef4`  |
-| 1217   | Layout 1             | `426bf7b32ef4`  |
-| 1211   | Layout 1             | `426bf7b32ef4`  |
-| 1210   | Layout 1             | `426bf7b32ef4`  |
-| 1208   | Layout 1             | `426bf7b32ef4`  |
-| 1203   | Layout 1             | `426bf7b32ef4`  |
-| 1197   | Layout 1             | `426bf7b32ef4`  |
-| 1194   | Layout 1             | `426bf7b32ef4`  |
-| 1192   | Layout 1             | `426bf7b32ef4`  |
-| 1187   | Layout 1             | `426bf7b32ef4`  |
-| 1183   | Layout 1             | `426bf7b32ef4`  |
-| 1177   | Layout 1             | `426bf7b32ef4`  |
-| 1173   | Layout 1             | `426bf7b32ef4`  |
-| 1167   | Layout 1             | `426bf7b32ef4`  |
-| 1164   | Layout 1             | `426bf7b32ef4`  |
-| 1156   | Layout 1             | `426bf7b32ef4`  |
-| 1149   | Layout 1             | `426bf7b32ef4`  |
-| 1144   | Layout 1             | `426bf7b32ef4`  |
-| 1137   | Layout 1             | `426bf7b32ef4`  |
-| 1132   | Layout 1             | `426bf7b32ef4`  |
-| 1127   | Layout 1             | `426bf7b32ef4`  |
-| 1122   | Layout 1             | `426bf7b32ef4`  |
-| 1118   | Layout 1             | `426bf7b32ef4`  |
-| 1114   | Layout 1             | `426bf7b32ef4`  |
-| 1109   | Layout 1             | `426bf7b32ef4`  |
-| 1102   | Layout 1             | `426bf7b32ef4`  |
-| 1096   | Layout 1             | `426bf7b32ef4`  |
-| 1088   | Layout 1             | `426bf7b32ef4`  |
-| 1081   | Layout 1             | `426bf7b32ef4`  |
-| 1076   | Layout 1             | `426bf7b32ef4`  |
-| 1069   | Layout 1             | `426bf7b32ef4`  |
-| 1064   | Layout 1             | `426bf7b32ef4`  |
-| 1058   | Layout 1             | `426bf7b32ef4`  |
-| 1051   | Layout 1             | `426bf7b32ef4`  |
-| 1044   | Layout 1             | `426bf7b32ef4`  |
-| 1036   | Layout 1             | `426bf7b32ef4`  |
-| 1026   | Layout 1             | `426bf7b32ef4`  |
-| 1016   | Layout 1             | `426bf7b32ef4`  |
-| 1009   | Layout 1             | `426bf7b32ef4`  |
-| 1005   | Layout 1             | `426bf7b32ef4`  |
-| 1000   | Layout 1             | `426bf7b32ef4`  |
-| 998    | Layout 1             | `426bf7b32ef4`  |
-| 990    | Layout 1             | `426bf7b32ef4`  |
-| 979    | Layout 1             | `426bf7b32ef4`  |
-| 972    | Layout 1             | `426bf7b32ef4`  |
-| 963    | Layout 1             | `426bf7b32ef4`  |
-| 955    | Layout 1             | `426bf7b32ef4`  |
-| 946    | Layout 1             | `426bf7b32ef4`  |
-| 938    | Layout 1             | `426bf7b32ef4`  |
-| 927    | Layout 1             | `426bf7b32ef4`  |
-| 911    | Layout 1             | `426bf7b32ef4`  |
-| 904    | Layout 1             | `426bf7b32ef4`  |
-| 899    | Layout 1             | `426bf7b32ef4`  |
-| 894    | Layout 1             | `426bf7b32ef4`  |
-| 885    | Layout 1             | `426bf7b32ef4`  |
-| 879    | Layout 1             | `426bf7b32ef4`  |
-| 872    | Layout 1             | `426bf7b32ef4`  |
-| 864    | Layout 1             | `426bf7b32ef4`  |
-| 855    | Layout 1             | `426bf7b32ef4`  |
-| 853    | Layout 1             | `426bf7b32ef4`  |
-| 845    | Layout 1             | `426bf7b32ef4`  |
-| 837    | Layout 1             | `426bf7b32ef4`  |
-| 829    | Layout 1             | `426bf7b32ef4`  |
-| 822    | Layout 1             | `426bf7b32ef4`  |
-| 814    | Layout 1             | `426bf7b32ef4`  |
-| 805    | Layout 1             | `426bf7b32ef4`  |
-| 794    | No documented layout | `426bf7b32ef4`  |
-| 787    | No documented layout | `426bf7b32ef4`  |
-| 780    | No documented layout | `426bf7b32ef4`  |
-| 771    | No documented layout | `426bf7b32ef4`  |
-| 760    | No documented layout | `426bf7b32ef4`  |
-| 748    | No documented layout | `426bf7b32ef4`  |
-| 741    | No documented layout | `426bf7b32ef4`  |
-| 736    | No documented layout | `426bf7b32ef4`  |
-| 731    | No documented layout | `426bf7b32ef4`  |
-| 723    | No documented layout | `426bf7b32ef4`  |
-| 711    | No documented layout | `426bf7b32ef4`  |
-| 707    | No documented layout | `426bf7b32ef4`  |
-| 697    | No documented layout | `426bf7b32ef4`  |
-| 689    | No documented layout | `426bf7b32ef4`  |
-| 683    | No documented layout | `426bf7b32ef4`  |
-| 678    | No documented layout | `426bf7b32ef4`  |
-| 670    | No documented layout | `426bf7b32ef4`  |
-| 661    | No documented layout | `426bf7b32ef4`  |
-| 656    | No documented layout | `426bf7b32ef4`  |
-| 652    | No documented layout | `426bf7b32ef4`  |
-| 643    | No documented layout | `426bf7b32ef4`  |
-| 637    | No documented layout | `426bf7b32ef4`  |
-| 630    | No documented layout | `426bf7b32ef4`  |
-| 627    | No documented layout | `426bf7b32ef4`  |
-| 621    | No documented layout | `426bf7b32ef4`  |
-| 617    | No documented layout | `426bf7b32ef4`  |
-| 615    | No documented layout | `426bf7b32ef4`  |
-| 606    | No file              | `426bf7b32ef4`  |
-| 599    | No file              | `426bf7b32ef4`  |
-| 592    | No file              | `426bf7b32ef4`  |
-| 586    | No file              | `426bf7b32ef4`  |
-| 577    | No file              | `426bf7b32ef4`  |
-| 569    | No file              | `426bf7b32ef4`  |
-| 561    | No file              | `426bf7b32ef4`  |
-| 554    | No file              | `426bf7b32ef4`  |
-| 542    | No file              | `426bf7b32ef4`  |
-| 532    | No file              | `426bf7b32ef4`  |
-| 531    | No file              | `426bf7b32ef4`  |
-| 526    | No file              | `426bf7b32ef4`  |
-| 521    | No file              | `426bf7b32ef4`  |
-| 517    | No file              | `426bf7b32ef4`  |
-| 510    | No file              | `426bf7b32ef4`  |
-| 508    | No file              | `426bf7b32ef4`  |
-| 504    | No file              | `426bf7b32ef4`  |
-| 497    | No file              | `426bf7b32ef4`  |
-| 491    | No file              | `426bf7b32ef4`  |
-| 485    | No file              | `426bf7b32ef4`  |
-| 478    | No file              | `426bf7b32ef4`  |
-| 472    | No file              | `426bf7b32ef4`  |
-| 466    | No file              | `426bf7b32ef4`  |
-| 457    | No file              | `426bf7b32ef4`  |
-| 452    | No file              | `426bf7b32ef4`  |
-| 449    | No file              | `426bf7b32ef4`  |
-| 435    | No file              | `426bf7b32ef4`  |
+| 3561   | Layout 2             | `2e4667dc81bf`  |
+| 3537   | Layout 1             | `2e4667dc81bf`  |
+| 3483   | Layout 1             | `2e4667dc81bf`  |
+| 3482   | Layout 1             | `2e4667dc81bf`  |
+| 3474   | Layout 1             | `2e4667dc81bf`  |
+| 3473   | Layout 1             | `2e4667dc81bf`  |
+| 3464   | Layout 1             | `2e4667dc81bf`  |
+| 3458   | Layout 1             | `2e4667dc81bf`  |
+| 3454   | Layout 1             | `2e4667dc81bf`  |
+| 3444   | Layout 1             | `2e4667dc81bf`  |
+| 3435   | Layout 1             | `2e4667dc81bf`  |
+| 3426   | Layout 1             | `2e4667dc81bf`  |
+| 3418   | Layout 1             | `2e4667dc81bf`  |
+| 3412   | Layout 1             | `2e4667dc81bf`  |
+| 3402   | Layout 1             | `2e4667dc81bf`  |
+| 3396   | Layout 1             | `2e4667dc81bf`  |
+| 3387   | Layout 1             | `2e4667dc81bf`  |
+| 3381   | Layout 1             | `2e4667dc81bf`  |
+| 3373   | Layout 1             | `2e4667dc81bf`  |
+| 3364   | Layout 1             | `2e4667dc81bf`  |
+| 3356   | Layout 1             | `2e4667dc81bf`  |
+| 3349   | Layout 1             | `2e4667dc81bf`  |
+| 3342   | Layout 1             | `2e4667dc81bf`  |
+| 3335   | Layout 1             | `2e4667dc81bf`  |
+| 3326   | Layout 1             | `2e4667dc81bf`  |
+| 3321   | Layout 1             | `2e4667dc81bf`  |
+| 3314   | Layout 1             | `2e4667dc81bf`  |
+| 3303   | Layout 1             | `2e4667dc81bf`  |
+| 3302   | Layout 1             | `2e4667dc81bf`  |
+| 3293   | Layout 1             | `2e4667dc81bf`  |
+| 3283   | Layout 1             | `2e4667dc81bf`  |
+| 3275   | Layout 1             | `2e4667dc81bf`  |
+| 3267   | Layout 1             | `2e4667dc81bf`  |
+| 3258   | Layout 1             | `2e4667dc81bf`  |
+| 3251   | Layout 1             | `2e4667dc81bf`  |
+| 3242   | Layout 1             | `2e4667dc81bf`  |
+| 3235   | Layout 1             | `2e4667dc81bf`  |
+| 3229   | Layout 1             | `2e4667dc81bf`  |
+| 3212   | Layout 1             | `2e4667dc81bf`  |
+| 3203   | Layout 1             | `2e4667dc81bf`  |
+| 3193   | Layout 1             | `2e4667dc81bf`  |
+| 3186   | Layout 1             | `2e4667dc81bf`  |
+| 3177   | Layout 1             | `2e4667dc81bf`  |
+| 3169   | Layout 1             | `2e4667dc81bf`  |
+| 3158   | Layout 1             | `2e4667dc81bf`  |
+| 3151   | Layout 1             | `2e4667dc81bf`  |
+| 3144   | Layout 1             | `2e4667dc81bf`  |
+| 3133   | Layout 1             | `2e4667dc81bf`  |
+| 3125   | Layout 1             | `2e4667dc81bf`  |
+| 3118   | Layout 1             | `2e4667dc81bf`  |
+| 3111   | Layout 1             | `2e4667dc81bf`  |
+| 3103   | Layout 1             | `2e4667dc81bf`  |
+| 3095   | Layout 1             | `2e4667dc81bf`  |
+| 3086   | Layout 1             | `2e4667dc81bf`  |
+| 3072   | Layout 1             | `2e4667dc81bf`  |
+| 3062   | Layout 1             | `2e4667dc81bf`  |
+| 3052   | Layout 1             | `2e4667dc81bf`  |
+| 3045   | Layout 1             | `2e4667dc81bf`  |
+| 3037   | Layout 1             | `2e4667dc81bf`  |
+| 3030   | Layout 1             | `2e4667dc81bf`  |
+| 3021   | Layout 1             | `2e4667dc81bf`  |
+| 3012   | Layout 1             | `2e4667dc81bf`  |
+| 3002   | Layout 1             | `2e4667dc81bf`  |
+| 2995   | Layout 1             | `2e4667dc81bf`  |
+| 2987   | Layout 1             | `2e4667dc81bf`  |
+| 2978   | Layout 1             | `2e4667dc81bf`  |
+| 2970   | Layout 1             | `2e4667dc81bf`  |
+| 2959   | Layout 1             | `2e4667dc81bf`  |
+| 2951   | Layout 1             | `2e4667dc81bf`  |
+| 2942   | Layout 1             | `2e4667dc81bf`  |
+| 2935   | Layout 1             | `2e4667dc81bf`  |
+| 2932   | Layout 1             | `2e4667dc81bf`  |
+| 2923   | Layout 1             | `2e4667dc81bf`  |
+| 2919   | Layout 1             | `2e4667dc81bf`  |
+| 2907   | Layout 1             | `2e4667dc81bf`  |
+| 2900   | Layout 1             | `2e4667dc81bf`  |
+| 2891   | Layout 1             | `2e4667dc81bf`  |
+| 2882   | Layout 1             | `2e4667dc81bf`  |
+| 2872   | Layout 1             | `2e4667dc81bf`  |
+| 2863   | Layout 1             | `2e4667dc81bf`  |
+| 2855   | Layout 1             | `2e4667dc81bf`  |
+| 2849   | Layout 1             | `2e4667dc81bf`  |
+| 2844   | Layout 1             | `2e4667dc81bf`  |
+| 2834   | Layout 1             | `2e4667dc81bf`  |
+| 2825   | Layout 1             | `2e4667dc81bf`  |
+| 2819   | Layout 1             | `2e4667dc81bf`  |
+| 2811   | Layout 1             | `2e4667dc81bf`  |
+| 2803   | Layout 1             | `2e4667dc81bf`  |
+| 2794   | Layout 1             | `2e4667dc81bf`  |
+| 2783   | Layout 1             | `2e4667dc81bf`  |
+| 2774   | Layout 1             | `2e4667dc81bf`  |
+| 2765   | Layout 1             | `2e4667dc81bf`  |
+| 2756   | Layout 1             | `2e4667dc81bf`  |
+| 2750   | Layout 1             | `2e4667dc81bf`  |
+| 2743   | Layout 1             | `2e4667dc81bf`  |
+| 2736   | Layout 1             | `2e4667dc81bf`  |
+| 2726   | Layout 1             | `2e4667dc81bf`  |
+| 2717   | Layout 1             | `2e4667dc81bf`  |
+| 2709   | Layout 1             | `2e4667dc81bf`  |
+| 2703   | Layout 1             | `2e4667dc81bf`  |
+| 2695   | Layout 1             | `2e4667dc81bf`  |
+| 2684   | Layout 1             | `2e4667dc81bf`  |
+| 2672   | Layout 1             | `2e4667dc81bf`  |
+| 2665   | Layout 1             | `2e4667dc81bf`  |
+| 2657   | Layout 1             | `2e4667dc81bf`  |
+| 2649   | Layout 1             | `2e4667dc81bf`  |
+| 2644   | Layout 1             | `2e4667dc81bf`  |
+| 2637   | Layout 1             | `2e4667dc81bf`  |
+| 2629   | Layout 1             | `2e4667dc81bf`  |
+| 2619   | Layout 1             | `2e4667dc81bf`  |
+| 2612   | Layout 1             | `2e4667dc81bf`  |
+| 2606   | Layout 1             | `2e4667dc81bf`  |
+| 2602   | Layout 1             | `2e4667dc81bf`  |
+| 2601   | Layout 1             | `2e4667dc81bf`  |
+| 2592   | Layout 1             | `2e4667dc81bf`  |
+| 2583   | Layout 1             | `2e4667dc81bf`  |
+| 2575   | Layout 1             | `2e4667dc81bf`  |
+| 2567   | Layout 1             | `2e4667dc81bf`  |
+| 2560   | Layout 1             | `2e4667dc81bf`  |
+| 2553   | Layout 1             | `2e4667dc81bf`  |
+| 2545   | Layout 1             | `2e4667dc81bf`  |
+| 2538   | Layout 1             | `2e4667dc81bf`  |
+| 2529   | Layout 1             | `2e4667dc81bf`  |
+| 2519   | Layout 1             | `2e4667dc81bf`  |
+| 2513   | Layout 1             | `2e4667dc81bf`  |
+| 2510   | Layout 1             | `2e4667dc81bf`  |
+| 2507   | Layout 1             | `2e4667dc81bf`  |
+| 2503   | Layout 1             | `2e4667dc81bf`  |
+| 2498   | Layout 1             | `2e4667dc81bf`  |
+| 2492   | Layout 1             | `2e4667dc81bf`  |
+| 2487   | Layout 1             | `2e4667dc81bf`  |
+| 2480   | Layout 1             | `2e4667dc81bf`  |
+| 2474   | Layout 1             | `2e4667dc81bf`  |
+| 2468   | Layout 1             | `2e4667dc81bf`  |
+| 2460   | Layout 1             | `2e4667dc81bf`  |
+| 2453   | Layout 1             | `2e4667dc81bf`  |
+| 2444   | Layout 1             | `2e4667dc81bf`  |
+| 2438   | Layout 1             | `2e4667dc81bf`  |
+| 2434   | Layout 1             | `2e4667dc81bf`  |
+| 2429   | Layout 1             | `2e4667dc81bf`  |
+| 2421   | Layout 1             | `2e4667dc81bf`  |
+| 2414   | Layout 1             | `2e4667dc81bf`  |
+| 2407   | Layout 1             | `2e4667dc81bf`  |
+| 2401   | Layout 1             | `2e4667dc81bf`  |
+| 2397   | Layout 1             | `2e4667dc81bf`  |
+| 2393   | Layout 1             | `2e4667dc81bf`  |
+| 2384   | Layout 1             | `2e4667dc81bf`  |
+| 2378   | Layout 1             | `2e4667dc81bf`  |
+| 2372   | Layout 1             | `2e4667dc81bf`  |
+| 2358   | Layout 1             | `2e4667dc81bf`  |
+| 2352   | Layout 1             | `2e4667dc81bf`  |
+| 2347   | Layout 1             | `2e4667dc81bf`  |
+| 2343   | Layout 1             | `2e4667dc81bf`  |
+| 2335   | Layout 1             | `2e4667dc81bf`  |
+| 2327   | Layout 1             | `2e4667dc81bf`  |
+| 2324   | Layout 1             | `2e4667dc81bf`  |
+| 2319   | Layout 1             | `2e4667dc81bf`  |
+| 2313   | Layout 1             | `2e4667dc81bf`  |
+| 2308   | Layout 1             | `2e4667dc81bf`  |
+| 2302   | Layout 1             | `2e4667dc81bf`  |
+| 2295   | Layout 1             | `2e4667dc81bf`  |
+| 2290   | Layout 1             | `2e4667dc81bf`  |
+| 2284   | Layout 1             | `2e4667dc81bf`  |
+| 2276   | Layout 1             | `2e4667dc81bf`  |
+| 2269   | Layout 1             | `2e4667dc81bf`  |
+| 2259   | Layout 1             | `2e4667dc81bf`  |
+| 2250   | Layout 1             | `2e4667dc81bf`  |
+| 2243   | Layout 1             | `2e4667dc81bf`  |
+| 2235   | Layout 1             | `2e4667dc81bf`  |
+| 2229   | Layout 1             | `2e4667dc81bf`  |
+| 2224   | Layout 1             | `2e4667dc81bf`  |
+| 2218   | Layout 1             | `2e4667dc81bf`  |
+| 2215   | Layout 1             | `2e4667dc81bf`  |
+| 2207   | Layout 1             | `2e4667dc81bf`  |
+| 2203   | Layout 1             | `2e4667dc81bf`  |
+| 2196   | Layout 1             | `2e4667dc81bf`  |
+| 2192   | Layout 1             | `2e4667dc81bf`  |
+| 2189   | Layout 1             | `2e4667dc81bf`  |
+| 2183   | Layout 1             | `2e4667dc81bf`  |
+| 2179   | Layout 1             | `2e4667dc81bf`  |
+| 2171   | Layout 1             | `2e4667dc81bf`  |
+| 2163   | Layout 1             | `2e4667dc81bf`  |
+| 2156   | Layout 1             | `2e4667dc81bf`  |
+| 2151   | Layout 1             | `2e4667dc81bf`  |
+| 2147   | Layout 1             | `2e4667dc81bf`  |
+| 2142   | Layout 1             | `2e4667dc81bf`  |
+| 2138   | Layout 1             | `2e4667dc81bf`  |
+| 2134   | Layout 1             | `2e4667dc81bf`  |
+| 2130   | Layout 1             | `2e4667dc81bf`  |
+| 2122   | Layout 1             | `2e4667dc81bf`  |
+| 2107   | Layout 1             | `2e4667dc81bf`  |
+| 2098   | Layout 1             | `2e4667dc81bf`  |
+| 2089   | Layout 1             | `2e4667dc81bf`  |
+| 2081   | Layout 1             | `2e4667dc81bf`  |
+| 2073   | Layout 1             | `2e4667dc81bf`  |
+| 2067   | Layout 1             | `2e4667dc81bf`  |
+| 2063   | Layout 1             | `2e4667dc81bf`  |
+| 2059   | Layout 1             | `2e4667dc81bf`  |
+| 2052   | Layout 1             | `2e4667dc81bf`  |
+| 2044   | Layout 1             | `2e4667dc81bf`  |
+| 2039   | Layout 1             | `2e4667dc81bf`  |
+| 2032   | Layout 1             | `2e4667dc81bf`  |
+| 2025   | Layout 1             | `2e4667dc81bf`  |
+| 2011   | Layout 1             | `2e4667dc81bf`  |
+| 2005   | Layout 1             | `2e4667dc81bf`  |
+| 2000   | Layout 1             | `2e4667dc81bf`  |
+| 1996   | Layout 1             | `2e4667dc81bf`  |
+| 1991   | Layout 1             | `2e4667dc81bf`  |
+| 1985   | Layout 1             | `2e4667dc81bf`  |
+| 1980   | Layout 1             | `2e4667dc81bf`  |
+| 1969   | Layout 1             | `2e4667dc81bf`  |
+| 1964   | Layout 1             | `2e4667dc81bf`  |
+| 1958   | Layout 1             | `2e4667dc81bf`  |
+| 1950   | Layout 1             | `2e4667dc81bf`  |
+| 1945   | Layout 1             | `2e4667dc81bf`  |
+| 1937   | Layout 1             | `2e4667dc81bf`  |
+| 1933   | Layout 1             | `2e4667dc81bf`  |
+| 1927   | Layout 1             | `2e4667dc81bf`  |
+| 1921   | Layout 1             | `2e4667dc81bf`  |
+| 1914   | Layout 1             | `2e4667dc81bf`  |
+| 1908   | Layout 1             | `2e4667dc81bf`  |
+| 1897   | Layout 1             | `2e4667dc81bf`  |
+| 1892   | Layout 1             | `2e4667dc81bf`  |
+| 1886   | Layout 1             | `2e4667dc81bf`  |
+| 1881   | Layout 1             | `2e4667dc81bf`  |
+| 1871   | Layout 1             | `2e4667dc81bf`  |
+| 1866   | Layout 1             | `2e4667dc81bf`  |
+| 1862   | Layout 1             | `2e4667dc81bf`  |
+| 1854   | Layout 1             | `2e4667dc81bf`  |
+| 1846   | Layout 1             | `2e4667dc81bf`  |
+| 1838   | Layout 1             | `2e4667dc81bf`  |
+| 1832   | Layout 1             | `2e4667dc81bf`  |
+| 1826   | Layout 1             | `2e4667dc81bf`  |
+| 1822   | Layout 1             | `2e4667dc81bf`  |
+| 1818   | Layout 1             | `2e4667dc81bf`  |
+| 1804   | Layout 1             | `2e4667dc81bf`  |
+| 1794   | Layout 1             | `2e4667dc81bf`  |
+| 1790   | Layout 1             | `2e4667dc81bf`  |
+| 1784   | Layout 1             | `2e4667dc81bf`  |
+| 1774   | Layout 1             | `2e4667dc81bf`  |
+| 1771   | Layout 1             | `2e4667dc81bf`  |
+| 1762   | Layout 1             | `2e4667dc81bf`  |
+| 1759   | Layout 1             | `2e4667dc81bf`  |
+| 1754   | Layout 1             | `2e4667dc81bf`  |
+| 1749   | Layout 1             | `2e4667dc81bf`  |
+| 1743   | Layout 1             | `2e4667dc81bf`  |
+| 1737   | Layout 1             | `2e4667dc81bf`  |
+| 1731   | Layout 1             | `2e4667dc81bf`  |
+| 1725   | Layout 1             | `2e4667dc81bf`  |
+| 1717   | Layout 1             | `2e4667dc81bf`  |
+| 1710   | Layout 1             | `2e4667dc81bf`  |
+| 1704   | Layout 1             | `2e4667dc81bf`  |
+| 1698   | Layout 1             | `2e4667dc81bf`  |
+| 1690   | Layout 1             | `2e4667dc81bf`  |
+| 1685   | Layout 1             | `2e4667dc81bf`  |
+| 1680   | Layout 1             | `2e4667dc81bf`  |
+| 1674   | Layout 1             | `2e4667dc81bf`  |
+| 1668   | Layout 1             | `2e4667dc81bf`  |
+| 1659   | Layout 1             | `2e4667dc81bf`  |
+| 1649   | Layout 1             | `2e4667dc81bf`  |
+| 1642   | Layout 1             | `2e4667dc81bf`  |
+| 1636   | Layout 1             | `2e4667dc81bf`  |
+| 1628   | Layout 1             | `2e4667dc81bf`  |
+| 1622   | Layout 1             | `2e4667dc81bf`  |
+| 1614   | Layout 1             | `2e4667dc81bf`  |
+| 1608   | Layout 1             | `2e4667dc81bf`  |
+| 1602   | Layout 1             | `2e4667dc81bf`  |
+| 1598   | Layout 1             | `2e4667dc81bf`  |
+| 1594   | Layout 1             | `2e4667dc81bf`  |
+| 1590   | Layout 1             | `2e4667dc81bf`  |
+| 1587   | Layout 1             | `2e4667dc81bf`  |
+| 1584   | Layout 1             | `2e4667dc81bf`  |
+| 1579   | Layout 1             | `2e4667dc81bf`  |
+| 1572   | Layout 1             | `2e4667dc81bf`  |
+| 1565   | Layout 1             | `2e4667dc81bf`  |
+| 1559   | Layout 1             | `2e4667dc81bf`  |
+| 1554   | Layout 1             | `2e4667dc81bf`  |
+| 1547   | Layout 1             | `2e4667dc81bf`  |
+| 1537   | Layout 1             | `2e4667dc81bf`  |
+| 1529   | Layout 1             | `2e4667dc81bf`  |
+| 1524   | Layout 1             | `2e4667dc81bf`  |
+| 1519   | Layout 1             | `2e4667dc81bf`  |
+| 1509   | Layout 1             | `2e4667dc81bf`  |
+| 1506   | Layout 1             | `2e4667dc81bf`  |
+| 1504   | Layout 1             | `2e4667dc81bf`  |
+| 1500   | Layout 1             | `2e4667dc81bf`  |
+| 1493   | Layout 1             | `2e4667dc81bf`  |
+| 1489   | Layout 1             | `2e4667dc81bf`  |
+| 1485   | Layout 1             | `2e4667dc81bf`  |
+| 1481   | Layout 1             | `2e4667dc81bf`  |
+| 1474   | Layout 1             | `2e4667dc81bf`  |
+| 1466   | Layout 1             | `2e4667dc81bf`  |
+| 1462   | Layout 1             | `2e4667dc81bf`  |
+| 1459   | Layout 1             | `2e4667dc81bf`  |
+| 1453   | Layout 1             | `2e4667dc81bf`  |
+| 1450   | Layout 1             | `2e4667dc81bf`  |
+| 1445   | Layout 1             | `2e4667dc81bf`  |
+| 1439   | Layout 1             | `2e4667dc81bf`  |
+| 1433   | Layout 1             | `2e4667dc81bf`  |
+| 1430   | Layout 1             | `2e4667dc81bf`  |
+| 1426   | Layout 1             | `2e4667dc81bf`  |
+| 1421   | Layout 1             | `2e4667dc81bf`  |
+| 1417   | Layout 1             | `2e4667dc81bf`  |
+| 1416   | Layout 1             | `2e4667dc81bf`  |
+| 1409   | Layout 1             | `2e4667dc81bf`  |
+| 1405   | Layout 1             | `2e4667dc81bf`  |
+| 1401   | Layout 1             | `2e4667dc81bf`  |
+| 1396   | Layout 1             | `2e4667dc81bf`  |
+| 1391   | Layout 1             | `2e4667dc81bf`  |
+| 1390   | Layout 1             | `2e4667dc81bf`  |
+| 1386   | Layout 1             | `2e4667dc81bf`  |
+| 1381   | Layout 1             | `2e4667dc81bf`  |
+| 1379   | Layout 1             | `2e4667dc81bf`  |
+| 1372   | Layout 1             | `2e4667dc81bf`  |
+| 1366   | Layout 1             | `2e4667dc81bf`  |
+| 1364   | Layout 1             | `2e4667dc81bf`  |
+| 1363   | Layout 1             | `2e4667dc81bf`  |
+| 1360   | Layout 1             | `2e4667dc81bf`  |
+| 1358   | Layout 1             | `2e4667dc81bf`  |
+| 1355   | Layout 1             | `2e4667dc81bf`  |
+| 1351   | Layout 1             | `2e4667dc81bf`  |
+| 1348   | Layout 1             | `2e4667dc81bf`  |
+| 1346   | Layout 1             | `2e4667dc81bf`  |
+| 1341   | Layout 1             | `2e4667dc81bf`  |
+| 1340   | Layout 1             | `2e4667dc81bf`  |
+| 1338   | Layout 1             | `2e4667dc81bf`  |
+| 1335   | Layout 1             | `2e4667dc81bf`  |
+| 1333   | Layout 1             | `2e4667dc81bf`  |
+| 1329   | Layout 1             | `2e4667dc81bf`  |
+| 1327   | Layout 1             | `2e4667dc81bf`  |
+| 1324   | Layout 1             | `2e4667dc81bf`  |
+| 1321   | Layout 1             | `2e4667dc81bf`  |
+| 1319   | Layout 1             | `2e4667dc81bf`  |
+| 1318   | Layout 1             | `2e4667dc81bf`  |
+| 1316   | Layout 1             | `2e4667dc81bf`  |
+| 1313   | Layout 1             | `2e4667dc81bf`  |
+| 1311   | Layout 1             | `2e4667dc81bf`  |
+| 1309   | Layout 1             | `2e4667dc81bf`  |
+| 1304   | Layout 1             | `2e4667dc81bf`  |
+| 1292   | Layout 1             | `2e4667dc81bf`  |
+| 1286   | Layout 1             | `2e4667dc81bf`  |
+| 1280   | Layout 1             | `2e4667dc81bf`  |
+| 1276   | Layout 1             | `2e4667dc81bf`  |
+| 1267   | Layout 1             | `2e4667dc81bf`  |
+| 1261   | Layout 1             | `2e4667dc81bf`  |
+| 1256   | Layout 1             | `2e4667dc81bf`  |
+| 1250   | Layout 1             | `2e4667dc81bf`  |
+| 1246   | Layout 1             | `2e4667dc81bf`  |
+| 1239   | Layout 1             | `2e4667dc81bf`  |
+| 1230   | Layout 1             | `2e4667dc81bf`  |
+| 1226   | Layout 1             | `2e4667dc81bf`  |
+| 1220   | Layout 1             | `2e4667dc81bf`  |
+| 1217   | Layout 1             | `2e4667dc81bf`  |
+| 1211   | Layout 1             | `2e4667dc81bf`  |
+| 1210   | Layout 1             | `2e4667dc81bf`  |
+| 1208   | Layout 1             | `2e4667dc81bf`  |
+| 1203   | Layout 1             | `2e4667dc81bf`  |
+| 1197   | Layout 1             | `2e4667dc81bf`  |
+| 1194   | Layout 1             | `2e4667dc81bf`  |
+| 1192   | Layout 1             | `2e4667dc81bf`  |
+| 1187   | Layout 1             | `2e4667dc81bf`  |
+| 1183   | Layout 1             | `2e4667dc81bf`  |
+| 1177   | Layout 1             | `2e4667dc81bf`  |
+| 1173   | Layout 1             | `2e4667dc81bf`  |
+| 1167   | Layout 1             | `2e4667dc81bf`  |
+| 1164   | Layout 1             | `2e4667dc81bf`  |
+| 1156   | Layout 1             | `2e4667dc81bf`  |
+| 1149   | Layout 1             | `2e4667dc81bf`  |
+| 1144   | Layout 1             | `2e4667dc81bf`  |
+| 1137   | Layout 1             | `2e4667dc81bf`  |
+| 1132   | Layout 1             | `2e4667dc81bf`  |
+| 1127   | Layout 1             | `2e4667dc81bf`  |
+| 1122   | Layout 1             | `2e4667dc81bf`  |
+| 1118   | Layout 1             | `2e4667dc81bf`  |
+| 1114   | Layout 1             | `2e4667dc81bf`  |
+| 1109   | Layout 1             | `2e4667dc81bf`  |
+| 1102   | Layout 1             | `2e4667dc81bf`  |
+| 1096   | Layout 1             | `2e4667dc81bf`  |
+| 1088   | Layout 1             | `2e4667dc81bf`  |
+| 1081   | Layout 1             | `2e4667dc81bf`  |
+| 1076   | Layout 1             | `2e4667dc81bf`  |
+| 1069   | Layout 1             | `2e4667dc81bf`  |
+| 1064   | Layout 1             | `2e4667dc81bf`  |
+| 1058   | Layout 1             | `2e4667dc81bf`  |
+| 1051   | Layout 1             | `2e4667dc81bf`  |
+| 1044   | Layout 1             | `2e4667dc81bf`  |
+| 1036   | Layout 1             | `2e4667dc81bf`  |
+| 1026   | Layout 1             | `2e4667dc81bf`  |
+| 1016   | Layout 1             | `2e4667dc81bf`  |
+| 1009   | Layout 1             | `2e4667dc81bf`  |
+| 1005   | Layout 1             | `2e4667dc81bf`  |
+| 1000   | Layout 1             | `2e4667dc81bf`  |
+| 998    | Layout 1             | `2e4667dc81bf`  |
+| 990    | Layout 1             | `2e4667dc81bf`  |
+| 979    | Layout 1             | `2e4667dc81bf`  |
+| 972    | Layout 1             | `2e4667dc81bf`  |
+| 963    | Layout 1             | `2e4667dc81bf`  |
+| 955    | Layout 1             | `2e4667dc81bf`  |
+| 946    | Layout 1             | `2e4667dc81bf`  |
+| 938    | Layout 1             | `2e4667dc81bf`  |
+| 927    | Layout 1             | `2e4667dc81bf`  |
+| 911    | Layout 1             | `2e4667dc81bf`  |
+| 904    | Layout 1             | `2e4667dc81bf`  |
+| 899    | Layout 1             | `2e4667dc81bf`  |
+| 894    | Layout 1             | `2e4667dc81bf`  |
+| 885    | Layout 1             | `2e4667dc81bf`  |
+| 879    | Layout 1             | `2e4667dc81bf`  |
+| 872    | Layout 1             | `2e4667dc81bf`  |
+| 864    | Layout 1             | `2e4667dc81bf`  |
+| 855    | Layout 1             | `2e4667dc81bf`  |
+| 853    | Layout 1             | `2e4667dc81bf`  |
+| 845    | Layout 1             | `2e4667dc81bf`  |
+| 837    | Layout 1             | `2e4667dc81bf`  |
+| 829    | Layout 1             | `2e4667dc81bf`  |
+| 822    | Layout 1             | `2e4667dc81bf`  |
+| 814    | Layout 1             | `2e4667dc81bf`  |
+| 805    | Layout 1             | `2e4667dc81bf`  |
+| 794    | No documented layout | `2e4667dc81bf`  |
+| 787    | No documented layout | `2e4667dc81bf`  |
+| 780    | No documented layout | `2e4667dc81bf`  |
+| 771    | No documented layout | `2e4667dc81bf`  |
+| 760    | No documented layout | `2e4667dc81bf`  |
+| 748    | No documented layout | `2e4667dc81bf`  |
+| 741    | No documented layout | `2e4667dc81bf`  |
+| 736    | No documented layout | `2e4667dc81bf`  |
+| 731    | No documented layout | `2e4667dc81bf`  |
+| 723    | No documented layout | `2e4667dc81bf`  |
+| 711    | No documented layout | `2e4667dc81bf`  |
+| 707    | No documented layout | `2e4667dc81bf`  |
+| 697    | No documented layout | `2e4667dc81bf`  |
+| 689    | No documented layout | `2e4667dc81bf`  |
+| 683    | No documented layout | `2e4667dc81bf`  |
+| 678    | No documented layout | `2e4667dc81bf`  |
+| 670    | No documented layout | `2e4667dc81bf`  |
+| 661    | No documented layout | `2e4667dc81bf`  |
+| 656    | No documented layout | `2e4667dc81bf`  |
+| 652    | No documented layout | `2e4667dc81bf`  |
+| 643    | No documented layout | `2e4667dc81bf`  |
+| 637    | No documented layout | `2e4667dc81bf`  |
+| 630    | No documented layout | `2e4667dc81bf`  |
+| 627    | No documented layout | `2e4667dc81bf`  |
+| 621    | No documented layout | `2e4667dc81bf`  |
+| 617    | No documented layout | `2e4667dc81bf`  |
+| 615    | No documented layout | `2e4667dc81bf`  |
+| 606    | No file              | `2e4667dc81bf`  |
+| 599    | No file              | `2e4667dc81bf`  |
+| 592    | No file              | `2e4667dc81bf`  |
+| 586    | No file              | `2e4667dc81bf`  |
+| 577    | No file              | `2e4667dc81bf`  |
+| 569    | No file              | `2e4667dc81bf`  |
+| 561    | No file              | `2e4667dc81bf`  |
+| 554    | No file              | `2e4667dc81bf`  |
+| 542    | No file              | `2e4667dc81bf`  |
+| 532    | No file              | `2e4667dc81bf`  |
+| 531    | No file              | `2e4667dc81bf`  |
+| 526    | No file              | `2e4667dc81bf`  |
+| 521    | No file              | `2e4667dc81bf`  |
+| 517    | No file              | `2e4667dc81bf`  |
+| 510    | No file              | `2e4667dc81bf`  |
+| 508    | No file              | `2e4667dc81bf`  |
+| 504    | No file              | `2e4667dc81bf`  |
+| 497    | No file              | `2e4667dc81bf`  |
+| 491    | No file              | `2e4667dc81bf`  |
+| 485    | No file              | `2e4667dc81bf`  |
+| 478    | No file              | `2e4667dc81bf`  |
+| 472    | No file              | `2e4667dc81bf`  |
+| 466    | No file              | `2e4667dc81bf`  |
+| 457    | No file              | `2e4667dc81bf`  |
+| 452    | No file              | `2e4667dc81bf`  |
+| 449    | No file              | `2e4667dc81bf`  |
+| 435    | No file              | `2e4667dc81bf`  |
 
 <!-- versions:end -->
 
@@ -505,7 +509,10 @@ None. Item names come from LOC type 0 and character names from LOC type 6.
 
 All multi-byte values are little-endian.
 
-## Layout 1
+## Layout 2
+
+Client 3561 widened `character_key`, a character key, to a u32. The hex in an
+`unknown_<hex>` name is the offset in Layout 1.
 
 ### File Layout
 
@@ -525,7 +532,7 @@ Lakiaro rows name.
 | `string_table+0x00`      | u32                                  | string_table_start | Offset of the string table, where the rows end |
 | `string_table+0x04`      | u32                                  | zero               | Always `0`                                    |
 
-On client 3482 the file is 8 + 18 x 92 + 4 + 19 x 26 + 130 + 8 = 2,296
+On client 3561 the file is 8 + 18 x 92 + 4 + 19 x 28 + 126 + 8 = 2,334
 bytes.
 
 ### Type Row (92 bytes)
@@ -554,18 +561,18 @@ bytes.
 The rows are stored in key order 15 down to 1, then 18, 17, 16 (clients
 1784 and 3482).
 
-### Collect Rate Row (26 bytes)
+### Collect Rate Row (28 bytes)
 
 | Offset  | Type   | Field           | Notes                                                                    |
 | ------- | ------ | --------------- | ------------------------------------------------------------------------ |
-| `+0x00` | u16    | character_key   | Row key: a Lakiaro character (LOC type 6), unique                        |
-| `+0x02` | u32    | unknown_02      | `1` on every row (clients 1784 and 3482); see Open Questions             |
-| `+0x06` | u16[4] | slot_coordinate | Pixel rectangle (x1, y1, x2, y2) in `image_ref`'s image                  |
-| `+0x0E` | u32    | image_ref       | String table index of the image path                                     |
-| `+0x12` | u8     | main_game_type  | `game_type` that opens the chain: `1`, `6` or `11` on client 3482        |
-| `+0x13` | u32    | collect_rate    | `1000000` on every row (clients 1784 and 3482)                           |
-| `+0x17` | u8     | depth           | `1` to `5`                                                               |
-| `+0x18` | u16    | vary_wp         | `0`, `20`, `30`, `40` or `50` on client 3482                             |
+| `+0x00` | u32    | character_key   | Row key: a Lakiaro character (LOC type 6), unique                        |
+| `+0x04` | u32    | unknown_02      | `1` on every row (clients 1784 and 3482); see Open Questions             |
+| `+0x08` | u16[4] | slot_coordinate | Pixel rectangle (x1, y1, x2, y2) in `image_ref`'s image                  |
+| `+0x10` | u32    | image_ref       | String table index of the image path                                     |
+| `+0x14` | u8     | main_game_type  | `game_type` that opens the chain: `1`, `6` or `11` on client 3482        |
+| `+0x15` | u32    | collect_rate    | `1000000` on every row (clients 1784 and 3482)                           |
+| `+0x19` | u8     | depth           | `1` to `5`                                                               |
+| `+0x1A` | u16    | vary_wp         | `0`, `20`, `30`, `40` or `50` on client 3482                             |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -577,6 +584,23 @@ The rows are stored in key order 15 down to 1, then 18, 17, 16 (clients
 The two strings are `New_UI_Common_forLua\Window\MiniGame\MiniGameFind_03.dds`
 (index 0) and `MiniGameFind_01.dds` (index 1) in the same folder, which is
 `ui_texture/new_ui_common_forlua/window/minigame/` in the PAZ index.
+
+## Layout 1
+
+`character_key` is a u16.
+
+### Collect Rate Row (26 bytes)
+
+| Offset  | Type   | Field           | Notes                                                                    |
+| ------- | ------ | --------------- | ------------------------------------------------------------------------ |
+| `+0x00` | u16    | character_key | |
+| `+0x02` | u32    | unknown_02 | |
+| `+0x06` | u16[4] | slot_coordinate | |
+| `+0x0E` | u32    | image_ref | |
+| `+0x12` | u8     | main_game_type | |
+| `+0x13` | u32    | collect_rate | |
+| `+0x17` | u8     | depth | |
+| `+0x18` | u16    | vary_wp | |
 
 ## Directions
 

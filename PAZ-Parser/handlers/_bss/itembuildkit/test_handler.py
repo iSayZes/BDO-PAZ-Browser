@@ -22,7 +22,8 @@ from .parser import FILE_NAME, parse_itembuildkit_entries
 
 
 _U32 = struct.Struct("<I")
-_ENTRY = struct.Struct("<IHIIIIIIIB")
+# An entry of Layout 4 and of Layout 3.
+_ENTRY_SIZES = (37, 35)
 _STRING_HEADER = struct.Struct("<BI")
 # PABR magic, the kit count, then per kit a u32 entry count and its entries.
 _KIT_COUNT_AT = 4
@@ -34,13 +35,14 @@ _BARRICADE = 12606
 
 
 def _declared_entries(source: CaseInput) -> int:
-    """Entries from the kits' byte span: every kit is a u32 count and 35-byte entries."""
+    """Entries from the kits' byte span: every kit is a u32 count and entries of one size."""
     data = source.data
     (kit_count,) = _U32.unpack_from(data, _KIT_COUNT_AT)
     (table_start,) = _U32.unpack_from(data, len(data) - _TRAILER_SIZE)
     entry_bytes = table_start - _KITS_AT - kit_count * _U32.size
-    assert entry_bytes % _ENTRY.size == 0, entry_bytes
-    return entry_bytes // _ENTRY.size
+    fitting = [size for size in _ENTRY_SIZES if entry_bytes % size == 0]
+    assert len(fitting) == 1, entry_bytes
+    return entry_bytes // fitting[0]
 
 
 CASE = HandlerCase(
@@ -114,7 +116,7 @@ def _pabr(body: bytes, strings: list[str]) -> bytes:
 
 
 def test_an_entry_reads_its_strings() -> None:
-    entry = _ENTRY.pack(_ANNEX_TOOL, 2046, 0, 1, 5000, 1, 2, 30000000, 0, 1)
+    entry = struct.pack("<IIIIIIIIIB", _ANNEX_TOOL, 2046, 0, 1, 5000, 1, 2, 30000000, 0, 1)
     data = _pabr(
         _U32.pack(1) + _U32.pack(1) + entry,
         ["checksiegetower(0);", "New_Icon/03_ETC/06_Housing/00056071.dds", "설치물"],

@@ -6,13 +6,15 @@
     "count": "Quantité",
     "reward": "Récompense",
     "tier": "Tier",
-    "tierGrid": "Grille de tiers",
     "block": "Bloc"
   },
   "slots": {
     "win": "Victoire",
     "lose": "Défaite",
     "release": "Libération",
+    "winMedal": "Médaille de victoire",
+    "loseMedal": "Médaille de défaite",
+    "releaseMedal": "Médaille de libération",
     "plusMedal": "Médaille bonus",
     "plusItem": "Objet bonus",
     "majorWin": "Guerre de conquête : Victoire",

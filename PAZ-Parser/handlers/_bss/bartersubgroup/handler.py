@@ -47,7 +47,7 @@ class BarterSubGroupBssHandler(PreviewHandler):
             {
                 **record,
                 **exchange_text_fields(record),
-                "category_names": category_names(record["barter_category"]),
+                "category_names": category_names(record["barter_categories"]),
                 # barter_normal.bss links its sub group entries by this field.
                 SUB_GROUP_REF_FIELD: sub_group_ref(record["is_material"], record["barter_sub_group"]),
             }

@@ -54,7 +54,7 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 0        | Item text, `str_id1` = item ID; see Type 0 below                                           |
 | 1        | Title names + requirements                                                                 |
 | 2        | Skill command text, `str_id1` = skill number; `str_id4=0` name, `1` and `2` key-binding combos |
-| 4        | Territory names                                                                            |
+| 4        | Territory names, `str_id1` = `explorepointexperience.dbss` territory_key 0 to 11 (`1` is `North Serendia Territory`) |
 | 5        | Buff descriptions, `str_id1` = `buff.dbss` buff_id; see Type 5 below                       |
 | 6        | Character names (NPCs, monsters, gathering nodes, objects, houses), `str_id1` = character ID; `str_id4=1` is a secondary label such as `<Open>` |
 | 7        | Zodiac sign data, `str_id1` = zodiac_id (1–12), `str_id4` selects sub-field                |
@@ -64,6 +64,7 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 11       | City names, with some node names mixed in                                                  |
 | 12       | Territory names, `str_id1` = territory 0 to 13; `str_id4=0` nation or realm, `1` territory; see Type 12 below |
 | 13       | Skill rank texts, `str_id1` = skill number, `str_id2` = level; English of the `skill.dbss` `description`, see Type 13 below |
+| 14       | Territory names, `str_id1` = `supportpointexperience.dbss` territory_key 0 to 11 (`1` is `Serendia Territory`) |
 | 15       | Emote/pose/placeable interaction names                                                     |
 | 16       | House/facility type names                                                                  |
 | 17       | Region names, `str_id1` = `region_key` from `regioninfo.bss`; the `plantworkerselect.bss` selection IDs and the towns of the `buff.dbss` worker contracts and storage expansions are region keys; see Type 17 below |
@@ -91,6 +92,7 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 58       | `newquest.bss` group names (`str_id1` = group key, `str_id4=0`) and quest condition lines (`str_id1` = packed quest ID, `str_id2` = group key, `str_id4=1`); see Type 58 below |
 | 59       | TextBind text, `str_id1` = key hash of the TextBind name, `str_id4` = variant 0 to 3; see Type 59 below |
 | 63       | Journal quest adventure log metadata, `str_id1` = journal_key, `str_id2` = book_key         |
+| 69       | Family skill texts of older clients, `str_id1` = [`familyskill.dbss`](../dbss/familyskill_dbss.md) key 1 to 20, `str_id4` 0 name, 1 description; `str_id1` 99 = the window text of [`familyskillcommon.bss`](../bss/familyskillcommon_bss.md) (client 1784) |
 | 71       | Employee names, `str_id1` = `employeename.dbss` employee_name_id, `str_id3` = 12           |
 | 107      | Growth Pass category names (`"Game Tips"`, `"HYPERBOOST"`), `str_id1` = `growthpasscategory.dbss` key 1 to 9, `str_id2=0`; siege object descriptions sit in the same type under `str_id1 = 59791` |
 | 113      | Lightstone combination names with their effects (`"[Imperial Chef] Cooking Mastery +30"`, name and effect split by a newline), `str_id1` = `lightstoneset.bss` set ID, 1 to 182 |
@@ -99,6 +101,8 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 117      | Monster Zone Info tags, `str_id1` = `dropuihuntinggroundinfo.bss` tag key; `str_id4=0` tag (`"#LotsOfMobs"`), `1` tag description |
 | 121      | Crystal transfusion groups, `str_id1` = group, `str_id2` = equip limit; see Type 121 below  |
 | 123      | Workshop and house use names (`"Refinery"`, `"Worker's Lodging"`), `str_id1` 0 to 35       |
+| 138      | Adventure journal texts, `str_id1` = `journalinfostaticstatusv2.bss` journal key, `str_id2` = book key (`0` for the journal), `str_id3` = 12; `str_id4` 0 journal title, 2 book title, 3 story text |
+| 139      | Family work names, `str_id1` = `familyworkoption.bss` work type, `str_id2` = place index or 255 for the work itself, `str_id3` = 12; `str_id1` 255 = the category names |
 
 The parsed preview labels confirmed and useful provisional types. Unconfirmed
 types are shown as `Unknown`.

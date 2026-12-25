@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from _common.binary import u32
-from _common.quest.reward_entry import REWARD_ENTRY_SIZE
+from _common.quest.reward_entry import REWARD_ENTRY_180, REWARD_ENTRY_LAYOUT_2
 from tests.framework import HandlerCase, HandlerResult, RangeTest, SchemaTest, case_id, run_case
 
 from .parser import FILE_NAME, parse_moonblessingss_records, parse_moonblessingss_rows
@@ -85,9 +85,9 @@ def _text(text: str) -> bytes:
     return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
 
 
-def _item_reward(item_key: int, count: int) -> bytes:
-    head = struct.pack("<IqiiBiIqHi", 3, 0, 0, 0, 0, 0, item_key, count, 0, 0)
-    return head + bytes(REWARD_ENTRY_SIZE - len(head))
+def _item_reward(item_key: int, count: int, entry_size: int = REWARD_ENTRY_180.size) -> bytes:
+    head = struct.pack("<IqiiBiIq", 3, 0, 0, 0, 0, 0, item_key, count)
+    return head + bytes(entry_size - len(head))
 
 
 def _row(level: bytes, level_count: int = 1) -> bytes:
@@ -95,8 +95,11 @@ def _row(level: bytes, level_count: int = 1) -> bytes:
     return head + level
 
 
-def test_a_level_reads_its_rewards_and_target() -> None:
-    level = _text("800") + struct.pack("<I", 1) + _item_reward(16080, 2) + struct.pack("<HQ", 1, 800)
+@pytest.mark.parametrize(
+    "entry_size", [REWARD_ENTRY_180.size, REWARD_ENTRY_LAYOUT_2.size], ids=["layout 2", "layout 1"]
+)
+def test_a_level_reads_its_rewards_and_target(entry_size: int) -> None:
+    level = _text("800") + struct.pack("<I", 1) + _item_reward(16080, 2, entry_size) + struct.pack("<HQ", 1, 800)
     (record,) = parse_moonblessingss_records(struct.pack("<I", 1) + _row(level))
     assert (record["key"], record["max_used_pearl"], record["description_kr"]) == (5, 800, "D")
     assert (record["title_kr"], record["level_no"], record["target_used_pearl"]) == ("800", 1, 800)

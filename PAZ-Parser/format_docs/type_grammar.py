@@ -21,6 +21,7 @@ _FIELD = r"[a-z][a-z0-9_]*"
 _CONDITION = re.compile(r"^(?P<base>.+?) if (?P<clauses>.+)$")
 _CLAUSE = re.compile(rf"^(?P<field>{_FIELD}) (?P<op>!?\^?=) (?P<value>\S+)$")
 _BASE = re.compile(rf"^(?P<name>[a-z][a-z0-9]*|[A-Z][A-Za-z0-9 ]*?)(?:\[(?P<count>[^\]]+)\])?(?:\[(?P<inner>\d+|{_FIELD})\])?$")
+_CONSTANT = re.compile(r"^(?P<base>[iu]\d+) = (?P<value>-?\d+)$")
 _UNTIL = re.compile(rf"^\.\.(?P<target>{_FIELD}|end)$")
 _WHILE = re.compile(rf"^while (?P<field>{_FIELD}) != (?P<value>\S+)$")
 _SUM = re.compile(rf"^sum (?P<field>{_FIELD})$")
@@ -72,6 +73,8 @@ class TypeSpec:
     # The inner count of a two-dimensional array: a number, or the name of an earlier field.
     inner: int | str | None
     condition: Condition | None
+    # The value a whole number holds in every record (`u8 = 1`): a walk breaks on another one.
+    constant: int | None = None
 
     @property
     def is_structure(self) -> bool:
@@ -90,6 +93,9 @@ def parse_type(text: str) -> TypeSpec | str:
             tuple(Clause(c.group("field"), c.group("op"), c.group("value")) for c in group if c) for group in groups
         ))
         text = match.group("base")
+    constant = _CONSTANT.match(text)
+    if constant:
+        text = constant.group("base")
     base = _BASE.match(text)
     if not base:
         return f"`{text}` is not a type"
@@ -101,7 +107,7 @@ def parse_type(text: str) -> TypeSpec | str:
         return count
     inner_text = base.group("inner")
     inner = (int(inner_text) if inner_text.isdigit() else inner_text) if inner_text else None
-    return _validated(TypeSpec(name, count, inner, condition))
+    return _validated(TypeSpec(name, count, inner, condition, int(constant.group("value")) if constant else None))
 
 
 def structure_type(type_text: str) -> str | None:

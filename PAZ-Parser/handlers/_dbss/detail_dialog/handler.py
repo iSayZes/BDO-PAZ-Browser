@@ -10,6 +10,7 @@ from _common.enum_name import enum_name
 from _common.html import Column, e, sort_keys, table, text_list_cell
 from _common.lang import handler_text, load_handler_strings
 from _common.loc import is_loc_loaded, loc_lookup, resolve_text_binds
+from _common.quest.dialog_key import split_dialog_key
 from _common.pa_text import pa_fields, pa_key, pa_line_cell, pa_list_cell, pa_list_fields, strip_pa_tags
 from _common.lease import lease_text_tagged
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, size_column
@@ -20,7 +21,6 @@ from .parser import (
     DialogRecord,
     parse_detail_dialog_offset_rows,
     parse_detail_dialog_records,
-    split_key,
 )
 
 
@@ -83,7 +83,7 @@ def _record_dict(record: DialogRecord, has_loc: bool) -> dict:
 
 
 def _dialog_offset_record(row: PabrOffsetRow) -> dict:
-    character_id, dialog_index = split_key(row.entry_id)
+    character_id, dialog_index = split_dialog_key(row.entry_id)
     return {
         "key": row.entry_id,
         "character_id": character_id,

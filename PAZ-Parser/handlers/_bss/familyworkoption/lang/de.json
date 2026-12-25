@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "workTypeId": "Arbeits-ID",
+    "category": "Kategorie",
+    "workType": "Arbeit",
+    "placeId": "Orts-ID",
+    "place": "Ort",
+    "knowledgeId": "Wissens-ID",
+    "knowledge": "Wissen",
+    "storageNodeId": "Lager-Knoten-ID",
+    "storageNode": "Lager-Knoten",
+    "positions": "Positionen"
+  },
+  "meta": {
+    "count": "{count} Arbeitsorte"
+  }
+}

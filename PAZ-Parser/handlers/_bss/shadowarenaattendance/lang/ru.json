@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "attendanceKey": "ID посещения",
+    "name": "Ивент",
+    "eventPeriod": "Период ивента",
+    "startDate": "Начало",
+    "attendanceEndDate": "Конец отметок",
+    "rewards": "Ежедневные награды"
+  },
+  "meta": {
+    "count": "Ивентов посещения Сумрачной арены: {count}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "tradeItemKey": "Clave de mercancía",
+    "icon": "Icono",
+    "name": "Nombre",
+    "standardPrice": "Precio estándar",
+    "weight": "Peso"
+  },
+  "meta": {
+    "count": "{count} mercancías"
+  }
+}

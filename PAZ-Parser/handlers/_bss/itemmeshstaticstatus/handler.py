@@ -17,7 +17,13 @@ from .parser import FILE_NAME, KEY_FIELD, parse_itemmesh_records
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
-_NUMBER_FIELDS = ("weapon_material", "armor_material", "adult", "effects_change_type")
+_NUMBER_FIELDS = (
+    "weapon_material",
+    "weapon_material_convert_key",
+    "armor_material",
+    "adult",
+    "effects_change_type",
+)
 
 
 def _with_items(record: dict) -> dict:
@@ -29,6 +35,28 @@ def _with_items(record: dict) -> dict:
     }
 
 
+def mesh_columns(labels: Mapping[str, str]) -> list[Column]:
+    """The columns of a mesh's model, effect file and numbers, which `itemmesh.dbss` shares."""
+    return [
+        Column(labels["model"], sort_key="mesh_file"),
+        Column(labels["effectFile"], sort_key="effect_file"),
+        Column(labels["weaponMaterial"], "num", sort_key="weapon_material"),
+        Column(labels["weaponMaterialConvert"], "num", sort_key="weapon_material_convert_key"),
+        Column(labels["armorMaterial"], "num", sort_key="armor_material"),
+        Column(labels["adult"], "num", sort_key="adult"),
+        Column(labels["effectsChange"], "num", sort_key="effects_change_type"),
+    ]
+
+
+def mesh_cells(record: dict) -> list[str]:
+    """The cells of `mesh_columns()`."""
+    return [
+        e(record["mesh_file"]),
+        e(record["effect_file"] or _EMPTY),
+        *(e(record[field]) for field in _NUMBER_FIELDS),
+    ]
+
+
 class ItemMeshStaticStatusBssHandler(RowTableHandler):
     file_name = FILE_NAME
     lang_dir = _LANG_DIR
@@ -37,12 +65,7 @@ class ItemMeshStaticStatusBssHandler(RowTableHandler):
         return [
             Column(labels["meshKey"], "num", sort_key=KEY_FIELD),
             Column(labels["items"], sort_key="item_count"),
-            Column(labels["model"], sort_key="mesh_file"),
-            Column(labels["effectFile"], sort_key="effect_file"),
-            Column(labels["weaponMaterial"], "num", sort_key="weapon_material"),
-            Column(labels["armorMaterial"], "num", sort_key="armor_material"),
-            Column(labels["adult"], "num", sort_key="adult"),
-            Column(labels["effectsChange"], "num", sort_key="effects_change_type"),
+            *mesh_columns(labels),
         ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
@@ -52,7 +75,5 @@ class ItemMeshStaticStatusBssHandler(RowTableHandler):
         return [
             e(record[KEY_FIELD]),
             item_list_cell(record["item_ids"]),
-            e(record["mesh_file"]),
-            e(record["effect_file"] or _EMPTY),
-            *(e(record[field]) for field in _NUMBER_FIELDS),
+            *mesh_cells(record),
         ]

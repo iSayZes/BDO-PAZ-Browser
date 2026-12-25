@@ -15,11 +15,14 @@
     "returnPoint": "Rückkehrpunkt",
     "guildWharfManager": "Hafenmeister der Gilde",
     "maxParticipants": "Max. Teilnehmeranzahl",
+    "maxWarHeroes": "Max. Kriegshelden",
     "apLimit": "Max. AK",
     "drLimit": "Max. Schadensreduktion",
     "accuracyLimit": "Max. Präzision",
     "evasionLimit": "Max. Ausweichen",
     "drRateLimit": "Max. Schadensreduktionsrate",
+    "accuracyRateLimit": "Max. Präzisionsrate",
+    "evasionRateLimit": "Max. Ausweichrate",
     "resistanceLimit": "Max. Widerstand"
   },
   "meta": {

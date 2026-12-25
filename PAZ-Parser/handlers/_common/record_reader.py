@@ -46,6 +46,11 @@ class RecordReader:
         raw = self._take(length * (2 if wide else 1))
         return raw.decode("utf-16-le" if wide else "ascii", errors="replace")
 
+    def skip_text(self, *, wide: bool) -> None:
+        """Move past a string `text()` would read, without decoding it."""
+        (length,) = self.unpack(_U64)
+        self.skip(length * (2 if wide else 1))
+
     def remaining(self) -> int:
         return self._end - self.pos
 

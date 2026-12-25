@@ -9,9 +9,11 @@ from record_fields import record_matches
 from table_sort import TableSort, sort_order_by_values
 
 from _common.loc import is_loc_loaded, resolve_text_binds
+from _common.offset_table import OffsetTableHandler, keyed_offset_handler
+from _common.pabr_offset import parse_pabr_u32_offset_rows
 from _common.pa_text import pa_cell, pa_fields, strip_pa_tags
 
-from _common.html import Column, e, icon_cell, sort_keys, table, truncate
+from _common.html import Column, e, icon_cell, sort_keys, table, text_list_cell, truncate
 from _common.lang import handler_text, load_handler_strings
 from _common.quest.dialog import dialog_cell, dialog_speaker
 from _common.quest.kill_monster_group import (
@@ -21,23 +23,23 @@ from _common.quest.kill_monster_group import (
 )
 from _common.quest.quest import quest_text_tagged
 from _common.quest.reward_text import reward_texts, rewards_cell
-from _bss.allquestlist.parser import parse_allquestlist_records
+from _common.utc_time import utc_text
 from _bss.stringtable.parser import GAME_SHEET
 from _bss.stringtable.text import STRINGTABLE_FILE, KeyHashes, ui_key_hashes
 from _bss.totalquestcount.names import value_name
 from _bss.totalquestcount.tables import CPP_ENUMS_QUEST_TYPE_TABLE, QUEST_TYPE_TABLE
-from .layout1 import QuestIndexLayout1
-from .model import FamilyStat
+from .model import FamilyStat, QuestRecord
 from .parser import QuestIndex, build_quest_index, parse_quest_record
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
-_ORDER_FILE = "allquestlist.bss"
 
 
 _TEXT_PREVIEW_CHARS = 140
 # Member names a killMonsterGroup line shows before its hoverable "+N".
 _LIST_PREVIEW_MEMBERS = 3
+# Service regions a period cell shows before its hoverable "+N".
+_PREVIEW_PERIODS = 1
 
 
 def _truncate(text: str) -> str:
@@ -81,15 +83,32 @@ def _family_stat_text(stats: list[FamilyStat]) -> str:
     return ", ".join(parts)
 
 
+def _region_period_text(period: str) -> str:
+    """`NAEU;2025/05/29-09:00;2025/06/11-23:59` as `NAEU: 2025-05-29 09:00 - 2025-06-11 23:59`."""
+    region, *times = period.split(";")
+    return f"{region}: {' - '.join(time.replace('-', ' ').replace('/', '-') for time in times)}"
+
+
+def _period_texts(record: QuestRecord) -> list[str]:
+    """When the quest can be taken: one UTC text, or one per service region on clients 2872 to 2932."""
+    if record["period"]:
+        return [f"{' - '.join(utc_text(seconds) for seconds in record['period'])} UTC"]
+    return [_region_period_text(period) for period in record["period_texts"] or []]
+
+
 def _quest_type_name(index: QuestIndex, hashes: KeyHashes, quest_category: int) -> str:
     """The quest window name of `quest_category`, the quest type; see quest_dbss.md.
 
-    Layouts 13 to 7 number it as `__eQuestType`, Layouts 6 to 1 (clients up to
-    2492) as `CppEnums.QuestType` of those clients' Lua.
+    Clients from 2498 on number it as `__eQuestType`, older ones as
+    `CppEnums.QuestType` of their Lua.
     """
-    uses_cpp_enum = isinstance(index, QuestIndexLayout1) or index.shape.cpp_quest_types
-    table = CPP_ENUMS_QUEST_TYPE_TABLE if uses_cpp_enum else QUEST_TYPE_TABLE
+    table = CPP_ENUMS_QUEST_TYPE_TABLE if index.layout.cpp_quest_types else QUEST_TYPE_TABLE
     return value_name(table, hashes, quest_category)
+
+
+def quest_offset_handler() -> OffsetTableHandler:
+    """`questoffset.dbss` of clients up to 2059: where each quest's record sits."""
+    return keyed_offset_handler(_LANG_DIR, parse_pabr_u32_offset_rows, "packed_quest_id", "displayId")
 
 
 class QuestDbssHandler(PreviewHandler):
@@ -102,7 +121,8 @@ class QuestDbssHandler(PreviewHandler):
             Column(cols["questId"], "num", sort_key="quest_id"),
             Column(cols["category"], "num", sort_key="quest_category"),
             Column(cols["questType"], sort_key="quest_type_name"),
-            Column(cols["icon"], sort_key="icon_path"),
+            Column(cols["period"], sort_key="period_text"),
+            Column(cols["icon"], sort_key="icon"),
             Column(cols["titleName"], sort_key="title"),
             Column(cols["acceptNpc"], sort_key="accept_npc"),
             Column(cols["completeNpc"], sort_key="complete_npc"),
@@ -122,17 +142,10 @@ class QuestDbssHandler(PreviewHandler):
 
     def companions(self, entry: PazEntry) -> list[str]:
         folder = entry.internal_path.rsplit("/", 1)[0]
-        return [f"{folder}/{_ORDER_FILE}", f"{folder}/{STRINGTABLE_FILE}"]
+        return [f"{folder}/{STRINGTABLE_FILE}"]
 
-    def _get_index(self, data: bytes, companions: dict[str, bytes]) -> QuestIndex:
-        def build() -> QuestIndex:
-            order_raw = companions.get(_ORDER_FILE)
-            if order_raw is None:
-                raise ValueError(f"{_ORDER_FILE} companion not found; it gives the record order.")
-            ids = [record["packed_quest_id"] for record in parse_allquestlist_records(order_raw)]
-            return build_quest_index(data, ids)
-
-        return self._data_cache(data, "index", build)
+    def _get_index(self, data: bytes) -> QuestIndex:
+        return self._data_cache(data, "index", lambda: build_quest_index(data))
 
     def _key_hashes(self, data: bytes, companions: dict[str, bytes]) -> KeyHashes:
         """GAME sheet key hashes for the quest type names; none without `stringtable.bss`."""
@@ -143,11 +156,14 @@ class QuestDbssHandler(PreviewHandler):
     def _record_at(self, data: bytes, index: QuestIndex, hashes: KeyHashes, row: int) -> dict:
         parsed = parse_quest_record(data, index, row)
         loc_texts = _quest_loc_texts(parsed["quest_chain_id"], parsed["quest_id"])
+        periods = _period_texts(parsed)
         kill_groups = kill_monster_groups(parsed["condition_script"], parsed["action_script"])
         return {
             **parsed,
             "loc_texts_en": [strip_pa_tags(text).strip() for text in loc_texts],
-            **pa_fields("title", _title(loc_texts)),
+            **pa_fields("title", _title(loc_texts) or resolve_text_binds(parsed["title_kr"])),
+            # Growth Pass quests store only the second path.
+            "icon": parsed["icon_path"] or parsed["growth_pass_icon_path"],
             **pa_fields("objective", _objective(loc_texts) or resolve_text_binds(parsed["objective_text_kr"])),
             # Empty sorts last and exports as an empty cell.
             "family_stat_text": _family_stat_text(parsed["family_stats"]) or None,
@@ -160,10 +176,13 @@ class QuestDbssHandler(PreviewHandler):
             "accept_npc": dialog_speaker(parsed["accept_dialog_key"]),
             "complete_npc": dialog_speaker(parsed["complete_dialog_key"]),
             "quest_type_name": _quest_type_name(index, hashes, parsed["quest_category"]),
+            "_periods": periods,
+            # Empty sorts last, as for the Family stats.
+            "period_text": ", ".join(periods) or None,
         }
 
     def _records_at(self, data: bytes, companions: dict[str, bytes], rows: Iterable[int]) -> list[dict]:
-        index = self._get_index(data, companions)
+        index = self._get_index(data)
         hashes = self._key_hashes(data, companions)
         return [self._record_at(data, index, hashes, row) for row in rows]
 
@@ -173,7 +192,7 @@ class QuestDbssHandler(PreviewHandler):
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> int:
-        return len(self._get_index(data, companions))
+        return len(self._get_index(data))
 
     def get_records(
         self,
@@ -181,7 +200,7 @@ class QuestDbssHandler(PreviewHandler):
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> list[dict]:
-        return self._records_at(data, companions, range(len(self._get_index(data, companions))))
+        return self._records_at(data, companions, range(len(self._get_index(data))))
 
     def render_data_page(
         self,
@@ -191,7 +210,7 @@ class QuestDbssHandler(PreviewHandler):
         page: int,
         page_size: int,
     ) -> str:
-        total = len(self._get_index(data, companions))
+        total = len(self._get_index(data))
         start_row = page * page_size
         rows = range(start_row, min(total, start_row + page_size))
         return self._render_table(self._records_at(data, companions, rows), total)
@@ -204,7 +223,7 @@ class QuestDbssHandler(PreviewHandler):
         sorting by a single field, so later fields and directions are free.
         """
         def build() -> dict[str, tuple]:
-            index = self._get_index(data, companions)
+            index = self._get_index(data)
             hashes = self._key_hashes(data, companions)
             fields = self.sortable_fields()
             rows = [
@@ -226,7 +245,7 @@ class QuestDbssHandler(PreviewHandler):
         if sort.field == "packed_quest_id":
             # The default sort: the index already holds the IDs, so the table
             # opens without parsing every quest.
-            index = self._get_index(data, companions)
+            index = self._get_index(data)
             return sort_order_by_values(index.packed_quest_ids, sort.descending)
         values = self._sort_columns(data, companions)[sort.field]
         return sort_order_by_values(values, sort.descending)
@@ -257,7 +276,7 @@ class QuestDbssHandler(PreviewHandler):
             return []
 
         matches: list[int] = []
-        index = self._get_index(data, companions)
+        index = self._get_index(data)
         hashes = self._key_hashes(data, companions)
         for row in range(len(index)):
             record = self._record_at(data, index, hashes, row)
@@ -288,7 +307,8 @@ class QuestDbssHandler(PreviewHandler):
                 e(record["quest_id"]),
                 e(record["quest_category"]),
                 e(record["quest_type_name"] or "-"),
-                icon_cell(record["icon_path"]),
+                text_list_cell(record["_periods"], _PREVIEW_PERIODS) or "-",
+                icon_cell(record["icon"]),
                 pa_cell(record, "title", _TEXT_PREVIEW_CHARS),
                 dialog_cell(record["accept_dialog_key"], record["accept_npc"] or "-"),
                 dialog_cell(record["complete_dialog_key"], record["complete_npc"] or "-"),

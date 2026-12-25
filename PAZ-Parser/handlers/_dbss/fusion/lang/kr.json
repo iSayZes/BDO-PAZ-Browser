@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "itemId": "아이템 ID",
+    "item": "아이템",
+    "fusionGroup": "융합 그룹",
+    "resultItem": "결과 아이템",
+    "resultNeedPoint": "필요 포인트",
+    "applyItem": "적용 아이템",
+    "applyPoint": "적용 포인트",
+    "incinerationHandler": "소각 핸들러"
+  },
+  "offsetColumns": {
+    "itemId": "아이템 ID",
+    "fusionGroup": "융합 그룹",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "융합 아이템 {count}개"
+  }
+}

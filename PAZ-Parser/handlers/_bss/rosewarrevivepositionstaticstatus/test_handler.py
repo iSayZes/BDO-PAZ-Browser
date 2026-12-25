@@ -92,9 +92,10 @@ def _pabr(values: bytes) -> bytes:
     return b"PABR" + values + _U32.pack(0) + _U32.pack(table_start) + _U32.pack(0)
 
 
-def test_team_points_come_before_sanctum_points() -> None:
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_team_points_come_before_sanctum_points(key: str) -> None:
     team = _U32.pack(1) + struct.pack("<BI3ff", 2, 1, 1.0, 2.0, 3.0, 500.0)
-    sanctum = _U32.pack(1) + struct.pack("<HI3ff", 11, 1, 4.0, 5.0, 6.0, 400.0)
+    sanctum = _U32.pack(1) + struct.pack(f"<{key}I3ff", 11, 1, 4.0, 5.0, 6.0, 400.0)
     records = parse_revive_position_records(_pabr(team + sanctum))
     assert records == [
         {"respawn_position_type": 2, "fierce_battle_key": None, "positions": [[1.0, 2.0, 3.0]], "unknown_positions_00": 500},

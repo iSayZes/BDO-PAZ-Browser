@@ -3,9 +3,17 @@
     "fairyFeedKey": "먹이 키",
     "enchantLevel": "강화 단계",
     "feedValue": "먹이 수치",
-    "equipExp": "장비 경험치"
+    "equipExp": "장비 경험치",
+    "startStack": "시작 스택",
+    "endStack": "종료 스택"
+  },
+  "offsetColumns": {
+    "fairyFeedKey": "먹이 키",
+    "enchantLevel": "강화 단계",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
   },
   "meta": {
-    "count": "항목 {count}개 · 레코드 {record_count}개"
+    "count": "항목 {count}개 · 먹이 키 {key_count}개"
   }
 }

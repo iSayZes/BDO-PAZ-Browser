@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "workTypeId": "Work ID",
+    "category": "Category",
+    "workType": "Work",
+    "placeId": "Place ID",
+    "place": "Place",
+    "knowledgeId": "Knowledge ID",
+    "knowledge": "Knowledge",
+    "storageNodeId": "Storage Node ID",
+    "storageNode": "Storage Node",
+    "positions": "Positions"
+  },
+  "meta": {
+    "count": "{count} work places"
+  }
+}

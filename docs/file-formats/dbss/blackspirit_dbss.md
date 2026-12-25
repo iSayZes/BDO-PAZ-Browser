@@ -18,18 +18,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records       | Row bytes                |
 | ------ | -------------- | ------------------------ | ----- | ------------- | ------------------------ |
-| 1      | 1280 and later | `blackspirit.dbss`       | 2,971 | 15 Row        | 9 to 693, 198 on average |
+| 1      | 1280 and later | `blackspirit.dbss`       | 2,923 | 15 Row        | 9 to 693, 195 on average |
 | 1      | 1280 and later | `blackspiritoffset.dbss` | 139   | 15 Offset Row | 9                        |
 
 | Layout | File                     | Known            | Unknown    |
 | ------ | ------------------------ | ---------------- | ---------- |
-| 1      | `blackspirit.dbss`       | 2,971 B (100.0%) | 0 B (0.0%) |
+| 1      | `blackspirit.dbss`       | 2,923 B (100.0%) | 0 B (0.0%) |
 | 1      | `blackspiritoffset.dbss` | 139 B (100.0%)   | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `fe4fa7411ca3`  |
+| 3537   | Layout 1 | `fe4fa7411ca3`  |
 | 3483   | Layout 1 | `fe4fa7411ca3`  |
 | 3482   | Layout 1 | `fe4fa7411ca3`  |
 | 3474   | Layout 1 | `fe4fa7411ca3`  |

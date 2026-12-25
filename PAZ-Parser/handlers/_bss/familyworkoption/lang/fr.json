@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "workTypeId": "ID du travail",
+    "category": "Catégorie",
+    "workType": "Travail",
+    "placeId": "ID du lieu",
+    "place": "Lieu",
+    "knowledgeId": "ID de connaissance",
+    "knowledge": "Connaissance",
+    "storageNodeId": "ID du nœud de l'entrepôt",
+    "storageNode": "Nœud de l'entrepôt",
+    "positions": "Positions"
+  },
+  "meta": {
+    "count": "{count} lieux de travail"
+  }
+}

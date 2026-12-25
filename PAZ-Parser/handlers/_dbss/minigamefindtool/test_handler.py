@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from _common.item_grade import ITEM_GRADE_COLORS
 from tests.case_input import CaseInput
 from tests.fixtures import load_binary_fixture
@@ -19,7 +20,15 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME, GRADE_BLOCK_SIZE, LEVEL_COUNT, LEVEL_ROW, OFFSET_FILE, parse_minigamefindtooloffset
+from .parser import (
+    FILE_NAME,
+    GRADE_BLOCK_SIZE,
+    LEVEL_COUNT,
+    LEVEL_ROW,
+    OFFSET_FILE,
+    parse_minigamefindtool,
+    parse_minigamefindtooloffset,
+)
 
 
 _PEN = 20
@@ -118,3 +127,26 @@ def test_offset_rows_point_at_their_rows(tool_result: HandlerResult) -> None:
             record["open_slot_count"],
             record["decrease_damage_rate"],
         ), row
+
+
+def _layout_1_block(r_click_count: int) -> bytes:
+    """A Layout 1 grade block: 21 Level Rows and no leading u8."""
+    return b"".join(LEVEL_ROW.pack(r_click_count + level, 1, 1_000_000) for level in range(LEVEL_COUNT))
+
+
+def test_layout_1_blocks_have_no_leading_byte() -> None:
+    records = parse_minigamefindtool(_layout_1_block(10) + _layout_1_block(20))
+
+    assert [(r["item_grade"], r["enchant_level"]) for r in records[LEVEL_COUNT - 1 : LEVEL_COUNT + 1]] == [
+        (0, LEVEL_COUNT - 1),
+        (1, 0),
+    ]
+    assert records[LEVEL_COUNT]["r_click_count"] == 20
+    assert all(r["unknown_00"] is None for r in records)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_minigamefindtool(_layout_1_block(10) + b"\x00\x00")

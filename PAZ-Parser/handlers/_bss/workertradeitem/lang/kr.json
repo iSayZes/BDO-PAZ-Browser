@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "tradeItemKey": "무역품 키",
+    "icon": "아이콘",
+    "name": "이름",
+    "standardPrice": "기준 가격",
+    "weight": "무게"
+  },
+  "meta": {
+    "count": "무역품 {count}개"
+  }
+}

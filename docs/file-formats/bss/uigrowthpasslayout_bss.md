@@ -12,16 +12,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records            | Row bytes |
 | ------ | -------------- | ------------------------ | ----- | ------------------ | --------- |
-| 1      | 1717 and later | `uigrowthpasslayout.bss` | 1,724 | 280 Cell, 2 Layout | 6         |
+| 1      | 1717 and later | `uigrowthpasslayout.bss` | 3,398 | 553 Cell, 5 Layout | 6         |
 
 | Layout | File                     | Known           | Unknown       |
 | ------ | ------------------------ | --------------- | ------------- |
-| 1      | `uigrowthpasslayout.bss` | 1,444 B (83.8%) | 280 B (16.2%) |
+| 1      | `uigrowthpasslayout.bss` | 2,845 B (83.7%) | 553 B (16.3%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `02f8197b3526`  |
+| 3537   | Layout 1 | `02f8197b3526`  |
 | 3483   | Layout 1 | `02f8197b3526`  |
 | 3482   | Layout 1 | `02f8197b3526`  |
 | 3474   | Layout 1 | `02f8197b3526`  |

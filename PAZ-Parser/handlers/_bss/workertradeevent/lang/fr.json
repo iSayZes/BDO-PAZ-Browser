@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "eventKey": "Clé d'événement",
+    "eventType": "Type d'événement",
+    "eventRate": "Probabilité",
+    "effect": "Effet",
+    "description": "Description"
+  },
+  "eventTypes": {
+    "1": "Marchandises brisées",
+    "2": "Prix en hausse",
+    "3": "Vitesse en hausse",
+    "4": "Argent gagné",
+    "5": "Prix en baisse",
+    "6": "Vitesse en baisse",
+    "7": "Objet obtenu"
+  },
+  "meta": {
+    "count": "{count} événements commerciaux"
+  }
+}

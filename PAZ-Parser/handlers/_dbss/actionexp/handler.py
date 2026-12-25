@@ -40,7 +40,7 @@ def action_exp_offset_handler() -> OffsetTableHandler:
 
 
 class ActionExpHandler(PreviewHandler):
-    """Class type and level of every row; the EXP bytes stay on the record as `unknown_05`."""
+    """Class type and level of every row. The EXP values stay on the record (`unknown_05` or the Layout 1 names)."""
 
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]

@@ -22,6 +22,8 @@ def _number(value: float) -> str:
 class WorldmapDecoBssHandler(RowTableHandler):
     file_name = FILE_NAME
     lang_dir = _LANG_DIR
+    # worldmapdeco.dbss (`_dbss/worldmapdeco/`) shows the same rows from its own layouts.
+    parse_rows = staticmethod(parse_worldmapdeco_records)
 
     def columns(self, labels: Mapping[str, str]) -> list[Column]:
         return [
@@ -35,7 +37,7 @@ class WorldmapDecoBssHandler(RowTableHandler):
         ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
-        return parse_worldmapdeco_records(data)
+        return self.parse_rows(data)
 
     def cells(self, record: dict) -> list[str]:
         return [

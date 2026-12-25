@@ -2,7 +2,7 @@
 
 Most `*offset.dbss` companions share one layout: ASCII `PABR`, a u32 row count,
 `count` rows of [u16 id][u32 offset][u32 size], then a 12-byte trailer. Some,
-such as `mentalcardoffset.dbss` and `detail_dialogoffset.dbss`, store a u32 ID
+such as `mentalcardoffset.dbss`, store a u32 ID
 instead (`parse_pabr_u32_offset_rows`), and `vehicleskilloffset.dbss` a u8 ID
 (`parse_pabr_u8_offset_rows`). A few, such as `petexpoffset.dbss`,
 store the u16 layout with no magic and no trailer, and `dialogtextoffset.dbss`
@@ -10,6 +10,10 @@ the u32 layout that way (`parse_bare_u32_offset_rows`), and
 `pcgrowthoffset.dbss` a u8 ID that way (`parse_bare_u8_offset_rows`). Whether `offset`
 points at an inline copy of the ID or just past it differs per table, so
 callers interpret the offset themselves.
+
+Client 3561 widened the character key to a u32, in the tables and in their
+companions. `parse_pabr_offset_rows` and `parse_bare_offset_rows` read both
+widths: the row count and the file size only fit one of them.
 """
 
 from __future__ import annotations
@@ -23,6 +27,8 @@ from _common.binary import u32
 PABR_MAGIC = b"PABR"
 
 _COUNT_SIZE = 4
+# The empty string table and the trailer after the rows of a PABR companion.
+PABR_TAIL_SIZE = 12
 _ROW = struct.Struct("<HII")
 _U32_ROW = struct.Struct("<III")
 _U8_ROW = struct.Struct("<BII")
@@ -36,11 +42,11 @@ class PabrOffsetRow:
 
 
 def parse_pabr_offset_rows(data: bytes) -> list[PabrOffsetRow]:
-    """Return every index row of a `PABR` offset table, in file order.
+    """Return every index row of a `PABR` offset table keyed by a u16 ID, or a u32 one from client 3561 on.
 
     Raises ValueError on a missing magic or a count the file cannot hold.
     """
-    return _parse_pabr_rows(data, _ROW)
+    return _parse_pabr_rows(data, _keyed_row(data, len(PABR_MAGIC), PABR_TAIL_SIZE))
 
 
 def parse_pabr_u32_offset_rows(data: bytes) -> list[PabrOffsetRow]:
@@ -60,14 +66,14 @@ def parse_pabr_u8_offset_rows(data: bytes) -> list[PabrOffsetRow]:
 
 
 def parse_bare_offset_rows(data: bytes) -> list[PabrOffsetRow]:
-    """Return every index row of an offset table that opens with its count.
+    """Return every index row of a bare offset table keyed by a u16 ID, or a u32 one from client 3561 on.
 
     Raises ValueError on a count the file cannot hold.
     """
     if len(data) < _COUNT_SIZE:
         raise ValueError("offset table is too short to hold its row count")
 
-    return _parse_rows(data, 0, _ROW)
+    return _parse_rows(data, 0, _keyed_row(data, 0, tail_size=0))
 
 
 def parse_bare_u32_offset_rows(data: bytes) -> list[PabrOffsetRow]:
@@ -90,6 +96,15 @@ def parse_bare_u8_offset_rows(data: bytes) -> list[PabrOffsetRow]:
         raise ValueError("offset table is too short to hold its row count")
 
     return _parse_rows(data, 0, _U8_ROW)
+
+
+def _keyed_row(data: bytes, count_at: int, tail_size: int) -> struct.Struct:
+    """The u32-keyed row when the file is exactly that many of them, else the u16-keyed one."""
+    rows_start = count_at + _COUNT_SIZE
+    if len(data) < rows_start:
+        return _ROW
+    is_u32_keyed = rows_start + u32(data, count_at) * _U32_ROW.size + tail_size == len(data)
+    return _U32_ROW if is_u32_keyed else _ROW
 
 
 def _parse_pabr_rows(data: bytes, row: struct.Struct) -> list[PabrOffsetRow]:

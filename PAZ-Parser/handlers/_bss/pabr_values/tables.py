@@ -7,10 +7,13 @@ The layout types are in `layout.py`. Each file's doc is
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.rate import rate_percent
 from _common.town import town_name
-from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, TITLE_ID
+from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, TITLE_ID, with_narrow_keys
 from .layout import Framing, IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .names import (
     aura_name,
@@ -26,12 +29,14 @@ from .names import (
     vehicle_skill_name,
 )
 from .abyssone_tables import ABYSS_ONE_TABLES
+from .autochess_tables import AUTO_CHESS_TABLES
 from .client_tables import CLIENT_TABLES
 from .edania_tables import EDANIA_TABLES
 from .enchantshop_tables import ENCHANT_SHOP_TABLES
 from .greatsea_tables import GREAT_SEA_TABLES
 from .guild_tables import GUILD_TABLES
 from .hardcore_tables import HARDCORE_TABLES
+from .instancefield_tables import INSTANCE_FIELD_TABLES
 from .item_tables import ITEM_TABLES
 from .lifeskill_tables import LIFE_SKILL_TABLES
 from .majorsiege_tables import MAJOR_SIEGE_TABLES
@@ -39,11 +44,15 @@ from .oceansiege_tables import OCEAN_SIEGE_TABLES
 from .personalmonster_tables import PERSONAL_MONSTER_TABLES
 from .pvp_tables import PVP_TABLES
 from .rosewar_tables import ROSE_WAR_TABLES
+from .scene_tables import SCENE_TABLES
 from .server_tables import SERVER_TABLES
 from .servant_tables import SERVANT_TABLES
+from .shadowarena_tables import SHADOW_ARENA_TABLES
 from .siege_tables import SIEGE_TABLES
 from .siegeobject_tables import SIEGE_OBJECT_TABLES
+from .siegeoption_tables import SIEGE_OPTION_TABLES
 from .ui_tables import UI_TABLES
+from .workertrade_tables import WORKER_TRADE_TABLES
 from .world_tables import WORLD_TABLES
 
 __all__ = [
@@ -62,6 +71,19 @@ __all__ = [
 # The SiegeStage_0 to SiegeStage_6 columns of siegemercenarylimitcount.bss.
 SIEGE_STAGE_COUNT = 7
 
+
+# musicoption_bss.md: Layout 2 adds unknown_08 after the distance.
+_MUSIC_OPTION_LAYOUT_1 = ValueTable(
+    "musicoption.bss",
+    (ValueField("playable_distance", "f", "playableDistance"),),
+    clients=(ClientRange(1348, 2372),),
+)
+_MUSIC_OPTION = replace(
+    _MUSIC_OPTION_LAYOUT_1,
+    fields=(*_MUSIC_OPTION_LAYOUT_1.fields, ValueField("unknown_08", "8s")),
+    clients=(ClientRange(2378),),
+    older_layouts=(_MUSIC_OPTION_LAYOUT_1,),
+)
 
 
 VALUE_TABLES: tuple[ValueTable, ...] = (
@@ -93,7 +115,10 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     ),
     ValueTable("employeeloyalismitemetc.bss", unknown_fields((0x04, "I"), (0x08, "I"), (0x0C, "I"), (0x10, "I"))),
     # Every house character: node houses, guild houses and villas (householdlist_bss.md).
-    ValueTable("householdlist.bss", (CHARACTER_KEY,), RowCount.COUNTED, count_key="houseCharacters"),
+    with_narrow_keys(
+        ValueTable("householdlist.bss", (CHARACTER_KEY,), RowCount.COUNTED, count_key="houseCharacters"),
+        1096,
+    ),
     ValueTable(
         "icefisingregionstaticstatus.bss",
         (
@@ -103,22 +128,25 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         RowCount.TO_TABLE_START,
     ),
     ValueTable("instanceetcoption.bss", (ValueField("unknown_04", "I"), ValueField("unknown_08", "I"))),
-    ValueTable(
-        "interaction.bss",
-        (
-            ValueField("interaction_type", "I", "interactionType"),
-            ValueField("unknown_04", "B"),
-            # The item the interaction uses; interaction_bss.md Notes.
-            ValueField(
-                "execute",
-                "I",
-                "execute",
-                NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
-                IconLookup("icon_path", "icon", item_icon_path),
+    with_narrow_keys(
+        ValueTable(
+            "interaction.bss",
+            (
+                ValueField("interaction_type", "I", "interactionType"),
+                ValueField("unknown_04", "B"),
+                # The item the interaction uses; interaction_bss.md Notes.
+                ValueField(
+                    "execute",
+                    "I",
+                    "execute",
+                    NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
+                    IconLookup("icon_path", "icon", item_icon_path),
+                ),
+                CHARACTER_KEY,
             ),
-            CHARACTER_KEY,
+            RowCount.COUNTED,
         ),
-        RowCount.COUNTED,
+        805,
     ),
     ValueTable("maidactoroption.bss", (ValueField("unknown_04", "B"), ValueField("unknown_05", "B"))),
     ValueTable(
@@ -130,10 +158,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         ),
         framing=Framing.BARE,
     ),
-    ValueTable(
-        "musicoption.bss",
-        (ValueField("playable_distance", "f", "playableDistance"), ValueField("unknown_08", "8s")),
-    ),
+    _MUSIC_OPTION,
     ValueTable(
         "othertownnotmovableitem.bss",
         (
@@ -155,13 +180,16 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         Framing.BARE,
         "petTiers",
     ),
-    ValueTable(
-        "servantchecktitle.bss",
-        (
-            ValueField("unknown_04", "H"),
-            TITLE_ID,
-            CHARACTER_KEY,
+    with_narrow_keys(
+        ValueTable(
+            "servantchecktitle.bss",
+            (
+                ValueField("unknown_04", "H"),
+                TITLE_ID,
+                CHARACTER_KEY,
+            ),
         ),
+        2138,
     ),
     ValueTable("servantwhistledistance.bss", (ValueField("unknown_04", "2s"),)),
     ValueTable(
@@ -179,7 +207,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         unknown_fields((0x00, "f"), (0x04, "f"), (0x08, "f"), (0x0C, "f"), (0x10, "f")),
         framing=Framing.BARE,
     ),
-    ValueTable("timeattackranking.bss", (CHARACTER_KEY,), RowCount.COUNTED),
+    with_narrow_keys(ValueTable("timeattackranking.bss", (CHARACTER_KEY,), RowCount.COUNTED), 1220),
     ValueTable(
         "vehicletrainingskill.bss",
         (ValueField("skill_key", "B", "skillId", NameLookup("skill_name", "skill", vehicle_skill_name)),),
@@ -251,6 +279,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *ROSE_WAR_TABLES,
     *GUILD_TABLES,
     *HARDCORE_TABLES,
+    *INSTANCE_FIELD_TABLES,
     *PVP_TABLES,
     *OCEAN_SIEGE_TABLES,
     *EDANIA_TABLES,
@@ -268,4 +297,9 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *LIFE_SKILL_TABLES,
     *ITEM_TABLES,
     *ENCHANT_SHOP_TABLES,
+    *SCENE_TABLES,
+    *SIEGE_OPTION_TABLES,
+    *WORKER_TRADE_TABLES,
+    *SHADOW_ARENA_TABLES,
+    *AUTO_CHESS_TABLES,
 )

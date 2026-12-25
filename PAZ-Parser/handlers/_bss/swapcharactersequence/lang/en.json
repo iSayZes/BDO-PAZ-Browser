@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "classId": "Class ID",
+    "class": "Class",
+    "from": "From Scene",
+    "to": "To Scene",
+    "prepare": "Prepare Scene"
+  },
+  "meta": {
+    "count": "{count} classes"
+  }
+}

@@ -17,18 +17,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes     | Records         | Row bytes |
 | ------ | -------------- | ---------------- | --------- | --------------- | --------- |
-| 2      | 3464 and later | `buffsimply.bss` | 1,490,698 | 44,724 Buff Row | 32        |
+| 2      | 3464 and later | `buffsimply.bss` | 1,492,349 | 44,768 Buff Row | 32        |
 | 1      | 1311 to 3458   | `buffsimply.bss` | 1,398,407 | 44,645 Buff Row | 30        |
 
 | Layout | File             | Known             | Unknown           |
 | ------ | ---------------- | ----------------- | ----------------- |
-| 2      | `buffsimply.bss` | 819,838 B (55.0%) | 670,860 B (45.0%) |
+| 2      | `buffsimply.bss` | 820,829 B (55.0%) | 671,520 B (45.0%) |
 | 1      | `buffsimply.bss` | 728,732 B (52.1%) | 669,675 B (47.9%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `a359dd56a2d3`  |
+| 3537   | Layout 2 | `a359dd56a2d3`  |
 | 3483   | Layout 2 | `a359dd56a2d3`  |
 | 3482   | Layout 2 | `a359dd56a2d3`  |
 | 3474   | Layout 2 | `a359dd56a2d3`  |
@@ -544,7 +546,7 @@ the same value in every row, when one does.
 | `+0x08` | u8       | unknown_08      | stats `+0x7D`           | Same values as `unknown_07`; not stats `+0x7E`, see Notes                      |
 | `+0x09` | u8       | unknown_09      | stats `unknown_7f`      | Always `2`                                                                     |
 | `+0x0A` | u8       | unknown_0a      |                         | Always `0`                                                                     |
-| `+0x0B` | u8       | need_equip_slot | stats `need_equip_slot` | `46` (no slot) in every row but buff 2078 (`6`)                                |
+| `+0x0B` | u8       | need_equip_slot | stats `need_equip_slot` | The slot count for none: `46`, and `47` from client 3561 on, in every row but buff 2078 (`6`)                                |
 | `+0x0C` | u8       | unknown_0c      | stats `unknown_82`      | `2` in every row but buff 2078 (`1`)                                           |
 | `+0x0D` | u32      | effect_name_ref | `effect_name`           | String table index; 187 distinct, `0` (`"0"`) in 39,527 rows, `1` (`""`) in 52 |
 | `+0x11` | u8       | is_debuff       | stats `is_debuff`       | `1` in 14,432 rows                                                             |

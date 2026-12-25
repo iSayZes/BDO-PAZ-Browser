@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -19,7 +20,7 @@ from tests.framework import (
 )
 
 from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
-from .parser import FILE_NAME
+from .parser import FILE_NAME, parse_elementalmonsterstat_records
 from .text import PART_PARTY, PART_SOLO
 
 # Calamity 1 Golden Pig King, the first Donghae (Solo) group (client 2519 onward).
@@ -114,3 +115,18 @@ def test_show_rewards_follow_their_count(stat_result: HandlerResult) -> None:
     for r in stat_result.records:
         assert len(r["show_rewards"]) == r["show_reward_count"]
         assert all(item["count"] > 0 for item in r["show_rewards"])
+
+
+@pytest.mark.parametrize(
+    ("key", "added", "expected"), [("I", b"\x01\x00", 1), ("H", b"", None)], ids=["layout 4", "layout 3"]
+)
+def test_both_layouts_read_the_same_boss(key: str, added: bytes, expected: int | None) -> None:
+    head = struct.pack(f"<3{key}IffBBBBBI", _JIGWI, _JIGWI, 0, 0, 0.0, 0.0, 0, 1, 10, 1, PART_PARTY, 1)
+    row = head + struct.pack("<I4xq", 761337, 2) + struct.pack("<4f", 1.0, 2.0, 3.0, 395.0) + added
+    records = parse_elementalmonsterstat_records(struct.pack("<I", 2) + row + row)
+    assert len(records) == 2
+    for record in records:
+        assert (record["character_key"], record["character_key_dup"], record["group"]) == (_JIGWI, _JIGWI, 10)
+        assert record["show_rewards"] == [{"item_key": 761337, "count": 2}]
+        assert (record["position_x"], record["position_z"], record["min_ap"]) == (1.0, 3.0, 395)
+        assert record["unknown_layout_4_show_rewards_10"] == expected

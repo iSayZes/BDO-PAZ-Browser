@@ -16,18 +16,15 @@ from tests.framework import (
     TargetTest,
     UserLanguageTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
-from tests.offset_rows import offset_row_problems
+from tests.offset_rows import index_key, offset_row_problems
 
 from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
-from .parser import FILE_NAME, OFFSET_FILE, parse_personalmonsteroffset_rows
+from .parser import FILE_NAME, OFFSET_FILE, parse_personalmonster_records, parse_personalmonsteroffset_rows
 
 
-_COUNT_SIZE = 4
-_OFFSET_ROW_SIZE = 10
 # Red Nose and Dastard Bheg: CharacterKey 25501 and 25503 in the PersonalMonster_Table sheet of client 1784.
 _RED_NOSE = 25501
 _DASTARD_BHEG = 25503
@@ -65,7 +62,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(col="character_key", value=_RED_NOSE, expected={"character_key": _RED_NOSE}),
     ],
 )
@@ -118,6 +114,20 @@ def test_every_boss_has_a_character_row(monster_result: HandlerResult) -> None:
 
 
 def test_offset_rows_point_at_their_rows() -> None:
-    rows = parse_personalmonsteroffset_rows(load_binary_fixture(OFFSET_FILE))
-    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"))
+    offset_data = load_binary_fixture(OFFSET_FILE)
+    key = index_key(offset_data)
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), parse_personalmonsteroffset_rows(offset_data), key)
     assert not problems, problems
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_row(key: str) -> None:
+    text, image = "보스", b"boss.dds"
+    row = (
+        struct.pack(f"<{key}Q", _RED_NOSE, len(text)) + text.encode("utf-16-le")
+        + struct.pack("<IQ", 2, len(image)) + image + struct.pack("<III", 1, 9307, 0)
+    )
+    (record,) = parse_personalmonster_records(struct.pack("<I", 1) + row)
+
+    assert (record["character_key"], record["description_kr"], record["difficulty"]) == (_RED_NOSE, text, 2)
+    assert (record["monster_image"], record["drop_item_keys"]) == ("boss.dds", [9307])

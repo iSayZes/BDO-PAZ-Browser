@@ -91,12 +91,22 @@ _SUCCESS_PERCENT = 700_000
 _CHECK_TIME = 7_000
 # CppEnums.InstallationType.TypeCount on client 3474: no installation needed.
 _NO_INSTALLATION = 40
+# Layout 2 stores result_group as a u32, Layout 1 as a u16.
+_LAYOUT_2_HEAD = "<IqIiIBII"
+_LAYOUT_1_HEAD = "<IqIiIBHI"
 
 
-def _row(action_index: int, stored_hash: int, result_group: int, materials: list[tuple[int, int]], first_key: int | None = None) -> bytes:
+def _row(
+    action_index: int,
+    stored_hash: int,
+    result_group: int,
+    materials: list[tuple[int, int]],
+    first_key: int | None = None,
+    head_format: str = _LAYOUT_2_HEAD,
+) -> bytes:
     key = materials[0][0] if first_key is None else first_key
     head = struct.pack(
-        "<IqIiIBII",
+        head_format,
         key,
         _CHECK_TIME,
         action_index,
@@ -126,6 +136,22 @@ def test_parser_reads_rows_and_materials() -> None:
         [
             _row(0, action_hash(_HEAT), 12006, [(4057, 10)]),
             _row(1, action_hash("MANUFACTURE_DRY"), 9978, [(5, 1), (1 << 24 | 6, 300)]),
+        ],
+        actions,
+    )
+
+    assert parse_manufacture_records(data) == [
+        _recipe(_HEAT, 12006, (Material(4057, 10),)),
+        _recipe("MANUFACTURE_DRY", 9978, (Material(5, 1), Material(1 << 24 | 6, 300))),
+    ]
+
+
+def test_parser_reads_a_layout_1_file() -> None:
+    actions = [_HEAT, "MANUFACTURE_DRY"]
+    data = _file(
+        [
+            _row(0, action_hash(_HEAT), 12006, [(4057, 10)], head_format=_LAYOUT_1_HEAD),
+            _row(1, action_hash("MANUFACTURE_DRY"), 9978, [(5, 1), (1 << 24 | 6, 300)], head_format=_LAYOUT_1_HEAD),
         ],
         actions,
     )

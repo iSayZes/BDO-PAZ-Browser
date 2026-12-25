@@ -17,16 +17,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes   | Records              | Row bytes |
 | ------ | -------------- | ------------------------ | ------- | -------------------- | --------- |
-| 1      | 1731 and later | `specialenchantitem.bss` | 174,941 | 3,081 Item Level Row | 19        |
+| 1      | 1731 and later | `specialenchantitem.bss` | 177,031 | 3,117 Item Level Row | 19        |
 
 | Layout | File                     | Known             | Unknown         |
 | ------ | ------------------------ | ----------------- | --------------- |
-| 1      | `specialenchantitem.bss` | 159,536 B (91.2%) | 15,405 B (8.8%) |
+| 1      | `specialenchantitem.bss` | 161,446 B (91.2%) | 15,585 B (8.8%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `37318e296ec3`  |
+| 3537   | Layout 1             | `37318e296ec3`  |
 | 3483   | Layout 1             | `37318e296ec3`  |
 | 3482   | Layout 1             | `37318e296ec3`  |
 | 3474   | Layout 1             | `37318e296ec3`  |

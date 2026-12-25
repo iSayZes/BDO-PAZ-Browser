@@ -18,8 +18,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes     | Records                       | Row bytes                    |
 | ------ | -------------- | ---------------------- | --------- | ----------------------------- | ---------------------------- |
-| 5      | 2259 and later | `skilltype.dbss`       | 8,685,956 | 30,475 Payload, 30,475 Record | 153 to 1,041, 281 on average |
-| 5      | 2259 and later | `skilltypeoffset.dbss` | 365,720   | 30,475 Index Row              | 12                           |
+| 5      | 2259 and later | `skilltype.dbss`       | 8,727,737 | 30,626 Payload, 30,626 Record | 153 to 1,041, 281 on average |
+| 5      | 2259 and later | `skilltypeoffset.dbss` | 367,532   | 30,626 Index Row              | 12                           |
 | 4      | 1529 to 2250   | `skilltype.dbss`       | 7,826,183 | 25,941 Payload, 25,941 Record | 173 to 1,023, 298 on average |
 | 4      | 1529 to 2250   | `skilltypeoffset.dbss` | 311,312   | 25,941 Index Row              | 12                           |
 | 3      | 1519 to 1524   | `skilltype.dbss`       | 6,129,022 | 20,898 Payload, 20,898 Record | 165 to 1,015, 289 on average |
@@ -31,8 +31,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                   | Known               | Unknown             |
 | ------ | ---------------------- | ------------------- | ------------------- |
-| 5      | `skilltype.dbss`       | 6,989,852 B (80.5%) | 1,696,104 B (19.5%) |
-| 5      | `skilltypeoffset.dbss` | 365,720 B (100.0%)  | 0 B (0.0%)          |
+| 5      | `skilltype.dbss`       | 7,023,693 B (80.5%) | 1,704,044 B (19.5%) |
+| 5      | `skilltypeoffset.dbss` | 367,532 B (100.0%)  | 0 B (0.0%)          |
 | 4      | `skilltype.dbss`       | 6,174,253 B (78.9%) | 1,651,930 B (21.1%) |
 | 4      | `skilltypeoffset.dbss` | 311,312 B (100.0%)  | 0 B (0.0%)          |
 | 3      | `skilltype.dbss`       | 4,957,944 B (80.9%) | 1,171,078 B (19.1%) |
@@ -46,6 +46,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 5             | `28f120c6bed0`  |
+| 3537   | Layout 5             | `28f120c6bed0`  |
 | 3483   | Layout 5             | `28f120c6bed0`  |
 | 3482   | Layout 5             | `28f120c6bed0`  |
 | 3474   | Layout 5             | `28f120c6bed0`  |

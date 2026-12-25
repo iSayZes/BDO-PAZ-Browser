@@ -14,7 +14,7 @@ from _common.html import e
 
 from .records import is_run_step
 from .script import KIND_HANDLER, PHASE_END, PHASE_START, PHASE_TICK
-from .steps import STEP_TRANSITION
+from .steps import STEP_TRANSITION, dice_text
 
 _EMPTY = '<span class="ai-dim">-</span>'
 _PHASES = (PHASE_START, PHASE_TICK, PHASE_END)
@@ -67,7 +67,7 @@ class ScriptRenderer:
         if step["tag"]:
             parts.append(f'<span class="ai-kind">{e(step["tag"])}</span>')
         if step["dice"]:
-            parts.append(f'<span class="ai-dice">dice {e(step["dice"])}</span>')
+            parts.append(f'<span class="ai-dice">{e(dice_text(step["dice"]))}</span>')
         if step["extra"]:
             parts.append(self.chip(step["extra"]))
         parts += [self.chip(c["text"], c["hp"], c["wrap"]) for c in step["conditions"]]

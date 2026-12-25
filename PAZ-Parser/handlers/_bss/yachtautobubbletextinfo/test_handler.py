@@ -21,13 +21,16 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME, NPC_GROUP, PC_GROUP, TEXT_SLOTS
+from _common.pabr_strings import string_table_start
+
+from .parser import FILE_NAME, NPC_GROUP, PC_GROUP, TEXT_SLOTS, parse_yachtautobubbletextinfo_records
 
 
 # PABR magic, then the player rows' u32 count.
 _PC_COUNT_OFFSET = 4
 _COUNT_SIZE = 4
-_ROW_SIZE = 36
+# The row of Layout 2 and of Layout 1.
+_ROW_SIZES = (38, 36)
 # Eileen (NPC 40063) speaks key 6, her first row (the YachtBubbleText sheet of client 1784).
 _EILEEN_FIRST_ROW = 6
 _EILEEN = 40063
@@ -37,8 +40,13 @@ _MAX_CONDITION = 7
 def _declared_rows(source: CaseInput) -> int:
     """The player count plus the NPC count that follows the player rows."""
     pc_count = struct.unpack_from("<I", source.data, _PC_COUNT_OFFSET)[0]
-    npc_count_offset = _PC_COUNT_OFFSET + _COUNT_SIZE + pc_count * _ROW_SIZE
-    return pc_count + struct.unpack_from("<I", source.data, npc_count_offset)[0]
+    table_start = string_table_start(source.data)
+    for row_size in _ROW_SIZES:
+        npc_count_offset = _PC_COUNT_OFFSET + _COUNT_SIZE + pc_count * row_size
+        npc_count = struct.unpack_from("<I", source.data, npc_count_offset)[0]
+        if npc_count_offset + _COUNT_SIZE + npc_count * row_size == table_start:
+            return pc_count + npc_count
+    raise AssertionError("no row size makes the two groups end at the string table")
 
 
 CASE = HandlerCase(
@@ -103,3 +111,13 @@ def test_every_hand_rank_is_in_the_hand_rank_table(yachtautobubbletextinfo_resul
     keys = {record["hand_rank_key"] for record in parse_yachthandrank_records(load_binary_fixture(HAND_RANK_FILE))}
     used = {r["hand_rank_key"] for r in yachtautobubbletextinfo_result.records if r["hand_rank_key"]}
     assert used <= keys, f"hand ranks missing from {HAND_RANK_FILE}: {sorted(used - keys)}"
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_rows(key: str) -> None:
+    row = struct.pack(f"<I{key}I6I2B", _EILEEN_FIRST_ROW, _EILEEN, 0, *(0,) * TEXT_SLOTS, 3, 1)
+    body = b"PABR" + struct.pack("<I", 0) + struct.pack("<I", 1) + row
+    data = body + struct.pack("<IBI", 1, 0, 2) + b"Hi" + struct.pack("<II", len(body), 0)
+    (record,) = parse_yachtautobubbletextinfo_records(data)
+    assert (record["group"], record["bubble_text_key"], record["character_key"]) == (NPC_GROUP, _EILEEN_FIRST_ROW, _EILEEN)
+    assert (record["texts_kr"][0], record["condition"], record["unknown_23"]) == ("Hi", 3, 1)

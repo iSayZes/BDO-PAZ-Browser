@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -16,7 +17,9 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME
+from tests.table_builders import pabr_file
+
+from .parser import FILE_NAME, parse_bossmonsterhpsync_records
 
 _GARMOTH = 23120
 
@@ -56,3 +59,11 @@ def test_bossmonsterhpsyncstaticstatus_bss(spec: Any, hp_sync_result: HandlerRes
 def test_sector_boxes_are_ordered(hp_sync_result: HandlerResult) -> None:
     for r in hp_sync_result.records:
         assert r["min_x"] <= r["max_x"] and r["min_z"] <= r["max_z"]
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_rows(key: str) -> None:
+    rows = b"".join(struct.pack(f"<H{key}4iHI", number, _GARMOTH, -3, -27, -1, -25, 30, 300) for number in (1, 2))
+    records = parse_bossmonsterhpsync_records(pabr_file(struct.pack("<I", 2) + rows))
+    expected = [_GARMOTH, -3, -27, -1, -25, 30, 300]
+    assert [list(record.values()) for record in records] == [[1, *expected], [2, *expected]]

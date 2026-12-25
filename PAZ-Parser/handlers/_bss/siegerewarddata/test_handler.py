@@ -26,21 +26,21 @@ _GRID_BLOCK_AT = 4
 _TIER_GRID_SIZE = 48
 _TIER_SIZE = 24
 _MAJOR_SIZE = 64
-# Slots per Tier Grid tier (medals, plus item), per Tier (three rewards,
+# Slots per tier of the first Tier Grid (four medals, plus item), per Tier (three rewards,
 # medals, plus item) and per Major Rewards (three medals, five release
 # medals, the release win medal, the plus medals and the plus item).
-_GRID_TIER_SLOTS = 2
+_GRID_TIER_SLOTS = 5
 _TIER_SLOTS = 5
 _MAJOR_SLOTS = 3 + RELEASE_MEDAL_COUNT + 3
 
 
 def _declared_slots(source: CaseInput) -> int:
-    """The slots the two block counts give: grids times tiers, tiers, and one Major Rewards each."""
+    """The slots the counts give: the tiers of one grid, the tiers, and one Major Rewards per block."""
     data = source.data
     _medal, grid_count = _BLOCK_HEAD.unpack_from(data, _GRID_BLOCK_AT)
     tier_block_at = _GRID_BLOCK_AT + _BLOCK_HEAD.size + grid_count * _TIER_GRID_SIZE + _MAJOR_SIZE
     _medal, tier_count = _BLOCK_HEAD.unpack_from(data, tier_block_at)
-    return grid_count * GRID_TIERS * _GRID_TIER_SLOTS + tier_count * _TIER_SLOTS + 2 * _MAJOR_SLOTS
+    return GRID_TIERS * _GRID_TIER_SLOTS + tier_count * _TIER_SLOTS + 2 * _MAJOR_SLOTS
 
 
 CASE = HandlerCase(
@@ -55,14 +55,10 @@ CASE = HandlerCase(
         SchemaTest(
             required_keys=[
                 "block",
-                "tier_grid",
                 "tier",
                 "slot",
                 "item_id",
                 "count",
-                "unknown_00",
-                "unknown_08",
-                "unknown_10",
                 "reward",
                 "icon_path",
                 "item_name",
@@ -104,10 +100,10 @@ def test_both_blocks_give_the_same_medal_item(reward_result: HandlerResult) -> N
     assert len(medals) == 1
 
 
-def test_only_grid_block_slots_have_a_tier_grid(reward_result: HandlerResult) -> None:
-    for record in reward_result.records:
-        if record["tier_grid"] is not None:
-            assert record["block"] == GRID_BLOCK, record
+def test_every_tier_grid_repeats_the_first(reward_result: HandlerResult) -> None:
+    """The handler shows the first grid only, so a grid with other values would go unseen."""
+    grid_block, _tier_block = parse_siege_reward_blocks(reward_result.source.data)
+    assert all(grid == grid_block["tier_grids"][0] for grid in grid_block["tier_grids"])
 
 
 def _pabr(values: bytes) -> bytes:
@@ -127,9 +123,9 @@ def test_the_blocks_read_their_grids_tiers_and_major_rewards() -> None:
     grid_block, tier_block = parse_siege_reward_blocks(data)
     assert grid_block["tier_grids"] == [
         {
-            "unknown_00": [0, 1, 2, 3],
-            "unknown_08": [4, 5, 6, 7],
-            "unknown_10": [8, 9, 10, 11],
+            "win_medal_counts": [0, 1, 2, 3],
+            "lose_medal_counts": [4, 5, 6, 7],
+            "release_medal_counts": [8, 9, 10, 11],
             "plus_medal_counts": [12, 13, 14, 15],
             "plus_item_ids": [1, 2, 3, 4],
         }

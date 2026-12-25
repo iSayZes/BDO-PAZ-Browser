@@ -3,9 +3,17 @@
     "fairyFeedKey": "Clé de nourrissage",
     "enchantLevel": "Niveau d'optimisation",
     "feedValue": "Valeur de nourrissage",
-    "equipExp": "EXP d'équipement"
+    "equipExp": "EXP d'équipement",
+    "startStack": "Cumul de départ",
+    "endStack": "Cumul de fin"
+  },
+  "offsetColumns": {
+    "fairyFeedKey": "Clé de nourrissage",
+    "enchantLevel": "Niveau d'optimisation",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
   },
   "meta": {
-    "count": "{count} entrées dans {record_count} enregistrements"
+    "count": "{count} entrées pour {key_count} clés de nourrissage"
   }
 }

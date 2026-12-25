@@ -3,6 +3,7 @@
     "classType": "Type de classe",
     "className": "Classe",
     "level": "Niveau",
+    "requireExp": "EXP jusqu'au niveau suivant",
     "ap": "PA",
     "dp": "PD"
   },

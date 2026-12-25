@@ -1,0 +1,8 @@
+{
+  "columns": {
+    "key": "키"
+  },
+  "meta": {
+    "count": "순차 의뢰 {count}개"
+  }
+}

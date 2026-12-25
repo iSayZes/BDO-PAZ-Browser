@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from _paac.layouts import LAYOUT_1, LAYOUT_5, ChartLayout
+from _paac.layouts import LAYOUT_1, LAYOUT_6, ChartLayout
 from _paac.parser import SHARED_TABLES_NAME, parse_shared_tables
 from _paac.records import shared_element_records
 from tests.framework import HandlerCase, HandlerResult, SchemaTest, case_id, run_case
@@ -45,7 +45,7 @@ def test_every_element_has_an_action_name(result: HandlerResult) -> None:
 _STRINGS = ["", "WAIT", "Ani_Wait"]
 _EMPTY, _WAIT, _ANI_WAIT = range(len(_STRINGS))
 _GROUP_KEY = 0x1234ABCD
-_LAYOUTS = pytest.mark.parametrize("layout", [LAYOUT_5, LAYOUT_1], ids=lambda layout: f"layout{layout.number}")
+_LAYOUTS = pytest.mark.parametrize("layout", [LAYOUT_6, LAYOUT_1], ids=lambda layout: f"layout{layout.number}")
 
 
 def _element(layout: ChartLayout) -> bytes:

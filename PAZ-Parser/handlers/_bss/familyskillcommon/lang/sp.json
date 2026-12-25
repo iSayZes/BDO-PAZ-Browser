@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "section": "Sección",
+    "key": "Clave",
+    "value": "Valor",
+    "text": "Texto"
+  },
+  "sections": {
+    "max_skill_point": "Puntos de habilidad de familia máx.",
+    "level_grades": "Límite de puntos por nivel de personaje",
+    "experiences": "EXP para el siguiente punto",
+    "skill_lines": "Niveles de habilidad, de menor a mayor"
+  },
+  "meta": {
+    "count": "{count} filas"
+  }
+}

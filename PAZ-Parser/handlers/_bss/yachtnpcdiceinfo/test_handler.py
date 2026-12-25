@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -22,7 +23,7 @@ from tests.framework import (
 from _bss.yachthandrank.parser import FILE_NAME as HAND_RANK_FILE
 from _dbss.yachtdicepreset.parser import FILE_NAME as DICE_PRESET_FILE
 
-from .parser import FILE_NAME
+from .parser import FILE_NAME, parse_yachtnpcdiceinfo_records
 
 
 # PABR magic, then the u32 count.
@@ -98,3 +99,21 @@ def test_every_dice_preset_is_in_the_preset_table(yachtnpcdiceinfo_result: Handl
     preset_keys = {row.entry_id for row in parse_bare_u32_offset_rows(load_binary_fixture(_DICE_PRESET_OFFSET_FILE))}
     used = {r["dice_preset_key"] for r in yachtnpcdiceinfo_result.records}
     assert used <= preset_keys, f"dice presets missing from {_DICE_PRESET_OFFSET_FILE}: {sorted(used - preset_keys)}"
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_row(key: str) -> None:
+    row = struct.pack(f"<I{key}IQ2IIBB", _EILEEN_ROW, _EILEEN_NPC, 26, 2, 1, 6, _EILEEN_KNOWLEDGE, 150, 3)
+    data = b"PABR" + struct.pack("<I", 1) + row + struct.pack("<III", 0, 8 + len(row), 0)
+    assert parse_yachtnpcdiceinfo_records(data) == [
+        {
+            "npc_dice_info_key": _EILEEN_ROW,
+            "npc_key": _EILEEN_NPC,
+            "dice_preset_key": 26,
+            "hand_rank_count": 2,
+            "hand_rank_keys": [1, 6],
+            "knowledge_key": _EILEEN_KNOWLEDGE,
+            "deck_limit": 150,
+            "roll_count_max": 3,
+        }
+    ]

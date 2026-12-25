@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -21,7 +22,7 @@ from tests.framework import (
 from tests.offset_rows import offset_row_problems
 
 from _dbss.floatfishingpoint.parser import FILE_NAME as POINT_FILE
-from .parser import DROP_SLOT_COUNT, FILE_NAME, OFFSET_FILE, parse_floatfishingoffset_rows
+from .parser import DROP_SLOT_COUNT, FILE_NAME, OFFSET_FILE, parse_floatfishing_records, parse_floatfishingoffset_rows
 
 
 _COUNT_SIZE = 4
@@ -106,3 +107,26 @@ def test_offset_rows_point_at_their_rows() -> None:
     rows = parse_floatfishingoffset_rows(load_binary_fixture(OFFSET_FILE))
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"))
     assert not problems, problems
+
+
+def _layout_1_row(key: int, rare_drop: int) -> bytes:
+    """A 60-byte Layout 1 row with slot 2 (rare) filled at 100%."""
+    drops = [0] * DROP_SLOT_COUNT
+    rates = [0] * DROP_SLOT_COUNT
+    drops[1], rates[1] = rare_drop, 1_000_000
+    return struct.pack(f"<H28s{DROP_SLOT_COUNT}H{DROP_SLOT_COUNT}I", key, bytes(28), *drops, *rates)
+
+
+def test_layout_1_reads_u16_drop_ids() -> None:
+    (record,) = parse_floatfishing_records(struct.pack("<I", 1) + _layout_1_row(239, 10940))
+
+    assert record["fishing_group_key"] == 239
+    assert record["drop_ids"] == [0, 10940, 0, 0, 0]
+    assert record["drop_rates"] == [0, 1_000_000, 0, 0, 0]
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_floatfishing_records(struct.pack("<I", 1) + _layout_1_row(239, 10940) + b"\x00")

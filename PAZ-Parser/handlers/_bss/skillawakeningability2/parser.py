@@ -5,7 +5,7 @@
          | ability_count x u32 ability_indexes
 
 `ability_indexes` are `skillawakeningability.dbss` ability indexes, in the
-order the Skill Add-on window lists them. Layout 1 in
+order the Skill Add-on window lists them. Layout 2 in
 docs/file-formats/bss/skillawakeningability2_bss.md.
 """
 

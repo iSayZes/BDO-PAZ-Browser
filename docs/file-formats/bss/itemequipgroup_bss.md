@@ -10,18 +10,20 @@ Equipment groups: each group key lists the item IDs of one kind of gear across i
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                 | Bytes | Records  | Row bytes               |
-| ------ | -------------- | -------------------- | ----- | -------- | ----------------------- |
-| 1      | 1500 and later | `itemequipgroup.bss` | 5,784 | 61 Group | 8 to 176, 94 on average |
+| Layout | Clients        | File                 | Bytes | Records  | Row bytes                  |
+| ------ | -------------- | -------------------- | ----- | -------- | -------------------------- |
+| 1      | 1500 and later | `itemequipgroup.bss` | 8,872 | 74 Group | 8 to 1,528, 120 on average |
 
 | Layout | File                 | Known            | Unknown    |
 | ------ | -------------------- | ---------------- | ---------- |
-| 1      | `itemequipgroup.bss` | 5,784 B (100.0%) | 0 B (0.0%) |
+| 1      | `itemequipgroup.bss` | 8,872 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `91ace5d82823`  |
+| 3537   | Layout 1 | `91ace5d82823`  |
 | 3483   | Layout 1 | `91ace5d82823`  |
 | 3482   | Layout 1 | `91ace5d82823`  |
 | 3474   | Layout 1 | `91ace5d82823`  |

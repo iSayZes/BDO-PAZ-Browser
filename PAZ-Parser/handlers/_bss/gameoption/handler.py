@@ -1,4 +1,4 @@
-"""gameoption.bss preview handler: one row per named head and run field, then one per string."""
+"""gameoption.bss preview handler: one row per named head and run field and per open contents group, then one per string."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,6 +12,7 @@ from _common.html import Column, e, error, sort_keys, table
 from _common.item_key import item_key_text
 from _common.lang import handler_text, load_handler_strings
 from _common.pabr_strings import string_at
+from .contents_groups import OpenContentsGroup
 from .parser import FILE_NAME, FieldValue, GameOption, parse_gameoption
 from .runs import RunValue
 
@@ -74,14 +75,27 @@ def _run_record(item: RunValue, strings: tuple[str, ...]) -> dict:
     }
 
 
+def _open_group_record(index: int, group: OpenContentsGroup) -> dict:
+    """The group's decimal key, or its hash in hex when no listed group has it."""
+    return {
+        "offset": group.offset,
+        "sheet": None,
+        "field": f"open_contents_group_key_hashes[{index}]",
+        "value": group.key if group.key is not None else f"0x{group.key_hash:08X}",
+        "text": None,
+    }
+
+
 def _records(option: GameOption) -> list[dict]:
     head = [_head_record(item, option.strings) for item in option.head if not item.field.is_unknown]
     runs = [_run_record(item, option.strings) for item in option.runs if item.field.is_shown]
+    open_groups = option.contents_groups.open_groups if option.contents_groups else ()
+    groups = [_open_group_record(index, group) for index, group in enumerate(open_groups)]
     strings = [
         {"offset": None, "sheet": None, "field": f"strings[{index}]", "value": text, "text": None}
         for index, text in enumerate(option.strings)
     ]
-    return head + runs + strings
+    return head + runs + groups + strings
 
 
 def _offset_text(offset: int | None) -> str:

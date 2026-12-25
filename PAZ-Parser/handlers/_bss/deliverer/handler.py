@@ -45,8 +45,13 @@ class DelivererBssHandler(RowTableHandler):
             Column(labels["type"], sort_key="deliverer_type_name"),
         ]
 
-    def _type_name(self, deliverer_type: int) -> str:
-        """The `CppEnums.DelivererType` name in the UI language, else the number."""
+    def _type_name(self, deliverer_type: int | None) -> str:
+        """The `CppEnums.DelivererType` name in the UI language, else the number.
+
+        Empty for a Layout 1 row, which has no type.
+        """
+        if deliverer_type is None:
+            return ""
         names = load_handler_strings(self.lang, _LANG_DIR)["types"]
         return names.get(str(deliverer_type), str(deliverer_type))
 
@@ -72,5 +77,5 @@ class DelivererBssHandler(RowTableHandler):
             e(f"{record['fee']:,}"),
             e(record["object_file"]) if record["object_file"] else _EMPTY,
             text_list_cell(record["waypoint_names"], _MAX_WAYPOINTS) or _EMPTY,
-            e(record["deliverer_type_name"]),
+            e(record["deliverer_type_name"] or _EMPTY),
         ]

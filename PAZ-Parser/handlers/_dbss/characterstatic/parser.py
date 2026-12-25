@@ -1,6 +1,7 @@
 """`characterstatic.dbss` records, located through `characterstaticoffset.dbss`.
 
-Each offset row points just past a two-byte inline copy of the character ID.
+Each offset row points just past an inline copy of the character ID (a u16, a
+u32 from client 3561 on).
 The payload opens with eight flag bytes and two scripts, then a fixed block of
 character fields, then six strings back to back (Layout 3 shown):
 
@@ -11,7 +12,7 @@ character fields, then six strings back to back (Layout 3 shown):
     | ... | u32 holdable_item_count | u32[] | ... | u32 contents_group_count | u32[]
     | u8 class_type | ... | u32 source_item_id | ... (24 bytes)
 
-Layouts 1 and 2 move the fields and fixed runs (`layouts.py`); a file is read
+The other layouts move the fields and fixed runs (`layouts.py`); a file is read
 with the first layout, in client order, that reads its first records.
 
 Every string is a u64 count and its text: UTF-16LE for the scripts and the
@@ -109,7 +110,7 @@ def _parse_payload(data: bytes, row: PabrOffsetRow, layout: RecordLayout) -> dic
     (action_script, condition_script), pos = _read_strings(data, start + _ACTION_SCRIPT, end, (True, True))
     if pos + layout.character_fields_size > end:
         raise ValueError("record ends inside its character fields")
-    if struct.unpack_from("<H", data, pos + layout.character_id)[0] != character_id:
+    if layout.character_id_format.unpack_from(data, pos + layout.character_id)[0] != character_id:
         raise ValueError("record does not repeat its own ID")
 
     (ai_script, model_path, name_kr, label_kr, title_kr, _voice_bank), voice_end = _read_strings(

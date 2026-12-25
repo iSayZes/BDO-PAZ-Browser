@@ -25,6 +25,8 @@ _EMPTY = "-"
 class WorldmapHouseDecoBssHandler(RowTableHandler):
     file_name = FILE_NAME
     lang_dir = _LANG_DIR
+    # worldmaphousedeco.dbss (`_dbss/worldmaphousedeco/`) shows the same rows from its own layouts.
+    parse_rows = staticmethod(parse_worldmaphousedeco_records)
 
     def companions(self, entry: PazEntry) -> list[str]:
         return [characterstatic_offset_companion(entry.internal_path)]
@@ -45,7 +47,7 @@ class WorldmapHouseDecoBssHandler(RowTableHandler):
                 "name": character_name(record[KEY_FIELD]),
                 "has_character_row": has_character_row(row_ids, record[KEY_FIELD]),
             }
-            for record in parse_worldmaphousedeco_records(data)
+            for record in self.parse_rows(data)
         ]
 
     def cells(self, record: dict) -> list[str]:

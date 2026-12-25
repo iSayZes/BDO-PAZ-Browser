@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "classType": "Class Type",
+    "class": "Class",
+    "maxHp": "Max HP",
+    "maxMp": "Max MP",
+    "hpRegen": "HP Recovery",
+    "mpRegen": "MP Recovery",
+    "attack": "Attack Dice (Melee / Ranged / Magic)",
+    "accuracy": "Accuracy (Melee / Ranged / Magic)",
+    "evasion": "Evasion (Melee / Ranged / Magic)",
+    "hiddenEvasion": "Hidden Evasion (Melee / Ranged / Magic)",
+    "damageReduction": "Damage Reduction (Melee / Ranged / Magic)",
+    "hiddenDamageReduction": "Hidden Damage Reduction (Melee / Ranged / Magic)"
+  },
+  "offsetColumns": {
+    "classType": "Class Type",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} class types"
+  }
+}

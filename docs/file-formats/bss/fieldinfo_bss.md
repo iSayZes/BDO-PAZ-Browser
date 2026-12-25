@@ -21,18 +21,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File            | Bytes  | Records | Row bytes |
 | ------ | -------------- | --------------- | ------ | ------- | --------- |
-| 2      | 2919 and later | `fieldinfo.bss` | 23,620 | 122 Row | 157       |
+| 2      | 2919 and later | `fieldinfo.bss` | 24,504 | 126 Row | 157       |
 | 1      | 1489 to 2308   | `fieldinfo.bss` | 22,156 | 122 Row | 145       |
 
 | Layout | File            | Known             | Unknown        |
 | ------ | --------------- | ----------------- | -------------- |
-| 2      | `fieldinfo.bss` | 22,156 B (93.8%)  | 1,464 B (6.2%) |
+| 2      | `fieldinfo.bss` | 22,992 B (93.8%)  | 1,512 B (6.2%) |
 | 1      | `fieldinfo.bss` | 22,156 B (100.0%) | 0 B (0.0%)     |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 2             | `8153f8969af4`  |
+| 3537   | Layout 2             | `8153f8969af4`  |
 | 3483   | Layout 2             | `8153f8969af4`  |
 | 3482   | Layout 2             | `8153f8969af4`  |
 | 3474   | Layout 2             | `8153f8969af4`  |

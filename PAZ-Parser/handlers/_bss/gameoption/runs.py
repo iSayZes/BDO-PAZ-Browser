@@ -4,7 +4,7 @@ A run is the part of the record one option sheet's loader fills, in the
 loader's read order (`ServantOption`, `EtcOption`, ...). Each field is one
 number, a fixed array, or a counted array whose count is an earlier field of
 the same run. The field lists are in `run_fields.py`; the layout is in
-docs/file-formats/bss/gameoption_bss.md (Layout 6).
+docs/file-formats/bss/gameoption_bss.md.
 """
 
 from __future__ import annotations
@@ -24,7 +24,8 @@ class RunField:
     for a fixed array, or the name of the earlier field that counts the
     elements. `kind` says what the value names: `item` (an item key), `items`
     (item keys), `string` (a string-table index), `buffs` (buff keys packed
-    as `key << 16 | 1`), or `count` (the count of a later field).
+    as `key << 16 | 1`), `flag` (0 or 1), or `count` (the count of a later
+    field).
     """
 
     name: str

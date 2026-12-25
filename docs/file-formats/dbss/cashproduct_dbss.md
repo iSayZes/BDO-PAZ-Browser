@@ -24,18 +24,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes      | Records           | Row bytes                      |
 | ------ | -------------- | ------------------------ | ---------- | ----------------- | ------------------------------ |
-| 1      | 1327 and later | `cashproduct.dbss`       | 30,644,699 | 29,787 Block      | 504 to 1,996, 1,029 on average |
-| 1      | 1327 and later | `cashproductoffset.dbss` | 357,448    | 29,787 Offset Row | 12                             |
+| 1      | 1327 and later | `cashproduct.dbss`       | 31,206,402 | 30,289 Block      | 506 to 1,998, 1,030 on average |
+| 1      | 1327 and later | `cashproductoffset.dbss` | 363,472    | 30,289 Offset Row | 12                             |
 
 | Layout | File                     | Known              | Unknown              |
 | ------ | ------------------------ | ------------------ | -------------------- |
-| 1      | `cashproduct.dbss`       | 1,327,126 B (4.3%) | 29,317,573 B (95.7%) |
-| 1      | `cashproductoffset.dbss` | 357,448 B (100.0%) | 0 B (0.0%)           |
+| 1      | `cashproduct.dbss`       | 1,351,354 B (4.3%) | 29,855,048 B (95.7%) |
+| 1      | `cashproductoffset.dbss` | 363,472 B (100.0%) | 0 B (0.0%)           |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `1091996cad2e`  |
+| 3537   | Layout 1             | `1091996cad2e`  |
 | 3483   | Layout 1             | `1091996cad2e`  |
 | 3482   | Layout 1             | `1091996cad2e`  |
 | 3474   | Layout 1             | `1091996cad2e`  |

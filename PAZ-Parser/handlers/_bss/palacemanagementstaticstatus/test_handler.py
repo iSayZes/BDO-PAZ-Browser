@@ -26,8 +26,12 @@ from .parser import MANUFACTURE, PRODUCTION, parse_palace_records
 
 _U32 = struct.Struct("<I")
 _BOARD_GROUPS_AT = 4
-# u16 key, three u32 string indexes, u8 type, u16 NPC, u16 dialog index, then the u32 board count.
-_GROUP_HEAD_SIZE = 19
+# u16 key, three u32 string indexes, u8 type, the NPC (u32 in Layout 2, u16 in Layout 1),
+# u16 dialog index, then the u32 board count.
+_WIDE_GROUP_HEAD_SIZE = 21
+_NARROW_GROUP_HEAD_SIZE = 19
+# From the start of a group to its NPC.
+_GROUP_NPC_AT = 15
 _BOARD_REF_SIZE = 3
 # u16 key, u32 name index, then the u32 item count.
 _BOARD_HEAD_SIZE = 6
@@ -41,9 +45,12 @@ _YEONGMAN = 62114
 def _skip_groups(data: bytes) -> int:
     (count,) = _U32.unpack_from(data, _BOARD_GROUPS_AT)
     offset = _BOARD_GROUPS_AT + _U32.size
+    # The first group is board group 1. As a u16 its NPC shares these four bytes with the dialog index.
+    (npc,) = _U32.unpack_from(data, offset + _GROUP_NPC_AT)
+    head_size = _WIDE_GROUP_HEAD_SIZE if npc == _YEONGMAN else _NARROW_GROUP_HEAD_SIZE
     for _ in range(count):
-        (board_count,) = _U32.unpack_from(data, offset + _GROUP_HEAD_SIZE)
-        offset += _GROUP_HEAD_SIZE + _U32.size + board_count * _BOARD_REF_SIZE
+        (board_count,) = _U32.unpack_from(data, offset + head_size)
+        offset += head_size + _U32.size + board_count * _BOARD_REF_SIZE
     return offset
 
 
@@ -144,8 +151,8 @@ def _pabr(values: bytes, strings: list[str]) -> bytes:
     return b"PABR" + values + table + _U32.pack(table_start) + _U32.pack(0)
 
 
-def _group(board_key: int, group_type: int = PRODUCTION) -> bytes:
-    head = struct.pack("<HIIIBHHI", 1, 0, 1, 2, group_type, _YEONGMAN, 1, 1)
+def _group(board_key: int, group_type: int = PRODUCTION, key: str = "I") -> bytes:
+    head = struct.pack(f"<HIIIB{key}HI", 1, 0, 1, 2, group_type, _YEONGMAN, 1, 1)
     return _U32.pack(1) + head + struct.pack("<HB", board_key, 1)
 
 
@@ -154,12 +161,14 @@ _NATIONS = _U32.pack(1) + struct.pack("<IH", 4, 50)
 _STRINGS = ["경회루", "Combine_Etc_PalaceManagement_NodePopUpImg_22", "", "자시문", "NA"]
 
 
-def test_a_group_reads_its_board_items_and_the_tail() -> None:
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_a_group_reads_its_board_items_and_the_tail(key: str) -> None:
     production = _U32.pack(1) + struct.pack("<HII", 1, 3, 1) + struct.pack("<HII", 0, _FULL_CHANCE, 44894)
     manufacture = _U32.pack(0)
-    data = _pabr(_group(1) + production + manufacture + _SETTINGS + _NATIONS, _STRINGS)
+    data = _pabr(_group(1, key=key) + production + manufacture + _SETTINGS + _NATIONS, _STRINGS)
     (record,) = parse_palace_records(data)
     assert record["board_group_name_kr"] == "경회루"
+    assert (record["npc_character_key"], record["npc_dialog_index"]) == (_YEONGMAN, 1)
     assert record["board_name_kr"] == "자시문"
     assert (record["board_key"], record["unknown_02"], record["probability"], record["exchange_key"]) == (1, 1, _FULL_CHANCE, 44894)
     assert record["unknown_manufacture_boards_08"] == 1420

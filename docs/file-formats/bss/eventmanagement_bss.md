@@ -21,14 +21,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                  | Bytes   | Records                           | Row bytes                   |
 | ------ | ------------- | --------------------- | ------- | --------------------------------- | --------------------------- |
-| 4      | 805 and later | `eventmanagement.bss` | 498,255 | 1,386 Event Row, 517 Contents Row | 15                          |
+| 4      | 805 and later | `eventmanagement.bss` | 531,810 | 1,455 Event Row, 523 Contents Row | 15                          |
 | 3      | 652 to 794    | `eventmanagement.bss` | 71,930  | 128 Event Row, 85 Contents Row    | 165 to 529, 488 on average  |
 | 2      | 526 to 643    | `eventmanagement.bss` | 7,033   | 13 Event Row, 43 Contents Row     | 62 to 1,324, 111 on average |
 | 1      | 435 to 521    | `eventmanagement.bss` | 6,196   | 14 Event Row, 33 Contents Row     | 64 to 1,326, 116 on average |
 
 | Layout | File                  | Known             | Unknown        |
 | ------ | --------------------- | ----------------- | -------------- |
-| 4      | `eventmanagement.bss` | 496,869 B (99.7%) | 1,386 B (0.3%) |
+| 4      | `eventmanagement.bss` | 530,355 B (99.7%) | 1,455 B (0.3%) |
 | 3      | `eventmanagement.bss` | 71,802 B (99.8%)  | 128 B (0.2%)   |
 | 2      | `eventmanagement.bss` | 7,020 B (99.8%)   | 13 B (0.2%)    |
 | 1      | `eventmanagement.bss` | 6,182 B (99.8%)   | 14 B (0.2%)    |
@@ -37,6 +37,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 4 | `842ab8c748f9`  |
+| 3537   | Layout 4 | `842ab8c748f9`  |
 | 3483   | Layout 4 | `842ab8c748f9`  |
 | 3482   | Layout 4 | `842ab8c748f9`  |
 | 3474   | Layout 4 | `842ab8c748f9`  |

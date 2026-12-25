@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -20,7 +21,12 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from .parser import FILE_NAME, OFFSET_FILE, parse_personalmonsterpositionoffset_rows
+from .parser import (
+    FILE_NAME,
+    OFFSET_FILE,
+    parse_personalmonsterposition_records,
+    parse_personalmonsterpositionoffset_rows,
+)
 
 
 _COUNT_SIZE = 4
@@ -99,3 +105,23 @@ def test_offset_rows_point_at_their_rows() -> None:
     rows = parse_personalmonsterpositionoffset_rows(load_binary_fixture(OFFSET_FILE))
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<I"))
     assert not problems, problems
+
+
+def _layout_1_row(position_index: int) -> bytes:
+    """A 20-byte Layout 1 row: no unknown_14."""
+    return struct.pack("<Iffff", position_index, 1.0, 2.0, 3.0, 5000.0)
+
+
+def test_layout_1_rows_have_no_unknown_14() -> None:
+    (record,) = parse_personalmonsterposition_records(struct.pack("<I", 1) + _layout_1_row(1))
+
+    assert record == {
+        "position_index": 1, "x": 1.0, "y": 2.0, "z": 3.0, "spawn_distance": 5000.0, "unknown_14": None,
+    }
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_personalmonsterposition_records(struct.pack("<I", 1) + _layout_1_row(1) + b"\x00")

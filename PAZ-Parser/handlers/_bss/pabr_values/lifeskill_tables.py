@@ -9,9 +9,15 @@ of the same batch has a list per life skill and its own handler
 
 from __future__ import annotations
 
-from .layout import RowCount, ValueField, ValueTable
+from dataclasses import replace
+
+from _common.client_versions import ClientRange
+from .layout import RowCount, ValueField, ValueTable, without_fields
 from .lifeskill_names import discard_grade_text, fishing_level_text
 
+
+# A u32 from Layout 2, a u16 in Layout 1 (icefisingstaticstatus_bss.md).
+_REWARD_DROP_GROUP = ValueField("reward_drop_group", "I", "rewardDropGroup")
 
 ICE_FISHING_FIELDS: tuple[ValueField, ...] = (
     ValueField("mini_game_group", "H", "miniGameGroup"),
@@ -33,12 +39,33 @@ ICE_FISHING_FIELDS: tuple[ValueField, ...] = (
     ValueField("random_fish_speed", "I", "randomFishSpeed"),
     ValueField("player_move_speed", "I", "playerMoveSpeed"),
     ValueField("endurance_decrease", "I", "enduranceDecrease"),
-    ValueField("reward_drop_group", "I", "rewardDropGroup"),
+    _REWARD_DROP_GROUP,
+)
+
+
+def _ice_fishing(fields: tuple[ValueField, ...], clients: ClientRange) -> ValueTable:
+    return ValueTable(
+        "icefisingstaticstatus.bss",
+        fields,
+        RowCount.COUNTED,
+        count_key="miniGameGroups",
+        clients=(clients,),
+    )
+
+
+_ICE_FISHING = replace(
+    _ice_fishing(ICE_FISHING_FIELDS, ClientRange(2726)),
+    older_layouts=(
+        _ice_fishing(
+            (*without_fields(ICE_FISHING_FIELDS, _REWARD_DROP_GROUP.name), replace(_REWARD_DROP_GROUP, fmt="H")),
+            ClientRange(1784, 2717),
+        ),
+    ),
 )
 
 
 LIFE_SKILL_TABLES: tuple[ValueTable, ...] = (
-    ValueTable("icefisingstaticstatus.bss", ICE_FISHING_FIELDS, RowCount.COUNTED, count_key="miniGameGroups"),
+    _ICE_FISHING,
     ValueTable(
         "discardfish.bss",
         (

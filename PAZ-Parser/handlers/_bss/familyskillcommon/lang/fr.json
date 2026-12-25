@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "section": "Section",
+    "key": "Clé",
+    "value": "Valeur",
+    "text": "Texte"
+  },
+  "sections": {
+    "max_skill_point": "Points de compétence de famille max.",
+    "level_grades": "Plafond de points par niveau de personnage",
+    "experiences": "EXP pour le point suivant",
+    "skill_lines": "Niveaux de compétence, du plus bas au plus haut"
+  },
+  "meta": {
+    "count": "{count} lignes"
+  }
+}

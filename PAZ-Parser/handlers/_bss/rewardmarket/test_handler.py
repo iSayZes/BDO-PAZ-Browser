@@ -69,8 +69,9 @@ def test_trade_keys_are_unique() -> None:
     assert len(keys) == len(set(keys))
 
 
-def test_parse_reads_the_rewards() -> None:
-    row = struct.pack("<HI11s", 3, 9779, b"\0" * 11) + struct.pack("<I", 2) + struct.pack("<IQIQ", 1000131, 1, 1000692, 2)
+@pytest.mark.parametrize("unknown_06_size", [13, 11], ids=["layout 2", "layout 1"])
+def test_parse_reads_the_rewards(unknown_06_size: int) -> None:
+    row = struct.pack("<HI", 3, 9779) + bytes(unknown_06_size) + struct.pack("<I", 2) + struct.pack("<IQIQ", 1000131, 1, 1000692, 2)
     body = struct.pack("<I", 1) + row
     data = b"PABR" + body + struct.pack("<III", 0, 4 + len(body), 0)
 

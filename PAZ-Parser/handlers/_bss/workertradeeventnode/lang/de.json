@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "nodeKey": "Postenschlüssel",
+    "node": "Posten",
+    "events": "Ereignisse"
+  },
+  "meta": {
+    "count": "{count} Posten mit Handelsereignissen"
+  }
+}

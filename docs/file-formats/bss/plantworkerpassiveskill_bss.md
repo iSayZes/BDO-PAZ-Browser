@@ -11,18 +11,20 @@ Worker passive skill table. The file stores passive skill IDs, inline Korean fal
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                          | Bytes  | Records         | Row bytes               |
-| ------ | -------------- | ----------------------------- | ------ | --------------- | ----------------------- |
-| 1      | 1280 and later | `plantworkerpassiveskill.bss` | 13,294 | 72 Skill Record | 56 to 72, 56 on average |
+| Layout | Clients        | File                          | Bytes | Records         | Row bytes               |
+| ------ | -------------- | ----------------------------- | ----- | --------------- | ----------------------- |
+| 1      | 1280 and later | `plantworkerpassiveskill.bss` | 7,469 | 42 Skill Record | 56 to 72, 56 on average |
 
-| Layout | File                          | Known            | Unknown      |
-| ------ | ----------------------------- | ---------------- | ------------ |
-| 1      | `plantworkerpassiveskill.bss` | 12,702 B (95.5%) | 592 B (4.5%) |
+| Layout | File                          | Known           | Unknown      |
+| ------ | ----------------------------- | --------------- | ------------ |
+| 1      | `plantworkerpassiveskill.bss` | 7,117 B (95.3%) | 352 B (4.7%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `0957d8a3a4a0`  |
+| 3537   | Layout 1             | `0957d8a3a4a0`  |
 | 3483   | Layout 1             | `0957d8a3a4a0`  |
 | 3482   | Layout 1             | `0957d8a3a4a0`  |
 | 3474   | Layout 1             | `0957d8a3a4a0`  |

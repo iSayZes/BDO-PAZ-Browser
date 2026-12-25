@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "categoryKey": "Clé de catégorie",
+    "name": "Nom"
+  },
+  "offsetColumns": {
+    "categoryKey": "Clé de catégorie",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} catégories"
+  }
+}

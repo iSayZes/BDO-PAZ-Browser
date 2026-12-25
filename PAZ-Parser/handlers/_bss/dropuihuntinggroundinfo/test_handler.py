@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -23,6 +24,7 @@ from _common import tribe_labels
 from _bss.dropuihuntinggroundinfo.parser import (
     build_character_hunting_ground_index,
     build_hunting_ground_name_kr_index,
+    parse_hunting_ground_records,
 )
 from _bss.dropuimaincategoryinfo.parser import parse_territory_keys
 from _common.tribe_labels import TRIBE_LABELS, tribe_label, tribe_text
@@ -206,3 +208,16 @@ def test_tribe_text_without_label_shows_enum_name(monkeypatch: pytest.MonkeyPatc
 
 def test_tribe_text_outside_the_enum_is_the_value() -> None:
     assert tribe_text(max(TRIBE_LABELS) + 1) == str(max(TRIBE_LABELS) + 1)
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_monster_key_widths_read_the_same_row(key: str) -> None:
+    lists = struct.pack("<IIIII", 1, 2, 1, 3, 0) + struct.pack(f"<I2{key}", 2, 20001, 20002) + bytes(4 * 4)
+    tail = struct.pack("<IHI", 1, 88, 0) + struct.pack("<3fffIffIIB", 1, 2, 3, 100, 200, 435, 300, 400, 0, 0, 1)
+    body = b"PABR" + struct.pack("<I", 1) + lists + tail
+    name = "신전".encode("utf-16-le")
+    data = body + struct.pack("<IBI", 1, 1, len(name)) + name + struct.pack("<II", len(body), 0)
+
+    (record,) = parse_hunting_ground_records(data)
+    assert (record["key"], record["name_kr"], record["monster_ids"]) == (1, "신전", [20001, 20002])
+    assert (record["region_keys"], record["node_key"], record["tribe_type"]) == ([88], 435, 1)

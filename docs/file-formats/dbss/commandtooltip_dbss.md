@@ -19,15 +19,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                        | Bytes     | Records          | Row bytes                   |
 | ------ | -------------- | --------------------------- | --------- | ---------------- | --------------------------- |
-| 2      | 1529 and later | `commandtooltip.dbss`       | 3,865,388 | 7,663 Row        | 36 to 2,614, 504 on average |
-| 2      | 1529 and later | `commandtooltipoffset.dbss` | 91,976    | 7,663 Offset Row | 12                          |
+| 2      | 1529 and later | `commandtooltip.dbss`       | 3,887,700 | 7,716 Row        | 36 to 2,614, 504 on average |
+| 2      | 1529 and later | `commandtooltipoffset.dbss` | 92,612    | 7,716 Offset Row | 12                          |
 | 1      | 1239 to 1524   | `commandtooltip.dbss`       | 1,001,964 | 5,289 Row        | 22 to 1,036, 189 on average |
 | 1      | 1239 to 1524   | `commandtooltipoffset.dbss` | 63,488    | 5,289 Offset Row | 12                          |
 
 | Layout | File                        | Known               | Unknown         |
 | ------ | --------------------------- | ------------------- | --------------- |
-| 2      | `commandtooltip.dbss`       | 3,834,736 B (99.2%) | 30,652 B (0.8%) |
-| 2      | `commandtooltipoffset.dbss` | 91,976 B (100.0%)   | 0 B (0.0%)      |
+| 2      | `commandtooltip.dbss`       | 3,856,836 B (99.2%) | 30,864 B (0.8%) |
+| 2      | `commandtooltipoffset.dbss` | 92,612 B (100.0%)   | 0 B (0.0%)      |
 | 1      | `commandtooltip.dbss`       | 980,808 B (97.9%)   | 21,156 B (2.1%) |
 | 1      | `commandtooltipoffset.dbss` | 63,488 B (100.0%)   | 0 B (0.0%)      |
 
@@ -35,6 +35,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 2             | `866eb676fec0`  |
+| 3537   | Layout 2             | `866eb676fec0`  |
 | 3483   | Layout 2             | `866eb676fec0`  |
 | 3482   | Layout 2             | `866eb676fec0`  |
 | 3474   | Layout 2             | `866eb676fec0`  |
@@ -622,9 +624,9 @@ set.
   rows have no `console_command_kr`.
 - On client 3483, 5,726 `pc_command_kr` and 5,623 `console_command_kr`
   texts hold a `{KeyBind:...}` placeholder.
-- Client 1784 also has `simplecommandtooltip.dbss` and its offset file
-  (sheet `SimpleCommandTooltip_Table`, columns `skillKey` and `Tooltip`);
-  client 3483 has neither.
+- Clients 1230 to 2250 also have
+  [`simplecommandtooltip.dbss`](simplecommandtooltip_dbss.md), a shorter text
+  per skill.
 - Client 1230, the first test client with the file, fits neither layout:
   its first row breaks at `pc_command_kr` (`+0x10` in the file).
 

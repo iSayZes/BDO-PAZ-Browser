@@ -31,8 +31,9 @@ from tests.itemenchant_split import ITEM_ENCHANT_OFFSET_FILE, SplitFiles, offset
 from tests.offset_rows import offset_row_problems
 
 from _common.pabr_offset import PabrOffsetRow
+from _common.client_versions import parse_with_layouts
 from _dbss.itemenchant.parser import parse_itemenchant_records
-from .layout import read_block
+from .layout import LAYOUTS, BackendLayout, read_block
 from .parser import FILE_NAME, KEY_FROM_END, OFFSET_FILE, parse_itemenchantbackend_records
 
 
@@ -123,8 +124,10 @@ def test_records_hold_the_itemenchant_crystal_group(files: SplitFiles) -> None:
 
 
 def test_every_block_walks_to_its_key(files: SplitFiles) -> None:
-    for row in files.back_rows:
-        assert read_block(files.back, row.offset, row.offset + row.size).key == row.entry_id
+    def keys(layout: BackendLayout) -> list[int]:
+        return [read_block(files.back, row.offset, row.offset + row.size, layout).key for row in files.back_rows]
+
+    assert parse_with_layouts(LAYOUTS, FILE_NAME, keys) == [row.entry_id for row in files.back_rows]
 
 
 def test_records_hold_the_connect_ui_window(files: SplitFiles) -> None:

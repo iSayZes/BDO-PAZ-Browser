@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "index": "인덱스",
+    "effect": "효과",
+    "description": "설명",
+    "condition": "조건",
+    "skill": "기술"
+  },
+  "offsetColumns": {
+    "index": "인덱스",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "팀 효과 {count}개"
+  }
+}

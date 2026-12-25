@@ -15,16 +15,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes  | Records     | Row bytes |
 | ------ | -------------- | ------------------------------- | ------ | ----------- | --------- |
-| 1      | 1246 and later | `itemexchangetoclassmapkey.bss` | 36,188 | 4,521 Entry | 8         |
+| 1      | 1246 and later | `itemexchangetoclassmapkey.bss` | 36,516 | 4,562 Entry | 8         |
 
 | Layout | File                            | Known             | Unknown    |
 | ------ | ------------------------------- | ----------------- | ---------- |
-| 1      | `itemexchangetoclassmapkey.bss` | 36,188 B (100.0%) | 0 B (0.0%) |
+| 1      | `itemexchangetoclassmapkey.bss` | 36,516 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `d039106c9532`  |
+| 3537   | Layout 1 | `d039106c9532`  |
 | 3483   | Layout 1 | `d039106c9532`  |
 | 3482   | Layout 1 | `d039106c9532`  |
 | 3474   | Layout 1 | `d039106c9532`  |

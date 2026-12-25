@@ -7,6 +7,8 @@ from typing import Any
 import pytest
 
 from _bss.barter.group_lists import GROUP_COUNT_OFFSET
+from _bss.barter.exchange import EXCHANGE
+from bdo_preview import set_handler_client
 from _bss.barter.sub_group import SUB_GROUP_FILE
 from _bss.bartersubgroup.parser import parse_bartersubgroup_records
 from _common.binary import u32
@@ -141,8 +143,9 @@ def test_a_minimal_file_parses() -> None:
 
 
 def test_a_missing_material_list_is_rejected() -> None:
+    # Two zero entries: one would read as an older layout's entry plus an empty material list.
     with pytest.raises(ValueError, match="runs past the string table"):
-        parse_barter_normal_records(_file([1]))
+        parse_barter_normal_records(_file([2]))
 
 
 def test_a_region_head_past_the_string_table_is_rejected() -> None:
@@ -157,3 +160,35 @@ def test_lists_that_miss_the_string_table_are_rejected() -> None:
     data = _file([1], [1])
     with pytest.raises(ValueError, match="string table starts"):
         parse_barter_normal_records(_file([1], [1], table_start=len(data) - 12 + _U32_SIZE))
+
+
+def _layout_file(trade: list[bytes], material: list[bytes]) -> bytes:
+    """One region (key 1) per list, holding the given entries."""
+    body = b""
+    for entries in (trade, material):
+        body += (1).to_bytes(4, "little") + (1).to_bytes(2, "little") + len(entries).to_bytes(4, "little")
+        body += b"".join(entries)
+    return b"PABR" + body + (0).to_bytes(4, "little") + (4 + len(body)).to_bytes(4, "little") + bytes(4)
+
+
+def _entry(sub_group: int, category: bytes) -> bytes:
+    return (1).to_bytes(2, "little") + bytes(4) + bytes(EXCHANGE.size) + sub_group.to_bytes(4, "little") + category
+
+
+def test_layout_2_holds_the_category_number_in_one_byte() -> None:
+    records = parse_barter_normal_records(_layout_file([_entry(0, b"\x03"), _entry(12, b"\x08")], [_entry(0, b"\x08")]))
+    assert [(r["slot"], r["barter_sub_group"], r["barter_category"], r["barter_categories"]) for r in records] == [
+        (1, 0, 3, [3]), (2, 12, 8, [8]), (1, 0, 8, [8]),
+    ]
+
+
+def test_layout_1_has_no_category() -> None:
+    records = parse_barter_normal_records(_layout_file([_entry(0, b""), _entry(12, b"")], [_entry(0, b"")]))
+    assert [(r["barter_sub_group"], r["barter_category"]) for r in records] == [(0, None), (12, None), (0, None)]
+
+
+def test_client_1784_tries_layout_2_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 3: .*; Layout 1: "):
+        parse_barter_normal_records(_file([2]))

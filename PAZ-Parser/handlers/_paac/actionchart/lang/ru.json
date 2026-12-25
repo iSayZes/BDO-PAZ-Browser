@@ -6,7 +6,8 @@
     "animation": "Анимация",
     "skill": "Навык",
     "staminaCost": "Расход выносливости",
-    "staminaUse": "Тип расхода выносливости"
+    "staminaUse": "Тип расхода выносливости",
+    "transitions": "Переходы"
   },
   "meta": {
     "count": "Действий: {count}"
@@ -18,5 +19,9 @@
     "3": "Стоп",
     "4": "Сброс",
     "5": "Нет"
+  },
+  "conditions": {
+    "questState": "Задание {quest} состояние {operator} {value}",
+    "questInProgress": "Задание {quest} в процессе"
   }
 }

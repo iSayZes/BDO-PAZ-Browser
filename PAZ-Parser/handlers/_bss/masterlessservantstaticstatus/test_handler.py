@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -16,6 +17,7 @@ from tests.framework import (
 )
 
 from _bss.masterlessservantstaticstatus.parser import parse_masterlessservantstaticstatus_records
+from tests.table_builders import pabr_file
 
 
 # PABR magic, then the u32 record count.
@@ -62,3 +64,10 @@ def test_every_row_is_the_travelers_horse(masterless_result: HandlerResult) -> N
 def test_bad_magic_raises() -> None:
     with pytest.raises(ValueError):
         parse_masterlessservantstaticstatus_records(b"XXXX" + bytes(16))
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_rows(key: str) -> None:
+    rows = struct.pack(f"<III{key}", 1, 2, 3, _TRAVELERS_HORSE) + struct.pack(f"<III{key}", 4, 5, 6, _TRAVELERS_HORSE)
+    records = parse_masterlessservantstaticstatus_records(pabr_file(struct.pack("<I", 2) + rows))
+    assert [list(record.values()) for record in records] == [[_TRAVELERS_HORSE, 1, 2, 3], [_TRAVELERS_HORSE, 4, 5, 6]]

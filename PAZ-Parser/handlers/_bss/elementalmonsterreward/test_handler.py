@@ -93,3 +93,16 @@ def test_rank_labels_follow_the_window() -> None:
     assert rank_label(1, None, "#{rank}") == "#1"
     assert rank_label(5, 1, "#{rank}") == "#2 ~ #5"
     assert rank_label(50, None, "#{rank}") == "~ #50"
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 4", "layout 3"])
+def test_both_key_widths_read_the_same_rewards(key: str) -> None:
+    item = struct.pack("<I4xq", 790001, 1)
+    ranked = struct.pack(f"<{key}IIQ", _GOLDEN_PIG_KING, 1, _FIRST_RANK, 1) + item + struct.pack("<Q", 1) + item
+    unranked = struct.pack(f"<{key}IQ", 24562, 0, 0)
+    tables = parse_elementalmonsterreward(struct.pack("<I", 1) + ranked + struct.pack("<I", 1) + unranked)
+    rewards = [{"item_key": 790001, "count": 1}]
+    assert [r["character_key"] for r in (*tables.records, *tables.part2_records)] == [_GOLDEN_PIG_KING, 24562]
+    assert tables.records[0]["rank_tiers"] == [{"rank": _FIRST_RANK, "reward_count": 1, "rewards": rewards}]
+    assert tables.records[0]["base_rewards"] == rewards
+    assert tables.part2_records[0]["rank_tiers"] == tables.part2_records[0]["base_rewards"] == []

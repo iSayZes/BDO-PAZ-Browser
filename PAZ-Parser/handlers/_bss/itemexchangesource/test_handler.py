@@ -115,13 +115,17 @@ def _row(
     key_dup: int | None = None,
     list_count: int = 0,
     hashes: tuple[int, ...] = (),
+    key_format: str = "I",
+    character_format: str = "I",
 ) -> bytes:
-    head = struct.pack("<IIBB36xI", key, key if key_dup is None else key_dup, 0, 5, len(materials))
+    """A Layout 3 row, with `character_format` "H" a Layout 2 row, and with `key_format` "H" as well a Layout 1 row."""
+    keys = key_format * 2
+    head = struct.pack(f"<{keys}BB36xI", key, key if key_dup is None else key_dup, 0, 5, len(materials))
     body = b"".join(struct.pack("<IQ", item_key, count) for item_key, count in materials)
     source = body[:12] if materials else bytes(12)
-    # product_category 5, 750,000 ms, drop group 5026, no luck group, no
-    # character, icon 1, description 2, no detail description, animation 4.
-    middle = struct.pack("<B12xQhIIHIII60xBiI", 5, 750_000, 0, 5026, 0, 0, 1, 2, 0, 4, -1, list_count)
+    # product_category 5, 750,000 ms, drop group 5026, no luck group,
+    # character 9097, icon 1, description 2, no detail description, animation 4.
+    middle = struct.pack(f"<B12xQh{keys}{character_format}III60xBiI", 5, 750_000, 0, 5026, 0, 9097, 1, 2, 0, 4, -1, list_count)
     slots = struct.pack(f"<{list_count}H", *([0] * list_count))
     tail = struct.pack("<HHiiI", 0, 5001, 0, -1, len(hashes)) + struct.pack(f"<{len(hashes)}I", *hashes)
     return head + body + source + middle + slots + tail + struct.pack("<I", 0)
@@ -148,6 +152,7 @@ def test_parser_reads_materials_lists_and_strings() -> None:
     first = rows[0]
     assert first.materials == (Material(4077, 5), Material(10 << 24 | 14917, 1))
     assert (first.product_category, first.product_time, first.product_drop_key) == (5, 750_000, 5026)
+    assert first.craft_character_key == 9097
     assert (first.icon_path, first.description_kr, first.detail_description_kr) == (
         "New_Icon/03_ETC/gold.dds", "아스웰 장검", "",
     )
@@ -155,6 +160,26 @@ def test_parser_reads_materials_lists_and_strings() -> None:
     assert first.unknown_list == (0, 0)
     assert first.contents_group_hashes == (7, 8)
     assert rows[1].materials == ()
+
+
+@pytest.mark.parametrize(("key_format", "character_format"), [("I", "H"), ("H", "H")], ids=["layout 2", "layout 1"])
+def test_parser_reads_the_rows_of_older_layouts(key_format: str, character_format: str) -> None:
+    data = _file(
+        [
+            _row(5026, [(4077, 5)], list_count=2, key_format=key_format, character_format=character_format),
+            _row(42356, [], key_format=key_format, character_format=character_format),
+        ],
+        _STRINGS,
+    )
+
+    rows = parse_itemexchangesource_records(data)
+
+    assert [row.key for row in rows] == [5026, 42356]
+    first = rows[0]
+    assert first.materials == (Material(4077, 5),)
+    assert (first.product_drop_key, first.luck_drop_key, first.craft_character_key) == (5026, 0, 9097)
+    assert (first.icon_path, first.description_kr) == ("New_Icon/03_ETC/gold.dds", "아스웰 장검")
+    assert (first.unknown_list, first.repeat_group_key) == ((0, 0), 5001)
 
 
 def test_parser_rejects_a_key_dup_that_differs() -> None:

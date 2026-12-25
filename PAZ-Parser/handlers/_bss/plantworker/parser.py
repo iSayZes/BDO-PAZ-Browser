@@ -1,76 +1,81 @@
+"""`plantworker.bss`: the workers with their stats, icon and next grade.
+
+    PABR | u32 count | count x row | string table | u32 table_start | u32 0
+    row: worker_id | next_worker_id | u16 unknown_04 | grade_class | unknown_0a
+         | u32 move_speed | u32 stamina | u32 luck | u8 unknown_1a | u32 icon_index
+         | bytes unknown_1f | u32 base_work_speed | bytes unknown_173
+
+`icon_index` indexes the string table. The worker IDs are u32 in Layout 3
+(client 3561 on, a 916-byte row) and u16 in Layout 2 (clients 2726 to 3537,
+912 bytes). Layout 1 (clients 805 to 2138, 707 bytes) also stores
+`grade_class` and `unknown_0a` as u16 and has shorter unknown blocks. The two
+unknown blocks are skipped. Layouts in docs/file-formats/bss/plantworker_bss.md.
+"""
+
 from __future__ import annotations
 
-from _common.binary import u16, u32
+import struct
+from dataclasses import dataclass
+
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.pabr_strings import fixed_row_offsets, read_string_table
 
 
-_MAGIC = b"PABR"
-_HEADER_SIZE = 8
-_RECORD_START = 8
-_RECORD_SIZE = 0x390
-_ICON_COUNT_SIZE = 4
+FILE_NAME = "plantworker.bss"
 
 
-def _read_icon_paths(data: bytes, offset: int) -> list[str]:
-    if offset + _ICON_COUNT_SIZE > len(data):
-        return []
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Worker Record shape. `number` is its Layout N in the doc."""
 
-    count = u32(data, offset)
-    pos = offset + _ICON_COUNT_SIZE
-    paths: list[str] = []
+    number: int
+    row: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
 
-    for _ in range(count):
-        if pos + 4 > len(data):
-            break
 
-        size = u32(data, pos)
-        if (size == 0 or pos + 4 + size > len(data)) and data[pos] == 0:
-            pos += 1
-            size = u32(data, pos)
-        pos += 4
-        end = pos + size
-        if end > len(data):
-            break
-
-        raw = data[pos:end]
-        pos = end
-        paths.append(raw.rstrip(b"\x00").decode("utf-8", errors="replace"))
-
-    return paths
+# Newest first. Client 2726 widened grade_class and unknown_0a and both unknown blocks, client 3561 the worker IDs.
+LAYOUTS = (
+    RowLayout(3, struct.Struct("<IIHIIIIIBI336xI541x"), (ClientRange(3561),)),
+    RowLayout(2, struct.Struct("<HHHIIIIIBI336xI541x"), (ClientRange(2726, 3537),)),
+    RowLayout(1, struct.Struct("<HHHHHIIIBI256xI420x"), (ClientRange(805, 2138),)),
+)
 
 
 def parse_plantworker_records(data: bytes) -> list[dict]:
-    if len(data) < _HEADER_SIZE:
-        return []
+    """Every worker in file order, read with the first layout, in client
+    order, whose rows end where the string table starts.
 
-    if data[:4] != _MAGIC:
-        raise ValueError("plantworker.bss has invalid magic.")
+    Raises ValueError on a bad magic, an icon index past the string table, or
+    when no layout fits.
+    """
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout.row))
 
-    count = u32(data, 4)
-    records_end = _RECORD_START + count * _RECORD_SIZE
-    if records_end > len(data):
-        count = max(0, (len(data) - _RECORD_START) // _RECORD_SIZE)
-        records_end = _RECORD_START + count * _RECORD_SIZE
 
-    icon_paths = _read_icon_paths(data, records_end)
+def _read_rows(data: bytes, row: struct.Struct) -> list[dict]:
+    offsets = fixed_row_offsets(data, row.size, FILE_NAME)
+    icon_paths = [path.rstrip("\x00") for path in read_string_table(data)]
+    return [_read_row(slot, row.unpack_from(data, pos), icon_paths) for slot, pos in enumerate(offsets)]
 
-    records: list[dict] = []
-    for slot in range(count):
-        pos = _RECORD_START + slot * _RECORD_SIZE
-        icon_index = u32(data, pos + 0x1B)
-        icon_path = icon_paths[icon_index] if icon_index < len(icon_paths) else ""
 
-        records.append({
-            "slot": slot,
-            "worker_id": u16(data, pos),
-            "next_worker_id": u16(data, pos + 0x02),
-            "grade_class": u32(data, pos + 0x06),
-            "unknown_0a": u32(data, pos + 0x0A),
-            "move_speed": u32(data, pos + 0x0E),
-            "stamina": u32(data, pos + 0x12),
-            "luck": u32(data, pos + 0x16),
-            "icon_index": icon_index,
-            "icon_path": icon_path,
-            "base_work_speed": u32(data, pos + 0x16F),
-        })
-
-    return records
+def _read_row(slot: int, values: tuple[int, ...], icon_paths: list[str]) -> dict:
+    (
+        worker_id, next_worker_id, _unknown_04, grade_class, unknown_0a, move_speed,
+        stamina, luck, _unknown_1a, icon_index, base_work_speed,
+    ) = values
+    if icon_index >= len(icon_paths):
+        raise ValueError(f"{FILE_NAME} worker {worker_id} points at icon {icon_index}, past the string table")
+    return {
+        "slot": slot,
+        "worker_id": worker_id,
+        "next_worker_id": next_worker_id,
+        "grade_class": grade_class,
+        "unknown_0a": unknown_0a,
+        "move_speed": move_speed,
+        "stamina": stamina,
+        "luck": luck,
+        "icon_index": icon_index,
+        "icon_path": icon_paths[icon_index],
+        "base_work_speed": base_work_speed,
+    }

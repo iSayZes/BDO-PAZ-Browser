@@ -15,18 +15,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes     | Records                    | Row bytes                  |
 | ------ | -------------- | ------------------------ | --------- | -------------------------- | -------------------------- |
-| 1      | 1680 and later | `skillsimply.dbss`       | 3,506,694 | 30,547 Skill Simply Record | 114 to 134, 115 on average |
-| 1      | 1680 and later | `skillsimplyoffset.dbss` | 366,568   | 30,547 Offset Row          | 12                         |
+| 1      | 1680 and later | `skillsimply.dbss`       | 3,524,076 | 30,698 Skill Simply Record | 114 to 134, 115 on average |
+| 1      | 1680 and later | `skillsimplyoffset.dbss` | 368,380   | 30,698 Offset Row          | 12                         |
 
 | Layout | File                     | Known               | Unknown           |
 | ------ | ------------------------ | ------------------- | ----------------- |
-| 1      | `skillsimply.dbss`       | 2,529,190 B (72.1%) | 977,504 B (27.9%) |
-| 1      | `skillsimplyoffset.dbss` | 366,568 B (100.0%)  | 0 B (0.0%)        |
+| 1      | `skillsimply.dbss`       | 2,541,740 B (72.1%) | 982,336 B (27.9%) |
+| 1      | `skillsimplyoffset.dbss` | 368,380 B (100.0%)  | 0 B (0.0%)        |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `728a3243c1c0`  |
+| 3537   | Layout 1             | `728a3243c1c0`  |
 | 3483   | Layout 1             | `728a3243c1c0`  |
 | 3482   | Layout 1             | `6c33ca381361`  |
 | 3474   | Layout 1             | `6c33ca381361`  |

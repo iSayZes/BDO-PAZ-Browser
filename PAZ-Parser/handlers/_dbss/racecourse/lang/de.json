@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "courseKey": "Strecken-Schlüssel",
+    "start": "Startposition",
+    "destination": "Zielposition",
+    "nodes": "Posten"
+  },
+  "offsetColumns": {
+    "courseKey": "Strecken-Schlüssel",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Rennstrecken"
+  }
+}

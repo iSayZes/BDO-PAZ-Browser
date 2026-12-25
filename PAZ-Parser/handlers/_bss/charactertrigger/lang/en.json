@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "characterKey": "Character Key",
+    "name": "Name",
+    "triggerType": "Trigger Type",
+    "script": "Trigger Script",
+    "keptFar": "Kept When Far"
+  },
+  "types": {
+    "0": "Always",
+    "1": "Conditional"
+  },
+  "meta": {
+    "count": "{count} trigger objects"
+  }
+}

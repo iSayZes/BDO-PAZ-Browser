@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -18,6 +19,8 @@ from tests.framework import (
     run_case,
 )
 
+from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
+from _common.pabr_offset import parse_pabr_offset_rows
 from .parser import FILE_NAME, KEY_FIELD, parse_landscapepaintingdrop_records
 
 
@@ -40,8 +43,8 @@ CASE = HandlerCase(
                 "unknown_01",
                 "name_index",
                 "name_kr",
-                "unknown_09",
-                "unknown_0d",
+                "character_count",
+                "characters",
                 "drop_item_key",
                 "name",
                 "drop_item_name",
@@ -68,6 +71,12 @@ def test_landscapepaintingdropstaticstatus_bss(spec: Any, landscape_result: Hand
     landscape_result.check(spec)
 
 
+def test_every_listed_character_exists(landscape_result: HandlerResult) -> None:
+    character_keys = {row.entry_id for row in parse_pabr_offset_rows(load_binary_fixture(CHARACTERSTATIC_OFFSET_FILE))}
+    listed = {entry["character_key"] for record in landscape_result.records for entry in record["characters"]}
+    assert listed and listed <= character_keys
+
+
 def test_the_rows_run_in_type_order(landscape_result: HandlerResult) -> None:
     types = [record[KEY_FIELD] for record in landscape_result.records]
     assert types == list(range(len(types)))
@@ -77,10 +86,14 @@ def test_every_painting_has_a_korean_name(landscape_result: HandlerResult) -> No
     assert all(record["name_kr"] for record in landscape_result.records)
 
 
-def _row(painting_type: int, name_index: int, keys: list[int], drop_item_key: int) -> bytes:
+# Layout 3 and Layout 2: the character key, a 3 and a second byte.
+_CHARACTER_FORMATS = ("<IBB2x", "<HBB")
+
+
+def _row(painting_type: int, name_index: int, keys: list[int], drop_item_key: int, character_format: str) -> bytes:
     return (
         struct.pack("<BII", painting_type, 30009 + painting_type, name_index)
-        + _U32.pack(len(keys)) + struct.pack(f"<{len(keys)}I", *keys)
+        + _U32.pack(len(keys)) + b"".join(struct.pack(character_format, key, 3, 1) for key in keys)
         + _U32.pack(drop_item_key)
     )
 
@@ -91,8 +104,9 @@ def _pabr(body: bytes, names: list[str]) -> bytes:
     return b"PABR" + body + _U32.pack(len(names)) + strings + _U32.pack(table_start) + _U32.pack(0)
 
 
-def test_a_row_reads_its_list_and_drop_item() -> None:
-    body = _U32.pack(1) + _row(0, 0, [217619, 217620], 44273)
+@pytest.mark.parametrize("character_format", _CHARACTER_FORMATS, ids=["layout 3", "layout 2"])
+def test_a_row_reads_its_characters_and_drop_item(character_format: str) -> None:
+    body = _U32.pack(1) + _row(0, 0, [21011, 21012], 44273, character_format)
     records = parse_landscapepaintingdrop_records(_pabr(body, ["루드 유황 광산"]))
     assert records == [
         {
@@ -100,8 +114,11 @@ def test_a_row_reads_its_list_and_drop_item() -> None:
             "unknown_01": 30009,
             "name_index": 0,
             "name_kr": "루드 유황 광산",
-            "unknown_09": 2,
-            "unknown_0d": [217619, 217620],
+            "character_count": 2,
+            "characters": [
+                {"character_key": 21011, "unknown_02": 3, "unknown_03": 1},
+                {"character_key": 21012, "unknown_02": 3, "unknown_03": 1},
+            ],
             "drop_item_key": 44273,
         }
     ]

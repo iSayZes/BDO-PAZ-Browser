@@ -5,6 +5,7 @@
     "questId": "ID de quête",
     "category": "Catégorie",
     "questType": "Type de quête",
+    "period": "Période",
     "icon": "Icône",
     "titleName": "Titre / nom",
     "acceptNpc": "PNJ (Accepter)",
@@ -16,6 +17,11 @@
     "rewards": "Récompenses",
     "selectRewards": "Récompenses au choix",
     "familyStat": "Statistique de famille"
+  },
+  "offsetColumns": {
+    "displayId": "ID d'affichage",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
   },
   "meta": {
     "count": "{count} quêtes",

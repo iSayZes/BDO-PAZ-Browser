@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "level": "Уровень",
+    "requiredExp": "Требуемый опыт"
+  },
+  "offsetColumns": {
+    "level": "Уровень",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Уровней: {count}"
+  }
+}

@@ -9,6 +9,7 @@ from .allquestlist.handler import AllQuestListBssHandler
 from .allquestlist.olvia_academy import LIST_PLACES as OLVIA_LIST_PLACES
 from .abyssoneaudioinfo.handler import AbyssOneAudioInfoBssHandler
 from .audioinfo.handler import AudioInfoBssHandler
+from .autoquest.handler import AutoQuestBssHandler
 from .autoseasonclosechangeitemstaticstatus.handler import AutoSeasonCloseChangeItemHandler
 from .barter_normal.handler import BarterNormalBssHandler
 from .barter_npclist.handler import BarterNpcListBssHandler
@@ -26,8 +27,10 @@ from .buildingsource.handler import BuildingSourceBssHandler
 from .carriagechar.handler import CarriageCharBssHandler
 from .cashproduct_grouplist.handler import CashProductGroupListHandler
 from .cashproduct_instant.handler import CashProductInstantHandler
+from .cashproductcachedata.handler import CashProductCacheDataHandler
 from .challengerewardlist.handler import ChallengeRewardListHandler
 from .charactersimply.handler import CharacterSimplyBssHandler
+from .charactertrigger.handler import CharacterTriggerBssHandler
 from .classcooltimeuilist.handler import ClassCoolTimeUiListBssHandler
 from .classinputdata.handler import ClassInputDataBssHandler
 from .classskilllist.handler import ClassSkillListBssHandler
@@ -52,14 +55,19 @@ from .employeeexp.handler import EmployeeExpBssHandler
 from .encyclopedia.handler import EncyclopediaBssHandler
 from .employeestaticstatus.handler import EmployeeStaticStatusBssHandler
 from .enchantfailcountexpstaticstatus.handler import EnchantFailCountExpBssHandler
+from .entercondition.handler import EnterConditionHandler
+from .equipitemchanage.handler import EquipItemChanageBssHandler
 from .experience.handler import ExperienceBssHandler
 from .exploration.handler import ExplorationBssHandler
 from .explorepointexperiencenew.handler import ExplorePointExperienceBssHandler
+from .familyskillcommon.handler import FamilySkillCommonBssHandler
 from .fairyequipskill.handler import FairyEquipSkillBssHandler
 from .fairyfeedenchantfailcount.handler import (
-    FairyFeedEnchantFailCountBssHandler,
+    FairyFeedEnchantFailCountHandler,
+    fairy_feed_enchant_fail_count_offset_handler,
 )
 from .fairyupgraderate.handler import FairyUpgradeRateBssHandler
+from .familyworkoption.handler import FamilyWorkOptionHandler
 from .feverquestdatatable.handler import FeverQuestDataTableBssHandler
 from .fevertimeskill.handler import FeverTimeSkillBssHandler
 from .fieldinfo.handler import FieldInfoBssHandler
@@ -91,11 +99,14 @@ from .itemequipgroup.handler import ItemEquipGroupBssHandler
 from .itemexchangesource.handler import ItemExchangeSourceBssHandler
 from .itemgroupingstaticstatus.handler import ItemGroupingBssHandler
 from .itemlinkprice.handler import ItemLinkPriceHandler
+from .journalinfostaticstatusv2.handler import JournalInfoV2Handler
+from .remotequestlist.handler import RemoteQuestListHandler
 from .selectbox.handler import SelectBoxBssHandler
 from .enchantactiveskillitem.handler import EnchantActiveSkillItemHandler
 from .extractblackstone.handler import ExtractBlackStoneHandler
 from .instancefieldcommonlimitentertime.handler import InstanceFieldCommonLimitEnterTimeHandler
 from .monsterbuffzone.handler import MonsterBuffZoneHandler
+from .sequentialqueststaticstatusmanager.handler import SequentialQuestHandler
 from .simplesequence.handler import SimpleSequenceHandler
 from .sequence_scripts.registration import register_sequence_script_handlers
 from .guildbossfieldinfo.handler import GuildBossFieldInfoHandler
@@ -129,6 +140,7 @@ from .midiinstrument.handler import MidiInstrumentBssHandler
 from .minigamefind.handler import MiniGameFindBssHandler
 from .multiplequest.handler import MultipleQuestBssHandler
 from .nakmessagerenewelss.handler import NakMessageRenewelBssHandler
+from .swapcharactersequence.handler import SwapCharacterSequenceHandler
 from .tutorial.handler import TutorialHandler
 from .beginnerroadmapdata.handler import BeginnerRoadmapHandler
 from .journalinfostaticstatus.handler import JournalInfoHandler
@@ -177,7 +189,10 @@ from .servantmating.handler import ServantMatingBssHandler
 from .siege2024revivepositionstaticstatus.parser import (
     parse_revive_position_records as parse_siege2024_revive_positions,
 )
+from .sessionleveloption.handler import SessionLevelOptionBssHandler
+from .shadowarenaattendance.handler import ShadowArenaAttendanceBssHandler
 from .siegerewarddata.handler import SiegeRewardDataBssHandler
+from .siegeupgradedata.handler import SiegeUpgradeDataBssHandler
 from .skillexperiencemaxlevel.handler import SkillExperienceMaxLevelBssHandler
 from .skillgroup.handler import SkillGroupBssHandler
 from .snowboard.handler import SnowboardBssHandler
@@ -197,6 +212,10 @@ from .ui_skillgroup.handler import UiSkillGroupBssHandler
 from .uigrowthpasslayout.handler import UiGrowthPassLayoutBssHandler
 from .usernpc.handler import UserNpcBssHandler
 from .weburl.handler import WebUrlBssHandler
+from .workertradeevent.handler import WorkerTradeEventBssHandler
+from .workertradeeventnode.handler import WorkerTradeEventNodeBssHandler
+from .workertradeitem.handler import WorkerTradeItemBssHandler
+from .workertrademainnode.handler import WorkerTradeMainNodeBssHandler
 from .worldmapdecostaticstatusmanager.handler import WorldmapDecoBssHandler
 from .worldmapgrid.handler import WorldMapGridHandler
 from .worldmapgrid.kinds import GRID_KINDS
@@ -225,6 +244,7 @@ from .uiskilltreelayout.parser import SKILL_TREE_FILES
 from .contentsschedulerss.handler import ContentsSchedulerHandler
 from .employeejobslotstaticstatus.handler import EmployeeJobSlotHandler
 from .instancefieldcommon.handler import InstanceFieldCommonHandler
+from .instancefieldrank.handler import InstanceFieldRankHandler
 from .instancefieldranking.handler import InstanceFieldRankingHandler
 from .instancefieldrankingmanage.handler import InstanceFieldRankingManageHandler
 from .instancespawninfo.handler import InstanceSpawnInfoHandler
@@ -267,10 +287,12 @@ def register_bss_handlers() -> None:
     register_handler("buffitemautousestaticstatus.bss", BuffItemAutoUseBssHandler())
     register_handler("buffsimply.bss", BuffSimplyBssHandler())
     register_handler("buildingsource.bss", BuildingSourceBssHandler())
+    register_handler("autoquest.bss", AutoQuestBssHandler())
     register_handler("autoseasonclosechangeitemstaticstatus.bss", AutoSeasonCloseChangeItemHandler())
     register_handler("carriagechar.bss", CarriageCharBssHandler())
     register_handler("challengerewardlist.bss", ChallengeRewardListHandler())
     register_handler("charactersimply.bss", CharacterSimplyBssHandler())
+    register_handler("charactertrigger.bss", CharacterTriggerBssHandler())
     register_handler("classcooltimeuilist.bss", ClassCoolTimeUiListBssHandler())
     register_handler("classinputdata.bss", ClassInputDataBssHandler())
     register_handler("classskilllist.bss", ClassSkillListBssHandler())
@@ -298,18 +320,21 @@ def register_bss_handlers() -> None:
     register_handler("employeeexp.bss", EmployeeExpBssHandler())
     register_handler("employeestaticstatus.bss", EmployeeStaticStatusBssHandler())
     register_handler("enchantfailcountexpstaticstatus.bss", EnchantFailCountExpBssHandler())
+    register_handler("entercondition.bss", EnterConditionHandler())
+    register_handler("equipitemchanage.bss", EquipItemChanageBssHandler())
     for name in EMPTY_PABR_TABLES:
         register_handler(name, EmptyTableHandler(name, parse_empty_pabr_table))
     register_handler("encyclopedia.bss", EncyclopediaBssHandler())
     register_handler("experience.bss", ExperienceBssHandler())
     register_handler("exploration.bss", ExplorationBssHandler())
     register_handler("explorepointexperiencenew.bss", ExplorePointExperienceBssHandler())
+    register_handler("familyskillcommon.bss", FamilySkillCommonBssHandler())
     register_handler("fairyequipskill.bss", FairyEquipSkillBssHandler())
-    register_handler(
-        "fairyfeedenchantfailcount.bss",
-        FairyFeedEnchantFailCountBssHandler(),
-    )
+    for file_name in ("fairyfeedenchantfailcount.bss", "fairyfeedenchantfailcount.dbss"):
+        register_handler(file_name, FairyFeedEnchantFailCountHandler(file_name))
+    register_handler("fairyfeedenchantfailcountoffset.dbss", fairy_feed_enchant_fail_count_offset_handler())
     register_handler("fairyupgraderate.bss", FairyUpgradeRateBssHandler())
+    register_handler("familyworkoption.bss", FamilyWorkOptionHandler())
     register_handler("feverquestdatatable.bss", FeverQuestDataTableBssHandler())
     register_handler("fevertimeskill.bss", FeverTimeSkillBssHandler())
     register_handler("fieldinfo.bss", FieldInfoBssHandler())
@@ -353,7 +378,10 @@ def register_bss_handlers() -> None:
     register_handler("itemimprovementdefaultdisplaylist.bss", ItemImprovementDefaultDisplayListBssHandler())
     register_handler("itemlinkprice.bss", ItemLinkPriceHandler())
     register_handler("instancefieldcommonlimitentertime.bss", InstanceFieldCommonLimitEnterTimeHandler())
+    register_handler("journalinfostaticstatusv2.bss", JournalInfoV2Handler())
     register_handler("monsterbuffzone.bss", MonsterBuffZoneHandler())
+    register_handler("remotequestlist.bss", RemoteQuestListHandler())
+    register_handler("sequentialqueststaticstatusmanager.bss", SequentialQuestHandler())
     register_handler("simplesequence.bss", SimpleSequenceHandler())
     register_sequence_script_handlers()
     register_handler("guildbossfieldinfo.bss", GuildBossFieldInfoHandler())
@@ -391,6 +419,7 @@ def register_bss_handlers() -> None:
     register_handler("minigamefind.bss", MiniGameFindBssHandler())
     register_handler("multiplequest.bss", MultipleQuestBssHandler())
     register_handler("nakmessagerenewelss.bss", NakMessageRenewelBssHandler())
+    register_handler("swapcharactersequence.bss", SwapCharacterSequenceHandler())
     register_handler("tutorial.bss", TutorialHandler())
     register_handler("beginnerroadmapdata.bss", BeginnerRoadmapHandler())
     register_handler("journalinfostaticstatus.bss", JournalInfoHandler())
@@ -413,7 +442,10 @@ def register_bss_handlers() -> None:
         "siege2024revivepositionstaticstatus.bss", OceanSiegeRevivePositionBssHandler(parse_siege2024_revive_positions)
     )
     register_handler("majorsiegerewardstaticstatus.bss", MajorSiegeRewardBssHandler())
+    register_handler("sessionleveloption.bss", SessionLevelOptionBssHandler())
+    register_handler("shadowarenaattendance.bss", ShadowArenaAttendanceBssHandler())
     register_handler("siegerewarddata.bss", SiegeRewardDataBssHandler())
+    register_handler("siegeupgradedata.bss", SiegeUpgradeDataBssHandler())
     register_handler("tax.bss", TaxBssHandler())
     # One handler for the small option tables (PABR and bare), each with its own layout.
     for value_table in VALUE_TABLES:
@@ -479,6 +511,10 @@ def register_bss_handlers() -> None:
     register_handler("weburl.bss", WebUrlBssHandler())
     # Client 3537 renamed weburl.bss and widened its insert lists (Layout 3).
     register_handler("weburlstaticstatusmanager.bss", WebUrlBssHandler())
+    register_handler("workertradeevent.bss", WorkerTradeEventBssHandler())
+    register_handler("workertradeeventnode.bss", WorkerTradeEventNodeBssHandler())
+    register_handler("workertradeitem.bss", WorkerTradeItemBssHandler())
+    register_handler("workertrademainnode.bss", WorkerTradeMainNodeBssHandler())
     register_handler("worldmapdecostaticstatusmanager.bss", WorldmapDecoBssHandler())
     register_handler("worldmaphousedecostaticstatusmanager.bss", WorldmapHouseDecoBssHandler())
     register_handler("yachtautobubbletextinfo.bss", YachtAutoBubbleTextInfoHandler())
@@ -492,6 +528,7 @@ def register_bss_handlers() -> None:
     register_handler("playercharacterstatic.bss", PlayerCharacterStaticBssHandler())
     register_handler("cashproduct_grouplist.bss", CashProductGroupListHandler())
     register_handler("cashproduct_instant.bss", CashProductInstantHandler())
+    register_handler("cashproductcachedata.bss", CashProductCacheDataHandler())
     register_handler("exchangecoin.bss", ExchangeCoinHandler())
     register_handler("instancedungeonskillinfo.bss", InstanceDungeonSkillInfoBssHandler())
     register_handler("rewardmarket.bss", RewardMarketHandler())
@@ -508,6 +545,7 @@ def register_bss_handlers() -> None:
     register_handler("contentsschedulerss.bss", ContentsSchedulerHandler())
     register_handler("employeejobslotstaticstatus.bss", EmployeeJobSlotHandler())
     register_handler("instancefieldcommon.bss", InstanceFieldCommonHandler())
+    register_handler("instancefieldrank.bss", InstanceFieldRankHandler())
     register_handler("instancefieldranking.bss", InstanceFieldRankingHandler())
     register_handler("instancefieldrankingmanage.bss", InstanceFieldRankingManageHandler())
     register_handler("instancespawninfo.bss", InstanceSpawnInfoHandler())

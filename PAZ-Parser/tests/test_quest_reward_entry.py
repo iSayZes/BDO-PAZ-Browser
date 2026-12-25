@@ -12,6 +12,9 @@ from _bss.stringtable.text import LOC_UI_STRING
 from _common.knowledge import LOC_KNOWLEDGE
 from _common.quest.reward_entry import (
     FAMILY_STAT_OFFSET,
+    REWARD_ENTRY_180,
+    REWARD_ENTRY_182,
+    REWARD_ENTRY_186,
     REWARD_ENTRY_LAYOUT_1,
     REWARD_ENTRY_LAYOUT_2,
     REWARD_ENTRY_SIZE,
@@ -24,7 +27,9 @@ from _common.quest.reward_entry import (
     REWARD_SEASON_REWARD,
     REWARD_SKILL_EXP_GRADE,
     REWARD_TYPE_NAMES,
+    RewardEntryLayout,
     read_reward_entry,
+    read_reward_group,
     read_reward_list,
 )
 from _common.quest.reward_text import KEY_HASHES, reward_text
@@ -40,13 +45,15 @@ _MENTAL_CARD_KEY = 0x2B
 _EXP_GRADE = 0x31
 _MAX_FEVER_POINT = 0xA0
 _ADD_FEVER_POINT = 0xA4
-_UNKNOWN_A8 = 0xA8
+_HAS_DROP_RATE = 0xA8
+_COUPON = 0x2F
+_INSTANCE_CONTENTS_POINT = 0x32
 _SEASON_NO = 0xA9
 _EXPLORE_EXP = 0xAA
 # The same members in a 188-byte Layout 1 entry.
 _LAYOUT_1_MAX_FEVER_POINT = 0xA6
 _LAYOUT_1_ADD_FEVER_POINT = 0xAA
-_LAYOUT_1_UNKNOWN_A8 = 0xAE
+_LAYOUT_1_HAS_DROP_RATE = 0xAE
 _LAYOUT_1_SEASON_NO = 0xAF
 _LAYOUT_1_EXPLORE_EXP = 0xB4
 _CARD = 9550
@@ -74,6 +81,18 @@ def _read(raw: bytes) -> dict:
 
 def _text(raw: bytes) -> str | None:
     return reward_text(read_reward_entry(RecordReader(raw, 0, len(raw), "entry")))
+
+
+def test_the_180_byte_entry_holds_a_u32_npc_and_the_same_tail() -> None:
+    old = _entry(REWARD_INTIMACY, npc=40_024, amity=30, tail=(("<q", _EXPLORE_EXP, 500),))
+    npc_at = struct.calcsize("<IqiiBiIq")
+    raw = old[:npc_at] + struct.pack("<I", 70_001) + old[npc_at + 2:]
+    reader = RecordReader(raw, 0, len(raw), "entry")
+
+    entry = read_reward_entry(reader, REWARD_ENTRY_180)
+
+    assert reader.at_end()
+    assert dict(entry) == {**_read(old), "intimacy_character": 70_001}
 
 
 def test_entry_members_sit_at_the_byte_packed_offsets() -> None:
@@ -117,7 +136,13 @@ def test_entry_layouts_have_the_documented_sizes() -> None:
     ("<B", _EXP_GRADE, "exp_grade"),
     ("<I", _LAYOUT_1_MAX_FEVER_POINT, "max_fever_point"),
     ("<I", _LAYOUT_1_ADD_FEVER_POINT, "add_fever_point"),
-    ("<B", _LAYOUT_1_UNKNOWN_A8, "unknown_a8"),
+    ("<H", _COUPON, "coupon"),
+    ("<I", _INSTANCE_CONTENTS_POINT, "instance_contents_point"),
+    ("<i", 0x9C, "family_stat_point"),
+    ("<i", 0xA0, "bonus_money_rate"),
+    ("<H", 0xA4, "edan_pass_open"),
+    ("<i", 0xB0, "battle_pass_point"),
+    ("<B", _LAYOUT_1_HAS_DROP_RATE, "has_add_fever_drop_rate"),
     ("<B", _LAYOUT_1_SEASON_NO, "season_no"),
     ("<q", _LAYOUT_1_EXPLORE_EXP, "explore_exp"),
 ])
@@ -130,7 +155,34 @@ def test_layout_1_tail_members_sit_at_their_offsets(fmt: str, offset: int, field
 
     assert reader.at_end()
     assert entry[field] == 0x7B
-    assert len(bytes.fromhex(entry["unknown_9c"])) == 10
+    assert entry["unknown_9c"] is None
+
+
+@pytest.mark.parametrize(("layout", "size", "missing"), [
+    (REWARD_ENTRY_LAYOUT_1, 188, {"unknown_9c"}),
+    (REWARD_ENTRY_186, 186, {"edan_pass_open", "unknown_9c"}),
+    (REWARD_ENTRY_182, 182, {"family_stat_point", "bonus_money_rate", "edan_pass_open"}),
+    (REWARD_ENTRY_LAYOUT_2, 178, {"family_stat_point", "bonus_money_rate", "edan_pass_open", "battle_pass_point"}),
+])
+def test_members_an_entry_size_lacks_are_none(layout: RewardEntryLayout, size: int, missing: set[str]) -> None:
+    entry = read_reward_entry(RecordReader(bytes(size), 0, size, "entry"), layout)
+
+    assert layout.size == size
+    assert {name for name, value in entry.items() if value is None} == missing
+
+
+def test_group_reads_three_lists_then_the_sell_price() -> None:
+    item = _entry(REWARD_ITEM, item_key=9, item_count=2)
+    raw = struct.pack("<I", 1) + item + struct.pack("<I", 2) + item * 2 + struct.pack("<I", 1) + item
+    raw += struct.pack("<q", 6_800_000)
+    reader = RecordReader(raw, 0, len(raw), "group")
+
+    group = read_reward_group(reader)
+
+    assert reader.at_end()
+    assert (group["base_reward_count"], group["select_reward_count"], group["season_reward_count"]) == (1, 2, 1)
+    assert group["season_rewards"][0]["item_key"] == 9
+    assert group["reward_sell_price"] == 6_800_000
 
 
 def test_list_reads_its_count_then_the_entries() -> None:
@@ -204,7 +256,7 @@ def test_later_types_read_as_the_reward_widget_names_them(
 
 @pytest.mark.usefixtures("_loc")
 def test_fever_reward_without_points_has_no_text() -> None:
-    assert _text(_entry(REWARD_FEVER_POINT, tail=(("<B", _UNKNOWN_A8, 1),))) is None
+    assert _text(_entry(REWARD_FEVER_POINT, tail=(("<B", _HAS_DROP_RATE, 1),))) is None
 
 
 def test_without_loc_a_reward_shows_its_enum_name() -> None:

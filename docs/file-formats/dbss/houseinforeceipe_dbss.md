@@ -17,14 +17,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes  | Records                 | Row bytes               |
 | ------ | -------------- | ----------------------------- | ------ | ----------------------- | ----------------------- |
-| 2      | 2726 and later | `houseinforeceipe.dbss`       | 26,166 | 660 Level List, 132 Row | 4 to 376, 31 on average |
+| 2      | 2726 and later | `houseinforeceipe.dbss`       | 26,174 | 660 Level List, 132 Row | 4 to 376, 31 on average |
 | 2      | 2726 and later | `houseinforeceipeoffset.dbss` | 1,588  | 132 Index Row           | 12                      |
 | 1      | 1304 to 2138   | `houseinforeceipe.dbss`       | 12,533 | 515 Level List, 103 Row | 4 to 156, 18 on average |
 | 1      | 1304 to 2138   | `houseinforeceipeoffset.dbss` | 1,240  | 103 Index Row           | 12                      |
 
 | Layout | File                          | Known            | Unknown        |
 | ------ | ----------------------------- | ---------------- | -------------- |
-| 2      | `houseinforeceipe.dbss`       | 24,232 B (92.6%) | 1,934 B (7.4%) |
+| 2      | `houseinforeceipe.dbss`       | 24,240 B (92.6%) | 1,934 B (7.4%) |
 | 2      | `houseinforeceipeoffset.dbss` | 1,588 B (100.0%) | 0 B (0.0%)     |
 | 1      | `houseinforeceipe.dbss`       | 12,121 B (96.7%) | 412 B (3.3%)   |
 | 1      | `houseinforeceipeoffset.dbss` | 1,240 B (100.0%) | 0 B (0.0%)     |
@@ -33,6 +33,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 2             | `0081f71f5209`  |
+| 3537   | Layout 2             | `0081f71f5209`  |
 | 3483   | Layout 2             | `0081f71f5209`  |
 | 3482   | Layout 2             | `0081f71f5209`  |
 | 3474   | Layout 2             | `0081f71f5209`  |

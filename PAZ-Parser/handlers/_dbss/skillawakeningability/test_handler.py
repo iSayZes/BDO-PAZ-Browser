@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -21,7 +22,12 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from .parser import FILE_NAME, OFFSET_FILE, parse_skillawakeningabilityoffset_rows
+from .parser import (
+    FILE_NAME,
+    OFFSET_FILE,
+    parse_skillawakeningability_records,
+    parse_skillawakeningabilityoffset_rows,
+)
 
 
 _COUNT_SIZE = 4
@@ -108,3 +114,25 @@ def test_offset_rows_point_at_their_rows() -> None:
     rows = parse_skillawakeningabilityoffset_rows(load_binary_fixture(OFFSET_FILE))
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, _KEY, lead=_KEY.size)
     assert not problems, problems
+
+
+def _layout_1_row(ability_index: int, buff_id: int, description_kr: str) -> bytes:
+    """A Layout 1 row: u16 buff id, then the str16 text and its u32 tail."""
+    text = description_kr.encode("utf-16-le")
+    return struct.pack("<2IHQ", ability_index, ability_index, buff_id, len(description_kr)) + text + bytes(4)
+
+
+def test_layout_1_reads_a_u16_buff_id() -> None:
+    (record,) = parse_skillawakeningability_records(struct.pack("<I", 1) + _layout_1_row(1, 41001, "상대"))
+
+    assert record["ability_index"] == 1
+    assert record["buff_id"] == 41001
+    assert record["description_kr"] == "상대"
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+    data = struct.pack("<I", 1) + _layout_1_row(1, 41001, "상대") + b"\x00"
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_skillawakeningability_records(data)

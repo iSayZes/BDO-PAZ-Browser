@@ -27,8 +27,10 @@ class SlotLabel(NamedTuple):
     key_hash: int
 
 
-# The value of items that go in no slot.
-NO_SLOT = 46
+# The value of items that go in no slot: the slot count. Client 3561 added slot
+# 46, which no item of that client uses. Older files store 46 (32 in Layout 1)
+# and are read as this value.
+NO_SLOT = 47
 
 # equip_slot value -> its `__eEquipSlotNo*` name and label key.
 SLOT_LABELS: dict[int, SlotLabel] = {

@@ -15,11 +15,14 @@
     "returnPoint": "Punto de regreso",
     "guildWharfManager": "Maestre de la hermandad",
     "maxParticipants": "Participantes máximos",
+    "maxWarHeroes": "Mercenarios de élite máx.",
     "apLimit": "Ataque máx.",
     "drLimit": "Reduc. de daño máx.",
     "accuracyLimit": "Precisión máx.",
     "evasionLimit": "Evasión máx.",
     "drRateLimit": "Tasa de reduc. de daño máx.",
+    "accuracyRateLimit": "Precisión (%) máx.",
+    "evasionRateLimit": "Evasión (%) máx.",
     "resistanceLimit": "Resistencia máx."
   },
   "meta": {

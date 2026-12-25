@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "tradeItemKey": "Handelsware-Schlüssel",
+    "icon": "Symbol",
+    "name": "Name",
+    "standardPrice": "Standardpreis",
+    "weight": "Gewicht"
+  },
+  "meta": {
+    "count": "{count} Handelswaren"
+  }
+}

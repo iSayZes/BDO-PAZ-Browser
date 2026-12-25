@@ -3,18 +3,23 @@
     PABR | u32 row_count | row_count x row | string table
     | u32 table_start | u32 0
     row: u8 landscape_painting_type | u32 unknown_01 | u32 name_index
-    | u32 unknown_09 | unknown_09 x u32 unknown_0d | u32 drop_item_key
+    | u32 character_count | character_count x character | u32 drop_item_key
+    character: character_key | u8 unknown_02 | u8 unknown_03
 
-`name_index` points into the string table (the Korean name). Layout 2 in
-docs/file-formats/bss/landscapepaintingdropstaticstatus_bss.md; client 3251
-has no `drop_item_key` (Layout 1), which this parser does not read.
+`name_index` points into the string table (the Korean name). In Layout 3
+(client 3561 on) `character_key` is a u32 and two bytes that are always 0 end
+the character, 8 bytes in all. In Layout 2 it is a u16 and the character is 4
+bytes. Layout 1 (clients 3012 to 3381) has no `drop_item_key` and is not read.
+Layouts in docs/file-formats/bss/landscapepaintingdropstaticstatus_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
-from _common.counted_rows import read_counted_u32s
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.counted_rows import read_counted_structs
 from _common.pabr_strings import (
     HEADER_SIZE,
     check_rows_end,
@@ -31,31 +36,58 @@ KEY_FIELD = "landscape_painting_type"
 _U32 = struct.Struct("<I")
 _HEAD = struct.Struct("<BII")
 _HEAD_FIELDS = (KEY_FIELD, "unknown_01", "name_index")
+_CHARACTER_FIELDS = ("character_key", "unknown_02", "unknown_03")
 
 
-def _read_row(reader: RecordReader, strings: list[str]) -> dict:
+@dataclass(frozen=True)
+class CharacterLayout:
+    """One documented Character shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # character_key, unknown_02, unknown_03
+    character: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 3561 widened character_key and added two zero bytes.
+LAYOUTS = (
+    CharacterLayout(3, struct.Struct("<IBB2x"), (ClientRange(3561),)),
+    CharacterLayout(2, struct.Struct("<HBB"), (ClientRange(3387, 3537),)),
+)
+
+
+def _read_row(reader: RecordReader, layout: CharacterLayout, strings: list[str]) -> dict:
     head = dict(zip(_HEAD_FIELDS, reader.unpack(_HEAD), strict=True))
-    unknown_list = read_counted_u32s(reader, f"{FILE_NAME} type {head[KEY_FIELD]} list")
+    characters = read_counted_structs(
+        reader, layout.character, _CHARACTER_FIELDS, f"{FILE_NAME} type {head[KEY_FIELD]} character"
+    )
     (drop_item_key,) = reader.unpack(_U32)
     return {
         **head,
         "name_kr": string_at(strings, head["name_index"]),
-        "unknown_09": len(unknown_list),
-        "unknown_0d": unknown_list,
+        "character_count": len(characters),
+        "characters": characters,
         "drop_item_key": drop_item_key,
     }
 
 
 def parse_landscapepaintingdrop_records(data: bytes) -> list[dict]:
-    """Every row in file order, with its Korean name read from the string table.
+    """Every row in file order, with its Korean name read from the string table,
+    read with the first layout, in client order, that fits.
 
-    Raises ValueError on a bad magic or trailer, when a list runs past the
-    string table, or when the rows do not end where it starts.
+    Raises ValueError on a bad magic or trailer, or when under every layout a
+    list runs past the string table or the rows do not end where it starts.
     """
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
+
+
+def _read_rows(data: bytes, layout: CharacterLayout) -> list[dict]:
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
     reader = RecordReader(data, HEADER_SIZE - _U32.size, end, FILE_NAME)
     (row_count,) = reader.unpack(_U32)
-    records = [_read_row(reader, strings) for _ in range(row_count)]
+    records = [_read_row(reader, layout, strings) for _ in range(row_count)]
     check_rows_end(data, reader.pos, f"{FILE_NAME} rows")
     return records

@@ -4,6 +4,7 @@
     "section": "Parte",
     "stateGroup": "Grupo de estados",
     "states": "Estados BGM",
+    "music": "Banco:Música",
     "bankNoEnvironment": "Ambiente",
     "channelName": "Canal",
     "eventName": "Evento"

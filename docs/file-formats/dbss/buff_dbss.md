@@ -16,8 +16,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes      | Records                                              | Row bytes |
 | ------ | -------------- | ----------------- | ---------- | ---------------------------------------------------- | --------- |
-| 3      | 3464 and later | `buff.dbss`       | 12,564,400 | 44,724 Stats Block, 44,724 Tail Block, 44,724 Record | 133       |
-| 3      | 3464 and later | `buffoffset.dbss` | 536,708    | 44,724 Index Row                                     | 12        |
+| 3      | 3464 and later | `buff.dbss`       | 12,582,393 | 44,768 Stats Block, 44,768 Tail Block, 44,768 Record | 133       |
+| 3      | 3464 and later | `buffoffset.dbss` | 537,236    | 44,768 Index Row                                     | 12        |
 | 2      | 2932 to 3458   | `buff.dbss`       | 12,442,807 | 44,645 Stats Block, 44,645 Tail Block, 44,645 Record | 133       |
 | 2      | 2932 to 3458   | `buffoffset.dbss` | 446,470    | 44,645 Index Row                                     | 10        |
 | 1      | 1774 to 1937   | `buff.dbss`       | 10,062,603 | 38,135 Stats Block, 38,135 Tail Block, 38,135 Record | 133       |
@@ -25,8 +25,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File              | Known                | Unknown             |
 | ------ | ----------------- | -------------------- | ------------------- |
-| 3      | `buff.dbss`       | 11,222,680 B (89.3%) | 1,341,720 B (10.7%) |
-| 3      | `buffoffset.dbss` | 536,708 B (100.0%)   | 0 B (0.0%)          |
+| 3      | `buff.dbss`       | 11,239,353 B (89.3%) | 1,343,040 B (10.7%) |
+| 3      | `buffoffset.dbss` | 537,236 B (100.0%)   | 0 B (0.0%)          |
 | 2      | `buff.dbss`       | 11,103,457 B (89.2%) | 1,339,350 B (10.8%) |
 | 2      | `buffoffset.dbss` | 446,470 B (100.0%)   | 0 B (0.0%)          |
 | 1      | `buff.dbss`       | 8,956,688 B (89.0%)  | 1,105,915 B (11.0%) |
@@ -36,6 +36,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 3             | `e6ed09a49f83`  |
+| 3537   | Layout 3             | `e6ed09a49f83`  |
 | 3483   | Layout 3             | `e6ed09a49f83`  |
 | 3482   | Layout 3             | `e6ed09a49f83`  |
 | 3474   | Layout 3             | `e6ed09a49f83`  |
@@ -604,7 +606,7 @@ The block starts at the end of the name string.
 | `+0x7E` | u8      | unknown_7e      | In the `itemenchant.dbss` `+0x0B` place; `1` in 44,588 rows (client 3464) |
 | `+0x7F` | u8      | unknown_7f      | `itemenchant.dbss` `+0x0C`; always `2`                                |
 | `+0x80` | u8      | unknown_80      | `itemenchant.dbss` `+0x0D`; always `0`                                |
-| `+0x81` | u8      | need_equip_slot | `itemenchant.dbss` `equip_slot`; `46` (no slot) in every row but buff 2078 (`6`) |
+| `+0x81` | u8      | need_equip_slot | `itemenchant.dbss` `equip_slot`; the slot count for none, `46` and `47` from client 3561 on, in every row but buff 2078 (`6`) |
 | `+0x82` | u8      | unknown_82      | `itemenchant.dbss` `+0x0F`; `2` in every row but buff 2078 (`1`)      |
 | `+0x83` | u8      | remove_on_dead  | `1` when dying ends the buff; 33,944 rows                             |
 | `+0x84` | u8      | only_apply_to_character | `1` in 24,541 rows                                            |
@@ -732,7 +734,7 @@ of the buffs that use each value.
 | 39    | 1,732 | AP, positive or negative                           | `param_1` = attack type (see below), `param_2` = amount |
 | 40    | 870   | Accuracy                                           | `param_1` = attack type (see below), `param_2` = amount |
 | 43    | 1,730 | Damage Reduction                                   | `param_1` = attack type (see below), `param_2` = amount |
-| 45    | 8,311 | Damage multipliers (summons, monsters, siege, cannons) | `param_4` = damage per million (`5790000` = `Attack Damage 579%`); `param_1` maybe the attack type, see Effect text |
+| 45    | 8,311 | Damage multipliers (summons, monsters, siege, cannons) | `param_1` = damage kind (`0` melee, `1` ranged, `2` magic), `param_4` = damage factor per million (`5790000` = `Attack Damage 579%`). The rest in Type 45 Parameters |
 | 46    | 1,831 | Species extra AP                                   | `param_1` = species: `0` Humans, `1` Demihumans, `2` Beasts, `3` Kamasylvian Monsters, `4` Edanian Monsters; `param_2` = amount, can be negative. `5` is unused ("Not in Use", Korean `미사용`), `6` mixes hunting effects whose amounts do not follow `param_2`; both unlabelled. 1,296 of 1,313 one-line texts match. The client 1784 `Module_Table` names `3` undead, `4` reptile and `5` no species, earlier names of the same kinds |
 | 49    | 1,378 | Crowd-control resistance                           | `param_1` = kind as in type 105: `0` Knockback/Floating, `1` Knockdown/Bound, `2` Grapple, `3` and `5` Stun/Stiffness/Freezing (stun and stiffness in Korean), `7` Fear, `8` All; `param_2` per million. `6` (bound in Korean) reads "Not in Use", unlabelled. 745 of 873 one-line texts match; the rest are kind 7 "Not in Use". The client 1784 `Module_Table` lists `0` knockback, `1` knockdown, `2` grab, `3` stun, `4` guard break, `5` stiffness, `6` bound and `7` fear; no buff stores `4` |
 | 58    | 1,132 | Display buff (title, text and icon)                | All parameters `0` on 1,095; `param_1` is set on a few vision buffs, see Effect text |
@@ -960,13 +962,11 @@ turn and brake per million) and `179` and `180` the attribute weapon checks
 
 ### Client 1784 Server Modules
 
-A memory dump of the client 1784 game server program, as a CN private server
-ran it, registers one module object per effect type (VA `0x140f97690`). Its
-code and struct offsets come from Pearl Abyss's build; the private server
-team edited some sheets up to 2026-03. Each module's `gc::` base constructor
-writes `0x100` plus the type into `+0x68`, and the table stores the module at
-`table[+0x68 & 0xFF]` (VA `0x1407214d0`). Read with the vftable each
-constructor stores, this gives one class for every type from `0` to `180`.
+Checked in the game code of client 1784: the server program registers one
+module object per effect type. Its code and struct offsets come from Pearl
+Abyss's build. Each module's `gc::` base constructor writes `0x100` plus the
+type into `+0x68`, and the table stores the module at `table[+0x68 & 0xFF]`.
+Read with the vftable each constructor stores, this gives one class for every type from `0` to `180`.
 124 class names equal the names in `type_names.py` before these additions;
 `142` is `ReceiveTitleByBuffModule`, the sheet's identifier, and `159` is
 spelled `VaryGuardGauge`. `158` BackAttack, `177` SmokeShot and `178`
@@ -1030,6 +1030,71 @@ buff uses them:
 | 178   | ExitToRealWorld | Exits from the Abyss and to Seoul (`심연의 혈관 : 검은모래의 세상으로`) |
 
 `13`, `15`, `82`, `124`, `135`, `139`, `144`, `145` and `150` are covered above.
+
+### Type 45 Parameters
+
+Type 45 (DiceAttack) is an attack the buff makes on its own. The parameters
+were checked in the game code of client 1784, which reads the sheet's
+`Param0` to `Param9` (`param_1` to `param_10`) when the attack hits:
+
+| Field | Column | Meaning |
+| ----- | ------ | ------- |
+| param_1 | `Param0` | Damage kind: `0` melee, `1` ranged, `2` magic. It picks the attacker's AP and accuracy and the target's evasion and damage reduction of that kind. A buff with the sheet's `UseMaxAttackType` set takes the kind from the attacker's stats instead. The file does not hold `UseMaxAttackType` |
+| param_2 | `Param1` | Plain damage, added to the attack roll before the target's damage reduction is taken off |
+| param_4 | `Param3` | Damage factor per million, applied after damage reduction and the critical hit |
+| param_5 | `Param4` | Added to the critical hit rate, per million |
+| param_6 | `Param5` | Who counts as the attacker: `0` the caster, `1` and `3` the caster's owner, `2` another actor the game code takes from the caster (not worked out) |
+| param_7 | `Param6` | Index of the tribe the attack deals extra damage to |
+| param_8 | `Param7` | The extra damage against the `param_7` tribe, as plain damage |
+| param_9 | `Param8` | Which weapon a player attacks with, see below |
+| param_10 | `Param9` | A special case, see below. `0` and `1000` to `1000000` do nothing |
+
+`param_3` is not read by the attack. The browser labels `param_1` and
+`param_4` only.
+
+`param_9` picks the weapon dice of a player's hit and the gear whose AP counts
+for the AP damage bonus:
+
+| Value | Weapon dice | Gear AP |
+| ----- | ----------- | ------- |
+| `0` | Main weapon | All gear except the awakening weapon |
+| `1` | 0.7 of the awakening weapon and 0.3 of the main weapon | All gear except the main weapon |
+| `2` | 0.3 of the awakening weapon and 0.7 of the main weapon | All gear except the awakening weapon |
+
+`1` and `2` add no weapon dice without an awakening weapon. For `2` a check of
+the attacker can use the main weapon alone instead.
+
+`param_10` above `1000000` works only on players, monsters and one more kind
+of target. An odd value that is not a miss gives the target the ID
+`value % 1000` for `value / 1000` ms, so `10000001` is ID `1` for 10 seconds.
+An even value runs a check with that ID, which can cancel the hit. From `1`
+to `999` it replaces one value of the attack, not worked out.
+
+Layout 1 clients strip the values: on client 1784 all 8,332 type 45 buffs
+read no parameter, and only the `param_N_set` flags remain. Those flags
+match the sheet (`1, 1, 0, 1, 0, ...` on buffs 40001, 40004 and 40061). The
+stats block holds the parameters at the same place in every layout, so
+Layouts 2 and 3 keep this reading. The values of client 3537 fit it (all
+counts below are from client 3537):
+
+- `param_1` is `0` on 5,062 of 8,227 type 45 buffs, `2` on 2,260, `1` on
+  902 and `3` on three unused buffs (`미사용`), a kind the game code does
+  not read. The Korean names agree: `원거리` (ranged) buffs store `1` on all
+  79, `마법` (magic) `2` on all 52, and `근접` (melee) `0` on 111 of 118.
+- `param_4` matches the percentage in the names: 40001 `몬스터용 - 근접 피해
+  증가 최종데미지 100%` ("for monsters: melee damage up, final damage 100%")
+  stores `1000000`, 40004 (160%) `1600000`, 40010 (280%) `2800000` and
+  40061 (`물리 피해 감소 최종데미지 5%`, physical damage down, 5%) `50000`.
+- `param_6` is `1` on 137 of the 141 summon buffs (`소환`), whose owner is
+  the player. Cannon buffs such as 15595 (`피해 : 대포 PC 타격 피해`) store `2`.
+- `param_7` and `param_8` are both set on 340 buffs. Tribe `9` is on 98 of
+  them, among them Rose War ballista buffs such as 41890 (`피해 : 장미
+  발리스타 추가 피해 (부속/탑승물 피해)`, extra damage to attachments and
+  mounts).
+- `param_9` is `0` on 4,723 buffs, `1` on 1,833 and `2` on 1,671.
+- `param_5` is `1000000` (100%) on 279 of the 362 buffs that set it.
+- `param_10` is `10000001` on 123 buffs and `10000002` on 6, all in the
+  special-case range.
 
 ### Effect text
 
@@ -1537,9 +1602,8 @@ special attack hits`. The damage is type 45 in the `Marg Effect` skill
 `8220000`, 9004 Fire Fist `23800000`, each with a lower PvP twin (8990
 basic PvP `5430000`). The stiffness is type 14 buff 850 (`[액션제한] 경직`,
 "action limit: stiffness", `param_1` `6`, `param_2` `1350`). Every keeper
-damage buff stores type 45 `param_1` `2`, which fits the attack-type reading
-(`0` melee, `1` ranged, `2` magic; cannon shots store `1`); the Wizard is a
-magic class.
+damage buff stores type 45 `param_1` `2`, the magic damage kind (see Type 45
+Parameters). Cannon shots store `1`, ranged.
 
 Types 45 and 4 were checked further on bdocodex. Summon: Keeper Arne (skill
 2246) reads `Arne's attack damage 579%` (buff 8986, `5790000`) and `Recover
@@ -1922,11 +1986,9 @@ The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::BuffSta
 The `_needEquipType` names rest on the 2016 order and on items: the nine bytes at stats `+0x7A` are zero, `2`, `46` and `2` in the places of the `itemenchant.dbss` header bytes `+0x07` to `+0x0F` on non-equipment items (`equip_type` `0`, `equip_slot` `46`), and buff 2078 (`[장착용] 두건 효과 : 정체 감추기`, a hood effect) stores `13, 0, 0, 1, 1, 2, 0, 6, 1`, the same bytes as all 229 items of `equip_type` `13` the server shares. The server's `NeedEquipType` is `0` on every row, buff 2078 included. `unknown_7e` breaks the pattern: it is `1` on 44,588 buffs where non-equipment items store `0` in that place (`_isUseAvatarMesh`), so it keeps its name.
 
 The client 1784 server program (see Client 1784 Server Modules) reads every
-field of the record (`ReadRecord_buff`, VA `0x14071fe90`) into a 0x178-byte
-struct, which its `Buff_Table` loader (VA `0x140857a80`) fills column by
-column, so a member names the column of each field. The client 1784 exe holds
-the same loader (VA `0x1411528f0`), and its `ReadRecord_buff` (VA
-`0x140fb5630`) writes the struct that loader fills, field by field in file
+field of the record into a 0x178-byte struct, which its `Buff_Table` loader
+fills column by column, so a member names the column of each field. The
+client 1784 exe holds the same loader, and its record reader writes the struct that loader fills, field by field in file
 order: the same columns and the same field-to-column mapping as the server,
 at other offsets (Client member). The 519 server table above has none of
 these columns:
@@ -1967,6 +2029,19 @@ client 1784 file stores either.
 
 `tick_ms` matches `RepeatTime` on 914 of 6,911 server rows because the server leaves 5,953 of them as `-`; on the 27,215 rows where it is a number, 27,073 agree. The server sets `only_apply_to_character` on 4,357 fewer buffs than the client; I read that as patches since the server data. `amplification_type`, `amplification_rate` and `stacking_category` are newer than the 2016 struct, so their names rest on the server column.
 
+The client 1784 server builds one buff table from the `Buff_Table` sheets
+of nine workbooks (PC, Monster, Pet, Wiki, Explore, Item, Guild, Buff and
+Vehicle), and no buff ID is in two of them. Against that table, client
+1784's `effect_type` equals `ModuleType` on 27,183 buffs. 683 sheet buffs are
+not in the client file, and three differ: 1126 and 1127 (sheet `18`) and
+1128 (sheet `34`) store `43` in the file, the passives `(99)패시브 : 기사단의
+호신술` I to III. The private server on client 1784 edited some sheets, so
+the file is the reading for these three. The buffs a skill applies match as
+well: the `skill.dbss` `buff_ids` of all 1,035 level 1 skills of the client
+1784 monster workbook hold the buffs of `Skill_Table_New` `Buff0` to `Buff9`
+in the same slots. The file stores no empty slots after the last buff
+(skill 40011's sheet row ends in two `0` slots, its `buff_ids` do not).
+
 ## Open Questions
 
 ### What does `effect_name` index?
@@ -1984,6 +2059,24 @@ Enum Values are confirmed; the rest have not been worked out. The client
 Module Names); a description counts here only where the buffs agree with it,
 since some are older than the data (type 23's "X, Y, Z" against the
 teleport section and key).
+
+### What does the `param_10` ID of type 45 do?
+
+The game code of client 1784 stores the ID, the attacker and an end time on
+the target (see Type 45 Parameters). What reads them is not traced, and
+neither is the value that `1` to `999` replaces. The tribe numbers of
+`param_7` are not named either.
+
+### What does `unknown_01` do?
+
+The tail byte `unknown_01` is the sheet's `ApplyToGroup` `3` (see Field
+Names). The game code of client 1784 compares it with `1` while it applies
+a buff, but what that step does with it is not traced.
+
+### Is `is_debuff` the sheet's `BuffType` `1` on client 1784?
+
+Field Names maps `is_debuff` to `BuffType` from the client 519 server sheet.
+The client 1784 sheets were not compared with the client 1784 file.
 
 ### What names the type 180 property keys?
 
@@ -2010,8 +2103,7 @@ they are server data and the column keeps the dash. The client 1784
 checks) with 153 Valtarra, 154 Okiara (`오기에르`) and 155 Narc only.
 
 The client 1784 server checks only the range: the validity checks of the
-two modules (VA `0x140dd6000` for 179, `0x140dd60e0` for 180) accept
-`param_1` from `0` to `199` (`CMP qword [module+0x08], 0xC7`), so the keys
+two modules accept `param_1` from `0` to `199`, so the keys
 index a fixed set of 200 properties, and no data table is looked up there.
 Client 3483 uses `51` to `199` on type 180 (35 values) and `153` to `155` on
 type 179. No other server code compares a module with type `0xB3` or
@@ -2020,10 +2112,10 @@ type 179. No other server code compares a module with type `0xB3` or
 ### What are the type 176 kinds?
 
 The client 1784 server's `EnterToInstanceDungeonBuffModuleForServer` reads
-the parameters as follows. Its check (VA `0x140dd51c0`) wants `param_1` below
-`20` and `param_3` either `-1` or an instance field key. Its apply (VA
-`0x140dd4ee0`) builds the key `(param_1 << 16) | param_2` and enters the
-field `param_3` through VA `0x140f05970`, which rejects a `param_1` whose
+the parameters as follows. Its check wants `param_1` below `20` and
+`param_3` either `-1` or an instance field key. Its apply builds the key
+`(param_1 << 16) | param_2` and enters the field `param_3` through a call
+that rejects a `param_1` whose
 flag at manager `+0x199 + param_1` is clear. So `param_1` is a kind and
 `param_2` a number within it; `instancefield.dbss` key 17 (`CrimsonField`)
 is unrelated. All 48 buffs store `17` and `0`, and the `Module_Table` row for

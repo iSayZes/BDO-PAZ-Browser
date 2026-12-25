@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "itemId": "ID del objeto",
+    "fromItem": "Objeto de origen",
+    "toItem": "Objeto resultante"
+  },
+  "meta": {
+    "count": "{count} cambios de equipo"
+  }
+}

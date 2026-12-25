@@ -303,7 +303,8 @@ h1 {
 .card-body > p { margin: 0; color: var(--color-text-soft); }
 
 /* ── Data tables (from 11-data-tables.css) ── */
-.table-wrap { overflow-x: auto; border: 1px solid var(--color-line); border-radius: var(--radius-control); }
+/* Positioned, so the chips' absolute .sr texts scroll with the table and do not widen the page. */
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--color-line); border-radius: var(--radius-control); }
 .data-table { border-collapse: collapse; font-size: 13px; width: 100%; }
 .data-table th {
   background: var(--color-raised);
@@ -727,7 +728,7 @@ a.fmt-name { color: var(--color-data); }
 
 .desc { min-width: 320px; color: var(--color-text-soft); }
 
-.known-cell { display: grid; grid-template-columns: 96px 44px; align-items: center; gap: var(--space-2); justify-content: end; }
+.known-cell { display: grid; grid-template-columns: auto 96px 44px; align-items: center; gap: var(--space-2); justify-content: end; }
 
 .known-pct { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -824,3 +825,45 @@ a.fmt-name { color: var(--color-data); }
 .side-group { margin-top: var(--space-2); padding: var(--space-2) var(--space-2) 2px; border-top: 1px solid var(--color-line); }
 .group-row.blank td { padding: 0; height: var(--space-2); }
 .side-group.blank { padding: 0; }
+
+/* The index page's client picker: a graph of the docs per client, the slider's thumb is the line over it. */
+.cp { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); }
+.cp-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.cp-head h2 { margin: 0; color: var(--color-text-strong); font-size: 14px; font-weight: 600; }
+.cp-input {
+  width: 72px; height: 30px; padding: 0 var(--space-2); background: var(--color-raised); border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control); color: var(--color-accent); font-family: var(--font-mono); font-size: 14px; font-weight: 500; text-align: center;
+}
+.cp-input:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+.cp-note { flex: 1; color: var(--color-text-2); font-size: 12px; }
+.cp-graph { position: relative; height: 64px; background: var(--color-bg); border-radius: var(--radius-inner); }
+/* Half a thumb on each side, so the line sits on its client. */
+.cp-graph > div { position: absolute; inset: 0 1px; }
+.cp-graph svg { display: block; width: 100%; height: 100%; }
+.cp-graph .reads { fill: color-mix(in srgb, var(--color-data) 55%, var(--color-bg)); }
+.cp-graph .nolayout { fill: var(--color-warning); }
+.cp-graph .unchecked { fill: var(--color-line-strong); }
+.cp-graph input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
+.cp-graph input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: var(--radius-inner); }
+.cp-graph input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.cp-graph input::-webkit-slider-thumb { appearance: none; width: 2px; height: 100%; background: var(--color-accent); box-shadow: 0 0 0 1px var(--color-bg); }
+.cp-graph input::-moz-range-track { height: 100%; background: transparent; }
+.cp-graph input::-moz-range-thumb { width: 2px; height: 100%; border: 0; border-radius: 0; background: var(--color-accent); box-shadow: 0 0 0 1px var(--color-bg); }
+.cp-ticks { position: relative; height: 28px; color: var(--color-text-3); font-family: var(--font-mono); font-size: 11px; line-height: 1.2; }
+.cp-tick { position: absolute; top: 0; text-align: center; transform: translateX(-50%); }
+.cp-tick.start { text-align: left; transform: none; }
+.cp-tick.end { text-align: right; transform: translateX(-100%); }
+.cp-tick small { display: block; color: var(--color-disabled); font-size: 10px; }
+.cp-counts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); color: var(--color-text-2); font-size: 12px; }
+.cp-counts > span { display: inline-flex; align-items: center; gap: 6px; }
+.cp-counts b { color: var(--color-text); font-family: var(--font-mono); font-weight: 500; }
+.cp-counts .zero { opacity: 0.55; }
+.dot.reads { background: color-mix(in srgb, var(--color-data) 55%, var(--color-bg)); }
+.dot.nolayout { background: var(--color-warning); }
+.dot.nofile { border: 1px solid var(--color-line-hover); }
+.dot.unchecked { background: var(--color-line-strong); }
+.sum-warn, .known-nolayout { color: color-mix(in srgb, var(--color-warning) 80%, var(--color-text-3)); }
+.known-nolayout, .known-layout { font-size: 12px; white-space: nowrap; }
+.known-layout { color: var(--color-text-3); }
+tr.absent td { opacity: 0.5; }
+@media (max-width: 860px) { .cp-tick.middle { display: none; } }

@@ -6,13 +6,13 @@ from typing import Any
 import pytest
 
 from _common.lease import Lease, lease_pairs
+from _common.quest.dialog_key import split_dialog_key
 from _dbss.detail_dialog.lease import parse_lease
 from _dbss.detail_dialog.parser import (
     CONTENTS_TYPE_NAMES,
     DIALOG_BUTTON_TYPE_NAMES,
     build_character_lease_index,
     build_dialog_key_index,
-    split_key,
 )
 from tests.framework import (
     DeclaredCountTest,
@@ -157,8 +157,8 @@ def test_parse_lease(action: str, expected: Lease | None) -> None:
     assert parse_lease(action) == expected
 
 
-def test_split_key() -> None:
-    assert split_key(_MARTINA_MAIN) == (40024, 1)
+def test_split_dialog_key() -> None:
+    assert split_dialog_key(_MARTINA_MAIN) == (40024, 1)
 
 
 def test_dialog_text_uses_the_user_language(dialog_result: HandlerResult) -> None:

@@ -19,18 +19,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes  | Records | Row bytes |
 | ------ | -------------- | ----------------------- | ------ | ------- | --------- |
-| 2      | 2011 and later | `sequencedatatable.bss` | 63,181 | 185 Row | 27        |
+| 2      | 2011 and later | `sequencedatatable.bss` | 62,474 | 184 Row | 27        |
 | 1      | 1927 to 2005   | `sequencedatatable.bss` | 38,651 | 76 Row  | 26        |
 
 | Layout | File                    | Known            | Unknown      |
 | ------ | ----------------------- | ---------------- | ------------ |
-| 2      | `sequencedatatable.bss` | 62,256 B (98.5%) | 925 B (1.5%) |
+| 2      | `sequencedatatable.bss` | 61,554 B (98.5%) | 920 B (1.5%) |
 | 1      | `sequencedatatable.bss` | 38,347 B (99.2%) | 304 B (0.8%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `b79fda0e10ce`  |
+| 3537   | Layout 2 | `b79fda0e10ce`  |
 | 3483   | Layout 2 | `b79fda0e10ce`  |
 | 3482   | Layout 2 | `b79fda0e10ce`  |
 | 3474   | Layout 2 | `b79fda0e10ce`  |

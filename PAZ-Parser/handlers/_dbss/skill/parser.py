@@ -33,7 +33,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.inline_text import decode_inline_text
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_u32_offset_rows
 from _common.record_reader import RecordReader
@@ -57,7 +57,7 @@ _SCRIPT_TAIL = struct.Struct("<5xBB29x")
 
 @dataclass(frozen=True)
 class SkillLayout:
-    """One documented Skill Record shape; `number` is its Layout N in the doc."""
+    """One documented Skill Record shape. `number` is its Layout N in the doc."""
 
     number: int
     # need_item_key to cooldown_ms: the item cost and the reuse rules, with
@@ -72,7 +72,7 @@ class SkillLayout:
     # u8[2] unknown_end.
     end_size: int
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -206,13 +206,7 @@ def parse_skill_records(data: bytes, offset_data: bytes) -> list[SkillRecord]:
     Raises ValueError, naming where each layout broke, when none fits.
     """
     rows = parse_pabr_u32_offset_rows(offset_data)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return [_parse_record(data, row, layout) for row in rows]
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"skill.dbss fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, "skill.dbss", lambda layout: [_parse_record(data, row, layout) for row in rows])
 
 
 def build_skill_buff_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:

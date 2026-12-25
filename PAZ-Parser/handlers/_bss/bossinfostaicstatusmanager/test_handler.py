@@ -19,6 +19,7 @@ from tests.framework import (
     run_case,
 )
 
+from tests.table_builders import pabr_file
 from _common.texture_string import TEXTURE_STRING_COMBINE, TextureRegion, parse_texture_regions
 from .parser import FILE_NAME, parse_bossinfo_records
 
@@ -117,3 +118,17 @@ def test_texture_regions_read_back() -> None:
         "A": TextureRegion("ui_texture/combine/etc/sheet.dds", (162, 382, 322, 457)),
     }
     assert parse_texture_regions(None, ["A"]) == {}
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_boss(key: str) -> None:
+    """One boss with no spawn times, one reward and a reinforced form."""
+    boss = struct.pack(f"<IIIIII{key}B", 0, 0, 1, 5, 0, 1, _KZARKA, 1)
+    reinforced = struct.pack(f"<{key}IIII", _NIGHTMARISH_KZARKA, 2, 3, 1, 6)
+    place = struct.pack("<3fBBB", 1.0, 2.0, 3.0, _WORLD, 1, 0)
+    data = pabr_file(struct.pack("<I", 1) + boss + reinforced + place, ("Img_A", "A", "Img_B", "B"))
+    (record,) = parse_bossinfo_records(data)
+    assert (record["character_id"], record["reinforced_character_id"]) == (_KZARKA, _NIGHTMARISH_KZARKA)
+    assert (record["reward_items"], record["reinforced_reward_items"]) == ([5], [6])
+    assert (record["list_texture"], record["reinforced_list_texture"]) == ("A", "B")
+    assert (record["x"], record["y"], record["z"], record["boss_info_type"]) == (1.0, 2.0, 3.0, _WORLD)

@@ -1,6 +1,6 @@
 """Slot labels of Life Skill gear (`item_type` 20, `__eItemType_LifeEquip`).
 
-Life Skill gear stores `equip_slot` 46: the equipment window finds its slot
+Life Skill gear stores no `equip_slot` (`NO_SLOT`): the equipment window finds its slot
 in the Life Skill tab from `life_equip_type` and `life_restrict_type`
 (`ToClient_getEquipableSlotLifeEquipItem`, `panel_window_equipment_all_3.luac`).
 That window's empty-slot tooltip labels the slots with

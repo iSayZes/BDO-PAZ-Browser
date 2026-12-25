@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
+
 from .model import QuestGroupLink, QuestGroupRecord
+
+
+OFFSET_FILE = "questgroupoffset.dbss"
 
 
 def _u16(data: bytes, offset: int) -> int:
@@ -83,3 +88,8 @@ def parse_questgroup_records(data: bytes) -> list[QuestGroupRecord]:
         raise ValueError(f"questgroup parser stopped at 0x{offset:X}, file size is 0x{len(data):X}")
 
     return records
+
+
+def parse_questgroupoffset_rows(data: bytes) -> list[PabrOffsetRow]:
+    """Every index row. Raises ValueError on a count the file cannot hold."""
+    return parse_bare_offset_rows(data)

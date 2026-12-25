@@ -21,6 +21,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _bss.itemexchangesource.parser import build_exchange_name_kr_index, parse_itemexchangesource_records
 from _common.lookup_index import IndexKind
 from _common.pabr_offset import parse_bare_u32_offset_rows
@@ -33,9 +34,10 @@ _COUNT_SIZE = 4
 _OFFSET_ROW_SIZE = 12
 # product_item_key, before the exchange key the index points at
 _ROW_HEAD_SIZE = 4
-# Every fixed-size field of a row; the u16 guild house keys come on top.
+# Every fixed-size field of a row; the guild house keys come on top.
 _ROW_FIXED_SIZE = 117
-_HOUSE_KEY_SIZE = 2
+# Size of a guild house key, a u32 from client 3561 on.
+_HOUSE_KEY_SIZES = (4, 2)
 # The categories the Guild Crafting product window titles (0 to 3).
 _MAX_CATEGORY = 3
 # [Guild] Ship License: Galley, crafted since client 1784, in the License and
@@ -172,18 +174,22 @@ def test_exchange_text_names_the_exchange(guild_manufacture_result: HandlerResul
 
 def test_offset_rows_point_past_the_product_key() -> None:
     """Each index row starts at a row's exchange key and covers the rest of the row."""
-    records = parse_guildmanufacture_records(load_binary_fixture(FILE_NAME))
+    data = load_binary_fixture(FILE_NAME)
+    records = parse_guildmanufacture_records(data)
+    fixed = _COUNT_SIZE + len(records) * _ROW_FIXED_SIZE
+    houses = sum(r["guild_house_count"] for r in records)
+    (house_key_size,) = [size for size in _HOUSE_KEY_SIZES if fixed + houses * size == len(data)]
     expected = {}
     row_start = _COUNT_SIZE
     for r in records:
-        row_size = _ROW_FIXED_SIZE + r["guild_house_count"] * _HOUSE_KEY_SIZE
+        row_size = _ROW_FIXED_SIZE + r["guild_house_count"] * house_key_size
         expected[r["product_item_key"]] = (row_start + _ROW_HEAD_SIZE, row_size - _ROW_HEAD_SIZE)
         row_start += row_size
     rows = parse_bare_u32_offset_rows(load_binary_fixture(OFFSET_FILE))
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
 
-def _row(product: int, houses: list[int]) -> bytes:
+def _row(product: int, houses: list[int], key_code: str = "I") -> bytes:
     keys = [9901, 9906, 0, 0, 0, 0]
     counts = [300, 25, 0, 0, 0, 0]
     return (
@@ -191,14 +197,15 @@ def _row(product: int, houses: list[int]) -> bytes:
         + struct.pack("<6I", *keys)
         + struct.pack("<6Q", *counts)
         + struct.pack("<BI", 0, len(houses))
-        + struct.pack(f"<{len(houses)}H", *houses)
+        + struct.pack(f"<{len(houses)}{key_code}", *houses)
         + struct.pack("<I", _BUILDING_BOAT_1)
     )
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    row = _row(_GALLEY_LICENSE, [_VELIA_GUILD_HOUSE, 2140])
-    assert len(row) == _ROW_FIXED_SIZE + 2 * _HOUSE_KEY_SIZE
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    row = _row(_GALLEY_LICENSE, [_VELIA_GUILD_HOUSE, 2140], key)
+    assert len(row) == _ROW_FIXED_SIZE + 2 * struct.calcsize(f"<{key}")
     data = struct.pack("<I", 1) + row
     record = parse_guildmanufacture_records(data)[0]
     assert record["product_item_key"] == _GALLEY_LICENSE
@@ -211,3 +218,23 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
         parse_guildmanufacture_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_guildmanufacture_records(data[:-1])
+
+
+def test_layout_1_reads_a_u16_exchange_key() -> None:
+    row = _row(_GALLEY_LICENSE, [_VELIA_GUILD_HOUSE], "H")
+    # Layout 1 stores exchange_item_key (7901) in two bytes.
+    layout_1_row = row[:4] + struct.pack("<H", 7901) + row[8:]
+
+    (record,) = parse_guildmanufacture_records(struct.pack("<I", 1) + layout_1_row)
+
+    assert record["exchange_item_key"] == 7901
+    assert record["product_item_key"] == record["product_item_key_dup"] == _GALLEY_LICENSE
+    assert record["guild_house_keys"] == [_VELIA_GUILD_HOUSE]
+    assert record["skill_key"] == _BUILDING_BOAT_1
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_guildmanufacture_records(struct.pack("<I", 1) + _row(_GALLEY_LICENSE, []) + b"\x00")

@@ -1,4 +1,4 @@
-"""Both documented Row layouts read back from a small built file."""
+"""The documented Row layouts read back from a small built file."""
 
 from __future__ import annotations
 
@@ -24,6 +24,12 @@ _STRING_FIELDS = {
 
 # Field offsets of each layout as charactersimply_bss.md writes them.
 _OFFSETS = {
+    3: {
+        "row_size": 121, "model_path_ref": 0x0F, "npc_kind": 0x17, "max_hp": 0x21, "voice_bank_ref": 0x36,
+        "vehicle_type": 0x3C, "name_kr_ref": 0x46, "title_kr_ref": 0x4A, "level": 0x51,
+        "action_script_ref": 0x5F, "inventory_max": 0x67, "condition_script_ref": 0x6C, "carriage_type": 0x73,
+        "no_vehicle_type": 66,
+    },
     2: {
         "row_size": 119, "model_path_ref": 0x0D, "npc_kind": 0x15, "max_hp": 0x1F, "voice_bank_ref": 0x34,
         "vehicle_type": 0x3A, "name_kr_ref": 0x44, "title_kr_ref": 0x48, "level": 0x4F,
@@ -42,7 +48,7 @@ _OFFSETS = {
 def _row(layout: int, vehicle_type: int) -> bytes:
     offsets = _OFFSETS[layout]
     row = bytearray(offsets["row_size"])
-    struct.pack_into("<H", row, 0, _CHARACTER)
+    struct.pack_into("<I" if layout == 3 else "<H", row, 0, _CHARACTER)
     row[offsets["npc_kind"]] = 3
     struct.pack_into("<f", row, offsets["max_hp"], _MAX_HP)
     row[offsets["vehicle_type"]] = vehicle_type
@@ -83,19 +89,19 @@ def test_the_layouts_no_vehicle_value_reads_as_none(layout: int) -> None:
     assert record["vehicle_type"] is None
 
 
-def test_layout_1_rows_hold_none_for_the_layout_2_only_field() -> None:
+def test_layout_1_rows_hold_none_for_the_field_it_lacks() -> None:
     (record,) = parse_charactersimply_records(_file(_row(1, _VEHICLE)))
 
     assert record["unknown_76"] is None
 
 
 def test_a_row_of_another_size_names_where_each_layout_broke() -> None:
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 2: .*; Layout 1: "):
         parse_charactersimply_records(_file(bytes(120)))
 
 
 def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_charactersimply_records(_file(bytes(120)))

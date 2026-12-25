@@ -26,6 +26,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `fb27c3083611`  |
+| 3537   | Layout 1             | `fb27c3083611`  |
 | 3483   | Layout 1             | `fb27c3083611`  |
 | 3482   | Layout 1             | `fb27c3083611`  |
 | 3474   | Layout 1             | `fb27c3083611`  |
@@ -635,8 +637,8 @@ steps and 16× at the last.
   byte per record the third record would end at 132, one byte past the
   `end_of_records` value of 131.
 - [fairyfeedenchantfailcount.bss](fairyfeedenchantfailcount_bss.md) sits next to
-  this file in the PAZ tree; its layout is decoded but no field meaning is
-  confirmed, so a link to Sprouting is not established.
+  this file in the PAZ tree. It holds the fail stack range of each equipment
+  feed key and has no link to Sprouting.
 - Observed: 3 records and 6 entries in the pre-2026-09-27 fixture and in the
   2026-09-27 client; the file is byte-identical between the two.
 

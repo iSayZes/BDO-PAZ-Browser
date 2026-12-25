@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -19,6 +20,8 @@ from tests.framework import (
 )
 
 from _common.lookup_index import IndexKind
+
+from .parser import parse_employeespawninfo_records
 
 _OFFSET_FILE = "employeespawninfooffset.dbss"
 _SPAWN_POSITION_FILE = "employeespawnposition.dbss"
@@ -130,3 +133,16 @@ def test_titles_fall_back_to_the_korean_title() -> None:
 @pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)
 def test_employeespawninfooffset_dbss(spec: Any, offset_result: HandlerResult) -> None:
     offset_result.check(spec)
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_sailor(key: str) -> None:
+    hire_block = struct.pack("<7IIQI", 0, 0, 0, 0, 3600, 0, 0, _SAILOR_CONTRACT_CERTIFICATE, 1, 0)
+    texts = struct.pack("<Q", 1) + "a".encode("utf-16-le") + struct.pack("<Q", 1) + "b".encode("utf-16-le")
+    row = struct.pack(f"<{key}3I", 59053, 1, 1, 41) + hire_block + texts + bytes(4)
+    offsets = struct.pack("<I", 1) + struct.pack(f"<{key}II", 59053, 4, len(row))
+
+    (record,) = parse_employeespawninfo_records(struct.pack("<I", 1) + row, offsets)
+
+    assert (record["character_key"], record["employee_key"], record["spawn_position_keys"]) == (59053, 1, [41])
+    assert (record["hire_item_key"], record["refuse_text_kr"]) == (_SAILOR_CONTRACT_CERTIFICATE, "b")

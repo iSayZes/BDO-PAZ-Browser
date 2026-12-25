@@ -6,14 +6,15 @@
     | 6 x u16 | u32 nation_count | nation_count x (u32 nation_code_ref | u16)
     | string table | u32 table_start | u32 0
     Board Group: u16 board_group_key | u32 board_group_name_ref | u32 texture_ref
-        | u32 desc_ref | u8 board_group_type | u16 npc_character_key
+        | u32 desc_ref | u8 board_group_type | npc_character_key
         | u16 npc_dialog_index | u32 board_count | board_count x (u16 board_key | u8)
     Production Board: u16 board_key | u32 board_name_ref | u32 item_count
         | item_count x (u16 item_index | u32 probability | u32 exchange_key)
     Manufacture Board: u16 board_key | u32 board_name_ref | u32 item_count
         | item_count x (u16 item_index | u32 exchange_key)
 
-Full layout in docs/file-formats/bss/palacemanagementstaticstatus_bss.md.
+`npc_character_key` is a u32 in Layout 2 (client 3561 on) and a u16 in Layout 1.
+Full layouts in docs/file-formats/bss/palacemanagementstaticstatus_bss.md.
 """
 
 from __future__ import annotations
@@ -22,6 +23,8 @@ import struct
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import checked_string_table_start, check_rows_end, read_string_table, string_at
 from _common.record_reader import RecordReader
 
@@ -31,9 +34,10 @@ FILE_NAME = "palacemanagementstaticstatus.bss"
 PRODUCTION = 0
 MANUFACTURE = 1
 
+LAYOUTS = character_key_layouts(2, first_client=2726)
+
 _VALUES_START = 0x04
 _COUNT = struct.Struct("<I")
-_GROUP_HEAD = struct.Struct("<HIIIBHHI")
 _BOARD_REF = struct.Struct("<HB")
 _BOARD_HEAD = struct.Struct("<HII")
 _PRODUCTION_ITEM = struct.Struct("<HII")
@@ -57,11 +61,11 @@ def _counted(reader: RecordReader, entry: struct.Struct, what: str) -> list[tupl
     return [reader.unpack(entry) for _ in range(count)]
 
 
-def _read_groups(reader: RecordReader, strings: list[str]) -> list[dict]:
+def _read_groups(reader: RecordReader, group_head: struct.Struct, strings: list[str]) -> list[dict]:
     (count,) = reader.unpack(_COUNT)
     groups: list[dict] = []
     for _ in range(count):
-        key, name_ref, texture_ref, desc_ref, group_type, npc, dialog, board_count = reader.unpack(_GROUP_HEAD)
+        key, name_ref, texture_ref, desc_ref, group_type, npc, dialog, board_count = reader.unpack(group_head)
         if board_count * _BOARD_REF.size > reader.remaining():
             raise ValueError(f"{FILE_NAME} board group {key} board count {board_count:,} runs past the string table")
         groups.append(
@@ -129,14 +133,21 @@ def parse_palace_records(data: bytes) -> list[dict]:
     """One record per board item, by board group in file order, with the settings after the boards.
 
     A production group lists production boards, a manufacture group
-    manufacture boards (`board_group_type`). Raises ValueError on a bad magic
-    or trailer, a group that lists a board the file lacks, or values that do
-    not end where the string table starts.
+    manufacture boards (`board_group_type`). Read with the first layout, in
+    client order, that fits. Raises ValueError on a bad magic or trailer, or
+    when under both layouts a group lists a board the file lacks or the values
+    do not end where the string table starts.
     """
+    return parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: _read_records(data, struct.Struct(f"<HIIIB{layout.code}HI"))
+    )
+
+
+def _read_records(data: bytes, group_head: struct.Struct) -> list[dict]:
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
     reader = RecordReader(data, _VALUES_START, end, FILE_NAME)
-    groups = _read_groups(reader, strings)
+    groups = _read_groups(reader, group_head, strings)
     boards_by_type = {
         PRODUCTION: _read_boards(reader, strings, _PRODUCTION_ITEM, _production_item),
         MANUFACTURE: _read_boards(reader, strings, _MANUFACTURE_ITEM, _manufacture_item),

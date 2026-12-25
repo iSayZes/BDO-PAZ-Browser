@@ -48,8 +48,9 @@ def test_the_file_holds_one_key(key_result: HandlerResult) -> None:
     assert len(key_result.records) == 1
 
 
-def test_the_key_reads_back() -> None:
-    assert parse_default_character_key(_file(struct.pack("<H", 47))) == [{"character_key": 47}]
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_the_key_reads_back(key: str) -> None:
+    assert parse_default_character_key(_file(struct.pack(f"<{key}", 47))) == [{"character_key": 47}]
 
 
 @pytest.mark.parametrize(

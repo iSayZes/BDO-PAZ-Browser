@@ -1,0 +1,18 @@
+{
+  "columns": {
+    "regionKey": "Region Key",
+    "index": "Index",
+    "regions": "Regions",
+    "items": "Items",
+    "itemCount": "Item Count",
+    "needAttackPoint": "Required AP"
+  },
+  "meta": {
+    "count": "{count} drop regions"
+  },
+  "offsetColumns": {
+    "regionKey": "Region Key",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  }
+}

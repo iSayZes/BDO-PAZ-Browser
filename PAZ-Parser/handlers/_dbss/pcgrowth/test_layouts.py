@@ -1,4 +1,4 @@
-"""Both documented Class Record layouts read back from a small built file and its offset file."""
+"""The documented Class Record layouts read back from a small built file and its offset file."""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ from .parser import parse_pcgrowth_records
 
 _CLASS_TYPE = 17  # Shai
 _CHARACTER = 1
+# The class, its background, alter ego and worker characters, then unknown_09 and unknown_0b.
+_CHARACTER_KEYS = (_CHARACTER, 117, 523, 217, 39831, 60801)
 _RESOURCE_TYPE = 2
 _NAME = "샤이"
 _MODEL = "1_Pc/PSW/Weapon/PSW_01.pac"
@@ -23,15 +25,18 @@ _LIFE_SKILLS = ((0, 31), (4, 31))
 class _Shape:
     """One layout as pcgrowth_dbss.md writes it."""
 
-    has_unknown_09: bool
+    # Struct code and number of the character keys after class_type.
+    key: str
+    key_count: int
     setup_size: int
     combat_resource_type: int
     has_unknown_37: bool
 
 
 _SHAPES = {
-    2: _Shape(True, 99, 0x5E, True),
-    1: _Shape(False, 63, 0x3A, False),
+    3: _Shape("I", 6, 99, 0x5E, True),
+    2: _Shape("H", 6, 99, 0x5E, True),
+    1: _Shape("H", 4, 63, 0x3A, False),
 }
 
 
@@ -52,8 +57,8 @@ def _body(shape: _Shape) -> bytes:
     setup[shape.combat_resource_type] = _RESOURCE_TYPE
     pairs = [value for pair in _LIFE_SKILLS for value in pair]
     return (
-        struct.pack("<BHHHH", _CLASS_TYPE, _CHARACTER, 117, 523, 217)
-        + (struct.pack("<I", 0) if shape.has_unknown_09 else b"")
+        struct.pack("<B", _CLASS_TYPE)
+        + struct.pack(f"<{shape.key_count}{shape.key}", *_CHARACTER_KEYS[: shape.key_count])
         + struct.pack("<B", 101)  # unknown_0d
         + struct.pack("<II", 1, 10001)  # starter_weapons
         + bytes(setup)
@@ -84,16 +89,18 @@ def test_each_layout_reads_the_same_row(layout: int) -> None:
     assert (record["default_life_skills"], record["weapon_models"]) == (list(_LIFE_SKILLS), [_MODEL])
 
 
-def test_layout_1_has_no_unknown_09() -> None:
-    (record,) = parse_pcgrowth_records(*_files(_body(_SHAPES[1])))
+@pytest.mark.parametrize(("layout", "keys"), [(3, (39831, 60801)), (2, (39831, 60801)), (1, (None, None))])
+def test_layout_1_has_no_unknown_09_and_0b(layout: int, keys: tuple[int | None, int | None]) -> None:
+    (record,) = parse_pcgrowth_records(*_files(_body(_SHAPES[layout])))
 
-    assert record["unknown_09"] is None
+    assert record["worker_character_key"] == 217
+    assert (record["unknown_09"], record["unknown_0b"]) == keys
 
 
 def test_a_row_with_a_byte_too_many_names_where_each_layout_broke() -> None:
-    data, offset_data = _files(_body(_SHAPES[2]) + b"\x00")
+    data, offset_data = _files(_body(_SHAPES[3]) + b"\x00")
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 2: .*; Layout 1: "):
         parse_pcgrowth_records(data, offset_data)
 
 
@@ -101,5 +108,5 @@ def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
     data, offset_data = _files(bytes(16))
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_pcgrowth_records(data, offset_data)

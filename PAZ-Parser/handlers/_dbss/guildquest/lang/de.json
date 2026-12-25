@@ -13,6 +13,7 @@
     "needItem": "Annahmekosten",
     "isPreoccupancy": "Vorbelegung",
     "rewards": "Belohnungen",
+    "rewardSellPrice": "Verkaufspreis der Belohnungen",
     "contentsGroups": "Inhaltsgruppen"
   },
   "offsetColumns": {

@@ -55,7 +55,7 @@ A file whose layout changed between clients keeps every known layout. Layout
 newest first, so the current layout is always the first one. A layout
 older than Layout 1, found later in an older client, becomes Layout 1 and
 the others move up by one; the doc check then rewrites Versions for them:
-`check_docs.py --version all` reads every client again (the layouts
+`check_docs.py --versions all` reads every client again (the layouts
 changed), drops a Sizes row whose
 newest client now fits another layout and starts a range at the first
 client that still fits its layout.
@@ -133,6 +133,7 @@ layout tables and the check leaves them alone.
 | `T[sum field]`                      | As many as the values of `field` add up to over every structure repeated earlier in the same structure (`Vertex[sum vertex_count]` after `Material[material_count]`); a repeat its condition leaves out adds 0 | total x size of T |
 | `bytes[rest]`                       | The bytes left in a structure whose size comes from an offset file | the rest |
 | `bytes[scan]`                       | Bytes whose end only a scan finds, in a structure with no size from outside; named `unknown_*`, the scan in Notes, later rows count from it | what the scan finds |
+| `T = V`                             | A whole number that holds `V` in every record, and the walk breaks on another value. Only for telling apart two layouts of the same size: `u8 = 1` on `has_ai_script` in [`charactersimply.bss`](file-formats/bss/charactersimply_bss.md) | size of T |
 | `T if field = V`, `T if field != V` | Present only when the condition holds; `size` names the structure's size from its offset file | T's size, or 0 |
 | `T if field ^= V`, `T if field !^= V` | Present only when the string `field` starts (or does not start) with `V` | T's size, or 0 |
 | `T if a ^= V or b = ""`, `T if a !^= V and b != ""` | Clauses joined by `and` and `or`, `and` first: present when every clause of any `or` group holds; `""` is the empty string | T's size, or 0 |
@@ -194,6 +195,7 @@ site into `_site/` for a local preview. The generator is
 | `index.html`        | Every doc with its description, known share, open questions and in-game checks, searchable and sortable; grouped as the app's tree view: the LOC docs, the `.bss` / `.dbss` docs, then Others (the doc-page sidebar too) |
 | `<doc>.html`        | One page per doc, e.g. `buffsimply_bss.html`; a converted doc shows the layout picked on its Versions timeline, each structure with a byte map and its field table |
 | `formats.js`        | The doc list both page kinds read                                       |
+| `clients.js`        | Each doc's result per client and the bytes of each layout, for the index's client picker |
 | `static/`           | The CSS and JS, copied from `PAZ-Parser/wiki/static/`, and the app's `favicon.ico` from `PAZ-Parser/ui/` |
 
 A doc page's Versions card opens with the layout timeline: one axis for
@@ -217,13 +219,30 @@ client chips and names it in the card's pill; a doc without Versions rows gets t
 cells, and code spans in the text that are a number or text type, are
 colored by token (number and text types, structures, counts, field
 references, literals, keywords) from the Type column grammar. The
-known share in the index and the sidebar counts the newest layout's bytes in
+known share in the sidebar counts the newest layout's bytes in
 the game files of the client Versions names, every record included. A doc
 without Versions counts the fixed-size fields of its newest layout, each
 structure once; the share's tooltip says which of the two it is. A doc not
 converted yet shows as written and has no share. Links between docs go to
 their pages, links to other repo files to GitHub, and `#section` links work
-as on GitHub. The descriptions and file lists come from
+as on GitHub.
+
+The index opens with the client picker: a graph over every client the docs
+are checked against, newest on the left, of how many docs read it, how many
+have files no documented layout reads and how many are not checked yet. The
+slider over the graph, the version box and the buttons (Newest, and Last
+full check while that is an older client) pick a client.
+The Known and Fully known tiles and the table's Known column then show that
+client: the layout its files fit with its known share, `no layout`,
+`not in client` or `not checked`. The page opens on the newest client at
+least 95% of the docs are checked against (`MOST_DOCS` in
+`PAZ-Parser/wiki/client_index.py`), and any other client goes in the URL
+(`index.html?client=2005`). Versions hold a layout's bytes only from the
+newest client it fits, so the total of an older client is an estimate and
+reads "About". A doc without Versions stays out of the total. The open
+questions, in-game checks and Documented tiles are the same for every client.
+
+The descriptions and file lists come from
 [`documented-formats.md`](documented-formats.md). The index's Documented
 tile counts its `.bss` and `.dbss` rows against the game totals in the
 README's Supported Formats lines, which the pre-commit hook keeps current
@@ -264,13 +283,15 @@ walks to its last byte by. Three tables follow:
 - Sizes and coverage come from the newest client checked for that layout;
   an older client never overwrites them. That client is the last of the
   row's range, or for `<first client> and later` the newest Clients row
-  with that layout. `--version all` reads the newest
+  with that layout. `--versions all` reads the newest
   client first: after a renumber the row a client used to give is dropped
   once that client is read again, before an older client's fresh row could
   merge into it and go with it.
 - The Clients table keeps every client the check read, newest first; a
   client read again takes its new result. `No file` means the name is not in
-  the `.meta`, so an archive missing from a pruned folder is not one.
+  the `.meta`. When the `.meta` lists one of the doc's files but no archive
+  on disk holds any of them (a pruned test client), the doc is skipped and
+  gets no row for that client.
 - A client without a `.bss` / `.dbss` file reads its NA copy, the same name
   with `#na#` in front (`#na#eventmanagement.bss`,
   `gamecommondata/binary/#na#x.bss` for a full path), under the file's own
@@ -278,6 +299,9 @@ walks to its last byte by. Three tables follow:
   1000 has 244 `.bss` files outside `detaildialog/` with it. The browser
   reads them by the same rule (`paz/na_copy.py`, see
   [NA Copies](handler.md#na-copies)).
+- Clients up to 2130 ship each UI script twice, under `luacscript/x64/` and
+  `luacscript/x86/`. The check reads the 64-bit one, the format later
+  clients keep.
 - When a client keeps a second copy of a file in a language folder (client
   531 has `regioninfo_linkandcheckvalid2.bss` in `binary/` and `binary/en/`),
   the check reads the base copy. Two copies at the same depth are ambiguous:
@@ -295,6 +319,13 @@ walks to its last byte by. Three tables follow:
   its old hash until a run reads that client again, so a stopped run goes on
   where it left off. A row from before the column (`-`) is read again once.
   The wiki leaves the column out.
+- A new newest layout does not send the older clients back to every layout.
+  Where a row holds the hash of the doc's other layouts, the client is read
+  by the new layout only, and its result stays when that one breaks
+  (`PAZ-Parser/format_docs/new_layout.py`). It also stays when the file holds
+  none of the structures the new layout changed, such as a table with no rows. A
+  client that fits both layouts stops the check with `fits two layouts`: give
+  the new layout a field that tells them apart (`u8 = 1`, see [Types](#types)).
 - `--recheck` reads the clients a run reaches whatever their row holds. A
   change to the walk or the coverage count raises `CHECK_VERSION` in
   `PAZ-Parser/format_docs/fingerprint.py`, which changes every doc's hash.
@@ -307,22 +338,24 @@ walks to its last byte by. Three tables follow:
   next client while one walks a large file (`itemenchantbackendtest.dbss`
   takes 14 s on client 3426). Each client is still reported in order.
 
-| Command                                              | Checks                                                      |
-| ---------------------------------------------------- | ----------------------------------------------------------- |
-| `python check_docs.py --staged`                      | The docs in the commit; the pre-commit hook runs this       |
-| `python check_docs.py --all`                         | Every doc in the layout format                              |
-| `python check_docs.py buffsimply_bss.md`             | Named docs                                                  |
-| `python check_docs.py --all --paz-folder DIR --client N` | Another client's folder, by hand, with its real client number |
-| `python check_docs.py --all --version 2107`          | One of my test clients, `F:/BDO Projects/_TestClient/<region>/2107/Paz` in whichever region folder (`NAEU`) holds it |
-| `python check_docs.py --all --version all`           | The live client, then every test client of every region folder, newest first; one client number in two regions stops the run, as Versions names a client by its number alone; a folder whose `.meta` does not hold its name (a repack) is skipped, and so is the live client while `BlackDesert64.exe` runs or when a test client has its number |
-| `python check_docs.py --all --version all --from 2063` | The same run from test client 2063 on to older ones, to resume one that stopped |
-| `python check_docs.py itemenchantbackend_dbss.md --version all --from 3418 --to 1964` | Only the clients from 3418 down to 1964; `--to` alone stops the run at that client |
-| `python check_docs.py --all --version 1784 --recheck` | Test client 1784 again for every doc, also where Versions list it against the same layouts; with `--version all`, every client |
-| `python check_docs.py --all --docs-only`             | The doc rules only, no game files                           |
-| `python check_docs.py buffsimply_bss.md --no-write`  | Which layout each doc's files fit; Versions stay as they are |
-| `python check_docs.py --all --version 2107 --jobs 4`  | The same check on four worker processes; the default is sixteen (or the core count when lower), and `--jobs 1` checks in one process |
+| Command | Checks |
+| ------- | ------ |
+| `python check_docs.py --staged` | The docs in the commit; the pre-commit hook runs this |
+| `python check_docs.py --files all` | Every doc in the layout format, on the installed game only |
+| `python check_docs.py --files buffsimply_bss.md,quest_dbss.md` | Named docs |
+| `python check_docs.py --files all --versions 2107` | One of my test clients, `F:/BDO Projects/_TestClient/<region>/2107/Paz` in whichever region folder (`NAEU`) holds it |
+| `python check_docs.py --files all --versions live,3537,3483` | The installed game (`live`) and two test clients, newest first whatever the order typed. A client that is not there stops the run before the first check |
+| `python check_docs.py --files all --versions all` | The installed game, then every test client of every region folder, newest first. One client number in two regions stops the run, as Versions names a client by its number alone. A folder whose `.meta` does not hold its name (a repack) is skipped, and so is the installed game while `BlackDesert64.exe` runs or when a test client has its number |
+| `python check_docs.py --files all --versions all --from 2063` | The same run from test client 2063 on to older ones, to resume one that stopped |
+| `python check_docs.py --files itemenchantbackend_dbss.md --versions all --from 3418 --to 1964` | Only the clients from 3418 down to 1964; `--to` alone stops the run at that client |
+| `python check_docs.py --files all --versions 1784 --recheck` | Test client 1784 again for every doc, also where Versions list it against the same layouts; with `--versions all`, every client |
+| `python check_docs.py --files all --docs-only` | The doc rules only, no game files |
+| `python check_docs.py --files buffsimply_bss.md --no-write` | Which layout each doc's files fit; Versions stay as they are |
+| `python check_docs.py --files all --versions 2107 --jobs 4` | The same check on four worker processes; the default is sixteen (or the core count when lower), and `--jobs 1` checks in one process |
+| `python check_docs.py --files all --paz-folder DIR --client N` | Another client's folder, by hand, with its real client number |
 
-Without `--paz-folder` or `--version` the check reads the PAZ folder last
+`--files` and `--versions` take a list with commas or spaces.
+Without `--paz-folder` or `--versions` the check reads the PAZ folder last
 opened in the app, the live client, and names it by the number its `.meta` holds. A
 `.meta` that says `1` (a private server or a leaked client) needs
 `--client`. The command exits 1 when a doc breaks a rule, when a client's

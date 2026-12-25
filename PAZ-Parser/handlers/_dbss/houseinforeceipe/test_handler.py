@@ -21,6 +21,7 @@ from tests.framework import (
     run_case,
 )
 
+from bdo_preview import set_handler_client
 from _bss.itemexchangesource.parser import build_exchange_name_kr_index
 from _common.lookup_index import IndexKind
 from _common.pabr_offset import parse_bare_u32_offset_rows
@@ -204,3 +205,26 @@ def test_a_list_count_past_the_file_raises() -> None:
     cut = bad[: bad.index(bytes([4, 4, 0])) + 3] + struct.pack("<I", 0xFFFFFFFF)
     with pytest.raises(ValueError):
         parse_houseinforeceipe_records(struct.pack("<I", 1) + cut)
+
+
+def _layout_1_row(key: int, need: int, name: str, use: int, levels: list[list[int]]) -> bytes:
+    head = struct.pack("<IHQ", key, need, len(name)) + name.encode("utf-16-le") + bytes([use])
+    lists = b"".join(struct.pack(f"<I{len(keys)}H", len(keys), *keys) for keys in levels)
+    return head + lists + struct.pack("<I", 0)
+
+
+def test_layout_1_reads_u16_exchange_keys_and_no_icon_type() -> None:
+    row = _layout_1_row(11, 2, "무기 단조 공방", 4, [[5026, 5027], [5028], [], [], []])
+
+    (record,) = parse_houseinforeceipe_records(struct.pack("<I", 1) + row)
+
+    assert (record["receipe_key"], record["need_item_key"], record["house_use_type"]) == (11, 2, 4)
+    assert record["level_exchanges"] == [[5026, 5027], [5028], [], [], []]
+    assert (record["icon_type"], record["unknown_tail_02"], record["unknown_end"]) == (None, None, None)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_houseinforeceipe_records(struct.pack("<I", 1) + _WEAPON_ROW + b"\x00")

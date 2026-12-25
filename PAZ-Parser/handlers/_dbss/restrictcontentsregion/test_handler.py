@@ -22,7 +22,13 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from .parser import BAN_FIELDS, FILE_NAME, OFFSET_FILE, parse_restrictcontentsregionoffset_rows
+from .parser import (
+    BAN_FIELDS,
+    FILE_NAME,
+    OFFSET_FILE,
+    parse_restrictcontentsregion_records,
+    parse_restrictcontentsregionoffset_rows,
+)
 
 
 _COUNT_SIZE = 4
@@ -107,3 +113,12 @@ def test_offset_rows_point_at_their_rows() -> None:
     rows = parse_restrictcontentsregionoffset_rows(load_binary_fixture(OFFSET_FILE))
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"), lead=_KEY_SIZE)
     assert not problems, problems
+
+
+def test_layout_1_rows_end_after_the_eight_flags() -> None:
+    """Client 1784 rows are 12 bytes: the keys and the eight Ban_* flags, no unknown_0c."""
+    flags = (1, 0, 0, 0, 0, 0, 0, 1)
+    data = struct.pack("<I", 1) + struct.pack("<HH8B", 1078, 1078, *flags)
+    (record,) = parse_restrictcontentsregion_records(data)
+
+    assert record == {"region_key": 1078, "region_key_dup": 1078, **dict(zip(BAN_FIELDS, flags))}

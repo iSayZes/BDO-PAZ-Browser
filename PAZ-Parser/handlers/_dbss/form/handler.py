@@ -73,7 +73,7 @@ class FormHandler(RowTableHandler):
                     "name": character_name(key),
                     "has_character_row": has_character_row(row_ids, key),
                 }
-                for key in record["character_keys"]
+                for key in record["character_keys"] or ()
             ]
             records.append(
                 {

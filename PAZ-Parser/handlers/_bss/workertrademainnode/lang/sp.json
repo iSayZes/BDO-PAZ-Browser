@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "nodeKey": "Clave del nodo",
+    "node": "Nodo",
+    "tradeItemKey": "Clave de mercancía",
+    "tradeItem": "Mercancía",
+    "buyPrice": "Precio de compra",
+    "sellPrice": "Precio de venta"
+  },
+  "meta": {
+    "count": "{count} precios de mercancías"
+  }
+}

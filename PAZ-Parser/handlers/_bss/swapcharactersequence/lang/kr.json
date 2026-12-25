@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "classId": "클래스 ID",
+    "class": "클래스",
+    "from": "전환 전 장면",
+    "to": "전환 후 장면",
+    "prepare": "준비 장면"
+  },
+  "meta": {
+    "count": "클래스 {count}개"
+  }
+}

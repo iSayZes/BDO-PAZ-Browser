@@ -20,7 +20,12 @@ from tests.framework import (
 )
 
 from _common.binary import u32
-from .parser import FILE_NAME, OFFSET_FILE, parse_specialemployeeinfostaticstatusoffset_rows
+from .parser import (
+    FILE_NAME,
+    OFFSET_FILE,
+    parse_specialemployeeinfostaticstatus_records,
+    parse_specialemployeeinfostaticstatusoffset_rows,
+)
 
 
 _COUNT_SIZE = 4
@@ -114,3 +119,12 @@ def test_offset_rows_point_at_their_rows() -> None:
     assert not wrong_keys, wrong_keys
     group_count = u32(offset_data, 0)
     assert sum(row.size for row in rows) + group_count * _COUNT_SIZE == len(data)
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_row(key: str) -> None:
+    texts = struct.pack("<Q", 1) + "a".encode("utf-16-le") + struct.pack("<Q", 1) + "b".encode("utf-16-le")
+    row = struct.pack(f"<BH{key}IQI", 0, _ARKAHN_TYPE, _ARKAHN, _OLD_COMPASS, 1, 1_000_000) + texts + bytes(4)
+    (record,) = parse_specialemployeeinfostaticstatus_records(struct.pack("<I", 1) + row)
+    assert (record["type"], record["character_key"], record["need_item_key"]) == (_ARKAHN_TYPE, _ARKAHN, _OLD_COMPASS)
+    assert (record["employ_success_word_kr"], record["employ_fail_word_kr"]) == ("a", "b")

@@ -1,6 +1,6 @@
 """Frame events of an action chart: a u8 type, a common base, then the type's fields.
 
-The fields per type are the "Layout 1 / Layout 5 fields" columns of Frame
+The fields per type are the "Layout 1 / Layout 6 fields" columns of Frame
 Event Types in docs/file-formats/other/actionchart_paac.md; each kind below is
 one of that doc's `... Fields` structures, written as a list of reads. The
 handler shows no event, so `skip_events()` only walks past them.
@@ -14,8 +14,8 @@ from .reader import ChartReader
 
 # One read each: "string" (u32 table index), "u8" / "u16" / "u32", "block" (u64
 # size + bytes), "rawN" (N bytes), "effect" (Effect Data), "names" (u8 count +
-# string indexes), "bytes" (u8 count + bytes), "u16s" (u16 count + u16 values),
-# "lists" (u64 count of U32 Lists).
+# string indexes), "bytes" (u8 count + bytes), "u16s" / "u32s" (u16 count + u16 or
+# u32 values), "lists" (u64 count of U32 Lists).
 _ATTACK = ("string", "string", "string", "u32", "block")
 _ATTACK_ARROW = (*_ATTACK, *("string",) * 7, "block")
 _SWITCH = ("names", "u8", "u8")
@@ -46,7 +46,8 @@ KINDS: Mapping[str, tuple[str, ...]] = {
     "camera_motion": ("raw12",),
     "camera_pulse": ("raw84",),
     "name": ("string",),
-    "order": ("string", "u16s"),
+    "order_narrow": ("string", "u16s"),
+    "order": ("string", "u32s"),
     "bubble": ("string", "u8"),
     "value": ("u32",),
     "two_values": ("u32", "u32"),
@@ -124,7 +125,7 @@ _NEW_TYPES: Mapping[int, str] = {
     0xB7: "base",
 }
 
-# Layout 5 (client 3483 and later): the 1784 kinds with ten changed readers, and
+# Layout 6 (client 3561 and later): the 1784 kinds with ten changed readers, and
 # the types after 0xAB. 0x34 is Sound External.
 TYPES_LIVE: Mapping[int, str] = {
     **TYPES_1784,
@@ -141,9 +142,15 @@ TYPES_LIVE: Mapping[int, str] = {
     **_NEW_TYPES,
 }
 
+# Layout 5 (clients 3483 to 3537): Layout 6's kinds with u16 character keys in the Order readers.
+TYPES_3537: Mapping[int, str] = {
+    **TYPES_LIVE,
+    **{kind: "order_narrow" for kind in range(0x14, 0x17)},
+}
+
 # Layout 4 (client 3258): Layout 5's kinds with the 1784 Attack Catch and sound readers.
 TYPES_3258: Mapping[int, str] = {
-    **TYPES_LIVE,
+    **TYPES_3537,
     0x04: "attack_catch_1784",
     **{kind: "data" for kind in range(0x31, 0x42) if kind != 0x34},
 }
@@ -159,7 +166,7 @@ TYPES_2919: Mapping[int, str] = {
 # Layout 2 (client 2335): the 1784 kinds with Layout 5's Order and Sound Kill readers and types after 0xAB.
 TYPES_2335: Mapping[int, str] = {
     **TYPES_1784,
-    **{kind: "order" for kind in range(0x14, 0x17)},
+    **{kind: "order_narrow" for kind in range(0x14, 0x17)},
     0x30: "sound_kill",
     **_NEW_TYPES,
 }
@@ -205,6 +212,8 @@ def _skip_read(reader: ChartReader, read: str) -> None:
         reader.raw(reader.u8())
     elif read == "u16s":
         reader.raw(2 * reader.u16())
+    elif read == "u32s":
+        reader.raw(4 * reader.u16())
     elif read == "lists":
         for _ in range(reader.count()):
             reader.raw(4 * reader.count())

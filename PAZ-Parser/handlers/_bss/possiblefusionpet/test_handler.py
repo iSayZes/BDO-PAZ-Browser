@@ -13,7 +13,6 @@ from tests.framework import (
     HandlerResult,
     SchemaTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
@@ -22,9 +21,6 @@ from _dbss.pet.joins import pet_fusion_key
 from _dbss.pet.parser import parse_pet_records
 from .parser import FILE_NAME, parse_possiblefusionpet_records
 
-
-_COUNT_SIZE = 4
-_ROW_SIZE = 6
 
 CASE = HandlerCase(
     handler_name=FILE_NAME,
@@ -37,7 +33,6 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["variant", "species", "unknown_02", "tier", "pet_id", "fusion_key", "pet_name"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
     ],
 )
 
@@ -69,8 +64,9 @@ def test_rows_are_sorted_by_fusion_key() -> None:
     assert keys == sorted(keys)
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<I4BH", 1, 1, 40, 0, 2, 9711)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack("<I", 1) + struct.pack(f"<4B{key}", 1, 40, 0, 2, 9711)
     assert parse_possiblefusionpet_records(data) == [
         {"variant": 1, "species": 40, "unknown_02": 0, "tier": 2, "pet_id": 9711, "fusion_key": 0x02002801}
     ]

@@ -15,18 +15,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records          | Row bytes |
 | ------ | -------------- | ------------------------- | ------- | ---------------- | --------- |
-| 1      | 1096 and later | `itemmaxlevel.dbss`       | 151,880 | 30,372 Row       | 5         |
-| 1      | 1096 and later | `itemmaxleveloffset.dbss` | 364,484 | 30,372 Index Row | 12        |
+| 1      | 1096 and later | `itemmaxlevel.dbss`       | 154,430 | 30,882 Row       | 5         |
+| 1      | 1096 and later | `itemmaxleveloffset.dbss` | 370,604 | 30,882 Index Row | 12        |
 
 | Layout | File                      | Known              | Unknown    |
 | ------ | ------------------------- | ------------------ | ---------- |
-| 1      | `itemmaxlevel.dbss`       | 151,880 B (100.0%) | 0 B (0.0%) |
-| 1      | `itemmaxleveloffset.dbss` | 364,484 B (100.0%) | 0 B (0.0%) |
+| 1      | `itemmaxlevel.dbss`       | 154,430 B (100.0%) | 0 B (0.0%) |
+| 1      | `itemmaxleveloffset.dbss` | 370,604 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `450f7e30e4ad`  |
+| 3537   | Layout 1 | `450f7e30e4ad`  |
 | 3483   | Layout 1 | `450f7e30e4ad`  |
 | 3482   | Layout 1 | `450f7e30e4ad`  |
 | 3474   | Layout 1 | `450f7e30e4ad`  |

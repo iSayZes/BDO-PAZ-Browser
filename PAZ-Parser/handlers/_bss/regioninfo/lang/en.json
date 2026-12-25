@@ -15,11 +15,14 @@
     "returnPoint": "Return Point",
     "guildWharfManager": "Guild Wharf Manager",
     "maxParticipants": "Max Participants",
+    "maxWarHeroes": "Max War Heroes",
     "apLimit": "AP Limit",
     "drLimit": "DR Limit",
     "accuracyLimit": "Accuracy Limit",
     "evasionLimit": "Evasion Limit",
     "drRateLimit": "DR Rate Limit",
+    "accuracyRateLimit": "Accuracy Rate Limit",
+    "evasionRateLimit": "Evasion Rate Limit",
     "resistanceLimit": "Resistance Limit"
   },
   "meta": {

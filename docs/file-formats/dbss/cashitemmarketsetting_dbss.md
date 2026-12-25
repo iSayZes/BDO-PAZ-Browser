@@ -18,15 +18,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                               | Bytes   | Records           | Row bytes |
 | ------ | -------------- | ---------------------------------- | ------- | ----------------- | --------- |
-| 2      | 1346 and later | `cashitemmarketsetting.dbss`       | 462,826 | 10,061 Row        | 46        |
-| 2      | 1346 and later | `cashitemmarketsettingoffset.dbss` | 120,752 | 10,061 Offset Row | 12        |
+| 2      | 1346 and later | `cashitemmarketsetting.dbss`       | 463,700 | 10,080 Row        | 46        |
+| 2      | 1346 and later | `cashitemmarketsettingoffset.dbss` | 120,980 | 10,080 Offset Row | 12        |
 | 1      | 1250 to 1341   | `cashitemmarketsetting.dbss`       | 241,520 | 5,750 Row         | 42        |
 | 1      | 1250 to 1341   | `cashitemmarketsettingoffset.dbss` | 69,020  | 5,750 Offset Row  | 12        |
 
 | Layout | File                               | Known              | Unknown          |
 | ------ | ---------------------------------- | ------------------ | ---------------- |
-| 2      | `cashitemmarketsetting.dbss`       | 402,460 B (87.0%)  | 60,366 B (13.0%) |
-| 2      | `cashitemmarketsettingoffset.dbss` | 120,752 B (100.0%) | 0 B (0.0%)       |
+| 2      | `cashitemmarketsetting.dbss`       | 403,220 B (87.0%)  | 60,480 B (13.0%) |
+| 2      | `cashitemmarketsettingoffset.dbss` | 120,980 B (100.0%) | 0 B (0.0%)       |
 | 1      | `cashitemmarketsetting.dbss`       | 207,020 B (85.7%)  | 34,500 B (14.3%) |
 | 1      | `cashitemmarketsettingoffset.dbss` | 69,020 B (100.0%)  | 0 B (0.0%)       |
 
@@ -34,6 +34,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `06e305cae267`  |
+| 3537   | Layout 2 | `06e305cae267`  |
 | 3483   | Layout 2 | `06e305cae267`  |
 | 3482   | Layout 2 | `06e305cae267`  |
 | 3474   | Layout 2 | `06e305cae267`  |

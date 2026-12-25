@@ -13,16 +13,24 @@
          | u32 guild_level_count | u16[guild_level_count] guild_level
     Reward: u32 day | u32 item_id | u64 item_count | u8 grade_type | str16 desc_kr
 
+That is Layout 3 (client 2235 on). Layout 2 (clients 1749 to 2229) rows end
+after `unknown_rewards_17`, with no guild levels. Layout 1 (clients 1250 to
+1743) also has no `desc_kr` in a Reward. Nothing in the file names its
+layout, so it is read with the first layout, in client order, whose rows end
+at the last byte. A field an older layout lacks reads as empty: `desc_kr` ""
+and `guild_level` [].
+
 `attendanceoffset.dbss` (u32 count, then u16 key, u32 offset and u32 size per
-row, no PABR magic) points at the row start. Layout 3 in
-docs/file-formats/dbss/attendance_dbss.md; client 1784 to 2107 rows (Layout 2) end before
-`guild_level_count`.
+row, no PABR magic) points at the row start. Layouts in
+docs/file-formats/dbss/attendance_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 from _common.record_reader import RecordReader
@@ -44,19 +52,39 @@ _DISPLAY_ORDER = struct.Struct("<I4s")
 _GUILD_LEVEL = struct.Struct("<H")
 
 
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    has_reward_desc: bool
+    has_guild_levels: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 1749 added the reward description, client 2235 the guild levels.
+LAYOUTS = (
+    RowLayout(3, has_reward_desc=True, has_guild_levels=True, clients=(ClientRange(2235),)),
+    RowLayout(2, has_reward_desc=True, has_guild_levels=False, clients=(ClientRange(1749, 2229),)),
+    RowLayout(1, has_reward_desc=False, has_guild_levels=False, clients=(ClientRange(1250, 1743),)),
+)
+
+
 def _gap(reader: RecordReader) -> str:
     (raw,) = reader.unpack(_GAP)
     return raw.hex(" ")
 
 
-def _read_reward(reader: RecordReader) -> dict:
+def _read_reward(reader: RecordReader, layout: RowLayout) -> dict:
     day, item_id, item_count, grade_type = reader.unpack(_REWARD_HEAD)
     return {
         "day": day,
         "item_id": item_id,
         "item_count": item_count,
         "grade_type": grade_type,
-        "desc_kr": reader.text(wide=True),
+        "desc_kr": reader.text(wide=True) if layout.has_reward_desc else "",
     }
 
 
@@ -67,7 +95,12 @@ def _read_counted(reader: RecordReader, what: str, item_size: int) -> int:
     return count
 
 
-def _read_row(reader: RecordReader) -> dict:
+def _read_guild_levels(reader: RecordReader) -> list[int]:
+    guild_level_count = _read_counted(reader, "guild level", _GUILD_LEVEL.size)
+    return list(reader.unpack(struct.Struct(f"<{guild_level_count}H")))
+
+
+def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     (attendance_key,) = reader.unpack(_KEY)
     title_kr = reader.text(wide=True)
     unknown_title_00 = _gap(reader)
@@ -82,12 +115,11 @@ def _read_row(reader: RecordReader) -> dict:
     unknown_event_expired_kr_00 = _gap(reader)
     (user_connection_type,) = reader.unpack(_U8)
     reward_count = _read_counted(reader, "reward", _REWARD_HEAD.size)
-    rewards = [_read_reward(reader) for _ in range(reward_count)]
+    rewards = [_read_reward(reader, layout) for _ in range(reward_count)]
     overlap_count, overlap_waiting_time, unknown_rewards_08 = reader.unpack(_OVERLAP)
     day_of_week = list(reader.unpack(_DAY_OF_WEEK))
     display_order, unknown_rewards_17 = reader.unpack(_DISPLAY_ORDER)
-    guild_level_count = _read_counted(reader, "guild level", _GUILD_LEVEL.size)
-    guild_level = list(reader.unpack(struct.Struct(f"<{guild_level_count}H")))
+    guild_level = _read_guild_levels(reader) if layout.has_guild_levels else []
     return {
         KEY_FIELD: attendance_key,
         "title_kr": title_kr,
@@ -114,8 +146,16 @@ def _read_row(reader: RecordReader) -> dict:
 
 
 def parse_attendance_records(data: bytes) -> list[dict]:
-    """Every attendance event in file order. Raises ValueError when a row runs past the file or the rows end early."""
-    return read_counted_records(data, _read_row, FILE_NAME)
+    """Every attendance event in file order, read with the first layout (in
+    client order) whose rows end at the last byte of the file.
+
+    Raises ValueError, naming where each layout broke, when none fits.
+    """
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: read_counted_records(data, lambda reader: _read_row(reader, layout), FILE_NAME),
+    )
 
 
 def parse_attendanceoffset_rows(data: bytes) -> list[PabrOffsetRow]:

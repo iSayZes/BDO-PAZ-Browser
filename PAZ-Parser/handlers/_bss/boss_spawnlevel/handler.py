@@ -46,7 +46,8 @@ class BossSpawnLevelBssHandler(PreviewHandler):
         return [
             {
                 **record,
-                "boss_name": character_name(record["character_id"]),
+                # Layout 1 stores no character.
+                "boss_name": character_name(record["character_id"]) if record["character_id"] is not None else "",
                 "reward_name": item_key_text(record["reward_item_id"]),
             }
             for record in records
@@ -67,7 +68,7 @@ class BossSpawnLevelBssHandler(PreviewHandler):
                 e(r["boss_key"]),
                 e(r["level"]),
                 icon_cell(r["image_path"]),
-                e(r["boss_name"] or r["character_id"]),
+                e(r["boss_name"] or r["character_id"] or _EMPTY),
                 item_key_list_cell([r["reward_item_id"]], _ONE_ITEM) if r["reward_item_id"] else _EMPTY,
             ]
             for r in records[start : start + page_size]

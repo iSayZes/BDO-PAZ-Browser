@@ -5,6 +5,11 @@
     "description": "Описание",
     "rewards": "Награды"
   },
+  "offsetColumns": {
+    "seasonNo": "№ сезона",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
   "meta": {
     "count": "Сезонов: {count}"
   }

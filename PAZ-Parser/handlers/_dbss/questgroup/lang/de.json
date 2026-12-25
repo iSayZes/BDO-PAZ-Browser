@@ -5,6 +5,11 @@
     "quests": "Quests",
     "questTitles": "Questtitel"
   },
+  "offsetColumns": {
+    "groupId": "Gruppen-ID",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
   "meta": {
     "count": "{count} Questgruppen · {total_links} Quest-Verknüpfungen"
   }

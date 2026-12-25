@@ -19,7 +19,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.client_versions import ClientRange, client_order
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_structs
 from _common.pabr_strings import HEADER_SIZE, check_rows_end, checked_string_table_start
 from _common.record_reader import RecordReader
@@ -44,12 +44,12 @@ _ENTRY_FIELDS = (
 
 @dataclass(frozen=True)
 class EntryLayout:
-    """One documented Entry shape; `number` is its Layout N in the doc."""
+    """One documented Entry shape. `number` is its Layout N in the doc."""
 
     number: int
     entry: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
@@ -68,13 +68,7 @@ def parse_limiteditemsubgroup_records(data: bytes) -> list[dict]:
     end where the string table starts.
     """
     end = checked_string_table_start(data, FILE_NAME)
-    breaks: list[str] = []
-    for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-        try:
-            return _read_rows(data, end, layout)
-        except ValueError as error:
-            breaks.append(f"Layout {layout.number}: {error}")
-    raise ValueError(f"{FILE_NAME} fits no known layout ({'; '.join(breaks)})")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, end, layout))
 
 
 def _read_rows(data: bytes, end: int, layout: EntryLayout) -> list[dict]:

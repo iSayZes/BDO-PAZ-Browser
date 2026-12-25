@@ -23,20 +23,21 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | ------ | -------------- | --------------------------------- | --------- | ---------------- | ------------------------------ |
 | 1      | 1584 and later | `textbind.dbss`                   | 1,953,258 | 1,169 Record     | 64 to 12,716, 1,671 on average |
 | 1      | 1584 and later | `textbindoffset.dbss`             | 14,032    | 1,169 Offset Row | 12                             |
-| 1      | 3537 and later | `textbindstaticstatusmanager.bss` | 1,977,816 | 1,181 Record     | 64 to 13,872, 1,675 on average |
+| 1      | 3537 and later | `textbindstaticstatusmanager.bss` | 1,981,164 | 1,183 Record     | 64 to 13,872, 1,675 on average |
 
 | Layout | File                              | Known               | Unknown        |
 | ------ | --------------------------------- | ------------------- | -------------- |
 | 1      | `textbind.dbss`                   | 1,948,582 B (99.8%) | 4,676 B (0.2%) |
 | 1      | `textbindoffset.dbss`             | 14,032 B (100.0%)   | 0 B (0.0%)     |
-| 1      | `textbindstaticstatusmanager.bss` | 1,973,092 B (99.8%) | 4,724 B (0.2%) |
+| 1      | `textbindstaticstatusmanager.bss` | 1,976,432 B (99.8%) | 4,732 B (0.2%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `f5a9566117b4`  |
 | 3537   | Layout 1             | `f5a9566117b4`  |
-| 3483   | Layout 1             | `4552e8931946`  |
+| 3483   | Layout 1             | `f5a9566117b4`  |
 | 3482   | Layout 1             | `4552e8931946`  |
 | 3474   | Layout 1             | `4552e8931946`  |
 | 3473   | Layout 1             | `4552e8931946`  |

@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "tier": "Rang",
+    "upgradePoints": "Points de promotion",
+    "minusPoints": "Points perdus",
+    "ratioMin": "Ratio de classement min.",
+    "ratioMax": "Ratio de classement max.",
+    "condition": "Condition",
+    "icon": "Icône",
+    "background": "Arrière-plan",
+    "effect": "Effet",
+    "effectBackground": "Arrière-plan de l'effet",
+    "upgradeEffect": "Effet de promotion",
+    "upgradeEffectBackground": "Arrière-plan de promotion"
+  },
+  "offsetColumns": {
+    "tier": "Rang",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} rangs"
+  }
+}

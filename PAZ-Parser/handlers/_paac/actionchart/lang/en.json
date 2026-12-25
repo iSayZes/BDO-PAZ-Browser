@@ -6,7 +6,8 @@
     "animation": "Animation",
     "skill": "Skill",
     "staminaCost": "Stamina Cost",
-    "staminaUse": "Stamina Use"
+    "staminaUse": "Stamina Use",
+    "transitions": "Transitions"
   },
   "meta": {
     "count": "{count} actions"
@@ -18,5 +19,9 @@
     "3": "Stop",
     "4": "Reset",
     "5": "None"
+  },
+  "conditions": {
+    "questState": "Quest {quest} state {operator} {value}",
+    "questInProgress": "Quest {quest} in progress"
   }
 }

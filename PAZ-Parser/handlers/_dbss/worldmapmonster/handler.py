@@ -40,8 +40,8 @@ def _text(key: int, str_id4: int, korean: str) -> str:
 
 
 def _hunting_ground_key(record: dict) -> int | None:
-    """The drop window hunting ground of a hunting zone marker, else None."""
-    if record["unknown_kind"] != _HUNTING_ZONE_KIND or record["unknown_ref"] < 0:
+    """The drop window hunting ground of a hunting zone marker, else None (always on Layout 1, which has no tail)."""
+    if record.get("unknown_kind") != _HUNTING_ZONE_KIND or record["unknown_ref"] < 0:
         return None
     return record["unknown_ref"]
 
@@ -66,7 +66,7 @@ def world_map_monster_offset_handler() -> OffsetTableHandler:
 
 
 class WorldMapMonsterHandler(PreviewHandler):
-    """The markers of `worldmapmonster.dbss` (Layout 2), read through its offset file.
+    """The markers of `worldmapmonster.dbss` (Layouts 1 and 2), read through its offset file.
 
     With `has_offset_file` False, the markers of
     `worldmapmonsterstaticstatusmanager.bss` (Layout 3, client 3537 on), which has none.
@@ -110,7 +110,8 @@ class WorldMapMonsterHandler(PreviewHandler):
         for record in parse_marker_records(data, offset_raw):
             key = record["key"]
             label = _text(key, _LOC_LINE1, record["line1_kr"])
-            detail = _text(key, _LOC_LINE2, record["line2_kr"])
+            # Layout 1 records hold one label line.
+            detail = _text(key, _LOC_LINE2, record.get("line2_kr", ""))
             hunting_ground_key = _hunting_ground_key(record)
             records.append({
                 **record,

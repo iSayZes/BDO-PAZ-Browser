@@ -33,7 +33,6 @@ from _bss.stringtable.text import LOC_UI_STRING
 
 from _dbss.buff.effect import EffectInput, effect_text, param_labels
 from _dbss.buff.title import extract_title, title_leaders
-from _dbss.itemenchant.slot_labels import NO_SLOT
 from _dbss.lifeexp.labels import LIFE_SKILLS
 
 
@@ -116,7 +115,7 @@ BUFF_CASE = HandlerCase(
             value=_HOOD_EFFECT,
             expected={"need_equip_type": _HOOD_EQUIP_TYPE, "need_equip_slot": _HOOD_EQUIP_SLOT},
         ),
-        TargetTest(col="buff_id", value=_ALL_AP_DOWN, expected={"need_equip_type": 0, "need_equip_slot": NO_SLOT}),
+        TargetTest(col="buff_id", value=_ALL_AP_DOWN, expected={"need_equip_type": 0}),
         TargetTest(
             col="buff_id",
             value=48879,
@@ -583,8 +582,10 @@ def test_korean_title_survives_without_loc() -> None:
         (148, [4, 6000, 30], "Auto-use from 30 selected items"),
         # Morning Star stores no parameters.
         (148, [], ""),
-        # An effect type that is not decoded.
+        # A type 45 buff without a damage factor.
         (45, [1, 2], ""),
+        # Type 45 kind 3 is on unused buffs only and reads no damage kind.
+        (45, [3, 0, 0, 1000000], ""),
     ],
 )
 def test_effect_text(effect_type: int, params: list[int], expected: str) -> None:
@@ -658,6 +659,7 @@ def test_over_time_text(
         (EffectInput(4, [250], tick_ms=10000), {1: "every 10 sec"}),
         (EffectInput(1, [-15], condition_type=4), {1: "when struck"}),
         (EffectInput(39, [0, 8]), {1: "Melee"}),
+        (EffectInput(45, [2, 0, 0, 5790000]), {1: "Magic", 4: "579%"}),
         (EffectInput(60, [0, 3, 2]), {3: "Recover Used"}),
         (EffectInput(16, [521]), {1: "Group"}),
         (EffectInput(72, [0, 8, 1, 0]), {1: "All Towns"}),
@@ -830,3 +832,10 @@ def test_only_set_parameters_that_all_read_zero_count_as_stripped() -> None:
     # A workbook that keeps its parameters, and a buff with none set.
     assert not _has_stripped_params(_stripped_test_record(0, [3, 8], [True, True]))
     assert not _has_stripped_params(_stripped_test_record(0, [], []))
+
+
+def test_a_buff_that_needs_no_equipment_holds_the_slot_count(buff_result: HandlerResult) -> None:
+    """The "no slot" value is the number of equipment slots: 47 from client 3561 on, 46 before."""
+    (record,) = (r for r in buff_result.records if r["buff_id"] == _ALL_AP_DOWN)
+
+    assert record["need_equip_slot"] in (46, 47)

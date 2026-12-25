@@ -11,24 +11,19 @@ from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
     HandlerResult,
-    RangeTest,
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key, offset_row_problems
 
 from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
 from _common.pabr_offset import parse_bare_offset_rows
 from .parser import FILE_NAME, OFFSET_FILE, parse_guildboss_records
 
 
-_COUNT_SIZE = 4
-_ROW_SIZE = 17
-# The offset file points past the leading character_key, at unknown_02.
-_KEY_PREFIX_SIZE = 2
 # Black Shadow <Boss>: the only row since client 1784.
 _BLACK_SHADOW = 23014
 
@@ -54,7 +49,6 @@ CASE = HandlerCase(
             ]
         ),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(
             col="character_key",
             value=_BLACK_SHADOW,
@@ -74,7 +68,7 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        RangeTest(col="size", min_val=_ROW_SIZE - _KEY_PREFIX_SIZE, max_val=_ROW_SIZE - _KEY_PREFIX_SIZE),
+        TargetTest(col="character_key", value=_BLACK_SHADOW, expected={"character_key": _BLACK_SHADOW}),
     ],
 )
 
@@ -119,17 +113,15 @@ def test_character_key_dup_repeats_the_key(guild_boss_result: HandlerResult) -> 
 
 def test_offset_rows_point_at_each_row() -> None:
     """Each index row starts at its row's unknown_02 and covers the rest of the row."""
-    records = parse_guildboss_records(load_binary_fixture(FILE_NAME))
-    expected = {
-        r["character_key"]: (_COUNT_SIZE + index * _ROW_SIZE + _KEY_PREFIX_SIZE, _ROW_SIZE - _KEY_PREFIX_SIZE)
-        for index, r in enumerate(records)
-    }
-    rows = parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE))
-    assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
+    offset_data = load_binary_fixture(OFFSET_FILE)
+    key = index_key(offset_data)
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), parse_bare_offset_rows(offset_data), key, lead=key.size)
+    assert not problems, problems
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<IHBHiq", 1, _BLACK_SHADOW, 1, _BLACK_SHADOW, 7, 2**40)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack(f"<I{key}B{key}iq", 1, _BLACK_SHADOW, 1, _BLACK_SHADOW, 7, 2**40)
     assert parse_guildboss_records(data) == [
         {
             "character_key": _BLACK_SHADOW,

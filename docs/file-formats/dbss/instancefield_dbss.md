@@ -17,18 +17,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes  | Records        | Row bytes               |
 | ------ | -------------- | -------------------------- | ------ | -------------- | ----------------------- |
-| 1      | 1659 and later | `instancefield.dbss`       | 10,810 | 200 Record     | 41 to 74, 54 on average |
-| 1      | 1659 and later | `instancefieldoffset.dbss` | 2,004  | 200 Offset Row | 10                      |
+| 1      | 1659 and later | `instancefield.dbss`       | 10,994 | 204 Record     | 41 to 74, 54 on average |
+| 1      | 1659 and later | `instancefieldoffset.dbss` | 2,044  | 204 Offset Row | 10                      |
 
 | Layout | File                       | Known             | Unknown    |
 | ------ | -------------------------- | ----------------- | ---------- |
-| 1      | `instancefield.dbss`       | 10,810 B (100.0%) | 0 B (0.0%) |
-| 1      | `instancefieldoffset.dbss` | 2,004 B (100.0%)  | 0 B (0.0%) |
+| 1      | `instancefield.dbss`       | 10,994 B (100.0%) | 0 B (0.0%) |
+| 1      | `instancefieldoffset.dbss` | 2,044 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `da0259ee5fa8`  |
+| 3537   | Layout 1             | `da0259ee5fa8`  |
 | 3483   | Layout 1             | `da0259ee5fa8`  |
 | 3482   | Layout 1             | `da0259ee5fa8`  |
 | 3474   | Layout 1             | `da0259ee5fa8`  |

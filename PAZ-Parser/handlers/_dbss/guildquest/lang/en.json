@@ -13,6 +13,7 @@
     "needItem": "Acceptance Cost",
     "isPreoccupancy": "Preoccupancy",
     "rewards": "Rewards",
+    "rewardSellPrice": "Rewards Sell Price",
     "contentsGroups": "Contents Groups"
   },
   "offsetColumns": {

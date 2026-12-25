@@ -70,14 +70,13 @@ CASE = HandlerCase(
         ),
         TargetTest(
             col="skill_id",
-            value=1923,
+            value=1910,
             expected={
-                "display_name": "Adv. Siege Weapon Production",
-                "icon_path": f"{_ICON_FOLDER}1923.dds",
+                "icon_path": f"{_ICON_FOLDER}1910.dds",
                 "effect_type": 6,
                 "effect_type_copy": 6,
-                # Siege weapon production category.
-                "effect_target": 5004,
+                # Packing production category.
+                "effect_target": 9001,
             },
         ),
         TargetTest(

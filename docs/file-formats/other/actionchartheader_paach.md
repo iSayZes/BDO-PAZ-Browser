@@ -19,16 +19,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records     | Row bytes                 |
 | ------ | -------------- | ------------------------- | ------- | ----------- | ------------------------- |
-| 1      | 1784 and later | `actionchartheader.paach` | 389,222 | 8,071 Entry | 7 to 2,507, 48 on average |
+| 1      | 1784 and later | `actionchartheader.paach` | 392,665 | 8,153 Entry | 7 to 2,507, 48 on average |
 
 | Layout | File                      | Known            | Unknown           |
 | ------ | ------------------------- | ---------------- | ----------------- |
-| 1      | `actionchartheader.paach` | 48,452 B (12.4%) | 340,770 B (87.6%) |
+| 1      | `actionchartheader.paach` | 48,944 B (12.5%) | 343,721 B (87.5%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `c8d4818193aa`  |
+| 3537   | Layout 1 | `c8d4818193aa`  |
 | 3483   | Layout 1 | `c8d4818193aa`  |
 | 3258   | Layout 1 | `c8d4818193aa`  |
 | 2919   | Layout 1 | `c8d4818193aa`  |

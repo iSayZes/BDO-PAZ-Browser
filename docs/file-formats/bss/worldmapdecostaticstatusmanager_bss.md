@@ -14,16 +14,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                  | Bytes  | Records | Row bytes               |
 | ------ | -------------- | ------------------------------------- | ------ | ------- | ----------------------- |
-| 1      | 2987 and later | `worldmapdecostaticstatusmanager.bss` | 41,058 | 657 Row | 49 to 78, 62 on average |
+| 1      | 2987 and later | `worldmapdecostaticstatusmanager.bss` | 40,810 | 653 Row | 49 to 78, 62 on average |
 
 | Layout | File                                  | Known            | Unknown        |
 | ------ | ------------------------------------- | ---------------- | -------------- |
-| 1      | `worldmapdecostaticstatusmanager.bss` | 39,744 B (96.8%) | 1,314 B (3.2%) |
+| 1      | `worldmapdecostaticstatusmanager.bss` | 39,504 B (96.8%) | 1,306 B (3.2%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `3a1e19b292dc`  |
+| 3537   | Layout 1 | `3a1e19b292dc`  |
 | 3483   | Layout 1 | `3a1e19b292dc`  |
 | 3482   | Layout 1 | `3a1e19b292dc`  |
 | 3474   | Layout 1 | `3a1e19b292dc`  |
@@ -544,13 +546,15 @@ No column of either source holds the trailing u16.
 
 ## Notes
 
-- Client 3002 is the first test client with the file, 605 rows; client
-  2959 and older have none.
+- Client 2987 is the first test client with the file. Clients 1256 to 2978
+  ship the table as [`worldmapdeco.dbss`](../dbss/worldmapdeco_dbss.md) with an
+  index file.
 
 ## Open Questions
 
 ### Trailing U16
 
 `unknown_world_map_object_file_14` is `1` on every row and neither source
-has a column for it. A visibility flag or a layer number would both fit; a
-row with another value would tell them apart.
+has a column for it. The older `worldmapdeco.dbss` gained the field between
+clients 2134 and 2138, so it is newer than both sources. A visibility flag or
+a layer number would both fit. A row with another value would tell them apart.

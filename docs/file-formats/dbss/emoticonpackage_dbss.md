@@ -18,18 +18,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes | Records              | Row bytes |
 | ------ | -------------- | ---------------------------- | ----- | -------------------- | --------- |
-| 1      | 1280 and later | `emoticonpackage.dbss`       | 2,186 | 120 Emoticon, 47 Row | 8         |
-| 1      | 1280 and later | `emoticonpackageoffset.dbss` | 756   | 47 Offset Row        | 16        |
+| 1      | 1280 and later | `emoticonpackage.dbss`       | 2,292 | 130 Emoticon, 48 Row | 8         |
+| 1      | 1280 and later | `emoticonpackageoffset.dbss` | 772   | 48 Offset Row        | 16        |
 
 | Layout | File                         | Known           | Unknown       |
 | ------ | ---------------------------- | --------------- | ------------- |
-| 1      | `emoticonpackage.dbss`       | 1,518 B (69.4%) | 668 B (30.6%) |
-| 1      | `emoticonpackageoffset.dbss` | 568 B (75.1%)   | 188 B (24.9%) |
+| 1      | `emoticonpackage.dbss`       | 1,580 B (68.9%) | 712 B (31.1%) |
+| 1      | `emoticonpackageoffset.dbss` | 580 B (75.1%)   | 192 B (24.9%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `40e6326e69e3`  |
+| 3537   | Layout 1 | `40e6326e69e3`  |
 | 3483   | Layout 1 | `40e6326e69e3`  |
 | 3482   | Layout 1 | `40e6326e69e3`  |
 | 3474   | Layout 1 | `40e6326e69e3`  |

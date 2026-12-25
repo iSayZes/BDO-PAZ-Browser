@@ -21,7 +21,7 @@ from tests.framework import (
 )
 
 from .installation_types import INSTALLATION_TYPE_NAMES
-from .parser import FILE_NAME, KEY_FIELD, LAYOUTS, PLACE_FLAG_FIELDS, parse_baseobject_records
+from .parser import FILE_NAME, KEY_FIELD, LAYOUTS, PLACE_FLAG_FIELDS, RowLayout, parse_baseobject_records
 
 
 _COUNT_OFFSET = 4
@@ -143,9 +143,7 @@ def test_both_world_transforms_share_the_rotation(baseobject_result: HandlerResu
     assert not wrong, wrong[:5]
 
 
-_HEAD = struct.Struct("<HBBB16f16fiBBBII")
-_TAIL = struct.Struct("<H6B")
-_FACE_SIZES = [layout.face_size for layout in LAYOUTS]
+_EVERY_LAYOUT = pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
 _FLAT_IDENTITY = [value for row in _IDENTITY for value in row]
 
 
@@ -155,19 +153,19 @@ def _pabr(rows: bytes, row_count: int) -> bytes:
     return b"PABR" + struct.pack("<I", row_count) + rows + struct.pack("<III", 0, rows_end, 0)
 
 
-def _row(character_id: int, layers: list[list[int]], place_flags: tuple[int, ...], face_size: int) -> bytes:
+def _row(character_id: int, layers: list[list[int]], place_flags: tuple[int, ...], layout: RowLayout) -> bytes:
     """One row; `layers` lists the face count of each hull per layer."""
-    head = _HEAD.pack(character_id, 100, 5, 0, *_FLAT_IDENTITY, *_FLAT_IDENTITY, 7, 1, 0, 0, len(layers), len(layers))
+    head = layout.head.pack(character_id, 100, 5, 0, *_FLAT_IDENTITY, *_FLAT_IDENTITY, 7, 1, 0, 0, len(layers), len(layers))
     body = b"".join(
-        struct.pack("<I", len(hulls)) + b"".join(struct.pack("<I", faces) + bytes(faces * face_size) for faces in hulls)
+        struct.pack("<I", len(hulls)) + b"".join(struct.pack("<I", faces) + bytes(faces * layout.face_size) for faces in hulls)
         for hulls in layers
     )
-    return head + body + _TAIL.pack(0, *place_flags)
+    return head + body + layout.tail.pack(0, *place_flags)
 
 
-@pytest.mark.parametrize("face_size", _FACE_SIZES)
-def test_a_small_table_reads_back(face_size: int) -> None:
-    rows = _row(3823, [[12, 12], [4]], (0, 1, 1, 0, 0, 0), face_size) + _row(16111, [], (1, 0, 1, 0, 1, 0), face_size)
+@_EVERY_LAYOUT
+def test_a_small_table_reads_back(layout: RowLayout) -> None:
+    rows = _row(3823, [[12, 12], [4]], (0, 1, 1, 0, 0, 0), layout) + _row(16111, [], (1, 0, 1, 0, 1, 0), layout)
     house, vase = parse_baseobject_records(_pabr(rows, 2))
 
     assert (house[KEY_FIELD], house["object_kind"], house["layer_count"], house["unknown_90"]) == (3823, 5, 2, 2)
@@ -177,9 +175,9 @@ def test_a_small_table_reads_back(face_size: int) -> None:
     assert (vase[KEY_FIELD], vase["layer_count"], vase["face_count"], vase["is_on_the_table"]) == (16111, 0, 0, 1)
 
 
-@pytest.mark.parametrize("face_size", _FACE_SIZES)
-def test_rows_that_do_not_end_at_the_string_table_fail(face_size: int) -> None:
-    row = _row(1, [[12]], (0,) * 6, face_size)
+@_EVERY_LAYOUT
+def test_rows_that_do_not_end_at_the_string_table_fail(layout: RowLayout) -> None:
+    row = _row(1, [[12]], (0,) * 6, layout)
     with pytest.raises(ValueError):
         parse_baseobject_records(_pabr(row + b"\x00", 1))
     with pytest.raises(ValueError):

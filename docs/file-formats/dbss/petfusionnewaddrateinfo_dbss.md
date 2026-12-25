@@ -29,6 +29,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `e09d2a677a06`  |
+| 3537   | Layout 1 | `e09d2a677a06`  |
 | 3483   | Layout 1 | `e09d2a677a06`  |
 | 3482   | Layout 1 | `e09d2a677a06`  |
 | 3474   | Layout 1 | `e09d2a677a06`  |

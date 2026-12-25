@@ -19,18 +19,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes  | Records | Row bytes                  |
 | ------ | -------------- | ------------------ | ------ | ------- | -------------------------- |
-| 2      | 3012 and later | `eventguidess.bss` | 77,912 | 162 Row | 375 to 623, 481 on average |
+| 2      | 3012 and later | `eventguidess.bss` | 97,491 | 201 Row | 375 to 623, 485 on average |
 | 1      | 3002           | `eventguidess.bss` | 6,579  | 15 Row  | 388 to 504, 438 on average |
 
 | Layout | File               | Known             | Unknown    |
 | ------ | ------------------ | ----------------- | ---------- |
-| 2      | `eventguidess.bss` | 77,912 B (100.0%) | 0 B (0.0%) |
+| 2      | `eventguidess.bss` | 97,491 B (100.0%) | 0 B (0.0%) |
 | 1      | `eventguidess.bss` | 6,579 B (100.0%)  | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `14362dc97a90`  |
+| 3537   | Layout 2 | `14362dc97a90`  |
 | 3483   | Layout 2 | `14362dc97a90`  |
 | 3482   | Layout 2 | `14362dc97a90`  |
 | 3474   | Layout 2 | `14362dc97a90`  |

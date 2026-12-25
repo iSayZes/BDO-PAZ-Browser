@@ -64,10 +64,10 @@ CASE = HandlerCase(
 )
 
 
-def _file(rows: tuple[tuple[int, str], ...], header_value: int, rows_end_delta: int = 0) -> bytes:
+def _file(rows: tuple[tuple[int, str], ...], header_value: int, rows_end_delta: int = 0, key_format: str = "I") -> bytes:
     """PABR, the header u32, the rows, their strings and the trailer pointing at the strings."""
     body = struct.pack("<I", header_value)
-    body += b"".join(struct.pack("<HI", key, index) for index, (key, _) in enumerate(rows))
+    body += b"".join(struct.pack(f"<{key_format}I", key, index) for index, (key, _) in enumerate(rows))
     strings = struct.pack("<I", len(rows)) + b"".join(
         struct.pack("<BI", 0, len(text)) + text.encode() for _, text in rows
     )
@@ -98,9 +98,10 @@ def test_every_row_has_a_model_path(carriagechar_result: HandlerResult) -> None:
     assert all(r["object_name"].endswith(".pam") for r in carriagechar_result.records)
 
 
-def test_rows_run_to_the_string_table_whatever_the_header_says() -> None:
+@pytest.mark.parametrize("key_format", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_rows_run_to_the_string_table_whatever_the_header_says(key_format: str) -> None:
     rows = ((59012, "WorldMap/A.pam"), (59013, "WorldMap/B.pam"), (59014, "WorldMap/C.pam"))
-    records = parse_carriagechar_records(_file(rows, header_value=len(rows) - 1))
+    records = parse_carriagechar_records(_file(rows, header_value=len(rows) - 1, key_format=key_format))
     assert [(r["character_key"], r["object_name"]) for r in records] == list(rows)
 
 

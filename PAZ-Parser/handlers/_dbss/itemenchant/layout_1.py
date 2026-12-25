@@ -33,12 +33,14 @@ _U16 = struct.Struct("<H")
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
 _I32 = struct.Struct("<i")
+_I64 = struct.Struct("<q")
 
 # The header, from the block start to the first list count.
 _HEADER_SIZE = 0xEE
 _GRADE = 0x06
 _EQUIP_TYPE = 0x07
 _EQUIP_SLOT = 0x0E
+_WEIGHT = 0x53
 _STACKABLE = 0x57
 _DO_APPLY_DIRECTLY = 0x58
 _EXPIRATION_MINUTES = 0x59
@@ -50,7 +52,10 @@ _CLASS_MASK = 0x63
 _SERVANT_KINDS = 0x6B
 _REQUIRED_LEVEL = 0x74
 _MAX_LEVEL = 0x78
-# Layout 2 stores `NO_SLOT` instead.
+_IS_REMOVABLE = 0x81
+_BUY_PRICE = 0x83
+_SELL_PRICE = 0x8B
+# The records hold `NO_SLOT` instead.
 _NO_SLOT = 32
 
 # The 16-byte entries of the first two lists.
@@ -62,6 +67,8 @@ _EVENT_PART_SIZE = 0x47
 _CONTENTS_EVENT_TYPE = 0x0A
 _CONTENTS_EVENT_PARAM1 = 0x0C
 _CONTENTS_EVENT_PARAM2 = 0x10
+_IS_CASH = 0x2D
+_GUILD_STOCK_LEVEL = 0x32
 _DYEABLE = 0x33
 _CHARACTER_ID = 0x38
 _REPAIR_ENDURANCE_COUNT = 0x42
@@ -75,6 +82,7 @@ _VALUE_SIZE = 4
 # After the third list, up to the u32 count of the fourth: durability, the
 # Central Market category and one skill key per class type.
 _MARKET_PART_SIZE = 0x2E5
+_PERSONAL_TRADE = 0x22
 _MAX_DURABILITY = 0x31
 _MARKET_CATEGORY = 0x38
 _MARKET_SUB_CATEGORY = 0x39
@@ -136,7 +144,14 @@ def _header(data: bytes, header: int, event: int, market: int) -> dict:
         "expiration_minutes": expiration_value(_U32.unpack_from(data, header + _EXPIRATION_MINUTES)[0]),
         "vested_type": data[header + _VESTED_TYPE],
         "family_bound": bool(data[header + _FAMILY_BOUND]),
+        "for_trade": bool(data[header + _FOR_TRADE]),
         "trade_type": trade_type_value(data[header + _FOR_TRADE], data[header + _TRADE_TYPE]),
+        "personal_trade": bool(data[market + _PERSONAL_TRADE]),
+        "weight": _I32.unpack_from(data, header + _WEIGHT)[0],
+        "buy_price": _I64.unpack_from(data, header + _BUY_PRICE)[0],
+        "sell_price": _I64.unpack_from(data, header + _SELL_PRICE)[0],
+        "is_cash": bool(data[event + _IS_CASH]),
+        "guild_stock_level": data[event + _GUILD_STOCK_LEVEL],
         "class_mask": _U64.unpack_from(data, header + _CLASS_MASK)[0],
         "servant_kinds": _U32.unpack_from(data, header + _SERVANT_KINDS)[0],
         "required_level": _U32.unpack_from(data, header + _REQUIRED_LEVEL)[0],
@@ -156,10 +171,12 @@ def _header(data: bytes, header: int, event: int, market: int) -> dict:
     }
 
 
-def _after_icon(data: bytes, marketable: int, tail: int) -> dict:
+def _after_icon(data: bytes, header: int, marketable: int, tail: int) -> dict:
     return {
         "marketable": bool(data[marketable]),
         "family_inventory": family_inventory_value(data[tail + _FAMILY_INVENTORY]),
+        # In the header here, after the icon in Layout 2.
+        "is_removable": bool(data[header + _IS_REMOVABLE]),
         # Not stored in Layout 1 (itemenchant_dbss.md, Layout 1 Field Matches).
         "enhancement_type": None,
         "life_equip_type": NO_LIFE_EQUIP_TYPE,
@@ -215,5 +232,5 @@ def read_block(data: bytes, start: int, end: int) -> Layout1Block:
         icon=icon,
         second_string=second_string,
         header=_header(data, start, event, market),
-        after_icon=_after_icon(data, marketable, tail),
+        after_icon=_after_icon(data, start, marketable, tail),
     )

@@ -9,19 +9,22 @@ import pytest
 from tests.fixtures import load_binary_fixture
 from tests.framework import HandlerCase, HandlerResult, SchemaTest, case_id, run_case
 
+from bdo_preview import set_handler_client
 from _bss.audioinfo.bgm_states import BGM_STATE_SLOTS
 from _bss.audioinfo.parser import (
     FILE_NAME,
     SECTION_AREA,
     SECTION_RADIO,
     SECTION_STATE,
-    STATE_ENTRY_COUNT,
+    SITUATION_COUNT,
     parse_audioinfo_records,
 )
 
 
 # PABR magic, then the u32 row count.
 _COUNT_OFFSET = 4
+# State entries in Layouts 5 and 6.
+_STATE_ENTRY_COUNT = 10
 _BGM_GROUP = "BGM"
 _RADIO_EVENT_PREFIX = "BGM_Radio"
 
@@ -41,6 +44,7 @@ CASE = HandlerCase(
                 "color_hex",
                 "state_group_text",
                 "states_text",
+                "music_text",
                 "bank_no_environment",
                 "channel_name_text",
                 "event_name_text",
@@ -96,7 +100,6 @@ def test_area_colours_are_unique_and_doubled(audio_result: HandlerResult) -> Non
 
 def test_state_entries_are_bgm_states_with_distinct_keys(audio_result: HandlerResult) -> None:
     states = _section(audio_result, SECTION_STATE)
-    assert len(states) == STATE_ENTRY_COUNT
     assert len({r["unknown_00"] for r in states}) == len(states)
     assert all(r["state_group_text"] == _BGM_GROUP for r in states)
 
@@ -111,29 +114,75 @@ def _pstr(text: str) -> bytes:
     return struct.pack("<BI", 0, len(raw)) + raw
 
 
-def _file(state_count: int, tail: bytes) -> bytes:
-    body = b"PABR" + struct.pack("<I", 1)
-    body += struct.pack("<II4II", 0x4600, 0x4600, 0, 0, 1, 0, 110)
+def _strings(strings: list[str]) -> bytes:
+    return struct.pack("<I", len(strings)) + b"".join(_pstr(text) for text in strings)
+
+
+def _pabr(body: bytes, strings: list[str]) -> bytes:
+    data = b"PABR" + struct.pack("<I", 1) + body
+    return data + _strings(strings) + struct.pack("<II", len(data), 0)
+
+
+def _file(state_count: int, tail: bytes, radio_index: bool = True) -> bytes:
+    """One area row, `state_count` state entries, one radio entry and `tail`."""
+    body = struct.pack("<II4II", 0x4600, 0x4600, 0, 0, 1, 0, 110)
     body += b"".join(struct.pack("<BBII", key, 255, 2, 0) for key in range(state_count))
-    body += struct.pack("<I", 1) + struct.pack("<IIIIB", 1, 0, 3, 4, 1)
+    radio = struct.pack("<IIIB", 0, 3, 4, 1)
+    body += struct.pack("<I", 1) + (struct.pack("<I", 1) if radio_index else b"") + radio
     body += struct.pack("<I", len(tail)) + tail
-    table_start = len(body)
-    strings = ["W01_A", "W01_Boss", "BGM", "Channel", "BGM_Radio_Chanel_01"]
-    body += struct.pack("<I", len(strings)) + b"".join(_pstr(text) for text in strings)
-    return body + struct.pack("<II", table_start, 0)
+    return _pabr(body, ["W01_A", "W01_Boss", "BGM", "Channel", "BGM_Radio_Chanel_01"])
 
 
 def test_parse_reads_every_section() -> None:
-    records = parse_audioinfo_records(_file(STATE_ENTRY_COUNT, bytes([0, 2, 3])))
+    records = parse_audioinfo_records(_file(_STATE_ENTRY_COUNT, bytes([0, 2, 3])))
 
     area, *states, radio = records
     assert area["bgm_state_names"] == ["W01_A", "W01_A", "W01_Boss", "W01_A"]
     assert area["bank_no_environment"] == 110
-    assert [r["unknown_00"] for r in states] == list(range(STATE_ENTRY_COUNT))
+    assert [r["unknown_00"] for r in states] == list(range(_STATE_ENTRY_COUNT))
     assert states[0]["state_group_text"] == "BGM"
     assert (radio["channel_name_text"], radio["event_name_text"]) == ("Channel", "BGM_Radio_Chanel_01")
 
 
+@pytest.mark.parametrize(("state_count", "layout"), [(10, 5), (9, 4)])
+def test_radio_entries_without_an_index(state_count: int, layout: int) -> None:
+    records = parse_audioinfo_records(_file(state_count, bytes([0, 2, 3]), radio_index=False))
+
+    *states, radio = records[1:]
+    assert len(states) == state_count, f"Layout {layout}"
+    assert radio["unknown_00"] is None
+    assert radio["event_name_text"] == "BGM_Radio_Chanel_01"
+
+
+@pytest.mark.parametrize("state_count", [8, 5])
+def test_layouts_without_radio_entries_end_after_the_states(state_count: int) -> None:
+    body = struct.pack("<II4II", 0x4600, 0x4600, 0, 0, 1, 0, 110)
+    body += b"".join(struct.pack("<BBII", key, 255, 2, 0) for key in range(state_count))
+
+    records = parse_audioinfo_records(_pabr(body, ["W01_A", "W01_Boss", "BGM"]))
+
+    assert [r["section"] for r in records] == [SECTION_AREA] + [SECTION_STATE] * state_count
+
+
+def test_layout_1_reads_sound_banks_per_situation() -> None:
+    banks = list(range(100, 100 + SITUATION_COUNT))
+    music = list(range(SITUATION_COUNT))
+    body = struct.pack(f"<II{SITUATION_COUNT}I{SITUATION_COUNT}III", 0x4600, 0x4600, *banks, *music, 1, 110)
+
+    (area,) = parse_audioinfo_records(_pabr(body, []))
+
+    assert (area["section"], area["color"]) == (SECTION_AREA, 0x4600)
+    assert (area["bank_nos"], area["music_indexes"]) == (banks, music)
+    assert (area["unknown_98"], area["bank_no_environment"]) == (1, 110)
+
+
 def test_parse_rejects_another_state_entry_count() -> None:
     with pytest.raises(ValueError):
-        parse_audioinfo_records(_file(STATE_ENTRY_COUNT - 1, bytes([0, 2, 3])))
+        parse_audioinfo_records(_file(_STATE_ENTRY_COUNT - 1, bytes([0, 2, 3])))
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 6: "):
+        parse_audioinfo_records(_pabr(b"\x00", []))

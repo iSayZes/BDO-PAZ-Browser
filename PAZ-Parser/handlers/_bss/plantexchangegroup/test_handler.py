@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from collections.abc import Callable
 from dataclasses import replace
 from functools import cache
@@ -7,6 +8,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from _bss.exploration.parser import build_node_parent_index
 from _bss.itemexchangesource.parser import (
     ItemExchange,
@@ -243,3 +245,31 @@ def test_old_subgroup_reading_agrees_on_the_lumbering_key() -> None:
     _, _, _, subgroup_data, offset_data = _production_sources()
     subgroups = {subgroup.subgroup_key: subgroup for subgroup in parse_itemsubgroup_records(subgroup_data, offset_data)}
     assert subgroups[_LUMBERING_EXCHANGE].item_keys == _production_items()[_LUMBERING_KEY]
+
+
+_LABEL = "레라오 - 발굴"
+
+
+def _layout_1_file(production_key: int, exchange_key: int) -> bytes:
+    """One 52-byte Layout 1 row whose label is string 0, then the string table and trailer."""
+    row = struct.pack("<HHHI38xI", production_key, production_key, 0, exchange_key, 0)
+    label = _LABEL.encode("utf-16-le")
+    strings = struct.pack("<IBI", 1, 1, len(label)) + label
+    return b"PABR" + struct.pack("<I", 1) + row + strings + struct.pack("<II", 8 + len(row), 0)
+
+
+def test_layout_1_reads_the_52_byte_row() -> None:
+    (record,) = parse_plantexchangegroup_records(_layout_1_file(1737, 44043))
+
+    assert (record["production_key"], record["exchange_key"], record["name_kr"]) == (1737, 44043, _LABEL)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    data = bytearray(_layout_1_file(1737, 44043))
+    # A second row the file does not hold: no layout's rows end at the string table.
+    struct.pack_into("<I", data, 4, 2)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_plantexchangegroup_records(bytes(data))

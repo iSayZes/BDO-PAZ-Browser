@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "attendanceKey": "Anwesenheits-ID",
+    "name": "Event",
+    "eventPeriod": "Eventzeitraum",
+    "startDate": "Beginn",
+    "attendanceEndDate": "Anwesenheit bis",
+    "rewards": "Tägliche Belohnungen"
+  },
+  "meta": {
+    "count": "{count} Anwesenheitsevents der Schattenarena"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "journalId": "ID журнала",
+    "category": "Категория",
+    "journal": "Журнал",
+    "bookId": "ID книги",
+    "bookType": "Тип книги",
+    "book": "Книга",
+    "story": "Сюжет",
+    "questCount": "Задания",
+    "mainId": "Основной ID",
+    "subId": "Доп. ID",
+    "firstQuest": "Первое задание"
+  },
+  "meta": {
+    "count": "Книг журнала: {count}"
+  },
+  "categories": {
+    "0": "Основная",
+    "1": "Побочная"
+  },
+  "bookTypes": {
+    "0": "Сюжет",
+    "1": "Награда"
+  }
+}

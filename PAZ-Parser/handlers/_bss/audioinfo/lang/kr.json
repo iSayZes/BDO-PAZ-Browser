@@ -4,6 +4,7 @@
     "section": "구분",
     "stateGroup": "상태 그룹",
     "states": "BGM 상태",
+    "music": "뱅크:음악",
     "bankNoEnvironment": "환경음",
     "channelName": "채널",
     "eventName": "이벤트"

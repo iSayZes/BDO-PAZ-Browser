@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from _common.character import character_name
 from _common.item_key import item_name_tagged
-from .fields import CHARACTER_KEY
+from .fields import CHARACTER_KEY, with_narrow_keys
 from .guild_names import reward_item_text
 from .layout import IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .names import item_icon_path
@@ -30,9 +30,9 @@ def _action_hash(name: str, column: str) -> ValueField:
 
 
 def _character(name: str, column: str) -> ValueField:
-    """A u16 character key and its LOC type 6 name, stored as `<role>_character_name`."""
+    """A character key and its LOC type 6 name, stored as `<role>_character_name`."""
     name_field = name.replace("character_key", "character_name")
-    return ValueField(name, "H", f"{column}Id", NameLookup(name_field, column, character_name))
+    return ValueField(name, "I", f"{column}Id", NameLookup(name_field, column, character_name))
 
 
 def _item(name: str, column: str) -> ValueField:
@@ -78,14 +78,17 @@ PVP_TABLES: tuple[ValueTable, ...] = (
             ValueField("unknown_2c", "I"),
         ),
     ),
-    ValueTable(
-        "worldbossnonpkregion.bss",
-        (
-            ValueField("key", "H"),
-            CHARACTER_KEY,
-            ValueField("region_keys", "H", "regionKeys", display=region_text, is_counted_list=True),
+    with_narrow_keys(
+        ValueTable(
+            "worldbossnonpkregion.bss",
+            (
+                ValueField("key", "I"),
+                CHARACTER_KEY,
+                ValueField("region_keys", "H", "regionKeys", display=region_text, is_counted_list=True),
+            ),
+            RowCount.COUNTED,
         ),
-        RowCount.COUNTED,
+        1421, "key", "character_key",
     ),
     ValueTable(
         "redbattlefieldstaticstatusmanager.bss",
@@ -150,27 +153,30 @@ PVP_TABLES: tuple[ValueTable, ...] = (
         unknown_fields((0x00, "I"), (0x04, "B"), (0x05, "I"), (0x09, "I")),
         RowCount.COUNTED,
     ),
-    ValueTable(
-        "personalrelayoption.bss",
-        (
-            ValueField("name_ref", "I", text=TextRef("name_kr", "name")),
-            *unknown_fields(*((offset, "f") for offset in range(0x04, 0x28, 4))),
-            *unknown_fields((0x28, "Q"), (0x30, "Q")),
-            _character("npc_character_key", "npc"),
-            _character("monster_character_key", "monster"),
-            _item("summon_item_id", "summonItem"),
-            _item("token_item_id", "tokenItem"),
-            *unknown_fields(
-                (0x44, "I"),
-                (0x48, "H"),
-                (0x4A, "I"),
-                (0x4E, "I"),
-                (0x52, "I"),
-                (0x56, "I"),
-                (0x5A, "I"),
-                (0x5E, "f"),
+    with_narrow_keys(
+        ValueTable(
+            "personalrelayoption.bss",
+            (
+                ValueField("name_ref", "I", text=TextRef("name_kr", "name")),
+                *unknown_fields(*((offset, "f") for offset in range(0x04, 0x28, 4))),
+                *unknown_fields((0x28, "Q"), (0x30, "Q")),
+                _character("npc_character_key", "npc"),
+                _character("monster_character_key", "monster"),
+                _item("summon_item_id", "summonItem"),
+                _item("token_item_id", "tokenItem"),
+                *unknown_fields(
+                    (0x44, "I"),
+                    (0x48, "H"),
+                    (0x4A, "I"),
+                    (0x4E, "I"),
+                    (0x52, "I"),
+                    (0x56, "I"),
+                    (0x5A, "I"),
+                    (0x5E, "f"),
+                ),
             ),
+            RowCount.COUNTED,
         ),
-        RowCount.COUNTED,
+        2811, "npc_character_key", "monster_character_key",
     ),
 )

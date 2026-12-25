@@ -21,16 +21,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records                    | Row bytes |
 | ------ | -------------- | ------------------------ | ----- | -------------------------- | --------- |
-| 1      | 1280 and later | `itemmarketcategory.bss` | 5,999 | 420 Category Value, 18 Row | 5         |
+| 1      | 1280 and later | `itemmarketcategory.bss` | 6,015 | 421 Category Value, 18 Row | 5         |
 
 | Layout | File                     | Known           | Unknown     |
 | ------ | ------------------------ | --------------- | ----------- |
-| 1      | `itemmarketcategory.bss` | 5,927 B (98.8%) | 72 B (1.2%) |
+| 1      | `itemmarketcategory.bss` | 5,943 B (98.8%) | 72 B (1.2%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `bb5357b4fa7b`  |
+| 3537   | Layout 1             | `bb5357b4fa7b`  |
 | 3483   | Layout 1             | `bb5357b4fa7b`  |
 | 3482   | Layout 1             | `bb5357b4fa7b`  |
 | 3474   | Layout 1             | `bb5357b4fa7b`  |

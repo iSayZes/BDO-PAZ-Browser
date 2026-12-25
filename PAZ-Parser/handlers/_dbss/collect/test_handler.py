@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -158,3 +159,32 @@ def test_a_tool_without_a_name_key_shows_its_number() -> None:
 def test_a_key_without_a_character_row_is_plain_text() -> None:
     assert character_key_cell(_SNOWFIELD_CEDAR, has_row=False) == str(_SNOWFIELD_CEDAR)
     assert "record-link" in character_key_cell(_SNOWFIELD_CEDAR, has_row=True)
+
+
+# The empty tool slot on client 1784.
+_LAYOUT_1_EMPTY_TOOL = 15
+
+
+def _layout_1_row() -> bytes:
+    return (
+        struct.pack("<HQ", _SNOWFIELD_CEDAR, 0)
+        + struct.pack("<HBIffH", _SNOWFIELD_CEDAR, _LOGGING, 1, 1.0, 1.0, 1)
+        + bytes((2, 3, _LAYOUT_1_EMPTY_TOOL))
+        + struct.pack("<HHH", 10570, 10618, 0)
+        + struct.pack("<III", 1, 0, 0)
+    )
+
+
+def test_layout_1_reads_u16_drop_keys_and_no_unknown_bytes() -> None:
+    (record,) = parse_collect_records(struct.pack("<I", 1) + _layout_1_row())
+
+    assert record["collect_item_drop_keys"] == [10570, 10618, 0]
+    assert record["unknown_name_22"] is None
+    assert record["action_point"] == 1
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_collect_records(struct.pack("<I", 1) + _layout_1_row() + b"\x00")

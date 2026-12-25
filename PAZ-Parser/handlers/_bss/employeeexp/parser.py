@@ -4,56 +4,91 @@
     | u32 string_table_start | u32 0
 
 Each row holds the EXP a sailor needs at that level and, per employee ability,
-an index into the string table of dice expressions (`1D5+30`). Full layout in
+an index into the string table of dice expressions (`1D5+30`). That is Layout
+2 (client 2743 on). Layout 1 (clients 1340 to 2736) has 17 ability slots, an
+81-byte row, and no zero u32 before the string table. Nothing in the file
+names its layout, so it is read with the first layout, in client order, whose
+rows end where the string table starts. Layouts in
 docs/file-formats/bss/employeeexp_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.pabr_strings import TRAILER_SIZE, read_string_table, string_at, string_table_start
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.pabr_strings import (
+    HEADER_SIZE,
+    check_rows_end,
+    checked_string_table_start,
+    read_string_table,
+    string_at,
+)
 
 
-_MAGIC = b"PABR"
-_HEADER_SIZE = 8
+FILE_NAME = "employeeexp.bss"
+
 # unknown_after_rows: the u32 between the rows and the string table; 0 in every client seen so far.
 _UNKNOWN_AFTER_ROWS_SIZE = 4
 
+# Ability slots of the live layout.
 ABILITY_COUNT = 19
 
-# u8 unknown_00 | u16 level | u16 employee_key | u32 exp_to_next_level
-# | u32 unknown_09 | u32 growth_ref[ABILITY_COUNT]
-_RECORD = struct.Struct(f"<BHHII{ABILITY_COUNT}I")
-_RECORD_SIZE = 89
-assert _RECORD.size == _RECORD_SIZE
+
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # u8 unknown_00 | u16 level | u16 employee_key | u32 exp_to_next_level
+    # | u32 unknown_09 | u32 growth_ref[ability slots]
+    row: struct.Struct
+    has_unknown_after_rows: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+# Newest first. Client 2743 added ability slots 17 and 18 and the zero u32 after the rows.
+LAYOUTS = (
+    RowLayout(2, struct.Struct(f"<BHHII{ABILITY_COUNT}I"), True, (ClientRange(2743),)),
+    RowLayout(1, struct.Struct("<BHHII17I"), False, (ClientRange(1340, 2736),)),
+)
+assert [layout.row.size for layout in LAYOUTS] == [89, 81]
 
 
 def parse_employeeexp_records(data: bytes) -> list[dict]:
-    """Every row in file order, with its growth dice resolved.
+    """Every row in file order, with its growth dice resolved, read with the
+    first layout (in client order) whose rows end where the string table starts.
 
-    Raises ValueError on a bad magic, or when the rows and the zero
-    unknown_after_rows do not end where the string table starts: then the
-    row size has changed and every field is suspect.
+    Raises ValueError on a bad magic or trailer, or naming where each layout
+    broke when none fits: then the row size has changed and every field is suspect.
     """
-    if len(data) < _HEADER_SIZE + TRAILER_SIZE or data[:4] != _MAGIC:
-        raise ValueError("employeeexp.bss has invalid magic.")
+    table_start = checked_string_table_start(data, FILE_NAME)
+    layout, rows = parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: (layout, _row_offsets(data, table_start, layout))
+    )
+    strings = read_string_table(data)
+    return [_record(layout.row.unpack_from(data, offset), strings) for offset in rows]
 
-    count = u32(data, 4)
-    rows_end = _HEADER_SIZE + count * _RECORD_SIZE
-    table_start = string_table_start(data)
-    if rows_end + _UNKNOWN_AFTER_ROWS_SIZE != table_start or u32(data, rows_end) != 0:
+
+def _row_offsets(data: bytes, table_start: int, layout: RowLayout) -> range:
+    """Where each row starts under `layout`.
+
+    Raises ValueError when the rows, and the zero unknown_after_rows if the
+    layout has one, do not end where the string table starts.
+    """
+    rows_end = HEADER_SIZE + u32(data, 4) * layout.row.size
+    if not layout.has_unknown_after_rows:
+        check_rows_end(data, rows_end, f"{FILE_NAME} rows")
+    elif rows_end + _UNKNOWN_AFTER_ROWS_SIZE != table_start or u32(data, rows_end) != 0:
         raise ValueError(
-            f"employeeexp.bss rows end at 0x{rows_end:X}, which does not leave the "
+            f"{FILE_NAME} rows end at 0x{rows_end:X}, which does not leave the "
             f"4-byte unknown_after_rows (0) before its string table at 0x{table_start:X}"
         )
-
-    strings = read_string_table(data)
-    return [
-        _record(_RECORD.unpack_from(data, offset), strings)
-        for offset in range(_HEADER_SIZE, rows_end, _RECORD_SIZE)
-    ]
+    return range(HEADER_SIZE, rows_end, layout.row.size)
 
 
 def _record(fields: tuple[int, ...], strings: list[str]) -> dict:

@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "target": "업그레이드 대상",
+    "type": "업그레이드 타입",
+    "step": "단계",
+    "upgradeRate": "성공 확률",
+    "resources": "자원",
+    "time": "시간"
+  },
+  "meta": {
+    "count": "업그레이드 단계 {steps}개, 보상 칸 {slots}개"
+  }
+}

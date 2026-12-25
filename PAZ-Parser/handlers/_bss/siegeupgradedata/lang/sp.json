@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "target": "Objetivo de mejora",
+    "type": "Tipo de mejora",
+    "step": "Paso",
+    "upgradeRate": "Probabilidad de éxito",
+    "resources": "Recursos",
+    "time": "Tiempo"
+  },
+  "meta": {
+    "count": "{steps} pasos de mejora, {slots} casillas de recompensa"
+  }
+}

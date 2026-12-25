@@ -17,18 +17,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                              | Bytes | Records | Row bytes |
 | ------ | -------------- | --------------------------------- | ----- | ------- | --------- |
-| 2      | 3412 and later | `edaniaetcoptionstaticstatus.bss` | 1,388 | 10 Row  | 135       |
+| 2      | 3412 and later | `edaniaetcoptionstaticstatus.bss` | 748   | 10 Row  | 71        |
 | 1      | 3002 to 3356   | `edaniaetcoptionstaticstatus.bss` | 373   | 5 Row   | 67        |
 
 | Layout | File                              | Known         | Unknown       |
 | ------ | --------------------------------- | ------------- | ------------- |
-| 2      | `edaniaetcoptionstaticstatus.bss` | 448 B (32.3%) | 940 B (67.7%) |
+| 2      | `edaniaetcoptionstaticstatus.bss` | 448 B (59.9%) | 300 B (40.1%) |
 | 1      | `edaniaetcoptionstaticstatus.bss` | 238 B (63.8%) | 135 B (36.2%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 2             | `22e3430cbc6b`  |
+| 3537   | Layout 2             | `22e3430cbc6b`  |
 | 3483   | Layout 2             | `22e3430cbc6b`  |
 | 3482   | Layout 2             | `22e3430cbc6b`  |
 | 3474   | Layout 2             | `22e3430cbc6b`  |

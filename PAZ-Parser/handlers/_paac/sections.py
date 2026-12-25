@@ -1,14 +1,15 @@
 """Walk the head of an action chart, from `uses_shared_tables` to the condition records.
 
 Each function reads one structure of docs/file-formats/other/actionchart_paac.md
-and keeps nothing but the counts the handler shows; the handler lists actions.
+and keeps nothing but the counts and the condition records the handler shows.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .events import skip_condition_set, skip_effect_data
+from .conditions import read_condition_record
+from .events import skip_effect_data
 from .layouts import ChartLayout
 from .reader import ChartReader
 
@@ -26,11 +27,12 @@ class ChartHead:
     uses_shared_tables: int
     animation_count: int
     effect_count: int
-    condition_count: int
+    # The chart's own Condition Records. A class chart has none and takes them from the shared tables file.
+    conditions: tuple[dict, ...]
 
 
 def _skip_animation(reader: ChartReader, layout: ChartLayout) -> None:
-    # name_hash, the group string (Layouts 3 to 5), name_ref, clip_ref
+    # name_hash, the group string (Layouts 3 to 6), name_ref, clip_ref
     reader.raw(12 + (4 if layout.group_strings else 0))
     if reader.u16():
         reader.raw(24)
@@ -76,19 +78,6 @@ def _skip_hit_parts(reader: ChartReader, layout: ChartLayout) -> None:
     reader.raw(4 * reader.count())
 
 
-def skip_condition_record(reader: ChartReader) -> None:
-    if reader.u8():
-        for _ in range(2):
-            if reader.u32():
-                reader.raw(reader.count())
-    for _ in range(reader.u8()):
-        skip_condition_set(reader)
-    reader.raw(8)
-    if reader.u8():
-        reader.raw(12)
-    reader.block()
-
-
 def read_head(reader: ChartReader, layout: ChartLayout) -> ChartHead:
     """Read from `uses_shared_tables` through the condition records."""
     uses_shared_tables = reader.u8()
@@ -116,7 +105,5 @@ def read_head(reader: ChartReader, layout: ChartLayout) -> ChartHead:
             reader.raw(_SLOT_HEAD_SIZE + _SLOT_ARRAYS * layout.slot_count)
     if reader.u8():
         _skip_hit_parts(reader, layout)
-    condition_count = reader.count()
-    for _ in range(condition_count):
-        skip_condition_record(reader)
-    return ChartHead(uses_shared_tables, animation_count, effect_count, condition_count)
+    conditions = tuple(read_condition_record(reader) for _ in range(reader.count()))
+    return ChartHead(uses_shared_tables, animation_count, effect_count, conditions)

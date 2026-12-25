@@ -82,6 +82,8 @@ def _field_value(data: bytes, field: ValueField, offset: int, end: int, table: V
         return _entries(raws, field.fmt), stop
     if not field.is_counted_list:
         (raw,), stop = _unpack(data, field.fmt, offset, end, table)
+        if field.limit is not None and raw >= field.limit:
+            raise ValueError(f"{table.file_name} {field.name} at 0x{offset:X} is {raw:,}, over its limit")
         return _value(raw), stop
     (count,), start = _unpack(data, field.count_fmt, offset, end, table)
     if start + count * struct.calcsize("<" + field.fmt) > end:

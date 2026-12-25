@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "courseKey": "Clé de parcours",
+    "start": "Position de départ",
+    "destination": "Position d'arrivée",
+    "nodes": "Géopoints"
+  },
+  "offsetColumns": {
+    "courseKey": "Clé de parcours",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} parcours de course"
+  }
+}

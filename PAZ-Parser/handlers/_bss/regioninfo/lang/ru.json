@@ -15,11 +15,14 @@
     "returnPoint": "Точка возвращения",
     "guildWharfManager": "Смотритель пристани гильдии",
     "maxParticipants": "Макс. кол-во участников",
+    "maxWarHeroes": "Макс. Героев битвы",
     "apLimit": "Макс. атака",
     "drLimit": "Макс. снижение урона",
     "accuracyLimit": "Макс. меткость",
     "evasionLimit": "Макс. уклонение",
     "drRateLimit": "Макс. % снижения урона",
+    "accuracyRateLimit": "Макс. коэф. меткости",
+    "evasionRateLimit": "Макс. шанс уклонения",
     "resistanceLimit": "Макс. сопротивление"
   },
   "meta": {

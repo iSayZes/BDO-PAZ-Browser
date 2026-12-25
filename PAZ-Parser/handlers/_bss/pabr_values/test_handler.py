@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import contextlib
 import struct
 from collections.abc import Callable
 from dataclasses import replace
@@ -30,6 +31,7 @@ from _common.pa_text import pa_key
 from _dbss.cashproduct.parser import parse_cashproductoffset_records
 from _dbss.pet.parser import parse_pet_records
 from .handler import VALUE_BYTES_FIELD, PabrValuesBssHandler
+from .layout import fields_through, without_fields
 from .names import ELEMENT_TYPE_NAMES, aura_name, utc_time
 from .parser import PABR_VALUES_START, parse_value_rows, parse_value_table
 from .rosewar_names import ROSE_WAR_SKILL_TYPES, ROSE_WAR_TEAMS, schedule_text, skill_type_text, team_text
@@ -84,11 +86,21 @@ def _row_count_at(value_table: ValueTable) -> int:
     return _values_start(value_table) + head_size
 
 
+def _layout_that_reads(data: bytes, value_table: ValueTable) -> ValueTable:
+    """The newest layout of `value_table` that reads the file."""
+    for layout in value_table.layouts:
+        with contextlib.suppress(ValueError):
+            parse_value_table(data, replace(layout, older_layouts=()))
+            return layout
+    raise AssertionError(f"no layout of {value_table.file_name} reads the file")
+
+
 def _rows_to_table_start(value_table: ValueTable) -> Callable[[CaseInput], int]:
     """The fixed-size rows of `value_table` between the magic and the trailer's `table_start`."""
-    row_size = struct.calcsize("<" + "".join(field.fmt for field in value_table.fields))
 
     def declared(source: CaseInput) -> int:
+        layout = _layout_that_reads(source.data, value_table)
+        row_size = struct.calcsize("<" + "".join(field.fmt for field in layout.fields))
         (table_start,) = _U32.unpack_from(source.data, _TABLE_START_AT)
         return (table_start - PABR_VALUES_START) // row_size
 
@@ -355,7 +367,9 @@ def _case(value_table: ValueTable) -> HandlerCase:
     )
 
 
-CASES = {value_table.file_name: _case(value_table) for value_table in VALUE_TABLES}
+# A table the live client no longer ships has no fixture. Its own test module builds the bytes.
+_LIVE_TABLES = [value_table for value_table in VALUE_TABLES if value_table.is_live]
+CASES = {value_table.file_name: _case(value_table) for value_table in _LIVE_TABLES}
 _RESULTS: dict[str, HandlerResult] = {}
 
 
@@ -395,7 +409,7 @@ def _named_values(value_table: ValueTable) -> list[tuple[str, NameLookup]]:
 
 
 @pytest.mark.parametrize(
-    "name", [name for name in _TABLES if _lookup_fields(name) and name not in _RETIRED_KEYS]
+    "name", [name for name in CASES if _lookup_fields(name) and name not in _RETIRED_KEYS]
 )
 def test_every_key_has_a_loc_name(name: str) -> None:
     """Every key but `0` (no character on a gimmick sanctum) has a name."""
@@ -878,3 +892,26 @@ def test_fields_a_newer_layout_adds_show_empty_on_older_records() -> None:
     html = handler.render_records_page(records, 0, 1)
     # a, then execute, its icon and item name, then the name string.
     assert re.findall(r"<td[^>]*>([^<]*)</td>", html) == ["7", "-", "-", "-", "-"]
+
+
+def test_older_layouts_take_older_client_ranges() -> None:
+    """Each layout of a multi-layout table names its clients, and each range ends before the newer one starts."""
+    for value_table in VALUE_TABLES:
+        if not value_table.older_layouts:
+            continue
+        assert all(layout.clients for layout in value_table.layouts), value_table.file_name
+        for newer, older in zip(value_table.layouts, value_table.older_layouts):
+            newer_first = min(span.first for span in newer.clients)
+            assert all(span.last is not None and span.last < newer_first for span in older.clients), value_table.file_name
+
+
+_ABC = (ValueField("a", "B"), ValueField("b", "B"), ValueField("c", "B"))
+
+
+def test_an_older_layout_drops_or_ends_at_named_fields() -> None:
+    assert [field.name for field in without_fields(_ABC, "b")] == ["a", "c"]
+    assert [field.name for field in fields_through(_ABC, "b")] == ["a", "b"]
+    with pytest.raises(ValueError, match="no field d"):
+        without_fields(_ABC, "d")
+    with pytest.raises(ValueError, match="no field d"):
+        fields_through(_ABC, "d")

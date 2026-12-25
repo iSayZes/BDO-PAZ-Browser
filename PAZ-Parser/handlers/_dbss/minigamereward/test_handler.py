@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -134,3 +136,22 @@ def test_parser_reads_a_row_and_rejects_extra_bytes() -> None:
     assert (record["drop_group"], record["check_vehicle_type"]) == (_MILK_DROP_GROUP, _COW_VEHICLE_TYPE)
     with pytest.raises(ValueError):
         parse_minigamereward_records(data + b"\x00")
+
+
+def _layout_1_row() -> bytes:
+    """An 11-byte Layout 1 row: the drop group is a u16."""
+    return struct.pack("<HHhhHB", _COW_MINIGAME, _COW_MINIGAME, 10, 4, _MILK_DROP_GROUP, _COW_VEHICLE_TYPE)
+
+
+def test_layout_1_reads_a_u16_drop_group() -> None:
+    (record,) = parse_minigamereward_records(struct.pack("<I", 1) + _layout_1_row())
+
+    assert (record["minigame_key"], record["success_wp"], record["fail_wp"]) == (_COW_MINIGAME, 10, 4)
+    assert (record["drop_group"], record["check_vehicle_type"]) == (_MILK_DROP_GROUP, _COW_VEHICLE_TYPE)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+        parse_minigamereward_records(struct.pack("<I", 1) + _layout_1_row() + b"\x00")

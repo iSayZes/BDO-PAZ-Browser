@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -20,7 +21,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import ROW_SIZE, parse_barter_npclist_records
+from .parser import parse_barter_npclist_records
 
 
 CASE = HandlerCase(
@@ -86,7 +87,17 @@ def test_rows_match_the_maritime_trade_slot() -> None:
 
 def test_rows_that_miss_the_string_table_are_rejected() -> None:
     # PABR, 1 row declared, but the trailer puts the string table right after the header.
-    data = b"PABR" + (1).to_bytes(4, "little") + bytes(ROW_SIZE) + (0).to_bytes(4, "little")
+    data = b"PABR" + (1).to_bytes(4, "little") + bytes(4) + (0).to_bytes(4, "little")
     data += (8).to_bytes(4, "little") + bytes(4)
     with pytest.raises(ValueError, match="string table starts"):
         parse_barter_npclist_records(data)
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_rows(key: str) -> None:
+    rows = struct.pack(f"<H{key}", 1002, 54026) + struct.pack(f"<H{key}", 1003, 54027)
+    data = b"PABR" + struct.pack("<I", 2) + rows + struct.pack("<III", 0, 8 + len(rows), 0)
+    assert parse_barter_npclist_records(data) == [
+        {"barter_region_key": 1002, "character_id": 54026},
+        {"barter_region_key": 1003, "character_id": 54027},
+    ]

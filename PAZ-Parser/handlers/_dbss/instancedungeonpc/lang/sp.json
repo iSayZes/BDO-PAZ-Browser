@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "classType": "Tipo de clase",
+    "class": "Clase",
+    "maxHp": "Salud máx.",
+    "maxMp": "Maná máx.",
+    "hpRegen": "Regeneración de salud",
+    "mpRegen": "Regeneración de maná",
+    "attack": "Dados de ataque (cuerpo a cuerpo / distancia / magia)",
+    "accuracy": "Precisión (cuerpo a cuerpo / distancia / magia)",
+    "evasion": "Evasión (cuerpo a cuerpo / distancia / magia)",
+    "hiddenEvasion": "Evasión oculta (cuerpo a cuerpo / distancia / magia)",
+    "damageReduction": "Reduc. de daño (cuerpo a cuerpo / distancia / magia)",
+    "hiddenDamageReduction": "Reduc. de daño oculta (cuerpo a cuerpo / distancia / magia)"
+  },
+  "offsetColumns": {
+    "classType": "Tipo de clase",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} tipos de clase"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "group": "Grupo",
+    "level": "Nivel",
+    "conditionKeys": "Claves de condición",
+    "conditions": "Condiciones"
+  },
+  "meta": {
+    "count": "{count} niveles"
+  }
+}

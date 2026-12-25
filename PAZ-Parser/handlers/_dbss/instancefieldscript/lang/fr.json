@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "instanceType": "Type d'instance",
+    "instanceMode": "Mode d'instance",
+    "stage": "Niveau",
+    "name": "Nom",
+    "shortName": "Nom court",
+    "energyCost": "Coût en énergie",
+    "knowledge": "Connaissances requises",
+    "open": "Ouvert",
+    "directEntry": "Entrée directe",
+    "coupon": "Coupons d'entrée"
+  },
+  "offsetColumns": {
+    "instanceType": "Type d'instance",
+    "instanceMode": "Mode d'instance",
+    "stage": "Niveau",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} niveaux"
+  }
+}

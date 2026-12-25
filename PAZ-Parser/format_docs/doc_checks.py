@@ -150,7 +150,7 @@ def _layout_problems(layouts: Sequence[Layout]) -> list[Problem]:
         problems.append(Problem(layouts[0].line, f"the newest layout needs a `### {FILE_LAYOUT}`"))
     for index, layout in enumerate(layouts[1:], start=1):
         newer_names = {structure.name for newer in layouts[:index] for structure in newer.structures}
-        used_here = {name for structure in layout.structures for name in _structure_types(structure)}
+        used_here = {name for structure in layout.structures for name in structure_types(structure)}
         problems.extend(
             Problem(structure.line, f"`{structure.name}` is not in a newer layout and nothing in this layout uses it")
             for structure in layout.structures
@@ -164,7 +164,7 @@ def _newer_field_names(newer: Sequence[Layout], name: str) -> frozenset[str]:
     return frozenset(field.name for layout in newer if (found := layout.find(name)) for field in found.fields)
 
 
-def _structure_types(structure: Structure) -> tuple[str, ...]:
+def structure_types(structure: Structure) -> tuple[str, ...]:
     """The structure names the Type cells of `structure` use."""
     names = (structure_type(field.type_text) for field in structure.fields)
     return tuple(name for name in names if name is not None)

@@ -21,18 +21,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes | Records       | Row bytes                   |
 | ------ | -------------- | -------------------------------- | ----- | ------------- | --------------------------- |
-| 1      | 1286 and later | `cashproductcategory.dbss`       | 6,579 | 135 Category  | 34 to 1,976, 118 on average |
+| 1      | 1286 and later | `cashproductcategory.dbss`       | 6,695 | 138 Category  | 34 to 1,958, 118 on average |
 | 1      | 1286 and later | `cashproductcategoryoffset.dbss` | 170   | 15 Offset Row | 10                          |
 
 | Layout | File                             | Known           | Unknown         |
 | ------ | -------------------------------- | --------------- | --------------- |
-| 1      | `cashproductcategory.dbss`       | 5,359 B (81.5%) | 1,220 B (18.5%) |
+| 1      | `cashproductcategory.dbss`       | 5,448 B (81.4%) | 1,247 B (18.6%) |
 | 1      | `cashproductcategoryoffset.dbss` | 170 B (100.0%)  | 0 B (0.0%)      |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `8edbdde6d7be`  |
+| 3537   | Layout 1 | `8edbdde6d7be`  |
 | 3483   | Layout 1 | `8edbdde6d7be`  |
 | 3482   | Layout 1 | `8edbdde6d7be`  |
 | 3474   | Layout 1 | `8edbdde6d7be`  |

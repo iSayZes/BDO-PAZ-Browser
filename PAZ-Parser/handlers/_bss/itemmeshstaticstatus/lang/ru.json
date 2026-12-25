@@ -5,6 +5,7 @@
     "model": "Модель",
     "effectFile": "Файл эффекта",
     "weaponMaterial": "Материал оружия",
+    "weaponMaterialConvert": "Ключ преобразования материала оружия",
     "armorMaterial": "Материал доспехов",
     "adult": "18+",
     "effectsChange": "Смена эффекта"

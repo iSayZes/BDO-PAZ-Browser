@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -16,6 +17,8 @@ from tests.framework import (
     header_count,
     run_case,
 )
+
+from .parser import KnowledgeCharacterKeyEntry, parse_knowledgelearningcharacterkey
 
 
 _LEARNING_FILE = "knowledgelearning.dbss"
@@ -78,3 +81,14 @@ def test_entries_group_the_knowledgelearning_character_table(
 
     actual = {r["card_id"]: r["character_ids"] for r in knowledgelearningcharacterkey_result.records}
     assert actual == expected
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_entries(key: str) -> None:
+    data = struct.pack("<I", 2) + struct.pack(f"<II{key}", 1, 4686, 20665) + struct.pack(f"<II2{key}", 2, 4174, 24444, 20170)
+    assert parse_knowledgelearningcharacterkey(data) == [
+        KnowledgeCharacterKeyEntry(4686, (20665,)),
+        KnowledgeCharacterKeyEntry(4174, (24444, 20170)),
+    ]
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_knowledgelearningcharacterkey(data + b"\x00")

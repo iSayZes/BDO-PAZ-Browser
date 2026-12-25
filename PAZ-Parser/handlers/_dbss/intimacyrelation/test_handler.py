@@ -16,11 +16,10 @@ from tests.framework import (
     TargetTest,
     UserLanguageTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
-from tests.offset_rows import offset_row_problems
+from tests.offset_rows import declared_index_rows, index_key, offset_row_problems
 
 from .parser import (
     DIALOG_LINE_COUNT,
@@ -32,9 +31,6 @@ from .parser import (
 )
 
 
-_COUNT_SIZE = 4
-_KEY = struct.Struct("<H")
-_OFFSET_ROW_SIZE = 10
 # Lillia in Velia: her discovery plays her cutscene and grants her own
 # knowledge, on clients 1784 and 3483 and in the client 1784 NpcRelation sheet.
 _LILLIA = 40604
@@ -85,7 +81,7 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["npc_key", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
+        DeclaredCountTest(declared=declared_index_rows),
     ],
 )
 
@@ -119,8 +115,10 @@ def test_intimacyrelationoffset_dbss(spec: Any, offset_result: HandlerResult) ->
 
 
 def test_offset_rows_point_past_the_key_prefix() -> None:
-    rows = parse_intimacyrelationoffset_rows(load_binary_fixture(OFFSET_FILE))
-    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, _KEY, lead=_KEY.size)
+    index = load_binary_fixture(OFFSET_FILE)
+    rows = parse_intimacyrelationoffset_rows(index)
+    key = index_key(index)
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, key, lead=key.size)
     assert not problems, problems
 
 
@@ -144,15 +142,16 @@ def test_every_cutscene_is_a_pas_file() -> None:
     assert not wrong, wrong
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 4", "layout 3"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
     def text(value: str, *, wide: bool = True) -> bytes:
         return struct.pack("<Q", len(value)) + value.encode("utf-16-le" if wide else "ascii")
 
     lines = ["0", "", "", "", ""], ["안녕", "", "", "", ""]
-    row = struct.pack("<H", 40604) + text("...") + text("CS_A.pas", wide=False) + text("반가워")
+    row = struct.pack(f"<{key}", 40604) + text("...") + text("CS_A.pas", wide=False) + text("반가워")
     row += text("Pushknowledge(388,0)") + b"".join(text(s) for s in lines[0]) + b"".join(text(s) for s in lines[1])
     row += struct.pack("<I", 0)
-    data = struct.pack("<IH", 1, 40604) + row
+    data = struct.pack(f"<I{key}", 1, 40604) + row
     assert parse_intimacyrelation_records(data) == [
         {
             "npc_key": 40604,
@@ -171,3 +170,7 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
         parse_intimacyrelation_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_intimacyrelation_records(data[:-1])
+
+
+def test_live_records_have_no_npc_importance(intimacy_relation_result: HandlerResult) -> None:
+    assert "npc_importance" not in intimacy_relation_result.records[0]

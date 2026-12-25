@@ -92,7 +92,7 @@ class BarterNormalBssHandler(PreviewHandler):
                 **exchange_text_fields(record),
                 # 0 is "no sub group"; None sorts its dashed cell last.
                 "sub_group": record["barter_sub_group"] or None,
-                "category_names": category_names(record["barter_category"]),
+                "category_names": category_names(record["barter_categories"]),
             }
             for record in records
         ]

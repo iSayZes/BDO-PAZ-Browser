@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "totalRewardKey": "Belohnungsschlüssel",
+    "totalClearCount": "Abgeschlossene Quests",
+    "rewards": "Belohnungen",
+    "rewardSellPrice": "Verkaufspreis der Belohnungen"
+  },
+  "meta": {
+    "count": "{count} Gesamtbelohnungen"
+  }
+}

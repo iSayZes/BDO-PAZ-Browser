@@ -23,8 +23,8 @@ from .knowledgelearning.handler import (
     knowledge_learning_offset_handler,
 )
 from .npcpersonality.handler import NpcPersonalityHandler, npc_personality_offset_handler
-from .quest.handler import QuestDbssHandler
-from .questgroup.handler import QuestGroupDbssHandler
+from .quest.handler import QuestDbssHandler, quest_offset_handler
+from .questgroup.handler import QuestGroupDbssHandler, quest_group_offset_handler
 from .empty_tables.tables import EMPTY_TABLES
 from .itemcouponreward.handler import ItemCouponRewardOffsetHandler
 from .worldmapmonster.handler import WorldMapMonsterHandler, world_map_monster_offset_handler
@@ -127,6 +127,7 @@ from .skilltype.handler import SkillTypeHandler
 from .skillsimply.handler import SkillSimplyHandler
 from .skillsimply.parser import parse_skillsimply_offset_rows
 from .skillpiece.handler import SkillPieceHandler, skill_piece_offset_handler
+from .itemmesh.handler import ItemMeshDbssHandler, item_mesh_offset_handler
 from .itemmaxlevel.handler import ItemMaxLevelHandler, item_max_level_offset_handler
 from .itemtrade.handler import ItemTradeHandler, item_trade_offset_handler
 from .alchemycharge.handler import AlchemyChargeHandler, alchemy_charge_offset_handler
@@ -135,6 +136,7 @@ from .itemtradegroupfromnpc.parser import parse_itemtradegroupfromnpc_records
 from .growthpasspointshop.handler import GrowthPassPointShopHandler, growth_pass_point_shop_offset_handler
 from .producttool.handler import ProductToolHandler, product_tool_offset_handler
 from .instancedungeoninfo.handler import InstanceDungeonInfoHandler, instance_dungeon_info_offset_handler
+from .instancedungeonpc.handler import InstanceDungeonPcHandler, instance_dungeon_pc_offset_handler
 from .instancedungeonskillstatic.handler import (
     InstanceDungeonSkillStaticHandler,
     instance_dungeon_skill_static_offset_handler,
@@ -143,6 +145,7 @@ from .maincategory.handler import MainCategoryHandler, main_category_offset_hand
 from .alchemyupgrade.handler import AlchemyUpgradeHandler, alchemy_upgrade_offset_handler
 from .alchemystonechange.handler import AlchemyStoneChangeHandler, alchemy_stone_change_offset_handler
 from .waititem.handler import WaitItemHandler, wait_item_offset_handler
+from .familyskill.handler import FamilySkillHandler, family_skill_offset_handler
 from .fieldboss.handler import FieldBossHandler, field_boss_offset_handler
 from .weatheractor.handler import WeatherActorHandler, weather_actor_offset_handler
 from .cultivationweather.handler import CultivationWeatherHandler, cultivation_weather_offset_handler
@@ -180,6 +183,7 @@ from .restrictcontentsregion.handler import (
     restrict_contents_region_offset_handler,
 )
 from .instancefieldreward.handler import InstanceFieldRewardHandler, instance_field_reward_offset_handler
+from .instancefieldscript.handler import InstanceFieldScriptHandler, instance_field_script_offset_handler
 from .eventcategory.handler import EventCategoryHandler, event_category_offset_handler
 from .greatseaevent.handler import GreatSeaEventHandler, great_sea_event_offset_handler
 from .guildmanufacture.handler import GuildManufactureHandler, guild_manufacture_offset_handler
@@ -229,6 +233,7 @@ from .personalmonsterposition.handler import (
 )
 from .petpcroom.handler import PetPcRoomHandler, pet_pc_room_offset_handler
 from .petchangelook.handler import PetChangeLookHandler, pet_change_look_offset_handler
+from .fusion.handler import FusionHandler, fusion_offset_handler
 from .petoldfusion.handler import PetOldFusionHandler, pet_old_fusion_offset_handler
 from .petfusionnew.handler import (
     PetFusionNewAddRateInfoHandler,
@@ -238,6 +243,9 @@ from .petfusionnew.handler import (
 from .maid.handler import MaidHandler, maid_offset_handler
 from .auction.handler import AuctionHandler, auction_offset_handler
 from .monstergroup.handler import MonsterGroupHandler, monster_group_offset_handler
+from .regiondropitem.handler import RegionDropItemHandler, region_drop_item_offset_handler
+from .worldmapdeco.handler import WorldMapDecoDbssHandler, world_map_deco_offset_handler
+from .worldmaphousedeco.handler import WorldMapHouseDecoDbssHandler, world_map_house_deco_offset_handler
 from .yachtbasecard.handler import YachtBaseCardHandler, yacht_base_card_offset_handler
 from .yachtclasstypetextureinfo.handler import (
     YachtClassTypeTextureInfoHandler,
@@ -246,9 +254,15 @@ from .yachtclasstypetextureinfo.handler import (
 from .yachtdice.handler import YachtDiceHandler, yacht_dice_offset_handler
 from .yachtdicecard.handler import YachtDiceCardHandler, yacht_dice_card_offset_handler
 from .yachtdicepreset.handler import YachtDicePresetHandler, yacht_dice_preset_offset_handler
+from .yachtnpcdiceinfo.handler import YachtNpcDiceInfoDbssHandler, yacht_npc_dice_info_offset_handler
 from .houseinfoviewposition.handler import HouseInfoViewPositionHandler, house_info_view_position_offset_handler
 from .mansiondata.handler import MansionDataHandler, mansion_data_offset_handler
 from .innstaticstatus.handler import InnStaticStatusHandler, inn_static_status_offset_handler
+from .findpartycategory.handler import FindPartyCategoryHandler, find_party_category_offset_handler
+from .findpartycategory.parser import MAIN_CATEGORY, SUB_CATEGORY
+from .growthpasstotalreward.handler import GrowthPassTotalRewardHandler
+from .territorypointexp.handler import TerritoryPointExpHandler, territory_point_exp_offset_handler
+from .territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
 from .houseworking.handler import HouseWorkingHandler, house_working_offset_handler
 from .interiorrelationpoint.handler import InteriorRelationPointHandler, interior_relation_point_offset_handler
 from .guildhouseinfo.handler import GuildHouseInfoHandler, guild_house_info_offset_handler
@@ -257,8 +271,9 @@ from .form.handler import FormHandler, form_offset_handler
 from .marblegamediceitemgroup.handler import MarbleDiceItemGroupHandler, marble_dice_item_group_offset_handler
 from .marblegamediceitemkey.handler import MarbleDiceItemKeyHandler, marble_dice_item_key_offset_handler
 from .moonblessingss.handler import MoonBlessingHandler
-from .seasonpass.handler import SeasonPassHandler
-from .seasonreward.handler import SeasonRewardHandler
+from .racecourse.handler import RaceCourseHandler, race_course_offset_handler
+from .seasonpass.handler import SeasonPassHandler, season_pass_offset_handler
+from .seasonreward.handler import SeasonRewardHandler, season_reward_offset_handler
 from .skillawakeningability.handler import SkillAwakeningAbilityHandler, skill_awakening_ability_offset_handler
 from .attendance.handler import AttendanceHandler, attendance_offset_handler
 from .customizeditem.handler import CustomizedItemHandler, customized_item_offset_handler
@@ -271,7 +286,13 @@ from .cashitemmarketsetting.handler import CashItemMarketSettingHandler, cash_it
 from .intimacyrelation.handler import IntimacyRelationHandler, intimacy_relation_offset_handler
 from .challenge.handler import ChallengeHandler, challenge_offset_handler
 from .commandtooltip.handler import CommandTooltipHandler, command_tooltip_offset_handler
+from .simplecommandtooltip.handler import SimpleCommandTooltipHandler, simple_command_tooltip_offset_handler
 from .tooltiptable.handler import TooltipTableHandler, tooltip_offset_handler
+from .autochessbuff.handler import AutoChessBuffHandler, auto_chess_buff_offset_handler
+from .autochesscharacter.handler import AutoChessCharacterHandler, auto_chess_character_offset_handler
+from .autochessexperience.handler import AutoChessExperienceHandler, auto_chess_experience_offset_handler
+from .battletier.handler import BattleTierHandler, battle_tier_offset_handler
+from .itemscore.handler import ItemScoreHandler, item_score_offset_handler
 
 
 def register_dbss_handlers() -> None:
@@ -295,6 +316,8 @@ def register_dbss_handlers() -> None:
     register_handler("skillsimply.dbss", SkillSimplyHandler())
     register_handler("skillpieceoffset.dbss", skill_piece_offset_handler())
     register_handler("skillpiece.dbss", SkillPieceHandler())
+    register_handler("itemmeshoffset.dbss", item_mesh_offset_handler())
+    register_handler("itemmesh.dbss", ItemMeshDbssHandler())
     register_handler("itemmaxleveloffset.dbss", item_max_level_offset_handler())
     register_handler("itemmaxlevel.dbss", ItemMaxLevelHandler())
     register_handler("itemtradeoffset.dbss", item_trade_offset_handler())
@@ -312,6 +335,8 @@ def register_dbss_handlers() -> None:
     register_handler("alchemystonechange.dbss", AlchemyStoneChangeHandler())
     register_handler("waititemoffset.dbss", wait_item_offset_handler())
     register_handler("waititem.dbss", WaitItemHandler())
+    register_handler("familyskilloffset.dbss", family_skill_offset_handler())
+    register_handler("familyskill.dbss", FamilySkillHandler())
     register_handler("fieldbossoffset.dbss", field_boss_offset_handler())
     register_handler("fieldboss.dbss", FieldBossHandler())
     register_handler("weatheractoroffset.dbss", weather_actor_offset_handler())
@@ -368,6 +393,8 @@ def register_dbss_handlers() -> None:
     register_handler("restrictcontentsregion.dbss", RestrictContentsRegionHandler())
     register_handler("instancefieldrewardoffset.dbss", instance_field_reward_offset_handler())
     register_handler("instancefieldreward.dbss", InstanceFieldRewardHandler())
+    register_handler("instancefieldscriptoffset.dbss", instance_field_script_offset_handler())
+    register_handler("instancefieldscript.dbss", InstanceFieldScriptHandler())
     register_handler("eventcategoryoffset.dbss", event_category_offset_handler())
     register_handler("eventcategory.dbss", EventCategoryHandler())
     register_handler("greatseaeventoffset.dbss", great_sea_event_offset_handler())
@@ -397,7 +424,9 @@ def register_dbss_handlers() -> None:
     register_handler("npcpersonalityoffset.dbss", npc_personality_offset_handler())
     register_handler("npcpersonality.dbss", NpcPersonalityHandler())
     register_handler("quest.dbss", QuestDbssHandler())
+    register_handler("questoffset.dbss", quest_offset_handler())
     register_handler("questgroup.dbss", QuestGroupDbssHandler())
+    register_handler("questgroupoffset.dbss", quest_group_offset_handler())
     for name in EMPTY_TABLES:
         register_handler(name, EmptyTableHandler(name))
     register_handler("itemcouponrewardoffset.dbss", ItemCouponRewardOffsetHandler())
@@ -414,12 +443,15 @@ def register_dbss_handlers() -> None:
     register_handler("guaranteeenchantss.dbss", GuaranteeEnchantHandler())
     register_handler("growthpasscategoryoffset.dbss", growth_pass_category_offset_handler())
     register_handler("growthpasscategory.dbss", GrowthPassCategoryHandler())
+    register_handler("growthpasstotalreward.dbss", GrowthPassTotalRewardHandler())
     register_handler("growthpasspointshopoffset.dbss", growth_pass_point_shop_offset_handler())
     register_handler("growthpasspointshop.dbss", GrowthPassPointShopHandler())
     register_handler("producttooloffset.dbss", product_tool_offset_handler())
     register_handler("producttool.dbss", ProductToolHandler())
     register_handler("instancedungeoninfooffset.dbss", instance_dungeon_info_offset_handler())
     register_handler("instancedungeoninfo.dbss", InstanceDungeonInfoHandler())
+    register_handler("instancedungeonpcoffset.dbss", instance_dungeon_pc_offset_handler())
+    register_handler("instancedungeonpc.dbss", InstanceDungeonPcHandler())
     register_handler("instancedungeonskillstaticoffset.dbss", instance_dungeon_skill_static_offset_handler())
     register_handler("instancedungeonskillstatic.dbss", InstanceDungeonSkillStaticHandler())
     register_handler("maincategoryoffset.dbss", main_category_offset_handler())
@@ -580,6 +612,8 @@ def register_dbss_handlers() -> None:
     register_handler("petfusionnewoffset.dbss", pet_fusion_new_offset_handler())
     register_handler("petfusionnew.dbss", PetFusionNewHandler())
     register_handler("petfusionnewaddrateinfo.dbss", PetFusionNewAddRateInfoHandler())
+    register_handler("fusionoffset.dbss", fusion_offset_handler())
+    register_handler("fusion.dbss", FusionHandler())
     register_handler("petoldfusionoffset.dbss", pet_old_fusion_offset_handler())
     register_handler("petoldfusion.dbss", PetOldFusionHandler())
     register_handler("petchangelookoffset.dbss", pet_change_look_offset_handler())
@@ -600,12 +634,30 @@ def register_dbss_handlers() -> None:
     register_handler("yachtdicecard.dbss", YachtDiceCardHandler())
     register_handler("yachtdicepresetoffset.dbss", yacht_dice_preset_offset_handler())
     register_handler("yachtdicepreset.dbss", YachtDicePresetHandler())
+    # Tables the live client ships as a .bss (or not at all: regiondropitem.dbss).
+    register_handler("yachtnpcdiceinfooffset.dbss", yacht_npc_dice_info_offset_handler())
+    register_handler("yachtnpcdiceinfo.dbss", YachtNpcDiceInfoDbssHandler())
+    register_handler("worldmapdecooffset.dbss", world_map_deco_offset_handler())
+    register_handler("worldmapdeco.dbss", WorldMapDecoDbssHandler())
+    register_handler("worldmaphousedecooffset.dbss", world_map_house_deco_offset_handler())
+    register_handler("worldmaphousedeco.dbss", WorldMapHouseDecoDbssHandler())
+    register_handler("regiondropitemoffset.dbss", region_drop_item_offset_handler())
+    register_handler("regiondropitem.dbss", RegionDropItemHandler())
     register_handler("houseinfoviewpositionoffset.dbss", house_info_view_position_offset_handler())
     register_handler("houseinfoviewposition.dbss", HouseInfoViewPositionHandler())
     register_handler("mansiondataoffset.dbss", mansion_data_offset_handler())
     register_handler("mansiondata.dbss", MansionDataHandler())
     register_handler("innstaticstatusoffset.dbss", inn_static_status_offset_handler())
     register_handler("innstaticstatus.dbss", InnStaticStatusHandler())
+    # Clients up to 1246 ship the territory tables as `.bss`, clients up to 1261 the party finder ones.
+    for point_table in (EXPLORE_POINT, SUPPORT_POINT):
+        register_handler(point_table.old_file_name, TerritoryPointExpHandler(point_table))
+        register_handler(point_table.file_name, TerritoryPointExpHandler(point_table))
+        register_handler(point_table.offset_file, territory_point_exp_offset_handler())
+    for category in (MAIN_CATEGORY, SUB_CATEGORY):
+        for file_name in (f"{category}.bss", f"{category}.dbss"):
+            register_handler(file_name, FindPartyCategoryHandler(file_name))
+        register_handler(f"{category}offset.dbss", find_party_category_offset_handler())
     register_handler("houseworkingoffset.dbss", house_working_offset_handler())
     register_handler("houseworking.dbss", HouseWorkingHandler())
     register_handler("interiorrelationpointoffset.dbss", interior_relation_point_offset_handler())
@@ -621,8 +673,12 @@ def register_dbss_handlers() -> None:
     register_handler("marblegamediceitemkeyoffset.dbss", marble_dice_item_key_offset_handler())
     register_handler("marblegamediceitemkey.dbss", MarbleDiceItemKeyHandler())
     register_handler("moonblessingss.dbss", MoonBlessingHandler())
+    register_handler("racecourse.dbss", RaceCourseHandler())
+    register_handler("racecourseoffset.dbss", race_course_offset_handler())
     register_handler("seasonpass.dbss", SeasonPassHandler())
+    register_handler("seasonpassoffset.dbss", season_pass_offset_handler())
     register_handler("seasonreward.dbss", SeasonRewardHandler())
+    register_handler("seasonrewardoffset.dbss", season_reward_offset_handler())
     register_handler("skillawakeningabilityoffset.dbss", skill_awakening_ability_offset_handler())
     register_handler("skillawakeningability.dbss", SkillAwakeningAbilityHandler())
     register_handler("attendanceoffset.dbss", attendance_offset_handler())
@@ -647,5 +703,17 @@ def register_dbss_handlers() -> None:
     register_handler("challenge.dbss", ChallengeHandler())
     register_handler("commandtooltipoffset.dbss", command_tooltip_offset_handler())
     register_handler("commandtooltip.dbss", CommandTooltipHandler())
+    register_handler("simplecommandtooltipoffset.dbss", simple_command_tooltip_offset_handler())
+    register_handler("simplecommandtooltip.dbss", SimpleCommandTooltipHandler())
     register_handler("tooltiptableoffset.dbss", tooltip_offset_handler())
     register_handler("tooltiptable.dbss", TooltipTableHandler())
+    register_handler("autochessbuffoffset.dbss", auto_chess_buff_offset_handler())
+    register_handler("autochessbuff.dbss", AutoChessBuffHandler())
+    register_handler("autochesscharacteroffset.dbss", auto_chess_character_offset_handler())
+    register_handler("autochesscharacter.dbss", AutoChessCharacterHandler())
+    register_handler("autochessexperienceoffset.dbss", auto_chess_experience_offset_handler())
+    register_handler("autochessexperience.dbss", AutoChessExperienceHandler())
+    register_handler("tieroffset.dbss", battle_tier_offset_handler())
+    register_handler("battletier.dbss", BattleTierHandler())
+    register_handler("itemscoreoffset.dbss", item_score_offset_handler())
+    register_handler("itemscore.dbss", ItemScoreHandler())

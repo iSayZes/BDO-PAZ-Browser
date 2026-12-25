@@ -10,18 +10,20 @@ Defines the main-quest list: quest IDs grouped into main-quest chains, each grou
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File            | Bytes   | Records                              | Row bytes |
-| ------ | -------------- | --------------- | ------- | ------------------------------------ | --------- |
-| 1      | 1304 and later | `mainquest.bss` | 447,220 | 3,269 Quest Reference Row, 120 Group | 17        |
+| Layout | Clients        | File            | Bytes   | Records                             | Row bytes |
+| ------ | -------------- | --------------- | ------- | ----------------------------------- | --------- |
+| 1      | 1304 and later | `mainquest.bss` | 255,754 | 1,627 Quest Reference Row, 56 Group | 17        |
 
 | Layout | File            | Known             | Unknown      |
 | ------ | --------------- | ----------------- | ------------ |
-| 1      | `mainquest.bss` | 446,740 B (99.9%) | 480 B (0.1%) |
+| 1      | `mainquest.bss` | 255,530 B (99.9%) | 224 B (0.1%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `b70f3a56726c`  |
+| 3537   | Layout 1             | `b70f3a56726c`  |
 | 3483   | Layout 1             | `b70f3a56726c`  |
 | 3482   | Layout 1             | `b70f3a56726c`  |
 | 3474   | Layout 1             | `b70f3a56726c`  |

@@ -16,16 +16,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes  | Records    | Row bytes |
 | ------ | -------------- | ------------------- | ------ | ---------- | --------- |
-| 1      | 1450 and later | `itemlinkprice.bss` | 29,660 | 3,705 Link | 8         |
+| 1      | 1450 and later | `itemlinkprice.bss` | 29,916 | 3,737 Link | 8         |
 
 | Layout | File                | Known             | Unknown    |
 | ------ | ------------------- | ----------------- | ---------- |
-| 1      | `itemlinkprice.bss` | 29,660 B (100.0%) | 0 B (0.0%) |
+| 1      | `itemlinkprice.bss` | 29,916 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `3957e1e44d8c`  |
+| 3537   | Layout 1 | `3957e1e44d8c`  |
 | 3483   | Layout 1 | `3957e1e44d8c`  |
 | 3482   | Layout 1 | `3957e1e44d8c`  |
 | 3474   | Layout 1 | `3957e1e44d8c`  |

@@ -1,35 +1,44 @@
-"""The 178-byte quest reward entry of `quest.dbss` and `guildquest.dbss`.
+"""The quest reward entry and the reward group around it.
 
-An entry opens with the 2016 `gc::QuestRewardElement` members, byte-packed
-with the pointer dropped:
+`quest.dbss`, `challenge.dbss`, `guildquest.dbss`, `growthpasscategory.dbss`,
+`growthpasstotalreward.dbss` and `moonblessingss.dbss` store the same entry.
+It opens with the 2016 `gc::QuestRewardElement` members, byte-packed with the
+pointer dropped:
 
     u32 reward_type | i64 experience | i32 skill_experience
     | i32 product_experience | u8 life_experience_type | i32 life_experience
     | u32 item_key | i64 item_count | u16 intimacy_character | i32 intimacy_value
 
-then 135 bytes for the reward types the 2016 enum does not have:
+then the members of the reward types the 2016 enum does not have, here in the
+188-byte entry:
 
-    i32 mental_card_key | u8[2] | u8 exp_grade | u8[4] | u8[49]
-    | u8[53] family_stat | u8[4] | u32 max_fever_point | u32 add_fever_point
-    | u8 | u8 season_no | i64 explore_exp
+    i32 mental_card_key | u16 coupon | u8 exp_grade | u32 instance_contents_point
+    | u8[49] character_stat | u8[53] family_stat | i32 family_stat_point
+    | i32 bonus_money_rate | u16 edan_pass_open | u32 max_fever_point
+    | u32 add_fever_point | u8 has_add_fever_drop_rate | u8 season_no
+    | i32 battle_pass_point | i64 explore_exp
 
-`reward_type` picks the member that holds the reward. Both files store a list
-as a u32 count and the entries back to back. "Reward Entry" in
-docs/file-formats/dbss/quest_dbss.md and guildquest_dbss.md.
+`reward_type` picks the member that holds the reward. Newer clients dropped
+members and left the rest in place:
 
-Client 1784 entries are 188 bytes (`REWARD_ENTRY_LAYOUT_1`): `unknown_9c` is
-10 bytes long and 4 zero bytes follow `season_no`. "Reward Entry (188 bytes)"
-in guildquest_dbss.md. `quest.dbss` shrinks the entry in two more steps
-before it reaches 178 bytes: 186 (`unknown_9c` 8 bytes, clients 2553 to
-2575) and 182 (`unknown_9c` 4 bytes, clients 2583 to 2919), both with the 4
-zero bytes after `season_no`; quest_dbss.md Layouts 8 and 9.
+    188 bytes  up to client 2545  every member
+    186 bytes  2553 to 2575       no edan_pass_open
+    182 bytes  2583 to 2919       one i32 (unknown_9c) in place of
+                                  family_stat_point and bonus_money_rate
+    178 bytes  2923 to 3537       no battle_pass_point
+    180 bytes  3561 on            u32 intimacy_character
+
+A list is a u32 count and the entries back to back. A reward group is three
+lists (base, select and season rewards) and an i64, the vendor value of the
+rewards. "Reward Entry" and "Reward Group Value" in
+docs/file-formats/dbss/quest_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
-from dataclasses import dataclass
-from typing import TypedDict
+from dataclasses import dataclass, replace
+from typing import Any, TypedDict
 
 from _common.record_reader import RecordReader
 
@@ -70,18 +79,20 @@ REWARD_TYPE_NAMES = {
 # Start of the Family Stat Union (`quest.dbss`).
 FAMILY_STAT_OFFSET = 0x67
 
+# intimacy_character is a u16, a u32 from client 3561 on.
 _HEAD = struct.Struct("<IqiiBiIqHi")
-# mental_card_key, unknown_2f, exp_grade, unknown_32, unknown_36, family_stat,
-# unknown_9c, max_fever_point, add_fever_point, unknown_a8, season_no, explore_exp
-_TAIL = struct.Struct("<i2sB4s49s53s4sIIBBq")
-# The same members with the 10-byte unknown_9c; the 4 zero bytes after
-# season_no are skipped.
-_TAIL_LAYOUT_1 = struct.Struct("<i2sB4s49s53s10sIIBB4xq")
-# The quest.dbss steps between the two: unknown_9c 8 and 4 bytes long, the 4
-# zero bytes after season_no kept.
-_TAIL_186 = struct.Struct("<i2sB4s49s53s8sIIBB4xq")
-_TAIL_182 = struct.Struct("<i2sB4s49s53s4sIIBB4xq")
+_HEAD_U32_CHARACTER = struct.Struct("<IqiiBiIqIi")
+# The members after the head, up to the family stat union.
+_STAT_FORMAT = "iHBI49s53s"
+_STAT_FIELDS = (
+    "mental_card_key", "coupon", "exp_grade", "instance_contents_point", "character_stat", "family_stat",
+)
+_FEVER_FORMAT = "IIBB"
+_FEVER_FIELDS = ("max_fever_point", "add_fever_point", "has_add_fever_drop_rate", "season_no")
+# Members some entry sizes lack; read_reward_entry returns None for those.
+_OPTIONAL_FIELDS = ("family_stat_point", "bonus_money_rate", "edan_pass_open", "unknown_9c", "battle_pass_point")
 _U32 = struct.Struct("<I")
+_I64 = struct.Struct("<q")
 
 
 @dataclass(frozen=True)
@@ -89,16 +100,30 @@ class RewardEntryLayout:
     """One documented Reward Entry shape: the 2016 head, then `tail`."""
 
     tail: struct.Struct
+    tail_fields: tuple[str, ...]
+    head: struct.Struct = _HEAD
 
     @property
     def size(self) -> int:
-        return _HEAD.size + self.tail.size
+        return self.head.size + self.tail.size
 
 
-REWARD_ENTRY_LAYOUT_2 = RewardEntryLayout(_TAIL)
-REWARD_ENTRY_LAYOUT_1 = RewardEntryLayout(_TAIL_LAYOUT_1)
-REWARD_ENTRY_186 = RewardEntryLayout(_TAIL_186)
-REWARD_ENTRY_182 = RewardEntryLayout(_TAIL_182)
+def _entry_layout(middle: dict[str, str], has_battle_pass_point: bool) -> RewardEntryLayout:
+    """The entry whose members between the family stat and the fever points are `middle` (name to format)."""
+    battle_pass = {"battle_pass_point": "i"} if has_battle_pass_point else {}
+    tail_format = "".join(("<", _STAT_FORMAT, *middle.values(), _FEVER_FORMAT, *battle_pass.values(), "q"))
+    return RewardEntryLayout(
+        struct.Struct(tail_format), (*_STAT_FIELDS, *middle, *_FEVER_FIELDS, *battle_pass, "explore_exp")
+    )
+
+
+_POINT_AND_RATE = {"family_stat_point": "i", "bonus_money_rate": "i"}
+REWARD_ENTRY_LAYOUT_1 = _entry_layout({**_POINT_AND_RATE, "edan_pass_open": "H"}, has_battle_pass_point=True)
+REWARD_ENTRY_186 = _entry_layout(_POINT_AND_RATE, has_battle_pass_point=True)
+REWARD_ENTRY_182 = _entry_layout({"unknown_9c": "i"}, has_battle_pass_point=True)
+REWARD_ENTRY_LAYOUT_2 = _entry_layout({"unknown_9c": "i"}, has_battle_pass_point=False)
+# Client 3561 on.
+REWARD_ENTRY_180 = replace(REWARD_ENTRY_LAYOUT_2, head=_HEAD_U32_CHARACTER)
 
 
 class RewardEntry(TypedDict):
@@ -114,22 +139,45 @@ class RewardEntry(TypedDict):
     intimacy_value: int
     # Knowledge (mentalcard.dbss card) of type 5.
     mental_card_key: int
-    unknown_2f: str
+    # Coupon number of type 6.
+    coupon: int
     # expgrade() argument of type 7.
     exp_grade: int
-    unknown_32: str
-    unknown_36: str
+    # instancecontentspoint() argument of type 10.
+    instance_contents_point: int
+    # The character stat union of type 11, as hex.
+    character_stat: str
     # The Family Stat Union as hex; quest.dbss decodes it.
     family_stat: str
-    unknown_9c: str
-    # Agris Fever points of type 17.
+    # Types 13, 15 and 16; None in the entry sizes without the member.
+    family_stat_point: int | None
+    bonus_money_rate: int | None
+    edan_pass_open: int | None
+    # The 182 and 178-byte entries keep one of family_stat_point and
+    # bonus_money_rate; which one is open.
+    unknown_9c: int | None
+    # Agris Fever points of type 17, and whether it adds the drop rate of the
+    # game options.
     max_fever_point: int
     add_fever_point: int
-    unknown_a8: int
+    has_add_fever_drop_rate: int
     # Season of type 18.
     season_no: int
+    # Type 19; None in the 178-byte entry.
+    battle_pass_point: int | None
     # Contribution EXP of type 9.
     explore_exp: int
+
+
+class RewardGroup(TypedDict):
+    base_reward_count: int
+    base_rewards: list[RewardEntry]
+    select_reward_count: int
+    select_rewards: list[RewardEntry]
+    season_reward_count: int
+    season_rewards: list[RewardEntry]
+    # What a vendor pays for the reward items, computed when the file is built.
+    reward_sell_price: int
 
 
 def read_reward_entry(reader: RecordReader, layout: RewardEntryLayout = REWARD_ENTRY_LAYOUT_2) -> RewardEntry:
@@ -145,21 +193,8 @@ def read_reward_entry(reader: RecordReader, layout: RewardEntryLayout = REWARD_E
         item_count,
         intimacy_character,
         intimacy_value,
-    ) = reader.unpack(_HEAD)
-    (
-        mental_card_key,
-        unknown_2f,
-        exp_grade,
-        unknown_32,
-        unknown_36,
-        family_stat,
-        unknown_9c,
-        max_fever_point,
-        add_fever_point,
-        unknown_a8,
-        season_no,
-        explore_exp,
-    ) = reader.unpack(layout.tail)
+    ) = reader.unpack(layout.head)
+    tail: dict[str, Any] = dict.fromkeys(_OPTIONAL_FIELDS) | dict(zip(layout.tail_fields, reader.unpack(layout.tail), strict=True))
     return RewardEntry(
         reward_type=reward_type,
         experience=experience,
@@ -171,18 +206,22 @@ def read_reward_entry(reader: RecordReader, layout: RewardEntryLayout = REWARD_E
         item_count=item_count,
         intimacy_character=intimacy_character,
         intimacy_value=intimacy_value,
-        mental_card_key=mental_card_key,
-        unknown_2f=unknown_2f.hex(),
-        exp_grade=exp_grade,
-        unknown_32=unknown_32.hex(),
-        unknown_36=unknown_36.hex(),
-        family_stat=family_stat.hex(),
-        unknown_9c=unknown_9c.hex(),
-        max_fever_point=max_fever_point,
-        add_fever_point=add_fever_point,
-        unknown_a8=unknown_a8,
-        season_no=season_no,
-        explore_exp=explore_exp,
+        mental_card_key=tail["mental_card_key"],
+        coupon=tail["coupon"],
+        exp_grade=tail["exp_grade"],
+        instance_contents_point=tail["instance_contents_point"],
+        character_stat=tail["character_stat"].hex(),
+        family_stat=tail["family_stat"].hex(),
+        family_stat_point=tail["family_stat_point"],
+        bonus_money_rate=tail["bonus_money_rate"],
+        edan_pass_open=tail["edan_pass_open"],
+        unknown_9c=tail["unknown_9c"],
+        max_fever_point=tail["max_fever_point"],
+        add_fever_point=tail["add_fever_point"],
+        has_add_fever_drop_rate=tail["has_add_fever_drop_rate"],
+        season_no=tail["season_no"],
+        battle_pass_point=tail["battle_pass_point"],
+        explore_exp=tail["explore_exp"],
     )
 
 
@@ -190,3 +229,20 @@ def read_reward_list(reader: RecordReader, layout: RewardEntryLayout = REWARD_EN
     """A u32 count, then that many entries."""
     (count,) = reader.unpack(_U32)
     return [read_reward_entry(reader, layout) for _ in range(count)]
+
+
+def read_reward_group(reader: RecordReader, layout: RewardEntryLayout = REWARD_ENTRY_LAYOUT_2) -> RewardGroup:
+    """The base, select and season reward lists, then their vendor value."""
+    base_rewards = read_reward_list(reader, layout)
+    select_rewards = read_reward_list(reader, layout)
+    season_rewards = read_reward_list(reader, layout)
+    (reward_sell_price,) = reader.unpack(_I64)
+    return RewardGroup(
+        base_reward_count=len(base_rewards),
+        base_rewards=base_rewards,
+        select_reward_count=len(select_rewards),
+        select_rewards=select_rewards,
+        season_reward_count=len(season_rewards),
+        season_rewards=season_rewards,
+        reward_sell_price=reward_sell_price,
+    )

@@ -6,7 +6,8 @@
     "animation": "Animación",
     "skill": "Habilidad",
     "staminaCost": "Coste de aguante",
-    "staminaUse": "Uso de aguante"
+    "staminaUse": "Uso de aguante",
+    "transitions": "Transiciones"
   },
   "meta": {
     "count": "{count} acciones"
@@ -18,5 +19,9 @@
     "3": "Detener",
     "4": "Reinicio",
     "5": "Ninguno"
+  },
+  "conditions": {
+    "questState": "Misión {quest} estado {operator} {value}",
+    "questInProgress": "Misión {quest} en curso"
   }
 }

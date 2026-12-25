@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "tier": "Tier",
+    "upgradePoints": "Rank-Up Points",
+    "minusPoints": "Points Lost",
+    "ratioMin": "Rank Ratio Min",
+    "ratioMax": "Rank Ratio Max",
+    "condition": "Condition",
+    "icon": "Icon",
+    "background": "Background",
+    "effect": "Effect",
+    "effectBackground": "Effect Background",
+    "upgradeEffect": "Rank-Up Effect",
+    "upgradeEffectBackground": "Rank-Up Background"
+  },
+  "offsetColumns": {
+    "tier": "Tier",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} rank tiers"
+  }
+}

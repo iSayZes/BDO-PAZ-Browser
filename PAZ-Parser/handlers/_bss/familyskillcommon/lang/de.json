@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "section": "Abschnitt",
+    "key": "Schlüssel",
+    "value": "Wert",
+    "text": "Text"
+  },
+  "sections": {
+    "max_skill_point": "Max. Familientalentpunkte",
+    "level_grades": "Punktelimit nach Charakterstufe",
+    "experiences": "EXP für den nächsten Punkt",
+    "skill_lines": "Talentstufen, niedrigste zuerst"
+  },
+  "meta": {
+    "count": "{count} Zeilen"
+  }
+}

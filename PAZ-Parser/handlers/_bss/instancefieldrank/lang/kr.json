@@ -1,0 +1,35 @@
+{
+  "columns": {
+    "list": "목록",
+    "instanceType": "인스턴스 타입",
+    "instanceMode": "인스턴스 모드",
+    "ranking": "순위",
+    "tier": "등급",
+    "tierIcon": "아이콘",
+    "tierName": "등급 이름",
+    "rankPoint": "랭크 점수",
+    "tierPoint": "등급 점수",
+    "addTierPoint": "추가 등급 점수",
+    "sessionPoint": "세션 점수",
+    "rewardSilver": "은화",
+    "tournamentWinPoint": "토너먼트 승리 점수",
+    "restoreBonusPoint": "복구 보너스 점수",
+    "championPoint": "챔피언 점수",
+    "rivalWinPoint": "라이벌 승리 점수",
+    "rivalDirectKillPoint": "라이벌 직접 처치 점수",
+    "rivalTierGap": "라이벌 등급 차이",
+    "tournamentKillPoint": "토너먼트 처치 점수",
+    "rewardItems": "보상 아이템",
+    "tierParams": "등급 파라미터",
+    "sessionParams": "세션 파라미터"
+  },
+  "kinds": {
+    "modeOption": "모드 옵션",
+    "tierPoint": "순위 점수",
+    "tierCheck": "등급 확인",
+    "tier": "등급"
+  },
+  "meta": {
+    "count": "행 {count}개"
+  }
+}

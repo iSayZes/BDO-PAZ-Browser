@@ -5,6 +5,7 @@
     "questId": "Quest ID",
     "category": "Category",
     "questType": "Quest Type",
+    "period": "Period",
     "icon": "Icon",
     "titleName": "Title / Name",
     "acceptNpc": "Accept NPC",
@@ -16,6 +17,11 @@
     "rewards": "Rewards",
     "selectRewards": "Selectable Rewards",
     "familyStat": "Family Stat"
+  },
+  "offsetColumns": {
+    "displayId": "Display ID",
+    "dataOffset": "Data Offset",
+    "size": "Size"
   },
   "meta": {
     "count": "{count} quests",

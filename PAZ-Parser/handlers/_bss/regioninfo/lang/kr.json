@@ -15,11 +15,14 @@
     "returnPoint": "귀환 지점",
     "guildWharfManager": "길드 선착장 관리인",
     "maxParticipants": "최대 인원",
+    "maxWarHeroes": "최대 전장의 영웅",
     "apLimit": "공격력 제한",
     "drLimit": "피해 감소 제한",
     "accuracyLimit": "적중력 제한",
     "evasionLimit": "회피력 제한",
     "drRateLimit": "피해 감소율 제한",
+    "accuracyRateLimit": "적중률 제한",
+    "evasionRateLimit": "회피율 제한",
     "resistanceLimit": "저항 제한"
   },
   "meta": {

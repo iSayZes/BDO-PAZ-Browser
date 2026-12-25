@@ -18,16 +18,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes | Records | Row bytes |
 | ------ | -------------- | --------------------- | ----- | ------- | --------- |
-| 1      | 1064 and later | `vehicletypename.bss` | 3,043 | 112 Row | 8         |
+| 1      | 1064 and later | `vehicletypename.bss` | 3,183 | 127 Row | 8         |
 
 | Layout | File                  | Known            | Unknown    |
 | ------ | --------------------- | ---------------- | ---------- |
-| 1      | `vehicletypename.bss` | 3,043 B (100.0%) | 0 B (0.0%) |
+| 1      | `vehicletypename.bss` | 3,183 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `96a842568da3`  |
+| 3537   | Layout 1 | `96a842568da3`  |
 | 3483   | Layout 1 | `96a842568da3`  |
 | 3482   | Layout 1 | `96a842568da3`  |
 | 3474   | Layout 1 | `96a842568da3`  |

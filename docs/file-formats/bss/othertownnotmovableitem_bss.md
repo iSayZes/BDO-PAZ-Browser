@@ -18,18 +18,20 @@ another town's storage."
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                          | Bytes | Records | Row bytes |
-| ------ | -------------- | ----------------------------- | ----- | ------- | --------- |
-| 1      | 2207 and later | `othertownnotmovableitem.bss` | 24    | 5 Entry | 4         |
+| Layout | Clients        | File                          | Bytes | Records  | Row bytes |
+| ------ | -------------- | ----------------------------- | ----- | -------- | --------- |
+| 1      | 2207 and later | `othertownnotmovableitem.bss` | 52    | 12 Entry | 4         |
 
 | Layout | File                          | Known         | Unknown    |
 | ------ | ----------------------------- | ------------- | ---------- |
-| 1      | `othertownnotmovableitem.bss` | 24 B (100.0%) | 0 B (0.0%) |
+| 1      | `othertownnotmovableitem.bss` | 52 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 1 | `14c851e3e012`  |
+| 3537   | Layout 1 | `14c851e3e012`  |
 | 3483   | Layout 1 | `14c851e3e012`  |
 | 3482   | Layout 1 | `14c851e3e012`  |
 | 3474   | Layout 1 | `14c851e3e012`  |

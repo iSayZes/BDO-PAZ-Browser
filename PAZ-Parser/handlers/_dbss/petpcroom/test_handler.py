@@ -11,10 +11,8 @@ from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
     HandlerResult,
-    RangeTest,
     SchemaTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
@@ -26,7 +24,8 @@ from .parser import FILE_NAME, OFFSET_FILE, SKILL_FIELDS, parse_petpcroom_record
 
 
 _COUNT_SIZE = 4
-_ROW_SIZE = 14
+# The row of Layout 2 and of Layout 1.
+_ROW_SIZES = (16, 14)
 _CATALOG_FILE = "petequipskill.bss"
 
 
@@ -41,7 +40,6 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["pet_id", *SKILL_FIELDS, "pet_name", "skill_name_0", "skill_name_1", "skill_name_2"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
     ],
 )
 
@@ -56,7 +54,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["pet_id", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        RangeTest(col="size", min_val=_ROW_SIZE, max_val=_ROW_SIZE),
     ],
 )
 
@@ -96,8 +93,11 @@ def test_pet_ids_are_unique(pet_pc_room_result: HandlerResult) -> None:
 
 def test_offset_rows_point_at_each_row() -> None:
     """Each index row starts at its row's own pet_id and covers the whole row."""
-    records = parse_petpcroom_records(load_binary_fixture(FILE_NAME))
-    expected = {r["pet_id"]: (_COUNT_SIZE + index * _ROW_SIZE, _ROW_SIZE) for index, r in enumerate(records)}
+    data = load_binary_fixture(FILE_NAME)
+    records = parse_petpcroom_records(data)
+    row_size = (len(data) - _COUNT_SIZE) // len(records)
+    assert row_size in _ROW_SIZES
+    expected = {r["pet_id"]: (_COUNT_SIZE + index * row_size, row_size) for index, r in enumerate(records)}
     rows = parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE))
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
@@ -117,8 +117,9 @@ def test_every_equip_skill_id_is_in_the_catalog() -> None:
         assert {record[field] for field in SKILL_FIELDS} <= catalog_ids, record["pet_id"]
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<IH3I", 1, 55663, 4, 41, 9)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack("<I", 1) + struct.pack(f"<{key}3I", 55663, 4, 41, 9)
     assert parse_petpcroom_records(data) == [
         {"pet_id": 55663, "equip_skill_id_0": 4, "equip_skill_id_1": 41, "equip_skill_id_2": 9}
     ]

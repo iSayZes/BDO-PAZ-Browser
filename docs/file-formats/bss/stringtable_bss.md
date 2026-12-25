@@ -15,16 +15,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes     | Records                    | Row bytes |
 | ------ | -------------- | ----------------- | --------- | -------------------------- | --------- |
-| 1      | 1286 and later | `stringtable.bss` | 7,334,867 | 51,099 String Row, 8 Sheet | 16        |
+| 1      | 1286 and later | `stringtable.bss` | 7,391,030 | 51,457 String Row, 8 Sheet | 16        |
 
 | Layout | File              | Known               | Unknown          |
 | ------ | ----------------- | ------------------- | ---------------- |
-| 1      | `stringtable.bss` | 7,130,471 B (97.2%) | 204,396 B (2.8%) |
+| 1      | `stringtable.bss` | 7,185,202 B (97.2%) | 205,828 B (2.8%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `e620d33b1fb8`  |
+| 3537   | Layout 1             | `e620d33b1fb8`  |
 | 3483   | Layout 1             | `e620d33b1fb8`  |
 | 3482   | Layout 1             | `e620d33b1fb8`  |
 | 3474   | Layout 1             | `e620d33b1fb8`  |

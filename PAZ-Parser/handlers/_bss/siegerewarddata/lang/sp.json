@@ -6,13 +6,15 @@
     "count": "Cantidad",
     "reward": "Recompensa",
     "tier": "Grado",
-    "tierGrid": "Cuadro de grados",
     "block": "Bloque"
   },
   "slots": {
     "win": "Victoria",
     "lose": "Derrota",
     "release": "Liberación",
+    "winMedal": "Medalla de victoria",
+    "loseMedal": "Medalla de derrota",
+    "releaseMedal": "Medalla de liberación",
     "plusMedal": "Medalla extra",
     "plusItem": "Objeto extra",
     "majorWin": "Conquista: Victoria",

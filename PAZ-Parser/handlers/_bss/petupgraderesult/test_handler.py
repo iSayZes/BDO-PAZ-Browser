@@ -26,7 +26,8 @@ from .parser import FILE_NAME, SECTION_LEADER_SKILL, SECTION_RESULT, parse_petup
 
 
 _COUNT_SIZE = 4
-_RESULT_SIZE = 10
+# The Result and the Leader Skill row of Layout 2 and of Layout 1.
+_ROW_SIZES = ((16, 8), (10, 6))
 # pet.dbss stores tiers from 0: Tier 4 is 3, Tier 5 is 4.
 _TIER_4 = 3
 _TIER_5 = 4
@@ -36,8 +37,14 @@ def _declared_rows(source: CaseInput) -> int:
     """Both counts: the Result count at +0x00 and the Leader Skill count after its rows."""
     raw = source.file(None)
     result_count = struct.unpack_from("<I", raw, 0)[0]
-    leader_count_at = _COUNT_SIZE + result_count * _RESULT_SIZE
-    return result_count + struct.unpack_from("<I", raw, leader_count_at)[0]
+    for result_size, leader_size in _ROW_SIZES:
+        leader_count_at = _COUNT_SIZE + result_count * result_size
+        if leader_count_at + _COUNT_SIZE > len(raw):
+            continue
+        leader_count = struct.unpack_from("<I", raw, leader_count_at)[0]
+        if leader_count_at + _COUNT_SIZE + leader_count * leader_size == len(raw):
+            return result_count + leader_count
+    raise AssertionError("no row size makes the two counts fill the file")
 
 
 CASE = HandlerCase(
@@ -109,8 +116,12 @@ def test_talents_are_section_2_skills() -> None:
         assert record["leader_base_skill_id"] in base_skill_ids, record
 
 
-def test_parser_reads_both_maps_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<I3HI", 1, 9479, 9479, 56274, 100) + struct.pack("<IHI", 1, 56274, 100)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parser_reads_both_maps_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = (
+        struct.pack("<I", 1) + struct.pack(f"<3{key}I", 9479, 9479, 56274, 100)
+        + struct.pack("<I", 1) + struct.pack(f"<{key}I", 56274, 100)
+    )
     assert parse_petupgraderesult_records(data) == [
         {"section": 1, "pet_id": 9479, "pet_id_dup": 9479, "result_pet_id": 56274, "leader_base_skill_id": 100},
         {"section": 2, "pet_id": 56274, "pet_id_dup": None, "result_pet_id": None, "leader_base_skill_id": 100},

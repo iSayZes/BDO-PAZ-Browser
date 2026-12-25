@@ -13,17 +13,17 @@ from __future__ import annotations
 
 from _common.character import character_name
 from _common.rate import rate_percent
-from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLOR
+from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLOR, with_narrow_keys
 from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable
 from .names import vehicle_skill_name
 from .servant_names import servant_kind_text
 
 
 def _character_key(prefix: str, column: str) -> ValueField:
-    """A u16 character key with its LOC name, as `<prefix>_character_key`."""
+    """A character key with its LOC name, as `<prefix>_character_key`."""
     return ValueField(
         f"{prefix}_character_key",
-        "H",
+        "I",
         f"{column}Id",
         NameLookup(f"{prefix}_character_name", column, character_name),
     )
@@ -42,25 +42,31 @@ SERVANT_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
         count_key="mapColors",
     ),
-    ValueTable(
-        "servantfantasymix.bss",
-        (
-            _character_key("male", "maleCharacter"),
-            _character_key("female", "femaleCharacter"),
-            ValueField("result_character_count", "I", "resultCharacterCount"),
-            _character_key("upgrade", "upgradeCharacter"),
-            ValueField("upgrade_rate", "I", "upgradeRate", display=rate_percent),
+    with_narrow_keys(
+        ValueTable(
+            "servantfantasymix.bss",
+            (
+                _character_key("male", "maleCharacter"),
+                _character_key("female", "femaleCharacter"),
+                ValueField("result_character_count", "I", "resultCharacterCount"),
+                _character_key("upgrade", "upgradeCharacter"),
+                ValueField("upgrade_rate", "I", "upgradeRate", display=rate_percent),
+            ),
+            RowCount.COUNTED,
+            count_key="fantasyMixPairs",
         ),
-        RowCount.COUNTED,
-        count_key="fantasyMixPairs",
+        1433, "male_character_key", "female_character_key", "upgrade_character_key",
     ),
-    ValueTable(
-        "delegateservant.bss",
-        (CHARACTER_KEY,),
-        RowCount.TO_TABLE_START,
-        count_key="servantKinds",
-        index_column="servantKind",
-        index_display=servant_kind_text,
+    with_narrow_keys(
+        ValueTable(
+            "delegateservant.bss",
+            (CHARACTER_KEY,),
+            RowCount.TO_TABLE_START,
+            count_key="servantKinds",
+            index_column="servantKind",
+            index_display=servant_kind_text,
+        ),
+        1230,
     ),
     ValueTable(
         "vehicletraining.bss",

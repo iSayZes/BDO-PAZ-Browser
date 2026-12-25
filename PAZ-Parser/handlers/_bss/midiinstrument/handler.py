@@ -19,6 +19,18 @@ def _hash_text(value: int) -> str:
     return f"0x{value:08X}"
 
 
+def _advanced_type_text(record: dict) -> str:
+    """The tab name, else the raw value, else `-` for a row without a tab (Layout 1)."""
+    if record["advanced_type"] is None:
+        return _EMPTY
+    return record["advanced_type_name"] or str(record["advanced_type"])
+
+
+def _optional_flag_cell(value: int | None) -> str:
+    """A flag cell, or `-` for a field the row's layout does not have."""
+    return e(_EMPTY) if value is None else flag_cell(bool(value))
+
+
 class MidiInstrumentBssHandler(RowTableHandler):
     file_name = FILE_NAME
     lang_dir = _LANG_DIR
@@ -52,7 +64,6 @@ class MidiInstrumentBssHandler(RowTableHandler):
         ]
 
     def cells(self, record: dict) -> list[str]:
-        advanced_type = record["advanced_type_name"] or str(record["advanced_type"])
         return [
             e(record[KEY_FIELD]),
             e(record["bank_name_text"] or _EMPTY),
@@ -61,9 +72,9 @@ class MidiInstrumentBssHandler(RowTableHandler):
             e(record["articulations_text"] or _EMPTY),
             e(_hash_text(record["start_action_hash"])),
             e(_hash_text(record["end_action_hash"])),
-            e(advanced_type),
+            e(_advanced_type_text(record)),
             e(record["instrument_name_type_text"] or _EMPTY),
-            flag_cell(bool(record["is_opened"])),
+            _optional_flag_cell(record["is_opened"]),
             e(record["ing_actions_text"] or _EMPTY),
             flag_cell(bool(record["is_provided"])),
         ]

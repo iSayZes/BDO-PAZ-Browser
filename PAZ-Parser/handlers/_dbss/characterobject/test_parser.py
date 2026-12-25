@@ -14,9 +14,9 @@ from _dbss.characterobject.parser import (
 _FURNITURE = 2
 
 
-def _record(character_id: int, model: bytes, icon: bytes = b"", kind: int = _FURNITURE) -> bytes:
+def _record(character_id: int, model: bytes, icon: bytes = b"", kind: int = _FURNITURE, key: str = "I") -> bytes:
     """Prefix, model path, then a u64-length-prefixed icon path."""
-    prefix = struct.pack("<HB3x", character_id, kind)
+    prefix = struct.pack(f"<{key}B3x", character_id, kind)
     return prefix + struct.pack("<Q", len(model)) + model + struct.pack("<Q", len(icon)) + icon
 
 
@@ -30,10 +30,11 @@ def _tables(records: dict[int, bytes]) -> tuple[bytes, bytes]:
     return bytes(data), offset
 
 
-def test_parses_prefix_fields() -> None:
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 4", "layout 3"])
+def test_parses_prefix_fields(key: str) -> None:
     data, offset = _tables({
-        1001: _record(1001, b"00_Common/Crafting/Crafting_Smithing_01.pam"),
-        2101: _record(2101, b"02_balenos/velia/balenos_velia_str_house_05.pam", kind=5),
+        1001: _record(1001, b"00_Common/Crafting/Crafting_Smithing_01.pam", key=key),
+        2101: _record(2101, b"02_balenos/velia/balenos_velia_str_house_05.pam", kind=5, key=key),
     })
 
     records = parse_characterobject_records(data, parse_pabr_offset_rows(offset))

@@ -1,0 +1,21 @@
+{
+  "columns": {
+    "eventKey": "Ereignis-Schlüssel",
+    "eventType": "Ereignistyp",
+    "eventRate": "Chance",
+    "effect": "Effekt",
+    "description": "Beschreibung"
+  },
+  "eventTypes": {
+    "1": "Waren gehen kaputt",
+    "2": "Preis steigt",
+    "3": "Tempo steigt",
+    "4": "Geld erhalten",
+    "5": "Preis sinkt",
+    "6": "Tempo sinkt",
+    "7": "Gegenstand erhalten"
+  },
+  "meta": {
+    "count": "{count} Handelsereignisse"
+  }
+}

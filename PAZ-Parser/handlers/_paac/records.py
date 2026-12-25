@@ -40,6 +40,19 @@ def _linked_element(action: dict, element_groups: Mapping[int, Sequence[dict]]) 
     return element if _names_action(element, action["action_hash"]) else None
 
 
+def _transitions(action: dict, conditions: Sequence[dict]) -> list[dict]:
+    """The Condition Records an action's `transition_indexes` name, in the order the client tries them.
+
+    Only the chart's own records are read. A class chart has none of its own
+    (it takes them from the shared tables file), so its actions get none.
+    """
+    return [
+        {"index": index, **conditions[index]}
+        for index in action["transition_indexes"]
+        if 0 <= index < len(conditions)
+    ]
+
+
 def chart_records(
     chart: Chart, extra_names: list[str], element_groups: Mapping[int, Sequence[dict]] | None = None
 ) -> list[dict]:
@@ -61,6 +74,7 @@ def chart_records(
                 "package_hash": package.package_hash,
                 "package_path": package.package_path,
                 "animation": element["animation"] if element else "",
+                "transitions": _transitions(action, chart.head.conditions),
                 **{key: value for key, value in action.items() if key not in ("action_hash", "element")},
             }
             if element:

@@ -17,13 +17,14 @@ from _common.html import Column, e, error, sort_keys, table, text_list_cell
 from _common.lang import handler_text, load_handler_strings
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
 from _common.pabr_offset import parse_bare_offset_rows
-from .parser import EMPTY_TOOL_TYPE, FILE_NAME, parse_collect_records
+from .parser import FILE_NAME, parse_collect_records
 from .tools import tool_display_name
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
 _SLOTS_SHOWN = 3
+_EMPTY_DROP_KEY = 0
 
 
 def collect_offset_handler() -> OffsetTableHandler:
@@ -39,11 +40,15 @@ def collect_offset_handler() -> OffsetTableHandler:
 
 
 def _tool_texts(tool_types: list[int], drop_keys: list[int]) -> list[str]:
-    """Each filled slot as "tool (drop group)"; the drop groups are in no client file."""
+    """Each filled slot as "tool (drop group)"; the drop groups are in no client file.
+
+    A slot is empty exactly where its drop key is 0. Its tool type there
+    changes with the client (15 on client 1784, 19 on the live client).
+    """
     return [
         f"{tool_display_name(tool_type)} ({drop_key})"
         for tool_type, drop_key in zip(tool_types, drop_keys)
-        if tool_type != EMPTY_TOOL_TYPE
+        if drop_key != _EMPTY_DROP_KEY
     ]
 
 

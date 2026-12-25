@@ -37,5 +37,5 @@
     "label": "Behavior",
     "shown": "{shown} of {total} rows on this page"
   },
-  "footnote": "All conditions on a transition must hold. dice is shown as written; whether it is a percent chance or a weight is not confirmed. HP is a variable the script fills with getHpRate(), so its value is percent of max HP. The grey line under a state name is the developer comment above it in the file. A lower and an upper bound on one subject show as one range. The behavior chips filter the rows of the shown page and stay on while paging."
+  "footnote": "All conditions on a transition must hold. dice is a percent chance, rolled on its own each time the transition is checked. callCount N lets a transition fire from the N-th cycle of its state on. HP is a variable the script fills with getHpRate(), so its value is percent of max HP. The grey line under a state name is the developer comment above it in the file. A lower and an upper bound on one subject show as one range. The behavior chips filter the rows of the shown page and stay on while paging."
 }

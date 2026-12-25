@@ -425,6 +425,7 @@ PAZ-Parser/
 │   ├── case_input.py         # CaseInput: the data file and companion bytes a case parsed
 │   ├── models.py             # HandlerCase, HandlerResult
 │   ├── runner.py             # run_case(), load_case()
+│   ├── table_builders.py     # builds small files for tables the live client no longer ships
 │   ├── fixtures.py           # auto-fetches test inputs
 │   ├── fixture_sync.py       # refreshes fixtures when the client changes
 │   └── fixtures/             # gitignored cached binaries
@@ -434,6 +435,11 @@ PAZ-Parser/
             ├── handler.py
             └── test_handler.py
 ```
+
+A table that only older clients have gets no fixture, so its tests build a small
+file for each layout with `tests/table_builders.py` (`itemmesh/test_handler.py`)
+and read it with the registered handler through `file_records()`. They have no
+`HandlerCase`.
 
 `HandlerCase` describes one handler input and its assertions:
 
@@ -840,7 +846,9 @@ start of every fixed-size row, raising when the rows do not end where the string
 table starts; `check_rows_end(data, rows_end, what)` does that last check for
 records walked by hand; `u32_rows(data, file_name)` returns the values of a file
 whose rows are one u32 each; `checked_string_table_start(data, file_name)` returns the
-bound for a variable-size walk; `check_pabr(data, file_name)` checks the magic only.
+bound for a variable-size walk; `read_pabr_records(data, read_row, file_name)` does
+that walk, reading each row from one `RecordReader` (`_dbss/growthpasstotalreward/`);
+`check_pabr(data, file_name)` checks the magic only.
 
 Example:
 
@@ -1107,6 +1115,7 @@ _common/
 ├── buff.py              # buff icon paths and LOC type 5 buff text
 ├── challenge.py         # challenge titles and descriptions (LOC type 48 keyed by the challenge.dbss key)
 ├── character.py         # character names and titles (LOC type 6, else CHARACTER_NAME_KR / CHARACTER_TITLE_KR)
+├── character_key.py     # character_key_layouts(): the two layouts of a table whose only change is the u32 character key of client 3561
 ├── character_link.py    # a character key as a characterstatic.dbss link, plain text without a row
 ├── character_group.py   # a characterstatic.dbss character_group as its key and member names (CHARACTER_GROUP_MEMBERS)
 ├── class_type.py        # class types: LOC type 21 names, class bit masks
@@ -1388,7 +1397,7 @@ IDs (`LookupValue`).
 | Kind             | Sources                                    | Value          |
 | ---------------- | ------------------------------------------ | -------------- |
 | `ITEM_ICON`      | `itemenchant.dbss`, `itemenchantoffset.dbss` | icon path    |
-| `QUEST_ICON`     | `quest.dbss`, `allquestlist.bss` (record order) | icon path |
+| `QUEST_ICON`     | `quest.dbss` | icon path |
 | `CHARACTER_ICON` | `characterobject.dbss`, `characterobjectoffset.dbss` | icon path |
 | `CHARACTER_ITEM` | `itemenchant.dbss`, `itemenchantoffset.dbss` | item ID      |
 | `KNOWLEDGE_CHARACTERS` | `characterstatic.dbss`, `characterstaticoffset.dbss` | character IDs (tuple) |
@@ -2113,11 +2122,14 @@ folder load (`bdo_preview.set_handler_client`). It returns None when no folder i
 loaded or the exe predates the setter; read the file as the live client then.
 
 A handler with more than one layout keeps the first layout that reads the file to
-its end; the client only decides which layout it tries first. Each layout declares
+its end. The client only decides which layout it tries first. Each layout declares
 the test clients it reads as `ClientRange`s (`_common/client_versions.py`), taken
-from the Versions table of the format doc, which `check_docs.py` writes; a layout
-with no checked client declares none. Loop over `client_order()` instead of the
-layouts:
+from the Versions table of the format doc, which `check_docs.py` writes. A layout
+with no checked client declares none. Pass the layouts and a read function to
+`parse_with_layouts()`: it tries the layouts in `client_order()`, returns the
+first result that raises no ValueError, and otherwise raises
+`<file> fits no known layout (Layout 2: <error>; Layout 1: <error>)`. A layout
+only needs `number` and `clients`:
 
 ```python
 @dataclass(frozen=True)
@@ -2133,25 +2145,34 @@ LAYOUTS = (
     RowLayout(1, ..., clients=(ClientRange(1286, 2138),)),
 )
 
-for layout in client_order(LAYOUTS, lambda layout: layout.clients):
-    try:
-        return _read_rows(data, layout)
-    except ValueError as error:
-        breaks.append(f"Layout {layout.number}: {error}")
+return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
 ```
 
-Handlers that do this: `privateskill.bss`, `sequencetriggerdata.bss`,
-`territoryinfo.bss`, `guildquest.dbss`, `journalquest.dbss`, `quest.dbss`,
-`mentalcard.dbss`, `itemenchant.dbss`, `characterstatic.dbss`,
-`charactersimply.bss`, `buffsimply.bss`, `skill.dbss`, `buff.dbss`,
-`pcgrowth.dbss` and the `*.paac` action charts (`_paac/layouts.py`: the
+The handlers whose try differs loop over `client_order()` themselves:
+`territoryinfo.bss` skips the layouts of the other container,
+`itemenchant.dbss` and `characterstatic.dbss` try a sample of the file (below),
+`minigamefindtool.dbss` checks the block size without a read,
+`buffoffset.dbss` and the PABR value tables (below) report each break without
+its layout number, and the `*.paac` action charts (`_paac/layouts.py`: the
 differences between clients 1784, 2335, 2919, 3258 and 3483 are fields of one
-`ChartLayout`).
+`ChartLayout`) report the breaks without the file name.
 A PABR value table (`_bss/pabr_values/`) lists its older layouts in
 `ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
 fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in
 `siege_tables.py`); a field a newer layout adds is missing from the records
-an older layout reads, and its cells show empty.
+an older layout reads, and its cells show empty. The columns are the newest
+layout's, so a field only an older layout has stays in the records without a
+column. `without_fields` and `fields_through` (`layout.py`) build an older
+layout's fields from a newer one's by field name (`greatseaoption.bss` in
+`greatsea_tables.py`). `ValueField.limit` rejects a value of `limit` or more, for
+a layout whose rows a file of an older layout would also fill
+(`delegateservant.bss`). `test_older_layouts_take_older_client_ranges` in
+`_bss/pabr_values/test_handler.py` fails when an older layout's range does not
+end before the next newer one starts.
+A value table the live client no longer ships ends the `clients` of its newest
+layout (`workertradecompany.bss`, 805 to 3144). Its `is_live` is then False, the
+fixture tests leave it out, and its own test module builds the file
+(`test_workertrade_tables.py`).
 `itemenchant.dbss` tries each layout on its first eight base blocks instead of
 the whole 194 MB file, then reads every block with the one that fits
 (`_dbss/itemenchant/layouts.py`); its lookup index builders pick the layout the

@@ -86,7 +86,7 @@ def _quest_record(record: dict) -> dict:
 CASE = HandlerCase(
     handler_name="quest.dbss",
     data_file="quest.dbss",
-    companion_files={"allquestlist.bss": "allquestlist.bss", "stringtable.bss": "stringtable.bss"},
+    companion_files={"stringtable.bss": "stringtable.bss"},
     loc_file="languagedata_en.loc",
     uses_loc=True,
     loc_fields=["Title", "Objective"],
@@ -108,7 +108,7 @@ CASE = HandlerCase(
                 "quest_id",
                 "quest_category",
                 "quest_type_name",
-                "block_kind",
+                "repeat_day",
                 "condition_script",
                 "action_script",
                 "objective_text_kr",
@@ -123,7 +123,6 @@ CASE = HandlerCase(
                 "kill_groups",
             ]
         ),
-        # Every record, walked in allquestlist.bss order.
         DeclaredCountTest(declared=header_count()),
         RangeTest(col="quest_category", min_val=0, max_val=19),
         # The first record follows the u32 count.
@@ -154,7 +153,7 @@ CASE = HandlerCase(
             },
         ),
         # An ordinary quest granting a Family stat from reward entry 1.
-        TargetTest(col="packed_quest_id", value=72350, expected={"family_stat_labels": ["DP"]}),
+        TargetTest(col="packed_quest_id", value=264204, expected={"family_stat_labels": ["DP"]}),
         # A journal page (category 11) with its Family stat in entry 0.
         TargetTest(
             col="packed_quest_id",
@@ -177,7 +176,7 @@ CASE = HandlerCase(
             value=3 << 16 | 4470,
             expected={"title_en": "[Menu] Quick Hotkey Settings"},
         ),
-        # One of the three records that store no icon path.
+        # One of the three records that store neither icon path.
         TargetTest(col="packed_quest_id", value=69183, expected={"icon_path": ""}),
         # Villager 544 gives the quest as Dins (dialog 430) and takes it as a Vigilante (326).
         TargetTest(
@@ -376,3 +375,35 @@ def test_quest_dbss_dialog_keys_match_the_quest_npc_files(
     }
     for record in quest_result.records:
         assert record[field] == rows[record["packed_quest_id"]], record["packed_quest_id"]
+
+
+def test_quest_dbss_records_follow_allquestlist(quest_result: HandlerResult) -> None:
+    from _bss.allquestlist.parser import parse_allquestlist_records
+    from tests.fixtures import load_binary_fixture
+
+    listed = parse_allquestlist_records(load_binary_fixture("allquestlist.bss"))
+    assert [record["packed_quest_id"] for record in quest_result.records] == [row["packed_quest_id"] for row in listed]
+
+
+@pytest.mark.parametrize("dialog", ["accept", "progress", "complete"])
+def test_quest_dbss_every_dialog_variant_has_a_condition(quest_result: HandlerResult, dialog: str) -> None:
+    for record in quest_result.records:
+        conditions, texts = record[f"{dialog}_dialog_conditions"], record[f"{dialog}_dialog_texts_kr"]
+        assert len(conditions) == len(texts), record["packed_quest_id"]
+
+
+def test_quest_dbss_periods_are_a_start_and_an_end(quest_result: HandlerResult) -> None:
+    periods = [record["period"] for record in quest_result.records if record["period"]]
+    assert periods
+    assert all(len(period) == 2 and period[0] < period[1] for period in periods)
+
+
+def test_quest_dbss_flags_hold_zero_or_one(quest_result: HandlerResult) -> None:
+    # A shifted Quest Head or Record End shows as another value in a flag.
+    flags = (
+        "guide_force", "guide_auto_erase", "is_main_quest", "is_user_base_quest",
+        "is_escort_quest", "is_hide_quest_count", "reset_limit_time",
+    )
+    for record in quest_result.records:
+        assert {record[flag] for flag in flags} <= {0, 1}, record["packed_quest_id"]
+        assert record["reset_limit_time"] == bool(record["limit_time"]), record["packed_quest_id"]

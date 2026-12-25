@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "target": "Cible d'amélioration",
+    "type": "Type d'amélioration",
+    "step": "Étape",
+    "upgradeRate": "Taux de réussite",
+    "resources": "Ressources",
+    "time": "Temps"
+  },
+  "meta": {
+    "count": "{steps} étapes d'amélioration, {slots} emplacements de récompense"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "characterId": "Character ID",
+    "character": "Character",
+    "grade": "Grade",
+    "classType": "Class Type",
+    "hp": "HP",
+    "hpPerLevelMin": "HP per Level (Min)",
+    "hpPerLevelMax": "HP per Level (Max)",
+    "ap": "AP",
+    "apPerLevelMin": "AP per Level (Min)",
+    "apPerLevelMax": "AP per Level (Max)",
+    "dp": "DP",
+    "dpPerLevelMin": "DP per Level (Min)",
+    "dpPerLevelMax": "DP per Level (Max)"
+  },
+  "offsetColumns": {
+    "characterId": "Character ID",
+    "grade": "Grade",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} character grades"
+  }
+}

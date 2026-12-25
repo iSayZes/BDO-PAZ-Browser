@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "attendanceKey": "ID de asistencia",
+    "name": "Evento",
+    "eventPeriod": "Duración del evento",
+    "startDate": "Inicio",
+    "attendanceEndDate": "Fin de asistencia",
+    "rewards": "Recompensas diarias"
+  },
+  "meta": {
+    "count": "{count} eventos de asistencia del Dominio Sombrío"
+  }
+}

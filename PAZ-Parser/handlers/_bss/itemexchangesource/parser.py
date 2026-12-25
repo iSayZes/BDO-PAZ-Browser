@@ -6,7 +6,7 @@
           | u32 material_count | material_count x material
           | material source_item (copy of the first) | u8 product_category | 12 zero bytes
           | u64 product_time | i16 unknown_materials_21 | u32 product_drop_key
-          | u32 luck_drop_key | u16 craft_character_key | u32 icon_ref
+          | u32 luck_drop_key | u32 craft_character_key | u32 icon_ref
           | u32 description_ref | u32 detail_description_ref | 60 zero bytes
           | u8 work_ani_type | i32 unknown_materials_76
           | u32 unknown_list_count | unknown_list_count x u16
@@ -15,7 +15,13 @@
           | contents_group_count x u32 hash | u32 unknown_end
     material: u32 item_key | u64 count
 
-The `*_ref` fields index the string table; string 0 is empty. The always-zero
+That is Layout 3 (client 3561 on). `craft_character_key` is a u16 in Layout 2
+(clients 2726 to 3537), and Layout 1 (clients 1280 to 2717) also stores
+key, key_dup, product_drop_key and luck_drop_key as u16. Nothing in the file
+names its layout, so it is read with the first layout, in client order, whose
+rows end where the string table starts.
+
+The `*_ref` fields index the string table. String 0 is empty. The always-zero
 byte blocks are skipped. Full layout in docs/file-formats/bss/itemexchangesource_bss.md.
 """
 
@@ -25,6 +31,7 @@ import struct
 from dataclasses import dataclass
 
 from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import (
     HEADER_SIZE,
     check_rows_end,
@@ -34,12 +41,42 @@ from _common.pabr_strings import (
 from _common.record_reader import RecordReader
 
 FILE_NAME = "itemexchangesource.bss"
-_HEAD = struct.Struct("<IIBB36xI")
 _MATERIAL = struct.Struct("<IQ")
-# From source_item (skipped, it repeats the first material) to unknown_list_count.
-_BODY = struct.Struct("<12xB12xQhIIHIII60xBiI")
 _TAIL = struct.Struct("<HHiiI")
 _U32 = struct.Struct("<I")
+
+
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # key | key_dup | unknown_08 | exchange_type | 36 zero bytes | material_count
+    head: struct.Struct
+    # From source_item (skipped, it repeats the first material) to unknown_list_count.
+    body: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+
+
+def _row_layout(number: int, key_format: str, character_format: str, clients: tuple[ClientRange, ...]) -> RowLayout:
+    """`key_format` is the struct code of key, key_dup and both drop keys, `character_format` that of craft_character_key."""
+    return RowLayout(
+        number,
+        struct.Struct(f"<{key_format * 2}BB36xI"),
+        struct.Struct(f"<12xB12xQh{key_format * 2}{character_format}III60xBiI"),
+        clients,
+    )
+
+
+# Newest first. Client 2726 widened the keys and both drop keys from u16 to u32,
+# client 3561 craft_character_key.
+LAYOUTS = (
+    _row_layout(3, "I", "I", (ClientRange(3561),)),
+    _row_layout(2, "I", "H", (ClientRange(2726, 3537),)),
+    _row_layout(1, "H", "H", (ClientRange(1280, 2717),)),
+)
 
 
 @dataclass(frozen=True)
@@ -85,14 +122,7 @@ def parse_itemexchangesource_records(data: bytes) -> list[ItemExchange]:
     """
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
-    pos = HEADER_SIZE
-    rows: list[ItemExchange] = []
-    for _ in range(u32(data, 4)):
-        reader = RecordReader(data, pos, end, f"{FILE_NAME} row at 0x{pos:X}")
-        rows.append(_read_row(reader, strings))
-        pos = reader.pos
-    check_rows_end(data, pos, f"{FILE_NAME} rows")
-    return rows
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, end, strings, layout))
 
 
 def build_exchange_name_kr_index(data: bytes) -> dict[int, str]:
@@ -104,8 +134,19 @@ def build_exchange_name_kr_index(data: bytes) -> dict[int, str]:
     return {exchange.key: exchange.description_kr for exchange in parse_itemexchangesource_records(data)}
 
 
-def _read_row(reader: RecordReader, strings: list[str]) -> ItemExchange:
-    key, key_dup, unknown_08, exchange_type, material_count = reader.unpack(_HEAD)
+def _read_rows(data: bytes, end: int, strings: list[str], layout: RowLayout) -> list[ItemExchange]:
+    pos = HEADER_SIZE
+    rows: list[ItemExchange] = []
+    for _ in range(u32(data, 4)):
+        reader = RecordReader(data, pos, end, f"{FILE_NAME} row at 0x{pos:X}")
+        rows.append(_read_row(reader, strings, layout))
+        pos = reader.pos
+    check_rows_end(data, pos, f"{FILE_NAME} rows")
+    return rows
+
+
+def _read_row(reader: RecordReader, strings: list[str], layout: RowLayout) -> ItemExchange:
+    key, key_dup, unknown_08, exchange_type, material_count = reader.unpack(layout.head)
     if key_dup != key:
         raise ValueError(f"{FILE_NAME} row {key} repeats its key as {key_dup}")
     materials = tuple(Material(*reader.unpack(_MATERIAL)) for _ in range(material_count))
@@ -113,7 +154,7 @@ def _read_row(reader: RecordReader, strings: list[str]) -> ItemExchange:
         product_category, product_time, unknown_materials_21, product_drop_key, luck_drop_key,
         craft_character_key, icon_ref, description_ref, detail_description_ref,
         work_ani_type, unknown_materials_76, list_count,
-    ) = reader.unpack(_BODY)
+    ) = reader.unpack(layout.body)
     unknown_list = reader.unpack(struct.Struct(f"<{list_count}H"))
     unknown_list_00, repeat_group_key, daily_working_count, first_working_index, hash_count = reader.unpack(_TAIL)
     contents_group_hashes = reader.unpack(struct.Struct(f"<{hash_count}I"))

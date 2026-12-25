@@ -109,7 +109,7 @@ def test_servant_and_level_pairs_are_unique(servant_result: HandlerResult) -> No
 
 def test_the_offset_key_splits_into_servant_and_level(offset_result: HandlerResult) -> None:
     for record in offset_result.records:
-        assert record["servant_key"] == record["level"] << 16 | record["character_id"]
+        assert record["servant_key"] in {record["level"] << shift | record["character_id"] for shift in (16, 32)}
 
 
 def test_the_max_level_file_holds_each_servants_top_level(servant_result: HandlerResult) -> None:

@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "tradeItemKey": "Clé d'objet de commerce",
+    "icon": "Icône",
+    "name": "Nom",
+    "standardPrice": "Prix standard",
+    "weight": "Poids"
+  },
+  "meta": {
+    "count": "{count} objets de commerce"
+  }
+}

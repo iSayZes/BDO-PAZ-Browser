@@ -1,0 +1,24 @@
+{
+  "columns": {
+    "tier": "Ранг",
+    "upgradePoints": "Очки для повышения",
+    "minusPoints": "Потеря очков",
+    "ratioMin": "Доля рейтинга (мин.)",
+    "ratioMax": "Доля рейтинга (макс.)",
+    "condition": "Условие",
+    "icon": "Иконка",
+    "background": "Фон",
+    "effect": "Эффект",
+    "effectBackground": "Фон эффекта",
+    "upgradeEffect": "Эффект повышения",
+    "upgradeEffectBackground": "Фон повышения"
+  },
+  "offsetColumns": {
+    "tier": "Ранг",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Рангов: {count}"
+  }
+}

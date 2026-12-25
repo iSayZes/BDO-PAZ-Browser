@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "totalRewardKey": "Clé de récompense",
+    "totalClearCount": "Quêtes terminées",
+    "rewards": "Récompenses",
+    "rewardSellPrice": "Prix de vente des récompenses"
+  },
+  "meta": {
+    "count": "{count} récompenses totales"
+  }
+}

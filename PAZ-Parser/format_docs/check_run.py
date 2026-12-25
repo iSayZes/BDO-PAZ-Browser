@@ -6,8 +6,8 @@ PAZ folder (check_docs.py) and on bytes a test builds.
 from __future__ import annotations
 
 import time
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from enum import Enum
 from pathlib import Path
 
@@ -17,6 +17,8 @@ from .doc_checks import check_doc, is_converted, read_layouts
 from .doc_fit import fit_layouts
 from .doc_index import IndexRows, doc_files
 from .fingerprint import layouts_fingerprint
+from .model import Layout
+from .new_layout import is_only_newest_untried, reads_a_change
 from .versions import (
     ClientCheck,
     VersionRow,
@@ -28,7 +30,7 @@ from .versions import (
     rows_from_fit,
     write_rows,
 )
-from .walk_model import LayoutFit, Unwalkable
+from .walk_model import LayoutFit, LayoutMiss, Unwalkable
 
 FileReader = Callable[[str], "bytes | None"]
 # Another program (a virus scanner, an editor) can hold a doc for a moment; wait for it this long at most.
@@ -45,13 +47,14 @@ class Status(Enum):
     UPDATED = "Versions updated"
     PROBLEMS = "doc problems"
     NO_FIT = "fits no layout"
+    TWO_FIT = "fits two layouts"
     SKIPPED = "game check skipped"
     NOT_CONVERTED = "skipped (not converted)"
     CHECKED_BEFORE = "checked before"
 
     @property
     def stops_commit(self) -> bool:
-        return self in (Status.UPDATED, Status.PROBLEMS, Status.NO_FIT)
+        return self in (Status.UPDATED, Status.PROBLEMS, Status.NO_FIT, Status.TWO_FIT)
 
 
 @dataclass(frozen=True)
@@ -92,6 +95,8 @@ class Client:
 
     number: int
     read_file: FileReader
+    # Whether the client's `.meta` lists a file, also when its archive is not on disk; None when there is no `.meta` to ask.
+    lists_file: Callable[[str], bool] | None = None
 
     def read_doc_file(self, name: str) -> bytes | None:
         """`name`, else for a table its NA copy (`#na#eventmanagement.bss`), which some clients ship in its place.
@@ -99,6 +104,13 @@ class Client:
         The rule lives in `paz/na_copy.py`, which the browser's lookups share.
         """
         return find_or_na_copy(self.read_file, name)
+
+    def has_doc_file(self, name: str) -> bool:
+        """True when the client has `name` or its NA copy, whether or not its archive is on disk."""
+        lists_file = self.lists_file
+        if lists_file is None:
+            return False
+        return find_or_na_copy(lambda wanted: lists_file(wanted) or None, name) is not None
 
 
 def check_doc_file(
@@ -109,9 +121,11 @@ def check_doc_file(
     A doc not in the layout format yet is skipped: the doc rules do not apply to it. Each client
     goes into the Clients table: the layout its files fit, `No documented layout` when they fit
     none, or `No file` when none of the doc's files is in it, under its name or as its NA copy
-    (`Client.read_doc_file`). A file the reader cannot pick
+    (`Client.read_doc_file`). When none can be read but the client's `.meta` lists one, its archive
+    is missing (a pruned test client): that skips the game check. A file the reader cannot pick also
     skips the game check for this doc and client and leaves Versions as they are. A client the
-    table already holds, read against the same layouts, is not read again unless `recheck` is set.
+    table already holds, read against the same layouts, is not read again unless `recheck` is set;
+    one read against all but the newest layout is read by that one only (`_check_newest`).
     With `defer_write` the change comes back in the outcome instead, for the caller to merge and
     write: a worker process must not rewrite a doc that another worker may be reading as a
     shared layout, and a run over many clients writes each doc once in a while, not per client.
@@ -130,8 +144,14 @@ def check_doc_file(
         return DocOutcome(path, Status.SKIPPED, ("no layout to read its files by",))
     names = doc_files(path.name, layouts, rows)
     fingerprint = layouts_fingerprint(layouts, names)
-    if not recheck and _is_checked_before(text, fingerprint, client.number):
+    stored = None if recheck else next((check for check in read_clients(text) if check.client == client.number), None)
+    if stored is not None and stored.fingerprint == fingerprint:
         return DocOutcome(path, Status.CHECKED_BEFORE)
+    if stored is not None and not (write and is_only_newest_untried(layouts, names, stored.fingerprint)):
+        stored = None
+    if stored is not None and not stored.has_file:
+        kept = VersionsUpdate(layouts[0].number, replace(stored, fingerprint=fingerprint))
+        return _outcome(path, text, Status.SKIPPED, (), kept, defer_write)
     files: dict[str, bytes] = {}
     missing: list[str] = []
     for name in names:
@@ -145,18 +165,24 @@ def check_doc_file(
             files[name] = data
     newest = layouts[0].number
     if not files:
+        unarchived = [name for name in missing if client.has_doc_file(name)]
+        if unarchived:
+            return DocOutcome(path, Status.SKIPPED, (f"the archives of its files are not in the PAZ folder ({', '.join(unarchived)})",))
         reason = f"none of its files is in the PAZ folder ({', '.join(missing) or 'no files listed'})"
         if not missing or not write:
             return DocOutcome(path, Status.SKIPPED, (reason,))
         return _outcome(path, text, Status.SKIPPED, (reason,), VersionsUpdate(newest, ClientCheck(client.number, None, False, fingerprint)), defer_write)
     try:
+        if stored is not None:
+            outcome = _check_newest(path, text, layouts, files, replace(stored, fingerprint=fingerprint), defer_write)
+            if outcome is not None:
+                return outcome
         result = fit_layouts(layouts, files)
     except Unwalkable as reason:
         return DocOutcome(path, Status.SKIPPED, (f"a walk cannot follow it: {reason}",))
     if not isinstance(result, LayoutFit):
         broken = ", ".join(dict.fromkeys(miss.file for miss in result))
-        breaks = tuple(f"Layout {miss.layout} breaks in {miss.file}: {miss.error}" for miss in result)
-        messages = (f"client {client.number} fits no layout of {broken}", *breaks)
+        messages = (f"client {client.number} fits no layout of {broken}", *_breaks(result))
         if not write:
             return DocOutcome(path, Status.NO_FIT, messages)
         update = VersionsUpdate(newest, ClientCheck(client.number, None, True, fingerprint))
@@ -166,6 +192,36 @@ def check_doc_file(
         return DocOutcome(path, Status.OK, notes + (f"fits Layout {result.layout}",))
     update = VersionsUpdate(newest, ClientCheck(client.number, result.layout, True, fingerprint), rows_from_fit(result, client.number))
     return _outcome(path, text, Status.OK, notes, update, defer_write)
+
+
+def _check_newest(
+    path: Path, text: str, layouts: Sequence[Layout], files: Mapping[str, bytes], stored: ClientCheck, defer_write: bool
+) -> DocOutcome | None:
+    """The check of a client whose `stored` result covers every layout but the newest; None when it is the first to fit.
+
+    The stored result stays when the newest layout breaks, or reads nothing the older one reads another way.
+    A client that fits both stops the check: the doc does not tell the two layouts apart.
+    """
+    newest = layouts[0].number
+    result = fit_layouts(layouts[:1], files)
+    kept = VersionsUpdate(newest, stored)
+    if not isinstance(result, LayoutFit):
+        if stored.layout is not None:
+            return _outcome(path, text, Status.OK, (), kept, defer_write)
+        messages = (f"client {stored.client} fits no layout, the new one included", *_breaks(result))
+        return _outcome(path, text, Status.NO_FIT, messages, kept, defer_write, always=Status.NO_FIT)
+    if stored.layout is None:
+        return None
+    if not reads_a_change(result, layouts):
+        return _outcome(path, text, Status.OK, (), kept, defer_write)
+    return DocOutcome(path, Status.TWO_FIT, (
+        f"client {stored.client} fits Layout {stored.layout} and the new Layout {newest}",
+        f"give Layout {newest} a field that holds one value there and another one in the older files, such as `u8 = 1`",
+    ))
+
+
+def _breaks(misses: Sequence[LayoutMiss]) -> tuple[str, ...]:
+    return tuple(f"Layout {miss.layout} breaks in {miss.file}: {miss.error}" for miss in misses)
 
 
 def _outcome(
@@ -180,11 +236,6 @@ def _outcome(
         return DocOutcome(path, always or Status.UPDATED, messages, update)
     write_doc(path, updated)
     return DocOutcome(path, always or Status.UPDATED, messages)
-
-
-def _is_checked_before(text: str, fingerprint: str, client: int) -> bool:
-    """True when the Clients table holds `client` with a row read against the layouts `fingerprint` stands for."""
-    return any(check.client == client and check.fingerprint == fingerprint for check in read_clients(text))
 
 
 def write_doc(path: Path, text: str) -> None:

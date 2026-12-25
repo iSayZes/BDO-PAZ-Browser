@@ -6,17 +6,27 @@ from typing import Any
 
 import pytest
 
+from _common.row_table import ERROR_FIELD
 from tests.framework import (
     CaseInput,
     DeclaredCount,
     DeclaredCountTest,
     HandlerCase,
     HandlerResult,
-    RangeTest,
     SchemaTest,
     TargetTest,
     case_id,
     run_case,
+)
+from tests.table_builders import counted_file, file_html, file_records, pabr_file
+from .parser import (
+    FILE_NAME,
+    LAYOUTS,
+    OFFSET_FILE,
+    OLD_FILE_NAME,
+    VALUE_FIELDS,
+    FeedLayout,
+    parse_fairyfeedenchantfailcount_records,
 )
 
 
@@ -52,17 +62,17 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(
             required_keys=[
-                "record",
                 "fairy_feed_key",
                 "enchant_level",
                 "feed_value",
                 "equip_exp",
+                "start_stack",
+                "end_stack",
             ],
         ),
         DeclaredCountTest(declared=_entry_rows()),
-        # Every entry repeats its record's FairyFeedKey, which is the record index plus one.
-        TargetTest(col="record", value=0, expected={"fairy_feed_key": 1}),
-        TargetTest(col="record", value=1, expected={"fairy_feed_key": 2}),
+        # The entry lost FeedValue and EquipExp on client 3229.
+        TargetTest(col="fairy_feed_key", value=1, expected={"feed_value": None, "equip_exp": None}),
     ],
 )
 
@@ -82,3 +92,65 @@ def test_fairyfeedenchantfailcount_bss(
     fairyfeedenchantfailcount_result: HandlerResult,
 ) -> None:
     fairyfeedenchantfailcount_result.check(spec)
+
+
+_VALUES = {"feed_value": 75, "equip_exp": 1_830_510, "start_stack": 0, "end_stack": 300}
+# The enhancement levels under each feed key.
+_LEVELS = {1: (19, 20), 3: (0,)}
+_PAIRS = [(key, level) for key, levels in _LEVELS.items() for level in levels]
+
+
+def _built_groups(layout: FeedLayout) -> list[list[bytes]]:
+    """The entries of each feed key, as `layout` stores them."""
+    values = [_VALUES[name] for name in layout.values]
+    return [[layout.entry.pack(key, level, *values) for level in levels] for key, levels in _LEVELS.items()]
+
+
+def _built_dbss(layout: FeedLayout) -> bytes:
+    groups = _built_groups(layout)
+    if not layout.has_counts:
+        return b"".join(entry for group in groups for entry in group)
+    return counted_file([counted_file(group) for group in groups])
+
+
+def _built_files() -> list[Any]:
+    counted = [layout for layout in LAYOUTS if layout.has_counts]
+    return [
+        *(pytest.param(layout, _built_dbss(layout), id=f"layout{layout.number}-dbss") for layout in LAYOUTS),
+        *(pytest.param(layout, pabr_file(_built_dbss(layout)), id=f"layout{layout.number}-bss") for layout in counted),
+    ]
+
+
+@pytest.mark.parametrize(("layout", "data"), _built_files())
+def test_entries_read_in_every_layout(layout: FeedLayout, data: bytes) -> None:
+    records = parse_fairyfeedenchantfailcount_records(data)
+    assert [(record["fairy_feed_key"], record["enchant_level"]) for record in records] == _PAIRS
+    expected = {name: _VALUES[name] if name in layout.values else None for name in VALUE_FIELDS}
+    assert all({name: record[name] for name in VALUE_FIELDS} == expected for record in records)
+
+
+@pytest.mark.parametrize(("layout", "data"), _built_files())
+def test_a_truncated_file_gives_the_error_record(layout: FeedLayout, data: bytes) -> None:
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_fairyfeedenchantfailcount_records(data[:-1])
+    (record,) = file_records(OLD_FILE_NAME, data[:-1])
+    assert "could not be parsed" in record[ERROR_FIELD]
+
+
+def test_the_page_hides_the_columns_a_client_lacks() -> None:
+    newest, oldest = LAYOUTS[0], LAYOUTS[-1]
+    new_html = file_html(FILE_NAME, file_records(FILE_NAME, pabr_file(_built_dbss(newest))))
+    old_html = file_html(FILE_NAME, file_records(FILE_NAME, pabr_file(_built_dbss(oldest))))
+    assert "End Stack" in new_html and "Feed Value" not in new_html
+    assert "Feed Value" in old_html and "End Stack" not in old_html
+
+
+def test_the_offset_file_lists_a_row_per_entry() -> None:
+    size = LAYOUTS[1].entry.size
+    groups = [
+        struct.pack("<H", key) + counted_file([struct.pack("<BII", level, 8, size) for level in levels])
+        for key, levels in _LEVELS.items()
+    ]
+    records = file_records(OFFSET_FILE, counted_file(groups))
+    assert [(record["fairy_feed_key"], record["enchant_level"]) for record in records] == _PAIRS
+    assert {record["data_size"] for record in records} == {size}

@@ -92,7 +92,7 @@ Also check that:
 ## Conventions
 
 - **Format docs follow [Writing Format Docs](docs/format-docs.md).** It holds every doc rule: which files get a doc, section order, layouts, types and field names. Unconfirmed fields are `unknown_<offset>`; don't guess a name, describe the observation in the doc's Open Questions.
-- **Format docs pass `pytest` and fit the game files.** `PAZ-Parser/tests/test_format_docs.py` checks every doc's layout tables (types, sizes, offsets, field names), and every `.bss` / `.dbss` doc must have them. `python check_docs.py <doc>.md` walks the doc's files from your PAZ folder by its layouts and writes its `## Versions` section; don't edit that section by hand.
+- **Format docs pass `pytest` and fit the game files.** `PAZ-Parser/tests/test_format_docs.py` checks every doc's layout tables (types, sizes, offsets, field names), and every `.bss` / `.dbss` doc must have them. `python check_docs.py --files <doc>.md` walks the doc's files from your PAZ folder by its layouts and writes its `## Versions` section; don't edit that section by hand.
 - **Tests survive game patches.** Assert structure and stable identity (schemas, ranges, known IDs), never row counts, positions or balance values that change with an update.
 - **Counts in docs name their client.** A figure counted from game data carries the client it came from, e.g. "`1` on 4,643 records (client 3458)", and stays as written after a patch. The client number is the `.meta` header version that `pytest` prints at the start of a run.
 - **Text columns** use the loaded LOC language first, then fall back to the inline Korean text.

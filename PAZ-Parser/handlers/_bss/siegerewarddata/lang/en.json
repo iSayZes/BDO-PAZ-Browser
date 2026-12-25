@@ -6,13 +6,15 @@
     "count": "Count",
     "reward": "Reward",
     "tier": "Tier",
-    "tierGrid": "Tier Grid",
     "block": "Block"
   },
   "slots": {
     "win": "Victory",
     "lose": "Defeat",
     "release": "Liberation",
+    "winMedal": "Victory Medal",
+    "loseMedal": "Defeat Medal",
+    "releaseMedal": "Liberation Medal",
     "plusMedal": "Plus Medal",
     "plusItem": "Plus Item",
     "majorWin": "Conquest War Victory",

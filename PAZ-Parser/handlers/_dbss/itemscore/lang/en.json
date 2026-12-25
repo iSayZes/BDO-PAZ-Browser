@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "itemId": "Item ID",
+    "item": "Item",
+    "rankPoints": "Rank Points",
+    "rankPointRate": "Rank Point Rate"
+  },
+  "offsetColumns": {
+    "itemId": "Item ID",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} items"
+  }
+}

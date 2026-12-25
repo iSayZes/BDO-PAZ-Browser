@@ -19,18 +19,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes  | Records        | Row bytes                    |
 | ------ | -------------- | ------------------------- | ------ | -------------- | ---------------------------- |
-| 1      | 1572 and later | `vehicleskill.dbss`       | 70,285 | 106 Record     | 268 to 1,646, 663 on average |
-| 1      | 1572 and later | `vehicleskilloffset.dbss` | 974    | 106 Offset Row | 9                            |
+| 1      | 1572 and later | `vehicleskill.dbss`       | 83,593 | 127 Record     | 296 to 1,646, 658 on average |
+| 1      | 1572 and later | `vehicleskilloffset.dbss` | 1,163  | 127 Offset Row | 9                            |
 
 | Layout | File                      | Known            | Unknown        |
 | ------ | ------------------------- | ---------------- | -------------- |
-| 1      | `vehicleskill.dbss`       | 69,012 B (98.2%) | 1,273 B (1.8%) |
-| 1      | `vehicleskilloffset.dbss` | 974 B (100.0%)   | 0 B (0.0%)     |
+| 1      | `vehicleskill.dbss`       | 82,068 B (98.2%) | 1,525 B (1.8%) |
+| 1      | `vehicleskilloffset.dbss` | 1,163 B (100.0%) | 0 B (0.0%)     |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `475a87269a5c`  |
+| 3537   | Layout 1             | `475a87269a5c`  |
 | 3483   | Layout 1             | `475a87269a5c`  |
 | 3482   | Layout 1             | `475a87269a5c`  |
 | 3474   | Layout 1             | `475a87269a5c`  |

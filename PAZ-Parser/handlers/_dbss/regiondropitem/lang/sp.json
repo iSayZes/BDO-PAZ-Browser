@@ -1,0 +1,18 @@
+{
+  "columns": {
+    "regionKey": "Clave de región",
+    "index": "Índice",
+    "regions": "Regiones",
+    "items": "Objetos",
+    "itemCount": "Cantidad de objetos",
+    "needAttackPoint": "Ataque necesario"
+  },
+  "meta": {
+    "count": "{count} regiones de botín"
+  },
+  "offsetColumns": {
+    "regionKey": "Clave de región",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  }
+}

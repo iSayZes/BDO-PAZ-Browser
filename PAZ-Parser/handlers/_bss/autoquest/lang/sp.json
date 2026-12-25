@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "mainId": "ID principal",
+    "subId": "ID secundario",
+    "icon": "Icono",
+    "title": "Título",
+    "type": "Tipo"
+  },
+  "meta": {
+    "count": "{count} misiones"
+  }
+}

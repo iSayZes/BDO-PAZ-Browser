@@ -18,18 +18,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes   | Records    | Row bytes |
 | ------ | -------------- | ------------------------ | ------- | ---------- | --------- |
-| 2      | 1267 and later | `skillclasstypelist.bss` | 356,408 | 29,699 Row | 12        |
+| 2      | 1267 and later | `skillclasstypelist.bss` | 358,220 | 29,850 Row | 12        |
 | 1      | 1226 to 1261   | `skillclasstypelist.bss` | 656,012 | 18,222 Row | 36        |
 
 | Layout | File                     | Known              | Unknown    |
 | ------ | ------------------------ | ------------------ | ---------- |
-| 2      | `skillclasstypelist.bss` | 356,408 B (100.0%) | 0 B (0.0%) |
+| 2      | `skillclasstypelist.bss` | 358,220 B (100.0%) | 0 B (0.0%) |
 | 1      | `skillclasstypelist.bss` | 656,012 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `3f55d3deb69c`  |
+| 3537   | Layout 2 | `3f55d3deb69c`  |
 | 3483   | Layout 2 | `3f55d3deb69c`  |
 | 3482   | Layout 2 | `3f55d3deb69c`  |
 | 3474   | Layout 2 | `3f55d3deb69c`  |

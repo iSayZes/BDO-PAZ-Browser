@@ -1,0 +1,16 @@
+{
+  "columns": {
+    "skillNo": "기술 ID",
+    "level": "레벨",
+    "skill": "기술",
+    "command": "조작"
+  },
+  "offsetColumns": {
+    "skillKey": "기술 키",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "간단 조작 툴팁 {count}개"
+  }
+}

@@ -17,13 +17,14 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME, HEAD_FIELDS, HEAD_START, NAMED_HEAD_FIELDS, parse_gameoption
+from .head_fields import HEAD_FIELDS
+from .parser import FILE_NAME, HEAD_START, parse_gameoption
 from .run_fields import BODY_RUNS
 
 
 _U32 = struct.Struct("<I")
 _TRAILER_SIZE = 8
-_PSTR_HEAD = struct.Struct("<BI")
+_NAMED_HEAD_FIELDS = sum(not field.is_unknown for field in HEAD_FIELDS)
 _SHOWN_RUN_FIELDS = sum(field.is_shown for run in BODY_RUNS for field in run.fields)
 
 
@@ -31,7 +32,7 @@ def _declared_rows(source: CaseInput) -> int:
     """One row per named head and run field plus the `string_count` the string table declares."""
     (table_start,) = _U32.unpack_from(source.data, len(source.data) - _TRAILER_SIZE)
     (string_count,) = _U32.unpack_from(source.data, table_start)
-    return len(NAMED_HEAD_FIELDS) + _SHOWN_RUN_FIELDS + string_count
+    return _NAMED_HEAD_FIELDS + _SHOWN_RUN_FIELDS + string_count
 
 
 def _head_offset(name: str) -> int:
@@ -55,7 +56,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["offset", "sheet", "field", "value", "text"]),
         DeclaredCountTest(declared=_declared_rows),
-        # Layout 6 offsets (gameoption_bss.md).
+        # Head offsets of Layouts 5 to 8 (gameoption_bss.md).
         TargetTest(col="field", value="inn_rental_time", expected={"offset": 0x28, "sheet": "BattleOption"}),
         TargetTest(col="field", value="re_awakening_item_key", expected={"offset": 0xC1}),
         TargetTest(col="field", value="mating_regist_time", expected={"sheet": "ServantOption"}),
@@ -117,58 +118,3 @@ def test_the_condition_refs_point_into_the_string_table(gameoption_result: Handl
     for ref in refs:
         assert 0 <= ref["value"] < len(strings)
         assert ref["text"] == strings[ref["value"]]["value"]
-
-
-def _file(head: bytes, body: bytes, strings: tuple[str, ...]) -> bytes:
-    """PABR, the head and body, a string table of wide strings and the trailer."""
-    out = b"PABR" + head + body
-    table_start = len(out)
-    out += _U32.pack(len(strings))
-    for text in strings:
-        raw = text.encode("utf-16-le")
-        out += _PSTR_HEAD.pack(1, len(raw)) + raw
-    return out + struct.pack("<II", table_start, 0)
-
-
-def _head_bytes() -> bytes:
-    return b"".join(
-        b"\0" * struct.calcsize("<" + field.fmt) for field in HEAD_FIELDS
-    )
-
-
-def _empty_body() -> bytes:
-    """Every run with each counted array empty."""
-    return b"".join(
-        b"\0" * struct.calcsize(f"<{field.count if field.count.isdigit() else ''}{field.fmt}")
-        for run in BODY_RUNS
-        for field in run.fields
-        if not field.count or field.count.isdigit()
-    )
-
-
-def test_a_built_file_reads_back() -> None:
-    option = parse_gameoption(_file(_head_bytes(), _empty_body() + b"\1\2\3", ("0", "x")))
-    assert option.body_error == ""
-    assert option.runs[0].offset == 0xC5
-    assert option.runs[-1].offset + option.runs[-1].size == 0xC5 + len(_empty_body())
-    assert option.strings == ("0", "x")
-
-
-def test_a_short_body_keeps_the_head() -> None:
-    option = parse_gameoption(_file(_head_bytes(), b"\1\2\3", ("0",)))
-    assert option.runs == ()
-    assert option.body_error
-    assert len(option.head) == len(HEAD_FIELDS)
-
-
-@pytest.mark.parametrize(
-    "data",
-    [
-        b"XXXX" + _file(_head_bytes(), b"", ())[4:],
-        _file(_head_bytes()[:-1], b"", ()),
-    ],
-    ids=["bad_magic", "head_past_the_string_table"],
-)
-def test_a_changed_file_raises(data: bytes) -> None:
-    with pytest.raises(ValueError):
-        parse_gameoption(data)

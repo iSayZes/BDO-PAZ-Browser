@@ -67,7 +67,7 @@ class TextRef:
     """The string a string-table index points to, stored on the record under `field`.
 
     `column` is None to keep the string off the table. `lookup` names the
-    string (a GAME sheet key to its LOC text); its column follows.
+    string (a GAME sheet key to its LOC text) and has its own column.
     """
 
     field: str
@@ -97,7 +97,8 @@ class ValueField:
     entry as a list. `fixed_count` reads a list of that many entries with no
     count before it. `display` then draws each entry on its own line, and
     `list_display` draws the whole list as one text. `text` reads the value
-    as a string-table index.
+    as a string-table index. A value of `limit` or more raises, for a layout
+    whose rows a file of an older layout would also fill.
     """
 
     name: str
@@ -111,6 +112,7 @@ class ValueField:
     text: TextRef | None = None
     list_display: Callable[[list[Any]], str] | None = None
     fixed_count: int | None = None
+    limit: int | None = None
 
     def __post_init__(self) -> None:
         if self.is_counted_list and self.fixed_count is not None:
@@ -147,7 +149,8 @@ class ValueTable:
     is read with the first of `layouts`, in client order, whose values fit
     (`_common/client_versions.py`). A field a newer layout adds is missing
     from the records an older layout reads, and its cells show empty
-    (`handler.py`).
+    (`handler.py`). A table the live client no longer ships also names the
+    `clients` of its newest layout, all with an end (`is_live`).
     """
 
     file_name: str
@@ -190,6 +193,11 @@ class ValueTable:
         return (self, *self.older_layouts)
 
     @property
+    def is_live(self) -> bool:
+        """False for a file the live client no longer ships: the newest layout's `clients` all end."""
+        return not self.clients or any(span.last is None for span in self.clients)
+
+    @property
     def all_fields(self) -> tuple[ValueField, ...]:
         """The row fields, then the head fields, then the tail fields."""
         return self.fields + self.head + self.tail
@@ -216,3 +224,19 @@ class ValueTable:
 def unknown_fields(*layout: tuple[int, str]) -> tuple[ValueField, ...]:
     """`unknown_<offset>` fields from (offset, format) pairs."""
     return tuple(ValueField(f"unknown_{offset:02x}", fmt) for offset, fmt in layout)
+
+
+def without_fields(fields: tuple[ValueField, ...], *names: str) -> tuple[ValueField, ...]:
+    """`fields` without the named ones, for an older layout that lacks them."""
+    missing = set(names) - {field.name for field in fields}
+    if missing:
+        raise ValueError(f"no field {', '.join(sorted(missing))}")
+    return tuple(field for field in fields if field.name not in names)
+
+
+def fields_through(fields: tuple[ValueField, ...], last: str) -> tuple[ValueField, ...]:
+    """`fields` up to and including `last`, for an older layout whose values end there."""
+    names = [field.name for field in fields]
+    if last not in names:
+        raise ValueError(f"no field {last}")
+    return fields[: names.index(last) + 1]

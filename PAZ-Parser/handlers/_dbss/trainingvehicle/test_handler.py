@@ -11,11 +11,9 @@ from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
     HandlerResult,
-    RangeTest,
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
@@ -26,9 +24,9 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_trainingvehicle_records
 
 
 _COUNT_SIZE = 4
-_ROW_SIZE = 8
-# The offset file points past the leading character_key, at character_key_dup.
-_KEY_PREFIX_SIZE = 2
+# Row size -> the leading character_key's size, in Layout 2 and Layout 1. The
+# offset file points past that key, at character_key_dup.
+_KEY_SIZE_BY_ROW_SIZE = {12: 4, 8: 2}
 # Scarecrow: a row since client 1784.
 _SCARECROW = 31506
 # Sandbag: a row since client 1784.
@@ -46,7 +44,6 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "character_key_dup", "grade", "name", "has_character_row"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(col="character_key", value=_SCARECROW, expected={"name": "Scarecrow", "has_character_row": True}),
         TargetTest(col="character_key", value=_SANDBAG, expected={"name": "Sandbag", "has_character_row": True}),
     ],
@@ -63,7 +60,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        RangeTest(col="size", min_val=_ROW_SIZE - _KEY_PREFIX_SIZE, max_val=_ROW_SIZE - _KEY_PREFIX_SIZE),
     ],
 )
 
@@ -108,17 +104,21 @@ def test_character_key_dup_repeats_the_key(training_vehicle_result: HandlerResul
 
 def test_offset_rows_point_at_each_row() -> None:
     """Each index row starts at its row's character_key_dup and covers the rest of the row."""
-    records = parse_trainingvehicle_records(load_binary_fixture(FILE_NAME))
+    data = load_binary_fixture(FILE_NAME)
+    records = parse_trainingvehicle_records(data)
+    row_size = (len(data) - _COUNT_SIZE) // len(records)
+    key_size = _KEY_SIZE_BY_ROW_SIZE[row_size]
     expected = {
-        r["character_key"]: (_COUNT_SIZE + index * _ROW_SIZE + _KEY_PREFIX_SIZE, _ROW_SIZE - _KEY_PREFIX_SIZE)
+        r["character_key"]: (_COUNT_SIZE + index * row_size + key_size, row_size - key_size)
         for index, r in enumerate(records)
     }
     rows = parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE))
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<IHHi", 1, _SCARECROW, _SCARECROW, 1)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack(f"<I2{key}i", 1, _SCARECROW, _SCARECROW, 1)
     assert parse_trainingvehicle_records(data) == [
         {"character_key": _SCARECROW, "character_key_dup": _SCARECROW, "grade": 1}
     ]

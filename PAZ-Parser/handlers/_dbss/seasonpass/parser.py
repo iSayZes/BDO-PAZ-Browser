@@ -19,10 +19,12 @@ from typing import NamedTuple
 
 from _common.binary import u32
 from _common.counted_rows import read_counted_structs
+from _common.pabr_offset import PabrOffsetRow, parse_bare_u32_offset_rows
 from _common.record_reader import RecordReader
 
 
 FILE_NAME = "seasonpass.dbss"
+OFFSET_FILE = "seasonpassoffset.dbss"
 KEY_FIELD = "pass_no"
 
 _COUNT = struct.Struct("<I")
@@ -77,3 +79,8 @@ def parse_seasonpass_file(data: bytes) -> SeasonPassFile:
     if not reader.at_end():
         raise ValueError(f"{FILE_NAME} season ranges end at 0x{reader.pos:X}, the file at 0x{len(data):X}")
     return SeasonPassFile(rows, unknown_rows_00, ranges)
+
+
+def parse_seasonpassoffset_rows(data: bytes) -> list[PabrOffsetRow]:
+    """Every index row. Raises ValueError on a count the file cannot hold."""
+    return parse_bare_u32_offset_rows(data)

@@ -9,7 +9,7 @@ from _bss.exploration.parser import parse_exploration_records
 from _bss.itemmaingroup.parser import parse_itemmaingroup_records
 from _common.pabr_offset import parse_pabr_offset_rows
 from _common.vehicle_type import VEHICLE_TYPE_NAMES
-from _dbss.characterfunction.layout import ITEM_GROUP_FIELDS, SLOTS
+from _dbss.characterfunction.layout import ITEM_GROUP_FIELDS
 from _dbss.characterfunction.parser import CharacterFunctionRecord, parse_characterfunction_records
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
@@ -22,6 +22,7 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key, offset_row_problems
 
 _OFFSET_FILE = "characterfunctionoffset.dbss"
 # Igor Bartali represents Velia (node 1), the anchor exploration.bss uses too.
@@ -71,8 +72,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_id", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=4)),
-        # The first record follows the data file's u32 count and the record's u16 ID.
-        TargetTest(col="offset", value=6, expected={}),
     ],
 )
 
@@ -105,6 +104,13 @@ def test_characterfunctionoffset(spec: Any, offset_result: HandlerResult) -> Non
     offset_result.check(spec)
 
 
+def test_offset_rows_point_past_the_inline_character_id() -> None:
+    index = load_binary_fixture(_OFFSET_FILE)
+    key = index_key(index)
+    rows = parse_pabr_offset_rows(index)
+    assert not offset_row_problems(load_binary_fixture("characterfunction.dbss"), rows, key, lead=key.size)
+
+
 def _parsed_records(function_result: HandlerResult) -> list[CharacterFunctionRecord]:
     source = function_result.source
     return parse_characterfunction_records(source.data, parse_pabr_offset_rows(source.file(_OFFSET_FILE)))
@@ -112,14 +118,11 @@ def _parsed_records(function_result: HandlerResult) -> list[CharacterFunctionRec
 
 def test_has_button_flags_match_the_button_text(function_result: HandlerResult) -> None:
     """Where a slot has the flag, it is 1 exactly when the slot has button text."""
-    records = _parsed_records(function_result)
-    flagged = {spec.key for spec in SLOTS if any(field.name == "has_button" for field in spec.fields)}
-
     mismatches = [
         (record.character_id, slot.key)
-        for record in records
+        for record in _parsed_records(function_result)
         for slot in record.slots
-        if slot.key in flagged and slot.fields["has_button"] != (1 if slot.name else 0)
+        if "has_button" in slot.fields and slot.fields["has_button"] != (1 if slot.name else 0)
     ]
 
     assert not mismatches
@@ -190,3 +193,4 @@ def test_servant_type_is_set_exactly_on_stables(function_result: HandlerResult) 
     ]
 
     assert not mismatches
+

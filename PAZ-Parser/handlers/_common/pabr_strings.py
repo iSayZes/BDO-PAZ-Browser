@@ -10,8 +10,11 @@ this tail.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from _common.binary import u32
 from _common.pabr_offset import PABR_MAGIC
+from _common.record_reader import RecordReader
 
 
 TRAILER_SIZE = 8
@@ -72,6 +75,18 @@ def checked_string_table_start(data: bytes, file_name: str) -> int:
     if not HEADER_SIZE <= end <= len(data) - TRAILER_SIZE:
         raise ValueError(f"{file_name} string table offset 0x{end:X} is outside the file")
     return end
+
+
+def read_pabr_records(data: bytes, read_row: Callable[[RecordReader], dict], file_name: str) -> list[dict]:
+    """Every row of a PABR file with rows of any size, each read by `read_row` from one reader.
+
+    Raises ValueError on a bad magic or trailer, when a row runs past the
+    string table, or when the rows end before it.
+    """
+    reader = RecordReader(data, HEADER_SIZE, checked_string_table_start(data, file_name), file_name)
+    records = [read_row(reader) for _ in range(u32(data, len(PABR_MAGIC)))]
+    check_rows_end(data, reader.pos, f"{file_name} rows")
+    return records
 
 
 def read_string_table(data: bytes) -> list[str]:

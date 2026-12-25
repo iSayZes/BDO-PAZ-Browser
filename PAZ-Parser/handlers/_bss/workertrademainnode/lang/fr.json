@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "nodeKey": "Clé du géopoint",
+    "node": "Géopoint",
+    "tradeItemKey": "Clé d'objet de commerce",
+    "tradeItem": "Objet de commerce",
+    "buyPrice": "Prix d'achat",
+    "sellPrice": "Prix de vente"
+  },
+  "meta": {
+    "count": "{count} prix d'objets de commerce"
+  }
+}

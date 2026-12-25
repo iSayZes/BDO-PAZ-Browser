@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -17,6 +18,7 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key, offset_row_problems
 
 from _common.pabr_offset import parse_bare_offset_rows
 from _common.skill import skill_key
@@ -29,8 +31,10 @@ _DESERT_WIND = 1
 _DEBUFF_SANDSTORM = 40337
 _CLOUDY_DAY = 45381
 _COUNT_OFFSET = 0
-_KEY_SIZE = 2
-_ROW_SIZE = 75
+# Struct code of the two keys and row size: Layout 3, Layout 2 and Layout 1.
+_LAYOUT_3, _LAYOUT_2, _LAYOUT_1 = ("I", 79), ("H", 75), ("H", 59)
+# unknown_3e in a Layout 1 row, 16 bytes before its Layout 2 offset.
+_LAYOUT_1_UNKNOWN_3E = 0x2E
 
 
 CASE = HandlerCase(
@@ -75,17 +79,16 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
-        TargetTest(col="character_key", value=_SANDSTORM, expected={"size": _ROW_SIZE - _KEY_SIZE}),
+        TargetTest(col="character_key", value=_SANDSTORM, expected={"character_key": _SANDSTORM}),
     ],
 )
 
 
-def _row(character_key: int, skill: int) -> bytes:
-    """A row with the character key at both places and `skill` at +0x22."""
-    row = bytearray(_ROW_SIZE)
-    struct.pack_into("<HBH", row, 0, character_key, 1, character_key)
-    struct.pack_into("<I", row, 0x22, skill)
-    return bytes(row)
+def _row(character_key: int, skill: int, layout: tuple[str, int] = _LAYOUT_3) -> bytes:
+    """A row with the character key at both places and `skill` after the weather type and seven floats."""
+    key, size = layout
+    head = struct.pack(f"<{key}B{key}B28xI", character_key, 1, character_key, 0, skill)
+    return head + bytes(size - len(head))
 
 
 @pytest.fixture(scope="module")
@@ -121,16 +124,16 @@ def test_every_key_is_its_character_key(weather_actor_result: HandlerResult) -> 
 
 
 def test_every_offset_row_points_past_its_key() -> None:
-    main = load_binary_fixture(FILE_NAME)
-    for row in parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE)):
-        assert row.size == _ROW_SIZE - _KEY_SIZE
-        assert (row.offset - _KEY_SIZE - 4) % _ROW_SIZE == 0
-        assert struct.unpack_from("<H", main, row.offset - _KEY_SIZE)[0] == row.entry_id
+    offset_data = load_binary_fixture(OFFSET_FILE)
+    key = index_key(offset_data)
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), parse_bare_offset_rows(offset_data), key, lead=key.size)
+    assert not problems, problems
 
 
-def test_a_small_table_reads_back() -> None:
+@pytest.mark.parametrize("layout", [_LAYOUT_3, _LAYOUT_2], ids=["layout 3", "layout 2"])
+def test_a_small_table_reads_back(layout: tuple[str, int]) -> None:
     sandstorm_skill = skill_key(_DEBUFF_SANDSTORM, 1)
-    data = struct.pack("<I", 2) + _row(_SANDSTORM, sandstorm_skill) + _row(_CLOUDY_DAY, 0)
+    data = struct.pack("<I", 2) + _row(_SANDSTORM, sandstorm_skill, layout) + _row(_CLOUDY_DAY, 0, layout)
     records = parse_weatheractor_records(data)
     assert [(r["key"], r["character_key"], r["skill_key"]) for r in records] == [
         (_SANDSTORM, _SANDSTORM, sandstorm_skill),
@@ -142,3 +145,20 @@ def test_a_small_table_reads_back() -> None:
 def test_a_short_file_raises() -> None:
     with pytest.raises(ValueError):
         parse_weatheractor_records(struct.pack("<I", 2) + _row(_SANDSTORM, 0))
+
+
+def test_layout_1_holds_4_bytes_where_layout_2_holds_20() -> None:
+    row = bytearray(_row(_SANDSTORM, skill_key(_DEBUFF_SANDSTORM, 1), _LAYOUT_1))
+    struct.pack_into("<H", row, _LAYOUT_1_UNKNOWN_3E, 29)
+    (record,) = parse_weatheractor_records(struct.pack("<I", 1) + bytes(row))
+
+    assert (record["character_key"], record["skill_key"]) == (_SANDSTORM, skill_key(_DEBUFF_SANDSTORM, 1))
+    assert (record["unknown_old_2a"], record["unknown_3e"]) == ("00" * 4, 29)
+    assert (record["unknown_2a"], record["unknown_2e"], record["unknown_32"]) == (None, None, None)
+
+
+def test_client_1784_tries_layout_1_first() -> None:
+    set_handler_client(1784)
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+        parse_weatheractor_records(struct.pack("<I", 2) + _row(_SANDSTORM, 0, _LAYOUT_1))

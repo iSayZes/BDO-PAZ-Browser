@@ -1,0 +1,19 @@
+{
+  "columns": {
+    "productNo": "상품 번호",
+    "name": "이름",
+    "category": "카테고리",
+    "priceType": "가격 유형",
+    "price": "가격",
+    "displayOrder": "표시 순서",
+    "offerGroup": "상품 그룹",
+    "itemCount": "아이템 수",
+    "firstItem": "첫 아이템",
+    "classes": "클래스",
+    "buyCondition": "구매 조건"
+  },
+  "allClasses": "전체",
+  "meta": {
+    "count": "상품 {count}개"
+  }
+}

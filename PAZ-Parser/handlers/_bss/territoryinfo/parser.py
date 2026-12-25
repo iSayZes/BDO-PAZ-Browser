@@ -58,7 +58,7 @@ POSITION_FIELDS = (
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented Territory Row shape; `number` is its Layout N in the doc."""
+    """One documented Territory Row shape. `number` is its Layout N in the doc."""
 
     number: int
     is_pabr: bool
@@ -70,7 +70,7 @@ class RowLayout:
     # True when the row ends with the king flag instead of holding both flags after the key.
     has_flag_tail: bool = False
     # Test clients this layout reads (the doc's Versions table, written by
-    # check_docs); they only order the tries (`client_versions.py`).
+    # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 

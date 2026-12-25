@@ -12,18 +12,20 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes   | Records                       | Row bytes                   |
 | ------ | -------------- | ------------------------ | ------- | ----------------------------- | --------------------------- |
-| 1      | 1346 and later | `mentaltheme.dbss`       | 108,785 | 939 Theme Payload, 939 Record | 45 to 1,587, 114 on average |
+| 1      | 1346 and later | `mentaltheme.dbss`       | 109,833 | 939 Theme Payload, 939 Record | 45 to 1,587, 115 on average |
 | 1      | 1346 and later | `mentalthemeoffset.dbss` | 9,394   | 939 Offset Row                | 10                          |
 
 | Layout | File                     | Known             | Unknown        |
 | ------ | ------------------------ | ----------------- | -------------- |
-| 1      | `mentaltheme.dbss`       | 105,029 B (96.5%) | 3,756 B (3.5%) |
+| 1      | `mentaltheme.dbss`       | 106,077 B (96.6%) | 3,756 B (3.4%) |
 | 1      | `mentalthemeoffset.dbss` | 9,394 B (100.0%)  | 0 B (0.0%)     |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `508de056d425`  |
+| 3537   | Layout 1             | `508de056d425`  |
 | 3483   | Layout 1             | `508de056d425`  |
 | 3482   | Layout 1             | `508de056d425`  |
 | 3474   | Layout 1             | `508de056d425`  |

@@ -1,0 +1,19 @@
+{
+  "columns": {
+    "territoryKey": "Clave de territorio",
+    "territory": "Territorio",
+    "exploreLevels": "Puntos de contribución: Exp. para el siguiente punto",
+    "supportLevels": "Puntos de apoyo: Exp. para el siguiente punto"
+  },
+  "offsetColumns": {
+    "territoryKey": "Clave de territorio",
+    "dataOffset": "Desplazamiento de datos",
+    "size": "Tamaño"
+  },
+  "cells": {
+    "level": "{points}: {exp} EXP"
+  },
+  "meta": {
+    "count": "{count} territorios"
+  }
+}

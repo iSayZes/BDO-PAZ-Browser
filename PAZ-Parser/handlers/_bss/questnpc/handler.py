@@ -9,7 +9,8 @@ from _common.character import character_name
 from _common.html import Column, e, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.pa_text import pa_cell, pa_fields
-from _common.quest.dialog import dialog_cell, dialog_key, dialog_name
+from _common.quest.dialog import dialog_cell, dialog_name
+from _common.quest.dialog_key import dialog_key
 from _common.quest.quest import quest_title_tagged
 from .parser import QuestNpcRecord, parse_quest_npc_records
 

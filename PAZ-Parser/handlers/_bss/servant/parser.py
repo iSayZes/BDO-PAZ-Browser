@@ -5,20 +5,25 @@
 A row holds the Korean dev name, servant kind, tier, grade, coat colors,
 breeding count, lifespan, prices, flags and two u8 lists of
 `vehicleskill.dbss` keys (the skills the servant starts with, and the
-stallion skills). Layout 2 in docs/file-formats/bss/servant_bss.md.
+stallion skills). The two character IDs a row starts with are u32 in Layout 3
+(client 3561 on) and u16 in Layout 2. Layouts in
+docs/file-formats/bss/servant_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
 
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.record_reader import RecordReader
 
 
 FILE_NAME = "servant.bss"
 
+LAYOUTS = character_key_layouts(3, first_client=2794)
+
 _COUNT = struct.Struct("<I")
-_IDS = struct.Struct("<HH")
 # u8 servant_kind | u8 servant_kind_sub | u16 tier | u16 grade | u16 color1..3
 # | u8 mating_count | u32 lifespan | i64 base_price | i64 price_per_level
 # | u8 is_male | u8 is_display_gender | u8 servant_main_model
@@ -50,55 +55,67 @@ _BODY_FIELDS = (
     "basic_learn_skill_count",
 )
 assert len(_BODY_FIELDS) == len(_BODY.format) - 1
-# bytes[5] unknown | u32 reward_money_percent | u8 is_only_pcroom | u32 stallion_skill_count
-_MIDDLE = struct.Struct("<5sIBI")
-# u8 can_mix | u8 can_mating | bytes[2] unknown
-_TAIL = struct.Struct("<BB2s")
+# A u8 and a counted u8 list after the basic skills, 0 and empty so far:
+# u8 unknown | u32 count
+_UNKNOWN_LIST_HEAD = struct.Struct("<BI")
+# u32 reward_money_percent | u8 is_only_pcroom | u32 stallion_skill_count
+_MIDDLE = struct.Struct("<IBI")
+# u8 can_mix | u8 can_mating | u8 is_hide_equip | u8 servant_tier_upgrade
+_TAIL = struct.Struct("<4B")
 
 
-def _skill_keys(reader: RecordReader, count: int) -> list[int]:
+def _u8_list(reader: RecordReader, count: int) -> list[int]:
     return list(reader.unpack(struct.Struct(f"<{count}B")))
 
 
-def _parse_row(reader: RecordReader, index: int) -> dict:
-    character_id, character_id_dup = reader.unpack(_IDS)
+def _parse_row(reader: RecordReader, ids: struct.Struct, index: int) -> dict:
+    character_id, character_id_dup = reader.unpack(ids)
     if character_id_dup != character_id:
         raise ValueError(
-            f"{FILE_NAME} row {index} at 0x{reader.pos - _IDS.size:X} repeats "
+            f"{FILE_NAME} row {index} at 0x{reader.pos - ids.size:X} repeats "
             f"character {character_id_dup}, expected {character_id}"
         )
     name_kr = reader.text(wide=True)
     body = dict(zip(_BODY_FIELDS, reader.unpack(_BODY), strict=True))
-    basic_keys = _skill_keys(reader, body["basic_learn_skill_count"])
-    unknown_basic_00, reward_money_percent, is_only_pcroom, stallion_count = reader.unpack(_MIDDLE)
-    stallion_keys = _skill_keys(reader, stallion_count)
-    can_mix, can_mating, unknown_stallion_02 = reader.unpack(_TAIL)
+    basic_keys = _u8_list(reader, body["basic_learn_skill_count"])
+    unknown_basic_00, unknown_basic_01 = reader.unpack(_UNKNOWN_LIST_HEAD)
+    unknown_basic_05 = _u8_list(reader, unknown_basic_01)
+    reward_money_percent, is_only_pcroom, stallion_count = reader.unpack(_MIDDLE)
+    stallion_keys = _u8_list(reader, stallion_count)
+    can_mix, can_mating, is_hide_equip, servant_tier_upgrade = reader.unpack(_TAIL)
     return {
         "character_id": character_id,
         "name_kr": name_kr,
         **body,
         "basic_learn_skill_keys": basic_keys,
-        "unknown_basic_learn_skill_keys_00": unknown_basic_00.hex(),
+        "unknown_basic_learn_skill_keys_00": unknown_basic_00,
+        "unknown_basic_learn_skill_keys_01": unknown_basic_01,
+        "unknown_basic_learn_skill_keys_05": unknown_basic_05,
         "reward_money_percent": reward_money_percent,
         "is_only_pcroom": is_only_pcroom,
         "stallion_skill_count": stallion_count,
         "stallion_skill_keys": stallion_keys,
         "can_mix": can_mix,
         "can_mating": can_mating,
-        "unknown_stallion_skill_keys_02": unknown_stallion_02.hex(),
+        "is_hide_equip": is_hide_equip,
+        "servant_tier_upgrade": servant_tier_upgrade,
     }
 
 
 def parse_servant_records(data: bytes) -> list[dict]:
-    """Every row in file order.
+    """Every row in file order, read with the first layout, in client order, that fits.
 
-    Raises ValueError when a row runs past the file, a row's
-    `character_id_dup` differs from its `character_id`, or bytes follow the
-    last declared row.
+    Raises ValueError, naming where each layout broke, when none fits: a row
+    runs past the file, a row's `character_id_dup` differs from its
+    `character_id`, or bytes follow the last declared row.
     """
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_rows(data, struct.Struct(f"<2{layout.code}")))
+
+
+def _parse_rows(data: bytes, ids: struct.Struct) -> list[dict]:
     reader = RecordReader(data, 0, len(data), FILE_NAME)
     (count,) = reader.unpack(_COUNT)
-    records = [_parse_row(reader, index) for index in range(count)]
+    records = [_parse_row(reader, ids, index) for index in range(count)]
     if not reader.at_end():
         raise ValueError(f"{FILE_NAME}: {reader.remaining():,} bytes follow row {count}")
     return records

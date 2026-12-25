@@ -21,16 +21,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File            | Bytes  | Records                               | Row bytes |
 | ------ | -------------- | --------------- | ------ | ------------------------------------- | --------- |
-| 1      | 1594 and later | `selectbox.bss` | 51,612 | 2,060 Entry, 2,015 Type List, 403 Box | 21        |
+| 1      | 1594 and later | `selectbox.bss` | 52,194 | 2,082 Entry, 2,045 Type List, 409 Box | 21        |
 
 | Layout | File            | Known             | Unknown    |
 | ------ | --------------- | ----------------- | ---------- |
-| 1      | `selectbox.bss` | 51,612 B (100.0%) | 0 B (0.0%) |
+| 1      | `selectbox.bss` | 52,194 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 1             | `0b8af83161ed`  |
+| 3537   | Layout 1             | `0b8af83161ed`  |
 | 3483   | Layout 1             | `0b8af83161ed`  |
 | 3482   | Layout 1             | `0b8af83161ed`  |
 | 3474   | Layout 1             | `0b8af83161ed`  |

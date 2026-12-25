@@ -1,23 +1,25 @@
 """Check the format docs, and fit their layouts to the game files of a PAZ folder.
 
-    python check_docs.py --staged             # the docs in the commit (the pre-commit hook)
-    python check_docs.py --all                # every doc in the layout format
-    python check_docs.py buffsimply_bss.md    # named docs
-    python check_docs.py --all --paz-folder D:/old/Paz --client 3401
-    python check_docs.py --all --version 2107  # one of my test clients, in whichever region folder holds it
-    python check_docs.py --all --version all   # the live client, then every test client, newest first
-    python check_docs.py --all --version all --from 2063  # resume a stopped run at client 2063 and go on to older ones
-    python check_docs.py --all --version 2107 --jobs 4     # four worker processes instead of sixteen
-    python check_docs.py --all --version all --recheck     # read every client again, also those checked before
+    python check_docs.py --staged                         # the docs in the commit (the pre-commit hook)
+    python check_docs.py --files all                      # every doc, on the installed game only
+    python check_docs.py --files buffsimply_bss.md,quest_dbss.md
+    python check_docs.py --files all --versions 3537      # one of my test clients, in whichever region folder holds it
+    python check_docs.py --files all --versions live,3537,3483
+    python check_docs.py --files all --versions all       # the installed game, then every test client, newest first
+    python check_docs.py --files all --versions all --from 2063  # resume a stopped run at client 2063 and go on to older ones
+    python check_docs.py --files all --versions 2107 --jobs 4    # four worker processes instead of sixteen
+    python check_docs.py --files all --versions all --recheck    # read every client again, also those checked before
+    python check_docs.py --files all --paz-folder D:/old/Paz --client 3401
 
-Without --paz-folder or --version the check reads the PAZ folder last opened
-in the app, the live client. It writes each doc's `## Versions` section and exits 1 when
+`--files` and `--versions` take lists with commas or spaces. Without
+--versions or --paz-folder the check reads only the PAZ folder last opened in
+the app, the installed game. It writes each doc's `## Versions` section and exits 1 when
 it changed one, so the hook stops the commit for a review. A staged or named
 doc not in the layout format yet is listed as skipped and never stops it.
 Several docs are checked on worker processes, sixteen (fewer on a smaller machine) unless --jobs says otherwise.
 A client a doc's Versions already lists, read against the same layouts, is skipped;
 --recheck reads it again (after a change to the walk, for one client or with
---version all for every one).
+--versions all for every one).
 See "Versions" in docs/format-docs.md.
 """
 
@@ -69,10 +71,13 @@ _UNNUMBERED_CLIENT = 1
 # My test clients: a folder per region (NAEU), in it one folder per official build named by its client number,
 # with the archives in <region>/<client>/Paz.
 TEST_CLIENTS = Path("F:/BDO Projects/_TestClient")
-ALL_VERSIONS = "all"
+ALL = "all"
+LIVE = "live"
+# The options as they were named before --files and --versions.
+OLD_OPTIONS = {"--all": "--files all", "--version": "--versions"}
 GAME_PROCESS = "BlackDesert64.exe"
 # Worker processes by default: half the 32 threads of my machine. With all 32 busy for a whole
-# --version all sweep its CPU crashed; 16 ran a sweep fine.
+# --versions all sweep its CPU crashed; 16 ran a sweep fine.
 DEFAULT_JOBS = min(16, os.cpu_count() or 1)
 # A run on worker processes writes the docs this often, at the end and when it stops: a write per doc per
 # client is 250,000 writes for a sweep over every test client, each one a chance to meet a virus scanner.
@@ -113,7 +118,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     pending = PendingDocs()
     is_stopped = False
     try:
-        is_stopped = _check_clients(docs, rows, _each_client(args), args, pool, pending)
+        is_stopped = _check_clients(docs, rows, _each_client(args, len(docs)), args, pool, pending)
     except CheckError as error:
         print(f"check_docs: {error}", file=sys.stderr)
         return 1
@@ -262,20 +267,27 @@ def _worker_client(source: PazSource) -> Client:
 
 
 def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Check the format docs and fit them to the game files.")
-    which = parser.add_mutually_exclusive_group(required=True)
+    argv = sys.argv[1:] if argv is None else argv
+    # Without allow_abbrev=False argparse would read the old --version as --versions.
+    parser = argparse.ArgumentParser(description="Check the format docs and fit them to the game files.", allow_abbrev=False)
+    for old, new in OLD_OPTIONS.items():
+        if any(arg.split("=")[0] == old for arg in argv):
+            parser.error(f"{old} is now {new}")
+    which = parser.add_mutually_exclusive_group()
     which.add_argument("--staged", action="store_true", help="The docs staged for commit")
-    which.add_argument("--all", action="store_true", help="Every doc in the layout format")
-    which.add_argument("docs", nargs="*", default=[], help="Doc file names, e.g. buffsimply_bss.md")
+    which.add_argument("--files", nargs="+", metavar="DOC", help=f"Doc file names, e.g. buffsimply_bss.md,quest_dbss.md, or {ALL} for every doc in the layout format")
+    parser.add_argument("loose", nargs="*", help=argparse.SUPPRESS)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--paz-folder", help="A PAZ folder other than the one last opened in the app")
     source.add_argument(
-        "--version", help=f"A test client in {TEST_CLIENTS} by its client number, or {ALL_VERSIONS} for the live client and then every one"
+        "--versions", nargs="+", metavar="CLIENT",
+        help=f"Test clients in {TEST_CLIENTS} by client number, e.g. 3561,3537, {LIVE} for the installed game, "
+        f"or {ALL} for the installed game and every test client (default: {LIVE})",
     )
     source.add_argument("--docs-only", action="store_true", help="Skip the game files")
     parser.add_argument("--client", type=int, help="The client number of --paz-folder, when its .meta does not hold it")
-    parser.add_argument("--from", dest="first", type=int, help=f"With --version {ALL_VERSIONS}: start at this client number and go on to older ones, to resume a stopped run")
-    parser.add_argument("--to", dest="last", type=int, help=f"With --version {ALL_VERSIONS}: stop after this client number, the oldest one checked")
+    parser.add_argument("--from", dest="first", type=int, help=f"With --versions {ALL}: start at this client number and go on to older ones, to resume a stopped run")
+    parser.add_argument("--to", dest="last", type=int, help=f"With --versions {ALL}: stop after this client number, the oldest one checked")
     parser.add_argument("--no-write", action="store_true", help="Report which layout fits; leave Versions as they are")
     parser.add_argument(
         "--recheck", action="store_true", help="Read the clients again that a doc's Versions already list against the same layouts"
@@ -284,11 +296,20 @@ def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
         "--jobs", type=int, default=DEFAULT_JOBS, help=f"Worker processes for the doc checks; 1 checks them here (default: {DEFAULT_JOBS})"
     )
     args = parser.parse_args(argv)
+    if args.loose:
+        parser.error(f"name the docs with --files, e.g. --files {','.join(args.loose)}")
+    if not args.staged and args.files is None:
+        parser.error("pass --files or --staged")
+    args.files = _listed(parser, "--files", args.files)
+    args.versions = _listed(parser, "--versions", args.versions)
+    unknown = [version for version in args.versions or [] if version not in (ALL, LIVE) and not version.isdigit()]
+    if unknown:
+        parser.error(f"--versions takes client numbers, {LIVE} or {ALL}, not {', '.join(unknown)}")
     if args.client is not None and not args.paz_folder:
         parser.error("--client needs --paz-folder")
     for flag, value in (("--from", args.first), ("--to", args.last)):
-        if value is not None and args.version != ALL_VERSIONS:
-            parser.error(f"{flag} needs --version {ALL_VERSIONS}")
+        if value is not None and args.versions != [ALL]:
+            parser.error(f"{flag} needs --versions {ALL}")
     if args.first is not None and args.last is not None and args.last > args.first:
         parser.error("--to names an older client than --from")
     if args.jobs < 1:
@@ -296,42 +317,84 @@ def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
     return args
 
 
+def _listed(parser: argparse.ArgumentParser, flag: str, values: Sequence[str] | None) -> list[str] | None:
+    """`values` split at their commas, each entry once; None when the option is not given."""
+    if values is None:
+        return None
+    entries = list(dict.fromkeys(entry for value in values for entry in value.split(",") if entry))
+    if not entries:
+        parser.error(f"{flag} is empty")
+    if ALL in entries and len(entries) > 1:
+        parser.error(f"{flag} takes {ALL} or a list, not both")
+    return entries
+
+
 def _docs(args: argparse.Namespace) -> list[Path]:
-    if args.all:
+    if args.files == [ALL]:
         return list(converted_docs(DOCS_DIR))
     if args.staged:
         staged = _git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "--", "docs/file-formats/*.md")
         return [ROOT / name for name in staged if not Path(name).name.startswith(TEMPLATE_PREFIX)]
-    paths = [doc_path(DOCS_DIR, Path(name).name) for name in args.docs]
+    paths = [doc_path(DOCS_DIR, Path(name).name) for name in args.files]
     missing = [path.name for path in paths if not path.is_file()]
     if missing:
         raise CheckError(f"no such doc: {', '.join(missing)}")
     return paths
 
 
-def _each_client(args: argparse.Namespace) -> Iterator[PazSource | None]:
-    """The clients to check, opened one at a time: the test clients `--version` names, or the one other folder.
+def _each_client(args: argparse.Namespace, doc_count: int) -> Iterator[PazSource | None]:
+    """The clients to check, opened one at a time: those `--versions` names, or the installed game or other folder.
 
-    `--version all` goes newest first and starts with the live client, unless the game is running, a test
+    `--versions all` goes newest first and starts with the installed game, unless the game is running, a test
     client has its number or it is outside `--from` / `--to`. Sizes come from the newest client of a layout,
     so after a layout renumber each stale size row is dropped before an older client's row could merge into it.
     """
-    if args.version is None:
-        yield _source(args.paz_folder, args.client, args.docs_only)
+    if args.versions is None:
+        source = _source(args.paz_folder, args.client, args.docs_only)
+        if source is not None and not args.paz_folder:
+            print(f"check_docs: checking {doc_count} docs on client {source.number} (installed game)", file=sys.stderr)
+        yield source
         return
-    folders = client_folders(TEST_CLIENTS, args.version, args.first, args.last)
-    if args.version == ALL_VERSIONS:
-        yield from _live_client({number for number, _ in folders}, args.first, args.last)
+    if args.versions != [ALL]:
+        for source in _named_clients(args.versions):
+            print(f"check_docs: checking {doc_count} docs on client {source.number} ({source.root})", file=sys.stderr)
+            yield source
+        return
+    folders = client_folders(TEST_CLIENTS, None, args.first, args.last)
+    yield from _live_client({number for number, _ in folders}, args.first, args.last)
     for number, paz in folders:
-        meta = _meta_client(paz)
-        if meta != number:
-            message = f"{paz.parent.name}: its .meta says client {meta}, not {number}"
-            if args.version != ALL_VERSIONS:
-                raise CheckError(message)
-            print(f"check_docs: skipped {message}", file=sys.stderr)
+        wrong = _wrong_number(number, paz)
+        if wrong:
+            print(f"check_docs: skipped {wrong}", file=sys.stderr)
             continue
         print(f"check_docs: client {number} ({paz})", file=sys.stderr)
         yield PazSource(str(paz), number)
+
+
+def _named_clients(versions: Sequence[str]) -> list[PazSource]:
+    """The clients of a `--versions` list, newest first; one that is missing stops the run before the first check."""
+    numbers = [int(version) for version in versions if version != LIVE]
+    folders = client_folders(TEST_CLIENTS, numbers) if numbers else []
+    for number, paz in folders:
+        wrong = _wrong_number(number, paz)
+        if wrong:
+            raise CheckError(wrong)
+    sources = [PazSource(str(paz), number) for number, paz in folders]
+    if LIVE in versions:
+        live = _source(None, None, False)
+        if live is None:
+            raise CheckError(f"--versions {LIVE} needs a PAZ folder opened in the app")
+        if live.number in numbers:
+            print(f"check_docs: skipped the live client, test client {live.number} has its number", file=sys.stderr)
+        else:
+            sources.append(live)
+    return sorted(sources, key=lambda source: -source.number)
+
+
+def _wrong_number(number: int, paz: Path) -> str | None:
+    """What is wrong when the .meta of test client `number` holds another client, else None."""
+    meta = _meta_client(paz)
+    return None if meta == number else f"{paz.parent.name}: its .meta says client {meta}, not {number}"
 
 
 def _live_client(test_clients: set[int], first: int | None, last: int | None) -> Iterator[PazSource]:
@@ -370,23 +433,23 @@ def _is_game_running() -> bool:
     return GAME_PROCESS.lower() in done.stdout.lower()
 
 
-def client_folders(root: Path, version: str, first: int | None = None, last: int | None = None) -> list[tuple[int, Path]]:
-    """The `<region>/<client>/Paz` folders under `root`: every client of every region for `all`, newest first, or `version`'s.
+def client_folders(
+    root: Path, numbers: Sequence[int] | None, first: int | None = None, last: int | None = None
+) -> list[tuple[int, Path]]:
+    """The `<region>/<client>/Paz` folders under `root`, newest first: those of `numbers`, or for None every client of every region.
 
-    `first` drops the `all` folders newer than that client, `last` the ones older than it.
+    With None, `first` drops the folders newer than that client, `last` the ones older than it.
     """
     found = _region_clients(root)
-    if version == ALL_VERSIONS:
+    if numbers is None:
         found = [(number, paz) for number, paz in found if _in_range(number, first, last)]
         if not found:
             raise CheckError(f"no <region>/<client>/Paz folder in {root}{_range_text(first, last)}")
         return found[::-1]
-    if not version.isdigit():
-        raise CheckError(f"--version takes a client number or {ALL_VERSIONS}, not {version}")
-    wanted = [(number, paz) for number, paz in found if number == int(version)]
-    if not wanted:
-        raise CheckError(f"no test client {version} in a region folder of {root}")
-    return wanted
+    missing = sorted(set(numbers) - {number for number, _ in found}, reverse=True)
+    if missing:
+        raise CheckError(f"no test client {', '.join(map(str, missing))} in a region folder of {root} ({LIVE} is the installed game)")
+    return [(number, paz) for number, paz in found if number in numbers][::-1]
 
 
 def _in_range(number: int, first: int | None, last: int | None) -> bool:
@@ -462,9 +525,12 @@ def _open_client(source: PazSource, quiet: bool = False) -> Client:
     """
     from cli.errors import CliError
     from cli.game_files import GameFiles
+    from paz.bdo_meta_reader import read_meta_file_names
+    from paz.bdo_paz_extract import find_single_meta_file
     from paz.bdo_payload_cache import clear_payload_cache
 
     opened: list[GameFiles] = []
+    listed: list[frozenset[str]] = []
 
     def read_file(name: str) -> bytes | None:
         if name.lower() == PAZ_INDEX_FILE:
@@ -482,7 +548,17 @@ def _open_client(source: PazSource, quiet: bool = False) -> Client:
         except CliError as error:
             raise UnreadableFile(str(error)) from error
 
-    return Client(source.number, read_file)
+    def lists_file(name: str) -> bool:
+        if not listed:
+            try:
+                listed.append(read_meta_file_names(find_single_meta_file(Path(source.root))))
+            except (OSError, ValueError) as error:
+                raise CheckError(f"cannot read the file list of {source.root}: {error}") from error
+        # By file name alone, as most docs name their files. A path whose name another folder
+        # holds too counts as listed, so the client stays unchecked instead of reading No file.
+        return name.rsplit("/", 1)[-1].lower() in listed[0]
+
+    return Client(source.number, read_file, lists_file)
 
 
 def _warn_parser_without_doc() -> None:

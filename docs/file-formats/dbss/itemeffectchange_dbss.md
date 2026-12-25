@@ -16,15 +16,15 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes   | Records                          | Row bytes               |
 | ------ | -------------- | ----------------------------- | ------- | -------------------------------- | ----------------------- |
-| 2      | 3387 and later | `itemeffectchange.dbss`       | 385,623 | 6,141 Entry, 596 Group           | 57 to 78, 62 on average |
-| 2      | 3387 and later | `itemeffectchangeoffset.dbss` | 78,464  | 6,141 Index Row, 596 Index Group | 12                      |
+| 2      | 3387 and later | `itemeffectchange.dbss`       | 387,607 | 6,173 Entry, 598 Group           | 57 to 78, 62 on average |
+| 2      | 3387 and later | `itemeffectchangeoffset.dbss` | 78,864  | 6,173 Index Row, 598 Index Group | 12                      |
 | 1      | 1276 to 3381   | `itemeffectchange.dbss`       | 365,245 | 6,009 Entry, 584 Group           | 55 to 76, 60 on average |
 | 1      | 1276 to 3381   | `itemeffectchangeoffset.dbss` | 75,616  | 6,009 Index Row, 584 Index Group | 12                      |
 
 | Layout | File                          | Known              | Unknown    |
 | ------ | ----------------------------- | ------------------ | ---------- |
-| 2      | `itemeffectchange.dbss`       | 385,623 B (100.0%) | 0 B (0.0%) |
-| 2      | `itemeffectchangeoffset.dbss` | 78,464 B (100.0%)  | 0 B (0.0%) |
+| 2      | `itemeffectchange.dbss`       | 387,607 B (100.0%) | 0 B (0.0%) |
+| 2      | `itemeffectchangeoffset.dbss` | 78,864 B (100.0%)  | 0 B (0.0%) |
 | 1      | `itemeffectchange.dbss`       | 365,245 B (100.0%) | 0 B (0.0%) |
 | 1      | `itemeffectchangeoffset.dbss` | 75,616 B (100.0%)  | 0 B (0.0%) |
 
@@ -32,6 +32,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3561   | Layout 2 | `a7e2d31efc31`  |
+| 3537   | Layout 2 | `a7e2d31efc31`  |
 | 3483   | Layout 2 | `a7e2d31efc31`  |
 | 3482   | Layout 2 | `a7e2d31efc31`  |
 | 3474   | Layout 2 | `a7e2d31efc31`  |
@@ -650,7 +652,8 @@ class entries the class type matches the class folder of the group's level
 `0` model (class type `0` and `1_pc/1_phm/`, for one). Mesh `336000` is worn
 by Blackstar Longsword (715001) and three more items. The `MESH_KEY_ITEMS`
 lookup index turns the list around, and the Items column shows the items of
-each entry's mesh.
+each entry's mesh. `itemenchant.dbss` Layout 1 (clients 1754 to 1784) has
+no class entries, so the index and the Items column are empty there.
 
 ## Notes
 

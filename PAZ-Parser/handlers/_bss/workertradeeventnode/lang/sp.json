@@ -1,0 +1,10 @@
+{
+  "columns": {
+    "nodeKey": "Clave del nodo",
+    "node": "Nodo",
+    "events": "Eventos"
+  },
+  "meta": {
+    "count": "{count} nodos con eventos comerciales"
+  }
+}

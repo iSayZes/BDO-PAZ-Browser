@@ -63,13 +63,14 @@ def test_every_key_has_a_character_row(player_result: HandlerResult) -> None:
     assert all(r["has_character_row"] for r in player_result.records)
 
 
-def _file(keys: list[int]) -> bytes:
-    body = b"PABR" + struct.pack(f"<I{len(keys)}H", len(keys), *keys)
+def _file(keys: list[int], code: str = "I") -> bytes:
+    body = b"PABR" + struct.pack(f"<I{len(keys)}{code}", len(keys), *keys)
     return body + struct.pack("<III", 0, len(body), 0)
 
 
-def test_parse_reads_the_keys_before_the_string_table() -> None:
-    assert parse_playercharacterstatic_records(_file([1, 2, 31])) == [
+@pytest.mark.parametrize("code", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parse_reads_the_keys_before_the_string_table(code: str) -> None:
+    assert parse_playercharacterstatic_records(_file([1, 2, 31], code)) == [
         {"character_key": 1},
         {"character_key": 2},
         {"character_key": 31},

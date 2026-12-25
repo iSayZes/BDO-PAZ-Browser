@@ -25,7 +25,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records                                                                                                | Row bytes              |
 | ------ | -------------- | ------------------------- | ------- | ------------------------------------------------------------------------------------------------------ | ---------------------- |
-| 39     | 3381 and later | `pcactionpackagename.bss` | 548,981 | 11,640 Package Cell, 5,444 Vehicle Row, 11,543 Equip Vehicle List, 97 Class Block, 3 Class Package Row | 8                      |
+| 40     | 3561 and later | `pcactionpackagename.bss` | 553,681 | 11,737 Package Cell, 5,489 Vehicle Row, 11,640 Equip Vehicle List, 97 Class Block, 3 Class Package Row | 8                      |
+| 39     | 3381 to 3537   | `pcactionpackagename.bss` | 552,517 | 11,640 Package Cell, 5,489 Vehicle Row, 11,543 Equip Vehicle List, 97 Class Block, 3 Class Package Row | 8                      |
 | 38     | 3177 to 3373   | `pcactionpackagename.bss` | 510,912 | 10,440 Package Cell, 4,579 Vehicle Row, 10,353 Equip Vehicle List, 87 Class Block, 3 Class Package Row | 8                      |
 | 37     | 3012 to 3169   | `pcactionpackagename.bss` | 509,578 | 10,353 Package Cell, 4,645 Vehicle Row, 10,266 Equip Vehicle List, 87 Class Block, 3 Class Package Row | 8                      |
 | 36     | 2825 to 3002   | `pcactionpackagename.bss` | 507,443 | 10,179 Package Cell, 4,645 Vehicle Row, 10,092 Equip Vehicle List, 87 Class Block, 2 Class Package Row | 8                      |
@@ -67,7 +68,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                      | Known              | Unknown    |
 | ------ | ------------------------- | ------------------ | ---------- |
-| 39     | `pcactionpackagename.bss` | 548,977 B (100.0%) | 4 B (0.0%) |
+| 40     | `pcactionpackagename.bss` | 553,677 B (100.0%) | 4 B (0.0%) |
+| 39     | `pcactionpackagename.bss` | 552,513 B (100.0%) | 4 B (0.0%) |
 | 38     | `pcactionpackagename.bss` | 510,908 B (100.0%) | 4 B (0.0%) |
 | 37     | `pcactionpackagename.bss` | 509,574 B (100.0%) | 4 B (0.0%) |
 | 36     | `pcactionpackagename.bss` | 507,439 B (100.0%) | 4 B (0.0%) |
@@ -111,6 +113,8 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3561   | Layout 40            | `c7c8b8490452`  |
+| 3537   | Layout 39            | `c7c8b8490452`  |
 | 3483   | Layout 39            | `9ad54715ef01`  |
 | 3482   | Layout 39            | `9ad54715ef01`  |
 | 3474   | Layout 39            | `9ad54715ef01`  |
@@ -609,6 +613,7 @@ the layouts differ only in these:
 
 | Layout | Storage                   | Class types | Equip types | Vehicle types | Cutscene cell | Class package list |
 | ------ | ------------------------- | ----------- | ----------- | ------------- | ------------- | ------------------ |
+| 40     | Class blocks              | 97          | 120         | by name       | yes           | yes                |
 | 39     | Class blocks              | 97          | 119         | by name       | yes           | yes                |
 | 38     | Class blocks              | 87          | 119         | by name       | yes           | yes                |
 | 37     | Class blocks              | 87          | 118         | by name       | yes           | yes                |
@@ -664,7 +669,7 @@ from 435 to 829 is the first cell of a class row: the Warrior's (class type
 is a layout of its own here. An older layout lists only the structures that
 differ from the next newer one.
 
-## Layout 39
+## Layout 40
 
 ### File Layout
 
@@ -678,19 +683,19 @@ differ from the next newer one.
 | `string_table+0x00`           | u32                                             | string_table_start          | Offset of `string_count`, where `unknown_class_packages` ends              |
 | `string_table+0x04`           | u32                                             | zero                        | Always `0`                                                                 |
 
-97 class types and 119 equip types (`0` to `118`, the `equip_type` range of
-[`itemenchant.dbss`](../dbss/itemenchant_dbss.md#equip_type)); see
-[Block Counts](#block-counts). Walking 97 blocks and the list ends exactly
+97 class types and 120 equip types (`0` to `119`), see
+[Block Counts](#block-counts). On client 3561 no class has a package for
+equip types `117` to `119`. Walking 97 blocks and the list ends exactly
 at `string_table_start`.
 
-### Class Block (variable: 964 bytes + vehicle rows)
+### Class Block (variable: 972 bytes + vehicle rows)
 
 | Offset                         | Type                         | Field                   | Notes                                                                  |
 | ------------------------------ | ---------------------------- | ----------------------- | ---------------------------------------------------------------------- |
-| `+0x00`                        | Package Cell[119]            | weapon_packages         | One cell per equip type; see [Equip Types](#equip-types)               |
-| `+0x3B8`                       | u32                          | vehicle_count           | `0`, `66`, `137`, `140` or `141` (client 3483)                         |
-| `+0x3BC`                       | Vehicle Row[vehicle_count]   | vehicle_packages        | One row per vehicle type name                                          |
-| `vehicle_packages+0x00`        | Equip Vehicle List[119]      | vehicle_weapon_packages | One list per equip type: the package on a vehicle with that weapon     |
+| `+0x00`                        | Package Cell[120]            | weapon_packages         | One cell per equip type; see [Equip Types](#equip-types)               |
+| `+0x3C0`                       | u32                          | vehicle_count           | `0`, `66`, `137`, `140` or `141` (client 3483)                         |
+| `+0x3C4`                       | Vehicle Row[vehicle_count]   | vehicle_packages        | One row per vehicle type name                                          |
+| `vehicle_packages+0x00`        | Equip Vehicle List[120]      | vehicle_weapon_packages | One list per equip type: the package on a vehicle with that weapon     |
 | `vehicle_weapon_packages+0x00` | Package Cell                 | cutscene_package        | The class's cutscene package, such as `pc/cutscene/fighteraction_cutscene` |
 
 ### Package Cell (8 bytes)
@@ -734,6 +739,22 @@ The string table has the shape `manufacture.bss` and `npcsimply.bss` use
 (`_common/pabr_strings.py`). Every string is narrow (`is_wide = 0`). The
 package paths are lower case; the vehicle type names keep their case
 (`FrigateShip`). Index `2` is the empty string on clients 1784 and 3483.
+
+## Layout 39
+
+97 class types and 119 equip types (`0` to `118`, the `equip_type` range of
+[`itemenchant.dbss`](../dbss/itemenchant_dbss.md#equip_type) on client 3483),
+with the class package list.
+
+### Class Block (variable: 964 bytes + vehicle rows)
+
+| Offset                         | Type                       | Field                   | Notes                                 |
+| ------------------------------ | -------------------------- | ----------------------- | ------------------------------------- |
+| `+0x00`                        | Package Cell[119]          | weapon_packages         | One cell per equip type, `0` to `118` |
+| `+0x3B8`                       | u32                        | vehicle_count           |                                       |
+| `+0x3BC`                       | Vehicle Row[vehicle_count] | vehicle_packages        |                                       |
+| `vehicle_packages+0x00`        | Equip Vehicle List[119]    | vehicle_weapon_packages |                                       |
+| `vehicle_weapon_packages+0x00` | Package Cell               | cutscene_package        |                                       |
 
 ## Layout 38
 

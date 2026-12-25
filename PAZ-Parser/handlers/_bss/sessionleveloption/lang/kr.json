@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "sessionLevel": "세션 레벨",
+    "rankPointRate": "랭크 점수 추가 비율",
+    "enterRate": "입장 비율",
+    "enterRatio": "입장 비중",
+    "minPlayers": "최소 인원",
+    "rankPointRateDuo": "랭크 점수 추가 비율 (듀오)",
+    "enterRatioDuo": "입장 비중 (듀오)",
+    "minPlayersDuo": "최소 인원 (듀오)"
+  },
+  "meta": {
+    "count": "세션 레벨 {count}개"
+  }
+}

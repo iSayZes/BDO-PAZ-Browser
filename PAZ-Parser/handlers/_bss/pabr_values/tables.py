@@ -46,6 +46,7 @@ from .rosewar_tables import ROSE_WAR_TABLES
 from .scene_tables import SCENE_TABLES
 from .server_tables import SERVER_TABLES
 from .servant_tables import SERVANT_TABLES
+from .shadowarena_tables import SHADOW_ARENA_TABLES
 from .siege_tables import SIEGE_TABLES
 from .siegeobject_tables import SIEGE_OBJECT_TABLES
 from .siegeoption_tables import SIEGE_OPTION_TABLES
@@ -289,4 +290,5 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *SCENE_TABLES,
     *SIEGE_OPTION_TABLES,
     *WORKER_TRADE_TABLES,
+    *SHADOW_ARENA_TABLES,
 )

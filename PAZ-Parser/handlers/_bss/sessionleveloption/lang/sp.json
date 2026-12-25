@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "sessionLevel": "Nivel de sesión",
+    "rankPointRate": "Puntos de rango añadidos",
+    "enterRate": "Tasa de entrada",
+    "enterRatio": "Proporción de entrada",
+    "minPlayers": "Jugadores mín.",
+    "rankPointRateDuo": "Puntos de rango añadidos (Dúo)",
+    "enterRatioDuo": "Proporción de entrada (Dúo)",
+    "minPlayersDuo": "Jugadores mín. (Dúo)"
+  },
+  "meta": {
+    "count": "{count} niveles de sesión"
+  }
+}

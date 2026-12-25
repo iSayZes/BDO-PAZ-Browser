@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "attendanceKey": "Attendance Key",
+    "name": "Event",
+    "eventPeriod": "Event Period",
+    "startDate": "Start",
+    "attendanceEndDate": "Check-In End",
+    "rewards": "Daily Rewards"
+  },
+  "meta": {
+    "count": "{count} Shadow Arena attendance events"
+  }
+}

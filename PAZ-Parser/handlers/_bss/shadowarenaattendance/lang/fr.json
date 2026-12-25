@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "attendanceKey": "ID de présence",
+    "name": "Événement",
+    "eventPeriod": "Durée de l'événement",
+    "startDate": "Début",
+    "attendanceEndDate": "Fin des présences",
+    "rewards": "Récompenses quotidiennes"
+  },
+  "meta": {
+    "count": "{count} événements de présence du Théâtre sanguinaire"
+  }
+}

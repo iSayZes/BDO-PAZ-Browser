@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "sessionLevel": "Уровень сессии",
+    "rankPointRate": "Прибавка очков рейтинга",
+    "enterRate": "Доля входа",
+    "enterRatio": "Соотношение входа",
+    "minPlayers": "Мин. игроков",
+    "rankPointRateDuo": "Прибавка очков рейтинга (дуо)",
+    "enterRatioDuo": "Соотношение входа (дуо)",
+    "minPlayersDuo": "Мин. игроков (дуо)"
+  },
+  "meta": {
+    "count": "Уровней сессии: {count}"
+  }
+}

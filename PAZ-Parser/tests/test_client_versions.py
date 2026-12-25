@@ -43,6 +43,7 @@ from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
+from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
@@ -152,6 +153,7 @@ _HANDLER_LAYOUTS = {
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "regioninfo.bss": REGIONINFO_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
+    "sessionleveloption.bss": SESSIONLEVELOPTION_LAYOUTS,
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
     "workertradeevent.bss": WORKERTRADE_LAYOUTS,

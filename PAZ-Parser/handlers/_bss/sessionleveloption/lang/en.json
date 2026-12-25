@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "sessionLevel": "Session Level",
+    "rankPointRate": "Added Rank Point Rate",
+    "enterRate": "Enter Rate",
+    "enterRatio": "Enter Ratio",
+    "minPlayers": "Min Players",
+    "rankPointRateDuo": "Added Rank Point Rate (Duo)",
+    "enterRatioDuo": "Enter Ratio (Duo)",
+    "minPlayersDuo": "Min Players (Duo)"
+  },
+  "meta": {
+    "count": "{count} session levels"
+  }
+}

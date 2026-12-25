@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "sessionLevel": "Sitzungslevel",
+    "rankPointRate": "Zusätzliche Rangpunkte",
+    "enterRate": "Eintrittsrate",
+    "enterRatio": "Eintrittsverhältnis",
+    "minPlayers": "Min. Spieler",
+    "rankPointRateDuo": "Zusätzliche Rangpunkte (Duo)",
+    "enterRatioDuo": "Eintrittsverhältnis (Duo)",
+    "minPlayersDuo": "Min. Spieler (Duo)"
+  },
+  "meta": {
+    "count": "{count} Sitzungslevel"
+  }
+}

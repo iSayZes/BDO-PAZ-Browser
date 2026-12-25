@@ -181,6 +181,8 @@ from .servantmating.handler import ServantMatingBssHandler
 from .siege2024revivepositionstaticstatus.parser import (
     parse_revive_position_records as parse_siege2024_revive_positions,
 )
+from .sessionleveloption.handler import SessionLevelOptionBssHandler
+from .shadowarenaattendance.handler import ShadowArenaAttendanceBssHandler
 from .siegerewarddata.handler import SiegeRewardDataBssHandler
 from .siegeupgradedata.handler import SiegeUpgradeDataBssHandler
 from .skillexperiencemaxlevel.handler import SkillExperienceMaxLevelBssHandler
@@ -426,6 +428,8 @@ def register_bss_handlers() -> None:
         "siege2024revivepositionstaticstatus.bss", OceanSiegeRevivePositionBssHandler(parse_siege2024_revive_positions)
     )
     register_handler("majorsiegerewardstaticstatus.bss", MajorSiegeRewardBssHandler())
+    register_handler("sessionleveloption.bss", SessionLevelOptionBssHandler())
+    register_handler("shadowarenaattendance.bss", ShadowArenaAttendanceBssHandler())
     register_handler("siegerewarddata.bss", SiegeRewardDataBssHandler())
     register_handler("siegeupgradedata.bss", SiegeUpgradeDataBssHandler())
     register_handler("tax.bss", TaxBssHandler())

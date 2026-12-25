@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -18,7 +19,7 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.servant.parser import parse_servant_records
+from _bss.servant.parser import _BODY, parse_servant_records
 from _common.servant_kind import SERVANT_KIND_NAMES
 from _dbss.vehicleskill.parser import vehicle_skill_names_kr
 
@@ -32,6 +33,8 @@ _FLAGS = (
     "is_only_pcroom",
     "can_mix",
     "can_mating",
+    "is_hide_equip",
+    "servant_tier_upgrade",
 )
 
 CASE = HandlerCase(
@@ -71,11 +74,12 @@ CASE = HandlerCase(
                 "basic_learn_skill_keys",
                 "basic_learn_skills",
                 "unknown_basic_learn_skill_keys_00",
+                "unknown_basic_learn_skill_keys_01",
+                "unknown_basic_learn_skill_keys_05",
                 "reward_money_percent",
                 "stallion_skill_count",
                 "stallion_skill_keys",
                 "stallion_skills",
-                "unknown_stallion_skill_keys_02",
                 "has_character_row",
                 *_FLAGS,
             ],
@@ -145,6 +149,23 @@ def test_repeated_character_id_must_match() -> None:
     # u32 count 1, then character 1 repeated as 2.
     with pytest.raises(ValueError, match="repeats character 2, expected 1"):
         parse_servant_records(b"\x01\x00\x00\x00\x01\x00\x02\x00" + bytes(80))
+
+
+def test_the_list_after_the_basic_skills_moves_the_rest() -> None:
+    # The client files hold an empty list here, so only a built record shows its length counts.
+    record = (
+        struct.pack("<HHQ", 1, 1, 0) + bytes(_BODY.size)
+        + struct.pack("<BI2B", 1, 2, 7, 8)
+        + struct.pack("<IBI", 500_000, 1, 1) + bytes([3])
+        + bytes([1, 0, 1, 0])
+    )
+
+    (servant,) = parse_servant_records(struct.pack("<I", 1) + record)
+
+    assert servant["unknown_basic_learn_skill_keys_05"] == [7, 8]
+    assert (servant["reward_money_percent"], servant["stallion_skill_keys"]) == (500_000, [3])
+    assert (servant["can_mix"], servant["can_mating"]) == (1, 0)
+    assert (servant["is_hide_equip"], servant["servant_tier_upgrade"]) == (1, 0)
 
 
 def test_bytes_after_the_last_row_raise() -> None:

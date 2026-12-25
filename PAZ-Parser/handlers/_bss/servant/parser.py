@@ -50,13 +50,16 @@ _BODY_FIELDS = (
     "basic_learn_skill_count",
 )
 assert len(_BODY_FIELDS) == len(_BODY.format) - 1
-# bytes[5] unknown | u32 reward_money_percent | u8 is_only_pcroom | u32 stallion_skill_count
-_MIDDLE = struct.Struct("<5sIBI")
-# u8 can_mix | u8 can_mating | bytes[2] unknown
-_TAIL = struct.Struct("<BB2s")
+# A u8 and a counted u8 list after the basic skills, 0 and empty so far:
+# u8 unknown | u32 count
+_UNKNOWN_LIST_HEAD = struct.Struct("<BI")
+# u32 reward_money_percent | u8 is_only_pcroom | u32 stallion_skill_count
+_MIDDLE = struct.Struct("<IBI")
+# u8 can_mix | u8 can_mating | u8 is_hide_equip | u8 servant_tier_upgrade
+_TAIL = struct.Struct("<4B")
 
 
-def _skill_keys(reader: RecordReader, count: int) -> list[int]:
+def _u8_list(reader: RecordReader, count: int) -> list[int]:
     return list(reader.unpack(struct.Struct(f"<{count}B")))
 
 
@@ -69,23 +72,28 @@ def _parse_row(reader: RecordReader, index: int) -> dict:
         )
     name_kr = reader.text(wide=True)
     body = dict(zip(_BODY_FIELDS, reader.unpack(_BODY), strict=True))
-    basic_keys = _skill_keys(reader, body["basic_learn_skill_count"])
-    unknown_basic_00, reward_money_percent, is_only_pcroom, stallion_count = reader.unpack(_MIDDLE)
-    stallion_keys = _skill_keys(reader, stallion_count)
-    can_mix, can_mating, unknown_stallion_02 = reader.unpack(_TAIL)
+    basic_keys = _u8_list(reader, body["basic_learn_skill_count"])
+    unknown_basic_00, unknown_basic_01 = reader.unpack(_UNKNOWN_LIST_HEAD)
+    unknown_basic_05 = _u8_list(reader, unknown_basic_01)
+    reward_money_percent, is_only_pcroom, stallion_count = reader.unpack(_MIDDLE)
+    stallion_keys = _u8_list(reader, stallion_count)
+    can_mix, can_mating, is_hide_equip, servant_tier_upgrade = reader.unpack(_TAIL)
     return {
         "character_id": character_id,
         "name_kr": name_kr,
         **body,
         "basic_learn_skill_keys": basic_keys,
-        "unknown_basic_learn_skill_keys_00": unknown_basic_00.hex(),
+        "unknown_basic_learn_skill_keys_00": unknown_basic_00,
+        "unknown_basic_learn_skill_keys_01": unknown_basic_01,
+        "unknown_basic_learn_skill_keys_05": unknown_basic_05,
         "reward_money_percent": reward_money_percent,
         "is_only_pcroom": is_only_pcroom,
         "stallion_skill_count": stallion_count,
         "stallion_skill_keys": stallion_keys,
         "can_mix": can_mix,
         "can_mating": can_mating,
-        "unknown_stallion_skill_keys_02": unknown_stallion_02.hex(),
+        "is_hide_equip": is_hide_equip,
+        "servant_tier_upgrade": servant_tier_upgrade,
     }
 
 

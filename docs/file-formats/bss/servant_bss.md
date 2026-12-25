@@ -23,7 +23,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                 | Known            | Unknown        |
 | ------ | -------------------- | ---------------- | -------------- |
-| 2      | `servant.bss`        | 42,195 B (93.5%) | 2,933 B (6.5%) |
+| 2      | `servant.bss`        | 43,033 B (95.4%) | 2,095 B (4.6%) |
 | 1      | `servant.dbss`       | 37,902 B (93.4%) | 2,688 B (6.6%) |
 | 1      | `servantoffset.dbss` | 3,844 B (100.0%) | 0 B (0.0%)     |
 
@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3537   | Layout 2             | `a69988c7020a`  |
 | 3483   | Layout 2             | `10ad7530a2e1`  |
 | 3482   | Layout 2             | `10ad7530a2e1`  |
 | 3474   | Layout 2             | `10ad7530a2e1`  |
@@ -554,14 +555,17 @@ All multi-byte values are little-endian.
 | `name_kr+0x2D`                | u8                             | basic_learn_skill_max_count       | |
 | `name_kr+0x2E`                | u32                            | basic_learn_skill_count           | |
 | `name_kr+0x32`                | u8[basic_learn_skill_count]    | basic_learn_skill_keys            | `vehicleskill.dbss` keys |
-| `basic_learn_skill_keys+0x00` | bytes[5]                       | unknown_basic_learn_skill_keys_00 | `0` on every record (clients 1784 and 3474) |
-| `basic_learn_skill_keys+0x05` | u32                            | reward_money_percent              | 500,000 on every record (clients 1784 and 3474) |
-| `basic_learn_skill_keys+0x09` | u8                             | is_only_pcroom                    | 1 on 8 records (client 3474) |
-| `basic_learn_skill_keys+0x0A` | u32                            | stallion_skill_count              | |
-| `basic_learn_skill_keys+0x0E` | u8[stallion_skill_count]       | stallion_skill_keys               | `vehicleskill.dbss` keys: 3, 4, 8, 9, 10, 18 and 19 on client 3474 |
+| `basic_learn_skill_keys+0x00` | u8                             | unknown_basic_learn_skill_keys_00 | `0` on every record (clients 1784, 3474 and 3537), see Open Questions |
+| `basic_learn_skill_keys+0x01` | u32                            | unknown_basic_learn_skill_keys_01 | Count of the list after it, `0` on every record of the same clients |
+| `basic_learn_skill_keys+0x05` | u8[unknown_basic_learn_skill_keys_01] | unknown_basic_learn_skill_keys_05 | Empty on every record of the same clients |
+| `unknown_basic_learn_skill_keys_05+0x00` | u32                            | reward_money_percent              | 500,000 on every record (clients 1784 and 3474) |
+| `unknown_basic_learn_skill_keys_05+0x04` | u8                             | is_only_pcroom                    | 1 on 8 records (client 3474) |
+| `unknown_basic_learn_skill_keys_05+0x05` | u32                            | stallion_skill_count              | |
+| `unknown_basic_learn_skill_keys_05+0x09` | u8[stallion_skill_count]       | stallion_skill_keys               | `vehicleskill.dbss` keys: 3, 4, 8, 9, 10, 18 and 19 on client 3474 |
 | `stallion_skill_keys+0x00`    | u8                             | can_mix                           | |
 | `stallion_skill_keys+0x01`    | u8                             | can_mating                        | 1 exactly where `mating_count` is above 0 (Field Names) |
-| `stallion_skill_keys+0x02`    | bytes[2]                       | unknown_stallion_skill_keys_02    | `0` on every record (clients 1784 and 3474) |
+| `stallion_skill_keys+0x02`    | u8                             | is_hide_equip                     | `0` on every record (clients 1784, 3474 and 3537) |
+| `stallion_skill_keys+0x03`    | u8                             | servant_tier_upgrade              | `0` on every record (clients 1784, 3474 and 3537) |
 
 ## Layout 1
 
@@ -634,6 +638,12 @@ calls `getServantKind`, `getServantKindSub`, `getTier`, `getGrade`,
 `isMale`, `isDisplayGender`, `getMatingCount`, `getLinkCount` and
 `isPcroomOnly`.
 
+`is_hide_equip` and `servant_tier_upgrade` are the sheet's `isHideEquip` and
+`ServantTierUpgrade`, checked in the game code of client 1784: the loader of
+the sheet stores the two columns in the places the record reader fills from
+these bytes. Both columns are empty on every sheet row. The browser leaves
+the two fields out of the table.
+
 ## Notes
 
 - `servant_main_model` is 1 on 8 records (client 3474), one per kind: 9909
@@ -652,11 +662,13 @@ calls `getServantKind`, `getServantKindSub`, `getTier`, `getGrade`,
 
 ## Open Questions
 
-### The Zero Fields
+### The Empty List After the Basic Skills
 
-`unknown_basic_learn_skill_keys_00` (5 bytes) and
-`unknown_stallion_skill_keys_02` (2 bytes) are `0` on every record of
-clients 1784 and 3474. In column order the first sits where the sheet has
-`specialLearnSkillMaxCount` and `specialLearnSkillKey`, but the sheet holds
-`1` in `specialLearnSkillMaxCount` on every row, so the bytes do not follow
-it. A u8 plus a u32 count of an empty list would fit the 5 bytes as well.
+The game code of client 1784 reads `unknown_basic_learn_skill_keys_00` as a
+u8, `unknown_basic_learn_skill_keys_01` as a u32 count and then that many
+bytes, the same shape as `basic_learn_skill_max_count` and
+`basic_learn_skill_keys` before them. In column order they sit where the
+sheet has `specialLearnSkillMaxCount` and `specialLearnSkillKey`. The sheet
+holds `1` in `specialLearnSkillMaxCount` on every row and the file `0`, and
+the game code of client 1784 has neither column name, so nothing confirms
+the names.

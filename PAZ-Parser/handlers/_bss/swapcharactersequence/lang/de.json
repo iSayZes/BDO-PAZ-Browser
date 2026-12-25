@@ -1,0 +1,12 @@
+{
+  "columns": {
+    "classId": "Klassen-ID",
+    "class": "Klasse",
+    "from": "Ausgangsszene",
+    "to": "Zielszene",
+    "prepare": "Vorbereitungsszene"
+  },
+  "meta": {
+    "count": "{count} Klassen"
+  }
+}

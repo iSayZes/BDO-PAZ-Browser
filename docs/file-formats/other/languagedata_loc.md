@@ -101,6 +101,8 @@ are `str_id2 | str_id3 << 16`. Their `key0` is `str_type` and their `id` is
 | 117      | Monster Zone Info tags, `str_id1` = `dropuihuntinggroundinfo.bss` tag key; `str_id4=0` tag (`"#LotsOfMobs"`), `1` tag description |
 | 121      | Crystal transfusion groups, `str_id1` = group, `str_id2` = equip limit; see Type 121 below  |
 | 123      | Workshop and house use names (`"Refinery"`, `"Worker's Lodging"`), `str_id1` 0 to 35       |
+| 138      | Adventure journal texts, `str_id1` = `journalinfostaticstatusv2.bss` journal key, `str_id2` = book key (`0` for the journal), `str_id3` = 12; `str_id4` 0 journal title, 2 book title, 3 story text |
+| 139      | Family work names, `str_id1` = `familyworkoption.bss` work type, `str_id2` = place index or 255 for the work itself, `str_id3` = 12; `str_id1` 255 = the category names |
 
 The parsed preview labels confirmed and useful provisional types. Unconfirmed
 types are shown as `Unknown`.

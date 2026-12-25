@@ -55,6 +55,7 @@ from .employeeexp.handler import EmployeeExpBssHandler
 from .encyclopedia.handler import EncyclopediaBssHandler
 from .employeestaticstatus.handler import EmployeeStaticStatusBssHandler
 from .enchantfailcountexpstaticstatus.handler import EnchantFailCountExpBssHandler
+from .entercondition.handler import EnterConditionHandler
 from .equipitemchanage.handler import EquipItemChanageBssHandler
 from .experience.handler import ExperienceBssHandler
 from .exploration.handler import ExplorationBssHandler
@@ -66,6 +67,7 @@ from .fairyfeedenchantfailcount.handler import (
     fairy_feed_enchant_fail_count_offset_handler,
 )
 from .fairyupgraderate.handler import FairyUpgradeRateBssHandler
+from .familyworkoption.handler import FamilyWorkOptionHandler
 from .feverquestdatatable.handler import FeverQuestDataTableBssHandler
 from .fevertimeskill.handler import FeverTimeSkillBssHandler
 from .fieldinfo.handler import FieldInfoBssHandler
@@ -97,11 +99,14 @@ from .itemequipgroup.handler import ItemEquipGroupBssHandler
 from .itemexchangesource.handler import ItemExchangeSourceBssHandler
 from .itemgroupingstaticstatus.handler import ItemGroupingBssHandler
 from .itemlinkprice.handler import ItemLinkPriceHandler
+from .journalinfostaticstatusv2.handler import JournalInfoV2Handler
+from .remotequestlist.handler import RemoteQuestListHandler
 from .selectbox.handler import SelectBoxBssHandler
 from .enchantactiveskillitem.handler import EnchantActiveSkillItemHandler
 from .extractblackstone.handler import ExtractBlackStoneHandler
 from .instancefieldcommonlimitentertime.handler import InstanceFieldCommonLimitEnterTimeHandler
 from .monsterbuffzone.handler import MonsterBuffZoneHandler
+from .sequentialqueststaticstatusmanager.handler import SequentialQuestHandler
 from .simplesequence.handler import SimpleSequenceHandler
 from .sequence_scripts.registration import register_sequence_script_handlers
 from .guildbossfieldinfo.handler import GuildBossFieldInfoHandler
@@ -135,6 +140,7 @@ from .midiinstrument.handler import MidiInstrumentBssHandler
 from .minigamefind.handler import MiniGameFindBssHandler
 from .multiplequest.handler import MultipleQuestBssHandler
 from .nakmessagerenewelss.handler import NakMessageRenewelBssHandler
+from .swapcharactersequence.handler import SwapCharacterSequenceHandler
 from .tutorial.handler import TutorialHandler
 from .beginnerroadmapdata.handler import BeginnerRoadmapHandler
 from .journalinfostaticstatus.handler import JournalInfoHandler
@@ -314,6 +320,7 @@ def register_bss_handlers() -> None:
     register_handler("employeeexp.bss", EmployeeExpBssHandler())
     register_handler("employeestaticstatus.bss", EmployeeStaticStatusBssHandler())
     register_handler("enchantfailcountexpstaticstatus.bss", EnchantFailCountExpBssHandler())
+    register_handler("entercondition.bss", EnterConditionHandler())
     register_handler("equipitemchanage.bss", EquipItemChanageBssHandler())
     for name in EMPTY_PABR_TABLES:
         register_handler(name, EmptyTableHandler(name, parse_empty_pabr_table))
@@ -327,6 +334,7 @@ def register_bss_handlers() -> None:
         register_handler(file_name, FairyFeedEnchantFailCountHandler(file_name))
     register_handler("fairyfeedenchantfailcountoffset.dbss", fairy_feed_enchant_fail_count_offset_handler())
     register_handler("fairyupgraderate.bss", FairyUpgradeRateBssHandler())
+    register_handler("familyworkoption.bss", FamilyWorkOptionHandler())
     register_handler("feverquestdatatable.bss", FeverQuestDataTableBssHandler())
     register_handler("fevertimeskill.bss", FeverTimeSkillBssHandler())
     register_handler("fieldinfo.bss", FieldInfoBssHandler())
@@ -370,7 +378,10 @@ def register_bss_handlers() -> None:
     register_handler("itemimprovementdefaultdisplaylist.bss", ItemImprovementDefaultDisplayListBssHandler())
     register_handler("itemlinkprice.bss", ItemLinkPriceHandler())
     register_handler("instancefieldcommonlimitentertime.bss", InstanceFieldCommonLimitEnterTimeHandler())
+    register_handler("journalinfostaticstatusv2.bss", JournalInfoV2Handler())
     register_handler("monsterbuffzone.bss", MonsterBuffZoneHandler())
+    register_handler("remotequestlist.bss", RemoteQuestListHandler())
+    register_handler("sequentialqueststaticstatusmanager.bss", SequentialQuestHandler())
     register_handler("simplesequence.bss", SimpleSequenceHandler())
     register_sequence_script_handlers()
     register_handler("guildbossfieldinfo.bss", GuildBossFieldInfoHandler())
@@ -408,6 +419,7 @@ def register_bss_handlers() -> None:
     register_handler("minigamefind.bss", MiniGameFindBssHandler())
     register_handler("multiplequest.bss", MultipleQuestBssHandler())
     register_handler("nakmessagerenewelss.bss", NakMessageRenewelBssHandler())
+    register_handler("swapcharactersequence.bss", SwapCharacterSequenceHandler())
     register_handler("tutorial.bss", TutorialHandler())
     register_handler("beginnerroadmapdata.bss", BeginnerRoadmapHandler())
     register_handler("journalinfostaticstatus.bss", JournalInfoHandler())

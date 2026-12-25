@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "group": "그룹",
+    "level": "단계",
+    "conditionKeys": "조건 키",
+    "conditions": "조건"
+  },
+  "meta": {
+    "count": "단계 {count}개"
+  }
+}

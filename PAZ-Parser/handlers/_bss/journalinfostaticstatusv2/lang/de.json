@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "journalId": "Tagebuch-ID",
+    "category": "Kategorie",
+    "journal": "Tagebuch",
+    "bookId": "Buch-ID",
+    "bookType": "Buchart",
+    "book": "Buch",
+    "story": "Geschichte",
+    "questCount": "Quests",
+    "mainId": "Haupt-ID",
+    "subId": "Unter-ID",
+    "firstQuest": "Erste Quest"
+  },
+  "meta": {
+    "count": "{count} Tagebücher"
+  },
+  "categories": {
+    "0": "Haupt",
+    "1": "Neben"
+  },
+  "bookTypes": {
+    "0": "Geschichte",
+    "1": "Belohnung"
+  }
+}

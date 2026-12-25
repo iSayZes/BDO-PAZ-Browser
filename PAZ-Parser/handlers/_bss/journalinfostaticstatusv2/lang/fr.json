@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "journalId": "ID du journal",
+    "category": "Catégorie",
+    "journal": "Journal",
+    "bookId": "ID du livre",
+    "bookType": "Type de livre",
+    "book": "Livre",
+    "story": "Histoire",
+    "questCount": "Quêtes",
+    "mainId": "ID principal",
+    "subId": "ID secondaire",
+    "firstQuest": "Première quête"
+  },
+  "meta": {
+    "count": "{count} livres du journal"
+  },
+  "categories": {
+    "0": "Principal",
+    "1": "Secondaire"
+  },
+  "bookTypes": {
+    "0": "Histoire",
+    "1": "Récompense"
+  }
+}

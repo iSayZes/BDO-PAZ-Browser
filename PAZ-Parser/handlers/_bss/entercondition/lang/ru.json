@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "group": "Группа",
+    "level": "Уровень",
+    "conditionKeys": "Ключи условий",
+    "conditions": "Условия"
+  },
+  "meta": {
+    "count": "Уровней: {count}"
+  }
+}

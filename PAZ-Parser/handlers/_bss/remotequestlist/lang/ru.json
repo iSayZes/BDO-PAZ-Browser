@@ -1,0 +1,11 @@
+{
+  "columns": {
+    "mainId": "Основной ID",
+    "subId": "Доп. ID",
+    "icon": "Иконка",
+    "title": "Заголовок"
+  },
+  "meta": {
+    "count": "Заданий: {count}"
+  }
+}

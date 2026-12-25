@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "journalId": "일지 ID",
+    "category": "분류",
+    "journal": "일지",
+    "bookId": "책 ID",
+    "bookType": "책 종류",
+    "book": "책",
+    "story": "이야기",
+    "questCount": "의뢰 수",
+    "mainId": "메인 ID",
+    "subId": "서브 ID",
+    "firstQuest": "첫 의뢰"
+  },
+  "meta": {
+    "count": "일지 책 {count}권"
+  },
+  "categories": {
+    "0": "메인",
+    "1": "서브"
+  },
+  "bookTypes": {
+    "0": "이야기",
+    "1": "보상"
+  }
+}

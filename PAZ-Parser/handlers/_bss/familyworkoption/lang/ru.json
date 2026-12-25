@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "workTypeId": "ID работы",
+    "category": "Категория",
+    "workType": "Работа",
+    "placeId": "ID места",
+    "place": "Место",
+    "knowledgeId": "ID знания",
+    "knowledge": "Знание",
+    "storageNodeId": "ID узла хранилища",
+    "storageNode": "Узел хранилища",
+    "positions": "Позиции"
+  },
+  "meta": {
+    "count": "Мест работы: {count}"
+  }
+}

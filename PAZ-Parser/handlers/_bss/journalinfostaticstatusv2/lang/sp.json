@@ -1,0 +1,26 @@
+{
+  "columns": {
+    "journalId": "ID del diario",
+    "category": "Categoría",
+    "journal": "Diario",
+    "bookId": "ID del libro",
+    "bookType": "Tipo de libro",
+    "book": "Libro",
+    "story": "Historia",
+    "questCount": "Misiones",
+    "mainId": "ID principal",
+    "subId": "ID secundario",
+    "firstQuest": "Primera misión"
+  },
+  "meta": {
+    "count": "{count} libros del diario"
+  },
+  "categories": {
+    "0": "Principal",
+    "1": "Secundario"
+  },
+  "bookTypes": {
+    "0": "Historia",
+    "1": "Recompensa"
+  }
+}

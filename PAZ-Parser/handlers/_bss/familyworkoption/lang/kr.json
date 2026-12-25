@@ -1,0 +1,17 @@
+{
+  "columns": {
+    "workTypeId": "작업 ID",
+    "category": "분류",
+    "workType": "작업",
+    "placeId": "장소 ID",
+    "place": "장소",
+    "knowledgeId": "지식 ID",
+    "knowledge": "지식",
+    "storageNodeId": "창고 거점 ID",
+    "storageNode": "창고 거점",
+    "positions": "위치"
+  },
+  "meta": {
+    "count": "작업 장소 {count}개"
+  }
+}

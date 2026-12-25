@@ -61,5 +61,14 @@ def test_character_ids_are_unique(max_level_result: HandlerResult) -> None:
 
 
 def test_rows_that_do_not_fill_the_file_raise() -> None:
-    with pytest.raises(ValueError, match="declares 2 rows"):
+    with pytest.raises(ValueError, match="2 rows of 4 need"):
         parse_servantexperiencemaxlevel_records(struct.pack("<IHH", 2, 9989, 100))
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_rows(key: str) -> None:
+    data = struct.pack("<I", 2) + struct.pack(f"<{key}H", 9989, 100) + struct.pack(f"<{key}H", 9001, 30)
+    assert parse_servantexperiencemaxlevel_records(data) == [
+        {"character_id": 9989, "max_level": 100},
+        {"character_id": 9001, "max_level": 30},
+    ]

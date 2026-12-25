@@ -17,6 +17,7 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key
 
 from .parser import (
     FILE_NAME,
@@ -29,9 +30,8 @@ from .parser import (
 
 # PABR magic and the u32 row count.
 _PABR_HEADER_SIZE = 8
-_ROW_SIZE = 66
-# The index points past the u16 key, at its copy.
-_KEY_SIZE = 2
+# matching_character_point and the 14 relation points, after three character keys.
+_POINTS_SIZE = 60
 _MELISSANDE_TABLE = 6252
 _MELISSANDE_CHAIR = 6751
 
@@ -122,11 +122,26 @@ def test_every_matching_character_has_a_row_of_its_own(relation_result: HandlerR
 def test_offset_rows_point_past_the_key_of_every_row() -> None:
     """The index has no row sizes (`0`), so it is checked by its offsets alone."""
     data = load_binary_fixture(FILE_NAME)
-    rows = parse_interiorrelationpointoffset_rows(load_binary_fixture(OFFSET_FILE))
+    index_data = load_binary_fixture(OFFSET_FILE)
+    rows = parse_interiorrelationpointoffset_rows(index_data)
+    key_struct = index_key(index_data)
+    row_size = 3 * key_struct.size + _POINTS_SIZE
     row_count = len(parse_interiorrelationpoint_records(data))
-    starts = {_PABR_HEADER_SIZE + index * _ROW_SIZE + _KEY_SIZE for index in range(row_count)}
+    starts = {_PABR_HEADER_SIZE + index * row_size + key_struct.size for index in range(row_count)}
 
     assert {row.offset for row in rows} == starts
     for row in rows:
-        (key,) = struct.unpack_from("<H", data, row.offset - _KEY_SIZE)
+        (key,) = key_struct.unpack_from(data, row.offset - key_struct.size)
         assert key == row.entry_id
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_row(key: str) -> None:
+    row = struct.pack(f"<3{key}i14i", _MELISSANDE_TABLE, _MELISSANDE_TABLE, _MELISSANDE_CHAIR, 20, *range(14))
+    data = b"PABR" + struct.pack("<I", 1) + row + struct.pack("<III", 0, _PABR_HEADER_SIZE + len(row), 0)
+
+    (record,) = parse_interiorrelationpoint_records(data)
+
+    assert (record["character_key"], record["matching_character_key"]) == (_MELISSANDE_TABLE, _MELISSANDE_CHAIR)
+    assert record["matching_character_point"] == 20
+    assert [record[field] for field in RELATION_FIELDS] == list(range(14))

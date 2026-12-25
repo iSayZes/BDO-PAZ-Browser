@@ -17,7 +17,7 @@ from _common.item_key import item_key_icon_path, item_key_text_tagged, item_name
 from _common.knowledge import knowledge_name
 from _common.node import node_name
 from _common.town import town_name
-from .fields import CHARACTER_KEY
+from .fields import CHARACTER_KEY, with_narrow_keys
 from .layout import IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .names import item_icon_path, packed_quest_text, packed_quest_title
 from .rosewar_names import game_key_text
@@ -61,24 +61,27 @@ _BATCH_SUMMON_FIELDS: tuple[ValueField, ...] = (
     ValueField("added_hp", "f", "addedHp"),
 )
 _BATCH_SUMMON_CHARACTER = ValueField(
-    "character_key", "H", "monsterId", NameLookup("character_name", "monster", character_name)
+    "character_key", "I", "monsterId", NameLookup("character_name", "monster", character_name)
 )
-# Layout 2 has an f32 after added_hp, and Layout 1 a u32 equal to the row
-# count before it (bdobatchsummonmonsterss_bss.md).
+_BATCH_SUMMON_NARROW_CHARACTER = replace(_BATCH_SUMMON_CHARACTER, fmt="H")
+# Layout 3 has a u16 character key. Layout 2 has an f32 after added_hp, and
+# Layout 1 a u32 equal to the row count before it (bdobatchsummonmonsterss_bss.md).
 _BATCH_SUMMON_LAYOUT_2 = ValueTable(
     "bdobatchsummonmonsterss.bss",
-    (*_BATCH_SUMMON_FIELDS, ValueField("unknown_after_added_hp", "f"), _BATCH_SUMMON_CHARACTER),
+    (*_BATCH_SUMMON_FIELDS, ValueField("unknown_after_added_hp", "f"), _BATCH_SUMMON_NARROW_CHARACTER),
     RowCount.COUNTED,
     clients=(ClientRange(1762, 2932),),
 )
-_BATCH_SUMMON = replace(
-    _BATCH_SUMMON_LAYOUT_2,
-    fields=(*_BATCH_SUMMON_FIELDS, _BATCH_SUMMON_CHARACTER),
-    clients=(ClientRange(2935),),
-    older_layouts=(
+_BATCH_SUMMON = with_narrow_keys(
+    replace(
         _BATCH_SUMMON_LAYOUT_2,
-        replace(_BATCH_SUMMON_LAYOUT_2, head=unknown_fields((0x04, "I")), clients=(ClientRange(1743, 1759),)),
+        fields=(*_BATCH_SUMMON_FIELDS, _BATCH_SUMMON_CHARACTER),
+        older_layouts=(
+            _BATCH_SUMMON_LAYOUT_2,
+            replace(_BATCH_SUMMON_LAYOUT_2, head=unknown_fields((0x04, "I")), clients=(ClientRange(1743, 1759),)),
+        ),
     ),
+    2935,
 )
 
 _IS_EXPIRED_IN_OFFLINE = ValueField("is_expired_in_offline", "B", "isExpiredInOffline")
@@ -101,8 +104,14 @@ _REUSE_GROUP = replace(
 
 
 WORLD_TABLES: tuple[ValueTable, ...] = (
-    ValueTable("monstermanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"), (0x06, "I"))), RowCount.COUNTED),
-    ValueTable("monsterselfmanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"))), RowCount.COUNTED),
+    with_narrow_keys(
+        ValueTable("monstermanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"), (0x06, "I"))), RowCount.COUNTED),
+        1937,
+    ),
+    with_narrow_keys(
+        ValueTable("monsterselfmanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"))), RowCount.COUNTED),
+        2000,
+    ),
     _BATCH_SUMMON,
     ValueTable(
         "bloodaltar.bss",

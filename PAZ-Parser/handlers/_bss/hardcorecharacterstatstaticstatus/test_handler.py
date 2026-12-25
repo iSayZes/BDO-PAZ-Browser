@@ -18,8 +18,8 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.experience.stat_body import STAT_BODY_SIZE, STAT_FIELDS
-from .parser import FILE_NAME, FIRST_ROW, ROW_SIZE, parse_hardcore_stat_records
+from _bss.experience.stat_body import STAT_FIELDS
+from .parser import FILE_NAME, FIRST_ROW, LAYOUTS, RowLayout, parse_hardcore_stat_records
 
 
 _COUNT = struct.Struct("<I")
@@ -29,7 +29,11 @@ def _rows_before_string_table(source: CaseInput) -> int:
     """The file stores no count; the rows fill the space up to the string table."""
     data = source.file(None)
     (table_start,) = _COUNT.unpack_from(data, len(data) - 8)
-    return (table_start - FIRST_ROW) // ROW_SIZE
+    rows_size = table_start - FIRST_ROW
+    # The class types count up from 0, so the second row tells the row sizes apart.
+    row_size = next(layout.row_size for layout in LAYOUTS if data[FIRST_ROW + layout.row_size] == 1)
+    assert rows_size % row_size == 0
+    return rows_size // row_size
 
 
 CASE = HandlerCase(
@@ -64,8 +68,8 @@ def test_hardcorecharacterstatstaticstatus_bss(spec: Any, hardcore_stat_result: 
     hardcore_stat_result.check(spec)
 
 
-def _row(class_type: int) -> bytes:
-    return bytes([class_type]) + bytes(STAT_BODY_SIZE)
+def _row(class_type: int, layout: RowLayout = LAYOUTS[0]) -> bytes:
+    return bytes([class_type]) + bytes(layout.body.size)
 
 
 def _file(*rows: bytes, extra: bytes = b"") -> bytes:
@@ -74,13 +78,14 @@ def _file(*rows: bytes, extra: bytes = b"") -> bytes:
     return body + _COUNT.pack(0) + _COUNT.pack(len(body)) + bytes(4)
 
 
-def test_rows_are_read_up_to_the_string_table() -> None:
-    records = parse_hardcore_stat_records(_file(_row(0), _row(1), _row(2)))
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_rows_are_read_up_to_the_string_table(layout: RowLayout) -> None:
+    records = parse_hardcore_stat_records(_file(*(_row(class_type, layout) for class_type in range(3))))
     assert [r["class_type"] for r in records] == [0, 1, 2]
 
 
 def test_a_partial_row_is_rejected() -> None:
-    with pytest.raises(ValueError, match="not after whole 201-byte rows"):
+    with pytest.raises(ValueError, match="not after whole 217-byte rows"):
         parse_hardcore_stat_records(_file(_row(0), extra=b"\x00"))
 
 

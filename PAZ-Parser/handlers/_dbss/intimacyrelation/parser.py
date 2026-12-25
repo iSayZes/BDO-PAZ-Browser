@@ -1,17 +1,18 @@
 """`intimacyrelation.dbss`: the first meeting with each NPC, keyed by NPC character key.
 
-    u32 count | count x (u16 key_prefix | row)
-    row: u16 npc_key | str16 covered_dialog_kr | str8 discover_cutscene
+    u32 count | count x (key_prefix | row)
+    row: npc_key | str16 covered_dialog_kr | str8 discover_cutscene
          | str16 discover_dialog_kr | str16 discover_function
          | [u32 npc_importance] | str16[5] discover_conditions
          | str16[5] discover_dialogs_kr | u32 unknown_discover_dialogs_kr_00
 
-`key_prefix` repeats `npc_key`. That is Layout 3 (client 2583 on). Layout 2
+`key_prefix` repeats `npc_key`. Both are u32 in Layout 4 (client 3561 on) and
+u16 in the older layouts. Layout 3 covers clients 2583 to 3537. Layout 2
 (clients 1346 to 2575) adds the u32 `npc_importance` after
 `discover_function`. Layout 1 (clients 1246 to 1341) has the Layout 2 row
 with no key prefix in front of it. Nothing in the file names its layout, so
 it is read with the first layout, in client order, whose rows end at the
-last byte. `intimacyrelationoffset.dbss` (u32 count, then u16 key, u32
+last byte. `intimacyrelationoffset.dbss` (u32 count, then key, u32
 offset and u32 size per row, no PABR magic) points at the row, past the key
 prefix. Full layouts in docs/file-formats/dbss/intimacyrelation_dbss.md.
 """
@@ -22,6 +23,7 @@ import re
 import struct
 from dataclasses import dataclass
 
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
@@ -34,7 +36,6 @@ KEY_FIELD = "npc_key"
 # discover_conditions and discover_dialogs_kr hold this many strings each.
 DIALOG_LINE_COUNT = 5
 
-_KEY = struct.Struct("<H")
 _U32 = struct.Struct("<I")
 # `Pushknowledge(<knowledge key>,0)`, spelled in three cases.
 _PUSH_KNOWLEDGE = re.compile(r"pushknowledge\((\d+)\s*,", re.IGNORECASE)
@@ -50,11 +51,20 @@ class RelationLayout:
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    # npc_key and key_prefix.
+    key: struct.Struct = struct.Struct("<H")
 
 
-# Newest first. Client 2583 dropped npc_importance, client 1346 added the key prefix.
+# Newest first. Client 3561 widened the key, client 2583 dropped npc_importance, client 1346 added the key prefix.
 LAYOUTS = (
-    RelationLayout(3, has_key_prefix=True, has_npc_importance=False, clients=(ClientRange(2583),)),
+    RelationLayout(
+        4,
+        has_key_prefix=True,
+        has_npc_importance=False,
+        clients=(ClientRange(WIDE_KEY_CLIENT),),
+        key=struct.Struct("<I"),
+    ),
+    RelationLayout(3, has_key_prefix=True, has_npc_importance=False, clients=(ClientRange(2583, LAST_NARROW_KEY_CLIENT),)),
     RelationLayout(2, has_key_prefix=True, has_npc_importance=True, clients=(ClientRange(1346, 2575),)),
     RelationLayout(1, has_key_prefix=False, has_npc_importance=True, clients=(ClientRange(1246, 1341),)),
 )
@@ -66,9 +76,9 @@ def _read_texts(reader: RecordReader) -> list[str]:
 
 def _read_npc_key(reader: RecordReader, layout: RelationLayout) -> int:
     if not layout.has_key_prefix:
-        return reader.unpack(_KEY)[0]
-    (key_prefix,) = reader.unpack(_KEY)
-    (npc_key,) = reader.unpack(_KEY)
+        return reader.unpack(layout.key)[0]
+    (key_prefix,) = reader.unpack(layout.key)
+    (npc_key,) = reader.unpack(layout.key)
     if key_prefix != npc_key:
         raise ValueError(f"{FILE_NAME} row {npc_key} follows the key prefix {key_prefix}")
     return npc_key

@@ -21,22 +21,34 @@ from tests.framework import (
 )
 
 from bdo_preview import set_handler_client
-from _common.pabr_offset import parse_pabr_offset_rows
+from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows
 from _dbss.vehicleskill.parser import vehicle_skill_names_kr
 from _dbss.vehicleskillowner.parser import parse_vehicleskillowner_records
 
 
 _OFFSET_FILE = "vehicleskillowneroffset.dbss"
-# An offset row's size starts at `character_id_dup`: u16 dup, u32 rate, u32 skill_count.
-_SIZED_HEAD = 10
+# An offset row's size starts at `character_id_dup`: the dup, u32 rate, u32 skill_count.
+_SIZED_HEAD_AFTER_ID = 8
+_FIRST_RECORD = 4
+# The width of character_id per layout: u32 from client 3561 on.
+_ID_SIZES = (4, 2)
 _SKILL_SIZE = 16
+
+
+def _id_size(rows: list[PabrOffsetRow]) -> int:
+    """The bytes of the character_id before the first record's `character_id_dup`."""
+    size = min(row.offset for row in rows) - _FIRST_RECORD
+    assert size in _ID_SIZES
+    return size
 
 
 def _table_rows(source: CaseInput) -> int:
     """Rows the offset table declares: one per skill, one for a servant with none."""
     total = 0
-    for row in parse_pabr_offset_rows(source.file(_OFFSET_FILE)):
-        body = row.size - _SIZED_HEAD
+    rows = parse_pabr_offset_rows(source.file(_OFFSET_FILE))
+    sized_head = _id_size(rows) + _SIZED_HEAD_AFTER_ID
+    for row in rows:
+        body = row.size - sized_head
         if body < 0 or body % _SKILL_SIZE:
             raise AssertionError(f"servant {row.entry_id} is {row.size} bytes, not whole {_SKILL_SIZE}-byte skills")
         total += max(1, body // _SKILL_SIZE)
@@ -123,13 +135,14 @@ def test_vehicleskillowneroffset_dbss(spec: Any, offset_result: HandlerResult) -
 
 
 def test_offset_rows_point_at_each_servant(owner_result: HandlerResult) -> None:
-    # Checks the index: every servant once, each row starting 2 bytes into its record.
+    # Checks the index: every servant once, each row starting at its character_id_dup.
     source = owner_result.source
     rows = parse_pabr_offset_rows(source.file(_OFFSET_FILE))
     servants = parse_vehicleskillowner_records(source.data)
     assert sorted(row.entry_id for row in rows) == sorted(servant["character_id"] for servant in servants)
+    id_size = _id_size(rows)
     for row in rows:
-        assert int.from_bytes(source.data[row.offset : row.offset + 2], "little") == row.entry_id, row
+        assert int.from_bytes(source.data[row.offset : row.offset + id_size], "little") == row.entry_id, row
 
 
 def test_every_skill_key_is_a_vehicle_skill(owner_result: HandlerResult) -> None:
@@ -152,6 +165,15 @@ def test_repeated_character_id_must_match() -> None:
         parse_vehicleskillowner_records(data)
 
 
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_both_key_widths_read_the_same_record(key: str) -> None:
+    record = struct.pack(f"<2{key}II", 9001, 9001, 500, 1) + struct.pack("<IIIBBH", 20, 200_000, 2_500, 1, 1, 0)
+
+    (servant,) = parse_vehicleskillowner_records(struct.pack("<I", 1) + record)
+    assert (servant["character_id"], servant["cant_learnable_rate"]) == (9001, 500)
+    assert [(skill["skill_key"], skill["add_exp"]) for skill in servant["skills"]] == [(20, 2_500)]
+
+
 def test_layout_1_reads_u8_skill_keys_without_a_cant_learnable_rate() -> None:
     record = struct.pack("<HHI", 9001, 9001, 1) + struct.pack("<BIIBBH", 20, 200_000, 2_500, 1, 0, 0)
 
@@ -170,5 +192,5 @@ def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
     record = struct.pack("<HHI", 9001, 9001, 0)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_vehicleskillowner_records(struct.pack("<I", 1) + record + b"\x00")

@@ -22,7 +22,6 @@ from .parser import STRING_FIELDS, parse_random_spawn_file
 
 
 _U32 = struct.Struct("<I")
-_ROW = struct.Struct("<H5hBIH")
 _NO_STRING = -1
 # Laytenn and Ancient Puturum, the two bosses; Wandering Merchant and Light of Offering, the NPCs.
 _LAYTENN = 29496
@@ -125,16 +124,19 @@ def _pabr(values: bytes, strings: list[str]) -> bytes:
     return b"PABR" + values + table + _U32.pack(table_start) + _U32.pack(0)
 
 
-def _lists(boss: list[int], npc: list[int], refs: list[int]) -> bytes:
-    out = _U32.pack(len(boss)) + struct.pack(f"<{len(boss)}H", *boss)
-    out += _U32.pack(len(npc)) + struct.pack(f"<{len(npc)}H", *npc)
+def _lists(boss: list[int], npc: list[int], refs: list[int], key: str) -> bytes:
+    out = _U32.pack(len(boss)) + struct.pack(f"<{len(boss)}{key}", *boss)
+    out += _U32.pack(len(npc)) + struct.pack(f"<{len(npc)}{key}", *npc)
     return out + _U32.pack(len(refs)) + struct.pack(f"<{len(refs)}I", *refs)
 
 
-def test_a_minus_one_ref_has_no_string() -> None:
-    row = _ROW.pack(100, 0, _NO_STRING, 1, _NO_STRING, _NO_STRING, 1, 7, 0)
-    data = _pabr(_U32.pack(1) + row + _lists([], [7], [0, 1]), ["Icon", "Background"])
-    (record,) = parse_random_spawn_file(data).rows
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_a_minus_one_ref_has_no_string(key: str) -> None:
+    row = struct.pack(f"<{key}5hBI{key}", 100, 0, _NO_STRING, 1, _NO_STRING, _NO_STRING, 1, 7, 0)
+    data = _pabr(_U32.pack(1) + row + _lists([], [7], [0, 1], key), ["Icon", "Background"])
+    parsed = parse_random_spawn_file(data)
+    (record,) = parsed.rows
+    assert (record["character_key"], parsed.npc_keys, parsed.unknown_str_refs) == (100, [7], [0, 1])
     assert record["world_map_icon"] == "Icon"
     assert record["boss_icon"] == ""
     assert record["notice_background"] == "Background"

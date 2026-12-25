@@ -2,12 +2,14 @@
 
     PABR | u32 kit_count | kit_count x Kit | String Table | u32 table_start | u32 0
     Kit: u32 entry_count | entry_count x Entry
-    Entry: u32 item_key | u16 character_key | u32 use_condition
+    Entry: u32 item_key | u32 character_key | u32 use_condition
     | u32 contents_event_type | u32 contents_event_param1 | u32 icon_image_file
     | u32 description | u32 unknown_1a | u32 unknown_1e | u8 unknown_22
 
 `use_condition`, `icon_image_file` and `description` index the string table.
-Layout 3 (client 2507 on) is the 35-byte entry above. Layout 2 (clients 1704
+Layout 4 (client 3561 on) is the 37-byte entry above. Layout 3 (clients 2507
+to 3537) and the older ones store `character_key` as a u16, which makes the
+Layout 3 entry 35 bytes. Layout 2 (clients 1704
 to 2503) ends after `description`, 26 bytes, and Layout 1 (clients 1680 to
 1698) after `icon_image_file`, 22 bytes. A file is read with the first layout,
 in client order, whose kits end where the string table starts. A field an
@@ -20,6 +22,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_structs
 from _common.pabr_strings import (
@@ -73,13 +76,15 @@ def _fields_through(last: str) -> tuple[str, ...]:
     return _ENTRY_FIELDS[: _ENTRY_FIELDS.index(last) + 1]
 
 
-# Newest first. Client 1704 added description, client 2507 the three unknowns.
+# Newest first. Client 3561 widened character_key. Client 1704 added description,
+# client 2507 the three unknowns.
 LAYOUTS = (
-    EntryLayout(3, struct.Struct("<IHIIIIIIIB"), _ENTRY_FIELDS, (ClientRange(2507),)),
+    EntryLayout(4, struct.Struct("<IIIIIIIIIB"), _ENTRY_FIELDS, (ClientRange(WIDE_KEY_CLIENT),)),
+    EntryLayout(3, struct.Struct("<IHIIIIIIIB"), _ENTRY_FIELDS, (ClientRange(2507, LAST_NARROW_KEY_CLIENT),)),
     EntryLayout(2, struct.Struct("<IHIIIII"), _fields_through("description"), (ClientRange(1704, 2503),)),
     EntryLayout(1, struct.Struct("<IHIIII"), _fields_through("icon_image_file"), (ClientRange(1680, 1698),)),
 )
-assert [layout.entry.size for layout in LAYOUTS] == [35, 26, 22]
+assert [layout.entry.size for layout in LAYOUTS] == [37, 35, 26, 22]
 
 
 def parse_itembuildkit_entries(data: bytes) -> list[dict]:

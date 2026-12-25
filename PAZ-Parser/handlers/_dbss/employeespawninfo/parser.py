@@ -2,15 +2,16 @@
 
 The main file is a u32 count and one variable-length row per sailor character:
 
-    u16 character_key | u32 employee_key | u32 spawn_count
+    character_key | u32 employee_key | u32 spawn_count
     | u32 spawn_position_keys[spawn_count]
     | 44-byte hire block (unknown u32s, u32 respawn_time_s, u32 hire_item_key,
       u64 hire_item_count)
     | u64-prefixed UTF-16 accept_text_kr | u64-prefixed UTF-16 refuse_text_kr
     | u32 unknown_after_refuse_text_kr
 
-`employeespawninfooffset.dbss` is a bare offset table of 10-byte
-[u16 character_key][u32 offset][u32 size] rows. Full layout in
+`employeespawninfooffset.dbss` is a bare offset table of
+[character_key][u32 offset][u32 size] rows. The character key is a u32 in
+both files in Layout 2 (client 3561 on) and a u16 in Layout 1. Full layouts in
 docs/file-formats/dbss/employeespawninfo_dbss.md.
 """
 
@@ -18,11 +19,16 @@ from __future__ import annotations
 
 import struct
 
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.pabr_offset import parse_bare_offset_rows
 from _common.record_reader import RecordReader
 
 
-_HEAD = struct.Struct("<HII")
+FILE_NAME = "employeespawninfo.dbss"
+
+LAYOUTS = character_key_layouts(2, first_client=1280)
+
 _U32 = struct.Struct("<I")
 # Seven u32 (unknown_00 to unknown_18, respawn_time_s at +0x10), u32 hire_item_key,
 # u64 hire_item_count, u32 unknown_28.
@@ -40,12 +46,12 @@ def parse_employeespawninfooffset_records(data: bytes) -> list[dict]:
     ]
 
 
-def _sailor_record(data: bytes, offset_row: dict) -> dict:
+def _sailor_record(data: bytes, head: struct.Struct, offset_row: dict) -> dict:
     start = offset_row["data_offset"]
     label = f"sailor {offset_row['character_key']}"
     reader = RecordReader(data, start, start + offset_row["data_size"], label)
 
-    character_key, employee_key, spawn_count = reader.unpack(_HEAD)
+    character_key, employee_key, spawn_count = reader.unpack(head)
     if character_key != offset_row["character_key"]:
         raise ValueError(f"{label}: row holds key {character_key}")
     spawn_position_keys = [reader.unpack(_U32)[0] for _ in range(spawn_count)]
@@ -68,9 +74,16 @@ def _sailor_record(data: bytes, offset_row: dict) -> dict:
 
 
 def parse_employeespawninfo_records(data: bytes, offset_data: bytes) -> list[dict]:
-    """Every sailor row the offset companion points at, in its order.
+    """Every sailor row the offset companion points at, in its order, read
+    with the first layout, in client order, that fits.
 
-    Raises ValueError when a row lies outside the file, holds a key other
-    than the offset row's, or does not end exactly at its recorded size.
+    Raises ValueError, naming where each layout broke, when none fits: a row
+    lies outside the file, holds a key other than the offset row's, or does
+    not end exactly at its recorded size.
     """
-    return [_sailor_record(data, row) for row in parse_employeespawninfooffset_records(offset_data)]
+    offset_rows = parse_employeespawninfooffset_records(offset_data)
+
+    def read_rows(head: struct.Struct) -> list[dict]:
+        return [_sailor_record(data, head, row) for row in offset_rows]
+
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: read_rows(struct.Struct(f"<{layout.code}II")))

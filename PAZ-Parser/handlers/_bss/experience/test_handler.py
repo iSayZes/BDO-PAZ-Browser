@@ -21,26 +21,35 @@ from tests.framework import (
 
 from .handler import ExperienceBssHandler
 from .parser import FILE_NAME, parse_experience_records
-from .stat_body import STAT_FIELDS
+from .stat_body import LAYOUT_2_STAT_BODY, STAT_BODY, STAT_FIELDS
 
 
-_RECORD_SIZE = 236
+# class_type, level, require_exp and 20 zero bytes.
+_HEAD_SIZE = 36
+# The stat bodies of Layout 3 and Layout 2.
+_BODIES = (STAT_BODY, LAYOUT_2_STAT_BODY)
 _PADDING_SIZE = 200
 _FIRST_GROUP = 0x04
 _COUNT = struct.Struct("<I")
 _ENTRY = PazEntry("", f"gamecommondata/binary/{FILE_NAME}", 0, 0, 0, 0, 0)
 
 
+def _levels_to(data: bytes, end: int, record_size: int) -> int | None:
+    """Sum of the level counts of the class groups, None when the groups do not stop at `end`."""
+    pos, total = _FIRST_GROUP, 0
+    while pos < end:
+        (level_count,) = _COUNT.unpack_from(data, pos)
+        pos += _COUNT.size + level_count * record_size
+        total += level_count
+    return total if pos == end else None
+
+
 def _declared_records(source: CaseInput) -> int:
-    """Sum of the level counts the class groups declare."""
+    """Sum of the level counts the class groups declare, with the record size that adds up."""
     data = source.file(None)
     (table_start,) = _COUNT.unpack_from(data, len(data) - 8)
-    pos, total = _FIRST_GROUP, 0
-    while pos < table_start - _PADDING_SIZE:
-        (level_count,) = _COUNT.unpack_from(data, pos)
-        pos += _COUNT.size + level_count * _RECORD_SIZE
-        total += level_count
-    return total
+    totals = [_levels_to(data, table_start - _PADDING_SIZE, _HEAD_SIZE + body.size) for body in _BODIES]
+    return next(total for total in totals if total is not None)
 
 
 CASE = HandlerCase(
@@ -86,8 +95,8 @@ def test_require_exp_never_falls_within_a_class(experience_result: HandlerResult
             assert record["require_exp"] <= following["require_exp"], (record["class_type"], record["level"])
 
 
-def _record(class_type: int, level: int, require_exp: int = 0) -> bytes:
-    return struct.pack("<IIQ", class_type, level, require_exp) + bytes(_RECORD_SIZE - 16)
+def _record(class_type: int, level: int, require_exp: int = 0, body: struct.Struct = STAT_BODY) -> bytes:
+    return struct.pack("<IIQ20x", class_type, level, require_exp) + bytes(body.size)
 
 
 def _file(*groups: bytes, padding: bytes = bytes(_PADDING_SIZE)) -> bytes:
@@ -140,3 +149,20 @@ def test_data_in_the_zero_run_is_rejected() -> None:
     data = _file(_group(_record(0, 0)), padding=bytes(_PADDING_SIZE - 1) + b"\x01")
     with pytest.raises(ValueError, match="has data in the 200 bytes"):
         parse_experience_records(data)
+
+
+# Offsets of max_varied_speed, unknown_70, ap_bonus and dp_bonus in the stat body.
+_LATE_STAT_OFFSETS = {STAT_BODY: (0x6C, 0x80, 0x84, 0x88), LAYOUT_2_STAT_BODY: (0x64, 0x70, 0x74, 0x78)}
+
+
+@pytest.mark.parametrize("body", _BODIES, ids=["layout 3", "layout 2"])
+def test_both_stat_bodies_read_the_same_stats(body: struct.Struct) -> None:
+    speeds_at, unknown_70_at, ap_at, dp_at = _LATE_STAT_OFFSETS[body]
+    record = bytearray(_record(0, 0, body=body))
+    struct.pack_into("<3I", record, _HEAD_SIZE + speeds_at, 1, 2, 3)
+    struct.pack_into("<f", record, _HEAD_SIZE + unknown_70_at, 4.0)
+    struct.pack_into("<f", record, _HEAD_SIZE + ap_at, 5.0)
+    struct.pack_into("<f", record, _HEAD_SIZE + dp_at, 6.0)
+
+    (read,) = parse_experience_records(_file(_group(bytes(record))))
+    assert (read["max_varied_speed"], read["unknown_70"], read["ap_bonus"], read["dp_bonus"]) == ([1, 2, 3], 4, 5, 6)

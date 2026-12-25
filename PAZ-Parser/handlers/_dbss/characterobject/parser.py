@@ -2,8 +2,9 @@
 
 Each record opens with a fixed prefix, then a body chosen by `object_kind`:
 
-    u16 character_id | u8 object_kind | u8 x3 | model_path | kind-specific body
+    character_id | u8 object_kind | u8 x3 | model_path | kind-specific body
 
+`character_id` is a u32 in Layout 4 (client 3561 on) and a u16 before it.
 Only the prefix is parsed here. The icon path sits at no fixed offset in the
 body, so the icon index scans for it instead of walking the body: the scan
 also drops the stray `?` three stored paths end with. Full layout in
@@ -16,9 +17,11 @@ around the file and a contiguity check on consecutive rows fails.
 from __future__ import annotations
 
 import re
+import struct
 from dataclasses import dataclass
 
-from _common.binary import u16
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows
 from _common.prefixed_string import read_prefixed_at
 from _common.ui_texture import UI_TEXTURE_ICON_ROOT, UI_TEXTURE_ROOT
@@ -39,8 +42,14 @@ OBJECT_KIND_NAMES: tuple[str, ...] = (
     "InnRoom", "LordTent", "Trap", "VillageTent", "Villa",
 )
 
-_KIND = 0x02
-_MODEL_PATH = 0x06
+FILE_NAME = "characterobject.dbss"
+
+# Layouts 3, 2 and 1 share the record prefix, so the u16 one covers their clients.
+LAYOUTS = character_key_layouts(4, first_client=1762)
+
+# object_kind and model_path, from the end of character_id.
+_KIND = 0x00
+_MODEL_PATH = 0x04
 
 
 @dataclass(frozen=True)
@@ -56,31 +65,34 @@ def parse_characterobject_records(
 ) -> list[CharacterObjectRecord]:
     """Parse every record prefix, in offset-table order.
 
-    Raises ValueError when a row points outside the file or its record does not
-    open with the row's own ID, since the prefix would then be misread.
+    Raises ValueError when in neither key width every row stays in the file and
+    its record opens with the row's own ID, since the prefix would then be misread.
     """
-    return [_parse_record(data, row) for row in rows]
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: [_parse_record(data, row, struct.Struct(f"<{layout.code}")) for row in rows],
+    )
 
 
-def _parse_record(data: bytes, row: PabrOffsetRow) -> CharacterObjectRecord:
+def _parse_record(data: bytes, row: PabrOffsetRow, key: struct.Struct) -> CharacterObjectRecord:
     start = row.offset
     end = start + row.size
     if end > len(data):
-        raise ValueError(
-            f"character {row.entry_id} runs past the end of characterobject.dbss"
-        )
+        raise ValueError(f"character {row.entry_id} runs past the end of {FILE_NAME}")
 
-    character_id = u16(data, start)
+    (character_id,) = key.unpack_from(data, start)
     if character_id != row.entry_id:
         raise ValueError(
             f"record at 0x{start:X} holds character {character_id}, "
             f"but the offset table says {row.entry_id}"
         )
 
-    model_path, _ = read_prefixed_at(data, start + _MODEL_PATH, end, wide=False)
+    prefix = start + key.size
+    model_path, _ = read_prefixed_at(data, prefix + _MODEL_PATH, end, wide=False)
     return CharacterObjectRecord(
         character_id=character_id,
-        object_kind=data[start + _KIND],
+        object_kind=data[prefix + _KIND],
         model_path=model_path,
     )
 

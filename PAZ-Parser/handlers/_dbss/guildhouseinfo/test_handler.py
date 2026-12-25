@@ -14,20 +14,17 @@ from tests.framework import (
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
-from tests.offset_rows import offset_row_problems
+from tests.offset_rows import declared_index_rows, index_key, offset_row_problems
 
 from _dbss.houseinforeceipe.parser import FILE_NAME as RECEIPE_FILE, parse_houseinforeceipe_records
 from .parser import FILE_NAME, OFFSET_FILE, parse_guildhouseinfo_records, parse_guildhouseinfooffset_rows
 
 
-_COUNT_SIZE = 4
-_OFFSET_ROW_SIZE = 10
-# The row key and the u16 after it close every row.
-_KEY_FROM_END = 4
+# The u16 after the row key, which closes every row.
+_AFTER_KEY_SIZE = 2
 _VELIA_GUILD_HOUSE = 2110
 _MAX_HOUSE_LEVEL = 5
 
@@ -62,7 +59,7 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
+        DeclaredCountTest(declared=declared_index_rows),
         TargetTest(col="character_key", value=_VELIA_GUILD_HOUSE, expected={"character_key": _VELIA_GUILD_HOUSE}),
     ],
 )
@@ -111,18 +108,22 @@ def test_crafts_name_receipes_at_a_house_level(guild_house_result: HandlerResult
 
 
 def test_offset_rows_point_at_their_rows() -> None:
-    rows = parse_guildhouseinfooffset_rows(load_binary_fixture(OFFSET_FILE))
-    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"), key_from_end=_KEY_FROM_END)
+    index = load_binary_fixture(OFFSET_FILE)
+    rows = parse_guildhouseinfooffset_rows(index)
+    key = index_key(index)
+    key_from_end = key.size + _AFTER_KEY_SIZE
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, key, key_from_end=key_from_end)
     assert not problems, problems
 
 
-def _row(town: int, node: int, crafts: list[tuple[int, int]], key: int) -> bytes:
+def _row(town: int, node: int, crafts: list[tuple[int, int]], character_key: int, key_code: str = "I") -> bytes:
     body = struct.pack("<HII", town, node, len(crafts)) + b"".join(struct.pack("<II", *craft) for craft in crafts)
-    return body + struct.pack("<HH", key, 0xFFFF)
+    return body + struct.pack(f"<{key_code}H", character_key, 0xFFFF)
 
 
-def test_parse_reads_the_key_after_the_crafts() -> None:
-    data = struct.pack("<I", 2) + _row(5, 1, [(2, 5)], 10) + _row(32, 301, [(1601, 2), (2, 5)], 11)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parse_reads_the_key_after_the_crafts(key: str) -> None:
+    data = struct.pack("<I", 2) + _row(5, 1, [(2, 5)], 10, key) + _row(32, 301, [(1601, 2), (2, 5)], 11, key)
 
     records = parse_guildhouseinfo_records(data)
 

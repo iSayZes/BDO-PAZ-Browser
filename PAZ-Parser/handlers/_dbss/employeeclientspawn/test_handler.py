@@ -15,19 +15,20 @@ from tests.framework import (
     TargetTest,
     UserLanguageTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
-from tests.offset_rows import offset_row_problems
 
-from _common.pabr_offset import parse_bare_u32_offset_rows
-from .parser import FILE_NAME, OFFSET_FILE
+from .parser import (
+    FILE_NAME,
+    OFFSET_FILE,
+    parse_employeeclientspawn_records,
+    parse_employeeclientspawnoffset_records,
+)
 
 
-_COUNT_SIZE = 4
-_ROW_SIZE = 20
-_OFFSET_ROW_SIZE = 12
+# Row size -> the struct format of its character key and index, in Layout 2 and Layout 1.
+_KEYS_BY_ROW_SIZE = {24: "<II", 20: "<HH"}
 # Epheria Sailboat: one sailor position, index 0, in the EmployeeShipSpawnPosition_Table sheet of client 1784.
 _EPHERIA_SAILBOAT = 31001
 
@@ -45,7 +46,6 @@ CASE = HandlerCase(
             "spawn_direction", "character_name",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(col="character_key", value=_EPHERIA_SAILBOAT, expected={"index": 0}),
         UserLanguageTest(fields=["character_name"]),
     ],
@@ -62,8 +62,7 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "index", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
-        TargetTest(col="character_key", value=_EPHERIA_SAILBOAT, expected={"index": 0, "data_size": _ROW_SIZE}),
+        TargetTest(col="character_key", value=_EPHERIA_SAILBOAT, expected={"index": 0}),
     ],
 )
 
@@ -102,7 +101,26 @@ def test_rows_are_unique_per_ship_and_index(spawn_result: HandlerResult) -> None
 
 
 def test_offset_rows_point_at_their_rows() -> None:
-    """The index key is the row's first u32: `index << 16 | character_key`."""
-    rows = parse_bare_u32_offset_rows(load_binary_fixture(OFFSET_FILE))
-    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<I"))
-    assert not problems, problems
+    """Each index row points at the row with its character key and index, and the rows tile the file."""
+    data = load_binary_fixture(FILE_NAME)
+    rows = parse_employeeclientspawnoffset_records(load_binary_fixture(OFFSET_FILE))
+    row_end = 4
+    for row in sorted(rows, key=lambda row: row["data_offset"]):
+        assert row["data_offset"] == row_end, row
+        keys = struct.unpack_from(_KEYS_BY_ROW_SIZE[row["data_size"]], data, row["data_offset"])
+        assert keys == (row["character_key"], row["index"]), row
+        row_end = row["data_offset"] + row["data_size"]
+    assert row_end == len(data)
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_row(key: str) -> None:
+    rows = struct.pack("<I", 1) + struct.pack(f"<2{key}4f", _EPHERIA_SAILBOAT, 3, 300.0, 700.0, -1000.0, 330.0)
+    (record,) = parse_employeeclientspawn_records(rows)
+    assert (record["character_key"], record["index"]) == (_EPHERIA_SAILBOAT, 3)
+    assert (record["spawn_position_x"], record["spawn_direction"]) == (300.0, 330.0)
+
+    offsets = struct.pack("<I", 1) + struct.pack(f"<2{key}II", _EPHERIA_SAILBOAT, 3, 4, 24)
+    assert parse_employeeclientspawnoffset_records(offsets) == [
+        {"character_key": _EPHERIA_SAILBOAT, "index": 3, "data_offset": 4, "data_size": 24}
+    ]

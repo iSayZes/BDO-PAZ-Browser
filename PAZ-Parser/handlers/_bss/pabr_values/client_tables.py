@@ -13,7 +13,7 @@ from dataclasses import replace
 
 from _common.client_versions import ClientRange
 from .client_names import rgb_text
-from .fields import CHARACTER_KEY
+from .fields import CHARACTER_KEY, with_narrow_keys
 from .layout import RowCount, TextRef, ValueField, ValueTable
 
 
@@ -98,15 +98,18 @@ _BGM_STATE_SA = replace(
 
 
 CLIENT_TABLES: tuple[ValueTable, ...] = (
-    ValueTable(
-        "characterlobby.bss",
-        (
-            CHARACTER_KEY,
-            ValueField("zoom_in_max", "f", "zoomInMax"),
-            ValueField("zoom_out_max", "f", "zoomOutMax"),
+    with_narrow_keys(
+        ValueTable(
+            "characterlobby.bss",
+            (
+                CHARACTER_KEY,
+                ValueField("zoom_in_max", "f", "zoomInMax"),
+                ValueField("zoom_out_max", "f", "zoomOutMax"),
+            ),
+            RowCount.COUNTED,
+            count_key="lobbyCharacters",
         ),
-        RowCount.COUNTED,
-        count_key="lobbyCharacters",
+        1109,
     ),
     _BGM_STATE,
     _BGM_STATE_SA,

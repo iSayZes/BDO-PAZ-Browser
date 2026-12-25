@@ -2,13 +2,14 @@
 
     PABR | u32 row_count | row_count x row | string table
     | u32 table_start | u32 0
-    row: u16 character_key | u16 character_key_dup | u32 delivery_route
+    row: u32 character_key | u32 character_key_dup | u32 delivery_route
          | u32 load_age | i64 fee | u32 object_file_index
          | u32[20] waypoint_name_indexes | u8 deliverer_type | u8 unknown_69
 
 The object file and waypoint names are indexes into the PABR string table
 at the end of the file. An unused waypoint slot points at an empty string.
-That is the 106-byte row of Layout 2 (client 2429 on). Layout 1 (clients 805
+That is the 110-byte row of Layout 3 (client 3561 on). The older layouts store
+the two keys as u16. Layout 2 (clients 2429 to 3537) rows are 106 bytes. Layout 1 (clients 805
 to 2421) rows are 104 bytes and end after the waypoints, so `deliverer_type`
 and `unknown_69` read as None. Nothing in the file names its layout, so it is
 read with the first layout, in client order, whose rows end where the string
@@ -20,6 +21,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import fixed_row_offsets, read_string_table, string_at
 
@@ -43,9 +45,10 @@ class RowLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 2429 added deliverer_type and unknown_69.
+# Newest first. Client 3561 widened the keys, client 2429 added deliverer_type and unknown_69.
 LAYOUTS = (
-    RowLayout(2, struct.Struct(f"<HHIIqI{WAYPOINT_SLOTS}IBB"), (ClientRange(2429),)),
+    RowLayout(3, struct.Struct(f"<IIIIqI{WAYPOINT_SLOTS}IBB"), (ClientRange(WIDE_KEY_CLIENT),)),
+    RowLayout(2, struct.Struct(f"<HHIIqI{WAYPOINT_SLOTS}IBB"), (ClientRange(2429, LAST_NARROW_KEY_CLIENT),)),
     RowLayout(1, struct.Struct(f"<HHIIqI{WAYPOINT_SLOTS}I"), (ClientRange(805, 2421),)),
 )
 

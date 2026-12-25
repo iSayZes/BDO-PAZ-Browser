@@ -1,18 +1,20 @@
 """`mansionlandinfo.bss`: the rentable manors, one fixed row per manor land.
 
     PABR | u32 count | count x row | string table | u32 table_start | u32 0
-    row: u16 land_character_key | u16 building_character_key | u16 need_point
+    row: u32 land_character_key | u32 building_character_key | u16 need_point
          | u16 region_key | i32[3] sector_start | i32[3] sector_end
          | i32[3] unknown_20 | i32[3] unknown_2c
          | u16 condition_quest_chain_id | u16 condition_quest_id | u32 day_pay
          | f32 unknown_40 | f32 unknown_44 | f32 unknown_48 | f32 unknown_4c
          | u8 unknown_50 | f32[3] unknown_51
 
-That is the 93-byte row of Layout 3 (clients 1602 to 1731 and 2644 on).
+That is the 97-byte row of Layout 4 (client 3561 on). Layout 3 (clients 1602
+to 1731 and 2644 to 3537) holds both character keys as u16, 93 bytes, and so do
+the older layouts.
 Layout 2 (clients 2189 to 2601) has no `unknown_48` and no `unknown_51`, 77
 bytes. Layout 1 (clients 1737 to 2163) ends after `unknown_40`, 68 bytes. A
 file is read with the first layout, in client order, whose rows end where the
-string table starts. Full layout in docs/file-formats/bss/mansionlandinfo_bss.md.
+string table starts. Full layouts in docs/file-formats/bss/mansionlandinfo_bss.md.
 """
 
 from __future__ import annotations
@@ -29,9 +31,10 @@ FILE_NAME = "mansionlandinfo.bss"
 
 # land, building, need_point, region_key, sector_start, sector_end, unknown_20,
 # unknown_2c, condition_quest_chain_id, condition_quest_id, day_pay, unknown_40
-_HEAD = "<HHHH3i3i3i3iHHIf"
+_HEAD = "<IIHH3i3i3i3iHHIf"
+_HEAD_U16_KEYS = "<HHHH3i3i3i3iHHIf"
 _HEAD_VALUES = 20
-# The fields after unknown_40, in file order. Layout 3 stores all of them,
+# The fields after unknown_40, in file order. Layouts 4 and 3 store all of them,
 # Layout 2 three, Layout 1 none. unknown_50 is a u8, unknown_51 an f32[3].
 _TAIL_FIELDS = ("unknown_44", "unknown_48", "unknown_4c", "unknown_50", "unknown_51")
 _TAIL_2 = ("unknown_44", "unknown_4c", "unknown_50")
@@ -52,11 +55,14 @@ class RowLayout:
 
 # Newest first. The clients 1602 to 1731 files hold no row, so every layout fits them.
 LAYOUTS = (
-    RowLayout(3, struct.Struct(_HEAD + "fffB3f"), _TAIL_FIELDS, (ClientRange(1602, 1731), ClientRange(2644))),
-    RowLayout(2, struct.Struct(_HEAD + "ffB"), _TAIL_2, (ClientRange(2189, 2601),)),
-    RowLayout(1, struct.Struct(_HEAD), (), (ClientRange(1737, 2163),)),
+    RowLayout(4, struct.Struct(_HEAD + "fffB3f"), _TAIL_FIELDS, (ClientRange(3561),)),
+    RowLayout(
+        3, struct.Struct(_HEAD_U16_KEYS + "fffB3f"), _TAIL_FIELDS, (ClientRange(1602, 1731), ClientRange(2644, 3537))
+    ),
+    RowLayout(2, struct.Struct(_HEAD_U16_KEYS + "ffB"), _TAIL_2, (ClientRange(2189, 2601),)),
+    RowLayout(1, struct.Struct(_HEAD_U16_KEYS), (), (ClientRange(1737, 2163),)),
 )
-assert [layout.row.size for layout in LAYOUTS] == [93, 77, 68]
+assert [layout.row.size for layout in LAYOUTS] == [97, 93, 77, 68]
 
 
 def _floats(values: tuple[float, ...]) -> list[float | int]:

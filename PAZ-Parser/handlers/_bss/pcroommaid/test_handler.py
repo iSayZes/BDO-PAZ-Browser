@@ -90,14 +90,15 @@ def test_a_broken_maid_offset_file_names_it() -> None:
         maid_row_keys({MAID_OFFSET_FILE: b"\x01\x00"})
 
 
-def test_the_keys_read_back() -> None:
-    data = struct.pack("<IHH", 2, 18965, 18964)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_the_keys_read_back(key: str) -> None:
+    data = struct.pack("<I", 2) + struct.pack(f"<2{key}", 18965, 18964)
     assert parse_pcroommaid(data) == [{"character_key": 18965}, {"character_key": 18964}]
 
 
 @pytest.mark.parametrize(
     "data",
-    [b"\x02\x00", struct.pack("<IH", 2, 18964), struct.pack("<IHH", 1, 18964, 18965)],
+    [b"\x02\x00", struct.pack("<IH", 2, 18964), struct.pack("<IHHH", 1, 18964, 18965, 18966)],
     ids=["short_count", "missing_key", "extra_bytes"],
 )
 def test_a_changed_file_raises(data: bytes) -> None:

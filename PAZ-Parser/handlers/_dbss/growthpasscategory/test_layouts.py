@@ -47,13 +47,15 @@ def _reward_tail(entry_size: int) -> bytes:
     )
 
 
-def test_the_newest_layout_has_no_rewards() -> None:
-    (category,) = parse_growthpasscategory_records(*_files(_EMPTY_TAIL))
+@pytest.mark.parametrize(("tail", "unknown_16"), [(b"\x01", 1), (b"", None)], ids=["layout 6", "layout 5"])
+def test_the_newest_layouts_have_no_rewards(tail: bytes, unknown_16: int | None) -> None:
+    (category,) = parse_growthpasscategory_records(*_files(_EMPTY_TAIL + tail))
 
     assert (category.category_key, category.name_kr, category.quest_chain_id) == (
         _CATEGORY, "HYPERBOOST", _QUEST_CHAIN,
     )
     assert (category.rewards, category.clear_counts) == (None, None)
+    assert category.unknown_layout_6_icon_texture_16 == unknown_16
 
 
 @pytest.mark.parametrize("entry_size", [layout.size for layout in _ENTRY_LAYOUTS])
@@ -69,4 +71,4 @@ def test_each_entry_size_reads_the_same_rewards(entry_size: int) -> None:
 
 def test_a_tail_of_no_documented_size_raises() -> None:
     with pytest.raises(ValueError, match="fits no known layout"):
-        parse_growthpasscategory_records(*_files(_EMPTY_TAIL + b"\x00"))
+        parse_growthpasscategory_records(*_files(_EMPTY_TAIL + bytes(2)))

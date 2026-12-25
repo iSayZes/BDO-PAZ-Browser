@@ -3,11 +3,13 @@
     PABR | u32 pc_count | pc_count x row | u32 npc_count | npc_count x row
     | string table | u32 string_table_start | u32 0
 
-    row (36 bytes): u32 bubble_text_key | u16 character_key | u32 hand_rank_key
-                    | u32[6] text_kr_indexes | u8 condition | u8 unknown_23
+    row: u32 bubble_text_key | character_key | u32 hand_rank_key
+         | u32[6] text_kr_indexes | u8 condition | u8 unknown_23
 
 The player's rows come first, then the NPCs' rows. Each text index points
-into the string table; unused slots point at an empty string. Layout in
+into the string table, and unused slots point at an empty string.
+`character_key` is a u32 in Layout 2 (client 3561 on, a 38-byte row) and a u16
+in Layout 1 (a 36-byte row). Layouts in
 docs/file-formats/bss/yachtautobubbletextinfo_bss.md.
 """
 
@@ -16,6 +18,8 @@ from __future__ import annotations
 import struct
 
 from _common.binary import u32
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, check_rows_end, checked_string_table_start, read_string_table, string_at
 
 
@@ -28,11 +32,12 @@ GROUPS = (PC_GROUP, NPC_GROUP)
 TEXT_SLOTS = 6
 
 _COUNT_SIZE = 4
-_ROW = struct.Struct(f"<IHI{TEXT_SLOTS}IBB")
+
+LAYOUTS = character_key_layouts(2, first_client=1762)
 
 
-def _parse_row(data: bytes, start: int, group: str, strings: list[str]) -> dict:
-    key, character_key, hand_rank_key, *rest = _ROW.unpack_from(data, start)
+def _parse_row(data: bytes, row: struct.Struct, start: int, group: str, strings: list[str]) -> dict:
+    key, character_key, hand_rank_key, *rest = row.unpack_from(data, start)
     text_indexes, (condition, unknown_23) = rest[:TEXT_SLOTS], rest[TEXT_SLOTS:]
     return {
         "bubble_text_key": key,
@@ -48,14 +53,22 @@ def _parse_row(data: bytes, start: int, group: str, strings: list[str]) -> dict:
 
 
 def parse_yachtautobubbletextinfo_records(data: bytes) -> list[dict]:
-    """Every row in file order, the player's group first.
+    """Every row in file order, the player's group first, read with the first
+    layout, in client order, whose rows end where the string table starts.
 
-    Raises ValueError on a bad magic, a group that runs past the string
-    table, rows that do not end where the string table starts, or a string
-    that runs past the table.
+    Raises ValueError on a bad magic, a string that runs past the table, or
+    when neither layout fits.
     """
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: _parse_groups(data, struct.Struct(f"<I{layout.code}I{TEXT_SLOTS}IBB"), end, strings),
+    )
+
+
+def _parse_groups(data: bytes, row: struct.Struct, end: int, strings: list[str]) -> list[dict]:
     pos = HEADER_SIZE - _COUNT_SIZE
     records: list[dict] = []
     for group in GROUPS:
@@ -63,9 +76,9 @@ def parse_yachtautobubbletextinfo_records(data: bytes) -> list[dict]:
             raise ValueError(f"{FILE_NAME} {group} count at 0x{pos:X} runs past the string table")
         count = u32(data, pos)
         rows_start = pos + _COUNT_SIZE
-        pos = rows_start + count * _ROW.size
+        pos = rows_start + count * row.size
         if pos > end:
             raise ValueError(f"{FILE_NAME} {count} {group} rows run past the string table")
-        records.extend(_parse_row(data, rows_start + i * _ROW.size, group, strings) for i in range(count))
+        records.extend(_parse_row(data, row, rows_start + i * row.size, group, strings) for i in range(count))
     check_rows_end(data, pos, f"{FILE_NAME} rows")
     return records

@@ -1,4 +1,4 @@
-"""Both documented Block layouts read back from a small built file."""
+"""Every documented Block layout read back from a small built file."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ _HAMMER_OF_LOYALTY = 45077
 _MAX_DURABILITY = 100
 _LEVEL_SHIFT = 24
 # unknown_4e zero bytes per layout.
-_UNKNOWN_4E_SIZES = {2: 72, 1: 68}
+_UNKNOWN_4E_SIZES = {3: 80, 2: 72, 1: 68}
 # Lane stat 1 (the three hidden values), set apart so a swap shows. The client
 # file stores 0 in all of them.
 _HIDDEN_VALUES = (1.0, 2.0, 3.0)
@@ -47,9 +47,9 @@ def _block(layout: int) -> bytes:
     """Kzarka Gauntlet PRI with one aid item, in the Block shape of `layout`."""
     unknown_4e = bytes(_UNKNOWN_4E_SIZES[layout])
     aids_and_footer = (
-        struct.pack("<II", 1, _HAMMER_OF_LOYALTY) + struct.pack("<BBH2x", 1, 1, 0)
-        if layout == 2
-        else struct.pack("<IBH2x", _HAMMER_OF_LOYALTY, 1, 0)
+        struct.pack("<IBH2x", _HAMMER_OF_LOYALTY, 1, 0)
+        if layout == 1
+        else struct.pack("<II", 1, _HAMMER_OF_LOYALTY) + struct.pack("<BBH2x", 1, 1, 0)
     )
     return (
         struct.pack("<IBIQQQ8xII4xHHHBHf", _KZARKA_GAUNTLET, _PRI, _CONCENTRATED_BLACK_STONE, 1, 0, 11,
@@ -119,9 +119,11 @@ def test_attack_values_keep_each_lane(layout: int) -> None:
         assert record[name] == round(max(expected[name]))
 
 
-def test_only_layout_2_stores_is_cronable() -> None:
-    assert parse_enchantstaticstatus_records(*_files(2))[0]["is_cronable"] is True
-    assert parse_enchantstaticstatus_records(*_files(1))[0]["is_cronable"] is None
+@pytest.mark.parametrize(("layout", "is_cronable"), [(3, True), (2, True), (1, None)])
+def test_layout_1_does_not_store_is_cronable(layout: int, is_cronable: bool | None) -> None:
+    (record,) = parse_enchantstaticstatus_records(*_files(layout))
+
+    assert record["is_cronable"] is is_cronable
 
 
 def test_a_block_of_no_documented_shape_raises() -> None:

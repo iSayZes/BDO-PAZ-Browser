@@ -11,11 +11,9 @@ from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
     HandlerResult,
-    RangeTest,
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
@@ -26,7 +24,8 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_servanttransformdata_records
 
 
 _COUNT_SIZE = 4
-_ROW_SIZE = 8
+# The row of Layout 2 and of Layout 1.
+_ROW_SIZES = (12, 8)
 # The offset file points past the leading form_key, at form_key_dup.
 _KEY_PREFIX_SIZE = 2
 # Epheria Sailboat to Epheria Galleon: form 1 since client 519.
@@ -61,7 +60,6 @@ CASE = HandlerCase(
             ]
         ),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(
             col="form_key",
             value=_SAILBOAT_FORM,
@@ -98,7 +96,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["form_key", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        RangeTest(col="size", min_val=_ROW_SIZE - _KEY_PREFIX_SIZE, max_val=_ROW_SIZE - _KEY_PREFIX_SIZE),
     ],
 )
 
@@ -149,17 +146,21 @@ def test_from_and_to_differ(servant_transform_result: HandlerResult) -> None:
 
 def test_offset_rows_point_at_each_row() -> None:
     """Each index row starts at its row's form_key_dup and covers the rest of the row."""
-    records = parse_servanttransformdata_records(load_binary_fixture(FILE_NAME))
+    data = load_binary_fixture(FILE_NAME)
+    records = parse_servanttransformdata_records(data)
+    row_size = (len(data) - _COUNT_SIZE) // len(records)
+    assert row_size in _ROW_SIZES
     expected = {
-        r["form_key"]: (_COUNT_SIZE + index * _ROW_SIZE + _KEY_PREFIX_SIZE, _ROW_SIZE - _KEY_PREFIX_SIZE)
+        r["form_key"]: (_COUNT_SIZE + index * row_size + _KEY_PREFIX_SIZE, row_size - _KEY_PREFIX_SIZE)
         for index, r in enumerate(records)
     }
     rows = parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE))
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<IHHHH", 1, _SAILBOAT_FORM, _SAILBOAT_FORM, _EPHERIA_SAILBOAT, _EPHERIA_GALLEON)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack(f"<IHH2{key}", 1, _SAILBOAT_FORM, _SAILBOAT_FORM, _EPHERIA_SAILBOAT, _EPHERIA_GALLEON)
     assert parse_servanttransformdata_records(data) == [
         {
             "form_key": _SAILBOAT_FORM,

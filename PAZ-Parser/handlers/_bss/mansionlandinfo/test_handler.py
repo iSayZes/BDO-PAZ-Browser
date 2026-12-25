@@ -119,13 +119,19 @@ def test_unlock_quest_has_a_title(mansionlandinfo_result: HandlerResult) -> None
         assert record["quest"].startswith(prefix + " "), record["quest"]
 
 
-# The Blue Maned Lion's Manor row up to unknown_40, the whole Layout 1 row.
-_LAYOUT_1_ROW = struct.pack(
-    "<HHHH3i3i3i3iHHIf",
-    _BLUE_MANED_LION_LAND, _BLUE_MANED_LION_BUILDING, 5, 1095,
-    6, -1, -4, 8, 0, -2, 18, -3, -12, 24, 0, -6,
-    2063, 8, 1_000_000, 0.0,
-)
+def _row_to_unknown_40(key: str) -> bytes:
+    """The Blue Maned Lion's Manor row up to unknown_40, its two character keys of the struct code `key`."""
+    return struct.pack(
+        f"<{key}{key}HH3i3i3i3iHHIf",
+        _BLUE_MANED_LION_LAND, _BLUE_MANED_LION_BUILDING, 5, 1095,
+        6, -1, -4, 8, 0, -2, 18, -3, -12, 24, 0, -6,
+        2063, 8, 1_000_000, 0.0,
+    )
+
+
+_LAYOUT_1_ROW = _row_to_unknown_40("H")
+_FULL_TAIL = struct.pack("<fffB3f", 1000.0, 600.0, 500.0, 3, 1.0, 2.0, 3.0)
+_FULL_TAIL_VALUES = {"unknown_44": 1000, "unknown_48": 600, "unknown_4c": 500, "unknown_50": 3, "unknown_51": [1, 2, 3]}
 
 
 def _pabr_file(rows: bytes, row_count: int) -> bytes:
@@ -135,24 +141,24 @@ def _pabr_file(rows: bytes, row_count: int) -> bytes:
 
 
 @pytest.mark.parametrize(
-    ("tail", "expected"),
+    ("key", "tail", "expected"),
     [
-        (b"", {"unknown_44": None, "unknown_48": None, "unknown_4c": None, "unknown_50": None, "unknown_51": None}),
+        ("H", b"", {"unknown_44": None, "unknown_48": None, "unknown_4c": None, "unknown_50": None, "unknown_51": None}),
         (
+            "H",
             struct.pack("<ffB", 1000.0, 500.0, 0),
             {"unknown_44": 1000, "unknown_48": None, "unknown_4c": 500, "unknown_50": 0, "unknown_51": None},
         ),
-        (
-            struct.pack("<fffB3f", 1000.0, 600.0, 500.0, 3, 1.0, 2.0, 3.0),
-            {"unknown_44": 1000, "unknown_48": 600, "unknown_4c": 500, "unknown_50": 3, "unknown_51": [1, 2, 3]},
-        ),
+        ("H", _FULL_TAIL, _FULL_TAIL_VALUES),
+        ("I", _FULL_TAIL, _FULL_TAIL_VALUES),
     ],
-    ids=["layout 1", "layout 2", "layout 3"],
+    ids=["layout 1", "layout 2", "layout 3", "layout 4"],
 )
-def test_each_layout_reads_its_tail(tail: bytes, expected: dict) -> None:
-    (record,) = parse_mansionlandinfo_records(_pabr_file(_LAYOUT_1_ROW + tail, 1))
+def test_each_layout_reads_its_tail(key: str, tail: bytes, expected: dict) -> None:
+    (record,) = parse_mansionlandinfo_records(_pabr_file(_row_to_unknown_40(key) + tail, 1))
 
     assert record["land_character_key"] == _BLUE_MANED_LION_LAND
+    assert record["building_character_key"] == _BLUE_MANED_LION_BUILDING
     assert (record["condition_quest_chain_id"], record["condition_quest_id"], record["day_pay"]) == (2063, 8, 1_000_000)
     assert {field: record[field] for field in expected} == expected
 
@@ -160,5 +166,5 @@ def test_each_layout_reads_its_tail(tail: bytes, expected: dict) -> None:
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 4: .*; Layout 3: .*; Layout 2: "):
         parse_mansionlandinfo_records(_pabr_file(_LAYOUT_1_ROW + b"\x00", 1))

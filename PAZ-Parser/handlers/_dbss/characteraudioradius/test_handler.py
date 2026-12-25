@@ -11,14 +11,13 @@ from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
     HandlerResult,
-    RangeTest,
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key
 
 from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
 from _common.pabr_offset import parse_pabr_offset_rows
@@ -26,7 +25,8 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_characteraudioradius_records
 
 
 _COUNT_SIZE = 4
-_ROW_SIZE = 6
+# The f32 after the key.
+_RADIUS_SIZE = 4
 # Khan: a row since client 1784.
 _KHAN = 59050
 # Lekrashan: a row since client 1784.
@@ -44,7 +44,6 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "sound_radius", "name", "has_character_row"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(col="character_key", value=_KHAN, expected={"name": "Khan", "has_character_row": True}),
         TargetTest(col="character_key", value=_LEKRASHAN, expected={"name": "Lekrashan", "has_character_row": True}),
     ],
@@ -61,7 +60,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=4)),
-        RangeTest(col="size", min_val=_ROW_SIZE, max_val=_ROW_SIZE),
     ],
 )
 
@@ -107,16 +105,19 @@ def test_sound_radius_is_positive(audio_radius_result: HandlerResult) -> None:
 def test_offset_rows_point_at_each_row() -> None:
     """Each index row starts at its row's character_key and covers the whole row."""
     records = parse_characteraudioradius_records(load_binary_fixture(FILE_NAME))
+    index_data = load_binary_fixture(OFFSET_FILE)
+    row_size = index_key(index_data).size + _RADIUS_SIZE
     expected = {
-        r["character_key"]: (_COUNT_SIZE + index * _ROW_SIZE, _ROW_SIZE)
+        r["character_key"]: (_COUNT_SIZE + index * row_size, row_size)
         for index, r in enumerate(records)
     }
-    rows = parse_pabr_offset_rows(load_binary_fixture(OFFSET_FILE))
+    rows = parse_pabr_offset_rows(index_data)
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<IHf", 1, _KHAN, 100000.0)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack(f"<I{key}f", 1, _KHAN, 100000.0)
     assert parse_characteraudioradius_records(data) == [{"character_key": _KHAN, "sound_radius": 100000}]
     with pytest.raises(ValueError):
         parse_characteraudioradius_records(data + b"\x00")

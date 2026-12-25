@@ -4,13 +4,15 @@
     class_group = u32 level_count | level_count x level record
 
 There is no group count: the groups end at the first `level_count` of 0 or at
-the string table, and the bytes left before the string table are 0. Layout 2
-(client 2919 on) has 236-byte level records and a 200-byte zero run. Layout 1
+the string table, and the bytes left before the string table are 0. Layout 3
+(client 3561 on) has 252-byte level records and a 200-byte zero run. Layout 2
+(clients 2919 to 3537) has 236-byte records, whose stat body is 16 bytes shorter,
+and the same zero run. Layout 1
 (clients 1519 to 2891) has 298-byte records with a u8 class type and a
 270-byte stat body, and a zero run of 0 bytes (up to client 2235) or 200 bytes
 (from client 2243). Nothing in the file names its layout, so it is read with
 the first layout, in client order, whose records hold their own class and
-level. Full layout in docs/file-formats/bss/experience_bss.md.
+level. Full layouts in docs/file-formats/bss/experience_bss.md.
 """
 
 from __future__ import annotations
@@ -21,12 +23,14 @@ from dataclasses import dataclass
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import checked_string_table_start
 from _common.record_reader import RecordReader
-from .stat_body import LAYOUT_1_STAT_BODY, STAT_BODY, stat_fields
+from .stat_body import LAYOUT_1_STAT_BODY, LAYOUT_2_STAT_BODY, STAT_BODY, stat_fields
 
 
 FILE_NAME = "experience.bss"
 _FIRST_GROUP = 0x04
 _COUNT = struct.Struct("<I")
+# u32 class_type, u32 level, u64 require_exp and 20 zero bytes.
+_HEAD = struct.Struct("<IIQ20x")
 
 
 @dataclass(frozen=True)
@@ -46,10 +50,8 @@ class ExperienceLayout:
 
 # Newest first.
 LAYOUTS = (
-    # u32 class_type, u32 level, u64 require_exp and 20 zero bytes.
-    ExperienceLayout(
-        2, struct.Struct("<IIQ20x"), STAT_BODY, (200,), (ClientRange(2919, 3021), ClientRange(3464))
-    ),
+    ExperienceLayout(3, _HEAD, STAT_BODY, (200,), (ClientRange(3561),)),
+    ExperienceLayout(2, _HEAD, LAYOUT_2_STAT_BODY, (200,), (ClientRange(2919, 3021), ClientRange(3464, 3537))),
     # u8 class_type, 3 bytes (byte 1 differs from build to build, see the doc),
     # u32 level, u64 require_exp (0 on client 1784) and 12 zero bytes.
     ExperienceLayout(

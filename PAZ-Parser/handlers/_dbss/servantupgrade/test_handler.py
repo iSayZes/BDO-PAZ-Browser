@@ -20,22 +20,24 @@ from tests.framework import (
 
 from _dbss.servantupgrade.parser import (
     OFFSET_FILE,
-    UPGRADE_SIZE,
     parse_servantupgrade_offset_records,
     parse_servantupgrade_records,
 )
 
 
 _COUNT_SIZE = 4
+# Upgrade size -> the struct code of its two ship IDs, in Layout 2 and Layout 1.
+_SHIP_CODE_BY_SIZE = {176: "I", 172: "H"}
 
 
 def _upgrades_by_size(source: CaseInput) -> int:
-    """Upgrades the file holds: its size less the group count and one u32 per group, in 172-byte upgrades."""
+    """Upgrades the file holds: its size less the group count and one u32 per group, in upgrades of the indexed size."""
     group_count = struct.unpack_from("<I", source.data, 0)[0]
     body = len(source.data) - _COUNT_SIZE - group_count * _COUNT_SIZE
-    if body % UPGRADE_SIZE:
-        raise AssertionError(f"{body} bytes of upgrades is not whole {UPGRADE_SIZE}-byte upgrades")
-    return body // UPGRADE_SIZE
+    (upgrade_size,) = {row["size"] for row in parse_servantupgrade_offset_records(source.file(OFFSET_FILE))}
+    if body % upgrade_size:
+        raise AssertionError(f"{body} bytes of upgrades is not whole {upgrade_size}-byte upgrades")
+    return body // upgrade_size
 
 
 CASE = HandlerCase(
@@ -119,14 +121,13 @@ def test_servantupgradeoffset_dbss(spec: Any, offset_result: HandlerResult) -> N
 
 
 def test_offset_rows_point_at_each_upgrade(upgrade_result: HandlerResult) -> None:
-    # Checks the index: one row per upgrade, each 172 bytes at the upgrade's two ship IDs.
+    # Checks the index: one row per upgrade, each at the upgrade's two ship IDs.
     source = upgrade_result.source
     rows = parse_servantupgrade_offset_records(source.file(OFFSET_FILE))
     pairs = sorted((r["character_id"], r["upgrade_character_id"]) for r in upgrade_result.records)
     assert sorted((row["character_id"], row["upgrade_character_id"]) for row in rows) == pairs
     for row in rows:
-        assert row["size"] == UPGRADE_SIZE, row
-        ships = struct.unpack_from("<HH", source.data, row["offset"])
+        ships = struct.unpack_from(f"<2{_SHIP_CODE_BY_SIZE[row['size']]}", source.data, row["offset"])
         assert ships == (row["character_id"], row["upgrade_character_id"]), row
 
 
@@ -139,3 +140,17 @@ def test_every_upgrade_takes_four_gear_pieces(upgrade_result: HandlerResult) -> 
 def test_bytes_after_the_last_group_raise() -> None:
     with pytest.raises(ValueError, match="bytes follow group 0"):
         parse_servantupgrade_records(bytes(4) + b"\x00")
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_ship_id_widths_read_the_same_upgrade(key: str) -> None:
+    items = struct.pack("<IQ", 4685, 350) * 14
+    data = struct.pack("<II", 1, 1) + struct.pack(f"<2{key}", 31053, 31001) + items
+    (upgrade,) = parse_servantupgrade_records(data)
+    assert (upgrade["character_id"], upgrade["upgrade_character_id"]) == (31053, 31001)
+    assert upgrade["sub_items"][-1] == {"item_key": 4685, "count": 350}
+
+    offsets = struct.pack("<I", 1) + struct.pack(f"<{key}I", 31053, 1) + struct.pack(f"<{key}II", 31001, 8, 176)
+    assert parse_servantupgrade_offset_records(offsets) == [
+        {"character_id": 31053, "upgrade_character_id": 31001, "offset": 8, "size": 176}
+    ]

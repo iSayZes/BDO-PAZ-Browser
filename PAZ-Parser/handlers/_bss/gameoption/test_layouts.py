@@ -30,14 +30,21 @@ _VALUES: dict[str, int | float] = {
     "world_chat_condition": 99,
     "day_random_shop_consume_wp": 10,
     "item_market_register_count_per_user": 30,
+    # One character key with an item list after it: Layouts 7 and 8 differ only in the width of the key.
+    "desert_storm_shielder_character_key_count": 1,
+    "desert_storm_shielder_character_keys": 910,
+    "resist_desert_count": 1,
+    "resist_desert": 16012,
 }
 _LAYOUT_IDS = [f"layout_{layout.number}_client_{layout.clients[0].first}" for layout in LAYOUTS]
 
 
 def _field_bytes(name: str, fmt: str, count: str, values: dict[str, int | float]) -> bytes:
-    """One field: its value from `values`, zeros without one, nothing for an empty counted array."""
-    if count:
-        return b"\0" * struct.calcsize("<" + fmt) * int(count) if count.isdigit() else b""
+    """One field: its value from `values` (one entry of a counted array), zeros or an empty array without one."""
+    if count.isdigit():
+        return b"\0" * struct.calcsize("<" + fmt) * int(count)
+    if count and name not in values:
+        return b""
     if name in values:
         return struct.pack("<" + fmt, values[name])
     return b"\0" * struct.calcsize("<" + fmt)
@@ -69,7 +76,7 @@ def _layout_file(layout: GameOptionLayout) -> bytes:
 
 
 @pytest.mark.parametrize("layout", LAYOUTS, ids=_LAYOUT_IDS)
-@pytest.mark.parametrize("client", [None, 1784, 3537])
+@pytest.mark.parametrize("client", [None, 1784, 3537, 3561])
 def test_a_built_file_reads_with_its_own_layout(layout: GameOptionLayout, client: int | None) -> None:
     """The values decide, whatever client the folder says it is."""
     set_handler_client(client)
@@ -78,7 +85,10 @@ def test_a_built_file_reads_with_its_own_layout(layout: GameOptionLayout, client
     assert option.body_error == ""
     assert [value.field for value in option.head] == list(layout.head)
     assert [value.field for value in option.runs] == [field for run in layout.runs for field in run.fields]
-    read = {value.field.name: value.value for value in (*option.head, *option.runs)}
+    read = {
+        value.field.name: value.value[0] if isinstance(value.value, tuple) and value.value else value.value
+        for value in (*option.head, *option.runs)
+    }
     assert {name: read[name] for name in _VALUES if name in read} == {
         name: value for name, value in _VALUES.items() if name in read
     }

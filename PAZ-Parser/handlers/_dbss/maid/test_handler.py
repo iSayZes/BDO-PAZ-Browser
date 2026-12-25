@@ -25,7 +25,8 @@ from .parser import CHIEF_FIELDS, FILE_NAME, FLAG_FIELDS, OFFSET_FILE, parse_mai
 
 
 _COUNT_SIZE = 4
-_KEY_PREFIX_SIZE = 2
+# The key prefix of Layout 3 and of Layout 2.
+_KEY_FORMATS = {4: "<I", 2: "<H"}
 
 
 CASE = HandlerCase(
@@ -101,10 +102,11 @@ def test_offset_rows_point_at_each_row() -> None:
     rows = parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE))
     assert [row.entry_id for row in rows] == [r["character_key"] for r in records]
 
+    prefix_size = rows[0].offset - _COUNT_SIZE
     record_start = _COUNT_SIZE
     for row in rows:
-        assert row.offset == record_start + _KEY_PREFIX_SIZE, row.entry_id
-        assert struct.unpack_from("<H", data, record_start)[0] == row.entry_id
+        assert row.offset == record_start + prefix_size, row.entry_id
+        assert struct.unpack_from(_KEY_FORMATS[prefix_size], data, record_start)[0] == row.entry_id
         record_start = row.offset + row.size
     assert record_start == len(data)
 
@@ -122,20 +124,19 @@ def test_form_icons_are_dds_paths(maid_result: HandlerResult) -> None:
             assert form["icon_path"].lower().endswith(".dds"), record["character_key"]
 
 
-def _row(key: int, forms: list[tuple[int, str]]) -> bytes:
-    head = struct.pack("<HIq6BIII", key, 0, 1_200_000, 1, 1, 0, 0, 0, 0, 0, 0, len(forms))
+def _record(key: int, forms: list[tuple[int, str]], code: str = "H") -> bytes:
+    """The key prefix and the row, with keys of struct code `code`."""
+    row = struct.pack(f"<{code}Iq6BIII", key, 0, 1_200_000, 1, 1, 0, 0, 0, 0, 0, 0, len(forms))
+    head = struct.pack(f"<{code}", key) + row
     body = b"".join(
         struct.pack("<iQ", action_index, len(path)) + path.encode("utf-16-le") for action_index, path in forms
     )
     return head + body + bytes((1, 0))
 
 
-def test_parser_reads_rows_with_and_without_forms() -> None:
-    data = (
-        struct.pack("<I", 2)
-        + struct.pack("<H", 18951) + _row(18951, [(0, "a.dds")])
-        + struct.pack("<H", 18960) + _row(18960, [])
-    )
+@pytest.mark.parametrize("code", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parser_reads_rows_with_and_without_forms(code: str) -> None:
+    data = struct.pack("<I", 2) + _record(18951, [(0, "a.dds")], code) + _record(18960, [], code)
     first, second = parse_maid_records(data)
     assert first["character_key"] == 18951
     assert first["cool_time"] == 1_200_000
@@ -147,10 +148,10 @@ def test_parser_reads_rows_with_and_without_forms() -> None:
 
 
 def test_parser_rejects_extra_bytes_and_a_wrong_key_prefix() -> None:
-    row = _row(18951, [])
+    record = _record(18951, [])
     with pytest.raises(ValueError):
-        parse_maid_records(struct.pack("<IH", 1, 18951) + row + b"\x00")
+        parse_maid_records(struct.pack("<I", 1) + record + b"\x00")
     with pytest.raises(ValueError):
-        parse_maid_records(struct.pack("<IH", 1, 18951) + row[:-1])
+        parse_maid_records(struct.pack("<I", 1) + record[:-1])
     with pytest.raises(ValueError):
-        parse_maid_records(struct.pack("<IH", 1, 18952) + row)
+        parse_maid_records(struct.pack("<IH", 1, 18952) + record[2:])

@@ -56,13 +56,13 @@ CASE = HandlerCase(
 )
 
 
-def _row(key: int, items: list[tuple[int, int, int]], rest: tuple[int, int] = _EMPTY_REST) -> bytes:
+def _row(key: int, items: list[tuple[int, int, int]], rest: tuple[int, int] = _EMPTY_REST, unknown_08_code: str = "I") -> bytes:
     unknown_08, tail = rest
     keys = [item[0] for item in items]
     counts = [item[1] for item in items]
     percents = [item[2] for item in items]
     return (
-        struct.pack("<IIHIB", key, key, unknown_08, 50000, 5)
+        struct.pack(f"<II{unknown_08_code}IB", key, key, unknown_08, 50000, 5)
         + struct.pack(f"<Q{len(keys)}I", len(keys), *keys)
         + struct.pack(f"<Q{len(counts)}q", len(counts), *counts)
         + struct.pack("<Q", 40000)
@@ -102,10 +102,11 @@ def test_repair_lists_run_in_step(source_result: HandlerResult) -> None:
         assert r["repair_item_keys_count"] == r["repair_item_counts_count"] == r["repair_percents_count"]
 
 
-def test_a_small_table_reads_back() -> None:
+@pytest.mark.parametrize("unknown_08_code", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_a_small_table_reads_back(unknown_08_code: str) -> None:
     data = _table([
-        _row(_COMMAND_POST, [(8184, 1, 7500), (4901, 5, 5000)]),
-        _row(_FIELD_HQ, [], rest=(3, 7)),
+        _row(_COMMAND_POST, [(8184, 1, 7500), (4901, 5, 5000)], unknown_08_code=unknown_08_code),
+        _row(_FIELD_HQ, [], rest=(3, 7), unknown_08_code=unknown_08_code),
     ])
     records = parse_buildingsource_records(data)
     assert [r["item_key"] for r in records] == [_COMMAND_POST, _FIELD_HQ]
@@ -134,6 +135,6 @@ def test_a_nonzero_after_rows_raises() -> None:
 
 
 def test_a_list_count_past_the_rows_raises() -> None:
-    bad = struct.pack("<IIHIB", _COMMAND_POST, _COMMAND_POST, 0, 0, 5) + struct.pack("<Q", 0xFFFFFFFF)
+    bad = struct.pack("<IIIIB", _COMMAND_POST, _COMMAND_POST, 0, 0, 5) + struct.pack("<Q", 0xFFFFFFFF)
     with pytest.raises(ValueError):
         parse_buildingsource_records(_table([bad]))

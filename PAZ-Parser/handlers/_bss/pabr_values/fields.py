@@ -2,18 +2,19 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from _common.character import character_name
-from _common.character_key import CHARACTER_KEY_LIMIT
+from _common.character_key import CHARACTER_KEY_LIMIT, LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
+from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.title import title_name
-from .layout import IconLookup, NameLookup, ValueField
+from .layout import IconLookup, NameLookup, ValueField, ValueTable
 from .names import item_icon_path, map_color_text
 
 
 CHARACTER_NAME = NameLookup("character_name", "character", character_name)
-CHARACTER_KEY = ValueField("character_key", "H", "characterId", CHARACTER_NAME)
-# The key from client 3561 on.
-WIDE_CHARACTER_KEY = ValueField("character_key", "I", "characterId", CHARACTER_NAME, limit=CHARACTER_KEY_LIMIT)
+CHARACTER_KEY = ValueField("character_key", "I", "characterId", CHARACTER_NAME, limit=CHARACTER_KEY_LIMIT)
 _ITEM_NAME = NameLookup("item_name", "item", item_name_tagged, is_tagged=True)
 _ITEM_ICON = IconLookup("icon_path", "icon", item_icon_path)
 
@@ -30,3 +31,28 @@ TITLE_ID = ValueField("title_id", "I", "titleId", NameLookup("title_name", "titl
 # A colour of a region map bitmap (`ui_texture/minimap/area/<name>map.bmp`),
 # as its `.rid` palette lists it; hardcorechannelinfo_bss.md, Field Names.
 MAP_COLOR = ValueField("map_color", "3s", "mapColor", display=map_color_text)
+
+
+def _narrow(field: ValueField) -> ValueField:
+    if field.fmt != "I":
+        raise ValueError(f"{field.name} is no u32 key")
+    return replace(field, fmt="H", limit=None)
+
+
+def with_narrow_keys(table: ValueTable, first_client: int, *names: str) -> ValueTable:
+    """`table` with a second layout, in which the u32 key fields `names` are u16.
+
+    `table` reads client 3561 on, the u16 layout the clients `first_client` to
+    3537. The older layouts `table` already has come after it.
+    """
+    names = names or (CHARACTER_KEY.name,)
+    missing = set(names) - {field.name for field in table.fields}
+    if missing:
+        raise ValueError(f"{table.file_name}: no field {', '.join(sorted(missing))}")
+    narrow = replace(
+        table,
+        fields=tuple(_narrow(field) if field.name in names else field for field in table.fields),
+        clients=(ClientRange(first_client, LAST_NARROW_KEY_CLIENT),),
+        older_layouts=(),
+    )
+    return replace(table, clients=(ClientRange(WIDE_KEY_CLIENT),), older_layouts=(narrow, *table.older_layouts))

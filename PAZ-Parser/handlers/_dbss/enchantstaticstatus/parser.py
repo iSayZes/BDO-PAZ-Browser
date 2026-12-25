@@ -4,8 +4,9 @@ The enchant key is the u32 that `itemenchant.dbss` stores just before an
 item's Korean name; many items share one key. Block `level` holds the stats of
 the item at that level and what the attempt to reach it costs.
 
-Layout 2 (client 3356 on) is the current block. Layout 1 (clients 1642 to
-2783) has 68 zero bytes at `+0x4E` instead of 72, a u32 (`unknown_old_30`)
+Layout 3 (client 3561 on) is the current block. Layout 2 (clients 3356 to 3537)
+has 72 zero bytes at `+0x4E` instead of 80. Layout 1 (clients 1642 to 2783) has
+68, a u32 (`unknown_old_30`)
 after the defense values, and one aid item with no count and no
 `is_cronable`. Nothing in the file names its layout, so it is read with the
 first layout, in client order, whose blocks all end at their last byte.
@@ -34,10 +35,11 @@ _ENCHANT_KEY_MASK = 0x00FFFFFF
 # recover_max_endurance, unknown_3b, durability lost by a perfect
 # enhancement, max HP.
 _HEADER = struct.Struct("<IBIQQQ8xII4xHHHBHf")
-# +0x42 to +0xA7: max MP, HP and MP regen, 72 zero bytes (68 in Layout 1),
-# weight, 8 zero bytes, socket count. The names follow the Enchant_* sheet
+# +0x42 to +0xAF: max MP, HP and MP regen, 80 zero bytes (72 in Layout 2, 68 in
+# Layout 1), weight, 8 zero bytes, socket count. The names follow the Enchant_* sheet
 # columns.
-_VARIED = struct.Struct("<ifi72xq8xB")
+_VARIED = struct.Struct("<ifi80xq8xB")
+_VARIED_LAYOUT_2 = struct.Struct("<ifi72xq8xB")
 _VARIED_LAYOUT_1 = struct.Struct("<ifi68xq8xB")
 _U32 = struct.Struct("<I")
 _F32 = struct.Struct("<f")
@@ -52,7 +54,7 @@ _LANE_NAMES = ("melee", "ranged", "magic")
 # HiddenMonsterDPV and HiddenPcDDD columns. The client file stores 0 in all.
 _HIDDEN_STAT = 1
 _HIDDEN_MONSTER_DDD, _HIDDEN_MONSTER_DPV, _HIDDEN_PC_DDD = (_HIDDEN_STAT * _LANES + slot for slot in range(_LANES))
-# +0xFB: skill_key, `skill_no << 16 | level` as in skill.dbss; the SkillNo
+# After the lane stats: skill_key, `skill_no << 16 | level` as in skill.dbss; the SkillNo
 # column is the high half.
 _SKILL_NO_SHIFT = 16
 # After the effect script, 13 bytes: is_notify_world, what a failed attempt
@@ -101,11 +103,14 @@ class BlockLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Next to Layout 1, Layout 2 has 4 more bytes in unknown_4e,
+# Newest first. Layout 3 has 8 more bytes in unknown_4e than Layout 2. Next to
+# Layout 1, Layout 2 has 4 more bytes in unknown_4e,
 # no unknown_old_30, and a counted aid item list with is_cronable. Clients
 # 2794 to 3349 fit neither.
 LAYOUTS = (
-    BlockLayout(2, _VARIED, has_unknown_old_30=False, has_aid_list=True, clients=(ClientRange(3356),)),
+    BlockLayout(3, _VARIED, has_unknown_old_30=False, has_aid_list=True, clients=(ClientRange(3561),)),
+    BlockLayout(2, _VARIED_LAYOUT_2, has_unknown_old_30=False, has_aid_list=True,
+                clients=(ClientRange(3356, 3537),)),
     BlockLayout(1, _VARIED_LAYOUT_1, has_unknown_old_30=True, has_aid_list=False,
                 clients=(ClientRange(1642, 2783),)),
 )

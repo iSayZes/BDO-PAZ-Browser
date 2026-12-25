@@ -58,11 +58,11 @@ CASE = HandlerCase(
 )
 
 
-def _file(characters: list[tuple[int, list[tuple[int, int]]]], rows_end_delta: int = 0) -> bytes:
+def _file(characters: list[tuple[int, list[tuple[int, int]]]], rows_end_delta: int = 0, key: str = "I") -> bytes:
     """PABR, the count, the characters, an empty string table and the trailer pointing at it."""
     body = struct.pack("<I", len(characters))
     for character_key, actions in characters:
-        body += struct.pack("<HI", character_key, len(actions))
+        body += struct.pack(f"<{key}I", character_key, len(actions))
         body += b"".join(struct.pack("<II", *action) for action in actions)
     rows_end = len(PABR_MAGIC) + len(body) + rows_end_delta
     return PABR_MAGIC + body + struct.pack("<III", 0, rows_end, 0)
@@ -96,8 +96,9 @@ def test_no_two_sheet_names_share_a_hash() -> None:
     assert len(ACTION_NAMES) == len(set(SHEET_ACTION_NAMES))
 
 
-def test_a_synthetic_file_reads_every_action_in_order() -> None:
-    data = _file([(7, [(11, 100), (12, 200)]), (8, []), (9, [(13, 300)])])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_a_synthetic_file_reads_every_action_in_order(key: str) -> None:
+    data = _file([(7, [(11, 100), (12, 200)]), (8, []), (9, [(13, 300)])], key=key)
     assert parse_actionverification_records(data) == [
         {"character_key": 7, "action_hash": 11, "able_call_time": 100},
         {"character_key": 7, "action_hash": 12, "able_call_time": 200},
@@ -107,7 +108,7 @@ def test_a_synthetic_file_reads_every_action_in_order() -> None:
 
 def test_an_action_count_past_the_characters_raises() -> None:
     data = bytearray(_file([(7, [(11, 100)])]))
-    struct.pack_into("<I", data, len(PABR_MAGIC) + 4 + 2, 2)
+    struct.pack_into("<I", data, len(PABR_MAGIC) + 4 + 4, 2)
     with pytest.raises(ValueError, match="past the end of the characters"):
         parse_actionverification_records(bytes(data))
 

@@ -1,11 +1,12 @@
 """`mansionpartinfo.bss`: the part blueprints of the manors in installation mode.
 
-    PABR | u32 count | count x 12-byte row | string table | u32 string_table_start | u32 0
+    PABR | u32 count | count x row | string table | u32 string_table_start | u32 0
 
 Each row names the house character of a manor, a part index and a
-string-table index for the part icon. Rows are 12 bytes in Layout 2 (clients
-1642 to 1731 and 2156 on) and 16 bytes in Layout 1 (clients 1737 to 2151),
-which opens each row with a u32 `unknown_00`. A file is read with the first
+string-table index for the part icon. Rows are 14 bytes in Layout 3 (client 3561
+on), whose house character key is a u32. It is a u16 in the 12-byte rows of
+Layout 2 (clients 1642 to 1731 and 2156 to 3537) and the 16-byte rows of Layout
+1 (clients 1737 to 2151), which opens each row with a u32 `unknown_00`. A file is read with the first
 layout, in client order, whose rows end where the string table starts. Full
 layout in docs/file-formats/bss/mansionpartinfo_bss.md.
 """
@@ -22,8 +23,9 @@ from _common.ui_texture import ui_texture_path
 
 FILE_NAME = "mansionpartinfo.bss"
 
-# u16 character_id | u8 unknown_02 | u8 part_index | u32 icon_ref | u32 unknown_str_ref
-_PART = struct.Struct("<HBBII")
+# character_id | u8 unknown_02 | u8 part_index | u32 icon_ref | u32 unknown_str_ref
+_PART = struct.Struct("<IBBII")
+_PART_U16_KEY = struct.Struct("<HBBII")
 _UNKNOWN_00 = struct.Struct("<I")
 
 
@@ -32,6 +34,8 @@ class RowLayout:
     """One documented Manor Part Row shape. `number` is its Layout N in the doc."""
 
     number: int
+    # character_id to unknown_str_ref
+    part: struct.Struct
     # Layout 1 only: the u32 unknown_00 before character_id.
     has_unknown_00: bool
     # Test clients this layout reads (the doc's Versions table, written by
@@ -40,16 +44,17 @@ class RowLayout:
 
     @property
     def row_size(self) -> int:
-        return _PART.size + (_UNKNOWN_00.size if self.has_unknown_00 else 0)
+        return self.part.size + (_UNKNOWN_00.size if self.has_unknown_00 else 0)
 
 
 # Newest first. Clients 1737 to 2151 open each row with unknown_00. The clients
-# 1642 to 1731 files hold no row, so both layouts fit them.
+# 1642 to 1731 files hold no row, so every layout fits them.
 LAYOUTS = (
-    RowLayout(2, has_unknown_00=False, clients=(ClientRange(1642, 1731), ClientRange(2156))),
-    RowLayout(1, has_unknown_00=True, clients=(ClientRange(1737, 2151),)),
+    RowLayout(3, _PART, has_unknown_00=False, clients=(ClientRange(3561),)),
+    RowLayout(2, _PART_U16_KEY, has_unknown_00=False, clients=(ClientRange(1642, 1731), ClientRange(2156, 3537))),
+    RowLayout(1, _PART_U16_KEY, has_unknown_00=True, clients=(ClientRange(1737, 2151),)),
 )
-assert [layout.row_size for layout in LAYOUTS] == [12, 16]
+assert [layout.row_size for layout in LAYOUTS] == [14, 12, 16]
 
 
 def _layout_offsets(data: bytes) -> tuple[RowLayout, range]:
@@ -72,7 +77,9 @@ def parse_mansionpartinfo_records(data: bytes) -> list[dict]:
     strings = read_string_table(data)
     records: list[dict] = []
     for offset in offsets:
-        character_id, unknown_02, part_index, icon_ref, unknown_str_ref = _PART.unpack_from(data, offset + part_shift)
+        character_id, unknown_02, part_index, icon_ref, unknown_str_ref = layout.part.unpack_from(
+            data, offset + part_shift
+        )
         icon = string_at(strings, icon_ref)
         records.append({
             "character_id": character_id,
@@ -80,15 +87,15 @@ def parse_mansionpartinfo_records(data: bytes) -> list[dict]:
             "icon_path": ui_texture_path(icon),
             "unknown_02": unknown_02,
             "unknown_str": string_at(strings, unknown_str_ref),
-            # None on Layout 2, which does not store it.
+            # None but on Layout 1, the only one that stores it.
             "unknown_00": _UNKNOWN_00.unpack_from(data, offset)[0] if layout.has_unknown_00 else None,
         })
     return records
 
 
 def manor_part_key(character_id: int, part_index: int) -> int:
-    """`IndexKind.MANOR_PART_ICON` key: the part above the u16 manor character."""
-    return part_index << 16 | character_id
+    """`IndexKind.MANOR_PART_ICON` key: the part above the u32 manor character."""
+    return part_index << 32 | character_id
 
 
 def build_manor_part_icon_index(data: bytes) -> dict[int, str]:

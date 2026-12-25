@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -86,3 +87,18 @@ def test_repeated_key_must_match() -> None:
     row = (1).to_bytes(4, "little") + (2).to_bytes(4, "little") + bytes(12)
     with pytest.raises(ValueError, match="repeats key 2, expected 1"):
         parse_servantmating_records((1).to_bytes(4, "little") + row)
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_both_steed_key_widths_read_the_same_row(key: str) -> None:
+    data = struct.pack("<I", 1) + struct.pack(f"<IIHHH{key}I", 36, 36, 1250, 660, 615, 31594, 70_000)
+    assert parse_servantmating_records(data) == [
+        {
+            "key": 36,
+            "average_grade": 1250,
+            "result_max_grade": 660,
+            "result_min_grade": 615,
+            "imperial_steed_character_id": 31594,
+            "imperial_steed_rate": 70_000,
+        }
+    ]

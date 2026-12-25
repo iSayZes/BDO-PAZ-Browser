@@ -2,8 +2,8 @@
 
 Every list is the live one with the fields a range adds, lacks or stores in
 another width. Layouts 2 to 5 stop after the `MovementVerifyOption` run, as
-the doc does. Layouts 1 and 7 go on to the end of the `ItemMarket` run. The
-live lists read Layout 6 too, which differs from Layout 7 only past that run.
+the doc does. Layouts 1, 7 and 8 go on to the end of the `ItemMarket` run. The
+lists of Layout 7 read Layout 6 too, which differs only past that run.
 Full layouts in docs/file-formats/bss/gameoption_bss.md.
 """
 
@@ -100,10 +100,14 @@ _SERVANT_OPTION_3 = Run(
 _SERVANT_OPTION_1 = Run(SERVANT_OPTION.sheet, _without(_SERVANT_OPTION_3.fields, "unknown_revive_costs_08"))
 
 
+# The character key grew to a u32 with client 3561.
+_ETC_OPTION_7 = Run(ETC_OPTION.sheet, _run_formats(ETC_OPTION.fields, desert_storm_shielder_character_keys="H"))
+
+
 def _etc_option_1() -> Run:
     """The `EtcOption` run of Layout 1."""
     fields = _without(
-        ETC_OPTION.fields, "unknown_9e", "unknown_a2", "unknown_fe", "unknown_12c", "unknown_130",
+        _ETC_OPTION_7.fields, "unknown_9e", "unknown_a2", "unknown_fe", "unknown_12c", "unknown_130",
     )
     fields = _run_formats(fields, pruning="H", catchbug="H")
     added = {
@@ -154,7 +158,13 @@ _PAIR_LIST_1 = Run(
 
 # Newest first. Layout 1 is there twice, with and without the 18 u32.
 LAYOUTS: tuple[GameOptionLayout, ...] = (
-    GameOptionLayout(7, HEAD_FIELDS, BODY_RUNS, (ClientRange(3464),)),
+    GameOptionLayout(8, HEAD_FIELDS, BODY_RUNS, (ClientRange(3561),)),
+    GameOptionLayout(
+        7,
+        HEAD_FIELDS,
+        tuple(_ETC_OPTION_7 if run is ETC_OPTION else run for run in BODY_RUNS),
+        (ClientRange(3464, 3537),),
+    ),
     GameOptionLayout(
         5, HEAD_FIELDS, (_level_arrays(12), SERVANT_OPTION, MOVEMENT_VERIFY_OPTION), (ClientRange(3037, 3454),),
     ),

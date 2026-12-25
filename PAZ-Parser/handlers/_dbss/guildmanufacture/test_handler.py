@@ -34,9 +34,10 @@ _COUNT_SIZE = 4
 _OFFSET_ROW_SIZE = 12
 # product_item_key, before the exchange key the index points at
 _ROW_HEAD_SIZE = 4
-# Every fixed-size field of a row; the u16 guild house keys come on top.
+# Every fixed-size field of a row; the guild house keys come on top.
 _ROW_FIXED_SIZE = 117
-_HOUSE_KEY_SIZE = 2
+# Size of a guild house key, a u32 from client 3561 on.
+_HOUSE_KEY_SIZES = (4, 2)
 # The categories the Guild Crafting product window titles (0 to 3).
 _MAX_CATEGORY = 3
 # [Guild] Ship License: Galley, crafted since client 1784, in the License and
@@ -173,18 +174,22 @@ def test_exchange_text_names_the_exchange(guild_manufacture_result: HandlerResul
 
 def test_offset_rows_point_past_the_product_key() -> None:
     """Each index row starts at a row's exchange key and covers the rest of the row."""
-    records = parse_guildmanufacture_records(load_binary_fixture(FILE_NAME))
+    data = load_binary_fixture(FILE_NAME)
+    records = parse_guildmanufacture_records(data)
+    fixed = _COUNT_SIZE + len(records) * _ROW_FIXED_SIZE
+    houses = sum(r["guild_house_count"] for r in records)
+    (house_key_size,) = [size for size in _HOUSE_KEY_SIZES if fixed + houses * size == len(data)]
     expected = {}
     row_start = _COUNT_SIZE
     for r in records:
-        row_size = _ROW_FIXED_SIZE + r["guild_house_count"] * _HOUSE_KEY_SIZE
+        row_size = _ROW_FIXED_SIZE + r["guild_house_count"] * house_key_size
         expected[r["product_item_key"]] = (row_start + _ROW_HEAD_SIZE, row_size - _ROW_HEAD_SIZE)
         row_start += row_size
     rows = parse_bare_u32_offset_rows(load_binary_fixture(OFFSET_FILE))
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
 
-def _row(product: int, houses: list[int]) -> bytes:
+def _row(product: int, houses: list[int], key_code: str = "I") -> bytes:
     keys = [9901, 9906, 0, 0, 0, 0]
     counts = [300, 25, 0, 0, 0, 0]
     return (
@@ -192,14 +197,15 @@ def _row(product: int, houses: list[int]) -> bytes:
         + struct.pack("<6I", *keys)
         + struct.pack("<6Q", *counts)
         + struct.pack("<BI", 0, len(houses))
-        + struct.pack(f"<{len(houses)}H", *houses)
+        + struct.pack(f"<{len(houses)}{key_code}", *houses)
         + struct.pack("<I", _BUILDING_BOAT_1)
     )
 
 
-def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
-    row = _row(_GALLEY_LICENSE, [_VELIA_GUILD_HOUSE, 2140])
-    assert len(row) == _ROW_FIXED_SIZE + 2 * _HOUSE_KEY_SIZE
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    row = _row(_GALLEY_LICENSE, [_VELIA_GUILD_HOUSE, 2140], key)
+    assert len(row) == _ROW_FIXED_SIZE + 2 * struct.calcsize(f"<{key}")
     data = struct.pack("<I", 1) + row
     record = parse_guildmanufacture_records(data)[0]
     assert record["product_item_key"] == _GALLEY_LICENSE
@@ -215,7 +221,7 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
 
 
 def test_layout_1_reads_a_u16_exchange_key() -> None:
-    row = _row(_GALLEY_LICENSE, [_VELIA_GUILD_HOUSE])
+    row = _row(_GALLEY_LICENSE, [_VELIA_GUILD_HOUSE], "H")
     # Layout 1 stores exchange_item_key (7901) in two bytes.
     layout_1_row = row[:4] + struct.pack("<H", 7901) + row[8:]
 

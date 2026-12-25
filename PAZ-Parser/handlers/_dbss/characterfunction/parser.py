@@ -1,7 +1,8 @@
 """`characterfunction.dbss` records, located through `characterfunctionoffset.dbss`.
 
-The data file opens with a u32 record count. Each offset row points just past a
-u16 inline copy of the character ID. The record there is the head, the
+The data file opens with a u32 record count. Each offset row points just past an
+inline copy of the character ID, a u32 from client 3561 on and a u16 before
+it. The record there is the head, the
 function slots and the tail of one layout in `layout.py`, read in order:
 
     u8[4] head | 40 x (name, condition, slot fields) | tail
@@ -18,7 +19,6 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
-from _common.binary import u16
 from _common.client_versions import parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow
 from _common.record_reader import RecordReader
@@ -28,7 +28,6 @@ FieldValue = int | tuple[int, ...]
 
 FILE_NAME = "characterfunction.dbss"
 
-_INLINE_ID_SIZE = 2
 _U8 = struct.Struct("<B")
 _U16 = struct.Struct("<H")
 _U32 = struct.Struct("<I")
@@ -109,9 +108,10 @@ def parse_characterfunction_records(
 
 def _parse_record(data: bytes, row: PabrOffsetRow, layout: FunctionLayout) -> CharacterFunctionRecord:
     label = f"character {row.entry_id}"
-    if row.offset < _INLINE_ID_SIZE or row.offset > len(data):
+    inline = struct.Struct(f"<{layout.id_code}")
+    if row.offset < inline.size or row.offset > len(data):
         raise ValueError(f"{label} starts outside {FILE_NAME}")
-    inline_id = u16(data, row.offset - _INLINE_ID_SIZE)
+    (inline_id,) = inline.unpack_from(data, row.offset - inline.size)
     if inline_id != row.entry_id:
         raise ValueError(f"record at 0x{row.offset:X} holds character {inline_id}, not {row.entry_id}")
 

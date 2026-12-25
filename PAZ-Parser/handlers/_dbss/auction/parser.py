@@ -3,12 +3,13 @@
     u32 count | count x Row
     Row:   u16 auction_no | u64 start_tick_count | u64 interval_tick_count
            | str16 desc_kr | u8 auction_type | u32 unknown_desc_kr_01
-           | u32 house_count | house_count x (u16 character_key | i64 lower_price)
+           | u32 house_count | house_count x (character_key | i64 lower_price)
            | u32 item_count | item_count x Item | u32 unknown_items_00
     Item:  u32 item_key | i64 price | str16 exhibitor_kr | str16 description_kr
            | u32 unknown_description_kr_00
 
-That is Layout 2 (client 2575 on). Layout 1 (clients 1276 to 2567) holds a
+`character_key` is a u32 in Layout 3 (client 3561 on) and a u16 in Layout 2
+(clients 2575 to 3537) and Layout 1. Layout 1 (clients 1276 to 2567) holds a
 territory trade good after `auction_type`: i16 territory_key and i64
 territory_lower_price. Nothing in the file names its layout, so it is read
 with the first layout, in client order, whose rows end at the last byte.
@@ -23,6 +24,7 @@ import struct
 from dataclasses import dataclass
 
 from _common.binary import u32
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 
@@ -38,8 +40,6 @@ _AUCTION_TYPE = struct.Struct("<B")
 _TERRITORY_TRADE = struct.Struct("<hq")
 # unknown_desc_kr_01, house_count
 _HOUSE_HEAD = struct.Struct("<II")
-# character_key, lower_price
-_HOUSE = struct.Struct("<Hq")
 # item_key, price
 _ITEM_HEAD = struct.Struct("<Iq")
 _U32 = struct.Struct("<I")
@@ -55,11 +55,14 @@ class RowLayout:
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    # character_key, lower_price
+    house: struct.Struct = struct.Struct("<Hq")
 
 
-# Newest first. Client 2575 dropped the territory trade good.
+# Newest first. Client 3561 widened character_key, client 2575 dropped the territory trade good.
 LAYOUTS = (
-    RowLayout(2, has_territory_trade=False, clients=(ClientRange(2575),)),
+    RowLayout(3, has_territory_trade=False, clients=(ClientRange(WIDE_KEY_CLIENT),), house=struct.Struct("<Iq")),
+    RowLayout(2, has_territory_trade=False, clients=(ClientRange(2575, LAST_NARROW_KEY_CLIENT),)),
     RowLayout(1, has_territory_trade=True, clients=(ClientRange(1276, 2567),)),
 )
 
@@ -86,7 +89,7 @@ def _read_rows(data: bytes, layout: RowLayout) -> list[dict]:
 
 
 def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
-    """The row at the reader. The territory trade fields are None on Layout 2."""
+    """The row at the reader. The territory trade fields are None on Layouts 2 and 3."""
     auction_no, start_tick_count, interval_tick_count = reader.unpack(_HEAD)
     desc_kr = reader.text(wide=True)
     (auction_type,) = reader.unpack(_AUCTION_TYPE)
@@ -94,7 +97,7 @@ def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
         reader.unpack(_TERRITORY_TRADE) if layout.has_territory_trade else (None, None)
     )
     unknown_desc_kr_01, house_count = reader.unpack(_HOUSE_HEAD)
-    houses = [_read_house(reader) for _ in range(house_count)]
+    houses = [_read_house(reader, layout.house) for _ in range(house_count)]
     (item_count,) = reader.unpack(_U32)
     items = [_read_item(reader) for _ in range(item_count)]
     (unknown_items_00,) = reader.unpack(_U32)
@@ -113,8 +116,8 @@ def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     }
 
 
-def _read_house(reader: RecordReader) -> dict:
-    character_key, lower_price = reader.unpack(_HOUSE)
+def _read_house(reader: RecordReader, house: struct.Struct) -> dict:
+    character_key, lower_price = reader.unpack(house)
     return {"character_key": character_key, "lower_price": lower_price}
 
 

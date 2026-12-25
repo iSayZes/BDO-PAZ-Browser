@@ -1,13 +1,16 @@
 """`servantexperience.dbss`: one record per servant (mount or ship) and level.
 
-`servantexperienceoffset.dbss` keys each record by `level << 16 | character_id`
+`servantexperienceoffset.dbss` keys each record by its character ID and level
 and points at its first byte. A record is a fixed head with the
-`experience.bss` stat body from `+0x0A`, three inline `1D1` strings, six
-level-up dice strings and a zero tail. Layout 2 (client 3326 on) is the live
-record. Layout 1 (clients 1338 to 2907) adds an i16 after `max_mp` and a u32
-before the dice, and moves the zero gaps, so a record is 14 bytes longer.
+`experience.bss` stat body, three inline `1D1` strings, six level-up dice
+strings and a zero tail. Layout 3 (client 3561 on) is the live record, with
+u32 character IDs, a u32 level in the index and 16 more zero bytes around
+`max_varied_speed`. Layout 2 (clients 3326 to 3537) has u16 character IDs and
+a u16 level in the index. Layout 1 (clients 1338 to 2907) adds an i16 after
+`max_mp` and a u32 before the dice, and moves the zero gaps, so a record is 14
+bytes longer than in Layout 2.
 Nothing in the file names its layout, so it is read with the first layout, in
-client order, whose records all end at their index size. Layout in
+client order, whose records all end at their index size. Layouts in
 docs/file-formats/dbss/servantexperience_dbss.md.
 """
 
@@ -16,19 +19,15 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.binary import u32, whole_float
+from _common.binary import whole_float
 from _common.client_versions import ClientRange, parse_with_layouts
-from _common.pabr_offset import PabrOffsetRow, parse_bare_u32_offset_rows
+from _common.counted_rows import COUNT_SIZE, counted_row_values
 from _common.record_reader import RecordReader
 
 
 FILE_NAME = "servantexperience.dbss"
 OFFSET_FILE = "servantexperienceoffset.dbss"
 
-_KEY_LEVEL_SHIFT = 16
-_KEY_ID_MASK = 0xFFFF
-# character_id, level (i32, as the 2016 _level), exp, max_hp, max_mp.
-_HEAD = struct.Struct("<HiQfI")
 _U32 = struct.Struct("<I")
 _I16 = struct.Struct("<h")
 _BODY_STRING_COUNT = 3
@@ -46,6 +45,12 @@ class LevelLayout:
     """One documented Level Record shape. `number` is its Layout N in the doc."""
 
     number: int
+    # character_id, level (i32, as the 2016 _level), exp, max_hp, max_mp.
+    head: struct.Struct
+    # One row of the offset file: character_id, level, offset, size.
+    index_row: struct.Struct
+    # The index key as one number is `level << level_shift | character_id`.
+    level_shift: int
     # From after max_mp (Layout 1: after unknown_old_16) to the end of stats:
     # unknown_2a, the four max lucks, max_weight, unknown_5a,
     # max_varied_speed[3], unknown_7a, stats[8]. Every skipped byte is 0.
@@ -60,30 +65,55 @@ class LevelLayout:
 
 # Newest first.
 LAYOUTS = (
-    LevelLayout(2, struct.Struct("<20xf20x4Iqf16x3If12x8I"), has_old_fields=False, clients=(ClientRange(3326),)),
-    LevelLayout(1, struct.Struct("<20xf20x4Iqf28x3If8x8I"), has_old_fields=True, clients=(ClientRange(1338, 2907),)),
+    LevelLayout(
+        3,
+        head=struct.Struct("<IiQfI"),
+        index_row=struct.Struct("<4I"),
+        level_shift=32,
+        stat_body=struct.Struct("<20xf20x4Iqf24x3I8xf12x8I"),
+        has_old_fields=False,
+        clients=(ClientRange(3561),),
+    ),
+    LevelLayout(
+        2,
+        head=struct.Struct("<HiQfI"),
+        index_row=struct.Struct("<HHII"),
+        level_shift=16,
+        stat_body=struct.Struct("<20xf20x4Iqf16x3If12x8I"),
+        has_old_fields=False,
+        clients=(ClientRange(3326, 3537),),
+    ),
+    LevelLayout(
+        1,
+        head=struct.Struct("<HiQfI"),
+        index_row=struct.Struct("<HHII"),
+        level_shift=16,
+        stat_body=struct.Struct("<20xf20x4Iqf28x3If8x8I"),
+        has_old_fields=True,
+        clients=(ClientRange(1338, 2907),),
+    ),
 )
 
 
-def split_servant_key(key: int) -> tuple[int, int]:
-    """`(character_id, level)` of an offset key."""
-    return key & _KEY_ID_MASK, key >> _KEY_LEVEL_SHIFT
-
-
 def parse_servantexperience_offset_records(data: bytes) -> list[dict]:
-    """One dict per `servantexperienceoffset.dbss` row, in file order."""
-    return [_offset_record(row) for row in parse_bare_u32_offset_rows(data)]
+    """One dict per `servantexperienceoffset.dbss` row, in file order.
+
+    Raises ValueError when the rows of no layout fill the file.
+    """
+    return parse_with_layouts(LAYOUTS, OFFSET_FILE, lambda layout: _offset_records(data, layout))
 
 
-def _offset_record(row: PabrOffsetRow) -> dict:
-    character_id, level = split_servant_key(row.entry_id)
-    return {
-        "servant_key": row.entry_id,
-        "character_id": character_id,
-        "level": level,
-        "offset": row.offset,
-        "size": row.size,
-    }
+def _offset_records(data: bytes, layout: LevelLayout) -> list[dict]:
+    return [
+        {
+            "servant_key": level << layout.level_shift | character_id,
+            "character_id": character_id,
+            "level": level,
+            "offset": offset,
+            "size": size,
+        }
+        for character_id, level, offset, size in counted_row_values(data, layout.index_row, OFFSET_FILE)
+    ]
 
 
 def parse_servantexperience_records(data: bytes, offset_data: bytes) -> list[dict]:
@@ -92,23 +122,23 @@ def parse_servantexperience_records(data: bytes, offset_data: bytes) -> list[dic
 
     Raises ValueError when the counts disagree, and, naming where each layout
     broke, when no layout fits: a record runs past its size or the file, or
-    its first bytes do not repeat its offset key.
+    its first bytes do not repeat its offset row's servant and level.
     """
-    rows = sorted(parse_bare_u32_offset_rows(offset_data), key=lambda row: row.offset)
-    if len(data) < _U32.size or u32(data, 0) != len(rows):
-        raise ValueError(f"{FILE_NAME} count does not match the {len(rows):,} rows of {OFFSET_FILE}")
-    return parse_with_layouts(
-        LAYOUTS,
-        FILE_NAME,
-        lambda layout: [_parse_record(data, row, layout) for row in rows],
-    )
+    if data[:COUNT_SIZE] != offset_data[:COUNT_SIZE]:
+        raise ValueError(f"{FILE_NAME} count does not match the row count of {OFFSET_FILE}")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_records(data, offset_data, layout))
 
 
-def _parse_record(data: bytes, row: PabrOffsetRow, layout: LevelLayout) -> dict:
-    character_id, level = split_servant_key(row.entry_id)
+def _parse_records(data: bytes, offset_data: bytes, layout: LevelLayout) -> list[dict]:
+    rows = sorted(_offset_records(offset_data, layout), key=lambda row: row["offset"])
+    return [_parse_record(data, row, layout) for row in rows]
+
+
+def _parse_record(data: bytes, row: dict, layout: LevelLayout) -> dict:
+    character_id, level = row["character_id"], row["level"]
     label = f"servant {character_id} level {level}"
-    reader = RecordReader(data, row.offset, row.offset + row.size, label)
-    head_id, head_level, exp, max_hp, max_mp = reader.unpack(_HEAD)
+    reader = RecordReader(data, row["offset"], row["offset"] + row["size"], label)
+    head_id, head_level, exp, max_hp, max_mp = reader.unpack(layout.head)
     if (head_id, head_level) != (character_id, level):
         raise ValueError(f"{label} record starts with servant {head_id} level {head_level}")
 
@@ -126,7 +156,7 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: LevelLayout) -> dict:
         raise ValueError(f"{label} has {reader.remaining()} bytes after its tail")
 
     return {
-        "servant_key": row.entry_id,
+        "servant_key": row["servant_key"],
         "character_id": character_id,
         "level": level,
         "exp": exp,

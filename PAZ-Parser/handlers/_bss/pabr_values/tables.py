@@ -13,7 +13,7 @@ from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.rate import rate_percent
 from _common.town import town_name
-from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, TITLE_ID
+from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, TITLE_ID, with_narrow_keys
 from .layout import Framing, IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .names import (
     aura_name,
@@ -115,7 +115,10 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     ),
     ValueTable("employeeloyalismitemetc.bss", unknown_fields((0x04, "I"), (0x08, "I"), (0x0C, "I"), (0x10, "I"))),
     # Every house character: node houses, guild houses and villas (householdlist_bss.md).
-    ValueTable("householdlist.bss", (CHARACTER_KEY,), RowCount.COUNTED, count_key="houseCharacters"),
+    with_narrow_keys(
+        ValueTable("householdlist.bss", (CHARACTER_KEY,), RowCount.COUNTED, count_key="houseCharacters"),
+        1096,
+    ),
     ValueTable(
         "icefisingregionstaticstatus.bss",
         (
@@ -125,22 +128,25 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         RowCount.TO_TABLE_START,
     ),
     ValueTable("instanceetcoption.bss", (ValueField("unknown_04", "I"), ValueField("unknown_08", "I"))),
-    ValueTable(
-        "interaction.bss",
-        (
-            ValueField("interaction_type", "I", "interactionType"),
-            ValueField("unknown_04", "B"),
-            # The item the interaction uses; interaction_bss.md Notes.
-            ValueField(
-                "execute",
-                "I",
-                "execute",
-                NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
-                IconLookup("icon_path", "icon", item_icon_path),
+    with_narrow_keys(
+        ValueTable(
+            "interaction.bss",
+            (
+                ValueField("interaction_type", "I", "interactionType"),
+                ValueField("unknown_04", "B"),
+                # The item the interaction uses; interaction_bss.md Notes.
+                ValueField(
+                    "execute",
+                    "I",
+                    "execute",
+                    NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
+                    IconLookup("icon_path", "icon", item_icon_path),
+                ),
+                CHARACTER_KEY,
             ),
-            CHARACTER_KEY,
+            RowCount.COUNTED,
         ),
-        RowCount.COUNTED,
+        805,
     ),
     ValueTable("maidactoroption.bss", (ValueField("unknown_04", "B"), ValueField("unknown_05", "B"))),
     ValueTable(
@@ -174,13 +180,16 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         Framing.BARE,
         "petTiers",
     ),
-    ValueTable(
-        "servantchecktitle.bss",
-        (
-            ValueField("unknown_04", "H"),
-            TITLE_ID,
-            CHARACTER_KEY,
+    with_narrow_keys(
+        ValueTable(
+            "servantchecktitle.bss",
+            (
+                ValueField("unknown_04", "H"),
+                TITLE_ID,
+                CHARACTER_KEY,
+            ),
         ),
+        2138,
     ),
     ValueTable("servantwhistledistance.bss", (ValueField("unknown_04", "2s"),)),
     ValueTable(
@@ -198,7 +207,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         unknown_fields((0x00, "f"), (0x04, "f"), (0x08, "f"), (0x0C, "f"), (0x10, "f")),
         framing=Framing.BARE,
     ),
-    ValueTable("timeattackranking.bss", (CHARACTER_KEY,), RowCount.COUNTED),
+    with_narrow_keys(ValueTable("timeattackranking.bss", (CHARACTER_KEY,), RowCount.COUNTED), 1220),
     ValueTable(
         "vehicletrainingskill.bss",
         (ValueField("skill_key", "B", "skillId", NameLookup("skill_name", "skill", vehicle_skill_name)),),

@@ -3,11 +3,12 @@
 Two maps with no PABR magic and no trailer:
 
     u32 result_count | Result[result_count]
-        (u16 pet_id | u16 pet_id_dup | u16 result_pet_id | u32 leader_base_skill_id)
+        (pet_id | pet_id_dup | result_pet_id | u32 leader_base_skill_id)
     u32 leader_skill_count | Leader Skill[leader_skill_count]
-        (u16 pet_id | u32 leader_base_skill_id)
+        (pet_id | u32 leader_base_skill_id)
 
-Layout 1 in docs/file-formats/bss/petupgraderesult_bss.md.
+The pet IDs are u32 in Layout 2 (client 3561 on) and u16 in Layout 1. Layouts
+in docs/file-formats/bss/petupgraderesult_bss.md.
 """
 
 from __future__ import annotations
@@ -15,15 +16,17 @@ from __future__ import annotations
 import struct
 
 from _common.binary import u32
+from _common.character_key import KeyLayout, character_key_layouts
+from _common.client_versions import parse_with_layouts
 
 
 FILE_NAME = "petupgraderesult.bss"
 SECTION_RESULT = 1
 SECTION_LEADER_SKILL = 2
 
+LAYOUTS = character_key_layouts(2, first_client=1927)
+
 _COUNT_SIZE = 4
-_RESULT = struct.Struct("<HHHI")
-_LEADER_SKILL = struct.Struct("<HI")
 
 
 def _section(data: bytes, start: int, row: struct.Struct, label: str) -> tuple[list[tuple], int]:
@@ -45,10 +48,14 @@ def parse_petupgraderesult_records(data: bytes) -> list[dict]:
     """The Result rows, then the Leader Skill rows, each tagged with its `section`.
 
     A Leader Skill row has `None` in the Result-only fields. Raises ValueError
-    when a section runs past the end or bytes are left over.
+    when under neither layout the two sections end at the last byte.
     """
-    results, results_end = _section(data, 0, _RESULT, "Result")
-    leader_skills, end = _section(data, results_end, _LEADER_SKILL, "Leader Skill")
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_sections(data, layout))
+
+
+def _parse_sections(data: bytes, layout: KeyLayout) -> list[dict]:
+    results, results_end = _section(data, 0, struct.Struct(f"<3{layout.code}I"), "Result")
+    leader_skills, end = _section(data, results_end, struct.Struct(f"<{layout.code}I"), "Leader Skill")
     if end != len(data):
         raise ValueError(f"{len(data) - end:,} bytes left after the Leader Skill rows")
 

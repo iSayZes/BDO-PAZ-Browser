@@ -18,20 +18,24 @@ from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows
 from _common.prefixed_string import read_prefixed_at
 from _dbss.characterobject.parser import build_character_icon_index
 from tests.fixtures import load_binary_fixture
+from tests.offset_rows import index_key
 
 _FURNITURE = 2
-_MODEL_PATH = 0x06
+# object_kind and three more u8 before model_path.
+_KIND_SIZE = 4
 
-_FURNITURE_BLOCK = 556
+# Layout 4 (client 3561 on) has a u32 character key here, Layout 3 a u16.
+_FURNITURE_BLOCK = 554
 _ACTION_HASH = 4
 _FURNITURE_TAIL = 48
 
-# Layout 3 (client 3537 on); Layout 2 faces were 140 bytes (characterobject_dbss.md).
+# Layouts 3 and 4 (client 3537 on). Layout 2 faces were 140 bytes (characterobject_dbss.md).
 _FACE = 68
 _PROPERTIES = 333
 _AFTER_MATERIAL = 16
-_SUFFIX = 234
-_AFTER_DESCRIPTION_KR = 162
+# These two hold one character key as well.
+_SUFFIX = 232
+_AFTER_DESCRIPTION_KR = 160
 _HOUSE_IMAGE_SLOTS = 4
 _AFTER_PATH_4 = 24
 _HOUSE_HULL_NAME = "HH_"
@@ -44,6 +48,7 @@ class _Cursor:
     data: bytes
     at: int
     end: int
+    key_size: int
 
     def ascii(self) -> str:
         text, self.at = read_prefixed_at(self.data, self.at, self.end, wide=False)
@@ -69,16 +74,16 @@ class _Walked:
     name_kr: str = ""
 
 
-def _walk(data: bytes, row: PabrOffsetRow) -> _Walked:
-    cursor = _Cursor(data, row.offset + _MODEL_PATH, row.offset + row.size)
+def _walk(data: bytes, row: PabrOffsetRow, key_size: int) -> _Walked:
+    cursor = _Cursor(data, row.offset + key_size + _KIND_SIZE, row.offset + row.size, key_size)
     cursor.ascii()  # model_path
-    if data[row.offset + 2] == _FURNITURE:
+    if data[row.offset + key_size] == _FURNITURE:
         return _walk_furniture(cursor)
     return _walk_structure(cursor)
 
 
 def _walk_furniture(cursor: _Cursor) -> _Walked:
-    cursor.skip(_FURNITURE_BLOCK)
+    cursor.skip(_FURNITURE_BLOCK + cursor.key_size)
     cursor.ascii()  # action_name
     cursor.skip(_ACTION_HASH)
     icon_path = cursor.ascii()
@@ -100,12 +105,12 @@ def _walk_structure(cursor: _Cursor) -> _Walked:
     cursor.skip(_AFTER_MATERIAL)
     cursor.ascii()  # unknown_digits
     if not hull_name.startswith(_HOUSE_HULL_NAME):
-        cursor.skip(_SUFFIX)
+        cursor.skip(_SUFFIX + cursor.key_size)
         return _Walked(cursor.at, "")
 
     name_kr = cursor.wide()
     cursor.wide()  # description_kr
-    cursor.skip(_AFTER_DESCRIPTION_KR)  # unknown_description_kr_00
+    cursor.skip(_AFTER_DESCRIPTION_KR + cursor.key_size)  # unknown_description_kr_00
     images = [cursor.ascii() for _ in range(_HOUSE_IMAGE_SLOTS)]
     cursor.skip(_AFTER_PATH_4)  # unknown_unknown_path_4_00
     return _Walked(cursor.at, images[0], name_kr)
@@ -122,7 +127,8 @@ def tables() -> tuple[bytes, bytes]:
 @pytest.fixture(scope="module")
 def walked(tables: tuple[bytes, bytes]) -> dict[int, tuple[PabrOffsetRow, _Walked]]:
     data, offset = tables
-    return {row.entry_id: (row, _walk(data, row)) for row in parse_pabr_offset_rows(offset)}
+    key_size = index_key(offset).size
+    return {row.entry_id: (row, _walk(data, row, key_size)) for row in parse_pabr_offset_rows(offset)}
 
 
 def test_every_record_walks_to_its_data_size(

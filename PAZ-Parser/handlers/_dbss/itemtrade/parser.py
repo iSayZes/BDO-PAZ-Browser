@@ -1,41 +1,33 @@
 """`itemtrade.dbss`: the character keys of every NPC that buys trade goods.
 
-A u32 count, then `count` u16 character keys and nothing else: no `PABR`
-magic and no string table. `itemtradeoffset.dbss` points at each key, so
-reading the keys in order needs no index. Layout in
-docs/file-formats/dbss/itemtrade_dbss.md.
+A u32 count, then `count` character keys and nothing else: no `PABR` magic
+and no string table. A key is a u32 in Layout 2 (client 3561 on) and a u16 in
+Layout 1. `itemtradeoffset.dbss` points at each key, so reading the keys in
+order needs no index. Layouts in docs/file-formats/dbss/itemtrade_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
 
-from _common.binary import u32
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
+from _common.counted_rows import parse_counted_rows
 
 
 FILE_NAME = "itemtrade.dbss"
 OFFSET_FILE = "itemtradeoffset.dbss"
 
-_COUNT_SIZE = 4
-_KEY = struct.Struct("<H")
+LAYOUTS = character_key_layouts(2, first_client=1276)
 
 
 def parse_itemtrade_records(data: bytes) -> list[dict]:
     """Every character key, in file order.
 
-    Raises ValueError when the file is not exactly the count and its keys.
+    Raises ValueError when the file is not exactly the count and its keys, in either width.
     """
-    if len(data) < _COUNT_SIZE:
-        raise ValueError(f"{FILE_NAME} is too short to hold its row count")
-
-    count = u32(data, 0)
-    expected_size = _COUNT_SIZE + count * _KEY.size
-    if len(data) != expected_size:
-        raise ValueError(
-            f"{FILE_NAME} declares {count:,} keys ({expected_size:,} bytes) but holds {len(data):,} bytes"
-        )
-
-    return [
-        {"character_id": character_id}
-        for (character_id,) in _KEY.iter_unpack(data[_COUNT_SIZE:expected_size])
-    ]
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: parse_counted_rows(data, struct.Struct(f"<{layout.code}"), ("character_id",), FILE_NAME),
+    )

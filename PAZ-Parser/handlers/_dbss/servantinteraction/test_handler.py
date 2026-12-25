@@ -25,8 +25,9 @@ from _dbss.servantinteraction.parser import parse_servantinteraction_records
 
 _OFFSET_FILE = "servantinteractionoffset.dbss"
 _SERVANT_BUFF_FILE = "servantbuff.dbss"
-# An offset row points at `character_id_dup`, past the u16 character_id.
-_ID_SIZE = 2
+_COUNT_SIZE = 4
+# The width of character_id per layout: u32 from client 3561 on.
+_ID_SIZES = (4, 2)
 
 CASE = HandlerCase(
     handler_name="servantinteraction.dbss",
@@ -99,12 +100,14 @@ def test_every_buff_key_is_a_servant_buff(interaction_result: HandlerResult) -> 
 
 
 def test_offset_rows_point_past_each_character_id(interaction_result: HandlerResult) -> None:
-    # Checks the index: each row starts at character_id_dup, so the 2 bytes before it are the ID.
+    # Checks the index: each row starts at character_id_dup, so the bytes before it are the ID.
     source = interaction_result.source
     rows = parse_bare_offset_rows(source.file(_OFFSET_FILE))
     assert sorted(row.entry_id for row in rows) == sorted(r["character_id"] for r in interaction_result.records)
+    id_size = min(row.offset for row in rows) - _COUNT_SIZE
+    assert id_size in _ID_SIZES
     for row in rows:
-        id_at = row.offset - _ID_SIZE
+        id_at = row.offset - id_size
         assert int.from_bytes(source.data[id_at : row.offset], "little") == row.entry_id, row
 
 
@@ -115,8 +118,9 @@ def test_repeated_character_id_must_match() -> None:
         parse_servantinteraction_records(data)
 
 
-def test_layout_1_reads_u16_buff_keys() -> None:
-    record = struct.pack("<HHQQ", 9001, 9001, 1_200_000, 3) + struct.pack("<3H", 1, 2, 3)
+@pytest.mark.parametrize(("id_format", "buff_format"), ["II", "HI", "HH"], ids=["layout 3", "layout 2", "layout 1"])
+def test_every_layout_reads_the_same_record(id_format: str, buff_format: str) -> None:
+    record = struct.pack(f"<2{id_format}QQ", 9001, 9001, 1_200_000, 3) + struct.pack(f"<3{buff_format}", 1, 2, 3)
 
     assert parse_servantinteraction_records(struct.pack("<I", 1) + record) == [
         {"character_id": 9001, "cool_time": 1_200_000, "buff_keys": [1, 2, 3]}
@@ -127,5 +131,5 @@ def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
     record = struct.pack("<HHQQ", 9001, 9001, 0, 1) + struct.pack("<H", 1)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_servantinteraction_records(struct.pack("<I", 1) + record + b"\x00")

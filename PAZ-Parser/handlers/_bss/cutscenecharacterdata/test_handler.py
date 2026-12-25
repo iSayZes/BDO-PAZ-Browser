@@ -43,9 +43,9 @@ CASE = HandlerCase(
 )
 
 
-def _file(keys: tuple[int, ...], rows_end_delta: int = 0) -> bytes:
-    """PABR, the count, the u16 keys, an empty string table and the trailer pointing at it."""
-    rows = struct.pack(f"<I{len(keys)}H", len(keys), *keys)
+def _file(keys: tuple[int, ...], rows_end_delta: int = 0, key: str = "H") -> bytes:
+    """PABR, the count, the keys, an empty string table and the trailer pointing at it."""
+    rows = struct.pack(f"<I{len(keys)}{key}", len(keys), *keys)
     rows_end = len(PABR_MAGIC) + len(rows) + rows_end_delta
     return PABR_MAGIC + rows + struct.pack("<III", 0, rows_end, 0)
 
@@ -69,8 +69,9 @@ def test_character_keys_are_unique(cutscene_result: HandlerResult) -> None:
     assert len(keys) == len(set(keys))
 
 
-def test_the_keys_read_back_in_file_order() -> None:
-    records = parse_cutscenecharacterdata_records(_file((410, 400, 62001)))
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_the_keys_read_back_in_file_order(key: str) -> None:
+    records = parse_cutscenecharacterdata_records(_file((410, 400, 62001), key=key))
     assert [r["character_key"] for r in records] == [410, 400, 62001]
 
 

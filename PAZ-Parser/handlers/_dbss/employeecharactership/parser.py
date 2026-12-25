@@ -1,15 +1,15 @@
 """`employeecharactership.dbss`: ship settings per boat character.
 
-A u32 row count, then rows back to back to the end of the file: the u16
+A u32 row count, then rows back to back to the end of the file: the u32
 character key, sailor limit and positions, rations, the cannon setup, the
 ration and cannonball recovery prices, the restoration cost, 8 unknown
 bytes, the cannon and ship skill flags, the manual cannon fire values and a
 u64-prefixed UTF-16 condition script. `employeecharactershipoffset.dbss`
 points at each row start, so the walk from the start needs no index.
-That is Layout 2 (clients 1340 to 1481 and 3144 on). Layout 1 (clients 1485
-to 3133) ends each row with two more f32, `unknown_tail_00` and
-`unknown_tail_04`, which are None under Layout 2. Nothing in the file names
-its layout, so it is read with the first layout, in client order, whose rows
+That is Layout 3 (client 3561 on). Layout 2 (clients 1340 to 1481 and 3144 to
+3537) has a u16 character key. Layout 1 (clients 1485 to 3133) does too and
+ends each row with two more f32, `unknown_tail_00` and `unknown_tail_04`,
+which are None under the others. Nothing in the file names its layout, so it is read with the first layout, in client order, whose rows
 end at the last byte. Layouts in
 docs/file-formats/dbss/employeecharactership_dbss.md.
 """
@@ -29,8 +29,8 @@ FILE_NAME = "employeecharactership.dbss"
 OFFSET_FILE = "employeecharactershipoffset.dbss"
 
 _COUNT_SIZE = 4
-# The 68 fixed bytes from character_key to manual_cannon_fire_decrease_cool_time.
-_FIXED = struct.Struct("<HIIIIfffIIBBBfBBffffIB")
+# The 66 fixed bytes from employee_max to manual_cannon_fire_decrease_cool_time.
+_SETTINGS_FORMAT = "IIIIfffIIBBBfBBffffIB"
 _FIXED_FIELDS = (
     "character_key",
     "employee_max",
@@ -56,8 +56,10 @@ _FIXED_FIELDS = (
     "manual_cannon_fire_decrease_cool_time",
 )
 _FLOAT_FIELDS = frozenset(
-    name for name, code in zip(_FIXED_FIELDS, _FIXED.format.lstrip("<")) if code == "f"
+    name for name, code in zip(_FIXED_FIELDS[1:], _SETTINGS_FORMAT, strict=True) if code == "f"
 )
+_WIDE_FIXED = struct.Struct(f"<I{_SETTINGS_FORMAT}")
+_NARROW_FIXED = struct.Struct(f"<H{_SETTINGS_FORMAT}")
 _TAIL = struct.Struct("<ff")
 _TAIL_FIELDS = ("unknown_tail_00", "unknown_tail_04")
 
@@ -67,6 +69,8 @@ class RowLayout:
     """One documented Ship Row shape. `number` is its Layout N in the doc."""
 
     number: int
+    # The fixed fields, from character_key on.
+    fixed: struct.Struct
     has_tail: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
@@ -74,10 +78,11 @@ class RowLayout:
 
 
 # Newest first. Client 3144 dropped the two f32 after the condition, which
-# clients 1340 to 1481 did not have yet either.
+# clients 1340 to 1481 did not have yet either. Client 3561 widened character_key.
 LAYOUTS = (
-    RowLayout(2, has_tail=False, clients=(ClientRange(1340, 1481), ClientRange(3144))),
-    RowLayout(1, has_tail=True, clients=(ClientRange(1485, 3133),)),
+    RowLayout(3, _WIDE_FIXED, has_tail=False, clients=(ClientRange(3561),)),
+    RowLayout(2, _NARROW_FIXED, has_tail=False, clients=(ClientRange(1340, 1481), ClientRange(3144, 3537))),
+    RowLayout(1, _NARROW_FIXED, has_tail=True, clients=(ClientRange(1485, 3133),)),
 )
 
 # f32 values hold at most 7 significant digits; more only shows rounding noise.
@@ -117,7 +122,7 @@ def _read_rows(data: bytes, layout: RowLayout) -> list[dict]:
 def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     fixed = {
         name: _f32_value(value) if name in _FLOAT_FIELDS else value
-        for name, value in zip(_FIXED_FIELDS, reader.unpack(_FIXED))
+        for name, value in zip(_FIXED_FIELDS, reader.unpack(layout.fixed), strict=True)
     }
     condition = reader.text(wide=True)
     tail = [_f32_value(value) for value in reader.unpack(_TAIL)] if layout.has_tail else [None, None]

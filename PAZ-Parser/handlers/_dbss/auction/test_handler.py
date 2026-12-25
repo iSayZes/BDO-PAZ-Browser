@@ -136,10 +136,16 @@ def test_offset_rows_tile_the_main_file() -> None:
     assert position == len(data)
 
 
-def _row(auction_no: int, desc: str, houses: list[tuple[int, int]], items: list[tuple[int, int, str, str]]) -> bytes:
+def _row(
+    auction_no: int,
+    desc: str,
+    houses: list[tuple[int, int]],
+    items: list[tuple[int, int, str, str]],
+    key_code: str = "I",
+) -> bytes:
     body = struct.pack("<HQQQ", auction_no, 1, 2, len(desc)) + desc.encode("utf-16-le")
     body += struct.pack("<BII", 6, 0, len(houses))
-    body += b"".join(struct.pack("<Hq", key, price) for key, price in houses)
+    body += b"".join(struct.pack(f"<{key_code}q", key, price) for key, price in houses)
     body += struct.pack("<I", len(items))
     for item_key, price, exhibitor, description in items:
         body += struct.pack("<IqQ", item_key, price, len(exhibitor)) + exhibitor.encode("utf-16-le")
@@ -147,8 +153,9 @@ def _row(auction_no: int, desc: str, houses: list[tuple[int, int]], items: list[
     return body + struct.pack("<I", 0)
 
 
-def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes() -> None:
-    data = struct.pack("<I", 1) + _row(7, "빌라", [(_KUNID_VILLA, 1000)], [(320009, 5, "리베", "설명")])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes(key: str) -> None:
+    data = struct.pack("<I", 1) + _row(7, "빌라", [(_KUNID_VILLA, 1000)], [(320009, 5, "리베", "설명")], key)
     (record,) = parse_auction_records(data)
     assert record["auction_no"] == 7
     assert record["desc_kr"] == "빌라"
@@ -175,7 +182,7 @@ def test_layout_1_reads_the_territory_trade_good() -> None:
     assert record["houses"] == [] and record["items"] == []
 
 
-def test_layout_2_has_no_territory_trade_good() -> None:
+def test_newer_layouts_have_no_territory_trade_good() -> None:
     (record,) = parse_auction_records(struct.pack("<I", 1) + _row(7, "", [], []))
     assert (record["territory_key"], record["territory_lower_price"]) == (None, None)
 

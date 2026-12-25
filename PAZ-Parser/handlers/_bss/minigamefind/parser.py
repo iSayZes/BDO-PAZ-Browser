@@ -1,10 +1,12 @@
 """`minigamefind.bss`: the game types and Lakiaro rows of the Lakiaro digging minigame.
 
     PABR | u32 type_count | type_count x 92-byte Type Row
-    | u32 collect_rate_count | collect_rate_count x 26-byte Collect Rate Row
+    | u32 collect_rate_count | collect_rate_count x Collect Rate Row
     | string table | u32 string_table_start | u32 0
 
-A Collect Rate Row names its image by string table index. Layout 1 in
+A Collect Rate Row names its image by string table index. Its character
+key is a u32 in Layout 2 (client 3561 on, 28-byte rows) and a u16 in Layout 1
+(26-byte rows). Layouts in
 docs/file-formats/bss/minigamefind_bss.md.
 """
 
@@ -15,10 +17,14 @@ from collections.abc import Sequence
 from typing import NamedTuple
 
 from _common.binary import u32
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, check_pabr, check_rows_end, read_string_table, string_at
 
 
 FILE_NAME = "minigamefind.bss"
+
+LAYOUTS = character_key_layouts(2, first_client=805)
 
 # `next_game` of the last game type in a chain.
 NO_NEXT_GAME = 0xFF
@@ -50,8 +56,8 @@ _TYPE_FIELDS: tuple[FieldSpec, ...] = (
     ("reward_item_keys", "I", 6),
 )
 
+# After the character key, whose width differs by layout.
 _COLLECT_RATE_FIELDS: tuple[FieldSpec, ...] = (
-    ("character_key", "H", 0),
     ("unknown_02", "I", 0),
     # x1, y1, x2, y2 in the image.
     ("slot_coordinate", "H", 4),
@@ -68,7 +74,6 @@ def _row_struct(fields: Sequence[FieldSpec]) -> struct.Struct:
 
 
 _TYPE_ROW = _row_struct(_TYPE_FIELDS)
-_COLLECT_RATE_ROW = _row_struct(_COLLECT_RATE_FIELDS)
 
 
 class MiniGameFindTables(NamedTuple):
@@ -77,19 +82,25 @@ class MiniGameFindTables(NamedTuple):
 
 
 def parse_minigamefind(data: bytes) -> MiniGameFindTables:
-    """Both tables in file order, with `next_game` None on the last game of a chain and image paths resolved.
+    """Both tables in file order, with `next_game` None on the last game of a chain and image paths resolved,
+    read with the first layout, in client order, that fits.
 
-    Raises ValueError on a bad magic, a count the file cannot hold, or rows
-    that do not end where the string table starts.
+    Raises ValueError on a bad magic, or when under both layouts the file cannot
+    hold a count or the rows do not end where the string table starts.
     """
     check_pabr(data, FILE_NAME)
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_tables(data, layout.code))
+
+
+def _read_tables(data: bytes, key_code: str) -> MiniGameFindTables:
+    rate_fields: tuple[FieldSpec, ...] = (("character_key", key_code, 0), *_COLLECT_RATE_FIELDS)
     type_values, cursor = _rows(data, HEADER_SIZE - _COUNT_SIZE, _TYPE_ROW, "type rows")
-    rate_values, cursor = _rows(data, cursor, _COLLECT_RATE_ROW, "collect rate rows")
+    rate_values, cursor = _rows(data, cursor, _row_struct(rate_fields), "collect rate rows")
     check_rows_end(data, cursor, f"{FILE_NAME} rows")
     strings = read_string_table(data)
 
     types = [_type_record(_named(values, _TYPE_FIELDS)) for values in type_values]
-    collect_rates = [_collect_rate_record(_named(values, _COLLECT_RATE_FIELDS), strings) for values in rate_values]
+    collect_rates = [_collect_rate_record(_named(values, rate_fields), strings) for values in rate_values]
     return MiniGameFindTables(types, collect_rates)
 
 

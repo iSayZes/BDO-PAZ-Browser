@@ -1,11 +1,12 @@
 """`servantinteraction.dbss`: the Horse Communion actions each servant offers.
 
     u32 count | count x Record, back to back up to EOF
-    Record: u16 character_id | u16 character_id_dup | u64 cool_time
+    Record: u32 character_id | u32 character_id_dup | u64 cool_time
             | u64 buff_count | u32 buff_keys x buff_count
 
-`buff_keys` are `servantbuff.dbss` keys. That is Layout 2 (client 3464 on).
-Layout 1 (clients 1346 to 3458) stores the buff keys as u16, as
+`buff_keys` are `servantbuff.dbss` keys. That is Layout 3 (client 3561 on).
+Layout 2 (clients 3464 to 3537) stores the two character IDs as u16. Layout 1
+(clients 1346 to 3458) stores the buff keys as u16 as well, as
 `servantbuff.dbss` does its keys there. Nothing in the file names its layout,
 so it is read with the first layout, in client order, that reads it to the
 last byte. Full layout in docs/file-formats/dbss/servantinteraction_dbss.md.
@@ -23,15 +24,15 @@ from _common.record_reader import RecordReader
 FILE_NAME = "servantinteraction.dbss"
 
 _COUNT = struct.Struct("<I")
-# u16 character_id | u16 character_id_dup | u64 cool_time | u64 buff_count
-_HEAD = struct.Struct("<HHQQ")
 
 
 @dataclass(frozen=True)
-class BuffKeyLayout:
-    """One documented buff key width. `number` is its Layout N in the doc."""
+class InteractionLayout:
+    """One documented Record shape. `number` is its Layout N in the doc."""
 
     number: int
+    # character_id | character_id_dup | u64 cool_time | u64 buff_count
+    head: struct.Struct
     # The struct format character of one buff key.
     buff_key: str
     # Test clients this layout reads (the doc's Versions table, written by
@@ -39,18 +40,19 @@ class BuffKeyLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 3464 widened the buff keys from u16 to u32.
+# Newest first. Client 3464 widened the buff keys from u16 to u32, client 3561 the character IDs.
 LAYOUTS = (
-    BuffKeyLayout(2, "I", (ClientRange(3464),)),
-    BuffKeyLayout(1, "H", (ClientRange(1346, 3458),)),
+    InteractionLayout(3, struct.Struct("<IIQQ"), "I", (ClientRange(3561),)),
+    InteractionLayout(2, struct.Struct("<HHQQ"), "I", (ClientRange(3464, 3537),)),
+    InteractionLayout(1, struct.Struct("<HHQQ"), "H", (ClientRange(1346, 3458),)),
 )
 
 
-def _parse_record(reader: RecordReader, layout: BuffKeyLayout, index: int) -> dict:
-    character_id, character_id_dup, cool_time, buff_count = reader.unpack(_HEAD)
+def _parse_record(reader: RecordReader, layout: InteractionLayout, index: int) -> dict:
+    character_id, character_id_dup, cool_time, buff_count = reader.unpack(layout.head)
     if character_id_dup != character_id:
         raise ValueError(
-            f"{FILE_NAME} record {index} at 0x{reader.pos - _HEAD.size:X} repeats "
+            f"{FILE_NAME} record {index} at 0x{reader.pos - layout.head.size:X} repeats "
             f"character {character_id_dup}, expected {character_id}"
         )
     if buff_count * struct.calcsize(layout.buff_key) > reader.remaining():
@@ -63,7 +65,7 @@ def _parse_record(reader: RecordReader, layout: BuffKeyLayout, index: int) -> di
     }
 
 
-def _parse_layout(data: bytes, layout: BuffKeyLayout) -> list[dict]:
+def _parse_layout(data: bytes, layout: InteractionLayout) -> list[dict]:
     reader = RecordReader(data, 0, len(data), FILE_NAME)
     (count,) = reader.unpack(_COUNT)
     records = [_parse_record(reader, layout, index) for index in range(count)]

@@ -9,7 +9,7 @@ from dataclasses import replace
 
 from _common.client_versions import ClientRange
 from _common.vehicle_type import vehicle_type_text
-from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR
+from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, with_narrow_keys
 from .layout import RowCount, ValueField, ValueTable, fields_through, unknown_fields, without_fields
 
 
@@ -86,11 +86,14 @@ GREAT_SEA_TABLES: tuple[ValueTable, ...] = (
     _GREAT_SEA_OPTION,
     # The Epheria Carracks that can turn back into their Ship License, with
     # the silver fee of ToClient_oceanShipChangeItemFeeMoney().
-    ValueTable(
-        "oceanshipchangeitemstaticstatus.bss",
-        (CHARACTER_KEY, ITEM_ID),
-        RowCount.COUNTED,
-        count_key="ships",
-        head=(ValueField("fee_money", "I", "feeMoney"),),
+    with_narrow_keys(
+        ValueTable(
+            "oceanshipchangeitemstaticstatus.bss",
+            (CHARACTER_KEY, ITEM_ID),
+            RowCount.COUNTED,
+            count_key="ships",
+            head=(ValueField("fee_money", "I", "feeMoney"),),
+        ),
+        2703,
     ),
 )

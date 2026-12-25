@@ -33,17 +33,28 @@ _COUNT_SIZE = 4
 _OFFSET_ROW_SIZE = 10
 # The index points past the u16 inn key, at the room count.
 _KEY_SIZE = 2
-_ROOM_KEY_SIZE = 2
+# u16 inn_key and u32 room_count.
+_ROW_HEAD_SIZE = 6
 _HOUSEHOLD_LIST = "householdlist.bss"
 # Velia 3-2, 2F (a node house) and Velia Guild House.
 _VELIA_2F = 2109
 _VELIA_GUILD_HOUSE = 2110
 
 
+def _room_key(data: bytes) -> struct.Struct:
+    """A room key of the file, a u32 from client 3561 on: the width whose rooms fill the file."""
+    records = parse_innstaticstatus_records(data)
+    heads = _COUNT_SIZE + len(records) * _ROW_HEAD_SIZE
+    rooms = sum(len(record["room_keys"]) for record in records)
+    (key,) = [key for key in (struct.Struct("<I"), struct.Struct("<H")) if heads + rooms * key.size == len(data)]
+    return key
+
+
 def _declared_rooms(source: CaseInput) -> int:
-    """The rooms the index sizes declare: each row is the u32 room count and 2 bytes per room."""
+    """The rooms the index sizes declare: each row is the u32 room count and one key per room."""
+    key_size = _room_key(source.data).size
     rows = parse_bare_offset_rows(source.file(OFFSET_FILE))
-    return sum((row.size - _COUNT_SIZE) // _ROOM_KEY_SIZE for row in rows)
+    return sum((row.size - _COUNT_SIZE) // key_size for row in rows)
 
 
 CASE = HandlerCase(
@@ -119,8 +130,9 @@ def test_the_rooms_are_the_house_characters_of_householdlist() -> None:
     """The inns' rooms and householdlist.bss hold the same house keys, each once."""
     household = load_binary_fixture(_HOUSEHOLD_LIST)
     (count,) = struct.unpack_from("<I", household, len(b"PABR"))
-    houses = struct.unpack_from(f"<{count}H", household, PABR_HEADER_SIZE)
-    rooms = [key for inn in parse_innstaticstatus_records(load_binary_fixture(FILE_NAME)) for key in inn["room_keys"]]
+    data = load_binary_fixture(FILE_NAME)
+    houses = struct.unpack_from(f"<{count}{_room_key(data).format[-1]}", household, PABR_HEADER_SIZE)
+    rooms = [key for inn in parse_innstaticstatus_records(data) for key in inn["room_keys"]]
 
     assert len(rooms) == len(set(rooms))
     assert set(rooms) == set(houses)
@@ -132,8 +144,9 @@ def test_offset_rows_point_at_their_rows() -> None:
     assert not problems, problems
 
 
-def test_parse_reads_each_inn_with_its_rooms() -> None:
-    data = struct.pack("<I", 2) + struct.pack("<HI2H", 1, 2, 3121, 2410) + struct.pack("<HI", 2, 0)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parse_reads_each_inn_with_its_rooms(key: str) -> None:
+    data = struct.pack("<I", 2) + struct.pack(f"<HI2{key}", 1, 2, 3121, 2410) + struct.pack("<HI", 2, 0)
 
     assert parse_innstaticstatus_records(data) == [
         {"inn_key": 1, "room_keys": [3121, 2410]},

@@ -26,8 +26,10 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_collectresourcename_records
 _COUNT_OFFSET = 0
 _COUNT_SIZE = 4
 _NAME_HASH_SIZE = 4
-# name_hash, name_hash_dup, the u64 name length and the u16 character key.
-_FIXED_RECORD_SIZE = 18
+# name_hash, name_hash_dup and the u64 name length, before the name and the character key.
+_BEFORE_NAME_SIZE = 16
+# Size of the character key, a u32 from client 3561 on.
+_KEY_SIZES = (4, 2)
 # A Feldspar rock model; the 1784 sheet maps it to the same character.
 _BAL_STONE = "01_nature/rocks/01_bal_stone_set01_03"
 _FELDSPAR = 10004
@@ -115,18 +117,23 @@ def test_names_are_unique_and_lower_case(collect_result: HandlerResult) -> None:
 
 def test_offset_rows_point_past_the_first_hash() -> None:
     """Each index row starts at a record's `name_hash_dup` and covers the rest of the record."""
+    data = load_binary_fixture(FILE_NAME)
+    records = parse_collectresourcename_records(data)
+    without_keys = _COUNT_SIZE + sum(_BEFORE_NAME_SIZE + len(r["resource_file_name"]) for r in records)
+    (key_size,) = [size for size in _KEY_SIZES if without_keys + size * len(records) == len(data)]
     expected = {}
     pos = _COUNT_SIZE
-    for r in parse_collectresourcename_records(load_binary_fixture(FILE_NAME)):
-        size = _FIXED_RECORD_SIZE + len(r["resource_file_name"])
+    for r in records:
+        size = _BEFORE_NAME_SIZE + key_size + len(r["resource_file_name"])
         expected[r["name_hash"]] = (pos + _NAME_HASH_SIZE, size - _NAME_HASH_SIZE)
         pos += size
     rows = parse_bare_u32_offset_rows(load_binary_fixture(OFFSET_FILE))
     assert {row.entry_id: (row.offset, row.size) for row in rows} == expected
 
 
-def test_parser_rejects_bytes_after_the_records() -> None:
-    record = (1).to_bytes(4, "little") * 2 + (1).to_bytes(8, "little") + b"a" + (10004).to_bytes(2, "little")
+@pytest.mark.parametrize("key_size", _KEY_SIZES, ids=["layout 2", "layout 1"])
+def test_parser_rejects_bytes_after_the_records(key_size: int) -> None:
+    record = (1).to_bytes(4, "little") * 2 + (1).to_bytes(8, "little") + b"a" + (10004).to_bytes(key_size, "little")
     data = (1).to_bytes(4, "little") + record
     assert parse_collectresourcename_records(data)[0]["character_key"] == _FELDSPAR
     with pytest.raises(ValueError):

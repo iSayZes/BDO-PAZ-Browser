@@ -14,20 +14,15 @@ from tests.framework import (
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
-from tests.offset_rows import offset_row_problems
+from tests.offset_rows import declared_index_rows, index_key, offset_row_problems
 
 from bdo_preview import set_handler_client
 from .parser import FILE_NAME, OFFSET_FILE, parse_houseworking_records, parse_houseworkingoffset_rows
 
 
-_COUNT_SIZE = 4
-_OFFSET_ROW_SIZE = 10
-# The u16 row key closes every row.
-_KEY_FROM_END = 2
 _METAL_PROCESSING_TOOL = 1001
 
 CASE = HandlerCase(
@@ -56,7 +51,7 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["install_object_key", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
+        DeclaredCountTest(declared=declared_index_rows),
         TargetTest(
             col="install_object_key",
             value=_METAL_PROCESSING_TOOL,
@@ -101,18 +96,22 @@ def test_every_tool_has_a_work_with_an_exchange(working_result: HandlerResult) -
 
 
 def test_offset_rows_point_at_their_rows() -> None:
-    rows = parse_houseworkingoffset_rows(load_binary_fixture(OFFSET_FILE))
-    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"), key_from_end=_KEY_FROM_END)
+    """The row key closes every row."""
+    index = load_binary_fixture(OFFSET_FILE)
+    rows = parse_houseworkingoffset_rows(index)
+    key = index_key(index)
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, key, key_from_end=key.size)
     assert not problems, problems
 
 
-def _row(works: list[tuple[int, int]], key: int) -> bytes:
+def _row(works: list[tuple[int, int]], install_object_key: int, key_code: str = "I") -> bytes:
     body = struct.pack("<I", len(works)) + b"".join(struct.pack("<II", *work) for work in works)
-    return body + struct.pack("<H", key)
+    return body + struct.pack(f"<{key_code}", install_object_key)
 
 
-def test_parse_reads_the_key_after_the_works() -> None:
-    data = struct.pack("<I", 2) + _row([(5001, 3)], 1001) + _row([(5001, 3), (5002, 1)], 1002)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parse_reads_the_key_after_the_works(key: str) -> None:
+    data = struct.pack("<I", 2) + _row([(5001, 3)], 1001, key) + _row([(5001, 3), (5002, 1)], 1002, key)
 
     records = parse_houseworking_records(data)
 

@@ -134,13 +134,14 @@ def _text(value: str) -> bytes:
     return struct.pack("<Q", len(value)) + value.encode("utf-16-le")
 
 
-def _row(index: int, character_keys: list[int]) -> bytes:
+def _row(index: int, character_keys: list[int], key_code: str = "I") -> bytes:
     head = struct.pack("<HHBIH", index, index, 0, 510, 9) + _text("Horse_95.dds") + _text("")
-    return head + struct.pack(f"<I{len(character_keys)}H", len(character_keys), *character_keys)
+    return head + struct.pack(f"<I{len(character_keys)}{key_code}", len(character_keys), *character_keys)
 
 
-def test_parse_reads_the_character_key_list() -> None:
-    data = struct.pack("<I", 2) + _row(1, []) + _row(260, [31562])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parse_reads_the_character_key_list(key: str) -> None:
+    data = struct.pack("<I", 2) + _row(1, [], key) + _row(260, [31562], key)
 
     records = parse_form_records(data)
 

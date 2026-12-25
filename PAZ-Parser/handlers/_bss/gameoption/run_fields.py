@@ -222,7 +222,7 @@ ETC_OPTION = Run(
         RunField("world_chat_item_key_count", "Q", "", "count"),
         RunField("world_chat_item_keys", "I", "world_chat_item_key_count", "items"),
         RunField("desert_storm_shielder_character_key_count", "Q", "", "count"),
-        RunField("desert_storm_shielder_character_keys", "H", "desert_storm_shielder_character_key_count"),
+        RunField("desert_storm_shielder_character_keys", "I", "desert_storm_shielder_character_key_count"),
         RunField("resist_desert_count", "I", "", "count"),
         RunField("resist_desert", "I", "resist_desert_count", "items"),
         RunField("add_resist_value_count", "Q", "", "count"),

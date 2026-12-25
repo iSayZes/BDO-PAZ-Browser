@@ -26,11 +26,10 @@ from bdo_preview import set_handler_client
 from _bss.stringtable.parser import parse_key_hashes
 from _dbss.itemenchant.parser import parse_itemenchant_records
 from _common.pabr_offset import parse_bare_offset_rows
+from tests.offset_rows import index_key
 from .commerce_types import COMMERCE_TYPES, KEY_HASHES, RESOURCE_SHEET
 from .parser import (
-    ENTRY_SIZE,
     FILE_NAME,
-    GROUP_HEADER,
     OFFSET_FILE,
     parse_itemtradegrouptonpc_records,
 )
@@ -38,6 +37,9 @@ from .parser import (
 
 # The Layout 1 entry after its condition string.
 _LAYOUT_1_TAIL_SIZE = 0x6D
+# The Layout 2 and 3 entry after its character_id, and the u32 item count after a group's character_id.
+_ENTRY_BODY_SIZE = 125
+_ITEM_COUNT_SIZE = 4
 # Bahar <Trade Manager> in Velia.
 _BAHAR = 40010
 _MUDSKIPPER = 8201
@@ -50,11 +52,14 @@ def _offset_entries(companion: str) -> DeclaredCount:
 
     def read(source: CaseInput) -> int:
         total = 0
-        for row in parse_bare_offset_rows(source.file(companion)):
-            body = row.size - GROUP_HEADER.size
-            if body < 0 or body % ENTRY_SIZE:
-                raise AssertionError(f"group {row.entry_id} is {row.size} bytes, not whole {ENTRY_SIZE}-byte entries")
-            total += body // ENTRY_SIZE
+        index = source.file(companion)
+        key_size = index_key(index).size
+        entry_size = key_size + _ENTRY_BODY_SIZE
+        for row in parse_bare_offset_rows(index):
+            body = row.size - key_size - _ITEM_COUNT_SIZE
+            if body < 0 or body % entry_size:
+                raise AssertionError(f"group {row.entry_id} is {row.size} bytes, not whole {entry_size}-byte entries")
+            total += body // entry_size
         return total
 
     return read
@@ -150,10 +155,13 @@ def test_group_count_matches_the_offset_table() -> None:
 
 def test_every_offset_row_points_at_its_group() -> None:
     data = load_binary_fixture(FILE_NAME)
-    for row in parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE)):
-        character_id, item_count = GROUP_HEADER.unpack_from(data, row.offset)
+    index = load_binary_fixture(OFFSET_FILE)
+    key = index_key(index)
+    header = struct.Struct(f"{key.format}I")
+    for row in parse_bare_offset_rows(index):
+        character_id, item_count = header.unpack_from(data, row.offset)
         assert character_id == row.entry_id
-        assert row.size == GROUP_HEADER.size + item_count * ENTRY_SIZE
+        assert row.size == header.size + item_count * (key.size + _ENTRY_BODY_SIZE)
 
 
 def test_commerce_type_hashes_match_stringtable() -> None:
@@ -166,26 +174,27 @@ def test_commerce_type_hashes_match_stringtable() -> None:
     assert not wrong, f"category name hashes differ from stringtable.bss (stored, file): {wrong}"
 
 
-def _entry(character_id: int, item_id: int, commerce_type: int) -> bytes:
-    entry = bytearray(ENTRY_SIZE)
-    struct.pack_into("<HI", entry, 0, character_id, item_id)
-    entry[0x37] = 1  # is_sell_to_npc
-    entry[0x7D] = commerce_type
-    return bytes(entry)
+def _entry(character_id: int, item_id: int, commerce_type: int, key_code: str = "H") -> bytes:
+    body = bytearray(_ENTRY_BODY_SIZE)
+    struct.pack_into("<I", body, 0, item_id)
+    body[0x35] = 1  # is_sell_to_npc
+    body[0x7B] = commerce_type
+    return struct.pack(f"<{key_code}", character_id) + bytes(body)
 
 
-def _group(character_id: int, *entries: bytes) -> bytes:
-    return GROUP_HEADER.pack(character_id, len(entries)) + b"".join(entries)
+def _group(character_id: int, *entries: bytes, key_code: str = "H") -> bytes:
+    return struct.pack(f"<{key_code}I", character_id, len(entries)) + b"".join(entries)
 
 
 def _table(*groups: bytes) -> bytes:
     return struct.pack("<I", len(groups)) + b"".join(groups)
 
 
-def test_a_small_table_reads_back() -> None:
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_a_small_table_reads_back(key: str) -> None:
     data = _table(
-        _group(40010, _entry(40010, 810442, 2)),
-        _group(40075, _entry(40075, 8201, 8), _entry(40075, 55001, 6)),
+        _group(40010, _entry(40010, 810442, 2, key), key_code=key),
+        _group(40075, _entry(40075, 8201, 8, key), _entry(40075, 55001, 6, key), key_code=key),
     )
     records = parse_itemtradegrouptonpc_records(data)
     assert [(r["character_id"], r["item_id"], r["commerce_type"], r["is_sell_to_npc"]) for r in records] == [

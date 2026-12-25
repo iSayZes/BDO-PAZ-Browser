@@ -6,7 +6,7 @@ from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.rate import rate_percent
 from _common.skill import skill_name
-from .fields import CHARACTER_KEY
+from .fields import CHARACTER_KEY, with_narrow_keys
 from .layout import (
     IconLookup,
     NameLookup,
@@ -95,10 +95,13 @@ _REVIVE_VALUE = ValueTable(
 
 
 SIEGE_OBJECT_TABLES: tuple[ValueTable, ...] = (
-    ValueTable(
-        "siegeobjectkindlistcache.bss",
-        (ValueField("object_kind", "B", "objectKind"), CHARACTER_KEY),
-        RowCount.COUNTED,
+    with_narrow_keys(
+        ValueTable(
+            "siegeobjectkindlistcache.bss",
+            (ValueField("object_kind", "B", "objectKind"), CHARACTER_KEY),
+            RowCount.COUNTED,
+        ),
+        1118,
     ),
     ValueTable(
         "siegegravity.bss",
@@ -117,19 +120,22 @@ SIEGE_OBJECT_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
         tail=_ANGER_POINT,
     ),
-    ValueTable(
-        "siegegovernorcarriagespawn.bss",
-        (
-            CHARACTER_KEY,
-            _TERRITORY_KEY,
-            ValueField("start_time", "Q", "carriageStartTime"),
-            ValueField("action_index", "I", "actionIndex"),
-            *unknown_fields((0x10, "I")),
-            ValueField("max_term", "Q", "maxTerm"),
-            ValueField("spawn_position_list", "I", "spawnPositions", is_counted_list=True),
+    with_narrow_keys(
+        ValueTable(
+            "siegegovernorcarriagespawn.bss",
+            (
+                CHARACTER_KEY,
+                _TERRITORY_KEY,
+                ValueField("start_time", "Q", "carriageStartTime"),
+                ValueField("action_index", "I", "actionIndex"),
+                *unknown_fields((0x10, "I")),
+                ValueField("max_term", "Q", "maxTerm"),
+                ValueField("spawn_position_list", "I", "spawnPositions", is_counted_list=True),
+            ),
+            RowCount.COUNTED,
+            first_fields=("territory_key",),
         ),
-        RowCount.COUNTED,
-        first_fields=("territory_key",),
+        1743,
     ),
     ValueTable(
         "siegegovernorcarriagespawnposition.bss",

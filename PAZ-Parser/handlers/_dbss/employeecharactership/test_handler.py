@@ -26,9 +26,9 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_employeecharactership_records
 
 _COUNT_OFFSET = 0
 _COUNT_SIZE = 4
-# character_key to manual_cannon_fire_decrease_cool_time, then the u64 count
+# employee_max to manual_cannon_fire_decrease_cool_time, then the u64 count
 # of the condition text.
-_FIXED_ROW_SIZE = 68
+_SETTINGS_SIZE = 66
 _TEXT_COUNT_SIZE = 8
 _FLAG_FIELDS = (
     "is_summon_full",
@@ -114,11 +114,19 @@ def test_character_keys_are_unique(ship_result: HandlerResult) -> None:
 
 def test_offset_rows_cover_each_row_exactly(offset_result: HandlerResult) -> None:
     """Each index row points at the start of the row with its key and covers all of it."""
+    data = load_binary_fixture(FILE_NAME)
+    records = parse_employeecharactership_records(data)
+    texts_size = sum(2 * len(r["manual_cannon_fire_decrease_cool_time_condition"]) for r in records)
+    row_size = (len(data) - _COUNT_SIZE - texts_size) // len(records)
+    key_size = row_size - _SETTINGS_SIZE - _TEXT_COUNT_SIZE
+    assert key_size in (4, 2)
+
     expected = {}
     pos = _COUNT_SIZE
-    for r in parse_employeecharactership_records(load_binary_fixture(FILE_NAME)):
+    for r in records:
         size = (
-            _FIXED_ROW_SIZE
+            key_size
+            + _SETTINGS_SIZE
             + _TEXT_COUNT_SIZE
             + 2 * len(r["manual_cannon_fire_decrease_cool_time_condition"])
         )
@@ -128,9 +136,9 @@ def test_offset_rows_cover_each_row_exactly(offset_result: HandlerResult) -> Non
     assert actual == expected
 
 
-def _row(character_key: int, condition: str) -> bytes:
+def _row(character_key: int, condition: str, key: str = "H") -> bytes:
     fixed = struct.pack(
-        "<HIIIIfffIIBBBfBBffffIB",
+        f"<{key}IIIIfffIIBBBfBBffffIB",
         character_key, 30, 3, 1100000, 300, 0.6, 1000.0, 1000000.0, 0, 0,
         0, 1, 4, 13.0, 1, 1, 3000.0, 15000.0, 300.0, 100.0, 10, 1,
     )
@@ -138,9 +146,10 @@ def _row(character_key: int, condition: str) -> bytes:
     return fixed + struct.pack("<Q", len(condition)) + text
 
 
-def test_parser_reads_a_row_and_rejects_bytes_after_the_rows() -> None:
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parser_reads_a_row_and_rejects_bytes_after_the_rows(key: str) -> None:
     condition = "getlifelevel(9)>80;"
-    data = struct.pack("<I", 1) + _row(_EPHERIA_CARAVEL, condition)
+    data = struct.pack("<I", 1) + _row(_EPHERIA_CARAVEL, condition, key)
     record = parse_employeecharactership_records(data)[0]
     assert record["character_key"] == _EPHERIA_CARAVEL
     assert record["ship_food_recovery"] == 0.6
@@ -169,8 +178,9 @@ def test_layout_1_reads_the_two_f32_after_the_condition() -> None:
     assert (record["unknown_tail_00"], record["unknown_tail_04"]) == (0.6, 1000.0)
 
 
-def test_layout_2_rows_have_no_tail() -> None:
-    (record,) = parse_employeecharactership_records(struct.pack("<I", 1) + _row(_EPHERIA_CARAVEL, ""))
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_newer_rows_have_no_tail(key: str) -> None:
+    (record,) = parse_employeecharactership_records(struct.pack("<I", 1) + _row(_EPHERIA_CARAVEL, "", key))
 
     assert (record["unknown_tail_00"], record["unknown_tail_04"]) == (None, None)
 
@@ -178,5 +188,5 @@ def test_layout_2_rows_have_no_tail() -> None:
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_employeecharactership_records(struct.pack("<I", 1) + _layout_1_row(_EPHERIA_CARAVEL, "") + b"\x00")

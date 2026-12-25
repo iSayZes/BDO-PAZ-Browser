@@ -19,7 +19,7 @@ import struct
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from _bss.yachtnpcdiceinfo.parser import KEY_FIELD, read_game_setup, read_key_list, read_opponent
+from _bss.yachtnpcdiceinfo.parser import KEY_FIELD, NARROW_OPPONENT, read_game_setup, read_key_list, read_opponent
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 from _dbss.yacht_common.keyed_rows import parse_keyed_rows
@@ -35,11 +35,11 @@ _DECK_LIMIT = struct.Struct("<B")
 
 
 def _read_setup_layout_2(reader: RecordReader) -> dict:
-    return {**read_game_setup(reader), LIST_COUNT_FIELD: None, LIST_FIELD: []}
+    return {**read_game_setup(reader, NARROW_OPPONENT), LIST_COUNT_FIELD: None, LIST_FIELD: []}
 
 
 def _read_setup_layout_1(reader: RecordReader) -> dict:
-    opponent = read_opponent(reader)
+    opponent = read_opponent(reader, NARROW_OPPONENT)
     keys = read_key_list(reader, LIST_FIELD)
     (deck_limit,) = reader.unpack(_DECK_LIMIT)
     return {

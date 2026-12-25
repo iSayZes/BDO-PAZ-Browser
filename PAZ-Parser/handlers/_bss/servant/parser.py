@@ -5,20 +5,25 @@
 A row holds the Korean dev name, servant kind, tier, grade, coat colors,
 breeding count, lifespan, prices, flags and two u8 lists of
 `vehicleskill.dbss` keys (the skills the servant starts with, and the
-stallion skills). Layout 2 in docs/file-formats/bss/servant_bss.md.
+stallion skills). The two character IDs a row starts with are u32 in Layout 3
+(client 3561 on) and u16 in Layout 2. Layouts in
+docs/file-formats/bss/servant_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
 
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.record_reader import RecordReader
 
 
 FILE_NAME = "servant.bss"
 
+LAYOUTS = character_key_layouts(3, first_client=2794)
+
 _COUNT = struct.Struct("<I")
-_IDS = struct.Struct("<HH")
 # u8 servant_kind | u8 servant_kind_sub | u16 tier | u16 grade | u16 color1..3
 # | u8 mating_count | u32 lifespan | i64 base_price | i64 price_per_level
 # | u8 is_male | u8 is_display_gender | u8 servant_main_model
@@ -63,11 +68,11 @@ def _u8_list(reader: RecordReader, count: int) -> list[int]:
     return list(reader.unpack(struct.Struct(f"<{count}B")))
 
 
-def _parse_row(reader: RecordReader, index: int) -> dict:
-    character_id, character_id_dup = reader.unpack(_IDS)
+def _parse_row(reader: RecordReader, ids: struct.Struct, index: int) -> dict:
+    character_id, character_id_dup = reader.unpack(ids)
     if character_id_dup != character_id:
         raise ValueError(
-            f"{FILE_NAME} row {index} at 0x{reader.pos - _IDS.size:X} repeats "
+            f"{FILE_NAME} row {index} at 0x{reader.pos - ids.size:X} repeats "
             f"character {character_id_dup}, expected {character_id}"
         )
     name_kr = reader.text(wide=True)
@@ -98,15 +103,19 @@ def _parse_row(reader: RecordReader, index: int) -> dict:
 
 
 def parse_servant_records(data: bytes) -> list[dict]:
-    """Every row in file order.
+    """Every row in file order, read with the first layout, in client order, that fits.
 
-    Raises ValueError when a row runs past the file, a row's
-    `character_id_dup` differs from its `character_id`, or bytes follow the
-    last declared row.
+    Raises ValueError, naming where each layout broke, when none fits: a row
+    runs past the file, a row's `character_id_dup` differs from its
+    `character_id`, or bytes follow the last declared row.
     """
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_rows(data, struct.Struct(f"<2{layout.code}")))
+
+
+def _parse_rows(data: bytes, ids: struct.Struct) -> list[dict]:
     reader = RecordReader(data, 0, len(data), FILE_NAME)
     (count,) = reader.unpack(_COUNT)
-    records = [_parse_row(reader, index) for index in range(count)]
+    records = [_parse_row(reader, ids, index) for index in range(count)]
     if not reader.at_end():
         raise ValueError(f"{FILE_NAME}: {reader.remaining():,} bytes follow row {count}")
     return records

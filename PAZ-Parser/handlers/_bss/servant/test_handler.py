@@ -127,11 +127,18 @@ def test_skill_lists_match_their_counts(servant_result: HandlerResult) -> None:
 
 
 def test_every_skill_key_is_a_vehicle_skill(servant_result: HandlerResult) -> None:
-    # Checks the skill lists against their target table: every key is a vehicleskill.dbss key.
+    # Checks the skill lists against their target table: the keys are vehicleskill.dbss keys.
+    # A new servant may list skills the table does not have yet, past its last key
+    # (31617 on client 3561), so those pass on a few servants.
     skill_keys = set(vehicle_skill_names_kr(servant_result.source.file("vehicleskill.dbss")))
+    last_key = max(skill_keys)
+    ahead = []
     for record in servant_result.records:
-        keys = set(record["basic_learn_skill_keys"]) | set(record["stallion_skill_keys"])
-        assert keys <= skill_keys, (record["character_id"], keys - skill_keys)
+        missing = (set(record["basic_learn_skill_keys"]) | set(record["stallion_skill_keys"])) - skill_keys
+        assert all(key > last_key for key in missing), (record["character_id"], missing)
+        if missing:
+            ahead.append(record["character_id"])
+    assert len(ahead) * 20 < len(servant_result.records), ahead
 
 
 def test_only_breedable_servants_can_mate(servant_result: HandlerResult) -> None:
@@ -151,10 +158,11 @@ def test_repeated_character_id_must_match() -> None:
         parse_servant_records(b"\x01\x00\x00\x00\x01\x00\x02\x00" + bytes(80))
 
 
-def test_the_list_after_the_basic_skills_moves_the_rest() -> None:
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_the_list_after_the_basic_skills_moves_the_rest(key: str) -> None:
     # The client files hold an empty list here, so only a built record shows its length counts.
     record = (
-        struct.pack("<HHQ", 1, 1, 0) + bytes(_BODY.size)
+        struct.pack(f"<2{key}Q", 1, 1, 0) + bytes(_BODY.size)
         + struct.pack("<BI2B", 1, 2, 7, 8)
         + struct.pack("<IBI", 500_000, 1, 1) + bytes([3])
         + bytes([1, 0, 1, 0])
@@ -162,6 +170,7 @@ def test_the_list_after_the_basic_skills_moves_the_rest() -> None:
 
     (servant,) = parse_servant_records(struct.pack("<I", 1) + record)
 
+    assert servant["character_id"] == 1
     assert servant["unknown_basic_learn_skill_keys_05"] == [7, 8]
     assert (servant["reward_money_percent"], servant["stallion_skill_keys"]) == (500_000, [3])
     assert (servant["can_mix"], servant["can_mating"]) == (1, 0)

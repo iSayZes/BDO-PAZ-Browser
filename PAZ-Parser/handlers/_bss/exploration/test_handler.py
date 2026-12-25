@@ -290,3 +290,25 @@ def test_client_1784_tries_layout_1_first() -> None:
 
     with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
         parse_exploration_records(body + struct.pack("<I", 0) + struct.pack("<II", len(body), 0))
+
+
+@pytest.mark.parametrize(
+    ("head_size", "owners", "contribution", "is_sub_node"),
+    [(121, "<II", 0x62, 0x78), (117, "<HH", 0x5E, 0x74)],
+    ids=["layout 3", "layout 2"],
+)
+def test_newer_layouts_read_the_fields_after_the_owners(
+    head_size: int, owners: str, contribution: int, is_sub_node: int
+) -> None:
+    head = bytearray(head_size)
+    struct.pack_into("<H", head, 0x00, 65)
+    struct.pack_into(owners, head, 0x2B, 40605, 40017)
+    head[contribution] = 2
+    head[is_sub_node] = 1
+    # Seven empty lists, then a footer of one 6-byte row.
+    body = b"PABR" + struct.pack("<I", 1) + bytes(head) + bytes(4 * 7) + struct.pack("<I", 1) + bytes(6)
+
+    (record,) = parse_exploration_records(body + struct.pack("<III", 0, len(body), 0))
+
+    assert (record["node_key"], record["manager_id"], record["representative_id"]) == (65, 40605, 40017)
+    assert (record["contribution"], record["is_sub_node"]) == (2, 1)

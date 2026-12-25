@@ -22,6 +22,7 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key, offset_row_problems
 
 _OFFSET_FILE = "characterfunctionoffset.dbss"
 # Igor Bartali represents Velia (node 1), the anchor exploration.bss uses too.
@@ -71,8 +72,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_id", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=4)),
-        # The first record follows the data file's u32 count and the record's u16 ID.
-        TargetTest(col="offset", value=6, expected={}),
     ],
 )
 
@@ -103,6 +102,13 @@ def test_characterfunction(spec: Any, function_result: HandlerResult) -> None:
 @pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)
 def test_characterfunctionoffset(spec: Any, offset_result: HandlerResult) -> None:
     offset_result.check(spec)
+
+
+def test_offset_rows_point_past_the_inline_character_id() -> None:
+    index = load_binary_fixture(_OFFSET_FILE)
+    key = index_key(index)
+    rows = parse_pabr_offset_rows(index)
+    assert not offset_row_problems(load_binary_fixture("characterfunction.dbss"), rows, key, lead=key.size)
 
 
 def _parsed_records(function_result: HandlerResult) -> list[CharacterFunctionRecord]:

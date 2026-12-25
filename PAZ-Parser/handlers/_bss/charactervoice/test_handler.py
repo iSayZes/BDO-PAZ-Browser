@@ -85,10 +85,10 @@ def test_every_character_has_a_first_voice(voice_result: HandlerResult) -> None:
     assert all(r["voice_names"][0] for r in voice_result.records)
 
 
-def _file(rows: list[tuple[int, list[int], list[int], int, int]], strings: list[str]) -> bytes:
+def _file(rows: list[tuple[int, list[int], list[int], int, int]], strings: list[str], key_code: str = "I") -> bytes:
     body = b"PABR" + struct.pack("<I", len(rows))
     for key, first, second, count_0, count_1 in rows:
-        body += struct.pack("<H", key)
+        body += struct.pack(f"<{key_code}", key)
         for indexes in (first, second):
             body += struct.pack(f"<I{len(indexes)}I", len(indexes), *indexes)
         body += struct.pack("<II", count_0, count_1)
@@ -100,11 +100,13 @@ def _file(rows: list[tuple[int, list[int], list[int], int, int]], strings: list[
     return body + struct.pack("<II", table_start, 0)
 
 
-def test_parse_reads_both_appearance_lists() -> None:
-    data = _file([(1, [0, 1], [], 2, 0), (29, [1], [2], 8, 8)], ["PC_VCE_1Warrior_1", "PC_VCE_A", "PC_VCE_B"])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_parse_reads_both_appearance_lists(key: str) -> None:
+    data = _file([(1, [0, 1], [], 2, 0), (29, [1], [2], 8, 8)], ["PC_VCE_1Warrior_1", "PC_VCE_A", "PC_VCE_B"], key)
 
     records = parse_charactervoice_records(data)
 
+    assert [record["character_key"] for record in records] == [1, 29]
     assert records[0]["voice_names"] == [["PC_VCE_1Warrior_1", "PC_VCE_A"], []]
     assert records[1]["voice_types"] == [[1], [2]]
     assert records[1]["voice_count"] == [8, 8]

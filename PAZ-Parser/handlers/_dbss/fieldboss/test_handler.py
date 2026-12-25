@@ -18,6 +18,7 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key, offset_row_problems
 
 from _common.pabr_offset import parse_bare_offset_rows
 from .parser import FILE_NAME, OFFSET_FILE, parse_fieldboss_records
@@ -25,12 +26,12 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_fieldboss_records
 
 _GARMOTH = 23120
 _COUNT_OFFSET = 0
-_KEY_SIZE = 2
-_ROW_SIZE = 33
+# Layout 3, Layout 2 and Layout 1.
+_ROW_FORMATS = ("<IBI12xB15x", "<HBH12xB15x", "<HBH12xB13x")
 
 
-def _row(character_id: int) -> bytes:
-    return struct.pack("<HBH12xB15x", character_id, 1, character_id, 1)
+def _row(character_id: int, row_format: str = _ROW_FORMATS[0]) -> bytes:
+    return struct.pack(row_format, character_id, 1, character_id, 1)
 
 
 CASE = HandlerCase(
@@ -59,7 +60,7 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_id", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
-        TargetTest(col="character_id", value=_GARMOTH, expected={"size": _ROW_SIZE - _KEY_SIZE}),
+        TargetTest(col="character_id", value=_GARMOTH, expected={"character_id": _GARMOTH}),
     ],
 )
 
@@ -103,16 +104,15 @@ def test_character_ids_are_unique(field_boss_result: HandlerResult) -> None:
 
 
 def test_every_offset_row_points_past_its_key() -> None:
-    main = load_binary_fixture(FILE_NAME)
-    for row in parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE)):
-        assert row.size == _ROW_SIZE - _KEY_SIZE
-        key_at = row.offset - _KEY_SIZE
-        assert struct.unpack_from("<H", main, key_at)[0] == row.entry_id
-        assert struct.unpack_from("<H", main, key_at + 3)[0] == row.entry_id
+    offset_data = load_binary_fixture(OFFSET_FILE)
+    key = index_key(offset_data)
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), parse_bare_offset_rows(offset_data), key, lead=key.size)
+    assert not problems, problems
 
 
-def test_a_small_table_reads_back() -> None:
-    assert parse_fieldboss_records(struct.pack("<I", 1) + _row(_GARMOTH)) == [
+@pytest.mark.parametrize("row_format", _ROW_FORMATS, ids=["layout 3", "layout 2", "layout 1"])
+def test_every_layout_reads_the_same_row(row_format: str) -> None:
+    assert parse_fieldboss_records(struct.pack("<I", 1) + _row(_GARMOTH, row_format)) == [
         {"key": _GARMOTH, "character_id": _GARMOTH, "unknown_02": 1, "unknown_11": 1},
     ]
 
@@ -122,19 +122,8 @@ def test_a_short_file_raises() -> None:
         parse_fieldboss_records(struct.pack("<I", 2) + _row(_GARMOTH))
 
 
-def _layout_1_row(character_id: int) -> bytes:
-    """A 31-byte Layout 1 row: 13 zero bytes at the end."""
-    return struct.pack("<HBH12xB13x", character_id, 1, character_id, 1)
-
-
-def test_layout_1_reads_31_byte_rows() -> None:
-    assert parse_fieldboss_records(struct.pack("<I", 1) + _layout_1_row(_GARMOTH)) == [
-        {"key": _GARMOTH, "character_id": _GARMOTH, "unknown_02": 1, "unknown_11": 1},
-    ]
-
-
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
-        parse_fieldboss_records(struct.pack("<I", 1) + _layout_1_row(_GARMOTH) + b"\x00")
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+        parse_fieldboss_records(struct.pack("<I", 1) + _row(_GARMOTH, _ROW_FORMATS[-1]) + b"\x00")

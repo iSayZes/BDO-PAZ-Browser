@@ -56,7 +56,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["offset", "sheet", "field", "value", "text"]),
         DeclaredCountTest(declared=_declared_rows),
-        # Layout 7 offsets (gameoption_bss.md).
+        # Head offsets of Layouts 5 to 8 (gameoption_bss.md).
         TargetTest(col="field", value="inn_rental_time", expected={"offset": 0x28, "sheet": "BattleOption"}),
         TargetTest(col="field", value="re_awakening_item_key", expected={"offset": 0xC1}),
         TargetTest(col="field", value="mating_regist_time", expected={"sheet": "ServantOption"}),

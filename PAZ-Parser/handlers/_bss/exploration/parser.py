@@ -3,8 +3,10 @@
     PABR | u32 count | count x (head + 7 counted u32 lists)
     | [footer (u32 count + 6-byte rows)] | string table | u32 string_table_start | u32 0
 
-Layout 2 (client 2130 on) has a 117-byte head and the footer. Layout 1
-(clients 1351 to 2122) has a 115-byte head with narrower fields before
+Layout 3 (client 3561 on) has a 121-byte head and the footer. Its
+`manager_id` and `representative_id` are u32. On Layout 2 (clients 2130 to
+3537) and Layout 1 they are u16, which makes the Layout 2 head 117 bytes.
+Layout 1 (clients 1351 to 2122) has a 115-byte head with narrower fields before
 `radius` and no footer, so the same fields sit at other offsets. A file is
 read with the first layout, in client order, whose walk ends where the
 string table starts.
@@ -21,6 +23,7 @@ from dataclasses import dataclass
 
 from _bwp.waypoint.parser import is_waypoint_graph, neighbours, parse_waypoint_graph
 from _common.binary import u16, u32
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, check_pabr, check_rows_end, read_string_table, string_at
 
@@ -44,21 +47,24 @@ class HeadLayout:
     number: int
     head_size: int
     radius: int
-    manager_id: int
-    representative_id: int
+    owner_ids: int
     contribution: int
     is_sub_node: int
     has_footer: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    # manager_id and representative_id, both at `owner_ids`.
+    owners: struct.Struct = struct.Struct("<HH")
 
 
-# Newest first. Client 2130 widened sub_key and sub_key_copy to u32, added
+# Newest first. Client 3561 widened the two character IDs to u32. Client 2130
+# widened sub_key and sub_key_copy to u32, added
 # grind_zone and grind_tier, dropped unknown_29 and added the footer.
 LAYOUTS = (
-    HeadLayout(2, 117, 0x1F, 0x2B, 0x2D, 0x5E, 0x74, True, (ClientRange(2130),)),
-    HeadLayout(1, 115, 0x19, 0x25, 0x27, 0x5A, 0x72, False, (ClientRange(1351, 2122),)),
+    HeadLayout(3, 121, 0x1F, 0x2B, 0x62, 0x78, True, (ClientRange(WIDE_KEY_CLIENT),), struct.Struct("<II")),
+    HeadLayout(2, 117, 0x1F, 0x2B, 0x5E, 0x74, True, (ClientRange(2130, LAST_NARROW_KEY_CLIENT),)),
+    HeadLayout(1, 115, 0x19, 0x25, 0x5A, 0x72, False, (ClientRange(1351, 2122),)),
 )
 
 # CppEnums.ExplorationNodeType from global_define_cpp_enum.luac, without the
@@ -85,6 +91,7 @@ def _read_lists(data: bytes, pos: int) -> tuple[list[list[int]], int]:
 def _read_record(data: bytes, head: int, strings: list[str], layout: HeadLayout) -> tuple[dict, int]:
     """The node whose head starts at `head`, and where its lists end."""
     lists, end = _read_lists(data, head + layout.head_size)
+    manager_id, representative_id = layout.owners.unpack_from(data, head + layout.owner_ids)
     record = {
         "node_key": u16(data, head),
         "enabled": data[head + _ENABLED],
@@ -92,8 +99,8 @@ def _read_record(data: bytes, head: int, strings: list[str], layout: HeadLayout)
         "name_kr": string_at(strings, u16(data, head + _NAME_INDEX)),
         "is_sub_node": data[head + layout.is_sub_node],
         "contribution": data[head + layout.contribution],
-        "manager_id": u16(data, head + layout.manager_id),
-        "representative_id": u16(data, head + layout.representative_id),
+        "manager_id": manager_id,
+        "representative_id": representative_id,
         "radius": struct.unpack_from("<f", data, head + layout.radius)[0],
         "knowledge_ids": [key for index in _KNOWLEDGE_LISTS for key in lists[index]],
     }

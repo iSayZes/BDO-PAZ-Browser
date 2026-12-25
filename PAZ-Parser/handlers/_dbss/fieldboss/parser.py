@@ -1,9 +1,10 @@
 """`fieldboss.dbss`: the character IDs listed as field bosses.
 
-A u32 row count, then 33-byte rows with no `PABR` magic and no string
+A u32 row count, then 37-byte rows with no `PABR` magic and no string
 table: the key, a byte, the character ID, 12 zero bytes, a byte and 15 zero
-bytes. That is Layout 2 (client 2726 on). Layout 1 (clients 1636 to 2717)
-ends the row with 13 zero bytes, so a row is 31 bytes. Nothing in the file
+bytes. That is Layout 3 (client 3561 on). Layout 2 (clients 2726 to 3537) has u16
+keys, a 33-byte row. Layout 1 (clients 1636 to 2717) has them too and ends the
+row with 13 zero bytes, so a row is 31 bytes. Nothing in the file
 names its layout, so it is read with the first layout, in client order,
 whose rows end at the last byte.
 `fieldbossoffset.dbss` points at each row's first byte after the key.
@@ -35,9 +36,10 @@ class RowLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 2726 grew unknown_12 from 13 to 15 zero bytes.
+# Newest first. Client 3561 widened both keys to u32. Client 2726 grew unknown_12 from 13 to 15 zero bytes.
 LAYOUTS = (
-    RowLayout(2, struct.Struct("<HBH12xB15x"), (ClientRange(2726),)),
+    RowLayout(3, struct.Struct("<IBI12xB15x"), (ClientRange(3561),)),
+    RowLayout(2, struct.Struct("<HBH12xB15x"), (ClientRange(2726, 3537),)),
     RowLayout(1, struct.Struct("<HBH12xB13x"), (ClientRange(1636, 2717),)),
 )
 

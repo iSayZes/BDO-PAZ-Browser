@@ -9,7 +9,6 @@ from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
     HandlerResult,
-    RangeTest,
     SchemaTest,
     TargetTest,
     case_id,
@@ -18,8 +17,10 @@ from tests.framework import (
 )
 
 from tests.fixtures import load_binary_fixture
+from tests.offset_rows import index_key, offset_row_problems
 from tests.runner import load_case
 
+from _common.pabr_offset import parse_pabr_offset_rows
 from _bss.stringtable.parser import GAME_SHEET, parse_key_hashes
 from _dbss.characterspawntype.navi_labels import NAVI_LABELS, navi_label
 from _dbss.characterspawntype.parser import SPAWN_TYPE_NAMES
@@ -27,7 +28,6 @@ from .handler import _role_column
 from .role_labels import spawn_type_name
 
 
-_RECORD_SIZE = 48
 
 
 def _spawn_type_record(record: dict) -> dict:
@@ -74,9 +74,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_id", "offset", "size"]),
         DeclaredCountTest(declared=header_count(offset=4)),
-        RangeTest(col="size", min_val=_RECORD_SIZE, max_val=_RECORD_SIZE),
-        # The first record follows the main file's 4-byte count.
-        TargetTest(col="offset", value=4, expected={"size": _RECORD_SIZE}),
     ],
 )
 
@@ -107,6 +104,12 @@ def test_characterspawntype_dbss(spec: Any, spawn_type_result: HandlerResult) ->
 @pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)
 def test_characterspawntypeoffset_dbss(spec: Any, offset_result: HandlerResult) -> None:
     offset_result.check(spec)
+
+
+def test_offset_rows_point_at_their_records() -> None:
+    index = load_binary_fixture("characterspawntypeoffset.dbss")
+    rows = parse_pabr_offset_rows(index)
+    assert not offset_row_problems(load_binary_fixture("characterspawntype.dbss"), rows, index_key(index))
 
 
 def test_characterspawntype_role_flags_are_0_or_1(spawn_type_result: HandlerResult) -> None:

@@ -8,11 +8,12 @@
 Both strings carry a u64 length prefix (`RecordReader.text`). The tail is a
 reward group (`_common/quest/reward_entry.py`) and u32 clear_counts[5] in
 Layouts 1 to 4 (clients 1717 to 3412), one layout per reward entry size, and
-20 zero bytes in Layout 5 (clients 1680 to 1698 and 3418 on). Nothing in the
+20 zero bytes in Layout 5 (clients 1680 to 1698 and 3418 to 3537). Layout 6
+(client 3561 on) has a u8 after the 20 zero bytes. Nothing in the
 file names its layout, so it is read with the first layout, in client order,
 whose bodies end at their offset row's size.
 `growthpasscategoryoffset.dbss` (no magic, u32 keys) points at each body.
-Full layout in docs/file-formats/dbss/growthpasscategory_dbss.md.
+Full layouts in docs/file-formats/dbss/growthpasscategory_dbss.md.
 """
 
 from __future__ import annotations
@@ -42,7 +43,8 @@ _U32 = struct.Struct("<I")
 _U16 = struct.Struct("<H")
 # One step of the category's reward row each.
 _CLEAR_COUNTS = struct.Struct("<5I")
-# Layout 5 ends in zero bytes: too few for a reward group and the clear counts.
+_U8 = struct.Struct("<B")
+# Layouts 6 and 5 hold zero bytes: too few for a reward group and the clear counts.
 _EMPTY_TAIL_SIZE = 20
 
 
@@ -53,6 +55,8 @@ class BodyLayout:
     number: int
     # Entry size of the reward group after quest_chain_id; None for the 20 zero bytes.
     reward_entry: RewardEntryLayout | None
+    # Layout 6 only: the u8 after the 20 zero bytes.
+    has_unknown_layout_6_16: bool = False
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -60,7 +64,8 @@ class BodyLayout:
 
 # Newest first.
 LAYOUTS = (
-    BodyLayout(5, reward_entry=None, clients=(ClientRange(1680, 1698), ClientRange(3418))),
+    BodyLayout(6, reward_entry=None, has_unknown_layout_6_16=True, clients=(ClientRange(3561),)),
+    BodyLayout(5, reward_entry=None, clients=(ClientRange(1680, 1698), ClientRange(3418, 3537))),
     BodyLayout(4, REWARD_ENTRY_LAYOUT_2, clients=(ClientRange(2923, 3412),)),
     BodyLayout(3, REWARD_ENTRY_182, clients=(ClientRange(2583, 2919),)),
     BodyLayout(2, REWARD_ENTRY_186, clients=(ClientRange(2553, 2575),)),
@@ -74,9 +79,11 @@ class GrowthPassCategory:
     name_kr: str
     icon_texture: str
     quest_chain_id: int
-    # None in Layout 5.
+    # None in Layouts 6 and 5.
     rewards: RewardGroup | None
     clear_counts: tuple[int, ...] | None
+    # 0x16 bytes past icon_texture. None before Layout 6.
+    unknown_layout_6_icon_texture_16: int | None
 
 
 def parse_growthpasscategory_records(data: bytes, offset_data: bytes) -> list[GrowthPassCategory]:
@@ -115,7 +122,8 @@ def _read_category(data: bytes, row: PabrOffsetRow, layout: BodyLayout) -> Growt
     else:
         rewards = read_reward_group(reader, layout.reward_entry)
         clear_counts = reader.unpack(_CLEAR_COUNTS)
+    unknown_16 = reader.unpack(_U8)[0] if layout.has_unknown_layout_6_16 else None
     if not reader.at_end():
         raise ValueError(f"category {row.entry_id}: {reader.remaining()} bytes left after the record")
 
-    return GrowthPassCategory(row.entry_id, name_kr, icon_texture, quest_chain_id, rewards, clear_counts)
+    return GrowthPassCategory(row.entry_id, name_kr, icon_texture, quest_chain_id, rewards, clear_counts, unknown_16)

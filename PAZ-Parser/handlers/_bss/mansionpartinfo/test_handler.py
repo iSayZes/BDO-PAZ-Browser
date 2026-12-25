@@ -89,9 +89,9 @@ def test_manor_part_icon_index_matches_the_icon_column(
     }
 
 
-def test_manor_part_key_keeps_the_character_in_the_low_word() -> None:
-    assert manor_part_key(_SHIMHYANGJE, 1) & 0xFFFF == _SHIMHYANGJE
-    assert manor_part_key(_SHIMHYANGJE, 1) >> 16 == 1
+def test_manor_part_key_keeps_the_character_in_the_low_half() -> None:
+    assert manor_part_key(_SHIMHYANGJE, 1) & 0xFFFFFFFF == _SHIMHYANGJE
+    assert manor_part_key(_SHIMHYANGJE, 1) >> 32 == 1
 
 
 def _pabr_file(rows: bytes, row_count: int) -> bytes:
@@ -111,13 +111,14 @@ def test_layout_1_opens_each_row_with_unknown_00() -> None:
     ]
 
 
-def test_layout_2_has_no_unknown_00() -> None:
-    (record,) = parse_mansionpartinfo_records(_pabr_file(struct.pack("<HBBII", _SHIMHYANGJE, 1, 0, 0, 0), 1))
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_the_newer_layouts_have_no_unknown_00(key: str) -> None:
+    (record,) = parse_mansionpartinfo_records(_pabr_file(struct.pack(f"<{key}BBII", _SHIMHYANGJE, 1, 0, 0, 0), 1))
     assert (record["character_id"], record["unknown_00"]) == (_SHIMHYANGJE, None)
 
 
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_mansionpartinfo_records(_pabr_file(b"\x00" * 13, 1))

@@ -84,15 +84,17 @@ def test_entries_name_their_target(intimacy_result: HandlerResult) -> None:
     assert any(line.startswith("Knowledge: ") for line in lines)
 
 
-def test_parse_reads_a_quest_and_a_talk_entry() -> None:
-    quest = struct.pack("<HiIIIHHI", 507, 100, QUEST_TYPE, 1, 0, 2023, 4, 0)
-    talk = struct.pack("<HiIIIHHI", 507, 50, 4, 2, 0, 7, 0, 3)
-    rows = struct.pack("<HI", 507, 2) + quest + talk
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parse_reads_a_quest_and_a_talk_entry(key: str) -> None:
+    quest = struct.pack(f"<{key}iIIIHHI", 507, 100, QUEST_TYPE, 1, 0, 2023, 4, 0)
+    talk = struct.pack(f"<{key}iIIIHHI", 507, 50, 4, 2, 0, 7, 0, 3)
+    rows = struct.pack(f"<{key}I", 507, 2) + quest + talk
     table_start = 8 + len(rows)
     data = b"PABR" + struct.pack("<I", 1) + rows + struct.pack("<I", 0) + struct.pack("<II", table_start, 0)
 
     (record,) = parse_intimacyinfo_records(data)
 
+    assert record["character_key"] == 507
     first, second = record["infos"]
     assert (first["quest_group"], first["quest_id"]) == (2023, 4)
     assert (second["dialog_index"], second["unknown_quest_id_02"]) == (7, 3)
@@ -100,6 +102,6 @@ def test_parse_reads_a_quest_and_a_talk_entry() -> None:
 
 def test_parse_rejects_rows_that_miss_the_string_table() -> None:
     rows = struct.pack("<HI", 507, 0)
-    data = b"PABR" + struct.pack("<I", 1) + rows + struct.pack("<I", 0) + struct.pack("<II", 8 + len(rows) + 2, 0)
+    data = b"PABR" + struct.pack("<I", 1) + rows + struct.pack("<I", 0) + struct.pack("<II", 8 + len(rows) + 1, 0)
     with pytest.raises(ValueError):
         parse_intimacyinfo_records(data)

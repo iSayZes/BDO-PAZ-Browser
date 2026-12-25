@@ -2,12 +2,13 @@
 
     PABR | u32 count | count x record | string table | u32 table_start | u32 0
     record: groups spawn_times | groups unknown_ids | u32 n, u32[n] rewards
-            | u32 main_texture | u32 list_texture | u16 character_id
-            | u8 has_reinforced [| u16 character_id | u32 main | u32 list
+            | u32 main_texture | u32 list_texture | character_id
+            | u8 has_reinforced [| character_id | u32 main | u32 list
             | u32 n, u32[n] rewards] | f32[3] position | u8 type | u8 | u8
     groups: u32 count, count x (u8 group key, u32 n, u32[n] values)
 
-The textures are string table indexes holding texture keys. Full layout in
+The textures are string table indexes holding texture keys. The two character
+keys are u32 in Layout 2 (client 3561 on) and u16 in Layout 1. Full layouts in
 docs/file-formats/bss/bossinfostaicstatusmanager_bss.md.
 """
 
@@ -16,6 +17,8 @@ from __future__ import annotations
 import struct
 
 from _common.binary import u32
+from _common.character_key import character_key_layouts
+from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import (
     HEADER_SIZE,
     check_rows_end,
@@ -29,11 +32,12 @@ from _common.record_reader import RecordReader
 FILE_NAME = "bossinfostaicstatusmanager.bss"
 
 _U8 = struct.Struct("<B")
-_U16 = struct.Struct("<H")
 _U32 = struct.Struct("<I")
 _TEXTURES = struct.Struct("<II")
 _POSITION = struct.Struct("<3f")
 _FLAGS = struct.Struct("<BBB")
+
+LAYOUTS = character_key_layouts(2, first_client=3326)
 
 
 def _u32_list(reader: RecordReader) -> list[int]:
@@ -55,9 +59,9 @@ def _textures(reader: RecordReader, strings: list[str]) -> tuple[str, str]:
     return string_at(strings, main), string_at(strings, listed)
 
 
-def _reinforced(reader: RecordReader, strings: list[str]) -> dict:
+def _reinforced(reader: RecordReader, strings: list[str], key: struct.Struct) -> dict:
     """The reinforced form, which stores its textures before its rewards."""
-    (character_id,) = reader.unpack(_U16)
+    (character_id,) = reader.unpack(key)
     main_texture, list_texture = _textures(reader, strings)
     return {
         "reinforced_character_id": character_id,
@@ -76,14 +80,14 @@ def _no_reinforced() -> dict:
     }
 
 
-def _read_record(reader: RecordReader, strings: list[str]) -> dict:
+def _read_record(reader: RecordReader, strings: list[str], key: struct.Struct) -> dict:
     spawn_times = _groups(reader)
     unknown_ids = _groups(reader)
     reward_items = _u32_list(reader)
     main_texture, list_texture = _textures(reader, strings)
-    (character_id,) = reader.unpack(_U16)
+    (character_id,) = reader.unpack(key)
     (has_reinforced,) = reader.unpack(_U8)
-    reinforced = _reinforced(reader, strings) if has_reinforced else _no_reinforced()
+    reinforced = _reinforced(reader, strings, key) if has_reinforced else _no_reinforced()
     x, y, z = reader.unpack(_POSITION)
     boss_info_type, unknown_flag, is_event_boss = reader.unpack(_FLAGS)
     return {
@@ -106,12 +110,21 @@ def _read_record(reader: RecordReader, strings: list[str]) -> dict:
 def parse_bossinfo_records(data: bytes) -> list[dict]:
     """Every record in file order, with its texture keys resolved.
 
-    Raises ValueError on a bad magic, a record running past the string table
-    or records that do not end where the string table starts.
+    Read with the first layout, in client order, whose records end where the
+    string table starts. Raises ValueError on a bad magic or when neither
+    layout fits.
     """
     table_start = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: _read_records(data, table_start, strings, struct.Struct(f"<{layout.code}")),
+    )
+
+
+def _read_records(data: bytes, table_start: int, strings: list[str], key: struct.Struct) -> list[dict]:
     reader = RecordReader(data, HEADER_SIZE, table_start, FILE_NAME)
-    records = [_read_record(reader, strings) for _ in range(u32(data, 4))]
+    records = [_read_record(reader, strings, key) for _ in range(u32(data, 4))]
     check_rows_end(data, reader.pos, f"{FILE_NAME} records")
     return records

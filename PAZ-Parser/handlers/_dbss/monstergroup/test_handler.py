@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -23,6 +24,7 @@ from tests.runner import load_case
 from _bss.dropuihuntinggroundinfo.parser import parse_hunting_ground_records
 from _common.hunting_ground import DROPUIHUNTINGGROUNDINFO_PATH
 from _common.lookup_index import IndexKind
+from .parser import parse_monstergroup_records
 
 
 _OFFSET_FILE = "monstergroupoffset.dbss"
@@ -172,3 +174,21 @@ def test_group_without_a_zone_shows_an_empty_cell(group_result: HandlerResult) -
     # The Hunting Grounds column is the last cell of the row.
     assert DROPUIHUNTINGGROUNDINFO_PATH not in html
     assert '<td class="">-</td></tr>' in html
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_members(key: str) -> None:
+    group = struct.pack("<HI", 7, 2) + struct.pack(f"<{key}I{key}I", 20001, 500_000, 20002, _FULL_PERCENT)
+    data = struct.pack("<IH", 1, 7) + group
+    offsets = struct.pack("<IHII", 1, 7, 6, len(group))
+
+    assert parse_monstergroup_records(data, offsets) == [
+        {
+            "group_key": 7,
+            "member_count": 2,
+            "members": [
+                {"character_key": 20001, "percent": 500_000},
+                {"character_key": 20002, "percent": _FULL_PERCENT},
+            ],
+        }
+    ]

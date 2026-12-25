@@ -71,13 +71,14 @@ def test_every_row_names_a_model(house_result: HandlerResult) -> None:
     assert all(r["world_map_object_file"] for r in house_result.records)
 
 
-def _row(key: int, model: str, level: int) -> bytes:
+def _row(key: int, model: str, level: int, key_code: str = "I") -> bytes:
     raw = model.encode("ascii")
-    return struct.pack("<HHQ", key, key, len(raw)) + raw + struct.pack("<I", level)
+    return struct.pack(f"<2{key_code}Q", key, key, len(raw)) + raw + struct.pack("<I", level)
 
 
-def test_parse_reads_each_row() -> None:
-    data = struct.pack("<I", 2) + _row(2008, "Worldmap_Guild_Tent_A", 1) + _row(2009, "B", 2)
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_parse_reads_each_row(key: str) -> None:
+    data = struct.pack("<I", 2) + _row(2008, "Worldmap_Guild_Tent_A", 1, key) + _row(2009, "B", 2, key)
 
     records = parse_worldmaphousedeco_records(data)
 

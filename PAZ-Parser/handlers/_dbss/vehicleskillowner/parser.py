@@ -1,12 +1,13 @@
 """`vehicleskillowner.dbss`: the vehicle skills each servant can learn.
 
     u32 count | count x Record, back to back up to EOF
-    Record: u16 character_id | u16 character_id_dup | u32 cant_learnable_rate
+    Record: u32 character_id | u32 character_id_dup | u32 cant_learnable_rate
             | u32 skill_count | skill_count x 16-byte Skill
 
 Each skill is a `vehicleskill.dbss` key with its learn weight (`able`), EXP
-value and learn flag. That is Layout 2 (client 2474 on). Layout 1 (clients
-1346 to 2468) has no `cant_learnable_rate` (None in its records) and stores
+value and learn flag. That is Layout 3 (client 3561 on). Layout 2 (clients
+2474 to 3537) stores the two character IDs as u16. Layout 1 (clients 1346 to
+2468) also has no `cant_learnable_rate` (None in its records) and stores
 `skill_key` as a u8, so a skill is 13 bytes. Nothing in the file names its
 layout, so it is read with the first layout, in client order, that reads it
 to the last byte. Full layout in docs/file-formats/dbss/vehicleskillowner_dbss.md.
@@ -24,7 +25,6 @@ from _common.record_reader import RecordReader
 FILE_NAME = "vehicleskillowner.dbss"
 
 _COUNT = struct.Struct("<I")
-_KEYS = struct.Struct("<HH")
 _U32 = struct.Struct("<I")
 _SKILL_FIELDS = ("skill_key", "able", "add_exp", "is_learn", "unknown_0d", "unknown_0e")
 
@@ -34,6 +34,8 @@ class OwnerLayout:
     """One documented Record shape. `number` is its Layout N in the doc."""
 
     number: int
+    # character_id | character_id_dup
+    keys: struct.Struct
     # The record stores cant_learnable_rate before skill_count.
     has_cant_learnable_rate: bool
     # skill_key | able | add_exp | is_learn | unknown_0d | unknown_0e
@@ -43,19 +45,21 @@ class OwnerLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 2474 added cant_learnable_rate and widened skill_key to a u32.
+# Newest first. Client 2474 added cant_learnable_rate and widened skill_key to
+# a u32, client 3561 widened the character IDs.
 LAYOUTS = (
-    OwnerLayout(2, True, struct.Struct("<IIIBBH"), (ClientRange(2474),)),
-    OwnerLayout(1, False, struct.Struct("<BIIBBH"), (ClientRange(1346, 2468),)),
+    OwnerLayout(3, struct.Struct("<II"), True, struct.Struct("<IIIBBH"), (ClientRange(3561),)),
+    OwnerLayout(2, struct.Struct("<HH"), True, struct.Struct("<IIIBBH"), (ClientRange(2474, 3537),)),
+    OwnerLayout(1, struct.Struct("<HH"), False, struct.Struct("<BIIBBH"), (ClientRange(1346, 2468),)),
 )
-assert [layout.skill.size for layout in LAYOUTS] == [16, 13]
+assert [layout.skill.size for layout in LAYOUTS] == [16, 16, 13]
 
 
 def _parse_record(reader: RecordReader, layout: OwnerLayout, index: int) -> dict:
-    character_id, character_id_dup = reader.unpack(_KEYS)
+    character_id, character_id_dup = reader.unpack(layout.keys)
     if character_id_dup != character_id:
         raise ValueError(
-            f"{FILE_NAME} record {index} at 0x{reader.pos - _KEYS.size:X} repeats "
+            f"{FILE_NAME} record {index} at 0x{reader.pos - layout.keys.size:X} repeats "
             f"character {character_id_dup}, expected {character_id}"
         )
     cant_learnable_rate = reader.unpack(_U32)[0] if layout.has_cant_learnable_rate else None

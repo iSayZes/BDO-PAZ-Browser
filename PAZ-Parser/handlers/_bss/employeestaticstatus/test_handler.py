@@ -21,17 +21,25 @@ from tests.framework import (
 
 from _bss.employeestaticstatus.display import stat_text, weight_text
 from _bss.employeestaticstatus.parser import STAT_FIELDS, parse_employeestaticstatus_records
+from _common.pabr_strings import string_table_start
 
 
-_ROW_SIZE = 130
+# The row of Layout 3 and of Layout 2.
+_ROW_SIZES = (132, 130)
+_BLOCK_SIZE = 64
 _ICON_FOLDER = "Icon/New_Icon/11_Employee/"
 
 
 def _both_list_counts(source: CaseInput) -> int:
     """The sailor count after the magic plus the First Mate count after the sailor rows."""
     sailors = struct.unpack_from("<I", source.data, 4)[0]
-    first_mates = struct.unpack_from("<I", source.data, 8 + sailors * _ROW_SIZE)[0]
-    return sailors + first_mates
+    table_start = string_table_start(source.data)
+    for row_size in _ROW_SIZES:
+        first_mates_at = 8 + sailors * row_size
+        first_mates = struct.unpack_from("<I", source.data, first_mates_at)[0]
+        if first_mates_at + 4 + first_mates * row_size + _BLOCK_SIZE == table_start:
+            return sailors + first_mates
+    raise AssertionError("no row size makes the two lists and the block end at the string table")
 
 
 CASE = HandlerCase(
@@ -143,16 +151,36 @@ _PACUNA = 23
 _PACUNA_CHARACTER = 59228
 
 
-def _layout_1_file(endurance: int) -> bytes:
-    """One 120-byte Layout 1 sailor row with `endurance` in slot 0, the block, one icon path and the trailer."""
-    slots = [(6, endurance)] + [(19, 0)] * (_LAYOUT_1_SLOTS - 1)
+def _row(ability_slots: int, endurance: int, key: str) -> bytes:
+    """Pacuna's level 1 row with `endurance` in slot 0."""
+    slots = [(6, endurance)] + [(19, 0)] * (ability_slots - 1)
     row = struct.pack("<BHH", 0, 1, _PACUNA)
     row += b"".join(struct.pack("<BI", kind, value) for kind, value in slots)
-    row += struct.pack("<IIIIIIHHH", 1_000_000, 5, 80, 46, 5, 0, _PACUNA_CHARACTER, _PACUNA, 0)
-    rows_end = 8 + len(row) + _LAYOUT_1_BLOCK_SIZE
+    return row + struct.pack(f"<IIIIII{key}HH", 1_000_000, 5, 80, 46, 5, 0, _PACUNA_CHARACTER, _PACUNA, 0)
+
+
+def _file(lists: bytes) -> bytes:
+    """The counted lists and the block, then one icon path and the trailer."""
+    body = b"PABR" + lists
     icon = f"{_ICON_FOLDER}Employee_{_PACUNA_CHARACTER}.dds".encode("utf-16-le")
     table = struct.pack("<IBI", 1, 1, len(icon)) + icon
-    return b"PABR" + struct.pack("<I", 1) + row + bytes(_LAYOUT_1_BLOCK_SIZE) + table + struct.pack("<II", rows_end, 0)
+    return body + table + struct.pack("<II", len(body), 0)
+
+
+def _layout_1_file(endurance: int) -> bytes:
+    """One 120-byte Layout 1 sailor row and the 40-byte block."""
+    return _file(struct.pack("<I", 1) + _row(_LAYOUT_1_SLOTS, endurance, "H") + bytes(_LAYOUT_1_BLOCK_SIZE))
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+def test_both_character_id_widths_read_the_same_rows(key: str) -> None:
+    sailor, first_mate = _row(19, 5000, key), _row(19, 0, key)
+    lists = struct.pack("<I", 1) + sailor + struct.pack("<I", 1) + first_mate + bytes(_BLOCK_SIZE)
+
+    records = parse_employeestaticstatus_records(_file(lists))
+
+    assert [(r["employee_key"], r["character_id"]) for r in records] == [(_PACUNA, _PACUNA_CHARACTER)] * 2
+    assert [r["endurance"] for r in records] == [5000, 0]
 
 
 def test_layout_1_reads_a_120_byte_row_and_no_first_mate_list() -> None:
@@ -169,5 +197,5 @@ def test_client_1784_tries_layout_1_first() -> None:
     struct.pack_into("<I", data, 4, 2)
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
         parse_employeestaticstatus_records(bytes(data))

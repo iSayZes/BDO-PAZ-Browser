@@ -7,7 +7,8 @@ condition first. The `unknown_<hex>` names are offsets in an all-empty record
 of Layout 2 (732 bytes). The two slots that exist only in Layout 1, and
 their fields, are named by their offset in its all-empty record (724 bytes).
 
-Layout 1 stores the five item groups as u16 where Layout 2 has u32, a u16 in
+Layout 3 is Layout 2 behind a u32 inline character ID, where Layouts 2 and 1
+have a u16. Layout 1 stores the five item groups as u16 where Layout 2 has u32, a u16 in
 `minor_lord_menu` where Layout 2 has two u8, a slot before
 `imperial_delivery` and one after `hire_sailor`, no `pet_training` and
 `lightstone` slots, and a 5-byte tail where Layout 2 has 7 bytes.
@@ -19,9 +20,10 @@ Full layout in docs/file-formats/dbss/characterfunction_dbss.md.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange
 
 FieldKind = Literal["u8", "u16", "u32", "u8[]", "u32[]"]
@@ -51,6 +53,8 @@ class FunctionLayout:
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    # `struct` code of the inline character ID in front of the record.
+    id_code: str = "H"
 
 
 def _u8(name: str) -> FieldSpec:
@@ -174,8 +178,10 @@ LAYOUT_2 = FunctionLayout(
         SlotSpec("lightstone", 39, (_u8("unknown_2d4"),)),
     ),
     (_u8("unknown_2d5"), _u8("unknown_2d6"), _u32("unknown_2d7"), _u8("unknown_2db")),
-    (ClientRange(2834),),
+    (ClientRange(2834, LAST_NARROW_KEY_CLIENT),),
 )
+
+LAYOUT_3 = replace(LAYOUT_2, number=3, clients=(ClientRange(WIDE_KEY_CLIENT),), id_code="I")
 
 LAYOUT_1 = FunctionLayout(
     1,
@@ -193,4 +199,4 @@ LAYOUT_1 = FunctionLayout(
 )
 
 # Newest first.
-LAYOUTS: tuple[FunctionLayout, ...] = (LAYOUT_2, LAYOUT_1)
+LAYOUTS: tuple[FunctionLayout, ...] = (LAYOUT_3, LAYOUT_2, LAYOUT_1)

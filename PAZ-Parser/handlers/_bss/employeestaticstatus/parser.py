@@ -1,13 +1,14 @@
 """`employeestaticstatus.bss`: sailor and First Mate rows, one per level.
 
-    PABR | u32 sailor_count | sailor_count x 130-byte row
-    | u32 first_mate_count | first_mate_count x 130-byte row
+    PABR | u32 sailor_count | sailor_count x 132-byte row
+    | u32 first_mate_count | first_mate_count x 132-byte row
     | 64-byte block | string table | u32 string_table_start | u32 0
 
 Each row is one employee key at one level, with 19 (ability type, value)
 slots and the character whose name, title and icon the sailor uses. That is
-Layout 2 (client 2882 on). Layout 1 (clients 1340 to 2736) has 17 ability
-slots (a 120-byte row), no First Mate list and a 40-byte block. Nothing in
+Layout 3 (client 3561 on). Layout 2 (clients 2882 to 3537) has a u16
+`character_id` (a 130-byte row). Layout 1 (clients 1340 to 2736) does too and
+has 17 ability slots (a 120-byte row), no First Mate list and a 40-byte block. Nothing in
 the file names its layout, so it is read with the first layout, in client
 order, whose lists and block end where the string table starts. Layouts in
 docs/file-formats/bss/employeestaticstatus_bss.md.
@@ -32,8 +33,9 @@ _COUNT_SIZE = 4
 _ROW_HEAD = struct.Struct("<BHH")
 _ABILITY = struct.Struct("<BI")
 # u32 weight | u32 cabin_cost | u32 appetite | u32 max_condition | u32 unknown_74
-# | u32 icon_index | u16 character_id | u16 employee_key | u16 padding
-_ROW_TAIL = struct.Struct("<IIIIIIHHH")
+# | u32 icon_index | character_id | u16 employee_key | u16 padding
+_WIDE_TAIL = struct.Struct("<IIIIIIIHH")
+_NARROW_TAIL = struct.Struct("<IIIIIIHHH")
 
 
 @dataclass(frozen=True)
@@ -46,6 +48,8 @@ class FileLayout:
     list_count: int
     # The block between the last list and the string table. Its fields are not decoded.
     unknown_block_size: int
+    # The fields after the ability slots, from weight on.
+    row_tail: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -56,16 +60,18 @@ class FileLayout:
 
     @property
     def row_size(self) -> int:
-        return self.tail_offset + _ROW_TAIL.size
+        return self.tail_offset + self.row_tail.size
 
 
 # Newest first. By client 2882 rows had 19 ability slots, the First Mate list
-# and a 64-byte block. Clients 2743 to 2872 fit neither layout.
+# and a 64-byte block. Clients 2743 to 2872 fit no layout. Client 3561 widened
+# character_id.
 LAYOUTS = (
-    FileLayout(2, ability_slots=19, list_count=2, unknown_block_size=64, clients=(ClientRange(2882),)),
-    FileLayout(1, ability_slots=17, list_count=1, unknown_block_size=40, clients=(ClientRange(1340, 2736),)),
+    FileLayout(3, 19, list_count=2, unknown_block_size=64, row_tail=_WIDE_TAIL, clients=(ClientRange(3561),)),
+    FileLayout(2, 19, list_count=2, unknown_block_size=64, row_tail=_NARROW_TAIL, clients=(ClientRange(2882, 3537),)),
+    FileLayout(1, 17, list_count=1, unknown_block_size=40, row_tail=_NARROW_TAIL, clients=(ClientRange(1340, 2736),)),
 )
-assert [layout.row_size for layout in LAYOUTS] == [130, 120]
+assert [layout.row_size for layout in LAYOUTS] == [132, 130, 120]
 
 # Three of the 19 slots carry this type, one past the highest used type, with value 0.
 _UNUSED_ABILITY_TYPE = 19
@@ -117,7 +123,7 @@ def _parse_row(data: bytes, row_at: int, strings: list[str], layout: FileLayout)
     (
         weight, cabin_cost, appetite, max_condition, unknown_74,
         icon_index, character_id, tail_employee_key, _padding,
-    ) = _ROW_TAIL.unpack_from(data, row_at + layout.tail_offset)
+    ) = layout.row_tail.unpack_from(data, row_at + layout.tail_offset)
     if tail_employee_key != employee_key:
         raise ValueError(
             f"{FILE_NAME} row at 0x{row_at:X} repeats key "

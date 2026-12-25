@@ -26,7 +26,6 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_floatfishingpoint_records, par
 
 
 _COUNT_SIZE = 4
-_ROW_SIZE = 42
 _OFFSET_ROW_SIZE = 10
 # Point 1 off Velia: group 1, spawns 917 Fishing Point, in the FloatFishingPoint_Table sheet of client 1784.
 _VELIA_POINT = 1
@@ -57,7 +56,6 @@ CASE = HandlerCase(
             ]
         ),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(
             col="point_key",
             value=_VELIA_POINT,
@@ -79,7 +77,7 @@ OFFSET_CASE = HandlerCase(
         SchemaTest(required_keys=["point_key", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
         DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
-        TargetTest(col="point_key", value=_VELIA_POINT, expected={"data_size": _ROW_SIZE}),
+        TargetTest(col="point_key", value=_VELIA_POINT, expected={"point_key": _VELIA_POINT}),
     ],
 )
 
@@ -124,3 +122,12 @@ def test_offset_rows_point_at_their_rows() -> None:
     rows = parse_floatfishingpointoffset_rows(load_binary_fixture(OFFSET_FILE))
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"))
     assert not problems, problems
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_row(key: str) -> None:
+    row = struct.pack(f"<HI4f4xfH4x{key}B3x", _VELIA_POINT, 800, 1.0, 2.0, 3.0, 4.0, 5.0, _VELIA_POINT, _FISHING_POINT, 6)
+    (record,) = parse_floatfishingpoint_records(struct.pack("<I", 1) + row)
+
+    assert (record["point_key"], record["point_size"], record["end_position_z"]) == (_VELIA_POINT, 800, 5.0)
+    assert (record["spawn_character_key"], record["spawn_action_index"]) == (_FISHING_POINT, 6)

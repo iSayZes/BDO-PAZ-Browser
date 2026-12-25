@@ -14,20 +14,14 @@ from tests.framework import (
     SchemaTest,
     TargetTest,
     case_id,
-    fixed_rows,
     header_count,
     run_case,
 )
-from tests.offset_rows import offset_row_problems
+from tests.offset_rows import index_key, offset_row_problems
 
-from .parser import FILE_NAME, OFFSET_FILE, parse_mansiondataoffset_rows
+from .parser import FILE_NAME, OFFSET_FILE, parse_mansiondata_records, parse_mansiondataoffset_rows
 
 
-_COUNT_SIZE = 4
-_ROW_SIZE = 6
-_OFFSET_ROW_SIZE = 10
-# The index points past the u16 key, at its copy.
-_KEY_SIZE = 2
 _STARSPUN_CHANDELIER = 4398
 
 CASE = HandlerCase(
@@ -41,7 +35,6 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "character_key_dup", "unknown_04", "unknown_05", "name"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(col="character_key", value=_STARSPUN_CHANDELIER, expected={"name": "[Manor] Starspun Chandelier"}),
     ],
 )
@@ -57,11 +50,10 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["character_key", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count(offset=0)),
-        DeclaredCountTest(declared=fixed_rows(_OFFSET_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(
             col="character_key",
             value=_STARSPUN_CHANDELIER,
-            expected={"data_size": _ROW_SIZE - _KEY_SIZE},
+            expected={"character_key": _STARSPUN_CHANDELIER},
         ),
     ],
 )
@@ -100,6 +92,21 @@ def test_each_row_repeats_its_key(mansion_result: HandlerResult) -> None:
 
 
 def test_offset_rows_point_at_their_rows() -> None:
-    rows = parse_mansiondataoffset_rows(load_binary_fixture(OFFSET_FILE))
-    problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<H"), lead=_KEY_SIZE)
+    """The index points past the key, at its copy."""
+    offset_data = load_binary_fixture(OFFSET_FILE)
+    key = index_key(offset_data)
+    problems = offset_row_problems(load_binary_fixture(FILE_NAME), parse_mansiondataoffset_rows(offset_data), key, lead=key.size)
     assert not problems, problems
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_the_same_row(key: str) -> None:
+    row = struct.pack(f"<2{key}BB", _STARSPUN_CHANDELIER, _STARSPUN_CHANDELIER, 1, 2)
+    assert parse_mansiondata_records(struct.pack("<I", 1) + row) == [
+        {
+            "character_key": _STARSPUN_CHANDELIER,
+            "character_key_dup": _STARSPUN_CHANDELIER,
+            "unknown_04": 1,
+            "unknown_05": 2,
+        }
+    ]

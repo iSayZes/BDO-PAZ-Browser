@@ -1,12 +1,14 @@
 """`characterspawntype.dbss`: one row of NPC role flags per character.
 
-    u32 count | count x (u16 character_id | u8[role_count] role flags)
+    u32 count | count x (character_id | u8[role_count] role flags)
 
 Each flag byte is 0 or 1 and its index is the client's `CppEnums.SpawnType`
-value. Layout 2 (client 2335 on) has 46 flags, Layout 1 (clients 1421 to
-1892) the first 42. Nothing in the file names its layout, so it is read with
-the first layout, in client order, whose rows end at the last byte. Full
-layout in docs/file-formats/dbss/characterspawntype_dbss.md.
+value. Layout 3 (client 3561 on) has a u32 `character_id` and 47 flags. The u16
+`character_id` of the older layouts is followed by 46 flags in Layout 2
+(clients 2335 to 3537) and by the first 42 in Layout 1 (clients 1421 to 1892).
+Nothing in the file names its layout, so it is read with the first layout, in
+client order, whose rows end at the last byte. Full layout in
+docs/file-formats/dbss/characterspawntype_dbss.md.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import counted_row_values
 
@@ -21,7 +24,8 @@ FILE_NAME = "characterspawntype.dbss"
 
 # CppEnums.SpawnType from luacscript/x64/include/global_define_cpp_enum.luac,
 # without the "eSpawnType_" prefix and in the client's spelling. The enum skips
-# value 41, which still appears in the data.
+# value 41, which still appears in the data, and ends at 45. Client 3561 stores
+# a flag for value 46 too, 0 on every record, so it has no name here.
 SPAWN_TYPE_NAMES: tuple[str, ...] = (
     "NormalNpc", "SkillTrainer", "ItemRepairer", "ShopMerchant", "ImportantNpc",
     "TradeMerchant", "WareHouse", "Stable", "Wharf", "Transfer",
@@ -34,7 +38,8 @@ SPAWN_TYPE_NAMES: tuple[str, ...] = (
     "Instrument", "Unknown41", "TraningVehicleShop", "AbyssOneEnterPosGuide", "ChangeMarniStone",
     "ChurchBuff",
 )
-ROLE_COUNT = len(SPAWN_TYPE_NAMES)
+# Flags of the newest record.
+ROLE_COUNT = 47
 
 
 @dataclass(frozen=True)
@@ -47,15 +52,18 @@ class SpawnTypeLayout:
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    # `struct` code of character_id.
+    id_code: str = "H"
 
     @property
     def record(self) -> struct.Struct:
-        return struct.Struct(f"<H{self.role_count}s")
+        return struct.Struct(f"<{self.id_code}{self.role_count}s")
 
 
 # Newest first. Layout 1 stops before TraningVehicleShop (42).
 LAYOUTS = (
-    SpawnTypeLayout(2, ROLE_COUNT, (ClientRange(2335),)),
+    SpawnTypeLayout(3, ROLE_COUNT, (ClientRange(WIDE_KEY_CLIENT),), id_code="I"),
+    SpawnTypeLayout(2, 46, (ClientRange(2335, LAST_NARROW_KEY_CLIENT),)),
     SpawnTypeLayout(1, 42, (ClientRange(1421, 1892),)),
 )
 
@@ -69,7 +77,7 @@ def _parse_layout(data: bytes, layout: SpawnTypeLayout) -> list[dict]:
 
 def parse_characterspawntype_records(data: bytes) -> list[dict]:
     """Every record in file order: `character_id` and its role flags, one per
-    SpawnType value the record's layout holds (46 or 42).
+    SpawnType value the record's layout holds (47, 46 or 42).
 
     Raises ValueError, naming where each layout broke, when no layout's rows
     end at the last byte of the file.

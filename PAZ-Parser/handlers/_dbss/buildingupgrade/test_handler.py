@@ -19,6 +19,7 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.offset_rows import index_key
 
 from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
 from _common.lookup_index import IndexKind
@@ -82,8 +83,8 @@ OFFSET_CASE = HandlerCase(
 )
 
 
-def _row(key: int, target: int, items: list[tuple[int, int]]) -> bytes:
-    head = struct.pack("<HIiHI", key, 90000, 1, target, len(items))
+def _row(key: int, target: int, items: list[tuple[int, int]], key_code: str = "I") -> bytes:
+    head = struct.pack(f"<{key_code}Ii{key_code}I", key, 90000, 1, target, len(items))
     return head + b"".join(struct.pack("<Iq", item_key, count) for item_key, count in items)
 
 
@@ -141,17 +142,19 @@ def test_offset_rows_tile_the_main_rows() -> None:
     """Each index row starts at its main row's key, and the rows run back to
     back from the end of the header to the string table."""
     main = load_binary_fixture(FILE_NAME)
-    rows = sorted(parse_bare_offset_rows(load_binary_fixture(OFFSET_FILE)), key=lambda row: row.offset)
+    index = load_binary_fixture(OFFSET_FILE)
+    rows = sorted(parse_bare_offset_rows(index), key=lambda row: row.offset)
     for row in rows:
-        assert struct.unpack_from("<H", main, row.offset)[0] == row.entry_id
+        assert index_key(index).unpack_from(main, row.offset)[0] == row.entry_id
     assert rows[0].offset == HEADER_SIZE
     ends = [row.offset + row.size for row in rows]
     assert ends[:-1] == [row.offset for row in rows[1:]]
     assert ends[-1] == string_table_start(main)
 
 
-def test_a_small_table_reads_back() -> None:
-    data = _table([_row(_HWACHA, _BIG_HWACHA, [(_IRON_INGOT, 10), (4057, 5)]), _row(7, 8, [])])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_a_small_table_reads_back(key: str) -> None:
+    data = _table([_row(_HWACHA, _BIG_HWACHA, [(_IRON_INGOT, 10), (4057, 5)], key), _row(7, 8, [], key)])
     records = parse_buildingupgrade_records(data)
     assert [r["character_key"] for r in records] == [_HWACHA, 7]
     assert records[0]["target_character_key"] == _BIG_HWACHA
@@ -171,6 +174,6 @@ def test_bytes_before_the_string_table_raise() -> None:
 
 
 def test_an_item_count_past_the_rows_raises() -> None:
-    bad = struct.pack("<HIiHI", 7, 0, 1, 8, 0xFFFFFFFF)
+    bad = struct.pack("<IIiII", 7, 0, 1, 8, 0xFFFFFFFF)
     with pytest.raises(ValueError):
         parse_buildingupgrade_records(_table([bad]))

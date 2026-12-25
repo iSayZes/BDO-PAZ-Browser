@@ -1,4 +1,4 @@
-"""All three documented Entry layouts read back from a small built file."""
+"""All four documented Entry layouts read back from a small built file."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ _WOODEN_FENCE = 2046
 _HEAD = (_ANNEX_TOOL, _WOODEN_FENCE, 0, 1, 15000, 1)
 # Each layout's Entry as itembuildkit_bss.md writes it, and the values after the head.
 _ENTRIES = {
+    4: ("<IIIIIIIIIB", (2, 30000000, 0, 1)),
     3: ("<IHIIIIIIIB", (2, 30000000, 0, 1)),
     2: ("<IHIIIII", (2,)),
     1: ("<IHIIII", ()),
@@ -67,5 +68,5 @@ def test_a_layout_2_entry_reads_its_description() -> None:
 def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 3: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 4: .*; Layout 3: .*; Layout 1: "):
         parse_itembuildkit_entries(_pabr(bytes(30)))

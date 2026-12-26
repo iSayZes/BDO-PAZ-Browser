@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import struct
+from collections.abc import Sequence
 
 import pytest
 
@@ -11,7 +12,7 @@ from bdo_preview import set_handler_client
 from .checks import check_values
 from .layouts import LAYOUTS, GameOptionLayout
 from .parser import parse_gameoption
-from .runs import RunField, RunValue
+from .runs import Run, RunField, RunValue
 
 
 _U32 = struct.Struct("<I")
@@ -19,6 +20,9 @@ _PSTR_HEAD = struct.Struct("<BI")
 # Values the built files hold; every other field is 0.
 _VALUES: dict[str, int | float] = {
     "inn_rental_time": 216000,
+    # One rate of 0, as every client that has the list.
+    "decrease_drop_rates_count": 1,
+    "decrease_drop_rates": 0,
     "password_length_max": 12,
     "reset_awakening_need_exp": 31000000,
     "attack_to_servant_rate": 100000,
@@ -30,34 +34,34 @@ _VALUES: dict[str, int | float] = {
     "world_chat_condition": 99,
     "day_random_shop_consume_wp": 10,
     "item_market_register_count_per_user": 30,
-    # One character key with an item list after it: Layouts 7 and 8 differ only in the width of the key.
+    # One character key with an item list after it: Layouts 24 and 25 differ only in the width of the key.
     "desert_storm_shielder_character_key_count": 1,
     "desert_storm_shielder_character_keys": 910,
     "resist_desert_count": 1,
     "resist_desert": 16012,
 }
-_LAYOUT_IDS = [f"layout_{layout.number}_client_{layout.clients[0].first}" for layout in LAYOUTS]
+_LAYOUT_IDS = [
+    f"layout_{layout.number}_{f'client_{layout.clients[0].first}' if layout.clients else 'short'}" for layout in LAYOUTS
+]
+# A short read is refused on a file that goes on as its long layout does, so it is built on its own below.
+_LONG_LAYOUTS = [layout for layout in LAYOUTS if layout.clients]
+_LONG_IDS = [name for name, layout in zip(_LAYOUT_IDS, LAYOUTS) if layout.clients]
 
 
-def _field_bytes(name: str, fmt: str, count: str, values: dict[str, int | float]) -> bytes:
+def _field_bytes(field: RunField, values: dict[str, int | float]) -> bytes:
     """One field: its value from `values` (one entry of a counted array), zeros or an empty array without one."""
-    if count.isdigit():
-        return b"\0" * struct.calcsize("<" + fmt) * int(count)
-    if count and name not in values:
+    element = struct.calcsize("<" + field.fmt) + (_U32.size if field.list_fmt else 0)
+    if field.count.isdigit():
+        return b"\0" * element * int(field.count)
+    if field.count and field.name not in values:
         return b""
-    if name in values:
-        return struct.pack("<" + fmt, values[name])
-    return b"\0" * struct.calcsize("<" + fmt)
+    if field.name in values:
+        return struct.pack("<" + field.fmt, values[field.name])
+    return b"\0" * element
 
 
-def _head_bytes(layout: GameOptionLayout, values: dict[str, int | float]) -> bytes:
-    return b"".join(_field_bytes(field.name, field.fmt, "", values) for field in layout.head)
-
-
-def _body_bytes(layout: GameOptionLayout, values: dict[str, int | float]) -> bytes:
-    return b"".join(
-        _field_bytes(field.name, field.fmt, field.count, values) for run in layout.runs for field in run.fields
-    )
+def _run_bytes(runs: Sequence[Run], values: dict[str, int | float]) -> bytes:
+    return b"".join(_field_bytes(field, values) for run in runs for field in run.fields)
 
 
 def _file(record: bytes, strings: tuple[str, ...] = ("0", "x")) -> bytes:
@@ -72,10 +76,11 @@ def _file(record: bytes, strings: tuple[str, ...] = ("0", "x")) -> bytes:
 
 
 def _layout_file(layout: GameOptionLayout) -> bytes:
-    return _file(_head_bytes(layout, _VALUES) + _body_bytes(layout, _VALUES) + b"\1\2\3")
+    unread = b"" if layout.is_whole else b"\1\2\3"
+    return _file(_run_bytes((layout.head, *layout.runs), _VALUES) + unread)
 
 
-@pytest.mark.parametrize("layout", LAYOUTS, ids=_LAYOUT_IDS)
+@pytest.mark.parametrize("layout", _LONG_LAYOUTS, ids=_LONG_IDS)
 @pytest.mark.parametrize("client", [None, 1784, 3537, 3561])
 def test_a_built_file_reads_with_its_own_layout(layout: GameOptionLayout, client: int | None) -> None:
     """The values decide, whatever client the folder says it is."""
@@ -83,7 +88,7 @@ def test_a_built_file_reads_with_its_own_layout(layout: GameOptionLayout, client
     option = parse_gameoption(_layout_file(layout))
 
     assert option.body_error == ""
-    assert [value.field for value in option.head] == list(layout.head)
+    assert [value.field for value in option.head] == list(layout.head.fields)
     assert [value.field for value in option.runs] == [field for run in layout.runs for field in run.fields]
     read = {
         value.field.name: value.value[0] if isinstance(value.value, tuple) and value.value else value.value
@@ -95,7 +100,7 @@ def test_a_built_file_reads_with_its_own_layout(layout: GameOptionLayout, client
     assert option.strings == ("0", "x")
 
 
-def test_layout_1_offsets_are_those_of_the_doc() -> None:
+def test_layout_8_offsets_are_those_of_the_doc() -> None:
     layout = next(layout for layout in LAYOUTS if layout.clients[0].covers(1784))
     option = parse_gameoption(_layout_file(layout))
     offsets = {value.field.name: value.offset for value in (*option.head, *option.runs)}
@@ -106,21 +111,39 @@ def test_layout_1_offsets_are_those_of_the_doc() -> None:
     assert offsets["mating_time"] == 0xDB87
 
 
+@pytest.mark.parametrize("layout", [layout for layout in LAYOUTS if layout.is_whole][:1])
+def test_a_whole_layout_ends_at_the_string_table(layout: GameOptionLayout) -> None:
+    """A byte more leaves only the short read of the runs up to `ItemMarket`."""
+    record = _run_bytes((layout.head, *layout.runs), _VALUES)
+    assert len(parse_gameoption(_file(record)).runs) == sum(len(run.fields) for run in layout.runs)
+
+    option = parse_gameoption(_file(record + b"\1"))
+    assert option.runs[-1].field.name == "is_load_master_from_repository"
+
+
+@pytest.mark.parametrize("layout", [layout for layout in LAYOUTS if not layout.clients and layout.number > 18])
+def test_a_live_file_that_moved_past_the_item_market_keeps_its_first_runs(layout: GameOptionLayout) -> None:
+    option = parse_gameoption(_file(_run_bytes((layout.head, *layout.runs), _VALUES) + b"\xff" * 64))
+
+    assert option.body_error == ""
+    assert [value.field for value in option.runs] == [field for run in layout.runs for field in run.fields]
+
+
 def test_a_head_without_a_body_keeps_the_head() -> None:
     layout = LAYOUTS[0]
-    option = parse_gameoption(_file(_head_bytes(layout, _VALUES) + b"\1\2\3"))
+    option = parse_gameoption(_file(_run_bytes((layout.head,), _VALUES) + b"\1\2\3"))
 
     assert option.runs == ()
     assert "fits no known layout" in option.body_error
-    assert [value.field for value in option.head] == list(layout.head)
+    assert [value.field for value in option.head] == list(layout.head.fields)
 
 
 @pytest.mark.parametrize(
     "data",
     [
         b"XXXX" + _layout_file(LAYOUTS[0])[4:],
-        _file(_head_bytes(LAYOUTS[0], _VALUES)[:-1]),
-        _file(_head_bytes(LAYOUTS[0], {}) + _body_bytes(LAYOUTS[0], {})),
+        _file(_run_bytes((LAYOUTS[0].head,), _VALUES)[:-1]),
+        _file(_run_bytes((LAYOUTS[0].head, *LAYOUTS[0].runs), {})),
     ],
     ids=["bad_magic", "head_past_the_string_table", "all_zero_values"],
 )

@@ -44,6 +44,7 @@ from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
 from _bss.fairyfeedenchantfailcount.parser import LAYOUTS as FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS
 from _bss.fairyupgraderate.parser import LAYOUTS as FAIRYUPGRADERATE_LAYOUTS
+from _bss.gameoption.layouts import LAYOUTS as GAMEOPTION_LAYOUTS
 from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.hardcorecharacterstatstaticstatus.parser import LAYOUTS as HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS
 from _bss.hardcorerandomspawncharacterstaticstatusmanager.parser import LAYOUTS as HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS
@@ -258,6 +259,7 @@ _HANDLER_LAYOUTS = {
     "exploration.bss": EXPLORATION_LAYOUTS,
     "fairyfeedenchantfailcount.bss": FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS,
     "fairyupgraderate.bss": FAIRYUPGRADERATE_LAYOUTS,
+    "gameoption.bss": GAMEOPTION_LAYOUTS,
     "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
     "hardcorecharacterstatstaticstatus.bss": HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS,
     "hardcorerandomspawncharacterstaticstatusmanager.bss": HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS,

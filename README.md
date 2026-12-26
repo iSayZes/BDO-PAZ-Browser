@@ -2,9 +2,9 @@
 
 > **Work in progress.** Format coverage is incomplete and the API may change. Contributions and corrections are welcome.
 
-A Python tool for browsing, extracting, and previewing files from Black Desert Online's `.paz` game archives, with a plugin system for parsing BDO-specific binary formats.
+A Black Desert Online (BDO) tool to browse and extract the game's `.paz` archives, view 3D models, read game data tables, explore the world map and track your knowledge. It is written in Python, and each binary format is read by its own handler file.
 
-![BDO PAZ Browser](docs/assets/screenshot.png)
+![The item table itemenchant.dbss open in the Files view](docs/assets/screenshot.png)
 
 ## Download
 
@@ -49,6 +49,16 @@ To run from source or write handlers, see [Requirements](#requirements).
 
 ## Features
 
+| Map view | Knowledge view |
+|---|---|
+| [![World map with nodes, links and knowledge dots](docs/assets/map-view.jpg)](docs/assets/map-view.jpg) | [![Knowledge themes with learned cards and one card open](docs/assets/knowledge-view.jpg)](docs/assets/knowledge-view.jpg) |
+| World map nodes, their links, and a dot for each knowledge card: red is missing, green is learned, purple is selected. | Tick off learned cards, follow the energy per theme, and see where and from whom to get a card. |
+
+| Model tab | AI Script tab |
+|---|---|
+| [![Textured manticore mesh on the Model tab](docs/assets/model-view.jpg)](docs/assets/model-view.jpg) | [![Kzarka's AI script with its HP gates](docs/assets/ai-script.jpg)](docs/assets/ai-script.jpg) |
+| A manticore `.pac` mesh with its textures, skeleton and animation clips. | Kzarka's `.ai` script: the HP gates, variables and states behind its attacks. |
+
 - Tree view of every file in the PAZ archives, with live name search (every match, by folder, then file name, loaded 1,000 at a time as you scroll), content search and a preview panel.
 - A Map view next to Files in the toolbar: the world map in Leaflet, built from the client's radar images (`ui_texture/new_ui_common_forlua/widget/rader/minimap_data_pack/rader_X_Y.dds`, one 128 px image per 12,800-unit sector). The first open asks to build the map tiles into the cache folder: on client 3464, 9,802 JPEG tiles over zoom 1 to 7, 216 MB, 13 s with 8 worker processes. Sectors without a radar image, and 2,803 sectors of placeholder art listed in `world_map.py` (client 3464), get one of 12 open sea images picked at random. The map uses world units, so the readout under the cursor shows the game's X and Z.
 - The world map's nodes on the Map view: 1,074 nodes on client 3464, each with the game icon of its kind (32 px at every zoom) at its `mapdata_realexplore2.bwp` waypoint and its name as tooltip, and the graph's 1,230 links between them, drawn while both ends show, blue when an end is an open-sea node (Margoria, Ross Sea, Vadabin, Juur Sea) and orange on land (sub-nodes read `Velia - Bahar Investment Bank`). Main nodes show at every zoom, sub-nodes from zoom 6. A Filters panel has a node search (every match, at any zoom), Hide All, layer chips (Player, Markers) and a Nodes card with a toggle, icon and count per kind, a Links option and a shown / total badge. A card shows a spinner until its data is in, and Hide All waits for every card. Only the node kinds start on. The Knowledge dots start off, and Player and Markers stay disabled until such a pin exists, and Player turns on when a player pin appears. The filter choices are saved in `paz_config.json` and come back on the next start.
@@ -75,7 +85,9 @@ Format research, doc corrections, in-game checks, UI translations and new handle
 
 ## Documented Formats
 
-The [format docs wiki](https://isayzes.github.io/BDO-PAZ-Browser/) lists every documented file with its known
+**[Open the format docs wiki: isayzes.github.io/BDO-PAZ-Browser](https://isayzes.github.io/BDO-PAZ-Browser/)**
+
+It lists every documented file with its known
 share, open questions and in-game checks, and has one page per doc with its
 layouts, byte maps and the clients each layout fits. The Wiki workflow
 rebuilds it from `docs/file-formats/` whenever a release changes the docs.

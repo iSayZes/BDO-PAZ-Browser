@@ -25,6 +25,7 @@ from .layout import ROW_INDEX_FIELD, IconLookup, NameLookup, TextRef, ValueField
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
+_TEXT_SEPARATOR = " | "
 VALUE_BYTES_FIELD = "value_bytes"
 
 Cell = Callable[[dict], str]
@@ -51,6 +52,10 @@ def _list_text_cell(values: list[Any], list_display: Callable[[list[Any]], str])
     return e(list_display(values)) or _EMPTY
 
 
+def _joined(texts: list[Any]) -> str:
+    return _TEXT_SEPARATOR.join(texts)
+
+
 def _value_cell(field: ValueField) -> Cell:
     list_display = field.list_display
     if list_display is not None:
@@ -74,10 +79,15 @@ def _name_column(lookup: NameLookup, cols: dict[str, str]) -> _Shown:
     return _Shown(Column(cols[lookup.column], sort_key=lookup.field), _name_cell(lookup))
 
 
-def _text_columns(text: TextRef, cols: dict[str, str]) -> list[_Shown]:
-    """The string column of a string-table index when it has one, then its name column."""
+def _text_columns(text: TextRef, cols: dict[str, str], is_list: bool) -> list[_Shown]:
+    """The string column of a string-table index when it has one, then its name column.
+
+    The strings of a list field share one cell; its column stays unsortable.
+    """
     shown: list[_Shown] = []
-    if text.column is not None:
+    if text.column is not None and is_list:
+        shown.append(_Shown(Column(cols[text.column]), lambda r: _list_text_cell(r.get(text.field, []), _joined)))
+    elif text.column is not None:
         shown.append(_Shown(Column(cols[text.column], sort_key=text.field), lambda r: _cell(r.get(text.field))))
     if text.lookup is not None:
         shown.append(_name_column(text.lookup, cols))
@@ -96,7 +106,7 @@ def _field_columns(field: ValueField, cols: dict[str, str]) -> list[_Shown]:
         if field.lookup is not None:
             shown.append(_name_column(field.lookup, cols))
     if field.text is not None:
-        shown.extend(_text_columns(field.text, cols))
+        shown.extend(_text_columns(field.text, cols, field.is_list))
     return shown
 
 

@@ -191,6 +191,7 @@ from .siege2024revivepositionstaticstatus.parser import (
 )
 from .sessionleveloption.handler import SessionLevelOptionBssHandler
 from .shadowarenaattendance.handler import ShadowArenaAttendanceBssHandler
+from .shadowarenaskin.handler import ShadowArenaSkinBssHandler
 from .siegerewarddata.handler import SiegeRewardDataBssHandler
 from .siegeupgradedata.handler import SiegeUpgradeDataBssHandler
 from .skillexperiencemaxlevel.handler import SkillExperienceMaxLevelBssHandler
@@ -449,6 +450,7 @@ def register_bss_handlers() -> None:
     register_handler("majorsiegerewardstaticstatus.bss", MajorSiegeRewardBssHandler())
     register_handler("sessionleveloption.bss", SessionLevelOptionBssHandler())
     register_handler("shadowarenaattendance.bss", ShadowArenaAttendanceBssHandler())
+    register_handler("shadowarenaskin.bss", ShadowArenaSkinBssHandler())
     register_handler("siegerewarddata.bss", SiegeRewardDataBssHandler())
     register_handler("siegeupgradedata.bss", SiegeUpgradeDataBssHandler())
     register_handler("tax.bss", TaxBssHandler())

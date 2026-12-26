@@ -8,52 +8,22 @@ hold two lists each and have their own handlers, the duel tournament is in
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import replace
 
-from _common.character import character_name
-from _common.class_type import class_name
 from _common.client_versions import ClientRange
 from _common.instance_field import instance_field_name
 from _common.rate import rate_percent
 from .guild_names import number_list_text, reward_item_text
 from .hardcore_names import class_list_text
-from .layout import Framing, NameLookup, RowCount, TextRef, ValueField, ValueTable, fields_through, without_fields
-from .shadowarena_names import (
-    action_text,
-    field_map_key_text,
-    float_list_text,
-    float_text,
-    tutorial_class_name,
-    tutorial_class_text,
-)
-
-
-Fields = tuple[ValueField, ...]
-
-
-def _number(name: str, fmt: str, column: str, display: Callable[[int], str] | None = None) -> ValueField:
-    return ValueField(name, fmt, column, display=display)
-
-
-def _float(name: str, column: str) -> ValueField:
-    return ValueField(name, "f", column, display=float_text)
-
-
-def _action(name: str, column: str) -> ValueField:
-    """The `ascii_key_hash` of an action name."""
-    return ValueField(name, "I", column, display=action_text)
-
-
-def _character(name: str, column: str) -> ValueField:
-    """A u16 character key and its LOC type 6 name, stored as `<role>_character_name`."""
-    name_field = name.replace("character_key", "character_name")
-    return ValueField(name, "H", f"{column}Id", NameLookup(name_field, column, character_name))
-
-
-def _text(name: str, column: str) -> ValueField:
-    """A string-table index `<name>_ref`; the record keeps its string as `<name>`."""
-    return ValueField(f"{name}_ref", "I", text=TextRef(name, column))
+from .layout import Framing, NameLookup, RowCount, ValueField, ValueTable, fields_through, without_fields
+from .shadowarena_names import field_map_key_text, float_list_text, tutorial_class_name, tutorial_class_text
+from .table_fields import CLASS_TYPE, Fields
+from .table_fields import action as _action
+from .table_fields import character as _character
+from .table_fields import f32 as _float
+from .table_fields import number as _number
+from .table_fields import text as _text
+from .table_fields import with_layouts as _with_layouts
 
 
 def _classes(name: str, column: str) -> ValueField:
@@ -74,20 +44,6 @@ def _rewards(name: str, column: str) -> ValueField:
 def _retyped(fields: Fields, name: str, fmt: str) -> Fields:
     """`fields` with `name` stored as `fmt`, for a layout that holds it in another number type."""
     return tuple(replace(field, fmt=fmt) if field.name == name else field for field in fields)
-
-
-def _with_layouts(
-    file_name: str,
-    layouts: tuple[tuple[Fields, ClientRange], ...],
-    rows: RowCount = RowCount.ONE,
-    count_key: str = "count",
-    framing: Framing = Framing.PABR,
-) -> ValueTable:
-    """The table of `layouts`, newest first, each its fields and the clients it reads."""
-    newest, *older = (
-        ValueTable(file_name, fields, rows, framing, count_key, clients=(clients,)) for fields, clients in layouts
-    )
-    return replace(newest, older_layouts=tuple(older))
 
 
 _GAME_OPTION: Fields = (
@@ -209,7 +165,7 @@ _PROFICIENCY_LAYOUTS = (
 
 
 _CHARACTER_PATHS: Fields = (
-    ValueField("class_type", "B", "classType", NameLookup("class_name", "playerClass", class_name)),
+    CLASS_TYPE,
     ValueField("class_type_dup", "B"),
     _number("level_of_difficulty", "B", "difficulty"),
     _text("attack_type_kr", "attackType"),

@@ -1,7 +1,7 @@
 """Layouts of the instance content options that clients before the live one ship.
 
 The Shadow Arena ranked play options (`instancefieldrank_commonoption.bss`),
-the content rotation, the Altar of Blood entry limits
+the content rotation and its contents, the Altar of Blood entry limits
 (`instancesavagedefenceoption.bss`), the Savage Rift shop
 (`savagedefenceitem.bss`) and the death match. Every range is closed: no live
 client has these files.
@@ -16,6 +16,7 @@ from .fields import ITEM_KEY
 from .instancefield_names import limited_quest_title, message_text, position_text, rotation_text
 from .layout import Framing, NameLookup, RowCount, TextRef, ValueField, ValueTable, fields_through, without_fields
 from .pvp_names import action_hash_text
+from .table_fields import item, number, text, with_layouts
 
 
 # The content numbers of one rotation (instancefieldrotationoption_bss.md).
@@ -177,9 +178,33 @@ _DEATH_MATCH_OPTION = replace(
 )
 
 
+_ROTATION_TYPE = number("instance_field_type", "h", "instanceFieldType")
+_ROTATION_REWARD = (
+    item("add_reward_item_key", "addRewardItem"),
+    number("add_reward_count", "q", "addRewardCount"),
+    text("ui_texture_path", "uiTexturePath"),
+)
+_ROTATION_LAYOUTS = (
+    (
+        (
+            number("index", "i", "index"),
+            number("instance_field_mode", "h", "instanceFieldMode"),
+            _ROTATION_TYPE,
+            number("instance_field_map_key", "h", "instanceFieldMapKey"),
+            *_ROTATION_REWARD,
+            number("savage_field", "B", "savageField"),
+            number("patrigio_island", "B", "patrigioIsland"),
+        ),
+        ClientRange(1743, 2553),
+    ),
+    ((_ROTATION_TYPE, *_ROTATION_REWARD), ClientRange(1737, 1737)),
+)
+
+
 INSTANCE_FIELD_TABLES: tuple[ValueTable, ...] = (
     _RANK_COMMON_OPTION,
     _ROTATION_OPTION,
+    with_layouts("instancefieldrotation.bss", _ROTATION_LAYOUTS, RowCount.COUNTED, "rotationContents"),
     _SAVAGE_DEFENCE_OPTION,
     _SAVAGE_DEFENCE_ITEM,
     _DEATH_MATCH_OPTION,

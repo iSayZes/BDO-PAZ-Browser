@@ -1170,18 +1170,20 @@ strings at unknown positions, `read_prefixed_at()` reads a prefix at a known
 position and returns the next one; `read_prefixed_utf16()` and
 `find_prefixed_ascii()` are for text whose position is only a guess.
 
-A table the client ships with a u32 count of `0` gets no package of its
-own: add its file name to `EMPTY_TABLES` in `_dbss/empty_tables/tables.py`,
-and the registration gives it an `EmptyTableHandler(file_name)`. The preview
-is one status row with the count, and a file that declares records raises
-ValueError; the table then needs its own handler. A PABR `.bss` with a
-count of `0` and no strings goes into `EMPTY_PABR_TABLES` in
-`_bss/empty_tables/tables.py` instead, which registers
-`EmptyTableHandler(file_name, parse_empty_pabr_table)` with the PABR reader
-of `_bss/empty_tables/parser.py`. A table that is empty on
-the live client but holds records on an older one gets its own package that
-reads the older records and returns no rows for the count of `0`
-(`growthpasspointshop.dbss`, `instancedungeonskillstatic.dbss`,
+A table the client ships with a u32 count of `0` gets no package of its own:
+add its file name to `EMPTY_TABLES` in `_dbss/empty_tables/tables.py`, and the
+registration gives it an `EmptyTableHandler(file_name)`. The preview is one
+status row with the count, and a file that declares records raises ValueError;
+the table then needs its own handler. A PABR `.bss` with a count of `0` and no
+strings goes into `EMPTY_PABR_TABLES` in `_bss/empty_tables/tables.py`
+instead, which registers `EmptyTableHandler(file_name,
+parse_empty_pabr_table)` with the PABR reader of
+`_bss/empty_tables/parser.py`. A table with more counts, all `0`, goes in the
+same lists, and `check_empty_counts()` rejects any other byte. A table the
+live client no longer ships goes in `GONE_TABLES` or `GONE_PABR_TABLES`. A
+table that is empty on the live client but holds records on an older one gets
+its own package that reads the older records and returns no rows for the count
+of `0` (`growthpasspointshop.dbss`, `instancedungeonskillstatic.dbss`,
 `itemtradegroupfromnpc.dbss`, client 1784).
 
 Name a character with `character_name()` from `character.py` (LOC type 6,

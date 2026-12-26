@@ -3,6 +3,7 @@ from __future__ import annotations
 from bdo_preview import register_handler
 
 from _common.empty_table import EmptyTableHandler
+from _bss.pabr_values.handler import PabrValuesBssHandler
 
 from .title.handler import TitleDbssHandler
 from .titlebuff.handler import TitleBuffListHandler, title_buff_list_offset_handler
@@ -297,6 +298,9 @@ from .autochesscharacter.handler import AutoChessCharacterHandler, auto_chess_ch
 from .autochessexperience.handler import AutoChessExperienceHandler, auto_chess_experience_offset_handler
 from .battletier.handler import BattleTierHandler, battle_tier_offset_handler
 from .itemscore.handler import ItemScoreHandler, item_score_offset_handler
+from .shadowarenacompass.handler import ShadowArenaCompassHandler, shadow_arena_compass_offset_handler
+from .value_tables.offsets import value_offset_handlers
+from .value_tables.tables import VALUE_DBSS_TABLES
 
 
 def register_dbss_handlers() -> None:
@@ -433,6 +437,12 @@ def register_dbss_handlers() -> None:
     register_handler("questgroupoffset.dbss", quest_group_offset_handler())
     for name in EMPTY_TABLES:
         register_handler(name, EmptyTableHandler(name))
+    for value_table in VALUE_DBSS_TABLES:
+        register_handler(value_table.file_name, PabrValuesBssHandler(value_table))
+    for name, offset_handler in value_offset_handlers().items():
+        register_handler(name, offset_handler)
+    register_handler("shadowarenacompass.dbss", ShadowArenaCompassHandler())
+    register_handler("shadowarenacompassoffset.dbss", shadow_arena_compass_offset_handler())
     register_handler("itemcouponrewardoffset.dbss", ItemCouponRewardOffsetHandler())
     register_handler("cashproduct.dbss", CashProductHandler())
     register_handler("cashproductoffset.dbss", cash_product_offset_handler())

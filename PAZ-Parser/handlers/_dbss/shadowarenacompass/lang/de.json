@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "characterId": "Charakter-ID",
+    "character": "Charakter",
+    "icon": "Kompass-Symbol"
+  },
+  "offsetColumns": {
+    "characterId": "Charakter-ID",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Charaktere"
+  }
+}

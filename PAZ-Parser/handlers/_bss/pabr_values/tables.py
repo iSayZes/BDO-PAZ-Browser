@@ -30,9 +30,11 @@ from .names import (
 )
 from .abyssone_tables import ABYSS_ONE_TABLES
 from .autochess_tables import AUTO_CHESS_TABLES
+from .battleroyale_tables import BATTLE_ROYALE_TABLES
 from .client_tables import CLIENT_TABLES
 from .edania_tables import EDANIA_TABLES
 from .enchantshop_tables import ENCHANT_SHOP_TABLES
+from .fuelinsert_tables import FUEL_INSERT_TABLES
 from .greatsea_tables import GREAT_SEA_TABLES
 from .guild_tables import GUILD_TABLES
 from .hardcore_tables import HARDCORE_TABLES
@@ -85,6 +87,10 @@ _MUSIC_OPTION = replace(
     clients=(ClientRange(2378),),
     older_layouts=(_MUSIC_OPTION_LAYOUT_1,),
 )
+
+
+# plundergamestaticstatus_bss.md: one u64, 0 on every client, in a bare file up to client 794.
+_PLUNDER_GAME = ValueTable("plundergamestaticstatus.bss", unknown_fields((0x04, "Q")), clients=(ClientRange(805, 2468),))
 
 
 VALUE_TABLES: tuple[ValueTable, ...] = (
@@ -303,5 +309,11 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *WORKER_TRADE_TABLES,
     *SHADOW_ARENA_TABLES,
     *AUTO_CHESS_TABLES,
+    *BATTLE_ROYALE_TABLES,
+    *FUEL_INSERT_TABLES,
+    replace(
+        _PLUNDER_GAME,
+        older_layouts=(replace(_PLUNDER_GAME, framing=Framing.BARE, clients=(ClientRange(683, 794),)),),
+    ),
     *OLDER_CLIENT_TABLES,
 )

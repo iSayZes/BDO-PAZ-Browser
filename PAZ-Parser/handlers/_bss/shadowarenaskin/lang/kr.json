@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "skinIndex": "스킨 번호",
+    "skinName": "스킨",
+    "skinStory": "이야기",
+    "class": "클래스",
+    "skinType": "스킨 타입",
+    "image": "이미지",
+    "meshes": "메시 키: 장비 슬롯"
+  },
+  "meta": {
+    "count": "스킨 {count}개"
+  }
+}

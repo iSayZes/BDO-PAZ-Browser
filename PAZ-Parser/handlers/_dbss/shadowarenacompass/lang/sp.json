@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "characterId": "ID del personaje",
+    "character": "Personaje",
+    "icon": "Icono de la brújula"
+  },
+  "offsetColumns": {
+    "characterId": "ID del personaje",
+    "dataOffset": "Offset de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} personajes"
+  }
+}

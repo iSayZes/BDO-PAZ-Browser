@@ -82,6 +82,7 @@ from _bss.servant.parser import LAYOUTS as SERVANT_LAYOUTS
 from _bss.servantexperiencemaxlevel.parser import LAYOUTS as SERVANTEXPERIENCEMAXLEVEL_LAYOUTS
 from _bss.servantmating.parser import LAYOUTS as SERVANTMATING_LAYOUTS
 from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
+from _bss.shadowarenaskin.parser import LAYOUTS as SHADOWARENASKIN_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
@@ -380,6 +381,7 @@ _HANDLER_LAYOUTS = {
     "worldmaphousedeco.dbss": WORLDMAPHOUSEDECO_LAYOUTS,
     "yachtnpcdiceinfo.dbss": YACHTNPCDICEINFO_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,
+    "shadowarenaskin.bss": SHADOWARENASKIN_LAYOUTS,
 }
 
 

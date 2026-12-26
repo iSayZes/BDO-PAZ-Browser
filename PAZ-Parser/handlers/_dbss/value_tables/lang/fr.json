@@ -1,0 +1,10 @@
+{
+  "offsetColumns": {
+    "itemId": "ID d'objet",
+    "rank": "Rang",
+    "level": "Niveau",
+    "territoryKey": "Clé du territoire",
+    "dataOffset": "Offset des données",
+    "size": "Taille"
+  }
+}

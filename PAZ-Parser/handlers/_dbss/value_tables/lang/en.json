@@ -1,0 +1,10 @@
+{
+  "offsetColumns": {
+    "itemId": "Item ID",
+    "rank": "Rank",
+    "level": "Level",
+    "territoryKey": "Territory Key",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  }
+}

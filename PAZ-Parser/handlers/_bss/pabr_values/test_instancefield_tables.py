@@ -20,6 +20,7 @@ from .pvp_names import action_hash_text
 _TABLES = {value_table.file_name: value_table for value_table in INSTANCE_FIELD_TABLES}
 _RANK_COMMON = "instancefieldrank_commonoption.bss"
 _ROTATION = "instancefieldrotationoption.bss"
+_ROTATION_CONTENTS = "instancefieldrotation.bss"
 _SAVAGE_OPTION = "instancesavagedefenceoption.bss"
 _SAVAGE_ITEM = "savagedefenceitem.bss"
 _DEATH_MATCH = "deathmatchoption.bss"
@@ -44,6 +45,8 @@ _FILES: tuple[tuple[str, int, bytes], ...] = (
     (_RANK_COMMON, 1, _pabr(struct.pack("<BB3IB", 1, 26, 100, 80, 50, 5))),
     (_ROTATION, 2, _pabr(struct.pack("<BHH15I", 4, 9, 30, 1, 2, *[0] * 13))),
     (_ROTATION, 1, _pabr(struct.pack("<BHH", 4, 9, 30) + bytes(122))),
+    (_ROTATION_CONTENTS, 2, _pabr(struct.pack("<IihhhIqIBB", 1, 5, -1, -1, -1, 16080, 10, 0, 0, 1), "")),
+    (_ROTATION_CONTENTS, 1, _pabr(struct.pack("<IhIqI", 1, 3, 721003, 10, 0), "")),
     (_SAVAGE_OPTION, 2, _pabr(struct.pack("<IHHI", 56, 3430, 7, 0), "one\\ntwo")),
     (_SAVAGE_OPTION, 1, _pabr(struct.pack("<IHH", 56, 3430, 7))),
     (_SAVAGE_ITEM, 2, _pabr(struct.pack("<IIqIq", 2, 40, 1000, 41, 2000))),

@@ -1,4 +1,4 @@
-"""How the itemenchant.dbss blocks of the clients up to 1784 differ from the one of client 1784.
+"""How the itemenchant.dbss blocks of the clients up to 1826 differ from the one of client 1784.
 
 Every block of these clients keeps the same parts in the same order
 (`class_array_block.py`). `ArrayShape` holds what a part gained or lost, with
@@ -20,6 +20,8 @@ _SERVANT_VALUE_SIZE = 4
 
 @dataclass(frozen=True)
 class ArrayShape:
+    # Bytes of `extended_slots` and of the list after it, one per slot. The same number is the "no slot" value.
+    slot_count: int = 32
     # The class types and servant kinds the Class Skill Block has keys for.
     class_count: int = 101
     servant_count: int = 31
@@ -66,6 +68,8 @@ class ArrayShape:
 
 
 SHAPE_1754 = ArrayShape()
+# The one newer than the defaults.
+SHAPE_1790 = replace(SHAPE_1754, slot_count=34)
 SHAPE_1717 = replace(SHAPE_1754, has_end_byte=False)
 SHAPE_1537 = replace(SHAPE_1717, has_end_list=False)
 # Client 1481 has 30 servant kinds and the gap, which adds up to the same size.

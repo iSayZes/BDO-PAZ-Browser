@@ -659,8 +659,10 @@ per class type with the low 16 bits of the key, as Layout 1 stores them here. On
 client 1784 all 68 groups have items, 157 item and mesh pairs in total, and the
 class type matches the class folder of the level `0` model in every pair. The
 same holds on clients 1276, 1500 and 1725. Client 1341 has 38 groups, and 19 of
-them have an item. On clients 1790 to 3373 the Items column is empty, because
-`itemenchant.dbss` has no documented layout there.
+them have an item. From client 1832 on some groups have no item yet: 68 of 114
+groups have one on client 1832, 188 of 188 on 1933, 202 of 262 on 2196, 292 of 328
+on 2498, 548 of 584 on 3177 and 459 of 584 on 3373. Every class type names one
+model folder on all of them.
 
 ## Notes
 

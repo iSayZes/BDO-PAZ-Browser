@@ -2,12 +2,10 @@
 
 The parser reads every block with the layout picked here. The pick tries
 the layouts in client order (`client_versions.py`) on base blocks spread over
-the file and keeps the first that reads all of them. A block with class arrays
-(`class_array_block.py`) must end at its last byte, and one with class lists
-(`class_list_block.py`) must hold everything up to Message Tail `+0x2B` (its
-tail is not decoded). A few blocks are not enough: neighbouring layouts can
-differ in the entries of one list that 9% of the blocks fill, and on client
-1784, 2,046 of the 42,559 base blocks also pass the class list walk.
+the file and keeps the first that reads all of them. Both readers
+(`class_array_block.py`, `class_list_block.py`) walk a block to its end and must
+stop at its last byte. A few blocks are not enough: neighbouring layouts can
+differ in the entries of one list that 9% of the blocks fill.
 """
 
 from __future__ import annotations
@@ -48,9 +46,41 @@ from .class_array_shapes import (
     SHAPE_1537,
     SHAPE_1717,
     SHAPE_1754,
+    SHAPE_1790,
     ArrayShape,
 )
-from .class_list_block import SHAPE_3381, SHAPE_3387, SHAPE_3561, BlockShape, front_end
+from .class_list_block import check_block
+from .class_list_shapes import (
+    SHAPE_1832,
+    SHAPE_1933,
+    SHAPE_1996,
+    SHAPE_2073,
+    SHAPE_2089,
+    SHAPE_2107,
+    SHAPE_2142,
+    SHAPE_2151,
+    SHAPE_2189,
+    SHAPE_2196,
+    SHAPE_2218,
+    SHAPE_2259,
+    SHAPE_2302,
+    SHAPE_2444,
+    SHAPE_2498,
+    SHAPE_2601,
+    SHAPE_2900,
+    SHAPE_3037,
+    SHAPE_3177,
+    SHAPE_3203,
+    SHAPE_3381,
+    SHAPE_3387,
+    SHAPE_3396,
+    SHAPE_3402,
+    SHAPE_3412,
+    SHAPE_3426,
+    SHAPE_3435,
+    SHAPE_3561,
+    BlockShape,
+)
 
 
 @dataclass(frozen=True)
@@ -75,9 +105,35 @@ class FileLayout:
 
 # Newest first.
 LAYOUTS = (
-    BlockLayout(32, SHAPE_3561, (ClientRange(3561),)),
-    BlockLayout(31, SHAPE_3387, (ClientRange(3387, 3537),)),
-    BlockLayout(30, SHAPE_3381, (ClientRange(3381, 3381),)),
+    BlockLayout(58, SHAPE_3561, (ClientRange(3561),)),
+    BlockLayout(57, SHAPE_3435, (ClientRange(3435, 3537),)),
+    BlockLayout(56, SHAPE_3426, (ClientRange(3426, 3426),)),
+    BlockLayout(55, SHAPE_3412, (ClientRange(3412, 3418),)),
+    BlockLayout(54, SHAPE_3402, (ClientRange(3402, 3402),)),
+    BlockLayout(53, SHAPE_3396, (ClientRange(3396, 3396),)),
+    BlockLayout(52, SHAPE_3387, (ClientRange(3387, 3387),)),
+    BlockLayout(51, SHAPE_3381, (ClientRange(3381, 3381),)),
+    BlockLayout(50, SHAPE_3203, (ClientRange(3203, 3373),)),
+    BlockLayout(49, SHAPE_3177, (ClientRange(3177, 3193),)),
+    BlockLayout(48, SHAPE_3037, (ClientRange(3037, 3169),)),
+    BlockLayout(47, SHAPE_2900, (ClientRange(2900, 3030),)),
+    BlockLayout(46, SHAPE_2601, (ClientRange(2601, 2891),)),
+    BlockLayout(45, SHAPE_2498, (ClientRange(2498, 2592),)),
+    BlockLayout(44, SHAPE_2444, (ClientRange(2444, 2492),)),
+    BlockLayout(43, SHAPE_2302, (ClientRange(2302, 2438),)),
+    BlockLayout(42, SHAPE_2259, (ClientRange(2259, 2295),)),
+    BlockLayout(41, SHAPE_2218, (ClientRange(2218, 2250),)),
+    BlockLayout(40, SHAPE_2196, (ClientRange(2196, 2215),)),
+    BlockLayout(39, SHAPE_2189, (ClientRange(2189, 2192),)),
+    BlockLayout(38, SHAPE_2151, (ClientRange(2151, 2183),)),
+    BlockLayout(37, SHAPE_2142, (ClientRange(2142, 2147),)),
+    BlockLayout(36, SHAPE_2107, (ClientRange(2107, 2138),)),
+    BlockLayout(35, SHAPE_2089, (ClientRange(2089, 2098),)),
+    BlockLayout(34, SHAPE_2073, (ClientRange(2073, 2081),)),
+    BlockLayout(33, SHAPE_1996, (ClientRange(1996, 2067),)),
+    BlockLayout(32, SHAPE_1933, (ClientRange(1933, 1991),)),
+    BlockLayout(31, SHAPE_1832, (ClientRange(1832, 1927),)),
+    BlockLayout(30, SHAPE_1790, (ClientRange(1790, 1826),)),
     BlockLayout(29, SHAPE_1754, (ClientRange(1754, 1784),)),
     BlockLayout(28, SHAPE_1717, (ClientRange(1717, 1749),)),
     BlockLayout(27, SHAPE_1537, (ClientRange(1537, 1710),)),
@@ -139,7 +195,7 @@ def _break(layout: BlockLayout, strings: tuple[str, ...], data: bytes, sample: S
         end = start + row["data_size"]
         try:
             if isinstance(layout.shape, BlockShape):
-                front_end(data, start, end, layout.shape)
+                check_block(data, start, end, layout.shape)
             else:
                 read_array_block(data, start, end, layout.shape, strings)
         except ValueError as error:

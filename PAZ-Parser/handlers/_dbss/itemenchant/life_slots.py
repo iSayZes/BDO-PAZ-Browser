@@ -16,6 +16,8 @@ from .ui_key_labels import UiKeyLabel, key_hashes, label_text
 
 # `life_equip_type` of every item that is not Life Skill gear.
 NO_LIFE_EQUIP_TYPE = 37
+# `life_restrict_type` of the same items.
+NO_LIFE_RESTRICT_TYPE = 15
 
 _ARMOR = UiKeyLabel("PANEL_TOOLTIP_EQUIP_UPPERBODY", 1217446112)
 _TOOL = UiKeyLabel("LUA_EQUIPMENT_GATHERTOOLS", 2362700627)

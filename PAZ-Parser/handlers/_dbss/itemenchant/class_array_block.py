@@ -1,4 +1,4 @@
-"""An itemenchant.dbss block of a client up to 1784, read front to back to its last byte.
+"""An itemenchant.dbss block of a client up to 1826, read front to back to its last byte.
 
 These blocks store the skill and mesh keys as arrays with one entry per class
 type; newer ones store them as counted lists (`class_list_block.py`). Five or
@@ -22,7 +22,7 @@ from typing import NamedTuple
 
 from _common.record_reader import RecordReader
 from .class_array_shapes import ArrayShape
-from .life_slots import NO_LIFE_EQUIP_TYPE
+from .life_slots import NO_LIFE_EQUIP_TYPE, NO_LIFE_RESTRICT_TYPE
 from .slot_labels import NO_SLOT
 from .stored_values import (
     durability_value,
@@ -68,8 +68,9 @@ _MAX_LEVEL = 0x04
 _IS_REMOVABLE = 0x0D
 _BUY_PRICE = 0x0F
 _SELL_PRICE = 0x17
-# The records hold `NO_SLOT` instead.
-_NO_SLOT = 32
+# The two lists of one byte per slot before `awaken_equip_type`, and their size on client 1784.
+_SLOT_LIST_COUNT = 2
+_SLOT_COUNT = 32
 
 # The 16-byte entries of the first two lists.
 _LIST_ENTRY_SIZE = 16
@@ -131,11 +132,6 @@ _MARKETABLE_SIZE = 1
 _END_ENTRY_SIZE = 2
 _END_SIZE = 1
 
-# The newer blocks store the Life Skill gear kind and tab, and these have no such
-# field; client 1784 has no `item_type` 20 (Life Skill gear) items, which are the
-# only ones without these values there.
-_NO_LIFE_RESTRICT_TYPE = 15
-
 
 class ArrayBlock(NamedTuple):
     # The enchantstaticstatus.dbss key; 0 when the item has no enhancement data.
@@ -156,7 +152,7 @@ class _Parts(NamedTuple):
     """Where the walk found each part."""
 
     start: int
-    # From `item_material` on, a byte earlier in a block without `awaken_equip_type`.
+    # What the fields from `item_material` on count from.
     header: int
     masks: int
     limits: int
@@ -189,7 +185,7 @@ def _masks(data: bytes, masks: int, shape: ArrayShape) -> tuple[int, int]:
     return class_mask, _flags_mask(data[servants:servants + shape.servant_flags])
 
 
-def _skill_keys(data: bytes, class_skills: int | None, shape: ArrayShape) -> list[int]:
+def array_skill_keys(data: bytes, class_skills: int | None, shape: ArrayShape) -> list[int]:
     """Each distinct skill key once, the first keys before the second ones: a skill sits at every class of the item."""
     if class_skills is None:
         return []
@@ -200,7 +196,7 @@ def _skill_keys(data: bytes, class_skills: int | None, shape: ArrayShape) -> lis
     return list(dict.fromkeys(key for key in keys if key))
 
 
-def _mesh_keys(data: bytes, class_skills: int | None, shape: ArrayShape) -> frozenset[int]:
+def array_mesh_keys(data: bytes, class_skills: int | None, shape: ArrayShape) -> frozenset[int]:
     if class_skills is None:
         return frozenset()
     keys = struct.unpack_from(f"<{shape.class_count}H", data, class_skills + shape.class_mesh_keys_at)
@@ -217,7 +213,7 @@ def _header(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
     return {
         "grade": data[start + _GRADE],
         "equip_type": data[start + _EQUIP_TYPE],
-        "equip_slot": NO_SLOT if equip_slot == _NO_SLOT else equip_slot,
+        "equip_slot": NO_SLOT if equip_slot == shape.slot_count else equip_slot,
         "stackable": bool(data[header + _STACKABLE]),
         "do_apply_directly": bool(data[header + _DO_APPLY_DIRECTLY]),
         "expiration_minutes": expiration_value(_U32.unpack_from(data, header + _EXPIRATION_MINUTES)[0]),
@@ -245,7 +241,7 @@ def _header(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
         "max_durability": durability_value(_U16.unpack_from(data, market + _MAX_DURABILITY)[0]) or None,
         "market_category": data[market + _MARKET_CATEGORY],
         "market_sub_category": data[market + _MARKET_SUB_CATEGORY],
-        "skill_keys": _skill_keys(data, parts.class_skills, shape),
+        "skill_keys": array_skill_keys(data, parts.class_skills, shape),
     }
 
 
@@ -261,8 +257,10 @@ def _after_icon(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
         "is_removable": bool(data[parts.limits + _IS_REMOVABLE]),
         # Not stored here (itemenchant_dbss.md, Class Array Field Matches).
         "enhancement_type": None,
+        # Nor these: client 1784 has no `item_type` 20 (Life Skill gear) items, the
+        # only ones with other values.
         "life_equip_type": NO_LIFE_EQUIP_TYPE,
-        "life_restrict_type": _NO_LIFE_RESTRICT_TYPE,
+        "life_restrict_type": NO_LIFE_RESTRICT_TYPE,
     }
 
 
@@ -304,7 +302,9 @@ def read_block(data: bytes, start: int, end: int, shape: ArrayShape, strings: tu
     before it: the block then has another layout.
     """
     reader = RecordReader(data, start, end, f"block at 0x{start:X}")
-    header = start if shape.has_awaken_equip_type else start - _AWAKEN_EQUIP_TYPE_SIZE
+    header = start + _SLOT_LIST_COUNT * (shape.slot_count - _SLOT_COUNT)
+    if not shape.has_awaken_equip_type:
+        header -= _AWAKEN_EQUIP_TYPE_SIZE
     masks = header + _MASKS
     masks_size = _CLASS_FLAGS + shape.servant_flags if shape.servant_flags else _MASKS_STRUCT.size
     limits = masks + masks_size + shape.mask_padding
@@ -351,7 +351,7 @@ def read_block(data: bytes, start: int, end: int, shape: ArrayShape, strings: tu
         name_kr=texts[_NAME_KR_AT],
         icon=texts[_ICON_AT],
         second_string=texts[_SECOND_STRING_AT],
-        mesh_keys=_mesh_keys(data, class_skills, shape),
+        mesh_keys=array_mesh_keys(data, class_skills, shape),
         header=_header(data, parts, shape),
         after_icon=_after_icon(data, parts, shape),
     )

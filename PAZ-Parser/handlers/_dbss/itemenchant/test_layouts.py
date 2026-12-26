@@ -7,15 +7,19 @@ import struct
 import pytest
 
 from bdo_preview import set_handler_client
+from _dbss.itemenchantbackendtest.parser import LAYOUTS as FRONT_LAYOUTS, parse_itemenchantbackendtest_records
 from .class_array_block import read_block
 from .class_array_shapes import SHAPE_1096, SHAPE_1118, SHAPE_1192, SHAPE_1754, ArrayShape
-from .class_list_block import SHAPE_3381, SHAPE_3387, SHAPE_3561, BlockShape
+from .class_list_block import check_block, front_end
+from .class_list_shapes import SHAPE_2151, SHAPE_3435, SHAPE_3561, BlockShape
 from .contents_event import CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX, CONTENTS_EVENT_MARBLE_DICE, NO_CONTENTS_EVENT
 from .layouts import LAYOUTS
+from .life_slots import NO_LIFE_EQUIP_TYPE, NO_LIFE_RESTRICT_TYPE
 from .parser import (
     build_character_item_index,
     build_customized_item_box_index,
     build_enchant_key_item_index,
+    build_enhancement_type_item_index,
     build_item_icon_index,
     build_item_name_kr_index,
     build_marble_dice_group_item_index,
@@ -46,6 +50,8 @@ _CHARACTER = 2053
 # Above 16 bits, which only client 3561 can hold.
 _WIDE_CHARACTER = 70_001
 _CUSTOMIZED_ITEM = 7
+_ENHANCEMENT_TYPE = 19
+_CRYSTAL_GROUP = 17
 # Three days, as the Inventory 30% DC Coupon stores (itemenchant_dbss.md).
 _EXPIRATION_MINUTES = 4_320
 # The price, weight and trade fields, with values that do not repeat.
@@ -82,13 +88,15 @@ def _array_header(key: int, shape: ArrayShape) -> bytes:
     front = _packed(
         0x63,
         (0x00, "I", (key,)),
-        (0x0E, "B", (32,)),  # no slot
+        (0x0E, "B", (shape.slot_count,)),  # no slot
         (0x53, "i", (_SALE_FIELDS["weight"],)),
         (0x58, "BI", (1, _EXPIRATION_MINUTES)),  # do_apply_directly, expiration_minutes
         (0x60, "B", (1,)),  # for_trade
     )
     if not shape.has_awaken_equip_type:
         front = front[:0x51] + front[0x52:]
+    # Both slot lists sit in front of `+0x51` and grow with the slot count.
+    front = front[:0x10] + bytes(2 * (shape.slot_count - 32)) + front[0x10:]
     if shape.servant_flags:
         # Warrior and Valkyrie, and servant kind 1.
         masks = _packed(32 + shape.servant_flags, *((bit, "B", (1,)) for bit in (*_SKILL_CLASSES, 33)))
@@ -116,19 +124,22 @@ def _array_event_part(shape: ArrayShape, event: int) -> bytes:
     return part if shape.has_event_param3 else part[:0x14] + part[0x18:]
 
 
-def _array_class_part(shape: ArrayShape, *, has_class_skills: bool) -> bytes:
-    enchant = b"\x01" + bytes(0x15B) + struct.pack("<3I", 2, 7, 8) + bytes(0x1D) if shape.has_inline_enchant else b""
-    if not has_class_skills:
-        return enchant + b"\x00"
-    # The mesh keys per class type follow the skill keys, and those per servant kind follow them.
+def _class_arrays(shape: ArrayShape) -> bytes:
+    """The Class Skill Block as arrays: the mesh keys per class type follow the skill keys, then those per servant kind."""
     class_mesh_keys = 4 * shape.class_count
-    keys = _packed(
+    return _packed(
         shape.class_skills_size,
         *((4 * bit, "I", (_SKILL_KEY,)) for bit in _SKILL_CLASSES),
         *((class_mesh_keys + 2 * bit, "H", (_CLASS_MESH_KEY,)) for bit in _SKILL_CLASSES),
         (class_mesh_keys + 2 * shape.class_count, "H", (_SERVANT_MESH_KEY,)),
     )
-    return enchant + b"\x01" + keys
+
+
+def _array_class_part(shape: ArrayShape, *, has_class_skills: bool) -> bytes:
+    enchant = b"\x01" + bytes(0x15B) + struct.pack("<3I", 2, 7, 8) + bytes(0x1D) if shape.has_inline_enchant else b""
+    if not has_class_skills:
+        return enchant + b"\x00"
+    return enchant + b"\x01" + _class_arrays(shape)
 
 
 def _array_block(
@@ -184,49 +195,88 @@ def _array_files(shape: ArrayShape, *blocks: tuple[int, bytes]) -> tuple[bytes, 
 
 def _class_skills(shape: BlockShape) -> bytes:
     """The Class Skill Block of a newer client: one skill key, one class entry and one servant entry."""
+    if shape.class_arrays is not None:
+        return _class_arrays(shape.class_arrays)
     return b"".join((
         struct.pack("<III", _SKILL_KEY, 0, 1), shape.mesh_entry.pack(0, _CLASS_MESH_KEY),
         struct.pack("<I", 1), shape.mesh_entry.pack(4, _SERVANT_MESH_KEY),
     ))
 
 
-def _shaped_block(
-    key: int, shape: BlockShape, equip_slot: int, character: int, *, has_class_skills: bool = True,
-) -> bytes:
-    """A newer block with no `unknown_5d` bytes, up to its crystal group."""
-    header = bytearray(0xCC)
-    header[0xCB] = has_class_skills
-    struct.pack_into("<I", header, 0x00, key)
-    header[0x0E] = equip_slot
-    struct.pack_into("<i", header, 0x3F, _SALE_FIELDS["weight"])
-    header[0x4B] = 1  # for_trade
-    struct.pack_into("<qq", header, 0x6E, _SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"])
-    struct.pack_into("<H", header, 0x86, NO_CONTENTS_EVENT)
-    header[0xA4] = 1  # is_cash
-    header[0xA7] = _SALE_FIELDS["guild_stock_level"]
-    header[0xC4] = 1  # personal_trade
-    # The slot list follows +0x10 in the header and +0x2B in the tail.
-    after_character = 0xAA + 2
-    header[0xAA:after_character] = shape.character_id.pack(character)
-    header[0x10:0x10 + 46] = bytes([shape.slot_count]) * shape.slot_count
-    message_tail = bytearray(91)
-    message_tail[0x11] = 1  # is_removable
-    message_tail[0x2B:0x2B + 46] = b"\x78" * shape.slot_count
+def _shaped_header(key: int, shape: BlockShape, equip_slot: int, character: int, *, has_class_skills: bool) -> bytes:
+    """Everything up to the Class Skill Block, with two `unknown_5d` bytes where the client counts them."""
+    front = _packed(0x10, (0x00, "I", (key,)), (0x0E, "B", (equip_slot,)))
+    masks = _packed(
+        0x1F,  # from +0x3E
+        (0x01, "i", (_SALE_FIELDS["weight"],)),
+        (0x0D, "B", (1,)),  # for_trade
+        (0x0F, "QI", (_SKILL_CLASS_MASK, 1 << 1)),
+    )
+    limits = _packed(
+        0x27,  # from +0x61
+        (0x00, "II", (0, 0x7FFF_FFFF)),  # required_level, max_level
+        (0x0D, "qq", (_SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"])),
+        (0x25, "H", (NO_CONTENTS_EVENT,)),
+    )
+    params = shape.event_param.pack(_CUSTOMIZED_ITEM) + shape.event_param.pack(0) * 2
+    flags = _packed(0x05, (0x04, "B", (1,)))  # is_cash, from +0xA0
+    guild = _packed(0x04, (0x01, "B", (_SALE_FIELDS["guild_stock_level"],)))  # from +0xA6
+    last = _packed(
+        0x20,  # from +0xAC
+        (0x18, "B", (1,)),  # personal_trade
+        (0x19, "H", (32_767,)),  # no durability
+        (0x1F, "B", (has_class_skills,)),
+    )
     return b"".join((
-        header, _class_skills(shape) if has_class_skills else b"",
-        struct.pack("<II", 0, 0),  # special_event_type, two more bytes and an empty u32 list
-        struct.pack("<I", _ENCHANT_KEY), _str16(_NAME), _str8(_ICON),
-        bytes(0x12), _str16(""), _str16(""), _str16(""), message_tail,
-        struct.pack("<IH", key, 0xFFFF),
+        front, bytes([shape.slot_count]) * shape.slot_count, masks,
+        struct.pack("<I", 2) + bytes(2) if shape.has_counted_5d else b"\x00", limits,
+        params, flags, b"\x00", bytes(shape.has_byte_after_a5), guild,
+        shape.character_id.pack(character), last,
     ))
 
 
-def _block_3387(key: int) -> bytes:
-    return _shaped_block(key, SHAPE_3387, equip_slot=46, character=_CHARACTER)
+def _message_tail(shape: BlockShape) -> bytes:
+    """The Message Tail with the slot list and the bytes after it."""
+    tail = bytearray(shape.message_tail) + b"\x78" * shape.slot_count + bytes(shape.slot_gap)
+    tail[shape.is_removable_at] = 1
+    if shape.has_enhancement_type:
+        struct.pack_into("<I", tail, 0x0D, _ENHANCEMENT_TYPE)
+    if shape.life_equip_type_at is not None:
+        tail[shape.life_equip_type_at] = shape.no_life_equip_type
+    if shape.life_restrict_type_at is not None:
+        tail[shape.life_restrict_type_at] = NO_LIFE_RESTRICT_TYPE
+    return bytes(tail)
 
 
-def _block_3561(key: int) -> bytes:
-    return _shaped_block(key, SHAPE_3561, equip_slot=47, character=_WIDE_CHARACTER)
+def _shaped_back(shape: BlockShape) -> bytes:
+    """Everything after the icon, with an entry in most lists so the walk has to skip them."""
+    # The one ASCII text is `second_string`, the others are read past.
+    late = b"".join(_str16("설명") if is_wide else _str8(_SECOND_STRING) for is_wide in shape.texts.late)
+    end = bytearray(shape.end_part)
+    if shape.crystal_group_from_end is not None:
+        struct.pack_into("<H", end, shape.end_part - shape.crystal_group_from_end, _CRYSTAL_GROUP)
+    return b"".join((
+        _packed(shape.icon_tail, (0x00, "B", (1,)), (0x0D, "B", (2,))),  # marketable, family_inventory
+        _str16("메시지") * shape.texts.message_count, _message_tail(shape), bytes(shape.price_part),
+        struct.pack("<Q", 1), bytes(16 + shape.jewel_part),
+        struct.pack("<Q", 1) + bytes(16) if shape.has_wide_popup_items else struct.pack("<I", 1) + bytes(12), bytes(8),
+        struct.pack("<Q", 2), bytes(2 * shape.character_entry + shape.window_part),
+        struct.pack("<I", 1), bytes(4 + shape.fairy_part), late,
+        struct.pack("<I", 1), bytes(4 + shape.restore_part), struct.pack("<I", 1), bytes(2), end,
+    ))
+
+
+def _shaped_block(
+    key: int, shape: BlockShape, character: int = _CHARACTER, *, has_class_skills: bool = True,
+) -> bytes:
+    """A block of client 1832 or later that takes no equipment slot."""
+    return b"".join((
+        _shaped_header(key, shape, shape.slot_count, character, has_class_skills=has_class_skills),
+        _class_skills(shape) if has_class_skills else b"",
+        bytes(4), struct.pack("<II", 1, 0x6016CFF7),  # special_event_type, two more bytes and a u32 list
+        struct.pack("<QH", 1, 5) if shape.has_second_value_list else b"",
+        struct.pack("<I", _ENCHANT_KEY), _str16(_NAME), _str8(_ICON), _shaped_back(shape),
+    ))
 
 
 def _files(blocks: list[tuple[int, bytes]]) -> tuple[bytes, bytes]:
@@ -260,8 +310,8 @@ def test_client_1784_items_read_with_the_meanings_of_the_newer_blocks() -> None:
 
 def test_the_layouts_give_the_same_fields_in_the_same_order() -> None:
     (item_1784,) = parse_itemenchant_records(*_array_files_1784())
-    for build in (_block_3387, _block_3561):
-        (item,) = parse_itemenchant_records(*_files([(_ITEM, build(_ITEM))]))
+    for shape in (SHAPE_3435, SHAPE_3561):
+        (item,) = parse_itemenchant_records(*_files([(_ITEM, _shaped_block(_ITEM, shape))]))
 
         assert list(item_1784) == list(item)
         assert (item["equip_slot"], item["contents_event_type"]) == (NO_SLOT, NO_CONTENTS_EVENT)
@@ -271,18 +321,15 @@ def test_the_layouts_give_the_same_fields_in_the_same_order() -> None:
 
 
 def test_client_3561_items_hold_a_character_id_above_16_bits() -> None:
-    index = build_character_item_index(*_files([(_ITEM, _block_3561(_ITEM))]))
+    index = build_character_item_index(*_files([(_ITEM, _shaped_block(_ITEM, SHAPE_3561, _WIDE_CHARACTER))]))
 
     assert index == {_WIDE_CHARACTER: _ITEM}
 
 
-def test_the_layouts_read_the_price_weight_and_trade_fields() -> None:
+def test_client_1784_items_hold_the_price_weight_and_trade_fields() -> None:
     (item_1784,) = parse_itemenchant_records(*_array_files_1784())
-    (item_3387,) = parse_itemenchant_records(*_files([(_ITEM, _block_3387(_ITEM))]))
-    (item_3561,) = parse_itemenchant_records(*_files([(_ITEM, _block_3561(_ITEM))]))
 
-    for item in (item_1784, item_3387, item_3561):
-        assert {field: item[field] for field in _SALE_FIELDS} == _SALE_FIELDS
+    assert {field: item_1784[field] for field in _SALE_FIELDS} == _SALE_FIELDS
 
 
 def test_client_1784_files_feed_the_lookup_indexes() -> None:
@@ -295,19 +342,10 @@ def test_client_1784_files_feed_the_lookup_indexes() -> None:
     assert build_mesh_key_item_index(data, offsets) == {_CLASS_MESH_KEY: (_ITEM,)}
 
 
-@pytest.mark.parametrize("shape", [SHAPE_3381, SHAPE_3387, SHAPE_3561], ids=["3381", "3387", "3561"])
-def test_the_class_skill_block_holds_the_skill_and_mesh_keys(shape: BlockShape) -> None:
-    files = _files([(_ITEM, _shaped_block(_ITEM, shape, shape.slot_count, _CHARACTER))])
-
-    (item,) = parse_itemenchant_records(*files)
-    assert item["skill_keys"] == [_SKILL_KEY]
-    assert build_mesh_key_item_index(*files) == {_CLASS_MESH_KEY: (_ITEM,)}
-
-
 @pytest.mark.parametrize("block", [
     pytest.param(_array_block(_ITEM, has_class_skills=False), id="1784"),
-    pytest.param(_shaped_block(_ITEM, SHAPE_3387, 46, _CHARACTER, has_class_skills=False), id="3387"),
-    pytest.param(_shaped_block(_ITEM, SHAPE_3561, 47, _CHARACTER, has_class_skills=False), id="3561"),
+    pytest.param(_shaped_block(_ITEM, SHAPE_3435, has_class_skills=False), id="3435"),
+    pytest.param(_shaped_block(_ITEM, SHAPE_3561, has_class_skills=False), id="3561"),
 ])
 def test_a_block_without_class_skills_reads_the_fields_after_it(block: bytes) -> None:
     """`has_class_skills` 0 leaves the block out, and every later field follows the byte directly."""
@@ -322,7 +360,7 @@ def test_a_block_without_class_skills_reads_the_fields_after_it(block: bytes) ->
 def test_a_block_with_a_byte_too_many_names_where_each_layout_broke() -> None:
     data, offsets = _files([(_ITEM, _array_block(_ITEM) + b"\x00")])
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 32: .*; Layout 31: .*; Layout 29: .*before the block end"):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 58: .*; Layout 57: .*; Layout 29: .*before the block end"):
         parse_itemenchant_records(data, offsets)
 
 
@@ -330,8 +368,77 @@ def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
     data, offsets = _files([(_ITEM, bytes(64))])
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 29: .*; Layout 32: .*; Layout 31: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 29: .*; Layout 58: .*; Layout 57: "):
         parse_itemenchant_records(data, offsets)
+
+
+_LIST_LAYOUTS = [
+    pytest.param(layout.clients[0].first, layout.shape, id=f"layout_{layout.number}")
+    for layout in LAYOUTS
+    if isinstance(layout.shape, BlockShape)
+]
+
+
+@pytest.mark.parametrize(("client", "shape"), _LIST_LAYOUTS)
+def test_every_newer_layout_reads_the_same_item(client: int, shape: BlockShape) -> None:
+    # One small block can fit a neighbouring layout too, so the client decides, as in the app.
+    set_handler_client(client)
+    files = _files([(_ITEM, _shaped_block(_ITEM, shape))])
+
+    (item,) = parse_itemenchant_records(*files)
+    assert {field: item[field] for field in _SALE_FIELDS} == _SALE_FIELDS
+    assert (item["name_kr"], item["second_string"], item["enchant_key"]) == (_NAME, _SECOND_STRING, _ENCHANT_KEY)
+    assert (item["equip_slot"], item["contents_event_type"]) == (NO_SLOT, NO_CONTENTS_EVENT)
+    assert (item["class_mask"], item["servant_kinds"], item["skill_keys"]) == (_SKILL_CLASS_MASK, 1 << 1, [_SKILL_KEY])
+    assert (item["contents_event_param1"], item["character_id"]) == (_CUSTOMIZED_ITEM, _CHARACTER)
+    assert (item["max_level"], item["max_durability"]) == (None, None)
+    assert item["marketable"] and item["family_inventory"]
+    assert (item["life_equip_type"], item["life_restrict_type"]) == (NO_LIFE_EQUIP_TYPE, NO_LIFE_RESTRICT_TYPE)
+    assert item["enhancement_type"] == (_ENHANCEMENT_TYPE if shape.has_enhancement_type else None)
+    assert item["crystal_group"] == (None if shape.crystal_group_from_end is None else _CRYSTAL_GROUP)
+    assert build_item_icon_index(*files)[_ITEM].endswith("00010011.dds")
+    assert build_enhancement_type_item_index(*files) == (
+        {_ENHANCEMENT_TYPE: (_ITEM,)} if shape.has_enhancement_type else {}
+    )
+    assert build_mesh_key_item_index(*files) == {_CLASS_MESH_KEY: (_ITEM,)}
+
+
+@pytest.mark.parametrize(("client", "shape"), _LIST_LAYOUTS)
+def test_a_newer_block_must_end_at_its_last_byte(client: int, shape: BlockShape) -> None:
+    del client
+    block = _shaped_block(_ITEM, shape)
+
+    check_block(block, 0, len(block), shape)
+    with pytest.raises(ValueError, match="the walk ends at"):
+        check_block(block + b"\x00", 0, len(block) + 1, shape)
+    with pytest.raises(ValueError, match="the walk ends at"):
+        check_block(block, 0, len(block) - 1, shape)
+
+
+@pytest.mark.parametrize(
+    ("client", "shape"),
+    [pytest.param(layout.clients[0].first, layout.shape, id=f"layout_{layout.number}") for layout in FRONT_LAYOUTS],
+)
+def test_the_front_file_reads_the_items_of_the_whole_blocks(client: int, shape: BlockShape) -> None:
+    """`itemenchantbackendtest.dbss` holds the blocks up to the end of their Message Tail."""
+    set_handler_client(client)
+    block = _shaped_block(_ITEM, shape)
+    (item,) = parse_itemenchant_records(*_files([(_ITEM, block)]))
+
+    front = block[:front_end(block, 0, len(block), shape)]
+    (front_item,) = parse_itemenchantbackendtest_records(struct.pack("<I", 1) + front)
+    del front_item["block_size"]
+    assert front_item == {field: item[field] for field in front_item}
+
+
+def test_a_list_count_past_any_position_does_not_fit() -> None:
+    """A layout tried on another client can read a u64 count of any size."""
+    block = _shaped_block(_ITEM, SHAPE_2151)
+    count_at = block.index(struct.pack("<QHI", 1, 5, _ENCHANT_KEY))
+    broken = block[:count_at] + b"\xFF" * 8 + block[count_at + 8:]
+
+    with pytest.raises(ValueError, match="the lists run past the file|the lists run past its end"):
+        check_block(broken, 0, len(broken), SHAPE_2151)
 
 
 _ARRAY_LAYOUTS = [

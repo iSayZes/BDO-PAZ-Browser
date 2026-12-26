@@ -14,7 +14,8 @@ from dataclasses import dataclass
 from _common.binary import u32
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow
-from _dbss.itemenchant.class_list_block import SHAPE_3387, SHAPE_3561, BlockShape, front_end
+from _dbss.itemenchant.class_list_block import front_end
+from _dbss.itemenchant.class_list_shapes import SHAPE_3426, SHAPE_3435, SHAPE_3561, BlockShape
 from _dbss.itemenchant.parser import base_records, offset_record
 
 FILE_NAME = "itemenchantbackendtest.dbss"
@@ -37,7 +38,8 @@ class FrontLayout:
 # Newest first.
 LAYOUTS = (
     FrontLayout(3, SHAPE_3561, (ClientRange(3561),)),
-    FrontLayout(2, SHAPE_3387, (ClientRange(3435, 3537),)),
+    FrontLayout(2, SHAPE_3435, (ClientRange(3435, 3537),)),
+    FrontLayout(1, SHAPE_3426, (ClientRange(3426, 3426),)),
 )
 
 

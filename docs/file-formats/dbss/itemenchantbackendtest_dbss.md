@@ -528,7 +528,7 @@ All multi-byte values are little-endian.
 
 ## Layout 3
 
-The front of a Layout 32 `itemenchant.dbss` block: `extended_slots` has a byte
+The front of a Layout 58 `itemenchant.dbss` block: `extended_slots` has a byte
 more than in Layout 2 and `character_id` is a u32.
 
 ### File Layout
@@ -685,7 +685,7 @@ fields of an `itemenchantbackend.dbss` block.
 
 ## Layout 2
 
-The front of a Layout 31 `itemenchant.dbss` block.
+The front of a Layout 57 `itemenchant.dbss` block.
 
 ### Block (variable: 293 bytes + lists and strings)
 
@@ -804,11 +804,11 @@ client 3483, and the `itemenchantbackend.dbss` blocks are the same length.
   fields of the 70,826 base items match the `itemenchant.dbss` parse.
 - The fields this file leaves out are the ones the `itemenchant.dbss` doc
   places after Message Tail `+0x2A`: `item_access_level`, `second_string`,
-  `key_dup` and `crystal_group`, and the undecoded remainder between them.
+  the second `key` and `crystal_group`, and the fields between them.
 - The file first appears on client 1980, two test clients after
   `itemenchantbackend.dbss` (1964). Versions gives the clients that fit
-  Layout 1; on the ones that fit neither layout the block holds other
-  differences, as `itemenchant.dbss` does before client 3387.
+  Layout 1. Clients up to 3418 store another block, and Layouts 33 to 55 of
+  `itemenchant.dbss` have it. I have not checked those layouts against this file.
 
 ## Open Questions
 

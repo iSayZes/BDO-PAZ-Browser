@@ -87,6 +87,7 @@ from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.shadowarenaskin.parser import LAYOUTS as SHADOWARENASKIN_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
+from _bss.specialenchantitem.parser import LAYOUTS as SPECIALENCHANTITEM_LAYOUTS
 from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
@@ -142,6 +143,7 @@ from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemenchantbackend.layout import LAYOUTS as ITEMENCHANTBACKEND_LAYOUTS
 from _dbss.itemenchantbackendtest.parser import LAYOUTS as ITEMENCHANTBACKENDTEST_LAYOUTS
+from _dbss.itemimprovement.parser import GEAR_LAYOUTS as ITEMIMPROVEMENT_LAYOUTS
 from _dbss.itemmesh.parser import LAYOUTS as ITEMMESH_LAYOUTS
 from _dbss.itemscore.parser import LAYOUTS as ITEMSCORE_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
@@ -300,6 +302,7 @@ _HANDLER_LAYOUTS = {
     "servantmating.bss": SERVANTMATING_LAYOUTS,
     "sessionleveloption.bss": SESSIONLEVELOPTION_LAYOUTS,
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
+    "specialenchantitem.bss": SPECIALENCHANTITEM_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
     "ui_skillgroup_combat.bss": UI_SKILLGROUP_LAYOUTS,
     "workertradeevent.bss": WORKERTRADE_LAYOUTS,
@@ -344,6 +347,7 @@ _HANDLER_LAYOUTS = {
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
     "itemenchantbackend.dbss": ITEMENCHANTBACKEND_LAYOUTS,
     "itemenchantbackendtest.dbss": ITEMENCHANTBACKENDTEST_LAYOUTS,
+    "itemimprovement.dbss": ITEMIMPROVEMENT_LAYOUTS,
     "itemmesh.dbss": ITEMMESH_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "itemtrade.dbss": ITEMTRADE_LAYOUTS,

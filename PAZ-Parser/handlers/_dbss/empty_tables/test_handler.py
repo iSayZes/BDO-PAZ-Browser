@@ -11,10 +11,6 @@ from _common.empty_table import parse_empty_table
 from _dbss.empty_tables.tables import EMPTY_TABLES, GONE_TABLES
 
 
-# Bytes after the count; every other table is only its count.
-_EXTRA_BYTES = {"itemcouponreward.dbss": 12}
-
-
 def _case(name: str) -> HandlerCase:
     return HandlerCase(
         handler_name=name,
@@ -27,7 +23,7 @@ def _case(name: str) -> HandlerCase:
         tests=[
             SchemaTest(required_keys=["count", "status", "extra_bytes"]),
             # One status row for the zero count.
-            TargetTest(col="count", value=0, expected=[{"extra_bytes": _EXTRA_BYTES.get(name, 0)}]),
+            TargetTest(col="count", value=0, expected=[{"extra_bytes": 0}]),
         ],
     )
 

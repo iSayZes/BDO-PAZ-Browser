@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 # Tables the client ships with a u32 count of 0 (docs/file-formats/dbss/empty_dbss.md).
-# Each main file and its offset companion is only that count;
-# itemcouponreward.dbss has 12 zero bytes after it. itemcouponrewardoffset.dbss
-# declares 4 entries and has its own raw view in _dbss/itemcouponreward/.
+# Each main file and its offset companion is only that count.
 _LIVE_TABLES: tuple[str, ...] = (
     "alchemystatus.dbss",
     "alchemystatusoffset.dbss",
@@ -17,7 +15,6 @@ _LIVE_TABLES: tuple[str, ...] = (
     "grenadedataoffset.dbss",
     "installation.dbss",
     "installationoffset.dbss",
-    "itemcouponreward.dbss",
     "petmarketsetting.dbss",
     "petmarketsettingoffset.dbss",
     "petset.dbss",

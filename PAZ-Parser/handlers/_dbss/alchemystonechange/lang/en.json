@@ -6,7 +6,11 @@
     "material": "Material",
     "condition": "Condition",
     "resultId": "Result ID",
-    "result": "Result"
+    "result": "Result",
+    "mainGroup": "Main Group",
+    "breakRate": "Break Rate",
+    "downRate": "Down Rate",
+    "downGroup": "Down Group"
   },
   "offsetColumns": {
     "itemId": "Item ID",

@@ -38,7 +38,7 @@ CASE = HandlerCase(
                 "key",
                 "main_category",
                 *LIST_FIELDS,
-                "unknown_filter2_values_00",
+                "text_no",
                 "name",
             ]
         ),
@@ -104,7 +104,7 @@ def test_parser_reads_lists_and_rejects_rows_that_miss_the_string_table() -> Non
         "sub_categories": [{"category_no": 1, "name_kr": "장검"}],
         "filter1_values": [],
         "filter2_values": [{"category_no": 2, "name_kr": "녹색"}],
-        "unknown_filter2_values_00": 7,
+        "text_no": 7,
     }]
     with pytest.raises(ValueError):
         parse_itemmarketcategory_records(_file(row + b"\x00", 1, ["주 무기", "장검", "녹색"]))

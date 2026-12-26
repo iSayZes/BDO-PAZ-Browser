@@ -62,8 +62,8 @@ The files below are on older clients only, all with a count of `0`:
 `shadowarenatutorialflow.dbss` has up to four counts, see its structure
 below.
 
-`itemcouponreward.dbss` also declares zero records but has 12 bytes after the
-count; see [itemcouponreward](itemcouponreward_dbss.md).
+`itemcouponreward.dbss` has no rows either, but a row count per coupon type. See
+[itemcouponreward](itemcouponreward_dbss.md).
 
 ## Versions
 

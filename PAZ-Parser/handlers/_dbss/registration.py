@@ -27,7 +27,8 @@ from .npcpersonality.handler import NpcPersonalityHandler, npc_personality_offse
 from .quest.handler import QuestDbssHandler, quest_offset_handler
 from .questgroup.handler import QuestGroupDbssHandler, quest_group_offset_handler
 from .empty_tables.tables import EMPTY_TABLES
-from .itemcouponreward.handler import ItemCouponRewardOffsetHandler
+from .itemcouponreward.handler import ItemCouponRewardHandler
+from .itemcouponreward.parser import FILE_NAME as ITEMCOUPONREWARD_FILE, OFFSET_FILE as ITEMCOUPONREWARD_OFFSET_FILE
 from .worldmapmonster.handler import WorldMapMonsterHandler, world_map_monster_offset_handler
 from .cashproduct.handler import (
     CashProductHandler,
@@ -443,7 +444,8 @@ def register_dbss_handlers() -> None:
         register_handler(name, offset_handler)
     register_handler("shadowarenacompass.dbss", ShadowArenaCompassHandler())
     register_handler("shadowarenacompassoffset.dbss", shadow_arena_compass_offset_handler())
-    register_handler("itemcouponrewardoffset.dbss", ItemCouponRewardOffsetHandler())
+    for name in (ITEMCOUPONREWARD_FILE, ITEMCOUPONREWARD_OFFSET_FILE):
+        register_handler(name, ItemCouponRewardHandler(name))
     register_handler("cashproduct.dbss", CashProductHandler())
     register_handler("cashproductoffset.dbss", cash_product_offset_handler())
     register_handler("itemenchant.dbss", ItemEnchantHandler())

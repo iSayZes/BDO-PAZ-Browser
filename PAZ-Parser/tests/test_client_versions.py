@@ -168,6 +168,8 @@ from _dbss.servanttransformdata.parser import LAYOUTS as SERVANTTRANSFORMDATA_LA
 from _dbss.servantupgrade.parser import LAYOUTS as SERVANTUPGRADE_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
 from _dbss.skillawakeningability.parser import LAYOUTS as SKILLAWAKENINGABILITY_LAYOUTS
+from _dbss.skillsimply.parser import LAYOUTS as SKILLSIMPLY_LAYOUTS
+from _dbss.skilltype.parser import LAYOUTS as SKILLTYPE_LAYOUTS
 from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
 from _dbss.specialemployeeinfostaticstatus.parser import LAYOUTS as SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS
 from _dbss.territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
@@ -356,6 +358,8 @@ _HANDLER_LAYOUTS = {
     "servantupgrade.dbss": SERVANTUPGRADE_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
     "skillawakeningability.dbss": SKILLAWAKENINGABILITY_LAYOUTS,
+    "skillsimply.dbss": SKILLSIMPLY_LAYOUTS,
+    "skilltype.dbss": SKILLTYPE_LAYOUTS,
     "socialaction.dbss": SOCIALACTION_LAYOUTS,
     "specialemployeeinfostaticstatus.dbss": SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS,
     "supportpointexperience.dbss": SUPPORT_POINT.layouts,

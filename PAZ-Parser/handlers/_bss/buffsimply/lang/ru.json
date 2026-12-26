@@ -3,7 +3,8 @@
     "buffId": "ID эффекта",
     "icon": "Значок",
     "description": "Описание",
-    "shown": "Показан"
+    "shown": "Показан",
+    "displayOrder": "Порядок показа"
   },
   "values": {
     "yes": "Да",

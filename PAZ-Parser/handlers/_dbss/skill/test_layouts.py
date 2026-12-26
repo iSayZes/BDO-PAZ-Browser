@@ -1,4 +1,4 @@
-"""The three documented Skill Record layouts read back from a small built file and its offset file."""
+"""The five documented Skill Record layouts read back from a small built file and its offset file."""
 
 from __future__ import annotations
 
@@ -47,8 +47,10 @@ class _Shape:
 
 
 _SHAPES = {
-    3: _Shape(21, "I", False, 7),
-    2: _Shape(21, "H", False, 7),
+    5: _Shape(21, "I", False, 7),
+    4: _Shape(21, "H", False, 7),
+    3: _Shape(19, "H", False, 7),
+    2: _Shape(19, "H", True, 7),
     1: _Shape(19, "H", True, 5),
 }
 
@@ -83,7 +85,7 @@ def _record(shape: _Shape, key: int = _KEY, *, has_text_and_links: bool = True) 
         + struct.pack(f"<10{shape.buff_id_format}", *buff_slots)
         + _str16(description)
         + _str16(script)
-        + bytes(36)
+        + bytes([0, has_text_and_links]) + bytes(34)  # has_party_buff is the second byte
         + _key_list(*next_keys)
         + struct.pack("<I", 0)
         + _key_list(*related_keys)
@@ -113,6 +115,7 @@ def test_each_layout_reads_the_same_record(layout: int) -> None:
     assert (record.description_kr, record.script) == (_DESCRIPTION, _SCRIPT)
     assert (record.next_skill_keys, record.related_cool_time_skill_keys) == ((_NEXT_KEY,), (_RELATED_KEY,))
     assert record.learning == _LEARNING
+    assert record.has_party_buff
 
 
 def test_need_skills_pairs_each_set_skill_with_its_level() -> None:
@@ -120,9 +123,9 @@ def test_need_skills_pairs_each_set_skill_with_its_level() -> None:
     assert SkillLearning(0, 0, 0, 0, 0, 0, 0, 0, 1, 3347).need_skills == ((3347, 1),)
 
 
-def test_a_bare_layout_1_record_also_walks_as_layout_2() -> None:
+def test_a_bare_layout_1_record_also_walks_as_layout_4() -> None:
     """Why the whole file picks the layout: with no text and no linked skills
-    Layout 2 reads the record to its end, 2 bytes off from the cooldown on."""
+    Layout 4 reads the record to its end, 2 bytes off from the cooldown on."""
     (record,) = parse_skill_records(*_files((_KEY, _record(_SHAPES[1], has_text_and_links=False))))
 
     assert record.cooldown_ms != _COOLDOWN_MS
@@ -139,9 +142,9 @@ def test_the_whole_file_picks_the_layout() -> None:
 
 
 def test_a_record_with_a_byte_too_many_names_where_each_layout_broke() -> None:
-    data, offset_data = _files((_KEY, _record(_SHAPES[3]) + b"\x00"))
+    data, offset_data = _files((_KEY, _record(_SHAPES[5]) + b"\x00"))
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 2: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 5: .*; Layout 4: .*; Layout 3: .*; Layout 2: .*; Layout 1: "):
         parse_skill_records(data, offset_data)
 
 
@@ -149,5 +152,5 @@ def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
     data, offset_data = _files((_KEY, bytes(16)))
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 5: .*; Layout 4: "):
         parse_skill_records(data, offset_data)

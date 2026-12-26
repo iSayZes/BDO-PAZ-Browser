@@ -12,6 +12,7 @@
     "resourceCost": "Ресурс",
     "staminaCost": "Силы",
     "buffs": "Эффекты",
+    "partyBuff": "Групповой эффект",
     "nextSkills": "Следующие навыки",
     "baseSkill": "Базовый навык",
     "script": "Скрипт"

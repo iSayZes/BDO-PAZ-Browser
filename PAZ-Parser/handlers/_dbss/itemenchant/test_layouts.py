@@ -27,6 +27,8 @@ _NAME = "바스터 롱소드"
 _ICON = "New_Icon/06_PC_EquipItem/00_Common/01_Weapon/00010011.dds"
 _SECOND_STRING = "ITEM_BIC_HIT_1"
 _SKILL_KEY = 0x1234
+_CLASS_MESH_KEY = 336_000
+_SERVANT_MESH_KEY = 1_011
 _CHARACTER = 2053
 # Above 16 bits, which only Layout 3 can hold.
 _WIDE_CHARACTER = 70_001
@@ -54,7 +56,7 @@ def _str8(text: str) -> bytes:
     return struct.pack("<Q", len(text)) + text.encode("ascii")
 
 
-def _layout_1_block(key: int) -> bytes:
+def _layout_1_block(key: int, *, has_class_skills: bool = True) -> bytes:
     """A Layout 1 block with an entry in most of its lists, so the walk has to skip them."""
     header = bytearray(0xEE)
     struct.pack_into("<I", header, 0x00, key)
@@ -70,12 +72,15 @@ def _layout_1_block(key: int) -> bytes:
     event[0x32] = _SALE_FIELDS["guild_stock_level"]
     struct.pack_into("<HiI", event, 0x0A, CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX, _CUSTOMIZED_ITEM, 0)
     struct.pack_into("<H", event, 0x38, _CHARACTER)
-    market = bytearray(0x2E5)
+    market = bytearray(0x47)
     market[0x22] = 1  # personal_trade
     struct.pack_into("<H", market, 0x31, 32_767)  # no durability
-    # The same skill key at two class types (Warrior and Valkyrie).
-    struct.pack_into("<I", market, 0x47, _SKILL_KEY)
-    struct.pack_into("<I", market, 0x47 + 24 * 4, _SKILL_KEY)
+    market[0x46] = has_class_skills
+    class_skills = bytearray(0x29C if has_class_skills else 0)
+    if has_class_skills:
+        # The same skill key at two class types (Warrior and Valkyrie).
+        struct.pack_into("<I", class_skills, 0, _SKILL_KEY)
+        struct.pack_into("<I", class_skills, 24 * 4, _SKILL_KEY)
     key_part = bytearray(0x1B)
     struct.pack_into("<I", key_part, 0x09, _ENCHANT_KEY)
     tail = bytearray(25)
@@ -84,7 +89,8 @@ def _layout_1_block(key: int) -> bytes:
         header, struct.pack("<Q", 1), bytes(16),
         event, struct.pack("<Q", 0),
         bytes(8), struct.pack("<QII", 2, 1, 2),
-        market, struct.pack("<II", 1, 0x6016CFF7),
+        market, class_skills, bytes(2),  # special_event_type
+        struct.pack("<II", 1, 0x6016CFF7),
         struct.pack("<HI", 0, 0),
         struct.pack("<QH", 1, 0),
         key_part,
@@ -94,9 +100,17 @@ def _layout_1_block(key: int) -> bytes:
     ))
 
 
-def _shaped_block(key: int, shape: BlockShape, equip_slot: int, character: int) -> bytes:
-    """A Layout 2 or 3 block with empty lists and no `unknown_5d` bytes, up to its crystal group."""
-    header = bytearray(0xD4)
+def _class_skills() -> bytes:
+    """The Class Skill Block of Layouts 2 and 3: one skill key, one class entry and one servant entry."""
+    return struct.pack("<IIIBIIBI", _SKILL_KEY, 0, 1, 0, _CLASS_MESH_KEY, 1, 4, _SERVANT_MESH_KEY)
+
+
+def _shaped_block(
+    key: int, shape: BlockShape, equip_slot: int, character: int, *, has_class_skills: bool = True,
+) -> bytes:
+    """A Layout 2 or 3 block with no `unknown_5d` bytes, up to its crystal group."""
+    header = bytearray(0xCC)
+    header[0xCB] = has_class_skills
     struct.pack_into("<I", header, 0x00, key)
     header[0x0E] = equip_slot
     struct.pack_into("<i", header, 0x3F, _SALE_FIELDS["weight"])
@@ -114,7 +128,8 @@ def _shaped_block(key: int, shape: BlockShape, equip_slot: int, character: int) 
     message_tail[0x11] = 1  # is_removable
     message_tail[0x2B:0x2B + 46] = b"\x78" * shape.slot_count
     return b"".join((
-        header, struct.pack("<IIII", 0, 0, 0, 0),
+        header, _class_skills() if has_class_skills else b"",
+        struct.pack("<II", 0, 0),  # special_event_type, two more bytes and an empty u32 list
         struct.pack("<I", _ENCHANT_KEY), _str16(_NAME), _str8(_ICON),
         bytes(0x12), _str16(""), _str16(""), _str16(""), message_tail,
         struct.pack("<IH", key, 0xFFFF),
@@ -193,6 +208,30 @@ def test_layout_1_files_feed_the_lookup_indexes() -> None:
     assert build_character_item_index(data, offsets) == {_CHARACTER: _ITEM}
     assert build_customized_item_box_index(data, offsets) == {_CUSTOMIZED_ITEM: (_ITEM,)}
     # Layout 1 has no class entries.
+    assert build_mesh_key_item_index(data, offsets) == {}
+
+
+@pytest.mark.parametrize("shape", [SHAPE_2, SHAPE_3], ids=["layout_2", "layout_3"])
+def test_the_class_skill_block_holds_the_skill_and_mesh_keys(shape: BlockShape) -> None:
+    files = _files([(_ITEM, _shaped_block(_ITEM, shape, shape.slot_count, _CHARACTER))])
+
+    (item,) = parse_itemenchant_records(*files)
+    assert item["skill_keys"] == [_SKILL_KEY]
+    assert build_mesh_key_item_index(*files) == {_CLASS_MESH_KEY: (_ITEM,)}
+
+
+@pytest.mark.parametrize("block", [
+    pytest.param(_layout_1_block(_ITEM, has_class_skills=False), id="layout_1"),
+    pytest.param(_shaped_block(_ITEM, SHAPE_2, 46, _CHARACTER, has_class_skills=False), id="layout_2"),
+    pytest.param(_shaped_block(_ITEM, SHAPE_3, 47, _CHARACTER, has_class_skills=False), id="layout_3"),
+])
+def test_a_block_without_class_skills_reads_the_fields_after_it(block: bytes) -> None:
+    """`has_class_skills` 0 leaves the block out, and every later field follows the byte directly."""
+    data, offsets = _files([(_ITEM, block)])
+
+    (item,) = parse_itemenchant_records(data, offsets)
+    assert (item["enchant_key"], item["name_kr"]) == (_ENCHANT_KEY, _NAME)
+    assert item["skill_keys"] == []
     assert build_mesh_key_item_index(data, offsets) == {}
 
 

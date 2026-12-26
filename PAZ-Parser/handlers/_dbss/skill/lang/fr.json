@@ -12,6 +12,7 @@
     "resourceCost": "Ressource",
     "staminaCost": "Endurance",
     "buffs": "Bonus",
+    "partyBuff": "Bonus de groupe",
     "nextSkills": "Compétences suivantes",
     "baseSkill": "Compétence de base",
     "script": "Script"

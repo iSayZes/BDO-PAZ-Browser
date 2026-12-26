@@ -3,7 +3,8 @@
     "buffId": "Buff ID",
     "icon": "Icon",
     "description": "Description",
-    "shown": "Shown"
+    "shown": "Shown",
+    "displayOrder": "Display Order"
   },
   "values": {
     "yes": "Yes",

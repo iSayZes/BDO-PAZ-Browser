@@ -6,8 +6,11 @@ Block):
 - `unknown_5d`, a u32 count and that many bytes inside the header. Every header
   field after it moves by the count, so `header_shift` returns it; the parser
   adds it to the offsets of those fields.
-- The lists between the header and the strings: two lists of 5-byte entries,
-  4 bytes, a list of u32, then `enchant_key`, the Korean name and the icon path.
+- The Class Skill Block after `has_class_skills`, the last header byte: two
+  skill keys and two lists of 5-byte entries, stored only when the byte is set.
+
+Then come 4 bytes, a list of u32, `enchant_key`, the Korean name and the icon
+path.
 
 After the icon come 18 bytes, three UTF-16 strings and the Message Tail.
 `itemenchantbackendtest.dbss` stores each block up to Message Tail `+0x2B`
@@ -30,18 +33,22 @@ from _common.prefixed_string import read_prefixed_at
 # u32 count, then that many bytes; 0 in all blocks but servant gear.
 _UNKNOWN_5D = 0x5D
 
-# Where the header ends in a block whose `unknown_5d` is empty.
-HEADER_END = 0xD4
+# The last header byte in a block whose `unknown_5d` is empty: whether the
+# Class Skill Block follows. The client writes 0 and nothing else without one.
+HAS_CLASS_SKILLS = 0xCB
+_FLAG_SIZE = 1
+# skill_key_1 and skill_key_2, before the two lists.
+_SKILL_KEYS_SIZE = 8
 
 # The walk runs once per block of a 194 MB file, so it reads with the struct
 # directly instead of the bounds-checked `_common.binary.u32`.
 _U32 = struct.Struct("<I").unpack_from
 
 _COUNT_SIZE = 4
-# The two lists after the header: a class type (u8) and a u32 per entry in the
-# first, entries of the same size in the second.
+# The two lists of the Class Skill Block: a class type (u8) and an item mesh
+# key (u32) per entry in the first, a servant kind and its mesh key in the second.
 _ENTRY_SIZE = 5
-# Between the second list and the u32 list.
+# special_event_type and two more bytes, before the u32 list.
 _GAP_SIZE = 4
 _VALUE_SIZE = 4
 _ENCHANT_KEY_SIZE = 4
@@ -99,18 +106,20 @@ def _skip_list(data: bytes, pos: int, entry_size: int) -> int:
 
 
 def read_block_strings(data: bytes, start: int, end: int, shape: BlockShape) -> BlockStrings:
-    """Walk the block `[start, end)` from the end of its header to the end of its icon.
+    """Walk the block `[start, end)` from its `has_class_skills` byte to the end of its icon.
 
     The block must lie inside `data`. Raises ValueError when a count runs the
     walk past the block, since the name and icon would then be read from the
     wrong place.
     """
     try:
-        pos = start + HEADER_END + header_shift(data, start, shape) + shape.character_shift
-        pos = _skip_list(data, pos, _ENTRY_SIZE)
-        pos = _skip_list(data, pos, _ENTRY_SIZE)
+        flag_at = start + HAS_CLASS_SKILLS + header_shift(data, start, shape) + shape.character_shift
+        pos = flag_at + _FLAG_SIZE
+        if data[flag_at]:
+            pos = _skip_list(data, pos + _SKILL_KEYS_SIZE, _ENTRY_SIZE)
+            pos = _skip_list(data, pos, _ENTRY_SIZE)
         pos = _skip_list(data, pos + _GAP_SIZE, _VALUE_SIZE)
-    except struct.error as error:
+    except (struct.error, IndexError) as error:
         raise ValueError(f"block at 0x{start:X}: the lists run past the file") from error
     if pos + _ENCHANT_KEY_SIZE > end:
         raise ValueError(f"block at 0x{start:X}: the lists run past its end")

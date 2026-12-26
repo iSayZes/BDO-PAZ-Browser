@@ -8,7 +8,7 @@ from bdo_preview import PreviewHandler
 
 from _common.buff import buff_label, buff_list_cell
 from _common.duration import format_duration
-from _common.html import Column, e, icon_cell, sort_keys, table, truncate
+from _common.html import Column, e, flag_cell, icon_cell, sort_keys, table, truncate
 from _common.icon_index import IconKind, icon_path
 from _common.lang import handler_text, load_handler_strings
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_u32_offset_rows
@@ -71,6 +71,7 @@ def _record_dict(record: SkillRecord) -> dict:
         "buff_ids": list(record.buff_ids),
         "buffs": [buff_label(buff_id) for buff_id in record.buff_ids],
         "buff_count": len(record.buff_ids) or None,
+        "has_party_buff": record.has_party_buff,
         "next_skill_keys": list(record.next_skill_keys),
         **pa_list_fields("next_skills", [_skill_label_tagged(key) for key in record.next_skill_keys]),
         # Set only on Core skills, where it names the skill the Core enhances.
@@ -135,6 +136,7 @@ class SkillHandler(PreviewHandler):
             Column(cols["resourceCost"], "num", sort_key="resource_cost"),
             Column(cols["staminaCost"], "num", sort_key="stamina_cost"),
             Column(cols["buffs"], sort_key="buff_count"),
+            Column(cols["partyBuff"], sort_key="has_party_buff"),
             Column(cols["nextSkills"]),
             Column(cols["baseSkill"], sort_key="related_cool_time_skill"),
             Column(cols["script"], sort_key="script"),
@@ -187,6 +189,7 @@ class SkillHandler(PreviewHandler):
                 e(r["resource_cost"] or _EMPTY),
                 e(r["stamina_cost"] or _EMPTY),
                 buff_list_cell(r["buff_ids"], _LIST_PREVIEW_ITEMS) or _EMPTY,
+                flag_cell(r["has_party_buff"]),
                 pa_list_cell(r[pa_key("next_skills")], _LIST_PREVIEW_ITEMS),
                 pa_cell(r, "related_cool_time_skill"),
                 e(truncate(r["script"], _SCRIPT_PREVIEW_CHARS) or _EMPTY),

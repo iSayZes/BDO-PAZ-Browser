@@ -12,6 +12,7 @@
     "resourceCost": "Ressource",
     "staminaCost": "Ausdauer",
     "buffs": "Buffs",
+    "partyBuff": "Gruppenbuff",
     "nextSkills": "Folgetalente",
     "baseSkill": "Grundtalent",
     "script": "Skript"

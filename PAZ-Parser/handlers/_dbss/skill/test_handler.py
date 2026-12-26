@@ -50,7 +50,7 @@ SKILL_CASE = HandlerCase(
             "need_item_count_for_learning", "need_skill_level_1", "need_skill_no_1", "need_skill_level_2",
             "need_skill_no_2", "need_skills",
             "cooldown_ms", "resource_cost",
-            "stamina_cost", "buff_ids", "buffs",
+            "stamina_cost", "buff_ids", "buffs", "has_party_buff",
             "next_skill_keys", "related_cool_time_skill_keys", "script",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
@@ -249,3 +249,18 @@ def test_buff_list_cell_draws_labels_in_game_colours(monkeypatch: pytest.MonkeyP
     # The plain label for records and CSV keeps no markup.
     assert buff.buff_label(1) == "1 Sap & Knot"
     assert buff.buff_label_html(2) == "2"
+
+
+def test_party_buff_flag_follows_the_buffs(skill_result: HandlerResult) -> None:
+    """`has_party_buff` is set on exactly the skills with an `is_party_buff` in buff.dbss."""
+    from _dbss.buff.parser import parse_buff_records
+    from tests.fixtures import load_binary_fixture
+
+    party_buffs = {
+        record["buff_id"]
+        for record in parse_buff_records(load_binary_fixture("buff.dbss"), load_binary_fixture("buffoffset.dbss"))
+        if record["is_party_buff"]
+    }
+    assert party_buffs
+    for record in skill_result.records:
+        assert record["has_party_buff"] == bool(party_buffs & set(record["buff_ids"])), record["skill_key"]

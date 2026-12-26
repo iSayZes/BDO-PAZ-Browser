@@ -28,9 +28,9 @@ def _skill_label(skill_no: int) -> str:
 
 def _weapon(record: SkillSimplyRecord, labels: dict[str, str]) -> str:
     """Main, Sub or Awakening; empty for skills without a weapon."""
-    if record.uses_main_weapon:
+    if record.is_weapon:
         return labels["main"]
-    if record.uses_sub_weapon:
+    if record.is_sub_weapon:
         return labels["sub"]
     if record.require_equip_type == _AWAKENING_EQUIP_TYPE:
         return labels["awakening"]
@@ -55,12 +55,13 @@ def _record_dict(record: SkillSimplyRecord, strings: dict) -> dict:
         "branch": record.branch or None,
         "branch_label": branch_labels.get(str(record.branch), str(record.branch)) if record.branch else "",
         "require_equip_type": record.require_equip_type,
-        "require_equip_slot": record.require_equip_slot,
+        "equip_slot": record.equip_slot,
         "weapon": _weapon(record, strings["weapon"]),
         "skill_owner_type": record.skill_owner_type,
         "is_fusion": record.is_fusion,
         "can_quick_slot": record.can_quick_slot,
         "condition": record.condition,
+        "is_attack_skill": record.is_attack_skill,
         "is_except_cool_time": record.is_except_cool_time,
         "need_buff_module_type": record.need_buff_module_type,
         "contents_group_keys": list(record.contents_group_keys),

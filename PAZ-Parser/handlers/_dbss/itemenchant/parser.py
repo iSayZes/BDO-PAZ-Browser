@@ -13,7 +13,7 @@ from _common.ui_texture import UI_TEXTURE_ICON_ROOT
 from _dbss.skill.parser import build_skill_buff_index
 from .contents_event import CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX, CONTENTS_EVENT_MARBLE_DICE
 from .layout_1 import Layout1Block, read_block as read_layout_1_block
-from .layout_2 import BlockShape, BlockStrings, header_shift, messages_end, read_block_strings
+from .layout_2 import HAS_CLASS_SKILLS, BlockShape, BlockStrings, header_shift, messages_end, read_block_strings
 from .layouts import block_layout
 from .slot_labels import NO_SLOT
 from .stored_values import (
@@ -110,6 +110,7 @@ _MAX_DURABILITY = 0xC5
 _MARKET_CATEGORY = 0xC8
 _MARKET_SUB_CATEGORY = 0xC9
 
+# The Class Skill Block, which only a block with `HAS_CLASS_SKILLS` set stores.
 # skill_key_1 and skill_key_2: the skills a consumable casts, `skill.dbss`
 # keys whose buff_ids are the item's buffs; 0 when unused. Every level of an
 # item stores the same keys.
@@ -291,6 +292,8 @@ def crystal_group_before(data: bytes, end: int) -> int | None:
 
 def _skill_keys(data: bytes, last: int) -> tuple[int, ...]:
     """The non-zero skill keys of a block, in slot order; `last` is from `_last_fields_at`."""
+    if not data[last + HAS_CLASS_SKILLS]:
+        return ()
     return tuple(key for key in _SKILL_KEYS_STRUCT.unpack_from(data, last + _SKILL_KEYS) if key)
 
 
@@ -299,6 +302,8 @@ def _mesh_keys(data: bytes, last: int, end: int) -> set[int]:
 
     Raises ValueError when the list runs past `end`, the end of the block.
     """
+    if not data[last + HAS_CLASS_SKILLS]:
+        return set()
     count = u32(data, last + _CLASS_ENTRY_COUNT)
     first = last + _CLASS_ENTRY_COUNT + _COUNT_SIZE
     entries_end = first + count * _CLASS_ENTRY_STRUCT.size
@@ -582,7 +587,7 @@ def build_mesh_key_item_index(data: bytes, offset_data: bytes) -> dict[int, tupl
 
     The keys are those of itemeffectchange.dbss. Only level-0 records are
     read: every level of an item stores the same class entries (client 3482).
-    Layout 1 has no class entries.
+    Layout 1 has no class entries (its mesh keys are arrays this index does not read).
     """
     items_by_mesh: dict[int, list[int]] = {}
     for item_id, mesh_keys in _base_values(data, offset_data, _layout_2_mesh_keys, None):

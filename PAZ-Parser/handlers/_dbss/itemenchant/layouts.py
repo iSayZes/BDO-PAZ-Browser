@@ -5,7 +5,7 @@ the layouts in client order (`client_versions.py`) on the first base blocks
 inside the file and keeps the first that reads all of them: Layout 1 must walk
 each block to its last byte, and Layouts 2 and 3 to the end of its Message Tail part
 inside it (its tail is not decoded). One block is not enough: on client 1784,
-2,050 of the 42,559 base blocks also pass the Layout 2 walk.
+2,046 of the 42,559 base blocks also pass the Layout 2 walk.
 """
 
 from __future__ import annotations

@@ -5,6 +5,8 @@
     "name": "Name",
     "kind": "Kind",
     "awakeningType": "Awakening",
+    "usableWeapons": "Usable Weapons",
+    "toggle": "Toggle",
     "pcCommand": "PC Command",
     "consoleCommand": "Console Command"
   },
@@ -15,6 +17,11 @@
   },
   "awakeningType": {
     "1": "Awakening Weapon"
+  },
+  "usableWeapon": {
+    "0": "Basic",
+    "1": "Main",
+    "2": "Awakening"
   },
   "meta": {
     "count": "{count} skills · {with_icon} with an icon"

@@ -1,7 +1,7 @@
 """`skill.dbss`: the rule record of every skill rank.
 
 `skilloffset.dbss` maps each skill key (`skill_no << 16 | level`) to its
-record. A record, in order (Layout 3 shown):
+record. A record, in order (Layout 5 shown):
 
     u32 skill_key | u32 level_1_key | u8 is_attack_skill
     | ascii action_name | u32 action_hash | u8 is_prompt_for_learning
@@ -12,17 +12,18 @@ record. A record, in order (Layout 3 shown):
     | u8 do_require_point_need | f32 require_hp | u32 resource_cost
     | u32 require_sub_resource_point | u8 sub_resource_type | u32 stamina_cost
     | u8[21] item cost and reuse rules | u32 cooldown_ms | u32[10] buff_ids
-    | utf16 description | utf16 script | u8[5] | u8 is_developing_contents
-    | u8 is_fusion | u8[29] flags and linked skills
-    | u32 n + n x u32 next_skill_keys | u32 0
+    | utf16 description | utf16 script | u8 | u8 has_party_buff | u8[3]
+    | u8 is_developing_contents | u8 is_fusion | u8[29] flags and linked skills
+    | u32 n + n x u32 next_skill_keys | u32 text_no
     | u32 m + m x u32 related_cool_time_skill_keys | f32 target_search_angle
     | u8 is_except_cool_time | u8[2]
 
-Layout 2 (clients 3242 to 3458) stores `buff_ids` as u16. Layout 1 (clients
-1481 to 2243) also has no `unknown_n4c` in the reuse rules, a u32 list of
-`special_weapon_hit_effects` after `related_cool_time_skill_keys` and no
-`unknown_end`. Nothing in the file names its layout, so it is read with the
-first layout, in client order, that reads every record.
+Layout 4 (clients 3242 to 3458) stores `buff_ids` as u16. Layout 3 (2259 to
+3235) also has no `unknown_n4c` in the reuse rules. Layout 2 (2250) adds a u32
+list of `special_weapon_hit_effects` after `related_cool_time_skill_keys`, and
+Layout 1 (1481 to 2243) has that list and no `unknown_end`. Nothing in the
+file names its layout, so it is read with the first layout, in client order,
+that reads every record.
 
 Strings are a u64 unit count plus UTF-16LE (text) or ASCII (action_name).
 Full layout in docs/file-formats/dbss/skill_dbss.md.
@@ -51,8 +52,8 @@ _HP_COST_SIZE = 5
 # require_sub_resource_point and sub_resource_type.
 _SUB_RESOURCE_SIZE = 5
 # is_usable_while_in_cool_time to link_tooltip_skill_key (36 bytes); only
-# is_developing_contents and is_fusion are read.
-_SCRIPT_TAIL = struct.Struct("<5xBB29x")
+# has_party_buff, is_developing_contents and is_fusion are read.
+_SCRIPT_TAIL = struct.Struct("<xB3xBB29x")
 
 
 @dataclass(frozen=True)
@@ -65,7 +66,7 @@ class SkillLayout:
     use_rules_size: int
     # Ten buff ID slots, u32 or u16.
     buff_ids: struct.Struct
-    # Layout 1 only: a u32 list of special_weapon_hit_effects after
+    # Layouts 1 and 2: a u32 list of special_weapon_hit_effects after
     # related_cool_time_skill_keys.
     has_special_weapon_hit_effects: bool
     # f32 target_search_angle, u8 is_except_cool_time and, from Layout 2 on,
@@ -82,12 +83,20 @@ _U16_BUFF_IDS = struct.Struct(f"<{_BUFF_SLOTS}H")
 # Newest first.
 LAYOUTS = (
     SkillLayout(
-        3, use_rules_size=21, buff_ids=_U32_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
+        5, use_rules_size=21, buff_ids=_U32_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
         clients=(ClientRange(3464),),
     ),
     SkillLayout(
-        2, use_rules_size=21, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
+        4, use_rules_size=21, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
         clients=(ClientRange(3242, 3458),),
+    ),
+    SkillLayout(
+        3, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
+        clients=(ClientRange(2259, 3235),),
+    ),
+    SkillLayout(
+        2, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=True, end_size=7,
+        clients=(ClientRange(2250, 2250),),
     ),
     SkillLayout(
         1, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=True, end_size=5,
@@ -129,6 +138,8 @@ class SkillRecord:
     buff_ids: tuple[int, ...]
     description_kr: str
     script: str
+    # Whether its buffs are party buffs (buff.dbss `is_party_buff`).
+    has_party_buff: bool
     is_developing_contents: bool
     is_fusion: bool
     next_skill_keys: tuple[int, ...]
@@ -170,9 +181,9 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillLayout) -> Skill
     buff_ids = tuple(buff_id for buff_id in reader.unpack(layout.buff_ids) if buff_id)
     description_kr = reader.text(wide=True)
     script = reader.text(wide=True)
-    is_developing_contents, is_fusion = reader.unpack(_SCRIPT_TAIL)
+    has_party_buff, is_developing_contents, is_fusion = reader.unpack(_SCRIPT_TAIL)
     next_skill_keys = _key_list(reader)
-    reader.unpack(_U32)  # unknown_after_next_skill_keys
+    reader.unpack(_U32)  # text_no
     related_cool_time_skill_keys = _key_list(reader)
     if layout.has_special_weapon_hit_effects:
         _key_list(reader)
@@ -190,6 +201,7 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillLayout) -> Skill
         buff_ids=buff_ids,
         description_kr=decode_inline_text(description_kr),
         script=script,
+        has_party_buff=bool(has_party_buff),
         is_developing_contents=bool(is_developing_contents),
         is_fusion=bool(is_fusion),
         next_skill_keys=next_skill_keys,
@@ -202,7 +214,7 @@ def parse_skill_records(data: bytes, offset_data: bytes) -> list[SkillRecord]:
     (in client order) under which every record ends exactly at its index size.
 
     The whole file decides: a Layout 1 record with an empty description and
-    script also walks as Layout 2, and on client 1784 the first 66 records do.
+    script also walks as Layout 4, and on client 1784 the first 66 records do.
     Raises ValueError, naming where each layout broke, when none fits.
     """
     rows = parse_pabr_u32_offset_rows(offset_data)

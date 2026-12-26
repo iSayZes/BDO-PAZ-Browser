@@ -5,6 +5,8 @@
     "name": "Nombre",
     "kind": "Tipo",
     "awakeningType": "Despertar",
+    "usableWeapons": "Armas utilizables",
+    "toggle": "Alternar",
     "pcCommand": "Comandos de PC",
     "consoleCommand": "Comandos de mando"
   },
@@ -15,6 +17,11 @@
   },
   "awakeningType": {
     "1": "Arma del Despertar"
+  },
+  "usableWeapon": {
+    "0": "Básica",
+    "1": "Arma principal",
+    "2": "Arma del Despertar"
   },
   "meta": {
     "count": "{count} habilidades · {with_icon} con icono"

@@ -29,6 +29,7 @@ from .stored_values import (
 )
 
 
+_U8 = struct.Struct("<B")
 _U16 = struct.Struct("<H")
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
@@ -79,15 +80,19 @@ _NO_CONTENTS_EVENT = 125
 _GAP_AFTER_SECOND_LIST = 8
 _VALUE_SIZE = 4
 
-# After the third list, up to the u32 count of the fourth: durability, the
-# Central Market category and one skill key per class type.
-_MARKET_PART_SIZE = 0x2E5
+# After the third list, up to has_class_skills: durability and the Central
+# Market category.
+_MARKET_PART_SIZE = 0x46
 _PERSONAL_TRADE = 0x22
 _MAX_DURABILITY = 0x31
 _MARKET_CATEGORY = 0x38
 _MARKET_SUB_CATEGORY = 0x39
-_SKILL_KEYS = 0x47
+# The Class Skill Block, stored only when has_class_skills is set: one skill
+# key per class type, then an item mesh key per class type and per servant kind.
+_CLASS_SKILLS_SIZE = 0x29C
 _SKILL_KEYS_STRUCT = struct.Struct("<101I")
+# special_event_type, before the u32 count of the fourth list.
+_SPECIAL_EVENT_TYPE_SIZE = 2
 
 # After the fourth list, a u16 and then the u32 count of the fifth (u32
 # entries); after that, the u64 count of the sixth (u16 entries).
@@ -130,11 +135,14 @@ def _skip_list(reader: RecordReader, count: struct.Struct, entry_size: int) -> N
     reader.skip(entries * entry_size)
 
 
-def _header(data: bytes, header: int, event: int, market: int) -> dict:
-    """The header fields, from the positions where the walk found each part."""
+def _header(data: bytes, header: int, event: int, market: int, class_skills: int | None) -> dict:
+    """The header fields, from the positions where the walk found each part.
+
+    `class_skills` is None on a block without a Class Skill Block.
+    """
     equip_slot = data[header + _EQUIP_SLOT]
     event_type = _U16.unpack_from(data, event + _CONTENTS_EVENT_TYPE)[0]
-    skill_keys = _SKILL_KEYS_STRUCT.unpack_from(data, market + _SKILL_KEYS)
+    skill_keys = _SKILL_KEYS_STRUCT.unpack_from(data, class_skills) if class_skills is not None else ()
     return {
         "grade": data[header + _GRADE],
         "equip_type": data[header + _EQUIP_TYPE],
@@ -200,6 +208,11 @@ def read_block(data: bytes, start: int, end: int) -> Layout1Block:
     _skip_list(reader, _U64, _VALUE_SIZE)
     market = reader.pos
     reader.skip(_MARKET_PART_SIZE)
+    (has_class_skills,) = reader.unpack(_U8)
+    class_skills = reader.pos if has_class_skills else None
+    if has_class_skills:
+        reader.skip(_CLASS_SKILLS_SIZE)
+    reader.skip(_SPECIAL_EVENT_TYPE_SIZE)
     _skip_list(reader, _U32, _VALUE_SIZE)
     reader.skip(_GAP_AFTER_FOURTH_LIST)
     _skip_list(reader, _U32, _VALUE_SIZE)
@@ -231,6 +244,6 @@ def read_block(data: bytes, start: int, end: int) -> Layout1Block:
         name_kr=name_kr,
         icon=icon,
         second_string=second_string,
-        header=_header(data, start, event, market),
+        header=_header(data, start, event, market, class_skills),
         after_icon=_after_icon(data, start, marketable, tail),
     )

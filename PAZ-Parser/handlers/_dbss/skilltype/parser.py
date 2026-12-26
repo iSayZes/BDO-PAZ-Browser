@@ -6,14 +6,16 @@
     u32 skill_key | utf16 name | utf16 group_name | u32 kind | u16
     | u32 n + n x u32 next_rank_keys | u64 class_mask | u64 | u8[9] equip type
     | u16 max_level | u32 skill_owner_type | u32 first_rank_key
-    | ascii icon_path | utf16 | utf16 description | u8[5]
-    | u64 n + n x u32 | u8 awakening_type | u8[3]
+    | ascii icon_path | utf16 control | utf16 description | u8 | u16 skill_flags
+    | u8 is_toggle | u8 can_quick_slot | u64 n + n x u32 usable_weapon_types
+    | u8 awakening_type | u8[3]
     | u32 n + n x u32 contents_group_hashes | u32 n + n x u16 exclusive_skill_nos
-    | u8 condition | utf16 pattern_control | u8 branch | u32[2] | u8 | utf16
+    | u8 condition | utf16 pattern_control | u8 branch | u32 text_no
+    | u16[2] skill tree place | u8 skill_cool_time_ui_check | utf16 console_command
 
 Layout 4 (clients 1529 to 2250) has two ASCII movie paths after
-`description`. Layout 3 (1519 to 1524) also ends after the u8 that follows
-the u32 pair, Layout 2 (1381 to 1509) after the u32 pair, and Layout 1 (1346
+`description`. Layout 3 (1519 to 1524) also ends after
+`skill_cool_time_ui_check`, Layout 2 (1381 to 1509) before it, and Layout 1 (1346
 to 1379) also has two bytes, not three, after `awakening_type`. Nothing in
 the file names its layout, so it is read with the first layout, in client
 order, that reads every record.
@@ -45,19 +47,20 @@ _U32_SIZE = 4
 _UTF16_UNIT = 2
 _ASCII_UNIT = 1
 _ICON_SUFFIX = ".dds"
-# unknown_group_name_04.
+# previous_rank_no.
 _AFTER_KIND_SIZE = 2
 # class_mask, unknown_next_rank_keys_08, the nine equip type bytes, max_level,
 # skill_owner_type and first_rank_key.
 _AFTER_NEXT_RANKS_SIZE = 35
-# unknown_description_00 to can_quick_slot.
-_AFTER_DESCRIPTION_SIZE = 5
+# A zero byte (piece_count_of_partial_skill), skill_flags, is_toggle and
+# can_quick_slot, which skillsimply.dbss holds too.
+_FLAGS = struct.Struct("<xHBx")
 # condition.
 _AFTER_EXCLUSIVES_SIZE = 1
-# branch, unknown_pattern_control_01 and unknown_pattern_control_05.
+# branch, text_no, skill_ui_tree_group_level and skill_ui_tree_group.
 _AFTER_PATTERN_CONTROL_SIZE = 9
-# unknown_pattern_control_09.
-_PATTERN_CONTROL_09_SIZE = 1
+# skill_cool_time_ui_check.
+_COOL_TIME_UI_CHECK_SIZE = 1
 
 
 @dataclass(frozen=True)
@@ -65,15 +68,15 @@ class SkillTypeLayout:
     """One documented Payload shape. `number` is its Layout N in the doc."""
 
     number: int
-    # movie_path and unknown_after_movie_path after description.
+    # movie_path and combo_movie_path after description.
     has_movie_paths: bool
-    # unknown_list_01, unknown_list_02 and is_developing_contents after
-    # awakening_type; Layout 1 has no unknown_list_02.
+    # skill_command_check, skill_alert and is_developing_contents after
+    # awakening_type; Layout 1 has no skill_alert.
     flags_after_awakening_type: int
-    # The u8 unknown_pattern_control_09, from Layout 3 on.
-    has_unknown_pattern_control_09: bool
-    # The utf16 unknown_pattern_control_0a, from Layout 4 on.
-    has_unknown_pattern_control_0a: bool
+    # The u8 skill_cool_time_ui_check, from Layout 3 on.
+    has_cool_time_ui_check: bool
+    # The utf16 console_command, from Layout 4 on.
+    has_console_command: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -81,16 +84,16 @@ class SkillTypeLayout:
 
 # Newest first.
 LAYOUTS = (
-    SkillTypeLayout(5, has_movie_paths=False, flags_after_awakening_type=3, has_unknown_pattern_control_09=True,
-                    has_unknown_pattern_control_0a=True, clients=(ClientRange(2259),)),
-    SkillTypeLayout(4, has_movie_paths=True, flags_after_awakening_type=3, has_unknown_pattern_control_09=True,
-                    has_unknown_pattern_control_0a=True, clients=(ClientRange(1529, 2250),)),
-    SkillTypeLayout(3, has_movie_paths=True, flags_after_awakening_type=3, has_unknown_pattern_control_09=True,
-                    has_unknown_pattern_control_0a=False, clients=(ClientRange(1519, 1524),)),
-    SkillTypeLayout(2, has_movie_paths=True, flags_after_awakening_type=3, has_unknown_pattern_control_09=False,
-                    has_unknown_pattern_control_0a=False, clients=(ClientRange(1381, 1509),)),
-    SkillTypeLayout(1, has_movie_paths=True, flags_after_awakening_type=2, has_unknown_pattern_control_09=False,
-                    has_unknown_pattern_control_0a=False, clients=(ClientRange(1346, 1379),)),
+    SkillTypeLayout(5, has_movie_paths=False, flags_after_awakening_type=3, has_cool_time_ui_check=True,
+                    has_console_command=True, clients=(ClientRange(2259),)),
+    SkillTypeLayout(4, has_movie_paths=True, flags_after_awakening_type=3, has_cool_time_ui_check=True,
+                    has_console_command=True, clients=(ClientRange(1529, 2250),)),
+    SkillTypeLayout(3, has_movie_paths=True, flags_after_awakening_type=3, has_cool_time_ui_check=True,
+                    has_console_command=False, clients=(ClientRange(1519, 1524),)),
+    SkillTypeLayout(2, has_movie_paths=True, flags_after_awakening_type=3, has_cool_time_ui_check=False,
+                    has_console_command=False, clients=(ClientRange(1381, 1509),)),
+    SkillTypeLayout(1, has_movie_paths=True, flags_after_awakening_type=2, has_cool_time_ui_check=False,
+                    has_console_command=False, clients=(ClientRange(1346, 1379),)),
 )
 
 
@@ -101,6 +104,12 @@ class SkillTypeRecord:
     group_name_kr: str
     kind: int
     icon_path: str
+    # Eight bits, named in the doc.
+    skill_flags: int
+    is_toggle: bool
+    # The equipped weapons the skill slot works with: 0 basic, 1 main weapon,
+    # 2 Awakening weapon; empty for any.
+    usable_weapon_types: tuple[int, ...]
     # CppEnums.SkillAwakeningType: 0 normal, 1 Awakening weapon.
     awakening_type: int
     # The commandtooltip.dbss key, such as `ARCHER_20`; empty on most non-class skills.
@@ -146,17 +155,28 @@ def _read_icon(reader: RecordReader) -> str:
     return reader.text(wide=False)
 
 
+def _read_weapon_types(reader: RecordReader) -> tuple[int, ...]:
+    """The u64-counted u32 list usable_weapon_types.
+
+    Raises ValueError on a count the record cannot hold, as a wrong layout reads one.
+    """
+    (count,) = reader.unpack(_U64)
+    if count * _U32_SIZE > reader.remaining():
+        raise ValueError(f"{count:,} usable weapon types run past the end of the record")
+    return reader.unpack(struct.Struct(f"<{count}I"))
+
+
 def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillTypeLayout) -> SkillTypeRecord:
     """Walk one record. Raises ValueError when it does not end at its index size."""
     reader, name_kr, group_name_kr, kind = _read_head(data, row)
     stored_icon = _read_icon(reader)
-    _skip_list(reader, _U64, _UTF16_UNIT)  # unknown_after_icon_path
+    _skip_list(reader, _U64, _UTF16_UNIT)  # control
     _skip_list(reader, _U64, _UTF16_UNIT)  # description
     if layout.has_movie_paths:
         _skip_list(reader, _U64, _ASCII_UNIT)  # movie_path
-        _skip_list(reader, _U64, _ASCII_UNIT)  # unknown_after_movie_path
-    reader.skip(_AFTER_DESCRIPTION_SIZE)
-    _skip_list(reader, _U64, _U32_SIZE)  # unknown_list
+        _skip_list(reader, _U64, _ASCII_UNIT)  # combo_movie_path
+    skill_flags, is_toggle = reader.unpack(_FLAGS)
+    usable_weapon_types = _read_weapon_types(reader)
     (awakening_type,) = reader.unpack(_U8)
     reader.skip(layout.flags_after_awakening_type)
     _skip_list(reader, _U32, _U32_SIZE)  # contents_group_hashes
@@ -164,9 +184,9 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillTypeLayout) -> S
     reader.skip(_AFTER_EXCLUSIVES_SIZE)
     pattern_control = reader.text(wide=True)
     reader.skip(_AFTER_PATTERN_CONTROL_SIZE)
-    if layout.has_unknown_pattern_control_09:
-        reader.skip(_PATTERN_CONTROL_09_SIZE)
-    if layout.has_unknown_pattern_control_0a:
+    if layout.has_cool_time_ui_check:
+        reader.skip(_COOL_TIME_UI_CHECK_SIZE)
+    if layout.has_console_command:
         _skip_list(reader, _U64, _UTF16_UNIT)
     if not reader.at_end():
         raise ValueError(f"skill type 0x{row.entry_id:08X} ends {reader.remaining()} bytes before its index size")
@@ -177,6 +197,9 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillTypeLayout) -> S
         group_name_kr=group_name_kr,
         kind=kind,
         icon_path=_icon_path(stored_icon),
+        skill_flags=skill_flags,
+        is_toggle=bool(is_toggle),
+        usable_weapon_types=usable_weapon_types,
         awakening_type=awakening_type,
         pattern_control=pattern_control,
     )

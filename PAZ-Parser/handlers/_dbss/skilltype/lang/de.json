@@ -5,6 +5,8 @@
     "name": "Name",
     "kind": "Art",
     "awakeningType": "Erweckung",
+    "usableWeapons": "Nutzbare Waffen",
+    "toggle": "Umschalten",
     "pcCommand": "PC-Steuerung",
     "consoleCommand": "Controller-Steuerung"
   },
@@ -15,6 +17,11 @@
   },
   "awakeningType": {
     "1": "Erweckungswaffe"
+  },
+  "usableWeapon": {
+    "0": "Basis",
+    "1": "Hauptwaffe",
+    "2": "Erweckungswaffe"
   },
   "meta": {
     "count": "{count} Talente · {with_icon} mit Symbol"

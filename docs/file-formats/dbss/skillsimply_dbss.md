@@ -15,489 +15,501 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes     | Records                    | Row bytes                  |
 | ------ | -------------- | ------------------------ | --------- | -------------------------- | -------------------------- |
-| 1      | 1680 and later | `skillsimply.dbss`       | 3,524,076 | 30,698 Skill Simply Record | 114 to 134, 115 on average |
-| 1      | 1680 and later | `skillsimplyoffset.dbss` | 368,380   | 30,698 Offset Row          | 12                         |
+| 4      | 1680 and later | `skillsimply.dbss`       | 3,524,076 | 30,698 Skill Simply Record | 114 to 134, 115 on average |
+| 4      | 1680 and later | `skillsimplyoffset.dbss` | 368,380   | 30,698 Offset Row          | 12                         |
+| 3      | 1493 to 1674   | `skillsimply.dbss`       | 2,567,152 | 22,564 Skill Simply Record | 113 to 133, 114 on average |
+| 3      | 1493 to 1674   | `skillsimplyoffset.dbss` | 270,772   | 22,564 Offset Row          | 12                         |
+| 2      | 1426 to 1489   | `skillsimply.dbss`       | 2,338,430 | 20,737 Skill Simply Record | 112 to 132, 113 on average |
+| 2      | 1426 to 1489   | `skillsimplyoffset.dbss` | 248,848   | 20,737 Offset Row          | 12                         |
+| 1      | 1292 to 1417   | `skillsimply.dbss`       | 2,185,510 | 20,111 Skill Simply Record | 108 to 128, 109 on average |
+| 1      | 1292 to 1417   | `skillsimplyoffset.dbss` | 241,336   | 20,111 Offset Row          | 12                         |
 
 | Layout | File                     | Known               | Unknown           |
 | ------ | ------------------------ | ------------------- | ----------------- |
-| 1      | `skillsimply.dbss`       | 2,541,740 B (72.1%) | 982,336 B (27.9%) |
-| 1      | `skillsimplyoffset.dbss` | 368,380 B (100.0%)  | 0 B (0.0%)        |
+| 4      | `skillsimply.dbss`       | 2,695,230 B (76.5%) | 828,846 B (23.5%) |
+| 4      | `skillsimplyoffset.dbss` | 368,380 B (100.0%)  | 0 B (0.0%)        |
+| 3      | `skillsimply.dbss`       | 1,957,924 B (76.3%) | 609,228 B (23.7%) |
+| 3      | `skillsimplyoffset.dbss` | 270,772 B (100.0%)  | 0 B (0.0%)        |
+| 2      | `skillsimply.dbss`       | 1,778,531 B (76.1%) | 559,899 B (23.9%) |
+| 2      | `skillsimplyoffset.dbss` | 248,848 B (100.0%)  | 0 B (0.0%)        |
+| 1      | `skillsimply.dbss`       | 1,642,513 B (75.2%) | 542,997 B (24.8%) |
+| 1      | `skillsimplyoffset.dbss` | 241,336 B (100.0%)  | 0 B (0.0%)        |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 1             | `728a3243c1c0`  |
-| 3537   | Layout 1             | `728a3243c1c0`  |
-| 3483   | Layout 1             | `728a3243c1c0`  |
-| 3482   | Layout 1             | `728a3243c1c0`  |
-| 3474   | Layout 1             | `728a3243c1c0`  |
-| 3473   | Layout 1             | `728a3243c1c0`  |
-| 3464   | Layout 1             | `728a3243c1c0`  |
-| 3458   | Layout 1             | `728a3243c1c0`  |
-| 3454   | Layout 1             | `728a3243c1c0`  |
-| 3444   | Layout 1             | `728a3243c1c0`  |
-| 3435   | Layout 1             | `728a3243c1c0`  |
-| 3426   | Layout 1             | `728a3243c1c0`  |
-| 3418   | Layout 1             | `728a3243c1c0`  |
-| 3412   | Layout 1             | `728a3243c1c0`  |
-| 3402   | Layout 1             | `728a3243c1c0`  |
-| 3396   | Layout 1             | `728a3243c1c0`  |
-| 3387   | Layout 1             | `728a3243c1c0`  |
-| 3381   | Layout 1             | `728a3243c1c0`  |
-| 3373   | Layout 1             | `728a3243c1c0`  |
-| 3364   | Layout 1             | `728a3243c1c0`  |
-| 3356   | Layout 1             | `728a3243c1c0`  |
-| 3349   | Layout 1             | `728a3243c1c0`  |
-| 3342   | Layout 1             | `728a3243c1c0`  |
-| 3335   | Layout 1             | `728a3243c1c0`  |
-| 3326   | Layout 1             | `728a3243c1c0`  |
-| 3321   | Layout 1             | `728a3243c1c0`  |
-| 3314   | Layout 1             | `728a3243c1c0`  |
-| 3303   | Layout 1             | `728a3243c1c0`  |
-| 3302   | Layout 1             | `728a3243c1c0`  |
-| 3293   | Layout 1             | `728a3243c1c0`  |
-| 3283   | Layout 1             | `728a3243c1c0`  |
-| 3275   | Layout 1             | `728a3243c1c0`  |
-| 3267   | Layout 1             | `728a3243c1c0`  |
-| 3258   | Layout 1             | `728a3243c1c0`  |
-| 3251   | Layout 1             | `728a3243c1c0`  |
-| 3242   | Layout 1             | `728a3243c1c0`  |
-| 3235   | Layout 1             | `728a3243c1c0`  |
-| 3229   | Layout 1             | `728a3243c1c0`  |
-| 3212   | Layout 1             | `728a3243c1c0`  |
-| 3203   | Layout 1             | `728a3243c1c0`  |
-| 3193   | Layout 1             | `728a3243c1c0`  |
-| 3186   | Layout 1             | `728a3243c1c0`  |
-| 3177   | Layout 1             | `728a3243c1c0`  |
-| 3169   | Layout 1             | `728a3243c1c0`  |
-| 3158   | Layout 1             | `728a3243c1c0`  |
-| 3151   | Layout 1             | `728a3243c1c0`  |
-| 3144   | Layout 1             | `728a3243c1c0`  |
-| 3133   | Layout 1             | `728a3243c1c0`  |
-| 3125   | Layout 1             | `728a3243c1c0`  |
-| 3118   | Layout 1             | `728a3243c1c0`  |
-| 3111   | Layout 1             | `728a3243c1c0`  |
-| 3103   | Layout 1             | `728a3243c1c0`  |
-| 3095   | Layout 1             | `728a3243c1c0`  |
-| 3086   | Layout 1             | `728a3243c1c0`  |
-| 3072   | Layout 1             | `728a3243c1c0`  |
-| 3062   | Layout 1             | `728a3243c1c0`  |
-| 3052   | Layout 1             | `728a3243c1c0`  |
-| 3045   | Layout 1             | `728a3243c1c0`  |
-| 3037   | Layout 1             | `728a3243c1c0`  |
-| 3030   | Layout 1             | `728a3243c1c0`  |
-| 3021   | Layout 1             | `728a3243c1c0`  |
-| 3012   | Layout 1             | `728a3243c1c0`  |
-| 3002   | Layout 1             | `728a3243c1c0`  |
-| 2995   | Layout 1             | `728a3243c1c0`  |
-| 2987   | Layout 1             | `728a3243c1c0`  |
-| 2978   | Layout 1             | `728a3243c1c0`  |
-| 2970   | Layout 1             | `728a3243c1c0`  |
-| 2959   | Layout 1             | `728a3243c1c0`  |
-| 2951   | Layout 1             | `728a3243c1c0`  |
-| 2942   | Layout 1             | `728a3243c1c0`  |
-| 2935   | Layout 1             | `728a3243c1c0`  |
-| 2932   | Layout 1             | `728a3243c1c0`  |
-| 2923   | Layout 1             | `728a3243c1c0`  |
-| 2919   | Layout 1             | `728a3243c1c0`  |
-| 2907   | Layout 1             | `728a3243c1c0`  |
-| 2900   | Layout 1             | `728a3243c1c0`  |
-| 2891   | Layout 1             | `728a3243c1c0`  |
-| 2882   | Layout 1             | `728a3243c1c0`  |
-| 2872   | Layout 1             | `728a3243c1c0`  |
-| 2863   | Layout 1             | `728a3243c1c0`  |
-| 2855   | Layout 1             | `728a3243c1c0`  |
-| 2849   | Layout 1             | `728a3243c1c0`  |
-| 2844   | Layout 1             | `728a3243c1c0`  |
-| 2834   | Layout 1             | `728a3243c1c0`  |
-| 2825   | Layout 1             | `728a3243c1c0`  |
-| 2819   | Layout 1             | `728a3243c1c0`  |
-| 2811   | Layout 1             | `728a3243c1c0`  |
-| 2803   | Layout 1             | `728a3243c1c0`  |
-| 2794   | Layout 1             | `728a3243c1c0`  |
-| 2783   | Layout 1             | `728a3243c1c0`  |
-| 2774   | Layout 1             | `728a3243c1c0`  |
-| 2765   | Layout 1             | `728a3243c1c0`  |
-| 2756   | Layout 1             | `728a3243c1c0`  |
-| 2750   | Layout 1             | `728a3243c1c0`  |
-| 2743   | Layout 1             | `728a3243c1c0`  |
-| 2736   | Layout 1             | `728a3243c1c0`  |
-| 2726   | Layout 1             | `728a3243c1c0`  |
-| 2717   | Layout 1             | `728a3243c1c0`  |
-| 2709   | Layout 1             | `728a3243c1c0`  |
-| 2703   | Layout 1             | `728a3243c1c0`  |
-| 2695   | Layout 1             | `728a3243c1c0`  |
-| 2684   | Layout 1             | `728a3243c1c0`  |
-| 2672   | Layout 1             | `728a3243c1c0`  |
-| 2665   | Layout 1             | `728a3243c1c0`  |
-| 2657   | Layout 1             | `728a3243c1c0`  |
-| 2649   | Layout 1             | `728a3243c1c0`  |
-| 2644   | Layout 1             | `728a3243c1c0`  |
-| 2637   | Layout 1             | `728a3243c1c0`  |
-| 2629   | Layout 1             | `728a3243c1c0`  |
-| 2619   | Layout 1             | `728a3243c1c0`  |
-| 2612   | Layout 1             | `728a3243c1c0`  |
-| 2606   | Layout 1             | `728a3243c1c0`  |
-| 2602   | Layout 1             | `728a3243c1c0`  |
-| 2601   | Layout 1             | `728a3243c1c0`  |
-| 2592   | Layout 1             | `728a3243c1c0`  |
-| 2583   | Layout 1             | `728a3243c1c0`  |
-| 2575   | Layout 1             | `728a3243c1c0`  |
-| 2567   | Layout 1             | `728a3243c1c0`  |
-| 2560   | Layout 1             | `728a3243c1c0`  |
-| 2553   | Layout 1             | `728a3243c1c0`  |
-| 2545   | Layout 1             | `728a3243c1c0`  |
-| 2538   | Layout 1             | `728a3243c1c0`  |
-| 2529   | Layout 1             | `728a3243c1c0`  |
-| 2519   | Layout 1             | `728a3243c1c0`  |
-| 2513   | Layout 1             | `728a3243c1c0`  |
-| 2510   | Layout 1             | `728a3243c1c0`  |
-| 2507   | Layout 1             | `728a3243c1c0`  |
-| 2503   | Layout 1             | `728a3243c1c0`  |
-| 2498   | Layout 1             | `728a3243c1c0`  |
-| 2492   | Layout 1             | `728a3243c1c0`  |
-| 2487   | Layout 1             | `728a3243c1c0`  |
-| 2480   | Layout 1             | `728a3243c1c0`  |
-| 2474   | Layout 1             | `728a3243c1c0`  |
-| 2468   | Layout 1             | `728a3243c1c0`  |
-| 2460   | Layout 1             | `728a3243c1c0`  |
-| 2453   | Layout 1             | `728a3243c1c0`  |
-| 2444   | Layout 1             | `728a3243c1c0`  |
-| 2438   | Layout 1             | `728a3243c1c0`  |
-| 2434   | Layout 1             | `728a3243c1c0`  |
-| 2429   | Layout 1             | `728a3243c1c0`  |
-| 2421   | Layout 1             | `728a3243c1c0`  |
-| 2414   | Layout 1             | `728a3243c1c0`  |
-| 2407   | Layout 1             | `728a3243c1c0`  |
-| 2401   | Layout 1             | `728a3243c1c0`  |
-| 2397   | Layout 1             | `728a3243c1c0`  |
-| 2393   | Layout 1             | `728a3243c1c0`  |
-| 2384   | Layout 1             | `728a3243c1c0`  |
-| 2378   | Layout 1             | `728a3243c1c0`  |
-| 2372   | Layout 1             | `728a3243c1c0`  |
-| 2358   | Layout 1             | `728a3243c1c0`  |
-| 2352   | Layout 1             | `728a3243c1c0`  |
-| 2347   | Layout 1             | `728a3243c1c0`  |
-| 2343   | Layout 1             | `728a3243c1c0`  |
-| 2335   | Layout 1             | `728a3243c1c0`  |
-| 2327   | Layout 1             | `728a3243c1c0`  |
-| 2324   | Layout 1             | `728a3243c1c0`  |
-| 2319   | Layout 1             | `728a3243c1c0`  |
-| 2313   | Layout 1             | `728a3243c1c0`  |
-| 2308   | Layout 1             | `728a3243c1c0`  |
-| 2302   | Layout 1             | `728a3243c1c0`  |
-| 2295   | Layout 1             | `728a3243c1c0`  |
-| 2290   | Layout 1             | `728a3243c1c0`  |
-| 2284   | Layout 1             | `728a3243c1c0`  |
-| 2276   | Layout 1             | `728a3243c1c0`  |
-| 2269   | Layout 1             | `728a3243c1c0`  |
-| 2259   | Layout 1             | `728a3243c1c0`  |
-| 2250   | Layout 1             | `728a3243c1c0`  |
-| 2243   | Layout 1             | `728a3243c1c0`  |
-| 2235   | Layout 1             | `728a3243c1c0`  |
-| 2229   | Layout 1             | `728a3243c1c0`  |
-| 2224   | Layout 1             | `728a3243c1c0`  |
-| 2218   | Layout 1             | `728a3243c1c0`  |
-| 2215   | Layout 1             | `728a3243c1c0`  |
-| 2207   | Layout 1             | `728a3243c1c0`  |
-| 2203   | Layout 1             | `728a3243c1c0`  |
-| 2196   | Layout 1             | `728a3243c1c0`  |
-| 2192   | Layout 1             | `728a3243c1c0`  |
-| 2189   | Layout 1             | `728a3243c1c0`  |
-| 2183   | Layout 1             | `728a3243c1c0`  |
-| 2179   | Layout 1             | `728a3243c1c0`  |
-| 2171   | Layout 1             | `728a3243c1c0`  |
-| 2163   | Layout 1             | `728a3243c1c0`  |
-| 2156   | Layout 1             | `728a3243c1c0`  |
-| 2151   | Layout 1             | `728a3243c1c0`  |
-| 2147   | Layout 1             | `728a3243c1c0`  |
-| 2142   | Layout 1             | `728a3243c1c0`  |
-| 2138   | Layout 1             | `728a3243c1c0`  |
-| 2134   | Layout 1             | `728a3243c1c0`  |
-| 2130   | Layout 1             | `728a3243c1c0`  |
-| 2122   | Layout 1             | `728a3243c1c0`  |
-| 2107   | Layout 1             | `728a3243c1c0`  |
-| 2098   | Layout 1             | `728a3243c1c0`  |
-| 2089   | Layout 1             | `728a3243c1c0`  |
-| 2081   | Layout 1             | `728a3243c1c0`  |
-| 2073   | Layout 1             | `728a3243c1c0`  |
-| 2067   | Layout 1             | `728a3243c1c0`  |
-| 2063   | Layout 1             | `728a3243c1c0`  |
-| 2059   | Layout 1             | `728a3243c1c0`  |
-| 2052   | Layout 1             | `728a3243c1c0`  |
-| 2044   | Layout 1             | `728a3243c1c0`  |
-| 2039   | Layout 1             | `728a3243c1c0`  |
-| 2032   | Layout 1             | `728a3243c1c0`  |
-| 2025   | Layout 1             | `728a3243c1c0`  |
-| 2011   | Layout 1             | `728a3243c1c0`  |
-| 2005   | Layout 1             | `728a3243c1c0`  |
-| 2000   | Layout 1             | `728a3243c1c0`  |
-| 1996   | Layout 1             | `728a3243c1c0`  |
-| 1991   | Layout 1             | `728a3243c1c0`  |
-| 1985   | Layout 1             | `728a3243c1c0`  |
-| 1980   | Layout 1             | `728a3243c1c0`  |
-| 1969   | Layout 1             | `728a3243c1c0`  |
-| 1964   | Layout 1             | `728a3243c1c0`  |
-| 1958   | Layout 1             | `728a3243c1c0`  |
-| 1950   | Layout 1             | `728a3243c1c0`  |
-| 1945   | Layout 1             | `728a3243c1c0`  |
-| 1937   | Layout 1             | `728a3243c1c0`  |
-| 1933   | Layout 1             | `728a3243c1c0`  |
-| 1927   | Layout 1             | `728a3243c1c0`  |
-| 1921   | Layout 1             | `728a3243c1c0`  |
-| 1914   | Layout 1             | `728a3243c1c0`  |
-| 1908   | Layout 1             | `728a3243c1c0`  |
-| 1897   | Layout 1             | `728a3243c1c0`  |
-| 1892   | Layout 1             | `728a3243c1c0`  |
-| 1886   | Layout 1             | `728a3243c1c0`  |
-| 1881   | Layout 1             | `728a3243c1c0`  |
-| 1871   | Layout 1             | `728a3243c1c0`  |
-| 1866   | Layout 1             | `728a3243c1c0`  |
-| 1862   | Layout 1             | `728a3243c1c0`  |
-| 1854   | Layout 1             | `728a3243c1c0`  |
-| 1846   | Layout 1             | `728a3243c1c0`  |
-| 1838   | Layout 1             | `728a3243c1c0`  |
-| 1832   | Layout 1             | `728a3243c1c0`  |
-| 1826   | Layout 1             | `728a3243c1c0`  |
-| 1822   | Layout 1             | `728a3243c1c0`  |
-| 1818   | Layout 1             | `728a3243c1c0`  |
-| 1804   | Layout 1             | `728a3243c1c0`  |
-| 1794   | Layout 1             | `728a3243c1c0`  |
-| 1790   | Layout 1             | `728a3243c1c0`  |
-| 1784   | Layout 1             | `728a3243c1c0`  |
-| 1774   | Layout 1             | `728a3243c1c0`  |
-| 1771   | Layout 1             | `728a3243c1c0`  |
-| 1762   | Layout 1             | `728a3243c1c0`  |
-| 1759   | Layout 1             | `728a3243c1c0`  |
-| 1754   | Layout 1             | `728a3243c1c0`  |
-| 1749   | Layout 1             | `728a3243c1c0`  |
-| 1743   | Layout 1             | `728a3243c1c0`  |
-| 1737   | Layout 1             | `728a3243c1c0`  |
-| 1731   | Layout 1             | `728a3243c1c0`  |
-| 1725   | Layout 1             | `728a3243c1c0`  |
-| 1717   | Layout 1             | `728a3243c1c0`  |
-| 1710   | Layout 1             | `728a3243c1c0`  |
-| 1704   | Layout 1             | `728a3243c1c0`  |
-| 1698   | Layout 1             | `728a3243c1c0`  |
-| 1690   | Layout 1             | `728a3243c1c0`  |
-| 1685   | Layout 1             | `728a3243c1c0`  |
-| 1680   | Layout 1             | `728a3243c1c0`  |
-| 1674   | No documented layout | `728a3243c1c0`  |
-| 1668   | No documented layout | `728a3243c1c0`  |
-| 1659   | No documented layout | `728a3243c1c0`  |
-| 1649   | No documented layout | `728a3243c1c0`  |
-| 1642   | No documented layout | `728a3243c1c0`  |
-| 1636   | No documented layout | `728a3243c1c0`  |
-| 1628   | No documented layout | `728a3243c1c0`  |
-| 1622   | No documented layout | `728a3243c1c0`  |
-| 1614   | No documented layout | `728a3243c1c0`  |
-| 1608   | No documented layout | `728a3243c1c0`  |
-| 1602   | No documented layout | `728a3243c1c0`  |
-| 1598   | No documented layout | `728a3243c1c0`  |
-| 1594   | No documented layout | `728a3243c1c0`  |
-| 1590   | No documented layout | `728a3243c1c0`  |
-| 1587   | No documented layout | `728a3243c1c0`  |
-| 1584   | No documented layout | `728a3243c1c0`  |
-| 1579   | No documented layout | `728a3243c1c0`  |
-| 1572   | No documented layout | `728a3243c1c0`  |
-| 1565   | No documented layout | `728a3243c1c0`  |
-| 1559   | No documented layout | `728a3243c1c0`  |
-| 1554   | No documented layout | `728a3243c1c0`  |
-| 1547   | No documented layout | `728a3243c1c0`  |
-| 1537   | No documented layout | `728a3243c1c0`  |
-| 1529   | No documented layout | `728a3243c1c0`  |
-| 1524   | No documented layout | `728a3243c1c0`  |
-| 1519   | No documented layout | `728a3243c1c0`  |
-| 1509   | No documented layout | `728a3243c1c0`  |
-| 1506   | No documented layout | `728a3243c1c0`  |
-| 1504   | No documented layout | `728a3243c1c0`  |
-| 1500   | No documented layout | `728a3243c1c0`  |
-| 1493   | No documented layout | `728a3243c1c0`  |
-| 1489   | No documented layout | `728a3243c1c0`  |
-| 1485   | No documented layout | `728a3243c1c0`  |
-| 1481   | No documented layout | `728a3243c1c0`  |
-| 1474   | No documented layout | `728a3243c1c0`  |
-| 1466   | No documented layout | `728a3243c1c0`  |
-| 1462   | No documented layout | `728a3243c1c0`  |
-| 1459   | No documented layout | `728a3243c1c0`  |
-| 1453   | No documented layout | `728a3243c1c0`  |
-| 1450   | No documented layout | `728a3243c1c0`  |
-| 1445   | No documented layout | `728a3243c1c0`  |
-| 1439   | No documented layout | `728a3243c1c0`  |
-| 1433   | No documented layout | `728a3243c1c0`  |
-| 1430   | No documented layout | `728a3243c1c0`  |
-| 1426   | No documented layout | `728a3243c1c0`  |
-| 1421   | No documented layout | `728a3243c1c0`  |
-| 1417   | No documented layout | `728a3243c1c0`  |
-| 1416   | No documented layout | `728a3243c1c0`  |
-| 1409   | No documented layout | `728a3243c1c0`  |
-| 1405   | No documented layout | `728a3243c1c0`  |
-| 1401   | No documented layout | `728a3243c1c0`  |
-| 1396   | No documented layout | `728a3243c1c0`  |
-| 1391   | No documented layout | `728a3243c1c0`  |
-| 1390   | No documented layout | `728a3243c1c0`  |
-| 1386   | No documented layout | `728a3243c1c0`  |
-| 1381   | No documented layout | `728a3243c1c0`  |
-| 1379   | No documented layout | `728a3243c1c0`  |
-| 1372   | No documented layout | `728a3243c1c0`  |
-| 1366   | No documented layout | `728a3243c1c0`  |
-| 1364   | No documented layout | `728a3243c1c0`  |
-| 1363   | No documented layout | `728a3243c1c0`  |
-| 1360   | No documented layout | `728a3243c1c0`  |
-| 1358   | No documented layout | `728a3243c1c0`  |
-| 1355   | No documented layout | `728a3243c1c0`  |
-| 1351   | No documented layout | `728a3243c1c0`  |
-| 1348   | No documented layout | `728a3243c1c0`  |
-| 1346   | No documented layout | `728a3243c1c0`  |
-| 1341   | No documented layout | `728a3243c1c0`  |
-| 1340   | No documented layout | `728a3243c1c0`  |
-| 1338   | No documented layout | `728a3243c1c0`  |
-| 1335   | No documented layout | `728a3243c1c0`  |
-| 1333   | No documented layout | `728a3243c1c0`  |
-| 1329   | No documented layout | `728a3243c1c0`  |
-| 1327   | No documented layout | `728a3243c1c0`  |
-| 1324   | No documented layout | `728a3243c1c0`  |
-| 1321   | No documented layout | `728a3243c1c0`  |
-| 1319   | No documented layout | `728a3243c1c0`  |
-| 1318   | No documented layout | `728a3243c1c0`  |
-| 1316   | No documented layout | `728a3243c1c0`  |
-| 1313   | No documented layout | `728a3243c1c0`  |
-| 1311   | No documented layout | `728a3243c1c0`  |
-| 1309   | No documented layout | `728a3243c1c0`  |
-| 1304   | No documented layout | `728a3243c1c0`  |
-| 1292   | No documented layout | `728a3243c1c0`  |
-| 1286   | No file              | `728a3243c1c0`  |
-| 1280   | No file              | `728a3243c1c0`  |
-| 1276   | No file              | `728a3243c1c0`  |
-| 1267   | No file              | `728a3243c1c0`  |
-| 1261   | No file              | `728a3243c1c0`  |
-| 1256   | No file              | `728a3243c1c0`  |
-| 1250   | No file              | `728a3243c1c0`  |
-| 1246   | No file              | `728a3243c1c0`  |
-| 1239   | No file              | `728a3243c1c0`  |
-| 1230   | No file              | `728a3243c1c0`  |
-| 1226   | No file              | `728a3243c1c0`  |
-| 1220   | No file              | `728a3243c1c0`  |
-| 1217   | No file              | `728a3243c1c0`  |
-| 1211   | No file              | `728a3243c1c0`  |
-| 1210   | No file              | `728a3243c1c0`  |
-| 1208   | No file              | `728a3243c1c0`  |
-| 1203   | No file              | `728a3243c1c0`  |
-| 1197   | No file              | `728a3243c1c0`  |
-| 1194   | No file              | `728a3243c1c0`  |
-| 1192   | No file              | `728a3243c1c0`  |
-| 1187   | No file              | `728a3243c1c0`  |
-| 1183   | No file              | `728a3243c1c0`  |
-| 1177   | No file              | `728a3243c1c0`  |
-| 1173   | No file              | `728a3243c1c0`  |
-| 1167   | No file              | `728a3243c1c0`  |
-| 1164   | No file              | `728a3243c1c0`  |
-| 1156   | No file              | `728a3243c1c0`  |
-| 1149   | No file              | `728a3243c1c0`  |
-| 1144   | No file              | `728a3243c1c0`  |
-| 1137   | No file              | `728a3243c1c0`  |
-| 1132   | No file              | `728a3243c1c0`  |
-| 1127   | No file              | `728a3243c1c0`  |
-| 1122   | No file              | `728a3243c1c0`  |
-| 1118   | No file              | `728a3243c1c0`  |
-| 1114   | No file              | `728a3243c1c0`  |
-| 1109   | No file              | `728a3243c1c0`  |
-| 1102   | No file              | `728a3243c1c0`  |
-| 1096   | No file              | `728a3243c1c0`  |
-| 1088   | No file              | `728a3243c1c0`  |
-| 1081   | No file              | `728a3243c1c0`  |
-| 1076   | No file              | `728a3243c1c0`  |
-| 1069   | No file              | `728a3243c1c0`  |
-| 1064   | No file              | `728a3243c1c0`  |
-| 1058   | No file              | `728a3243c1c0`  |
-| 1051   | No file              | `728a3243c1c0`  |
-| 1044   | No file              | `728a3243c1c0`  |
-| 1036   | No file              | `728a3243c1c0`  |
-| 1026   | No file              | `728a3243c1c0`  |
-| 1016   | No file              | `728a3243c1c0`  |
-| 1009   | No file              | `728a3243c1c0`  |
-| 1005   | No file              | `728a3243c1c0`  |
-| 1000   | No file              | `728a3243c1c0`  |
-| 998    | No file              | `728a3243c1c0`  |
-| 990    | No file              | `728a3243c1c0`  |
-| 979    | No file              | `728a3243c1c0`  |
-| 972    | No file              | `728a3243c1c0`  |
-| 963    | No file              | `728a3243c1c0`  |
-| 955    | No file              | `728a3243c1c0`  |
-| 946    | No file              | `728a3243c1c0`  |
-| 938    | No file              | `728a3243c1c0`  |
-| 927    | No file              | `728a3243c1c0`  |
-| 911    | No file              | `728a3243c1c0`  |
-| 904    | No file              | `728a3243c1c0`  |
-| 899    | No file              | `728a3243c1c0`  |
-| 894    | No file              | `728a3243c1c0`  |
-| 885    | No file              | `728a3243c1c0`  |
-| 879    | No file              | `728a3243c1c0`  |
-| 872    | No file              | `728a3243c1c0`  |
-| 864    | No file              | `728a3243c1c0`  |
-| 855    | No file              | `728a3243c1c0`  |
-| 853    | No file              | `728a3243c1c0`  |
-| 845    | No file              | `728a3243c1c0`  |
-| 837    | No file              | `728a3243c1c0`  |
-| 829    | No file              | `728a3243c1c0`  |
-| 822    | No file              | `728a3243c1c0`  |
-| 814    | No file              | `728a3243c1c0`  |
-| 805    | No file              | `728a3243c1c0`  |
-| 794    | No file              | `728a3243c1c0`  |
-| 787    | No file              | `728a3243c1c0`  |
-| 780    | No file              | `728a3243c1c0`  |
-| 771    | No file              | `728a3243c1c0`  |
-| 760    | No file              | `728a3243c1c0`  |
-| 748    | No file              | `728a3243c1c0`  |
-| 741    | No file              | `728a3243c1c0`  |
-| 736    | No file              | `728a3243c1c0`  |
-| 731    | No file              | `728a3243c1c0`  |
-| 723    | No file              | `728a3243c1c0`  |
-| 711    | No file              | `728a3243c1c0`  |
-| 707    | No file              | `728a3243c1c0`  |
-| 697    | No file              | `728a3243c1c0`  |
-| 689    | No file              | `728a3243c1c0`  |
-| 683    | No file              | `728a3243c1c0`  |
-| 678    | No file              | `728a3243c1c0`  |
-| 670    | No file              | `728a3243c1c0`  |
-| 661    | No file              | `728a3243c1c0`  |
-| 656    | No file              | `728a3243c1c0`  |
-| 652    | No file              | `728a3243c1c0`  |
-| 643    | No file              | `728a3243c1c0`  |
-| 637    | No file              | `728a3243c1c0`  |
-| 630    | No file              | `728a3243c1c0`  |
-| 627    | No file              | `728a3243c1c0`  |
-| 621    | No file              | `728a3243c1c0`  |
-| 617    | No file              | `728a3243c1c0`  |
-| 615    | No file              | `728a3243c1c0`  |
-| 606    | No file              | `728a3243c1c0`  |
-| 599    | No file              | `728a3243c1c0`  |
-| 592    | No file              | `728a3243c1c0`  |
-| 586    | No file              | `728a3243c1c0`  |
-| 577    | No file              | `728a3243c1c0`  |
-| 569    | No file              | `728a3243c1c0`  |
-| 561    | No file              | `728a3243c1c0`  |
-| 554    | No file              | `728a3243c1c0`  |
-| 542    | No file              | `728a3243c1c0`  |
-| 532    | No file              | `728a3243c1c0`  |
-| 531    | No file              | `728a3243c1c0`  |
-| 526    | No file              | `728a3243c1c0`  |
-| 521    | No file              | `728a3243c1c0`  |
-| 517    | No file              | `728a3243c1c0`  |
-| 510    | No file              | `728a3243c1c0`  |
-| 508    | No file              | `728a3243c1c0`  |
-| 504    | No file              | `728a3243c1c0`  |
-| 497    | No file              | `728a3243c1c0`  |
-| 491    | No file              | `728a3243c1c0`  |
-| 485    | No file              | `728a3243c1c0`  |
-| 478    | No file              | `728a3243c1c0`  |
-| 472    | No file              | `728a3243c1c0`  |
-| 466    | No file              | `728a3243c1c0`  |
-| 457    | No file              | `728a3243c1c0`  |
-| 452    | No file              | `728a3243c1c0`  |
-| 449    | No file              | `728a3243c1c0`  |
-| 435    | No file              | `728a3243c1c0`  |
+| 3561   | Layout 4             | `431b98afefa9`  |
+| 3537   | Layout 4             | `431b98afefa9`  |
+| 3483   | Layout 4             | `431b98afefa9`  |
+| 3482   | Layout 4             | `431b98afefa9`  |
+| 3474   | Layout 4             | `431b98afefa9`  |
+| 3473   | Layout 4             | `431b98afefa9`  |
+| 3464   | Layout 4             | `431b98afefa9`  |
+| 3458   | Layout 4             | `431b98afefa9`  |
+| 3454   | Layout 4             | `431b98afefa9`  |
+| 3444   | Layout 4             | `431b98afefa9`  |
+| 3435   | Layout 4             | `431b98afefa9`  |
+| 3426   | Layout 4             | `431b98afefa9`  |
+| 3418   | Layout 4             | `431b98afefa9`  |
+| 3412   | Layout 4             | `431b98afefa9`  |
+| 3402   | Layout 4             | `431b98afefa9`  |
+| 3396   | Layout 4             | `431b98afefa9`  |
+| 3387   | Layout 4             | `431b98afefa9`  |
+| 3381   | Layout 4             | `431b98afefa9`  |
+| 3373   | Layout 4             | `431b98afefa9`  |
+| 3364   | Layout 4             | `431b98afefa9`  |
+| 3356   | Layout 4             | `431b98afefa9`  |
+| 3349   | Layout 4             | `431b98afefa9`  |
+| 3342   | Layout 4             | `431b98afefa9`  |
+| 3335   | Layout 4             | `431b98afefa9`  |
+| 3326   | Layout 4             | `431b98afefa9`  |
+| 3321   | Layout 4             | `431b98afefa9`  |
+| 3314   | Layout 4             | `431b98afefa9`  |
+| 3303   | Layout 4             | `431b98afefa9`  |
+| 3302   | Layout 4             | `431b98afefa9`  |
+| 3293   | Layout 4             | `431b98afefa9`  |
+| 3283   | Layout 4             | `431b98afefa9`  |
+| 3275   | Layout 4             | `431b98afefa9`  |
+| 3267   | Layout 4             | `431b98afefa9`  |
+| 3258   | Layout 4             | `431b98afefa9`  |
+| 3251   | Layout 4             | `431b98afefa9`  |
+| 3242   | Layout 4             | `431b98afefa9`  |
+| 3235   | Layout 4             | `431b98afefa9`  |
+| 3229   | Layout 4             | `431b98afefa9`  |
+| 3212   | Layout 4             | `431b98afefa9`  |
+| 3203   | Layout 4             | `431b98afefa9`  |
+| 3193   | Layout 4             | `431b98afefa9`  |
+| 3186   | Layout 4             | `431b98afefa9`  |
+| 3177   | Layout 4             | `431b98afefa9`  |
+| 3169   | Layout 4             | `431b98afefa9`  |
+| 3158   | Layout 4             | `431b98afefa9`  |
+| 3151   | Layout 4             | `431b98afefa9`  |
+| 3144   | Layout 4             | `431b98afefa9`  |
+| 3133   | Layout 4             | `431b98afefa9`  |
+| 3125   | Layout 4             | `431b98afefa9`  |
+| 3118   | Layout 4             | `431b98afefa9`  |
+| 3111   | Layout 4             | `431b98afefa9`  |
+| 3103   | Layout 4             | `431b98afefa9`  |
+| 3095   | Layout 4             | `431b98afefa9`  |
+| 3086   | Layout 4             | `431b98afefa9`  |
+| 3072   | Layout 4             | `431b98afefa9`  |
+| 3062   | Layout 4             | `431b98afefa9`  |
+| 3052   | Layout 4             | `431b98afefa9`  |
+| 3045   | Layout 4             | `431b98afefa9`  |
+| 3037   | Layout 4             | `431b98afefa9`  |
+| 3030   | Layout 4             | `431b98afefa9`  |
+| 3021   | Layout 4             | `431b98afefa9`  |
+| 3012   | Layout 4             | `431b98afefa9`  |
+| 3002   | Layout 4             | `431b98afefa9`  |
+| 2995   | Layout 4             | `431b98afefa9`  |
+| 2987   | Layout 4             | `431b98afefa9`  |
+| 2978   | Layout 4             | `431b98afefa9`  |
+| 2970   | Layout 4             | `431b98afefa9`  |
+| 2959   | Layout 4             | `431b98afefa9`  |
+| 2951   | Layout 4             | `431b98afefa9`  |
+| 2942   | Layout 4             | `431b98afefa9`  |
+| 2935   | Layout 4             | `431b98afefa9`  |
+| 2932   | Layout 4             | `431b98afefa9`  |
+| 2923   | Layout 4             | `431b98afefa9`  |
+| 2919   | Layout 4             | `431b98afefa9`  |
+| 2907   | Layout 4             | `431b98afefa9`  |
+| 2900   | Layout 4             | `431b98afefa9`  |
+| 2891   | Layout 4             | `431b98afefa9`  |
+| 2882   | Layout 4             | `431b98afefa9`  |
+| 2872   | Layout 4             | `431b98afefa9`  |
+| 2863   | Layout 4             | `431b98afefa9`  |
+| 2855   | Layout 4             | `431b98afefa9`  |
+| 2849   | Layout 4             | `431b98afefa9`  |
+| 2844   | Layout 4             | `431b98afefa9`  |
+| 2834   | Layout 4             | `431b98afefa9`  |
+| 2825   | Layout 4             | `431b98afefa9`  |
+| 2819   | Layout 4             | `431b98afefa9`  |
+| 2811   | Layout 4             | `431b98afefa9`  |
+| 2803   | Layout 4             | `431b98afefa9`  |
+| 2794   | Layout 4             | `431b98afefa9`  |
+| 2783   | Layout 4             | `431b98afefa9`  |
+| 2774   | Layout 4             | `431b98afefa9`  |
+| 2765   | Layout 4             | `431b98afefa9`  |
+| 2756   | Layout 4             | `431b98afefa9`  |
+| 2750   | Layout 4             | `431b98afefa9`  |
+| 2743   | Layout 4             | `431b98afefa9`  |
+| 2736   | Layout 4             | `431b98afefa9`  |
+| 2726   | Layout 4             | `431b98afefa9`  |
+| 2717   | Layout 4             | `431b98afefa9`  |
+| 2709   | Layout 4             | `431b98afefa9`  |
+| 2703   | Layout 4             | `431b98afefa9`  |
+| 2695   | Layout 4             | `431b98afefa9`  |
+| 2684   | Layout 4             | `431b98afefa9`  |
+| 2672   | Layout 4             | `431b98afefa9`  |
+| 2665   | Layout 4             | `431b98afefa9`  |
+| 2657   | Layout 4             | `431b98afefa9`  |
+| 2649   | Layout 4             | `431b98afefa9`  |
+| 2644   | Layout 4             | `431b98afefa9`  |
+| 2637   | Layout 4             | `431b98afefa9`  |
+| 2629   | Layout 4             | `431b98afefa9`  |
+| 2619   | Layout 4             | `431b98afefa9`  |
+| 2612   | Layout 4             | `431b98afefa9`  |
+| 2606   | Layout 4             | `431b98afefa9`  |
+| 2602   | Layout 4             | `431b98afefa9`  |
+| 2601   | Layout 4             | `431b98afefa9`  |
+| 2592   | Layout 4             | `431b98afefa9`  |
+| 2583   | Layout 4             | `431b98afefa9`  |
+| 2575   | Layout 4             | `431b98afefa9`  |
+| 2567   | Layout 4             | `431b98afefa9`  |
+| 2560   | Layout 4             | `431b98afefa9`  |
+| 2553   | Layout 4             | `431b98afefa9`  |
+| 2545   | Layout 4             | `431b98afefa9`  |
+| 2538   | Layout 4             | `431b98afefa9`  |
+| 2529   | Layout 4             | `431b98afefa9`  |
+| 2519   | Layout 4             | `431b98afefa9`  |
+| 2513   | Layout 4             | `431b98afefa9`  |
+| 2510   | Layout 4             | `431b98afefa9`  |
+| 2507   | Layout 4             | `431b98afefa9`  |
+| 2503   | Layout 4             | `431b98afefa9`  |
+| 2498   | Layout 4             | `431b98afefa9`  |
+| 2492   | Layout 4             | `431b98afefa9`  |
+| 2487   | Layout 4             | `431b98afefa9`  |
+| 2480   | Layout 4             | `431b98afefa9`  |
+| 2474   | Layout 4             | `431b98afefa9`  |
+| 2468   | Layout 4             | `431b98afefa9`  |
+| 2460   | Layout 4             | `431b98afefa9`  |
+| 2453   | Layout 4             | `431b98afefa9`  |
+| 2444   | Layout 4             | `431b98afefa9`  |
+| 2438   | Layout 4             | `431b98afefa9`  |
+| 2434   | Layout 4             | `431b98afefa9`  |
+| 2429   | Layout 4             | `431b98afefa9`  |
+| 2421   | Layout 4             | `431b98afefa9`  |
+| 2414   | Layout 4             | `431b98afefa9`  |
+| 2407   | Layout 4             | `431b98afefa9`  |
+| 2401   | Layout 4             | `431b98afefa9`  |
+| 2397   | Layout 4             | `431b98afefa9`  |
+| 2393   | Layout 4             | `431b98afefa9`  |
+| 2384   | Layout 4             | `431b98afefa9`  |
+| 2378   | Layout 4             | `431b98afefa9`  |
+| 2372   | Layout 4             | `431b98afefa9`  |
+| 2358   | Layout 4             | `431b98afefa9`  |
+| 2352   | Layout 4             | `431b98afefa9`  |
+| 2347   | Layout 4             | `431b98afefa9`  |
+| 2343   | Layout 4             | `431b98afefa9`  |
+| 2335   | Layout 4             | `431b98afefa9`  |
+| 2327   | Layout 4             | `431b98afefa9`  |
+| 2324   | Layout 4             | `431b98afefa9`  |
+| 2319   | Layout 4             | `431b98afefa9`  |
+| 2313   | Layout 4             | `431b98afefa9`  |
+| 2308   | Layout 4             | `431b98afefa9`  |
+| 2302   | Layout 4             | `431b98afefa9`  |
+| 2295   | Layout 4             | `431b98afefa9`  |
+| 2290   | Layout 4             | `431b98afefa9`  |
+| 2284   | Layout 4             | `431b98afefa9`  |
+| 2276   | Layout 4             | `431b98afefa9`  |
+| 2269   | Layout 4             | `431b98afefa9`  |
+| 2259   | Layout 4             | `431b98afefa9`  |
+| 2250   | Layout 4             | `431b98afefa9`  |
+| 2243   | Layout 4             | `431b98afefa9`  |
+| 2235   | Layout 4             | `431b98afefa9`  |
+| 2229   | Layout 4             | `431b98afefa9`  |
+| 2224   | Layout 4             | `431b98afefa9`  |
+| 2218   | Layout 4             | `431b98afefa9`  |
+| 2215   | Layout 4             | `431b98afefa9`  |
+| 2207   | Layout 4             | `431b98afefa9`  |
+| 2203   | Layout 4             | `431b98afefa9`  |
+| 2196   | Layout 4             | `431b98afefa9`  |
+| 2192   | Layout 4             | `431b98afefa9`  |
+| 2189   | Layout 4             | `431b98afefa9`  |
+| 2183   | Layout 4             | `431b98afefa9`  |
+| 2179   | Layout 4             | `431b98afefa9`  |
+| 2171   | Layout 4             | `431b98afefa9`  |
+| 2163   | Layout 4             | `431b98afefa9`  |
+| 2156   | Layout 4             | `431b98afefa9`  |
+| 2151   | Layout 4             | `431b98afefa9`  |
+| 2147   | Layout 4             | `431b98afefa9`  |
+| 2142   | Layout 4             | `431b98afefa9`  |
+| 2138   | Layout 4             | `431b98afefa9`  |
+| 2134   | Layout 4             | `431b98afefa9`  |
+| 2130   | Layout 4             | `431b98afefa9`  |
+| 2122   | Layout 4             | `431b98afefa9`  |
+| 2107   | Layout 4             | `431b98afefa9`  |
+| 2098   | Layout 4             | `431b98afefa9`  |
+| 2089   | Layout 4             | `431b98afefa9`  |
+| 2081   | Layout 4             | `431b98afefa9`  |
+| 2073   | Layout 4             | `431b98afefa9`  |
+| 2067   | Layout 4             | `431b98afefa9`  |
+| 2063   | Layout 4             | `431b98afefa9`  |
+| 2059   | Layout 4             | `431b98afefa9`  |
+| 2052   | Layout 4             | `431b98afefa9`  |
+| 2044   | Layout 4             | `431b98afefa9`  |
+| 2039   | Layout 4             | `431b98afefa9`  |
+| 2032   | Layout 4             | `431b98afefa9`  |
+| 2025   | Layout 4             | `431b98afefa9`  |
+| 2011   | Layout 4             | `431b98afefa9`  |
+| 2005   | Layout 4             | `431b98afefa9`  |
+| 2000   | Layout 4             | `431b98afefa9`  |
+| 1996   | Layout 4             | `431b98afefa9`  |
+| 1991   | Layout 4             | `431b98afefa9`  |
+| 1985   | Layout 4             | `431b98afefa9`  |
+| 1980   | Layout 4             | `431b98afefa9`  |
+| 1969   | Layout 4             | `431b98afefa9`  |
+| 1964   | Layout 4             | `431b98afefa9`  |
+| 1958   | Layout 4             | `431b98afefa9`  |
+| 1950   | Layout 4             | `431b98afefa9`  |
+| 1945   | Layout 4             | `431b98afefa9`  |
+| 1937   | Layout 4             | `431b98afefa9`  |
+| 1933   | Layout 4             | `431b98afefa9`  |
+| 1927   | Layout 4             | `431b98afefa9`  |
+| 1921   | Layout 4             | `431b98afefa9`  |
+| 1914   | Layout 4             | `431b98afefa9`  |
+| 1908   | Layout 4             | `431b98afefa9`  |
+| 1897   | Layout 4             | `431b98afefa9`  |
+| 1892   | Layout 4             | `431b98afefa9`  |
+| 1886   | Layout 4             | `431b98afefa9`  |
+| 1881   | Layout 4             | `431b98afefa9`  |
+| 1871   | Layout 4             | `431b98afefa9`  |
+| 1866   | Layout 4             | `431b98afefa9`  |
+| 1862   | Layout 4             | `431b98afefa9`  |
+| 1854   | Layout 4             | `431b98afefa9`  |
+| 1846   | Layout 4             | `431b98afefa9`  |
+| 1838   | Layout 4             | `431b98afefa9`  |
+| 1832   | Layout 4             | `431b98afefa9`  |
+| 1826   | Layout 4             | `431b98afefa9`  |
+| 1822   | Layout 4             | `431b98afefa9`  |
+| 1818   | Layout 4             | `431b98afefa9`  |
+| 1804   | Layout 4             | `431b98afefa9`  |
+| 1794   | Layout 4             | `431b98afefa9`  |
+| 1790   | Layout 4             | `431b98afefa9`  |
+| 1784   | Layout 4             | `431b98afefa9`  |
+| 1774   | Layout 4             | `431b98afefa9`  |
+| 1771   | Layout 4             | `431b98afefa9`  |
+| 1762   | Layout 4             | `431b98afefa9`  |
+| 1759   | Layout 4             | `431b98afefa9`  |
+| 1754   | Layout 4             | `431b98afefa9`  |
+| 1749   | Layout 4             | `431b98afefa9`  |
+| 1743   | Layout 4             | `431b98afefa9`  |
+| 1737   | Layout 4             | `431b98afefa9`  |
+| 1731   | Layout 4             | `431b98afefa9`  |
+| 1725   | Layout 4             | `431b98afefa9`  |
+| 1717   | Layout 4             | `431b98afefa9`  |
+| 1710   | Layout 4             | `431b98afefa9`  |
+| 1704   | Layout 4             | `431b98afefa9`  |
+| 1698   | Layout 4             | `431b98afefa9`  |
+| 1690   | Layout 4             | `431b98afefa9`  |
+| 1685   | Layout 4             | `431b98afefa9`  |
+| 1680   | Layout 4             | `431b98afefa9`  |
+| 1674   | Layout 3             | `431b98afefa9`  |
+| 1668   | Layout 3             | `431b98afefa9`  |
+| 1659   | Layout 3             | `431b98afefa9`  |
+| 1649   | Layout 3             | `431b98afefa9`  |
+| 1642   | Layout 3             | `431b98afefa9`  |
+| 1636   | Layout 3             | `431b98afefa9`  |
+| 1628   | Layout 3             | `431b98afefa9`  |
+| 1622   | Layout 3             | `431b98afefa9`  |
+| 1614   | Layout 3             | `431b98afefa9`  |
+| 1608   | Layout 3             | `431b98afefa9`  |
+| 1602   | Layout 3             | `431b98afefa9`  |
+| 1598   | Layout 3             | `431b98afefa9`  |
+| 1594   | Layout 3             | `431b98afefa9`  |
+| 1590   | Layout 3             | `431b98afefa9`  |
+| 1587   | Layout 3             | `431b98afefa9`  |
+| 1584   | Layout 3             | `431b98afefa9`  |
+| 1579   | Layout 3             | `431b98afefa9`  |
+| 1572   | Layout 3             | `431b98afefa9`  |
+| 1565   | Layout 3             | `431b98afefa9`  |
+| 1559   | Layout 3             | `431b98afefa9`  |
+| 1554   | Layout 3             | `431b98afefa9`  |
+| 1547   | Layout 3             | `431b98afefa9`  |
+| 1537   | Layout 3             | `431b98afefa9`  |
+| 1529   | Layout 3             | `431b98afefa9`  |
+| 1524   | Layout 3             | `431b98afefa9`  |
+| 1519   | Layout 3             | `431b98afefa9`  |
+| 1509   | Layout 3             | `431b98afefa9`  |
+| 1506   | Layout 3             | `431b98afefa9`  |
+| 1504   | Layout 3             | `431b98afefa9`  |
+| 1500   | Layout 3             | `431b98afefa9`  |
+| 1493   | Layout 3             | `431b98afefa9`  |
+| 1489   | Layout 2             | `431b98afefa9`  |
+| 1485   | Layout 2             | `431b98afefa9`  |
+| 1481   | Layout 2             | `431b98afefa9`  |
+| 1474   | Layout 2             | `431b98afefa9`  |
+| 1466   | Layout 2             | `431b98afefa9`  |
+| 1462   | Layout 2             | `431b98afefa9`  |
+| 1459   | Layout 2             | `431b98afefa9`  |
+| 1453   | Layout 2             | `431b98afefa9`  |
+| 1450   | Layout 2             | `431b98afefa9`  |
+| 1445   | Layout 2             | `431b98afefa9`  |
+| 1439   | Layout 2             | `431b98afefa9`  |
+| 1433   | Layout 2             | `431b98afefa9`  |
+| 1430   | Layout 2             | `431b98afefa9`  |
+| 1426   | Layout 2             | `431b98afefa9`  |
+| 1421   | No documented layout | `431b98afefa9`  |
+| 1417   | Layout 1             | `431b98afefa9`  |
+| 1416   | Layout 1             | `431b98afefa9`  |
+| 1409   | Layout 1             | `431b98afefa9`  |
+| 1405   | Layout 1             | `431b98afefa9`  |
+| 1401   | Layout 1             | `431b98afefa9`  |
+| 1396   | Layout 1             | `431b98afefa9`  |
+| 1391   | Layout 1             | `431b98afefa9`  |
+| 1390   | Layout 1             | `431b98afefa9`  |
+| 1386   | Layout 1             | `431b98afefa9`  |
+| 1381   | Layout 1             | `431b98afefa9`  |
+| 1379   | Layout 1             | `431b98afefa9`  |
+| 1372   | Layout 1             | `431b98afefa9`  |
+| 1366   | Layout 1             | `431b98afefa9`  |
+| 1364   | Layout 1             | `431b98afefa9`  |
+| 1363   | Layout 1             | `431b98afefa9`  |
+| 1360   | Layout 1             | `431b98afefa9`  |
+| 1358   | Layout 1             | `431b98afefa9`  |
+| 1355   | Layout 1             | `431b98afefa9`  |
+| 1351   | Layout 1             | `431b98afefa9`  |
+| 1348   | Layout 1             | `431b98afefa9`  |
+| 1346   | Layout 1             | `431b98afefa9`  |
+| 1341   | Layout 1             | `431b98afefa9`  |
+| 1340   | Layout 1             | `431b98afefa9`  |
+| 1338   | Layout 1             | `431b98afefa9`  |
+| 1335   | Layout 1             | `431b98afefa9`  |
+| 1333   | Layout 1             | `431b98afefa9`  |
+| 1329   | Layout 1             | `431b98afefa9`  |
+| 1327   | Layout 1             | `431b98afefa9`  |
+| 1324   | Layout 1             | `431b98afefa9`  |
+| 1321   | Layout 1             | `431b98afefa9`  |
+| 1319   | Layout 1             | `431b98afefa9`  |
+| 1318   | Layout 1             | `431b98afefa9`  |
+| 1316   | Layout 1             | `431b98afefa9`  |
+| 1313   | Layout 1             | `431b98afefa9`  |
+| 1311   | Layout 1             | `431b98afefa9`  |
+| 1309   | Layout 1             | `431b98afefa9`  |
+| 1304   | Layout 1             | `431b98afefa9`  |
+| 1292   | Layout 1             | `431b98afefa9`  |
+| 1286   | No file              | `431b98afefa9`  |
+| 1280   | No file              | `431b98afefa9`  |
+| 1276   | No file              | `431b98afefa9`  |
+| 1267   | No file              | `431b98afefa9`  |
+| 1261   | No file              | `431b98afefa9`  |
+| 1256   | No file              | `431b98afefa9`  |
+| 1250   | No file              | `431b98afefa9`  |
+| 1246   | No file              | `431b98afefa9`  |
+| 1239   | No file              | `431b98afefa9`  |
+| 1230   | No file              | `431b98afefa9`  |
+| 1226   | No file              | `431b98afefa9`  |
+| 1220   | No file              | `431b98afefa9`  |
+| 1217   | No file              | `431b98afefa9`  |
+| 1211   | No file              | `431b98afefa9`  |
+| 1210   | No file              | `431b98afefa9`  |
+| 1208   | No file              | `431b98afefa9`  |
+| 1203   | No file              | `431b98afefa9`  |
+| 1197   | No file              | `431b98afefa9`  |
+| 1194   | No file              | `431b98afefa9`  |
+| 1192   | No file              | `431b98afefa9`  |
+| 1187   | No file              | `431b98afefa9`  |
+| 1183   | No file              | `431b98afefa9`  |
+| 1177   | No file              | `431b98afefa9`  |
+| 1173   | No file              | `431b98afefa9`  |
+| 1167   | No file              | `431b98afefa9`  |
+| 1164   | No file              | `431b98afefa9`  |
+| 1156   | No file              | `431b98afefa9`  |
+| 1149   | No file              | `431b98afefa9`  |
+| 1144   | No file              | `431b98afefa9`  |
+| 1137   | No file              | `431b98afefa9`  |
+| 1132   | No file              | `431b98afefa9`  |
+| 1127   | No file              | `431b98afefa9`  |
+| 1122   | No file              | `431b98afefa9`  |
+| 1118   | No file              | `431b98afefa9`  |
+| 1114   | No file              | `431b98afefa9`  |
+| 1109   | No file              | `431b98afefa9`  |
+| 1102   | No file              | `431b98afefa9`  |
+| 1096   | No file              | `431b98afefa9`  |
+| 1088   | No file              | `431b98afefa9`  |
+| 1081   | No file              | `431b98afefa9`  |
+| 1076   | No file              | `431b98afefa9`  |
+| 1069   | No file              | `431b98afefa9`  |
+| 1064   | No file              | `431b98afefa9`  |
+| 1058   | No file              | `431b98afefa9`  |
+| 1051   | No file              | `431b98afefa9`  |
+| 1044   | No file              | `431b98afefa9`  |
+| 1036   | No file              | `431b98afefa9`  |
+| 1026   | No file              | `431b98afefa9`  |
+| 1016   | No file              | `431b98afefa9`  |
+| 1009   | No file              | `431b98afefa9`  |
+| 1005   | No file              | `431b98afefa9`  |
+| 1000   | No file              | `431b98afefa9`  |
+| 998    | No file              | `431b98afefa9`  |
+| 990    | No file              | `431b98afefa9`  |
+| 979    | No file              | `431b98afefa9`  |
+| 972    | No file              | `431b98afefa9`  |
+| 963    | No file              | `431b98afefa9`  |
+| 955    | No file              | `431b98afefa9`  |
+| 946    | No file              | `431b98afefa9`  |
+| 938    | No file              | `431b98afefa9`  |
+| 927    | No file              | `431b98afefa9`  |
+| 911    | No file              | `431b98afefa9`  |
+| 904    | No file              | `431b98afefa9`  |
+| 899    | No file              | `431b98afefa9`  |
+| 894    | No file              | `431b98afefa9`  |
+| 885    | No file              | `431b98afefa9`  |
+| 879    | No file              | `431b98afefa9`  |
+| 872    | No file              | `431b98afefa9`  |
+| 864    | No file              | `431b98afefa9`  |
+| 855    | No file              | `431b98afefa9`  |
+| 853    | No file              | `431b98afefa9`  |
+| 845    | No file              | `431b98afefa9`  |
+| 837    | No file              | `431b98afefa9`  |
+| 829    | No file              | `431b98afefa9`  |
+| 822    | No file              | `431b98afefa9`  |
+| 814    | No file              | `431b98afefa9`  |
+| 805    | No file              | `431b98afefa9`  |
+| 794    | No file              | `431b98afefa9`  |
+| 787    | No file              | `431b98afefa9`  |
+| 780    | No file              | `431b98afefa9`  |
+| 771    | No file              | `431b98afefa9`  |
+| 760    | No file              | `431b98afefa9`  |
+| 748    | No file              | `431b98afefa9`  |
+| 741    | No file              | `431b98afefa9`  |
+| 736    | No file              | `431b98afefa9`  |
+| 731    | No file              | `431b98afefa9`  |
+| 723    | No file              | `431b98afefa9`  |
+| 711    | No file              | `431b98afefa9`  |
+| 707    | No file              | `431b98afefa9`  |
+| 697    | No file              | `431b98afefa9`  |
+| 689    | No file              | `431b98afefa9`  |
+| 683    | No file              | `431b98afefa9`  |
+| 678    | No file              | `431b98afefa9`  |
+| 670    | No file              | `431b98afefa9`  |
+| 661    | No file              | `431b98afefa9`  |
+| 656    | No file              | `431b98afefa9`  |
+| 652    | No file              | `431b98afefa9`  |
+| 643    | No file              | `431b98afefa9`  |
+| 637    | No file              | `431b98afefa9`  |
+| 630    | No file              | `431b98afefa9`  |
+| 627    | No file              | `431b98afefa9`  |
+| 621    | No file              | `431b98afefa9`  |
+| 617    | No file              | `431b98afefa9`  |
+| 615    | No file              | `431b98afefa9`  |
+| 606    | No file              | `431b98afefa9`  |
+| 599    | No file              | `431b98afefa9`  |
+| 592    | No file              | `431b98afefa9`  |
+| 586    | No file              | `431b98afefa9`  |
+| 577    | No file              | `431b98afefa9`  |
+| 569    | No file              | `431b98afefa9`  |
+| 561    | No file              | `431b98afefa9`  |
+| 554    | No file              | `431b98afefa9`  |
+| 542    | No file              | `431b98afefa9`  |
+| 532    | No file              | `431b98afefa9`  |
+| 531    | No file              | `431b98afefa9`  |
+| 526    | No file              | `431b98afefa9`  |
+| 521    | No file              | `431b98afefa9`  |
+| 517    | No file              | `431b98afefa9`  |
+| 510    | No file              | `431b98afefa9`  |
+| 508    | No file              | `431b98afefa9`  |
+| 504    | No file              | `431b98afefa9`  |
+| 497    | No file              | `431b98afefa9`  |
+| 491    | No file              | `431b98afefa9`  |
+| 485    | No file              | `431b98afefa9`  |
+| 478    | No file              | `431b98afefa9`  |
+| 472    | No file              | `431b98afefa9`  |
+| 466    | No file              | `431b98afefa9`  |
+| 457    | No file              | `431b98afefa9`  |
+| 452    | No file              | `431b98afefa9`  |
+| 449    | No file              | `431b98afefa9`  |
+| 435    | No file              | `431b98afefa9`  |
 
 <!-- versions:end -->
 
@@ -512,7 +524,7 @@ The skill key is the one shared by the whole skill cluster; see
 [`skill.dbss` Skill Keys](skill_dbss.md#skill-keys). All multi-byte values are
 little-endian.
 
-## Layout 1
+## Layout 4
 
 ### File Layout
 
@@ -558,13 +570,14 @@ behind the names are in Field Names.
 | `contents_group_hashes+0x07` | u32                 | next_rank_count     | `0` on 26,056 records, `1` on 4,099, up to `5`                     |
 | `contents_group_hashes+0x0B` | u32[next_rank_count] | next_rank_keys     | Skill keys of the ranks after it, see below                        |
 | `next_rank_keys+0x00`      | u8                    | require_equip_type  | Item equip type the skill needs (`itemenchant.dbss` `equip_type`); `0` none, `57` Awakening weapon; see below |
-| `next_rank_keys+0x01`      | u8                    | uses_main_weapon    | `1` when the skill is used with the main weapon (4,768 records); see below |
-| `next_rank_keys+0x02`      | u8                    | uses_sub_weapon     | `1` when the skill is used with the sub-weapon (451 records); see below |
-| `next_rank_keys+0x03`      | bytes[2]              | unknown_n03         | Both `1` on every skill with a weapon, else `0`                     |
-| `next_rank_keys+0x05`      | u8                    | unknown_n05         | `2` on 25,513 records, else `0` or `1`                             |
-| `next_rank_keys+0x06`      | u8                    | unknown_n06         | `1` on one record                                                  |
-| `next_rank_keys+0x07`      | u8                    | require_equip_slot  | Slot of `require_equip_type` (`itemenchant.dbss` `equip_slot`): `0` main weapon, `1` sub-weapon, `29` Awakening weapon, `46` none |
-| `next_rank_keys+0x08`      | u8                    | unknown_n08         | `2` on every skill without an equip type, else `0`, `1` or `2`      |
+| `next_rank_keys+0x01`      | u8                    | is_weapon           | `1` when the skill is used with the main weapon (4,768 records). See below |
+| `next_rank_keys+0x02`      | u8                    | is_sub_weapon       | `1` when the skill is used with the sub-weapon (451 records). See below |
+| `next_rank_keys+0x03`      | u8                    | is_extractable      | `1` on every skill with a weapon, else `0` |
+| `next_rank_keys+0x04`      | u8                    | is_use_avatar_mesh  | Equals `is_extractable` on nearly every skill |
+| `next_rank_keys+0x05`      | u8                    | range_type          | `2` on 25,513 records, else `0` or `1` |
+| `next_rank_keys+0x06`      | u8                    | is_two_handed       | `1` on one record |
+| `next_rank_keys+0x07`      | u8                    | equip_slot          | Slot of `require_equip_type` (`itemenchant.dbss` `equip_slot`): `0` main weapon, `1` sub-weapon, `29` Awakening weapon, `46` none |
+| `next_rank_keys+0x08`      | u8                    | enchant_fail_type   | `2` on every skill without an equip type, else `0`, `1` or `2` |
 | `next_rank_keys+0x09`      | bytes[4]              | unknown_n09         | Always `0`; see Open Questions                                     |
 | `next_rank_keys+0x0D`      | u32                   | skill_owner_type    | `0` character skill, `1` guild skill (766 records); see Field Names |
 | `next_rank_keys+0x11`      | u8                    | unknown_n11         | `1` on 3,665 records                                               |
@@ -595,8 +608,8 @@ Every one of the 30,424 records on client 3458 walks to exactly its `size`
 with this layout. The shortest record (114 bytes) has one contents group and
 empty lists. Earlier versions of this doc called `contents_group_count`
 `hash_count`, `contents_group_hashes` `unknown_hashes` (before that
-`hashes`), `require_equip_type` `weapon_type`, `require_equip_slot` and
-`unknown_n08` together `unknown_n07` (a u16), `skill_owner_type`
+`hashes`), `require_equip_type` `weapon_type`, `is_weapon` `uses_main_weapon`,
+`is_sub_weapon` `uses_sub_weapon`, `equip_slot` `require_equip_slot`, `skill_owner_type`
 `unknown_n0d` and `unknown_n0e`,
 `condition` `unknown_n17`, `max_level` `unknown_n1a` and `unknown_n1b`,
 `need_skill_level_1` and `need_skill_level_2` `has_need_skill_1` and
@@ -624,6 +637,174 @@ Unlike `skilloffset.dbss` this index has no magic and no trailer: a u32 count
 | `+0x00` | u32  | skill_key | Record key                                       |
 | `+0x04` | u32  | offset    | Absolute byte offset of the record's `skill_key` |
 | `+0x08` | u32  | size      | Record size in bytes                             |
+
+## Layout 3
+
+The record ended with `related_cool_time_skill_keys`: `need_buff_module_type`
+did not exist yet. Only the Skill Simply Record differs from Layout 4.
+
+### Skill Simply Record (variable: 109 bytes + lists)
+
+| Offset | Type | Field | Notes |
+| ------ | ---- | ----- | ----- |
+| `+0x00`                    | u32                   | skill_key           |       |
+| `+0x04`                    | u32                   | level_1_key         |       |
+| `+0x08`                    | u32                   | kind                |       |
+| `+0x0C`                    | u8                    | branch              |       |
+| `+0x0D`                    | u8                    | unknown_0d          |       |
+| `+0x0E`                    | u32                   | contents_group_count |       |
+| `+0x12`                    | u32[contents_group_count] | contents_group_hashes |       |
+| `contents_group_hashes+0x00` | u8                  | is_auto_learn_skill_by_level |       |
+| `contents_group_hashes+0x01` | u32                 | need_level          |       |
+| `contents_group_hashes+0x05` | u16                 | previous_rank_no    |       |
+| `contents_group_hashes+0x07` | u32                 | next_rank_count     |       |
+| `contents_group_hashes+0x0B` | u32[next_rank_count] | next_rank_keys     |       |
+| `next_rank_keys+0x00`      | u8                    | require_equip_type  |       |
+| `next_rank_keys+0x01`      | u8                    | is_weapon           |       |
+| `next_rank_keys+0x02`      | u8                    | is_sub_weapon       |       |
+| `next_rank_keys+0x03`      | u8                    | is_extractable      |       |
+| `next_rank_keys+0x04`      | u8                    | is_use_avatar_mesh  |       |
+| `next_rank_keys+0x05`      | u8                    | range_type          |       |
+| `next_rank_keys+0x06`      | u8                    | is_two_handed       |       |
+| `next_rank_keys+0x07`      | u8                    | equip_slot          |       |
+| `next_rank_keys+0x08`      | u8                    | enchant_fail_type   |       |
+| `next_rank_keys+0x09`      | bytes[4]              | unknown_n09         |       |
+| `next_rank_keys+0x0D`      | u32                   | skill_owner_type    |       |
+| `next_rank_keys+0x11`      | u8                    | unknown_n11         |       |
+| `next_rank_keys+0x12`      | u32                   | first_rank_key      |       |
+| `next_rank_keys+0x16`      | u8                    | is_fusion           |       |
+| `next_rank_keys+0x17`      | u8                    | condition           |       |
+| `next_rank_keys+0x18`      | u8                    | unknown_n18         |       |
+| `next_rank_keys+0x19`      | u8                    | can_quick_slot      |       |
+| `next_rank_keys+0x1A`      | u16                   | max_level           |       |
+| `next_rank_keys+0x1C`      | u64                   | class_mask          |       |
+| `next_rank_keys+0x24`      | u16                   | need_skill_level_1  |       |
+| `next_rank_keys+0x26`      | u16                   | need_skill_no_1     |       |
+| `next_rank_keys+0x28`      | u16                   | need_skill_level_2  |       |
+| `next_rank_keys+0x2A`      | u16                   | need_skill_no_2     |       |
+| `next_rank_keys+0x2C`      | bytes[8]              | unknown_n2c         |       |
+| `next_rank_keys+0x34`      | u16                   | need_skill_point    |       |
+| `next_rank_keys+0x36`      | bytes[4]              | unknown_n36         |       |
+| `next_rank_keys+0x3A`      | u64                   | exclusive_count     |       |
+| `next_rank_keys+0x42`      | u16[exclusive_count]  | exclusive_skill_nos |       |
+| `exclusive_skill_nos+0x00` | bytes[8]              | unknown_e00         |       |
+| `exclusive_skill_nos+0x08` | u8                    | is_attack_skill         |       |
+| `exclusive_skill_nos+0x09` | u8                    | is_except_cool_time |       |
+| `exclusive_skill_nos+0x0A` | u32                   | related_cool_time_skill_count    |       |
+| `exclusive_skill_nos+0x0E` | u32[related_cool_time_skill_count] | related_cool_time_skill_keys     |       |
+
+## Layout 2
+
+`is_except_cool_time` did not exist yet, so `related_cool_time_skill_count`
+followed `is_attack_skill`. Only the Skill Simply Record differs from
+Layout 3.
+
+### Skill Simply Record (variable: 108 bytes + lists)
+
+| Offset | Type | Field | Notes |
+| ------ | ---- | ----- | ----- |
+| `+0x00`                    | u32                   | skill_key           |       |
+| `+0x04`                    | u32                   | level_1_key         |       |
+| `+0x08`                    | u32                   | kind                |       |
+| `+0x0C`                    | u8                    | branch              |       |
+| `+0x0D`                    | u8                    | unknown_0d          |       |
+| `+0x0E`                    | u32                   | contents_group_count |       |
+| `+0x12`                    | u32[contents_group_count] | contents_group_hashes |       |
+| `contents_group_hashes+0x00` | u8                  | is_auto_learn_skill_by_level |       |
+| `contents_group_hashes+0x01` | u32                 | need_level          |       |
+| `contents_group_hashes+0x05` | u16                 | previous_rank_no    |       |
+| `contents_group_hashes+0x07` | u32                 | next_rank_count     |       |
+| `contents_group_hashes+0x0B` | u32[next_rank_count] | next_rank_keys     |       |
+| `next_rank_keys+0x00`      | u8                    | require_equip_type  |       |
+| `next_rank_keys+0x01`      | u8                    | is_weapon           |       |
+| `next_rank_keys+0x02`      | u8                    | is_sub_weapon       |       |
+| `next_rank_keys+0x03`      | u8                    | is_extractable      |       |
+| `next_rank_keys+0x04`      | u8                    | is_use_avatar_mesh  |       |
+| `next_rank_keys+0x05`      | u8                    | range_type          |       |
+| `next_rank_keys+0x06`      | u8                    | is_two_handed       |       |
+| `next_rank_keys+0x07`      | u8                    | equip_slot          |       |
+| `next_rank_keys+0x08`      | u8                    | enchant_fail_type   |       |
+| `next_rank_keys+0x09`      | bytes[4]              | unknown_n09         |       |
+| `next_rank_keys+0x0D`      | u32                   | skill_owner_type    |       |
+| `next_rank_keys+0x11`      | u8                    | unknown_n11         |       |
+| `next_rank_keys+0x12`      | u32                   | first_rank_key      |       |
+| `next_rank_keys+0x16`      | u8                    | is_fusion           |       |
+| `next_rank_keys+0x17`      | u8                    | condition           |       |
+| `next_rank_keys+0x18`      | u8                    | unknown_n18         |       |
+| `next_rank_keys+0x19`      | u8                    | can_quick_slot      |       |
+| `next_rank_keys+0x1A`      | u16                   | max_level           |       |
+| `next_rank_keys+0x1C`      | u64                   | class_mask          |       |
+| `next_rank_keys+0x24`      | u16                   | need_skill_level_1  |       |
+| `next_rank_keys+0x26`      | u16                   | need_skill_no_1     |       |
+| `next_rank_keys+0x28`      | u16                   | need_skill_level_2  |       |
+| `next_rank_keys+0x2A`      | u16                   | need_skill_no_2     |       |
+| `next_rank_keys+0x2C`      | bytes[8]              | unknown_n2c         |       |
+| `next_rank_keys+0x34`      | u16                   | need_skill_point    |       |
+| `next_rank_keys+0x36`      | bytes[4]              | unknown_n36         |       |
+| `next_rank_keys+0x3A`      | u64                   | exclusive_count     |       |
+| `next_rank_keys+0x42`      | u16[exclusive_count]  | exclusive_skill_nos |       |
+| `exclusive_skill_nos+0x00` | bytes[8]              | unknown_e00         |       |
+| `exclusive_skill_nos+0x08` | u8                    | is_attack_skill         |       |
+| `exclusive_skill_nos+0x09` | u32                   | related_cool_time_skill_count    |       |
+| `exclusive_skill_nos+0x0D` | u32[related_cool_time_skill_count] | related_cool_time_skill_keys     |       |
+
+## Layout 1
+
+The record ended with `is_attack_skill`, without the related cooldown list.
+Only the Skill Simply Record differs from Layout 2.
+
+### Skill Simply Record (variable: 104 bytes + lists)
+
+| Offset | Type | Field | Notes |
+| ------ | ---- | ----- | ----- |
+| `+0x00`                    | u32                   | skill_key           |       |
+| `+0x04`                    | u32                   | level_1_key         |       |
+| `+0x08`                    | u32                   | kind                |       |
+| `+0x0C`                    | u8                    | branch              |       |
+| `+0x0D`                    | u8                    | unknown_0d          |       |
+| `+0x0E`                    | u32                   | contents_group_count |       |
+| `+0x12`                    | u32[contents_group_count] | contents_group_hashes |       |
+| `contents_group_hashes+0x00` | u8                  | is_auto_learn_skill_by_level |       |
+| `contents_group_hashes+0x01` | u32                 | need_level          |       |
+| `contents_group_hashes+0x05` | u16                 | previous_rank_no    |       |
+| `contents_group_hashes+0x07` | u32                 | next_rank_count     |       |
+| `contents_group_hashes+0x0B` | u32[next_rank_count] | next_rank_keys     |       |
+| `next_rank_keys+0x00`      | u8                    | require_equip_type  |       |
+| `next_rank_keys+0x01`      | u8                    | is_weapon           |       |
+| `next_rank_keys+0x02`      | u8                    | is_sub_weapon       |       |
+| `next_rank_keys+0x03`      | u8                    | is_extractable      |       |
+| `next_rank_keys+0x04`      | u8                    | is_use_avatar_mesh  |       |
+| `next_rank_keys+0x05`      | u8                    | range_type          |       |
+| `next_rank_keys+0x06`      | u8                    | is_two_handed       |       |
+| `next_rank_keys+0x07`      | u8                    | equip_slot          |       |
+| `next_rank_keys+0x08`      | u8                    | enchant_fail_type   |       |
+| `next_rank_keys+0x09`      | bytes[4]              | unknown_n09         |       |
+| `next_rank_keys+0x0D`      | u32                   | skill_owner_type    |       |
+| `next_rank_keys+0x11`      | u8                    | unknown_n11         |       |
+| `next_rank_keys+0x12`      | u32                   | first_rank_key      |       |
+| `next_rank_keys+0x16`      | u8                    | is_fusion           |       |
+| `next_rank_keys+0x17`      | u8                    | condition           |       |
+| `next_rank_keys+0x18`      | u8                    | unknown_n18         |       |
+| `next_rank_keys+0x19`      | u8                    | can_quick_slot      |       |
+| `next_rank_keys+0x1A`      | u16                   | max_level           |       |
+| `next_rank_keys+0x1C`      | u64                   | class_mask          |       |
+| `next_rank_keys+0x24`      | u16                   | need_skill_level_1  |       |
+| `next_rank_keys+0x26`      | u16                   | need_skill_no_1     |       |
+| `next_rank_keys+0x28`      | u16                   | need_skill_level_2  |       |
+| `next_rank_keys+0x2A`      | u16                   | need_skill_no_2     |       |
+| `next_rank_keys+0x2C`      | bytes[8]              | unknown_n2c         |       |
+| `next_rank_keys+0x34`      | u16                   | need_skill_point    |       |
+| `next_rank_keys+0x36`      | bytes[4]              | unknown_n36         |       |
+| `next_rank_keys+0x3A`      | u64                   | exclusive_count     |       |
+| `next_rank_keys+0x42`      | u16[exclusive_count]  | exclusive_skill_nos |       |
+| `exclusive_skill_nos+0x00` | bytes[8]              | unknown_e00         |       |
+| `exclusive_skill_nos+0x08` | u8                    | is_attack_skill         |       |
+
+I found Layouts 1 to 3 by walking every record of clients 1292, 1391, 1481
+and 1674 to its last byte. `is_attack_skill` equals the `skill.dbss` byte of
+the same name on all records of the four clients. The parser reads a file
+with the first layout, in client order, under which every record ends at its
+size.
 
 ## `need_level` and `need_skill_point`
 
@@ -760,7 +941,7 @@ Arrow V", "Magical Evasion V", "Ultimate: Teleport", "Flow: Magical Evasion",
 "Ultimate: Teleport" `0`. Every flagged record is an active skill on Wizard;
 basic attacks, Flow follow-ups, Cores and passives are `0`.
 
-## `require_equip_type`, `uses_main_weapon` and `uses_sub_weapon`
+## `require_equip_type`, `is_weapon` and `is_sub_weapon`
 
 Checked in game (2026-10-01) on Wizard tooltips. On class skills the four
 bytes from `next_rank_keys+0x01` take only four patterns:
@@ -772,11 +953,11 @@ bytes from `next_rank_keys+0x01` take only four patterns:
 | `00 01 01 01`  | 451          | "Absolute: Dagger Stab", a dagger skill                           |
 | `00 00 00 00`  | 832          | Passives and fusion skills                                       |
 
-`uses_main_weapon` is `1` on the main weapon skills, including 874 Succession
+`is_weapon` is `1` on the main weapon skills, including 874 Succession
 ones (Prime skills use the main weapon). The second pattern is the Awakening
 weapon: 1,945 of its 1,966 class skills have `branch` `1`, and
 `require_equip_type` is `57` on all of them. The third is the sub-weapon
-(`uses_sub_weapon`).
+(`is_sub_weapon`).
 
 `require_equip_type` names the weapon: `57` on every Awakening skill, one
 value per class on main weapon skills (Wizard `6`, Nova `86`), and on
@@ -794,17 +975,10 @@ sub-weapon skills the sub-weapon itself, shared where classes share one:
 The other sub-weapon values belong to one class each (Dosa `110`, Hashashin
 `81`, Corsair `90`, Lahn `70`, Deadeye `113`, Woosa `99`).
 
-The nine bytes from `next_rank_keys+0x00` are a copy of an item equip type,
-the 2016 `gc::ItemEquipType` (`_value`, `_isWeapon`, `_isSubWeapon`,
-`_isExtractable`, `_isUseAvatarMesh`, `_rangeType`, `_isTwoHanded`,
-`_equipSlotNo`, `_enchantFailType`): on client 3473, 30,481 of the 30,487
-records hold the same nine bytes as the `itemenchant.dbss` header (`+0x07` to
-`+0x0F`) of an item with that `equip_type`. The other 6 have equip types `23`
-and `95`, which no item has. `uses_main_weapon` and `uses_sub_weapon` are the
-`_isWeapon` and `_isSubWeapon` bytes, and `require_equip_slot` is the item's
-`equip_slot`. `unknown_n03` to `unknown_n06` and `unknown_n08` sit in the
-other places; `itemenchant.dbss` and `buff.dbss` leave the same bytes
-unnamed.
+The nine bytes from `next_rank_keys+0x00` are an item equip type. Only
+`require_equip_type` is data, the client fills the other eight from a fixed
+table by its number. See [Equip Type Bytes](itemenchant_dbss.md#equip-type-bytes): 59 of the 61
+types here also occur on an item of client 3561, with the same nine bytes.
 
 ## `need_buff_module_type`
 
@@ -909,9 +1083,8 @@ and the `has_need_skill_*` flags turn out to be the required skill's level.
 - `need_buff_module_type`: the sheet comment reads "buff module number to
   check when using the skill", and `buff.dbss` `effect_type` is the 2016
   buff `_moduleType`.
-- `require_equip_slot` follows the `itemenchant.dbss` `equip_slot` it copies,
-  as `buff.dbss` names its `need_equip_slot`; see the equip type paragraph
-  above.
+- `is_weapon` to `enchant_fail_type` have no column. Their names are in
+  [Equip Type Bytes](itemenchant_dbss.md#equip-type-bytes).
 - `is_attack_skill` and `related_cool_time_skill_keys` equal the
   `skill.dbss` fields of those names on every record and take their names
   from there (`skill_dbss.md`, Field Names): the client 1784 server's file
@@ -923,9 +1096,7 @@ and the `has_need_skill_*` flags turn out to be the required skill's level.
 ### What do the remaining flags hold?
 
 `unknown_0d` and `unknown_n11` match no column of
-`SkillType_Table_New` or `Skill_Table_New`. `unknown_n03` to
-`unknown_n06` and `unknown_n08` are item equip type bytes (see above) with
-no column. `unknown_n09` sits where the 2016 struct has `_equippedItemKey`,
+`SkillType_Table_New` or `Skill_Table_New`. `unknown_n09` sits where the 2016 struct has `_equippedItemKey`,
 right after `_requireEquipType`, but its four bytes are `0` on every record
 and the sheet's `EquipedItemID` is empty on every row, so the values cannot
 confirm it. The HP cost and learning item the skill tooltip Lua reads are

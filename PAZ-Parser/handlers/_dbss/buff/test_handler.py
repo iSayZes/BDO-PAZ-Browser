@@ -99,7 +99,9 @@ BUFF_CASE = HandlerCase(
                 "is_debuff",
                 "remove_on_dead",
                 "need_equip_type",
-                "need_equip_slot",
+                "equip_slot",
+                "is_party_buff",
+                "display_order",
             ]
         ),
         DeclaredCountTest(declared=header_count()),
@@ -113,7 +115,7 @@ BUFF_CASE = HandlerCase(
         TargetTest(
             col="buff_id",
             value=_HOOD_EFFECT,
-            expected={"need_equip_type": _HOOD_EQUIP_TYPE, "need_equip_slot": _HOOD_EQUIP_SLOT},
+            expected={"need_equip_type": _HOOD_EQUIP_TYPE, "equip_slot": _HOOD_EQUIP_SLOT},
         ),
         TargetTest(col="buff_id", value=_ALL_AP_DOWN, expected={"need_equip_type": 0}),
         TargetTest(
@@ -838,4 +840,4 @@ def test_a_buff_that_needs_no_equipment_holds_the_slot_count(buff_result: Handle
     """The "no slot" value is the number of equipment slots: 47 from client 3561 on, 46 before."""
     (record,) = (r for r in buff_result.records if r["buff_id"] == _ALL_AP_DOWN)
 
-    assert record["need_equip_slot"] in (46, 47)
+    assert record["equip_slot"] in (46, 47)

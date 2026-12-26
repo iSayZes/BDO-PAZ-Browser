@@ -284,9 +284,15 @@ walks to its last byte by. Three tables follow:
 | Coverage | One per layout per file | Layout, File, Known and Unknown bytes over the whole file, every instance of every field counted |
 | Clients  | One per client read     | Client, Result: `Layout N`; `No documented layout` when the files are there but no layout of the doc reads them; `No file` when none of the doc's files is in that client's `.meta`; Checked against: the layouts hash the result was read against |
 
-- A client range only widens: each check adds its client to the layout it
-  fits, and a layout's row stays once a client has fit it. The newest layout
-  reads `<first client> and later`, an older one `<first> to <last>`.
+- Each check adds its client to the range of the layout it fits. The newest
+  layout reads `<first client> and later`, an older one `<first> to <last>`.
+- A range shrinks when a client at one of its ends is read again and now
+  fits another layout or none, such as after a second sample file joins the
+  doc. At the first client, the range starts at the next client that still
+  fits. At the last client, the row is dropped, as its sizes are that
+  client's. A run over every client writes it again from the newest client
+  that fits. After a run over a few clients, read that one with `--recheck`.
+  A client with `No file` changes no range.
 - Sizes and coverage come from the newest client checked for that layout;
   an older client never overwrites them. That client is the last of the
   row's range, or for `<first client> and later` the newest Clients row
@@ -341,10 +347,12 @@ walks to its last byte by. Three tables follow:
   which writes the docs every 2 minutes (`FLUSH_SECONDS`), at the end and
   when the run stops. A PC crash loses at most the last 2 minutes of
   clients, which the next run reads again.
-- The workers check the docs of up to 3 clients at once
-  (`CLIENTS_IN_FLIGHT`) and keep those clients open, so they go on with the
-  next client while one walks a large file (`itemenchantbackendtest.dbss`
-  takes 14 s on client 3426). Each client is still reported in order.
+- The docs of 3 clients are queued at once (`CLIENTS_IN_FLIGHT`), so the
+  workers go on with the next client while one walks a large file
+  (`itemenchantbackendtest.dbss` takes 14 s on client 3426). A run over few
+  docs queues more clients, two checks per worker (`QUEUED_PER_WORKER`): one
+  doc over every client runs on all sixteen workers. A worker keeps the last
+  3 clients it read open. Each client is still reported in order.
 
 ### Client Files
 

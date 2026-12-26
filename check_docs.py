@@ -16,7 +16,7 @@
 the app, the installed game. It writes each doc's `## Versions` section and
 docs/client-files.json, and exits 1 when it changed one, so the hook stops the commit for a review. A staged or named
 doc not in the layout format yet is listed as skipped and never stops it.
-Several docs are checked on worker processes, sixteen (fewer on a smaller machine) unless --jobs says otherwise.
+Several docs or clients are checked on worker processes, sixteen (fewer on a smaller machine) unless --jobs says otherwise.
 A client a doc's Versions already lists, read against the same layouts, is skipped once its bytes are in client-files.json;
 --recheck reads it again (after a change to the walk, for one client or with
 --versions all for every one).
@@ -29,6 +29,7 @@ import argparse
 import contextlib
 import faulthandler
 import io
+import math
 import multiprocessing
 import os
 import subprocess
@@ -85,9 +86,12 @@ DEFAULT_JOBS = min(16, os.cpu_count() or 1)
 # A run on worker processes writes the docs this often, at the end and when it stops: a write per doc per
 # client is 250,000 writes for a sweep over every test client, each one a chance to meet a virus scanner.
 FLUSH_SECONDS = 120
-# Clients whose docs the workers check at once; each worker keeps their PAZ indexes open. With one,
+# Clients whose docs the workers check at once, and the PAZ indexes each worker keeps open. With one,
 # the workers wait for every client's slowest doc (itemenchantbackendtest.dbss walks for 14 s).
 CLIENTS_IN_FLIGHT = 3
+# A run over few docs queues more clients, so that this many checks per worker are waiting: clients are
+# finished in order, and the workers would run dry while the oldest one is still walked.
+QUEUED_PER_WORKER = 2
 
 
 class CheckError(Exception):
@@ -187,10 +191,22 @@ class PendingDocs:
 
 def _pool(args: argparse.Namespace, rows: IndexRows, doc_count: int) -> ProcessPoolExecutor | None:
     """Worker processes for the doc checks, or None to check them in this process."""
-    workers = min(args.jobs, doc_count)
+    workers = _worker_count(args, doc_count)
     if workers <= 1 or args.docs_only:
         return None
     return ProcessPoolExecutor(workers, initializer=_start_worker, initargs=(rows,))
+
+
+def _worker_count(args: argparse.Namespace, doc_count: int) -> int:
+    """One worker per doc of each client, at most `--jobs`."""
+    if args.versions == [ALL]:
+        return args.jobs if doc_count else 0
+    return min(args.jobs, doc_count * len(args.versions or [LIVE]))
+
+
+def _clients_in_flight(jobs: int, doc_count: int) -> int:
+    """How many clients to queue at once, so that `jobs` workers have `QUEUED_PER_WORKER` checks each."""
+    return max(CLIENTS_IN_FLIGHT, math.ceil(jobs * QUEUED_PER_WORKER / max(doc_count, 1)))
 
 
 def _check_clients(
@@ -203,11 +219,12 @@ def _check_clients(
 ) -> bool:
     """Checks `docs` against each source and reports them in order; True when one of them stops the commit.
 
-    On the pool, the docs of up to `CLIENTS_IN_FLIGHT` clients are queued at once, so the workers go on
-    with the next client while one walks a large file of the last.
+    On the pool, the docs of several clients are queued at once (`_clients_in_flight`), so the workers go
+    on with the next client while one walks a large file of the last.
     """
     write = not args.no_write
     is_stopped = False
+    max_in_flight = _clients_in_flight(args.jobs, len(docs))
     in_flight: deque[tuple[PazSource, list[Future[DocOutcome]]]] = deque()
     for source in sources:
         if pool is None or source is None:
@@ -219,7 +236,7 @@ def _check_clients(
         if write:
             pending.add_tables(source)
         in_flight.append((source, futures))
-        if len(in_flight) >= CLIENTS_IN_FLIGHT:
+        if len(in_flight) >= max_in_flight:
             is_stopped |= _finish_queued(docs, in_flight.popleft(), pending)
     while in_flight:
         is_stopped |= _finish_queued(docs, in_flight.popleft(), pending)

@@ -246,7 +246,21 @@ def test_a_range_whose_first_client_moved_starts_at_the_first_client_that_still_
     assert [(kept.first, kept.checked) for kept in current_rows([row], clients)] == [(3402, 3483)]
 
 
-def test_clients_the_table_does_not_hold_or_without_a_layout_leave_a_row_as_it_is() -> None:
+def test_a_row_whose_checked_client_now_fits_no_layout_is_dropped() -> None:
+    row = VersionRow(2, 1991, 2372, "test.bss", 100, "2 Row", "8", 96, 4)
+    clients = merge_clients([], [ClientCheck(2372, None, True), ClientCheck(2335, 2, True), ClientCheck(1991, 2, True)])
+
+    assert current_rows([row], clients) == ()
+
+
+def test_a_range_whose_first_client_now_fits_no_layout_starts_at_the_first_client_that_still_fits() -> None:
+    row = VersionRow(4, 2932, 3381, "test.bss", 100, "2 Row", "8", 96, 4)
+    clients = merge_clients([], [ClientCheck(3381, 4, True), ClientCheck(3258, 4, True), ClientCheck(2932, None, True)])
+
+    assert [(kept.first, kept.checked) for kept in current_rows([row], clients)] == [(3258, 3381)]
+
+
+def test_clients_the_table_does_not_hold_or_without_the_file_leave_a_row_as_it_is() -> None:
     row = VersionRow(1, 1784, 3002, "test.bss", 100, "2 Row", "8", 96, 4)
     # A doc of several files: client 1784 misses another file, so the doc reads No file there.
     clients = merge_clients([], [ClientCheck(3002, 1, True), ClientCheck(1784, None, False), ClientCheck(805, 1, True)])

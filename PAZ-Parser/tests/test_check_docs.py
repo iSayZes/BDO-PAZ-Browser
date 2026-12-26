@@ -152,6 +152,23 @@ def test_jobs_takes_at_least_one_worker() -> None:
     assert check_docs._arguments(["--files", "all", "--jobs", "1"]).jobs == 1
 
 
+@pytest.mark.parametrize(("versions", "doc_count", "workers"), [
+    (["all"], 1, 16),
+    (["3561", "3537"], 1, 2),
+    (["3561"], 1, 1),
+    (["3561", "3537"], 100, 16),
+])
+def test_workers_are_shared_out_over_docs_and_clients(versions: list[str], doc_count: int, workers: int) -> None:
+    args = check_docs._arguments(["--files", "a.md", "--versions", *versions, "--jobs", "16"])
+
+    assert check_docs._worker_count(args, doc_count) == workers
+
+
+def test_a_run_over_one_doc_queues_enough_clients_for_every_worker() -> None:
+    assert check_docs._clients_in_flight(16, 1) >= 16
+    assert check_docs._clients_in_flight(16, 200) == check_docs.CLIENTS_IN_FLIGHT
+
+
 def test_the_paz_index_is_read_from_the_folder_without_opening_the_archives(tmp_path: Path) -> None:
     # The folder has no archives: opening them would fail, so a read that works never tried.
     (tmp_path / "pad00000.meta").write_bytes(b"meta")

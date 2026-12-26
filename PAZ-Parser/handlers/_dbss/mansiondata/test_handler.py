@@ -33,7 +33,7 @@ CASE = HandlerCase(
     loc_fields=["name"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["character_key", "character_key_dup", "unknown_04", "unknown_05", "name"]),
+        SchemaTest(required_keys=["character_key", "character_key_dup", "type", "name"]),
         DeclaredCountTest(declared=header_count(offset=0)),
         TargetTest(col="character_key", value=_STARSPUN_CHANDELIER, expected={"name": "[Manor] Starspun Chandelier"}),
     ],
@@ -101,12 +101,11 @@ def test_offset_rows_point_at_their_rows() -> None:
 
 @pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
 def test_both_key_widths_read_the_same_row(key: str) -> None:
-    row = struct.pack(f"<2{key}BB", _STARSPUN_CHANDELIER, _STARSPUN_CHANDELIER, 1, 2)
+    row = struct.pack(f"<2{key}H", _STARSPUN_CHANDELIER, _STARSPUN_CHANDELIER, 1)
     assert parse_mansiondata_records(struct.pack("<I", 1) + row) == [
         {
             "character_key": _STARSPUN_CHANDELIER,
             "character_key_dup": _STARSPUN_CHANDELIER,
-            "unknown_04": 1,
-            "unknown_05": 2,
+            "type": 1,
         }
     ]

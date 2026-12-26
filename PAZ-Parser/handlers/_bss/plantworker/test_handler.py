@@ -25,9 +25,12 @@ from _common.worker import (
     format_stat,
     worker_grade,
     worker_name_cell,
+    worker_species_label,
+    worker_species_text,
 )
 
-from .parser import LAYOUTS, RowLayout, parse_plantworker_records
+from .handler import PlantWorkerBssHandler
+from .parser import LAYOUTS, parse_plantworker_records
 
 
 _ICON_FOLDER = "New_UI_Common_forLua/Widget/WorldMap/WorkerIcon/"
@@ -48,14 +51,16 @@ CASE = HandlerCase(
                 "next_worker_id",
                 "name",
                 "worker_grade",
-                "grade_class",
-                "unknown_0a",
+                "lop_exchange_key",
+                "pest_control_exchange_key",
                 "move_speed",
                 "stamina",
                 "luck",
                 "icon_index",
                 "icon_path",
                 "base_work_speed",
+                "worker_species",
+                "worker_species_text",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
@@ -64,6 +69,7 @@ CASE = HandlerCase(
             value=8047,
             expected={
                 "name": "Dokkebi Worker",
+                "worker_species_text": "Dokkebi",
                 "worker_grade": WorkerGrade.BASE,
                 "next_worker_id": 8048,
                 "icon_path": f"{_ICON_FOLDER}Morning_Dokev01.dds",
@@ -83,11 +89,12 @@ CASE = HandlerCase(
             value=7504,
             expected={
                 "name": "Goblin Worker",
+                "worker_species_text": "Goblin",
                 "next_worker_id": 7552,
                 "icon_path": f"{_ICON_FOLDER}Worker_Goblin01.dds",
             },
         ),
-        # Named workers have their own grade class; the game shows them yellow.
+        # Named workers have their own pruning exchange. The game shows them yellow.
         TargetTest(col="worker_id", value=7614, expected={"name": "Acher", "worker_grade": WorkerGrade.NAMED}),
         TargetTest(col="worker_id", value=8045, expected={"name": "Torres", "worker_grade": WorkerGrade.ARTISAN}),
         TargetTest(col="worker_id", value=7501, expected={"worker_grade": WorkerGrade.NAIVE}),
@@ -111,7 +118,7 @@ def test_plantworker_bss(spec: Any, plantworker_result: HandlerResult) -> None:
 
 
 @pytest.mark.parametrize(
-    ("grade_class", "worker_id", "name", "grade"),
+    ("lop_exchange_key", "worker_id", "name", "grade"),
     [
         (28023, 7501, "Naive Worker", WorkerGrade.NAIVE),
         (28023, 7504, "Goblin Worker", WorkerGrade.BASE),
@@ -126,10 +133,10 @@ def test_plantworker_bss(spec: Any, plantworker_result: HandlerResult) -> None:
         (None, 7614, "Acher", None),
     ],
 )
-def test_worker_grade_from_class(
-    grade_class: int | None, worker_id: int, name: str, grade: WorkerGrade | None
+def test_worker_grade_from_pruning_exchange(
+    lop_exchange_key: int | None, worker_id: int, name: str, grade: WorkerGrade | None
 ) -> None:
-    assert worker_grade(grade_class, worker_id, name) == grade
+    assert worker_grade(lop_exchange_key, worker_id, name) == grade
 
 
 def test_worker_name_cell_colors_by_grade() -> None:
@@ -148,21 +155,77 @@ def test_format_stat_uses_the_in_game_scales() -> None:
     assert format_stat(None, LUCK_SCALE) == "-"
 
 
-@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
-def test_every_layout_reads_the_same_worker(layout: RowLayout) -> None:
-    row = layout.row.pack(7502, 7551, 0, 28023, 28028, 200, 25, 50_000, 0, 1, 30_000_000)
+def test_every_species_word_is_in_a_worker_name(plantworker_result: HandlerResult) -> None:
+    """The species names come from the worker names, so each has a "Goblin Worker" of its value."""
+    named = {(r["worker_species_text"], r["name"]) for r in plantworker_result.records}
+    species = {text for text, _name in named}
+    assert None not in species
+    assert {text for text in species if (text, f"{text} Worker") not in named} == set()
+
+
+@pytest.mark.parametrize(
+    ("lang", "label", "text"),
+    [
+        ("en", "Worker Race", "Goblin, Shellfolk"),
+        ("de", "Arbeiterrasse", "Goblin, Dachträger"),
+        ("fr", "Race de l'ouvrier", "Gobelin, Tortue"),
+        ("sp", "Raza del trabajador", "Goblin, Tortuga"),
+        ("ru", "Раса рабочего", "Гоблин, Черепаха"),
+        ("kr", "일꾼 종족", "고블린, 거북이"),
+    ],
+)
+def test_species_show_in_the_user_language(lang: str, label: str, text: str) -> None:
+    assert worker_species_label(lang) == label
+    assert worker_species_text(lang, (0, 8)) == text
+
+
+def test_a_species_without_a_name_shows_its_number() -> None:
+    assert worker_species_text("en", (6, 36)) == "Dokkebi, 36"
+    assert worker_species_text("en", ()) is None
+
+
+def test_species_is_a_sortable_column() -> None:
+    assert "worker_species_text" in PlantWorkerBssHandler().sortable_fields()
+
+
+_WORKER = {
+    "slot": 0,
+    "worker_id": 7502,
+    "next_worker_id": 7551,
+    "lop_exchange_key": 28023,
+    "pest_control_exchange_key": 28028,
+    "move_speed": 200,
+    "stamina": 25,
+    "luck": 50_000,
+    "base_work_speed": 30_000_000,
+}
+_BEFORE_SPEED = (7502, 7551, 28023, 28028, 200, 25, 50_000)
+_GIANT = 2
+
+
+@pytest.mark.parametrize("number", [8, 7, 6, 5, 4])
+def test_every_table_layout_reads_the_same_worker(number: int) -> None:
+    layout = next(layout for layout in LAYOUTS if layout.number == number)
+    has_species = number >= 5
+    row = layout.row.pack(*_BEFORE_SPEED, 1, 30_000_000, *([_GIANT] if has_species else []))
     icons = b"".join(struct.pack("<BI", 0, len(path)) + path for path in (b"a.dds\0", b"b.dds\0"))
     data = b"PABR" + struct.pack("<I", 1) + row + struct.pack("<I", 2) + icons + struct.pack("<II", 8 + len(row), 0)
-    assert parse_plantworker_records(data) == [{
-        "slot": 0,
-        "worker_id": 7502,
-        "next_worker_id": 7551,
-        "grade_class": 28023,
-        "unknown_0a": 28028,
-        "move_speed": 200,
-        "stamina": 25,
-        "luck": 50_000,
-        "icon_index": 1,
-        "icon_path": "b.dds",
-        "base_work_speed": 30_000_000,
-    }]
+
+    assert parse_plantworker_records(data) == [
+        {**_WORKER, "icon_index": 1, "icon_path": "b.dds", "worker_species": _GIANT if has_species else None}
+    ]
+
+
+@pytest.mark.parametrize("number", [3, 2, 1])
+def test_every_inline_icon_layout_reads_the_same_worker(number: int) -> None:
+    layout = next(layout for layout in LAYOUTS if layout.number == number)
+    assert layout.after_icon is not None
+    # Layout 1 stores the work speed before the icon path, the others after it.
+    speed_in_row = number == 1
+    before = layout.row.pack(*_BEFORE_SPEED, *([30_000_000] if speed_in_row else []))
+    after = layout.after_icon.pack(*([] if speed_in_row else [30_000_000]))
+    data = struct.pack("<I", 1) + before + struct.pack("<Q", 5) + b"b.dds" + after
+
+    assert parse_plantworker_records(data) == [
+        {**_WORKER, "icon_index": None, "icon_path": "b.dds", "worker_species": None}
+    ]

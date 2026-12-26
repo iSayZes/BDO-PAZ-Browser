@@ -149,7 +149,7 @@ def test_parse_reads_rows_and_products() -> None:
     assert products_by_house(info.products) == {11: [5000], 10: [5000]}
 
 
-def test_layout_3_reads_house_keys_above_16_bits() -> None:
+def test_layout_4_reads_house_keys_above_16_bits() -> None:
     rows = [_house_row(70_001, [], [(2, 1)], "I"), _house_row(70_002, [70_001], [(2, 3)], "I")]
 
     info = parse_houseinfo(_file(rows, [(5000, [70_002])], "I"))
@@ -168,20 +168,27 @@ def test_parse_rejects_a_product_list_that_misses_the_string_table() -> None:
         parse_houseinfo(bytes(data))
 
 
-def test_layout_1_has_no_product_list_and_no_byte_after_the_crafts() -> None:
-    rows = _house_row(10, [], [(2, 1)])[:-1] + _house_row(11, [10], [(2, 3)])[:-1]
+@pytest.mark.parametrize(
+    ("row_end", "unknown_after_crafts"),
+    [(b"", None), (b"\x01", 1)],
+    ids=["layout 1", "layout 2"],
+)
+def test_older_layouts_have_no_product_list(row_end: bytes, unknown_after_crafts: int | None) -> None:
+    rows = b"".join(
+        row[:-1] + row_end for row in (_house_row(10, [], [(2, 1)]), _house_row(11, [10], [(2, 3)]))
+    )
     body = b"PABR" + struct.pack("<I", 2) + rows
 
     info = parse_houseinfo(body + struct.pack("<III", 0, len(body), 0))
 
     assert [h["character_key"] for h in info.houses] == [10, 11]
     assert info.houses[1]["crafts"] == [{"receipe_key": 2, "level": 3}]
-    assert [h["unknown_after_crafts"] for h in info.houses] == [None, None]
+    assert [h["unknown_after_crafts"] for h in info.houses] == [unknown_after_crafts] * 2
     assert info.products == []
 
 
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 4: .*; Layout 3: "):
         parse_houseinfo(_file([_house_row(10, [], [(2, 1)]) + b"\x00"], []))

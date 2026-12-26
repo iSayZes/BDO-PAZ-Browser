@@ -8,6 +8,7 @@ import pytest
 
 from bdo_preview import set_handler_client
 from _common.lookup_index import IndexKind
+from .handler import PlantZoneHandler
 from .parser import parse_plantzone_records
 from tests.framework import (
     DeclaredCountTest,
@@ -39,6 +40,11 @@ PLANTZONE_CASE = HandlerCase(
         SchemaTest(
             required_keys=[
                 "record_id",
+                "plant_object_kind",
+                "max_level",
+                "is_random_recipe_level",
+                "workable_count",
+                "upgrade_resource",
                 "node_name",
                 "work_ani_type",
                 "work_animation",
@@ -142,9 +148,16 @@ def test_plantzoneoffset_dbss(spec: Any, offset_result: HandlerResult) -> None:
     offset_result.check(spec)
 
 
+def test_the_species_column_lists_every_species(plantzone_result: HandlerResult) -> None:
+    (zone,) = [r for r in plantzone_result.records if r["record_id"] == 1030]
+    html = PlantZoneHandler().render_records_page([zone], 0, 1)
+    assert "Worker Race" in html
+    assert ">Goblin, Human, Giant, Papu, Fadus, Dwarf</td>" in html
+
+
 def _layout_1_files(record_id: int, production_key: int) -> tuple[bytes, bytes]:
     """`plantzone.dbss` with one 27-byte Layout 1 record, and its offset table."""
-    record = struct.pack("<IIIHBHHIHH", record_id, 2, 0, 2, 3, 101, 201, 1, production_key, 0)
+    record = struct.pack("<IBHBIHBHHIHH", record_id, 2, 0, 0, 0, 2, 3, 101, 201, 1, production_key, 0)
     offsets = struct.pack("<IIII", 1, record_id, 4, len(record))
     return struct.pack("<I", 1) + record, offsets
 
@@ -153,6 +166,8 @@ def test_layout_1_has_no_worker_species() -> None:
     (record,) = parse_plantzone_records(*_layout_1_files(201, 1084))
 
     assert (record["record_id"], record["production_key"], record["work_ani_type"]) == (201, 1084, 3)
+    head = ("plant_object_kind", "max_level", "is_random_recipe_level", "workable_count", "upgrade_resource")
+    assert [record[field] for field in head] == [2, 0, 0, 0, 2]
     assert record["worker_species"] is None
 
 

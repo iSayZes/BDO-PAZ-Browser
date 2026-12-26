@@ -10,9 +10,10 @@
     product:   u32 item_key | u64 house_count | house_count x u32
 
 The product list maps an item to the houses whose uses make it. That is
-Layout 3 (client 3561 on). Layout 2 (clients 2429 to 3537) stores the house
-keys, which are character keys, as u16. Layout 1 (clients 805 to 2163) has neither the
-product list nor `unknown_after_crafts` either: the string table follows the rows.
+Layout 4 (client 3561 on). Layout 3 (clients 2429 to 3537) stores the house
+keys, which are character keys, as u16, and so do the older layouts. Layout 2
+(clients 2171 to 2421) has no product list: the string table follows the rows.
+Layout 1 (clients 805 to 2163) has no `unknown_after_crafts` either.
 Nothing in the file names its layout, so it is read with the first layout, in
 client order, whose rows end where the string table starts. Full layout in
 docs/file-formats/bss/houseinfo_bss.md.
@@ -47,7 +48,8 @@ class HouseInfoLayout:
     """One documented file shape. `number` is its Layout N in the doc."""
 
     number: int
-    # From Layout 2 on: the u8 unknown_after_crafts of each row and the product list.
+    # The u8 unknown_after_crafts that ends each row.
+    has_row_end: bool
     has_products: bool
     # struct code of a house key.
     key_code: str
@@ -60,11 +62,12 @@ class HouseInfoLayout:
         return struct.Struct(_HOUSE_HEAD_FORMAT.format(key_code=self.key_code))
 
 
-# Newest first. Client 3561 widened the house keys, client 2429 added unknown_after_crafts and the product list.
+# Newest first. Client 3561 widened the house keys, client 2429 added the product list, client 2171 unknown_after_crafts.
 LAYOUTS = (
-    HouseInfoLayout(3, has_products=True, key_code="I", clients=(ClientRange(3561),)),
-    HouseInfoLayout(2, has_products=True, key_code="H", clients=(ClientRange(2429, 3537),)),
-    HouseInfoLayout(1, has_products=False, key_code="H", clients=(ClientRange(805, 2163),)),
+    HouseInfoLayout(4, has_row_end=True, has_products=True, key_code="I", clients=(ClientRange(3561),)),
+    HouseInfoLayout(3, has_row_end=True, has_products=True, key_code="H", clients=(ClientRange(2429, 3537),)),
+    HouseInfoLayout(2, has_row_end=True, has_products=False, key_code="H", clients=(ClientRange(2171, 2421),)),
+    HouseInfoLayout(1, has_row_end=False, has_products=False, key_code="H", clients=(ClientRange(805, 2163),)),
 )
 
 
@@ -95,7 +98,7 @@ def _read_house(reader: RecordReader, layout: HouseInfoLayout) -> dict:
         for _ in range(craft_count)
     ]
     # None on Layout 1, which does not store the byte.
-    unknown_after_crafts = reader.unpack(_U8)[0] if layout.has_products else None
+    unknown_after_crafts = reader.unpack(_U8)[0] if layout.has_row_end else None
     return {
         "character_key": character_key,
         "need_explore_point": need_explore_point,
@@ -128,10 +131,10 @@ def _parse_layout(data: bytes, rows_end: int, layout: HouseInfoLayout) -> HouseI
 
 
 def parse_houseinfo(data: bytes) -> HouseInfo:
-    """Every house row and every product entry (none on Layout 1).
+    """Every house row and every product entry (none on Layouts 1 and 2).
 
     Read with the first layout, in client order, under which the rows (and from
-    Layout 2 on the product list) end where the string table starts. Raises
+    Layout 3 on the product list) end where the string table starts. Raises
     ValueError on a bad magic, or, naming where each layout broke, when none fits.
     """
     rows_end = checked_string_table_start(data, FILE_NAME)

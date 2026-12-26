@@ -7,7 +7,9 @@
     "stamina": "Силы",
     "luck": "Удача",
     "baseWorkSpeed": "Скорость работы",
-    "icon": "Значок"
+    "icon": "Значок",
+    "lopExchange": "Обрезка растений",
+    "pestControlExchange": "Поймать вредителей"
   },
   "meta": {
     "count": "Рабочих: {count}",

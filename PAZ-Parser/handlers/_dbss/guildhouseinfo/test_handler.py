@@ -121,9 +121,11 @@ def _row(town: int, node: int, crafts: list[tuple[int, int]], character_key: int
     return body + struct.pack(f"<{key_code}H", character_key, 0xFFFF)
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
-def test_parse_reads_the_key_after_the_crafts(key: str) -> None:
-    data = struct.pack("<I", 2) + _row(5, 1, [(2, 5)], 10, key) + _row(32, 301, [(1601, 2), (2, 5)], 11, key)
+@pytest.mark.parametrize(
+    ("count", "key"), [("I", "I"), ("I", "H"), ("Q", "H")], ids=["layout 3", "layout 2", "layout 1"]
+)
+def test_parse_reads_the_key_after_the_crafts(count: str, key: str) -> None:
+    data = struct.pack(f"<{count}", 2) + _row(5, 1, [(2, 5)], 10, key) + _row(32, 301, [(1601, 2), (2, 5)], 11, key)
 
     records = parse_guildhouseinfo_records(data)
 

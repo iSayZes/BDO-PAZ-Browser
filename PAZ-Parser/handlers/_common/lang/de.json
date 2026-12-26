@@ -14,5 +14,17 @@
     "3": "Ibelap-Oase",
     "99": "Gemeinsame Waren",
     "tooltip": "* Benannt nach den Handels-NPCs und Waren mit diesem Code; der Client benennt ihn nicht"
+  },
+  "workerSpecies": {
+    "label": "Arbeiterrasse",
+    "0": "Goblin",
+    "1": "Mensch",
+    "2": "Riese",
+    "3": "Papu",
+    "4": "Fadus",
+    "5": "Zwerg",
+    "6": "Dokkebi",
+    "7": "Dolswe",
+    "8": "Dachträger"
   }
 }

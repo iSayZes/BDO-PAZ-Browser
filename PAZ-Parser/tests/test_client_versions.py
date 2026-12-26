@@ -69,6 +69,7 @@ from _bss.pcroommaid.parser import LAYOUTS as PCROOMMAID_LAYOUTS
 from _bss.petupgraderesult.parser import LAYOUTS as PETUPGRADERESULT_LAYOUTS
 from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
 from _bss.plantworker.parser import LAYOUTS as PLANTWORKER_LAYOUTS
+from _bss.plantworkerpassiveskill.parser import LAYOUTS as PLANTWORKERPASSIVESKILL_LAYOUTS
 from _bss.plantworkerselect.parser import LAYOUTS as PLANTWORKERSELECT_LAYOUTS
 from _bss.playercharacterstatic.parser import LAYOUTS as PLAYERCHARACTERSTATIC_LAYOUTS
 from _bss.possiblefusionpet.parser import LAYOUTS as POSSIBLEFUSIONPET_LAYOUTS
@@ -163,6 +164,7 @@ from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
 from _dbss.petpcroom.parser import LAYOUTS as PETPCROOM_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
+from _dbss.producttool.parser import LAYOUTS as PRODUCTTOOL_LAYOUTS
 from _dbss.quest.layouts import LAYOUTS as QUEST_LAYOUTS
 from _dbss.racecourse.parser import LAYOUTS as RACECOURSE_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
@@ -277,6 +279,7 @@ _HANDLER_LAYOUTS = {
     "petupgraderesult.bss": PETUPGRADERESULT_LAYOUTS,
     "plantexchangegroup.bss": PLANTEXCHANGEGROUP_LAYOUTS,
     "plantworker.bss": PLANTWORKER_LAYOUTS,
+    "plantworkerpassiveskill.bss": PLANTWORKERPASSIVESKILL_LAYOUTS,
     "plantworkerselect.bss": PLANTWORKERSELECT_LAYOUTS,
     "playercharacterstatic.bss": PLAYERCHARACTERSTATIC_LAYOUTS,
     "possiblefusionpet.bss": POSSIBLEFUSIONPET_LAYOUTS,
@@ -357,6 +360,7 @@ _HANDLER_LAYOUTS = {
     "petexp.dbss": PETEXP_LAYOUTS,
     "petpcroom.dbss": PETPCROOM_LAYOUTS,
     "plantzone.dbss": PLANTZONE_LAYOUTS,
+    "producttool.dbss": PRODUCTTOOL_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
     "racecourse.dbss": RACECOURSE_LAYOUTS,
     "servantbuff.dbss": SERVANTBUFF_LAYOUTS,

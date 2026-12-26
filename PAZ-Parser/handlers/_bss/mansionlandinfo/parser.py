@@ -4,16 +4,18 @@
     row: u32 land_character_key | u32 building_character_key | u16 need_point
          | u16 region_key | i32[3] sector_start | i32[3] sector_end
          | i32[3] unknown_20 | i32[3] unknown_2c
-         | u16 condition_quest_chain_id | u16 condition_quest_id | u32 day_pay
-         | f32 unknown_40 | f32 unknown_44 | f32 unknown_48 | f32 unknown_4c
+         | u16 condition_quest_chain_id | u16 condition_quest_id | i64 day_pay
+         | f32 unknown_44 | f32 unknown_48 | f32 unknown_4c
          | u8 unknown_50 | f32[3] unknown_51
 
-That is the 97-byte row of Layout 4 (client 3561 on). Layout 3 (clients 1602
+That is the 97-byte row of Layout 6 (client 3561 on). Layout 5 (clients 1602
 to 1731 and 2644 to 3537) holds both character keys as u16, 93 bytes, and so do
-the older layouts.
-Layout 2 (clients 2189 to 2601) has no `unknown_48` and no `unknown_51`, 77
-bytes. Layout 1 (clients 1737 to 2163) ends after `unknown_40`, 68 bytes. A
-file is read with the first layout, in client order, whose rows end where the
+the older layouts. They end earlier: Layout 4 (clients 2602 to 2637) after
+`unknown_50`, 81 bytes, Layout 3 (clients 2189 to 2601) there too without
+`unknown_48`, 77 bytes, Layout 2 (clients 2171 to 2183) after `unknown_4c`,
+also without `unknown_48`, 76 bytes, and Layout 1 (clients 1737 to 2163) after
+`day_pay`, 68 bytes. A file is read with the first layout, in client order,
+whose rows end where the
 string table starts. Full layouts in docs/file-formats/bss/mansionlandinfo_bss.md.
 """
 
@@ -30,14 +32,13 @@ from _common.pabr_strings import fixed_row_offsets
 FILE_NAME = "mansionlandinfo.bss"
 
 # land, building, need_point, region_key, sector_start, sector_end, unknown_20,
-# unknown_2c, condition_quest_chain_id, condition_quest_id, day_pay, unknown_40
-_HEAD = "<IIHH3i3i3i3iHHIf"
-_HEAD_U16_KEYS = "<HHHH3i3i3i3iHHIf"
-_HEAD_VALUES = 20
-# The fields after unknown_40, in file order. Layouts 4 and 3 store all of them,
-# Layout 2 three, Layout 1 none. unknown_50 is a u8, unknown_51 an f32[3].
+# unknown_2c, condition_quest_chain_id, condition_quest_id, day_pay
+_HEAD = "<IIHH3i3i3i3iHHq"
+_HEAD_U16_KEYS = "<HHHH3i3i3i3iHHq"
+_HEAD_VALUES = 19
+# The fields after day_pay, in file order. Layouts 6 and 5 store all of them, the
+# older ones some or none. unknown_50 is a u8, unknown_51 an f32[3].
 _TAIL_FIELDS = ("unknown_44", "unknown_48", "unknown_4c", "unknown_50", "unknown_51")
-_TAIL_2 = ("unknown_44", "unknown_4c", "unknown_50")
 
 
 @dataclass(frozen=True)
@@ -46,7 +47,7 @@ class RowLayout:
 
     number: int
     row: struct.Struct
-    # The fields after unknown_40 this layout stores, in file order.
+    # The fields after day_pay this layout stores, in file order.
     tail: tuple[str, ...]
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
@@ -55,14 +56,18 @@ class RowLayout:
 
 # Newest first. The clients 1602 to 1731 files hold no row, so every layout fits them.
 LAYOUTS = (
-    RowLayout(4, struct.Struct(_HEAD + "fffB3f"), _TAIL_FIELDS, (ClientRange(3561),)),
+    RowLayout(6, struct.Struct(_HEAD + "fffB3f"), _TAIL_FIELDS, (ClientRange(3561),)),
     RowLayout(
-        3, struct.Struct(_HEAD_U16_KEYS + "fffB3f"), _TAIL_FIELDS, (ClientRange(1602, 1731), ClientRange(2644, 3537))
+        5, struct.Struct(_HEAD_U16_KEYS + "fffB3f"), _TAIL_FIELDS, (ClientRange(1602, 1731), ClientRange(2644, 3537))
     ),
-    RowLayout(2, struct.Struct(_HEAD_U16_KEYS + "ffB"), _TAIL_2, (ClientRange(2189, 2601),)),
+    RowLayout(4, struct.Struct(_HEAD_U16_KEYS + "fffB"), _TAIL_FIELDS[:-1], (ClientRange(2602, 2637),)),
+    RowLayout(
+        3, struct.Struct(_HEAD_U16_KEYS + "ffB"), ("unknown_44", "unknown_4c", "unknown_50"), (ClientRange(2189, 2601),)
+    ),
+    RowLayout(2, struct.Struct(_HEAD_U16_KEYS + "ff"), ("unknown_44", "unknown_4c"), (ClientRange(2171, 2183),)),
     RowLayout(1, struct.Struct(_HEAD_U16_KEYS), (), (ClientRange(1737, 2163),)),
 )
-assert [layout.row.size for layout in LAYOUTS] == [97, 93, 77, 68]
+assert [layout.row.size for layout in LAYOUTS] == [97, 93, 81, 77, 76, 68]
 
 
 def _floats(values: tuple[float, ...]) -> list[float | int]:
@@ -70,7 +75,7 @@ def _floats(values: tuple[float, ...]) -> list[float | int]:
 
 
 def _tail(layout: RowLayout, values: tuple) -> dict:
-    """The fields after unknown_40, None where the layout does not store them."""
+    """The fields after day_pay, None where the layout does not store them."""
     stored: dict = {}
     position = _HEAD_VALUES
     for field in layout.tail:
@@ -89,7 +94,7 @@ def _tail(layout: RowLayout, values: tuple) -> dict:
 def _record(layout: RowLayout, values: tuple) -> dict:
     land, building, need_point, region_key = values[0:4]
     sector_start, sector_end, unknown_20, unknown_2c = (list(values[i : i + 3]) for i in range(4, 16, 3))
-    quest_chain_id, quest_id, day_pay, unknown_40 = values[16:20]
+    quest_chain_id, quest_id, day_pay = values[16:_HEAD_VALUES]
     return {
         "land_character_key": land,
         "building_character_key": building,
@@ -102,7 +107,6 @@ def _record(layout: RowLayout, values: tuple) -> dict:
         "condition_quest_chain_id": quest_chain_id,
         "condition_quest_id": quest_id,
         "day_pay": day_pay,
-        "unknown_40": whole_float(unknown_40),
         **_tail(layout, values),
     }
 

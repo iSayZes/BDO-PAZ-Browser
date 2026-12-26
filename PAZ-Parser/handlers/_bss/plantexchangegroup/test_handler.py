@@ -107,9 +107,10 @@ CASE = HandlerCase(
         SchemaTest(
             required_keys=[
                 "production_key",
-                "unknown_02",
-                "unknown_04",
+                "production_key_dup",
+                "last_exchange_slot",
                 "exchange_key",
+                "exchange_keys",
                 "exchange",
                 "name_kr",
                 "name_en",
@@ -250,26 +251,49 @@ def test_old_subgroup_reading_agrees_on_the_lumbering_key() -> None:
 _LABEL = "레라오 - 발굴"
 
 
-def _layout_1_file(production_key: int, exchange_key: int) -> bytes:
-    """One 52-byte Layout 1 row whose label is string 0, then the string table and trailer."""
-    row = struct.pack("<HHHI38xI", production_key, production_key, 0, exchange_key, 0)
+_SLOTS = 21
+
+
+def _row(production_key: int, exchange_key: int, key_code: str) -> bytes:
+    """A row up to its label, with one filled exchange slot."""
+    return struct.pack(f"<HHH{_SLOTS}{key_code}", production_key, production_key, 0, exchange_key, *[0] * (_SLOTS - 1))
+
+
+def _pabr_file(production_key: int, exchange_key: int, key_code: str) -> bytes:
+    """One Layout 2 or 3 row whose label is string 0, then the string table and trailer."""
+    row = _row(production_key, exchange_key, key_code) + struct.pack("<I", 0)
     label = _LABEL.encode("utf-16-le")
     strings = struct.pack("<IBI", 1, 1, len(label)) + label
     return b"PABR" + struct.pack("<I", 1) + row + strings + struct.pack("<II", 8 + len(row), 0)
 
 
-def test_layout_1_reads_the_52_byte_row() -> None:
-    (record,) = parse_plantexchangegroup_records(_layout_1_file(1737, 44043))
+def _layout_1_file(production_key: int, exchange_key: int) -> bytes:
+    label = struct.pack("<Q", len(_LABEL)) + _LABEL.encode("utf-16-le")
+    return struct.pack("<I", 1) + _row(production_key, exchange_key, "H") + label
 
-    assert (record["production_key"], record["exchange_key"], record["name_kr"]) == (1737, 44043, _LABEL)
+
+@pytest.mark.parametrize(
+    "data",
+    [_layout_1_file(1737, 44043), _pabr_file(1737, 44043, "H"), _pabr_file(1737, 44043, "I")],
+    ids=["layout 1", "layout 2", "layout 3"],
+)
+def test_every_layout_reads_the_same_row(data: bytes) -> None:
+    assert parse_plantexchangegroup_records(data) == [{
+        "production_key": 1737,
+        "production_key_dup": 1737,
+        "last_exchange_slot": 0,
+        "exchange_key": 44043,
+        "exchange_keys": [44043] + [0] * (_SLOTS - 1),
+        "name_kr": _LABEL,
+    }]
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+def test_client_1784_tries_layout_2_first() -> None:
     set_handler_client(1784)
 
-    data = bytearray(_layout_1_file(1737, 44043))
+    data = bytearray(_pabr_file(1737, 44043, "H"))
     # A second row the file does not hold: no layout's rows end at the string table.
     struct.pack_into("<I", data, 4, 2)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 3: "):
         parse_plantexchangegroup_records(bytes(data))

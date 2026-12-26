@@ -21,6 +21,7 @@ class MansionPartInfoBssHandler(PreviewHandler):
         return [
             Column(cols["manorId"], "num", sort_key="character_id"),
             Column(cols["manor"], sort_key="manor"),
+            Column(cols["floor"], "num", sort_key="floor"),
             Column(cols["part"], "num", sort_key="part_index"),
             Column(cols["icon"], sort_key="icon_path"),
         ]
@@ -53,6 +54,7 @@ class MansionPartInfoBssHandler(PreviewHandler):
             [
                 e(r["character_id"]),
                 e(r["manor"] or _EMPTY),
+                e(r["floor"]),
                 e(r["part_index"]),
                 icon_cell(r["icon_path"]) if r["icon_path"] else _EMPTY,
             ]

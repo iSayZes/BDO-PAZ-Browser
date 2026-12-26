@@ -19,10 +19,9 @@ from tests.framework import (
 )
 
 from _dbss.producttool.parser import (
-    COUNT_SIZE,
     FILE_NAME,
+    LAYOUTS,
     OFFSET_FILE,
-    RECORD,
     parse_producttool_records,
 )
 
@@ -31,6 +30,8 @@ _TRIPLE_FLOAT_FISHING_ROD = 16153
 _CEDAR_FLOAT = 16169
 _CEDAR_FLOAT_LEVEL_3 = 3 << 24 | _CEDAR_FLOAT
 _MAX_ENCHANT_LEVEL = 0xFF
+_COUNT_SIZE = 4
+_RECORD = LAYOUTS[0].record
 
 _RECORD_KEYS = [
     "item_key",
@@ -39,10 +40,10 @@ _RECORD_KEYS = [
     "enchant_level",
     "item_name",
     "icon_path",
-    "unknown_08",
-    "unknown_0c",
-    "unknown_10",
-    "unknown_14",
+    "param_0",
+    "param_1",
+    "param_2",
+    "param_3",
     "autofishing_time_percents",
 ]
 _OFFSET_KEYS = ["item_key", "item_id", "enchant_level", "data_offset", "data_size"]
@@ -94,7 +95,7 @@ CASES = {
             TargetTest(
                 col="item_key",
                 value=_CEDAR_FLOAT_LEVEL_3,
-                expected={"item_id": _CEDAR_FLOAT, "enchant_level": 3, "data_size": RECORD.size - 4},
+                expected={"item_id": _CEDAR_FLOAT, "enchant_level": 3, "data_size": _RECORD.size - 4},
             ),
         ],
         uses_loc=False,
@@ -125,7 +126,7 @@ def test_each_item_key_appears_once() -> None:
 def test_every_index_row_points_at_its_record_key_copy() -> None:
     # The offset is 4 bytes into the record, at item_key_dup (producttool_dbss.md).
     record_starts = {
-        record["item_key"]: COUNT_SIZE + index * RECORD.size
+        record["item_key"]: _COUNT_SIZE + index * _RECORD.size
         for index, record in enumerate(_result(FILE_NAME).records)
     }
     rows = _result(OFFSET_FILE).records
@@ -135,7 +136,7 @@ def test_every_index_row_points_at_its_record_key_copy() -> None:
 
 
 def _table(*records: tuple[int, ...]) -> bytes:
-    return struct.pack("<I", len(records)) + b"".join(RECORD.pack(*record) for record in records)
+    return struct.pack("<I", len(records)) + b"".join(_RECORD.pack(*record) for record in records)
 
 
 def test_records_split_the_item_key_into_item_and_level() -> None:
@@ -145,6 +146,12 @@ def test_records_split_the_item_key_into_item_and_level() -> None:
         (_CEDAR_FLOAT, 10, 1_000_000),
         (17591, 0, 500_000),
     ]
+
+
+def test_layout_1_holds_the_key_once() -> None:
+    (record,) = parse_producttool_records(struct.pack("<I6I", 1, _CEDAR_FLOAT_LEVEL_3, 0, 0, 0, 0, 1_000_000))
+    assert (record["item_id"], record["enchant_level"], record["item_key_dup"]) == (_CEDAR_FLOAT, 3, None)
+    assert record["autofishing_time_percents"] == 1_000_000
 
 
 @pytest.mark.parametrize(

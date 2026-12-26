@@ -7,6 +7,7 @@ from bdo_preview import PreviewHandler
 
 from _common.character import character_name
 from _common.html import Column, e, icon_cell, sort_keys, table
+from _common.item_exchange import exchange_cell
 from _common.lang import handler_text, load_handler_strings
 from _common.worker import (
     LUCK_SCALE,
@@ -15,6 +16,8 @@ from _common.worker import (
     format_stat,
     worker_grade,
     worker_name_cell,
+    worker_species_label,
+    worker_species_text,
 )
 from .parser import parse_plantworker_records
 
@@ -29,11 +32,14 @@ class PlantWorkerBssHandler(PreviewHandler):
             Column(cols["workerId"], "num", sort_key="worker_id"),
             Column(cols["icon"], sort_key="icon_path"),
             Column(cols["name"], sort_key="name"),
+            Column(worker_species_label(self.lang), sort_key="worker_species_text"),
             Column(cols["nextWorkerId"], "num", sort_key="next_worker_id"),
             Column(cols["moveSpeed"], "num", sort_key="move_speed"),
             Column(cols["stamina"], "num", sort_key="stamina"),
             Column(cols["luck"], "num", sort_key="luck"),
             Column(cols["baseWorkSpeed"], "num", sort_key="base_work_speed"),
+            Column(cols["lopExchange"], "num", sort_key="lop_exchange_key"),
+            Column(cols["pestControlExchange"], "num", sort_key="pest_control_exchange_key"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -48,10 +54,13 @@ class PlantWorkerBssHandler(PreviewHandler):
         records: list[dict] = []
         for record in parse_plantworker_records(data):
             row = dict(record)
+            species = record["worker_species"]
             row["name"] = character_name(record["worker_id"])
             row["worker_grade"] = worker_grade(
-                record["grade_class"], record["worker_id"], row["name"]
+                record["lop_exchange_key"], record["worker_id"], row["name"]
             )
+            # None on Layouts 1 to 4, which store no species.
+            row["worker_species_text"] = worker_species_text(self.lang, () if species is None else (species,))
             # 0 means the last tier. None renders a dash and sorts last.
             row["next_worker_id"] = record["next_worker_id"] or None
             records.append(row)
@@ -75,11 +84,14 @@ class PlantWorkerBssHandler(PreviewHandler):
                 e(record["worker_id"]),
                 icon_cell(record.get("icon_path") or f"#{record['icon_index']}"),
                 worker_name_cell(record.get("name"), record.get("worker_grade")),
+                e(record["worker_species_text"] or "-"),
                 e(record["next_worker_id"] or "-"),
                 e(format_stat(record["move_speed"], MOVE_SPEED_SCALE)),
                 e(record["stamina"]),
                 e(format_stat(record["luck"], LUCK_SCALE)),
                 e(format_stat(record["base_work_speed"], WORK_SPEED_SCALE)),
+                exchange_cell(record["lop_exchange_key"]),
+                exchange_cell(record["pest_control_exchange_key"]),
             ]
             for record in slice_
         ]

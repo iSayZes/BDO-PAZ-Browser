@@ -7,7 +7,9 @@
     "stamina": "Endurance",
     "luck": "Chance",
     "baseWorkSpeed": "Vitesse de travail",
-    "icon": "Icône"
+    "icon": "Icône",
+    "lopExchange": "Élagage",
+    "pestControlExchange": "Tuer les insectes"
   },
   "meta": {
     "count": "{count} ouvriers",

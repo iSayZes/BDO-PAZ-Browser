@@ -1,18 +1,21 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
 
-from _common.html import Column, e, icon_cell, sort_keys, table
+from _common.html import Column, e, html_list_cell, icon_cell, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.loc import is_loc_loaded, loc_lookup, strip_pa_tags
-from .display import effect_sort_values, format_effect, format_effect_type
+from .display import EffectSortValues, effect_sort_values, format_effect, format_effect_type
 from .parser import parse_plantworkerpassiveskill_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+_EMPTY = "-"
+_LINE_BREAK = "<br>"
 
 
 def _loc_skill_text(skill_id: int, field_id: int) -> str:
@@ -22,24 +25,41 @@ def _loc_skill_text(skill_id: int, field_id: int) -> str:
     return strip_pa_tags(loc_lookup(22, skill_id, 0, 0, field_id)).strip()
 
 
+def _effect_lines(cells: Sequence[str]) -> str:
+    """One line per effect of the skill; a dash without effects."""
+    return html_list_cell([e(cell) for cell in cells], separator=_LINE_BREAK) or _EMPTY
+
+
 def _row(record: dict) -> list[str]:
-    effect = format_effect(
-        record["effect_type"],
-        record["effect_target"],
-        record["effect_value_a"],
-        record["effect_value_b"],
-    )
+    effects = [
+        format_effect(
+            effect["effect_type"],
+            effect["effect_target"],
+            effect["effect_value_a"],
+            effect["effect_value_b"],
+        )
+        for effect in record["effects"]
+    ]
     return [
         e(record["skill_id"]),
         icon_cell(record["icon_path"]),
-        e(record.get("display_name") or "-"),
-        e(record.get("display_description") or "-"),
+        e(record.get("display_name") or _EMPTY),
+        e(record.get("display_description") or _EMPTY),
         e(record["acquisition_weight"]),
-        e(format_effect_type(record["effect_type"])),
-        e(effect.target),
-        e(effect.effect_a),
-        e(effect.effect_b),
+        _effect_lines([format_effect_type(effect["effect_type"]) for effect in record["effects"]]),
+        _effect_lines([effect.target for effect in effects]),
+        _effect_lines([effect.effect_a for effect in effects]),
+        _effect_lines([effect.effect_b for effect in effects]),
     ]
+
+
+def _first_effect_sort_values(effects: list[dict]) -> EffectSortValues:
+    if not effects:
+        return EffectSortValues(None, None, None)
+    first = effects[0]
+    return effect_sort_values(
+        first["effect_type"], first["effect_target"], first["effect_value_a"], first["effect_value_b"]
+    )
 
 
 class PlantWorkerPassiveSkillBssHandler(PreviewHandler):
@@ -75,12 +95,7 @@ class PlantWorkerPassiveSkillBssHandler(PreviewHandler):
             row["display_description"] = (
                 _loc_skill_text(row["skill_id"], 1) or row["inline_description"]
             )
-            sort_values = effect_sort_values(
-                row["effect_type"],
-                row["effect_target"],
-                row["effect_value_a"],
-                row["effect_value_b"],
-            )
+            sort_values = _first_effect_sort_values(row["effects"])
             row["target_sort_value"] = sort_values.target
             row["effect_a_sort_value"] = sort_values.effect_a
             row["effect_b_sort_value"] = sort_values.effect_b

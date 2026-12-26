@@ -25,6 +25,7 @@ from bdo_preview import set_handler_client
 from _bss.itemexchangesource.parser import build_exchange_name_kr_index
 from _common.lookup_index import IndexKind
 from _common.pabr_offset import parse_bare_u32_offset_rows
+from .handler import HouseInfoReceipeHandler
 from .house_enums import HOUSE_ICON_TYPE_NAMES, HOUSE_USE_TYPE_NAMES
 from .parser import FILE_NAME, LEVEL_COUNT, OFFSET_FILE, parse_houseinforeceipe_records
 
@@ -56,7 +57,7 @@ CASE = HandlerCase(
         SchemaTest(required_keys=[
             "receipe_key", "need_item_key", "name_kr", "name", "house_use_type", "house_use_type_name",
             "icon_type", "icon_type_name", "level_exchanges", "level_count", "exchange_count", "exchanges",
-            "unknown_tail_02", "unknown_after_level_exchanges", "unknown_end",
+            "unknown_tail_02", "text_no", "worker_species", "worker_species_text",
         ]),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
         RangeTest(col="house_use_type", min_val=0, max_val=len(HOUSE_USE_TYPE_NAMES) - 1),
@@ -75,6 +76,7 @@ CASE = HandlerCase(
                 "name": "Weapon Workshop",
                 "house_use_type_name": "WeaponForgingWorkshop",
                 "icon_type_name": "Workshop_WeaponForging",
+                "worker_species_text": "Goblin, Human, Giant, Papu, Fadus, Dwarf",
             },
         ),
         # The town workshops keep the furniture use type and carry their own icon.
@@ -144,6 +146,13 @@ def test_houseinforeceipeoffset_dbss(spec: Any, offset_result: HandlerResult) ->
     offset_result.check(spec)
 
 
+def test_the_species_column_lists_every_species(receipe_result: HandlerResult) -> None:
+    (workshop,) = [r for r in receipe_result.records if r["receipe_key"] == _WEAPON_WORKSHOP]
+    html = HouseInfoReceipeHandler().render_records_page([workshop], 0, 1)
+    assert "Worker Race" in html
+    assert ">Goblin, Human, Giant, Papu, Fadus, Dwarf</td>" in html
+
+
 def test_every_row_has_five_level_lists(receipe_result: HandlerResult) -> None:
     assert all(len(r["level_exchanges"]) == LEVEL_COUNT for r in receipe_result.records)
 
@@ -187,7 +196,7 @@ def test_a_small_table_reads_back() -> None:
         (0, 3, "주거지", 0),
     ]
     assert records[0]["level_exchanges"] == [[5026, 5027], [5028], [], [], []]
-    assert records[0]["unknown_end"] == [0, 1, 2, 3, 4, 5]
+    assert records[0]["worker_species"] == [0, 1, 2, 3, 4, 5]
 
 
 def test_a_cut_row_raises() -> None:
@@ -207,24 +216,44 @@ def test_a_list_count_past_the_file_raises() -> None:
         parse_houseinforeceipe_records(struct.pack("<I", 1) + cut)
 
 
-def _layout_1_row(key: int, need: int, name: str, use: int, levels: list[list[int]]) -> bytes:
-    head = struct.pack("<IHQ", key, need, len(name)) + name.encode("utf-16-le") + bytes([use])
+def _u16_row(key: int, name: str, after_name: bytes, levels: list[list[int]], end: bytes) -> bytes:
+    """A row of Layouts 1 to 3, which list their exchange keys as u16."""
+    head = struct.pack("<IHQ", key, 2, len(name)) + name.encode("utf-16-le") + after_name
     lists = b"".join(struct.pack(f"<I{len(keys)}H", len(keys), *keys) for keys in levels)
-    return head + lists + struct.pack("<I", 0)
+    return head + lists + struct.pack("<I", 0) + end
 
 
-def test_layout_1_reads_u16_exchange_keys_and_no_icon_type() -> None:
-    row = _layout_1_row(11, 2, "무기 단조 공방", 4, [[5026, 5027], [5028], [], [], []])
+_SPECIES = struct.pack("<I", 2) + bytes([6, 7])
+
+
+@pytest.mark.parametrize(
+    ("after_name", "end", "icon_type", "unknown_tail_02", "worker_species"),
+    [
+        (bytes([4]), b"", None, None, None),
+        (bytes([4]), _SPECIES, None, None, [6, 7]),
+        (bytes([4, 4, 0]), _SPECIES, 4, 0, [6, 7]),
+    ],
+    ids=["layout 1", "layout 2", "layout 3"],
+)
+def test_u16_layouts_read_the_same_row(
+    after_name: bytes,
+    end: bytes,
+    icon_type: int | None,
+    unknown_tail_02: int | None,
+    worker_species: list[int] | None,
+) -> None:
+    row = _u16_row(11, "무기 단조 공방", after_name, [[5026, 5027], [5028], [], [], []], end)
 
     (record,) = parse_houseinforeceipe_records(struct.pack("<I", 1) + row)
 
     assert (record["receipe_key"], record["need_item_key"], record["house_use_type"]) == (11, 2, 4)
     assert record["level_exchanges"] == [[5026, 5027], [5028], [], [], []]
-    assert (record["icon_type"], record["unknown_tail_02"], record["unknown_end"]) == (None, None, None)
+    assert (record["icon_type"], record["unknown_tail_02"]) == (icon_type, unknown_tail_02)
+    assert record["worker_species"] == worker_species
 
 
 def test_client_1784_tries_layout_1_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 4: "):
         parse_houseinforeceipe_records(struct.pack("<I", 1) + _WEAPON_ROW + b"\x00")

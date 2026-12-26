@@ -63,7 +63,7 @@ class PlantWorkerSelectBssHandler(PreviewHandler):
             )
             row["worker_name"] = character_name(row["worker_id"])
             row["worker_grade"] = worker_grade(
-                worker.get("grade_class"), row["worker_id"], row["worker_name"] or ""
+                worker.get("lop_exchange_key"), row["worker_id"], row["worker_name"] or ""
             )
             row["worker_icon_path"] = worker.get("icon_path", "")
             row["worker_move_speed"] = worker.get("move_speed")

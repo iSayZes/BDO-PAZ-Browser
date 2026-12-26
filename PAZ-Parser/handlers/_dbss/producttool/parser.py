@@ -1,20 +1,25 @@
 """`producttool.dbss`: the AutofishingTimePercents value of fishing rods and floats.
 
     u32 count | count x 28-byte record
-    record = u32 item_key | u32 item_key_dup | 4 x u32 unknown | u32 autofishing_time_percents
+    record = u32 item_key | u32 item_key_dup | u32 param_0 | u32 param_1
+             | u32 param_2 | u32 param_3 | u32 autofishing_time_percents
 
 `item_key` packs `enchant_level << 24 | item_id` (`_common/item_key.py`).
 `producttooloffset.dbss` holds bare u32-keyed index rows that point at
 `item_key_dup`, just past each record's first key. The records fill the file,
-so the parser reads them in order without the index. Layout in
-docs/file-formats/dbss/producttool_dbss.md.
+so the parser reads them in order without the index. That is Layout 2 (client
+1346 on). Layout 1 (clients 1267 to 1341) holds the key once, 24 bytes. Layouts
+in docs/file-formats/dbss/producttool_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
+from functools import cached_property
 
-from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.counted_rows import parse_counted_rows
 from _common.item_key import split_item_key
 from _common.pabr_offset import parse_bare_u32_offset_rows
 
@@ -22,46 +27,56 @@ from _common.pabr_offset import parse_bare_u32_offset_rows
 FILE_NAME = "producttool.dbss"
 OFFSET_FILE = "producttooloffset.dbss"
 
-COUNT_SIZE = 4
-# u32 item_key | u32 item_key_dup | u32 unknown_08 | u32 unknown_0c | u32 unknown_10
-# | u32 unknown_14 | u32 autofishing_time_percents
-RECORD = struct.Struct("<7I")
-_FIELDS = (
-    "item_key",
-    "item_key_dup",
-    "unknown_08",
-    "unknown_0c",
-    "unknown_10",
-    "unknown_14",
-    "autofishing_time_percents",
+_KEY = "item_key"
+_KEY_COPY = "item_key_dup"
+_VALUES = ("param_0", "param_1", "param_2", "param_3", "autofishing_time_percents")
+
+
+@dataclass(frozen=True)
+class RecordLayout:
+    """One documented Record shape, all u32. `number` is its Layout N in the doc."""
+
+    number: int
+    fields: tuple[str, ...]
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+    @cached_property
+    def record(self) -> struct.Struct:
+        return struct.Struct(f"<{len(self.fields)}I")
+
+
+# Newest first. Client 1346 added the copy of the key.
+LAYOUTS = (
+    RecordLayout(2, (_KEY, _KEY_COPY, *_VALUES), (ClientRange(1346),)),
+    RecordLayout(1, (_KEY, *_VALUES), (ClientRange(1267, 1341),)),
 )
 
 
 def parse_producttool_records(data: bytes) -> list[dict]:
     """Every record in file order, with its item key split into item and level.
 
-    Raises ValueError when the file is not exactly its count and that many
-    records, or when a record's two keys differ: then the record size has
-    changed and every field is suspect.
+    `item_key_dup` is None on Layout 1. Raises ValueError when no layout's
+    records fill the file, or when a record's two keys differ: then the record
+    size has changed and every field is suspect.
     """
-    if len(data) < COUNT_SIZE:
-        raise ValueError(f"{FILE_NAME} is too short to hold its record count")
-    count = u32(data, 0)
-    expected = COUNT_SIZE + count * RECORD.size
-    if len(data) != expected:
-        raise ValueError(f"{FILE_NAME} declares {count:,} records ({expected:,} bytes) but holds {len(data):,} bytes")
-    return [_record(index, values) for index, values in enumerate(RECORD.iter_unpack(data[COUNT_SIZE:]))]
+    return parse_with_layouts(
+        LAYOUTS,
+        FILE_NAME,
+        lambda layout: [
+            _record(index, values)
+            for index, values in enumerate(parse_counted_rows(data, layout.record, layout.fields, FILE_NAME))
+        ],
+    )
 
 
-def _record(index: int, values: tuple[int, ...]) -> dict:
-    record = dict(zip(_FIELDS, values))
-    if record["item_key"] != record["item_key_dup"]:
-        raise ValueError(
-            f"{FILE_NAME} record {index}: item_key {record['item_key']} "
-            f"differs from item_key_dup {record['item_key_dup']}"
-        )
-    item_id, enchant_level = split_item_key(record["item_key"])
-    return {**record, "item_id": item_id, "enchant_level": enchant_level}
+def _record(index: int, values: dict[str, int]) -> dict:
+    item_key, item_key_dup = values[_KEY], values.get(_KEY_COPY)
+    if item_key_dup is not None and item_key != item_key_dup:
+        raise ValueError(f"{FILE_NAME} record {index}: item_key {item_key} differs from item_key_dup {item_key_dup}")
+    item_id, enchant_level = split_item_key(item_key)
+    return {_KEY: item_key, _KEY_COPY: item_key_dup, **values, "item_id": item_id, "enchant_level": enchant_level}
 
 
 def parse_producttooloffset_records(data: bytes) -> list[dict]:

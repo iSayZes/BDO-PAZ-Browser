@@ -2,6 +2,7 @@
   "columns": {
     "manorId": "장원 ID",
     "manor": "장원",
+    "floor": "층",
     "part": "부위",
     "icon": "아이콘"
   },

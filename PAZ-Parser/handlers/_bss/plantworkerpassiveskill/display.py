@@ -1,6 +1,6 @@
 """How a passive skill's effect parameters are shown.
 
-Each skill shows three cells: Target (what the skill affects), Effect A (how
+Each effect of a skill shows three cells: Target (what the skill affects), Effect A (how
 much, or how likely for a refund) and Effect B (the refund share; a dash for
 every other type). The raw fields mean
 different things per effect type (checked against every English description
@@ -17,7 +17,8 @@ in the 2026-09-27 client):
   `effect_value_a` a plain count
 
 Records keep the raw integers, so export stays exact. Each column sorts by the
-raw number its cell shows (`effect_sort_values`), and a dash cell sorts last.
+raw number the first effect's cell shows (`effect_sort_values`), and a dash cell
+sorts last.
 """
 
 from __future__ import annotations
@@ -101,7 +102,7 @@ class EffectSortValues(NamedTuple):
     """The raw numbers the Target, Effect A and Effect B cells show; None for a dash."""
 
     target: int | None
-    effect_a: int
+    effect_a: int | None
     effect_b: int | None
 
 

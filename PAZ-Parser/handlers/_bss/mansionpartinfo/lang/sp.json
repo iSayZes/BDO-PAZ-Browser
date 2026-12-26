@@ -2,6 +2,7 @@
   "columns": {
     "manorId": "ID de la mansión",
     "manor": "Mansión",
+    "floor": "Planta",
     "part": "Parte",
     "icon": "Icono"
   },

@@ -1,7 +1,7 @@
 """itemeffectchange.dbss preview handler: the model of each item mesh per enhancement level.
 
 Each entry shows the items that wear its mesh, from the `MESH_KEY_ITEMS`
-lookup index (the `itemenchant.dbss` class entries turned around).
+lookup index (the mesh keys per class type of `itemenchant.dbss` turned around).
 """
 from __future__ import annotations
 

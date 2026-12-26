@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import struct
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Set
 from typing import TypeVar
 
 from _common.binary import u8, u16, u32, u64
@@ -600,21 +600,21 @@ def build_character_item_index(data: bytes, offset_data: bytes) -> dict[int, int
     }
 
 
-def _list_block_mesh_keys(data: bytes, row: dict, shape: BlockShape) -> set[int]:
+def _list_block_mesh_keys(data: bytes, row: dict, shape: BlockShape) -> Set[int]:
     start = row["data_offset"]
     return _mesh_keys(data, _last_fields_at(data, start, shape), start + row["data_size"], shape.mesh_entry)
 
 
 def build_mesh_key_item_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:
-    """Map an item mesh key to the base items whose class entries name it, ascending.
+    """Map an item mesh key to the base items a class type wears it on, ascending.
 
     The keys are those of itemeffectchange.dbss. Only level-0 records are
     read: every level of an item stores the same class entries (client 3482).
-    Clients up to 1784 have no class entries (their mesh keys are arrays this
-    index does not read).
+    Clients up to 1784 store the low 16 bits of the key, as their
+    itemeffectchange.dbss does.
     """
     items_by_mesh: dict[int, list[int]] = {}
-    for item_id, mesh_keys in _base_values(data, offset_data, _list_block_mesh_keys, None):
+    for item_id, mesh_keys in _base_values(data, offset_data, _list_block_mesh_keys, lambda block: block.mesh_keys):
         for mesh_key in mesh_keys:
             items_by_mesh.setdefault(mesh_key, []).append(item_id)
 

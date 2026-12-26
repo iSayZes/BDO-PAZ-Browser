@@ -2609,8 +2609,9 @@ Blackstar Longsword (715001) names mesh `336000` for the Warrior, the
 Items columns of `itemeffectchange.dbss` and
 [`itemmeshstaticstatus.bss`](../bss/itemmeshstaticstatus_bss.md), the mesh table:
 all 22,859 distinct `item_mesh_key` values of client 3483 are keys there.
-The index covers class entries only, and none on clients up to 1784, whose
-layouts have no list.
+Up to client 1784 the index holds the `class_mesh_keys`, which are the low 16
+bits of the key. `itemeffectchange.dbss` stores the same half there. No client up
+to 1784 ships the mesh table.
 
 Servant gear names its mesh in `servant_entries`, one key per servant kind.
 On client 3561 the first byte of all 2,944 entries is a kind the block's

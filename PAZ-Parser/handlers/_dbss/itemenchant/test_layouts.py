@@ -120,7 +120,14 @@ def _array_class_part(shape: ArrayShape, *, has_class_skills: bool) -> bytes:
     enchant = b"\x01" + bytes(0x15B) + struct.pack("<3I", 2, 7, 8) + bytes(0x1D) if shape.has_inline_enchant else b""
     if not has_class_skills:
         return enchant + b"\x00"
-    keys = _packed(shape.class_skills_size, *((4 * bit, "I", (_SKILL_KEY,)) for bit in _SKILL_CLASSES))
+    # The mesh keys per class type follow the skill keys, and those per servant kind follow them.
+    class_mesh_keys = 4 * shape.class_count
+    keys = _packed(
+        shape.class_skills_size,
+        *((4 * bit, "I", (_SKILL_KEY,)) for bit in _SKILL_CLASSES),
+        *((class_mesh_keys + 2 * bit, "H", (_CLASS_MESH_KEY,)) for bit in _SKILL_CLASSES),
+        (class_mesh_keys + 2 * shape.class_count, "H", (_SERVANT_MESH_KEY,)),
+    )
     return enchant + b"\x01" + keys
 
 
@@ -285,8 +292,7 @@ def test_client_1784_files_feed_the_lookup_indexes() -> None:
     assert build_enchant_key_item_index(data, offsets) == {_ENCHANT_KEY: (_ITEM,)}
     assert build_character_item_index(data, offsets) == {_CHARACTER: _ITEM}
     assert build_customized_item_box_index(data, offsets) == {_CUSTOMIZED_ITEM: (_ITEM,)}
-    # Client 1784 has no class entries.
-    assert build_mesh_key_item_index(data, offsets) == {}
+    assert build_mesh_key_item_index(data, offsets) == {_CLASS_MESH_KEY: (_ITEM,)}
 
 
 @pytest.mark.parametrize("shape", [SHAPE_3381, SHAPE_3387, SHAPE_3561], ids=["3381", "3387", "3561"])
@@ -351,6 +357,7 @@ def test_every_older_layout_reads_the_same_item(client: int, shape: ArrayShape) 
     assert item["family_inventory"] is (shape.family_inventory_at is not None)
     assert build_item_icon_index(*files)[_ITEM].endswith("00010011.dds")
     assert build_item_name_kr_index(*files) == {_ITEM: _NAME}
+    assert build_mesh_key_item_index(*files) == {_CLASS_MESH_KEY: (_ITEM,)}
 
 
 @pytest.mark.parametrize(("client", "shape"), _ARRAY_LAYOUTS)

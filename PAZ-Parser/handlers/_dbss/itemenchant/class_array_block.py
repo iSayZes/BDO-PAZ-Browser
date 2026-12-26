@@ -144,6 +144,8 @@ class ArrayBlock(NamedTuple):
     # As stored, relative to `ui_texture/icon/`.
     icon: str
     second_string: str
+    # The low 16 bits of each distinct item mesh key a class type wears.
+    mesh_keys: frozenset[int]
     # The parser's header and after-icon fields, with the names and meanings of
     # the newer blocks (`parser._header_fields`, `parser._after_icon_fields`).
     header: dict
@@ -196,6 +198,13 @@ def _skill_keys(data: bytes, class_skills: int | None, shape: ArrayShape) -> lis
     if shape.has_second_skill_keys:
         keys += keys_struct.unpack_from(data, class_skills + shape.second_skill_keys_at)
     return list(dict.fromkeys(key for key in keys if key))
+
+
+def _mesh_keys(data: bytes, class_skills: int | None, shape: ArrayShape) -> frozenset[int]:
+    if class_skills is None:
+        return frozenset()
+    keys = struct.unpack_from(f"<{shape.class_count}H", data, class_skills + shape.class_mesh_keys_at)
+    return frozenset(key for key in keys if key)
 
 
 def _header(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
@@ -342,6 +351,7 @@ def read_block(data: bytes, start: int, end: int, shape: ArrayShape, strings: tu
         name_kr=texts[_NAME_KR_AT],
         icon=texts[_ICON_AT],
         second_string=texts[_SECOND_STRING_AT],
+        mesh_keys=_mesh_keys(data, class_skills, shape),
         header=_header(data, parts, shape),
         after_icon=_after_icon(data, parts, shape),
     )

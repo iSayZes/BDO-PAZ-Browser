@@ -49,6 +49,11 @@ class ArrayShape:
     has_inline_enchant: bool = False
 
     @property
+    def class_mesh_keys_at(self) -> int:
+        """Where the item mesh keys of the class types start in the Class Skill Block, after the skill keys."""
+        return self.class_count * _SKILL_KEY_SIZE
+
+    @property
     def second_skill_keys_at(self) -> int:
         """Where the second skill keys start in the Class Skill Block, after the servant values."""
         servant_size = _MESH_KEY_SIZE + (_SERVANT_VALUE_SIZE if self.has_servant_values else 0)

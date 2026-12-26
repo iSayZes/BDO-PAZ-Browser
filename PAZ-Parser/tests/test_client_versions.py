@@ -9,6 +9,7 @@ import pytest
 from bdo_preview import set_handler_client
 from _common.client_versions import ClientRange, client_order, parse_with_layouts
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
+from _common.equipskill_roll import LAYOUTS as EQUIPSKILL_ROLL_LAYOUTS
 from _common.zodiacsign.parser import LAYOUTS as ZODIACSIGN_LAYOUTS
 from _bss.actionverification.parser import LAYOUTS as ACTIONVERIFICATION_LAYOUTS
 from _bss.audioinfo.parser import LAYOUTS as AUDIOINFO_LAYOUTS
@@ -174,6 +175,7 @@ from _dbss.pet.parser import PET_LAYOUTS
 from _dbss.petaction.parser import LAYOUTS as PETACTION_LAYOUTS
 from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
+from _dbss.petfusionnew.parser import LAYOUTS as PETFUSIONNEW_LAYOUTS
 from _dbss.petoldfusion.parser import LAYOUTS as PETOLDFUSION_LAYOUTS
 from _dbss.petpcroom.parser import LAYOUTS as PETPCROOM_LAYOUTS
 from _dbss.petskill.parser import LAYOUTS as PETSKILL_LAYOUTS
@@ -341,6 +343,7 @@ _HANDLER_LAYOUTS = {
     "dyeingpalette.dbss": DYEINGPALETTE_LAYOUTS,
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "enchantstaticstatus.dbss": ENCHANTSTATICSTATUS_LAYOUTS,
+    "fairyequipskillaquire.dbss": EQUIPSKILL_ROLL_LAYOUTS,
     "familyskill.dbss": FAMILYSKILL_LAYOUTS,
     "explorepointexperience.dbss": EXPLORE_POINT.layouts,
     "fieldboss.dbss": FIELDBOSS_LAYOUTS,
@@ -382,7 +385,9 @@ _HANDLER_LAYOUTS = {
     "pet.dbss": PET_LAYOUTS,
     "petaction.dbss": PETACTION_LAYOUTS,
     "petchangelook.dbss": PETCHANGELOOK_LAYOUTS,
+    "petequipskillaquire.dbss": EQUIPSKILL_ROLL_LAYOUTS,
     "petexp.dbss": PETEXP_LAYOUTS,
+    "petfusionnew.dbss": PETFUSIONNEW_LAYOUTS,
     "petgrade.dbss": PETGRADE_LAYOUTS,
     "petoldfusion.dbss": PETOLDFUSION_LAYOUTS,
     "petpcroom.dbss": PETPCROOM_LAYOUTS,

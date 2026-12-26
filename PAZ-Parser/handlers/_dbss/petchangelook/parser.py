@@ -9,11 +9,17 @@
 
 `petchangelookoffset.dbss` is a bare u16-keyed offset table into it (u32
 count, then u16 key, u32 offset, u32 size per row); each offset points at the
-payload, past the key prefix. That is Layout 2 (client 3458 on). A Layout 1
-look (clients 1433 to 3412) ends after `skill_no`, and its records hold None
-for the fields it does not store. Nothing in the file names its layout, so it
-is read with the first layout, in client order, that reads it to the last
-byte. The parser walks the main file without the offset table. Full layout in
+payload, past the key prefix. That is Layout 5 (client 3458 on). The older
+layouts store less, and their records hold None for what is missing:
+
+    Layout 4 (clients 3418 to 3454): the look ends after unknown_icon_path_2_04
+    Layout 3 (clients 1433 to 3412): the look ends after skill_no
+    Layout 2 (clients 1346 to 1430): the look ends after icon_path_2
+    Layout 1 (clients 1261 to 1341): as Layout 2, and the record has no key_prefix
+
+Nothing in the file names its layout, so it is read with the first layout, in
+client order, that reads it to the last byte. The parser walks the main file
+without the offset table. Full layouts in
 docs/file-formats/dbss/petchangelook_dbss.md.
 """
 
@@ -41,39 +47,57 @@ _SKILL = struct.Struct("<HH")
 _U8 = struct.Struct("<B")
 # unknown_skin_name_kr_00, then the 3 bytes of unknown_skin_name_kr_01
 _TAIL = struct.Struct("<B3s")
-# The Layout 2 fields after skill_no, None on a Layout 1 look.
-_LAYOUT_2_FIELDS = ("unknown_icon_path_2_04", "skin_name_kr", "unknown_skin_name_kr_00", "unknown_skin_name_kr_01")
+# The fields a look of an older layout lacks. They are None there.
+_OPTIONAL_FIELDS = (
+    "skill_level",
+    "skill_no",
+    "unknown_icon_path_2_04",
+    "skin_name_kr",
+    "unknown_skin_name_kr_00",
+    "unknown_skin_name_kr_01",
+)
 
 
 @dataclass(frozen=True)
 class LookLayout:
-    """One documented Look shape. `number` is its Layout N in the doc."""
+    """One documented Record and Look shape. `number` is its Layout N in the doc."""
 
     number: int
-    # The look stores the skin name and the bytes around it after skill_no.
+    # A copy of change_look_key sits in front of the payload.
+    has_key_prefix: bool
+    # The look stores skill_level and skill_no after its icons.
+    has_skill: bool
+    # The look stores unknown_icon_path_2_04 after the skill.
+    has_skill_flag: bool
+    # The look ends with the skin name and the 4 bytes after it.
     has_skin_name: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 3458 added the skin name and three fields around it.
+# Newest first.
 LAYOUTS = (
-    LookLayout(2, True, (ClientRange(3458),)),
-    LookLayout(1, False, (ClientRange(1433, 3412),)),
+    LookLayout(5, True, True, True, True, (ClientRange(3458),)),
+    LookLayout(4, True, True, True, False, (ClientRange(3418, 3454),)),
+    LookLayout(3, True, True, False, False, (ClientRange(1433, 3412),)),
+    LookLayout(2, True, False, False, False, (ClientRange(1346, 1430),)),
+    LookLayout(1, False, False, False, False, (ClientRange(1261, 1341),)),
 )
 
 
-def _read_skin_name(reader: RecordReader) -> dict:
-    (unknown_icon_path_2_04,) = reader.unpack(_U8)
-    skin_name_kr = reader.text(wide=True)
-    unknown_skin_name_kr_00, unknown_skin_name_kr_01 = reader.unpack(_TAIL)
-    return {
-        "unknown_icon_path_2_04": unknown_icon_path_2_04,
-        "skin_name_kr": skin_name_kr,
-        "unknown_skin_name_kr_00": unknown_skin_name_kr_00,
-        "unknown_skin_name_kr_01": unknown_skin_name_kr_01.hex(" "),
-    }
+def _read_optional_fields(reader: RecordReader, layout: LookLayout) -> dict:
+    """The fields after the icons, None where the layout does not store them."""
+    fields: dict[str, int | str | None] = dict.fromkeys(_OPTIONAL_FIELDS)
+    if layout.has_skill:
+        fields["skill_level"], fields["skill_no"] = reader.unpack(_SKILL)
+    if layout.has_skill_flag:
+        (fields["unknown_icon_path_2_04"],) = reader.unpack(_U8)
+    if layout.has_skin_name:
+        fields["skin_name_kr"] = reader.text(wide=True)
+        fields["unknown_skin_name_kr_00"], tail = reader.unpack(_TAIL)
+        fields["unknown_skin_name_kr_01"] = tail.hex(" ")
+    return fields
 
 
 def _read_look(
@@ -83,8 +107,6 @@ def _read_look(
     icon_path = reader.text(wide=False)
     icon_path_1 = reader.text(wide=False)
     icon_path_2 = reader.text(wide=False)
-    skill_level, skill_no = reader.unpack(_SKILL)
-    skin_name = _read_skin_name(reader) if layout.has_skin_name else dict.fromkeys(_LAYOUT_2_FIELDS)
     return {
         "change_look_key": change_look_key,
         "look_count": look_count,
@@ -93,9 +115,7 @@ def _read_look(
         "icon_path": icon_path,
         "icon_path_1": icon_path_1,
         "icon_path_2": icon_path_2,
-        "skill_level": skill_level,
-        "skill_no": skill_no,
-        **skin_name,
+        **_read_optional_fields(reader, layout),
     }
 
 
@@ -103,9 +123,9 @@ def _read_layout(data: bytes, layout: LookLayout) -> list[dict]:
     reader = RecordReader(data, _COUNT_SIZE, len(data), FILE_NAME)
     looks: list[dict] = []
     for _ in range(u32(data, 0)):
-        (key_prefix,) = reader.unpack(_KEY)
+        key_prefix = reader.unpack(_KEY)[0] if layout.has_key_prefix else None
         change_look_key, look_count = reader.unpack(_PAYLOAD_HEAD)
-        if change_look_key != key_prefix:
+        if key_prefix is not None and change_look_key != key_prefix:
             raise ValueError(f"look key {change_look_key} at 0x{reader.pos:X} follows key prefix {key_prefix}")
         looks += [_read_look(reader, layout, change_look_key, look_count, index) for index in range(look_count)]
     if not reader.at_end():

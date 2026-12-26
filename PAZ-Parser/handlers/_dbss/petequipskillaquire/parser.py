@@ -6,7 +6,7 @@ from _common.equipskill_roll import (
 )
 
 
-_LABEL = "petequipskillaquire"
+_FILE_NAME = "petequipskillaquire.dbss"
 
 
 def _group(acquire_type_id: int) -> int:
@@ -20,11 +20,11 @@ def _tier(acquire_type_id: int) -> int:
 
 
 def parse_petequipskillaquireoffset_records(data: bytes) -> list[dict]:
-    return parse_roll_offset_records(data, f"{_LABEL}offset")
+    return parse_roll_offset_records(data)
 
 
 def parse_petequipskillaquire_records(data: bytes, offset_data: bytes) -> list[dict]:
-    records = parse_roll_records(data, offset_data, _LABEL)
+    records = parse_roll_records(data, offset_data, _FILE_NAME)
 
     for record in records:
         acquire_type_id = record["acquire_type_id"]

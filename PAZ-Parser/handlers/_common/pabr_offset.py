@@ -143,6 +143,11 @@ def _parse_rows(data: bytes, count_at: int, row: struct.Struct) -> list[PabrOffs
     ]
 
 
+def key_prefix_size(rows: list[PabrOffsetRow], header_size: int) -> int:
+    """Bytes between a table's header and its first indexed payload: the key prefix, `0` when it has none."""
+    return min((row.offset for row in rows), default=header_size) - header_size
+
+
 def check_payloads_fill_file(
     rows: list[PabrOffsetRow], data: bytes, file_name: str, *, header_size: int, prefix_size: int
 ) -> None:

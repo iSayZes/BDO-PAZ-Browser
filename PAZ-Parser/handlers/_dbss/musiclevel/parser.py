@@ -1,6 +1,6 @@
 """`musiclevel.dbss`: the music levels, their EXP, bar and note counts and rank letters.
 
-    u32 count | u32 unknown_04 | count x (u32 key_prefix | row)
+    u32 max_level | u32 count | count x (u32 key_prefix | row)
     row: u32 music_level | u64 music_level_exp | u32 increasing_bar_number
          | u32 increasing_note_number | str16 music_rank
 
@@ -21,8 +21,9 @@ from _common.record_reader import RecordReader
 FILE_NAME = "musiclevel.dbss"
 OFFSET_FILE = "musicleveloffset.dbss"
 KEY_FIELD = "music_level"
-# The two counts before the first entry.
+# max_level and the entry count before the first entry.
 HEADER_SIZE = 8
+COUNT_OFFSET = 4
 
 _HEAD = struct.Struct("<IIQII")
 
@@ -42,13 +43,13 @@ def _read_entry(reader: RecordReader) -> dict:
 def parse_musiclevel_records(data: bytes) -> list[dict]:
     """Every level in file order.
 
-    Raises ValueError when the file is too short for its two counts, an
+    Raises ValueError when the file is too short for its header, an
     entry runs past the file or the entries end before it.
     """
     if len(data) < HEADER_SIZE:
-        raise ValueError(f"{FILE_NAME} is too short to hold its two counts")
+        raise ValueError(f"{FILE_NAME} is too short to hold its header")
     reader = RecordReader(data, HEADER_SIZE, len(data), FILE_NAME)
-    records = [_read_entry(reader) for _ in range(u32(data, 0))]
+    records = [_read_entry(reader) for _ in range(u32(data, COUNT_OFFSET))]
     if not reader.at_end():
         raise ValueError(f"{FILE_NAME} entries end at 0x{reader.pos:X}, the file at 0x{len(data):X}")
     return records

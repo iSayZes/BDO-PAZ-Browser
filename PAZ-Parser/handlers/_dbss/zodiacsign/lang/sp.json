@@ -4,7 +4,9 @@
     "name": "Nombre",
     "stars": "Estrellas",
     "pairs": "Pares",
-    "traits": "Rasgos"
+    "traits": "Rasgos",
+    "start": "Inicio",
+    "end": "Fin"
   },
   "offsetColumns": {
     "zodiacId": "ID del signo del zodiaco",

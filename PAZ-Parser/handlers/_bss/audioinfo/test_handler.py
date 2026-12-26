@@ -23,7 +23,7 @@ from _bss.audioinfo.parser import (
 
 # PABR magic, then the u32 row count.
 _COUNT_OFFSET = 4
-# State entries in Layouts 5 and 6.
+# State entries in Layouts 10 and 11.
 _STATE_ENTRY_COUNT = 10
 _BGM_GROUP = "BGM"
 _RADIO_EVENT_PREFIX = "BGM_Radio"
@@ -144,7 +144,7 @@ def test_parse_reads_every_section() -> None:
     assert (radio["channel_name_text"], radio["event_name_text"]) == ("Channel", "BGM_Radio_Chanel_01")
 
 
-@pytest.mark.parametrize(("state_count", "layout"), [(10, 5), (9, 4)])
+@pytest.mark.parametrize(("state_count", "layout"), [(10, 10), (9, 9), (8, 8)])
 def test_radio_entries_without_an_index(state_count: int, layout: int) -> None:
     records = parse_audioinfo_records(_file(state_count, bytes([0, 2, 3]), radio_index=False))
 
@@ -164,7 +164,7 @@ def test_layouts_without_radio_entries_end_after_the_states(state_count: int) ->
     assert [r["section"] for r in records] == [SECTION_AREA] + [SECTION_STATE] * state_count
 
 
-def test_layout_1_reads_sound_banks_per_situation() -> None:
+def test_layout_5_reads_sound_banks_per_situation() -> None:
     banks = list(range(100, 100 + SITUATION_COUNT))
     music = list(range(SITUATION_COUNT))
     body = struct.pack(f"<II{SITUATION_COUNT}I{SITUATION_COUNT}III", 0x4600, 0x4600, *banks, *music, 1, 110)
@@ -173,16 +173,32 @@ def test_layout_1_reads_sound_banks_per_situation() -> None:
 
     assert (area["section"], area["color"]) == (SECTION_AREA, 0x4600)
     assert (area["bank_nos"], area["music_indexes"]) == (banks, music)
+    assert area["situations"] == list(range(SITUATION_COUNT))
     assert (area["unknown_98"], area["bank_no_environment"]) == (1, 110)
+
+
+@pytest.mark.parametrize(("situation_count", "has_string_table"), [(17, True), (15, True), (14, True), (13, False)], ids=["layout 4", "layout 3", "layout 2", "layout 1"])
+def test_older_sound_bank_rows_have_fewer_situations(situation_count: int, has_string_table: bool) -> None:
+    banks = list(range(100, 100 + situation_count))
+    music = list(range(situation_count))
+    row = struct.pack(f"<II{2 * situation_count}III", 0x4600, 0x4600, *banks, *music, 1, 2)
+
+    records = parse_audioinfo_records(_pabr(row, []) if has_string_table else struct.pack("<I", 1) + row)
+
+    (area,) = records
+    assert (area["bank_nos"], area["music_indexes"]) == (banks, music)
+    # Undersea stays the last slot.
+    assert area["situations"] == [*range(situation_count - 1), SITUATION_COUNT - 1]
+    assert area["bank_no_environment"] == 2
 
 
 def test_parse_rejects_another_state_entry_count() -> None:
     with pytest.raises(ValueError):
-        parse_audioinfo_records(_file(_STATE_ENTRY_COUNT - 1, bytes([0, 2, 3])))
+        parse_audioinfo_records(_file(_STATE_ENTRY_COUNT + 1, bytes([0, 2, 3])))
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+def test_client_1784_tries_layout_5_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 6: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 5: .*; Layout 11: "):
         parse_audioinfo_records(_pabr(b"\x00", []))

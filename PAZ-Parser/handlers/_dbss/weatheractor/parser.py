@@ -2,12 +2,18 @@
 
 A u32 row count, then 79-byte rows with no `PABR` magic and no string
 table: a u32 key, the character key, the weather type, the radius, rain,
-cloud and damage values, a skill key with its apply rate, and a few fields
-whose meaning is open. `weatheractoroffset.dbss`
-points past the key of each row. That is Layout 3 (client 3561 on). Layout 2
-(clients 1790 to 3537) has u16 keys, a 75-byte row. Layout 1 (clients 1529 to
-1784) has them too and holds 4 bytes (`unknown_old_2a`) where
-Layout 2 holds `unknown_2a`, `unknown_2e` and `unknown_32`, a 59-byte row.
+cloud and damage values, a skill key with its apply rate, the weather colour
+tables with their times and a few fields whose meaning is open.
+`weatheractoroffset.dbss` points past the key of each row. That is Layout 5
+(client 3561 on). The older layouts, by client:
+
+- Layout 4 (1790 to 3537): u16 keys, a 75-byte row.
+- Layout 3 (1529 to 1784): the f32 `wave_scale` where Layout 4 holds
+  `unknown_2a`, `unknown_2e` and `unknown_32`, a 59-byte row.
+- Layout 2 (1346 to 1524): no `inter_weather_color_table` and `inter_time`,
+  a 53-byte row.
+- Layout 1 (1261 to 1341): no leading `key` either, a 51-byte row.
+
 Nothing in the file names its layout, so it is read with the first layout,
 in client order, whose rows end at the last byte. A field the layout lacks
 is None. Layouts in docs/file-formats/dbss/weatheractor_dbss.md.
@@ -32,7 +38,7 @@ OFFSET_FILE = "weatheractoroffset.dbss"
 _COUNT_SIZE = 4
 _HEAD_FIELDS = (
     "key",
-    "unknown_02",
+    "is_linked",
     "character_key",
     "weather_type",
     "radius",
@@ -45,10 +51,13 @@ _HEAD_FIELDS = (
     "skill_key",
     "skill_apply_rate",
 )
-_TAIL_FIELDS = ("unknown_3e", "unknown_40", "unknown_44", "unknown_46", "unknown_4a")
+_COLOR_FIELDS = ("weather_color_table", "time")
+_INTER_FIELDS = ("inter_weather_color_table", "inter_time")
+_TAIL_FIELDS = (*_COLOR_FIELDS, *_INTER_FIELDS, "is_client")
 _HEAD = "<IBIB7fII"
 _HEAD_U16_KEYS = "<HBHB7fII"
-_TAIL = "HfH4sB"
+_HEAD_NO_KEY = "<BHB7fII"
+_TAIL = "HfHfB"
 
 
 @dataclass(frozen=True)
@@ -65,21 +74,32 @@ class RowLayout:
 
 _FIELDS_FROM_1790 = (*_HEAD_FIELDS, "unknown_2a", "unknown_2e", "unknown_32", *_TAIL_FIELDS)
 
-# Newest first. Client 3561 widened both keys to u32. Client 1790 replaced the 4
-# bytes after skill_apply_rate with 20.
+# Newest first.
 LAYOUTS = (
-    RowLayout(3, struct.Struct(_HEAD + "If12s" + _TAIL), _FIELDS_FROM_1790, (ClientRange(3561),)),
-    RowLayout(2, struct.Struct(_HEAD_U16_KEYS + "If12s" + _TAIL), _FIELDS_FROM_1790, (ClientRange(1790, 3537),)),
+    RowLayout(5, struct.Struct(_HEAD + "If12s" + _TAIL), _FIELDS_FROM_1790, (ClientRange(3561),)),
+    RowLayout(4, struct.Struct(_HEAD_U16_KEYS + "If12s" + _TAIL), _FIELDS_FROM_1790, (ClientRange(1790, 3537),)),
     RowLayout(
-        1,
-        struct.Struct(_HEAD_U16_KEYS + "4s" + _TAIL),
-        (*_HEAD_FIELDS, "unknown_old_2a", *_TAIL_FIELDS),
+        3,
+        struct.Struct(_HEAD_U16_KEYS + "f" + _TAIL),
+        (*_HEAD_FIELDS, "wave_scale", *_TAIL_FIELDS),
         (ClientRange(1529, 1784),),
     ),
+    RowLayout(
+        2,
+        struct.Struct(_HEAD_U16_KEYS + "fHfB"),
+        (*_HEAD_FIELDS, "wave_scale", *_COLOR_FIELDS, "is_client"),
+        (ClientRange(1346, 1524),),
+    ),
+    RowLayout(
+        1,
+        struct.Struct(_HEAD_NO_KEY + "fHfB"),
+        (*_HEAD_FIELDS[1:], "wave_scale", *_COLOR_FIELDS, "is_client"),
+        (ClientRange(1261, 1341),),
+    ),
 )
-assert [layout.row.size for layout in LAYOUTS] == [79, 75, 59]
+assert [layout.row.size for layout in LAYOUTS] == [79, 75, 59, 53, 51]
 # Every field of any layout, so each record has the same keys.
-_FIELDS = (*_HEAD_FIELDS, "unknown_old_2a", "unknown_2a", "unknown_2e", "unknown_32", *_TAIL_FIELDS)
+_FIELDS = (*_HEAD_FIELDS, "wave_scale", "unknown_2a", "unknown_2e", "unknown_32", *_TAIL_FIELDS)
 
 
 def parse_weatheractor_records(data: bytes) -> list[dict]:

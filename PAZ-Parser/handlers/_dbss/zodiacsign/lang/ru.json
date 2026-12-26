@@ -4,7 +4,9 @@
     "name": "Название",
     "stars": "Звёзды",
     "pairs": "Пары",
-    "traits": "Черты"
+    "traits": "Черты",
+    "start": "Начало",
+    "end": "Конец"
   },
   "offsetColumns": {
     "zodiacId": "ID знака зодиака",

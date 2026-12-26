@@ -24,9 +24,9 @@ _TAB_KEY = "LUA_PALETTE_TAB_MATERIAL_{index}"
 _TABBED_TYPES = range(1, 9)
 
 
-def palette_name(palette_type: int) -> str:
+def palette_name(palette_type: int | None) -> str:
     """`Basic Dye`, `Olvian Dye` ...: the dye window's tab of a palette type, or ''."""
-    if palette_type not in _TABBED_TYPES:
+    if palette_type is None or palette_type not in _TABBED_TYPES:
         return ""
     return ui_hash_text(GAME_SHEET, key_hash(_TAB_KEY.format(index=palette_type - 1)))
 
@@ -36,8 +36,10 @@ def color_hex(color: Mapping[str, object]) -> str:
     return f"#{color['color_r']:02X}{color['color_g']:02X}{color['color_b']:02X}"
 
 
-def palette_color_hexes(data: bytes | None) -> dict[tuple[int, int], str]:
+def palette_color_hexes(data: bytes | None, offset_data: bytes | None = None) -> dict[tuple[int, int], str]:
     """`(palette_type, palette_index) -> #RRGGBB` of every colour, empty without the file.
+
+    `offset_data` is `dyeingpaletteoffset.dbss`, which names the palettes of a Layout 1 file.
 
     Raises ValueError when `dyeingpalette.dbss` does not parse.
     """
@@ -45,7 +47,7 @@ def palette_color_hexes(data: bytes | None) -> dict[tuple[int, int], str]:
         return {}
     return {
         (row["palette_type"], index): color_hex(color)
-        for row in parse_dyeingpalette_rows(data)
+        for row in parse_dyeingpalette_rows(data, offset_data)
         for index, color in enumerate(row["colors"])
     }
 

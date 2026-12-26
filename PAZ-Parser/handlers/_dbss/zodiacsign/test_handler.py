@@ -32,7 +32,7 @@ CASE = HandlerCase(
     loc_fields=["Name", "Traits"],
     internal_path="gamecommondata/binary/zodiacsign.dbss",
     tests=[
-        SchemaTest(required_keys=["zodiac_id", "name", "float_count", "pairs_count", "constellation_name", "trait"]),
+        SchemaTest(required_keys=["zodiac_id", "name", "float_count", "pairs_count", "constellation_name", "trait", "start_date", "end_date"]),
         DeclaredCountTest(declared=header_count()),
         # LOC type 7 names every sign and lists its traits.
         UserLanguageTest(fields=["name", "trait"]),
@@ -133,9 +133,26 @@ def test_zodiacsign_records_walk_from_their_counts_to_the_end() -> None:
     # over, so a clean parse means every count and string length framed it.
     records = parse_zodiacsign_records(load_binary_fixture("zodiacsign.dbss"))
 
-    ids = {rec["zodiac_id"] for rec in records}
-    assert all(rec["next_zodiac_id"] in ids for rec in records)
+    assert all(1 <= rec["month_begin"] <= 12 and 1 <= rec["month_end"] <= 12 for rec in records)
+    assert all(1 <= rec["day_begin"] <= 31 and 1 <= rec["day_end"] <= 31 for rec in records)
     assert all(rec["constellation_name"] and rec["icon_small"] and rec["icon_large"] for rec in records)
+
+
+def _str16(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+@pytest.mark.parametrize("has_leading_id", [True, False], ids=["layout 2", "layout 1"])
+def test_both_layouts_read_the_same_sign(has_leading_id: bool) -> None:
+    body = struct.pack("<I3f", 1, -98.0, -65.0, 1.0) + struct.pack("<I2H", 1, 0, 1)
+    body += _str16("망치자리") + _str16("용맹한") + _str16("small.dds") + _str16("large.dds")
+    body += struct.pack("<B4HI", 12, 12, 1, 1, 1, 0)
+    data = struct.pack("<I", 1) + (struct.pack("<B", 12) if has_leading_id else b"") + body
+
+    (record,) = parse_zodiacsign_records(data)
+
+    assert (record["zodiac_id"], record["constellation_name"]) == (12, "망치자리")
+    assert (record["month_begin"], record["month_end"], record["day_begin"], record["day_end"]) == (12, 1, 1, 1)
 
 
 def test_zodiacsign_rejects_bytes_after_the_last_record() -> None:

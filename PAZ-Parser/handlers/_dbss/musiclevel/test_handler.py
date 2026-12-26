@@ -20,7 +20,7 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from .parser import FILE_NAME, HEADER_SIZE, KEY_FIELD, OFFSET_FILE, parse_musiclevel_records, parse_musicleveloffset_rows
+from .parser import COUNT_OFFSET, FILE_NAME, HEADER_SIZE, KEY_FIELD, OFFSET_FILE, parse_musiclevel_records, parse_musicleveloffset_rows
 
 
 _COUNT_SIZE = 4
@@ -50,7 +50,7 @@ CASE = HandlerCase(
                 "music_rank",
             ]
         ),
-        DeclaredCountTest(declared=header_count(offset=0)),
+        DeclaredCountTest(declared=header_count(offset=COUNT_OFFSET)),
         TargetTest(col=KEY_FIELD, value=_FIRST_LEVEL, expected={"music_rank": _FIRST_RANK}),
     ],
 )
@@ -133,6 +133,12 @@ def test_parse_reads_each_level() -> None:
         "increasing_note_number": 555,
         "music_rank": "D-",
     }
+
+
+def test_the_second_header_number_is_the_entry_count() -> None:
+    data = struct.pack("<II", 3, 1) + _entry(3, 162, 42, 665, "D")
+
+    assert [r["music_level"] for r in parse_musiclevel_records(data)] == [3]
 
 
 def test_parse_rejects_bytes_after_the_last_level() -> None:

@@ -40,7 +40,7 @@ CASE = HandlerCase(
         SchemaTest(
             required_keys=[
                 "character_key",
-                "unknown_02",
+                "is_linked",
                 "character_key_dup",
                 "skill_point_exp",
                 "guild_money",
@@ -112,20 +112,20 @@ def test_character_key_dup_repeats_the_key(guild_boss_result: HandlerResult) -> 
 
 
 def test_offset_rows_point_at_each_row() -> None:
-    """Each index row starts at its row's unknown_02 and covers the rest of the row."""
+    """Each index row starts at its row's is_linked and covers the rest of the row."""
     offset_data = load_binary_fixture(OFFSET_FILE)
     key = index_key(offset_data)
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), parse_bare_offset_rows(offset_data), key, lead=key.size)
     assert not problems, problems
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
 def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None:
     data = struct.pack(f"<I{key}B{key}iq", 1, _BLACK_SHADOW, 1, _BLACK_SHADOW, 7, 2**40)
     assert parse_guildboss_records(data) == [
         {
             "character_key": _BLACK_SHADOW,
-            "unknown_02": 1,
+            "is_linked": 1,
             "character_key_dup": _BLACK_SHADOW,
             "skill_point_exp": 7,
             "guild_money": 2**40,
@@ -135,3 +135,10 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None
         parse_guildboss_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_guildboss_records(data[:-1])
+
+
+def test_a_layout_1_row_has_one_key() -> None:
+    (record,) = parse_guildboss_records(struct.pack("<IBHiq", 1, 1, _BLACK_SHADOW, 7, 2**40))
+
+    assert (record["character_key"], record["character_key_dup"]) == (_BLACK_SHADOW, None)
+    assert (record["skill_point_exp"], record["guild_money"]) == (7, 2**40)

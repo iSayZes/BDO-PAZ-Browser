@@ -4,7 +4,9 @@
     "name": "Name",
     "stars": "Stars",
     "pairs": "Pairs",
-    "traits": "Traits"
+    "traits": "Traits",
+    "start": "Start",
+    "end": "End"
   },
   "offsetColumns": {
     "zodiacId": "Zodiac ID",

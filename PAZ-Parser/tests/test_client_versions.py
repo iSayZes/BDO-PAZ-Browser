@@ -9,6 +9,7 @@ import pytest
 from bdo_preview import set_handler_client
 from _common.client_versions import ClientRange, client_order, parse_with_layouts
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
+from _common.zodiacsign.parser import LAYOUTS as ZODIACSIGN_LAYOUTS
 from _bss.actionverification.parser import LAYOUTS as ACTIONVERIFICATION_LAYOUTS
 from _bss.audioinfo.parser import LAYOUTS as AUDIOINFO_LAYOUTS
 from _bss.autoquest.parser import LAYOUTS as AUTOQUEST_LAYOUTS
@@ -115,6 +116,7 @@ from _dbss.collectresourcename.parser import LAYOUTS as COLLECTRESOURCENAME_LAYO
 from _dbss.commandtooltip.parser import LAYOUTS as COMMANDTOOLTIP_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
 from _dbss.displayexchangeitemnpc.parser import LAYOUTS as DISPLAYEXCHANGEITEMNPC_LAYOUTS
+from _dbss.dyeingpalette.parser import LAYOUTS as DYEINGPALETTE_LAYOUTS
 from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_LAYOUTS
 from _dbss.employeeclientspawn.parser import LAYOUTS as EMPLOYEECLIENTSPAWN_LAYOUTS
 from _dbss.employeespawninfo.parser import LAYOUTS as EMPLOYEESPAWNINFO_LAYOUTS
@@ -326,6 +328,7 @@ _HANDLER_LAYOUTS = {
     "collect.dbss": COLLECT_LAYOUTS,
     "cultivationweather.dbss": CULTIVATIONWEATHER_LAYOUTS,
     "displayexchangeitemnpc.dbss": DISPLAYEXCHANGEITEMNPC_LAYOUTS,
+    "dyeingpalette.dbss": DYEINGPALETTE_LAYOUTS,
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "enchantstaticstatus.dbss": ENCHANTSTATICSTATUS_LAYOUTS,
     "familyskill.dbss": FAMILYSKILL_LAYOUTS,
@@ -402,6 +405,7 @@ _HANDLER_LAYOUTS = {
     "*.paac": PAAC_LAYOUTS,
     "shadowarenaskin.bss": SHADOWARENASKIN_LAYOUTS,
     "stringtable.bss": STRINGTABLE_LAYOUTS,
+    "zodiacsign.dbss": ZODIACSIGN_LAYOUTS,
 }
 
 

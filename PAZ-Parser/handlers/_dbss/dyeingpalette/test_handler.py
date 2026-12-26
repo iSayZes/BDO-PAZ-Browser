@@ -50,7 +50,7 @@ CASE = HandlerCase(
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
         SchemaTest(required_keys=[
-            "palette_type", "unknown_01", "palette_index", "color_b", "color_g", "color_r", "color_a",
+            "palette_type", "type", "palette_index", "color_b", "color_g", "color_r", "color_a",
             "environment", "specular", "color_hex", "item_keys", "item_names",
         ]),
         DeclaredCountTest(declared=_indexed_colors),
@@ -119,3 +119,14 @@ def test_offset_rows_point_past_the_palette_type() -> None:
     rows = parse_bare_u8_offset_rows(load_binary_fixture(OFFSET_FILE))
     problems = offset_row_problems(load_binary_fixture(FILE_NAME), rows, struct.Struct("<B"), lead=_KEY_SIZE)
     assert not problems, problems
+
+
+def test_a_layout_1_row_takes_its_palette_type_from_the_offset_table() -> None:
+    row = struct.pack("<BQ4Bff", 0, 1, 0x7E, 0x7E, 0x86, 0, -1.0, -1.0)
+    data = struct.pack("<I", 1) + row
+    offsets = struct.pack("<IBII", 1, 100, _COUNT_SIZE, len(row))
+
+    (palette,) = parse_dyeingpalette_rows(data, offsets)
+
+    assert (palette["palette_type"], palette["color_count"], palette["colors"][0]["color_r"]) == (100, 1, 0x86)
+    assert parse_dyeingpalette_rows(data)[0]["palette_type"] is None

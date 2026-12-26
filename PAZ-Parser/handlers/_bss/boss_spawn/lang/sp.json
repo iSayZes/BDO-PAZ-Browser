@@ -3,10 +3,12 @@
     "key": "Clave",
     "boss": "Jefe",
     "levels": "Niveles",
+    "scrollPieces": "Trozos de pergamino de invocación",
     "x": "X",
     "y": "Y",
     "z": "Z",
-    "range": "Alcance"
+    "range": "Alcance",
+    "grades": "Grados"
   },
   "meta": {
     "count": "{count} jefes de gremio"

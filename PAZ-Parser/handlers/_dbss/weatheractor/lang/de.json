@@ -6,7 +6,9 @@
     "weatherType": "Wettertyp",
     "radius": "Radius",
     "skillId": "Talent-ID",
-    "skill": "Talent"
+    "skill": "Talent",
+    "colorTable": "Farbtabelle",
+    "time": "Zeit"
   },
   "offsetColumns": {
     "characterId": "Charakter-ID",

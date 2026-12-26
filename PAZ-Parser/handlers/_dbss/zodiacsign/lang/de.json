@@ -4,7 +4,9 @@
     "name": "Name",
     "stars": "Sterne",
     "pairs": "Paare",
-    "traits": "Eigenschaften"
+    "traits": "Eigenschaften",
+    "start": "Beginn",
+    "end": "Ende"
   },
   "offsetColumns": {
     "zodiacId": "Sternzeichen-ID",

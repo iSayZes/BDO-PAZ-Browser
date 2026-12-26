@@ -11,7 +11,7 @@ from _common.item_key import item_key_list_cell, item_key_text
 from _common.offset_table import OffsetTableHandler, keyed_offset_handler
 from _common.row_table import RowTableHandler
 from _dbss.dyeingpalette.display import color_cell, palette_color_hexes, palette_name
-from _dbss.dyeingpalette.parser import FILE_NAME as PALETTE_FILE
+from _dbss.dyeingpalette.parser import FILE_NAME as PALETTE_FILE, OFFSET_FILE as PALETTE_OFFSET_FILE
 from .parser import FILE_NAME, KEY_FIELD, parse_itempalette_records, parse_itempaletteoffset_rows
 
 
@@ -38,10 +38,10 @@ class ItemPaletteHandler(RowTableHandler):
 
     def companions(self, entry: PazEntry) -> list[str]:
         folder = entry.internal_path.rsplit("/", 1)[0]
-        return [f"{folder}/{PALETTE_FILE}"]
+        return [f"{folder}/{PALETTE_FILE}", f"{folder}/{PALETTE_OFFSET_FILE}"]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
-        colors = palette_color_hexes(companions.get(PALETTE_FILE))
+        colors = palette_color_hexes(companions.get(PALETTE_FILE), companions.get(PALETTE_OFFSET_FILE))
         return [
             {
                 **record,

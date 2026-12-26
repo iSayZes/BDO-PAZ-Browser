@@ -31,10 +31,10 @@ _DESERT_WIND = 1
 _DEBUFF_SANDSTORM = 40337
 _CLOUDY_DAY = 45381
 _COUNT_OFFSET = 0
-# Struct code of the two keys and row size: Layout 3, Layout 2 and Layout 1.
-_LAYOUT_3, _LAYOUT_2, _LAYOUT_1 = ("I", 79), ("H", 75), ("H", 59)
-# unknown_3e in a Layout 1 row, 16 bytes before its Layout 2 offset.
-_LAYOUT_1_UNKNOWN_3E = 0x2E
+# Struct code of the two keys and row size: Layout 5, Layout 4 and Layout 3.
+_LAYOUT_5, _LAYOUT_4, _LAYOUT_3 = ("I", 79), ("H", 75), ("H", 59)
+# wave_scale, the first field after skill_apply_rate, in a Layout 3 row.
+_LAYOUT_3_WAVE_SCALE = 0x2A
 
 
 CASE = HandlerCase(
@@ -50,7 +50,7 @@ CASE = HandlerCase(
             "key", "character_key", "name", "title", "skill_key", "skill_no", "skill_level", "skill_name",
             "weather_type", "radius", "rain_amount", "cloud_rate", "damage_max", "damage_radius",
             "damage_radius_rate", "push_pull_speed", "skill_apply_rate",
-            "unknown_3e", "unknown_40", "unknown_44", "unknown_4a",
+            "is_linked", "wave_scale", "weather_color_table", "time", "inter_weather_color_table", "inter_time", "is_client",
         ]),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
         # The Sandstorm actor casts Debuff Sandstorm.
@@ -84,7 +84,7 @@ OFFSET_CASE = HandlerCase(
 )
 
 
-def _row(character_key: int, skill: int, layout: tuple[str, int] = _LAYOUT_3) -> bytes:
+def _row(character_key: int, skill: int, layout: tuple[str, int] = _LAYOUT_5) -> bytes:
     """A row with the character key at both places and `skill` after the weather type and seven floats."""
     key, size = layout
     head = struct.pack(f"<{key}B{key}B28xI", character_key, 1, character_key, 0, skill)
@@ -130,7 +130,7 @@ def test_every_offset_row_points_past_its_key() -> None:
     assert not problems, problems
 
 
-@pytest.mark.parametrize("layout", [_LAYOUT_3, _LAYOUT_2], ids=["layout 3", "layout 2"])
+@pytest.mark.parametrize("layout", [_LAYOUT_5, _LAYOUT_4], ids=["layout 5", "layout 4"])
 def test_a_small_table_reads_back(layout: tuple[str, int]) -> None:
     sandstorm_skill = skill_key(_DEBUFF_SANDSTORM, 1)
     data = struct.pack("<I", 2) + _row(_SANDSTORM, sandstorm_skill, layout) + _row(_CLOUDY_DAY, 0, layout)
@@ -147,18 +147,32 @@ def test_a_short_file_raises() -> None:
         parse_weatheractor_records(struct.pack("<I", 2) + _row(_SANDSTORM, 0))
 
 
-def test_layout_1_holds_4_bytes_where_layout_2_holds_20() -> None:
-    row = bytearray(_row(_SANDSTORM, skill_key(_DEBUFF_SANDSTORM, 1), _LAYOUT_1))
-    struct.pack_into("<H", row, _LAYOUT_1_UNKNOWN_3E, 29)
+def test_layout_3_holds_wave_scale_where_layout_4_holds_20_bytes() -> None:
+    row = bytearray(_row(_SANDSTORM, skill_key(_DEBUFF_SANDSTORM, 1), _LAYOUT_3))
+    struct.pack_into("<fHfHfB", row, _LAYOUT_3_WAVE_SCALE, 1.5, 29, 13.0, 99, 2.0, 1)
     (record,) = parse_weatheractor_records(struct.pack("<I", 1) + bytes(row))
 
     assert (record["character_key"], record["skill_key"]) == (_SANDSTORM, skill_key(_DEBUFF_SANDSTORM, 1))
-    assert (record["unknown_old_2a"], record["unknown_3e"]) == ("00" * 4, 29)
+    assert (record["wave_scale"], record["weather_color_table"], record["time"]) == (1.5, 29, 13.0)
+    assert (record["inter_weather_color_table"], record["inter_time"], record["is_client"]) == (99, 2.0, 1)
     assert (record["unknown_2a"], record["unknown_2e"], record["unknown_32"]) == (None, None, None)
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+@pytest.mark.parametrize("has_key", [True, False], ids=["layout 2", "layout 1"])
+def test_older_rows_have_no_inter_weather_fields(has_key: bool) -> None:
+    keys = struct.pack("<HBH", _SANDSTORM, 1, _SANDSTORM) if has_key else struct.pack("<BH", 1, _SANDSTORM)
+    row = keys + struct.pack("<B7fII", _DESERT_WIND, *[0.0] * 7, skill_key(_DEBUFF_SANDSTORM, 1), 5000)
+    row += struct.pack("<fHfB", 0.0, 29, 13.0, 1)
+
+    (record,) = parse_weatheractor_records(struct.pack("<I", 1) + row)
+
+    assert (record["key"], record["character_key"]) == (_SANDSTORM if has_key else None, _SANDSTORM)
+    assert (record["skill_apply_rate"], record["weather_color_table"], record["time"]) == (5000, 29, 13.0)
+    assert (record["is_client"], record["inter_weather_color_table"], record["inter_time"]) == (1, None, None)
+
+
+def test_client_1784_tries_layout_3_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
-        parse_weatheractor_records(struct.pack("<I", 2) + _row(_SANDSTORM, 0, _LAYOUT_1))
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 5: .*; Layout 4: "):
+        parse_weatheractor_records(struct.pack("<I", 2) + _row(_SANDSTORM, 0, _LAYOUT_3))

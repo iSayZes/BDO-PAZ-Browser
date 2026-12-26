@@ -59,7 +59,7 @@ def _spawn_key(spawn: dict) -> int:
         | (spawn["key_sector_z"] & 0xFFFF) << 16
         | (spawn["key_sector_x"] & 0xFFFF) << 32
         | spawn["key_type"] << 48
-        | spawn["unknown_08"] << 56
+        | spawn["key_top_byte"] << 56
     )
 
 

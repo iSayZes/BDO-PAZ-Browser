@@ -3,10 +3,12 @@
     "key": "Clé",
     "boss": "Boss",
     "levels": "Niveaux",
+    "scrollPieces": "Morceaux de parchemin d'invocation",
     "x": "X",
     "y": "Y",
     "z": "Z",
-    "range": "Portée"
+    "range": "Portée",
+    "grades": "Grades"
   },
   "meta": {
     "count": "{count} boss de guilde"

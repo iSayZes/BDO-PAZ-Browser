@@ -6,8 +6,9 @@ such as `mentalcardoffset.dbss`, store a u32 ID
 instead (`parse_pabr_u32_offset_rows`), and `vehicleskilloffset.dbss` a u8 ID
 (`parse_pabr_u8_offset_rows`). A few, such as `petexpoffset.dbss`,
 store the u16 layout with no magic and no trailer, and `dialogtextoffset.dbss`
-the u32 layout that way (`parse_bare_u32_offset_rows`), and
-`pcgrowthoffset.dbss` a u8 ID that way (`parse_bare_u8_offset_rows`). Whether `offset`
+the u32 layout that way (`parse_bare_u32_offset_rows`),
+`pcgrowthoffset.dbss` a u8 ID that way (`parse_bare_u8_offset_rows`) and
+`enchantfailcountexpstaticstatusoffset.dbss` a u64 ID (`parse_bare_u64_offset_rows`). Whether `offset`
 points at an inline copy of the ID or just past it differs per table, so
 callers interpret the offset themselves.
 
@@ -32,6 +33,7 @@ PABR_TAIL_SIZE = 12
 _ROW = struct.Struct("<HII")
 _U32_ROW = struct.Struct("<III")
 _U8_ROW = struct.Struct("<BII")
+_U64_ROW = struct.Struct("<QII")
 
 
 @dataclass(frozen=True)
@@ -96,6 +98,17 @@ def parse_bare_u8_offset_rows(data: bytes) -> list[PabrOffsetRow]:
         raise ValueError("offset table is too short to hold its row count")
 
     return _parse_rows(data, 0, _U8_ROW)
+
+
+def parse_bare_u64_offset_rows(data: bytes) -> list[PabrOffsetRow]:
+    """Return every index row of a bare offset table keyed by a u64 ID.
+
+    Raises ValueError on a count the file cannot hold.
+    """
+    if len(data) < _COUNT_SIZE:
+        raise ValueError("offset table is too short to hold its row count")
+
+    return _parse_rows(data, 0, _U64_ROW)
 
 
 def _keyed_row(data: bytes, count_at: int, tail_size: int) -> struct.Struct:

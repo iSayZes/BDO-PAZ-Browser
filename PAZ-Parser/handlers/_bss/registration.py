@@ -183,9 +183,9 @@ from .regioninfo_linkandcheckvalid2.handler import RegionLinkBssHandler
 from .regionmapinfo.handler import RegionMapInfoBssHandler
 from .rosewarrevivepositionstaticstatus.handler import RoseWarRevivePositionStaticStatusBssHandler
 from .rosewarrewardstaticstatus.handler import RoseWarRewardStaticStatusBssHandler
-from .servant.handler import ServantBssHandler
+from .servant.handler import ServantBssHandler, servant_offset_handler
 from .servantexperiencemaxlevel.handler import ServantExperienceMaxLevelBssHandler
-from .servantmating.handler import ServantMatingBssHandler
+from .servantmating.handler import ServantMatingBssHandler, servant_mating_offset_handler
 from .siege2024revivepositionstaticstatus.parser import (
     parse_revive_position_records as parse_siege2024_revive_positions,
 )
@@ -427,9 +427,14 @@ def register_bss_handlers() -> None:
     register_handler("eventmanagement.bss", EventManagementHandler())
     register_handler("nodeexperience.bss", NodeExperienceBssHandler())
     register_handler("selectbox.bss", SelectBoxBssHandler())
-    register_handler("servant.bss", ServantBssHandler())
+    # Clients up to 2783 ship these two as a `.dbss` with an offset index.
+    for file_name in ("servant.bss", "servant.dbss"):
+        register_handler(file_name, ServantBssHandler())
+    register_handler("servantoffset.dbss", servant_offset_handler())
     register_handler("servantexperiencemaxlevel.bss", ServantExperienceMaxLevelBssHandler())
-    register_handler("servantmating.bss", ServantMatingBssHandler())
+    for file_name in ("servantmating.bss", "servantmating.dbss"):
+        register_handler(file_name, ServantMatingBssHandler())
+    register_handler("servantmatingoffset.dbss", servant_mating_offset_handler())
     register_handler("npcgiftetc.bss", NpcGiftEtcBssHandler())
     register_handler("npcsimply.bss", NpcSimplyBssHandler())
     register_handler("oceansiegereviveposition.bss", OceanSiegeRevivePositionBssHandler())

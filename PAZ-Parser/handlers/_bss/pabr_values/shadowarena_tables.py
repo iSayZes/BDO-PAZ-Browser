@@ -14,11 +14,19 @@ from dataclasses import replace
 from _common.character import character_name
 from _common.class_type import class_name
 from _common.client_versions import ClientRange
+from _common.instance_field import instance_field_name
 from _common.rate import rate_percent
 from .guild_names import number_list_text, reward_item_text
 from .hardcore_names import class_list_text
-from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable, fields_through, without_fields
-from .shadowarena_names import action_text, float_list_text, float_text
+from .layout import Framing, NameLookup, RowCount, TextRef, ValueField, ValueTable, fields_through, without_fields
+from .shadowarena_names import (
+    action_text,
+    field_map_key_text,
+    float_list_text,
+    float_text,
+    tutorial_class_name,
+    tutorial_class_text,
+)
 
 
 Fields = tuple[ValueField, ...]
@@ -69,11 +77,15 @@ def _retyped(fields: Fields, name: str, fmt: str) -> Fields:
 
 
 def _with_layouts(
-    file_name: str, layouts: tuple[tuple[Fields, ClientRange], ...], rows: RowCount = RowCount.ONE, count_key: str = "count"
+    file_name: str,
+    layouts: tuple[tuple[Fields, ClientRange], ...],
+    rows: RowCount = RowCount.ONE,
+    count_key: str = "count",
+    framing: Framing = Framing.PABR,
 ) -> ValueTable:
     """The table of `layouts`, newest first, each its fields and the clients it reads."""
     newest, *older = (
-        ValueTable(file_name, fields, rows, count_key=count_key, clients=(clients,)) for fields, clients in layouts
+        ValueTable(file_name, fields, rows, framing, count_key, clients=(clients,)) for fields, clients in layouts
     )
     return replace(newest, older_layouts=tuple(older))
 
@@ -293,10 +305,51 @@ _CREW_MATCH_OPTION: Fields = (
 )
 
 
+_CHAMPION_MATCH_OPTION: Fields = (
+    _number("tier_enter_limit", "B", "tierEnterLimit"),
+    _number("tier_point_bonus_rate", "I", "tierPointBonus", rate_percent),
+    _number("spectate_silver_bonus_rate", "I", "spectateSilverBonus", rate_percent),
+    _number("champion_match_kill_point", "I", "killPoint"),
+    _number("notify_ready_user_count", "I", "notifyReadyPlayers"),
+    ValueField(
+        "instance_field_map_key",
+        "H",
+        "instanceFieldKey",
+        NameLookup("instance_field_name", "instanceField", instance_field_name),
+        display=field_map_key_text,
+    ),
+)
+
+
+_TUTORIAL_CLASS = ValueField(
+    "tutorial_class_type",
+    "B",
+    "classType",
+    NameLookup("class_name", "playerClass", tutorial_class_name),
+    display=tutorial_class_text,
+)
+_TUTORIAL_FLOW: Fields = (
+    _TUTORIAL_CLASS,
+    _number("tuto_text_delay", "q", "tutorialTextDelay"),
+    _number("tuto_forced_exit_time", "q", "tutorialForcedExitTime"),
+    _number("tuto_click_delay", "q", "tutorialClickDelay"),
+)
+# Layouts 2 and 1 hold two of the three times, 0 on every client, so nothing tells which.
+_TWO_TIMES: Fields = (ValueField("unknown_01", "q"), ValueField("unknown_09", "q"))
+_TUTORIAL_FLOW_LAYOUTS = (
+    (_TUTORIAL_FLOW, ClientRange(1636, 2538)),
+    ((_TUTORIAL_CLASS, *_TWO_TIMES), ClientRange(1529, 1628)),
+    (_TWO_TIMES, ClientRange(1416, 1524)),
+)
+
+
 SHADOW_ARENA_TABLES: tuple[ValueTable, ...] = (
     _with_layouts("shadowarenagameoption.bss", _GAME_OPTION_LAYOUTS),
     _with_layouts("shadowarenaproficiencyoption.bss", _PROFICIENCY_LAYOUTS),
     _with_layouts("sa_characterfilepath.bss", _CHARACTER_PATH_LAYOUTS, RowCount.COUNTED, "shadowArenaHeroes"),
     _with_layouts("scoreoption.bss", _SCORE_LAYOUTS),
     ValueTable("crewmatchoption.bss", _CREW_MATCH_OPTION, clients=(ClientRange(1493, 2907),)),
+    # The file name spells it `shadowarean`.
+    ValueTable("shadowareanchampionmatchoption.bss", _CHAMPION_MATCH_OPTION, clients=(ClientRange(1474, 2923),)),
+    _with_layouts("shadowarenatutorialflowoption.dbss", _TUTORIAL_FLOW_LAYOUTS, framing=Framing.BARE),
 )

@@ -1158,8 +1158,9 @@ Read an offset companion with `parse_pabr_offset_rows()` (PABR magic, count,
 u16-keyed rows), `parse_pabr_u32_offset_rows()` (the same with u32 keys, e.g.
 `mentalcardoffset.dbss`), `parse_pabr_u8_offset_rows()` (u8 keys,
 `vehicleskilloffset.dbss`), `parse_bare_offset_rows()`,
-`parse_bare_u32_offset_rows()` or `parse_bare_u8_offset_rows()` (count, rows;
-the u8 key of `pcgrowthoffset.dbss`), never by hand. A u16 field
+`parse_bare_u32_offset_rows()`, `parse_bare_u8_offset_rows()` (count, rows;
+the u8 key of `pcgrowthoffset.dbss`) or `parse_bare_u64_offset_rows()` (the
+u64 key of `enchantfailcountexpstaticstatusoffset.dbss`), never by hand. A u16 field
 followed by a zero u16 (`plantzoneoffset.dbss` keys, `petoffset.dbss` sizes)
 reads as one u32. Walk a record of fixed fields
 and u64-prefixed strings with `RecordReader(data, start, end, label)`: `unpack`,

@@ -18,6 +18,8 @@ from tests.framework import (
 )
 
 from _bss.servantmating.parser import parse_servantmating_records
+from bdo_preview import set_handler_client
+from tests.table_builders import counted_file, file_html, file_records
 
 
 CASE = HandlerCase(
@@ -76,6 +78,23 @@ def test_bands_rise_with_their_key(mating_result: HandlerResult) -> None:
 
 def test_imperial_steed_is_a_character(mating_result: HandlerResult) -> None:
     assert all(r["has_character_row"] for r in mating_result.records)
+
+
+@pytest.mark.parametrize(("file_name", "client"), [("servantmating.dbss", 1784), ("servantmating.bss", 794)])
+def test_a_row_without_a_steed_shows_empty_steed_cells(file_name: str, client: int) -> None:
+    set_handler_client(client)
+    records = file_records(file_name, counted_file([struct.pack("<IIHHH", 15, 15, 700, 600, 435)]))
+
+    (record,) = records
+    assert (record["key"], record["average_grade"], record["result_max_grade"], record["result_min_grade"]) == (15, 700, 600, 435)
+    assert record["imperial_steed_character_id"] is record["imperial_steed_name"] is record["imperial_steed_rate"] is None
+    assert file_html(file_name, records).count("-</td>") == 3
+
+
+def test_the_index_of_older_clients_points_at_the_second_key() -> None:
+    assert file_records("servantmatingoffset.dbss", counted_file([struct.pack("<III", 15, 8, 10)])) == [
+        {"key": 15, "data_offset": 8, "data_size": 10}
+    ]
 
 
 def test_rows_must_end_at_eof() -> None:

@@ -8,9 +8,10 @@ import pytest
 
 from bdo_models import PazEntry
 from bdo_preview import set_handler_client
+from _common.lookup_index import IndexKind, init_index
 from _common.string_hash import ascii_key_hash
 from .handler import PabrValuesBssHandler
-from .layout import ROW_INDEX_FIELD, RowCount, ValueField, ValueTable
+from .layout import ROW_INDEX_FIELD, Framing, RowCount, ValueField, ValueTable
 from .parser import parse_value_table
 from .shadowarena_names import action_text, float_list_text, float_text
 from .shadowarena_tables import SHADOW_ARENA_TABLES
@@ -22,6 +23,8 @@ _PROFICIENCY = "shadowarenaproficiencyoption.bss"
 _CHARACTER_PATHS = "sa_characterfilepath.bss"
 _GAME_OPTION = "shadowarenagameoption.bss"
 _CREW_MATCH = "crewmatchoption.bss"
+_CHAMPION_MATCH = "shadowareanchampionmatchoption.bss"
+_TUTORIAL_FLOW = "shadowarenatutorialflowoption.dbss"
 _SELF_REVIVE = "team_self_revive_tomb_time"
 # The stored self-revive time: a u32 on client 1622, an f32 on client 1649.
 _SELF_REVIVE_SECONDS = 2
@@ -44,9 +47,11 @@ def _field_bytes(field: ValueField, value: int) -> bytes:
 
 
 def _file(value_table: ValueTable, values: dict[str, int] | None = None, strings: tuple[str, ...] = ("a", "b")) -> bytes:
-    """A PABR file of `value_table` with every value 1, or its value in `values`."""
+    """A file of `value_table` with every value 1, or its value in `values`."""
     row = b"".join(_field_bytes(field, (values or {}).get(field.name, 1)) for field in value_table.fields)
     body = _U32.pack(_ROWS) + row * _ROWS if value_table.rows is RowCount.COUNTED else row
+    if value_table.framing is Framing.BARE:
+        return body
     table = _U32.pack(len(strings)) + b"".join(
         b"\x01" + _U32.pack(len(text) * 2) + text.encode("utf-16-le") for text in strings
     )
@@ -78,8 +83,9 @@ def test_each_layout_reads_its_own_file(value_table: ValueTable, layout: ValueTa
 
 @pytest.mark.parametrize(("value_table", "layout"), _LAYOUTS)
 def test_a_truncated_file_raises(value_table: ValueTable, layout: ValueTable) -> None:
+    # Two bytes: the 17-byte tutorial file less one is the 16-byte file of its older layout.
     with pytest.raises(ValueError):
-        parse_value_table(_file(layout)[:-1], value_table)
+        parse_value_table(_file(layout)[:-2], value_table)
 
 
 @pytest.mark.parametrize("value_table", SHADOW_ARENA_TABLES, ids=lambda value_table: value_table.file_name)
@@ -124,6 +130,42 @@ def test_an_unnamed_action_shows_its_hash() -> None:
 def test_the_crew_match_rewards_hold_an_item_and_a_count() -> None:
     (record,) = parse_value_table(_file(_TABLES[_CREW_MATCH]), _TABLES[_CREW_MATCH])
     assert record["winner_rewards"] == record["loser_rewards"] == [[1, 1]]
+
+
+def test_the_champion_match_names_its_instance_field() -> None:
+    init_index(IndexKind.INSTANCE_FIELD_NAME, {1: "Shadow_Ser_Main"})
+    try:
+        (record,), html = _render(
+            _TABLES[_CHAMPION_MATCH], _file(_TABLES[_CHAMPION_MATCH], {"tier_point_bonus_rate": 1_000_000})
+        )
+    finally:
+        init_index(IndexKind.INSTANCE_FIELD_NAME, None)
+
+    assert record["instance_field_name"] == "Shadow_Ser_Main"
+    assert "Shadow_Ser_Main" in html and "100%" in html
+
+
+def test_an_unset_instance_field_shows_no_key() -> None:
+    (record,), html = _render(_TABLES[_CHAMPION_MATCH], _file(_TABLES[_CHAMPION_MATCH], {"instance_field_map_key": 0xFFFF}))
+
+    assert record["instance_field_map_key"] == 0xFFFF
+    assert "65535" not in html
+
+
+def test_the_tutorial_times_keep_the_file_order() -> None:
+    # The click delay is the last value of the file, the second time of the sheet.
+    data = struct.pack("<B3q", 53, 700, 1800, 900)
+
+    assert parse_value_table(data, _TABLES[_TUTORIAL_FLOW]) == [
+        {"tutorial_class_type": 53, "tuto_text_delay": 700, "tuto_forced_exit_time": 1800, "tuto_click_delay": 900}
+    ]
+
+
+def test_class_type_101_is_no_class() -> None:
+    (record,), html = _render(_TABLES[_TUTORIAL_FLOW], struct.pack("<B3q", 101, 0, 0, 0))
+
+    assert (record["tutorial_class_type"], record["class_name"]) == (101, "")
+    assert "101" not in html
 
 
 def test_floats_lose_the_noise_of_their_binary_form() -> None:

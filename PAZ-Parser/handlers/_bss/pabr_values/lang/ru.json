@@ -575,7 +575,26 @@
     "autoChessMaxRounds": "Макс. раундов",
     "autoChessCharactersPerRound": "Макс. персонажей за раунд",
     "autoChessExp": "Получаемый опыт",
-    "autoChessCharactersPerGame": "Макс. персонажей за игру"
+    "autoChessCharactersPerGame": "Макс. персонажей за игру",
+    "requiredSilver": "Необходимое серебро",
+    "mainWeaponScore": "Основное оружие: Атака + Защита",
+    "awakeningWeaponScore": "Пробужденное оружие: Атака + Защита",
+    "maxPointPerDay": "Макс. очков в день",
+    "maxContractPoint": "Макс. очков контракта",
+    "maxMonsters": "Макс. монстров",
+    "monsterDistance": "Расстояние между монстрами",
+    "monsterApIncrease": "Прирост атаки монстров",
+    "pearlStamps": "Жемчужные печати",
+    "maxPearlPrice": "Макс. цена (жемчуг)",
+    "tierEnterLimit": "Лимит входа по рангу",
+    "tierPointBonus": "Бонус очков ранга",
+    "spectateSilverBonus": "Бонус серебра зрителя",
+    "notifyReadyPlayers": "Уведомление о готовых игроках",
+    "instanceFieldKey": "Ключ инстанс-поля",
+    "instanceField": "Инстанс-поле",
+    "tutorialTextDelay": "Задержка текста",
+    "tutorialForcedExitTime": "Время принудительного выхода",
+    "tutorialClickDelay": "Задержка нажатия"
   },
   "meta": {
     "count": "Записей: {count}",
@@ -635,6 +654,7 @@
     "policyPoints": "Очков политики территорий: {count}",
     "teamBattleTerritories": "Арен: {count}",
     "tradeCompanySettings": "Настройки торговой компании",
-    "shadowArenaHeroes": "Героев Сумрачной арены: {count}"
+    "shadowArenaHeroes": "Героев Сумрачной арены: {count}",
+    "pearlStampRewards": "Наград за жемчужные печати: {count}"
   }
 }

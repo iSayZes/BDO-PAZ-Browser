@@ -29,6 +29,11 @@
     "canMix": "Can Mix",
     "canMating": "Can Breed"
   },
+  "offsetColumns": {
+    "characterId": "Character ID",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
   "meta": {
     "count": "{count} mounts and ships"
   }

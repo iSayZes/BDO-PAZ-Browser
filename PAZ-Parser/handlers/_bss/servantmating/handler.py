@@ -14,11 +14,34 @@ from _common.character_link import (
 )
 from _common.html import Column, e, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
+from _common.offset_table import OffsetTableHandler, keyed_offset_handler
+from _common.pabr_offset import parse_bare_u32_offset_rows
 from _common.rate import rate_percent
 from .parser import parse_servantmating_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+_EMPTY = "-"
+
+
+def servant_mating_offset_handler() -> OffsetTableHandler:
+    return keyed_offset_handler(_LANG_DIR, parse_bare_u32_offset_rows)
+
+
+def _steed_name(character_id: int | None) -> str | None:
+    """The Imperial Steed's name in the user's language, else its ID; None on Layout 1, which has no steed."""
+    return None if character_id is None else character_name(character_id) or str(character_id)
+
+
+def _steed_cells(record: dict) -> list[str]:
+    character_id = record["imperial_steed_character_id"]
+    if character_id is None:
+        return [_EMPTY, _EMPTY, _EMPTY]
+    return [
+        character_key_cell(character_id, record["has_character_row"]),
+        e(record["imperial_steed_name"]),
+        e(rate_percent(record["imperial_steed_rate"])),
+    ]
 
 
 class ServantMatingBssHandler(PreviewHandler):
@@ -50,12 +73,11 @@ class ServantMatingBssHandler(PreviewHandler):
         return [
             {
                 **record,
-                # The shown name: LOC in the user's language, else the character ID.
-                "imperial_steed_name": (
-                    character_name(record["imperial_steed_character_id"])
-                    or str(record["imperial_steed_character_id"])
+                "imperial_steed_name": _steed_name(record["imperial_steed_character_id"]),
+                "has_character_row": (
+                    record["imperial_steed_character_id"] is not None
+                    and has_character_row(row_ids, record["imperial_steed_character_id"])
                 ),
-                "has_character_row": has_character_row(row_ids, record["imperial_steed_character_id"]),
             }
             for record in parse_servantmating_records(data)
         ]
@@ -74,9 +96,7 @@ class ServantMatingBssHandler(PreviewHandler):
                 e(r["average_grade"]),
                 e(r["result_max_grade"]),
                 e(r["result_min_grade"]),
-                character_key_cell(r["imperial_steed_character_id"], r["has_character_row"]),
-                e(r["imperial_steed_name"]),
-                e(rate_percent(r["imperial_steed_rate"])),
+                *_steed_cells(r),
             ]
             for r in records[start : start + page_size]
         ]

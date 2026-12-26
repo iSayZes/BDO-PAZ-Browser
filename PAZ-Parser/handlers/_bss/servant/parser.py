@@ -1,4 +1,4 @@
-"""`servant.bss`: base data of every servant, one variable-size record per character.
+"""`servant.bss` / `servant.dbss`: base data of every servant, one variable-size record per character.
 
     u32 count | count x Row, back to back up to EOF
 
@@ -6,22 +6,27 @@ A row holds the Korean dev name, servant kind, tier, grade, coat colors,
 breeding count, lifespan, prices, flags and two u8 lists of
 `vehicleskill.dbss` keys (the skills the servant starts with, and the
 stallion skills). The two character IDs a row starts with are u32 in Layout 3
-(client 3561 on) and u16 in Layout 2. Layouts in
-docs/file-formats/bss/servant_bss.md.
+(client 3561 on) and u16 in Layouts 2 and 1. Layout 1 is the `servant.dbss` of
+clients 1421 to 2783, whose index points past the first copy of the ID.
+Layouts in docs/file-formats/bss/servant_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
 
-from _common.character_key import character_key_layouts
-from _common.client_versions import parse_with_layouts
+from _common.character_key import KeyLayout, character_key_layouts
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 
 
 FILE_NAME = "servant.bss"
 
-LAYOUTS = character_key_layouts(3, first_client=2794)
+# Layout 1 has the rows of Layout 2, in a file named `servant.dbss`.
+LAYOUTS = (
+    *character_key_layouts(3, first_client=2794),
+    KeyLayout(1, "H", (ClientRange(1421, 2783),)),
+)
 
 _COUNT = struct.Struct("<I")
 # u8 servant_kind | u8 servant_kind_sub | u16 tier | u16 grade | u16 color1..3

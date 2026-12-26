@@ -29,6 +29,11 @@
     "canMix": "Mischbar",
     "canMating": "Züchtbar"
   },
+  "offsetColumns": {
+    "characterId": "Charakter-ID",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
   "meta": {
     "count": "{count} Reittiere und Schiffe"
   }

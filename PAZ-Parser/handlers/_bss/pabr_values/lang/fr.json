@@ -575,7 +575,26 @@
     "autoChessMaxRounds": "Manches max.",
     "autoChessCharactersPerRound": "Personnages max. par manche",
     "autoChessExp": "EXP obtenue",
-    "autoChessCharactersPerGame": "Personnages max. par partie"
+    "autoChessCharactersPerGame": "Personnages max. par partie",
+    "requiredSilver": "Argent requis",
+    "mainWeaponScore": "Arme principale PA + PD",
+    "awakeningWeaponScore": "Arme d'éveil PA + PD",
+    "maxPointPerDay": "Points max. par jour",
+    "maxContractPoint": "Points de contrat max.",
+    "maxMonsters": "Monstres max.",
+    "monsterDistance": "Distance entre monstres",
+    "monsterApIncrease": "Hausse des PA des monstres",
+    "pearlStamps": "Cachets de Perle",
+    "maxPearlPrice": "Prix max. (Perles)",
+    "tierEnterLimit": "Limite d'accès par tier",
+    "tierPointBonus": "Bonus de points de tier",
+    "spectateSilverBonus": "Bonus d'argent du spectateur",
+    "notifyReadyPlayers": "Avis de joueurs prêts",
+    "instanceFieldKey": "Clé du champ d'instance",
+    "instanceField": "Champ d'instance",
+    "tutorialTextDelay": "Délai du texte",
+    "tutorialForcedExitTime": "Délai de sortie forcée",
+    "tutorialClickDelay": "Délai du clic"
   },
   "meta": {
     "count": "{count} entrées",
@@ -635,6 +654,7 @@
     "policyPoints": "{count} points de politique de territoire",
     "teamBattleTerritories": "{count} arènes",
     "tradeCompanySettings": "Paramètres de la compagnie de commerce",
-    "shadowArenaHeroes": "{count} héros du Théâtre sanguinaire"
+    "shadowArenaHeroes": "{count} héros du Théâtre sanguinaire",
+    "pearlStampRewards": "{count} récompenses de Cachets de Perle"
   }
 }

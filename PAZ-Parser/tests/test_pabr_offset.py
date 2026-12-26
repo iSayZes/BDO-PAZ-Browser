@@ -4,7 +4,12 @@ import struct
 
 import pytest
 
-from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows, parse_pabr_offset_rows
+from _common.pabr_offset import (
+    PabrOffsetRow,
+    parse_bare_offset_rows,
+    parse_bare_u64_offset_rows,
+    parse_pabr_offset_rows,
+)
 
 _ROWS = [PabrOffsetRow(9, 0x06, 406), PabrOffsetRow(8, 0x19E, 406)]
 _TRAILER = bytes(12)
@@ -54,6 +59,13 @@ def test_count_past_the_end_is_rejected(data: bytes) -> None:
 
     with pytest.raises(ValueError, match="only has room for 1"):
         parse(data)
+
+
+def test_bare_u64_keys_read_whole() -> None:
+    rows = [PabrOffsetRow(1 << 40, 0x04, 16), PabrOffsetRow(0, 0x14, 16)]
+    data = _count(rows) + b"".join(struct.pack("<QII", r.entry_id, r.offset, r.size) for r in rows)
+
+    assert parse_bare_u64_offset_rows(data) == rows
 
 
 def test_bare_table_too_short_for_its_count_is_rejected() -> None:

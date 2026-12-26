@@ -575,7 +575,26 @@
     "autoChessMaxRounds": "Rondas máx.",
     "autoChessCharactersPerRound": "Personajes máx. por ronda",
     "autoChessExp": "EXP obtenida",
-    "autoChessCharactersPerGame": "Personajes máx. por partida"
+    "autoChessCharactersPerGame": "Personajes máx. por partida",
+    "requiredSilver": "Plata necesaria",
+    "mainWeaponScore": "Arma principal Ataque + Defensa",
+    "awakeningWeaponScore": "Arma del Despertar Ataque + Defensa",
+    "maxPointPerDay": "Puntos máx. al día",
+    "maxContractPoint": "Puntos de contrato máx.",
+    "maxMonsters": "Monstruos máx.",
+    "monsterDistance": "Distancia entre monstruos",
+    "monsterApIncrease": "Aumento de Ataque de monstruos",
+    "pearlStamps": "Estampas perla",
+    "maxPearlPrice": "Precio máx. (Perlas)",
+    "tierEnterLimit": "Límite de acceso por grado",
+    "tierPointBonus": "Bonificación de puntos de grado",
+    "spectateSilverBonus": "Bonificación de plata de espectador",
+    "notifyReadyPlayers": "Aviso de jugadores listos",
+    "instanceFieldKey": "Clave del campo de instancia",
+    "instanceField": "Campo de instancia",
+    "tutorialTextDelay": "Retraso del texto",
+    "tutorialForcedExitTime": "Tiempo de salida forzada",
+    "tutorialClickDelay": "Retraso del clic"
   },
   "meta": {
     "count": "{count} entradas",
@@ -635,6 +654,7 @@
     "policyPoints": "{count} puntos de política de territorio",
     "teamBattleTerritories": "{count} arenas",
     "tradeCompanySettings": "Ajustes de la compañía comercial",
-    "shadowArenaHeroes": "{count} héroes del Dominio Sombrío"
+    "shadowArenaHeroes": "{count} héroes del Dominio Sombrío",
+    "pearlStampRewards": "{count} recompensas de Estampas perla"
   }
 }

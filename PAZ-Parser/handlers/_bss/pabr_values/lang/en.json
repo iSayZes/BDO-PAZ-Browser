@@ -575,7 +575,26 @@
     "autoChessMaxRounds": "Max Rounds",
     "autoChessCharactersPerRound": "Max Characters per Round",
     "autoChessExp": "EXP Gained",
-    "autoChessCharactersPerGame": "Max Characters per Game"
+    "autoChessCharactersPerGame": "Max Characters per Game",
+    "requiredSilver": "Required Silver",
+    "mainWeaponScore": "Main Weapon AP + DP",
+    "awakeningWeaponScore": "Awakening Weapon AP + DP",
+    "maxPointPerDay": "Max Points per Day",
+    "maxContractPoint": "Max Contract Points",
+    "maxMonsters": "Max Monsters",
+    "monsterDistance": "Monster Distance",
+    "monsterApIncrease": "Monster AP Increase",
+    "pearlStamps": "Pearl Stamps",
+    "maxPearlPrice": "Max Item Price (Pearls)",
+    "tierEnterLimit": "Tier Entry Limit",
+    "tierPointBonus": "Tier Point Bonus",
+    "spectateSilverBonus": "Spectator Silver Bonus",
+    "notifyReadyPlayers": "Ready Player Notice",
+    "instanceFieldKey": "Instance Field Key",
+    "instanceField": "Instance Field",
+    "tutorialTextDelay": "Text Delay",
+    "tutorialForcedExitTime": "Forced Exit Time",
+    "tutorialClickDelay": "Click Delay"
   },
   "meta": {
     "count": "{count} entries",
@@ -635,6 +654,7 @@
     "policyPoints": "{count} territory policy points",
     "teamBattleTerritories": "{count} arenas",
     "tradeCompanySettings": "Worker trade company settings",
-    "shadowArenaHeroes": "{count} Shadow Arena heroes"
+    "shadowArenaHeroes": "{count} Shadow Arena heroes",
+    "pearlStampRewards": "{count} Pearl Stamp rewards"
   }
 }

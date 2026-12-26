@@ -41,6 +41,7 @@ from .item_tables import ITEM_TABLES
 from .lifeskill_tables import LIFE_SKILL_TABLES
 from .majorsiege_tables import MAJOR_SIEGE_TABLES
 from .oceansiege_tables import OCEAN_SIEGE_TABLES
+from .older_client_tables import OLDER_CLIENT_TABLES
 from .personalmonster_tables import PERSONAL_MONSTER_TABLES
 from .pvp_tables import PVP_TABLES
 from .rosewar_tables import ROSE_WAR_TABLES
@@ -302,4 +303,5 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *WORKER_TRADE_TABLES,
     *SHADOW_ARENA_TABLES,
     *AUTO_CHESS_TABLES,
+    *OLDER_CLIENT_TABLES,
 )

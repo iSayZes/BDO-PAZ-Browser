@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "stack": "Verstärkungsstapel",
+    "stackExp": "Benötigte EP"
+  },
+  "offsetColumns": {
+    "stack": "Verstärkungsstapel",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
+  "meta": {
+    "count": "{count} Verstärkungsstapel"
+  }
+}

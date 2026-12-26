@@ -8,6 +8,11 @@
     "imperialSteed": "Caballo imperial",
     "imperialSteedRate": "Probabilidad de caballo imperial"
   },
+  "offsetColumns": {
+    "key": "Franja",
+    "dataOffset": "Desplazamiento de datos",
+    "size": "Tamaño"
+  },
   "meta": {
     "count": "{count} franjas de rango"
   }

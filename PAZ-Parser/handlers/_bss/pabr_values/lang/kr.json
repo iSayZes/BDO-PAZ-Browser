@@ -575,7 +575,26 @@
     "autoChessMaxRounds": "최대 라운드 수",
     "autoChessCharactersPerRound": "라운드당 최대 캐릭터 수",
     "autoChessExp": "획득 경험치",
-    "autoChessCharactersPerGame": "게임당 최대 캐릭터 수"
+    "autoChessCharactersPerGame": "게임당 최대 캐릭터 수",
+    "requiredSilver": "필요 은화",
+    "mainWeaponScore": "주무기 공격력 + 방어력",
+    "awakeningWeaponScore": "각성무기 공격력 + 방어력",
+    "maxPointPerDay": "하루 최대 포인트",
+    "maxContractPoint": "계약 최대 포인트",
+    "maxMonsters": "최대 몬스터 수",
+    "monsterDistance": "몬스터 간격",
+    "monsterApIncrease": "몬스터 공격력 증가율",
+    "pearlStamps": "펄 스탬프",
+    "maxPearlPrice": "최대 상품 가격(펄)",
+    "tierEnterLimit": "입장 제한 등급",
+    "tierPointBonus": "등급 점수 보너스",
+    "spectateSilverBonus": "관전 은화 보너스",
+    "notifyReadyPlayers": "준비 인원 알림",
+    "instanceFieldKey": "인스턴스 필드 키",
+    "instanceField": "인스턴스 필드",
+    "tutorialTextDelay": "텍스트 지연",
+    "tutorialForcedExitTime": "강제 종료 시간",
+    "tutorialClickDelay": "클릭 지연"
   },
   "meta": {
     "count": "{count}개 항목",
@@ -635,6 +654,7 @@
     "policyPoints": "영지 정책 포인트 {count}개",
     "teamBattleTerritories": "경기장 {count}개",
     "tradeCompanySettings": "일꾼 무역 상단 설정",
-    "shadowArenaHeroes": "그림자 전장 영웅 {count}명"
+    "shadowArenaHeroes": "그림자 전장 영웅 {count}명",
+    "pearlStampRewards": "펄 스탬프 보상 {count}개"
   }
 }

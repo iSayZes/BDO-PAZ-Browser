@@ -20,8 +20,12 @@ from tests.framework import (
 )
 
 from _bss.servant.parser import _BODY, parse_servant_records
+from _common.pabr_offset import parse_bare_offset_rows
 from _common.servant_kind import SERVANT_KIND_NAMES
 from _dbss.vehicleskill.parser import vehicle_skill_names_kr
+from bdo_preview import set_handler_client
+from tests.offset_rows import offset_row_problems
+from tests.table_builders import counted_file, file_records, str16
 
 
 _FLAGS = (
@@ -175,6 +179,31 @@ def test_the_list_after_the_basic_skills_moves_the_rest(key: str) -> None:
     assert (servant["reward_money_percent"], servant["stallion_skill_keys"]) == (500_000, [3])
     assert (servant["can_mix"], servant["can_mating"]) == (1, 0)
     assert (servant["is_hide_equip"], servant["servant_tier_upgrade"]) == (1, 0)
+
+
+def _narrow_row(character_id: int, name_kr: str) -> bytes:
+    """A u16-keyed row of Layouts 2 and 1 with no skills and every value 0."""
+    return struct.pack("<2H", character_id, character_id) + str16(name_kr) + bytes(_BODY.size + 5 + 9 + 4)
+
+
+def test_the_dbss_of_older_clients_reads_with_its_index() -> None:
+    # Clients 1421 to 2783: `servant.dbss`, whose index points past the first copy of the ID.
+    set_handler_client(1784)
+    key = struct.Struct("<H")
+    rows = [_narrow_row(9967, "탑승용 수말29"), _narrow_row(9966, "말")]
+    data = counted_file(rows)
+    index, at = [], 4
+    for character_id, row in zip((9967, 9966), rows):
+        index.append(struct.pack("<HII", character_id, at + key.size, len(row) - key.size))
+        at += len(row)
+
+    records = file_records("servant.dbss", data)
+    offsets = file_records("servantoffset.dbss", counted_file(index))
+
+    assert [(record["character_id"], record["name_kr"]) for record in records] == [(9967, "탑승용 수말29"), (9966, "말")]
+    assert [record["character_id"] for record in offsets] == [9967, 9966]
+    assert not offset_row_problems(data, parse_bare_offset_rows(counted_file(index)), key, lead=key.size)
+    assert offsets[0] == {"character_id": 9967, "data_offset": 6, "data_size": len(rows[0]) - key.size}
 
 
 def test_bytes_after_the_last_row_raise() -> None:

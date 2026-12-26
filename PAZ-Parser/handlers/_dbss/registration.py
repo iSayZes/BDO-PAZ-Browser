@@ -39,6 +39,10 @@ from .itemenchant.handler import (
 from .itemenchantbackend.handler import ItemEnchantBackendHandler
 from .itemenchantbackendtest.handler import ItemEnchantBackendTestHandler
 from .guaranteeenchantss.handler import GuaranteeEnchantHandler
+from .enchantfailcountexpstaticstatus.handler import (
+    EnchantFailCountExpDbssHandler,
+    enchant_fail_count_exp_offset_handler,
+)
 from .enchantstaticstatus.handler import (
     EnchantStaticStatusHandler,
     enchant_static_status_offset_handler,
@@ -438,6 +442,8 @@ def register_dbss_handlers() -> None:
     # The same index layout and keys as itemenchantoffset.dbss.
     register_handler("itemenchantbackendoffset.dbss", item_enchant_offset_handler())
     register_handler("itemenchantbackendtest.dbss", ItemEnchantBackendTestHandler())
+    register_handler("enchantfailcountexpstaticstatus.dbss", EnchantFailCountExpDbssHandler())
+    register_handler("enchantfailcountexpstaticstatusoffset.dbss", enchant_fail_count_exp_offset_handler())
     register_handler("enchantstaticstatus.dbss", EnchantStaticStatusHandler())
     register_handler("enchantstaticstatusoffset.dbss", enchant_static_status_offset_handler())
     register_handler("guaranteeenchantss.dbss", GuaranteeEnchantHandler())

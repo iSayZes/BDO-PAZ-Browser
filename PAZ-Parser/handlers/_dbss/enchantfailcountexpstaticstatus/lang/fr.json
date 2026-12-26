@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "stack": "Cumul",
+    "stackExp": "EXP requise"
+  },
+  "offsetColumns": {
+    "stack": "Cumul",
+    "dataOffset": "Décalage des données",
+    "size": "Taille"
+  },
+  "meta": {
+    "count": "{count} cumuls"
+  }
+}

@@ -8,6 +8,11 @@
     "imperialSteed": "Kaiserliches Ross",
     "imperialSteedRate": "Chance auf Kaiserliches Ross"
   },
+  "offsetColumns": {
+    "key": "Bereich",
+    "dataOffset": "Daten-Offset",
+    "size": "Größe"
+  },
   "meta": {
     "count": "{count} Rangbereiche"
   }

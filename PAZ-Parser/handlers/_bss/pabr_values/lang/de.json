@@ -575,7 +575,26 @@
     "autoChessMaxRounds": "Max. Runden",
     "autoChessCharactersPerRound": "Max. Charaktere pro Runde",
     "autoChessExp": "Erhaltene EP",
-    "autoChessCharactersPerGame": "Max. Charaktere pro Spiel"
+    "autoChessCharactersPerGame": "Max. Charaktere pro Spiel",
+    "requiredSilver": "Benötigtes Silber",
+    "mainWeaponScore": "Hauptwaffe AK + VK",
+    "awakeningWeaponScore": "Erweckungswaffe AK + VK",
+    "maxPointPerDay": "Max. Punkte pro Tag",
+    "maxContractPoint": "Max. Vertragspunkte",
+    "maxMonsters": "Max. Monster",
+    "monsterDistance": "Monsterabstand",
+    "monsterApIncrease": "Monster-AK-Erhöhung",
+    "pearlStamps": "Perlen-Rabattmarken",
+    "maxPearlPrice": "Max. Preis (Perlen)",
+    "tierEnterLimit": "Rang-Eintrittslimit",
+    "tierPointBonus": "Rangpunktebonus",
+    "spectateSilverBonus": "Zuschauer-Silberbonus",
+    "notifyReadyPlayers": "Hinweis: bereite Spieler",
+    "instanceFieldKey": "Instanzfeld-Schlüssel",
+    "instanceField": "Instanzfeld",
+    "tutorialTextDelay": "Textverzögerung",
+    "tutorialForcedExitTime": "Zeit bis zum erzwungenen Verlassen",
+    "tutorialClickDelay": "Klickverzögerung"
   },
   "meta": {
     "count": "{count} Einträge",
@@ -635,6 +654,7 @@
     "policyPoints": "{count} Gebietspolitikpunkte",
     "teamBattleTerritories": "{count} Arenen",
     "tradeCompanySettings": "Einstellungen der Handelskompanie",
-    "shadowArenaHeroes": "{count} Helden der Schattenarena"
+    "shadowArenaHeroes": "{count} Helden der Schattenarena",
+    "pearlStampRewards": "{count} Perlen-Rabattmarken-Belohnungen"
   }
 }

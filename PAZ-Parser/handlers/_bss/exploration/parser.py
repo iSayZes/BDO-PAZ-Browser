@@ -1,15 +1,14 @@
 """`exploration.bss`: the worldmap node table.
 
-    PABR | u32 count | count x (head + 7 counted u32 lists)
+    PABR | u32 count | count x (head + 6 counted u32 lists + u32 0)
     | [footer (u32 count + 6-byte rows)] | string table | u32 string_table_start | u32 0
 
-Layout 3 (client 3561 on) has a 121-byte head and the footer. Its
-`manager_id` and `representative_id` are u32. On Layout 2 (clients 2130 to
-3537) and Layout 1 they are u16, which makes the Layout 2 head 117 bytes.
-Layout 1 (clients 1351 to 2122) has a 115-byte head with narrower fields before
-`radius` and no footer, so the same fields sit at other offsets. A file is
-read with the first layout, in client order, whose walk ends where the
-string table starts.
+The head keeps its field order on every client from 1280 on. The seven layouts
+differ in the number and width of its character keys and drop keys and in two
+u16 fields that came and went (`_head()`). Layouts 3 and 6 have heads of the
+same size, so a layout also has to read `world_map_object_file_index` as 2 on
+every node. A file is read with the first layout, in client order, that does
+and whose walk ends where the string table starts.
 
 Records tile the file exactly, so they are walked, not searched for. Node names
 come from LOC type 29 keyed by `node_key`; the string table holds the Korean
@@ -22,22 +21,20 @@ import struct
 from dataclasses import dataclass
 
 from _bwp.waypoint.parser import is_waypoint_graph, neighbours, parse_waypoint_graph
-from _common.binary import u16, u32
+from _common.binary import u32
 from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, check_pabr, check_rows_end, read_string_table, string_at
 
 
 FILE_NAME = "exploration.bss"
+# Six counted lists and a u32 that is 0 on every node, read as an empty list.
 _LIST_COUNT = 7
-# Lists 1 to 5 hold knowledge entry IDs; list 0 is a region hash, list 6 empty.
+# List 0 holds contents group key hashes, lists 1 to 5 knowledge entry IDs.
 _KNOWLEDGE_LISTS = range(1, 6)
 _FOOTER_ROW_SIZE = 6
-
-# Head field offsets both layouts share.
-_ENABLED = 0x04
-_NODE_KIND = 0x05
-_NAME_INDEX = 0x0A
+# `world_map_object_file_index` of every node.
+_WORLD_MAP_OBJECT_FILE = 2
 
 
 @dataclass(frozen=True)
@@ -45,26 +42,93 @@ class HeadLayout:
     """One documented Node Head shape and file tail. `number` is its Layout N in the doc."""
 
     number: int
-    head_size: int
-    radius: int
-    owner_ids: int
-    contribution: int
-    is_sub_node: int
+    fields: tuple[tuple[str, str], ...]
     has_footer: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
-    # manager_id and representative_id, both at `owner_ids`.
-    owners: struct.Struct = struct.Struct("<HH")
+
+    @property
+    def record(self) -> struct.Struct:
+        return struct.Struct("<" + "".join(code for _name, code in self.fields))
 
 
-# Newest first. Client 3561 widened the two character IDs to u32. Client 2130
-# widened sub_key and sub_key_copy to u32, added
-# grind_zone and grind_tier, dropped unknown_29 and added the footer.
+def _head(
+    character_key: str,
+    drop_key: str,
+    *,
+    has_third_character: bool = False,
+    has_unknown_15: bool = True,
+    has_support_point: bool = False,
+) -> tuple[tuple[str, str], ...]:
+    """The head's fields in file order, each with its struct code."""
+    return (
+        ("node_key", "I"),
+        ("enabled", "B"),
+        ("node_kind", "B"),
+        ("node_key_dup", "I"),
+        ("name_index", "I"),
+        ("max_level", "H"),
+        ("has_contribution_cost", "B"),
+        ("is_auto_discovery", "B"),
+        ("is_main", "B"),
+        ("minor_siege_region_key", "H"),
+        *((("unknown_15", "H"),) if has_unknown_15 else ()),
+        ("discovery_drop_key", drop_key),
+        ("investment_drop_key", drop_key),
+        ("radius", "f"),
+        ("radius_squared", "f"),
+        ("description_index", "I"),
+        ("manager_id", character_key),
+        ("representative_id", character_key),
+        *((("unknown_2b", character_key),) if has_third_character else ()),
+        ("decoration_static_key", "H"),
+        ("world_map_object_file_index", "I"),
+        ("expose_range", "B"),
+        ("fog_calc_size", "I"),
+        ("need_items", "36s"),
+        ("contribution", "H"),
+        *((("need_support_point", "H"),) if has_support_point else ()),
+        ("need_money", "q"),
+        ("resurrection_x", "f"),
+        ("resurrection_y", "f"),
+        ("resurrection_z", "f"),
+        ("is_sub_node", "B"),
+    )
+
+
+# Newest first.
 LAYOUTS = (
-    HeadLayout(3, 121, 0x1F, 0x2B, 0x62, 0x78, True, (ClientRange(WIDE_KEY_CLIENT),), struct.Struct("<II")),
-    HeadLayout(2, 117, 0x1F, 0x2B, 0x5E, 0x74, True, (ClientRange(2130, LAST_NARROW_KEY_CLIENT),)),
-    HeadLayout(1, 115, 0x19, 0x25, 0x5A, 0x72, False, (ClientRange(1351, 2122),)),
+    HeadLayout(7, _head("I", "I"), True, (ClientRange(WIDE_KEY_CLIENT),)),
+    HeadLayout(6, _head("H", "I"), True, (ClientRange(2726, LAST_NARROW_KEY_CLIENT),)),
+    HeadLayout(5, _head("H", "H"), True, (ClientRange(2583, 2717),)),
+    HeadLayout(4, _head("H", "H", has_support_point=True), True, (ClientRange(2553, 2575),)),
+    HeadLayout(
+        3, _head("H", "H", has_third_character=True, has_support_point=True), True, (ClientRange(2130, 2545),)
+    ),
+    HeadLayout(
+        2,
+        _head("H", "H", has_third_character=True, has_unknown_15=False, has_support_point=True),
+        False,
+        (ClientRange(1351, 2122),),
+    ),
+    HeadLayout(
+        1, _head("H", "H", has_unknown_15=False, has_support_point=True), False, (ClientRange(1280, 1348),)
+    ),
+)
+
+# The head fields a record keeps.
+_RECORD_FIELDS = (
+    "node_key",
+    "enabled",
+    "node_kind",
+    "is_sub_node",
+    "is_auto_discovery",
+    "minor_siege_region_key",
+    "contribution",
+    "manager_id",
+    "representative_id",
+    "radius",
 )
 
 # CppEnums.ExplorationNodeType from global_define_cpp_enum.luac, without the
@@ -76,10 +140,16 @@ NODE_KIND_NAMES: tuple[str, ...] = (
 )
 
 
+def _count_at(data: bytes, pos: int, what: str) -> int:
+    if pos + 4 > len(data):
+        raise ValueError(f"{FILE_NAME} {what} at 0x{pos:X} runs past the end of the file")
+    return u32(data, pos)
+
+
 def _read_lists(data: bytes, pos: int) -> tuple[list[list[int]], int]:
     lists: list[list[int]] = []
     for _ in range(_LIST_COUNT):
-        count = u32(data, pos)
+        count = _count_at(data, pos, "list")
         end = pos + 4 + 4 * count
         if end > len(data):
             raise ValueError(f"{FILE_NAME} list at 0x{pos:X} runs past the end of the file")
@@ -88,34 +158,37 @@ def _read_lists(data: bytes, pos: int) -> tuple[list[list[int]], int]:
     return lists, pos
 
 
-def _read_record(data: bytes, head: int, strings: list[str], layout: HeadLayout) -> tuple[dict, int]:
-    """The node whose head starts at `head`, and where its lists end."""
-    lists, end = _read_lists(data, head + layout.head_size)
-    manager_id, representative_id = layout.owners.unpack_from(data, head + layout.owner_ids)
+def _read_record(
+    data: bytes, pos: int, strings: list[str], names: tuple[str, ...], head: struct.Struct
+) -> tuple[dict, int]:
+    """The node whose head starts at `pos`, and where its lists end."""
+    if pos + head.size > len(data):
+        raise ValueError(f"{FILE_NAME} node at 0x{pos:X} runs past the end of the file")
+    fields = dict(zip(names, head.unpack_from(data, pos)))
+    file_index = fields["world_map_object_file_index"]
+    if file_index != _WORLD_MAP_OBJECT_FILE:
+        raise ValueError(f"{FILE_NAME} node at 0x{pos:X} has object file {file_index}, not {_WORLD_MAP_OBJECT_FILE}")
+    lists, end = _read_lists(data, pos + head.size)
     record = {
-        "node_key": u16(data, head),
-        "enabled": data[head + _ENABLED],
-        "node_kind": data[head + _NODE_KIND],
-        "name_kr": string_at(strings, u16(data, head + _NAME_INDEX)),
-        "is_sub_node": data[head + layout.is_sub_node],
-        "contribution": data[head + layout.contribution],
-        "manager_id": manager_id,
-        "representative_id": representative_id,
-        "radius": struct.unpack_from("<f", data, head + layout.radius)[0],
+        **{name: fields[name] for name in _RECORD_FIELDS},
+        "name_kr": string_at(strings, fields["name_index"]),
+        "contents_group_hashes": lists[0],
         "knowledge_ids": [key for index in _KNOWLEDGE_LISTS for key in lists[index]],
     }
     return record, end
 
 
 def _parse_layout(data: bytes, strings: list[str], layout: HeadLayout) -> list[dict]:
+    head = layout.record
+    names = tuple(name for name, _code in layout.fields)
     pos = HEADER_SIZE
     records: list[dict] = []
     for _ in range(u32(data, 4)):
-        record, pos = _read_record(data, pos, strings, layout)
+        record, pos = _read_record(data, pos, strings, names, head)
         records.append(record)
 
     if layout.has_footer:
-        pos += 4 + _FOOTER_ROW_SIZE * u32(data, pos)
+        pos += 4 + _FOOTER_ROW_SIZE * _count_at(data, pos, "footer")
     check_rows_end(data, pos, f"{FILE_NAME} records")
     return records
 
@@ -146,7 +219,7 @@ def build_map_node_index(exploration: bytes, worldmap: bytes) -> dict[int, tuple
 
     The position is the node's waypoint in `mapdata_realexplore2.bwp`, in
     whole world cm; a sub-node has its own there, while its `exploration.bss`
-    position repeats its parent's. `is_sea` is `is_sea_node()`. Nodes without
+    resurrection point repeats its parent's. `is_sea` is `is_sea_node()`. Nodes without
     a waypoint are left out, and so are nodes with no exploration radius: the
     game cannot find them (on client 3464 only Duvencrune 1651, a second
     Duvencrune far off the map). An unreadable graph yields an empty index.

@@ -14,7 +14,7 @@ from .hardcore_names import grade_name
 from .hardcore_tables import HARDCORE_TABLES
 from .handler import PabrValuesBssHandler
 from .layout import RowCount, ValueField, ValueTable
-from .names import map_color_text
+from .names import map_color_text, rgb_text
 from .parser import parse_value_table
 
 
@@ -42,11 +42,12 @@ def test_every_map_color_is_unique() -> None:
 
 def test_each_map_color_is_stored_twice() -> None:
     for record in _records(_CHANNEL_INFO):
-        assert record["unknown_04"] == record["map_color"], record
+        assert record["map_color_dup"] == record["map_color"], record
 
 
-def test_a_map_color_reads_blue_green_red() -> None:
-    assert map_color_text("e8 1b 18") == "181be8"
+def test_a_map_color_reads_red_green_blue() -> None:
+    assert map_color_text("e8 1b 18") == rgb_text(0x181BE8) == "181be8"
+    assert rgb_text(0x0A0A64) == "0a0a64"
 
 
 def test_no_possible_class_is_an_unused_class_type() -> None:
@@ -123,9 +124,9 @@ def test_head_columns_follow_the_row_columns() -> None:
     assert html.index("Grade Key") < html.index("Ranked Players")
 
 
-def test_a_byte_run_display_draws_its_cell() -> None:
+def test_a_map_color_draws_its_cell() -> None:
     value_table = _TABLES[_CHANNEL_INFO]
     handler = PabrValuesBssHandler(value_table)
     handler.lang = "en"
-    record = {"map_color": "ff 14 64", "unknown_03": 0, "unknown_04": "ff 14 64", "unknown_07": 0, "unknown_08": 3}
+    record = {"map_color": 0x6414FF, "map_color_dup": 0x6414FF, "unknown_08": 3}
     assert '<td class="num">6414ff</td>' in handler.render_records_page([record], 0, 1)

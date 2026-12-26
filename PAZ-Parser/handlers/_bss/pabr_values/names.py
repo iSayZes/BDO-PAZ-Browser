@@ -54,6 +54,11 @@ def map_color_text(stored: str) -> str:
     return bytes.fromhex(stored)[::-1].hex()
 
 
+def rgb_text(color: int) -> str:
+    """A colour number `0x00RRGGBB` as `rrggbb`."""
+    return f"{color:06x}"
+
+
 def cooldown_cut(rate: int) -> str:
     """A rate as the client shows a cut: `150000` -> `-15%` ("Loot cooldown -15%")."""
     return f"-{rate_percent(rate)}"

@@ -136,6 +136,10 @@ def _str16(text: str) -> bytes:
     return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
 
 
+# A zero u32 and one quest, (4100, 2). Every record of the checked clients has a count of 0.
+_FEVER_QUESTS = struct.pack("<IIHH", 0, 1, 4100, 2)
+
+
 def _marker_text(icon: str) -> bytes:
     """line1_kr, line2_kr, name_kr, position, icon and an empty condition."""
     return (
@@ -153,12 +157,13 @@ def test_layout_3_reads_the_records_back_to_back() -> None:
 
 
 def test_layout_2_reads_the_records_through_the_offset_file() -> None:
-    marker = struct.pack("<H", 7) + _marker_text("Combine/A.dds") + _str16("") + struct.pack("<iBBx", 35, 0, 1)
+    marker = struct.pack("<H", 7) + _marker_text("Combine/A.dds") + _FEVER_QUESTS + struct.pack("<iBBx", 35, 0, 1)
     data = struct.pack("<I", 1) + struct.pack("<H", 7) + marker
     offset_data = struct.pack("<I", 1) + struct.pack("<HII", 7, 6, len(marker))
     (record,) = parse_worldmapmonster_records(data, offset_data)
 
     assert (record["key"], record["name_kr"], record["unknown_ref"], record["unknown_flag"]) == (7, "이름", 35, 1)
+    assert record["fever_quests"] == [(4100, 2)]
     assert build_worldmap_marker_icon_index(data, offset_data) == {7: "ui_texture/combine/a.dds"}
 
 
@@ -166,7 +171,7 @@ def _layout_1_files() -> tuple[bytes, bytes]:
     """A client 1784 style marker file and its offset file with one marker, key 7."""
     marker = (
         struct.pack("<H", 7) + _str16("Lv 1") + _str16("이름") + struct.pack("<3f", 1.0, 2.0, 3.0)
-        + struct.pack("<Q", len("Combine/A.dds")) + b"Combine/A.dds" + _str16("") + _str16("")
+        + struct.pack("<Q", len("Combine/A.dds")) + b"Combine/A.dds" + _str16("") + _FEVER_QUESTS
     )
     data = struct.pack("<I", 1) + struct.pack("<H", 7) + marker
     offset_data = struct.pack("<I", 1) + struct.pack("<HII", 7, 6, len(marker))
@@ -174,11 +179,12 @@ def _layout_1_files() -> tuple[bytes, bytes]:
 
 
 def test_layout_1_reads_one_label_line_and_no_tail() -> None:
-    """Client 1784 records: line1_kr, name_kr, position, icon, condition and unknown_str only."""
+    """Client 1784 records: line1_kr, name_kr, position, icon, condition and fever quests only."""
     data, offset_data = _layout_1_files()
     (record,) = parse_worldmapmonster_records(data, offset_data)
 
     assert (record["key"], record["line1_kr"], record["name_kr"]) == (7, "Lv 1", "이름")
+    assert record["fever_quests"] == [(4100, 2)]
     assert "line2_kr" not in record
     assert "unknown_kind" not in record
     assert build_worldmap_marker_icon_index(data, offset_data) == {7: "ui_texture/combine/a.dds"}

@@ -1730,7 +1730,7 @@ built by `build_node_parent_index()` in `_bss/exploration/parser.py`.
 waypoint and a radius above 0, as its `node_kind`, the waypoint's x and z in
 whole world cm, `is_sub_node` and whether it is a sea node (`is_sea_node()`:
 a Normal main node with no contribution cost, which colours its links). A sub-node has a waypoint of its own, while its
-`exploration.bss` position repeats its parent's. `NODE_NAME_KR` is the Korean
+`exploration.bss` resurrection point repeats its parent's. `NODE_NAME_KR` is the Korean
 `exploration.bss` name of each node, the fallback when LOC type 29 has none.
 The core reads both in `map_nodes.py`; `build_map_node_index()` and
 `build_node_name_kr_index()` in `_bss/exploration/parser.py` build them.

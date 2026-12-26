@@ -27,503 +27,503 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | 2      | 472 to 521     | `territoryinfo.bss` | 3,138 | 7 Territory Row  | 434 to 456, 448 on average |
 | 1      | 435 to 466     | `territoryinfo.bss` | 2,986 | 7 Territory Row  | 412 to 438, 426 on average |
 
-| Layout | File                | Known            | Unknown      |
-| ------ | ------------------- | ---------------- | ------------ |
-| 10     | `territoryinfo.bss` | 4,660 B (97.7%)  | 112 B (2.3%) |
-| 9      | `territoryinfo.bss` | 4,674 B (98.8%)  | 56 B (1.2%)  |
-| 8      | `territoryinfo.bss` | 4,019 B (98.8%)  | 48 B (1.2%)  |
-| 7      | `territoryinfo.bss` | 4,155 B (98.9%)  | 48 B (1.1%)  |
-| 6      | `territoryinfo.bss` | 4,443 B (98.9%)  | 48 B (1.1%)  |
-| 5      | `territoryinfo.bss` | 3,218 B (100.0%) | 0 B (0.0%)   |
-| 4      | `territoryinfo.bss` | 4,168 B (100.0%) | 0 B (0.0%)   |
-| 3      | `territoryinfo.bss` | 3,976 B (100.0%) | 0 B (0.0%)   |
-| 2      | `territoryinfo.bss` | 3,138 B (100.0%) | 0 B (0.0%)   |
-| 1      | `territoryinfo.bss` | 2,986 B (100.0%) | 0 B (0.0%)   |
+| Layout | File                | Known            | Unknown     |
+| ------ | ------------------- | ---------------- | ----------- |
+| 10     | `territoryinfo.bss` | 4,716 B (98.8%)  | 56 B (1.2%) |
+| 9      | `territoryinfo.bss` | 4,730 B (100.0%) | 0 B (0.0%)  |
+| 8      | `territoryinfo.bss` | 4,067 B (100.0%) | 0 B (0.0%)  |
+| 7      | `territoryinfo.bss` | 4,203 B (100.0%) | 0 B (0.0%)  |
+| 6      | `territoryinfo.bss` | 4,491 B (100.0%) | 0 B (0.0%)  |
+| 5      | `territoryinfo.bss` | 3,218 B (100.0%) | 0 B (0.0%)  |
+| 4      | `territoryinfo.bss` | 4,168 B (100.0%) | 0 B (0.0%)  |
+| 3      | `territoryinfo.bss` | 3,976 B (100.0%) | 0 B (0.0%)  |
+| 2      | `territoryinfo.bss` | 3,138 B (100.0%) | 0 B (0.0%)  |
+| 1      | `territoryinfo.bss` | 2,986 B (100.0%) | 0 B (0.0%)  |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result    | Checked against |
 | ------ | --------- | --------------- |
-| 3561   | Layout 10 | `16bb10a481e8`  |
-| 3537   | Layout 10 | `16bb10a481e8`  |
-| 3483   | Layout 9  | `16bb10a481e8`  |
-| 3482   | Layout 9  | `16bb10a481e8`  |
-| 3474   | Layout 9  | `16bb10a481e8`  |
-| 3473   | Layout 9  | `16bb10a481e8`  |
-| 3464   | Layout 9  | `16bb10a481e8`  |
-| 3458   | Layout 9  | `16bb10a481e8`  |
-| 3454   | Layout 9  | `16bb10a481e8`  |
-| 3444   | Layout 9  | `16bb10a481e8`  |
-| 3435   | Layout 9  | `16bb10a481e8`  |
-| 3426   | Layout 9  | `16bb10a481e8`  |
-| 3418   | Layout 9  | `16bb10a481e8`  |
-| 3412   | Layout 9  | `16bb10a481e8`  |
-| 3402   | Layout 9  | `16bb10a481e8`  |
-| 3396   | Layout 9  | `16bb10a481e8`  |
-| 3387   | Layout 9  | `16bb10a481e8`  |
-| 3381   | Layout 9  | `16bb10a481e8`  |
-| 3373   | Layout 9  | `16bb10a481e8`  |
-| 3364   | Layout 9  | `16bb10a481e8`  |
-| 3356   | Layout 9  | `16bb10a481e8`  |
-| 3349   | Layout 9  | `16bb10a481e8`  |
-| 3342   | Layout 9  | `16bb10a481e8`  |
-| 3335   | Layout 9  | `16bb10a481e8`  |
-| 3326   | Layout 9  | `16bb10a481e8`  |
-| 3321   | Layout 9  | `16bb10a481e8`  |
-| 3314   | Layout 9  | `16bb10a481e8`  |
-| 3303   | Layout 9  | `16bb10a481e8`  |
-| 3302   | Layout 9  | `16bb10a481e8`  |
-| 3293   | Layout 9  | `16bb10a481e8`  |
-| 3283   | Layout 9  | `16bb10a481e8`  |
-| 3275   | Layout 9  | `16bb10a481e8`  |
-| 3267   | Layout 9  | `16bb10a481e8`  |
-| 3258   | Layout 9  | `16bb10a481e8`  |
-| 3251   | Layout 9  | `16bb10a481e8`  |
-| 3242   | Layout 9  | `16bb10a481e8`  |
-| 3235   | Layout 9  | `16bb10a481e8`  |
-| 3229   | Layout 9  | `16bb10a481e8`  |
-| 3212   | Layout 9  | `16bb10a481e8`  |
-| 3203   | Layout 9  | `16bb10a481e8`  |
-| 3193   | Layout 9  | `16bb10a481e8`  |
-| 3186   | Layout 9  | `16bb10a481e8`  |
-| 3177   | Layout 9  | `16bb10a481e8`  |
-| 3169   | Layout 9  | `16bb10a481e8`  |
-| 3158   | Layout 9  | `16bb10a481e8`  |
-| 3151   | Layout 9  | `16bb10a481e8`  |
-| 3144   | Layout 9  | `16bb10a481e8`  |
-| 3133   | Layout 9  | `16bb10a481e8`  |
-| 3125   | Layout 9  | `16bb10a481e8`  |
-| 3118   | Layout 9  | `16bb10a481e8`  |
-| 3111   | Layout 9  | `16bb10a481e8`  |
-| 3103   | Layout 9  | `16bb10a481e8`  |
-| 3095   | Layout 9  | `16bb10a481e8`  |
-| 3086   | Layout 9  | `16bb10a481e8`  |
-| 3072   | Layout 9  | `16bb10a481e8`  |
-| 3062   | Layout 9  | `16bb10a481e8`  |
-| 3052   | Layout 9  | `16bb10a481e8`  |
-| 3045   | Layout 9  | `16bb10a481e8`  |
-| 3037   | Layout 9  | `16bb10a481e8`  |
-| 3030   | Layout 9  | `16bb10a481e8`  |
-| 3021   | Layout 9  | `16bb10a481e8`  |
-| 3012   | Layout 9  | `16bb10a481e8`  |
-| 3002   | Layout 9  | `16bb10a481e8`  |
-| 2995   | Layout 9  | `16bb10a481e8`  |
-| 2987   | Layout 9  | `16bb10a481e8`  |
-| 2978   | Layout 9  | `16bb10a481e8`  |
-| 2970   | Layout 9  | `16bb10a481e8`  |
-| 2959   | Layout 9  | `16bb10a481e8`  |
-| 2951   | Layout 9  | `16bb10a481e8`  |
-| 2942   | Layout 9  | `16bb10a481e8`  |
-| 2935   | Layout 9  | `16bb10a481e8`  |
-| 2932   | Layout 9  | `16bb10a481e8`  |
-| 2923   | Layout 9  | `16bb10a481e8`  |
-| 2919   | Layout 9  | `16bb10a481e8`  |
-| 2907   | Layout 9  | `16bb10a481e8`  |
-| 2900   | Layout 9  | `16bb10a481e8`  |
-| 2891   | Layout 9  | `16bb10a481e8`  |
-| 2882   | Layout 9  | `16bb10a481e8`  |
-| 2872   | Layout 9  | `16bb10a481e8`  |
-| 2863   | Layout 9  | `16bb10a481e8`  |
-| 2855   | Layout 9  | `16bb10a481e8`  |
-| 2849   | Layout 9  | `16bb10a481e8`  |
-| 2844   | Layout 9  | `16bb10a481e8`  |
-| 2834   | Layout 9  | `16bb10a481e8`  |
-| 2825   | Layout 9  | `16bb10a481e8`  |
-| 2819   | Layout 9  | `16bb10a481e8`  |
-| 2811   | Layout 9  | `16bb10a481e8`  |
-| 2803   | Layout 9  | `16bb10a481e8`  |
-| 2794   | Layout 9  | `16bb10a481e8`  |
-| 2783   | Layout 9  | `16bb10a481e8`  |
-| 2774   | Layout 9  | `16bb10a481e8`  |
-| 2765   | Layout 9  | `16bb10a481e8`  |
-| 2756   | Layout 9  | `16bb10a481e8`  |
-| 2750   | Layout 9  | `16bb10a481e8`  |
-| 2743   | Layout 9  | `16bb10a481e8`  |
-| 2736   | Layout 9  | `16bb10a481e8`  |
-| 2726   | Layout 9  | `16bb10a481e8`  |
-| 2717   | Layout 8  | `16bb10a481e8`  |
-| 2709   | Layout 8  | `16bb10a481e8`  |
-| 2703   | Layout 8  | `16bb10a481e8`  |
-| 2695   | Layout 8  | `16bb10a481e8`  |
-| 2684   | Layout 8  | `16bb10a481e8`  |
-| 2672   | Layout 8  | `16bb10a481e8`  |
-| 2665   | Layout 8  | `16bb10a481e8`  |
-| 2657   | Layout 8  | `16bb10a481e8`  |
-| 2649   | Layout 8  | `16bb10a481e8`  |
-| 2644   | Layout 8  | `16bb10a481e8`  |
-| 2637   | Layout 8  | `16bb10a481e8`  |
-| 2629   | Layout 8  | `16bb10a481e8`  |
-| 2619   | Layout 8  | `16bb10a481e8`  |
-| 2612   | Layout 8  | `16bb10a481e8`  |
-| 2606   | Layout 8  | `16bb10a481e8`  |
-| 2602   | Layout 8  | `16bb10a481e8`  |
-| 2601   | Layout 8  | `16bb10a481e8`  |
-| 2592   | Layout 8  | `16bb10a481e8`  |
-| 2583   | Layout 8  | `16bb10a481e8`  |
-| 2575   | Layout 8  | `16bb10a481e8`  |
-| 2567   | Layout 7  | `16bb10a481e8`  |
-| 2560   | Layout 7  | `16bb10a481e8`  |
-| 2553   | Layout 7  | `16bb10a481e8`  |
-| 2545   | Layout 7  | `16bb10a481e8`  |
-| 2538   | Layout 7  | `16bb10a481e8`  |
-| 2529   | Layout 7  | `16bb10a481e8`  |
-| 2519   | Layout 7  | `16bb10a481e8`  |
-| 2513   | Layout 7  | `16bb10a481e8`  |
-| 2510   | Layout 7  | `16bb10a481e8`  |
-| 2507   | Layout 7  | `16bb10a481e8`  |
-| 2503   | Layout 7  | `16bb10a481e8`  |
-| 2498   | Layout 7  | `16bb10a481e8`  |
-| 2492   | Layout 7  | `16bb10a481e8`  |
-| 2487   | Layout 7  | `16bb10a481e8`  |
-| 2480   | Layout 7  | `16bb10a481e8`  |
-| 2474   | Layout 7  | `16bb10a481e8`  |
-| 2468   | Layout 6  | `16bb10a481e8`  |
-| 2460   | Layout 6  | `16bb10a481e8`  |
-| 2453   | Layout 6  | `16bb10a481e8`  |
-| 2444   | Layout 6  | `16bb10a481e8`  |
-| 2438   | Layout 6  | `16bb10a481e8`  |
-| 2434   | Layout 6  | `16bb10a481e8`  |
-| 2429   | Layout 6  | `16bb10a481e8`  |
-| 2421   | Layout 6  | `16bb10a481e8`  |
-| 2414   | Layout 6  | `16bb10a481e8`  |
-| 2407   | Layout 6  | `16bb10a481e8`  |
-| 2401   | Layout 6  | `16bb10a481e8`  |
-| 2397   | Layout 6  | `16bb10a481e8`  |
-| 2393   | Layout 6  | `16bb10a481e8`  |
-| 2384   | Layout 6  | `16bb10a481e8`  |
-| 2378   | Layout 6  | `16bb10a481e8`  |
-| 2372   | Layout 6  | `16bb10a481e8`  |
-| 2358   | Layout 6  | `16bb10a481e8`  |
-| 2352   | Layout 6  | `16bb10a481e8`  |
-| 2347   | Layout 6  | `16bb10a481e8`  |
-| 2343   | Layout 6  | `16bb10a481e8`  |
-| 2335   | Layout 6  | `16bb10a481e8`  |
-| 2327   | Layout 6  | `16bb10a481e8`  |
-| 2324   | Layout 6  | `16bb10a481e8`  |
-| 2319   | Layout 6  | `16bb10a481e8`  |
-| 2313   | Layout 6  | `16bb10a481e8`  |
-| 2308   | Layout 6  | `16bb10a481e8`  |
-| 2302   | Layout 6  | `16bb10a481e8`  |
-| 2295   | Layout 6  | `16bb10a481e8`  |
-| 2290   | Layout 6  | `16bb10a481e8`  |
-| 2284   | Layout 6  | `16bb10a481e8`  |
-| 2276   | Layout 6  | `16bb10a481e8`  |
-| 2269   | Layout 6  | `16bb10a481e8`  |
-| 2259   | Layout 6  | `16bb10a481e8`  |
-| 2250   | Layout 6  | `16bb10a481e8`  |
-| 2243   | Layout 6  | `16bb10a481e8`  |
-| 2235   | Layout 6  | `16bb10a481e8`  |
-| 2229   | Layout 6  | `16bb10a481e8`  |
-| 2224   | Layout 6  | `16bb10a481e8`  |
-| 2218   | Layout 6  | `16bb10a481e8`  |
-| 2215   | Layout 6  | `16bb10a481e8`  |
-| 2207   | Layout 6  | `16bb10a481e8`  |
-| 2203   | Layout 6  | `16bb10a481e8`  |
-| 2196   | Layout 6  | `16bb10a481e8`  |
-| 2192   | Layout 6  | `16bb10a481e8`  |
-| 2189   | Layout 6  | `16bb10a481e8`  |
-| 2183   | Layout 6  | `16bb10a481e8`  |
-| 2179   | Layout 6  | `16bb10a481e8`  |
-| 2171   | Layout 6  | `16bb10a481e8`  |
-| 2163   | Layout 6  | `16bb10a481e8`  |
-| 2156   | Layout 6  | `16bb10a481e8`  |
-| 2151   | Layout 6  | `16bb10a481e8`  |
-| 2147   | Layout 6  | `16bb10a481e8`  |
-| 2142   | Layout 6  | `16bb10a481e8`  |
-| 2138   | Layout 6  | `16bb10a481e8`  |
-| 2134   | Layout 6  | `16bb10a481e8`  |
-| 2130   | Layout 6  | `16bb10a481e8`  |
-| 2122   | Layout 6  | `16bb10a481e8`  |
-| 2107   | Layout 6  | `16bb10a481e8`  |
-| 2098   | Layout 6  | `16bb10a481e8`  |
-| 2089   | Layout 6  | `16bb10a481e8`  |
-| 2081   | Layout 6  | `16bb10a481e8`  |
-| 2073   | Layout 6  | `16bb10a481e8`  |
-| 2067   | Layout 6  | `16bb10a481e8`  |
-| 2063   | Layout 6  | `16bb10a481e8`  |
-| 2059   | Layout 6  | `16bb10a481e8`  |
-| 2052   | Layout 6  | `16bb10a481e8`  |
-| 2044   | Layout 6  | `16bb10a481e8`  |
-| 2039   | Layout 6  | `16bb10a481e8`  |
-| 2032   | Layout 6  | `16bb10a481e8`  |
-| 2025   | Layout 6  | `16bb10a481e8`  |
-| 2011   | Layout 6  | `16bb10a481e8`  |
-| 2005   | Layout 6  | `16bb10a481e8`  |
-| 2000   | Layout 6  | `16bb10a481e8`  |
-| 1996   | Layout 6  | `16bb10a481e8`  |
-| 1991   | Layout 6  | `16bb10a481e8`  |
-| 1985   | Layout 6  | `16bb10a481e8`  |
-| 1980   | Layout 6  | `16bb10a481e8`  |
-| 1969   | Layout 6  | `16bb10a481e8`  |
-| 1964   | Layout 6  | `16bb10a481e8`  |
-| 1958   | Layout 6  | `16bb10a481e8`  |
-| 1950   | Layout 6  | `16bb10a481e8`  |
-| 1945   | Layout 6  | `16bb10a481e8`  |
-| 1937   | Layout 6  | `16bb10a481e8`  |
-| 1933   | Layout 6  | `16bb10a481e8`  |
-| 1927   | Layout 6  | `16bb10a481e8`  |
-| 1921   | Layout 6  | `16bb10a481e8`  |
-| 1914   | Layout 6  | `16bb10a481e8`  |
-| 1908   | Layout 6  | `16bb10a481e8`  |
-| 1897   | Layout 6  | `16bb10a481e8`  |
-| 1892   | Layout 6  | `16bb10a481e8`  |
-| 1886   | Layout 6  | `16bb10a481e8`  |
-| 1881   | Layout 6  | `16bb10a481e8`  |
-| 1871   | Layout 6  | `16bb10a481e8`  |
-| 1866   | Layout 6  | `16bb10a481e8`  |
-| 1862   | Layout 6  | `16bb10a481e8`  |
-| 1854   | Layout 6  | `16bb10a481e8`  |
-| 1846   | Layout 6  | `16bb10a481e8`  |
-| 1838   | Layout 6  | `16bb10a481e8`  |
-| 1832   | Layout 6  | `16bb10a481e8`  |
-| 1826   | Layout 6  | `16bb10a481e8`  |
-| 1822   | Layout 6  | `16bb10a481e8`  |
-| 1818   | Layout 6  | `16bb10a481e8`  |
-| 1804   | Layout 6  | `16bb10a481e8`  |
-| 1794   | Layout 6  | `16bb10a481e8`  |
-| 1790   | Layout 6  | `16bb10a481e8`  |
-| 1784   | Layout 6  | `16bb10a481e8`  |
-| 1774   | Layout 6  | `16bb10a481e8`  |
-| 1771   | Layout 6  | `16bb10a481e8`  |
-| 1762   | Layout 6  | `16bb10a481e8`  |
-| 1759   | Layout 6  | `16bb10a481e8`  |
-| 1754   | Layout 6  | `16bb10a481e8`  |
-| 1749   | Layout 6  | `16bb10a481e8`  |
-| 1743   | Layout 6  | `16bb10a481e8`  |
-| 1737   | Layout 6  | `16bb10a481e8`  |
-| 1731   | Layout 6  | `16bb10a481e8`  |
-| 1725   | Layout 6  | `16bb10a481e8`  |
-| 1717   | Layout 6  | `16bb10a481e8`  |
-| 1710   | Layout 6  | `16bb10a481e8`  |
-| 1704   | Layout 6  | `16bb10a481e8`  |
-| 1698   | Layout 6  | `16bb10a481e8`  |
-| 1690   | Layout 6  | `16bb10a481e8`  |
-| 1685   | Layout 6  | `16bb10a481e8`  |
-| 1680   | Layout 6  | `16bb10a481e8`  |
-| 1674   | Layout 6  | `16bb10a481e8`  |
-| 1668   | Layout 6  | `16bb10a481e8`  |
-| 1659   | Layout 6  | `16bb10a481e8`  |
-| 1649   | Layout 6  | `16bb10a481e8`  |
-| 1642   | Layout 6  | `16bb10a481e8`  |
-| 1636   | Layout 6  | `16bb10a481e8`  |
-| 1628   | Layout 6  | `16bb10a481e8`  |
-| 1622   | Layout 6  | `16bb10a481e8`  |
-| 1614   | Layout 6  | `16bb10a481e8`  |
-| 1608   | Layout 6  | `16bb10a481e8`  |
-| 1602   | Layout 6  | `16bb10a481e8`  |
-| 1598   | Layout 6  | `16bb10a481e8`  |
-| 1594   | Layout 6  | `16bb10a481e8`  |
-| 1590   | Layout 6  | `16bb10a481e8`  |
-| 1587   | Layout 6  | `16bb10a481e8`  |
-| 1584   | Layout 6  | `16bb10a481e8`  |
-| 1579   | Layout 6  | `16bb10a481e8`  |
-| 1572   | Layout 6  | `16bb10a481e8`  |
-| 1565   | Layout 6  | `16bb10a481e8`  |
-| 1559   | Layout 6  | `16bb10a481e8`  |
-| 1554   | Layout 6  | `16bb10a481e8`  |
-| 1547   | Layout 6  | `16bb10a481e8`  |
-| 1537   | Layout 6  | `16bb10a481e8`  |
-| 1529   | Layout 6  | `16bb10a481e8`  |
-| 1524   | Layout 6  | `16bb10a481e8`  |
-| 1519   | Layout 6  | `16bb10a481e8`  |
-| 1509   | Layout 6  | `16bb10a481e8`  |
-| 1506   | Layout 6  | `16bb10a481e8`  |
-| 1504   | Layout 6  | `16bb10a481e8`  |
-| 1500   | Layout 6  | `16bb10a481e8`  |
-| 1493   | Layout 6  | `16bb10a481e8`  |
-| 1489   | Layout 6  | `16bb10a481e8`  |
-| 1485   | Layout 6  | `16bb10a481e8`  |
-| 1481   | Layout 6  | `16bb10a481e8`  |
-| 1474   | Layout 6  | `16bb10a481e8`  |
-| 1466   | Layout 6  | `16bb10a481e8`  |
-| 1462   | Layout 6  | `16bb10a481e8`  |
-| 1459   | Layout 6  | `16bb10a481e8`  |
-| 1453   | Layout 6  | `16bb10a481e8`  |
-| 1450   | Layout 6  | `16bb10a481e8`  |
-| 1445   | Layout 6  | `16bb10a481e8`  |
-| 1439   | Layout 6  | `16bb10a481e8`  |
-| 1433   | Layout 6  | `16bb10a481e8`  |
-| 1430   | Layout 6  | `16bb10a481e8`  |
-| 1426   | Layout 6  | `16bb10a481e8`  |
-| 1421   | Layout 6  | `16bb10a481e8`  |
-| 1417   | Layout 6  | `16bb10a481e8`  |
-| 1416   | Layout 6  | `16bb10a481e8`  |
-| 1409   | Layout 6  | `16bb10a481e8`  |
-| 1405   | Layout 6  | `16bb10a481e8`  |
-| 1401   | Layout 6  | `16bb10a481e8`  |
-| 1396   | Layout 6  | `16bb10a481e8`  |
-| 1391   | Layout 6  | `16bb10a481e8`  |
-| 1390   | Layout 6  | `16bb10a481e8`  |
-| 1386   | Layout 6  | `16bb10a481e8`  |
-| 1381   | Layout 6  | `16bb10a481e8`  |
-| 1379   | Layout 6  | `16bb10a481e8`  |
-| 1372   | Layout 6  | `16bb10a481e8`  |
-| 1366   | Layout 6  | `16bb10a481e8`  |
-| 1364   | Layout 6  | `16bb10a481e8`  |
-| 1363   | Layout 6  | `16bb10a481e8`  |
-| 1360   | Layout 6  | `16bb10a481e8`  |
-| 1358   | Layout 6  | `16bb10a481e8`  |
-| 1355   | Layout 6  | `16bb10a481e8`  |
-| 1351   | Layout 6  | `16bb10a481e8`  |
-| 1348   | Layout 6  | `16bb10a481e8`  |
-| 1346   | Layout 6  | `16bb10a481e8`  |
-| 1341   | Layout 6  | `16bb10a481e8`  |
-| 1340   | Layout 6  | `16bb10a481e8`  |
-| 1338   | Layout 6  | `16bb10a481e8`  |
-| 1335   | Layout 6  | `16bb10a481e8`  |
-| 1333   | Layout 6  | `16bb10a481e8`  |
-| 1329   | Layout 6  | `16bb10a481e8`  |
-| 1327   | Layout 6  | `16bb10a481e8`  |
-| 1324   | Layout 6  | `16bb10a481e8`  |
-| 1321   | Layout 6  | `16bb10a481e8`  |
-| 1319   | Layout 6  | `16bb10a481e8`  |
-| 1318   | Layout 6  | `16bb10a481e8`  |
-| 1316   | Layout 6  | `16bb10a481e8`  |
-| 1313   | Layout 6  | `16bb10a481e8`  |
-| 1311   | Layout 6  | `16bb10a481e8`  |
-| 1309   | Layout 6  | `16bb10a481e8`  |
-| 1304   | Layout 6  | `16bb10a481e8`  |
-| 1292   | Layout 6  | `16bb10a481e8`  |
-| 1286   | Layout 6  | `16bb10a481e8`  |
-| 1280   | Layout 6  | `16bb10a481e8`  |
-| 1276   | Layout 6  | `16bb10a481e8`  |
-| 1267   | Layout 5  | `16bb10a481e8`  |
-| 1261   | Layout 5  | `16bb10a481e8`  |
-| 1256   | Layout 5  | `16bb10a481e8`  |
-| 1250   | Layout 5  | `16bb10a481e8`  |
-| 1246   | Layout 5  | `16bb10a481e8`  |
-| 1239   | Layout 5  | `16bb10a481e8`  |
-| 1230   | Layout 5  | `16bb10a481e8`  |
-| 1226   | Layout 5  | `16bb10a481e8`  |
-| 1220   | Layout 5  | `16bb10a481e8`  |
-| 1217   | Layout 5  | `16bb10a481e8`  |
-| 1211   | Layout 5  | `16bb10a481e8`  |
-| 1210   | Layout 5  | `16bb10a481e8`  |
-| 1208   | Layout 5  | `16bb10a481e8`  |
-| 1203   | Layout 5  | `16bb10a481e8`  |
-| 1197   | Layout 5  | `16bb10a481e8`  |
-| 1194   | Layout 5  | `16bb10a481e8`  |
-| 1192   | Layout 5  | `16bb10a481e8`  |
-| 1187   | Layout 5  | `16bb10a481e8`  |
-| 1183   | Layout 5  | `16bb10a481e8`  |
-| 1177   | Layout 5  | `16bb10a481e8`  |
-| 1173   | Layout 5  | `16bb10a481e8`  |
-| 1167   | Layout 5  | `16bb10a481e8`  |
-| 1164   | Layout 5  | `16bb10a481e8`  |
-| 1156   | Layout 5  | `16bb10a481e8`  |
-| 1149   | Layout 5  | `16bb10a481e8`  |
-| 1144   | Layout 5  | `16bb10a481e8`  |
-| 1137   | Layout 5  | `16bb10a481e8`  |
-| 1132   | Layout 5  | `16bb10a481e8`  |
-| 1127   | Layout 5  | `16bb10a481e8`  |
-| 1122   | Layout 5  | `16bb10a481e8`  |
-| 1118   | Layout 5  | `16bb10a481e8`  |
-| 1114   | Layout 5  | `16bb10a481e8`  |
-| 1109   | Layout 5  | `16bb10a481e8`  |
-| 1102   | Layout 5  | `16bb10a481e8`  |
-| 1096   | Layout 5  | `16bb10a481e8`  |
-| 1088   | Layout 5  | `16bb10a481e8`  |
-| 1081   | Layout 5  | `16bb10a481e8`  |
-| 1076   | Layout 5  | `16bb10a481e8`  |
-| 1069   | Layout 5  | `16bb10a481e8`  |
-| 1064   | Layout 5  | `16bb10a481e8`  |
-| 1058   | Layout 5  | `16bb10a481e8`  |
-| 1051   | Layout 5  | `16bb10a481e8`  |
-| 1044   | Layout 5  | `16bb10a481e8`  |
-| 1036   | Layout 5  | `16bb10a481e8`  |
-| 1026   | Layout 5  | `16bb10a481e8`  |
-| 1016   | Layout 5  | `16bb10a481e8`  |
-| 1009   | Layout 5  | `16bb10a481e8`  |
-| 1005   | Layout 5  | `16bb10a481e8`  |
-| 1000   | Layout 5  | `16bb10a481e8`  |
-| 998    | Layout 5  | `16bb10a481e8`  |
-| 990    | Layout 5  | `16bb10a481e8`  |
-| 979    | Layout 5  | `16bb10a481e8`  |
-| 972    | Layout 5  | `16bb10a481e8`  |
-| 963    | Layout 5  | `16bb10a481e8`  |
-| 955    | Layout 5  | `16bb10a481e8`  |
-| 946    | Layout 5  | `16bb10a481e8`  |
-| 938    | Layout 5  | `16bb10a481e8`  |
-| 927    | Layout 5  | `16bb10a481e8`  |
-| 911    | Layout 5  | `16bb10a481e8`  |
-| 904    | Layout 5  | `16bb10a481e8`  |
-| 899    | Layout 5  | `16bb10a481e8`  |
-| 894    | Layout 5  | `16bb10a481e8`  |
-| 885    | Layout 5  | `16bb10a481e8`  |
-| 879    | Layout 5  | `16bb10a481e8`  |
-| 872    | Layout 5  | `16bb10a481e8`  |
-| 864    | Layout 5  | `16bb10a481e8`  |
-| 855    | Layout 5  | `16bb10a481e8`  |
-| 853    | Layout 5  | `16bb10a481e8`  |
-| 845    | Layout 5  | `16bb10a481e8`  |
-| 837    | Layout 5  | `16bb10a481e8`  |
-| 829    | Layout 5  | `16bb10a481e8`  |
-| 822    | Layout 5  | `16bb10a481e8`  |
-| 814    | Layout 5  | `16bb10a481e8`  |
-| 805    | Layout 5  | `16bb10a481e8`  |
-| 794    | Layout 4  | `16bb10a481e8`  |
-| 787    | Layout 4  | `16bb10a481e8`  |
-| 780    | Layout 4  | `16bb10a481e8`  |
-| 771    | Layout 4  | `16bb10a481e8`  |
-| 760    | Layout 4  | `16bb10a481e8`  |
-| 748    | Layout 4  | `16bb10a481e8`  |
-| 741    | Layout 4  | `16bb10a481e8`  |
-| 736    | Layout 4  | `16bb10a481e8`  |
-| 731    | Layout 4  | `16bb10a481e8`  |
-| 723    | Layout 4  | `16bb10a481e8`  |
-| 711    | Layout 3  | `16bb10a481e8`  |
-| 707    | Layout 3  | `16bb10a481e8`  |
-| 697    | Layout 3  | `16bb10a481e8`  |
-| 689    | Layout 3  | `16bb10a481e8`  |
-| 683    | Layout 3  | `16bb10a481e8`  |
-| 678    | Layout 3  | `16bb10a481e8`  |
-| 670    | Layout 3  | `16bb10a481e8`  |
-| 661    | Layout 3  | `16bb10a481e8`  |
-| 656    | Layout 3  | `16bb10a481e8`  |
-| 652    | Layout 3  | `16bb10a481e8`  |
-| 643    | Layout 3  | `16bb10a481e8`  |
-| 637    | Layout 3  | `16bb10a481e8`  |
-| 630    | Layout 3  | `16bb10a481e8`  |
-| 627    | Layout 3  | `16bb10a481e8`  |
-| 621    | Layout 3  | `16bb10a481e8`  |
-| 617    | Layout 3  | `16bb10a481e8`  |
-| 615    | Layout 3  | `16bb10a481e8`  |
-| 606    | Layout 3  | `16bb10a481e8`  |
-| 599    | Layout 3  | `16bb10a481e8`  |
-| 592    | Layout 3  | `16bb10a481e8`  |
-| 586    | Layout 3  | `16bb10a481e8`  |
-| 577    | Layout 3  | `16bb10a481e8`  |
-| 569    | Layout 3  | `16bb10a481e8`  |
-| 561    | Layout 3  | `16bb10a481e8`  |
-| 554    | Layout 3  | `16bb10a481e8`  |
-| 542    | Layout 3  | `16bb10a481e8`  |
-| 532    | Layout 3  | `16bb10a481e8`  |
-| 531    | Layout 3  | `16bb10a481e8`  |
-| 526    | Layout 3  | `16bb10a481e8`  |
-| 521    | Layout 2  | `16bb10a481e8`  |
-| 517    | Layout 2  | `16bb10a481e8`  |
-| 510    | Layout 2  | `16bb10a481e8`  |
-| 508    | Layout 2  | `16bb10a481e8`  |
-| 504    | Layout 2  | `16bb10a481e8`  |
-| 497    | Layout 2  | `16bb10a481e8`  |
-| 491    | Layout 2  | `16bb10a481e8`  |
-| 485    | Layout 2  | `16bb10a481e8`  |
-| 478    | Layout 2  | `16bb10a481e8`  |
-| 472    | Layout 2  | `16bb10a481e8`  |
-| 466    | Layout 1  | `16bb10a481e8`  |
-| 457    | Layout 1  | `16bb10a481e8`  |
-| 452    | Layout 1  | `16bb10a481e8`  |
-| 449    | Layout 1  | `16bb10a481e8`  |
-| 435    | Layout 1  | `16bb10a481e8`  |
+| 3561   | Layout 10 | `2baf63127a77`  |
+| 3537   | Layout 10 | `2baf63127a77`  |
+| 3483   | Layout 9  | `2baf63127a77`  |
+| 3482   | Layout 9  | `2baf63127a77`  |
+| 3474   | Layout 9  | `2baf63127a77`  |
+| 3473   | Layout 9  | `2baf63127a77`  |
+| 3464   | Layout 9  | `2baf63127a77`  |
+| 3458   | Layout 9  | `2baf63127a77`  |
+| 3454   | Layout 9  | `2baf63127a77`  |
+| 3444   | Layout 9  | `2baf63127a77`  |
+| 3435   | Layout 9  | `2baf63127a77`  |
+| 3426   | Layout 9  | `2baf63127a77`  |
+| 3418   | Layout 9  | `2baf63127a77`  |
+| 3412   | Layout 9  | `2baf63127a77`  |
+| 3402   | Layout 9  | `2baf63127a77`  |
+| 3396   | Layout 9  | `2baf63127a77`  |
+| 3387   | Layout 9  | `2baf63127a77`  |
+| 3381   | Layout 9  | `2baf63127a77`  |
+| 3373   | Layout 9  | `2baf63127a77`  |
+| 3364   | Layout 9  | `2baf63127a77`  |
+| 3356   | Layout 9  | `2baf63127a77`  |
+| 3349   | Layout 9  | `2baf63127a77`  |
+| 3342   | Layout 9  | `2baf63127a77`  |
+| 3335   | Layout 9  | `2baf63127a77`  |
+| 3326   | Layout 9  | `2baf63127a77`  |
+| 3321   | Layout 9  | `2baf63127a77`  |
+| 3314   | Layout 9  | `2baf63127a77`  |
+| 3303   | Layout 9  | `2baf63127a77`  |
+| 3302   | Layout 9  | `2baf63127a77`  |
+| 3293   | Layout 9  | `2baf63127a77`  |
+| 3283   | Layout 9  | `2baf63127a77`  |
+| 3275   | Layout 9  | `2baf63127a77`  |
+| 3267   | Layout 9  | `2baf63127a77`  |
+| 3258   | Layout 9  | `2baf63127a77`  |
+| 3251   | Layout 9  | `2baf63127a77`  |
+| 3242   | Layout 9  | `2baf63127a77`  |
+| 3235   | Layout 9  | `2baf63127a77`  |
+| 3229   | Layout 9  | `2baf63127a77`  |
+| 3212   | Layout 9  | `2baf63127a77`  |
+| 3203   | Layout 9  | `2baf63127a77`  |
+| 3193   | Layout 9  | `2baf63127a77`  |
+| 3186   | Layout 9  | `2baf63127a77`  |
+| 3177   | Layout 9  | `2baf63127a77`  |
+| 3169   | Layout 9  | `2baf63127a77`  |
+| 3158   | Layout 9  | `2baf63127a77`  |
+| 3151   | Layout 9  | `2baf63127a77`  |
+| 3144   | Layout 9  | `2baf63127a77`  |
+| 3133   | Layout 9  | `2baf63127a77`  |
+| 3125   | Layout 9  | `2baf63127a77`  |
+| 3118   | Layout 9  | `2baf63127a77`  |
+| 3111   | Layout 9  | `2baf63127a77`  |
+| 3103   | Layout 9  | `2baf63127a77`  |
+| 3095   | Layout 9  | `2baf63127a77`  |
+| 3086   | Layout 9  | `2baf63127a77`  |
+| 3072   | Layout 9  | `2baf63127a77`  |
+| 3062   | Layout 9  | `2baf63127a77`  |
+| 3052   | Layout 9  | `2baf63127a77`  |
+| 3045   | Layout 9  | `2baf63127a77`  |
+| 3037   | Layout 9  | `2baf63127a77`  |
+| 3030   | Layout 9  | `2baf63127a77`  |
+| 3021   | Layout 9  | `2baf63127a77`  |
+| 3012   | Layout 9  | `2baf63127a77`  |
+| 3002   | Layout 9  | `2baf63127a77`  |
+| 2995   | Layout 9  | `2baf63127a77`  |
+| 2987   | Layout 9  | `2baf63127a77`  |
+| 2978   | Layout 9  | `2baf63127a77`  |
+| 2970   | Layout 9  | `2baf63127a77`  |
+| 2959   | Layout 9  | `2baf63127a77`  |
+| 2951   | Layout 9  | `2baf63127a77`  |
+| 2942   | Layout 9  | `2baf63127a77`  |
+| 2935   | Layout 9  | `2baf63127a77`  |
+| 2932   | Layout 9  | `2baf63127a77`  |
+| 2923   | Layout 9  | `2baf63127a77`  |
+| 2919   | Layout 9  | `2baf63127a77`  |
+| 2907   | Layout 9  | `2baf63127a77`  |
+| 2900   | Layout 9  | `2baf63127a77`  |
+| 2891   | Layout 9  | `2baf63127a77`  |
+| 2882   | Layout 9  | `2baf63127a77`  |
+| 2872   | Layout 9  | `2baf63127a77`  |
+| 2863   | Layout 9  | `2baf63127a77`  |
+| 2855   | Layout 9  | `2baf63127a77`  |
+| 2849   | Layout 9  | `2baf63127a77`  |
+| 2844   | Layout 9  | `2baf63127a77`  |
+| 2834   | Layout 9  | `2baf63127a77`  |
+| 2825   | Layout 9  | `2baf63127a77`  |
+| 2819   | Layout 9  | `2baf63127a77`  |
+| 2811   | Layout 9  | `2baf63127a77`  |
+| 2803   | Layout 9  | `2baf63127a77`  |
+| 2794   | Layout 9  | `2baf63127a77`  |
+| 2783   | Layout 9  | `2baf63127a77`  |
+| 2774   | Layout 9  | `2baf63127a77`  |
+| 2765   | Layout 9  | `2baf63127a77`  |
+| 2756   | Layout 9  | `2baf63127a77`  |
+| 2750   | Layout 9  | `2baf63127a77`  |
+| 2743   | Layout 9  | `2baf63127a77`  |
+| 2736   | Layout 9  | `2baf63127a77`  |
+| 2726   | Layout 9  | `2baf63127a77`  |
+| 2717   | Layout 8  | `2baf63127a77`  |
+| 2709   | Layout 8  | `2baf63127a77`  |
+| 2703   | Layout 8  | `2baf63127a77`  |
+| 2695   | Layout 8  | `2baf63127a77`  |
+| 2684   | Layout 8  | `2baf63127a77`  |
+| 2672   | Layout 8  | `2baf63127a77`  |
+| 2665   | Layout 8  | `2baf63127a77`  |
+| 2657   | Layout 8  | `2baf63127a77`  |
+| 2649   | Layout 8  | `2baf63127a77`  |
+| 2644   | Layout 8  | `2baf63127a77`  |
+| 2637   | Layout 8  | `2baf63127a77`  |
+| 2629   | Layout 8  | `2baf63127a77`  |
+| 2619   | Layout 8  | `2baf63127a77`  |
+| 2612   | Layout 8  | `2baf63127a77`  |
+| 2606   | Layout 8  | `2baf63127a77`  |
+| 2602   | Layout 8  | `2baf63127a77`  |
+| 2601   | Layout 8  | `2baf63127a77`  |
+| 2592   | Layout 8  | `2baf63127a77`  |
+| 2583   | Layout 8  | `2baf63127a77`  |
+| 2575   | Layout 8  | `2baf63127a77`  |
+| 2567   | Layout 7  | `2baf63127a77`  |
+| 2560   | Layout 7  | `2baf63127a77`  |
+| 2553   | Layout 7  | `2baf63127a77`  |
+| 2545   | Layout 7  | `2baf63127a77`  |
+| 2538   | Layout 7  | `2baf63127a77`  |
+| 2529   | Layout 7  | `2baf63127a77`  |
+| 2519   | Layout 7  | `2baf63127a77`  |
+| 2513   | Layout 7  | `2baf63127a77`  |
+| 2510   | Layout 7  | `2baf63127a77`  |
+| 2507   | Layout 7  | `2baf63127a77`  |
+| 2503   | Layout 7  | `2baf63127a77`  |
+| 2498   | Layout 7  | `2baf63127a77`  |
+| 2492   | Layout 7  | `2baf63127a77`  |
+| 2487   | Layout 7  | `2baf63127a77`  |
+| 2480   | Layout 7  | `2baf63127a77`  |
+| 2474   | Layout 7  | `2baf63127a77`  |
+| 2468   | Layout 6  | `2baf63127a77`  |
+| 2460   | Layout 6  | `2baf63127a77`  |
+| 2453   | Layout 6  | `2baf63127a77`  |
+| 2444   | Layout 6  | `2baf63127a77`  |
+| 2438   | Layout 6  | `2baf63127a77`  |
+| 2434   | Layout 6  | `2baf63127a77`  |
+| 2429   | Layout 6  | `2baf63127a77`  |
+| 2421   | Layout 6  | `2baf63127a77`  |
+| 2414   | Layout 6  | `2baf63127a77`  |
+| 2407   | Layout 6  | `2baf63127a77`  |
+| 2401   | Layout 6  | `2baf63127a77`  |
+| 2397   | Layout 6  | `2baf63127a77`  |
+| 2393   | Layout 6  | `2baf63127a77`  |
+| 2384   | Layout 6  | `2baf63127a77`  |
+| 2378   | Layout 6  | `2baf63127a77`  |
+| 2372   | Layout 6  | `2baf63127a77`  |
+| 2358   | Layout 6  | `2baf63127a77`  |
+| 2352   | Layout 6  | `2baf63127a77`  |
+| 2347   | Layout 6  | `2baf63127a77`  |
+| 2343   | Layout 6  | `2baf63127a77`  |
+| 2335   | Layout 6  | `2baf63127a77`  |
+| 2327   | Layout 6  | `2baf63127a77`  |
+| 2324   | Layout 6  | `2baf63127a77`  |
+| 2319   | Layout 6  | `2baf63127a77`  |
+| 2313   | Layout 6  | `2baf63127a77`  |
+| 2308   | Layout 6  | `2baf63127a77`  |
+| 2302   | Layout 6  | `2baf63127a77`  |
+| 2295   | Layout 6  | `2baf63127a77`  |
+| 2290   | Layout 6  | `2baf63127a77`  |
+| 2284   | Layout 6  | `2baf63127a77`  |
+| 2276   | Layout 6  | `2baf63127a77`  |
+| 2269   | Layout 6  | `2baf63127a77`  |
+| 2259   | Layout 6  | `2baf63127a77`  |
+| 2250   | Layout 6  | `2baf63127a77`  |
+| 2243   | Layout 6  | `2baf63127a77`  |
+| 2235   | Layout 6  | `2baf63127a77`  |
+| 2229   | Layout 6  | `2baf63127a77`  |
+| 2224   | Layout 6  | `2baf63127a77`  |
+| 2218   | Layout 6  | `2baf63127a77`  |
+| 2215   | Layout 6  | `2baf63127a77`  |
+| 2207   | Layout 6  | `2baf63127a77`  |
+| 2203   | Layout 6  | `2baf63127a77`  |
+| 2196   | Layout 6  | `2baf63127a77`  |
+| 2192   | Layout 6  | `2baf63127a77`  |
+| 2189   | Layout 6  | `2baf63127a77`  |
+| 2183   | Layout 6  | `2baf63127a77`  |
+| 2179   | Layout 6  | `2baf63127a77`  |
+| 2171   | Layout 6  | `2baf63127a77`  |
+| 2163   | Layout 6  | `2baf63127a77`  |
+| 2156   | Layout 6  | `2baf63127a77`  |
+| 2151   | Layout 6  | `2baf63127a77`  |
+| 2147   | Layout 6  | `2baf63127a77`  |
+| 2142   | Layout 6  | `2baf63127a77`  |
+| 2138   | Layout 6  | `2baf63127a77`  |
+| 2134   | Layout 6  | `2baf63127a77`  |
+| 2130   | Layout 6  | `2baf63127a77`  |
+| 2122   | Layout 6  | `2baf63127a77`  |
+| 2107   | Layout 6  | `2baf63127a77`  |
+| 2098   | Layout 6  | `2baf63127a77`  |
+| 2089   | Layout 6  | `2baf63127a77`  |
+| 2081   | Layout 6  | `2baf63127a77`  |
+| 2073   | Layout 6  | `2baf63127a77`  |
+| 2067   | Layout 6  | `2baf63127a77`  |
+| 2063   | Layout 6  | `2baf63127a77`  |
+| 2059   | Layout 6  | `2baf63127a77`  |
+| 2052   | Layout 6  | `2baf63127a77`  |
+| 2044   | Layout 6  | `2baf63127a77`  |
+| 2039   | Layout 6  | `2baf63127a77`  |
+| 2032   | Layout 6  | `2baf63127a77`  |
+| 2025   | Layout 6  | `2baf63127a77`  |
+| 2011   | Layout 6  | `2baf63127a77`  |
+| 2005   | Layout 6  | `2baf63127a77`  |
+| 2000   | Layout 6  | `2baf63127a77`  |
+| 1996   | Layout 6  | `2baf63127a77`  |
+| 1991   | Layout 6  | `2baf63127a77`  |
+| 1985   | Layout 6  | `2baf63127a77`  |
+| 1980   | Layout 6  | `2baf63127a77`  |
+| 1969   | Layout 6  | `2baf63127a77`  |
+| 1964   | Layout 6  | `2baf63127a77`  |
+| 1958   | Layout 6  | `2baf63127a77`  |
+| 1950   | Layout 6  | `2baf63127a77`  |
+| 1945   | Layout 6  | `2baf63127a77`  |
+| 1937   | Layout 6  | `2baf63127a77`  |
+| 1933   | Layout 6  | `2baf63127a77`  |
+| 1927   | Layout 6  | `2baf63127a77`  |
+| 1921   | Layout 6  | `2baf63127a77`  |
+| 1914   | Layout 6  | `2baf63127a77`  |
+| 1908   | Layout 6  | `2baf63127a77`  |
+| 1897   | Layout 6  | `2baf63127a77`  |
+| 1892   | Layout 6  | `2baf63127a77`  |
+| 1886   | Layout 6  | `2baf63127a77`  |
+| 1881   | Layout 6  | `2baf63127a77`  |
+| 1871   | Layout 6  | `2baf63127a77`  |
+| 1866   | Layout 6  | `2baf63127a77`  |
+| 1862   | Layout 6  | `2baf63127a77`  |
+| 1854   | Layout 6  | `2baf63127a77`  |
+| 1846   | Layout 6  | `2baf63127a77`  |
+| 1838   | Layout 6  | `2baf63127a77`  |
+| 1832   | Layout 6  | `2baf63127a77`  |
+| 1826   | Layout 6  | `2baf63127a77`  |
+| 1822   | Layout 6  | `2baf63127a77`  |
+| 1818   | Layout 6  | `2baf63127a77`  |
+| 1804   | Layout 6  | `2baf63127a77`  |
+| 1794   | Layout 6  | `2baf63127a77`  |
+| 1790   | Layout 6  | `2baf63127a77`  |
+| 1784   | Layout 6  | `2baf63127a77`  |
+| 1774   | Layout 6  | `2baf63127a77`  |
+| 1771   | Layout 6  | `2baf63127a77`  |
+| 1762   | Layout 6  | `2baf63127a77`  |
+| 1759   | Layout 6  | `2baf63127a77`  |
+| 1754   | Layout 6  | `2baf63127a77`  |
+| 1749   | Layout 6  | `2baf63127a77`  |
+| 1743   | Layout 6  | `2baf63127a77`  |
+| 1737   | Layout 6  | `2baf63127a77`  |
+| 1731   | Layout 6  | `2baf63127a77`  |
+| 1725   | Layout 6  | `2baf63127a77`  |
+| 1717   | Layout 6  | `2baf63127a77`  |
+| 1710   | Layout 6  | `2baf63127a77`  |
+| 1704   | Layout 6  | `2baf63127a77`  |
+| 1698   | Layout 6  | `2baf63127a77`  |
+| 1690   | Layout 6  | `2baf63127a77`  |
+| 1685   | Layout 6  | `2baf63127a77`  |
+| 1680   | Layout 6  | `2baf63127a77`  |
+| 1674   | Layout 6  | `2baf63127a77`  |
+| 1668   | Layout 6  | `2baf63127a77`  |
+| 1659   | Layout 6  | `2baf63127a77`  |
+| 1649   | Layout 6  | `2baf63127a77`  |
+| 1642   | Layout 6  | `2baf63127a77`  |
+| 1636   | Layout 6  | `2baf63127a77`  |
+| 1628   | Layout 6  | `2baf63127a77`  |
+| 1622   | Layout 6  | `2baf63127a77`  |
+| 1614   | Layout 6  | `2baf63127a77`  |
+| 1608   | Layout 6  | `2baf63127a77`  |
+| 1602   | Layout 6  | `2baf63127a77`  |
+| 1598   | Layout 6  | `2baf63127a77`  |
+| 1594   | Layout 6  | `2baf63127a77`  |
+| 1590   | Layout 6  | `2baf63127a77`  |
+| 1587   | Layout 6  | `2baf63127a77`  |
+| 1584   | Layout 6  | `2baf63127a77`  |
+| 1579   | Layout 6  | `2baf63127a77`  |
+| 1572   | Layout 6  | `2baf63127a77`  |
+| 1565   | Layout 6  | `2baf63127a77`  |
+| 1559   | Layout 6  | `2baf63127a77`  |
+| 1554   | Layout 6  | `2baf63127a77`  |
+| 1547   | Layout 6  | `2baf63127a77`  |
+| 1537   | Layout 6  | `2baf63127a77`  |
+| 1529   | Layout 6  | `2baf63127a77`  |
+| 1524   | Layout 6  | `2baf63127a77`  |
+| 1519   | Layout 6  | `2baf63127a77`  |
+| 1509   | Layout 6  | `2baf63127a77`  |
+| 1506   | Layout 6  | `2baf63127a77`  |
+| 1504   | Layout 6  | `2baf63127a77`  |
+| 1500   | Layout 6  | `2baf63127a77`  |
+| 1493   | Layout 6  | `2baf63127a77`  |
+| 1489   | Layout 6  | `2baf63127a77`  |
+| 1485   | Layout 6  | `2baf63127a77`  |
+| 1481   | Layout 6  | `2baf63127a77`  |
+| 1474   | Layout 6  | `2baf63127a77`  |
+| 1466   | Layout 6  | `2baf63127a77`  |
+| 1462   | Layout 6  | `2baf63127a77`  |
+| 1459   | Layout 6  | `2baf63127a77`  |
+| 1453   | Layout 6  | `2baf63127a77`  |
+| 1450   | Layout 6  | `2baf63127a77`  |
+| 1445   | Layout 6  | `2baf63127a77`  |
+| 1439   | Layout 6  | `2baf63127a77`  |
+| 1433   | Layout 6  | `2baf63127a77`  |
+| 1430   | Layout 6  | `2baf63127a77`  |
+| 1426   | Layout 6  | `2baf63127a77`  |
+| 1421   | Layout 6  | `2baf63127a77`  |
+| 1417   | Layout 6  | `2baf63127a77`  |
+| 1416   | Layout 6  | `2baf63127a77`  |
+| 1409   | Layout 6  | `2baf63127a77`  |
+| 1405   | Layout 6  | `2baf63127a77`  |
+| 1401   | Layout 6  | `2baf63127a77`  |
+| 1396   | Layout 6  | `2baf63127a77`  |
+| 1391   | Layout 6  | `2baf63127a77`  |
+| 1390   | Layout 6  | `2baf63127a77`  |
+| 1386   | Layout 6  | `2baf63127a77`  |
+| 1381   | Layout 6  | `2baf63127a77`  |
+| 1379   | Layout 6  | `2baf63127a77`  |
+| 1372   | Layout 6  | `2baf63127a77`  |
+| 1366   | Layout 6  | `2baf63127a77`  |
+| 1364   | Layout 6  | `2baf63127a77`  |
+| 1363   | Layout 6  | `2baf63127a77`  |
+| 1360   | Layout 6  | `2baf63127a77`  |
+| 1358   | Layout 6  | `2baf63127a77`  |
+| 1355   | Layout 6  | `2baf63127a77`  |
+| 1351   | Layout 6  | `2baf63127a77`  |
+| 1348   | Layout 6  | `2baf63127a77`  |
+| 1346   | Layout 6  | `2baf63127a77`  |
+| 1341   | Layout 6  | `2baf63127a77`  |
+| 1340   | Layout 6  | `2baf63127a77`  |
+| 1338   | Layout 6  | `2baf63127a77`  |
+| 1335   | Layout 6  | `2baf63127a77`  |
+| 1333   | Layout 6  | `2baf63127a77`  |
+| 1329   | Layout 6  | `2baf63127a77`  |
+| 1327   | Layout 6  | `2baf63127a77`  |
+| 1324   | Layout 6  | `2baf63127a77`  |
+| 1321   | Layout 6  | `2baf63127a77`  |
+| 1319   | Layout 6  | `2baf63127a77`  |
+| 1318   | Layout 6  | `2baf63127a77`  |
+| 1316   | Layout 6  | `2baf63127a77`  |
+| 1313   | Layout 6  | `2baf63127a77`  |
+| 1311   | Layout 6  | `2baf63127a77`  |
+| 1309   | Layout 6  | `2baf63127a77`  |
+| 1304   | Layout 6  | `2baf63127a77`  |
+| 1292   | Layout 6  | `2baf63127a77`  |
+| 1286   | Layout 6  | `2baf63127a77`  |
+| 1280   | Layout 6  | `2baf63127a77`  |
+| 1276   | Layout 6  | `2baf63127a77`  |
+| 1267   | Layout 5  | `2baf63127a77`  |
+| 1261   | Layout 5  | `2baf63127a77`  |
+| 1256   | Layout 5  | `2baf63127a77`  |
+| 1250   | Layout 5  | `2baf63127a77`  |
+| 1246   | Layout 5  | `2baf63127a77`  |
+| 1239   | Layout 5  | `2baf63127a77`  |
+| 1230   | Layout 5  | `2baf63127a77`  |
+| 1226   | Layout 5  | `2baf63127a77`  |
+| 1220   | Layout 5  | `2baf63127a77`  |
+| 1217   | Layout 5  | `2baf63127a77`  |
+| 1211   | Layout 5  | `2baf63127a77`  |
+| 1210   | Layout 5  | `2baf63127a77`  |
+| 1208   | Layout 5  | `2baf63127a77`  |
+| 1203   | Layout 5  | `2baf63127a77`  |
+| 1197   | Layout 5  | `2baf63127a77`  |
+| 1194   | Layout 5  | `2baf63127a77`  |
+| 1192   | Layout 5  | `2baf63127a77`  |
+| 1187   | Layout 5  | `2baf63127a77`  |
+| 1183   | Layout 5  | `2baf63127a77`  |
+| 1177   | Layout 5  | `2baf63127a77`  |
+| 1173   | Layout 5  | `2baf63127a77`  |
+| 1167   | Layout 5  | `2baf63127a77`  |
+| 1164   | Layout 5  | `2baf63127a77`  |
+| 1156   | Layout 5  | `2baf63127a77`  |
+| 1149   | Layout 5  | `2baf63127a77`  |
+| 1144   | Layout 5  | `2baf63127a77`  |
+| 1137   | Layout 5  | `2baf63127a77`  |
+| 1132   | Layout 5  | `2baf63127a77`  |
+| 1127   | Layout 5  | `2baf63127a77`  |
+| 1122   | Layout 5  | `2baf63127a77`  |
+| 1118   | Layout 5  | `2baf63127a77`  |
+| 1114   | Layout 5  | `2baf63127a77`  |
+| 1109   | Layout 5  | `2baf63127a77`  |
+| 1102   | Layout 5  | `2baf63127a77`  |
+| 1096   | Layout 5  | `2baf63127a77`  |
+| 1088   | Layout 5  | `2baf63127a77`  |
+| 1081   | Layout 5  | `2baf63127a77`  |
+| 1076   | Layout 5  | `2baf63127a77`  |
+| 1069   | Layout 5  | `2baf63127a77`  |
+| 1064   | Layout 5  | `2baf63127a77`  |
+| 1058   | Layout 5  | `2baf63127a77`  |
+| 1051   | Layout 5  | `2baf63127a77`  |
+| 1044   | Layout 5  | `2baf63127a77`  |
+| 1036   | Layout 5  | `2baf63127a77`  |
+| 1026   | Layout 5  | `2baf63127a77`  |
+| 1016   | Layout 5  | `2baf63127a77`  |
+| 1009   | Layout 5  | `2baf63127a77`  |
+| 1005   | Layout 5  | `2baf63127a77`  |
+| 1000   | Layout 5  | `2baf63127a77`  |
+| 998    | Layout 5  | `2baf63127a77`  |
+| 990    | Layout 5  | `2baf63127a77`  |
+| 979    | Layout 5  | `2baf63127a77`  |
+| 972    | Layout 5  | `2baf63127a77`  |
+| 963    | Layout 5  | `2baf63127a77`  |
+| 955    | Layout 5  | `2baf63127a77`  |
+| 946    | Layout 5  | `2baf63127a77`  |
+| 938    | Layout 5  | `2baf63127a77`  |
+| 927    | Layout 5  | `2baf63127a77`  |
+| 911    | Layout 5  | `2baf63127a77`  |
+| 904    | Layout 5  | `2baf63127a77`  |
+| 899    | Layout 5  | `2baf63127a77`  |
+| 894    | Layout 5  | `2baf63127a77`  |
+| 885    | Layout 5  | `2baf63127a77`  |
+| 879    | Layout 5  | `2baf63127a77`  |
+| 872    | Layout 5  | `2baf63127a77`  |
+| 864    | Layout 5  | `2baf63127a77`  |
+| 855    | Layout 5  | `2baf63127a77`  |
+| 853    | Layout 5  | `2baf63127a77`  |
+| 845    | Layout 5  | `2baf63127a77`  |
+| 837    | Layout 5  | `2baf63127a77`  |
+| 829    | Layout 5  | `2baf63127a77`  |
+| 822    | Layout 5  | `2baf63127a77`  |
+| 814    | Layout 5  | `2baf63127a77`  |
+| 805    | Layout 5  | `2baf63127a77`  |
+| 794    | Layout 4  | `2baf63127a77`  |
+| 787    | Layout 4  | `2baf63127a77`  |
+| 780    | Layout 4  | `2baf63127a77`  |
+| 771    | Layout 4  | `2baf63127a77`  |
+| 760    | Layout 4  | `2baf63127a77`  |
+| 748    | Layout 4  | `2baf63127a77`  |
+| 741    | Layout 4  | `2baf63127a77`  |
+| 736    | Layout 4  | `2baf63127a77`  |
+| 731    | Layout 4  | `2baf63127a77`  |
+| 723    | Layout 4  | `2baf63127a77`  |
+| 711    | Layout 3  | `2baf63127a77`  |
+| 707    | Layout 3  | `2baf63127a77`  |
+| 697    | Layout 3  | `2baf63127a77`  |
+| 689    | Layout 3  | `2baf63127a77`  |
+| 683    | Layout 3  | `2baf63127a77`  |
+| 678    | Layout 3  | `2baf63127a77`  |
+| 670    | Layout 3  | `2baf63127a77`  |
+| 661    | Layout 3  | `2baf63127a77`  |
+| 656    | Layout 3  | `2baf63127a77`  |
+| 652    | Layout 3  | `2baf63127a77`  |
+| 643    | Layout 3  | `2baf63127a77`  |
+| 637    | Layout 3  | `2baf63127a77`  |
+| 630    | Layout 3  | `2baf63127a77`  |
+| 627    | Layout 3  | `2baf63127a77`  |
+| 621    | Layout 3  | `2baf63127a77`  |
+| 617    | Layout 3  | `2baf63127a77`  |
+| 615    | Layout 3  | `2baf63127a77`  |
+| 606    | Layout 3  | `2baf63127a77`  |
+| 599    | Layout 3  | `2baf63127a77`  |
+| 592    | Layout 3  | `2baf63127a77`  |
+| 586    | Layout 3  | `2baf63127a77`  |
+| 577    | Layout 3  | `2baf63127a77`  |
+| 569    | Layout 3  | `2baf63127a77`  |
+| 561    | Layout 3  | `2baf63127a77`  |
+| 554    | Layout 3  | `2baf63127a77`  |
+| 542    | Layout 3  | `2baf63127a77`  |
+| 532    | Layout 3  | `2baf63127a77`  |
+| 531    | Layout 3  | `2baf63127a77`  |
+| 526    | Layout 3  | `2baf63127a77`  |
+| 521    | Layout 2  | `2baf63127a77`  |
+| 517    | Layout 2  | `2baf63127a77`  |
+| 510    | Layout 2  | `2baf63127a77`  |
+| 508    | Layout 2  | `2baf63127a77`  |
+| 504    | Layout 2  | `2baf63127a77`  |
+| 497    | Layout 2  | `2baf63127a77`  |
+| 491    | Layout 2  | `2baf63127a77`  |
+| 485    | Layout 2  | `2baf63127a77`  |
+| 478    | Layout 2  | `2baf63127a77`  |
+| 472    | Layout 2  | `2baf63127a77`  |
+| 466    | Layout 1  | `2baf63127a77`  |
+| 457    | Layout 1  | `2baf63127a77`  |
+| 452    | Layout 1  | `2baf63127a77`  |
+| 449    | Layout 1  | `2baf63127a77`  |
+| 435    | Layout 1  | `2baf63127a77`  |
 
 <!-- versions:end -->
 
 ## Companion Files
 
-| File                  | Required | Role                                                                                     |
-| --------------------- | -------- | ---------------------------------------------------------------------------------------- |
+| File                  | Required | Role                                                                                         |
+| --------------------- | -------- | -------------------------------------------------------------------------------------------- |
 | `languagedata_en.loc` | Optional | LOC type 12, `str_id1` = `territory_key`, `str_id4` 0 / 1 = nation or realm / territory name |
-| `languagedata_en.loc` | Optional | LOC type 0 names of the booty items                                                      |
+| `languagedata_en.loc` | Optional | LOC type 0 names of the booty items                                                          |
 
 All multi-byte values are little-endian.
 
@@ -549,24 +549,24 @@ end at `table_start`.
 
 ### Territory Row (variable: 83 bytes + lists)
 
-| Offset                       | Type                              | Field                            | Notes                                                                                  |
-| ---------------------------- | --------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------- |
-| `+0x00`                      | u16                               | territory_key                    | 0 to 13, equal to the row index; LOC type 12 `str_id1`                                 |
-| `+0x02`                      | f32[3]                            | occupying_tent_position          | World `x, y, z` of the occupying tent; all zero when unused |
-| `+0x0E`                      | f32[3]                            | volunteer_attack_position        | World `x, y, z` of the militia attack respawn point; all zero when unused |
-| `+0x1A`                      | f32[3]                            | volunteer_defense_position       | World `x, y, z` of the militia defense respawn point; all zero when unused |
-| `+0x26`                      | u32                               | national_key                     | Same value on every territory of one nation, different between nations |
-| `+0x2A`                      | u32                               | nation_ref                       | String table index of the Korean nation or realm name                                  |
-| `+0x2E`                      | u32                               | name_ref                         | String table index of the Korean territory name                                        |
-| `+0x32`                      | u32                               | icon_large_ref                   | String table index of the large world map mark, relative to `ui_texture/`              |
-| `+0x36`                      | u32                               | icon_small_ref                   | String table index of the small world map mark, relative to `ui_texture/`              |
-| `+0x3A`                      | u64                               | booty_item_count                 | Entries in `booty_item_ids`; `2` on every row on client 3537                           |
-| `+0x42`                      | u32[booty_item_count]             | booty_item_ids                   | Items the territory's lord receives (LOC type 0): the conquest crown, then its armor   |
-| `booty_item_ids+0x00`        | u64                               | territory_supply_key_count       | Entries in `territory_supply_keys`; `1` on Serendia and Mediah, `0` elsewhere on client 3537 |
-| `booty_item_ids+0x08`        | u32[territory_supply_key_count]   | territory_supply_keys            | Territory supply group keys: `114` on Serendia, `312` on Mediah on client 3537         |
-| `territory_supply_keys+0x00` | u32                               | unknown_tail                     | `0` on every row on client 3537                                                        |
-| `territory_supply_keys+0x04` | u32                               | unknown_territory_supply_keys_04 | `1` on Balenos to Mediah, `0` on Valencia to Outer Edania, `3` on Inner Edania on client 3537 |
-| `territory_supply_keys+0x08` | u8                                | is_king_territory_only           | `1` on Calpheon to Outer Edania, `0` on Balenos, Serendia and Inner Edania on client 3537 |
+| Offset                       | Type                            | Field                            | Notes                                                                                            |
+| ---------------------------- | ------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `+0x00`                      | u16                             | territory_key                    | 0 to 13, equal to the row index; LOC type 12 `str_id1`                                           |
+| `+0x02`                      | f32[3]                          | occupying_tent_position          | World `x, y, z` of the occupying tent; all zero when unused                                      |
+| `+0x0E`                      | f32[3]                          | volunteer_attack_position        | World `x, y, z` of the militia attack respawn point; all zero when unused                        |
+| `+0x1A`                      | f32[3]                          | volunteer_defense_position       | World `x, y, z` of the militia defense respawn point; all zero when unused                       |
+| `+0x26`                      | u32                             | national_key                     | Same value on every territory of one nation, different between nations                           |
+| `+0x2A`                      | u32                             | nation_ref                       | String table index of the Korean nation or realm name                                            |
+| `+0x2E`                      | u32                             | name_ref                         | String table index of the Korean territory name                                                  |
+| `+0x32`                      | u32                             | icon_large_ref                   | String table index of the large world map mark, relative to `ui_texture/`                        |
+| `+0x36`                      | u32                             | icon_small_ref                   | String table index of the small world map mark, relative to `ui_texture/`                        |
+| `+0x3A`                      | u64                             | booty_item_count                 | Entries in `booty_item_ids`; `2` on every row on client 3537                                     |
+| `+0x42`                      | u32[booty_item_count]           | booty_item_ids                   | Items the territory's lord receives (LOC type 0): the conquest crown, then its armor             |
+| `booty_item_ids+0x00`        | u64                             | territory_supply_key_count       | Entries in `territory_supply_keys`; `1` on Serendia and Mediah, `0` elsewhere on client 3537     |
+| `booty_item_ids+0x08`        | u32[territory_supply_key_count] | territory_supply_keys            | Territory supply group keys: `114` on Serendia, `312` on Mediah on client 3537                   |
+| `territory_supply_keys+0x00` | u32                             | text_no                          | Row number of the two names in `Head_LanguageData` (LOC type 12), `0` for none. `0` on every row |
+| `territory_supply_keys+0x04` | u32                             | unknown_territory_supply_keys_04 | `1` on Balenos to Mediah, `0` on Valencia to Outer Edania, `3` on Inner Edania on client 3537    |
+| `territory_supply_keys+0x08` | u8                              | is_king_territory_only           | `1` on Calpheon to Outer Edania, `0` on Balenos, Serendia and Inner Edania on client 3537        |
 
 The row has no `is_lord_territory_only` (see Field Names).
 
@@ -598,28 +598,28 @@ territory realms) both refs point at one entry. The Great Ocean (territory 5) st
 ## Layout 9
 
 The two flags sit after `territory_key`, and the row ends with
-`unknown_tail`. Only the Territory Row differs from Layout 10.
+`text_no`. Only the Territory Row differs from Layout 10.
 
 ### Territory Row (variable: 80 bytes + lists)
 
-| Offset                       | Type                            | Field                      | Notes |
-| ---------------------------- | ------------------------------- | -------------------------- | ----- |
-| `+0x00`                      | u16                             | territory_key              |       |
+| Offset                       | Type                            | Field                      | Notes                                                                                     |
+| ---------------------------- | ------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------- |
+| `+0x00`                      | u16                             | territory_key              |                                                                                           |
 | `+0x02`                      | u8                              | is_king_territory_only     | `1` on Calpheon to Outer Edania, `0` on Balenos, Serendia and Inner Edania on client 3482 |
-| `+0x03`                      | u8                              | is_lord_territory_only     | `1` on Balenos and Serendia only, the two names ending in 자치령 (autonomous territory) |
-| `+0x04`                      | f32[3]                          | occupying_tent_position    |       |
-| `+0x10`                      | f32[3]                          | volunteer_attack_position  |       |
-| `+0x1C`                      | f32[3]                          | volunteer_defense_position |       |
-| `+0x28`                      | u32                             | national_key               |       |
-| `+0x2C`                      | u32                             | nation_ref                 |       |
-| `+0x30`                      | u32                             | name_ref                   |       |
-| `+0x34`                      | u32                             | icon_large_ref             |       |
-| `+0x38`                      | u32                             | icon_small_ref             |       |
-| `+0x3C`                      | u64                             | booty_item_count           |       |
-| `+0x44`                      | u32[booty_item_count]           | booty_item_ids             |       |
-| `booty_item_ids+0x00`        | u64                             | territory_supply_key_count |       |
-| `booty_item_ids+0x08`        | u32[territory_supply_key_count] | territory_supply_keys      | `114` on Serendia, `312` on Mediah on client 3473 |
-| `territory_supply_keys+0x00` | u32                             | unknown_tail               | `0` on every row |
+| `+0x03`                      | u8                              | is_lord_territory_only     | `1` on Balenos and Serendia only, the two names ending in 자치령 (autonomous territory)      |
+| `+0x04`                      | f32[3]                          | occupying_tent_position    |                                                                                           |
+| `+0x10`                      | f32[3]                          | volunteer_attack_position  |                                                                                           |
+| `+0x1C`                      | f32[3]                          | volunteer_defense_position |                                                                                           |
+| `+0x28`                      | u32                             | national_key               |                                                                                           |
+| `+0x2C`                      | u32                             | nation_ref                 |                                                                                           |
+| `+0x30`                      | u32                             | name_ref                   |                                                                                           |
+| `+0x34`                      | u32                             | icon_large_ref             |                                                                                           |
+| `+0x38`                      | u32                             | icon_small_ref             |                                                                                           |
+| `+0x3C`                      | u64                             | booty_item_count           |                                                                                           |
+| `+0x44`                      | u32[booty_item_count]           | booty_item_ids             |                                                                                           |
+| `booty_item_ids+0x00`        | u64                             | territory_supply_key_count |                                                                                           |
+| `booty_item_ids+0x08`        | u32[territory_supply_key_count] | territory_supply_keys      | `114` on Serendia, `312` on Mediah on client 3473                                         |
+| `territory_supply_keys+0x00` | u32                             | text_no                    | `0` on every row                                                                          |
 
 ## Layout 8
 
@@ -628,24 +628,24 @@ from Layout 9.
 
 ### Territory Row (variable: 80 bytes + lists)
 
-| Offset                       | Type                            | Field                      | Notes |
-| ---------------------------- | ------------------------------- | -------------------------- | ----- |
-| `+0x00`                      | u16                             | territory_key              |       |
-| `+0x02`                      | u8                              | is_king_territory_only     |       |
-| `+0x03`                      | u8                              | is_lord_territory_only     |       |
-| `+0x04`                      | f32[3]                          | occupying_tent_position    |       |
-| `+0x10`                      | f32[3]                          | volunteer_attack_position  |       |
-| `+0x1C`                      | f32[3]                          | volunteer_defense_position |       |
-| `+0x28`                      | u32                             | national_key               |       |
-| `+0x2C`                      | u32                             | nation_ref                 |       |
-| `+0x30`                      | u32                             | name_ref                   |       |
-| `+0x34`                      | u32                             | icon_large_ref             |       |
-| `+0x38`                      | u32                             | icon_small_ref             |       |
-| `+0x3C`                      | u64                             | booty_item_count           |       |
-| `+0x44`                      | u32[booty_item_count]           | booty_item_ids             |       |
-| `booty_item_ids+0x00`        | u64                             | territory_supply_key_count |       |
+| Offset                       | Type                            | Field                      | Notes                                             |
+| ---------------------------- | ------------------------------- | -------------------------- | ------------------------------------------------- |
+| `+0x00`                      | u16                             | territory_key              |                                                   |
+| `+0x02`                      | u8                              | is_king_territory_only     |                                                   |
+| `+0x03`                      | u8                              | is_lord_territory_only     |                                                   |
+| `+0x04`                      | f32[3]                          | occupying_tent_position    |                                                   |
+| `+0x10`                      | f32[3]                          | volunteer_attack_position  |                                                   |
+| `+0x1C`                      | f32[3]                          | volunteer_defense_position |                                                   |
+| `+0x28`                      | u32                             | national_key               |                                                   |
+| `+0x2C`                      | u32                             | nation_ref                 |                                                   |
+| `+0x30`                      | u32                             | name_ref                   |                                                   |
+| `+0x34`                      | u32                             | icon_large_ref             |                                                   |
+| `+0x38`                      | u32                             | icon_small_ref             |                                                   |
+| `+0x3C`                      | u64                             | booty_item_count           |                                                   |
+| `+0x44`                      | u32[booty_item_count]           | booty_item_ids             |                                                   |
+| `booty_item_ids+0x00`        | u64                             | territory_supply_key_count |                                                   |
 | `booty_item_ids+0x08`        | u16[territory_supply_key_count] | territory_supply_keys      | `114` on Serendia, `312` on Mediah on client 2717 |
-| `territory_supply_keys+0x00` | u32                             | unknown_tail               | `0` on every row on client 2717 |
+| `territory_supply_keys+0x00` | u32                             | text_no                    | `0` on every row on client 2717                   |
 
 ## Layout 7
 
@@ -655,26 +655,26 @@ Mediah hold 5 trade keys each and the rest none.
 
 ### Territory Row (variable: 88 bytes + lists)
 
-| Offset                       | Type                            | Field                      | Notes |
-| ---------------------------- | ------------------------------- | -------------------------- | ----- |
-| `+0x00`                      | u16                             | territory_key              |       |
-| `+0x02`                      | u8                              | is_king_territory_only     |       |
-| `+0x03`                      | u8                              | is_lord_territory_only     |       |
-| `+0x04`                      | f32[3]                          | occupying_tent_position    |       |
-| `+0x10`                      | f32[3]                          | volunteer_attack_position  |       |
-| `+0x1C`                      | f32[3]                          | volunteer_defense_position |       |
-| `+0x28`                      | u32                             | national_key               |       |
-| `+0x2C`                      | u32                             | nation_ref                 |       |
-| `+0x30`                      | u32                             | name_ref                   |       |
-| `+0x34`                      | u32                             | icon_large_ref             |       |
-| `+0x38`                      | u32                             | icon_small_ref             |       |
-| `+0x3C`                      | u64                             | booty_item_count           |       |
-| `+0x44`                      | u32[booty_item_count]           | booty_item_ids             |       |
-| `booty_item_ids+0x00`        | u64                             | territory_trade_key_count  | Entries in `territory_trade_keys` |
+| Offset                       | Type                            | Field                      | Notes                                                                         |
+| ---------------------------- | ------------------------------- | -------------------------- | ----------------------------------------------------------------------------- |
+| `+0x00`                      | u16                             | territory_key              |                                                                               |
+| `+0x02`                      | u8                              | is_king_territory_only     |                                                                               |
+| `+0x03`                      | u8                              | is_lord_territory_only     |                                                                               |
+| `+0x04`                      | f32[3]                          | occupying_tent_position    |                                                                               |
+| `+0x10`                      | f32[3]                          | volunteer_attack_position  |                                                                               |
+| `+0x1C`                      | f32[3]                          | volunteer_defense_position |                                                                               |
+| `+0x28`                      | u32                             | national_key               |                                                                               |
+| `+0x2C`                      | u32                             | nation_ref                 |                                                                               |
+| `+0x30`                      | u32                             | name_ref                   |                                                                               |
+| `+0x34`                      | u32                             | icon_large_ref             |                                                                               |
+| `+0x38`                      | u32                             | icon_small_ref             |                                                                               |
+| `+0x3C`                      | u64                             | booty_item_count           |                                                                               |
+| `+0x44`                      | u32[booty_item_count]           | booty_item_ids             |                                                                               |
+| `booty_item_ids+0x00`        | u64                             | territory_trade_key_count  | Entries in `territory_trade_keys`                                             |
 | `booty_item_ids+0x08`        | u16[territory_trade_key_count]  | territory_trade_keys       | Territory trade group keys: Balenos holds `5` to `1`, Serendia `105` to `101` |
-| `territory_trade_keys+0x00`  | u64                             | territory_supply_key_count |       |
-| `territory_trade_keys+0x08`  | u16[territory_supply_key_count] | territory_supply_keys      |       |
-| `territory_supply_keys+0x00` | u32                             | unknown_tail               |       |
+| `territory_trade_keys+0x00`  | u64                             | territory_supply_key_count |                                                                               |
+| `territory_trade_keys+0x08`  | u16[territory_supply_key_count] | territory_supply_keys      |                                                                               |
+| `territory_supply_keys+0x00` | u32                             | text_no                    |                                                                               |
 
 ## Layout 6
 
@@ -685,57 +685,57 @@ the rest none, and every territory has 0 to 5 supply keys.
 
 ### Territory Row (variable: 112 bytes + lists)
 
-| Offset                       | Type                            | Field                      | Notes                                                          |
-| ---------------------------- | ------------------------------- | -------------------------- | -------------------------------------------------------------- |
-| `+0x00`                      | u16                             | territory_key              | Client 1276 opens with territory 8, then 0 to 7               |
-| `+0x02`                      | u8                              | is_king_territory_only     |                                                                |
-| `+0x03`                      | u8                              | is_lord_territory_only     |                                                                |
-| `+0x04`                      | f32[3]                          | occupying_tent_position    |                                                                |
-| `+0x10`                      | f32[3]                          | volunteer_attack_position  |                                                                |
-| `+0x1C`                      | f32[3]                          | volunteer_defense_position |                                                                |
-| `+0x28`                      | f32[3]                          | plunder_attack_position    | World `x, y, z` of the plunder war attack respawn point        |
-| `+0x34`                      | f32[3]                          | plunder_defense_position   | World `x, y, z` of the plunder war defense respawn point       |
-| `+0x40`                      | u32                             | national_key               |                                                                |
-| `+0x44`                      | u32                             | nation_ref                 |                                                                |
-| `+0x48`                      | u32                             | name_ref                   |                                                                |
-| `+0x4C`                      | u32                             | icon_large_ref             |                                                                |
-| `+0x50`                      | u32                             | icon_small_ref             |                                                                |
-| `+0x54`                      | u64                             | booty_item_count           |                                                                |
-| `+0x5C`                      | u32[booty_item_count]           | booty_item_ids             |                                                                |
-| `booty_item_ids+0x00`        | u64                             | territory_trade_key_count  |                                                                |
-| `booty_item_ids+0x08`        | u16[territory_trade_key_count]  | territory_trade_keys       |                                                                |
-| `territory_trade_keys+0x00`  | u64                             | territory_supply_key_count |                                                                |
+| Offset                       | Type                            | Field                      | Notes                                                                  |
+| ---------------------------- | ------------------------------- | -------------------------- | ---------------------------------------------------------------------- |
+| `+0x00`                      | u16                             | territory_key              | Client 1276 opens with territory 8, then 0 to 7                        |
+| `+0x02`                      | u8                              | is_king_territory_only     |                                                                        |
+| `+0x03`                      | u8                              | is_lord_territory_only     |                                                                        |
+| `+0x04`                      | f32[3]                          | occupying_tent_position    |                                                                        |
+| `+0x10`                      | f32[3]                          | volunteer_attack_position  |                                                                        |
+| `+0x1C`                      | f32[3]                          | volunteer_defense_position |                                                                        |
+| `+0x28`                      | f32[3]                          | plunder_attack_position    | World `x, y, z` of the plunder war attack respawn point                |
+| `+0x34`                      | f32[3]                          | plunder_defense_position   | World `x, y, z` of the plunder war defense respawn point               |
+| `+0x40`                      | u32                             | national_key               |                                                                        |
+| `+0x44`                      | u32                             | nation_ref                 |                                                                        |
+| `+0x48`                      | u32                             | name_ref                   |                                                                        |
+| `+0x4C`                      | u32                             | icon_large_ref             |                                                                        |
+| `+0x50`                      | u32                             | icon_small_ref             |                                                                        |
+| `+0x54`                      | u64                             | booty_item_count           |                                                                        |
+| `+0x5C`                      | u32[booty_item_count]           | booty_item_ids             |                                                                        |
+| `booty_item_ids+0x00`        | u64                             | territory_trade_key_count  |                                                                        |
+| `booty_item_ids+0x08`        | u16[territory_trade_key_count]  | territory_trade_keys       |                                                                        |
+| `territory_trade_keys+0x00`  | u64                             | territory_supply_key_count |                                                                        |
 | `territory_trade_keys+0x08`  | u16[territory_supply_key_count] | territory_supply_keys      | Balenos holds `11` to `15`, Serendia `113`, `112`, `111`, `114`, `115` |
-| `territory_supply_keys+0x00` | u32                             | unknown_tail               | `0` on every row on client 1784                                |
+| `territory_supply_keys+0x00` | u32                             | text_no                    | `0` on every row on client 1784                                        |
 
 ## Layout 5
 
 A Territory Row ends with its territory supply keys: there is no
-`unknown_tail`. Only the Territory Row differs from Layout 6.
+`text_no`. Only the Territory Row differs from Layout 6.
 
 ### Territory Row (variable: 108 bytes + lists)
 
-| Offset                      | Type                            | Field                      | Notes |
-| --------------------------- | ------------------------------- | -------------------------- | ----- |
+| Offset                      | Type                            | Field                      | Notes                                                   |
+| --------------------------- | ------------------------------- | -------------------------- | ------------------------------------------------------- |
 | `+0x00`                     | u16                             | territory_key              | Clients 1109 to 1267 open with territory 8, then 0 to 7 |
-| `+0x02`                     | u8                              | is_king_territory_only     |       |
-| `+0x03`                     | u8                              | is_lord_territory_only     |       |
-| `+0x04`                     | f32[3]                          | occupying_tent_position    |       |
-| `+0x10`                     | f32[3]                          | volunteer_attack_position  |       |
-| `+0x1C`                     | f32[3]                          | volunteer_defense_position |       |
-| `+0x28`                     | f32[3]                          | plunder_attack_position    |       |
-| `+0x34`                     | f32[3]                          | plunder_defense_position   |       |
-| `+0x40`                     | u32                             | national_key               |       |
-| `+0x44`                     | u32                             | nation_ref                 |       |
-| `+0x48`                     | u32                             | name_ref                   |       |
-| `+0x4C`                     | u32                             | icon_large_ref             |       |
-| `+0x50`                     | u32                             | icon_small_ref             |       |
-| `+0x54`                     | u64                             | booty_item_count           |       |
-| `+0x5C`                     | u32[booty_item_count]           | booty_item_ids             |       |
-| `booty_item_ids+0x00`       | u64                             | territory_trade_key_count  |       |
-| `booty_item_ids+0x08`       | u16[territory_trade_key_count]  | territory_trade_keys       |       |
-| `territory_trade_keys+0x00` | u64                             | territory_supply_key_count |       |
-| `territory_trade_keys+0x08` | u16[territory_supply_key_count] | territory_supply_keys      |       |
+| `+0x02`                     | u8                              | is_king_territory_only     |                                                         |
+| `+0x03`                     | u8                              | is_lord_territory_only     |                                                         |
+| `+0x04`                     | f32[3]                          | occupying_tent_position    |                                                         |
+| `+0x10`                     | f32[3]                          | volunteer_attack_position  |                                                         |
+| `+0x1C`                     | f32[3]                          | volunteer_defense_position |                                                         |
+| `+0x28`                     | f32[3]                          | plunder_attack_position    |                                                         |
+| `+0x34`                     | f32[3]                          | plunder_defense_position   |                                                         |
+| `+0x40`                     | u32                             | national_key               |                                                         |
+| `+0x44`                     | u32                             | nation_ref                 |                                                         |
+| `+0x48`                     | u32                             | name_ref                   |                                                         |
+| `+0x4C`                     | u32                             | icon_large_ref             |                                                         |
+| `+0x50`                     | u32                             | icon_small_ref             |                                                         |
+| `+0x54`                     | u64                             | booty_item_count           |                                                         |
+| `+0x5C`                     | u32[booty_item_count]           | booty_item_ids             |                                                         |
+| `booty_item_ids+0x00`       | u64                             | territory_trade_key_count  |                                                         |
+| `booty_item_ids+0x08`       | u16[territory_trade_key_count]  | territory_trade_keys       |                                                         |
+| `territory_trade_keys+0x00` | u64                             | territory_supply_key_count |                                                         |
+| `territory_trade_keys+0x08` | u16[territory_supply_key_count] | territory_supply_keys      |                                                         |
 
 ## Layout 4
 
@@ -755,27 +755,27 @@ under `New_UI_Common_forLua/Widget/WorldMap/territory/`.
 
 ### Territory Row (variable: 124 bytes + strings and lists)
 
-| Offset                      | Type                            | Field                      | Notes |
-| --------------------------- | ------------------------------- | -------------------------- | ----- |
-| `+0x00`                     | u16                             | territory_key              |       |
-| `+0x02`                     | u8                              | is_king_territory_only     |       |
-| `+0x03`                     | u8                              | is_lord_territory_only     |       |
-| `+0x04`                     | f32[3]                          | occupying_tent_position    |       |
-| `+0x10`                     | f32[3]                          | volunteer_attack_position  |       |
-| `+0x1C`                     | f32[3]                          | volunteer_defense_position |       |
-| `+0x28`                     | f32[3]                          | plunder_attack_position    |       |
-| `+0x34`                     | f32[3]                          | plunder_defense_position   |       |
-| `+0x40`                     | u32                             | national_key               |       |
-| `+0x44`                     | str16                           | nation_name                | Nation or realm name |
-| `nation_name+0x00`          | str16                           | territory_name             | Territory name |
+| Offset                      | Type                            | Field                      | Notes                                           |
+| --------------------------- | ------------------------------- | -------------------------- | ----------------------------------------------- |
+| `+0x00`                     | u16                             | territory_key              |                                                 |
+| `+0x02`                     | u8                              | is_king_territory_only     |                                                 |
+| `+0x03`                     | u8                              | is_lord_territory_only     |                                                 |
+| `+0x04`                     | f32[3]                          | occupying_tent_position    |                                                 |
+| `+0x10`                     | f32[3]                          | volunteer_attack_position  |                                                 |
+| `+0x1C`                     | f32[3]                          | volunteer_defense_position |                                                 |
+| `+0x28`                     | f32[3]                          | plunder_attack_position    |                                                 |
+| `+0x34`                     | f32[3]                          | plunder_defense_position   |                                                 |
+| `+0x40`                     | u32                             | national_key               |                                                 |
+| `+0x44`                     | str16                           | nation_name                | Nation or realm name                            |
+| `nation_name+0x00`          | str16                           | territory_name             | Territory name                                  |
 | `territory_name+0x00`       | str16                           | icon_large_path            | Large world map mark, relative to `ui_texture/` |
 | `icon_large_path+0x00`      | str16                           | icon_small_path            | Small world map mark, relative to `ui_texture/` |
-| `icon_small_path+0x00`      | u64                             | booty_item_count           |       |
-| `icon_small_path+0x08`      | u32[booty_item_count]           | booty_item_ids             |       |
-| `booty_item_ids+0x00`       | u64                             | territory_trade_key_count  |       |
-| `booty_item_ids+0x08`       | u16[territory_trade_key_count]  | territory_trade_keys       |       |
-| `territory_trade_keys+0x00` | u64                             | territory_supply_key_count |       |
-| `territory_trade_keys+0x08` | u16[territory_supply_key_count] | territory_supply_keys      |       |
+| `icon_small_path+0x00`      | u64                             | booty_item_count           |                                                 |
+| `icon_small_path+0x08`      | u32[booty_item_count]           | booty_item_ids             |                                                 |
+| `booty_item_ids+0x00`       | u64                             | territory_trade_key_count  |                                                 |
+| `booty_item_ids+0x08`       | u16[territory_trade_key_count]  | territory_trade_keys       |                                                 |
+| `territory_trade_keys+0x00` | u64                             | territory_supply_key_count |                                                 |
+| `territory_trade_keys+0x08` | u16[territory_supply_key_count] | territory_supply_keys      |                                                 |
 
 ## Layout 3
 
@@ -871,7 +871,7 @@ load time (`_mainTownRegion`, `_capitalTownRegion`, `_affliatedRegionGroups`),
 `_territoryKey` to `_occupyingTentPosition`, `_nationalKey` to
 `_territorySmallImage` (inline), `_bootyItemKeyList`, `_territoryTradeKeyList`
 and `_territorySupplyKeyList` in this order, with one position as the 2016
-struct. Layouts 4 to 6 hold five positions, and Layout 6 adds `unknown_tail`
+struct. Layouts 4 to 6 hold five positions, and Layout 6 adds `text_no`
 after the last list.
 
 `Territory_Table` in a private server's `DataSheets.bexcel` on client 1784
@@ -883,14 +883,14 @@ on client 519) has the columns `TerritoryKey`, `NationalName`,
 `Z` and `PlunderDefenseX` to `Z`. The sheet shares territory keys 0 to 9 with
 both clients:
 
-| Column | Field | Equal (client 1784, 10 keys) | Equal (client 3473, 10 keys) |
-| ------ | ----- | ---------------------------- | ---------------------------- |
-| `OccupyingTentPositionX` to `Z` | `occupying_tent_position` | 10 | 8 |
-| `VolunteerAttackX` to `Z` | `volunteer_attack_position` | 10 | 10 |
-| `VolunteerDefenseX` to `Z` | `volunteer_defense_position` | 10 | 10 |
-| `PlunderAttackX` to `Z` | `plunder_attack_position` | 10 | |
-| `PlunderDefenseX` to `Z` | `plunder_defense_position` | 10 | |
-| `BootyItem` | `booty_item_ids` | 10 | 10 |
+| Column                          | Field                        | Equal (client 1784, 10 keys) | Equal (client 3473, 10 keys) |
+| ------------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |
+| `OccupyingTentPositionX` to `Z` | `occupying_tent_position`    | 10                           | 8                            |
+| `VolunteerAttackX` to `Z`       | `volunteer_attack_position`  | 10                           | 10                           |
+| `VolunteerDefenseX` to `Z`      | `volunteer_defense_position` | 10                           | 10                           |
+| `PlunderAttackX` to `Z`         | `plunder_attack_position`    | 10                           |                              |
+| `PlunderDefenseX` to `Z`        | `plunder_defense_position`   | 10                           |                              |
+| `BootyItem`                     | `booty_item_ids`             | 10                           | 10                           |
 
 Calpheon, Mediah and Valencia fill every position column; the other rows
 are zero in both. The two client 3473 tent mismatches are Kamasylvia and
@@ -914,18 +914,29 @@ list, and its keys `114` (Serendia) and `312` (Mediah) are type `1` rows of
 those territories. `TerritorySupply` is the NPC role the client labels
 Imperial Delivery (see [characterspawntype](../dbss/characterspawntype_dbss.md)).
 
-`is_king_territory_only` has no sheet column and is named from its place in
-the 2016 member order, between the matched `territory_key` and the occupying
-tent position. The client Lua calls `siegeWrapper:isKingTerritoryOnly()` in
+`text_no` is the row of the nation and territory name in the client's language
+file for LOC type 12: when it is set, the client takes both names from that
+row (checked in the game code of client 1784).
+
+`is_king_territory_only` and `is_lord_territory_only` have no sheet column and
+are named from their place in the 2016 member order, between the matched
+`territory_key` and the occupying tent position. The client sets them from the
+territory's regions (checked in the game code of client 1784): the king flag
+when a region has `is_king_war_zone_only` in
+[`regioninfo.bss`](regioninfo_bss.md) (region type 3 or 5), the lord flag when
+one has `is_lord_war_zone_only` (type 4). Both hold on every territory of
+clients 1762, 1784, 1838, 2978, 3251 and 3483, and the king flag on client
+3537 too.
+The client Lua calls `siegeWrapper:isKingTerritoryOnly()` in
 `panel_window_lordmenu_all_1.luac`, where `isKing()` and
 `isKingTerritoryOnly()` together decide whether the lord menu shows its
-first two local tax sliders. The next 2016 bool, `_isLordTerritoryOnly`, is
-`is_lord_territory_only`, set on the two autonomous territories. `national_key` is the 2016
+first two local tax sliders. The lord flag is set on the two autonomous
+territories. `national_key` is the 2016
 `_nationalKey`; the sheet has no column for it. The position fields take the
 sheet's column names; the 2016 struct has only `_occupyingTentPosition`.
 
 Layout 10 (client 3537) drops the two bytes after `territory_key` and adds 5
-bytes after `unknown_tail`. Its last byte equals the Layout 9
+bytes after `text_no`. Its last byte equals the Layout 9
 `is_king_territory_only` of client 3482 on 14 of 14 territories, so it keeps
 that name. No byte of a Layout 10 row is `1` on Balenos and Serendia alone,
 so `is_lord_territory_only` has no field there (see Open Questions). The
@@ -958,22 +969,17 @@ Lua adds over client 3482 is a territory getter.
 
 ## Open Questions
 
-### What `unknown_tail` Holds
-
-Layouts 6 to 10 store a u32 after the supply keys that is `0` on every row
-of clients 1276, 1784 and 2468, of every client from 2474 to 2726, and of
-clients 3473 and 3537. Layouts 1 to 5 end with the supply keys, as the 2016
-`gc::TerritoryInfo` ends with `_territorySupplyKeyList`, and no
-`Territory_Table` column is left over except `WorldMapColor`, whose RGBA
-values are not zero.
-
 ### What `unknown_territory_supply_keys_04` Holds
 
 Layout 10 (client 3537) adds a u32 that is `1` on Balenos, Serendia,
 Calpheon and Mediah, `0` on Valencia to Outer Edania and `3` on Inner
 Edania. The four `1` territories are the ones with their own crown and armor
 in `booty_item_ids`; Inner Edania is the only territory that is neither a
-lord nor a king territory. The client 3537 Lua reads a territory wrapper
+lord nor a king territory. It is also `1` exactly on the territories that
+have a region of type 4 (`is_lord_war_zone_only`) on clients 3537 and 3561,
+which set the lord flag before, so it may be what replaced
+`is_lord_territory_only`. No region flag explains the `3` of Inner Edania. The
+client 3537 Lua reads a territory wrapper
 (`getTerritoryInfoWrapper`, `getTerritoryInfoWrapperByIndex`) only for
 `getKeyRaw()`, `getTerritoryName()`, `getTerritoryImage()` and
 `getTerritorySmallImage()`, and among the names it adds over client 3482
@@ -983,9 +989,9 @@ on client 3537 is a territory or siege table.
 ### Where `is_lord_territory_only` Went
 
 Client 3482 sets the flag on Balenos and Serendia only; no byte of a client
-3537 row holds that pattern. Either the flag left the row, or it is one of
-the bytes of `unknown_tail` or `unknown_territory_supply_keys_04` that are
-`0` on every row of client 3537. No script of client 3482 or 3537 reads the
+3537 row holds that pattern. On client 3483 only those two territories have a
+region of type 4, on client 3537 Calpheon and Mediah have one too, so the flag
+may live on in `unknown_territory_supply_keys_04` (above). No script of client 3482 or 3537 reads the
 flag: the lord menu calls `isKingTerritoryOnly()`, and the `isLord()`
 calls (21 on each client) ask the siege wrapper of a region whether the
 player is its lord. The

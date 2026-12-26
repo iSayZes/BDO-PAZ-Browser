@@ -4,6 +4,7 @@
     "name": "Nombre",
     "kind": "Tipo",
     "role": "Función",
+    "dialogIndex": "Índice de diálogo",
     "knowledgeId": "ID de conocimiento",
     "leases": "Alquileres",
     "script": "Script"

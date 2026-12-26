@@ -821,7 +821,7 @@ The `give_gift`, `cleanse_gear` and `black_spirit_adventure` slots, which store 
 | `+0x00`                  | str16                        | name                   | Korean button text |
 | `name+0x00`              | str16                        | condition              | Script that must pass for the button to show |
 | `condition+0x00`         | u32                          | managed_node_key_count | Number of `managed_node_keys` |
-| `condition+0x04`         | u32[managed_node_key_count]  | managed_node_keys      | `exploration.bss` node keys whose `manager_family_id` is this character, in all 957 entries |
+| `condition+0x04`         | u32[managed_node_key_count]  | managed_node_keys      | `exploration.bss` node keys whose `manager_id` is this character, in all 957 entries |
 | `managed_node_keys+0x00` | u32                          | town_node_key_count    | Number of `town_node_keys` |
 | `managed_node_keys+0x04` | u32[town_node_key_count]     | town_node_keys         | One node on 21 records, each a town whose `exploration.bss` `representative_id` is this character (Velia `1` -> 40017) |
 

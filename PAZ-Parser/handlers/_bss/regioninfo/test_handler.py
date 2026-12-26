@@ -203,6 +203,18 @@ def test_the_town_flags_follow_the_region_type(regioninfo_result: HandlerResult)
         assert flags == expected, record["region_key"]
 
 
+def test_the_war_zone_flags_follow_the_region_type(regioninfo_result: HandlerResult) -> None:
+    for record in regioninfo_result.records:
+        type_name = record["region_type_name"]
+        assert record["is_king_war_zone_only"] == (type_name in ("Siege", "CastleInSiege")), record["region_key"]
+        assert record["is_lord_war_zone_only"] == (type_name == "Fortress"), record["region_key"]
+
+
+def test_every_record_holds_the_tax_rate_sum(regioninfo_result: HandlerResult) -> None:
+    total = sum(record["village_tax_rate"] for record in regioninfo_result.records)
+    assert {record["village_tax_rate_sum"] for record in regioninfo_result.records} == {total}
+
+
 def test_only_a_capital_has_a_territory_center(regioninfo_result: HandlerResult) -> None:
     centers = [record for record in regioninfo_result.records if any(record["territory_center"])]
     assert centers
@@ -211,5 +223,5 @@ def test_only_a_capital_has_a_territory_center(regioninfo_result: HandlerResult)
 
 def test_live_records_have_no_layout_1_fields(regioninfo_result: HandlerResult) -> None:
     record = regioninfo_result.records[0]
-    assert "siege_node_link_region_keys" not in record and "unknown_b8" not in record
+    assert "siege_node_link_region_keys" not in record and "bank_nos" not in record
 

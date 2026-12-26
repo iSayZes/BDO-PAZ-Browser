@@ -13,8 +13,8 @@ from __future__ import annotations
 from dataclasses import replace
 
 from _common.client_versions import ClientRange
-from .layout import Framing, RowCount, ValueField, ValueTable, unknown_fields
-from .names import map_color_text
+from .layout import Framing, RowCount, ValueField, ValueTable
+from .names import rgb_text
 from .server_names import light_user_reward_text
 
 
@@ -25,14 +25,18 @@ _LIGHT_USER_REWARD = "qI"
 
 
 def _bitmap_drop_layout(
-    file_name: str, drop_bytes: str, clients: ClientRange, framing: Framing = Framing.PABR
+    file_name: str, drop_id_fmt: str, clients: ClientRange, framing: Framing = Framing.PABR
 ) -> ValueTable:
-    """A colour key of a server bitmap and `drop_bytes` unread drop bytes."""
+    """A colour key of a server bitmap, its copy and its drop ID.
+
+    Only clients 435 to 504 fill the copy and the drop ID, so neither has a column.
+    """
     return ValueTable(
         file_name,
         (
-            ValueField("color_key", "3s", "color", display=map_color_text),
-            *unknown_fields((0x03, "B"), (0x04, drop_bytes)),
+            ValueField("color_key", "I", "color", display=rgb_text),
+            ValueField("color_key_dup", "I"),
+            ValueField("drop_id", drop_id_fmt),
         ),
         RowCount.COUNTED,
         framing,
@@ -44,14 +48,14 @@ def _bitmap_drop_layout(
 def _bitmap_drop_table(file_name: str) -> ValueTable:
     """The layouts of waterinfo_bss.md, which undergroundinfo_bss.md shares.
 
-    Layout 2 has six drop bytes, and Layout 1 is the Layout 2 rows with no
+    The drop ID is a u16 up to Layout 2, and Layout 1 is the Layout 2 rows with no
     PABR magic, string table or trailer.
     """
     return replace(
-        _bitmap_drop_layout(file_name, "8s", ClientRange(2726)),
+        _bitmap_drop_layout(file_name, "I", ClientRange(2726)),
         older_layouts=(
-            _bitmap_drop_layout(file_name, "6s", ClientRange(805, 2717)),
-            _bitmap_drop_layout(file_name, "6s", ClientRange(435, 794), Framing.BARE),
+            _bitmap_drop_layout(file_name, "H", ClientRange(805, 2717)),
+            _bitmap_drop_layout(file_name, "H", ClientRange(435, 794), Framing.BARE),
         ),
     )
 

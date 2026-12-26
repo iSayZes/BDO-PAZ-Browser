@@ -64,7 +64,6 @@ def test_each_horse_map_color_is_stored_twice() -> None:
     assert records
     for record in records:
         assert record["map_color_dup"] == record["map_color"], record
-        assert record["unknown_03"] == record["unknown_07"] == 0, record
 
 
 def test_every_horse_map_color_is_unique_and_its_rate_a_share() -> None:

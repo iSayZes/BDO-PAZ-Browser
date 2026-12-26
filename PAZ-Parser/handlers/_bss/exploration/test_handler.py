@@ -9,6 +9,7 @@ import pytest
 from bdo_preview import set_handler_client
 from _bss.exploration.connections import connection_fields
 from _bss.exploration.parser import (
+    LAYOUTS,
     NODE_KIND_NAMES,
     build_map_node_index,
     build_node_name_kr_index,
@@ -49,6 +50,9 @@ CASE = HandlerCase(
                 "is_sub_node",
                 "main_sub",
                 "contribution",
+                "is_auto_discovery",
+                "minor_siege_region_key",
+                "node_war_region",
                 "manager_id",
                 "manager",
                 "representative_id",
@@ -58,6 +62,8 @@ CASE = HandlerCase(
                 "knowledge_count",
                 "knowledge_names",
                 "knowledge_text",
+                "contents_group_hashes",
+                "contents_groups",
                 "connection_keys",
                 "connection_count",
                 "connection_names",
@@ -69,6 +75,7 @@ CASE = HandlerCase(
         RangeTest(col="node_kind", min_val=0, max_val=15),
         RangeTest(col="enabled", min_val=0, max_val=1),
         RangeTest(col="is_sub_node", min_val=0, max_val=1),
+        RangeTest(col="is_auto_discovery", min_val=0, max_val=1),
         RangeTest(col="radius", min_val=0.0, max_val=float("inf")),
         # Named through LOC type 29. Type 34 (knowledge) gave "Cron Castle Altar".
         TargetTest(
@@ -256,59 +263,73 @@ def test_map_node_index_leaves_out_the_unreachable_second_duvencrune(exploration
     assert 1649 in index
 
 
-def _layout_1_record(node_key: int, knowledge_id: int) -> bytes:
-    """A 115-byte Layout 1 head at its own offsets, then the seven lists."""
-    head = bytearray(115)
-    struct.pack_into("<H", head, 0x00, node_key)
-    head[0x04] = 1
-    head[0x05] = 2
-    struct.pack_into("<f", head, 0x19, 2700.0)
-    struct.pack_into("<HH", head, 0x25, 40001, 40002)
-    head[0x5A] = 3
-    head[0x72] = 1
-    lists = struct.pack("<I", 0) + struct.pack("<II", 1, knowledge_id) + struct.pack("<I", 0) * 5
-    return bytes(head) + lists
+def _head(number: int, **values: float) -> bytes:
+    """One head of Layout `number`: `values` set, the object file index 2, the rest 0."""
+    layout = next(layout for layout in LAYOUTS if layout.number == number)
+    fields = {"need_items": bytes(36), "world_map_object_file_index": 2, **values}
+    return layout.record.pack(*(fields.get(name, 0) for name, _code in layout.fields))
 
 
-def test_layout_1_reads_the_115_byte_head_and_no_footer() -> None:
-    body = b"PABR" + struct.pack("<I", 1) + _layout_1_record(1, 389)
-    data = body + struct.pack("<I", 0) + struct.pack("<II", len(body), 0)
-
-    (record,) = parse_exploration_records(data)
-
-    assert record["node_key"] == 1 and record["node_kind"] == 2 and record["enabled"] == 1
-    assert record["radius"] == 2700.0
-    assert (record["manager_id"], record["representative_id"]) == (40001, 40002)
-    assert record["contribution"] == 3 and record["is_sub_node"] == 1
-    assert record["knowledge_ids"] == [389]
+def _file(head: bytes, lists: bytes, tail: bytes = b"") -> bytes:
+    body = b"PABR" + struct.pack("<I", 1) + head + lists + tail
+    return body + struct.pack("<III", 0, len(body), 0)
 
 
-def test_client_1784_tries_layout_1_first() -> None:
-    set_handler_client(1784)
-    # One stray byte between the record and the string table.
-    body = b"PABR" + struct.pack("<I", 1) + _layout_1_record(1, 389) + b"\x00"
-
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
-        parse_exploration_records(body + struct.pack("<I", 0) + struct.pack("<II", len(body), 0))
+_FOOTER = struct.pack("<I", 1) + bytes(6)
+# List 0 holds the hash of contents group 0, list 1 a knowledge entry.
+_LISTS = struct.pack("<II", 1, 0x6016CFF7) + struct.pack("<II", 1, 389) + bytes(4 * 5)
+_VALUES = {
+    "node_key": 65,
+    "enabled": 1,
+    "node_kind": 2,
+    "is_auto_discovery": 1,
+    "minor_siege_region_key": 350,
+    "radius": 2700.0,
+    "manager_id": 40605,
+    "representative_id": 40017,
+    "contribution": 3,
+    "is_sub_node": 1,
+}
 
 
 @pytest.mark.parametrize(
-    ("head_size", "owners", "contribution", "is_sub_node"),
-    [(121, "<II", 0x62, 0x78), (117, "<HH", 0x5E, 0x74)],
-    ids=["layout 3", "layout 2"],
+    ("number", "head_size", "has_footer"),
+    [(7, 121, True), (6, 117, True), (5, 113, True), (4, 115, True), (3, 117, True), (2, 115, False), (1, 113, False)],
 )
-def test_newer_layouts_read_the_fields_after_the_owners(
-    head_size: int, owners: str, contribution: int, is_sub_node: int
-) -> None:
-    head = bytearray(head_size)
-    struct.pack_into("<H", head, 0x00, 65)
-    struct.pack_into(owners, head, 0x2B, 40605, 40017)
-    head[contribution] = 2
-    head[is_sub_node] = 1
-    # Seven empty lists, then a footer of one 6-byte row.
-    body = b"PABR" + struct.pack("<I", 1) + bytes(head) + bytes(4 * 7) + struct.pack("<I", 1) + bytes(6)
+def test_every_layout_reads_its_own_head(number: int, head_size: int, has_footer: bool) -> None:
+    head = _head(number, **_VALUES)
+    assert len(head) == head_size
 
-    (record,) = parse_exploration_records(body + struct.pack("<III", 0, len(body), 0))
+    (record,) = parse_exploration_records(_file(head, _LISTS, _FOOTER if has_footer else b""))
 
-    assert (record["node_key"], record["manager_id"], record["representative_id"]) == (65, 40605, 40017)
-    assert (record["contribution"], record["is_sub_node"]) == (2, 1)
+    assert {name: record[name] for name in _VALUES} == _VALUES
+    assert record["knowledge_ids"] == [389]
+    assert record["contents_group_hashes"] == [0x6016CFF7]
+
+
+def test_a_node_with_another_object_file_fits_no_layout() -> None:
+    with pytest.raises(ValueError, match="has object file 3, not 2"):
+        parse_exploration_records(_file(_head(7, world_map_object_file_index=3), _LISTS, _FOOTER))
+
+
+def test_client_1784_tries_layout_2_first() -> None:
+    set_handler_client(1784)
+    # One stray byte between the record and the string table.
+    data = _file(_head(2, **_VALUES), _LISTS, b"\x00")
+
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 7: "):
+        parse_exploration_records(data)
+
+
+def test_every_contents_group_hash_has_a_key(exploration_result: HandlerResult) -> None:
+    assert not [record["node_key"] for record in exploration_result.records if "0x" in (record["contents_groups"] or "")]
+    # Velia is in no contents group.
+    assert _record(exploration_result, 1)["contents_groups"] is None
+
+
+def test_a_node_war_node_names_its_region(exploration_result: HandlerResult) -> None:
+    regions = [record for record in exploration_result.records if record["minor_siege_region_key"]]
+
+    assert regions
+    assert all(record["node_war_region"].startswith(str(record["minor_siege_region_key"])) for record in regions)
+    assert not any(record["is_sub_node"] and record["is_auto_discovery"] for record in exploration_result.records)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import struct
+
 from tests.fixtures import load_binary_fixture
 
 from .layout import ROW_INDEX_FIELD
@@ -70,6 +72,15 @@ def test_every_family_point_step_is_listed_once() -> None:
 def test_every_bitmap_colour_is_listed_once() -> None:
     for name in _BITMAP_DROP_FILES:
         assert _unique([record["color_key"] for record in _records(name)]), name
+
+
+def test_an_early_bitmap_row_holds_the_colour_copy_and_the_drop_id() -> None:
+    """Clients 435 to 504 fill both, in a file with no PABR magic (Layout 1)."""
+    data = struct.pack("<IIIH", 1, 0x649664, 0x649664, 10056)
+    for name in _BITMAP_DROP_FILES:
+        assert parse_value_table(data, _TABLES[name]) == [
+            {"color_key": 0x649664, "color_key_dup": 0x649664, "drop_id": 10056}
+        ], name
 
 
 def test_a_light_user_reward_cell_lists_only_filled_slots() -> None:

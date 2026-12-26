@@ -4,6 +4,7 @@
     "name": "Name",
     "kind": "Art",
     "role": "Rolle",
+    "dialogIndex": "Dialogindex",
     "knowledgeId": "Wissens-ID",
     "leases": "Verleih",
     "script": "Skript"

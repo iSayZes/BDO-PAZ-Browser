@@ -18,19 +18,31 @@ from __future__ import annotations
 
 import struct
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 
 from _common.binary import f32, u8, u16, u32, u64
 from _common.client_versions import parse_with_layouts
 from _common.pabr_strings import check_pabr, check_rows_end, read_string_table, string_at, string_table_start
-from .layouts import LAYOUTS, TAIL_LIST, TAIL_LIST_COUNT, RegionLayout, Span, UnknownFields, moved
+from .layouts import (
+    LAYOUTS,
+    MUSIC,
+    MUSIC_SLOTS,
+    TAIL_LIST,
+    TAIL_LIST_COUNT,
+    RegionLayout,
+    Span,
+    UnknownFields,
+    moved,
+)
 
 
 FILE_NAME = "regioninfo.bss"
 
 _HEADER_SIZE = 8
 _KEY_SIZE = 2
+_U32_SIZE = 4
+_I32 = struct.Struct("<i")
 _VECTOR_SIZE = 12
 
 # Head field offsets.
@@ -52,6 +64,10 @@ _NODE_KEY = 0x6F
 _HEAD_U8 = {
     # RegionInfo getConquestSiegeType() and the war and town getters of the client Lua.
     "conquest_siege_type": 0x0B,
+    # Set from the region type, and copied onto the region's territory
+    # (territoryinfo_bss.md, is_king_territory_only and is_lord_territory_only).
+    "is_king_war_zone_only": 0x13,
+    "is_lord_war_zone_only": 0x14,
     "is_village_war_zone": 0x15,
     "is_king_or_lord_war_zone": 0x17,
     "is_main_town": 0x18,
@@ -66,13 +82,13 @@ _HEAD_U8 = {
     "is_prison": 0x12,
     "is_accessible_area": 0x1B,
     "is_node_access": 0x1C,
+    "drop_group_reroll_count_of_sieger": 0x24,
     "is_locator": 0x25,
     "is_ancient_dungeon": 0x36,
     "is_escape": 0x37,
     "is_special_zone": 0x38,
     "is_vehicle_dead_zone": 0x39,
-    "region_attribute_type": 0x73,
-    "exploration_point": 0x93,
+    "has_region_weather": 0x95,
     "is_free_revival_area": 0xD1,
 }
 _HEAD_U16 = {
@@ -80,12 +96,21 @@ _HEAD_U16 = {
     # Each skill is one u32, the skill number above its level.
     "skill_level": 0x3A,
     "skill_level_2": 0x42,
+    "skill_level_3": 0x4A,
     "night_skill_level": 0x52,
     "skill_no": 0x3C,
     "skill_no_2": 0x44,
+    "skill_no_3": 0x4C,
     "night_skill_no": 0x54,
     "trade_origin_region_key": 0x66,
-    "waypoint_key": 0x6B,
+    "exploration_point": 0x93,
+    # Each town NPC's dialogIndex, after its key.
+    "warehouse_npc_dialog_index": 0xBB,
+    "worker_npc_dialog_index": 0xBF,
+    "stable_npc_dialog_index": 0xC3,
+    "wharf_npc_dialog_index": 0xC7,
+    "item_market_npc_dialog_index": 0xCB,
+    "delivery_npc_dialog_index": 0xCF,
 }
 # The NPCs of the town: character keys, 0 for none. A u32 from Layout 3 on.
 _HEAD_NPC_KEYS = {
@@ -97,13 +122,20 @@ _HEAD_NPC_KEYS = {
     "delivery_npc_key": 0xCD,
 }
 _HEAD_U32 = {
+    # The sum of village_tax_rate over the file, on every record.
+    "village_tax_rate_sum": 0x20,
     "villain_respawn_node_key": 0x26,
     "skill_apply_rate": 0x3E,
     "skill_apply_rate_2": 0x46,
+    "skill_apply_rate_3": 0x4E,
     "night_skill_apply_rate": 0x56,
+    "waypoint_key": 0x6B,
+    "region_attribute_type": 0x73,
     "rain_tick_ready": 0xAD,
     "rain_tick_keep": 0xB1,
 }
+# RegionWeather_Table.SelectWeatherTime, -1 for an empty cell.
+_SELECT_WEATHER_TIME = 0xB5
 # The region's RegionWeather_Table row.
 _HEAD_F32 = {
     "temperature": 0x99,
@@ -119,8 +151,14 @@ _HEAD_POSITIONS = {
     "territory_center": 0x77,
 }
 _POSITION_SIZE = 3
+# The u32 count of a list of positions, empty in every file so far, and the first offset after the count.
+_HEAD_LIST_COUNT = 0x8F
+_HEAD_LIST = 0x93
 # Tail field offsets. The siege fields are node war stat limits: flat stats are
 # f32, rates u32 on the 1,000,000 = 100% scale.
+_IS_CHALLENGE_SIEGE = 0x00
+# LimitMemberAtSiege holds `min,max`; 0xFFFF where the cell has no minimum.
+_MIN_PARTICIPANTS = 0x01
 _MAX_PARTICIPANTS = 0x03
 _SIEGE_AP_LIMIT = 0x05
 _SIEGE_DR_LIMIT = 0x09
@@ -138,6 +176,8 @@ _SIEGE_SPECIAL_EVASION_LIMIT = 0x69
 # SiegeGuildVolunteerLimitCount: the war heroes a guild may bring.
 _SIEGE_VOLUNTEER_LIMIT = 0x15
 _SIEGE_OPTION_TYPE = 0x17
+# The region's row in Head_LanguageData_17, 0 for none.
+_TEXT_NO = 0x41
 _IS_PVE_ARENA_ZONE = 0x45
 _VILLAGE_SIEGE_SCORE = 0x47
 _IS_WORLD_BOSS_REWARD = 0x18
@@ -165,15 +205,9 @@ _GUILD_WHARF_MANAGER = 0xA9
 # fields are unknown_<offset>, tail fields unknown_tail_<offset> (relative to
 # the tail start), both by their Layout 2 offset. Spans that are zero in every
 # record are not kept.
-_HEAD_UNKNOWNS = UnknownFields(
-    u8=(0x13, 0x14, 0x16, 0x95),
-    # One after each NPC key.
-    u16=(0xBB, 0xBF, 0xC3, 0xC7, 0xCB, 0xCF),
-    u32=(0x20, 0xB5),
-)
+_HEAD_UNKNOWNS = UnknownFields(u8=(0x16,))
 _TAIL_UNKNOWNS = UnknownFields(
     u8=(0x46, 0x86, 0x88, 0x89, 0x91),
-    u16=(0x01,),
     u32=(0x9A, 0xA2),
 )
 
@@ -199,7 +233,8 @@ class _Block:
 
     start: int
     spans: tuple[Span, ...]
-    # Bytes the tail list inserts before the Layout 2 offsets from TAIL_LIST on.
+    # The Layout 2 offset the block's counted list sits before, and the bytes its items take.
+    list_at: int = 0
     list_bytes: int = 0
 
     def find(self, offset: int) -> int | None:
@@ -207,7 +242,7 @@ class _Block:
         pos = moved(self.spans, offset)
         if pos is None:
             return None
-        return self.start + pos + (self.list_bytes if offset >= TAIL_LIST else 0)
+        return self.start + pos + (self.list_bytes if offset >= self.list_at else 0)
 
     def at(self, offset: int) -> int:
         """File offset of a field every layout has."""
@@ -286,6 +321,7 @@ def _named_head_fields(data: bytes, head: _Block, npc_key: Callable[[bytes, int]
     fields.update({name: npc_key(data, head.at(o)) for name, o in _HEAD_NPC_KEYS.items()})
     fields.update({name: u32(data, head.at(o)) for name, o in _HEAD_U32.items()})
     fields.update({name: f32(data, head.at(o)) for name, o in _HEAD_F32.items()})
+    fields["select_weather_time"] = _I32.unpack_from(data, head.at(_SELECT_WEATHER_TIME))[0]
     fields.update({
         name: _floats(data, head.at(o), _POSITION_SIZE) for name, o in _HEAD_POSITIONS.items()
     })
@@ -295,6 +331,9 @@ def _named_head_fields(data: bytes, head: _Block, npc_key: Callable[[bytes, int]
 def _named_tail_fields(data: bytes, tail: _Block) -> dict:
     """The confirmed tail fields that neither `_parse_record` nor `_siege_fields` reads."""
     return {
+        "is_challenge_siege": data[tail.at(_IS_CHALLENGE_SIEGE)],
+        "min_participants": u16(data, tail.at(_MIN_PARTICIPANTS)),
+        "text_no": u32(data, tail.at(_TEXT_NO)),
         "is_world_boss_reward": data[tail.at(_IS_WORLD_BOSS_REWARD)],
         "is_premium_character_possible_region": data[tail.at(_IS_PREMIUM_CHARACTER_POSSIBLE_REGION)],
         "siege_volunteer_limit": u16(data, tail.at(_SIEGE_VOLUNTEER_LIMIT)),
@@ -339,25 +378,50 @@ def _tail_list(data: bytes, tail: int, end: int) -> list[int]:
     return list(struct.unpack_from(f"<{count}H", data, tail + TAIL_LIST))
 
 
-def _layout_fields(data: bytes, layout: RegionLayout, head: int, tail: _Block, tail_list: list[int]) -> dict:
+def _music_fields(data: bytes, start: int) -> dict:
+    """Layout 1's BankNo_* and MusicIdx_* columns of Region_Table, `MUSIC_SLOTS` in file order."""
+    slots = len(MUSIC_SLOTS)
+    return {
+        "bank_no_environment": u32(data, start),
+        "bank_nos": _u32s(data, start + _U32_SIZE, slots),
+        "music_indexes": _u32s(data, start + _U32_SIZE * (1 + slots), slots),
+        "unknown_14c": data[start + _U32_SIZE * (1 + 2 * slots)],
+    }
+
+
+def _layout_fields(data: bytes, layout: RegionLayout, head: _Block, tail: _Block, tail_list: list[int]) -> dict:
     """The fields only this layout stores; empty for Layout 2."""
-    extras = _extra_fields(data, head, layout.head_extras, layout.head_extras_prefix)
+    after_list = head.start + head.list_bytes
+    extras = _extra_fields(data, after_list, layout.head_extras, layout.head_extras_prefix)
     if not layout.has_tail_list:
         return extras
     list_end = tail.start + TAIL_LIST + tail.list_bytes
     return {
         **extras,
+        **_music_fields(data, after_list + MUSIC),
         "siege_node_link_region_keys": tail_list,
         "siege_occupy_guild_war": data[list_end + _SIEGE_OCCUPY_GUILD_WAR],
         "siege_guild_total_cost": f32(data, list_end + _SIEGE_GUILD_TOTAL_COST),
     }
 
 
+def _head_block(data: bytes, start: int, end: int, layout: RegionLayout) -> _Block:
+    """The head at `start`, with the bytes its position list takes."""
+    fixed = _Block(start, layout.head_spans)
+    count_at = fixed.at(_HEAD_LIST_COUNT)
+    if count_at + _U32_SIZE > end:
+        raise ValueError(f"regioninfo.bss record at 0x{start:X} runs past the records")
+    _, list_end = _list(data, count_at, _VECTOR_SIZE, end)
+    return replace(fixed, list_at=_HEAD_LIST, list_bytes=list_end - count_at - _U32_SIZE)
+
+
 def _parse_record(
     data: bytes, start: int, end: int, strings: list[str], layout: RegionLayout,
 ) -> tuple[dict, int]:
     """One record and the offset right after it."""
-    key_count, keys_end = _list(data, start + layout.head_size, _KEY_SIZE, end)
+    head = _head_block(data, start, end, layout)
+    head_end = start + layout.head_size + head.list_bytes
+    key_count, keys_end = _list(data, head_end, _KEY_SIZE, end)
     vector_count, vectors_end = _list(data, keys_end, _VECTOR_SIZE, end)
     tail_list = _tail_list(data, vectors_end, end) if layout.has_tail_list else []
     list_bytes = _KEY_SIZE * len(tail_list)
@@ -365,8 +429,7 @@ def _parse_record(
     if record_end > end:
         raise ValueError(f"regioninfo.bss record at 0x{start:X} runs past the records")
 
-    head = _Block(start, layout.head_spans)
-    tail = _Block(vectors_end, layout.tail_spans, list_bytes)
+    tail = _Block(vectors_end, layout.tail_spans, TAIL_LIST, list_bytes)
     wharf_manager = tail.find(_GUILD_WHARF_MANAGER)
     npc_key = u32 if layout.has_u32_npc_keys else u16
     record = {
@@ -375,10 +438,10 @@ def _parse_record(
         "region_type": data[head.at(_REGION_TYPE)],
         "node_war_day": u32(data, head.at(_NODE_WAR_DAY)),
         "is_desert": data[head.at(_IS_DESERT)],
-        "territory_key": data[head.at(_TERRITORY_KEY)],
+        "territory_key": u16(data, head.at(_TERRITORY_KEY)),
         "capital_region_key": u16(data, head.at(_CAPITAL_REGION_KEY)),
         "region_group_key": u16(data, head.at(_REGION_GROUP_KEY)),
-        "node_key": u16(data, head.at(_NODE_KEY)),
+        "node_key": u32(data, head.at(_NODE_KEY)),
         "guild_wharf_manager_key": None if wharf_manager is None else npc_key(data, wharf_manager),
         **_siege_fields(data, tail),
         "color": _color(data, head),
@@ -386,12 +449,12 @@ def _parse_record(
         **_named_head_fields(data, head, npc_key),
         **_named_tail_fields(data, tail),
         **_unknown_fields(data, head, _HEAD_UNKNOWNS, "unknown_"),
-        "pc_delivery_region_keys": list(struct.unpack_from(f"<{key_count}H", data, start + layout.head_size + 4)),
+        "pc_delivery_region_keys": list(struct.unpack_from(f"<{key_count}H", data, head_end + _U32_SIZE)),
         "unknown_d2_vectors": [
             _floats(data, keys_end + 4 + i * _VECTOR_SIZE, 3) for i in range(vector_count)
         ],
         **_unknown_fields(data, tail, _TAIL_UNKNOWNS, "unknown_tail_"),
-        **_layout_fields(data, layout, start, tail, tail_list),
+        **_layout_fields(data, layout, head, tail, tail_list),
     }
     return record, record_end
 
@@ -414,8 +477,8 @@ def parse_regioninfo_records(data: bytes) -> list[dict]:
     whose walk ends where the string table starts.
 
     Layout 1 records have no `guild_wharf_manager_key` (None) and add
-    `unknown_b8`, `siege_node_link_region_keys`, `siege_occupy_guild_war` and
-    `siege_guild_total_cost`. Raises ValueError on a bad magic, or when no
+    `bank_no_environment`, `bank_nos`, `music_indexes`, `siege_node_link_region_keys`,
+    `siege_occupy_guild_war` and `siege_guild_total_cost`. Raises ValueError on a bad magic, or when no
     layout fits: then every field is suspect.
     """
     check_pabr(data, FILE_NAME)

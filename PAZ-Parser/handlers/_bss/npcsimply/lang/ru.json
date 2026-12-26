@@ -4,6 +4,7 @@
     "name": "Имя",
     "kind": "Вид",
     "role": "Роль",
+    "dialogIndex": "Индекс диалога",
     "knowledgeId": "ID знания",
     "leases": "Аренда",
     "script": "Скрипт"

@@ -4,6 +4,7 @@
     "name": "Name",
     "kind": "Kind",
     "role": "Role",
+    "dialogIndex": "Dialog Index",
     "knowledgeId": "Knowledge ID",
     "leases": "Leases",
     "script": "Script"

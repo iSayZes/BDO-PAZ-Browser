@@ -3,7 +3,7 @@
 Field offsets in `parser.py` are Layout 2 (clients 2978 to 3537) offsets, which name
 the unconfirmed fields. A layout maps each of them to where it sits in its own
 head or tail, through `Span`s. Layout 1 (clients 1762 to 1838) has no
-`unknown_16`, stores 152 more head bytes (`unknown_b8`) before `warehouse_npc_key`,
+`unknown_16`, stores 152 more head bytes (the music slots) before `warehouse_npc_key`,
 a counted list of region keys at tail `+0x31` and two more tail fields before
 `is_pve_arena_zone`, and ends its tail after `siege_freecam_position`.
 Layout 3 (client 3561 on) stores the seven character keys as u32 and adds one
@@ -48,7 +48,7 @@ class RegionLayout:
     # Fixed tail bytes; Layout 1 adds the tail list to them.
     tail_size: int
     tail_spans: tuple[Span, ...]
-    # Layout 1 stores a u64-counted list of u16 region keys at tail +0x31.
+    # Layout 1 stores a u64-counted list of u16 region keys at tail +0x31, and the music slots in its head.
     has_tail_list: bool = False
     # The town NPC keys and the guild wharf manager key are u32.
     has_u32_npc_keys: bool = False
@@ -67,19 +67,27 @@ TAIL_LIST = 0x39
 
 _LAYOUT_2_HEAD_SIZE = 0xD2
 _LAYOUT_2_TAIL_SIZE = 0xAB
-# Layout 1 head: no unknown_16, then 38 u32 (unknown_b8) before warehouse_npc_key.
+# Layout 1 head: no unknown_16, then the music slots before warehouse_npc_key:
+# bank_no_environment, a bank and a track number per slot, unknown_14c and 3 bytes of padding.
 _UNKNOWN_16 = 0x16
 _WAREHOUSE_NPC_KEY = 0xB9
-_UNKNOWN_B8_COUNT = 38
-_UNKNOWN_B8 = _WAREHOUSE_NPC_KEY - 1
-_B8_BYTES = 4 * _UNKNOWN_B8_COUNT
+# The BankNo_* and MusicIdx_* columns of Region_Table, in file order.
+MUSIC_SLOTS: tuple[str, ...] = (
+    "NormaiDay", "NormaiNight", "CombatLv1", "CombatLv2", "CombatNightLv1", "CombatNightLv2",
+    "CombatBoss", "CombatHpLow", "Riding", "Racing", "VillageSiege", "Siegewarfare",
+    "GuildTeamBattle", "BattleRoyale", "BattleRoyaleLobby", "BattleRoyaleLostRegion",
+    "NationSiegeStart", "Undersea",
+)
+# Where they start in the Layout 1 head.
+MUSIC = _WAREHOUSE_NPC_KEY - 1
+_MUSIC_BYTES = 4 * (2 + 2 * len(MUSIC_SLOTS))
 # Layout 1 tail: a u8 and an f32 more before is_pve_arena_zone, nothing from unknown_tail_86 on.
 _IS_PVE_ARENA_ZONE = 0x45
 _UNKNOWN_TAIL_86 = 0x86
 _AFTER_LIST_EXTRA_BYTES = 5
 
 # Layout 3 head: each NPC key is 2 bytes wider, and a u32 key with its u16
-# sits between unknown_c3 and wharf_npc_key.
+# sits between stable_npc_dialog_index and wharf_npc_key.
 _NEW_NPC_KEY = 0xCB
 _NEW_NPC_AFTER_KEY = 0xCF
 _LAYOUT_3_HEAD_SPANS = (
@@ -116,11 +124,11 @@ LAYOUTS = (
     ),
     RegionLayout(
         1,
-        _LAYOUT_2_HEAD_SIZE - 1 + _B8_BYTES,
+        _LAYOUT_2_HEAD_SIZE - 1 + _MUSIC_BYTES,
         (
             Span(0, _UNKNOWN_16),
             Span(_UNKNOWN_16 + 1, _WAREHOUSE_NPC_KEY, -1),
-            Span(_WAREHOUSE_NPC_KEY, _LAYOUT_2_HEAD_SIZE, _B8_BYTES - 1),
+            Span(_WAREHOUSE_NPC_KEY, _LAYOUT_2_HEAD_SIZE, _MUSIC_BYTES - 1),
         ),
         _UNKNOWN_TAIL_86 + _AFTER_LIST_EXTRA_BYTES,
         (
@@ -129,7 +137,6 @@ LAYOUTS = (
             Span(_IS_PVE_ARENA_ZONE, _UNKNOWN_TAIL_86, _AFTER_LIST_EXTRA_BYTES),
         ),
         has_tail_list=True,
-        head_extras=UnknownFields(u32_arrays={_UNKNOWN_B8: _UNKNOWN_B8_COUNT}),
         clients=(ClientRange(1762, 1838),),
     ),
 )

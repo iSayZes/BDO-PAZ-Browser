@@ -13,7 +13,7 @@ from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.rate import rate_percent
 from _common.town import town_name
-from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, TITLE_ID, with_narrow_keys
+from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR_DUP, MAP_COLOR_KEY, TITLE_ID, with_narrow_keys
 from .layout import Framing, IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .names import (
     aura_name,
@@ -205,7 +205,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     ),
     ValueTable(
         "snowboardcourseinfo.bss",
-        (MAP_COLOR, *unknown_fields((0x03, "B"), (0x04, "B"), (0x05, "3s"), (0x08, "B"))),
+        (MAP_COLOR_KEY, *unknown_fields((0x04, "B")), MAP_COLOR_DUP),
         RowCount.COUNTED,
         count_key="mapColors",
     ),

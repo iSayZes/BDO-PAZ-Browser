@@ -169,7 +169,7 @@ def _layout_10_row() -> bytes:
 
 
 def _layout_9_row() -> bytes:
-    """The client 3482 shape: both flags after the key, u32 supply keys, u32 tail."""
+    """The client 3482 shape: both flags after the key, u32 supply keys, u32 text_no."""
     return (
         struct.pack("<HBB9fI4I", _CALPHEON, 1, 0, *(_CALPHEON_TENT * 3), _NATIONAL_KEY, 0, 1, 2, 3)
         + _counted("Q", "I", _GOLDEN_EAGLE_BOOTY)
@@ -179,7 +179,7 @@ def _layout_9_row() -> bytes:
 
 
 def _layout_6_row() -> bytes:
-    """The client 1784 shape: five positions, u16 trade and supply keys, u32 tail."""
+    """The client 1784 shape: five positions, u16 trade and supply keys, u32 text_no."""
     coords = _CALPHEON_TENT * 5
     return (
         struct.pack("<HBB15fI4I", _CALPHEON, 1, 0, *coords, _NATIONAL_KEY, 0, 1, 2, 3)
@@ -209,7 +209,7 @@ def test_layout_10_reads_the_king_flag_at_the_row_end() -> None:
     assert (record["territory_key"], record["name_kr"], record["national_key"]) == (_CALPHEON, _STRINGS[1], _NATIONAL_KEY)
     assert record["volunteer_defense_position"] == list(_CALPHEON_TENT)
     assert (record["booty_item_ids"], record["territory_supply_keys"]) == (_GOLDEN_EAGLE_BOOTY, [213])
-    assert (record["unknown_tail"], record["unknown_territory_supply_keys_04"], record["is_king_territory_only"]) == (0, 1, True)
+    assert (record["text_no"], record["unknown_territory_supply_keys_04"], record["is_king_territory_only"]) == (0, 1, True)
     assert "is_lord_territory_only" not in record
 
 
@@ -217,7 +217,7 @@ def test_layout_9_reads_both_flags_after_the_key() -> None:
     (record,) = parse_territoryinfo_records(_pabr_file([_layout_9_row()]))
 
     assert (record["is_king_territory_only"], record["is_lord_territory_only"]) == (True, False)
-    assert (record["territory_supply_keys"], record["unknown_tail"]) == ([213], 0)
+    assert (record["territory_supply_keys"], record["text_no"]) == ([213], 0)
     assert "unknown_territory_supply_keys_04" not in record
 
 
@@ -239,7 +239,7 @@ def test_layout_6_reads_trade_keys_and_plunder_positions() -> None:
     assert record["booty_item_ids"] == _GOLDEN_EAGLE_BOOTY
     assert (record["territory_trade_keys"], record["territory_supply_keys"]) == ([205, 201], [213, 214])
     assert record["plunder_defense_position"] == list(_CALPHEON_TENT)
-    assert record["unknown_tail"] == 0
+    assert record["text_no"] == 0
 
 
 def test_layout_1_reads_inline_strings_and_one_position() -> None:
@@ -248,7 +248,7 @@ def test_layout_1_reads_inline_strings_and_one_position() -> None:
     assert (record["name_kr"], record["icon_small_path"]) == (_STRINGS[1], "ui_texture/renewal/etc/wordmap/small.dds")
     assert [field for field in POSITION_FIELDS if field in record] == ["occupying_tent_position"]
     assert (record["territory_trade_keys"], record["territory_supply_keys"]) == ([205, 201], [213])
-    assert "unknown_tail" not in record
+    assert "text_no" not in record
 
 
 def test_a_row_no_layout_tiles_raises() -> None:

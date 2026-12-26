@@ -2,8 +2,8 @@
 
     PABR | u32 count | count x row | string table | u32 string_table_start | u32 0
 
-Each row maps a character ID to its primary SpawnType role and string-table
-indexes for the action script, Korean name and Korean role text. The character
+Each row maps a character ID to its primary SpawnType role, its first dialog
+and string-table indexes for the action script, Korean name and Korean role text. The character
 ID is a u32 from client 3561 on (Layout 2) and a u16 before (Layout 1). Full layout in
 docs/file-formats/bss/npcsimply_bss.md.
 """
@@ -20,10 +20,12 @@ from _common.pabr_strings import fixed_row_offsets, read_string_table, string_at
 
 FILE_NAME = "npcsimply.bss"
 
-# After the character ID: u8 unknown_02 | u8 zero | u32 kind | u32 script_ref
-# | u32 lease_item_id | u16 lease_cost | u16 unknown_12 | u8 has_lease_condition
-# | u32 name_ref | u32 role_ref | u32 padding
-_AFTER_KEY_FORMAT = "BBIIIHHBIII"
+# After the character ID: u16 dialog_index | u32 kind | u32 script_ref
+# | u32 lease_item_id | u16 lease_cost | u16 territory_key | u8 has_lease_condition
+# | u32 name_ref | u32 role_ref | u32 text_no
+_AFTER_KEY_FORMAT = "HIIIHHBIII"
+# `territory_key` of a row without a lease.
+NO_TERRITORY = 0xFFFF
 
 
 @dataclass(frozen=True)
@@ -59,14 +61,14 @@ def _parse_layout(data: bytes, record: struct.Struct) -> list[dict]:
     records: list[dict] = []
     for offset in offsets:
         (
-            character_id, unknown_02, _zero, kind, script_ref,
-            lease_item_id, lease_cost, unknown_12, has_lease_condition,
-            name_ref, role_ref, _padding,
+            character_id, dialog_index, kind, script_ref,
+            lease_item_id, lease_cost, territory_key, has_lease_condition,
+            name_ref, role_ref, _text_no,
         ) = record.unpack_from(data, offset)
         script = string_at(strings, script_ref)
         records.append({
             "character_id": character_id,
-            "unknown_02": unknown_02,
+            "dialog_index": dialog_index,
             "kind": kind,
             "name_kr": string_at(strings, name_ref),
             "role_kr": string_at(strings, role_ref),
@@ -74,7 +76,7 @@ def _parse_layout(data: bytes, record: struct.Struct) -> list[dict]:
             "knowledge_id": knowledge_id_of(script),
             "lease_item_id": lease_item_id,
             "lease_cost": lease_cost,
-            "unknown_12": unknown_12,
+            "territory_key": territory_key,
             "has_lease_condition": has_lease_condition,
         })
     return records

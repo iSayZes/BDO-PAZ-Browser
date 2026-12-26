@@ -6,7 +6,7 @@ rows and has its own handler; `hardcorecharacterstatstaticstatus.bss` too.
 
 from __future__ import annotations
 
-from .fields import MAP_COLOR
+from .fields import MAP_COLORS
 from .hardcore_names import class_list_text, grade_name
 from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .rosewar_names import argb_hex
@@ -42,8 +42,8 @@ HARDCORE_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "hardcorechannelinfo.bss",
         (
-            MAP_COLOR,
-            *unknown_fields((0x03, "B"), (0x04, "3s"), (0x07, "B"), (0x08, "B")),
+            *MAP_COLORS,
+            *unknown_fields((0x08, "B")),
         ),
         RowCount.COUNTED,
         count_key="mapColors",

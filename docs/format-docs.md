@@ -385,7 +385,7 @@ code is `PAZ-Parser/format_docs/client_files.py`.
 | `python check_docs.py --files itemenchantbackend_dbss.md --versions all --from 3418 --to 1964` | Only the clients from 3418 down to 1964; `--to` alone stops the run at that client |
 | `python check_docs.py --files all --versions 1784 --recheck` | Test client 1784 again for every doc, also where Versions list it against the same layouts; with `--versions all`, every client |
 | `python check_docs.py --files all --docs-only` | The doc rules only, no game files |
-| `python check_docs.py --files buffsimply_bss.md --no-write` | Which layout each doc's files fit; Versions stay as they are |
+| `python check_docs.py --files buffsimply_bss.md --no-write` | Which layout each doc's files fit; Versions and `client-files.json` stay as they are |
 | `python check_docs.py --files all --versions 2107 --jobs 4` | The same check on four worker processes; the default is sixteen (or the core count when lower), and `--jobs 1` checks in one process |
 | `python check_docs.py --files all --paz-folder DIR --client N` | Another client's folder, by hand, with its real client number |
 

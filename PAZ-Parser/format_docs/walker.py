@@ -107,6 +107,10 @@ class _Walker:
         end = self._fixed_end(structure, pos, values)
         if end is not None and end > len(self.data) and structure.size is not None and structure.size.external:
             raise WalkError(structure.name, "(size)", pos, f"needs up to 0x{end:X}, the file ends at 0x{len(self.data):X}")
+        if end is not None and outer_end is not None and end > outer_end and outer_end < self.size:
+            # Without this a wrong layout's garbage count reads on through the rest of a large file.
+            # At the end of the file the reads stop by themselves and name the field.
+            raise WalkError(structure.name, "(size)", pos, f"needs up to 0x{end:X}, what holds it ends at 0x{outer_end:X}")
         plan = self._plan(structure)
         body_end = self._read_end_rows(structure, plan, end, values) if end is not None else outer_end
         pos = self._walk_rows(structure, plan, pos, body_end, values)

@@ -224,6 +224,25 @@ def test_pending_docs_merge_each_clients_change_and_write_them_on_flush(tmp_path
     assert [measured.doc_bytes("test_bss.md", number) for number in (3473, 1784)] == [DocBytes(8, 4), DocBytes(8, 4)]
 
 
+def test_a_read_only_run_writes_neither_the_doc_nor_the_client_files(tmp_path: Path) -> None:
+    from format_docs.check_run import check_and_measure
+    from format_docs.client_files import ClientFiles
+
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(DOC, encoding="utf-8")
+    before = doc.read_bytes()
+    client_files = tmp_path / "client-files.json"
+    pending = check_docs.PendingDocs(ClientFiles(), client_files, flush_seconds=0, is_read_only=True)
+
+    client = Client(1784, lambda name: ROW_FILE if name == "test.bss" else None)
+    pending.add([check_and_measure(doc, {"test_bss.md": [("test.bss", "Rows")]}, client)], 1784)
+    pending.flush_if_due()
+    pending.flush()
+
+    assert doc.read_bytes() == before
+    assert not client_files.exists() and not pending.has_new_client_files
+
+
 def test_a_client_checked_before_is_walked_again_only_while_its_bytes_are_missing(tmp_path: Path) -> None:
     from format_docs.check_run import check_and_measure, check_doc_file
     from format_docs.client_files import DocBytes

@@ -122,7 +122,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         _warn_parser_without_doc()
     rows = index_rows(DOCUMENTED.read_text(encoding="utf-8"))
     pool = _pool(args, rows, len(docs))
-    pending = PendingDocs(read_client_files(CLIENT_FILES), CLIENT_FILES)
+    pending = PendingDocs(read_client_files(CLIENT_FILES), CLIENT_FILES, is_read_only=args.no_write)
     is_stopped = False
     try:
         is_stopped = _check_clients(docs, rows, _each_client(args, len(docs)), args, pool, pending)
@@ -142,10 +142,14 @@ class PendingDocs:
     Each client's changes are only collected; `flush` merges a doc's changes in one go and writes
     it, also when the run stops, so a stopped run loses at most `FLUSH_SECONDS` of clients, which the
     next run reads again. Merging per client parsed and rewrote every doc's Versions on one core
-    between clients, which held up the workers.
+    between clients, which held up the workers. With `is_read_only` (`--no-write`) nothing is written:
+    another run may be writing the same files.
     """
 
-    def __init__(self, client_files: ClientFiles, client_files_path: Path, flush_seconds: float = FLUSH_SECONDS) -> None:
+    def __init__(
+        self, client_files: ClientFiles, client_files_path: Path, flush_seconds: float = FLUSH_SECONDS, *, is_read_only: bool = False
+    ) -> None:
+        self._is_read_only = is_read_only
         self.has_new_client_files = False
         self._client_files = client_files
         self._client_files_path = client_files_path
@@ -177,6 +181,8 @@ class PendingDocs:
             self.flush()
 
     def flush(self) -> None:
+        if self._is_read_only:
+            return
         for doc, updates in self._updates.items():
             write_doc(doc, apply_updates(doc.read_text(encoding="utf-8"), updates))
         self._updates.clear()
@@ -339,7 +345,7 @@ def _arguments(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--client", type=int, help="The client number of --paz-folder, when its .meta does not hold it")
     parser.add_argument("--from", dest="first", type=int, help=f"With --versions {ALL}: start at this client number and go on to older ones, to resume a stopped run")
     parser.add_argument("--to", dest="last", type=int, help=f"With --versions {ALL}: stop after this client number, the oldest one checked")
-    parser.add_argument("--no-write", action="store_true", help="Report which layout fits; leave Versions as they are")
+    parser.add_argument("--no-write", action="store_true", help="Report which layout fits; leave Versions and client-files.json as they are")
     parser.add_argument(
         "--recheck", action="store_true", help="Read the clients again that a doc's Versions already list against the same layouts"
     )

@@ -4,10 +4,11 @@ from __future__ import annotations
 import struct
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from format_docs import check_doc, check_run, read_layouts
+from format_docs import check_doc, check_run, doc_fit, read_layouts
 from format_docs.check_run import Client, Status, UnreadableFile, check_doc_file
 from format_docs.doc_fit import fit_layouts
 from format_docs.doc_index import doc_files, index_rows
@@ -23,7 +24,7 @@ from format_docs.versions import (
     render_rows,
     write_rows,
 )
-from format_docs.walk_model import LayoutFit, LayoutMiss, Unwalkable
+from format_docs.walk_model import FileFit, LayoutFit, LayoutMiss, Unwalkable
 
 VERSIONS = (
     "## Versions\n\n"
@@ -195,6 +196,49 @@ def test_a_structure_sized_by_its_offset_file_reads_rest_and_end_rows() -> None:
 
     assert isinstance(fit, LayoutFit)
     assert fit.files[0].rows["Payload"].smallest == 6 and fit.files[0].rows["Payload"].largest == 9
+
+
+OFFSETS = _table("`testoffset.dbss`", ("+0x00", "u32", "count"), ("+0x04", "Offset Row[count]", "rows"))
+OFFSET_ROW = _table("Offset Row (8 bytes)", ("+0x00", "u32", "data_offset"), ("+0x04", "u32", "data_size"))
+PAYLOADS = _table("File Layout", ("+0x00", "u32", "count"), ("+0x04", "Payload[count]", "payloads"))
+PAYLOAD_HEADING = "Payload (variable: 8 bytes, size from `testoffset.dbss`)"
+
+
+def test_a_garbage_count_stops_at_the_end_of_its_sized_structure() -> None:
+    payload = _table(PAYLOAD_HEADING, ("+0x00", "u32", "part_count"), ("+0x04", "Part[part_count]", "parts"))
+    part = _table("Part (4 bytes)", ("+0x00", "u32", "value"))
+    # The first payload holds one part but counts 1,000, and the second one is long enough to feed them all.
+    data = struct.pack("<I", 2) + struct.pack("<II", 1000, 7) + struct.pack("<I", 2000) + bytes(4 * 2000)
+    offset_file = struct.pack("<I", 2) + struct.pack("<II", 4, 8) + struct.pack("<II", 12, 8004)
+
+    misses = _fit(_doc(PAYLOADS, payload, part, OFFSETS, OFFSET_ROW), {"test.bss": data, "testoffset.dbss": offset_file})
+
+    assert isinstance(misses, tuple)
+    assert (misses[0].error.structure, misses[0].error.offset) == ("Part", 12)
+
+
+@pytest.mark.parametrize(("older_row", "walks"), [("", 1), (OFFSET_ROW.replace("data_size", "payload_size"), 2)])
+def test_an_offset_file_is_walked_again_only_by_a_layout_that_changes_it(
+    older_row: str, walks: int, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    newest = _table(PAYLOAD_HEADING, ("+0x00", "u32", "key"), ("+0x04", "u8 = 9", "flag"), ("+0x05", "bytes[rest]", "unknown_05"))
+    older = _table(PAYLOAD_HEADING, ("+0x00", "u32", "key"), ("+0x04", "bytes[rest]", "unknown_04"))
+    layouts = "## Layout 2\n\n" + "\n".join((PAYLOADS, newest, OFFSETS, OFFSET_ROW)) + "\n## Layout 1\n\n" + "\n".join((older, older_row))
+    data = struct.pack("<I", 1) + struct.pack("<II", 5, 0)
+    offset_file = struct.pack("<I", 1) + struct.pack("<II", 4, 8)
+    walked: list[str] = []
+    walk_file = doc_fit.walk_file
+
+    def counted(name: str, *args: Any) -> tuple[FileFit, dict[int, int]]:
+        walked.append(name)
+        return walk_file(name, *args)
+
+    monkeypatch.setattr(doc_fit, "walk_file", counted)
+    fit = _fit(_doc(layouts=layouts), {"test.bss": data, "testoffset.dbss": offset_file})
+
+    assert isinstance(fit, LayoutFit)
+    assert fit.layout == 1 and [file.file for file in fit.files] == ["test.bss", "testoffset.dbss"]
+    assert walked.count("testoffset.dbss") == walks
 
 
 def test_an_older_layout_fits_when_the_newest_does_not() -> None:

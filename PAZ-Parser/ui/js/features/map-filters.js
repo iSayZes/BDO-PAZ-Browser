@@ -1,5 +1,6 @@
 "use strict";
 
+import { element } from "../core/dom.js";
 import { iconSvg } from "../core/icons.js";
 import { t } from "../core/i18n.js";
 
@@ -38,7 +39,8 @@ const FILTER_LAYERS = [
     apply: (app) => app._drawMapPins(),
   },
 ];
-// Cards: id (storage key), title, whether its rows start on, `rows(app)`
+// Cards: id (storage key), title, whether its rows start on, `isLoaded(app)`
+// false while its data is on the way (the card shows a spinner), `rows(app)`
 // listing {key, label, count, icon}, optional `options(app)` listing toggles
 // of the same shape shown under the rows (the eye and the badge leave them
 // out), `shown(app)` the count of things the filters let through, and the
@@ -48,10 +50,20 @@ const FILTER_GROUPS = [
     id: "nodes",
     title: "map.filters.nodes",
     defaultOn: true,
+    isLoaded: (app) => Boolean(app._mapNodes?.isLoaded),
     rows: (app) => app._mapNodeFilterRows(),
     options: (app) => app._mapNodeFilterOptions(),
     shown: (app) => app._mapNodeShownCount(),
     apply: (app) => app._applyMapNodeFilter(),
+  },
+  {
+    id: "knowledge",
+    title: "map.filters.knowledge",
+    defaultOn: false,
+    isLoaded: (app) => Boolean(app._mapKnowledge?.isLoaded),
+    rows: (app) => app._mapKnowledgeFilterRows(),
+    shown: (app) => app._mapKnowledgeShownCount(),
+    apply: (app) => app._onMapKnowledgeFilter(),
   },
 ];
 // Storage key of the chips, next to the cards' ids; the Filters card's id for collapsing.
@@ -78,13 +90,6 @@ export function countBy(items, key) {
   const counts = new Map();
   items.forEach((item) => counts.set(item[key], (counts.get(item[key]) ?? 0) + 1));
   return counts;
-}
-
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
 }
 
 export const mapFilterMethods = {
@@ -179,6 +184,8 @@ export const mapFilterMethods = {
     groups.replaceChildren(this._mapLayerCard(), ...FILTER_GROUPS.map((group) => this._mapFilterCard(group)));
     this._mapFilterSignature = this._mapFilterSignatureNow();
     document.getElementById("map-filters-search").value = this._mapFilterState().search;
+    // It turns off the rows it can see, so it waits for all of them.
+    document.getElementById("map-filters-hide-all").disabled = !FILTER_GROUPS.every((group) => group.isLoaded(this));
     this._showMapFiltersOpen();
   },
 
@@ -233,6 +240,7 @@ export const mapFilterMethods = {
   // a collapse button, then its rows in a two-column grid and its options
   // under them.
   _mapFilterCard(group) {
+    if (!group.isLoaded(this)) return this._mapFilterLoadingCard(group);
     const rows = group.rows(this);
     const body = element("div", "map-filter-card-body");
     const grid = element("div", "map-filter-grid");
@@ -262,6 +270,18 @@ export const mapFilterMethods = {
       this._mapFiltersChanged([group]);
     });
     head.append(eye);
+    return this._mapFilterCardFrame(group.id, head, body);
+  },
+
+  // A card whose rows are still on the way: its title and a spinner.
+  _mapFilterLoadingCard(group) {
+    const head = element("div", "map-filter-card-head");
+    head.append(element("span", "map-filter-card-title", t(group.title)));
+    const body = element("div", "map-filter-loading");
+    body.setAttribute("role", "status");
+    const spinner = element("span", "loading-spinner");
+    spinner.setAttribute("aria-hidden", "true");
+    body.append(spinner, element("span", "", t("preview.loading")));
     return this._mapFilterCardFrame(group.id, head, body);
   },
 

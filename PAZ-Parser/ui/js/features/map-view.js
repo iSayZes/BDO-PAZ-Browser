@@ -185,6 +185,7 @@ export const mapViewMethods = {
     this._leafletMap = map;
     this._mapIconUrl = state.iconUrl;
     this._addMapNodeLayer(map);
+    this._addMapKnowledgeLayer(map);
     this._mapPinLayer = L.layerGroup().addTo(map);
     this._mapPinMarkers = new Map();
     this._loadMapLayers();
@@ -193,15 +194,21 @@ export const mapViewMethods = {
   // The saved filters and the icons first: the nodes and pins draw with them.
   async _loadMapLayers() {
     await this._loadMapFilter();
-    // Open or collapsed as saved while the nodes load, their counts after.
-    if (this._leafletMap) this._renderMapFilters();
+    const showFilters = () => {
+      if (this._leafletMap) this._renderMapFilters();
+    };
+    // Open or collapsed as saved, with a spinner per card until its data is in.
+    showFilters();
     try {
       this._mapIcons = await window.pywebview.api.get_map_icons();
     } catch {
       // Without icons every pin is a dot or an arrow, and there are no nodes.
     }
-    await Promise.all([this._loadMapNodes(), this._loadMapPins()]);
-    if (this._leafletMap) this._renderMapFilters();
+    await Promise.all([
+      this._loadMapNodes().then(showFilters),
+      this._loadMapPins().then(showFilters),
+      this._loadMapKnowledge().then(showFilters),
+    ]);
   },
 
   // Best effort. A push can draw pins before the icons are in, so the
@@ -223,6 +230,7 @@ export const mapViewMethods = {
     this._leafletMap.remove();
     this._leafletMap = null;
     this._mapNodes = null;
+    this._mapKnowledge = null;
     this._mapPinLayer = null;
     this._mapPinMarkers = null;
     // The next map may be another client's, with icons of its own.

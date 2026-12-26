@@ -12,11 +12,11 @@
   <body>
     <header id="toolbar">
       <div class="brand"><svg class="icon" aria-hidden="true"><use href="#icon-archive"></use></svg><span>PAZ Browser</span></div>
-      <!-- views.js switches between Files and Map; the others stay disabled until they exist. -->
+      <!-- views.js switches between Files, Map and Knowledge; the others stay disabled until they exist. -->
       <nav id="view-rail" data-i18n-aria-label="views.label" aria-label="Views">
           <button class="view-tab" disabled data-i18n-title="views.items" title="Items" data-i18n-aria-label="views.items" aria-label="Items"><svg class="icon" aria-hidden="true"><use href="#icon-items"></use></svg></button>
           <button class="view-tab" disabled data-i18n-title="views.quests" title="Quests" data-i18n-aria-label="views.quests" aria-label="Quests"><svg class="icon" aria-hidden="true"><use href="#icon-quests"></use></svg></button>
-          <button class="view-tab" disabled data-i18n-title="views.knowledge" title="Knowledge" data-i18n-aria-label="views.knowledge" aria-label="Knowledge"><svg class="icon" aria-hidden="true"><use href="#icon-knowledge"></use></svg></button>
+          <button class="view-tab" data-view="knowledge" onclick="app.switchView('knowledge')" data-i18n-title="views.knowledge" title="Knowledge" data-i18n-aria-label="views.knowledge" aria-label="Knowledge"><svg class="icon" aria-hidden="true"><use href="#icon-knowledge"></use></svg></button>
           <button class="view-tab" disabled data-i18n-title="views.npcs" title="NPCs" data-i18n-aria-label="views.npcs" aria-label="NPCs"><svg class="icon" aria-hidden="true"><use href="#icon-npcs"></use></svg></button>
           <button class="view-tab" disabled data-i18n-title="views.recipes" title="Recipes" data-i18n-aria-label="views.recipes" aria-label="Recipes"><svg class="icon" aria-hidden="true"><use href="#icon-recipes"></use></svg></button>
           <button class="view-tab" data-view="map" onclick="app.switchView('map')" data-i18n-title="views.map" title="Map" data-i18n-aria-label="views.map" aria-label="Map"><svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></button>
@@ -147,10 +147,32 @@
             </button>
           </div>
           <div id="map-filters-panel" class="map-filters-panel" hidden>
-            <button class="map-filters-hide-all" type="button" onclick="app.hideAllMapFilters()" data-i18n="map.filters.hideAll">Hide All</button>
+            <button id="map-filters-hide-all" class="map-filters-hide-all" type="button" onclick="app.hideAllMapFilters()" data-i18n="map.filters.hideAll">Hide All</button>
             <div id="map-filters-groups"></div>
           </div>
         </aside>
+      </section>
+
+      <!-- The Knowledge view: totals and filters, the theme tree, then the selected card (knowledge-view.js). -->
+      <section id="knowledge-view" data-i18n-aria-label="views.knowledge" aria-label="Knowledge" hidden>
+        <div id="knowledge-message" class="placeholder knowledge-message" hidden></div>
+        <div id="knowledge-panes" class="knowledge-panes" hidden>
+          <aside class="knowledge-sidebar">
+            <label class="input-box">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input id="knowledge-search" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="knowledge.search" data-i18n-aria-label="knowledge.search" placeholder="Name or card ID…" aria-label="Name or card ID…" oninput="app.onKnowledgeSearch(this.value)" />
+            </label>
+            <label class="knowledge-filter"><input id="knowledge-only-missing" type="checkbox" onchange="app.onKnowledgeFilter()" /><span data-i18n="knowledge.onlyMissing">Only missing</span><span id="knowledge-missing-count" class="knowledge-bar-count"></span></label>
+            <label class="knowledge-filter"><input id="knowledge-only-positioned" type="checkbox" onchange="app.onKnowledgeFilter()" /><span data-i18n="knowledge.onlyPositioned">Only with a position</span><span id="knowledge-positioned-count" class="knowledge-bar-count"></span></label>
+            <div id="knowledge-totals" class="knowledge-totals"></div>
+            <div id="knowledge-roots" class="knowledge-roots"></div>
+            <div id="knowledge-others" class="knowledge-note" hidden></div>
+            <button class="with-icon" onclick="app.importKnowledge()" data-i18n-title="knowledge.importHint" title="Add the learned cards of a progress file. None is removed."><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span data-i18n="knowledge.import">Import Progress</span></button>
+            <div id="knowledge-notice" class="knowledge-note" role="status" hidden></div>
+          </aside>
+          <div id="knowledge-tree" class="knowledge-tree"></div>
+          <aside id="knowledge-detail" class="knowledge-detail"></aside>
+        </div>
       </section>
     </div>
 

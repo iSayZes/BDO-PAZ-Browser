@@ -42,7 +42,8 @@
       "markers": "Marcadores",
       "links": "Conexiones",
       "toggleGroup": "Mostrar u ocultar todo",
-      "collapse": "Contraer o expandir"
+      "collapse": "Contraer o expandir",
+      "knowledge": "Conocimientos"
     },
     "nodeKinds": {
       "node": "Nodo normal",
@@ -65,6 +66,69 @@
     "pinTypes": {
       "player": "Jugador",
       "marker": "Marcador"
+    },
+    "knowledge": {
+      "missing": "Sin aprender",
+      "learned": "Aprendidos",
+      "open": "Abrir en Conocimientos",
+      "npc": "PNJ: {name} ({id})",
+      "origin": {
+        "client": "Del cliente"
+      }
+    }
+  },
+  "knowledge": {
+    "noFolder": "Abre una carpeta PAZ para ver los conocimientos.",
+    "loading": "Cargando…",
+    "loadFailed": "No se pudieron cargar los conocimientos: {message}",
+    "noThemes": "Este cliente no tiene tablas de conocimientos que la aplicación pueda leer.",
+    "search": "Nombre o ID de carta…",
+    "onlyMissing": "Solo los que faltan",
+    "onlyPositioned": "Solo con posición",
+    "learnedTotal": "Aprendidos",
+    "energyTotal": "Energía",
+    "energy": "{earned} / {total} Energía",
+    "notInClient": "{count} cartas aprendidas no están en este cliente.",
+    "import": "Importar progreso",
+    "importHint": "Añade las cartas aprendidas de un archivo de progreso. No se quita ninguna.",
+    "imported": "Importado: {known} de {total} ID de carta están en este cliente.",
+    "importFailed": "Error al importar: {message}",
+    "noMatches": "Ningún conocimiento coincide.",
+    "toggleAll": "Alternar todo",
+    "learned": "Aprendido",
+    "learnedLabel": "Aprendido: {name}",
+    "selectCard": "Selecciona una carta para ver sus detalles.",
+    "openBdocodex": "Abrir en bdocodex",
+    "openInFiles": "Abrir en Archivos",
+    "description": "Descripción",
+    "obtain": "Conseguir",
+    "learnedFrom": "Aprendido de",
+    "learnedFromItems": "Aprendido de objetos",
+    "interest": "Interés",
+    "favor": "Afinidad",
+    "combo": "Combo",
+    "position": "Posición",
+    "cardId": "ID de conocimiento",
+    "source": "Fuente: {file}",
+    "showOnMap": "Mostrar en el mapa",
+    "dialogs": "Lo dan los PNJ",
+    "condition": {
+      "notExplored": "Sin explorar: {name}",
+      "learned": "Aprendido: {name}",
+      "notLearned": "Sin aprender: {name}",
+      "amity": "Afinidad con {name} superior a {count}",
+      "level": "Nivel superior a {count}",
+      "questDone": "Misión completada: {name}",
+      "questActive": "Misión en curso: {name}",
+      "items": "Al menos {count} × {name}",
+      "equipped": "Equipado: {name}",
+      "riding": "Montando: {name}",
+      "class": "Clase: {name}",
+      "questNotDone": "Misión sin completar: {name}",
+      "questNotActive": "Misión no activa: {name}",
+      "objectiveDone": "Paso de misión hecho: {name}",
+      "objectiveNotDone": "Paso de misión pendiente: {name}",
+      "notClass": "Cualquier clase excepto {name}"
     }
   },
   "sidebar": {
@@ -383,7 +447,10 @@
     "invalidSearchPattern": "Patrón de búsqueda no válido",
     "noFilesMatchExtensions": "Ningún archivo coincide con las extensiones elegidas",
     "unknownCache": "Caché desconocida: {id}",
+    "notKnowledgeProgress": "El archivo no contiene una lista de ID de conocimiento",
+    "knowledgeNotSaved": "No se pudieron guardar los conocimientos aprendidos",
     "withLog": "{message} (detalles en {path})",
+    "notJson": "{name} no es un archivo JSON válido",
     "noLogFile": "Todavía no hay archivo de registro: {path}"
   },
   "locWarning": {

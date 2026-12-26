@@ -174,6 +174,7 @@ export const settingsMethods = {
     applyTranslations();
     this.checkLocWarning();
     const languageChanged = language !== this._savedLanguage;
+    if (languageChanged) this._resetKnowledgeView();
     if (this._selectedPath) {
       await this._reselectAfterSettings(languageChanged ? result.loc_file : undefined);
     }

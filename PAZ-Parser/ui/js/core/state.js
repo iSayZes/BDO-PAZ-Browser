@@ -53,4 +53,27 @@ export const app = {
   // the config when the first map opens.
   _mapNodes: null,
   _mapFilter: null,
+  // The knowledge dots and the selected card's markers (map-knowledge.js), and
+  // the spots the map still has to move to, or null.
+  _mapKnowledge: null,
+  _knowledgeFocusSpots: null,
+  // Knowledge view (knowledge-view.js): {roots, themesById, cardsById, learned,
+  // stats} once read, and a counter that drops a late get_knowledge() answer.
+  _knowledge: null,
+  // The running or finished read, shared with the map, and whether the view shows it.
+  _knowledgeLoad: null,
+  _isKnowledgeDrawn: false,
+  _knowledgeSeq: 0,
+  _knowledgeQuery: "",
+  _knowledgeSearchTimer: null,
+  // The last save, which the next one waits for.
+  _knowledgeSaves: null,
+  // Ids of the themes opened by hand, and {node, depth, row, body} of each
+  // theme on the page (knowledge-tree.js).
+  _knowledgeOpen: new Set(),
+  _knowledgeShown: new Map(),
+  _knowledgeIconObserver: null,
+  // The selected card, and a counter that drops a late get_knowledge_card() answer.
+  _knowledgeCardId: null,
+  _knowledgeCardSeq: 0,
 };

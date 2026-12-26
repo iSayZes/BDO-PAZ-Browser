@@ -42,7 +42,8 @@
       "markers": "Метки",
       "links": "Связи",
       "toggleGroup": "Показать или скрыть все",
-      "collapse": "Свернуть или развернуть"
+      "collapse": "Свернуть или развернуть",
+      "knowledge": "Знания"
     },
     "nodeKinds": {
       "node": "Обычный узел",
@@ -65,6 +66,69 @@
     "pinTypes": {
       "player": "Игрок",
       "marker": "Метка"
+    },
+    "knowledge": {
+      "missing": "Не изучено",
+      "learned": "Изучено",
+      "open": "Открыть в знаниях",
+      "npc": "NPC: {name} ({id})",
+      "origin": {
+        "client": "Из клиента"
+      }
+    }
+  },
+  "knowledge": {
+    "noFolder": "Откройте папку PAZ, чтобы увидеть знания.",
+    "loading": "Загрузка…",
+    "loadFailed": "Не удалось загрузить знания: {message}",
+    "noThemes": "В этом клиенте нет таблиц знаний, которые приложение может прочитать.",
+    "search": "Название или ID карты…",
+    "onlyMissing": "Только недостающие",
+    "onlyPositioned": "Только с позицией",
+    "learnedTotal": "Изучено",
+    "energyTotal": "Энергия",
+    "energy": "{earned} / {total} Энергия",
+    "notInClient": "Изученных карт, которых нет в этом клиенте: {count}.",
+    "import": "Импорт прогресса",
+    "importHint": "Добавляет изученные карты из файла прогресса. Ни одна не удаляется.",
+    "imported": "Импортировано: в этом клиенте есть {known} из {total} ID карт.",
+    "importFailed": "Ошибка импорта: {message}",
+    "noMatches": "Знания не найдены.",
+    "toggleAll": "Переключить все",
+    "learned": "Изучено",
+    "learnedLabel": "Изучено: {name}",
+    "selectCard": "Выберите карту, чтобы увидеть подробности.",
+    "openBdocodex": "Открыть на bdocodex",
+    "openInFiles": "Открыть в файлах",
+    "description": "Описание",
+    "obtain": "Получение",
+    "learnedFrom": "Источник знания",
+    "learnedFromItems": "Источник знания (предметы)",
+    "interest": "Интерес",
+    "favor": "Дружба",
+    "combo": "Комбо",
+    "position": "Позиция",
+    "cardId": "ID знания",
+    "source": "Источник: {file}",
+    "showOnMap": "Показать на карте",
+    "dialogs": "Дают NPC",
+    "condition": {
+      "notExplored": "Не исследовано: {name}",
+      "learned": "Изучено: {name}",
+      "notLearned": "Не изучено: {name}",
+      "amity": "Дружба с {name} выше {count}",
+      "level": "Уровень выше {count}",
+      "questDone": "Задание выполнено: {name}",
+      "questActive": "Задание выполняется: {name}",
+      "items": "Не менее {count} × {name}",
+      "equipped": "Надето: {name}",
+      "riding": "Верхом: {name}",
+      "class": "Класс: {name}",
+      "questNotDone": "Задание не выполнено: {name}",
+      "questNotActive": "Задание не выполняется: {name}",
+      "objectiveDone": "Этап задания выполнен: {name}",
+      "objectiveNotDone": "Этап задания не выполнен: {name}",
+      "notClass": "Любой класс, кроме {name}"
     }
   },
   "sidebar": {
@@ -383,7 +447,10 @@
     "invalidSearchPattern": "Недопустимый шаблон поиска",
     "noFilesMatchExtensions": "Нет файлов с выбранными расширениями",
     "unknownCache": "Неизвестный кэш: {id}",
+    "notKnowledgeProgress": "В файле нет списка ID знаний",
+    "knowledgeNotSaved": "Не удалось сохранить изученные знания",
     "withLog": "{message} (подробности в {path})",
+    "notJson": "{name} не является корректным файлом JSON",
     "noLogFile": "Файла журнала пока нет: {path}"
   },
   "locWarning": {

@@ -8,6 +8,7 @@
 const VIEWS = {
   files: { panes: ["sidebar", "v-divider", "right-panel", "extract-row"], settingsTab: "files" },
   map: { panes: ["map-view"], onShow: "_showMapView", settingsTab: "map" },
+  knowledge: { panes: ["knowledge-view"], onShow: "_showKnowledgeView" },
 };
 
 const ALL_PANES = [...new Set(Object.values(VIEWS).flatMap((view) => view.panes))];

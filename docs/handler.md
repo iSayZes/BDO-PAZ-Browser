@@ -1406,6 +1406,9 @@ IDs (`LookupValue`).
 | `KNOWLEDGE_CHARACTERS` | `characterstatic.dbss`, `characterstaticoffset.dbss` | character IDs (tuple) |
 | `KNOWLEDGE_LEARNING_CHARACTERS` | `knowledgelearning.dbss`, `knowledgelearningoffset.dbss` | character IDs (tuple) |
 | `KNOWLEDGE_LEARNING_ITEMS` | `knowledgelearning.dbss`, `knowledgelearningoffset.dbss` | item IDs (tuple) |
+| `KNOWLEDGE_DIALOGS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | dialog keys (tuple) |
+| `KNOWLEDGE_DIALOG_CONDITIONS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | conditions, one per line |
+| `DIALOG_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `detail_dialogoffset.dbss` | flat `(x, z, ...)` (tuple) |
 | `CHARACTER_AI_SCRIPT` | `characterstatic.dbss`, `characterstaticoffset.dbss` | `.ai` file stem |
 | `CHARACTER_NAME_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean name |
 | `CHARACTER_TITLE_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean title |
@@ -1738,6 +1741,28 @@ The core reads both in `map_nodes.py`; `build_map_node_index()` and
 every link is listed under both its ends; `map_nodes.py` keeps the links
 between two map nodes for the Map view's link lines. It is built by
 `build_node_link_index()` in `_bwp/waypoint/worldmap.py`.
+
+The `KNOWLEDGE_THEME*` and `KNOWLEDGE_CARD*` kinds hold the Knowledge view's
+tree, which the core builds in `knowledge_tree.py`. `KNOWLEDGE_THEME` maps a
+[mentaltheme.dbss](file-formats/dbss/mentaltheme_dbss.md) theme to
+`(parent_id, increase_wp, need_count, increase_wp_2, need_count_2)`, and
+`KNOWLEDGE_THEME_ENTRIES` and `KNOWLEDGE_THEME_CHILDREN` to its card IDs and
+child theme IDs in stored order. `KNOWLEDGE_CARD_ICON` and
+`KNOWLEDGE_CARD_POSITION` hold the icon path and the whole-cm `(x, y, z)` of a
+[mentalcard.dbss](file-formats/dbss/mentalcard_dbss.md) card, without an entry
+for a card that has none. `KNOWLEDGE_THEME_NAME_KR` and
+`KNOWLEDGE_CARD_NAME_KR` are the Korean fallbacks for LOC types 9 and 34. They
+are built in `_dbss/mentaltheme/indexes.py` and `_dbss/mentalcard/indexes.py`.
+
+`KNOWLEDGE_DIALOGS` maps a card to the key of the dialog of each option whose
+action gives it (`Pushknowledge(3284,0);`), and `KNOWLEDGE_DIALOG_CONDITIONS`
+to the conditions of the same options in the same order. Both are built in
+`_dbss/detail_dialog/knowledge.py`. `DIALOG_SPAWN` maps a dialog key to the
+whole-cm x and z of each spawn of its NPC with that dialog, built in
+`_common/region_spawns.py`. The core's `knowledge_sources.py` joins the three
+with `KNOWLEDGE_CARD_POSITION` and `KNOWLEDGE_CHARACTERS` into the spots of a
+card on the Map view and the NPCs that give it. Spots within 1 m of each other
+count as one.
 
 `TELEPORT_BUFFS` maps a [teleport.dbss](file-formats/dbss/teleport_dbss.md) point
 to the effect type 23 buffs that go there, and `TELEPORT_BUFF_NAME_KR` maps

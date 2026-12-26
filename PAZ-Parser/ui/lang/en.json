@@ -42,7 +42,8 @@
       "markers": "Markers",
       "links": "Links",
       "toggleGroup": "Show or hide all",
-      "collapse": "Collapse or expand"
+      "collapse": "Collapse or expand",
+      "knowledge": "Knowledge"
     },
     "nodeKinds": {
       "node": "Normal Node",
@@ -65,6 +66,69 @@
     "pinTypes": {
       "player": "Player",
       "marker": "Marker"
+    },
+    "knowledge": {
+      "missing": "Missing",
+      "learned": "Learned",
+      "open": "Open in Knowledge",
+      "npc": "NPC: {name} ({id})",
+      "origin": {
+        "client": "From client"
+      }
+    }
+  },
+  "knowledge": {
+    "noFolder": "Open a PAZ folder to see the knowledge.",
+    "loading": "Loading…",
+    "loadFailed": "Could not load the knowledge: {message}",
+    "noThemes": "This client has no knowledge tables the app can read.",
+    "search": "Name or card ID…",
+    "onlyMissing": "Only missing",
+    "onlyPositioned": "Only with a position",
+    "learnedTotal": "Learned",
+    "energyTotal": "Energy",
+    "energy": "{earned} / {total} Energy",
+    "notInClient": "{count} learned cards are not in this client.",
+    "import": "Import Progress",
+    "importHint": "Add the learned cards of a progress file. None is removed.",
+    "imported": "Imported: {known} of {total} card IDs are in this client.",
+    "importFailed": "Import failed: {message}",
+    "noMatches": "No knowledge matches.",
+    "toggleAll": "Toggle All",
+    "learned": "Learned",
+    "learnedLabel": "Learned: {name}",
+    "selectCard": "Select a card to see its details.",
+    "openBdocodex": "Open on bdocodex",
+    "openInFiles": "Open in Files",
+    "description": "Description",
+    "obtain": "Obtain",
+    "learnedFrom": "Learned From",
+    "learnedFromItems": "Learned From Items",
+    "interest": "Interest",
+    "favor": "Favor",
+    "combo": "Combo",
+    "position": "Position",
+    "cardId": "Knowledge ID",
+    "source": "Source: {file}",
+    "showOnMap": "Show on Map",
+    "dialogs": "Given by NPCs",
+    "condition": {
+      "notExplored": "Not explored: {name}",
+      "learned": "Learned: {name}",
+      "notLearned": "Not learned: {name}",
+      "amity": "Amity with {name} above {count}",
+      "level": "Level above {count}",
+      "questDone": "Quest completed: {name}",
+      "questActive": "Quest in progress: {name}",
+      "items": "At least {count} × {name}",
+      "equipped": "Equipped: {name}",
+      "riding": "Riding: {name}",
+      "class": "Class: {name}",
+      "questNotDone": "Quest not completed: {name}",
+      "questNotActive": "Quest not in progress: {name}",
+      "objectiveDone": "Quest step done: {name}",
+      "objectiveNotDone": "Quest step not done: {name}",
+      "notClass": "Any class except {name}"
     }
   },
   "sidebar": {
@@ -383,7 +447,10 @@
     "invalidSearchPattern": "Invalid search pattern",
     "noFilesMatchExtensions": "No files match the selected extensions",
     "unknownCache": "Unknown cache: {id}",
+    "notKnowledgeProgress": "The file holds no list of knowledge card IDs",
+    "knowledgeNotSaved": "Could not save the learned knowledge",
     "withLog": "{message} (details in {path})",
+    "notJson": "{name} is not a valid JSON file",
     "noLogFile": "There is no log file yet: {path}"
   },
   "locWarning": {

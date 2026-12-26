@@ -42,7 +42,8 @@
       "markers": "표시",
       "links": "연결",
       "toggleGroup": "모두 보기/숨기기",
-      "collapse": "접기/펼치기"
+      "collapse": "접기/펼치기",
+      "knowledge": "지식"
     },
     "nodeKinds": {
       "node": "일반 거점",
@@ -65,6 +66,69 @@
     "pinTypes": {
       "player": "플레이어",
       "marker": "표시"
+    },
+    "knowledge": {
+      "missing": "미획득",
+      "learned": "획득",
+      "open": "지식에서 열기",
+      "npc": "NPC: {name} ({id})",
+      "origin": {
+        "client": "클라이언트"
+      }
+    }
+  },
+  "knowledge": {
+    "noFolder": "지식을 보려면 PAZ 폴더를 여세요.",
+    "loading": "불러오는 중…",
+    "loadFailed": "지식을 불러오지 못했습니다: {message}",
+    "noThemes": "이 클라이언트에는 앱이 읽을 수 있는 지식 테이블이 없습니다.",
+    "search": "이름 또는 지식 ID…",
+    "onlyMissing": "미획득만",
+    "onlyPositioned": "위치가 있는 것만",
+    "learnedTotal": "획득",
+    "energyTotal": "기운",
+    "energy": "기운 {earned} / {total}",
+    "notInClient": "획득한 지식 {count}개는 이 클라이언트에 없습니다.",
+    "import": "진행 상황 가져오기",
+    "importHint": "진행 상황 파일의 획득한 지식을 추가합니다. 제거되는 지식은 없습니다.",
+    "imported": "가져옴: 지식 ID {total}개 중 {known}개가 이 클라이언트에 있습니다.",
+    "importFailed": "가져오기 실패: {message}",
+    "noMatches": "일치하는 지식이 없습니다.",
+    "toggleAll": "모두 전환",
+    "learned": "획득",
+    "learnedLabel": "획득: {name}",
+    "selectCard": "지식을 선택하면 상세 정보가 표시됩니다.",
+    "openBdocodex": "bdocodex에서 열기",
+    "openInFiles": "파일에서 열기",
+    "description": "설명",
+    "obtain": "획득 방법",
+    "learnedFrom": "획득처",
+    "learnedFromItems": "획득처 (아이템)",
+    "interest": "관심도",
+    "favor": "친밀도",
+    "combo": "연계",
+    "position": "위치",
+    "cardId": "지식 ID",
+    "source": "출처: {file}",
+    "showOnMap": "월드맵에서 보기",
+    "dialogs": "지식을 주는 NPC",
+    "condition": {
+      "notExplored": "미탐험: {name}",
+      "learned": "획득: {name}",
+      "notLearned": "미획득: {name}",
+      "amity": "{name} 친밀도 {count} 초과",
+      "level": "레벨 {count} 초과",
+      "questDone": "의뢰 완료: {name}",
+      "questActive": "의뢰 진행 중: {name}",
+      "items": "{name} {count}개 이상",
+      "equipped": "착용: {name}",
+      "riding": "탑승: {name}",
+      "class": "클래스: {name}",
+      "questNotDone": "의뢰 미완료: {name}",
+      "questNotActive": "의뢰 진행 중 아님: {name}",
+      "objectiveDone": "의뢰 목표 완료: {name}",
+      "objectiveNotDone": "의뢰 목표 미완료: {name}",
+      "notClass": "{name} 제외 모든 클래스"
     }
   },
   "sidebar": {
@@ -383,7 +447,10 @@
     "invalidSearchPattern": "잘못된 검색 패턴",
     "noFilesMatchExtensions": "선택한 확장자와 일치하는 파일이 없습니다",
     "unknownCache": "알 수 없는 캐시: {id}",
+    "notKnowledgeProgress": "파일에 지식 ID 목록이 없습니다",
+    "knowledgeNotSaved": "획득한 지식을 저장하지 못했습니다",
     "withLog": "{message} (자세한 내용: {path})",
+    "notJson": "{name}은(는) 올바른 JSON 파일이 아닙니다",
     "noLogFile": "아직 로그 파일이 없습니다: {path}"
   },
   "locWarning": {

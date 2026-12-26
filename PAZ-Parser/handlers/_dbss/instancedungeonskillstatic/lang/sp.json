@@ -1,13 +1,15 @@
 {
   "offsetColumns": {
-    "key": "Clave",
+    "skillKey": "Clave de habilidad",
     "dataOffset": "Desplazamiento de datos",
     "size": "Tamaño"
   },
   "columns": {
-    "key": "Clave"
+    "skillNo": "N.º de habilidad",
+    "skill": "Habilidad",
+    "description": "Descripción"
   },
   "meta": {
-    "count": "{count} entradas de habilidad"
+    "count": "{count} descripciones de habilidad"
   }
 }

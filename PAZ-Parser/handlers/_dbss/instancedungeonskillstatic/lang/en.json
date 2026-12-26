@@ -1,13 +1,15 @@
 {
   "offsetColumns": {
-    "key": "Key",
+    "skillKey": "Skill Key",
     "dataOffset": "Data Offset",
     "size": "Size"
   },
   "columns": {
-    "key": "Key"
+    "skillNo": "Skill No.",
+    "skill": "Skill",
+    "description": "Description"
   },
   "meta": {
-    "count": "{count} skill records"
+    "count": "{count} skill descriptions"
   }
 }

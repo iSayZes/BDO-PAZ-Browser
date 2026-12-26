@@ -16,10 +16,17 @@ from tests.framework import (
     run_case,
 )
 
-from _dbss.instancedungeonskillstatic.parser import FILE_NAME, OFFSET_FILE, parse_instancedungeonskillstatic_records
+from _common.skill import skill_key
+from _dbss.instancedungeonskillstatic.parser import (
+    FILE_NAME,
+    LAYOUTS,
+    OFFSET_FILE,
+    RecordLayout,
+    parse_instancedungeonskillstatic_records,
+)
 
-# Client 3473 ships both files as a count of 0; the Layout 1 tests below build
-# client 1784 records from the doc.
+# Clients from 2243 on ship both files as a count of 0; the tests below build
+# older records from the doc.
 
 
 def _case(name: str, required_keys: list[str]) -> HandlerCase:
@@ -36,8 +43,8 @@ def _case(name: str, required_keys: list[str]) -> HandlerCase:
 
 
 CASES = {
-    FILE_NAME: _case(FILE_NAME, ["key", "unknown_04", "unknown_04_00"]),
-    OFFSET_FILE: _case(OFFSET_FILE, ["key", "offset", "size"]),
+    FILE_NAME: _case(FILE_NAME, ["skill_key", "skill_no", "skill_level", "skill", "description_kr", "description", "text_no"]),
+    OFFSET_FILE: _case(OFFSET_FILE, ["skill_key", "offset", "size"]),
 }
 _RESULTS: dict[str, HandlerResult] = {}
 
@@ -56,27 +63,45 @@ def test_instancedungeonskillstatic_dbss(name: str, spec: Any) -> None:
     _result(name).check(spec)
 
 
-def _record(key: int, text: str) -> bytes:
-    """A Skill Static Record: the key, the str16 text and the u32 after it."""
+def _record(skill_key: int, text: str, layout: RecordLayout = LAYOUTS[0]) -> bytes:
+    """A Skill Static Record as the doc writes `layout`: the key, the str16 text and the u32 after it."""
     encoded = text.encode("utf-16-le")
-    return struct.pack("<IQ", key, len(encoded) // 2) + encoded + struct.pack("<I", 0)
+    return (
+        (struct.pack("<I", skill_key) if layout.has_skill_key else b"")
+        + struct.pack("<Q", len(encoded) // 2)
+        + encoded
+        + (struct.pack("<I", 0) if layout.has_text_no else b"")
+    )
 
 
 def _table(*records: bytes) -> bytes:
     return struct.pack("<I", len(records)) + b"".join(records)
 
 
-# Key 0x44AD0001 reads as two u16: 1, then 17581 (client 1784).
-_KEY = 0x44AD0001
+_KEY = skill_key(17581, 1)
 _TEXT = "<PAColor0xffe9bd23>바운드<PAOldColor>"
 
 
-def test_layout_1_records_read_back() -> None:
-    records = parse_instancedungeonskillstatic_records(_table(_record(_KEY, _TEXT), _record(_KEY + 1, "")))
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout_{layout.number}")
+def test_records_read_back_in_each_layout(layout: RecordLayout) -> None:
+    first, second = _record(_KEY, _TEXT, layout), _record(_KEY + 1, "", layout)
+    lead = 4 if layout.has_skill_key else 0
+    index = struct.pack(
+        "<I6I", 2, _KEY, 4 + lead, len(first) - lead, _KEY + 1, 4 + len(first) + lead, len(second) - lead
+    )
+    text_no = 0 if layout.has_text_no else None
+
+    records = parse_instancedungeonskillstatic_records(_table(first, second), index)
+
     assert records == [
-        {"key": _KEY, "unknown_04": _TEXT, "unknown_04_00": 0},
-        {"key": _KEY + 1, "unknown_04": "", "unknown_04_00": 0},
+        {"skill_key": _KEY, "description_kr": _TEXT, "text_no": text_no},
+        {"skill_key": _KEY + 1, "description_kr": "", "text_no": text_no},
     ]
+
+
+def test_a_record_without_a_stored_key_needs_the_index() -> None:
+    (record,) = parse_instancedungeonskillstatic_records(_table(_record(_KEY, _TEXT, LAYOUTS[-1])))
+    assert record["skill_key"] is None
 
 
 @pytest.mark.parametrize(

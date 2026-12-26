@@ -3,11 +3,18 @@
     PABR | 97 x Class Row | u32 skill_entry_count | skill_entry_count x Skill Entry
     | string table | u32 table_start | u32 0
     Class Row: 20 x (u64 skill_key_count | skill_key_count x u32 skill_key)
-    Skill Entry: u16 skill_no | u16 unknown_02 | u32 unknown_04 | unknown_04 x u8 unknown_08
+    Skill Entry: u16 skill_no | u16 skill_level | u32 unknown_04 | unknown_04 x u8 unknown_08
 
-The file stores no class row count. Each layout has its own: 97 in Layout 3
+The file stores no class row count. Each layout has its own: 97 in Layout 5
 (client 3381 on, the row count of `skillquickslotinfo.bss` too), 87 in
-Layout 2 (clients 2250 to 3373) and 82 in Layout 1 (clients 1598 to 2243).
+Layout 4 (clients 2250 to 3373), 82 in Layout 3 (clients 1598 to 2243) and 41
+in Layout 2 (clients 1250 to 1594) and Layout 1 (clients 1173 to 1246). Layout
+1 also has a list of descriptions after the entries, which later clients keep
+in `instancedungeonskillstatic.dbss`:
+
+    u32 description_count | description_count x
+    (u16 skill_no | u16 skill_level | u32 description_kr_ref)
+
 The file is read with the first layout, in client order, whose entries end
 where the string table starts. Client 3482 ships every list empty and no
 entries. Layouts in docs/file-formats/bss/instancedungeonskillinfo_bss.md.
@@ -16,10 +23,11 @@ entries. Layouts in docs/file-formats/bss/instancedungeonskillinfo_bss.md.
 from __future__ import annotations
 
 import struct
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 
 from _common.client_versions import ClientRange, parse_with_layouts
-from _common.pabr_strings import check_rows_end, checked_string_table_start
+from _common.pabr_strings import check_rows_end, checked_string_table_start, read_string_table, string_at
 from _common.record_reader import RecordReader
 
 
@@ -29,6 +37,8 @@ LIST_COUNT = 20
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
 _ENTRY_HEAD = struct.Struct("<HHI")
+# skill_no, skill_level, description_kr_ref
+_DESCRIPTION = struct.Struct("<HHI")
 # Right after the PABR magic: the file has no row count.
 _ROWS_AT = 4
 
@@ -42,13 +52,16 @@ class ClassRowLayout:
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    has_descriptions: bool = False
 
 
 # Newest first. The count grows with the class types of the client.
 LAYOUTS = (
-    ClassRowLayout(3, 97, (ClientRange(3381),)),
-    ClassRowLayout(2, 87, (ClientRange(2250, 3373),)),
-    ClassRowLayout(1, 82, (ClientRange(1598, 2243),)),
+    ClassRowLayout(5, 97, (ClientRange(3381),)),
+    ClassRowLayout(4, 87, (ClientRange(2250, 3373),)),
+    ClassRowLayout(3, 82, (ClientRange(1598, 2243),)),
+    ClassRowLayout(2, 41, (ClientRange(1250, 1594),)),
+    ClassRowLayout(1, 41, (ClientRange(1173, 1246),), has_descriptions=True),
 )
 
 
@@ -62,7 +75,7 @@ class SkillList:
 @dataclass(frozen=True)
 class SkillEntry:
     skill_no: int
-    unknown_02: int
+    skill_level: int
     unknown_08: tuple[int, ...]
 
 
@@ -71,6 +84,8 @@ class InstanceDungeonSkills:
     # The lists that hold keys, class row by class row.
     lists: tuple[SkillList, ...]
     entries: tuple[SkillEntry, ...]
+    # Korean quick slot description by skill number, in Layout 1 only.
+    descriptions_kr: Mapping[int, str] = field(default_factory=dict)
 
 
 def _read_keys(reader: RecordReader, what: str) -> tuple[int, ...]:
@@ -81,10 +96,19 @@ def _read_keys(reader: RecordReader, what: str) -> tuple[int, ...]:
 
 
 def _read_entry(reader: RecordReader) -> SkillEntry:
-    skill_no, unknown_02, value_count = reader.unpack(_ENTRY_HEAD)
+    skill_no, skill_level, value_count = reader.unpack(_ENTRY_HEAD)
     if value_count > reader.remaining():
         raise ValueError(f"{FILE_NAME} skill {skill_no} value count {value_count:,} runs past the rows")
-    return SkillEntry(skill_no, unknown_02, tuple(reader.unpack(struct.Struct(f"<{value_count}B"))))
+    return SkillEntry(skill_no, skill_level, tuple(reader.unpack(struct.Struct(f"<{value_count}B"))))
+
+
+def _read_descriptions(data: bytes, reader: RecordReader) -> dict[int, str]:
+    (count,) = reader.unpack(_U32)
+    if count * _DESCRIPTION.size > reader.remaining():
+        raise ValueError(f"{FILE_NAME} description count {count:,} runs past the rows")
+    strings = read_string_table(data)
+    rows = [reader.unpack(_DESCRIPTION) for _ in range(count)]
+    return {skill_no: string_at(strings, ref) for skill_no, _skill_level, ref in rows}
 
 
 def _parse(data: bytes, rows_end: int, layout: ClassRowLayout) -> InstanceDungeonSkills:
@@ -97,8 +121,9 @@ def _parse(data: bytes, rows_end: int, layout: ClassRowLayout) -> InstanceDungeo
                 lists.append(SkillList(class_type, list_index, keys))
     (entry_count,) = reader.unpack(_U32)
     entries = tuple(_read_entry(reader) for _ in range(entry_count))
+    descriptions_kr = _read_descriptions(data, reader) if layout.has_descriptions else {}
     check_rows_end(data, reader.pos, f"{FILE_NAME} skill entries")
-    return InstanceDungeonSkills(tuple(lists), entries)
+    return InstanceDungeonSkills(tuple(lists), entries, descriptions_kr)
 
 
 def parse_instancedungeonskillinfo(data: bytes) -> InstanceDungeonSkills:

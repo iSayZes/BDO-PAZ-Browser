@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -20,11 +21,11 @@ from tests.framework import (
 )
 
 from _common.pabr_offset import parse_pabr_u8_offset_rows
-from _dbss.vehicleskill.parser import parse_vehicleskill_records
+from _dbss.vehicleskill.parser import LAYOUTS, RecordLayout, parse_vehicleskill_records
 
 
 _OFFSET_FILE = "vehicleskilloffset.dbss"
-# u8 unknown_00, then the u32 count.
+# u8 max_key_plus_one, then the u32 count.
 _COUNT_OFFSET = 1
 _ICON_FOLDER = "ui_texture/icon/new_icon/04_pc_skill/06_riding_skill/"
 
@@ -62,7 +63,7 @@ CASE = HandlerCase(
                 "unknown_contents_group_key_hashes_00",
                 "condition_desc",
                 "vehicle_skill_lock",
-                "unknown_condition_desc_01",
+                "text_no",
                 "skill_order",
                 "need_life_level_for_auto_skill",
             ],
@@ -148,6 +149,43 @@ def test_contents_groups_resolve_to_keys(vehicleskill_result: HandlerResult) -> 
 
 
 def test_bytes_after_the_last_record_raise() -> None:
-    # unknown_00, a count of 0, then one stray byte.
+    # max_key_plus_one, a count of 0, then one stray byte.
     with pytest.raises(ValueError, match="bytes follow record 0"):
         parse_vehicleskill_records(bytes(5) + b"\x00")
+
+
+def _str16(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+def _record(key: int, layout: RecordLayout) -> bytes:
+    """One record as the doc writes `layout`; each u32 after the lock holds its position, from 1."""
+    texts = ["F", "설명", *(["{KeyBind:Dash}"] if layout.has_console_desc else []), ""]
+    return (
+        struct.pack("<B", key)
+        + _str16("돌진")
+        + struct.pack("<IIQIB", 30000, 15000, 4350, 0, 1)
+        + b"".join(_str16(text) for text in ("a.dds", *texts))
+        + struct.pack("<BII", 0, 1, 1612107767)
+        + _str16("")
+        + _str16("")
+        + struct.pack("<B", 1)
+        + struct.pack(f"<{len(layout.tail_fields)}I", *range(1, len(layout.tail_fields) + 1))
+    )
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout_{layout.number}")
+def test_each_layout_reads_its_fields_and_leaves_the_rest_none(layout: RecordLayout) -> None:
+    # Keys 9 and 1, out of order and with a gap, as the files up to client 1364 have them.
+    keys = (9, 1)
+    header = struct.pack("<BI", max(keys) + 1, len(keys)) if layout.has_header else b""
+
+    records = parse_vehicleskill_records(header + b"".join(_record(key, layout) for key in keys))
+
+    assert [record["key"] for record in records] == list(keys)
+    first = records[0]
+    assert (first["name_kr"], first["base_price"], first["vehicle_skill_lock"]) == ("돌진", 4350, 1)
+    assert first["console_desc_kr"] == ("{KeyBind:Dash}" if layout.has_console_desc else None)
+    for field in ("text_no", "skill_order", "need_life_level_for_auto_skill"):
+        expected = layout.tail_fields.index(field) + 1 if field in layout.tail_fields else None
+        assert first[field] == expected, field

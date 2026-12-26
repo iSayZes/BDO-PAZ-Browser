@@ -1,13 +1,15 @@
 {
   "offsetColumns": {
-    "key": "키",
+    "skillKey": "기술 키",
     "dataOffset": "데이터 오프셋",
     "size": "크기"
   },
   "columns": {
-    "key": "키"
+    "skillNo": "기술 번호",
+    "skill": "기술",
+    "description": "설명"
   },
   "meta": {
-    "count": "기술 항목 {count}개"
+    "count": "기술 설명 {count}개"
   }
 }

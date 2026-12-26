@@ -52,7 +52,7 @@ CASE = HandlerCase(
     loc_fields=["skill", "classes"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["skill_key", "skill_no", "level", "skill", "kind", "kind_label", "class_mask", "classes"]),
+        SchemaTest(required_keys=["skill_key", "skill_no", "skill_level", "skill", "kind", "kind_label", "class_mask", "classes"]),
         DeclaredCountTest(declared=_both_counts),
         RangeTest(col="kind", min_val=ACTIVE_KIND, max_val=PASSIVE_KIND),
         TargetTest(
@@ -85,7 +85,7 @@ def test_privateskill_bss(spec: Any, privateskill_result: HandlerResult) -> None
 
 def test_every_key_is_level_1_and_in_one_list(privateskill_result: HandlerResult) -> None:
     records = privateskill_result.records
-    assert {r["level"] for r in records} == {1}
+    assert {r["skill_level"] for r in records} == {1}
     assert len({r["skill_key"] for r in records}) == len(records)
 
 

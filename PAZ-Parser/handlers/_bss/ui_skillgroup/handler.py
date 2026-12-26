@@ -40,6 +40,7 @@ def _cell_dict(
     tab_names: Mapping[int, str],
     group_keys: Mapping[int, tuple[int, ...]],
     column_labels: Mapping[str, str],
+    root_skill_group_no: int | None,
 ) -> dict:
     keys = group_keys.get(cell.group_no, ())
     # The group's first rank names the skill window entry.
@@ -48,8 +49,9 @@ def _cell_dict(
     return {
         "class_type": grid.class_type,
         "class": grid_class_name,
+        "root_skill_group_no": root_skill_group_no,
         "subgroup": cell.subgroup,
-        "tab": tab_names.get(cell.subgroup, str(cell.subgroup)),
+        "tab": tab_names.get(cell.subgroup, str(cell.subgroup)) if cell.subgroup is not None else _EMPTY,
         "card_column": column_index,
         "card_column_label": column_labels.get(str(column_index), str(column_index)),
         "row": cell.row,
@@ -73,7 +75,7 @@ def _group_keys(companions: dict[str, bytes]) -> dict[int, tuple[int, ...]]:
 
 def _game_order(record: dict) -> tuple[int, int, int, int, int]:
     # The skill window: sections by subgroup, then card columns, then cells.
-    return (record["class_type"], record["subgroup"], record["card_column"], record["row"], record["column"])
+    return (record["class_type"], record["subgroup"] or 0, record["card_column"], record["row"], record["column"])
 
 
 class UiSkillGroupBssHandler(PreviewHandler):
@@ -118,9 +120,11 @@ class UiSkillGroupBssHandler(PreviewHandler):
         records: list[dict] = []
         for grid in window.grids:
             grid_class_name = class_name(grid.class_type)
+            has_root_group = grid.class_type < len(window.root_skill_group_nos)
+            root_group_no = window.root_skill_group_nos[grid.class_type] if has_root_group else None
             tab_names = _tab_names(window.tabs.get(grid.class_type, ()), key_hashes)
             records.extend(
-                _cell_dict(grid, cell, grid_class_name, tab_names, group_keys, column_labels)
+                _cell_dict(grid, cell, grid_class_name, tab_names, group_keys, column_labels, root_group_no)
                 for cell in grid.cells
             )
         return sorted(records, key=_game_order)

@@ -1,13 +1,15 @@
 {
   "offsetColumns": {
-    "key": "Ключ",
+    "skillKey": "Ключ навыка",
     "dataOffset": "Смещение данных",
     "size": "Размер"
   },
   "columns": {
-    "key": "Ключ"
+    "skillNo": "№ навыка",
+    "skill": "Навык",
+    "description": "Описание"
   },
   "meta": {
-    "count": "Записей навыков: {count}"
+    "count": "Описаний навыков: {count}"
   }
 }

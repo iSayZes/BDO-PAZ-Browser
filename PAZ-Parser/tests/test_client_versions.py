@@ -85,6 +85,7 @@ from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
+from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
 from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
 from _bss.worldmaphousedecostaticstatusmanager.parser import LAYOUTS as WORLDMAPHOUSEDECOSTATICSTATUSMANAGER_LAYOUTS
@@ -106,6 +107,7 @@ from _dbss.characterspawntype.parser import LAYOUTS as CHARACTERSPAWNTYPE_LAYOUT
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
 from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
 from _dbss.collectresourcename.parser import LAYOUTS as COLLECTRESOURCENAME_LAYOUTS
+from _dbss.commandtooltip.parser import LAYOUTS as COMMANDTOOLTIP_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
 from _dbss.displayexchangeitemnpc.parser import LAYOUTS as DISPLAYEXCHANGEITEMNPC_LAYOUTS
 from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_LAYOUTS
@@ -128,6 +130,7 @@ from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
 from _dbss.houseworking.parser import LAYOUTS as HOUSEWORKING_LAYOUTS
 from _dbss.innstaticstatus.parser import LAYOUTS as INNSTATICSTATUS_LAYOUTS
 from _dbss.instancedungeonpc.parser import LAYOUTS as INSTANCEDUNGEONPC_LAYOUTS
+from _dbss.instancedungeonskillstatic.parser import LAYOUTS as INSTANCEDUNGEONSKILLSTATIC_LAYOUTS
 from _dbss.instancefieldreward.parser import LAYOUTS as INSTANCEFIELDREWARD_LAYOUTS
 from _dbss.instancefieldscript.parser import LAYOUTS as INSTANCEFIELDSCRIPT_LAYOUTS
 from _dbss.interiorrelationpoint.parser import LAYOUTS as INTERIORRELATIONPOINT_LAYOUTS
@@ -168,12 +171,14 @@ from _dbss.servanttransformdata.parser import LAYOUTS as SERVANTTRANSFORMDATA_LA
 from _dbss.servantupgrade.parser import LAYOUTS as SERVANTUPGRADE_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
 from _dbss.skillawakeningability.parser import LAYOUTS as SKILLAWAKENINGABILITY_LAYOUTS
+from _dbss.skillcommand.parser import LAYOUTS as SKILLCOMMAND_LAYOUTS
 from _dbss.skillsimply.parser import LAYOUTS as SKILLSIMPLY_LAYOUTS
 from _dbss.skilltype.parser import LAYOUTS as SKILLTYPE_LAYOUTS
 from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
 from _dbss.specialemployeeinfostaticstatus.parser import LAYOUTS as SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS
 from _dbss.territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
 from _dbss.trainingvehicle.parser import LAYOUTS as TRAININGVEHICLE_LAYOUTS
+from _dbss.vehicleskill.parser import LAYOUTS as VEHICLESKILL_LAYOUTS
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
 from _dbss.weatheractor.parser import LAYOUTS as WEATHERACTOR_LAYOUTS
 from _dbss.worldmapdeco.parser import LAYOUTS as WORLDMAPDECO_LAYOUTS
@@ -245,6 +250,7 @@ _HANDLER_LAYOUTS = {
     "characteraudioradius.dbss": CHARACTERAUDIORADIUS_LAYOUTS,
     "characterobject.dbss": CHARACTEROBJECT_LAYOUTS,
     "collectresourcename.dbss": COLLECTRESOURCENAME_LAYOUTS,
+    "commandtooltip.dbss": COMMANDTOOLTIP_LAYOUTS,
     "employeeclientspawn.dbss": EMPLOYEECLIENTSPAWN_LAYOUTS,
     "employeespawninfo.dbss": EMPLOYEESPAWNINFO_LAYOUTS,
     "floatfishingpoint.dbss": FLOATFISHINGPOINT_LAYOUTS,
@@ -284,6 +290,7 @@ _HANDLER_LAYOUTS = {
     "sessionleveloption.bss": SESSIONLEVELOPTION_LAYOUTS,
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
+    "ui_skillgroup_combat.bss": UI_SKILLGROUP_LAYOUTS,
     "workertradeevent.bss": WORKERTRADE_LAYOUTS,
     "workertradeeventnode.bss": WORKERTRADEEVENTNODE_LAYOUTS,
     "workertradeitem.bss": WORKERTRADE_LAYOUTS,
@@ -356,6 +363,7 @@ _HANDLER_LAYOUTS = {
     "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,
     "servanttransformdata.dbss": SERVANTTRANSFORMDATA_LAYOUTS,
     "servantupgrade.dbss": SERVANTUPGRADE_LAYOUTS,
+    "instancedungeonskillstatic.dbss": INSTANCEDUNGEONSKILLSTATIC_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
     "skillawakeningability.dbss": SKILLAWAKENINGABILITY_LAYOUTS,
     "skillsimply.dbss": SKILLSIMPLY_LAYOUTS,
@@ -364,6 +372,8 @@ _HANDLER_LAYOUTS = {
     "specialemployeeinfostaticstatus.dbss": SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS,
     "supportpointexperience.dbss": SUPPORT_POINT.layouts,
     "trainingvehicle.dbss": TRAININGVEHICLE_LAYOUTS,
+    "skillcommand.dbss": SKILLCOMMAND_LAYOUTS,
+    "vehicleskill.dbss": VEHICLESKILL_LAYOUTS,
     "vehicleskillowner.dbss": VEHICLESKILLOWNER_LAYOUTS,
     "weatheractor.dbss": WEATHERACTOR_LAYOUTS,
     "worldmapdeco.dbss": WORLDMAPDECO_LAYOUTS,

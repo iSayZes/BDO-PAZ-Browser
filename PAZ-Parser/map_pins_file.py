@@ -4,7 +4,8 @@ The file sits in the Data Folder (`app_dirs.map_pins_file`), next to the
 config, and holds {"version": 1, "pins": [pin, ...]} with the fields of the
 map API. Each pin is checked like a new request when the app starts; one that
 fails is skipped with a warning. A file that is not JSON is renamed to
-`map_pins.json.bad` instead of being overwritten by the next save.
+`map_pins.json.bad` instead of being overwritten by the next save. A file that
+can't be opened stays as it is, and nothing is saved over it in that run.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ import os
 from collections.abc import Callable
 from pathlib import Path
 
+from file_retry import retry_while_in_use
 from map_pins import Pin, PinError, parse_pin_request
 
 FILE_VERSION = 1
@@ -26,14 +28,20 @@ class SavedPinsFile:
 
     def __init__(self, path: Callable[[], Path]) -> None:
         self._path = path
+        # The file whose pins could not be read: a write would lose them.
+        self._unread_path: Path | None = None
 
     def load(self) -> tuple[Pin, ...]:
         path = self._path()
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(retry_while_in_use(lambda: path.read_text(encoding="utf-8")))
         except FileNotFoundError:
             return ()
-        except (OSError, ValueError):
+        except OSError:
+            logging.warning("Cannot open the saved map pins in %s, no pin is saved in this run", path, exc_info=True)
+            self._unread_path = path
+            return ()
+        except ValueError:
             logging.warning("Cannot read the saved map pins in %s", path, exc_info=True)
             _set_aside(path)
             return ()
@@ -47,12 +55,15 @@ class SavedPinsFile:
     def write(self, pins: tuple[Pin, ...]) -> None:
         """Replace the file with `pins`. Not fatal: a pin that cannot be saved stays on the map until the app closes."""
         path = self._path()
+        if path == self._unread_path:
+            logging.warning("Map pins not saved, the ones in %s could not be read", path)
+            return
         data = {"version": FILE_VERSION, "pins": [_saved_fields(pin) for pin in pins]}
         temp = path.with_name(f"{path.name}.tmp")
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
             temp.write_text(json.dumps(data, indent=2), encoding="utf-8")
-            os.replace(temp, path)
+            retry_while_in_use(lambda: os.replace(temp, path))
         except OSError:
             logging.warning("Cannot save the map pins to %s", path, exc_info=True)
 

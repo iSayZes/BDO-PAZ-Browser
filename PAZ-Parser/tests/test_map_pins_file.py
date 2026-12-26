@@ -3,8 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
+import file_retry
 from map_pins import Pin, PinRequest, PinStore, parse_pin_request
 from map_pins_file import SavedPinsFile
+from tests.files_in_use import refuse_reads
 
 
 def _store(path: Path) -> PinStore:
@@ -90,3 +94,23 @@ def test_a_file_that_is_not_json_is_set_aside(tmp_path: Path) -> None:
 
     assert store.pins() != ()
     assert (tmp_path / "map_pins.json.bad").read_text(encoding="utf-8") == "{not json"
+
+
+def test_a_file_in_use_is_read_again(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    path = tmp_path / "map_pins.json"
+    saved = _store(path).place(_marker())
+    refuse_reads(monkeypatch, file_retry.FILE_TRIES - 1)
+
+    assert _store(path).pins() == (saved,)
+
+
+def test_a_file_that_cannot_be_opened_keeps_its_pins(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    path = tmp_path / "map_pins.json"
+    saved = _store(path).place(_marker())
+    refuse_reads(monkeypatch, file_retry.FILE_TRIES)
+
+    store = _store(path)
+    store.place(_marker())
+
+    assert _store(path).pins() == (saved,)
+    assert not (tmp_path / "map_pins.json.bad").exists()

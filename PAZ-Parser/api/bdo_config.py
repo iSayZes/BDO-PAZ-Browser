@@ -6,11 +6,11 @@ import json
 import logging
 import os
 import threading
-import time
 from collections.abc import Callable, Collection
 from pathlib import Path
 
 import app_dirs
+from file_retry import retry_while_in_use
 from table_sort import TableSort
 
 from .config_migrations import VERSION_KEY, current_version, migrate, needs_migration
@@ -27,9 +27,6 @@ _TABLE_SORT_KEY = "table_sort"
 # refuses to replace a file another thread has open. Reentrant: a change reads
 # and writes under one hold.
 _config_lock = threading.RLock()
-# Another program (a second app window, a virus scanner) can hold the file for a moment.
-_FILE_TRIES = 5
-_FILE_RETRY_DELAY_S = 0.05
 
 
 def config_file() -> Path:
@@ -56,7 +53,7 @@ def _read_config(path: Path) -> dict:
     """`load_config()` of `path`, but raises OSError when the file is there and can't be opened."""
     with _config_lock:
         try:
-            text = _retry_while_in_use(lambda: path.read_text(encoding="utf-8"))
+            text = retry_while_in_use(lambda: path.read_text(encoding="utf-8"))
         except FileNotFoundError:
             return {}
         return _parse_config(path, text)
@@ -190,23 +187,13 @@ def _update_config(change: Callable[[dict], dict | None]) -> None:
             _write_config(path, {VERSION_KEY: current_version(), **cfg, **updates})
 
 
-def _retry_while_in_use[T](action: Callable[[], T]) -> T:
-    """`action()`, tried again while another program holds the file; raises the last PermissionError."""
-    for _ in range(_FILE_TRIES - 1):
-        try:
-            return action()
-        except PermissionError:
-            time.sleep(_FILE_RETRY_DELAY_S)
-    return action()
-
-
 def _write_config(path: Path, cfg: dict) -> None:
     """Write through a temporary file, so a crash mid-write can't leave half a config."""
     temp = path.with_name(f"{path.name}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         temp.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        _retry_while_in_use(lambda: os.replace(temp, path))
+        retry_while_in_use(lambda: os.replace(temp, path))
     except OSError:
         logging.warning("Could not save the settings to %s", path, exc_info=True)
 

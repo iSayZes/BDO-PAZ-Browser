@@ -378,6 +378,7 @@ PAZ-Parser/
 ├── app_dirs.py             # Data folder: config, its location pointer, cache folder per PAZ folder
 ├── app_version.py          # Exe version and commit from build_info.json; none from source
 ├── bdo_app.py              # Entry point, GUI launch + CLI argument parsing
+├── file_retry.py           # Another try at a settings or pin file that is in use
 ├── bdo_models.py           # Data models (shared by all handlers)
 ├── bdo_preview.py          # Preview handler registry + built-in handlers
 ├── preview_views.py        # Text, image and model view markup, DDS header facts

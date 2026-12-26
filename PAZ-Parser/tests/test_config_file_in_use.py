@@ -9,8 +9,10 @@ from pathlib import Path
 import pytest
 
 import api.bdo_config as bdo_config
+import file_retry
 from api.bdo_config import load_config, save_config, save_table_sort
 from table_sort import TableSort
+from tests.files_in_use import refuse_reads
 
 SAVED = {"config_version": 1, "language": "de", "last_folder": "C:/Paz"}
 
@@ -20,23 +22,8 @@ def config_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     path = tmp_path / "paz_config.json"
     path.write_text(json.dumps(SAVED), encoding="utf-8")
     monkeypatch.setattr(bdo_config, "config_file", lambda: path)
-    monkeypatch.setattr(bdo_config, "_FILE_RETRY_DELAY_S", 0)
+    monkeypatch.setattr(file_retry, "FILE_RETRY_DELAY_S", 0)
     return path
-
-
-def _refuse_reads(monkeypatch: pytest.MonkeyPatch, times: int) -> None:
-    """The next `times` reads of any file fail as they do on a file in use."""
-    read_text = Path.read_text
-    left = times
-
-    def refused(self: Path, *args, **kwargs) -> str:
-        nonlocal left
-        if left > 0:
-            left -= 1
-            raise PermissionError(13, "Permission denied")
-        return read_text(self, *args, **kwargs)
-
-    monkeypatch.setattr(Path, "read_text", refused)
 
 
 def test_threads_keep_each_others_changes(config_file: Path, caplog: pytest.LogCaptureFixture) -> None:
@@ -55,13 +42,13 @@ def test_threads_keep_each_others_changes(config_file: Path, caplog: pytest.LogC
 
 
 def test_read_is_tried_again(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    _refuse_reads(monkeypatch, bdo_config._FILE_TRIES - 1)
+    refuse_reads(monkeypatch, file_retry.FILE_TRIES - 1)
 
     assert load_config() == SAVED
 
 
 def test_save_keeps_the_file_when_it_cannot_be_read(config_file: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    _refuse_reads(monkeypatch, bdo_config._FILE_TRIES)
+    refuse_reads(monkeypatch, file_retry.FILE_TRIES)
 
     save_config({"language": "fr"})
 

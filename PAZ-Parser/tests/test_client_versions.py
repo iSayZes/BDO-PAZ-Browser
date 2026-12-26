@@ -86,6 +86,7 @@ from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.shadowarenaskin.parser import LAYOUTS as SHADOWARENASKIN_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
+from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
@@ -386,6 +387,7 @@ _HANDLER_LAYOUTS = {
     "yachtnpcdiceinfo.dbss": YACHTNPCDICEINFO_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,
     "shadowarenaskin.bss": SHADOWARENASKIN_LAYOUTS,
+    "stringtable.bss": STRINGTABLE_LAYOUTS,
 }
 
 

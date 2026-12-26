@@ -19,7 +19,7 @@ from tests.framework import (
     header_count,
     run_case,
 )
-from .parser import parse_petskill_records
+from .parser import LAYOUTS, SkillLayout, parse_petskill_records
 
 
 # Every pet skill has ten levels; the parser yields one record per level.
@@ -53,6 +53,9 @@ PETSKILL_CASE = HandlerCase(
                 "level",
                 "param_0",
                 "param_1",
+                "first_level",
+                "level_count",
+                "level_count_dup",
                 "unknown_list",
                 "pet_skill_id_match",
                 "skill_type_match",
@@ -87,10 +90,9 @@ PETSKILL_OFFSET_CASE = HandlerCase(
     loc_fields=[],
     internal_path="gamecommondata/binary/petskilloffset.dbss",
     tests=[
-        SchemaTest(required_keys=["pet_skill_id", "data_offset", "data_size", "record_start"]),
+        SchemaTest(required_keys=["pet_skill_id", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count()),
         RangeTest(col="data_size", min_val=189, max_val=190),
-        RangeTest(col="unknown_08", min_val=0, max_val=0),
     ],
 )
 
@@ -123,24 +125,40 @@ def test_petskilloffset_dbss(spec: Any, petskill_offset_result: HandlerResult) -
     petskill_offset_result.check(spec)
 
 
+def test_level_counts_and_first_level_follow_the_entries(petskill_result: HandlerResult) -> None:
+    """The client counts the entries and takes the level of the first one."""
+    levels: dict[int, list[int]] = {}
+    for record in petskill_result.records:
+        levels.setdefault(record["pet_skill_id"], []).append(record["level"])
+
+    for record in petskill_result.records:
+        own = levels[record["pet_skill_id"]]
+        assert (record["first_level"], record["level_count"], record["level_count_dup"]) == (own[0], len(own), len(own))
+
+
+_EMPTY_LIST = struct.pack("<I", 0)
+
+
 def _payload(pet_skill_id: int, levels: int, tail: bytes) -> bytes:
     head = struct.pack("<HBiII", pet_skill_id, 1, 1, levels, levels)
     rows = b"".join(struct.pack("<iBiii", level, 1, level, 5000, 0) for level in range(1, levels + 1))
     return head + rows + tail
 
 
-def _files(payload: bytes, pet_skill_id: int) -> tuple[bytes, bytes]:
-    data = struct.pack("<IH", 1, pet_skill_id) + payload
-    offsets = struct.pack("<IHIHH", 1, pet_skill_id, 6, len(payload), 0)
+def _files(payload: bytes, pet_skill_id: int, *, has_key_prefix: bool = True) -> tuple[bytes, bytes]:
+    prefix = struct.pack("<H", pet_skill_id) if has_key_prefix else b""
+    data = struct.pack("<I", 1) + prefix + payload
+    offsets = struct.pack("<IHII", 1, pet_skill_id, 4 + len(prefix), len(payload))
     return data, offsets
 
 
-def test_payload_without_trailing_list_parses() -> None:
-    # Older clients (1784) end the payload after the last level entry.
-    data, offsets = _files(_payload(7, 3, b""), 7)
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_every_layout_is_read_back(layout: SkillLayout) -> None:
+    tail = _EMPTY_LIST if layout.has_unknown_list else b""
+    data, offsets = _files(_payload(7, 3, tail), 7, has_key_prefix=layout.has_key_prefix)
     records = parse_petskill_records(data, offsets)
     assert [r["level"] for r in records] == [1, 2, 3]
-    assert all(r["unknown_list"] == () for r in records)
+    assert all(r["pet_skill_id_match"] and r["unknown_list"] == () for r in records)
 
 
 def test_payload_with_trailing_list_parses() -> None:
@@ -150,5 +168,5 @@ def test_payload_with_trailing_list_parses() -> None:
 
 def test_payload_with_leftover_bytes_is_rejected() -> None:
     data, offsets = _files(_payload(7, 2, struct.pack("<IBB", 1, 9, 0)), 7)
-    with pytest.raises(ValueError, match="after its levels"):
+    with pytest.raises(ValueError, match="after its last field"):
         parse_petskill_records(data, offsets)

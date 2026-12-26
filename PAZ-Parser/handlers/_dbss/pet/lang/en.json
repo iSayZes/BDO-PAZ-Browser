@@ -11,8 +11,13 @@
     "baseSkill": "Base Skill",
     "lootSkill": "Loot Skill",
     "specialSkill": "Special Skill",
+    "onlyOneAllowed": "Only One Allowed",
     "grade": "Grade",
     "icon": "Icon"
+  },
+  "values": {
+    "yes": "Yes",
+    "no": "No"
   },
   "grades": {
     "5": "Special",

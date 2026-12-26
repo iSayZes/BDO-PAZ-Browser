@@ -11,8 +11,13 @@
     "baseSkill": "Habilidad base",
     "lootSkill": "Habilidad de recoger",
     "specialSkill": "Habilidad especial",
+    "onlyOneAllowed": "Solo una permitida",
     "grade": "Rareza",
     "icon": "Icono"
+  },
+  "values": {
+    "yes": "Sí",
+    "no": "No"
   },
   "grades": {
     "5": "Especial",

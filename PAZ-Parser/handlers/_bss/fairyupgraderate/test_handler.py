@@ -19,6 +19,8 @@ from tests.framework import (
     run_case,
 )
 
+from .parser import parse_fairyupgraderate_records
+
 
 _HEADER_SIZE = 8
 _RECORD_HEADER_SIZE = 9
@@ -63,8 +65,8 @@ CASE = HandlerCase(
                 "item_id",
                 "rate_ppm",
                 "items_for_max",
-                "unknown_0c",
                 "chance_pct",
+                "max_chance_pct",
                 "upgrade",
                 "item_name",
                 "icon_path",
@@ -75,7 +77,6 @@ CASE = HandlerCase(
         RangeTest(col="success_cap_ppm", min_val=_PPM_SCALE, max_val=_PPM_SCALE),
         RangeTest(col="rate_ppm", min_val=1, max_val=_PPM_SCALE),
         RangeTest(col="chance_pct", min_val=0.0, max_val=100.0),
-        RangeTest(col="unknown_0c", min_val=0, max_val=0),
         TargetTest(col="step", value=0, expected={"upgrade": "Faint → Glimmering"}),
         TargetTest(col="step", value=1, expected={"upgrade": "Glimmering → Brilliant"}),
         TargetTest(col="step", value=2, expected={"upgrade": "Brilliant → Radiant"}),
@@ -114,3 +115,28 @@ def test_fairyupgraderate_bss(
     fairyupgraderate_result: HandlerResult,
 ) -> None:
     fairyupgraderate_result.check(spec)
+
+
+def test_rate_per_item_is_the_cap_divided_by_the_item_count(fairyupgraderate_result: HandlerResult) -> None:
+    """The client computes `rate_ppm` as an integer division, so the last item may stay under the cap."""
+    for record in fairyupgraderate_result.records:
+        assert record["rate_ppm"] == record["success_cap_ppm"] // record["items_for_max"], record
+
+
+# One step capped at 30%: 20 items at 1.5% each.
+_CAPPED_RECORD = struct.pack("<IBIIIIq", 1, 0, 300_000, 1, _SWEET_HONEY_WINE, 15_000, 20)
+
+
+@pytest.mark.parametrize("has_pabr", [True, False], ids=["layout 3", "layout 2"])
+def test_a_capped_step_reads_the_chance_from_the_full_scale(has_pabr: bool) -> None:
+    trailer = struct.pack("<III", 0, len(_CAPPED_RECORD) + 4, 0)
+    data = b"PABR" + _CAPPED_RECORD + trailer if has_pabr else _CAPPED_RECORD
+    (record,) = parse_fairyupgraderate_records(data)
+    assert (record["item_id"], record["items_for_max"]) == (_SWEET_HONEY_WINE, 20)
+    assert (record["chance_pct"], record["max_chance_pct"]) == (1.5, 30.0)
+
+
+def test_layout_1_holds_one_rate_per_grade_and_no_items() -> None:
+    records = parse_fairyupgraderate_records(struct.pack("<5I", 4, 1_000_000, 350_000, 200_000, 0))
+    assert [r["max_chance_pct"] for r in records] == [100.0, 35.0, 20.0, 0.0]
+    assert all(r["item_id"] is None and r["chance_pct"] is None for r in records)

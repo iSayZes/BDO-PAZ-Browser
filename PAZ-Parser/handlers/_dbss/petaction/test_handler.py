@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from _common.string_hash import ascii_key_hash
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -39,14 +40,15 @@ PETACTION_CASE = HandlerCase(
                 "icon_path",
                 "record_offset",
                 "record_size",
-                "trailing_zeroes",
+                "action",
+                "action_hash",
+                "desc_kr",
                 "action_id_match",
             ]
         ),
         # The data file has no count; the offset table declares it.
         DeclaredCountTest(declared=header_count(companion=_OFFSET_FILE)),
         RangeTest(col="action_id_match", min_val=True, max_val=True),
-        RangeTest(col="trailing_zeroes", min_val=True, max_val=True),
         # LOC type 19 names every action, so the Korean fallback never shows.
         UserLanguageTest(fields=["action_name"]),
         TargetTest(
@@ -111,6 +113,11 @@ def offset_result(request: Any) -> HandlerResult:
 @pytest.mark.parametrize("spec", PETACTION_CASE.tests, ids=case_id)
 def test_petaction_dbss(spec: Any, petaction_result: HandlerResult) -> None:
     petaction_result.check(spec)
+
+
+def test_action_hash_is_the_hash_of_the_action_text(petaction_result: HandlerResult) -> None:
+    for record in petaction_result.records:
+        assert record["action_hash"] == ascii_key_hash(record["action"]), record
 
 
 @pytest.mark.parametrize("spec", OFFSET_CASE.tests, ids=case_id)

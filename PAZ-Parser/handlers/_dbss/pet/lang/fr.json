@@ -11,8 +11,13 @@
     "baseSkill": "Compétence de base",
     "lootSkill": "Compétence de ramassage",
     "specialSkill": "Compétence spéciale",
+    "onlyOneAllowed": "Un seul autorisé",
     "grade": "Rareté",
     "icon": "Icône"
+  },
+  "values": {
+    "yes": "Oui",
+    "no": "Non"
   },
   "grades": {
     "5": "Spécial",

@@ -41,6 +41,7 @@ from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
 from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
 from _bss.fairyfeedenchantfailcount.parser import LAYOUTS as FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS
+from _bss.fairyupgraderate.parser import LAYOUTS as FAIRYUPGRADERATE_LAYOUTS
 from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.hardcorecharacterstatstaticstatus.parser import LAYOUTS as HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS
 from _bss.hardcorerandomspawncharacterstaticstatusmanager.parser import LAYOUTS as HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS
@@ -160,10 +161,14 @@ from _dbss.npcpersonality.parser import LAYOUTS as NPCPERSONALITY_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
 from _dbss.personalmonster.parser import LAYOUTS as PERSONALMONSTER_LAYOUTS
 from _dbss.personalmonsterposition.parser import LAYOUTS as PERSONALMONSTERPOSITION_LAYOUTS
+from _dbss.pet.grade_parser import LAYOUTS as PETGRADE_LAYOUTS
 from _dbss.pet.parser import PET_LAYOUTS
+from _dbss.petaction.parser import LAYOUTS as PETACTION_LAYOUTS
 from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
+from _dbss.petoldfusion.parser import LAYOUTS as PETOLDFUSION_LAYOUTS
 from _dbss.petpcroom.parser import LAYOUTS as PETPCROOM_LAYOUTS
+from _dbss.petskill.parser import LAYOUTS as PETSKILL_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
 from _dbss.producttool.parser import LAYOUTS as PRODUCTTOOL_LAYOUTS
 from _dbss.quest.layouts import LAYOUTS as QUEST_LAYOUTS
@@ -240,6 +245,7 @@ _HANDLER_LAYOUTS = {
     "experience.bss": EXPERIENCE_LAYOUTS,
     "exploration.bss": EXPLORATION_LAYOUTS,
     "fairyfeedenchantfailcount.bss": FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS,
+    "fairyupgraderate.bss": FAIRYUPGRADERATE_LAYOUTS,
     "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
     "hardcorecharacterstatstaticstatus.bss": HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS,
     "hardcorerandomspawncharacterstaticstatusmanager.bss": HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS,
@@ -357,9 +363,13 @@ _HANDLER_LAYOUTS = {
     "personalmonster.dbss": PERSONALMONSTER_LAYOUTS,
     "personalmonsterposition.dbss": PERSONALMONSTERPOSITION_LAYOUTS,
     "pet.dbss": PET_LAYOUTS,
+    "petaction.dbss": PETACTION_LAYOUTS,
     "petchangelook.dbss": PETCHANGELOOK_LAYOUTS,
     "petexp.dbss": PETEXP_LAYOUTS,
+    "petgrade.dbss": PETGRADE_LAYOUTS,
+    "petoldfusion.dbss": PETOLDFUSION_LAYOUTS,
     "petpcroom.dbss": PETPCROOM_LAYOUTS,
+    "petskill.dbss": PETSKILL_LAYOUTS,
     "plantzone.dbss": PLANTZONE_LAYOUTS,
     "producttool.dbss": PRODUCTTOOL_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,

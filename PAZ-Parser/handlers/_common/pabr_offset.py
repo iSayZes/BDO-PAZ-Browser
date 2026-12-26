@@ -141,3 +141,15 @@ def _parse_rows(data: bytes, count_at: int, row: struct.Struct) -> list[PabrOffs
         PabrOffsetRow(entry_id, offset, size)
         for entry_id, offset, size in row.iter_unpack(data[rows_start:rows_end])
     ]
+
+
+def check_payloads_fill_file(
+    rows: list[PabrOffsetRow], data: bytes, file_name: str, *, header_size: int, prefix_size: int
+) -> None:
+    """Raise ValueError unless a header and the indexed payloads, each after its key prefix, add up to the file.
+
+    Tells apart two layouts that differ only in the header or the key prefix.
+    """
+    expected = header_size + sum(prefix_size + row.size for row in rows)
+    if len(data) != expected:
+        raise ValueError(f"{file_name} is {len(data):,} bytes, {len(rows):,} indexed payloads need {expected:,}")

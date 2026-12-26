@@ -1,7 +1,7 @@
 """Joins from other pet tables into `pet.dbss` and the talent catalog.
 
 `pet.dbss` (with `petoffset.dbss`) keys every pet by `pet_id` and stores the
-fusion key (`variant`, `species`, `unknown_04`, `tier`) and the
+fusion key (`variant`, `species`, `tier`) and the
 `change_look_key` that `petoldfusion.dbss`, `possiblefusionpet.bss` and
 `petchangelook.dbss` key their rows by. Section 2 of `petequipskill.bss`
 names the talents (`base_skill_id`).
@@ -26,8 +26,10 @@ SKILL_CATALOG_FILE = "petequipskill.bss"
 _BASE_SKILL_SECTION = "S2"
 _NAME_SEPARATOR = ", "
 
-# The four fusion key bytes, low byte first: the u32 a fusion table keys by.
-_FUSION_KEY_SHIFTS = (0, 8, 16, 24)
+# The fusion key is `tier * 0x1000000 + species * 0x100 + variant`; the client's
+# loaders cut each part to a byte, so the third byte is never set.
+_SPECIES_SHIFT = 8
+_TIER_SHIFT = 24
 
 K = TypeVar("K", bound=Hashable)
 
@@ -37,19 +39,19 @@ def pet_companion_paths(folder: str) -> list[str]:
     return [f"{folder}/{PET_FILE}", f"{folder}/{PET_OFFSET_FILE}"]
 
 
-def fusion_key(variant: int, species: int, zero: int, tier: int) -> int:
-    """The u32 fusion key of the four key bytes, as the fusion tables store it."""
-    return sum(value << shift for value, shift in zip((variant, species, zero, tier), _FUSION_KEY_SHIFTS))
+def fusion_key(variant: int, species: int, tier: int) -> int:
+    """The u32 fusion key of a variant, species and stored tier, as the fusion tables store it."""
+    return tier << _TIER_SHIFT | species << _SPECIES_SHIFT | variant
 
 
 def fusion_key_text(value: int) -> str:
-    """A fusion key as `0x03012801`: tier, zero byte, species, variant from the left."""
+    """A fusion key as `0x03012801`: tier, unused byte, species, variant from the left."""
     return f"0x{value:08X}"
 
 
 def pet_fusion_key(pet: dict) -> int:
     """The fusion key of a `pet.dbss` record."""
-    return fusion_key(pet["variant"], pet["species"], pet["unknown_04"], pet["tier"])
+    return fusion_key(pet["variant"], pet["species"], pet["tier"])
 
 
 def pet_ids_by(companions: dict[str, bytes], key: Callable[[dict], K]) -> dict[K, list[int]]:

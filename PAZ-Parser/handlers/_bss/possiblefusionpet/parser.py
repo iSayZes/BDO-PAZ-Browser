@@ -2,7 +2,7 @@
 
 No PABR magic and no trailer:
 
-    u32 count | Row[count] (u8 variant | u8 species | u8 unknown_02 | u8 tier | pet_id)
+    u32 count | Row[count] (u8 variant | u8 species | u8 padding_02 | u8 tier | pet_id)
 
 The four key bytes are the fusion key of `pet.dbss`; the rows are sorted by
 it read as a u32. `pet_id` is a u32 in Layout 2 (client 3561 on) and a u16 in
@@ -39,10 +39,10 @@ def parse_possiblefusionpet_records(data: bytes) -> list[dict]:
         {
             "variant": variant,
             "species": species,
-            "unknown_02": unknown_02,
+            "padding_02": padding_02,
             "tier": tier,
             "pet_id": pet_id,
-            "fusion_key": fusion_key(variant, species, unknown_02, tier),
+            "fusion_key": fusion_key(variant, species, tier),
         }
-        for variant, species, unknown_02, tier, pet_id in rows
+        for variant, species, padding_02, tier, pet_id in rows
     ]

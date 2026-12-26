@@ -14,12 +14,8 @@ from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column
 from _dbss.petskill.parser import parse_petskill_records
 from _dbss.petskill.skill_type import pet_skill_type_name, pet_skill_types
 from .joins import SKILL_CATALOG_FILE, base_skill_names
-from .parser import (
-    parse_pet_records,
-    parse_petgrade_records_with_offsets,
-    parse_petgradeoffset_records,
-    parse_petoffset_records,
-)
+from .grade_parser import parse_petgrade_records_with_offsets, parse_petgradeoffset_records
+from .parser import parse_pet_records, parse_petoffset_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -145,6 +141,7 @@ class PetDbssHandler(PreviewHandler):
             Column(cols["baseSkill"], sort_key="base_skill_name"),
             Column(cols["lootSkill"], sort_key="loot_skill_name"),
             Column(cols["specialSkill"], sort_key="race_skill_name"),
+            Column(cols["onlyOneAllowed"], sort_key="can_summon_several"),
             Column(cols["grade"], sort_key="grade"),
         ]
 
@@ -201,6 +198,7 @@ class PetDbssHandler(PreviewHandler):
         meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records), species_count=species_count)
         if with_grade:
             meta += handler_text(self.lang, _LANG_DIR, "meta.withGrade", with_grade=with_grade)
+        values = load_handler_strings(self.lang, _LANG_DIR)["values"]
         rows = [
             [
                 e(r["pet_id"]),
@@ -215,6 +213,7 @@ class PetDbssHandler(PreviewHandler):
                 e(r["base_skill_name"]),
                 e(r["loot_skill_name"]),
                 e(r["race_skill_name"]),
+                e(values["no"] if r["can_summon_several"] else values["yes"]),
                 e(r["grade_name"] or "-"),
             ]
             for r in slice_

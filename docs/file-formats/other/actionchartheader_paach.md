@@ -17,9 +17,9 @@ for every action chart, so the client can read them without loading the
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                      | Bytes   | Records     | Row bytes                 |
-| ------ | -------------- | ------------------------- | ------- | ----------- | ------------------------- |
-| 1      | 1784 and later | `actionchartheader.paach` | 392,665 | 8,153 Entry | 7 to 2,507, 48 on average |
+| Layout | Clients       | File                      | Bytes   | Records     | Row bytes                 |
+| ------ | ------------- | ------------------------- | ------- | ----------- | ------------------------- |
+| 1      | 837 and later | `actionchartheader.paach` | 392,665 | 8,153 Entry | 7 to 2,507, 48 on average |
 
 | Layout | File                      | Known            | Unknown           |
 | ------ | ------------------------- | ---------------- | ----------------- |
@@ -32,10 +32,30 @@ Every client the doc check read, and the layout its files fit.
 | 3561   | Layout 1 | `c8d4818193aa`  |
 | 3537   | Layout 1 | `c8d4818193aa`  |
 | 3483   | Layout 1 | `c8d4818193aa`  |
+| 3482   | Layout 1 | `c8d4818193aa`  |
+| 3356   | Layout 1 | `c8d4818193aa`  |
 | 3258   | Layout 1 | `c8d4818193aa`  |
+| 3229   | Layout 1 | `c8d4818193aa`  |
+| 3086   | Layout 1 | `c8d4818193aa`  |
+| 2935   | Layout 1 | `c8d4818193aa`  |
 | 2919   | Layout 1 | `c8d4818193aa`  |
+| 2794   | Layout 1 | `c8d4818193aa`  |
+| 2657   | Layout 1 | `c8d4818193aa`  |
+| 2545   | Layout 1 | `c8d4818193aa`  |
+| 2438   | Layout 1 | `c8d4818193aa`  |
 | 2335   | Layout 1 | `c8d4818193aa`  |
+| 2324   | Layout 1 | `c8d4818193aa`  |
+| 2218   | Layout 1 | `c8d4818193aa`  |
+| 2134   | Layout 1 | `c8d4818193aa`  |
+| 2005   | Layout 1 | `c8d4818193aa`  |
+| 1897   | Layout 1 | `c8d4818193aa`  |
+| 1790   | Layout 1 | `c8d4818193aa`  |
 | 1784   | Layout 1 | `c8d4818193aa`  |
+| 1774   | Layout 1 | `c8d4818193aa`  |
+| 1509   | Layout 1 | `c8d4818193aa`  |
+| 1335   | Layout 1 | `c8d4818193aa`  |
+| 1137   | Layout 1 | `c8d4818193aa`  |
+| 837    | Layout 1 | `c8d4818193aa`  |
 | 771    | No file  | `c8d4818193aa`  |
 | 760    | No file  | `c8d4818193aa`  |
 | 748    | No file  | `c8d4818193aa`  |

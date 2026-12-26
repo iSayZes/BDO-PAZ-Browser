@@ -178,12 +178,6 @@
   height: 34px;
   background: var(--color-surface);
 }
-.map-filters-toggle {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-}
 .map-filters-toggle[aria-expanded="false"] .icon {
   transform: rotate(180deg);
 }
@@ -241,6 +235,13 @@
   border: 0;
   background: transparent;
   color: var(--color-text-2);
+}
+/* After .map-filter-icon-button, whose size, border and background it replaces. */
+.map-filters-toggle {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
 }
 .map-filter-card-head .map-filter-icon-button:first-of-type {
   margin-left: auto;

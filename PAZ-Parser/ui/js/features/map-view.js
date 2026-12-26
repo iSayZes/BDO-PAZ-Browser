@@ -193,6 +193,8 @@ export const mapViewMethods = {
   // The saved filters and the icons first: the nodes and pins draw with them.
   async _loadMapLayers() {
     await this._loadMapFilter();
+    // Open or collapsed as saved while the nodes load, their counts after.
+    if (this._leafletMap) this._renderMapFilters();
     try {
       this._mapIcons = await window.pywebview.api.get_map_icons();
     } catch {

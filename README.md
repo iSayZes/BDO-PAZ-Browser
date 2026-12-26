@@ -49,6 +49,8 @@ To run from source or write handlers, see [Requirements](#requirements).
 
 Format research, doc corrections, in-game checks, UI translations and new handlers are all welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers how to take part, setup, writing a preview handler, the checks to run before a pull request and the project conventions.
 
+Ask questions in [Discussions](../../discussions) and report bugs as an [issue](../../issues/new/choose).
+
 ## Documented Formats
 
 **[Open the format docs wiki: isayzes.github.io/BDO-PAZ-Browser](https://isayzes.github.io/BDO-PAZ-Browser/)**

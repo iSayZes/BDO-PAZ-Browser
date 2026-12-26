@@ -6,7 +6,8 @@
   "columns": {
     "level": "Stufe",
     "requiredTitles": "Erforderliche Titel",
-    "text": "Text"
+    "text": "Text",
+    "skill": "Talent"
   },
   "meta": {
     "count": "{count} Titeleffekt-Stufen"

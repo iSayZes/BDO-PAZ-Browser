@@ -676,7 +676,17 @@
     "subSpawns": "Other Spawns",
     "carrierCharacter": "Carrier Character",
     "carrierCharacterId": "Carrier Character ID",
-    "carrierPosition": "Carrier Position"
+    "carrierPosition": "Carrier Position",
+    "stageTime": "Time",
+    "zonePosition": "Position",
+    "minRadius": "Min Radius",
+    "maxRadius": "Max Radius",
+    "duelTimeLimit": "Time Limit",
+    "afterTimeReadyState": "Ready State Time",
+    "afterTimePlayState": "Play State Time",
+    "afterTimeDuelState": "Duel State Time",
+    "afterTimeWaitState": "Wait State Time",
+    "gameForceStartTime": "Forced Start Time"
   },
   "meta": {
     "count": "{count} entries",

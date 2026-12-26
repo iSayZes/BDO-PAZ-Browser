@@ -676,7 +676,17 @@
     "subSpawns": "Weitere Spawns",
     "carrierCharacter": "Träger-Charakter",
     "carrierCharacterId": "Träger-Charakter-ID",
-    "carrierPosition": "Trägerposition"
+    "carrierPosition": "Trägerposition",
+    "stageTime": "Zeit",
+    "zonePosition": "Position",
+    "minRadius": "Min. Radius",
+    "maxRadius": "Max. Radius",
+    "duelTimeLimit": "Zeitlimit",
+    "afterTimeReadyState": "Zeit im Bereitschaftszustand",
+    "afterTimePlayState": "Zeit im Spielzustand",
+    "afterTimeDuelState": "Zeit im Duellzustand",
+    "afterTimeWaitState": "Zeit im Wartezustand",
+    "gameForceStartTime": "Zeit bis Zwangsstart"
   },
   "meta": {
     "count": "{count} Einträge",

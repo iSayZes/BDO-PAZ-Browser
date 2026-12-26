@@ -5,7 +5,9 @@
     "title": "Titre",
     "titleRequirements": "Conditions du titre",
     "special": "Spécial",
-    "effect": "Effet"
+    "effect": "Effet",
+    "acquiredExpiration": "Expiration après obtention",
+    "applyExpiration": "Expiration après application"
   },
   "meta": {
     "count": "{count} titres lus"

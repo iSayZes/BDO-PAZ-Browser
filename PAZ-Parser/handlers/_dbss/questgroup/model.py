@@ -17,4 +17,5 @@ class QuestGroupRecord(TypedDict):
     name_kr: str
     quest_count: int
     quests: list[QuestGroupLink]
-    unknown_end: int
+    # The row in a split language file, 0 for none.
+    text_no: int

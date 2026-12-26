@@ -676,7 +676,17 @@
     "subSpawns": "Otras apariciones",
     "carrierCharacter": "Personaje portador",
     "carrierCharacterId": "ID del personaje portador",
-    "carrierPosition": "Posición del portador"
+    "carrierPosition": "Posición del portador",
+    "stageTime": "Tiempo",
+    "zonePosition": "Posición",
+    "minRadius": "Radio mín.",
+    "maxRadius": "Radio máx.",
+    "duelTimeLimit": "Límite de tiempo",
+    "afterTimeReadyState": "Tiempo del estado de preparación",
+    "afterTimePlayState": "Tiempo del estado de juego",
+    "afterTimeDuelState": "Tiempo del estado de duelo",
+    "afterTimeWaitState": "Tiempo del estado de espera",
+    "gameForceStartTime": "Tiempo de inicio forzado"
   },
   "meta": {
     "count": "{count} entradas",

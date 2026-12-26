@@ -62,7 +62,7 @@ _DIALOG_VARIANTS = (TextLists("accept_dialog_texts_kr progress_dialog_texts_kr c
 _NOT_ACCEPT_DIALOG = (Texts("not_accept_dialog_kr"), _ICONS)
 
 _REGION_KEYS = ValueList("region_keys", "H")
-_REPEAT = "unknown_region_keys_00 repeat_time repeat_day"
+_REPEAT = "text_no repeat_time repeat_day"
 
 _HEAD_18 = (
     Fixed("II4B", "quest_category packed_quest_id guide_force is_main_quest guide_auto_erase unknown_q07"),
@@ -91,10 +91,10 @@ _HEAD_7 = (
     Fixed(
         "III3BHI",
         "quest_category select_type packed_quest_id guide_force is_main_quest guide_auto_erase region_key "
-        "unknown_region_keys_00",
+        "text_no",
     ),
 )
-_HEAD_4 = (Fixed("IIBHI", "quest_category packed_quest_id guide_force region_key unknown_region_keys_00"),)
+_HEAD_4 = (Fixed("IIBHI", "quest_category packed_quest_id guide_force region_key text_no"),)
 
 _END_18 = (
     Fixed("IIIBBB", "packed_quest_id_echo quest_region accept_push_item unknown_end_0c is_escort_quest is_hide_quest_count"),
@@ -149,7 +149,7 @@ _LAYOUT_3 = (
     _ICONS,
     Fixed("IBIBIBH", "quest_category is_user_base_quest repeat_time repeat_day packed_quest_id guide_force region_key"),
     ValueList("contents_group_hashes", "I"),
-    Fixed("I", "unknown_region_keys_00"),
+    Fixed("I", "text_no"),
     _REWARDS_188,
     *_BODY,
     Texts("not_accept_dialog_kr"),
@@ -182,7 +182,7 @@ _OLD_REST = (
         "guide_force region_key is_hidden_ui is_main_quest",
     ),
     ValueList("contents_group_hashes", "I"),
-    Fixed("QBIB", "limit_time reset_limit_time unknown_contents_group_hashes_09 is_hide_quest_count"),
+    Fixed("QBIB", "limit_time reset_limit_time text_no is_hide_quest_count"),
 )
 
 _TO_GOAL = (*_LEAD, *_GOAL)

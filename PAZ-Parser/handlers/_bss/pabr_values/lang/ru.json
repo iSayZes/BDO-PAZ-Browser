@@ -676,7 +676,17 @@
     "subSpawns": "Другие точки появления",
     "carrierCharacter": "Персонаж-носитель",
     "carrierCharacterId": "ID персонажа-носителя",
-    "carrierPosition": "Позиция носителя"
+    "carrierPosition": "Позиция носителя",
+    "stageTime": "Время",
+    "zonePosition": "Позиция",
+    "minRadius": "Мин. радиус",
+    "maxRadius": "Макс. радиус",
+    "duelTimeLimit": "Лимит времени",
+    "afterTimeReadyState": "Время подготовки",
+    "afterTimePlayState": "Время игры",
+    "afterTimeDuelState": "Время поединка",
+    "afterTimeWaitState": "Время ожидания",
+    "gameForceStartTime": "Время принуд. старта"
   },
   "meta": {
     "count": "Записей: {count}",

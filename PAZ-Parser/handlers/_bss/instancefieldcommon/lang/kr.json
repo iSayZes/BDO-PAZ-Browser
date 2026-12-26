@@ -5,7 +5,8 @@
     "level": "최소 레벨",
     "quest": "의뢰",
     "questName": "의뢰 이름",
-    "message": "메시지"
+    "message": "메시지",
+    "camoDisabledTypes": "위장 불가 유형"
   },
   "meta": {
     "count": "입장 제한 {count}개"

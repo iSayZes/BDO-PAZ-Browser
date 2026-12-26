@@ -6,7 +6,8 @@
   "columns": {
     "level": "Level",
     "requiredTitles": "Required Titles",
-    "text": "Text"
+    "text": "Text",
+    "skill": "Skill"
   },
   "meta": {
     "count": "{count} title effect tiers"

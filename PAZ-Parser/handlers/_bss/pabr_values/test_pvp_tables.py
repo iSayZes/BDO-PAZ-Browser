@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import struct
+
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 
 from _common.string_hash import ascii_key_hash
@@ -46,8 +49,35 @@ def test_the_lost_region_stages_count_up_from_one() -> None:
 def test_each_lost_region_stage_starts_where_the_last_one_ended() -> None:
     records = _records("arshasetlostregion.bss")
     for earlier, later in zip(records, records[1:]):
-        assert later["unknown_18"] == earlier["unknown_14"]
-        assert later["unknown_14"] < later["unknown_18"]
+        assert later["max_radius"] == earlier["min_radius"]
+        assert later["min_radius"] < later["max_radius"]
+
+
+def test_the_lost_region_keeps_its_centre() -> None:
+    centres = [record["position"] for record in _records("arshasetlostregion.bss")]
+    assert all(centre == centres[0] for centre in centres)
+
+
+def test_a_bare_arsha_debuff_file_reads_the_same_rows() -> None:
+    table = _TABLES["arshadebuff.bss"]
+    rows = struct.pack("<I6I", 2, 0, 0, 0, 330_000, 0, 0)
+    pabr = b"PABR" + rows + struct.pack("<III", 0, 4 + len(rows), 0)
+
+    assert parse_value_table(rows, table) == parse_value_table(pabr, table)
+
+
+def _duel_option_file(*values: int) -> bytes:
+    body = b"PABR" + struct.pack(f"<{len(values)}I", *values)
+    return body + struct.pack("<III", 0, len(body), 0)
+
+
+@pytest.mark.parametrize("client, field", [(1372, "after_time_ready_state"), (1386, "game_start_action_hash")])
+def test_the_client_tells_two_duel_tournament_rows_of_one_size_apart(client: int, field: str) -> None:
+    set_handler_client(client)
+    (record,) = parse_value_table(_duel_option_file(*range(11)), _TABLES["sha_dueltournamentoption.bss"])
+
+    assert ("winner_action_hash" in record) == (client >= 1381)
+    assert record[field] == (7 if client == 1372 else 0)
 
 
 def test_the_duel_tournament_table_has_one_row() -> None:

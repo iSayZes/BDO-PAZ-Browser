@@ -48,6 +48,7 @@ from _bss.hardcorecharacterstatstaticstatus.parser import LAYOUTS as HARDCORECHA
 from _bss.hardcorerandomspawncharacterstaticstatusmanager.parser import LAYOUTS as HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.instancedungeonskillinfo.parser import LAYOUTS as INSTANCEDUNGEONSKILLINFO_LAYOUTS
+from _bss.instancefieldcommon.parser import LAYOUTS as INSTANCEFIELDCOMMON_LAYOUTS
 from _bss.instancefieldmapinfo.parser import LAYOUTS as INSTANCEFIELDMAPINFO_LAYOUTS
 from _bss.instancefieldrank.layouts import LAYOUTS as INSTANCEFIELDRANK_LAYOUTS
 from _bss.intimacyinfo.parser import LAYOUTS as INTIMACYINFO_LAYOUTS
@@ -91,6 +92,7 @@ from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGR
 from _bss.specialenchantitem.parser import LAYOUTS as SPECIALENCHANTITEM_LAYOUTS
 from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
+from _bss.tutorial.parser import LAYOUTS as TUTORIAL_LAYOUTS
 from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
 from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
@@ -190,6 +192,7 @@ from _dbss.skilltype.parser import LAYOUTS as SKILLTYPE_LAYOUTS
 from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
 from _dbss.specialemployeeinfostaticstatus.parser import LAYOUTS as SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS
 from _dbss.territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
+from _dbss.title.parser import LAYOUTS as TITLE_LAYOUTS
 from _dbss.trainingvehicle.parser import LAYOUTS as TRAININGVEHICLE_LAYOUTS
 from _dbss.vehicleskill.parser import LAYOUTS as VEHICLESKILL_LAYOUTS
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
@@ -255,6 +258,7 @@ _HANDLER_LAYOUTS = {
     "hardcorerandomspawncharacterstaticstatusmanager.bss": HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
     "instancedungeonskillinfo.bss": INSTANCEDUNGEONSKILLINFO_LAYOUTS,
+    "instancefieldcommon.bss": INSTANCEFIELDCOMMON_LAYOUTS,
     "instancefieldmapinfo.bss": INSTANCEFIELDMAPINFO_LAYOUTS,
     "instancefieldrank.bss": INSTANCEFIELDRANK_LAYOUTS,
     "intimacyinfo.bss": INTIMACYINFO_LAYOUTS,
@@ -306,6 +310,7 @@ _HANDLER_LAYOUTS = {
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
     "specialenchantitem.bss": SPECIALENCHANTITEM_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
+    "tutorial.bss": TUTORIAL_LAYOUTS,
     "ui_skillgroup_combat.bss": UI_SKILLGROUP_LAYOUTS,
     "workertradeevent.bss": WORKERTRADE_LAYOUTS,
     "workertradeeventnode.bss": WORKERTRADEEVENTNODE_LAYOUTS,
@@ -394,6 +399,7 @@ _HANDLER_LAYOUTS = {
     "socialaction.dbss": SOCIALACTION_LAYOUTS,
     "specialemployeeinfostaticstatus.dbss": SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS,
     "supportpointexperience.dbss": SUPPORT_POINT.layouts,
+    "title.dbss": TITLE_LAYOUTS,
     "trainingvehicle.dbss": TRAININGVEHICLE_LAYOUTS,
     "skillcommand.dbss": SKILLCOMMAND_LAYOUTS,
     "vehicleskill.dbss": VEHICLESKILL_LAYOUTS,

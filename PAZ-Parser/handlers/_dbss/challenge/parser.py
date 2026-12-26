@@ -7,7 +7,7 @@
          | u32 reset_type | i32 reset_value
          | reward group (base, select and season rewards, i64 reward_sell_price)
          | u8 is_reward_overlapable | u8 is_save_repository | u32 optional_type
-         | u8 is_possible_all_receive | u8 is_show_icon | u32 unknown_season_rewards_10
+         | u8 is_possible_all_receive | u8 is_show_icon | u32 text_no
 
 `key_prefix` repeats `challenge_key`. `challengeoffset.dbss` (u32 count, then
 u16 key, u32 offset and u32 size per row, no PABR magic) points past the key
@@ -55,7 +55,7 @@ _TAIL_FIELDS = (
     "optional_type",
     "is_possible_all_receive",
     "is_show_icon",
-    "unknown_season_rewards_10",
+    "text_no",
 )
 # Layout 1 adds expected_price after is_save_repository.
 _TAIL_LAYOUT_1 = struct.Struct("<BBqIBBI")

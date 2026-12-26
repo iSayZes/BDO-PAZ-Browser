@@ -676,7 +676,17 @@
     "subSpawns": "추가 스폰",
     "carrierCharacter": "운반 캐릭터",
     "carrierCharacterId": "운반 캐릭터 ID",
-    "carrierPosition": "운반 위치"
+    "carrierPosition": "운반 위치",
+    "stageTime": "시간",
+    "zonePosition": "위치",
+    "minRadius": "최소 반경",
+    "maxRadius": "최대 반경",
+    "duelTimeLimit": "제한 시간",
+    "afterTimeReadyState": "준비 상태 시간",
+    "afterTimePlayState": "게임 상태 시간",
+    "afterTimeDuelState": "결투 상태 시간",
+    "afterTimeWaitState": "대기 상태 시간",
+    "gameForceStartTime": "강제 시작 시간"
   },
   "meta": {
     "count": "{count}개 항목",

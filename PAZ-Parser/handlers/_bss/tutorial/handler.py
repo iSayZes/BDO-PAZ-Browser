@@ -90,5 +90,5 @@ class TutorialHandler(RowTableHandler):
             _start_events_cell(record["start_event_keys"]),
             e(record["base_pos_panel"]) if record["base_pos_panel"] else _EMPTY,
             icon_cell(record["image_texture"]) if record["image_texture"] else _EMPTY,
-            flag_cell(bool(record["use_popup"])),
+            _EMPTY if record["use_popup"] is None else flag_cell(bool(record["use_popup"])),
         ]

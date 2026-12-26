@@ -9,11 +9,26 @@ entries, as in the guild tables.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from _common.character import character_name
+from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from .fields import CHARACTER_KEY, with_narrow_keys
 from .guild_names import reward_item_text
-from .layout import IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
+from .instancefield_names import position_text
+from .layout import (
+    Framing,
+    IconLookup,
+    NameLookup,
+    RowCount,
+    TextRef,
+    ValueField,
+    ValueTable,
+    fields_through,
+    unknown_fields,
+    without_fields,
+)
 from .names import item_icon_path
 from .pvp_names import action_hash_text, matching_condition_text, skill_text
 from .rosewar_names import game_key_text, region_text
@@ -51,33 +66,97 @@ def _item(name: str, column: str) -> ValueField:
 _MATCHING_CONDITION_FORMAT = "HII"
 
 
-PVP_TABLES: tuple[ValueTable, ...] = (
-    ValueTable(
-        "arshadebuff.bss",
-        (ValueField("debuff_timer", "I", "debuffTimer"), *unknown_fields((0x04, "I"), (0x08, "I"))),
-        RowCount.COUNTED,
+# Layout 1 is the same rows without the PABR magic, string table and trailer.
+_ARSHA_DEBUFF = ValueTable(
+    "arshadebuff.bss",
+    (
+        ValueField("debuff_timer", "I", "debuffTimer"),
+        # 0 on every client, so they have no column.
+        ValueField("decrease_max_hp", "I"),
+        ValueField("decrease_recovery_hp", "I"),
     ),
+    RowCount.COUNTED,
+    clients=(ClientRange(805),),
+)
+_ARSHA_DEBUFF = replace(
+    _ARSHA_DEBUFF,
+    older_layouts=(replace(_ARSHA_DEBUFF, framing=Framing.BARE, clients=(ClientRange(599, 794),)),),
+)
+
+
+_DUEL_TOURNAMENT_OPTION = ValueTable(
+    "sha_dueltournamentoption.bss",
+    (
+        _action_hash("game_start_action_hash", "gameStartAction"),
+        _action_hash("fight_start_action_hash", "fightStartAction"),
+        _action_hash("winner_action_hash", "winnerAction"),
+        ValueField("max_player_count", "I", "maxPlayerCount"),
+        ValueField("duel_time_limit", "I", "duelTimeLimit"),
+        ValueField("after_time_ready_state", "I", "afterTimeReadyState"),
+        ValueField("after_time_play_state", "I", "afterTimePlayState"),
+        ValueField("after_time_duel_state", "I", "afterTimeDuelState"),
+        ValueField("after_time_wait_state", "I", "afterTimeWaitState"),
+        ValueField("after_time_end_state", "I", "afterTimeEndState"),
+        ValueField("game_force_start_time", "I", "gameForceStartTime"),
+    ),
+    clients=(ClientRange(1386),),
+)
+# Clients 1372 and 1379 have no winner action and hold five other numbers.
+_DUEL_TOURNAMENT_OPTION_1379 = replace(
+    _DUEL_TOURNAMENT_OPTION,
+    fields=(
+        *fields_through(_DUEL_TOURNAMENT_OPTION.fields, "fight_start_action_hash"),
+        *unknown_fields(*((offset, "I") for offset in range(0x0C, 0x20, 4))),
+        ValueField("duel_time_limit", "I", "duelTimeLimit"),
+        ValueField("after_time_ready_state", "I", "afterTimeReadyState"),
+        ValueField("after_time_play_state", "I", "afterTimePlayState"),
+        ValueField("after_time_duel_state", "I", "afterTimeDuelState"),
+        ValueField("after_time_wait_state", "I", "afterTimeWaitState"),
+    ),
+    clients=(ClientRange(1379, 1379),),
+)
+_DUEL_TOURNAMENT_OPTION = replace(
+    _DUEL_TOURNAMENT_OPTION,
+    older_layouts=(
+        replace(
+            _DUEL_TOURNAMENT_OPTION,
+            fields=without_fields(_DUEL_TOURNAMENT_OPTION.fields, "after_time_end_state"),
+            clients=(ClientRange(1381, 1381),),
+        ),
+        _DUEL_TOURNAMENT_OPTION_1379,
+        # The file of client 1372 is as long as the newest one, so only the client tells them apart.
+        replace(
+            _DUEL_TOURNAMENT_OPTION_1379,
+            fields=without_fields(_DUEL_TOURNAMENT_OPTION_1379.fields, "duel_time_limit"),
+            clients=(ClientRange(1372, 1372),),
+        ),
+        ValueTable(
+            "sha_dueltournamentoption.bss",
+            (
+                *fields_through(_DUEL_TOURNAMENT_OPTION.fields, "fight_start_action_hash"),
+                *unknown_fields((0x0C, "I"), (0x10, "B"), (0x11, "I"), (0x15, "I"), (0x19, "I"), (0x1D, "I")),
+            ),
+            clients=(ClientRange(1366, 1366),),
+        ),
+    ),
+)
+
+
+PVP_TABLES: tuple[ValueTable, ...] = (
+    _ARSHA_DEBUFF,
     ValueTable(
         "arshasetlostregion.bss",
         (
             ValueField("index", "I", "index"),
-            *unknown_fields((0x04, "I"), (0x08, "f"), (0x0C, "f"), (0x10, "f"), (0x14, "f"), (0x18, "f")),
-            ValueField("skill_no", "H", "skill", display=skill_text),
+            ValueField("set_time", "I", "stageTime"),
+            ValueField("position", "f", "zonePosition", fixed_count=3, list_display=position_text),
+            ValueField("min_radius", "f", "minRadius"),
+            ValueField("max_radius", "f", "maxRadius"),
+            ValueField("debuff_skill_no", "H", "skill", display=skill_text),
         ),
         RowCount.COUNTED,
     ),
-    ValueTable(
-        "sha_dueltournamentoption.bss",
-        (
-            _action_hash("game_start_action_hash", "gameStartAction"),
-            _action_hash("fight_start_action_hash", "fightStartAction"),
-            _action_hash("winner_action_hash", "winnerAction"),
-            ValueField("max_player_count", "I", "maxPlayerCount"),
-            *unknown_fields((0x14, "I"), (0x18, "I"), (0x1C, "I"), (0x20, "I"), (0x24, "I")),
-            ValueField("after_time_end_state", "I", "afterTimeEndState"),
-            ValueField("unknown_2c", "I"),
-        ),
-    ),
+    _DUEL_TOURNAMENT_OPTION,
     with_narrow_keys(
         ValueTable(
             "worldbossnonpkregion.bss",

@@ -5,7 +5,9 @@
     "title": "Título",
     "titleRequirements": "Requisitos del título",
     "special": "Especial",
-    "effect": "Efecto"
+    "effect": "Efecto",
+    "acquiredExpiration": "Caducidad tras obtenerlo",
+    "applyExpiration": "Caducidad tras aplicarlo"
   },
   "meta": {
     "count": "{count} títulos leídos"

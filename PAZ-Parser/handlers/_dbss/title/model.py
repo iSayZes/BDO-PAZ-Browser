@@ -12,8 +12,9 @@ class TitleRecord(TypedDict):
     # The title names itself in PAColor tags ("MASTER ..." gradients).
     is_styled_title: bool
     category_id: int
-    unknown_tail_1c: int
-    unknown_tail_24: int
+    # Seconds until the title expires, 0 for never.
+    acquired_expiration_date: int
+    apply_expiration_date: int
     title_color_argb: str
     title_color_css: str
     title_effect_name: str

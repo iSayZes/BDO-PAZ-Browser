@@ -5,7 +5,9 @@
     "title": "Титул",
     "titleRequirements": "Условия титула",
     "special": "Особый",
-    "effect": "Эффект"
+    "effect": "Эффект",
+    "acquiredExpiration": "Срок после получения",
+    "applyExpiration": "Срок после применения"
   },
   "meta": {
     "count": "Прочитано титулов: {count}"

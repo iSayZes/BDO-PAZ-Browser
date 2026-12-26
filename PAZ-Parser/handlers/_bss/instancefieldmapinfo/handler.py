@@ -38,18 +38,19 @@ def _territory_text(territory_key: int | None) -> str | None:
 def _display_fields(record: dict, hashes: KeyHashes) -> dict:
     """Fields the table shows, with None where the file stores no value."""
     has_position = any(record[axis] for axis in _AXES)
-    item_id = record["entry_item_id"] or None
+    # Layout 9 stores a second item, listed first.
+    item_keys = [key for key in (record["exchange_item_key"], record["entry_item_key"]) if key]
     return {
         "restrict_territory": _territory_text(record["restrict_territory_key"]),
         "field_name": instance_field_name(record["key"]) or None,
         # The key itself when LOC has no text, as menu.bss does.
         "title": _ui_text(hashes, record["title_key"]) or record["title_key"] or None,
-        "description": _ui_text(hashes, record["description_key"]) or None,
+        "description": _ui_text(hashes, record["description_key"] or "") or None,
         **{f"pos_{axis}": record[axis] if has_position else None for axis in _AXES},
         "radius_m": record["radius"] / _CM_PER_M if record["radius"] else None,
-        "entry_item_id": item_id,
-        "entry_item": item_key_text(item_id) if item_id else None,
-        # Layout 1 stores no spawn list.
+        "entry_item_keys": item_keys,
+        "entry_item": ", ".join(item_key_text(key) for key in item_keys) or None,
+        # Only Layout 12 stores a spawn list.
         "spawn_count": None if record["spawns"] is None else len(record["spawns"]),
     }
 
@@ -64,6 +65,11 @@ def _image_cell(record: dict) -> str:
 
 def _number_cell(value: float | None, digits: int = 0) -> str:
     return _EMPTY if value is None else e(f"{value:,.{digits}f}")
+
+
+def _flag_cell(value: bool | None) -> str:
+    """The flag, or a dash for a layout that does not store it."""
+    return _EMPTY if value is None else flag_cell(value)
 
 
 class InstanceFieldMapInfoBssHandler(PreviewHandler):
@@ -121,16 +127,16 @@ class InstanceFieldMapInfoBssHandler(PreviewHandler):
                 e(r["title"] or _EMPTY),
                 e(r["description"] or _EMPTY),
                 e(r["max_team_count"]),
-                e(r["min_user"]),
+                _number_cell(r["min_user"]),
                 e(r["max_user"]),
                 e(r["restrict_territory"] or _EMPTY),
                 *(_number_cell(r[f"pos_{axis}"]) for axis in _AXES),
                 _number_cell(r["radius_m"]),
                 _image_cell(r),
-                item_key_list_cell([r["entry_item_id"]], 1) if r["entry_item_id"] else _EMPTY,
+                item_key_list_cell(r["entry_item_keys"], len(r["entry_item_keys"])) if r["entry_item_keys"] else _EMPTY,
                 _number_cell(r["spawn_count"]),
-                flag_cell(r["is_season_only"]),
-                flag_cell(r["is_show_name_when_camouflage"]),
+                _flag_cell(r["is_season_only"]),
+                _flag_cell(r["is_show_name_when_camouflage"]),
             ]
             for r in records[start : start + page_size]
         ]

@@ -11,7 +11,9 @@
     "towns": "Villes",
     "spawnPositions": "Points d'apparition",
     "hireItem": "Objet d'engagement",
-    "respawn": "Réapparition",
+    "successRate": "Taux de réussite",
+    "spawnRate": "Chance d'apparition",
+    "disappearsAfter": "Disparaît après",
     "acceptText": "Réplique d'accord",
     "refuseText": "Réplique de refus"
   },

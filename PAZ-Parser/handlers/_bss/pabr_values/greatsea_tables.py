@@ -9,8 +9,8 @@ from dataclasses import replace
 
 from _common.client_versions import ClientRange
 from _common.vehicle_type import vehicle_type_text
-from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, with_narrow_keys
-from .layout import RowCount, ValueField, ValueTable, fields_through, unknown_fields, without_fields
+from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLORS, with_narrow_keys
+from .layout import RowCount, ValueField, ValueTable, fields_through, without_fields
 
 
 # The IslandExplore_Option columns of a private server on client 1784
@@ -20,8 +20,7 @@ _GREAT_SEA_OPTION_FIELDS: tuple[ValueField, ...] = (
     ValueField("explore_cool_time", "I", "exploreCoolTime"),
     ValueField("ship_management_range", "f", "shipManagementRange"),
     ValueField("barter_range", "f", "barterRange"),
-    ValueField("reset_cool_time", "B", "resetCoolTime"),
-    ValueField("unknown_15", "B"),
+    ValueField("reset_cool_time", "H", "resetCoolTime"),
     ValueField("max_exchange_count", "I", "maxExchangeCount"),
     ValueField("over_max_count", "I", "overMaxCount"),
     ValueField("max_reset_count", "I", "maxResetCount"),
@@ -31,15 +30,14 @@ _GREAT_SEA_OPTION_FIELDS: tuple[ValueField, ...] = (
     ValueField("reset_need_count", "I", "resetNeedCount"),
     ValueField("time_discount", "I", "timeDiscount"),
     ValueField("time_discount_limit", "I", "timeDiscountLimit"),
-    ValueField("sub_employee_exp", "I", "subEmployeeExp"),
-    ValueField("unknown_3c", "I"),
-    ValueField("sub_trade_exp", "I", "subTradeExp"),
-    *unknown_fields((0x44, "I"), (0x48, "I")),
+    ValueField("sub_employee_exp", "q", "subEmployeeExp"),
+    ValueField("sub_trade_exp", "q", "subTradeExp"),
+    ValueField("kamasylve_discount", "I", "kamasylveDiscount"),
 )
-# Layout 4 has no barter_reset_time. Layout 3 has no unknown_48 either.
+# Layout 4 has no barter_reset_time. Layout 3 has no kamasylve_discount either.
 # Layout 2 ends after add_reset_count and Layout 1 after over_max_count.
 _GREAT_SEA_OPTION_LAYOUT_4_FIELDS = without_fields(_GREAT_SEA_OPTION_FIELDS, "barter_reset_time")
-_GREAT_SEA_OPTION_LAYOUT_3_FIELDS = without_fields(_GREAT_SEA_OPTION_LAYOUT_4_FIELDS, "unknown_48")
+_GREAT_SEA_OPTION_LAYOUT_3_FIELDS = without_fields(_GREAT_SEA_OPTION_LAYOUT_4_FIELDS, "kamasylve_discount")
 _GREAT_SEA_OPTION_LAYOUT_2_FIELDS = fields_through(_GREAT_SEA_OPTION_LAYOUT_3_FIELDS, "add_reset_count")
 _GREAT_SEA_OPTION_LAYOUT_1_FIELDS = fields_through(_GREAT_SEA_OPTION_FIELDS, "over_max_count")
 
@@ -63,8 +61,7 @@ GREAT_SEA_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "greatsea.bss",
         (
-            MAP_COLOR,
-            *unknown_fields((0x03, "B"), (0x04, "3s"), (0x07, "B")),
+            *MAP_COLORS,
             ValueField("x", "f", "x"),
             ValueField("y", "f", "y"),
             ValueField("z", "f", "z"),

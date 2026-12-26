@@ -16,8 +16,8 @@ from .parser import STAT_FIELDS, parse_employeestaticstatus_records
 
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
-# `job` values; the second list in the file holds the First Mates.
-_JOB_KEYS = {0: "sailor", 1: "firstMate"}
+# `category` values. The second list in the file holds the First Mates.
+_CATEGORY_KEYS = {0: "sailor", 1: "firstMate"}
 # The sailor preset Lua picks a First Mate's skill text by character key;
 # Cleia's ability 17 is the 10% and Tranan's ability 18 the auto-repair switch.
 _FIRST_MATE_SKILL_KEYS = {
@@ -45,10 +45,10 @@ class EmployeeStaticStatusBssHandler(PreviewHandler):
             Column(cols["icon"], sort_key="icon_path"),
             Column(cols["name"], sort_key="name"),
             Column(cols["title"], sort_key="title"),
-            Column(cols["role"], sort_key="job_label"),
+            Column(cols["role"], sort_key="category_label"),
             Column(cols["characterId"], "num", sort_key="character_id"),
             *(Column(cols[field], "num", sort_key=field) for field in STAT_FIELDS.values()),
-            Column(cols["maxCondition"], "num", sort_key="max_condition"),
+            Column(cols["loyalism"], "num", sort_key="loyalism"),
             Column(cols["appetite"], "num", sort_key="appetite"),
             Column(cols["cabinCost"], "num", sort_key="cabin_cost"),
             Column(cols["weight"], "num", sort_key="weight"),
@@ -62,9 +62,9 @@ class EmployeeStaticStatusBssHandler(PreviewHandler):
         folder = entry.internal_path.rsplit("/", 1)[0]
         return [f"{folder}/{STRINGTABLE_FILE}"]
 
-    def _job_label(self, job: int) -> str:
-        key = _JOB_KEYS.get(job)
-        return self._strings()["jobs"][key] if key else str(job)
+    def _category_label(self, category: int) -> str:
+        key = _CATEGORY_KEYS.get(category)
+        return self._strings()["categories"][key] if key else str(category)
 
     def get_records(
         self,
@@ -78,7 +78,7 @@ class EmployeeStaticStatusBssHandler(PreviewHandler):
                 **record,
                 "name": character_name(record["character_id"]),
                 "title": character_title(record["character_id"]),
-                "job_label": self._job_label(record["job"]),
+                "category_label": self._category_label(record["category"]),
                 "first_mate_skill": _first_mate_skill(hashes, record["character_id"]),
             }
             for record in parse_employeestaticstatus_records(data)
@@ -93,7 +93,8 @@ class EmployeeStaticStatusBssHandler(PreviewHandler):
         start = page * page_size
         slice_ = records[start : start + page_size]
         employees = len({record["employee_key"] for record in records})
-        meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records), employees=employees)
+        slots = records[0]["employee_add_slot_max"] if records else 0
+        meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records), employees=employees, slots=slots)
 
         rows = [
             [
@@ -102,10 +103,10 @@ class EmployeeStaticStatusBssHandler(PreviewHandler):
                 icon_cell(record["icon_path"] or f"#{record['icon_index']}"),
                 e(record["name"] or _EMPTY),
                 e(record["title"] or _EMPTY),
-                e(record["job_label"]),
+                e(record["category_label"]),
                 e(record["character_id"]),
                 *(e(stat_text(record[field])) for field in STAT_FIELDS.values()),
-                e(record["max_condition"]),
+                e(record["loyalism"]),
                 e(record["appetite"]),
                 e(record["cabin_cost"]),
                 e(weight_text(record["weight"])),

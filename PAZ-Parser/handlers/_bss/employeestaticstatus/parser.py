@@ -2,15 +2,18 @@
 
     PABR | u32 sailor_count | sailor_count x 132-byte row
     | u32 first_mate_count | first_mate_count x 132-byte row
-    | 64-byte block | string table | u32 string_table_start | u32 0
+    | 40-byte sailor options | six more u32 | string table
+    | u32 string_table_start | u32 0
 
 Each row is one employee key at one level, with 19 (ability type, value)
 slots and the character whose name, title and icon the sailor uses. That is
-Layout 3 (client 3561 on). Layout 2 (clients 2882 to 3537) has a u16
-`character_id` (a 130-byte row). Layout 1 (clients 1340 to 2736) does too and
-has 17 ability slots (a 120-byte row), no First Mate list and a 40-byte block. Nothing in
-the file names its layout, so it is read with the first layout, in client
-order, whose lists and block end where the string table starts. Layouts in
+Layout 8 (client 3561 on). Layouts 7 to 4 (clients 2743 to 3537) have a u16
+`character_id` and six, five, four and none of the u32 after the options.
+Layout 3 (clients 1340 to 2736) has 17 ability slots and no First Mate list,
+Layout 2 (clients 1246 to 1338) 15 slots, and Layout 1 (client 1239) no
+`action_index` either. Nothing in the file names its layout, so it is read
+with the first layout, in client order, whose lists and options end where the
+string table starts. Layouts in
 docs/file-formats/bss/employeestaticstatus_bss.md.
 """
 
@@ -18,6 +21,7 @@ from __future__ import annotations
 
 import struct
 from dataclasses import dataclass
+from typing import Any
 
 from _common.binary import u32
 from _common.client_versions import ClientRange, parse_with_layouts
@@ -28,14 +32,31 @@ FILE_NAME = "employeestaticstatus.bss"
 
 _MAGIC_SIZE = 4
 _COUNT_SIZE = 4
+_U32_SIZE = 4
 
-# u8 job | u16 level | u16 employee_key | ability_slots x (u8 ability type | u32 value)
+# u8 category | u16 level | u16 employee_key | ability_slots x (u8 ability type | u32 value)
 _ROW_HEAD = struct.Struct("<BHH")
 _ABILITY = struct.Struct("<BI")
-# u32 weight | u32 cabin_cost | u32 appetite | u32 max_condition | u32 unknown_74
-# | u32 icon_index | character_id | u16 employee_key | u16 padding
-_WIDE_TAIL = struct.Struct("<IIIIIIIHH")
-_NARROW_TAIL = struct.Struct("<IIIIIIHHH")
+# The fields after the ability slots.
+_TAIL_FIELDS = (
+    "weight", "cabin_cost", "appetite", "loyalism", "loyal_reduce_tick", "icon_index", "character_id", "action_index",
+)
+_WIDE_TAIL = struct.Struct("<8I")
+_NARROW_TAIL = struct.Struct("<6IHI")
+_TAIL_WITHOUT_ACTION = struct.Struct("<6IH")
+
+# Stored once, after the last list: the Employee_Option sheet.
+_OPTIONS = struct.Struct("<qqIqqI")
+_OPTION_FIELDS = (
+    "loyal_reduce_cycle",
+    "escape_cycle",
+    "escape_rate",
+    "maxest_for_family_employee",
+    "employee_add_slot_max",
+    "voyage_level_loyalty",
+)
+# The u32 newer clients added after the options, named by their offset after the last list.
+_NEWER_OPTION_FIELDS = tuple(f"unknown_first_mate_rows_{offset:02x}" for offset in range(0x28, 0x40, 4))
 
 
 @dataclass(frozen=True)
@@ -44,10 +65,10 @@ class FileLayout:
 
     number: int
     ability_slots: int
-    # Counted lists: sailors, then First Mates from Layout 2 on.
+    # Counted lists: sailors, then First Mates from Layout 4 on.
     list_count: int
-    # The block between the last list and the string table. Its fields are not decoded.
-    unknown_block_size: int
+    # How many of `_NEWER_OPTION_FIELDS` follow the options.
+    newer_option_count: int
     # The fields after the ability slots, from weight on.
     row_tail: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
@@ -62,19 +83,25 @@ class FileLayout:
     def row_size(self) -> int:
         return self.tail_offset + self.row_tail.size
 
+    @property
+    def options_size(self) -> int:
+        return _OPTIONS.size + self.newer_option_count * _U32_SIZE
 
-# Newest first. By client 2882 rows had 19 ability slots, the First Mate list
-# and a 64-byte block. Clients 2743 to 2872 fit no layout. Client 3561 widened
-# character_id.
+
+# Newest first. Client 1246 added action_index, client 1340 two ability slots,
+# client 2743 two more and the First Mate list, clients 2825, 2872 and 2882 u32
+# after the options, and client 3561 widened character_id.
 LAYOUTS = (
-    FileLayout(3, 19, list_count=2, unknown_block_size=64, row_tail=_WIDE_TAIL, clients=(ClientRange(3561),)),
-    FileLayout(2, 19, list_count=2, unknown_block_size=64, row_tail=_NARROW_TAIL, clients=(ClientRange(2882, 3537),)),
-    FileLayout(1, 17, list_count=1, unknown_block_size=40, row_tail=_NARROW_TAIL, clients=(ClientRange(1340, 2736),)),
+    FileLayout(8, 19, list_count=2, newer_option_count=6, row_tail=_WIDE_TAIL, clients=(ClientRange(3561),)),
+    FileLayout(7, 19, list_count=2, newer_option_count=6, row_tail=_NARROW_TAIL, clients=(ClientRange(2882, 3537),)),
+    FileLayout(6, 19, list_count=2, newer_option_count=5, row_tail=_NARROW_TAIL, clients=(ClientRange(2872, 2872),)),
+    FileLayout(5, 19, list_count=2, newer_option_count=4, row_tail=_NARROW_TAIL, clients=(ClientRange(2825, 2863),)),
+    FileLayout(4, 19, list_count=2, newer_option_count=0, row_tail=_NARROW_TAIL, clients=(ClientRange(2743, 2819),)),
+    FileLayout(3, 17, list_count=1, newer_option_count=0, row_tail=_NARROW_TAIL, clients=(ClientRange(1340, 2736),)),
+    FileLayout(2, 15, list_count=1, newer_option_count=0, row_tail=_NARROW_TAIL, clients=(ClientRange(1246, 1338),)),
+    FileLayout(1, 15, list_count=1, newer_option_count=0, row_tail=_TAIL_WITHOUT_ACTION, clients=(ClientRange(1239, 1239),)),
 )
-assert [layout.row_size for layout in LAYOUTS] == [132, 130, 120]
-
-# Three of the 19 slots carry this type, one past the highest used type, with value 0.
-_UNUSED_ABILITY_TYPE = 19
+assert [layout.row_size for layout in LAYOUTS] == [132, 130, 130, 130, 130, 120, 110, 106]
 
 # Ability types with a name in the Manage Sailors window, in the window's order
 # (PANEL_SAILORMANAGER_SPEED to _SIGHT). Values are percent x 10,000.
@@ -91,11 +118,11 @@ STAT_FIELDS: dict[int, str] = {
 
 
 def _abilities(data: bytes, row_at: int, layout: FileLayout) -> list[tuple[int, int]]:
-    """Non-zero `(type, value)` pairs in slot order; unused and zero slots are left out."""
+    """Non-zero `(type, value)` pairs in slot order. An unused slot holds the value 0."""
     pairs: list[tuple[int, int]] = []
     for slot in range(layout.ability_slots):
         kind, value = _ABILITY.unpack_from(data, row_at + _ROW_HEAD.size + slot * _ABILITY.size)
-        if kind != _UNUSED_ABILITY_TYPE and value:
+        if value:
             pairs.append((kind, value))
     return pairs
 
@@ -119,36 +146,34 @@ def _ability_fields(pairs: list[tuple[int, int]]) -> dict:
 
 
 def _parse_row(data: bytes, row_at: int, strings: list[str], layout: FileLayout) -> dict:
-    job, level, employee_key = _ROW_HEAD.unpack_from(data, row_at)
-    (
-        weight, cabin_cost, appetite, max_condition, unknown_74,
-        icon_index, character_id, tail_employee_key, _padding,
-    ) = layout.row_tail.unpack_from(data, row_at + layout.tail_offset)
-    if tail_employee_key != employee_key:
-        raise ValueError(
-            f"{FILE_NAME} row at 0x{row_at:X} repeats key "
-            f"{tail_employee_key}, expected {employee_key}"
-        )
+    category, level, employee_key = _ROW_HEAD.unpack_from(data, row_at)
+    # Layout 1 has no action_index: the shorter tail leaves it None.
+    values = layout.row_tail.unpack_from(data, row_at + layout.tail_offset)
+    tail: dict[str, Any] = {**dict.fromkeys(_TAIL_FIELDS), **dict(zip(_TAIL_FIELDS, values))}
     return {
         "employee_key": employee_key,
         "level": level,
-        "job": job,
-        "character_id": character_id,
-        "icon_index": icon_index,
-        "icon_path": string_at(strings, icon_index),
+        "category": category,
+        **tail,
+        "icon_path": string_at(strings, tail["icon_index"]),
         **_ability_fields(_abilities(data, row_at, layout)),
-        "weight": weight,
-        "cabin_cost": cabin_cost,
-        "appetite": appetite,
-        "max_condition": max_condition,
-        "unknown_74": unknown_74,
+    }
+
+
+def _options(data: bytes, pos: int, layout: FileLayout) -> dict:
+    """The values stored once after the lists. The ones `layout` lacks are None."""
+    newer = struct.unpack_from(f"<{layout.newer_option_count}I", data, pos + _OPTIONS.size)
+    return {
+        **dict(zip(_OPTION_FIELDS, _OPTIONS.unpack_from(data, pos), strict=True)),
+        **dict.fromkeys(_NEWER_OPTION_FIELDS),
+        **dict(zip(_NEWER_OPTION_FIELDS, newer)),
     }
 
 
 def parse_employeestaticstatus_records(data: bytes) -> list[dict]:
     """Every row of every list in file order, icons resolved, read with the
-    first layout (in client order) whose lists and block end where the string
-    table starts.
+    first layout (in client order) whose lists and options end where the string
+    table starts. Every row also holds the options, which the file stores once.
 
     Raises ValueError on a bad magic, or naming where each layout broke when
     none fits: then the row size has changed and every field is suspect.
@@ -174,5 +199,6 @@ def _parse_lists(data: bytes, strings: list[str], layout: FileLayout) -> list[di
         records.extend(_parse_row(data, row_at, strings, layout) for row_at in rows)
         pos = rows_end
 
-    check_rows_end(data, pos + layout.unknown_block_size, f"{FILE_NAME} rows")
-    return records
+    check_rows_end(data, pos + layout.options_size, f"{FILE_NAME} rows")
+    options = _options(data, pos, layout)
+    return [{**record, **options} for record in records]

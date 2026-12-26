@@ -11,7 +11,9 @@
     "towns": "마을",
     "spawnPositions": "출현 위치",
     "hireItem": "고용 아이템",
-    "respawn": "재등장",
+    "successRate": "성공률",
+    "spawnRate": "출현 확률",
+    "disappearsAfter": "사라지는 시간",
     "acceptText": "수락 대사",
     "refuseText": "거절 대사"
   },

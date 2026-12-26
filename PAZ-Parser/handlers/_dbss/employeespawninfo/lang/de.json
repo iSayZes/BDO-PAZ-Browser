@@ -11,7 +11,9 @@
     "towns": "Städte",
     "spawnPositions": "Erscheinungsorte",
     "hireItem": "Gegenstand zum Anheuern",
-    "respawn": "Wiedererscheinen",
+    "successRate": "Erfolgsrate",
+    "spawnRate": "Auftrittswahrscheinlichkeit",
+    "disappearsAfter": "Verschwindet nach",
     "acceptText": "Zusage",
     "refuseText": "Absage"
   },

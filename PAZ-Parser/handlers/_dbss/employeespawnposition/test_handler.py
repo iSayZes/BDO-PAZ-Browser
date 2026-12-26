@@ -41,7 +41,7 @@ SPAWN_POSITION_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "spawn_position_key", "region_key", "region",
-            "pos_x", "pos_y", "pos_z", "dir_x", "dir_y", "dir_z", "direction", "sailors",
+            "pos_x", "pos_y", "pos_z", "dir_x", "dir_y", "dir_z", "direction", "sailors", "spawn_distance",
         ]),
         DeclaredCountTest(declared=header_count()),
         DeclaredCountTest(declared=header_count(companion=_OFFSET_FILE)),

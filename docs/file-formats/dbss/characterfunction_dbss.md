@@ -887,7 +887,7 @@ The `imperial_crafting_delivery` slot.
 | ---------------- | ----- | ------------ | ----- |
 | `+0x00`          | str16 | name         | Korean button text |
 | `name+0x00`      | str16 | condition    | Script that must pass for the button to show |
-| `condition+0x00` | u8    | employee_job | `employeestaticstatus.bss` `job`: `0` (Sailor) on the 23 Hire Sailor records, `2` on all others |
+| `condition+0x00` | u8    | employee_job | `employeestaticstatus.bss` `category`: `0` (Sailor) on the 23 Hire Sailor records, `2` on all others |
 | `condition+0x01` | u8    | has_button   | `1` exactly when `name` is not empty |
 | `condition+0x02` | u8    | unknown_27c  | Always `0` |
 | `condition+0x03` | u16   | employee_key | `1` to `23`, a different one per Hire Sailor record. With `employee_job` and `has_button` (`1`, the level) it names the `employeestaticstatus.bss` row of the sailor for hire: all 23 records resolve (client 3464) |

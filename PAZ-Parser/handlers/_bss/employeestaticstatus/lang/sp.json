@@ -15,17 +15,17 @@
     "focus": "Concentración",
     "force": "Potencia",
     "vision": "Visión",
-    "maxCondition": "Salud",
+    "loyalism": "Salud",
     "appetite": "Preferencias",
     "cabinCost": "Complexión",
     "weight": "Capacidad de carga",
     "firstMateSkill": "Habilidad (oficial de cubierta)"
   },
-  "jobs": {
+  "categories": {
     "sailor": "Marinero",
     "firstMate": "Oficial de cubierta"
   },
   "meta": {
-    "count": "{count} filas · {employees} marineros"
+    "count": "{count} filas · {employees} marineros · hasta {slots} huecos de marinero añadidos"
   }
 }

@@ -15,17 +15,17 @@
     "focus": "Focus",
     "force": "Force",
     "vision": "Vision",
-    "maxCondition": "Condition",
+    "loyalism": "Condition",
     "appetite": "Appetite",
     "cabinCost": "Cabin Cost",
     "weight": "Weight",
     "firstMateSkill": "First Mate Skill"
   },
-  "jobs": {
+  "categories": {
     "sailor": "Sailor",
     "firstMate": "First Mate"
   },
   "meta": {
-    "count": "{count} rows · {employees} sailors"
+    "count": "{count} rows · {employees} sailors · up to {slots} added sailor slots"
   }
 }

@@ -12,6 +12,7 @@ from _common.item_key import item_key_icon_path
 from _common.lang import handler_text, load_handler_strings
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, size_column
 from _common.pa_text import pa_html, pa_key, pa_line_cell
+from _common.rate import rate_percent
 from .parser import parse_employeespawninfo_records, parse_employeespawninfooffset_records
 from .text import hire_item_fields, sailor_name, sailor_text_fields, spawn_towns
 
@@ -57,7 +58,9 @@ class EmployeeSpawnInfoHandler(PreviewHandler):
             Column(cols["towns"]),
             Column(cols["spawnPositions"]),
             Column(cols["hireItem"], sort_key="hire_item"),
-            Column(cols["respawn"], "num", sort_key="respawn_time_s"),
+            Column(cols["successRate"], "num", sort_key="employ_success_rate"),
+            Column(cols["spawnRate"], "num", sort_key="spawn_probability"),
+            Column(cols["disappearsAfter"], "num", sort_key="disappear_spawn_time"),
             Column(cols["acceptText"], sort_key="accept_text"),
             Column(cols["refuseText"], sort_key="refuse_text"),
         ]
@@ -115,7 +118,9 @@ class EmployeeSpawnInfoHandler(PreviewHandler):
                 text_list_cell(r["towns"], _LIST_PREVIEW_ITEMS) or _EMPTY,
                 text_list_cell(r["spawn_position_keys"], _LIST_PREVIEW_ITEMS) or _EMPTY,
                 _hire_item_cell(r),
-                e(format_duration(r["respawn_time_s"] * _MS_PER_SECOND) or _EMPTY),
+                e(rate_percent(r["employ_success_rate"])),
+                e(rate_percent(r["spawn_probability"])),
+                e(format_duration(r["disappear_spawn_time"] * _MS_PER_SECOND) or _EMPTY),
                 pa_line_cell(r, "accept_text"),
                 pa_line_cell(r, "refuse_text"),
             ]

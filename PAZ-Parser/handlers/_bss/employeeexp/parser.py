@@ -5,9 +5,9 @@
 
 Each row holds the EXP a sailor needs at that level and, per employee ability,
 an index into the string table of dice expressions (`1D5+30`). That is Layout
-2 (client 2743 on). Layout 1 (clients 1340 to 2736) has 17 ability slots, an
-81-byte row, and no zero u32 before the string table. Nothing in the file
-names its layout, so it is read with the first layout, in client order, whose
+3 (client 2743 on). Layout 2 (clients 1340 to 2736) has 17 ability slots, an
+81-byte row, and no zero u32 before the string table. Layout 1 (clients 1239
+to 1338) has 15 slots, a 73-byte row. Nothing in the file names its layout, so it is read with the first layout, in client order, whose
 rows end where the string table starts. Layouts in
 docs/file-formats/bss/employeeexp_bss.md.
 """
@@ -42,8 +42,8 @@ class RowLayout:
     """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
-    # u8 unknown_00 | u16 level | u16 employee_key | u32 exp_to_next_level
-    # | u32 unknown_09 | u32 growth_ref[ability slots]
+    # u8 category | u16 level | u16 employee_key | i64 exp_to_next_level
+    # | u32 growth_ref[ability slots]
     row: struct.Struct
     has_unknown_after_rows: bool
     # Test clients this layout reads (the doc's Versions table, written by
@@ -51,12 +51,13 @@ class RowLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 2743 added ability slots 17 and 18 and the zero u32 after the rows.
+# Newest first. Client 1340 added ability slots 15 and 16, client 2743 slots 17 and 18 and the zero u32 after the rows.
 LAYOUTS = (
-    RowLayout(2, struct.Struct(f"<BHHII{ABILITY_COUNT}I"), True, (ClientRange(2743),)),
-    RowLayout(1, struct.Struct("<BHHII17I"), False, (ClientRange(1340, 2736),)),
+    RowLayout(3, struct.Struct(f"<BHHq{ABILITY_COUNT}I"), True, (ClientRange(2743),)),
+    RowLayout(2, struct.Struct("<BHHq17I"), False, (ClientRange(1340, 2736),)),
+    RowLayout(1, struct.Struct("<BHHq15I"), False, (ClientRange(1239, 1338),)),
 )
-assert [layout.row.size for layout in LAYOUTS] == [89, 81]
+assert [layout.row.size for layout in LAYOUTS] == [89, 81, 73]
 
 
 def parse_employeeexp_records(data: bytes) -> list[dict]:
@@ -92,13 +93,12 @@ def _row_offsets(data: bytes, table_start: int, layout: RowLayout) -> range:
 
 
 def _record(fields: tuple[int, ...], strings: list[str]) -> dict:
-    unknown_00, level, employee_key, exp_to_next_level, unknown_09, *growth_refs = fields
+    category, level, employee_key, exp_to_next_level, *growth_refs = fields
     return {
         "employee_key": employee_key,
         "level": level,
         "exp_to_next_level": exp_to_next_level,
-        "unknown_00": unknown_00,
-        "unknown_09": unknown_09,
+        "category": category,
         "growth_refs": growth_refs,
         "growth_dice": [string_at(strings, ref) for ref in growth_refs],
     }

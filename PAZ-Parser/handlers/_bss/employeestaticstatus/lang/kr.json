@@ -15,17 +15,17 @@
     "focus": "집중",
     "force": "박력",
     "vision": "시야",
-    "maxCondition": "건강",
+    "loyalism": "건강",
     "appetite": "식성",
     "cabinCost": "요구 선실",
     "weight": "생활 물자",
     "firstMateSkill": "부선장 기술"
   },
-  "jobs": {
+  "categories": {
     "sailor": "선원",
     "firstMate": "부선장"
   },
   "meta": {
-    "count": "{count}개 행 · 선원 {employees}명"
+    "count": "{count}개 행 · 선원 {employees}명 · 추가 선원 슬롯 최대 {slots}개"
   }
 }

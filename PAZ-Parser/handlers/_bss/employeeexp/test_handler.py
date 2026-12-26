@@ -41,8 +41,7 @@ CASE = HandlerCase(
                 "level",
                 "exp_to_next_level",
                 "exp_raw",
-                "unknown_00",
-                "unknown_09",
+                "category",
                 "growth_refs",
                 "growth_dice",
                 "is_max_level",
@@ -134,16 +133,17 @@ def test_bad_magic_raises() -> None:
         parse_employeeexp_records(b"XXXX" + bytes(16))
 
 
-# Layout 1 ability slots (client 1784): two fewer than ABILITY_COUNT.
-_LAYOUT_1_SLOTS = 17
+# Ability slots of the layouts without unknown_after_rows: Layout 2 (client 1784) and Layout 1.
+_LAYOUT_2_SLOTS = 17
+_LAYOUT_1_SLOTS = 15
 
 
-def _layout_1_file(growth_slot: int, dice: str) -> bytes:
-    """One 81-byte Layout 1 row (sailor 23, level 1) whose `growth_slot` names
+def _older_file(slots: int, growth_slot: int, dice: str) -> bytes:
+    """One row (sailor 23, level 1) with `slots` ability slots, whose `growth_slot` names
     string 1, then the string table right after the rows and the trailer."""
-    refs = [0] * _LAYOUT_1_SLOTS
+    refs = [0] * slots
     refs[growth_slot] = 1
-    row = struct.pack(f"<BHHII{_LAYOUT_1_SLOTS}I", 0, 1, 23, 1000, 0, *refs)
+    row = struct.pack(f"<BHHq{slots}I", 0, 1, 23, 1000, *refs)
     strings = b"".join(
         struct.pack("<BI", 1, len(text.encode("utf-16-le"))) + text.encode("utf-16-le") for text in ("", dice)
     )
@@ -151,19 +151,20 @@ def _layout_1_file(growth_slot: int, dice: str) -> bytes:
     return b"PABR" + struct.pack("<I", 1) + row + table + struct.pack("<II", 8 + len(row), 0)
 
 
-def test_layout_1_has_17_slots_and_no_unknown_after_rows() -> None:
-    (record,) = parse_employeeexp_records(_layout_1_file(6, "1D1"))
+@pytest.mark.parametrize("slots", [_LAYOUT_2_SLOTS, _LAYOUT_1_SLOTS], ids=["layout 2", "layout 1"])
+def test_older_layouts_have_fewer_slots_and_no_unknown_after_rows(slots: int) -> None:
+    (record,) = parse_employeeexp_records(_older_file(slots, 6, "1D1"))
 
     assert (record["employee_key"], record["level"], record["exp_to_next_level"]) == (23, 1, 1000)
-    assert len(record["growth_dice"]) == _LAYOUT_1_SLOTS
+    assert len(record["growth_dice"]) == slots
     assert record["growth_dice"][6] == "1D1"
 
 
-def test_client_1784_tries_layout_1_first() -> None:
-    data = bytearray(_layout_1_file(6, "1D1"))
+def test_client_1784_tries_layout_2_first() -> None:
+    data = bytearray(_older_file(_LAYOUT_2_SLOTS, 6, "1D1"))
     # A second row the file does not hold: no layout's rows end at the string table.
     struct.pack_into("<I", data, 4, 2)
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 3: .*; Layout 1: "):
         parse_employeeexp_records(bytes(data))

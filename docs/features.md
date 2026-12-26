@@ -1,0 +1,91 @@
+# Features in Detail
+
+The [README](../README.md#features) has the short list. The command line is described under [CLI](../README.md#cli).
+
+## File Tree and Search
+
+The tree holds every file in the PAZ archives. The name search shows every match, sorted by folder and then file name, and loads 1,000 at a time as you scroll. The content search looks inside the files.
+
+**Show only handled tables** limits the tree, searches and folder extraction to files with a parsed table, plus the LOC file.
+
+The Output folder and the Extract buttons are in the bottom bar of the Files view. The Output folder is saved in `paz_config.json`.
+
+## Previews
+
+Each file type opens on the tab last picked for it (Parsed, Text or Hex) when the file has that tab, else on its first tab. The tab is saved per extension in `paz_config.json`, with `.bss` and `.dbss` as one type and `.dds`, `.dds1` and `.dds11` as another.
+
+Ctrl+F searches inside the open tab: a string or hex pattern in the hex tab, records in the table tab, lines in the Text tab.
+
+### Tables
+
+Tables and hex dumps are paged, so a large file opens without loading every row. A table sorts on any column across all pages. It opens sorted by its first column, highest first, and remembers another sort per file.
+
+The Export menu next to the entry details saves the open file as raw binary, or its parsed table as CSV. The CSV file name holds the client and handler versions, `buffsimply_3464_2026.10.12.csv`.
+
+Game text is in the language you pick, with the colours of its `<PAColor>` tags as in game. **Show game text tags** shows the tags too. A client ships only its region's LOC files, so for a missing one the tables show their Korean text and a corner warning says so.
+
+### Text and Images
+
+Text files show numbered lines, their encoding (UTF-8 or CP949) and line ending, with a Wrap lines toggle. XML files (`.xml`, `.ai`, `.cl`, `.mxml`, `.weathercolortablexml`, `.xmp`, `.svg`) colour tags, attributes, values and comments.
+
+Images show their size, and for DDS the format and mip count (`DXT5 · 11 mips`), with Fit, 100% and 200% zoom, three backgrounds and the color of the pixel under the cursor.
+
+### 3D Models
+
+Meshes (`.pam` static objects, `.pcm` simple meshes, `.pac` character meshes), skeletons (`.pab`) and animation clips (`.paa`) open on a Model tab, drawn with WebGL.
+
+- A mesh shows its vertex, triangle and submesh counts, and draws with its textures, in a tint per submesh or as a wireframe. Textures are found by name in the mesh's folder, `object/texture/` or `character/texture/`.
+- Drag to orbit, right-drag to pan and use the wheel to zoom. A double-click or Reset camera fits the model again.
+- A `.pac` shows its most detailed LOD and finds its skeleton, the nearest `.pab` up its folders that holds the bones it names. Bones draws that skeleton over the mesh.
+- Animation lists the `.paa` clips of the matching `character/motion/` folder. A picked clip plays on the bones and the mesh.
+- A `.pab` opens as its bones. A `.paa` plays on the skeleton under the matching `character/model/` folder that holds most of its bones.
+
+The formats are described in [mesh_pam](https://isayzes.github.io/BDO-PAZ-Browser/mesh_pam.html), [mesh_pcm](https://isayzes.github.io/BDO-PAZ-Browser/mesh_pcm.html), [mesh_pac](https://isayzes.github.io/BDO-PAZ-Browser/mesh_pac.html), [skeleton_pab](https://isayzes.github.io/BDO-PAZ-Browser/skeleton_pab.html) and [animation_paa](https://isayzes.github.io/BDO-PAZ-Browser/animation_paa.html).
+
+### AI Scripts
+
+NPC and monster AI scripts (`.ai`) get an AI Script tab. Its summary has the states, HP gates, variables, macros, imports and the characters that run the script (from `characterstatic.dbss`). Below it is one row per state with its developer comment, behavior, cycle time, actions, the states that lead to it and its transitions with their conditions (`300 < distance ≤ 500`, character IDs with names).
+
+Chips filter the rows by behavior, and state names jump to their row. A Text tab keeps the XML. See [aiscript](https://isayzes.github.io/BDO-PAZ-Browser/aiscript_ai.html).
+
+### Combo Lists
+
+Class combo lists (`.cl`) get a Combo List tab with one row per combo: its weapon type, the skills it checks as learned and off cooldown (named from LOC), and its steps with skill names, pad keys and the keyboard and mouse input of each action. A Text tab keeps the XML. See [combolist](https://isayzes.github.io/BDO-PAZ-Browser/combolist_cl.html).
+
+## Map View
+
+The world map is built from the client's radar images (`ui_texture/new_ui_common_forlua/widget/rader/minimap_data_pack/rader_X_Y.dds`, one 128 px image per 12,800-unit sector). The first open asks to build the map tiles into the cache folder: on client 3464, 9,802 JPEG tiles over zoom 1 to 7, 216 MB, 13 s with 8 worker processes.
+
+Sectors without a radar image, and 2,803 sectors of placeholder art listed in `world_map.py` (client 3464), get one of 12 open sea images picked at random. The map uses world units, so the readout under the cursor shows the game's X and Z.
+
+### Nodes
+
+The map has 1,074 nodes on client 3464, each with the game icon of its kind at its `mapdata_realexplore2.bwp` waypoint and its name as tooltip. Sub-nodes read `Velia - Bahar Investment Bank`. Main nodes show at every zoom, sub-nodes from zoom 6.
+
+The 1,230 links between them (client 3464) are drawn while both ends show. A link is blue when an end is an open-sea node (Margoria, Ross Sea, Vadabin, Juur Sea) and orange on land.
+
+### Filters
+
+The Filters panel has a node search, which shows every match at any zoom, and Hide All. Its Player and Markers chips stay disabled until such a pin exists, and Player turns on when a player pin appears.
+
+The Nodes card has a toggle, icon and count per kind and a Links option. The Knowledge card turns the knowledge dots on. A card shows a spinner until its data is in, and Hide All waits for every card. Only the node kinds start on. The choices are saved in `paz_config.json` and come back on the next start.
+
+### Map Pins
+
+Other programs can place pins while the app runs, through a local HTTP API: one `player` pin and any number of `marker` pins at world positions. A pin can carry one of 29 game world map icons, built with the map tiles from the client's files (the node and position icons of `worldmap_grand_base.xml`, and the radar's own-character pointer for `player`).
+
+A marker placed with `save` comes back after a restart, and a click on a pin opens a Remove button. See [Map API](map-api.md).
+
+## Knowledge View
+
+The view shows the themes and cards of the game's Knowledge window from `mentaltheme.dbss` and `mentalcard.dbss`, 12,486 cards under 9 top themes on client 3561. Each card has a checkbox for learned, and each theme shows its learned cards and the energy they give. Search by name or card ID, or show only missing cards or cards with a position.
+
+A selected card shows its texts, amity values and sources, opens its bdocodex page in the UI language and jumps to its row in the Files view. It also lists the NPCs whose dialog gives the card, with their conditions (`Not explored: Baeza Island`, `Amity with Bahar above 500`).
+
+Import Progress adds the learned cards of a JSON file: this app's `knowledge_progress.json`, an export with a `checked` list, or a bare list of card IDs.
+
+### Knowledge on the Map
+
+8,273 cards have a dot at every spot they can be had at (client 3561), red while missing and green once learned. The spots are the position `mentalcard.dbss` gives a card and each spawn of the NPCs that give it, from `detail_dialog.dbss` and `regionclientdata_en_.xml`. The client has no monster spawns, so a card from a monster has at most its own position.
+
+A click on a dot lists the shown cards there with their theme, how to get them, the NPC and where the place comes from ("From client"). A card picked in that list, or shown on the map from the Knowledge view, gets a gold border, and all its spots turn purple until a click beside the pins.

@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import logging
 import os
-from collections.abc import Collection
+import threading
+import time
+from collections.abc import Callable, Collection
 from pathlib import Path
 
 import app_dirs
@@ -20,6 +22,14 @@ BACKUP_NAME = "paz_config.backup.json"
 
 # {"buff.dbss": {"field": "duration_ms", "dir": "desc"}, ...}
 _TABLE_SORT_KEY = "table_sort"
+
+# The page's calls and the background threads share the config, and Windows
+# refuses to replace a file another thread has open. Reentrant: a change reads
+# and writes under one hold.
+_config_lock = threading.RLock()
+# Another program (a second app window, a virus scanner) can hold the file for a moment.
+_FILE_TRIES = 5
+_FILE_RETRY_DELAY_S = 0.05
 
 
 def config_file() -> Path:
@@ -36,13 +46,24 @@ def load_config() -> dict:
     """
     path = config_file()
     try:
-        text = path.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        return {}
+        return _read_config(path)
     except OSError:
         logging.warning("Could not read the settings from %s", path, exc_info=True)
         return {}
 
+
+def _read_config(path: Path) -> dict:
+    """`load_config()` of `path`, but raises OSError when the file is there and can't be opened."""
+    with _config_lock:
+        try:
+            text = _retry_while_in_use(lambda: path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return {}
+        return _parse_config(path, text)
+
+
+def _parse_config(path: Path, text: str) -> dict:
+    """The settings in `text`, migrated; {} after backing up a config that can't be used."""
     try:
         cfg = json.loads(text)
         if not isinstance(cfg, dict):
@@ -148,8 +169,35 @@ def _list(value: object) -> list:
 
 
 def save_config(updates: dict) -> None:
-    # A config from a newer app keeps its own version and keys.
-    _write_config(config_file(), {VERSION_KEY: current_version(), **load_config(), **updates})
+    _update_config(lambda _cfg: updates)
+
+
+def _update_config(change: Callable[[dict], dict | None]) -> None:
+    """Save the keys `change` returns for the current settings; None saves nothing.
+
+    Nothing is written when the settings can't be read: the other keys would be lost.
+    """
+    path = config_file()
+    with _config_lock:
+        try:
+            cfg = _read_config(path)
+        except OSError:
+            logging.warning("Could not read the settings from %s, change not saved", path, exc_info=True)
+            return
+        updates = change(cfg)
+        if updates is not None:
+            # A config from a newer app keeps its own version and keys.
+            _write_config(path, {VERSION_KEY: current_version(), **cfg, **updates})
+
+
+def _retry_while_in_use[T](action: Callable[[], T]) -> T:
+    """`action()`, tried again while another program holds the file; raises the last PermissionError."""
+    for _ in range(_FILE_TRIES - 1):
+        try:
+            return action()
+        except PermissionError:
+            time.sleep(_FILE_RETRY_DELAY_S)
+    return action()
 
 
 def _write_config(path: Path, cfg: dict) -> None:
@@ -158,7 +206,7 @@ def _write_config(path: Path, cfg: dict) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         temp.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-        os.replace(temp, path)
+        _retry_while_in_use(lambda: os.replace(temp, path))
     except OSError:
         logging.warning("Could not save the settings to %s", path, exc_info=True)
 
@@ -207,11 +255,13 @@ def save_preview_tab_setting(internal_path: str, tab: str) -> None:
     """Remember `tab` for files of `internal_path`'s type. Writes only when it changed."""
     if tab not in PREVIEW_TAB_NAMES:
         return
-    tabs = _saved_preview_tabs(load_config())
     kind = preview_tab_type(internal_path)
-    if tabs.get(kind) == tab:
-        return
-    save_config({PREVIEW_TABS_KEY: {**tabs, kind: tab}})
+
+    def change(cfg: dict) -> dict | None:
+        tabs = _saved_preview_tabs(cfg)
+        return None if tabs.get(kind) == tab else {PREVIEW_TABS_KEY: {**tabs, kind: tab}}
+
+    _update_config(change)
 
 
 def table_sort_file_key(internal_path: str) -> str:
@@ -228,8 +278,8 @@ def _file_name(internal_path: str) -> str:
     return internal_path.replace("\\", "/").rsplit("/", 1)[-1].lower()
 
 
-def _saved_table_sorts() -> dict:
-    sorts = load_config().get(_TABLE_SORT_KEY)
+def _saved_table_sorts(cfg: dict) -> dict:
+    sorts = cfg.get(_TABLE_SORT_KEY)
     return sorts if isinstance(sorts, dict) else {}
 
 
@@ -239,7 +289,7 @@ def load_table_sort(file_key: str, sortable_fields: Collection[str]) -> TableSor
     A malformed entry, or one whose field the handler no longer declares, is
     dropped from the config so the file opens in its default sort from then on.
     """
-    if file_key not in _saved_table_sorts():
+    if file_key not in _saved_table_sorts(load_config()):
         return None
 
     sort = peek_table_sort(file_key, sortable_fields)
@@ -250,21 +300,28 @@ def load_table_sort(file_key: str, sortable_fields: Collection[str]) -> TableSor
 
 def peek_table_sort(file_key: str, sortable_fields: Collection[str]) -> TableSort | None:
     """`load_table_sort()` without dropping a stale entry, so it never writes the config."""
-    saved = _saved_table_sorts().get(file_key)
+    saved = _saved_table_sorts(load_config()).get(file_key)
     sort = TableSort.parse(saved.get("field"), saved.get("dir")) if isinstance(saved, dict) else None
     return sort if sort is not None and sort.field in sortable_fields else None
 
 
 def save_table_sort(file_key: str, sort: TableSort) -> None:
     """Remember a file's sort. Writes only when it changed."""
-    sorts = _saved_table_sorts()
-    if sorts.get(file_key) == sort.to_dict():
-        return
-    save_config({_TABLE_SORT_KEY: {**sorts, file_key: sort.to_dict()}})
+
+    def change(cfg: dict) -> dict | None:
+        sorts = _saved_table_sorts(cfg)
+        return None if sorts.get(file_key) == sort.to_dict() else {_TABLE_SORT_KEY: {**sorts, file_key: sort.to_dict()}}
+
+    _update_config(change)
 
 
 def forget_table_sort(file_key: str) -> None:
-    sorts = _saved_table_sorts()
-    if file_key not in sorts:
-        return
-    save_config({_TABLE_SORT_KEY: {key: value for key, value in sorts.items() if key != file_key}})
+    """Drop a file's saved sort. Writes only when there is one."""
+
+    def change(cfg: dict) -> dict | None:
+        sorts = _saved_table_sorts(cfg)
+        if file_key not in sorts:
+            return None
+        return {_TABLE_SORT_KEY: {key: value for key, value in sorts.items() if key != file_key}}
+
+    _update_config(change)

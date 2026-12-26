@@ -220,6 +220,10 @@ python browser.py
 
 On first launch, click **Open Folder** and select your BDO PAZ directory (typically `Black Desert/Paz`). The index is parsed and cached, and later launches load it from the cache.
 
+Only one app window can be open per Windows user, the exe and a run from source
+counted together. Starting the app again brings the open window to the front.
+The command-line options work while it is open.
+
 ### Settings and Data Folder
 
 Settings (`paz_config.json`), saved map pins (`map_pins.json`), caches and
@@ -378,6 +382,7 @@ PAZ-Parser/
 ├── app_dirs.py             # Data folder: config, its location pointer, cache folder per PAZ folder
 ├── app_version.py          # Exe version and commit from build_info.json; none from source
 ├── bdo_app.py              # Entry point, GUI launch + CLI argument parsing
+├── single_instance.py      # One app window: a second start shows the open one
 ├── file_retry.py           # Another try at a settings or pin file that is in use
 ├── bdo_models.py           # Data models (shared by all handlers)
 ├── bdo_preview.py          # Preview handler registry + built-in handlers

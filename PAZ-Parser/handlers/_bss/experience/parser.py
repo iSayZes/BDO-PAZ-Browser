@@ -2,17 +2,16 @@
 
     PABR | class_group* | zero run | string table | u32 string_table_start | u32 0
     class_group = u32 level_count | level_count x level record
+    level record = class_type, level, require_exp, two EXP limits | stat body | attack and defense stats
 
 There is no group count: the groups end at the first `level_count` of 0 or at
-the string table, and the bytes left before the string table are 0. Layout 3
-(client 3561 on) has 252-byte level records and a 200-byte zero run. Layout 2
-(clients 2919 to 3537) has 236-byte records, whose stat body is 16 bytes shorter,
-and the same zero run. Layout 1
-(clients 1519 to 2891) has 298-byte records with a u8 class type and a
-270-byte stat body, and a zero run of 0 bytes (up to client 2235) or 200 bytes
-(from client 2243). Nothing in the file names its layout, so it is read with
-the first layout, in client order, whose records hold their own class and
-level. Full layouts in docs/file-formats/bss/experience_bss.md.
+the string table, and the bytes left before the string table are 0. The
+layouts differ in the size of the record head, in the stat body
+(`_common/stat_body.py`), in what follows it and in the zero run. Nothing in
+the file names its layout, so it is read with the first layout, in client
+order, whose records hold their own class and level. The 236-byte records of
+Layouts 10 and 7 are told apart by `max_mp`, which is 1 on every record. Full
+layouts in docs/file-formats/bss/experience_bss.md.
 """
 
 from __future__ import annotations
@@ -23,14 +22,36 @@ from dataclasses import dataclass
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import checked_string_table_start
 from _common.record_reader import RecordReader
-from .stat_body import LAYOUT_1_STAT_BODY, LAYOUT_2_STAT_BODY, STAT_BODY, stat_fields
+from _common.stat_body import (
+    STAT_BODY_814,
+    STAT_BODY_1036,
+    STAT_BODY_1064,
+    STAT_BODY_2919,
+    STAT_BODY_3030,
+    STAT_BODY_3326,
+    STAT_BODY_3561,
+    StatBody,
+)
 
 
 FILE_NAME = "experience.bss"
 _FIRST_GROUP = 0x04
 _COUNT = struct.Struct("<I")
-# u32 class_type, u32 level, u64 require_exp and 20 zero bytes.
-_HEAD = struct.Struct("<IIQ20x")
+# class_type, level, require_exp, then EXP limits that are 0 on every record.
+_OLD_HEAD = struct.Struct("<B3xiq16x")
+_MIDDLE_HEAD = struct.Struct("<Iiq16x")
+_HEAD = struct.Struct("<Iiq24x")
+# What follows the stat body holds the same values on every record: attacks and
+# defenses, then up to client 2907 the damage rate and 11 dice string indexes,
+# then on clients 1519 to 2891 three penetration values.
+ATTACK_SIZE = 72
+_DAMAGE_RATE_AND_DICE_SIZE = 48
+_PENETRATION_SIZE = 12
+_OLD_TAIL = ATTACK_SIZE + _DAMAGE_RATE_AND_DICE_SIZE
+_LONG_TAIL = _OLD_TAIL + _PENETRATION_SIZE
+_ZERO_RUN = 200
+# `max_mp` of every level record.
+_MAX_MP = 1
 
 
 @dataclass(frozen=True)
@@ -38,35 +59,54 @@ class ExperienceLayout:
     """One documented level record shape. `number` is its Layout N in the doc."""
 
     number: int
-    # class_type, level and require_exp, then the zero bytes before the stat body.
     head: struct.Struct
-    body: struct.Struct
-    # The sizes the zero run between the last group and the string table takes.
-    zero_runs: tuple[int, ...]
+    body: StatBody
+    # Bytes after the stat body.
+    tail_size: int
+    # Zero bytes between the last group and the string table.
+    zero_run: int
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    # Another layout has records of this size, so `max_mp` is checked.
+    shares_record_size: bool = False
+
+    @property
+    def record_size(self) -> int:
+        return self.head.size + self.body.format.size + self.tail_size
 
 
 # Newest first.
 LAYOUTS = (
-    ExperienceLayout(3, _HEAD, STAT_BODY, (200,), (ClientRange(3561),)),
-    ExperienceLayout(2, _HEAD, LAYOUT_2_STAT_BODY, (200,), (ClientRange(2919, 3021), ClientRange(3464, 3537))),
-    # u8 class_type, 3 bytes (byte 1 differs from build to build, see the doc),
-    # u32 level, u64 require_exp (0 on client 1784) and 12 zero bytes.
+    ExperienceLayout(11, _HEAD, STAT_BODY_3561, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3561),)),
     ExperienceLayout(
-        1, struct.Struct("<B3xIQ12x"), LAYOUT_1_STAT_BODY, (0, 200), (ClientRange(1519, 2891),)
+        10, _HEAD, STAT_BODY_3326, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3464, 3537),), shares_record_size=True
     ),
+    ExperienceLayout(9, _MIDDLE_HEAD, STAT_BODY_3326, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3326, 3458),)),
+    ExperienceLayout(8, _MIDDLE_HEAD, STAT_BODY_3030, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3030, 3321),)),
+    ExperienceLayout(
+        7, _MIDDLE_HEAD, STAT_BODY_2919, ATTACK_SIZE, _ZERO_RUN, (ClientRange(2919, 3021),), shares_record_size=True
+    ),
+    ExperienceLayout(6, _OLD_HEAD, STAT_BODY_1064, _OLD_TAIL, _ZERO_RUN, (ClientRange(2900, 2907),)),
+    ExperienceLayout(5, _OLD_HEAD, STAT_BODY_1064, _LONG_TAIL, _ZERO_RUN, (ClientRange(2243, 2891),)),
+    ExperienceLayout(4, _OLD_HEAD, STAT_BODY_1064, _LONG_TAIL, 0, (ClientRange(1519, 2235),)),
+    ExperienceLayout(3, _OLD_HEAD, STAT_BODY_1064, _OLD_TAIL, 0, (ClientRange(1064, 1509),)),
+    ExperienceLayout(2, _OLD_HEAD, STAT_BODY_1036, _OLD_TAIL, 0, (ClientRange(1036, 1058),)),
+    ExperienceLayout(1, _OLD_HEAD, STAT_BODY_814, _OLD_TAIL, 0, (ClientRange(814, 1026),)),
 )
 
 
 def _read_record(reader: RecordReader, layout: ExperienceLayout) -> dict:
     class_type, level, require_exp = reader.unpack(layout.head)
+    stats = layout.body.read(reader)
+    if layout.shares_record_size and stats["max_mp"] != _MAX_MP:
+        raise ValueError(f"{FILE_NAME} class {class_type} level {level} holds {stats['max_mp']} max_mp")
+    reader.skip(layout.tail_size)
     return {
         "class_type": class_type,
         "level": level,
         "require_exp": require_exp,
-        **stat_fields(reader.unpack(layout.body)),
+        **stats,
     }
 
 
@@ -114,7 +154,7 @@ def _parse(data: bytes, layout: ExperienceLayout) -> list[dict]:
     table_start = checked_string_table_start(data, FILE_NAME)
     records, groups_end = _read_groups(data, table_start, layout)
     zero_run = table_start - groups_end
-    if zero_run not in layout.zero_runs:
+    if zero_run != layout.zero_run:
         raise ValueError(f"{FILE_NAME} groups end {zero_run} bytes before its string table")
     if any(data[groups_end:table_start]):
         raise ValueError(f"{FILE_NAME} has data in the {zero_run} bytes before its string table")

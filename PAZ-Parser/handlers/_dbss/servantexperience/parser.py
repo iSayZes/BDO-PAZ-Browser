@@ -1,14 +1,13 @@
 """`servantexperience.dbss`: one record per servant (mount or ship) and level.
 
 `servantexperienceoffset.dbss` keys each record by its character ID and level
-and points at its first byte. A record is a fixed head with the
-`experience.bss` stat body, three inline `1D1` strings, six level-up dice
-strings and a zero tail. Layout 3 (client 3561 on) is the live record, with
-u32 character IDs, a u32 level in the index and 16 more zero bytes around
-`max_varied_speed`. Layout 2 (clients 3326 to 3537) has u16 character IDs and
-a u16 level in the index. Layout 1 (clients 1338 to 2907) adds an i16 after
-`max_mp` and a u32 before the dice, and moves the zero gaps, so a record is 14
-bytes longer than in Layout 2.
+and points at its first byte. A record is a fixed head, the stat body of
+`experience.bss` (`_common/stat_body.py`), the servant stats, three attacks
+and defenses and ten level-up dice strings. Layout 6 (client 3561 on) is the
+live record, with u32 character IDs and a u32 level in the index. Layouts 5
+to 2 have u16 ones and differ in the stat body. Layout 2 (clients 1338 to
+2907) also has a damage rate before the dice. Layout 1 (clients 1256 to 1335)
+is Layout 2 with four servant stats and six dice.
 Nothing in the file names its layout, so it is read with the first layout, in
 client order, whose records all end at their index size. Layouts in
 docs/file-formats/dbss/servantexperience_dbss.md.
@@ -19,25 +18,42 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.binary import whole_float
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import COUNT_SIZE, counted_row_values
 from _common.record_reader import RecordReader
+from _common.stat_body import (
+    STAT_BODY_1064,
+    STAT_BODY_2919,
+    STAT_BODY_3030,
+    STAT_BODY_3326,
+    STAT_BODY_3561,
+    StatBody,
+)
 
 
 FILE_NAME = "servantexperience.dbss"
 OFFSET_FILE = "servantexperienceoffset.dbss"
 
-_U32 = struct.Struct("<I")
-_I16 = struct.Struct("<h")
-_BODY_STRING_COUNT = 3
-_MIDDLE_RESERVED_SIZE = 48
-_DICE_COUNT = 6
-_TAIL_RESERVED_SIZE = 32
+_I32 = struct.Struct("<i")
+_F32 = struct.Struct("<f")
+_ATTACK_COUNT = 3
+# Three defenses of four f32, 0 on every record.
+_DEFENSES_SIZE = 48
+# `CppEnums.ServantStatType` values, the first four are the movement stats.
+_STAT_COUNT = 8
 _MOVE_STAT_COUNT = 4
+# HP and stamina, then one per servant stat.
+_POOL_DICE_COUNT = 2
 _HP_DICE_SLOT = 0
 _STAMINA_DICE_SLOT = 1
-_MOVE_DICE_SLOTS = slice(2, 6)
+_MOVE_DICE_SLOTS = slice(_POOL_DICE_COUNT, _POOL_DICE_COUNT + _MOVE_STAT_COUNT)
+
+# character_id, level, exp.
+_HEAD = struct.Struct("<HiQ")
+_WIDE_HEAD = struct.Struct("<IiQ")
+# One row of the offset file: character_id, level, offset, size.
+_INDEX_ROW = struct.Struct("<HHII")
+_WIDE_INDEX_ROW = struct.Struct("<4I")
 
 
 @dataclass(frozen=True)
@@ -45,53 +61,29 @@ class LevelLayout:
     """One documented Level Record shape. `number` is its Layout N in the doc."""
 
     number: int
-    # character_id, level (i32, as the 2016 _level), exp, max_hp, max_mp.
-    head: struct.Struct
-    # One row of the offset file: character_id, level, offset, size.
-    index_row: struct.Struct
-    # The index key as one number is `level << level_shift | character_id`.
-    level_shift: int
-    # From after max_mp (Layout 1: after unknown_old_16) to the end of stats:
-    # unknown_2a, the four max lucks, max_weight, unknown_5a,
-    # max_varied_speed[3], unknown_7a, stats[8]. Every skipped byte is 0.
-    stat_body: struct.Struct
-    # Layout 1: the i16 unknown_old_16 after max_mp and the u32
-    # unknown_old_11a between unknown_e0 and growth_dice.
-    has_old_fields: bool
+    body: StatBody
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    head: struct.Struct = _HEAD
+    index_row: struct.Struct = _INDEX_ROW
+    # The index key as one number is `level << level_shift | character_id`.
+    level_shift: int = 16
+    stat_count: int = _STAT_COUNT
+    # An i32 between the defenses and growth_dice.
+    has_damage_rate: bool = False
 
 
 # Newest first.
 LAYOUTS = (
     LevelLayout(
-        3,
-        head=struct.Struct("<IiQfI"),
-        index_row=struct.Struct("<4I"),
-        level_shift=32,
-        stat_body=struct.Struct("<20xf20x4Iqf24x3I8xf12x8I"),
-        has_old_fields=False,
-        clients=(ClientRange(3561),),
+        6, STAT_BODY_3561, (ClientRange(3561),), head=_WIDE_HEAD, index_row=_WIDE_INDEX_ROW, level_shift=32
     ),
-    LevelLayout(
-        2,
-        head=struct.Struct("<HiQfI"),
-        index_row=struct.Struct("<HHII"),
-        level_shift=16,
-        stat_body=struct.Struct("<20xf20x4Iqf16x3If12x8I"),
-        has_old_fields=False,
-        clients=(ClientRange(3326, 3537),),
-    ),
-    LevelLayout(
-        1,
-        head=struct.Struct("<HiQfI"),
-        index_row=struct.Struct("<HHII"),
-        level_shift=16,
-        stat_body=struct.Struct("<20xf20x4Iqf28x3If8x8I"),
-        has_old_fields=True,
-        clients=(ClientRange(1338, 2907),),
-    ),
+    LevelLayout(5, STAT_BODY_3326, (ClientRange(3326, 3537),)),
+    LevelLayout(4, STAT_BODY_3030, (ClientRange(3030, 3321),)),
+    LevelLayout(3, STAT_BODY_2919, (ClientRange(2919, 3021),)),
+    LevelLayout(2, STAT_BODY_1064, (ClientRange(1338, 2907),), has_damage_rate=True),
+    LevelLayout(1, STAT_BODY_1064, (ClientRange(1256, 1335),), stat_count=_MOVE_STAT_COUNT, has_damage_rate=True),
 )
 
 
@@ -138,73 +130,45 @@ def _parse_record(data: bytes, row: dict, layout: LevelLayout) -> dict:
     character_id, level = row["character_id"], row["level"]
     label = f"servant {character_id} level {level}"
     reader = RecordReader(data, row["offset"], row["offset"] + row["size"], label)
-    head_id, head_level, exp, max_hp, max_mp = reader.unpack(layout.head)
+    head_id, head_level, exp = reader.unpack(layout.head)
     if (head_id, head_level) != (character_id, level):
         raise ValueError(f"{label} record starts with servant {head_id} level {head_level}")
 
-    old_fields: dict[str, int] = {}
-    if layout.has_old_fields:
-        old_fields["unknown_old_16"] = reader.unpack(_I16)[0]
-    stat_fields = _stat_fields(reader.unpack(layout.stat_body))
-    body_strings, body_values = _read_body_strings(reader)
-    reader.skip(_MIDDLE_RESERVED_SIZE)
-    if layout.has_old_fields:
-        old_fields["unknown_old_11a"] = reader.unpack(_U32)[0]
-    growth_dice = [reader.text(wide=True) for _ in range(_DICE_COUNT)]
-    reader.skip(_TAIL_RESERVED_SIZE)
+    body = layout.body.read(reader)
+    stats = [reader.unpack(_I32)[0] for _ in range(layout.stat_count)]
+    attack_dice, accuracy = _read_attacks(reader)
+    reader.skip(_DEFENSES_SIZE)
+    damage_rate = reader.unpack(_I32)[0] if layout.has_damage_rate else None
+    growth_dice = [reader.text(wide=True) for _ in range(_POOL_DICE_COUNT + layout.stat_count)]
     if not reader.at_end():
-        raise ValueError(f"{label} has {reader.remaining()} bytes after its tail")
+        raise ValueError(f"{label} has {reader.remaining()} bytes after its dice")
 
     return {
         "servant_key": row["servant_key"],
         "character_id": character_id,
         "level": level,
         "exp": exp,
-        "max_hp": whole_float(max_hp),
-        "max_mp": max_mp,
-        **stat_fields,
-        "growth_dice": growth_dice,
-        "unknown_aa": body_strings,
-        "unknown_aa_values": body_values,
-        **old_fields,
-    }
-
-
-def _stat_fields(values: tuple) -> dict:
-    """The record fields of one unpacked `LevelLayout.stat_body`."""
-    (
-        unknown_2a,
-        max_critical_rate, max_drop_item_luck, max_fishing_luck, max_collection_luck,
-        max_weight, unknown_5a,
-        varied_speed_0, varied_speed_1, varied_speed_2, unknown_7a,
-        *stats,
-    ) = values
-    return {
-        "max_weight": max_weight,
+        **body,
         "acceleration": stats[0],
         "speed": stats[1],
         "turn": stats[2],
         "brake": stats[3],
         "cannon_stats": stats[_MOVE_STAT_COUNT:],
-        "max_critical_rate": max_critical_rate,
-        "max_drop_item_luck": max_drop_item_luck,
-        "max_fishing_luck": max_fishing_luck,
-        "max_collection_luck": max_collection_luck,
-        "max_varied_speed": [varied_speed_0, varied_speed_1, varied_speed_2],
-        "unknown_2a": whole_float(unknown_2a),
-        "unknown_5a": whole_float(unknown_5a),
-        "unknown_7a": whole_float(unknown_7a),
+        "attack_dice": attack_dice,
+        "accuracy": accuracy,
+        "damage_rate": damage_rate,
+        "growth_dice": growth_dice,
     }
 
 
-def _read_body_strings(reader: RecordReader) -> tuple[list[str], list[int]]:
-    """The three `1D1` Body Strings: their texts and the u32 after each."""
-    strings: list[str] = []
-    values: list[int] = []
-    for _ in range(_BODY_STRING_COUNT):
-        strings.append(reader.text(wide=True))
-        values.append(reader.unpack(_U32)[0])
-    return strings, values
+def _read_attacks(reader: RecordReader) -> tuple[list[str], list[float]]:
+    """The damage dice and the accuracy of the direct, ranged and magic attack."""
+    dice: list[str] = []
+    accuracy: list[float] = []
+    for _ in range(_ATTACK_COUNT):
+        dice.append(reader.text(wide=True))
+        accuracy.append(reader.unpack(_F32)[0])
+    return dice, accuracy
 
 
 def hp_dice(growth_dice: list[str]) -> str:

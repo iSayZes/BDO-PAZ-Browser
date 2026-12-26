@@ -27,6 +27,9 @@ _SHARED_FIELDS = (
     "vehicle_type", "model_path", "name_kr", "title_kr", "action_script", "condition_script",
 )
 
+# The `CppEnums.VehicleType` values the client's `isCannon()` is true for.
+_CANNON_VEHICLE_TYPES = {37, 39, 41, 42, 43, 45}
+
 CASE = HandlerCase(
     handler_name="charactersimply.bss",
     data_file="charactersimply.bss",
@@ -109,3 +112,12 @@ def test_rows_repeat_the_characterstatic_fields() -> None:
         if record[field] != static[character_id][field]
     )
     assert not mismatched, f"fields that differ from characterstatic.dbss: {mismatched[:5]}"
+
+
+def test_is_cannon_follows_the_vehicle_type(charactersimply_result: HandlerResult) -> None:
+    mismatched = [
+        r["character_id"]
+        for r in charactersimply_result.records
+        if bool(r["is_cannon"]) != (r["vehicle_type"] in _CANNON_VEHICLE_TYPES)
+    ]
+    assert not mismatched

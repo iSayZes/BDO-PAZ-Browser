@@ -2,7 +2,7 @@
 
     u32 row_count | row_count x Row
     Row: u8 class_type | u32 hp | u32 mp | u32 hp_regen | u32 mp_regen
-         | Attack[3] | Defense[3] | u32 unknown_end
+         | Attack[3] | Defense[3] | u32 damage_rate
     Attack: str16 dice | f32 accuracy
     Defense: f32 evasion | f32 hidden_evasion | f32 damage_reduction | f32 hidden_damage_reduction
 
@@ -36,7 +36,7 @@ _STAT_FIELDS = ("hp", "mp", "hp_regen", "mp_regen")
 _ACCURACY = struct.Struct("<f")
 _DEFENSE = struct.Struct("<4f")
 _DEFENSE_FIELDS = ("evasion", "hidden_evasion", "damage_reduction", "hidden_damage_reduction")
-_END = struct.Struct("<I")
+_DAMAGE_RATE = struct.Struct("<I")
 
 
 @dataclass(frozen=True)
@@ -67,7 +67,7 @@ def _read_row(reader: RecordReader, layout: PcLayout) -> dict:
     for attack_type in ATTACK_TYPES:
         values = reader.unpack(_DEFENSE)
         record.update(zip((f"{attack_type}_{field}" for field in _DEFENSE_FIELDS), values, strict=True))
-    (record["unknown_end"],) = reader.unpack(_END)
+    (record["damage_rate"],) = reader.unpack(_DAMAGE_RATE)
     return record
 
 

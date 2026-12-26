@@ -1,17 +1,16 @@
 """The documented `characterfunction.dbss` record layouts: head, function slots, tail.
 
-A record is a 4-byte head, 40 function slots, then a short tail. A slot is
+A record is a 4-byte head, the function slots, then a short tail. A slot is
 two u64-prefixed UTF-16LE strings, the button text (`name`) and its
 `condition` script, followed by the slot's own fields. Three slots store the
 condition first. The `unknown_<hex>` names are offsets in an all-empty record
-of Layout 2 (732 bytes). The two slots that exist only in Layout 1, and
-their fields, are named by their offset in its all-empty record (724 bytes).
+of Layout 16 (732 bytes). `unknown_18e`, `unknown_287` and their fields are
+named by their offset in the all-empty record of Layout 6 (client 1784, 724
+bytes), `unknown_2cf` by the one of Layout 11.
 
-Layout 3 is Layout 2 behind a u32 inline character ID, where Layouts 2 and 1
-have a u16. Layout 1 stores the five item groups as u16 where Layout 2 has u32, a u16 in
-`minor_lord_menu` where Layout 2 has two u8, a slot before
-`imperial_delivery` and one after `hire_sailor`, no `pet_training` and
-`lightstone` slots, and a 5-byte tail where Layout 2 has 7 bytes.
+From Layout 1 (client 1346) on, slots were added near the end and others removed.
+Layout 15 (client 2726) stores the five item groups as u32 where the older ones
+have u16, and Layout 17 (client 3561) has a u32 inline character ID.
 
 `loc_index` is `str_id4` of the button text in LOC type 32 (`str_id1` is the
 character ID). Slots the client gives no LOC text have `None`.
@@ -112,32 +111,30 @@ def _item_group_slots(kind: FieldKind) -> tuple[SlotSpec, ...]:
 
 # `vehicle_types` holds `CppEnums.VehicleType` values, `servant_where_type` a
 # `CppEnums.ServantWhereType` (9 on records without a stable). The slots from
-# `auction` to `extraction`; only `minor_lord_menu` differs between layouts.
-def _service_slots(minor_lord_menu: SlotSpec) -> tuple[SlotSpec, ...]:
-    return (
-        SlotSpec("auction", 6, (_u16("auction_key"),)),
-        SlotSpec("mating", None, (_u16("mating_key"),)),
-        SlotSpec("inn", None, (_u16("inn_key"),)),
-        SlotSpec("reward_explore", None),
-        SlotSpec("learn_skill", 10, (_HAS_BUTTON,)),
-        SlotSpec("repair", 11, (_HAS_BUTTON,)),
-        SlotSpec("traces_of_blood", None, (_HAS_BUTTON,)),
-        SlotSpec("storage", 12, (_HAS_BUTTON,)),
-        SlotSpec("stable", 13, (_u8("servant_where_type"), FieldSpec("vehicle_types", "u8[]"))),
-        SlotSpec("transport", 14, (_HAS_BUTTON,)),
-        SlotSpec("transport_person", None, (_HAS_BUTTON,)),
-        SlotSpec("conversation", 16, (_HAS_BUTTON, _u8("is_greet"))),
-        SlotSpec("create_guild", 17, (_HAS_BUTTON,)),
-        SlotSpec(
-            "node_management",
-            18,
-            (FieldSpec("managed_node_keys", "u32[]"), FieldSpec("town_node_keys", "u32[]")),
-        ),
-        SlotSpec("lord_information", 19, (_HAS_BUTTON,)),
-        minor_lord_menu,
-        SlotSpec("extraction", 21, (_HAS_BUTTON,)),
-    )
-
+# `auction` to `extraction`.
+_SERVICE_SLOTS: tuple[SlotSpec, ...] = (
+    SlotSpec("auction", 6, (_u16("auction_key"),)),
+    SlotSpec("mating", None, (_u16("mating_key"),)),
+    SlotSpec("inn", None, (_u16("inn_key"),)),
+    SlotSpec("reward_explore", None),
+    SlotSpec("learn_skill", 10, (_HAS_BUTTON,)),
+    SlotSpec("repair", 11, (_HAS_BUTTON,)),
+    SlotSpec("traces_of_blood", None, (_HAS_BUTTON,)),
+    SlotSpec("storage", 12, (_HAS_BUTTON,)),
+    SlotSpec("stable", 13, (_u8("servant_where_type"), FieldSpec("vehicle_types", "u8[]"))),
+    SlotSpec("transport", 14, (_HAS_BUTTON,)),
+    SlotSpec("transport_person", None, (_HAS_BUTTON,)),
+    SlotSpec("conversation", 16, (_HAS_BUTTON, _u8("is_greet"))),
+    SlotSpec("create_guild", 17, (_HAS_BUTTON,)),
+    SlotSpec(
+        "node_management",
+        18,
+        (FieldSpec("managed_node_keys", "u32[]"), FieldSpec("town_node_keys", "u32[]")),
+    ),
+    SlotSpec("lord_information", 19, (_HAS_BUTTON,)),
+    SlotSpec("minor_lord_menu", None, (_u16("minor_lord_region_key"),)),
+    SlotSpec("extraction", 21, (_HAS_BUTTON,)),
+)
 
 _IMPERIAL_DELIVERY = SlotSpec("imperial_delivery", 23, (_u16("territory_key"),))
 
@@ -160,43 +157,92 @@ _MARKET_SLOTS: tuple[SlotSpec, ...] = (
     ),
 )
 
-_REWARD_SLOTS: tuple[SlotSpec, ...] = (
-    SlotSpec("season_special_gift", 34, (_u8("is_season_reward"),)),
-    SlotSpec("hall_of_honor", 35, (_HAS_BUTTON,)),
-    SlotSpec("yar", 36, (_u8("unknown_2b1"),)),
-)
+_TRACES_OF_BLOOD = "traces_of_blood"
+_TERRITORY_TRADE = SlotSpec("unknown_18e", None, (_u16("unknown_19e"),))
+_EDAN = SlotSpec("unknown_287", None, (_HAS_BUTTON, _u32("unknown_298")))
+_SEASON_SPECIAL_GIFT = SlotSpec("season_special_gift", 34, (_u8("is_season_reward"),))
+_HALL_OF_HONOR = SlotSpec("hall_of_honor", 35, (_HAS_BUTTON,))
+_YAR = SlotSpec("yar", 36, (_u8("is_yar"),))
+_UNKNOWN_2CF = SlotSpec("unknown_2cf", None, (_HAS_BUTTON,))
+_OLD_PET_TRAINING = SlotSpec("pet_training", 38, (_HAS_BUTTON,))
+_PET_TRAINING = SlotSpec("pet_training", 38, (_HAS_BUTTON, _u8("unknown_2c3")))
+_LIGHTSTONE = SlotSpec("lightstone", 39, (_u8("unknown_2d4"),))
 
-LAYOUT_2 = FunctionLayout(
-    2,
-    (
-        *_item_group_slots("u32"),
-        *_service_slots(SlotSpec("minor_lord_menu", None, (_HAS_BUTTON, _u8("unknown_186")))),
-        _IMPERIAL_DELIVERY,
-        *_MARKET_SLOTS,
-        *_REWARD_SLOTS,
-        SlotSpec("pet_training", 38, (_HAS_BUTTON, _u8("unknown_2c3"))),
-        SlotSpec("lightstone", 39, (_u8("unknown_2d4"),)),
-    ),
-    (_u8("unknown_2d5"), _u8("unknown_2d6"), _u32("unknown_2d7"), _u8("unknown_2db")),
-    (ClientRange(2834, LAST_NARROW_KEY_CLIENT),),
-)
+# The last fields of every record. `text_no` is a row of the client's language file, 0 for none.
+_TAIL = (_u32("text_no"), _u8("has_function"))
 
-LAYOUT_3 = replace(LAYOUT_2, number=3, clients=(ClientRange(WIDE_KEY_CLIENT),), id_code="I")
 
-LAYOUT_1 = FunctionLayout(
-    1,
-    (
-        *_item_group_slots("u16"),
-        *_service_slots(SlotSpec("minor_lord_menu", None, (_u16("unknown_185"),))),
-        SlotSpec("unknown_18e", None, (_u16("unknown_19e"),)),
-        _IMPERIAL_DELIVERY,
-        *_MARKET_SLOTS,
-        SlotSpec("unknown_287", None, (_HAS_BUTTON, _u32("unknown_298"))),
-        *_REWARD_SLOTS,
-    ),
-    (_u32("unknown_2d7"), _u8("unknown_2db")),
-    (ClientRange(1680, 1784),),
+def _layout(
+    number: int,
+    clients: ClientRange,
+    last_slots: tuple[SlotSpec, ...],
+    *,
+    has_traces_of_blood: bool = True,
+    has_edan: bool = True,
+    has_territory_trade: bool = True,
+    item_group_kind: FieldKind = "u16",
+    tail_start: tuple[FieldSpec, ...] = (),
+) -> FunctionLayout:
+    """A layout that ends in `last_slots`, the slots after `hire_sailor` and `unknown_287`."""
+    return FunctionLayout(
+        number,
+        (
+            *_item_group_slots(item_group_kind),
+            *(slot for slot in _SERVICE_SLOTS if has_traces_of_blood or slot.key != _TRACES_OF_BLOOD),
+            *((_TERRITORY_TRADE,) if has_territory_trade else ()),
+            _IMPERIAL_DELIVERY,
+            *_MARKET_SLOTS,
+            *((_EDAN,) if has_edan else ()),
+            *last_slots,
+        ),
+        (*tail_start, *_TAIL),
+        (clients,),
+    )
+
+
+_YAR_SLOTS = (_SEASON_SPECIAL_GIFT, _HALL_OF_HONOR, _YAR)
+_PET_SLOTS = (*_YAR_SLOTS, _UNKNOWN_2CF, _PET_TRAINING)
+_LIVE_SLOTS = (*_YAR_SLOTS, _PET_TRAINING, _LIGHTSTONE)
+_2D5 = _u8("unknown_2d5")
+_LIVE_TAIL_START = (_2D5, _u8("unknown_2d6"))
+
+_LAYOUT_16 = _layout(
+    16,
+    ClientRange(2834, LAST_NARROW_KEY_CLIENT),
+    _LIVE_SLOTS,
+    has_edan=False,
+    has_territory_trade=False,
+    item_group_kind="u32",
+    tail_start=_LIVE_TAIL_START,
 )
 
 # Newest first.
-LAYOUTS: tuple[FunctionLayout, ...] = (LAYOUT_3, LAYOUT_2, LAYOUT_1)
+LAYOUTS: tuple[FunctionLayout, ...] = (
+    replace(_LAYOUT_16, number=17, clients=(ClientRange(WIDE_KEY_CLIENT),), id_code="I"),
+    _LAYOUT_16,
+    _layout(
+        15,
+        ClientRange(2726, 2825),
+        _LIVE_SLOTS,
+        has_edan=False,
+        has_territory_trade=False,
+        item_group_kind="u32",
+        tail_start=(_2D5,),
+    ),
+    _layout(
+        14, ClientRange(2575, 2717), _LIVE_SLOTS, has_edan=False, has_territory_trade=False, tail_start=(_2D5,)
+    ),
+    _layout(13, ClientRange(2553, 2567), _LIVE_SLOTS, has_edan=False, tail_start=(_2D5,)),
+    _layout(12, ClientRange(2498, 2545), _LIVE_SLOTS, tail_start=(_2D5,)),
+    _layout(11, ClientRange(2179, 2492), (*_PET_SLOTS, _LIGHTSTONE), tail_start=(_2D5,)),
+    _layout(10, ClientRange(2052, 2171), (*_PET_SLOTS, _LIGHTSTONE)),
+    _layout(9, ClientRange(1991, 2044), _PET_SLOTS),
+    _layout(8, ClientRange(1914, 1985), (*_YAR_SLOTS, _UNKNOWN_2CF, _OLD_PET_TRAINING)),
+    _layout(7, ClientRange(1790, 1908), (*_YAR_SLOTS, _UNKNOWN_2CF)),
+    _layout(6, ClientRange(1680, 1784), _YAR_SLOTS),
+    _layout(5, ClientRange(1614, 1674), (_SEASON_SPECIAL_GIFT, _HALL_OF_HONOR)),
+    _layout(4, ClientRange(1594, 1608), (_SEASON_SPECIAL_GIFT,)),
+    _layout(3, ClientRange(1386, 1590), (_SEASON_SPECIAL_GIFT,), has_traces_of_blood=False),
+    _layout(2, ClientRange(1351, 1381), (), has_traces_of_blood=False),
+    _layout(1, ClientRange(1346, 1348), (), has_traces_of_blood=False, has_edan=False),
+)

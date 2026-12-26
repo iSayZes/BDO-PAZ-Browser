@@ -18,7 +18,7 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.experience.stat_body import STAT_FIELDS
+from _common.stat_body import STAT_FIELDS
 from .parser import FILE_NAME, FIRST_ROW, LAYOUTS, RowLayout, parse_hardcore_stat_records
 
 
@@ -69,7 +69,7 @@ def test_hardcorecharacterstatstaticstatus_bss(spec: Any, hardcore_stat_result: 
 
 
 def _row(class_type: int, layout: RowLayout = LAYOUTS[0]) -> bytes:
-    return bytes([class_type]) + bytes(layout.body.size)
+    return bytes([class_type]) + bytes(layout.row_size - 1)
 
 
 def _file(*rows: bytes, extra: bytes = b"") -> bytes:

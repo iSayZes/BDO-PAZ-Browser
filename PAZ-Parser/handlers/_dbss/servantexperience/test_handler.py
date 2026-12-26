@@ -45,7 +45,7 @@ CASE = HandlerCase(
                 "acceleration", "speed", "turn", "brake", "cannon_stats",
                 "growth_dice", "hp_dice", "stamina_dice", "move_dice",
                 "max_critical_rate", "max_drop_item_luck", "max_fishing_luck", "max_collection_luck",
-                "max_varied_speed",
+                "max_varied_speed", "attack_dice", "accuracy",
             ]
         ),
         DeclaredCountTest(declared=header_count()),
@@ -120,8 +120,9 @@ def test_the_max_level_file_holds_each_servants_top_level(servant_result: Handle
     assert {r["character_id"]: r["max_level"] for r in max_levels} == top_level
 
 
-def test_every_record_has_six_dice(servant_result: HandlerResult) -> None:
-    assert all(len(r["growth_dice"]) == 6 for r in servant_result.records)
+def test_every_record_has_ten_dice(servant_result: HandlerResult) -> None:
+    """HP, stamina and one per `ServantStatType`."""
+    assert all(len(r["growth_dice"]) == 10 for r in servant_result.records)
 
 
 _OFFSET_ROW = struct.Struct("<III")

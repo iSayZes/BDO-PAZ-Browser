@@ -797,7 +797,7 @@ Gauntlet stores `3`.
   bytes longer than on client 3412: 2 more bytes before
   `item_access_level`, and the rest spread over the zero runs between
   `jewel_need_items` and `acquire_action`.
-- The order follows the client 1784 record of `itemenchant.dbss` (Layout 1
+- The order follows the client 1784 record of `itemenchant.dbss` (Layout 29
   there) from `item_access_level` on, without the fields client 3483 keeps in
   the `itemenchant.dbss` header, Icon Tail or Message Tail, such as the
   prices, `contents_event_type`, the skill keys and the Tail fields. Client

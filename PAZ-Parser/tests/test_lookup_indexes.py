@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import struct
 import sys
+
+import pytest
 
 from paz.source_fingerprint import project_modules
 from _common.lookup_index import IndexKind
@@ -58,9 +61,10 @@ def test_older_sources_stand_in_for_a_renamed_source() -> None:
     assert build_indexes({"new": b"N", "old": b"O"}.get, lambda _: False, (renamed,)) == {"item_icon": {1: "N"}}
 
 
-def test_a_source_that_does_not_parse_drops_only_its_own_spec() -> None:
+@pytest.mark.parametrize("error", [ValueError, struct.error, IndexError])
+def test_a_source_that_does_not_parse_drops_only_its_own_spec(error: type[Exception]) -> None:
     def fails(*_: bytes) -> dict:
-        raise ValueError("does not fit the layout")
+        raise error("does not fit the layout")
 
     failing = IndexSpec(IndexKind.QUEST_ICON, ("folder/a.bss",), fails)
     specs = (failing, _spec(IndexKind.ITEM_ICON, "folder/a.bss"))

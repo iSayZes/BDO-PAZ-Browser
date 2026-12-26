@@ -2176,7 +2176,7 @@ A value table the live client no longer ships ends the `clients` of its newest
 layout (`workertradecompany.bss`, 805 to 3144). Its `is_live` is then False, the
 fixture tests leave it out, and its own test module builds the file
 (`test_workertrade_tables.py`).
-`itemenchant.dbss` tries each layout on its first eight base blocks instead of
+`itemenchant.dbss` tries each layout on up to 256 base blocks spread over the file instead of
 the whole 194 MB file, then reads every block with the one that fits
 (`_dbss/itemenchant/layouts.py`); its lookup index builders pick the layout the
 same way. `characterstatic.dbss` does the same with its first eight records

@@ -528,7 +528,7 @@ All multi-byte values are little-endian.
 
 ## Layout 3
 
-The front of a Layout 3 `itemenchant.dbss` block: `extended_slots` has a byte
+The front of a Layout 32 `itemenchant.dbss` block: `extended_slots` has a byte
 more than in Layout 2 and `character_id` is a u32.
 
 ### File Layout
@@ -685,7 +685,7 @@ fields of an `itemenchantbackend.dbss` block.
 
 ## Layout 2
 
-The front of a Layout 2 `itemenchant.dbss` block.
+The front of a Layout 31 `itemenchant.dbss` block.
 
 ### Block (variable: 293 bytes + lists and strings)
 

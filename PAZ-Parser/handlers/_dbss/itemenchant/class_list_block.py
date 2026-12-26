@@ -1,13 +1,13 @@
-"""The variable-length parts of an itemenchant.dbss Layout 2 or 3 block, read front to back.
+"""The variable-length parts of an itemenchant.dbss block of client 1790 or later, read front to back.
 
-Two counted parts move everything after them (itemenchant_dbss.md, Layout 2
+Two counted parts move everything after them (itemenchant_dbss.md,
 Block):
 
 - `unknown_5d`, a u32 count and that many bytes inside the header. Every header
   field after it moves by the count, so `header_shift` returns it; the parser
   adds it to the offsets of those fields.
 - The Class Skill Block after `has_class_skills`, the last header byte: two
-  skill keys and two lists of 5-byte entries, stored only when the byte is set.
+  skill keys and two lists of mesh key entries, stored only when the byte is set.
 
 Then come 4 bytes, a list of u32, `enchant_key`, the Korean name and the icon
 path.
@@ -16,9 +16,10 @@ After the icon come 18 bytes, three UTF-16 strings and the Message Tail.
 `itemenchantbackendtest.dbss` stores each block up to Message Tail `+0x2B`
 (`front_end`), and `itemenchantbackend.dbss` the rest of it.
 
-The offsets are those of Layout 2. A `BlockShape` says how far Layout 3 (client
-3561 on) moves them: it has one more equipment slot, so `extended_slots` is a
-byte longer, and a u32 `character_id`.
+The offsets are those of client 3537. A `BlockShape` says how far client 3561
+moves them: it has one more equipment slot, so `extended_slots` is a byte
+longer, and a u32 `character_id`. Client 3381 stores the mesh keys as u16, so
+its list entries are 3 bytes.
 """
 
 from __future__ import annotations
@@ -45,9 +46,6 @@ _SKILL_KEYS_SIZE = 8
 _U32 = struct.Struct("<I").unpack_from
 
 _COUNT_SIZE = 4
-# The two lists of the Class Skill Block: a class type (u8) and an item mesh
-# key (u32) per entry in the first, a servant kind and its mesh key in the second.
-_ENTRY_SIZE = 5
 # special_event_type and two more bytes, before the u32 list.
 _GAP_SIZE = 4
 _VALUE_SIZE = 4
@@ -62,27 +60,31 @@ _FRONT_MESSAGE_TAIL = 0x2B
 
 @dataclass(frozen=True)
 class BlockShape:
-    """What a block layout stores in another size than Layout 2."""
+    """What a block layout stores in another size than client 3537."""
 
     # Bytes of `extended_slots`, one per slot. The same number is the "no slot" value.
     slot_count: int
     character_id: struct.Struct
+    # The entries of the two lists of the Class Skill Block: a class type (u8) and an
+    # item mesh key in the first, a servant kind (u8) and its mesh key in the second.
+    mesh_entry: struct.Struct = struct.Struct("<BI")
 
     @property
     def slot_shift(self) -> int:
-        """How far the fields after `extended_slots` sit from their Layout 2 offset."""
-        return self.slot_count - _LAYOUT_2_SLOTS
+        """How far the fields after `extended_slots` sit from their client 3537 offset."""
+        return self.slot_count - _SLOT_COUNT
 
     @property
     def character_shift(self) -> int:
         """How much further the fields after `character_id` sit."""
-        return self.character_id.size - _LAYOUT_2_CHARACTER_ID_SIZE
+        return self.character_id.size - _CHARACTER_ID_SIZE
 
 
-_LAYOUT_2_SLOTS = 46
-_LAYOUT_2_CHARACTER_ID_SIZE = 2
-SHAPE_2 = BlockShape(_LAYOUT_2_SLOTS, struct.Struct("<H"))
-SHAPE_3 = BlockShape(47, struct.Struct("<I"))
+_SLOT_COUNT = 46
+_CHARACTER_ID_SIZE = 2
+SHAPE_3381 = BlockShape(_SLOT_COUNT, struct.Struct("<H"), mesh_entry=struct.Struct("<BH"))
+SHAPE_3387 = BlockShape(_SLOT_COUNT, struct.Struct("<H"))
+SHAPE_3561 = BlockShape(47, struct.Struct("<I"))
 
 
 class BlockStrings(NamedTuple):
@@ -96,7 +98,7 @@ class BlockStrings(NamedTuple):
 
 
 def header_shift(data: bytes, start: int, shape: BlockShape) -> int:
-    """How far the header fields from `unknown_5d` up to `character_id` sit from their Layout 2 offset."""
+    """How far the header fields from `unknown_5d` up to `character_id` sit from their client 3537 offset."""
     return shape.slot_shift + _U32(data, start + _UNKNOWN_5D + shape.slot_shift)[0]
 
 
@@ -116,8 +118,8 @@ def read_block_strings(data: bytes, start: int, end: int, shape: BlockShape) -> 
         flag_at = start + HAS_CLASS_SKILLS + header_shift(data, start, shape) + shape.character_shift
         pos = flag_at + _FLAG_SIZE
         if data[flag_at]:
-            pos = _skip_list(data, pos + _SKILL_KEYS_SIZE, _ENTRY_SIZE)
-            pos = _skip_list(data, pos, _ENTRY_SIZE)
+            pos = _skip_list(data, pos + _SKILL_KEYS_SIZE, shape.mesh_entry.size)
+            pos = _skip_list(data, pos, shape.mesh_entry.size)
         pos = _skip_list(data, pos + _GAP_SIZE, _VALUE_SIZE)
     except (struct.error, IndexError) as error:
         raise ValueError(f"block at 0x{start:X}: the lists run past the file") from error

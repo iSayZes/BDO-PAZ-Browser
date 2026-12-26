@@ -9,8 +9,13 @@ number. See itemenchant_dbss.md.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 # contents_event_type on items whose use does nothing.
 NO_CONTENTS_EVENT = 171
+# The same on client 1096, the oldest one with the file. The value counts the
+# types of its client, so it has only grown since.
+_FIRST_NO_CONTENTS_EVENT = 77
 # Boxes that give each character its own item: param1 is a customizeditem.dbss
 # key. See Contents Event in itemenchant_dbss.md.
 CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX = 31
@@ -117,3 +122,12 @@ def contents_event_text(contents_event_type: int) -> str:
     if 0 <= contents_event_type < len(CONTENTS_EVENT_TYPE_NAMES):
         return f"{contents_event_type} {CONTENTS_EVENT_TYPE_NAMES[contents_event_type]}"
     return str(contents_event_type)
+
+
+def no_contents_event_of(event_types: Iterable[int]) -> int | None:
+    """The "none" value of a client, from the types its items store: the highest one.
+
+    None when no item stores a value as high as the first "none" value.
+    """
+    highest = max(event_types, default=0)
+    return highest if highest >= _FIRST_NO_CONTENTS_EVENT else None

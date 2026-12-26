@@ -17,6 +17,7 @@ shapes the result.
 from __future__ import annotations
 
 import logging
+import struct
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import cast
@@ -306,6 +307,11 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
 )
 
 
+# What a parser raises on a table of another layout: its own ValueError, or the
+# error of a read past the end of the file.
+_PARSE_ERRORS = (ValueError, struct.error, IndexError)
+
+
 def build_indexes(
     read: Callable[[str], bytes | None],
     exists: Callable[[str], bool],
@@ -316,7 +322,7 @@ def build_indexes(
 
     `read` returns a PAZ payload or None; `exists` answers whether a PAZ path
     is shipped, for the character icon borrowing step. A source that does not
-    parse (raises ValueError) drops its own specs only; each one is logged and
+    parse (raises one of `_PARSE_ERRORS`) drops its own specs only; each one is logged and
     passed to `on_skip`. An old client's table, read as its NA copy
     (`paz/na_copy.py`), can predate the layout the parser reads.
     """
@@ -336,7 +342,7 @@ def build_indexes(
             continue
         try:
             indexes[spec.kind.value] = dict(spec.build(*data))
-        except ValueError as ex:
+        except _PARSE_ERRORS as ex:
             logging.warning("Could not build the %s lookup index: %s", spec.kind.value, ex)
             if on_skip is not None:
                 on_skip(spec)

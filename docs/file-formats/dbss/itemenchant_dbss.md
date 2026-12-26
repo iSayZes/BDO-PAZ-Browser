@@ -19,499 +19,615 @@ At roughly 194 MB it is the largest file in the game data.
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                     | Bytes       | Records                                                                                                                     | Row bytes |
-| ------ | -------------- | ------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 3      | 3561 and later | `itemenchant.dbss`       | 206,408,401 | 278,635 Class Entry, 171,429 Class Skill Block, 171,429 Icon Tail, 171,429 Message Tail, 171,429 Block, 2,944 Servant Entry | 5         |
-| 3      | 3561 and later | `itemenchantoffset.dbss` | 2,057,168   | 171,429 Offset Row                                                                                                          | 12        |
-| 2      | 3387 to 3537   | `itemenchant.dbss`       | 203,841,137 | 277,513 Class Entry, 170,053 Class Skill Block, 170,053 Icon Tail, 170,053 Message Tail, 170,053 Block, 2,852 Servant Entry | 5         |
-| 2      | 3387 to 3537   | `itemenchantoffset.dbss` | 2,040,656   | 170,053 Offset Row                                                                                                          | 12        |
-| 1      | 1754 to 1784   | `itemenchant.dbss`       | 171,791,213 | 101,374 Class Skill Block, 101,374 Tail, 101,374 Block                                                                      | 668       |
-| 1      | 1754 to 1784   | `itemenchantoffset.dbss` | 1,216,508   | 101,374 Offset Row                                                                                                          | 12        |
+| Layout | Clients        | File                     | Bytes       | Records                                                                                                                                                                                         | Row bytes |
+| ------ | -------------- | ------------------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 32     | 3561 and later | `itemenchant.dbss`       | 206,408,401 | 278,635 Class Entry, 171,429 Class Skill Block, 171,429 Icon Tail, 171,429 Message Tail, 171,429 Block, 2,944 Servant Entry                                                                     | 5         |
+| 32     | 3561 and later | `itemenchantoffset.dbss` | 2,057,168   | 171,429 Offset Row                                                                                                                                                                              | 12        |
+| 31     | 3387 to 3537   | `itemenchant.dbss`       | 203,841,137 | 277,513 Class Entry, 170,053 Class Skill Block, 170,053 Icon Tail, 170,053 Message Tail, 170,053 Block, 2,852 Servant Entry                                                                     | 5         |
+| 31     | 3387 to 3537   | `itemenchantoffset.dbss` | 2,040,656   | 170,053 Offset Row                                                                                                                                                                              | 12        |
+| 30     | 3381           | `itemenchant.dbss`       | 198,142,840 | 285,786 Class Entry, 166,018 Class Skill Block, 166,018 Icon Tail, 166,018 Message Tail, 166,018 Block, 2,848 Servant Entry                                                                     | 3         |
+| 30     | 3381           | `itemenchantoffset.dbss` | 1,992,236   | 166,018 Offset Row                                                                                                                                                                              | 12        |
+| 29     | 1754 to 1784   | `itemenchant.dbss`       | 171,791,213 | 101,374 Item Front, 101,374 Item Limits, 101,374 Item Head, 101,374 Event Part, 101,374 Market Part, 101,374 Class Skill Block, 101,374 Key Part, 101,374 Tail, 101,374 End Part, 101,374 Block | 99        |
+| 29     | 1754 to 1784   | `itemenchantoffset.dbss` | 1,216,508   | 101,374 Offset Row                                                                                                                                                                              | 12        |
+| 28     | 1717 to 1749   | `itemenchant.dbss`       | 171,163,787 | 101,066 Item Front, 101,066 Item Limits, 101,066 Item Head, 101,066 Event Part, 101,066 Market Part, 101,066 Class Skill Block, 101,066 Key Part, 101,066 Tail, 101,066 End Part, 101,066 Block | 99        |
+| 28     | 1717 to 1749   | `itemenchantoffset.dbss` | 1,212,812   | 101,066 Offset Row                                                                                                                                                                              | 12        |
+| 27     | 1537 to 1710   | `itemenchant.dbss`       | 126,223,521 | 78,820 Item Front, 78,820 Item Limits, 78,820 Item Head, 78,820 Event Part, 78,820 Market Part, 78,820 Class Skill Block, 78,820 Key Part, 78,820 Tail, 78,820 End Part, 78,820 Block           | 99        |
+| 27     | 1537 to 1710   | `itemenchantoffset.dbss` | 945,860     | 78,820 Offset Row                                                                                                                                                                               | 12        |
+| 26     | 1481 to 1529   | `itemenchant.dbss`       | 111,942,181 | 70,415 Item Front, 70,415 Item Limits, 70,415 Item Head, 70,415 Event Part, 70,415 Market Part, 70,415 Class Skill Block, 70,415 Key Part, 70,415 Tail, 70,415 End Part, 70,415 Block           | 99        |
+| 26     | 1481 to 1529   | `itemenchantoffset.dbss` | 845,000     | 70,415 Offset Row                                                                                                                                                                               | 12        |
+| 25     | 1485 to 1493   | `itemenchant.dbss`       | 110,846,918 | 69,696 Item Front, 69,696 Item Limits, 69,696 Item Head, 69,696 Event Part, 69,696 Market Part, 69,696 Class Skill Block, 69,696 Key Part, 69,696 Tail, 69,696 End Part, 69,696 Block           | 99        |
+| 25     | 1485 to 1493   | `itemenchantoffset.dbss` | 836,372     | 69,696 Offset Row                                                                                                                                                                               | 12        |
+| 24     | 1462 to 1474   | `itemenchant.dbss`       | 107,028,987 | 67,743 Item Front, 67,743 Item Limits, 67,743 Item Head, 67,743 Event Part, 67,743 Market Part, 67,743 Class Skill Block, 67,743 Key Part, 67,743 Tail, 67,743 End Part, 67,743 Block           | 99        |
+| 24     | 1462 to 1474   | `itemenchantoffset.dbss` | 812,936     | 67,743 Offset Row                                                                                                                                                                               | 12        |
+| 23     | 1450 to 1459   | `itemenchant.dbss`       | 102,288,338 | 64,852 Item Front, 64,852 Item Limits, 64,852 Item Head, 64,852 Event Part, 64,852 Market Part, 64,852 Class Skill Block, 64,852 Key Part, 64,852 Tail, 64,852 End Part, 64,852 Block           | 99        |
+| 23     | 1450 to 1459   | `itemenchantoffset.dbss` | 778,244     | 64,852 Offset Row                                                                                                                                                                               | 12        |
+| 22     | 1439 to 1445   | `itemenchant.dbss`       | 101,605,297 | 64,498 Item Front, 64,498 Item Limits, 64,498 Item Head, 64,498 Event Part, 64,498 Market Part, 64,498 Class Skill Block, 64,498 Key Part, 64,498 Tail, 64,498 End Part, 64,498 Block           | 99        |
+| 22     | 1439 to 1445   | `itemenchantoffset.dbss` | 773,996     | 64,498 Offset Row                                                                                                                                                                               | 12        |
+| 21     | 1421 to 1433   | `itemenchant.dbss`       | 100,520,829 | 64,004 Item Front, 64,004 Item Limits, 64,004 Item Head, 64,004 Event Part, 64,004 Market Part, 64,004 Class Skill Block, 64,004 Key Part, 64,004 Tail, 64,004 End Part, 64,004 Block           | 99        |
+| 21     | 1421 to 1433   | `itemenchantoffset.dbss` | 768,068     | 64,004 Offset Row                                                                                                                                                                               | 12        |
+| 20     | 1327 to 1417   | `itemenchant.dbss`       | 97,202,002  | 62,154 Item Front, 62,154 Item Limits, 62,154 Item Head, 62,154 Event Part, 62,154 Market Part, 62,154 Class Skill Block, 62,154 Key Part, 62,154 Tail, 62,154 End Part, 62,154 Block           | 99        |
+| 20     | 1327 to 1417   | `itemenchantoffset.dbss` | 745,868     | 62,154 Offset Row                                                                                                                                                                               | 12        |
+| 19     | 1321 to 1324   | `itemenchant.dbss`       | 82,932,259  | 53,539 Item Front, 53,539 Item Limits, 53,539 Item Head, 53,539 Event Part, 53,539 Market Part, 53,539 Class Skill Block, 53,539 Key Part, 53,539 Tail, 53,539 End Part, 53,539 Block           | 99        |
+| 19     | 1321 to 1324   | `itemenchantoffset.dbss` | 642,488     | 53,539 Offset Row                                                                                                                                                                               | 12        |
+| 18     | 1304 to 1319   | `itemenchant.dbss`       | 82,114,351  | 53,095 Item Front, 53,095 Item Limits, 53,095 Item Head, 53,095 Event Part, 53,095 Market Part, 53,095 Class Skill Block, 53,095 Key Part, 53,095 Tail, 53,095 End Part, 53,095 Block           | 99        |
+| 18     | 1304 to 1319   | `itemenchantoffset.dbss` | 637,160     | 53,095 Offset Row                                                                                                                                                                               | 12        |
+| 17     | 1292           | `itemenchant.dbss`       | 80,310,842  | 52,008 Item Front, 52,008 Item Limits, 52,008 Item Head, 52,008 Event Part, 52,008 Market Part, 52,008 Class Skill Block, 52,008 Key Part, 52,008 Tail, 52,008 End Part, 52,008 Block           | 99        |
+| 17     | 1292           | `itemenchantoffset.dbss` | 624,116     | 52,008 Offset Row                                                                                                                                                                               | 12        |
+| 16     | 1276 to 1286   | `itemenchant.dbss`       | 80,197,502  | 51,971 Item Front, 51,971 Item Limits, 51,971 Item Head, 51,971 Event Part, 51,971 Market Part, 51,971 Class Skill Block, 51,971 Key Part, 51,971 Tail, 51,971 End Part, 51,971 Block           | 99        |
+| 16     | 1276 to 1286   | `itemenchantoffset.dbss` | 623,672     | 51,971 Offset Row                                                                                                                                                                               | 12        |
+| 15     | 1267           | `itemenchant.dbss`       | 79,488,617  | 51,568 Item Front, 51,568 Item Limits, 51,568 Item Head, 51,568 Event Part, 51,568 Market Part, 51,568 Class Skill Block, 51,568 Key Part, 51,568 Tail, 51,568 End Part, 51,568 Block           | 99        |
+| 15     | 1267           | `itemenchantoffset.dbss` | 618,836     | 51,568 Offset Row                                                                                                                                                                               | 12        |
+| 14     | 1256 to 1261   | `itemenchant.dbss`       | 81,813,786  | 51,574 Item Front, 51,574 Item Limits, 51,574 Item Head, 51,574 Event Part, 51,574 Market Part, 51,574 Class Skill Block, 51,574 Key Part, 51,574 Tail, 51,574 End Part, 51,574 Block           | 99        |
+| 14     | 1256 to 1261   | `itemenchantoffset.dbss` | 618,908     | 51,574 Offset Row                                                                                                                                                                               | 12        |
+| 13     | 1250           | `itemenchant.dbss`       | 81,559,717  | 51,277 Item Front, 51,277 Item Limits, 51,277 Item Head, 51,277 Event Part, 51,277 Market Part, 51,277 Class Skill Block, 51,277 Key Part, 51,277 Tail, 51,277 End Part, 51,277 Block           | 99        |
+| 13     | 1250           | `itemenchantoffset.dbss` | 615,344     | 51,277 Offset Row                                                                                                                                                                               | 12        |
+| 12     | 1230 to 1246   | `itemenchant.dbss`       | 108,017,889 | 51,234 Item Front, 51,234 Item Limits, 51,234 Item Head, 51,234 Event Part, 51,234 Market Part, 51,234 Class Skill Block, 51,234 Key Part, 51,234 Tail, 51,234 End Part, 51,234 Block           | 99        |
+| 12     | 1230 to 1246   | `itemenchantoffset.dbss` | 614,828     | 51,234 Offset Row                                                                                                                                                                               | 12        |
+| 11     | 1217 to 1226   | `itemenchant.dbss`       | 106,943,204 | 50,881 Item Front, 50,881 Item Limits, 50,881 Item Head, 50,881 Event Part, 50,881 Market Part, 50,881 Class Skill Block, 50,881 Key Part, 50,881 Tail, 50,881 End Part, 50,881 Block           | 99        |
+| 11     | 1217 to 1226   | `itemenchantoffset.dbss` | 610,592     | 50,881 Offset Row                                                                                                                                                                               | 12        |
+| 10     | 1210 to 1211   | `itemenchant.dbss`       | 103,961,159 | 49,937 Item Front, 49,937 Item Limits, 49,937 Item Head, 49,937 Event Part, 49,937 Market Part, 49,937 Class Skill Block, 49,937 Key Part, 49,937 Tail, 49,937 End Part, 49,937 Block           | 99        |
+| 10     | 1210 to 1211   | `itemenchantoffset.dbss` | 599,264     | 49,937 Offset Row                                                                                                                                                                               | 12        |
+| 9      | 1203 to 1208   | `itemenchant.dbss`       | 102,200,679 | 49,437 Item Front, 49,437 Item Limits, 49,437 Item Head, 49,437 Event Part, 49,437 Market Part, 49,437 Class Skill Block, 49,437 Key Part, 49,437 Tail, 49,437 End Part, 49,437 Block           | 99        |
+| 9      | 1203 to 1208   | `itemenchantoffset.dbss` | 593,264     | 49,437 Offset Row                                                                                                                                                                               | 12        |
+| 8      | 1192 to 1197   | `itemenchant.dbss`       | 100,082,837 | 48,609 Item Front, 48,609 Item Limits, 48,609 Item Head, 48,609 Event Part, 48,609 Market Part, 48,609 Class Skill Block, 48,609 Key Part, 48,609 Tail, 48,609 End Part, 48,609 Block           | 99        |
+| 8      | 1192 to 1197   | `itemenchantoffset.dbss` | 583,328     | 48,609 Offset Row                                                                                                                                                                               | 12        |
+| 7      | 1183 to 1187   | `itemenchant.dbss`       | 89,483,755  | 48,584 Item Front, 48,584 Item Limits, 48,584 Item Head, 48,584 Event Part, 48,584 Market Part, 48,584 Class Skill Block, 48,584 Key Part, 48,584 Tail, 48,584 End Part, 48,584 Block           | 99        |
+| 7      | 1183 to 1187   | `itemenchantoffset.dbss` | 583,028     | 48,584 Offset Row                                                                                                                                                                               | 12        |
+| 6      | 1173 to 1177   | `itemenchant.dbss`       | 89,306,911  | 48,512 Item Front, 48,512 Item Limits, 48,512 Item Head, 48,512 Event Part, 48,512 Market Part, 48,512 Class Skill Block, 48,512 Key Part, 48,512 Tail, 48,512 End Part, 48,512 Block           | 98        |
+| 6      | 1173 to 1177   | `itemenchantoffset.dbss` | 582,164     | 48,512 Offset Row                                                                                                                                                                               | 12        |
+| 5      | 1167           | `itemenchant.dbss`       | 89,049,279  | 48,424 Item Front, 48,424 Item Limits, 48,424 Item Head, 48,424 Event Part, 48,424 Market Part, 48,424 Class Skill Block, 48,424 Key Part, 48,424 Tail, 48,424 End Part, 48,424 Block           | 98        |
+| 5      | 1167           | `itemenchantoffset.dbss` | 581,108     | 48,424 Offset Row                                                                                                                                                                               | 12        |
+| 4      | 1164           | `itemenchant.dbss`       | 55,585,276  | 48,376 Item Front, 48,376 Item Limits, 48,376 Item Head, 48,376 Event Part, 48,376 Market Part, 48,376 Class Skill Block, 48,376 Key Part, 48,376 Tail, 48,376 End Part, 48,376 Block           | 98        |
+| 4      | 1164           | `itemenchantoffset.dbss` | 580,532     | 48,376 Offset Row                                                                                                                                                                               | 12        |
+| 3      | 1156           | `itemenchant.dbss`       | 46,947,939  | 46,836 Item Front, 46,836 Item Limits, 46,836 Item Head, 46,836 Event Part, 46,836 Market Part, 46,836 Class Skill Block, 46,836 Key Part, 46,836 Tail, 46,836 End Part, 46,836 Block           | 98        |
+| 3      | 1156           | `itemenchantoffset.dbss` | 562,052     | 46,836 Offset Row                                                                                                                                                                               | 12        |
+| 2      | 1118 to 1149   | `itemenchant.dbss`       | 46,505,169  | 46,720 Item Front, 46,720 Item Limits, 46,720 Item Head, 46,720 Event Part, 46,720 Market Part, 46,720 Class Skill Block, 46,720 Key Part, 46,720 Tail, 46,720 End Part, 46,720 Block           | 98        |
+| 2      | 1118 to 1149   | `itemenchantoffset.dbss` | 560,660     | 46,720 Offset Row                                                                                                                                                                               | 12        |
+| 1      | 1096 to 1109   | `itemenchant.dbss`       | 84,525,215  | 65,684 Item Front, 65,684 Item Limits, 65,684 Item Head, 65,684 Event Part, 65,684 Market Part, 46,118 Enchant Part, 65,684 Class Skill Block, 65,684 Key Part, 65,684 End Part, 65,684 Block   | 98        |
+| 1      | 1096 to 1109   | `itemenchantoffset.dbss` | 788,228     | 65,684 Offset Row                                                                                                                                                                               | 12        |
 
 | Layout | File                     | Known                 | Unknown               |
 | ------ | ------------------------ | --------------------- | --------------------- |
-| 3      | `itemenchant.dbss`       | 63,757,315 B (30.9%)  | 142,651,086 B (69.1%) |
-| 3      | `itemenchantoffset.dbss` | 2,057,168 B (100.0%)  | 0 B (0.0%)            |
-| 2      | `itemenchant.dbss`       | 62,720,714 B (30.8%)  | 141,120,423 B (69.2%) |
-| 2      | `itemenchantoffset.dbss` | 2,040,656 B (100.0%)  | 0 B (0.0%)            |
-| 1      | `itemenchant.dbss`       | 128,810,567 B (75.0%) | 42,980,646 B (25.0%)  |
-| 1      | `itemenchantoffset.dbss` | 1,216,508 B (100.0%)  | 0 B (0.0%)            |
+| 32     | `itemenchant.dbss`       | 63,757,315 B (30.9%)  | 142,651,086 B (69.1%) |
+| 32     | `itemenchantoffset.dbss` | 2,057,168 B (100.0%)  | 0 B (0.0%)            |
+| 31     | `itemenchant.dbss`       | 62,720,714 B (30.8%)  | 141,120,423 B (69.2%) |
+| 31     | `itemenchantoffset.dbss` | 2,040,656 B (100.0%)  | 0 B (0.0%)            |
+| 30     | `itemenchant.dbss`       | 60,486,518 B (30.5%)  | 137,656,322 B (69.5%) |
+| 30     | `itemenchantoffset.dbss` | 1,992,236 B (100.0%)  | 0 B (0.0%)            |
+| 29     | `itemenchant.dbss`       | 128,810,567 B (75.0%) | 42,980,646 B (25.0%)  |
+| 29     | `itemenchantoffset.dbss` | 1,216,508 B (100.0%)  | 0 B (0.0%)            |
+| 28     | `itemenchant.dbss`       | 128,447,809 B (75.0%) | 42,715,978 B (25.0%)  |
+| 28     | `itemenchantoffset.dbss` | 1,212,812 B (100.0%)  | 0 B (0.0%)            |
+| 27     | `itemenchant.dbss`       | 93,396,133 B (74.0%)  | 32,827,388 B (26.0%)  |
+| 27     | `itemenchantoffset.dbss` | 945,860 B (100.0%)    | 0 B (0.0%)            |
+| 26     | `itemenchant.dbss`       | 83,105,847 B (74.2%)  | 28,836,334 B (25.8%)  |
+| 26     | `itemenchantoffset.dbss` | 845,000 B (100.0%)    | 0 B (0.0%)            |
+| 25     | `itemenchant.dbss`       | 82,189,802 B (74.1%)  | 28,657,116 B (25.9%)  |
+| 25     | `itemenchantoffset.dbss` | 836,372 B (100.0%)    | 0 B (0.0%)            |
+| 24     | `itemenchant.dbss`       | 79,462,692 B (74.2%)  | 27,566,295 B (25.8%)  |
+| 24     | `itemenchantoffset.dbss` | 812,936 B (100.0%)    | 0 B (0.0%)            |
+| 23     | `itemenchant.dbss`       | 76,017,744 B (74.3%)  | 26,270,594 B (25.7%)  |
+| 23     | `itemenchantoffset.dbss` | 778,244 B (100.0%)    | 0 B (0.0%)            |
+| 22     | `itemenchant.dbss`       | 75,555,727 B (74.4%)  | 26,049,570 B (25.6%)  |
+| 22     | `itemenchantoffset.dbss` | 773,996 B (100.0%)    | 0 B (0.0%)            |
+| 21     | `itemenchant.dbss`       | 74,722,039 B (74.3%)  | 25,798,790 B (25.7%)  |
+| 21     | `itemenchantoffset.dbss` | 768,068 B (100.0%)    | 0 B (0.0%)            |
+| 20     | `itemenchant.dbss`       | 72,380,854 B (74.5%)  | 24,821,148 B (25.5%)  |
+| 20     | `itemenchantoffset.dbss` | 745,868 B (100.0%)    | 0 B (0.0%)            |
+| 19     | `itemenchant.dbss`       | 61,748,448 B (74.5%)  | 21,183,811 B (25.5%)  |
+| 19     | `itemenchantoffset.dbss` | 642,488 B (100.0%)    | 0 B (0.0%)            |
+| 18     | `itemenchant.dbss`       | 61,131,852 B (74.4%)  | 20,982,499 B (25.6%)  |
+| 18     | `itemenchantoffset.dbss` | 637,160 B (100.0%)    | 0 B (0.0%)            |
+| 17     | `itemenchant.dbss`       | 59,800,332 B (74.5%)  | 20,510,510 B (25.5%)  |
+| 17     | `itemenchantoffset.dbss` | 624,116 B (100.0%)    | 0 B (0.0%)            |
+| 16     | `itemenchant.dbss`       | 59,755,325 B (74.5%)  | 20,442,177 B (25.5%)  |
+| 16     | `itemenchantoffset.dbss` | 623,672 B (100.0%)    | 0 B (0.0%)            |
+| 15     | `itemenchant.dbss`       | 59,243,267 B (74.5%)  | 20,245,350 B (25.5%)  |
+| 15     | `itemenchantoffset.dbss` | 618,836 B (100.0%)    | 0 B (0.0%)            |
+| 14     | `itemenchant.dbss`       | 61,773,290 B (75.5%)  | 20,040,496 B (24.5%)  |
+| 14     | `itemenchantoffset.dbss` | 618,908 B (100.0%)    | 0 B (0.0%)            |
+| 13     | `itemenchant.dbss`       | 61,444,410 B (75.3%)  | 20,115,307 B (24.7%)  |
+| 13     | `itemenchantoffset.dbss` | 615,344 B (100.0%)    | 0 B (0.0%)            |
+| 12     | `itemenchant.dbss`       | 82,026,047 B (75.9%)  | 25,991,842 B (24.1%)  |
+| 12     | `itemenchantoffset.dbss` | 614,828 B (100.0%)    | 0 B (0.0%)            |
+| 11     | `itemenchant.dbss`       | 81,389,322 B (76.1%)  | 25,553,882 B (23.9%)  |
+| 11     | `itemenchantoffset.dbss` | 610,592 B (100.0%)    | 0 B (0.0%)            |
+| 10     | `itemenchant.dbss`       | 79,260,615 B (76.2%)  | 24,700,544 B (23.8%)  |
+| 10     | `itemenchantoffset.dbss` | 599,264 B (100.0%)    | 0 B (0.0%)            |
+| 9      | `itemenchant.dbss`       | 78,181,644 B (76.5%)  | 24,019,035 B (23.5%)  |
+| 9      | `itemenchantoffset.dbss` | 593,264 B (100.0%)    | 0 B (0.0%)            |
+| 8      | `itemenchant.dbss`       | 76,546,346 B (76.5%)  | 23,536,491 B (23.5%)  |
+| 8      | `itemenchantoffset.dbss` | 583,328 B (100.0%)    | 0 B (0.0%)            |
+| 7      | `itemenchant.dbss`       | 68,471,063 B (76.5%)  | 21,012,692 B (23.5%)  |
+| 7      | `itemenchantoffset.dbss` | 583,028 B (100.0%)    | 0 B (0.0%)            |
+| 6      | `itemenchant.dbss`       | 68,373,877 B (76.6%)  | 20,933,034 B (23.4%)  |
+| 6      | `itemenchantoffset.dbss` | 582,164 B (100.0%)    | 0 B (0.0%)            |
+| 5      | `itemenchant.dbss`       | 68,154,095 B (76.5%)  | 20,895,184 B (23.5%)  |
+| 5      | `itemenchantoffset.dbss` | 581,108 B (100.0%)    | 0 B (0.0%)            |
+| 4      | `itemenchant.dbss`       | 34,710,846 B (62.4%)  | 20,874,430 B (37.6%)  |
+| 4      | `itemenchantoffset.dbss` | 580,532 B (100.0%)    | 0 B (0.0%)            |
+| 3      | `itemenchant.dbss`       | 27,298,889 B (58.1%)  | 19,649,050 B (41.9%)  |
+| 3      | `itemenchantoffset.dbss` | 562,052 B (100.0%)    | 0 B (0.0%)            |
+| 2      | `itemenchant.dbss`       | 27,091,631 B (58.3%)  | 19,413,538 B (41.7%)  |
+| 2      | `itemenchantoffset.dbss` | 560,660 B (100.0%)    | 0 B (0.0%)            |
+| 1      | `itemenchant.dbss`       | 39,762,439 B (47.0%)  | 44,762,776 B (53.0%)  |
+| 1      | `itemenchantoffset.dbss` | 788,228 B (100.0%)    | 0 B (0.0%)            |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 3             | `076bef2fe88b`  |
-| 3537   | Layout 2             | `076bef2fe88b`  |
-| 3483   | Layout 2             | `076bef2fe88b`  |
-| 3482   | Layout 2             | `076bef2fe88b`  |
-| 3474   | Layout 2             | `076bef2fe88b`  |
-| 3473   | Layout 2             | `076bef2fe88b`  |
-| 3464   | Layout 2             | `076bef2fe88b`  |
-| 3458   | Layout 2             | `076bef2fe88b`  |
-| 3454   | Layout 2             | `076bef2fe88b`  |
-| 3444   | Layout 2             | `076bef2fe88b`  |
-| 3435   | Layout 2             | `076bef2fe88b`  |
-| 3426   | Layout 2             | `076bef2fe88b`  |
-| 3418   | Layout 2             | `076bef2fe88b`  |
-| 3412   | Layout 2             | `076bef2fe88b`  |
-| 3402   | Layout 2             | `076bef2fe88b`  |
-| 3396   | Layout 2             | `076bef2fe88b`  |
-| 3387   | Layout 2             | `076bef2fe88b`  |
-| 3381   | No documented layout | `076bef2fe88b`  |
-| 3373   | No documented layout | `076bef2fe88b`  |
-| 3364   | No documented layout | `076bef2fe88b`  |
-| 3356   | No documented layout | `076bef2fe88b`  |
-| 3349   | No documented layout | `076bef2fe88b`  |
-| 3342   | No documented layout | `076bef2fe88b`  |
-| 3335   | No documented layout | `076bef2fe88b`  |
-| 3326   | No documented layout | `076bef2fe88b`  |
-| 3321   | No documented layout | `076bef2fe88b`  |
-| 3314   | No documented layout | `076bef2fe88b`  |
-| 3303   | No documented layout | `076bef2fe88b`  |
-| 3302   | No documented layout | `076bef2fe88b`  |
-| 3293   | No documented layout | `076bef2fe88b`  |
-| 3283   | No documented layout | `076bef2fe88b`  |
-| 3275   | No documented layout | `076bef2fe88b`  |
-| 3267   | No documented layout | `076bef2fe88b`  |
-| 3258   | No documented layout | `076bef2fe88b`  |
-| 3251   | No documented layout | `076bef2fe88b`  |
-| 3242   | No documented layout | `076bef2fe88b`  |
-| 3235   | No documented layout | `076bef2fe88b`  |
-| 3229   | No documented layout | `076bef2fe88b`  |
-| 3212   | No documented layout | `076bef2fe88b`  |
-| 3203   | No documented layout | `076bef2fe88b`  |
-| 3193   | No documented layout | `076bef2fe88b`  |
-| 3186   | No documented layout | `076bef2fe88b`  |
-| 3177   | No documented layout | `076bef2fe88b`  |
-| 3169   | No documented layout | `076bef2fe88b`  |
-| 3158   | No documented layout | `076bef2fe88b`  |
-| 3151   | No documented layout | `076bef2fe88b`  |
-| 3144   | No documented layout | `076bef2fe88b`  |
-| 3133   | No documented layout | `076bef2fe88b`  |
-| 3125   | No documented layout | `076bef2fe88b`  |
-| 3118   | No documented layout | `076bef2fe88b`  |
-| 3111   | No documented layout | `076bef2fe88b`  |
-| 3103   | No documented layout | `076bef2fe88b`  |
-| 3095   | No documented layout | `076bef2fe88b`  |
-| 3086   | No documented layout | `076bef2fe88b`  |
-| 3072   | No documented layout | `076bef2fe88b`  |
-| 3062   | No documented layout | `076bef2fe88b`  |
-| 3052   | No documented layout | `076bef2fe88b`  |
-| 3045   | No documented layout | `076bef2fe88b`  |
-| 3037   | No documented layout | `076bef2fe88b`  |
-| 3030   | No documented layout | `076bef2fe88b`  |
-| 3021   | No documented layout | `076bef2fe88b`  |
-| 3012   | No documented layout | `076bef2fe88b`  |
-| 3002   | No documented layout | `076bef2fe88b`  |
-| 2995   | No documented layout | `076bef2fe88b`  |
-| 2987   | No documented layout | `076bef2fe88b`  |
-| 2978   | No documented layout | `076bef2fe88b`  |
-| 2970   | No documented layout | `076bef2fe88b`  |
-| 2959   | No documented layout | `076bef2fe88b`  |
-| 2951   | No documented layout | `076bef2fe88b`  |
-| 2942   | No documented layout | `076bef2fe88b`  |
-| 2935   | No documented layout | `076bef2fe88b`  |
-| 2932   | No documented layout | `076bef2fe88b`  |
-| 2923   | No documented layout | `076bef2fe88b`  |
-| 2919   | No documented layout | `076bef2fe88b`  |
-| 2907   | No documented layout | `076bef2fe88b`  |
-| 2900   | No documented layout | `076bef2fe88b`  |
-| 2891   | No documented layout | `076bef2fe88b`  |
-| 2882   | No documented layout | `076bef2fe88b`  |
-| 2872   | No documented layout | `076bef2fe88b`  |
-| 2863   | No documented layout | `076bef2fe88b`  |
-| 2855   | No documented layout | `076bef2fe88b`  |
-| 2849   | No documented layout | `076bef2fe88b`  |
-| 2844   | No documented layout | `076bef2fe88b`  |
-| 2834   | No documented layout | `076bef2fe88b`  |
-| 2825   | No documented layout | `076bef2fe88b`  |
-| 2819   | No documented layout | `076bef2fe88b`  |
-| 2811   | No documented layout | `076bef2fe88b`  |
-| 2803   | No documented layout | `076bef2fe88b`  |
-| 2794   | No documented layout | `076bef2fe88b`  |
-| 2783   | No documented layout | `076bef2fe88b`  |
-| 2774   | No documented layout | `076bef2fe88b`  |
-| 2765   | No documented layout | `076bef2fe88b`  |
-| 2756   | No documented layout | `076bef2fe88b`  |
-| 2750   | No documented layout | `076bef2fe88b`  |
-| 2743   | No documented layout | `076bef2fe88b`  |
-| 2736   | No documented layout | `076bef2fe88b`  |
-| 2726   | No documented layout | `076bef2fe88b`  |
-| 2717   | No documented layout | `076bef2fe88b`  |
-| 2709   | No documented layout | `076bef2fe88b`  |
-| 2703   | No documented layout | `076bef2fe88b`  |
-| 2695   | No documented layout | `076bef2fe88b`  |
-| 2684   | No documented layout | `076bef2fe88b`  |
-| 2672   | No documented layout | `076bef2fe88b`  |
-| 2665   | No documented layout | `076bef2fe88b`  |
-| 2657   | No documented layout | `076bef2fe88b`  |
-| 2649   | No documented layout | `076bef2fe88b`  |
-| 2644   | No documented layout | `076bef2fe88b`  |
-| 2637   | No documented layout | `076bef2fe88b`  |
-| 2629   | No documented layout | `076bef2fe88b`  |
-| 2619   | No documented layout | `076bef2fe88b`  |
-| 2612   | No documented layout | `076bef2fe88b`  |
-| 2606   | No documented layout | `076bef2fe88b`  |
-| 2602   | No documented layout | `076bef2fe88b`  |
-| 2601   | No documented layout | `076bef2fe88b`  |
-| 2592   | No documented layout | `076bef2fe88b`  |
-| 2583   | No documented layout | `076bef2fe88b`  |
-| 2575   | No documented layout | `076bef2fe88b`  |
-| 2567   | No documented layout | `076bef2fe88b`  |
-| 2560   | No documented layout | `076bef2fe88b`  |
-| 2553   | No documented layout | `076bef2fe88b`  |
-| 2545   | No documented layout | `076bef2fe88b`  |
-| 2538   | No documented layout | `076bef2fe88b`  |
-| 2529   | No documented layout | `076bef2fe88b`  |
-| 2519   | No documented layout | `076bef2fe88b`  |
-| 2513   | No documented layout | `076bef2fe88b`  |
-| 2510   | No documented layout | `076bef2fe88b`  |
-| 2507   | No documented layout | `076bef2fe88b`  |
-| 2503   | No documented layout | `076bef2fe88b`  |
-| 2498   | No documented layout | `076bef2fe88b`  |
-| 2492   | No documented layout | `076bef2fe88b`  |
-| 2487   | No documented layout | `076bef2fe88b`  |
-| 2480   | No documented layout | `076bef2fe88b`  |
-| 2474   | No documented layout | `076bef2fe88b`  |
-| 2468   | No documented layout | `076bef2fe88b`  |
-| 2460   | No documented layout | `076bef2fe88b`  |
-| 2453   | No documented layout | `076bef2fe88b`  |
-| 2444   | No documented layout | `076bef2fe88b`  |
-| 2438   | No documented layout | `076bef2fe88b`  |
-| 2434   | No documented layout | `076bef2fe88b`  |
-| 2429   | No documented layout | `076bef2fe88b`  |
-| 2421   | No documented layout | `076bef2fe88b`  |
-| 2414   | No documented layout | `076bef2fe88b`  |
-| 2407   | No documented layout | `076bef2fe88b`  |
-| 2401   | No documented layout | `076bef2fe88b`  |
-| 2397   | No documented layout | `076bef2fe88b`  |
-| 2393   | No documented layout | `076bef2fe88b`  |
-| 2384   | No documented layout | `076bef2fe88b`  |
-| 2378   | No documented layout | `076bef2fe88b`  |
-| 2372   | No documented layout | `076bef2fe88b`  |
-| 2358   | No documented layout | `076bef2fe88b`  |
-| 2352   | No documented layout | `076bef2fe88b`  |
-| 2347   | No documented layout | `076bef2fe88b`  |
-| 2343   | No documented layout | `076bef2fe88b`  |
-| 2335   | No documented layout | `076bef2fe88b`  |
-| 2327   | No documented layout | `076bef2fe88b`  |
-| 2324   | No documented layout | `076bef2fe88b`  |
-| 2319   | No documented layout | `076bef2fe88b`  |
-| 2313   | No documented layout | `076bef2fe88b`  |
-| 2308   | No documented layout | `076bef2fe88b`  |
-| 2302   | No documented layout | `076bef2fe88b`  |
-| 2295   | No documented layout | `076bef2fe88b`  |
-| 2290   | No documented layout | `076bef2fe88b`  |
-| 2284   | No documented layout | `076bef2fe88b`  |
-| 2276   | No documented layout | `076bef2fe88b`  |
-| 2269   | No documented layout | `076bef2fe88b`  |
-| 2259   | No documented layout | `076bef2fe88b`  |
-| 2250   | No documented layout | `076bef2fe88b`  |
-| 2243   | No documented layout | `076bef2fe88b`  |
-| 2235   | No documented layout | `076bef2fe88b`  |
-| 2229   | No documented layout | `076bef2fe88b`  |
-| 2224   | No documented layout | `076bef2fe88b`  |
-| 2218   | No documented layout | `076bef2fe88b`  |
-| 2215   | No documented layout | `076bef2fe88b`  |
-| 2207   | No documented layout | `076bef2fe88b`  |
-| 2203   | No documented layout | `076bef2fe88b`  |
-| 2196   | No documented layout | `076bef2fe88b`  |
-| 2192   | No documented layout | `076bef2fe88b`  |
-| 2189   | No documented layout | `076bef2fe88b`  |
-| 2183   | No documented layout | `076bef2fe88b`  |
-| 2179   | No documented layout | `076bef2fe88b`  |
-| 2171   | No documented layout | `076bef2fe88b`  |
-| 2163   | No documented layout | `076bef2fe88b`  |
-| 2156   | No documented layout | `076bef2fe88b`  |
-| 2151   | No documented layout | `076bef2fe88b`  |
-| 2147   | No documented layout | `076bef2fe88b`  |
-| 2142   | No documented layout | `076bef2fe88b`  |
-| 2138   | No documented layout | `076bef2fe88b`  |
-| 2134   | No documented layout | `076bef2fe88b`  |
-| 2130   | No documented layout | `076bef2fe88b`  |
-| 2122   | No documented layout | `076bef2fe88b`  |
-| 2107   | No documented layout | `076bef2fe88b`  |
-| 2098   | No documented layout | `076bef2fe88b`  |
-| 2089   | No documented layout | `076bef2fe88b`  |
-| 2081   | No documented layout | `076bef2fe88b`  |
-| 2073   | No documented layout | `076bef2fe88b`  |
-| 2067   | No documented layout | `076bef2fe88b`  |
-| 2063   | No documented layout | `076bef2fe88b`  |
-| 2059   | No documented layout | `076bef2fe88b`  |
-| 2052   | No documented layout | `076bef2fe88b`  |
-| 2044   | No documented layout | `076bef2fe88b`  |
-| 2039   | No documented layout | `076bef2fe88b`  |
-| 2032   | No documented layout | `076bef2fe88b`  |
-| 2025   | No documented layout | `076bef2fe88b`  |
-| 2011   | No documented layout | `076bef2fe88b`  |
-| 2005   | No documented layout | `076bef2fe88b`  |
-| 2000   | No documented layout | `076bef2fe88b`  |
-| 1996   | No documented layout | `076bef2fe88b`  |
-| 1991   | No documented layout | `076bef2fe88b`  |
-| 1985   | No documented layout | `076bef2fe88b`  |
-| 1980   | No documented layout | `076bef2fe88b`  |
-| 1969   | No documented layout | `076bef2fe88b`  |
-| 1964   | No documented layout | `076bef2fe88b`  |
-| 1958   | No documented layout | `076bef2fe88b`  |
-| 1950   | No documented layout | `076bef2fe88b`  |
-| 1945   | No documented layout | `076bef2fe88b`  |
-| 1937   | No documented layout | `076bef2fe88b`  |
-| 1933   | No documented layout | `076bef2fe88b`  |
-| 1927   | No documented layout | `076bef2fe88b`  |
-| 1921   | No documented layout | `076bef2fe88b`  |
-| 1914   | No documented layout | `076bef2fe88b`  |
-| 1908   | No documented layout | `076bef2fe88b`  |
-| 1897   | No documented layout | `076bef2fe88b`  |
-| 1892   | No documented layout | `076bef2fe88b`  |
-| 1886   | No documented layout | `076bef2fe88b`  |
-| 1881   | No documented layout | `076bef2fe88b`  |
-| 1871   | No documented layout | `076bef2fe88b`  |
-| 1866   | No documented layout | `076bef2fe88b`  |
-| 1862   | No documented layout | `076bef2fe88b`  |
-| 1854   | No documented layout | `076bef2fe88b`  |
-| 1846   | No documented layout | `076bef2fe88b`  |
-| 1838   | No documented layout | `076bef2fe88b`  |
-| 1832   | No documented layout | `076bef2fe88b`  |
-| 1826   | No documented layout | `076bef2fe88b`  |
-| 1822   | No documented layout | `076bef2fe88b`  |
-| 1818   | No documented layout | `076bef2fe88b`  |
-| 1804   | No documented layout | `076bef2fe88b`  |
-| 1794   | No documented layout | `076bef2fe88b`  |
-| 1790   | No documented layout | `076bef2fe88b`  |
-| 1784   | Layout 1             | `076bef2fe88b`  |
-| 1774   | Layout 1             | `076bef2fe88b`  |
-| 1771   | Layout 1             | `076bef2fe88b`  |
-| 1762   | Layout 1             | `076bef2fe88b`  |
-| 1759   | Layout 1             | `076bef2fe88b`  |
-| 1754   | Layout 1             | `076bef2fe88b`  |
-| 1749   | No documented layout | `076bef2fe88b`  |
-| 1743   | No documented layout | `076bef2fe88b`  |
-| 1737   | No documented layout | `076bef2fe88b`  |
-| 1731   | No documented layout | `076bef2fe88b`  |
-| 1725   | No documented layout | `076bef2fe88b`  |
-| 1717   | No documented layout | `076bef2fe88b`  |
-| 1710   | No documented layout | `076bef2fe88b`  |
-| 1704   | No documented layout | `076bef2fe88b`  |
-| 1698   | No documented layout | `076bef2fe88b`  |
-| 1690   | No documented layout | `076bef2fe88b`  |
-| 1685   | No documented layout | `076bef2fe88b`  |
-| 1680   | No documented layout | `076bef2fe88b`  |
-| 1674   | No documented layout | `076bef2fe88b`  |
-| 1668   | No documented layout | `076bef2fe88b`  |
-| 1659   | No documented layout | `076bef2fe88b`  |
-| 1649   | No documented layout | `076bef2fe88b`  |
-| 1642   | No documented layout | `076bef2fe88b`  |
-| 1636   | No documented layout | `076bef2fe88b`  |
-| 1628   | No documented layout | `076bef2fe88b`  |
-| 1622   | No documented layout | `076bef2fe88b`  |
-| 1614   | No documented layout | `076bef2fe88b`  |
-| 1608   | No documented layout | `076bef2fe88b`  |
-| 1602   | No documented layout | `076bef2fe88b`  |
-| 1598   | No documented layout | `076bef2fe88b`  |
-| 1594   | No documented layout | `076bef2fe88b`  |
-| 1590   | No documented layout | `076bef2fe88b`  |
-| 1587   | No documented layout | `076bef2fe88b`  |
-| 1584   | No documented layout | `076bef2fe88b`  |
-| 1579   | No documented layout | `076bef2fe88b`  |
-| 1572   | No documented layout | `076bef2fe88b`  |
-| 1565   | No documented layout | `076bef2fe88b`  |
-| 1559   | No documented layout | `076bef2fe88b`  |
-| 1554   | No documented layout | `076bef2fe88b`  |
-| 1547   | No documented layout | `076bef2fe88b`  |
-| 1537   | No documented layout | `076bef2fe88b`  |
-| 1529   | No documented layout | `076bef2fe88b`  |
-| 1524   | No documented layout | `076bef2fe88b`  |
-| 1519   | No documented layout | `076bef2fe88b`  |
-| 1509   | No documented layout | `076bef2fe88b`  |
-| 1506   | No documented layout | `076bef2fe88b`  |
-| 1504   | No documented layout | `076bef2fe88b`  |
-| 1500   | No documented layout | `076bef2fe88b`  |
-| 1493   | No documented layout | `076bef2fe88b`  |
-| 1489   | No documented layout | `076bef2fe88b`  |
-| 1485   | No documented layout | `076bef2fe88b`  |
-| 1481   | No documented layout | `076bef2fe88b`  |
-| 1474   | No documented layout | `076bef2fe88b`  |
-| 1466   | No documented layout | `076bef2fe88b`  |
-| 1462   | No documented layout | `076bef2fe88b`  |
-| 1459   | No documented layout | `076bef2fe88b`  |
-| 1453   | No documented layout | `076bef2fe88b`  |
-| 1450   | No documented layout | `076bef2fe88b`  |
-| 1445   | No documented layout | `076bef2fe88b`  |
-| 1439   | No documented layout | `076bef2fe88b`  |
-| 1433   | No documented layout | `076bef2fe88b`  |
-| 1430   | No documented layout | `076bef2fe88b`  |
-| 1426   | No documented layout | `076bef2fe88b`  |
-| 1421   | No documented layout | `076bef2fe88b`  |
-| 1417   | No documented layout | `076bef2fe88b`  |
-| 1416   | No documented layout | `076bef2fe88b`  |
-| 1409   | No documented layout | `076bef2fe88b`  |
-| 1405   | No documented layout | `076bef2fe88b`  |
-| 1401   | No documented layout | `076bef2fe88b`  |
-| 1396   | No documented layout | `076bef2fe88b`  |
-| 1391   | No documented layout | `076bef2fe88b`  |
-| 1390   | No documented layout | `076bef2fe88b`  |
-| 1386   | No documented layout | `076bef2fe88b`  |
-| 1381   | No documented layout | `076bef2fe88b`  |
-| 1379   | No documented layout | `076bef2fe88b`  |
-| 1372   | No documented layout | `076bef2fe88b`  |
-| 1366   | No documented layout | `076bef2fe88b`  |
-| 1364   | No documented layout | `076bef2fe88b`  |
-| 1363   | No documented layout | `076bef2fe88b`  |
-| 1360   | No documented layout | `076bef2fe88b`  |
-| 1358   | No documented layout | `076bef2fe88b`  |
-| 1355   | No documented layout | `076bef2fe88b`  |
-| 1351   | No documented layout | `076bef2fe88b`  |
-| 1348   | No documented layout | `076bef2fe88b`  |
-| 1346   | No documented layout | `076bef2fe88b`  |
-| 1341   | No documented layout | `076bef2fe88b`  |
-| 1340   | No documented layout | `076bef2fe88b`  |
-| 1338   | No documented layout | `076bef2fe88b`  |
-| 1335   | No documented layout | `076bef2fe88b`  |
-| 1333   | No documented layout | `076bef2fe88b`  |
-| 1329   | No documented layout | `076bef2fe88b`  |
-| 1327   | No documented layout | `076bef2fe88b`  |
-| 1324   | No documented layout | `076bef2fe88b`  |
-| 1321   | No documented layout | `076bef2fe88b`  |
-| 1319   | No documented layout | `076bef2fe88b`  |
-| 1318   | No documented layout | `076bef2fe88b`  |
-| 1316   | No documented layout | `076bef2fe88b`  |
-| 1313   | No documented layout | `076bef2fe88b`  |
-| 1311   | No documented layout | `076bef2fe88b`  |
-| 1309   | No documented layout | `076bef2fe88b`  |
-| 1304   | No documented layout | `076bef2fe88b`  |
-| 1292   | No documented layout | `076bef2fe88b`  |
-| 1286   | No documented layout | `076bef2fe88b`  |
-| 1280   | No documented layout | `076bef2fe88b`  |
-| 1276   | No documented layout | `076bef2fe88b`  |
-| 1267   | No documented layout | `076bef2fe88b`  |
-| 1261   | No documented layout | `076bef2fe88b`  |
-| 1256   | No documented layout | `076bef2fe88b`  |
-| 1250   | No documented layout | `076bef2fe88b`  |
-| 1246   | No documented layout | `076bef2fe88b`  |
-| 1239   | No documented layout | `076bef2fe88b`  |
-| 1230   | No documented layout | `076bef2fe88b`  |
-| 1226   | No documented layout | `076bef2fe88b`  |
-| 1220   | No documented layout | `076bef2fe88b`  |
-| 1217   | No documented layout | `076bef2fe88b`  |
-| 1211   | No documented layout | `076bef2fe88b`  |
-| 1210   | No documented layout | `076bef2fe88b`  |
-| 1208   | No documented layout | `076bef2fe88b`  |
-| 1203   | No documented layout | `076bef2fe88b`  |
-| 1197   | No documented layout | `076bef2fe88b`  |
-| 1194   | No documented layout | `076bef2fe88b`  |
-| 1192   | No documented layout | `076bef2fe88b`  |
-| 1187   | No documented layout | `076bef2fe88b`  |
-| 1183   | No documented layout | `076bef2fe88b`  |
-| 1177   | No documented layout | `076bef2fe88b`  |
-| 1173   | No documented layout | `076bef2fe88b`  |
-| 1167   | No documented layout | `076bef2fe88b`  |
-| 1164   | No documented layout | `076bef2fe88b`  |
-| 1156   | No documented layout | `076bef2fe88b`  |
-| 1149   | No documented layout | `076bef2fe88b`  |
-| 1144   | No documented layout | `076bef2fe88b`  |
-| 1137   | No documented layout | `076bef2fe88b`  |
-| 1132   | No documented layout | `076bef2fe88b`  |
-| 1127   | No documented layout | `076bef2fe88b`  |
-| 1122   | No documented layout | `076bef2fe88b`  |
-| 1118   | No documented layout | `076bef2fe88b`  |
-| 1114   | No file              | `076bef2fe88b`  |
-| 1109   | No documented layout | `076bef2fe88b`  |
-| 1102   | No documented layout | `076bef2fe88b`  |
-| 1096   | No documented layout | `076bef2fe88b`  |
-| 1088   | No file              | `076bef2fe88b`  |
-| 1081   | No file              | `076bef2fe88b`  |
-| 1076   | No file              | `076bef2fe88b`  |
-| 1069   | No file              | `076bef2fe88b`  |
-| 1064   | No file              | `076bef2fe88b`  |
-| 1058   | No file              | `076bef2fe88b`  |
-| 1051   | No file              | `076bef2fe88b`  |
-| 1044   | No file              | `076bef2fe88b`  |
-| 1036   | No file              | `076bef2fe88b`  |
-| 1026   | No file              | `076bef2fe88b`  |
-| 1016   | No file              | `076bef2fe88b`  |
-| 1009   | No file              | `076bef2fe88b`  |
-| 1005   | No file              | `076bef2fe88b`  |
-| 1000   | No file              | `076bef2fe88b`  |
-| 998    | No file              | `076bef2fe88b`  |
-| 990    | No file              | `076bef2fe88b`  |
-| 979    | No file              | `076bef2fe88b`  |
-| 972    | No file              | `076bef2fe88b`  |
-| 963    | No file              | `076bef2fe88b`  |
-| 955    | No file              | `076bef2fe88b`  |
-| 946    | No file              | `076bef2fe88b`  |
-| 938    | No file              | `076bef2fe88b`  |
-| 927    | No file              | `076bef2fe88b`  |
-| 911    | No file              | `076bef2fe88b`  |
-| 904    | No file              | `076bef2fe88b`  |
-| 899    | No file              | `076bef2fe88b`  |
-| 894    | No file              | `076bef2fe88b`  |
-| 885    | No file              | `076bef2fe88b`  |
-| 879    | No file              | `076bef2fe88b`  |
-| 872    | No file              | `076bef2fe88b`  |
-| 864    | No file              | `076bef2fe88b`  |
-| 855    | No file              | `076bef2fe88b`  |
-| 853    | No file              | `076bef2fe88b`  |
-| 845    | No file              | `076bef2fe88b`  |
-| 837    | No file              | `076bef2fe88b`  |
-| 829    | No file              | `076bef2fe88b`  |
-| 822    | No file              | `076bef2fe88b`  |
-| 814    | No file              | `076bef2fe88b`  |
-| 805    | No file              | `076bef2fe88b`  |
-| 794    | No file              | `076bef2fe88b`  |
-| 787    | No file              | `076bef2fe88b`  |
-| 780    | No file              | `076bef2fe88b`  |
-| 771    | No file              | `076bef2fe88b`  |
-| 760    | No file              | `076bef2fe88b`  |
-| 748    | No file              | `076bef2fe88b`  |
-| 741    | No file              | `076bef2fe88b`  |
-| 736    | No file              | `076bef2fe88b`  |
-| 731    | No file              | `076bef2fe88b`  |
-| 723    | No file              | `076bef2fe88b`  |
-| 711    | No file              | `076bef2fe88b`  |
-| 707    | No file              | `076bef2fe88b`  |
-| 697    | No file              | `076bef2fe88b`  |
-| 689    | No file              | `076bef2fe88b`  |
-| 683    | No file              | `076bef2fe88b`  |
-| 678    | No file              | `076bef2fe88b`  |
-| 670    | No file              | `076bef2fe88b`  |
-| 661    | No file              | `076bef2fe88b`  |
-| 656    | No file              | `076bef2fe88b`  |
-| 652    | No file              | `076bef2fe88b`  |
-| 643    | No file              | `076bef2fe88b`  |
-| 637    | No file              | `076bef2fe88b`  |
-| 630    | No file              | `076bef2fe88b`  |
-| 627    | No file              | `076bef2fe88b`  |
-| 621    | No file              | `076bef2fe88b`  |
-| 617    | No file              | `076bef2fe88b`  |
-| 615    | No file              | `076bef2fe88b`  |
-| 606    | No file              | `076bef2fe88b`  |
-| 599    | No file              | `076bef2fe88b`  |
-| 592    | No file              | `076bef2fe88b`  |
-| 586    | No file              | `076bef2fe88b`  |
-| 577    | No file              | `076bef2fe88b`  |
-| 569    | No file              | `076bef2fe88b`  |
-| 561    | No file              | `076bef2fe88b`  |
-| 554    | No file              | `076bef2fe88b`  |
-| 542    | No file              | `076bef2fe88b`  |
-| 532    | No file              | `076bef2fe88b`  |
-| 531    | No file              | `076bef2fe88b`  |
-| 526    | No file              | `076bef2fe88b`  |
-| 521    | No file              | `076bef2fe88b`  |
-| 517    | No file              | `076bef2fe88b`  |
-| 510    | No file              | `076bef2fe88b`  |
-| 508    | No file              | `076bef2fe88b`  |
-| 504    | No file              | `076bef2fe88b`  |
-| 497    | No file              | `076bef2fe88b`  |
-| 491    | No file              | `076bef2fe88b`  |
-| 485    | No file              | `076bef2fe88b`  |
-| 478    | No file              | `076bef2fe88b`  |
-| 472    | No file              | `076bef2fe88b`  |
-| 466    | No file              | `076bef2fe88b`  |
-| 457    | No file              | `076bef2fe88b`  |
-| 452    | No file              | `076bef2fe88b`  |
-| 449    | No file              | `076bef2fe88b`  |
-| 435    | No file              | `076bef2fe88b`  |
+| 3561   | Layout 32            | `27b8032c857e`  |
+| 3537   | Layout 31            | `27b8032c857e`  |
+| 3483   | Layout 31            | `27b8032c857e`  |
+| 3482   | Layout 31            | `27b8032c857e`  |
+| 3474   | Layout 31            | `27b8032c857e`  |
+| 3473   | Layout 31            | `27b8032c857e`  |
+| 3464   | Layout 31            | `27b8032c857e`  |
+| 3458   | Layout 31            | `27b8032c857e`  |
+| 3454   | Layout 31            | `27b8032c857e`  |
+| 3444   | Layout 31            | `27b8032c857e`  |
+| 3435   | Layout 31            | `27b8032c857e`  |
+| 3426   | Layout 31            | `27b8032c857e`  |
+| 3418   | Layout 31            | `27b8032c857e`  |
+| 3412   | Layout 31            | `27b8032c857e`  |
+| 3402   | Layout 31            | `27b8032c857e`  |
+| 3396   | Layout 31            | `27b8032c857e`  |
+| 3387   | Layout 31            | `27b8032c857e`  |
+| 3381   | Layout 30            | `27b8032c857e`  |
+| 3373   | No documented layout | `27b8032c857e`  |
+| 3364   | No documented layout | `27b8032c857e`  |
+| 3356   | No documented layout | `27b8032c857e`  |
+| 3349   | No documented layout | `27b8032c857e`  |
+| 3342   | No documented layout | `27b8032c857e`  |
+| 3335   | No documented layout | `27b8032c857e`  |
+| 3326   | No documented layout | `27b8032c857e`  |
+| 3321   | No documented layout | `27b8032c857e`  |
+| 3314   | No documented layout | `27b8032c857e`  |
+| 3303   | No documented layout | `27b8032c857e`  |
+| 3302   | No documented layout | `27b8032c857e`  |
+| 3293   | No documented layout | `27b8032c857e`  |
+| 3283   | No documented layout | `27b8032c857e`  |
+| 3275   | No documented layout | `27b8032c857e`  |
+| 3267   | No documented layout | `27b8032c857e`  |
+| 3258   | No documented layout | `27b8032c857e`  |
+| 3251   | No documented layout | `27b8032c857e`  |
+| 3242   | No documented layout | `27b8032c857e`  |
+| 3235   | No documented layout | `27b8032c857e`  |
+| 3229   | No documented layout | `27b8032c857e`  |
+| 3212   | No documented layout | `27b8032c857e`  |
+| 3203   | No documented layout | `27b8032c857e`  |
+| 3193   | No documented layout | `27b8032c857e`  |
+| 3186   | No documented layout | `27b8032c857e`  |
+| 3177   | No documented layout | `27b8032c857e`  |
+| 3169   | No documented layout | `27b8032c857e`  |
+| 3158   | No documented layout | `27b8032c857e`  |
+| 3151   | No documented layout | `27b8032c857e`  |
+| 3144   | No documented layout | `27b8032c857e`  |
+| 3133   | No documented layout | `27b8032c857e`  |
+| 3125   | No documented layout | `27b8032c857e`  |
+| 3118   | No documented layout | `27b8032c857e`  |
+| 3111   | No documented layout | `27b8032c857e`  |
+| 3103   | No documented layout | `27b8032c857e`  |
+| 3095   | No documented layout | `27b8032c857e`  |
+| 3086   | No documented layout | `27b8032c857e`  |
+| 3072   | No documented layout | `27b8032c857e`  |
+| 3062   | No documented layout | `27b8032c857e`  |
+| 3052   | No documented layout | `27b8032c857e`  |
+| 3045   | No documented layout | `27b8032c857e`  |
+| 3037   | No documented layout | `27b8032c857e`  |
+| 3030   | No documented layout | `27b8032c857e`  |
+| 3021   | No documented layout | `27b8032c857e`  |
+| 3012   | No documented layout | `27b8032c857e`  |
+| 3002   | No documented layout | `27b8032c857e`  |
+| 2995   | No documented layout | `27b8032c857e`  |
+| 2987   | No documented layout | `27b8032c857e`  |
+| 2978   | No documented layout | `27b8032c857e`  |
+| 2970   | No documented layout | `27b8032c857e`  |
+| 2959   | No documented layout | `27b8032c857e`  |
+| 2951   | No documented layout | `27b8032c857e`  |
+| 2942   | No documented layout | `27b8032c857e`  |
+| 2935   | No documented layout | `27b8032c857e`  |
+| 2932   | No documented layout | `27b8032c857e`  |
+| 2923   | No documented layout | `27b8032c857e`  |
+| 2919   | No documented layout | `27b8032c857e`  |
+| 2907   | No documented layout | `27b8032c857e`  |
+| 2900   | No documented layout | `27b8032c857e`  |
+| 2891   | No documented layout | `27b8032c857e`  |
+| 2882   | No documented layout | `27b8032c857e`  |
+| 2872   | No documented layout | `27b8032c857e`  |
+| 2863   | No documented layout | `27b8032c857e`  |
+| 2855   | No documented layout | `27b8032c857e`  |
+| 2849   | No documented layout | `27b8032c857e`  |
+| 2844   | No documented layout | `27b8032c857e`  |
+| 2834   | No documented layout | `27b8032c857e`  |
+| 2825   | No documented layout | `27b8032c857e`  |
+| 2819   | No documented layout | `27b8032c857e`  |
+| 2811   | No documented layout | `27b8032c857e`  |
+| 2803   | No documented layout | `27b8032c857e`  |
+| 2794   | No documented layout | `27b8032c857e`  |
+| 2783   | No documented layout | `27b8032c857e`  |
+| 2774   | No documented layout | `27b8032c857e`  |
+| 2765   | No documented layout | `27b8032c857e`  |
+| 2756   | No documented layout | `27b8032c857e`  |
+| 2750   | No documented layout | `27b8032c857e`  |
+| 2743   | No documented layout | `27b8032c857e`  |
+| 2736   | No documented layout | `27b8032c857e`  |
+| 2726   | No documented layout | `27b8032c857e`  |
+| 2717   | No documented layout | `27b8032c857e`  |
+| 2709   | No documented layout | `27b8032c857e`  |
+| 2703   | No documented layout | `27b8032c857e`  |
+| 2695   | No documented layout | `27b8032c857e`  |
+| 2684   | No documented layout | `27b8032c857e`  |
+| 2672   | No documented layout | `27b8032c857e`  |
+| 2665   | No documented layout | `27b8032c857e`  |
+| 2657   | No documented layout | `27b8032c857e`  |
+| 2649   | No documented layout | `27b8032c857e`  |
+| 2644   | No documented layout | `27b8032c857e`  |
+| 2637   | No documented layout | `27b8032c857e`  |
+| 2629   | No documented layout | `27b8032c857e`  |
+| 2619   | No documented layout | `27b8032c857e`  |
+| 2612   | No documented layout | `27b8032c857e`  |
+| 2606   | No documented layout | `27b8032c857e`  |
+| 2602   | No documented layout | `27b8032c857e`  |
+| 2601   | No documented layout | `27b8032c857e`  |
+| 2592   | No documented layout | `27b8032c857e`  |
+| 2583   | No documented layout | `27b8032c857e`  |
+| 2575   | No documented layout | `27b8032c857e`  |
+| 2567   | No documented layout | `27b8032c857e`  |
+| 2560   | No documented layout | `27b8032c857e`  |
+| 2553   | No documented layout | `27b8032c857e`  |
+| 2545   | No documented layout | `27b8032c857e`  |
+| 2538   | No documented layout | `27b8032c857e`  |
+| 2529   | No documented layout | `27b8032c857e`  |
+| 2519   | No documented layout | `27b8032c857e`  |
+| 2513   | No documented layout | `27b8032c857e`  |
+| 2510   | No documented layout | `27b8032c857e`  |
+| 2507   | No documented layout | `27b8032c857e`  |
+| 2503   | No documented layout | `27b8032c857e`  |
+| 2498   | No documented layout | `27b8032c857e`  |
+| 2492   | No documented layout | `27b8032c857e`  |
+| 2487   | No documented layout | `27b8032c857e`  |
+| 2480   | No documented layout | `27b8032c857e`  |
+| 2474   | No documented layout | `27b8032c857e`  |
+| 2468   | No documented layout | `27b8032c857e`  |
+| 2460   | No documented layout | `27b8032c857e`  |
+| 2453   | No documented layout | `27b8032c857e`  |
+| 2444   | No documented layout | `27b8032c857e`  |
+| 2438   | No documented layout | `27b8032c857e`  |
+| 2434   | No documented layout | `27b8032c857e`  |
+| 2429   | No documented layout | `27b8032c857e`  |
+| 2421   | No documented layout | `27b8032c857e`  |
+| 2414   | No documented layout | `27b8032c857e`  |
+| 2407   | No documented layout | `27b8032c857e`  |
+| 2401   | No documented layout | `27b8032c857e`  |
+| 2397   | No documented layout | `27b8032c857e`  |
+| 2393   | No documented layout | `27b8032c857e`  |
+| 2384   | No documented layout | `27b8032c857e`  |
+| 2378   | No documented layout | `27b8032c857e`  |
+| 2372   | No documented layout | `27b8032c857e`  |
+| 2358   | No documented layout | `27b8032c857e`  |
+| 2352   | No documented layout | `27b8032c857e`  |
+| 2347   | No documented layout | `27b8032c857e`  |
+| 2343   | No documented layout | `27b8032c857e`  |
+| 2335   | No documented layout | `27b8032c857e`  |
+| 2327   | No documented layout | `27b8032c857e`  |
+| 2324   | No documented layout | `27b8032c857e`  |
+| 2319   | No documented layout | `27b8032c857e`  |
+| 2313   | No documented layout | `27b8032c857e`  |
+| 2308   | No documented layout | `27b8032c857e`  |
+| 2302   | No documented layout | `27b8032c857e`  |
+| 2295   | No documented layout | `27b8032c857e`  |
+| 2290   | No documented layout | `27b8032c857e`  |
+| 2284   | No documented layout | `27b8032c857e`  |
+| 2276   | No documented layout | `27b8032c857e`  |
+| 2269   | No documented layout | `27b8032c857e`  |
+| 2259   | No documented layout | `27b8032c857e`  |
+| 2250   | No documented layout | `27b8032c857e`  |
+| 2243   | No documented layout | `27b8032c857e`  |
+| 2235   | No documented layout | `27b8032c857e`  |
+| 2229   | No documented layout | `27b8032c857e`  |
+| 2224   | No documented layout | `27b8032c857e`  |
+| 2218   | No documented layout | `27b8032c857e`  |
+| 2215   | No documented layout | `27b8032c857e`  |
+| 2207   | No documented layout | `27b8032c857e`  |
+| 2203   | No documented layout | `27b8032c857e`  |
+| 2196   | No documented layout | `27b8032c857e`  |
+| 2192   | No documented layout | `27b8032c857e`  |
+| 2189   | No documented layout | `27b8032c857e`  |
+| 2183   | No documented layout | `27b8032c857e`  |
+| 2179   | No documented layout | `27b8032c857e`  |
+| 2171   | No documented layout | `27b8032c857e`  |
+| 2163   | No documented layout | `27b8032c857e`  |
+| 2156   | No documented layout | `27b8032c857e`  |
+| 2151   | No documented layout | `27b8032c857e`  |
+| 2147   | No documented layout | `27b8032c857e`  |
+| 2142   | No documented layout | `27b8032c857e`  |
+| 2138   | No documented layout | `27b8032c857e`  |
+| 2134   | No documented layout | `27b8032c857e`  |
+| 2130   | No documented layout | `27b8032c857e`  |
+| 2122   | No documented layout | `27b8032c857e`  |
+| 2107   | No documented layout | `27b8032c857e`  |
+| 2098   | No documented layout | `27b8032c857e`  |
+| 2089   | No documented layout | `27b8032c857e`  |
+| 2081   | No documented layout | `27b8032c857e`  |
+| 2073   | No documented layout | `27b8032c857e`  |
+| 2067   | No documented layout | `27b8032c857e`  |
+| 2063   | No documented layout | `27b8032c857e`  |
+| 2059   | No documented layout | `27b8032c857e`  |
+| 2052   | No documented layout | `27b8032c857e`  |
+| 2044   | No documented layout | `27b8032c857e`  |
+| 2039   | No documented layout | `27b8032c857e`  |
+| 2032   | No documented layout | `27b8032c857e`  |
+| 2025   | No documented layout | `27b8032c857e`  |
+| 2011   | No documented layout | `27b8032c857e`  |
+| 2005   | No documented layout | `27b8032c857e`  |
+| 2000   | No documented layout | `27b8032c857e`  |
+| 1996   | No documented layout | `27b8032c857e`  |
+| 1991   | No documented layout | `27b8032c857e`  |
+| 1985   | No documented layout | `27b8032c857e`  |
+| 1980   | No documented layout | `27b8032c857e`  |
+| 1969   | No documented layout | `27b8032c857e`  |
+| 1964   | No documented layout | `27b8032c857e`  |
+| 1958   | No documented layout | `27b8032c857e`  |
+| 1950   | No documented layout | `27b8032c857e`  |
+| 1945   | No documented layout | `27b8032c857e`  |
+| 1937   | No documented layout | `27b8032c857e`  |
+| 1933   | No documented layout | `27b8032c857e`  |
+| 1927   | No documented layout | `27b8032c857e`  |
+| 1921   | No documented layout | `27b8032c857e`  |
+| 1914   | No documented layout | `27b8032c857e`  |
+| 1908   | No documented layout | `27b8032c857e`  |
+| 1897   | No documented layout | `27b8032c857e`  |
+| 1892   | No documented layout | `27b8032c857e`  |
+| 1886   | No documented layout | `27b8032c857e`  |
+| 1881   | No documented layout | `27b8032c857e`  |
+| 1871   | No documented layout | `27b8032c857e`  |
+| 1866   | No documented layout | `27b8032c857e`  |
+| 1862   | No documented layout | `27b8032c857e`  |
+| 1854   | No documented layout | `27b8032c857e`  |
+| 1846   | No documented layout | `27b8032c857e`  |
+| 1838   | No documented layout | `27b8032c857e`  |
+| 1832   | No documented layout | `27b8032c857e`  |
+| 1826   | No documented layout | `27b8032c857e`  |
+| 1822   | No documented layout | `27b8032c857e`  |
+| 1818   | No documented layout | `27b8032c857e`  |
+| 1804   | No documented layout | `27b8032c857e`  |
+| 1794   | No documented layout | `27b8032c857e`  |
+| 1790   | No documented layout | `27b8032c857e`  |
+| 1784   | Layout 29            | `27b8032c857e`  |
+| 1774   | Layout 29            | `27b8032c857e`  |
+| 1771   | Layout 29            | `27b8032c857e`  |
+| 1762   | Layout 29            | `27b8032c857e`  |
+| 1759   | Layout 29            | `27b8032c857e`  |
+| 1754   | Layout 29            | `27b8032c857e`  |
+| 1749   | Layout 28            | `27b8032c857e`  |
+| 1743   | Layout 28            | `27b8032c857e`  |
+| 1737   | Layout 28            | `27b8032c857e`  |
+| 1731   | Layout 28            | `27b8032c857e`  |
+| 1725   | Layout 28            | `27b8032c857e`  |
+| 1717   | Layout 28            | `27b8032c857e`  |
+| 1710   | Layout 27            | `27b8032c857e`  |
+| 1704   | Layout 27            | `27b8032c857e`  |
+| 1698   | Layout 27            | `27b8032c857e`  |
+| 1690   | Layout 27            | `27b8032c857e`  |
+| 1685   | Layout 27            | `27b8032c857e`  |
+| 1680   | Layout 27            | `27b8032c857e`  |
+| 1674   | Layout 27            | `27b8032c857e`  |
+| 1668   | Layout 27            | `27b8032c857e`  |
+| 1659   | Layout 27            | `27b8032c857e`  |
+| 1649   | Layout 27            | `27b8032c857e`  |
+| 1642   | Layout 27            | `27b8032c857e`  |
+| 1636   | Layout 27            | `27b8032c857e`  |
+| 1628   | Layout 27            | `27b8032c857e`  |
+| 1622   | Layout 27            | `27b8032c857e`  |
+| 1614   | Layout 27            | `27b8032c857e`  |
+| 1608   | Layout 27            | `27b8032c857e`  |
+| 1602   | Layout 27            | `27b8032c857e`  |
+| 1598   | Layout 27            | `27b8032c857e`  |
+| 1594   | Layout 27            | `27b8032c857e`  |
+| 1590   | Layout 27            | `27b8032c857e`  |
+| 1587   | Layout 27            | `27b8032c857e`  |
+| 1584   | Layout 27            | `27b8032c857e`  |
+| 1579   | Layout 27            | `27b8032c857e`  |
+| 1572   | Layout 27            | `27b8032c857e`  |
+| 1565   | Layout 27            | `27b8032c857e`  |
+| 1559   | Layout 27            | `27b8032c857e`  |
+| 1554   | Layout 27            | `27b8032c857e`  |
+| 1547   | Layout 27            | `27b8032c857e`  |
+| 1537   | Layout 27            | `27b8032c857e`  |
+| 1529   | Layout 26            | `27b8032c857e`  |
+| 1524   | Layout 26            | `27b8032c857e`  |
+| 1519   | Layout 26            | `27b8032c857e`  |
+| 1509   | Layout 26            | `27b8032c857e`  |
+| 1506   | Layout 26            | `27b8032c857e`  |
+| 1504   | Layout 26            | `27b8032c857e`  |
+| 1500   | Layout 26            | `27b8032c857e`  |
+| 1493   | Layout 25            | `27b8032c857e`  |
+| 1489   | Layout 25            | `27b8032c857e`  |
+| 1485   | Layout 25            | `27b8032c857e`  |
+| 1481   | Layout 26            | `27b8032c857e`  |
+| 1474   | Layout 24            | `27b8032c857e`  |
+| 1466   | Layout 24            | `27b8032c857e`  |
+| 1462   | Layout 24            | `27b8032c857e`  |
+| 1459   | Layout 23            | `27b8032c857e`  |
+| 1453   | Layout 23            | `27b8032c857e`  |
+| 1450   | Layout 23            | `27b8032c857e`  |
+| 1445   | Layout 22            | `27b8032c857e`  |
+| 1439   | Layout 22            | `27b8032c857e`  |
+| 1433   | Layout 21            | `27b8032c857e`  |
+| 1430   | Layout 21            | `27b8032c857e`  |
+| 1426   | Layout 21            | `27b8032c857e`  |
+| 1421   | Layout 21            | `27b8032c857e`  |
+| 1417   | Layout 20            | `27b8032c857e`  |
+| 1416   | Layout 20            | `27b8032c857e`  |
+| 1409   | Layout 20            | `27b8032c857e`  |
+| 1405   | Layout 20            | `27b8032c857e`  |
+| 1401   | Layout 20            | `27b8032c857e`  |
+| 1396   | Layout 20            | `27b8032c857e`  |
+| 1391   | Layout 20            | `27b8032c857e`  |
+| 1390   | Layout 20            | `27b8032c857e`  |
+| 1386   | Layout 20            | `27b8032c857e`  |
+| 1381   | Layout 20            | `27b8032c857e`  |
+| 1379   | Layout 20            | `27b8032c857e`  |
+| 1372   | Layout 20            | `27b8032c857e`  |
+| 1366   | Layout 20            | `27b8032c857e`  |
+| 1364   | Layout 20            | `27b8032c857e`  |
+| 1363   | Layout 20            | `27b8032c857e`  |
+| 1360   | Layout 20            | `27b8032c857e`  |
+| 1358   | Layout 20            | `27b8032c857e`  |
+| 1355   | Layout 20            | `27b8032c857e`  |
+| 1351   | Layout 20            | `27b8032c857e`  |
+| 1348   | Layout 20            | `27b8032c857e`  |
+| 1346   | Layout 20            | `27b8032c857e`  |
+| 1341   | Layout 20            | `27b8032c857e`  |
+| 1340   | Layout 20            | `27b8032c857e`  |
+| 1338   | Layout 20            | `27b8032c857e`  |
+| 1335   | Layout 20            | `27b8032c857e`  |
+| 1333   | Layout 20            | `27b8032c857e`  |
+| 1329   | Layout 20            | `27b8032c857e`  |
+| 1327   | Layout 20            | `27b8032c857e`  |
+| 1324   | Layout 19            | `27b8032c857e`  |
+| 1321   | Layout 19            | `27b8032c857e`  |
+| 1319   | Layout 18            | `27b8032c857e`  |
+| 1318   | Layout 18            | `27b8032c857e`  |
+| 1316   | Layout 18            | `27b8032c857e`  |
+| 1313   | Layout 18            | `27b8032c857e`  |
+| 1311   | Layout 18            | `27b8032c857e`  |
+| 1309   | Layout 18            | `27b8032c857e`  |
+| 1304   | Layout 18            | `27b8032c857e`  |
+| 1292   | Layout 17            | `27b8032c857e`  |
+| 1286   | Layout 16            | `27b8032c857e`  |
+| 1280   | Layout 16            | `27b8032c857e`  |
+| 1276   | Layout 16            | `27b8032c857e`  |
+| 1267   | Layout 15            | `27b8032c857e`  |
+| 1261   | Layout 14            | `27b8032c857e`  |
+| 1256   | Layout 14            | `27b8032c857e`  |
+| 1250   | Layout 13            | `27b8032c857e`  |
+| 1246   | Layout 12            | `27b8032c857e`  |
+| 1239   | Layout 12            | `27b8032c857e`  |
+| 1230   | Layout 12            | `27b8032c857e`  |
+| 1226   | Layout 11            | `27b8032c857e`  |
+| 1220   | Layout 11            | `27b8032c857e`  |
+| 1217   | Layout 11            | `27b8032c857e`  |
+| 1211   | Layout 10            | `27b8032c857e`  |
+| 1210   | Layout 10            | `27b8032c857e`  |
+| 1208   | Layout 9             | `27b8032c857e`  |
+| 1203   | Layout 9             | `27b8032c857e`  |
+| 1197   | Layout 8             | `27b8032c857e`  |
+| 1194   | Layout 8             | `27b8032c857e`  |
+| 1192   | Layout 8             | `27b8032c857e`  |
+| 1187   | Layout 7             | `27b8032c857e`  |
+| 1183   | Layout 7             | `27b8032c857e`  |
+| 1177   | Layout 6             | `27b8032c857e`  |
+| 1173   | Layout 6             | `27b8032c857e`  |
+| 1167   | Layout 5             | `27b8032c857e`  |
+| 1164   | Layout 4             | `27b8032c857e`  |
+| 1156   | Layout 3             | `27b8032c857e`  |
+| 1149   | Layout 2             | `27b8032c857e`  |
+| 1144   | Layout 2             | `27b8032c857e`  |
+| 1137   | Layout 2             | `27b8032c857e`  |
+| 1132   | Layout 2             | `27b8032c857e`  |
+| 1127   | Layout 2             | `27b8032c857e`  |
+| 1122   | Layout 2             | `27b8032c857e`  |
+| 1118   | Layout 2             | `27b8032c857e`  |
+| 1114   | No file              | `27b8032c857e`  |
+| 1109   | Layout 1             | `27b8032c857e`  |
+| 1102   | Layout 1             | `27b8032c857e`  |
+| 1096   | Layout 1             | `27b8032c857e`  |
+| 1088   | No file              | `27b8032c857e`  |
+| 1081   | No file              | `27b8032c857e`  |
+| 1076   | No file              | `27b8032c857e`  |
+| 1069   | No file              | `27b8032c857e`  |
+| 1064   | No file              | `27b8032c857e`  |
+| 1058   | No file              | `27b8032c857e`  |
+| 1051   | No file              | `27b8032c857e`  |
+| 1044   | No file              | `27b8032c857e`  |
+| 1036   | No file              | `27b8032c857e`  |
+| 1026   | No file              | `27b8032c857e`  |
+| 1016   | No file              | `27b8032c857e`  |
+| 1009   | No file              | `27b8032c857e`  |
+| 1005   | No file              | `27b8032c857e`  |
+| 1000   | No file              | `27b8032c857e`  |
+| 998    | No file              | `27b8032c857e`  |
+| 990    | No file              | `27b8032c857e`  |
+| 979    | No file              | `27b8032c857e`  |
+| 972    | No file              | `27b8032c857e`  |
+| 963    | No file              | `27b8032c857e`  |
+| 955    | No file              | `27b8032c857e`  |
+| 946    | No file              | `27b8032c857e`  |
+| 938    | No file              | `27b8032c857e`  |
+| 927    | No file              | `27b8032c857e`  |
+| 911    | No file              | `27b8032c857e`  |
+| 904    | No file              | `27b8032c857e`  |
+| 899    | No file              | `27b8032c857e`  |
+| 894    | No file              | `27b8032c857e`  |
+| 885    | No file              | `27b8032c857e`  |
+| 879    | No file              | `27b8032c857e`  |
+| 872    | No file              | `27b8032c857e`  |
+| 864    | No file              | `27b8032c857e`  |
+| 855    | No file              | `27b8032c857e`  |
+| 853    | No file              | `27b8032c857e`  |
+| 845    | No file              | `27b8032c857e`  |
+| 837    | No file              | `27b8032c857e`  |
+| 829    | No file              | `27b8032c857e`  |
+| 822    | No file              | `27b8032c857e`  |
+| 814    | No file              | `27b8032c857e`  |
+| 805    | No file              | `27b8032c857e`  |
+| 794    | No file              | `27b8032c857e`  |
+| 787    | No file              | `27b8032c857e`  |
+| 780    | No file              | `27b8032c857e`  |
+| 771    | No file              | `27b8032c857e`  |
+| 760    | No file              | `27b8032c857e`  |
+| 748    | No file              | `27b8032c857e`  |
+| 741    | No file              | `27b8032c857e`  |
+| 736    | No file              | `27b8032c857e`  |
+| 731    | No file              | `27b8032c857e`  |
+| 723    | No file              | `27b8032c857e`  |
+| 711    | No file              | `27b8032c857e`  |
+| 707    | No file              | `27b8032c857e`  |
+| 697    | No file              | `27b8032c857e`  |
+| 689    | No file              | `27b8032c857e`  |
+| 683    | No file              | `27b8032c857e`  |
+| 678    | No file              | `27b8032c857e`  |
+| 670    | No file              | `27b8032c857e`  |
+| 661    | No file              | `27b8032c857e`  |
+| 656    | No file              | `27b8032c857e`  |
+| 652    | No file              | `27b8032c857e`  |
+| 643    | No file              | `27b8032c857e`  |
+| 637    | No file              | `27b8032c857e`  |
+| 630    | No file              | `27b8032c857e`  |
+| 627    | No file              | `27b8032c857e`  |
+| 621    | No file              | `27b8032c857e`  |
+| 617    | No file              | `27b8032c857e`  |
+| 615    | No file              | `27b8032c857e`  |
+| 606    | No file              | `27b8032c857e`  |
+| 599    | No file              | `27b8032c857e`  |
+| 592    | No file              | `27b8032c857e`  |
+| 586    | No file              | `27b8032c857e`  |
+| 577    | No file              | `27b8032c857e`  |
+| 569    | No file              | `27b8032c857e`  |
+| 561    | No file              | `27b8032c857e`  |
+| 554    | No file              | `27b8032c857e`  |
+| 542    | No file              | `27b8032c857e`  |
+| 532    | No file              | `27b8032c857e`  |
+| 531    | No file              | `27b8032c857e`  |
+| 526    | No file              | `27b8032c857e`  |
+| 521    | No file              | `27b8032c857e`  |
+| 517    | No file              | `27b8032c857e`  |
+| 510    | No file              | `27b8032c857e`  |
+| 508    | No file              | `27b8032c857e`  |
+| 504    | No file              | `27b8032c857e`  |
+| 497    | No file              | `27b8032c857e`  |
+| 491    | No file              | `27b8032c857e`  |
+| 485    | No file              | `27b8032c857e`  |
+| 478    | No file              | `27b8032c857e`  |
+| 472    | No file              | `27b8032c857e`  |
+| 466    | No file              | `27b8032c857e`  |
+| 457    | No file              | `27b8032c857e`  |
+| 452    | No file              | `27b8032c857e`  |
+| 449    | No file              | `27b8032c857e`  |
+| 435    | No file              | `27b8032c857e`  |
 
 <!-- versions:end -->
 
@@ -527,13 +643,13 @@ Every client the doc check read, and the layout its files fit.
 
 All multi-byte values are little-endian.
 
-## Layout 3
+## Layout 32
 
 Client 3561 added equipment slot 46, so the count that `equip_slot` and
 `extended_slots` hold for "no slot" went from 46 to 47, and `extended_slots` and
 the slot list in the Message Tail are a byte longer. No item of client 3561 uses
 slot 46. `character_id` is a u32. The hex in an `unknown_<hex>` name is the
-offset in Layout 2. Counts in the Notes are from the clients they name.
+offset in Layout 31. Counts in the Notes are from the clients they name.
 
 ### File Layout
 
@@ -636,7 +752,7 @@ decoded.
 | `unknown_61+0x6B`         | u8                            | node_free_trade             | `1` on trade goods that need no node link: the tooltip names the production place without the link state and adds `PANEL_TOOLTIP_ITEM_NODEFREETRADE_DESC` to the description (`isNodeFreeTrade()`). 308 base items, among them fish 8358 to 8367 |
 | `unknown_61+0x6C`         | u8                            | has_class_skills            | `1` when `class_skills` follows, on every block (client 3561). See [Class Skill Block](#class-skill-block-variable-16-bytes--lists) |
 | `unknown_61+0x6D`         | Class Skill Block if has_class_skills = 1 | class_skills                | See Class Skill Block |
-| `class_skills+0x00`       | u16                           | special_event_type          | `0` in 70,716 of the 70,826 base items on client 3483, else `1` to `5`; see Layout 1 Field Matches |
+| `class_skills+0x00`       | u16                           | special_event_type          | `0` in 70,716 of the 70,826 base items on client 3483, else `1` to `5`; see Class Array Field Matches |
 | `class_skills+0x02`       | bytes[2]                      | unknown_after_special_event_type | `0` in 67,804 base items on client 3483; the others set only the first byte, `1` to `10` |
 | `class_skills+0x04`       | u32                           | unknown_list3_count         | Up to three entries; set in 2,575 base items on client 3464 |
 | `class_skills+0x08`       | u32[unknown_list3_count]      | unknown_list3               |       |
@@ -740,8 +856,8 @@ briefs store `0` there and the staff `1`; it is `repair_endurance_count`.
 Checked in the game code of client 1784: the flag before this block decides
 whether it is in the file. The code writes `1` and the block, or `0` and
 nothing, and the fields after it follow the flag directly. The code covers
-Layout 1. That the block of Layouts 2 and 3 ends with `servant_entries` is my
-reading of the lists that replaced the Layout 1 arrays. No block of clients
+Layout 29. That the block of Layouts 31 and 32 ends with `servant_entries` is my
+reading of the lists that replaced the Layout 29 arrays. No block of clients
 1784 and 3561 stores `0`.
 
 | Offset               | Type                             | Field               | Notes |
@@ -812,7 +928,7 @@ bdo-data-extractor. Offsets are relative to the end of the third string, the
 | `+0x25` | bytes[4]  | unknown_25             |       |
 | `+0x29` | u8        | life_equip_type        | Kind of Life Skill gear, `0x29` after the end of the third string; `37` on every item that is not `item_type` 20. See After the Icon |
 | `+0x2A` | u8        | life_restrict_type     | Life skill tab the gear is for (`__ePlayerLifeStatType`); `15` when any tab can use it, and on every item that is not `item_type` 20 |
-| `+0x2B` | bytes[48] | unknown_2b             | `0x2B` to `0x5A` after the third string; filled with `0x78` (`0x77` in Layout 2) |
+| `+0x2B` | bytes[48] | unknown_2b             | `0x2B` to `0x5A` after the third string; filled with `0x78` (`0x77` in Layout 31) |
 | `+0x5B` | u8        | item_access_level      | `0x5B` after the third string: `0` (31,531 base items), `1` (20,747), `10` (12,390) or `99` (3,204) |
 
 ### `itemenchantoffset.dbss`
@@ -848,7 +964,7 @@ Rows are contiguous: `data_offset + data_size` of one row equals the next row's
 | `+0x00` | u32                | string_count | `0` in observed data      |
 | `+0x04` | pstr[string_count] | strings      | PABR string-table entries |
 
-## Layout 2
+## Layout 31
 
 Clients 3387 to 3537 have 46 equipment slots and a u16 `character_id`.
 `equip_slot` is `46` for an item that goes in no slot. Icon Tail and Class Entry
@@ -957,22 +1073,41 @@ are the same.
 | `+0x2B` | bytes[47] | unknown_2b | |
 | `+0x5A` | u8        | item_access_level | |
 
-## Layout 1
+## Layout 30
 
-On client 1784 a block keeps the Layout 2 fields up to `enchant_fail_type` and is
+Client 3381 stores the item mesh keys as u16. The blocks are the ones of
+Layout 31 otherwise.
+
+### Class Entry (3 bytes)
+
+| Offset  | Type | Field         | Notes |
+| ------- | ---- | ------------- | ----- |
+| `+0x00` | u8   | class_type    | |
+| `+0x01` | u16  | item_mesh_key | |
+
+### Servant Entry (3 bytes)
+
+| Offset  | Type | Field         | Notes |
+| ------- | ---- | ------------- | ----- |
+| `+0x00` | u8   | servant_kind  | |
+| `+0x01` | u16  | item_mesh_key | |
+
+## Layout 29
+
+On client 1784 a block keeps the Layout 31 fields up to `enchant_fail_type` and is
 laid out differently after them. The header follows the 2016 member order
 (Field Names) more closely: `extended_slots` holds 32 slots and stores `32`
 for no slot, the price fields carry six level values and four market prices
 the newer header dropped, and the skill keys are one u32 per class type in
 place of `skill_key_1`, `skill_key_2` and the counted class list. Six counted
-lists sit in the header, and seven strings follow it: the Korean name, a
-condition script, the icon, the Korean description and three more texts.
-Fields from Layout 2's Icon Tail and Message Tail sit in the header or in a
+lists sit in the header, and eight strings follow it: the Korean name, a
+condition script, the icon, the Korean description and four more texts.
+Fields from Layout 31's Icon Tail and Message Tail sit in the header or in a
 25-byte Tail at the end; the block does not end with `key_dup`. The file
 holds 101,374 blocks on client 1784, and every one walks to its last byte by
-this layout. `itemenchantoffset.dbss` has the Layout 2 shape.
+this layout. `itemenchantoffset.dbss` has the Layout 31 shape.
 
-As in Layout 2, the hex in a name after a counted list is the offset in a
+As in Layout 31, the hex in a name after a counted list is the offset in a
 block whose lists are empty. On client 1784 the lists hold entries in few
 blocks: `unknown_old_ee` in 244, `unknown_old_13d` in 12 (items 4 to 8 and
 44168 to 45199), `unknown_old_14d` in 879, `unknown_old_440` in 31,229,
@@ -980,204 +1115,962 @@ blocks: `unknown_old_ee` in 244, `unknown_old_13d` in 12 (items 4 to 8 and
 `unknown_end_count` in 591. `unknown_old_43a` holds 1 to 6 entries in every
 block.
 
-The browser reads both layouts. It tries them in client order on the first
-eight base blocks of the file and keeps the first layout that reads all of
-them: Layout 1 must walk each block to its last byte, Layout 2 to Message Tail
-`+0x2B`. One block is not enough, since 2,046 of the 42,559 base blocks of
-client 1784 also pass the Layout 2 walk. Layout 1 rows show no crystal group,
-enhancement type or item mesh keys, which this layout does not store (Layout 1
-Field Matches).
+Item Head to End Part are the runs of fields between the counted lists. I split
+the block there because the older layouts differ in one or two of them each.
 
-### Block (variable: 558 bytes + lists and strings, size from `itemenchantoffset.dbss`)
+### Block (variable: 65 bytes + lists and texts, size from `itemenchantoffset.dbss`)
 
-| Offset                                  | Type                             | Field                               | Notes |
-| --------------------------------------- | -------------------------------- | ----------------------------------- | ----- |
-| `+0x00`                                 | u32                              | key                                 | Repeats the packed key of the offset row |
-| `+0x04`                                 | u8                               | item_type                           | |
-| `+0x05`                                 | u8                               | category                            | |
-| `+0x06`                                 | u8                               | grade                               | |
-| `+0x07`                                 | u8                               | equip_type                          | |
-| `+0x08`                                 | u8                               | is_weapon                           | |
-| `+0x09`                                 | u8                               | is_sub_weapon                       | |
-| `+0x0A`                                 | u8                               | is_extractable                      | |
-| `+0x0B`                                 | u8                               | is_use_avatar_mesh                  | |
-| `+0x0C`                                 | u8                               | range_type                          | |
-| `+0x0D`                                 | u8                               | is_two_handed                       | |
-| `+0x0E`                                 | u8                               | equip_slot                          | `32` when the item goes in no slot |
-| `+0x0F`                                 | u8                               | enchant_fail_type                   | |
-| `+0x10`                                 | u8[32]                           | extended_slots                      | The rest filled with `32` |
-| `+0x30`                                 | u8[32]                           | unknown_old_30                      | The rest filled with `92`; up to three set entries (`11` to `59`) |
-| `+0x50`                                 | u8                               | unknown_old_50                      | Always 0 |
-| `+0x51`                                 | u8                               | unknown_old_51                      | `0` except on 10 base items (`1` to `3`); `Item_Table` `AwakenEquipType` on every base item |
-| `+0x52`                                 | u8                               | item_material                       | |
-| `+0x53`                                 | i32                              | weight                              | Divide by 10,000 for LT, as in Layout 2 (Layout 1 Field Matches) |
-| `+0x57`                                 | u8                               | stackable                           | |
-| `+0x58`                                 | u8                               | do_apply_directly                   | |
-| `+0x59`                                 | u32                              | expiration_minutes                  | |
-| `+0x5D`                                 | u8                               | vested_type                         | |
-| `+0x5E`                                 | u8                               | family_bound                        | |
-| `+0x5F`                                 | u8                               | is_dropable                         | Message Tail `+0x22` in Layout 2; the place of the 2016 `_isDropableByDead` |
-| `+0x60`                                 | u8                               | for_trade                           | |
-| `+0x61`                                 | u8                               | trade_type                          | |
-| `+0x62`                                 | u8                               | unknown_old_62                      | Always 0; the place of the 2016 `_canBuyFromTradeNpc` |
-| `+0x63`                                 | u64                              | class_mask                          | All 64 bits set on items for every class |
-| `+0x6B`                                 | u32                              | servant_kinds                       | |
-| `+0x6F`                                 | bytes[4]                         | unknown_59                          | Always 0 |
-| `+0x73`                                 | u8                               | unknown_old_73                      | `1` to `4` on 86 base items, `0` on the others; one value where Layout 2 has the counted `unknown_5d` bytes; `Item_Table` `SubType` on every base item |
-| `+0x74`                                 | i32                              | required_level                      | |
-| `+0x78`                                 | i32                              | max_level                           | |
-| `+0x7C`                                 | u8                               | life_exp_type                       | |
-| `+0x7D`                                 | i32                              | life_min_level                      | |
-| `+0x81`                                 | u8                               | is_removable                        | Message Tail `+0x11` in Layout 2; the place of the 2016 `_doRemoveWhenUse` |
-| `+0x82`                                 | u8                               | item_access_level                   | Message Tail `+0x5A` in Layout 2; the place of the 2016 `_itemAccessLevel` |
-| `+0x83`                                 | i64                              | buy_price                           | |
-| `+0x8B`                                 | i64                              | sell_price                          | |
-| `+0x93`                                 | i32[6]                           | unknown_old_93                      | `1000000` in most blocks; the place of the 2016 `_originalPriceLevel[3]` and `_priceLevel[3]`; `Item_Table` `OriginalPriceRate_0` to `_2` and `PriceRate_0` to `_2` in that order |
-| `+0xAB`                                 | i64                              | repair_price                        | `0` on 36,124 of the 42,559 base items; see Layout 1 Field Matches |
-| `+0xB3`                                 | i64                              | unknown_old_b3                      | `0`, `100000000` or `14000000000` |
-| `+0xBB`                                 | i64[4]                           | unknown_old_bb                      | Four prices, `0` in 34,861 of the 51,882 base blocks with empty lists; the place of the 2016 `_maxPrice`, `_minPrice`, `_maxestPrice` and `_minestPrice` |
-| `+0xDB`                                 | i32                              | unknown_old_db                      | |
-| `+0xDF`                                 | i32                              | unknown_old_df                      | |
-| `+0xE3`                                 | i64                              | unknown_old_e3                      | A price; the place of the 2016 `_basePriceForItemMarket` |
-| `+0xEB`                                 | i16                              | unknown_old_eb                      | `0`, `1`, `10`, `100` or `500` in most blocks; `Item_Table` `maxRegisterCountForItemMarket` on 98.3% of base items |
-| `+0xED`                                 | u8                               | unknown_old_ed                      | `0` or `1`; `Item_Table` `doLogging` on every base item |
-| `+0xEE`                                 | u64                              | unknown_old_ee                      | Entry count, `0` to `2`; the place of the 2016 `_needItemListToPopJewel` |
-| `+0xF6`                                 | u8[unknown_old_ee][16]           | unknown_old_ee_entries              | 16-byte entries |
-| `unknown_old_ee_entries+0x00`           | u8                               | unknown_old_f6                      | `18` in every base block but five; `Item_Table` `JewelEquipType` wherever that column is set |
-| `unknown_old_ee_entries+0x01`           | u8                               | unknown_old_f7                      | `6` in every base block but five |
-| `unknown_old_ee_entries+0x02`           | i32                              | unknown_old_f8                      | Always 0; `Item_Table` `JewelDemolitionRate` on every base item |
-| `unknown_old_ee_entries+0x06`           | i32                              | unknown_old_fc                      | Always 0 |
-| `unknown_old_ee_entries+0x0A`           | u16                              | contents_event_type                 | `125` when using the item does nothing (Layout 2: `171`) |
-| `unknown_old_ee_entries+0x0C`           | i32                              | contents_event_param1               | An i32 here, an i64 in Layout 2 |
-| `unknown_old_ee_entries+0x10`           | i32                              | contents_event_param2               | An i32 here, an i64 in Layout 2 |
-| `unknown_old_ee_entries+0x14`           | i32                              | unknown_98                          | An i32 here, 8 bytes in Layout 2; `Item_Table` `ContentsEventParam3` on every base item |
-| `unknown_old_ee_entries+0x18`           | u8                               | commerce_type                       | |
-| `unknown_old_ee_entries+0x19`           | u8                               | unknown_old_10f                     | `15` in all but 169 base blocks; the place of the 2016 `_collectToolType`; `Item_Table` `CollectToolType` wherever that column is set |
-| `unknown_old_ee_entries+0x1A`           | i64                              | unknown_old_110                     | `0` in all but 169 base blocks; the place of the 2016 `_collectTime`; `Item_Table` `CollectTime` on every base item |
-| `unknown_old_ee_entries+0x22`           | u16                              | item_action_number                  | |
-| `unknown_old_ee_entries+0x24`           | i32                              | unknown_old_11a                     | Always 0 |
-| `unknown_old_ee_entries+0x28`           | u8                               | is_navigation                       | Message Tail `+0x24` in Layout 2 |
-| `unknown_old_ee_entries+0x29`           | i16                              | unknown_old_11f                     | `0` in most blocks, else `2` to `50`; the place of the 2016 `_needExplorePoint`; `Item_Table` `NeedContribute` on every base item |
-| `unknown_old_ee_entries+0x2B`           | u8                               | unknown_old_121                     | `1` in 16 base blocks; `Item_Table` `IsAbandon` on every base item |
-| `unknown_old_ee_entries+0x2C`           | u8                               | hide_from_note                      | |
-| `unknown_old_ee_entries+0x2D`           | u8                               | is_cash                             | |
-| `unknown_old_ee_entries+0x2E`           | u8                               | unknown_a5                          | |
-| `unknown_old_ee_entries+0x2F`           | u8                               | unknown_old_125                     | `1` or `2` in 13 base blocks; `Item_Table` `ProductCategory` on every base item |
-| `unknown_old_ee_entries+0x30`           | u8                               | is_term                             | |
-| `unknown_old_ee_entries+0x31`           | u8                               | unknown_old_127                     | `1` in 1,531 base blocks |
-| `unknown_old_ee_entries+0x32`           | u8                               | guild_stock_level                   | |
-| `unknown_old_ee_entries+0x33`           | u8                               | dyeable                             | |
-| `unknown_old_ee_entries+0x34`           | u8                               | unknown_old_12a                     | `1` in 496 base blocks; `Item_Table` `IsNotifyWorld` on every base item |
-| `unknown_old_ee_entries+0x35`           | u8                               | unknown_old_12b                     | `1` in all but 76 base blocks |
-| `unknown_old_ee_entries+0x36`           | u8                               | unknown_old_12c                     | `1` in 26 base blocks; `Item_Table` `TargetType` on every base item |
-| `unknown_old_ee_entries+0x37`           | u8                               | is_target_alive                     | |
-| `unknown_old_ee_entries+0x38`           | u16                              | character_id                        | |
-| `unknown_old_ee_entries+0x3A`           | bytes[8]                         | unknown_old_130                     | Always 0 |
-| `unknown_old_ee_entries+0x42`           | u8                               | repair_endurance_count              | |
-| `unknown_old_ee_entries+0x43`           | bytes[3]                         | unknown_old_139                     | Always 0 |
-| `unknown_old_ee_entries+0x46`           | u8                               | is_exchange_item                    | Message Tail `+0x23` in Layout 2 |
-| `unknown_old_ee_entries+0x47`           | u64                              | unknown_old_13d                     | Entry count, `0` or `1` |
-| `unknown_old_ee_entries+0x4F`           | u8[unknown_old_13d][16]          | unknown_old_13d_entries             | 16-byte entries; all 12 hold an i64 `1000000` and an i64 `1` |
-| `unknown_old_13d_entries+0x00`          | bytes[8]                         | unknown_old_145                     | Always 0 |
-| `unknown_old_13d_entries+0x08`          | u64                              | unknown_old_14d                     | Entry count, `0` to `19` |
-| `unknown_old_13d_entries+0x10`          | u32[unknown_old_14d]             | unknown_old_14d_entries             | Values from `0x19C42` to `0x1E8C7` |
-| `unknown_old_14d_entries+0x00`          | u8                               | unknown_old_155                     | Always 0 |
-| `unknown_old_14d_entries+0x01`          | u8                               | unknown_old_156                     | `0` in all but 511 base blocks |
-| `unknown_old_14d_entries+0x02`          | bytes[7]                         | unknown_old_157                     | Always 0 |
-| `unknown_old_14d_entries+0x09`          | u16                              | unknown_old_15e                     | Equals the two bytes at Layout 2 `+0xB0` (inside `unknown_ae`) on every shared base item but one |
-| `unknown_old_14d_entries+0x0B`          | bytes[5]                         | unknown_old_160                     | Always 0 |
-| `unknown_old_14d_entries+0x10`          | u8                               | unknown_old_165                     | `0` to `4`; `Item_Table` `EnchantDifficulty` on every base item |
-| `unknown_old_14d_entries+0x11`          | u8                               | unknown_old_166                     | `0` in most blocks, else `13` to `60` |
-| `unknown_old_14d_entries+0x12`          | bytes[7]                         | unknown_old_167                     | Always 0 |
-| `unknown_old_14d_entries+0x19`          | u8                               | unknown_old_16e                     | Three times `unknown_old_166` in every base block |
-| `unknown_old_14d_entries+0x1A`          | bytes[7]                         | unknown_old_16f                     | Always 0 |
-| `unknown_old_14d_entries+0x21`          | u8                               | unknown_old_176                     | `0` or `1`; `Item_Table` `ExtractionCount` and `CronCount`, which hold the same values |
-| `unknown_old_14d_entries+0x22`          | u8                               | personal_trade                      | |
-| `unknown_old_14d_entries+0x23`          | u8                               | unknown_old_178                     | `0` or `1` |
-| `unknown_old_14d_entries+0x24`          | u8                               | unknown_old_179                     | `2` in all but 37 base blocks |
-| `unknown_old_14d_entries+0x25`          | i32                              | unknown_old_17a                     | `-1` in all but 37 base blocks; `Item_Table` `ExpirationPeriod Param1` wherever that column is set |
-| `unknown_old_14d_entries+0x29`          | i64                              | unknown_old_17e                     | `0` in all but 7 base blocks; `Item_Table` `ExpirationPeriod Param2` on every base item |
-| `unknown_old_14d_entries+0x31`          | u16                              | max_durability                      | |
-| `unknown_old_14d_entries+0x33`          | u8                               | is_client_use                       | |
-| `unknown_old_14d_entries+0x34`          | i32                              | unknown_old_189                     | `-1` in most blocks, else `0` to `27`; `Item_Table` `ConnectUi` wherever that column is set |
-| `unknown_old_14d_entries+0x38`          | u8                               | market_category                     | |
-| `unknown_old_14d_entries+0x39`          | u8                               | market_sub_category                 | |
-| `unknown_old_14d_entries+0x3A`          | u8                               | unknown_old_18f                     | `Item_Table` `MarketFilter1` on every base item |
-| `unknown_old_14d_entries+0x3B`          | u8                               | unknown_old_190                     | `0` to `4`; `Item_Table` `MarketFilter2` on every base item |
-| `unknown_old_14d_entries+0x3C`          | u8                               | unknown_old_191                     | `1` in every base block with empty lists |
-| `unknown_old_14d_entries+0x3D`          | bytes[3]                         | unknown_old_192                     | Always 0 |
-| `unknown_old_14d_entries+0x40`          | u8                               | unknown_old_195                     | `0` in all but 217 base blocks; `Item_Table` `ItemProperties` on every base item |
-| `unknown_old_14d_entries+0x41`          | bytes[4]                         | unknown_old_196                     | Always 0 |
-| `unknown_old_14d_entries+0x45`          | u8                               | node_free_trade                     | |
-| `unknown_old_14d_entries+0x46`          | u8                               | has_class_skills                    | `1` in every block. See Class Skill Block |
-| `unknown_old_14d_entries+0x47`          | Class Skill Block if has_class_skills = 1 | class_skills                        | See Class Skill Block |
-| `class_skills+0x00`                     | u16                              | special_event_type                  | `0` in all but 73 base blocks; see Layout 1 Field Matches |
-| `class_skills+0x02`                     | u32                              | unknown_old_43a                     | Entry count, `1` to `6` |
-| `class_skills+0x06`                     | u32[unknown_old_43a]             | unknown_old_43a_entries             | 32-bit values with no pattern, such as `0x6016CFF7` |
-| `unknown_old_43a_entries+0x00`          | u16                              | unknown_old_43e                     | `0` to `10` |
-| `unknown_old_43a_entries+0x02`          | u32                              | unknown_old_440                     | Entry count, `0` to `3` |
-| `unknown_old_43a_entries+0x06`          | u32[unknown_old_440]             | unknown_old_440_entries             | |
-| `unknown_old_440_entries+0x00`          | u64                              | unknown_old_444                     | Entry count, `0` to `14` |
-| `unknown_old_440_entries+0x08`          | u16[unknown_old_444]             | unknown_old_444_entries             | |
-| `unknown_old_444_entries+0x00`          | u8                               | unknown_old_44c                     | `0` or `1` |
-| `unknown_old_444_entries+0x01`          | u32[2]                           | unknown_old_44d                     | `9, 0` in most blocks |
-| `unknown_old_444_entries+0x09`          | u32                              | enchant_key                         | As in Layout 2: with the block's level, the key of `enchantstaticstatus.dbss`; `0` when the item has no enhancement data. Every level stores the key of its base block; see Layout 1 Field Matches |
-| `unknown_old_444_entries+0x0D`          | u32                              | unknown_old_459                     | `0` in every block but item 720904's (`142`) |
-| `unknown_old_444_entries+0x11`          | i64                              | unknown_old_45d                     | `0x7FFFFFFFFFFFFFFF` in most blocks |
-| `unknown_old_444_entries+0x19`          | u16                              | unknown_old_465                     | |
-| `unknown_old_444_entries+0x1B`          | str16                            | name_kr                             | Korean item name |
-| `name_kr+0x00`                          | str16                            | unknown_condition                   | A condition script such as `!checkcompetition()` or `getlevel()>55;`; empty in 79,995 blocks; the place of the 2016 `_useConditionString` |
-| `unknown_condition+0x00`                | str8                             | icon                                | Icon path, as in Layout 2 |
-| `icon+0x00`                             | str16                            | description_kr                      | Korean item description; empty in 4,272 blocks |
-| `description_kr+0x00`                   | str16                            | unknown_after_description_kr        | Holds the text of Layout 2's first `messages_kr` string, such as the pet script |
-| `unknown_after_description_kr+0x00`     | str8                             | unknown_second_string               | The ASCII string of Block Strings, such as `ITEM_BIC_HIT_1` |
-| `unknown_second_string+0x00`            | str16                            | unknown_after_unknown_second_string | Holds the text of Layout 2's second `messages_kr` string, the box prompt |
-| `unknown_after_unknown_second_string+0x00` | str16                         | exchange_info_kr                    | The Exchange Info text of Layout 2's third `messages_kr` string; set in 109 blocks |
-| `exchange_info_kr+0x00`                 | u8                               | marketable                          | Icon Tail `+0x00` in Layout 2 |
-| `exchange_info_kr+0x01`                 | u32                              | unknown_tail_count                  | Entry count, `0` to `11` |
-| `exchange_info_kr+0x05`                 | u32[unknown_tail_count]          | unknown_tail_entries                | |
-| `unknown_tail_entries+0x00`             | Tail                             | tail                                | See Tail |
-| `unknown_tail_entries+0x19`             | u32                              | unknown_end_count                   | Entry count, `0` to `2` |
-| `unknown_tail_entries+0x1D`             | u16[unknown_end_count]           | unknown_end_entries                 | |
-| `unknown_end_entries+0x00`              | u8                               | unknown_end                         | |
+| Offset                                     | Type                                      | Field                               | Notes |
+| ------------------------------------------ | ----------------------------------------- | ----------------------------------- | ----- |
+| `+0x00`                                    | Item Head                                 | item_head                           | See Item Head |
+| `item_head+0x00`                           | Event Part                                | event_part                          | See Event Part |
+| `event_part+0x00`                          | Market Part                               | market_part                         | See Market Part |
+| `market_part+0x00`                         | u8                                        | has_class_skills                    | `1` in every block. See Class Skill Block |
+| `market_part+0x01`                         | Class Skill Block if has_class_skills = 1 | class_skills                        | See Class Skill Block |
+| `class_skills+0x00`                        | Key Part                                  | key_part                            | See Key Part |
+| `key_part+0x00`                            | str16                                     | name_kr                             | Korean item name |
+| `name_kr+0x00`                             | str16                                     | unknown_condition                   | A condition script such as `!checkcompetition()` or `getlevel()>55;`; empty in 79,995 blocks; the place of the 2016 `_useConditionString` |
+| `unknown_condition+0x00`                   | str8                                      | icon                                | Icon path, as in Layout 31 |
+| `icon+0x00`                                | str16                                     | description_kr                      | Korean item description; empty in 4,272 blocks |
+| `description_kr+0x00`                      | str16                                     | unknown_after_description_kr        | Holds the text of Layout 31's first `messages_kr` string, such as the pet script |
+| `unknown_after_description_kr+0x00`        | str8                                      | unknown_second_string               | The ASCII string of Block Strings, such as `ITEM_BIC_HIT_1` |
+| `unknown_second_string+0x00`               | str16                                     | unknown_after_unknown_second_string | Holds the text of Layout 31's second `messages_kr` string, the box prompt |
+| `unknown_after_unknown_second_string+0x00` | str16                                     | exchange_info_kr                    | The Exchange Info text of Layout 31's third `messages_kr` string; set in 109 blocks |
+| `exchange_info_kr+0x00`                    | End Part                                  | end_part                            | See End Part |
+
+### Item Head (variable: 246 bytes + entries)
+
+| Offset  | Type                   | Field                  | Notes |
+| ------- | ---------------------- | ---------------------- | ----- |
+| `+0x00` | Item Front             | item_front             | See Item Front |
+| `+0x63` | u64                    | class_mask             | All 64 bits set on items for every class |
+| `+0x6B` | u32                    | servant_kinds          | |
+| `+0x6F` | bytes[4]               | unknown_59             | Always 0 |
+| `+0x73` | u8                     | unknown_old_73         | `1` to `4` on 86 base items, `0` on the others; one value where Layout 31 has the counted `unknown_5d` bytes; `Item_Table` `SubType` on every base item |
+| `+0x74` | Item Limits            | item_limits            | See Item Limits |
+| `+0xEE` | u64                    | unknown_old_ee         | Entry count, `0` to `2`; the place of the 2016 `_needItemListToPopJewel` |
+| `+0xF6` | u8[unknown_old_ee][16] | unknown_old_ee_entries | 16-byte entries |
+
+### Item Front (99 bytes)
+
+| Offset  | Type   | Field              | Notes |
+| ------- | ------ | ------------------ | ----- |
+| `+0x00` | u32    | key                | Repeats the packed key of the offset row |
+| `+0x04` | u8     | item_type          | |
+| `+0x05` | u8     | category           | |
+| `+0x06` | u8     | grade              | |
+| `+0x07` | u8     | equip_type         | |
+| `+0x08` | u8     | is_weapon          | |
+| `+0x09` | u8     | is_sub_weapon      | |
+| `+0x0A` | u8     | is_extractable     | |
+| `+0x0B` | u8     | is_use_avatar_mesh | |
+| `+0x0C` | u8     | range_type         | |
+| `+0x0D` | u8     | is_two_handed      | |
+| `+0x0E` | u8     | equip_slot         | `32` when the item goes in no slot |
+| `+0x0F` | u8     | enchant_fail_type  | |
+| `+0x10` | u8[32] | extended_slots     | The rest filled with `32` |
+| `+0x30` | u8[32] | unknown_old_30     | The rest filled with `92`; up to three set entries (`11` to `59`) |
+| `+0x50` | u8     | unknown_old_50     | Always 0 |
+| `+0x51` | u8     | unknown_old_51     | `0` except on 10 base items (`1` to `3`); `Item_Table` `AwakenEquipType` on every base item |
+| `+0x52` | u8     | item_material      | |
+| `+0x53` | i32    | weight             | Divide by 10,000 for LT, as in Layout 31 (Class Array Field Matches) |
+| `+0x57` | u8     | stackable          | |
+| `+0x58` | u8     | do_apply_directly  | |
+| `+0x59` | u32    | expiration_minutes | |
+| `+0x5D` | u8     | vested_type        | |
+| `+0x5E` | u8     | family_bound       | |
+| `+0x5F` | u8     | is_dropable        | Message Tail `+0x22` in Layout 31; the place of the 2016 `_isDropableByDead` |
+| `+0x60` | u8     | for_trade          | |
+| `+0x61` | u8     | trade_type         | |
+| `+0x62` | u8     | unknown_old_62     | Always 0; the place of the 2016 `_canBuyFromTradeNpc` |
+
+### Item Limits (122 bytes)
+
+| Offset  | Type   | Field             | Notes |
+| ------- | ------ | ----------------- | ----- |
+| `+0x00` | i32    | required_level    | |
+| `+0x04` | i32    | max_level         | |
+| `+0x08` | u8     | life_exp_type     | |
+| `+0x09` | i32    | life_min_level    | |
+| `+0x0D` | u8     | is_removable      | Message Tail `+0x11` in Layout 31; the place of the 2016 `_doRemoveWhenUse` |
+| `+0x0E` | u8     | item_access_level | Message Tail `+0x5A` in Layout 31; the place of the 2016 `_itemAccessLevel` |
+| `+0x0F` | i64    | buy_price         | |
+| `+0x17` | i64    | sell_price        | |
+| `+0x1F` | i32[6] | unknown_old_93    | `1000000` in most blocks; the place of the 2016 `_originalPriceLevel[3]` and `_priceLevel[3]`; `Item_Table` `OriginalPriceRate_0` to `_2` and `PriceRate_0` to `_2` in that order |
+| `+0x37` | i64    | repair_price      | `0` on 36,124 of the 42,559 base items; see Class Array Field Matches |
+| `+0x3F` | i64    | unknown_old_b3    | `0`, `100000000` or `14000000000` |
+| `+0x47` | i64[4] | unknown_old_bb    | Four prices, `0` in 34,861 of the 51,882 base blocks with empty lists; the place of the 2016 `_maxPrice`, `_minPrice`, `_maxestPrice` and `_minestPrice` |
+| `+0x67` | i32    | unknown_old_db    | |
+| `+0x6B` | i32    | unknown_old_df    | |
+| `+0x6F` | i64    | unknown_old_e3    | A price; the place of the 2016 `_basePriceForItemMarket` |
+| `+0x77` | i16    | unknown_old_eb    | `0`, `1`, `10`, `100` or `500` in most blocks; `Item_Table` `maxRegisterCountForItemMarket` on 98.3% of base items |
+| `+0x79` | u8     | unknown_old_ed    | `0` or `1`; `Item_Table` `doLogging` on every base item |
+
+### Event Part (variable: 79 bytes + entries)
+
+| Offset  | Type                    | Field                   | Notes |
+| ------- | ----------------------- | ----------------------- | ----- |
+| `+0x00` | u8                      | unknown_old_f6          | `18` in every base block but five; `Item_Table` `JewelEquipType` wherever that column is set |
+| `+0x01` | u8                      | unknown_old_f7          | `6` in every base block but five |
+| `+0x02` | i32                     | unknown_old_f8          | Always 0; `Item_Table` `JewelDemolitionRate` on every base item |
+| `+0x06` | i32                     | unknown_old_fc          | Always 0 |
+| `+0x0A` | u16                     | contents_event_type     | `125` when using the item does nothing (Layout 31: `171`) |
+| `+0x0C` | i32                     | contents_event_param1   | An i32 here, an i64 in Layout 31 |
+| `+0x10` | i32                     | contents_event_param2   | An i32 here, an i64 in Layout 31 |
+| `+0x14` | i32                     | unknown_98              | An i32 here, 8 bytes in Layout 31; `Item_Table` `ContentsEventParam3` on every base item |
+| `+0x18` | u8                      | commerce_type           | |
+| `+0x19` | u8                      | unknown_old_10f         | `15` in all but 169 base blocks; the place of the 2016 `_collectToolType`; `Item_Table` `CollectToolType` wherever that column is set |
+| `+0x1A` | i64                     | unknown_old_110         | `0` in all but 169 base blocks; the place of the 2016 `_collectTime`; `Item_Table` `CollectTime` on every base item |
+| `+0x22` | u16                     | item_action_number      | |
+| `+0x24` | i32                     | unknown_old_11a         | Always 0 |
+| `+0x28` | u8                      | is_navigation           | Message Tail `+0x24` in Layout 31 |
+| `+0x29` | i16                     | unknown_old_11f         | `0` in most blocks, else `2` to `50`; the place of the 2016 `_needExplorePoint`; `Item_Table` `NeedContribute` on every base item |
+| `+0x2B` | u8                      | unknown_old_121         | `1` in 16 base blocks; `Item_Table` `IsAbandon` on every base item |
+| `+0x2C` | u8                      | hide_from_note          | |
+| `+0x2D` | u8                      | is_cash                 | |
+| `+0x2E` | u8                      | unknown_a5              | |
+| `+0x2F` | u8                      | unknown_old_125         | `1` or `2` in 13 base blocks; `Item_Table` `ProductCategory` on every base item |
+| `+0x30` | u8                      | is_term                 | |
+| `+0x31` | u8                      | unknown_old_127         | `1` in 1,531 base blocks |
+| `+0x32` | u8                      | guild_stock_level       | |
+| `+0x33` | u8                      | dyeable                 | |
+| `+0x34` | u8                      | unknown_old_12a         | `1` in 496 base blocks; `Item_Table` `IsNotifyWorld` on every base item |
+| `+0x35` | u8                      | unknown_old_12b         | `1` in all but 76 base blocks |
+| `+0x36` | u8                      | unknown_old_12c         | `1` in 26 base blocks; `Item_Table` `TargetType` on every base item |
+| `+0x37` | u8                      | is_target_alive         | |
+| `+0x38` | u16                     | character_id            | |
+| `+0x3A` | bytes[8]                | unknown_old_130         | Always 0 |
+| `+0x42` | u8                      | repair_endurance_count  | |
+| `+0x43` | bytes[3]                | unknown_old_139         | Always 0 |
+| `+0x46` | u8                      | is_exchange_item        | Message Tail `+0x23` in Layout 31 |
+| `+0x47` | u64                     | unknown_old_13d         | Entry count, `0` or `1` |
+| `+0x4F` | u8[unknown_old_13d][16] | unknown_old_13d_entries | 16-byte entries; all 12 hold an i64 `1000000` and an i64 `1` |
+
+### Market Part (variable: 86 bytes + entries)
+
+| Offset                         | Type                 | Field                   | Notes |
+| ------------------------------ | -------------------- | ----------------------- | ----- |
+| `+0x00`                        | bytes[8]             | unknown_old_145         | Always 0 |
+| `+0x08`                        | u64                  | unknown_old_14d         | Entry count, `0` to `19` |
+| `+0x10`                        | u32[unknown_old_14d] | unknown_old_14d_entries | Values from `0x19C42` to `0x1E8C7` |
+| `unknown_old_14d_entries+0x00` | u8                   | unknown_old_155         | Always 0 |
+| `unknown_old_14d_entries+0x01` | u8                   | unknown_old_156         | `0` in all but 511 base blocks |
+| `unknown_old_14d_entries+0x02` | bytes[7]             | unknown_old_157         | Always 0 |
+| `unknown_old_14d_entries+0x09` | u16                  | unknown_old_15e         | Equals the two bytes at Layout 31 `+0xB0` (inside `unknown_ae`) on every shared base item but one |
+| `unknown_old_14d_entries+0x0B` | bytes[5]             | unknown_old_160         | Always 0 |
+| `unknown_old_14d_entries+0x10` | u8                   | unknown_old_165         | `0` to `4`; `Item_Table` `EnchantDifficulty` on every base item |
+| `unknown_old_14d_entries+0x11` | u8                   | unknown_old_166         | `0` in most blocks, else `13` to `60` |
+| `unknown_old_14d_entries+0x12` | bytes[7]             | unknown_old_167         | Always 0 |
+| `unknown_old_14d_entries+0x19` | u8                   | unknown_old_16e         | Three times `unknown_old_166` in every base block |
+| `unknown_old_14d_entries+0x1A` | bytes[7]             | unknown_old_16f         | Always 0 |
+| `unknown_old_14d_entries+0x21` | u8                   | unknown_old_176         | `0` or `1`; `Item_Table` `ExtractionCount` and `CronCount`, which hold the same values |
+| `unknown_old_14d_entries+0x22` | u8                   | personal_trade          | |
+| `unknown_old_14d_entries+0x23` | u8                   | unknown_old_178         | `0` or `1` |
+| `unknown_old_14d_entries+0x24` | u8                   | unknown_old_179         | `2` in all but 37 base blocks |
+| `unknown_old_14d_entries+0x25` | i32                  | unknown_old_17a         | `-1` in all but 37 base blocks; `Item_Table` `ExpirationPeriod Param1` wherever that column is set |
+| `unknown_old_14d_entries+0x29` | i64                  | unknown_old_17e         | `0` in all but 7 base blocks; `Item_Table` `ExpirationPeriod Param2` on every base item |
+| `unknown_old_14d_entries+0x31` | u16                  | max_durability          | |
+| `unknown_old_14d_entries+0x33` | u8                   | is_client_use           | |
+| `unknown_old_14d_entries+0x34` | i32                  | unknown_old_189         | `-1` in most blocks, else `0` to `27`; `Item_Table` `ConnectUi` wherever that column is set |
+| `unknown_old_14d_entries+0x38` | u8                   | market_category         | |
+| `unknown_old_14d_entries+0x39` | u8                   | market_sub_category     | |
+| `unknown_old_14d_entries+0x3A` | u8                   | unknown_old_18f         | `Item_Table` `MarketFilter1` on every base item |
+| `unknown_old_14d_entries+0x3B` | u8                   | unknown_old_190         | `0` to `4`; `Item_Table` `MarketFilter2` on every base item |
+| `unknown_old_14d_entries+0x3C` | u8                   | unknown_old_191         | `1` in every base block with empty lists |
+| `unknown_old_14d_entries+0x3D` | bytes[3]             | unknown_old_192         | Always 0 |
+| `unknown_old_14d_entries+0x40` | u8                   | unknown_old_195         | `0` in all but 217 base blocks; `Item_Table` `ItemProperties` on every base item |
+| `unknown_old_14d_entries+0x41` | bytes[4]             | unknown_old_196         | Always 0 |
+| `unknown_old_14d_entries+0x45` | u8                   | node_free_trade         | |
 
 ### Class Skill Block (668 bytes)
 
-The two mesh arrays became `class_entries` and `servant_entries` in Layout 2.
+The two mesh arrays became `class_entries` and `servant_entries` in Layout 30.
 
 | Offset   | Type     | Field             | Notes |
 | -------- | -------- | ----------------- | ----- |
-| `+0x000` | u32[101] | skill_keys        | One skill key per class type 0 to 100 (Layout 1 Field Matches); `0` when none; 32 to 50 are always 0 |
+| `+0x00`  | u32[101] | skill_keys        | One skill key per class type 0 to 100 (Class Array Field Matches); `0` when none; 32 to 50 are always 0 |
 | `+0x194` | u16[101] | class_mesh_keys   | One item mesh key per class type, set only for class types 0 to 31: Basteer Longsword (10011) holds `1011` at index 0 (Warrior) and `7005` at index 24 (Valkyrie); the place of the 2016 `_itemMeshKeyList` |
 | `+0x25E` | u16[31]  | servant_mesh_keys | One item mesh key per servant kind, set in 490 base blocks. See Item Mesh Keys |
 
+### Key Part (variable: 47 bytes + entries)
+
+| Offset                         | Type                 | Field                   | Notes |
+| ------------------------------ | -------------------- | ----------------------- | ----- |
+| `+0x00`                        | u16                  | special_event_type      | `0` in all but 73 base blocks; see Class Array Field Matches |
+| `+0x02`                        | u32                  | unknown_old_43a         | Entry count, `1` to `6` |
+| `+0x06`                        | u32[unknown_old_43a] | unknown_old_43a_entries | 32-bit values with no pattern, such as `0x6016CFF7` |
+| `unknown_old_43a_entries+0x00` | u16                  | unknown_old_43e         | `0` to `10` |
+| `unknown_old_43a_entries+0x02` | u32                  | unknown_old_440         | Entry count, `0` to `3` |
+| `unknown_old_43a_entries+0x06` | u32[unknown_old_440] | unknown_old_440_entries | |
+| `unknown_old_440_entries+0x00` | u64                  | unknown_old_444         | Entry count, `0` to `14` |
+| `unknown_old_440_entries+0x08` | u16[unknown_old_444] | unknown_old_444_entries | |
+| `unknown_old_444_entries+0x00` | u8                   | unknown_old_44c         | `0` or `1` |
+| `unknown_old_444_entries+0x01` | u32[2]               | unknown_old_44d         | `9, 0` in most blocks |
+| `unknown_old_444_entries+0x09` | u32                  | enchant_key             | As in Layout 31: with the block's level, the key of `enchantstaticstatus.dbss`; `0` when the item has no enhancement data. Every level stores the key of its base block; see Class Array Field Matches |
+| `unknown_old_444_entries+0x0D` | u32                  | unknown_old_459         | `0` in every block but item 720904's (`142`) |
+| `unknown_old_444_entries+0x11` | i64                  | unknown_old_45d         | `0x7FFFFFFFFFFFFFFF` in most blocks |
+| `unknown_old_444_entries+0x19` | u16                  | unknown_old_465         | |
+
+### End Part (variable: 35 bytes + entries)
+
+| Offset                      | Type                    | Field                | Notes |
+| --------------------------- | ----------------------- | -------------------- | ----- |
+| `+0x00`                     | u8                      | marketable           | Icon Tail `+0x00` in Layout 31 |
+| `+0x01`                     | u32                     | unknown_tail_count   | Entry count, `0` to `11` |
+| `+0x05`                     | u32[unknown_tail_count] | unknown_tail_entries | |
+| `unknown_tail_entries+0x00` | Tail                    | tail                 | See Tail |
+| `unknown_tail_entries+0x19` | u32                     | unknown_end_count    | Entry count, `0` to `2` |
+| `unknown_tail_entries+0x1D` | u16[unknown_end_count]  | unknown_end_entries  | |
+| `unknown_end_entries+0x00`  | u8                      | unknown_end          | |
+
 ### Tail (25 bytes)
 
-| Offset  | Type     | Field            | Notes |
-| ------- | -------- | ---------------- | ----- |
-| `+0x00` | u8       | unknown_00       | `0` or `1` |
-| `+0x01` | u8       | karma_type       | Icon Tail `+0x01` in Layout 2 |
-| `+0x02` | u8       | unknown_02       | `7` in all but four blocks |
-| `+0x03` | u8       | unknown_03       | `0` or `6` |
-| `+0x04` | bytes[4] | unknown_04       | Always 0 |
-| `+0x08` | u8       | unknown_08       | `2` in all but 251 blocks |
-| `+0x09` | u8       | unknown_09       | `0`, `80`, `100`, `160` or `240` |
-| `+0x0A` | u8       | unknown_0a       | |
-| `+0x0B` | bytes[2] | unknown_0b       | Always 0 |
-| `+0x0D` | u8       | barter_type      | Message Tail `+0x1B` in Layout 2 |
-| `+0x0E` | u8       | unknown_0e       | `0` or `1`; `Item_Table` `SellAtOnce` on every base item |
+| Offset  | Type     | Field             | Notes |
+| ------- | -------- | ----------------- | ----- |
+| `+0x00` | u8       | unknown_00        | `0` or `1` |
+| `+0x01` | u8       | karma_type        | Icon Tail `+0x01` in Layout 31 |
+| `+0x02` | u8       | unknown_02        | `7` in all but four blocks |
+| `+0x03` | u8       | unknown_03        | `0` or `6` |
+| `+0x04` | bytes[4] | unknown_04        | Always 0 |
+| `+0x08` | u8       | unknown_08        | `2` in all but 251 blocks |
+| `+0x09` | u8       | unknown_09        | `0`, `80`, `100`, `160` or `240` |
+| `+0x0A` | u8       | unknown_0a        | |
+| `+0x0B` | bytes[2] | unknown_0b        | Always 0 |
+| `+0x0D` | u8       | barter_type       | Message Tail `+0x1B` in Layout 31 |
+| `+0x0E` | u8       | unknown_0e        | `0` or `1`; `Item_Table` `SellAtOnce` on every base item |
 | `+0x0F` | u8       | enchant_fail_type | `3` in every block |
-| `+0x10` | u8       | family_inventory | Icon Tail `+0x0D` in Layout 2 |
-| `+0x11` | u8       | unknown_11       | `0` or `1`; `Item_Table` `RestoreType` on every base item |
-| `+0x12` | u8       | season_item_type | `Item_Table` `SeasonItemType` on every base item; the client 3473 value on 40,645 of the 45,896 shared base items |
-| `+0x13` | u8       | unknown_13       | `0` or `1`; `Item_Table` `ImpossibleCopy` on every base item |
-| `+0x14` | u8       | unknown_14       | `0` to `2`; `Item_Table` `OlympicItemType` on every base item |
-| `+0x15` | u32      | unknown_15       | `501` in all but 171 blocks; `Item_Table` `SpecialWeaponHitEffect` wherever that column is set |
+| `+0x10` | u8       | family_inventory  | Icon Tail `+0x0D` in Layout 31 |
+| `+0x11` | u8       | unknown_11        | `0` or `1`; `Item_Table` `RestoreType` on every base item |
+| `+0x12` | u8       | season_item_type  | `Item_Table` `SeasonItemType` on every base item; the client 3473 value on 40,645 of the 45,896 shared base items |
+| `+0x13` | u8       | unknown_13        | `0` or `1`; `Item_Table` `ImpossibleCopy` on every base item |
+| `+0x14` | u8       | unknown_14        | `0` to `2`; `Item_Table` `OlympicItemType` on every base item |
+| `+0x15` | u32      | unknown_15        | `501` in all but 171 blocks; `Item_Table` `SpecialWeaponHitEffect` wherever that column is set |
 
-## Layout 1 Field Matches
+## Layout 28
+
+The byte `unknown_end` is not there.
+
+### End Part (variable: 34 bytes + entries)
+
+| Offset                      | Type                    | Field                | Notes |
+| --------------------------- | ----------------------- | -------------------- | ----- |
+| `+0x00`                     | u8                      | marketable           | |
+| `+0x01`                     | u32                     | unknown_tail_count   | |
+| `+0x05`                     | u32[unknown_tail_count] | unknown_tail_entries | |
+| `unknown_tail_entries+0x00` | Tail                    | tail                 | |
+| `unknown_tail_entries+0x19` | u32                     | unknown_end_count    | |
+| `unknown_tail_entries+0x1D` | u16[unknown_end_count]  | unknown_end_entries  | |
+
+## Layout 27
+
+The counted list after the Tail is not there.
+
+### End Part (variable: 30 bytes + entries)
+
+| Offset                      | Type                    | Field                | Notes |
+| --------------------------- | ----------------------- | -------------------- | ----- |
+| `+0x00`                     | u8                      | marketable           | |
+| `+0x01`                     | u32                     | unknown_tail_count   | |
+| `+0x05`                     | u32[unknown_tail_count] | unknown_tail_entries | |
+| `unknown_tail_entries+0x00` | Tail                    | tail                 | |
+
+## Layout 26
+
+The third contents event value is not there. Client 1481 has the block of Layout 25
+with one servant kind less, which adds up to the same size, so both fit here. On
+that client `special_event_type` is the last entry of `servant_mesh_keys`.
+
+### Event Part (variable: 75 bytes + entries)
+
+| Offset  | Type                    | Field                   | Notes |
+| ------- | ----------------------- | ----------------------- | ----- |
+| `+0x00` | u8                      | unknown_old_f6          | |
+| `+0x01` | u8                      | unknown_old_f7          | |
+| `+0x02` | i32                     | unknown_old_f8          | |
+| `+0x06` | i32                     | unknown_old_fc          | |
+| `+0x0A` | u16                     | contents_event_type     | |
+| `+0x0C` | i32                     | contents_event_param1   | |
+| `+0x10` | i32                     | contents_event_param2   | |
+| `+0x14` | u8                      | commerce_type           | |
+| `+0x15` | u8                      | unknown_old_10f         | |
+| `+0x16` | i64                     | unknown_old_110         | |
+| `+0x1E` | u16                     | item_action_number      | |
+| `+0x20` | i32                     | unknown_old_11a         | |
+| `+0x24` | u8                      | is_navigation           | |
+| `+0x25` | i16                     | unknown_old_11f         | |
+| `+0x27` | u8                      | unknown_old_121         | |
+| `+0x28` | u8                      | hide_from_note          | |
+| `+0x29` | u8                      | is_cash                 | |
+| `+0x2A` | u8                      | unknown_a5              | |
+| `+0x2B` | u8                      | unknown_old_125         | |
+| `+0x2C` | u8                      | is_term                 | |
+| `+0x2D` | u8                      | unknown_old_127         | |
+| `+0x2E` | u8                      | guild_stock_level       | |
+| `+0x2F` | u8                      | dyeable                 | |
+| `+0x30` | u8                      | unknown_old_12a         | |
+| `+0x31` | u8                      | unknown_old_12b         | |
+| `+0x32` | u8                      | unknown_old_12c         | |
+| `+0x33` | u8                      | is_target_alive         | |
+| `+0x34` | u16                     | character_id            | |
+| `+0x36` | bytes[8]                | unknown_old_130         | |
+| `+0x3E` | u8                      | repair_endurance_count  | |
+| `+0x3F` | bytes[3]                | unknown_old_139         | |
+| `+0x42` | u8                      | is_exchange_item        | |
+| `+0x43` | u64                     | unknown_old_13d         | |
+| `+0x4B` | u8[unknown_old_13d][16] | unknown_old_13d_entries | |
+
+## Layout 25
+
+Two bytes that are always 0 follow `special_event_type`.
+
+### Key Part (variable: 49 bytes + entries)
+
+| Offset                         | Type                 | Field                            | Notes |
+| ------------------------------ | -------------------- | -------------------------------- | ----- |
+| `+0x00`                        | u16                  | special_event_type               | |
+| `+0x02`                        | bytes[2]             | unknown_after_special_event_type | |
+| `+0x04`                        | u32                  | unknown_old_43a                  | |
+| `+0x08`                        | u32[unknown_old_43a] | unknown_old_43a_entries          | |
+| `unknown_old_43a_entries+0x00` | u16                  | unknown_old_43e                  | |
+| `unknown_old_43a_entries+0x02` | u32                  | unknown_old_440                  | |
+| `unknown_old_43a_entries+0x06` | u32[unknown_old_440] | unknown_old_440_entries          | |
+| `unknown_old_440_entries+0x00` | u64                  | unknown_old_444                  | |
+| `unknown_old_440_entries+0x08` | u16[unknown_old_444] | unknown_old_444_entries          | |
+| `unknown_old_444_entries+0x00` | u8                   | unknown_old_44c                  | |
+| `unknown_old_444_entries+0x01` | u32[2]               | unknown_old_44d                  | |
+| `unknown_old_444_entries+0x09` | u32                  | enchant_key                      | |
+| `unknown_old_444_entries+0x0D` | u32                  | unknown_old_459                  | |
+| `unknown_old_444_entries+0x11` | i64                  | unknown_old_45d                  | |
+| `unknown_old_444_entries+0x19` | u16                  | unknown_old_465                  | |
+
+## Layout 24
+
+`servant_mesh_keys` has 30 servant kinds, and Tail `unknown_15` is one byte.
+
+### Class Skill Block (666 bytes)
+
+| Offset   | Type     | Field             | Notes |
+| -------- | -------- | ----------------- | ----- |
+| `+0x00`  | u32[101] | skill_keys        | |
+| `+0x194` | u16[101] | class_mesh_keys   | |
+| `+0x25E` | u16[30]  | servant_mesh_keys | |
+
+### Tail (22 bytes)
+
+| Offset  | Type     | Field             | Notes |
+| ------- | -------- | ----------------- | ----- |
+| `+0x00` | u8       | unknown_00        | |
+| `+0x01` | u8       | karma_type        | |
+| `+0x02` | u8       | unknown_02        | |
+| `+0x03` | u8       | unknown_03        | |
+| `+0x04` | bytes[4] | unknown_04        | |
+| `+0x08` | u8       | unknown_08        | |
+| `+0x09` | u8       | unknown_09        | |
+| `+0x0A` | u8       | unknown_0a        | |
+| `+0x0B` | bytes[2] | unknown_0b        | |
+| `+0x0D` | u8       | barter_type       | |
+| `+0x0E` | u8       | unknown_0e        | |
+| `+0x0F` | u8       | enchant_fail_type | |
+| `+0x10` | u8       | family_inventory  | |
+| `+0x11` | u8       | unknown_11        | |
+| `+0x12` | u8       | season_item_type  | |
+| `+0x13` | u8       | unknown_13        | |
+| `+0x14` | u8       | unknown_14        | |
+| `+0x15` | u8       | unknown_15        | |
+
+## Layout 23
+
+Tail `unknown_15` is not there.
+
+### Tail (21 bytes)
+
+| Offset  | Type     | Field             | Notes |
+| ------- | -------- | ----------------- | ----- |
+| `+0x00` | u8       | unknown_00        | |
+| `+0x01` | u8       | karma_type        | |
+| `+0x02` | u8       | unknown_02        | |
+| `+0x03` | u8       | unknown_03        | |
+| `+0x04` | bytes[4] | unknown_04        | |
+| `+0x08` | u8       | unknown_08        | |
+| `+0x09` | u8       | unknown_09        | |
+| `+0x0A` | u8       | unknown_0a        | |
+| `+0x0B` | bytes[2] | unknown_0b        | |
+| `+0x0D` | u8       | barter_type       | |
+| `+0x0E` | u8       | unknown_0e        | |
+| `+0x0F` | u8       | enchant_fail_type | |
+| `+0x10` | u8       | family_inventory  | |
+| `+0x11` | u8       | unknown_11        | |
+| `+0x12` | u8       | season_item_type  | |
+| `+0x13` | u8       | unknown_13        | |
+| `+0x14` | u8       | unknown_14        | |
+
+## Layout 22
+
+One u32 sits in the place of the counted list `unknown_old_440`.
+
+### Key Part (variable: 49 bytes + entries)
+
+| Offset                         | Type                 | Field                            | Notes |
+| ------------------------------ | -------------------- | -------------------------------- | ----- |
+| `+0x00`                        | u16                  | special_event_type               | |
+| `+0x02`                        | bytes[2]             | unknown_after_special_event_type | |
+| `+0x04`                        | u32                  | unknown_old_43a                  | |
+| `+0x08`                        | u32[unknown_old_43a] | unknown_old_43a_entries          | |
+| `unknown_old_43a_entries+0x00` | u16                  | unknown_old_43e                  | |
+| `unknown_old_43a_entries+0x02` | u32                  | unknown_old_440_entry            | `0` when none |
+| `unknown_old_43a_entries+0x06` | u64                  | unknown_old_444                  | |
+| `unknown_old_43a_entries+0x0E` | u16[unknown_old_444] | unknown_old_444_entries          | |
+| `unknown_old_444_entries+0x00` | u8                   | unknown_old_44c                  | |
+| `unknown_old_444_entries+0x01` | u32[2]               | unknown_old_44d                  | |
+| `unknown_old_444_entries+0x09` | u32                  | enchant_key                      | |
+| `unknown_old_444_entries+0x0D` | u32                  | unknown_old_459                  | |
+| `unknown_old_444_entries+0x11` | i64                  | unknown_old_45d                  | |
+| `unknown_old_444_entries+0x19` | u16                  | unknown_old_465                  | |
+
+## Layout 21
+
+`servant_mesh_keys` has 29 servant kinds, and Tail `unknown_14` is not there.
+
+### Class Skill Block (664 bytes)
+
+| Offset   | Type     | Field             | Notes |
+| -------- | -------- | ----------------- | ----- |
+| `+0x00`  | u32[101] | skill_keys        | |
+| `+0x194` | u16[101] | class_mesh_keys   | |
+| `+0x25E` | u16[29]  | servant_mesh_keys | |
+
+### Tail (20 bytes)
+
+| Offset  | Type     | Field             | Notes |
+| ------- | -------- | ----------------- | ----- |
+| `+0x00` | u8       | unknown_00        | |
+| `+0x01` | u8       | karma_type        | |
+| `+0x02` | u8       | unknown_02        | |
+| `+0x03` | u8       | unknown_03        | |
+| `+0x04` | bytes[4] | unknown_04        | |
+| `+0x08` | u8       | unknown_08        | |
+| `+0x09` | u8       | unknown_09        | |
+| `+0x0A` | u8       | unknown_0a        | |
+| `+0x0B` | bytes[2] | unknown_0b        | |
+| `+0x0D` | u8       | barter_type       | |
+| `+0x0E` | u8       | unknown_0e        | |
+| `+0x0F` | u8       | enchant_fail_type | |
+| `+0x10` | u8       | family_inventory  | |
+| `+0x11` | u8       | unknown_11        | |
+| `+0x12` | u8       | season_item_type  | |
+| `+0x13` | u8       | unknown_13        | |
+
+## Layout 20
+
+Tail `unknown_0e` and `unknown_13` are not there.
+
+### Tail (18 bytes)
+
+| Offset  | Type     | Field             | Notes |
+| ------- | -------- | ----------------- | ----- |
+| `+0x00` | u8       | unknown_00        | |
+| `+0x01` | u8       | karma_type        | |
+| `+0x02` | u8       | unknown_02        | |
+| `+0x03` | u8       | unknown_03        | |
+| `+0x04` | bytes[4] | unknown_04        | |
+| `+0x08` | u8       | unknown_08        | |
+| `+0x09` | u8       | unknown_09        | |
+| `+0x0A` | u8       | unknown_0a        | |
+| `+0x0B` | bytes[2] | unknown_0b        | |
+| `+0x0D` | u8       | barter_type       | |
+| `+0x0E` | u8       | enchant_fail_type | |
+| `+0x0F` | u8       | family_inventory  | |
+| `+0x10` | u8       | unknown_11        | |
+| `+0x11` | u8       | season_item_type  | |
+
+## Layout 19
+
+The entries of the counted list before the Tail are u16.
+
+### End Part (variable: 23 bytes + entries)
+
+| Offset                      | Type                    | Field                | Notes |
+| --------------------------- | ----------------------- | -------------------- | ----- |
+| `+0x00`                     | u8                      | marketable           | |
+| `+0x01`                     | u32                     | unknown_tail_count   | |
+| `+0x05`                     | u16[unknown_tail_count] | unknown_tail_entries | |
+| `unknown_tail_entries+0x00` | Tail                    | tail                 | |
+
+## Layout 18
+
+Tail `season_item_type` is not there.
+
+### Tail (17 bytes)
+
+| Offset  | Type     | Field             | Notes |
+| ------- | -------- | ----------------- | ----- |
+| `+0x00` | u8       | unknown_00        | |
+| `+0x01` | u8       | karma_type        | |
+| `+0x02` | u8       | unknown_02        | |
+| `+0x03` | u8       | unknown_03        | |
+| `+0x04` | bytes[4] | unknown_04        | |
+| `+0x08` | u8       | unknown_08        | |
+| `+0x09` | u8       | unknown_09        | |
+| `+0x0A` | u8       | unknown_0a        | |
+| `+0x0B` | bytes[2] | unknown_0b        | |
+| `+0x0D` | u8       | barter_type       | |
+| `+0x0E` | u8       | enchant_fail_type | |
+| `+0x0F` | u8       | family_inventory  | |
+| `+0x10` | u8       | unknown_11        | |
+
+## Layout 17
+
+The Tail ends at `enchant_fail_type`, so there is no `family_inventory`.
+
+### Tail (15 bytes)
+
+| Offset  | Type     | Field             | Notes |
+| ------- | -------- | ----------------- | ----- |
+| `+0x00` | u8       | unknown_00        | |
+| `+0x01` | u8       | karma_type        | |
+| `+0x02` | u8       | unknown_02        | |
+| `+0x03` | u8       | unknown_03        | |
+| `+0x04` | bytes[4] | unknown_04        | |
+| `+0x08` | u8       | unknown_08        | |
+| `+0x09` | u8       | unknown_09        | |
+| `+0x0A` | u8       | unknown_0a        | |
+| `+0x0B` | bytes[2] | unknown_0b        | |
+| `+0x0D` | u8       | barter_type       | |
+| `+0x0E` | u8       | enchant_fail_type | |
+
+## Layout 16
+
+`unknown_old_73` is not there.
+
+### Item Head (variable: 245 bytes + entries)
+
+| Offset  | Type                   | Field                  | Notes |
+| ------- | ---------------------- | ---------------------- | ----- |
+| `+0x00` | Item Front             | item_front             | |
+| `+0x63` | u64                    | class_mask             | |
+| `+0x6B` | u32                    | servant_kinds          | |
+| `+0x6F` | bytes[4]               | unknown_59             | |
+| `+0x73` | Item Limits            | item_limits            | |
+| `+0xED` | u64                    | unknown_old_ee         | |
+| `+0xF5` | u8[unknown_old_ee][16] | unknown_old_ee_entries | |
+
+## Layout 15
+
+Tail `enchant_fail_type` is not there.
+
+### Tail (14 bytes)
+
+| Offset  | Type     | Field       | Notes |
+| ------- | -------- | ----------- | ----- |
+| `+0x00` | u8       | unknown_00  | |
+| `+0x01` | u8       | karma_type  | |
+| `+0x02` | u8       | unknown_02  | |
+| `+0x03` | u8       | unknown_03  | |
+| `+0x04` | bytes[4] | unknown_04  | |
+| `+0x08` | u8       | unknown_08  | |
+| `+0x09` | u8       | unknown_09  | |
+| `+0x0A` | u8       | unknown_0a  | |
+| `+0x0B` | bytes[2] | unknown_0b  | |
+| `+0x0D` | u8       | barter_type | |
+
+## Layout 14
+
+`class_mask` and `servant_kinds` are one byte per class type and per servant kind
+(Class and Servant Flags).
+
+### Item Head (variable: 290 bytes + entries)
+
+| Offset   | Type                   | Field                  | Notes |
+| -------- | ---------------------- | ---------------------- | ----- |
+| `+0x00`  | Item Front             | item_front             | |
+| `+0x63`  | u8[32]                 | class_flags            | `1` when the class type of that index can use the item. See Class and Servant Flags |
+| `+0x83`  | u8[29]                 | servant_flags          | `1` when the servant kind of that index can use the item |
+| `+0xA0`  | Item Limits            | item_limits            | |
+| `+0x11A` | u64                    | unknown_old_ee         | |
+| `+0x122` | u8[unknown_old_ee][16] | unknown_old_ee_entries | |
+
+## Layout 13
+
+The Tail ends with one more u32.
+
+### Tail (18 bytes)
+
+| Offset  | Type     | Field                     | Notes |
+| ------- | -------- | ------------------------- | ----- |
+| `+0x00` | u8       | unknown_00                | |
+| `+0x01` | u8       | karma_type                | |
+| `+0x02` | u8       | unknown_02                | |
+| `+0x03` | u8       | unknown_03                | |
+| `+0x04` | bytes[4] | unknown_04                | |
+| `+0x08` | u8       | unknown_08                | |
+| `+0x09` | u8       | unknown_09                | |
+| `+0x0A` | u8       | unknown_0a                | |
+| `+0x0B` | bytes[2] | unknown_0b                | |
+| `+0x0D` | u8       | barter_type               | |
+| `+0x0E` | u32      | unknown_after_barter_type | |
+
+## Layout 12
+
+The Class Skill Block stores a value per servant kind and a second skill key per
+class type (Second Skill Keys), and `unknown_a5` is not there.
+
+### Event Part (variable: 74 bytes + entries)
+
+| Offset  | Type                    | Field                   | Notes |
+| ------- | ----------------------- | ----------------------- | ----- |
+| `+0x00` | u8                      | unknown_old_f6          | |
+| `+0x01` | u8                      | unknown_old_f7          | |
+| `+0x02` | i32                     | unknown_old_f8          | |
+| `+0x06` | i32                     | unknown_old_fc          | |
+| `+0x0A` | u16                     | contents_event_type     | |
+| `+0x0C` | i32                     | contents_event_param1   | |
+| `+0x10` | i32                     | contents_event_param2   | |
+| `+0x14` | u8                      | commerce_type           | |
+| `+0x15` | u8                      | unknown_old_10f         | |
+| `+0x16` | i64                     | unknown_old_110         | |
+| `+0x1E` | u16                     | item_action_number      | |
+| `+0x20` | i32                     | unknown_old_11a         | |
+| `+0x24` | u8                      | is_navigation           | |
+| `+0x25` | i16                     | unknown_old_11f         | |
+| `+0x27` | u8                      | unknown_old_121         | |
+| `+0x28` | u8                      | hide_from_note          | |
+| `+0x29` | u8                      | is_cash                 | |
+| `+0x2A` | u8                      | unknown_old_125         | |
+| `+0x2B` | u8                      | is_term                 | |
+| `+0x2C` | u8                      | unknown_old_127         | |
+| `+0x2D` | u8                      | guild_stock_level       | |
+| `+0x2E` | u8                      | dyeable                 | |
+| `+0x2F` | u8                      | unknown_old_12a         | |
+| `+0x30` | u8                      | unknown_old_12b         | |
+| `+0x31` | u8                      | unknown_old_12c         | |
+| `+0x32` | u8                      | is_target_alive         | |
+| `+0x33` | u16                     | character_id            | |
+| `+0x35` | bytes[8]                | unknown_old_130         | |
+| `+0x3D` | u8                      | repair_endurance_count  | |
+| `+0x3E` | bytes[3]                | unknown_old_139         | |
+| `+0x41` | u8                      | is_exchange_item        | |
+| `+0x42` | u64                     | unknown_old_13d         | |
+| `+0x4A` | u8[unknown_old_13d][16] | unknown_old_13d_entries | |
+
+### Class Skill Block (1184 bytes)
+
+| Offset   | Type     | Field                  | Notes |
+| -------- | -------- | ---------------------- | ----- |
+| `+0x00`  | u32[101] | skill_keys             | |
+| `+0x194` | u16[101] | class_mesh_keys        | |
+| `+0x25E` | u16[29]  | servant_mesh_keys      | |
+| `+0x298` | u32[29]  | unknown_servant_values | `0` in every base block of clients 1192 to 1246 |
+| `+0x30C` | u32[101] | second_skill_keys      | `skill_key_2` of the newer layouts, one per class type. See Second Skill Keys |
+
+## Layout 11
+
+The u32 at the end of the Tail is not there.
+
+### Tail (14 bytes)
+
+| Offset  | Type     | Field       | Notes |
+| ------- | -------- | ----------- | ----- |
+| `+0x00` | u8       | unknown_00  | |
+| `+0x01` | u8       | karma_type  | |
+| `+0x02` | u8       | unknown_02  | |
+| `+0x03` | u8       | unknown_03  | |
+| `+0x04` | bytes[4] | unknown_04  | |
+| `+0x08` | u8       | unknown_08  | |
+| `+0x09` | u8       | unknown_09  | |
+| `+0x0A` | u8       | unknown_0a  | |
+| `+0x0B` | bytes[2] | unknown_0b  | |
+| `+0x0D` | u8       | barter_type | |
+
+## Layout 10
+
+There are 27 servant kinds.
+
+### Item Head (variable: 288 bytes + entries)
+
+| Offset   | Type                   | Field                  | Notes |
+| -------- | ---------------------- | ---------------------- | ----- |
+| `+0x00`  | Item Front             | item_front             | |
+| `+0x63`  | u8[32]                 | class_flags            | `1` when the class type of that index can use the item. See Class and Servant Flags |
+| `+0x83`  | u8[27]                 | servant_flags          | `1` when the servant kind of that index can use the item |
+| `+0x9E`  | Item Limits            | item_limits            | |
+| `+0x118` | u64                    | unknown_old_ee         | |
+| `+0x120` | u8[unknown_old_ee][16] | unknown_old_ee_entries | |
+
+### Class Skill Block (1172 bytes)
+
+| Offset   | Type     | Field                  | Notes |
+| -------- | -------- | ---------------------- | ----- |
+| `+0x00`  | u32[101] | skill_keys             | |
+| `+0x194` | u16[101] | class_mesh_keys        | |
+| `+0x25E` | u16[27]  | servant_mesh_keys      | |
+| `+0x294` | u32[27]  | unknown_servant_values | `0` in every base block of clients 1192 to 1246 |
+| `+0x300` | u32[101] | second_skill_keys      | `skill_key_2` of the newer layouts, one per class type. See Second Skill Keys |
+
+## Layout 9
+
+The Tail ends at `unknown_03`.
+
+### Tail (4 bytes)
+
+| Offset  | Type | Field      | Notes |
+| ------- | ---- | ---------- | ----- |
+| `+0x00` | u8   | unknown_00 | |
+| `+0x01` | u8   | karma_type | |
+| `+0x02` | u8   | unknown_02 | |
+| `+0x03` | u8   | unknown_03 | |
+
+## Layout 8
+
+The Tail ends at `karma_type`.
+
+### Tail (2 bytes)
+
+| Offset  | Type | Field      | Notes |
+| ------- | ---- | ---------- | ----- |
+| `+0x00` | u8   | unknown_00 | |
+| `+0x01` | u8   | karma_type | |
+
+## Layout 7
+
+The file starts with `PABR`, and the blocks point into a string table at its end
+instead of storing their texts. The offset file stores a u64 offset and no size: a
+block ends where its fields do.
+
+### File Layout
+
+`itemenchant.dbss` of clients 1183 and 1187, and its `#na#itemenchant.dbss` copy
+on clients 1096 to 1109:
+
+| Offset              | Type         | Field        | Notes |
+| ------------------- | ------------ | ------------ | ----- |
+| `+0x00`             | char[4]      | magic        | ASCII `PABR` |
+| `+0x04`             | u32          | count        | Block count |
+| `+0x08`             | Block[count] | blocks       | Contiguous, in the order of `data_offset` |
+| `blocks+0x00`       | String Table | string_table | See String Table |
+| `string_table+0x00` | u32          | table_start  | Byte offset of `string_table` |
+| `string_table+0x04` | u32          | zero         | Always `0` |
+
+### Block (variable: 33 bytes + lists)
+
+| Offset              | Type                                      | Field                                   | Notes |
+| ------------------- | ----------------------------------------- | --------------------------------------- | ----- |
+| `+0x00`             | Item Head                                 | item_head                               | |
+| `item_head+0x00`    | Event Part                                | event_part                              | |
+| `event_part+0x00`   | Market Part                               | market_part                             | |
+| `market_part+0x00`  | u8                                        | has_class_skills                        | |
+| `market_part+0x01`  | Class Skill Block if has_class_skills = 1 | class_skills                            | |
+| `class_skills+0x00` | Key Part                                  | key_part                                | |
+| `key_part+0x00`     | u32                                       | name_kr_ref                             | Index into `strings` |
+| `key_part+0x04`     | u32                                       | unknown_condition_ref                   | |
+| `key_part+0x08`     | u32                                       | icon_ref                                | |
+| `key_part+0x0C`     | u32                                       | description_kr_ref                      | |
+| `key_part+0x10`     | u32                                       | unknown_after_description_kr_ref        | |
+| `key_part+0x14`     | u32                                       | unknown_second_string_ref               | |
+| `key_part+0x18`     | u32                                       | unknown_after_unknown_second_string_ref | |
+| `key_part+0x1C`     | u32                                       | exchange_info_kr_ref                    | |
+| `key_part+0x20`     | End Part                                  | end_part                                | |
+
+### `itemenchantoffset.dbss`
+
+| Offset              | Type              | Field        | Notes |
+| ------------------- | ----------------- | ------------ | ----- |
+| `+0x00`             | char[4]           | magic        | ASCII `PABR` |
+| `+0x04`             | u32               | count        | Block count |
+| `+0x08`             | Offset Row[count] | rows         | See Offset Row |
+| `rows+0x00`         | String Table      | string_table | Empty |
+| `string_table+0x00` | u32               | table_start  | Byte offset of `string_table` |
+| `string_table+0x04` | u32               | zero         | Always `0` |
+
+### Offset Row (12 bytes)
+
+| Offset  | Type | Field       | Notes |
+| ------- | ---- | ----------- | ----- |
+| `+0x00` | u32  | key         | |
+| `+0x04` | u64  | data_offset | |
+
+### String Table (variable: 4 bytes + strings)
+
+| Offset  | Type               | Field        | Notes |
+| ------- | ------------------ | ------------ | ----- |
+| `+0x00` | u32                | string_count | |
+| `+0x04` | pstr[string_count] | strings      | The texts of the blocks, one entry per text |
+
+## Layout 6
+
+`unknown_old_51` is not there.
+
+### Item Head (variable: 287 bytes + entries)
+
+| Offset   | Type                   | Field                  | Notes |
+| -------- | ---------------------- | ---------------------- | ----- |
+| `+0x00`  | Item Front             | item_front             | |
+| `+0x62`  | u8[32]                 | class_flags            | `1` when the class type of that index can use the item. See Class and Servant Flags |
+| `+0x82`  | u8[27]                 | servant_flags          | `1` when the servant kind of that index can use the item |
+| `+0x9D`  | Item Limits            | item_limits            | |
+| `+0x117` | u64                    | unknown_old_ee         | |
+| `+0x11F` | u8[unknown_old_ee][16] | unknown_old_ee_entries | |
+
+### Item Front (98 bytes)
+
+| Offset  | Type   | Field              | Notes |
+| ------- | ------ | ------------------ | ----- |
+| `+0x00` | u32    | key                | |
+| `+0x04` | u8     | item_type          | |
+| `+0x05` | u8     | category           | |
+| `+0x06` | u8     | grade              | |
+| `+0x07` | u8     | equip_type         | |
+| `+0x08` | u8     | is_weapon          | |
+| `+0x09` | u8     | is_sub_weapon      | |
+| `+0x0A` | u8     | is_extractable     | |
+| `+0x0B` | u8     | is_use_avatar_mesh | |
+| `+0x0C` | u8     | range_type         | |
+| `+0x0D` | u8     | is_two_handed      | |
+| `+0x0E` | u8     | equip_slot         | |
+| `+0x0F` | u8     | enchant_fail_type  | |
+| `+0x10` | u8[32] | extended_slots     | |
+| `+0x30` | u8[32] | unknown_old_30     | |
+| `+0x50` | u8     | unknown_old_50     | |
+| `+0x51` | u8     | item_material      | |
+| `+0x52` | i32    | weight             | |
+| `+0x56` | u8     | stackable          | |
+| `+0x57` | u8     | do_apply_directly  | |
+| `+0x58` | u32    | expiration_minutes | |
+| `+0x5C` | u8     | vested_type        | |
+| `+0x5D` | u8     | family_bound       | |
+| `+0x5E` | u8     | is_dropable        | |
+| `+0x5F` | u8     | for_trade          | |
+| `+0x60` | u8     | trade_type         | |
+| `+0x61` | u8     | unknown_old_62     | |
+
+## Layout 5
+
+The Tail is one byte.
+
+### Tail (1 byte)
+
+| Offset  | Type | Field      | Notes |
+| ------- | ---- | ---------- | ----- |
+| `+0x00` | u8   | unknown_00 | |
+
+## Layout 4
+
+The class arrays have 32 class types.
+
+### Class Skill Block (482 bytes)
+
+| Offset   | Type    | Field                  | Notes |
+| -------- | ------- | ---------------------- | ----- |
+| `+0x00`  | u32[32] | skill_keys             | |
+| `+0x80`  | u16[32] | class_mesh_keys        | |
+| `+0xC0`  | u16[27] | servant_mesh_keys      | |
+| `+0xF6`  | u32[27] | unknown_servant_values | `0` in every base block of clients 1192 to 1246 |
+| `+0x162` | u32[32] | second_skill_keys      | `skill_key_2` of the newer layouts, one per class type. See Second Skill Keys |
+
+## Layout 3
+
+There are 24 servant kinds and no second skill keys.
+
+### Item Head (variable: 284 bytes + entries)
+
+| Offset   | Type                   | Field                  | Notes |
+| -------- | ---------------------- | ---------------------- | ----- |
+| `+0x00`  | Item Front             | item_front             | |
+| `+0x62`  | u8[32]                 | class_flags            | `1` when the class type of that index can use the item. See Class and Servant Flags |
+| `+0x82`  | u8[24]                 | servant_flags          | `1` when the servant kind of that index can use the item |
+| `+0x9A`  | Item Limits            | item_limits            | |
+| `+0x114` | u64                    | unknown_old_ee         | |
+| `+0x11C` | u8[unknown_old_ee][16] | unknown_old_ee_entries | |
+
+### Class Skill Block (336 bytes)
+
+| Offset  | Type    | Field                  | Notes |
+| ------- | ------- | ---------------------- | ----- |
+| `+0x00` | u32[32] | skill_keys             | |
+| `+0x80` | u16[32] | class_mesh_keys        | |
+| `+0xC0` | u16[24] | servant_mesh_keys      | |
+| `+0xF0` | u32[24] | unknown_servant_values | `0` in every base block of clients 1192 to 1246 |
+
+## Layout 2
+
+There are 23 servant kinds.
+
+### Item Head (variable: 283 bytes + entries)
+
+| Offset   | Type                   | Field                  | Notes |
+| -------- | ---------------------- | ---------------------- | ----- |
+| `+0x00`  | Item Front             | item_front             | |
+| `+0x62`  | u8[32]                 | class_flags            | `1` when the class type of that index can use the item. See Class and Servant Flags |
+| `+0x82`  | u8[23]                 | servant_flags          | `1` when the servant kind of that index can use the item |
+| `+0x99`  | Item Limits            | item_limits            | |
+| `+0x113` | u64                    | unknown_old_ee         | |
+| `+0x11B` | u8[unknown_old_ee][16] | unknown_old_ee_entries | |
+
+### Class Skill Block (330 bytes)
+
+| Offset  | Type    | Field                  | Notes |
+| ------- | ------- | ---------------------- | ----- |
+| `+0x00` | u32[32] | skill_keys             | |
+| `+0x80` | u16[32] | class_mesh_keys        | |
+| `+0xC0` | u16[23] | servant_mesh_keys      | |
+| `+0xEE` | u32[23] | unknown_servant_values | `0` in every base block of clients 1192 to 1246 |
+
+## Layout 1
+
+The block of an item with an enhancement record holds a copy of that record
+(Enchant Part), and there is no Tail.
+
+### Block (variable: 34 bytes + lists)
+
+| Offset              | Type                                      | Field                                   | Notes |
+| ------------------- | ----------------------------------------- | --------------------------------------- | ----- |
+| `+0x00`             | Item Head                                 | item_head                               | |
+| `item_head+0x00`    | Event Part                                | event_part                              | |
+| `event_part+0x00`   | Market Part                               | market_part                             | |
+| `market_part+0x00`  | u8                                        | has_enchant_part                        | `1` on 46,406 of the 67,549 blocks of client 1096, all 37,245 above level `0` among them |
+| `market_part+0x01`  | Enchant Part if has_enchant_part = 1      | enchant_part                            | |
+| `enchant_part+0x00` | u8                                        | has_class_skills                        | |
+| `enchant_part+0x01` | Class Skill Block if has_class_skills = 1 | class_skills                            | |
+| `class_skills+0x00` | Key Part                                  | key_part                                | |
+| `key_part+0x00`     | u32                                       | name_kr_ref                             | Index into `strings` |
+| `key_part+0x04`     | u32                                       | unknown_condition_ref                   | |
+| `key_part+0x08`     | u32                                       | icon_ref                                | |
+| `key_part+0x0C`     | u32                                       | description_kr_ref                      | |
+| `key_part+0x10`     | u32                                       | unknown_after_description_kr_ref        | |
+| `key_part+0x14`     | u32                                       | unknown_second_string_ref               | |
+| `key_part+0x18`     | u32                                       | unknown_after_unknown_second_string_ref | |
+| `key_part+0x1C`     | u32                                       | exchange_info_kr_ref                    | |
+| `key_part+0x20`     | End Part                                  | end_part                                | |
+
+### Enchant Part (variable: 380 bytes + entries)
+
+| Offset                     | Type             | Field                             | Notes |
+| -------------------------- | ---------------- | --------------------------------- | ----- |
+| `+0x00`                    | u32              | block_key                         | Equals `key` in every block that has the part |
+| `+0x04`                    | bytes[343]       | unknown_04                        | |
+| `+0x15B`                   | u32              | unknown_15b                       | Entry count, `1` to `5` on client 1096 |
+| `+0x15F`                   | u32[unknown_15b] | unknown_15b_entries               | Hashes such as `3590672209` |
+| `unknown_15b_entries+0x00` | bytes[29]        | unknown_after_unknown_15b_entries | |
+
+### End Part (variable: 5 bytes + entries)
+
+| Offset  | Type                    | Field                | Notes |
+| ------- | ----------------------- | -------------------- | ----- |
+| `+0x00` | u8                      | marketable           | |
+| `+0x01` | u32                     | unknown_tail_count   | |
+| `+0x05` | u16[unknown_tail_count] | unknown_tail_entries | |
+
+## Picking the Layout
+
+No header field names the layout. The browser tries the layouts in client order
+on up to 256 base blocks spread over the file and keeps the first that reads all
+of them. Layouts 1 to 29 must walk each block to its last byte, and Layouts 30
+to 32 to Message Tail `+0x2B`. A few blocks are not enough: on client 1784,
+2,046 of the 42,559 base blocks also pass the Layout 31 walk.
+
+## Class Array Field Matches
 
 Client 1784 and client 3473 share 45,896 base items. The fields named in
-Layout 1 hold the client 3473 value on that many of them:
+Layout 29 hold the client 3473 value on that many of them:
 
 | Field | Equal | Notes |
 | ----- | ----: | ----- |
@@ -1187,7 +2080,7 @@ Layout 1 hold the client 3473 value on that many of them:
 | `weight` | 59.7% | 12,703 more store a tenth of the client 3473 value and 2,389 a thousandth; the field sits where 2016 order puts `_weight` |
 | `class_mask` | 42.4% | 23,703 store all 64 bits where client 3473 sets one bit per class it knows |
 | `required_level`, `max_level`, `life_exp_type`, `life_min_level` | 99.9% to 100% | |
-| `is_removable`, `item_access_level`, `is_dropable`, `is_navigation`, `is_exchange_item` | 98.2% to 100% | Message Tail fields in Layout 2 |
+| `is_removable`, `item_access_level`, `is_dropable`, `is_navigation`, `is_exchange_item` | 98.2% to 100% | Message Tail fields in Layout 31 |
 | `buy_price`, `sell_price` | 96.3%, 99.4% | |
 | `contents_event_type` | 7,908 of the 7,986 items with an event | `125` for none, `171` on client 3473 |
 | `contents_event_param1`, `contents_event_param2`, `unknown_98` | 97.7% to 99.5% | |
@@ -1197,14 +2090,14 @@ Layout 1 hold the client 3473 value on that many of them:
 | `market_category`, `market_sub_category` | 95.3%, 94.3% | |
 | `skill_keys` | 11,166 of the 11,297 items with a `skill_key_1` | The key sits at every class type the item allows |
 | `name_kr`, `icon` | 87.2%, 92.1% | |
-| `marketable`, `karma_type`, `barter_type`, `family_inventory` | 96.1% to 100% | Icon Tail and Message Tail fields in Layout 2 |
+| `marketable`, `karma_type`, `barter_type`, `family_inventory` | 96.1% to 100% | Icon Tail and Message Tail fields in Layout 31 |
 
 `repair_price` and `special_event_type` were counted against client 3483
 instead. Client 1784 and client 3483 share 41,408 base items, and
 `repair_price` holds the client 3483 value on 41,403 of them (6,194 of the 6,195 with a repair price; item 16142 is `0` on
 client 1784 and `1100` on client 3483). The game code of client 1784 reads
 it into the row field its `Item_Table` loader fills from `RepairPrice`.
-`special_event_type` holds the value of Layout 2's u16 after
+`special_event_type` holds the value of Layout 31's u16 after
 `class_skills` on all 41,408 shared base items (all 52 that are not `0`,
 values `1` to `4`); the same code reads it as a u16 into the row field
 filled from `SpecialEventType`.
@@ -1216,10 +2109,10 @@ higher-level blocks repeat the key of their base block.
 
 `enhancement_group`, `enhancement_type`, `cron_enchant_control`,
 `is_notice_world_market`, `life_equip_type`, `life_restrict_type`,
-`unknown_limit` and `crystal_group` match no Layout 1 offset. For
+`unknown_limit` and `crystal_group` match no Layout 29 offset. For
 `crystal_group`, no offset holds the client 3483 group of more than 70 of the
 219 shared crystals. Client 1784 has no `item_type` 20 (Life Skill gear)
-items, so the browser gives every Layout 1 row the values Layout 2 stores on
+items, so the browser gives every row of Layouts 1 to 29 the values Layout 31 stores on
 items that are not Life Skill gear (`life_equip_type` `37`,
 `life_restrict_type` `15`).
 
@@ -1240,10 +2133,37 @@ on that many of them:
 
 The private server's `DataSheets.bexcel` on client 1784 holds `Item_Table`,
 the sheet its `itemenchant.dbss` was built from. Its 50,116 base items match
-the Layout 1 fields column by column; the Notes of Block and Tail name the
+the Layout 29 fields column by column; the Notes of Block and Tail name the
 column of each `unknown_old_*` field that equals one. These stay unnamed,
 since only the private server's own file matches them. Tail
 `season_item_type` is the `SeasonItemType` column (After the Icon).
+
+## Class Arrays on Older Clients
+
+### Class and Servant Flags
+
+Up to client 1261 the Item Head has a byte per class type and per servant kind in
+place of the two masks. The browser packs them into `class_mask` and
+`servant_kinds`, bit N for entry N. An item with all 32 class bytes set is for
+all classes, so it gets a mask with all 64 bits set, as client 1784 stores it.
+
+### Second Skill Keys
+
+`second_skill_keys` (clients 1164 to 1246) holds the later `skill_key_2`. On client 1192
+eight base items have one. Seven of them store the same pair of keys on client
+3387 (844, 9692 to 9694 and 750118 to 750120), and item 65495 has no skill key there.
+
+### No Contents Event
+
+An item without a contents event stores the number of contents event types of its
+client. That number grew from `77` on client 1096 to `125` on client 1784 and `171`
+on client 3473. The browser takes the highest `contents_event_type` of the file as
+"no event" when it is `77` or more.
+
+### Fields the Older Blocks Do Not Have
+
+`max_durability` is `0` on items without durability up to client 1211. Up to
+client 1292 there is no `family_inventory`.
 
 ## Key Packing
 
@@ -1689,12 +2609,12 @@ Blackstar Longsword (715001) names mesh `336000` for the Warrior, the
 Items columns of `itemeffectchange.dbss` and
 [`itemmeshstaticstatus.bss`](../bss/itemmeshstaticstatus_bss.md), the mesh table:
 all 22,859 distinct `item_mesh_key` values of client 3483 are keys there.
-The index covers class entries only, and none on clients 1754 to 1784, whose
-layout has no list.
+The index covers class entries only, and none on clients up to 1784, whose
+layouts have no list.
 
 Servant gear names its mesh in `servant_entries`, one key per servant kind.
 On client 3561 the first byte of all 2,944 entries is a kind the block's
-`servant_kinds` allows. Layout 1 stores the same keys as arrays:
+`servant_kinds` allows. Layout 29 stores the same keys as arrays:
 `servant_mesh_keys` holds the client 3561 key of each kind on all 463 items
 clients 1784 and 3561 share that set one, and `class_mesh_keys` the client
 3561 class entries on 12,701 of 14,187.
@@ -1782,7 +2702,7 @@ the items that hold them. Client 3473, base items:
 | 3 | `__eSeasonItemTypeUseHardCoreCharacter` | 879 | Crow gear (Sand Crow, Blood Crow), Pure Black Stone |
 
 The name is the `SeasonItemType` column of the private server's
-`Item_Table` on client 1784 (Layout 1 Field Matches); that private server's
+`Item_Table` on client 1784 (Class Array Field Matches); that private server's
 server build reads the column as a number and stores it unchanged. On client
 1784 the Kzarka weapons and Combatant's Tuvala gear store `2`, on client 3473
 `0`; Tuvala gear stores `2` on both (Open Questions, Tuvala Conversion
@@ -1927,7 +2847,7 @@ The header fields named before also match their columns: `ItemType`, `GradeType`
 
 The game code of client 1784 reads `itemenchant.dbss` with its own record
 reader, into the row its `Item_Table` loader fills. The
-Layout 1 fields below go into the row field of the column named; only that
+Layout 29 fields below go into the row field of the column named; only that
 read and the private server's sheet name them, and client 3483 holds none of
 their values, so they keep their `unknown_*` names:
 

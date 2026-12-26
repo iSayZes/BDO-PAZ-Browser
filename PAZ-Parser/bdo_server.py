@@ -8,7 +8,7 @@ import secrets
 import threading
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 from aiohttp import web
 
@@ -41,6 +41,17 @@ _TILE_CACHE_CONTROL = "max-age=31536000, immutable"
 class _ByteRange:
     start: int
     end: int
+
+
+def ignore_dropped_connections(loop: asyncio.AbstractEventLoop, context: dict[str, Any]) -> None:
+    """The loop's exception handler: silent when the page dropped a connection, else asyncio's own.
+
+    The page drops one whenever it cancels a request, such as a map tile that
+    left the view. On Windows asyncio then fails to shut the socket down
+    (WinError 10054) and would log a traceback for it.
+    """
+    if not isinstance(context.get("exception"), ConnectionError):
+        loop.default_exception_handler(context)
 
 
 class LocalServer:
@@ -123,6 +134,7 @@ class LocalServer:
         loop = asyncio.new_event_loop()
         self._loop = loop
         asyncio.set_event_loop(loop)
+        loop.set_exception_handler(ignore_dropped_connections)
         try:
             loop.run_until_complete(self._startup())
             self._started.set()

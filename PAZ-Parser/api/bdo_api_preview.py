@@ -25,6 +25,7 @@ from .bdo_config import (
     save_table_sort,
     table_sort_file_key,
 )
+from app_log import logged_error
 from bdo_models import PazEntry
 from paz.bdo_payload_cache import cached_read_entry_payload
 from paz.bdo_payload_reader import can_range_read, read_entry_range
@@ -53,9 +54,10 @@ _HEX_BYTES_PER_PAGE = HEX_ROWS_PER_PAGE * 16
 _ICON_SIBLING_PREFIXES = ("web_",)
 
 
-def _error_box(key: str, ex: Exception) -> str:
-    """The preview's error box: the localized label around the raw exception text."""
-    return f'<div class="error">{html.escape(ui_text(key, message=str(ex)))}</div>'
+def _error_box(key: str, ex: Exception, path: str) -> str:
+    """Log `ex`, raised by the file at `path`; the preview's error box: the localized label around its text."""
+    message = logged_error(f"{key} {path}", ex)
+    return f'<div class="error">{html.escape(ui_text(key, message=message))}</div>'
 
 
 def _icon_sibling_paths(norm: str) -> list[str]:
@@ -131,7 +133,7 @@ class PreviewMixin(ApiState):
                 data = self.read_entry(entry.internal_path)
                 url = thumbnail_data_url(data, Path(entry.internal_path).suffix)
             except Exception as ex:
-                return {"error": str(ex)}
+                return {"error": logged_error(f"Could not decode icon {entry.internal_path}", ex)}
 
             self._icon_data_url_cache[norm] = url
             if self._thumbnail_cache is not None:
@@ -164,7 +166,7 @@ class PreviewMixin(ApiState):
                     answer["sprite"] = sprite_data_url(img, box)
                     answer["region"] = list(box)
             except Exception as ex:
-                return {"error": str(ex)}
+                return {"error": logged_error(f"Could not show icon {norm}", ex)}
         return answer
 
     def _preview_image(self, norm: str) -> tuple[Any, str] | None:
@@ -234,13 +236,13 @@ class PreviewMixin(ApiState):
                 hex_html = handler.render(data, entry, companions)
                 self._te(profile, "backend.alt_primary_render_ms", start)
             except Exception as ex:
-                hex_html = _error_box("preview.renderError", ex)
+                hex_html = _error_box("preview.renderError", ex, internal_path)
             try:
                 start = self._ts()
                 html = handler.render_alt(data, entry, companions)
                 self._te(profile, "backend.alt_secondary_render_ms", start)
             except Exception as ex:
-                html = _error_box("preview.renderError", ex)
+                html = _error_box("preview.renderError", ex, internal_path)
             hex_total_pages = 1
             tab_labels = [ui_text(handler.primary_label_key), ui_text(handler.alt_label_key)]
         elif has_parsed:
@@ -260,18 +262,18 @@ class PreviewMixin(ApiState):
                 html = self._render_parsed_page(0)
                 self._te(profile, "backend.lazy_page_render_ms", start)
             except Exception as ex:
-                html = _error_box("preview.parseError", ex)
+                html = _error_box("preview.parseError", ex, internal_path)
             try:
                 text_html = handler.render_text(data, entry, companions)
             except Exception as ex:
-                text_html = _error_box("preview.renderError", ex)
+                text_html = _error_box("preview.renderError", ex, internal_path)
         elif not isinstance(handler, HexHandler):
             try:
                 start = self._ts()
                 html = handler.render(data, entry, companions)
                 self._te(profile, "backend.render_ms", start)
             except Exception as ex:
-                html = _error_box("preview.renderError", ex)
+                html = _error_box("preview.renderError", ex, internal_path)
             if handler.view_label_key:
                 view_label = ui_text(handler.view_label_key)
 
@@ -321,7 +323,7 @@ class PreviewMixin(ApiState):
             html = handler.render_stream(stream_url, entry)
         except Exception as ex:
             stream_url = ""
-            html = _error_box("preview.renderError", ex)
+            html = _error_box("preview.renderError", ex, internal_path)
 
         return {
             "html": html,
@@ -447,7 +449,7 @@ class PreviewMixin(ApiState):
                 )
                 read_range_ms = (time.perf_counter() - start) * 1000 if self._profile else 0.0
             except Exception as ex:
-                return {"error": str(ex), "meta": meta}
+                return {"error": logged_error(f"Could not read {internal_path}", ex), "meta": meta}
             response = self._build_hex_range_response(page_bytes, internal_path, entry, meta)
             if self._profile:
                 response["profile"] = {
@@ -464,7 +466,7 @@ class PreviewMixin(ApiState):
                 entry=entry,
             )
         except Exception as ex:
-            return {"error": str(ex), "meta": meta}
+            return {"error": logged_error(f"Could not read {internal_path}", ex), "meta": meta}
         read_payload_ms = (time.perf_counter() - start) * 1000 if self._profile else 0.0
 
         start = self._ts()
@@ -500,7 +502,7 @@ class PreviewMixin(ApiState):
                     self._paz_root / entry.archive_name, entry, page_offset, _HEX_BYTES_PER_PAGE
                 )
             except Exception as ex:
-                return {"error": str(ex)}
+                return {"error": logged_error(f"Could not read {norm}", ex)}
             return {"hex_html": _hex_handler.render_bytes(chunk, page_offset)}
 
         elif path.startswith(_DISK_VIRTUAL_PREFIX + "/"):
@@ -518,7 +520,7 @@ class PreviewMixin(ApiState):
                     entry=entry,
                 )
             except Exception as ex:
-                return {"error": str(ex)}
+                return {"error": logged_error(f"Could not read {norm}", ex)}
         return {"hex_html": _hex_handler.render_page(data, page)}
 
     def _render_parsed_page(self, page: int) -> str:
@@ -557,7 +559,7 @@ class PreviewMixin(ApiState):
         try:
             html = self._render_parsed_page(page)
         except Exception as ex:
-            html = _error_box("preview.renderError", ex)
+            html = _error_box("preview.renderError", ex, norm)
         return {"html": html}
 
     def save_preview_tab(self, path: str, tab: str) -> None:
@@ -597,7 +599,7 @@ class PreviewMixin(ApiState):
                 try:
                     data = self.read_entry(norm)
                 except Exception as ex:
-                    return {"error": str(ex)}
+                    return {"error": logged_error(f"Could not read {norm}", ex)}
             else:
                 return {"error": ui_text("errors.fileNotCached")}
             save_filename = filename
@@ -616,5 +618,5 @@ class PreviewMixin(ApiState):
         try:
             out_path.write_bytes(data)
         except Exception as ex:
-            return {"error": str(ex)}
+            return {"error": logged_error(f"Could not write {out_path}", ex)}
         return {"ok": True, "path": str(out_path)}

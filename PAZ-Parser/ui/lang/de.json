@@ -279,6 +279,9 @@
     "sectionTables": "Tabellen",
     "sectionUpdates": "Updates",
     "sectionData": "Daten und Cache",
+    "sectionLog": "Protokolldatei",
+    "logHint": "Fehler werden in diese Datei geschrieben. Hänge sie an einen Fehlerbericht auf GitHub an.",
+    "showLogFile": "Im Ordner anzeigen",
     "locMissing": "LOC fehlt",
     "rowHeightDown": "Kleinere Zeilen",
     "rowHeightUp": "Höhere Zeilen",
@@ -379,7 +382,9 @@
     "parsedNotCached": "Keine ausgewerteten Daten zwischengespeichert, lade die Datei neu",
     "invalidSearchPattern": "Ungültiges Suchmuster",
     "noFilesMatchExtensions": "Keine Dateien mit den gewählten Endungen",
-    "unknownCache": "Unbekannter Cache: {id}"
+    "unknownCache": "Unbekannter Cache: {id}",
+    "withLog": "{message} (Details in {path})",
+    "noLogFile": "Es gibt noch keine Protokolldatei: {path}"
   },
   "locWarning": {
     "missing": "Dir fehlt {file} für {language}, daher ist nur die Oberfläche der App auf {language}. Spieltexte in den Tabellen bleiben koreanisch.",

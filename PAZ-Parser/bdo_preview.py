@@ -5,6 +5,7 @@ import codecs
 from array import array
 import html as _html
 import importlib.util
+import logging
 import io
 import re as _re
 from abc import ABC, abstractmethod
@@ -811,7 +812,7 @@ def load_plugins(handlers_dir: Path) -> None:
             spec.loader.exec_module(module)
             _PLUGIN_MODULE_NAMES.append(py_file.stem)
         except Exception as ex:
-            print(f"[handlers] Failed to load {py_file.name}: {ex}")
+            logging.warning("Failed to load handler %s", py_file.name, exc_info=True)
             _PLUGIN_FAILURES[py_file.name] = f"{type(ex).__name__}: {ex}"
 
     _PLUGIN_SYS_MODULES.update(set(sys.modules) - before)

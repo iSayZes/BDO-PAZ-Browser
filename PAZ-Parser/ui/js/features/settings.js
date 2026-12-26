@@ -38,6 +38,8 @@ export const settingsMethods = {
     dataFolder.value = s.data_folder ?? "";
     dataFolder.placeholder = s.default_data_folder ?? "";
     this._savedDataFolder = dataFolder.value;
+    document.getElementById("settings-log-file").value = s.log_file ?? "";
+    document.getElementById("settings-log-error").hidden = true;
     this._savedHandledOnly = s.handled_only === true;
     this._savedLanguage = s.language ?? "en";
     this._fillSettingsTabs();
@@ -51,6 +53,13 @@ export const settingsMethods = {
       if (e.key === "Escape") this.closeSettings();
     };
     document.addEventListener("keydown", this._settingsEscHandler);
+  },
+
+  async showLogFile() {
+    const result = await window.pywebview.api.show_log_file();
+    const error = document.getElementById("settings-log-error");
+    error.hidden = result.ok;
+    error.textContent = result.error ?? "";
   },
 
   // One tab button per SETTINGS_TABS entry; each shows #settings-tab-<id>.

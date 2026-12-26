@@ -279,6 +279,9 @@
     "sectionTables": "Tablas",
     "sectionUpdates": "Actualizaciones",
     "sectionData": "Datos y caché",
+    "sectionLog": "Archivo de registro",
+    "logHint": "Los errores se escriben en este archivo. Adjúntalo a un informe de error en GitHub.",
+    "showLogFile": "Mostrar en la carpeta",
     "locMissing": "Falta el LOC",
     "rowHeightDown": "Filas más pequeñas",
     "rowHeightUp": "Filas más altas",
@@ -379,7 +382,9 @@
     "parsedNotCached": "No hay datos analizados en caché, vuelve a cargar el archivo",
     "invalidSearchPattern": "Patrón de búsqueda no válido",
     "noFilesMatchExtensions": "Ningún archivo coincide con las extensiones elegidas",
-    "unknownCache": "Caché desconocida: {id}"
+    "unknownCache": "Caché desconocida: {id}",
+    "withLog": "{message} (detalles en {path})",
+    "noLogFile": "Todavía no hay archivo de registro: {path}"
   },
   "locWarning": {
     "missing": "No tienes {file} para {language}, así que solo la interfaz de la aplicación está en {language}. Los textos del juego en las tablas siguen en coreano.",

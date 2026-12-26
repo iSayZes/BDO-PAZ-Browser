@@ -279,6 +279,9 @@
     "sectionTables": "Таблицы",
     "sectionUpdates": "Обновления",
     "sectionData": "Данные и кэш",
+    "sectionLog": "Файл журнала",
+    "logHint": "Ошибки записываются в этот файл. Приложите его к отчёту об ошибке на GitHub.",
+    "showLogFile": "Показать в папке",
     "locMissing": "Нет LOC",
     "rowHeightDown": "Строки ниже",
     "rowHeightUp": "Строки выше",
@@ -379,7 +382,9 @@
     "parsedNotCached": "Разобранные данные не в кэше, перезагрузите файл",
     "invalidSearchPattern": "Недопустимый шаблон поиска",
     "noFilesMatchExtensions": "Нет файлов с выбранными расширениями",
-    "unknownCache": "Неизвестный кэш: {id}"
+    "unknownCache": "Неизвестный кэш: {id}",
+    "withLog": "{message} (подробности в {path})",
+    "noLogFile": "Файла журнала пока нет: {path}"
   },
   "locWarning": {
     "missing": "Нет файла {file} для языка {language}, поэтому на нём будет только интерфейс приложения. Игровой текст в таблицах останется на корейском.",

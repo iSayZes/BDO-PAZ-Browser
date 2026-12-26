@@ -8,6 +8,7 @@ import subprocess
 import sys
 import threading
 
+from app_log import logged_error
 from app_version import build_info, is_frozen, source_commit
 from ui_text import ui_text
 from updates.handler_packs import PackCheck, active_pack, check_for_update, clean_up_packs
@@ -47,8 +48,7 @@ class HandlerUpdateMixin(ApiState):
         try:
             check = self._run_handler_check()
         except UpdateError as ex:
-            logging.warning("Handler update failed", exc_info=True)
-            return {"ok": False, "message": ui_text("handlerUpdate.failed", message=str(ex))}
+            return {"ok": False, "message": ui_text("handlerUpdate.failed", message=logged_error("Handler update failed", ex))}
         # Installed now, or by an earlier check while this run kept the old pack.
         if check.outcome == "installed" or (check.outcome == "up_to_date" and active_pack().version != check.latest.version):
             return {"ok": True, "installed": self._installed_info(check)}
@@ -75,7 +75,7 @@ class HandlerUpdateMixin(ApiState):
             # --after-update brings the new window to the front (bdo_app.py).
             subprocess.Popen([sys.executable, "--after-update"], close_fds=True)
         except OSError as ex:
-            return {"ok": False, "error": ui_text("handlerUpdate.restartFailed", message=str(ex))}
+            return {"ok": False, "error": ui_text("handlerUpdate.restartFailed", message=logged_error("Could not restart the app", ex))}
         if self._window is not None:
             self._window.destroy()
         return {"ok": True}

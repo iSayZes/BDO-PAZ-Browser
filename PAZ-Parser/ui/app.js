@@ -28,6 +28,7 @@ import { mapViewMethods } from "./js/features/map-view.js";
 import { mapPinMethods } from "./js/features/map-pins.js";
 import { mapNodeMethods } from "./js/features/map-nodes.js";
 import { mapFilterMethods } from "./js/features/map-filters.js";
+import { installPageErrorLog } from "./js/core/page-errors.js";
 import { installProfiler } from "./js/core/profiler.js";
 import { installIconSprite } from "./js/core/icons.js";
 
@@ -62,6 +63,7 @@ Object.assign(
   mapFilterMethods,
 );
 
+installPageErrorLog();
 installProfiler(app);
 installIconSprite();
 

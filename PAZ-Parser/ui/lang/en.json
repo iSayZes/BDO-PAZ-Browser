@@ -279,6 +279,9 @@
     "sectionTables": "Tables",
     "sectionUpdates": "Updates",
     "sectionData": "Data and cache",
+    "sectionLog": "Log file",
+    "logHint": "Errors are written to this file. Attach it to a bug report on GitHub.",
+    "showLogFile": "Show in folder",
     "locMissing": "LOC missing",
     "rowHeightDown": "Smaller rows",
     "rowHeightUp": "Taller rows",
@@ -379,7 +382,9 @@
     "parsedNotCached": "No parsed data cached, reload the file",
     "invalidSearchPattern": "Invalid search pattern",
     "noFilesMatchExtensions": "No files match the selected extensions",
-    "unknownCache": "Unknown cache: {id}"
+    "unknownCache": "Unknown cache: {id}",
+    "withLog": "{message} (details in {path})",
+    "noLogFile": "There is no log file yet: {path}"
   },
   "locWarning": {
     "missing": "You don't have {file} for {language}, so only the app's UI is in {language}. Game text in the tables stays Korean.",

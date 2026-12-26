@@ -25,9 +25,8 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Error output
-      description: Tracebacks or console output. This is rendered as code, so no backticks needed.
-      render: text
+      label: Log file
+      description: Drag `app.log` into this box. Settings > General > Log file > Show in folder opens its folder. It lists the errors with the app version, Python and Windows version. It also holds your PAZ folder path and the names of files that failed, so look through it before you post it. For the CLI, paste the console output.
     validations:
       required: false
   - type: input

@@ -22,6 +22,7 @@ import webview
 from api.bdo_api import Api
 from api.bdo_config import LEGACY_CONFIG_FILE
 from app_dirs import adopt_legacy_config, server_info_file
+from app_log import start_file_log
 from cli.coverage import run_coverage
 from cli.files import run_extract, run_list
 from cli.formats import run_formats, run_handler_version, run_handlers
@@ -48,6 +49,11 @@ def main() -> None:
     if is_gui and not claim_single_instance(is_restart=args.after_update):
         print("The app is already open.")
         return
+    if is_gui:
+        start_file_log()
+    else:
+        use_utf8_stdio()
+        configure_logging()
     adopt_legacy_config(LEGACY_CONFIG_FILE)
     _load_handlers()
 
@@ -55,8 +61,6 @@ def main() -> None:
         _launch_gui(profile=args.profile, after_update=args.after_update)
         return
 
-    use_utf8_stdio()
-    configure_logging()
     try:
         code = _run_command(command, args)
     except OSError as ex:

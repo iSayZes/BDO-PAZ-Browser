@@ -25,6 +25,7 @@ import numpy as np
 from par_animation import Animation, parse_animation
 from par_mesh import parse_mesh
 from par_skeleton import Skeleton, parse_skeleton
+from app_log import logged_error
 from ui_text import ui_text
 
 from .bdo_api_helpers import _norm
@@ -137,7 +138,7 @@ class ModelRigsMixin(ApiState):
                 skeleton = self._skeleton(skeleton_path)
             return {"skeleton": skeleton_payload(skeleton_path, skeleton, is_complete)}
         except (OSError, ValueError) as ex:
-            return {"error": str(ex)}
+            return {"error": logged_error(f"Could not read the skeleton of {path}", ex)}
 
     def list_model_animations(self, skeleton_path: str) -> dict:
         """`{"folder", "clips"}`: the `.paa` paths under the motion folder that mirrors the skeleton's."""
@@ -159,7 +160,7 @@ class ModelRigsMixin(ApiState):
         try:
             return {"animation": animation_payload(path, parse_animation(self.read_entry(path)))}
         except (OSError, ValueError) as ex:
-            return {"error": str(ex)}
+            return {"error": logged_error(f"Could not read animation {path}", ex)}
 
     def _find_skeleton(self, path: str) -> tuple[str, bool] | None:
         lower = path.lower()

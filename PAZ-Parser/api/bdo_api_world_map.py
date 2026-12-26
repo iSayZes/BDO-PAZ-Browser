@@ -16,6 +16,7 @@ import threading
 import time
 from pathlib import Path
 
+from app_log import logged_error
 from bdo_models import PazEntry
 from map_icons_build import build_icons, read_icon_index
 from map_nodes import map_nodes
@@ -211,8 +212,7 @@ class WorldMapMixin(ApiState):
         except BuildStopped:
             was_stopped = True
         except Exception as ex:
-            logging.warning("Could not build the world map", exc_info=True)
-            error = str(ex) or type(ex).__name__
+            error = logged_error("Could not build the world map", ex)
 
         with self._map_lock:
             if self._map_stop is not stop:

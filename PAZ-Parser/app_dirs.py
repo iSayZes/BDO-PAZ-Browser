@@ -45,6 +45,8 @@ MAP_PINS_FILE = "map_pins.json"
 USER_FILES = (CONFIG_NAME, MAP_PINS_FILE)
 # In the default Data Folder: {"data_folder": "<picked folder>"}, only while one is picked.
 LOCATION_FILE = "location.json"
+# In the default Data Folder: the log a bug report can carry (`app_log.py`).
+LOG_FILE = "app.log"
 # Next to the exe: the Data Folder of the Windows build.
 PORTABLE_FOLDER = "data"
 _CACHE_FOLDER = "cache"
@@ -137,6 +139,15 @@ def config_file() -> Path:
 def map_pins_file() -> Path:
     """`map_pins.json` in the Data Folder in use."""
     return data_dir() / MAP_PINS_FILE
+
+
+def log_file() -> Path:
+    """`app.log`, always in the default Data Folder.
+
+    Not in a picked one, so a picked folder that is gone can be logged and
+    switching folders never moves an open file.
+    """
+    return default_data_dir() / LOG_FILE
 
 
 def adopt_legacy_config(legacy: Path) -> None:

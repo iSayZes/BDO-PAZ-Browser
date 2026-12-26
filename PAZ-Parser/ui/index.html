@@ -234,6 +234,16 @@
                 </div>
               </section>
 
+              <section class="settings-section">
+                <h2 data-i18n="settings.sectionLog">Log file</h2>
+                <label class="settings-label" for="settings-log-file" data-i18n="settings.logHint">Errors are written to this file. Attach it to a bug report on GitHub.</label>
+                <div class="settings-path-row">
+                  <input id="settings-log-file" type="text" spellcheck="false" readonly />
+                  <button onclick="app.showLogFile()" data-i18n="settings.showLogFile">Show in folder</button>
+                </div>
+                <span id="settings-log-error" class="settings-unit" role="status" hidden></span>
+              </section>
+
               <!-- Shown when the Data Folder holds caches of other PAZ folders. -->
               <section id="settings-other-clients" class="settings-section" hidden>
                 <h2 data-i18n="settings.sectionOtherClients">Other PAZ folders</h2>

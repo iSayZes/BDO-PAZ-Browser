@@ -226,14 +226,14 @@ The command-line options work while it is open.
 
 ### Settings and Data Folder
 
-Settings (`paz_config.json`), saved map pins (`map_pins.json`), caches and
-downloaded handler packs live in the data folder: `data\` next to the exe in
+Settings (`paz_config.json`), saved map pins (`map_pins.json`), the log (`app.log`),
+caches and downloaded handler packs live in the data folder: `data\` next to the exe in
 the Windows build, or `%LOCALAPPDATA%\BDO-PAZ-Browser` from source and when
 the exe folder can't be written. Caches sit in its `cache` folder, one
 subfolder per PAZ folder, so a test client keeps its own.
 
 The Settings dialog has one tab per area: **General** (Language, PAZ Folder,
-Data Folder, the update checks and the caches every view reads), **Files**
+Data Folder, the update checks, the log file and the caches every view reads), **Files**
 (Table Row Height, game text tags, Show only handled tables, Parsed Table
 Cache) and **Map** (Keep map updated, the world map). A view adds its tab
 once it exists. It opens on General; Save and Cancel cover every tab.
@@ -243,6 +243,14 @@ pins are copied there (replacing any already in it; the old copy stays), the cac
 old folder are deleted, and the loaded client's PAZ index is saved again in
 the new one. A picked folder that is gone, such as an unplugged drive, is
 replaced by the default until it is back.
+
+The window writes warnings, crashes and script errors with their tracebacks to
+`app.log`, and an error message on screen ends with that path. The file starts
+over at 1 MB, with the one before it kept as `app.log.1`. It stays in the default data folder when
+another one is picked. **Show in folder** under Log file on General opens its folder, to attach it to a
+[bug report](../../issues/new/choose). The home folder in it reads
+`%USERPROFILE%`, so it does not hold the Windows user name of that path. The
+CLI writes its warnings to stderr instead.
 
 The **Parsed Table Cache** setting is Off, Cache tables when opened (default)
 or Cache all tables in the background. The background mode parses every
@@ -379,6 +387,7 @@ CSV leaves those fields out, like the app's export.
 
 ```
 PAZ-Parser/
+├── app_log.py              # The log file app.log: uncaught exceptions, logged_error() for messages on screen
 ├── app_dirs.py             # Data folder: config, its location pointer, cache folder per PAZ folder
 ├── app_version.py          # Exe version and commit from build_info.json; none from source
 ├── bdo_app.py              # Entry point, GUI launch + CLI argument parsing
@@ -450,6 +459,7 @@ PAZ-Parser/
 │   ├── bdo_api_updates.py  # The update banner check and one-click install (UpdateMixin)
 │   ├── bdo_api_handler_updates.py# Handler pack update on start, Check now, restart, versions
 │   ├── bdo_api_world_map.py# Map view state, build prompt, background builds, pin icons (WorldMapMixin)
+│   ├── bdo_api_log.py      # Page errors into the log, Show in folder (LogMixin)
 │   ├── bdo_api_map_pins.py # Map pins for the page and the popup's Remove (MapPinsMixin)
 │   ├── bdo_api_model_textures.py# Model view textures by file name (ModelTexturesMixin)
 │   └── config_migrations.py# paz_config.json versions and the steps between them

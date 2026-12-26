@@ -279,6 +279,9 @@
     "sectionTables": "Tableaux",
     "sectionUpdates": "Mises à jour",
     "sectionData": "Données et cache",
+    "sectionLog": "Fichier journal",
+    "logHint": "Les erreurs sont écrites dans ce fichier. Joignez-le à un rapport de bug sur GitHub.",
+    "showLogFile": "Afficher dans le dossier",
     "locMissing": "LOC manquant",
     "rowHeightDown": "Lignes plus petites",
     "rowHeightUp": "Lignes plus hautes",
@@ -379,7 +382,9 @@
     "parsedNotCached": "Aucune donnée analysée en cache, rechargez le fichier",
     "invalidSearchPattern": "Motif de recherche non valide",
     "noFilesMatchExtensions": "Aucun fichier ne correspond aux extensions choisies",
-    "unknownCache": "Cache inconnu : {id}"
+    "unknownCache": "Cache inconnu : {id}",
+    "withLog": "{message} (détails dans {path})",
+    "noLogFile": "Il n'y a pas encore de fichier journal : {path}"
   },
   "locWarning": {
     "missing": "Il vous manque {file} pour {language} : seule l'interface de l'application est en {language}. Les textes du jeu dans les tableaux restent en coréen.",

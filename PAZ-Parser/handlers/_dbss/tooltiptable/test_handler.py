@@ -74,7 +74,7 @@ CASE = HandlerCase(
                 "format_kr",
                 "param_count",
                 "tooltip_type",
-                "unknown_10",
+                "text_no",
                 "icon_flags",
                 "text",
                 "icons",
@@ -85,7 +85,7 @@ CASE = HandlerCase(
         TargetTest(col="key_hash", value=_SKILL_KEY, expected={"tooltip_type": 0}),
         TargetTest(col="key_hash", value=_ITEM_EFFECT_KEY, expected={"tooltip_type": 1}),
         TargetTest(col="key_hash", value=_ITEM_TEXT_KEY, expected={"tooltip_type": 2}),
-        RangeTest(col="unknown_10", min_val=0, max_val=0),
+        RangeTest(col="text_no", min_val=0, max_val=0),
         PaFieldTest(field="text"),
     ],
 )
@@ -99,10 +99,9 @@ OFFSET_CASE = HandlerCase(
     loc_fields=[],
     internal_path=f"gamecommondata/binary/{OFFSET_FILE}",
     tests=[
-        SchemaTest(required_keys=["tooltip_type", "key_hash", "data_offset", "unknown_08"]),
+        SchemaTest(required_keys=["tooltip_type", "key_hash", "data_offset"]),
         DeclaredCountTest(declared=_section_total(_INDEX_ROW_SIZE)),
         DeclaredCountTest(declared=_section_total(_ROW_SIZE, companion=FILE_NAME)),
-        RangeTest(col="unknown_08", min_val=0, max_val=0),
     ],
 )
 
@@ -142,7 +141,7 @@ def test_index_points_at_every_row_of_its_section() -> None:
     problems = []
     for row in index:
         key_at, = _U32.unpack_from(data, row["data_offset"])
-        type_at, = _U32.unpack_from(data, row["data_offset"] + 0x0C)
+        type_at = data[row["data_offset"] + 0x0C]
         if (key_at, type_at) != (row["key_hash"], row["tooltip_type"]):
             problems.append(f"{row} points at key {key_at}, type {type_at}")
     offsets = {row["data_offset"] for row in index}
@@ -172,22 +171,23 @@ def test_every_type_shows_loc_text(tooltip_result: HandlerResult) -> None:
     assert translated == types
 
 
-def test_parser_reads_sections_and_rejects_a_short_or_long_file() -> None:
+@pytest.mark.parametrize(("row", "icons"), [("<IIIBII", (0b11,)), ("<IIIBI", ())], ids=["layout 2", "layout 1"])
+def test_parser_reads_sections_and_rejects_a_short_or_long_file(row: str, icons: tuple[int, ...]) -> None:
     def pstr(text: str) -> bytes:
         raw = text.encode("utf-16-le")
         return b"\x01" + struct.pack("<I", len(raw)) + raw
 
-    rows = struct.pack("<I", 1) + struct.pack("<IIIIBI", 7, 1, 1, 0, 0, 0b11)
-    rows += struct.pack("<I", 1) + struct.pack("<IIIIBI", 8, 0, 0, 1, 0, 0)
+    rows = struct.pack("<I", 1) + struct.pack(row, 7, 1, 1, 0, 0, *icons)
+    rows += struct.pack("<I", 1) + struct.pack(row, 8, 0, 0, 1, 0, *(0 for _ in icons))
     body = b"PABR" + rows
     strings = struct.pack("<I", 2) + pstr("효과") + pstr("피해 {p0}%")
     data = body + strings + struct.pack("<II", len(body), 0)
     records = parse_tooltip_records(data)
     assert [(r["key_hash"], r["tooltip_type"], r["format_kr"], r["icon_flags"]) for r in records] == [
-        (7, 0, "피해 {p0}%", 3),
+        (7, 0, "피해 {p0}%", sum(icons)),
         (8, 1, "효과", 0),
     ]
-    assert icon_bits(records[0]["icon_flags"]) == [0, 1]
+    assert icon_bits(0b11) == [0, 1]
     bad_end = body[:-1] + strings + struct.pack("<II", len(body) - 1, 0)
     with pytest.raises(ValueError):
         parse_tooltip_records(bad_end)

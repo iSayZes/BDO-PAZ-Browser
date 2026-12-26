@@ -17,6 +17,8 @@ _ICON = "UI_Artwork/IC_03001.dds"
 _HASHES = (0x1234, 0x5678)
 _KNOWLEDGE_TYPE = 1  # Story
 _KNOWLEDGE_LEVEL = 2  # local reputation level 2
+_SHOP_TYPE = 2  # Weapon
+_POSITION_SOURCE = 3
 _LAYOUT_END_SIZES = {layout.number: layout.end_size for layout in LAYOUTS}
 
 
@@ -34,11 +36,11 @@ def _card(layout: int) -> bytes:
         struct.pack("<IHBBfffBfII", _CARD, _THEME, 0, 0, 45.0, 49.0, 20.0, 0, 4.0, 3, 1)
         + _str16(_NAME)
         + _str16("")
-        + struct.pack("<BBI", _KNOWLEDGE_TYPE, 0, _KNOWLEDGE_LEVEL)
+        + struct.pack("<HI", _KNOWLEDGE_TYPE, _KNOWLEDGE_LEVEL)
         + _str8(_ICON)
         + _str16("")
         + struct.pack("<fff", 1.0, 2.0, 3.0)
-        + struct.pack("<BII", 17, 0, len(_HASHES))
+        + struct.pack("<BII", _SHOP_TYPE, _POSITION_SOURCE, len(_HASHES))
         + struct.pack(f"<{len(_HASHES)}I", *_HASHES)
         + bytes(_LAYOUT_END_SIZES[layout])
     )
@@ -60,6 +62,7 @@ def test_each_layout_reads_the_same_card(layout: int) -> None:
     assert (card.min_favor, card.max_favor, card.interest) == (45.0, 49.0, 20.0)
     assert (card.buff_type, card.varied_value, card.valid_turn, card.apply_turn) == (0, 4.0, 3, 1)
     assert card.position == (1.0, 2.0, 3.0)
+    assert (card.owner_shop_type, card.position_source) == (_SHOP_TYPE, _POSITION_SOURCE)
     assert (card.knowledge_type, card.knowledge_level, card.contents_group_hashes) == (
         _KNOWLEDGE_TYPE, _KNOWLEDGE_LEVEL, _HASHES,
     )

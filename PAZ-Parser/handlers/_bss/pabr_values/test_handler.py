@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from bdo_models import PazEntry
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     CaseInput,
@@ -932,3 +933,16 @@ def test_an_older_layout_drops_or_ends_at_named_fields() -> None:
         without_fields(_ABC, "d")
     with pytest.raises(ValueError, match="no field d"):
         fields_through(_ABC, "d")
+
+
+@pytest.mark.parametrize("client", [787, None], ids=["client", "no client"])
+def test_interaction_layout_1_is_the_rows_without_a_pabr_frame(client: int | None) -> None:
+    table = next(table for table in VALUE_TABLES if table.file_name == "interaction.bss")
+    data = struct.pack("<I", 2) + struct.pack("<BIIH", 61, 0, 40414, 23751) + struct.pack("<BIIH", 61, 0, 40414, 23767)
+    if client:
+        set_handler_client(client)
+    records = parse_value_table(data, table)
+    assert [(record["interaction_type"], record["execute"], record["character_key"]) for record in records] == [
+        (61, 40414, 23751),
+        (61, 40414, 23767),
+    ]

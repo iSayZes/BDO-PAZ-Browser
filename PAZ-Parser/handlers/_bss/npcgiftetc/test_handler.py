@@ -29,11 +29,6 @@ CASE = HandlerCase(
                 {"notes": "Highest item price for a gift"},
             ],
         ),
-        TargetTest(
-            col="field",
-            value=("unknown_14", "unknown_1c"),
-            expected=[{"value": 0}, {"value": 0}],
-        ),
     ],
 )
 

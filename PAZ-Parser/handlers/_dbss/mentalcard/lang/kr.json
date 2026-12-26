@@ -19,6 +19,7 @@
     "obtain": "획득",
     "learnedFrom": "획득처",
     "learnedFromItems": "획득처 (아이템)",
+    "shopType": "상점 종류",
     "position": "위치",
     "mapStep": "지도 단계",
     "contentsGroups": "콘텐츠 그룹"

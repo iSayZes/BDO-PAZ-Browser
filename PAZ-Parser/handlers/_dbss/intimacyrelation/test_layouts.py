@@ -37,7 +37,7 @@ def _expected() -> dict:
         "npc_importance": _IMPORTANCE,
         "discover_conditions": _CONDITIONS,
         "discover_dialogs_kr": _LINES,
-        "unknown_discover_dialogs_kr_00": 0,
+        "text_no": 0,
     }
 
 

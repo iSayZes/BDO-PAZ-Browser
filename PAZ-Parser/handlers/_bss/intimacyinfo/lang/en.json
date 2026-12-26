@@ -18,6 +18,7 @@
     "1": "▲",
     "2": "▼"
   },
+  "dialogOption": "{target}, option {number}",
   "meta": {
     "count": "{count} NPCs"
   }

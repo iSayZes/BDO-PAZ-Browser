@@ -93,6 +93,36 @@ _MUSIC_OPTION = replace(
 _PLUNDER_GAME = ValueTable("plundergamestaticstatus.bss", unknown_fields((0x04, "Q")), clients=(ClientRange(805, 2468),))
 
 
+# interaction_bss.md: Layout 1 is Layout 2 without the PABR frame.
+_INTERACTION_PABR = with_narrow_keys(
+    ValueTable(
+        "interaction.bss",
+        (
+            ValueField("interaction_type", "B", "interactionType"),
+            ValueField("condition", "I"),
+            # The item the interaction uses; interaction_bss.md Notes.
+            ValueField(
+                "execute",
+                "I",
+                "execute",
+                NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
+                IconLookup("icon_path", "icon", item_icon_path),
+            ),
+            CHARACTER_KEY,
+        ),
+        RowCount.COUNTED,
+    ),
+    805,
+)
+_INTERACTION = replace(
+    _INTERACTION_PABR,
+    older_layouts=(
+        *_INTERACTION_PABR.older_layouts,
+        replace(_INTERACTION_PABR.older_layouts[0], framing=Framing.BARE, clients=(ClientRange(517, 794),)),
+    ),
+)
+
+
 VALUE_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "barterresetoption.bss",
@@ -143,26 +173,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         RowCount.TO_TABLE_START,
     ),
     ValueTable("instanceetcoption.bss", (ValueField("unknown_04", "I"), ValueField("unknown_08", "I"))),
-    with_narrow_keys(
-        ValueTable(
-            "interaction.bss",
-            (
-                ValueField("interaction_type", "I", "interactionType"),
-                ValueField("unknown_04", "B"),
-                # The item the interaction uses; interaction_bss.md Notes.
-                ValueField(
-                    "execute",
-                    "I",
-                    "execute",
-                    NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
-                    IconLookup("icon_path", "icon", item_icon_path),
-                ),
-                CHARACTER_KEY,
-            ),
-            RowCount.COUNTED,
-        ),
-        805,
-    ),
+    _INTERACTION,
     ValueTable("maidactoroption.bss", (ValueField("unknown_04", "B"), ValueField("unknown_05", "B"))),
     ValueTable(
         "morninglandoption.bss",

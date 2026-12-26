@@ -105,6 +105,7 @@ from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUT
 from _dbss.attendance.parser import LAYOUTS as ATTENDANCE_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.battletier.parser import LAYOUTS as BATTLETIER_LAYOUTS
+from _dbss.base_dialog.parser import LAYOUTS as BASE_DIALOG_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.buildingupgrade.parser import LAYOUTS as BUILDINGUPGRADE_LAYOUTS
 from _dbss.challenge.parser import LAYOUTS as CHALLENGE_LAYOUTS
@@ -117,6 +118,7 @@ from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
 from _dbss.collectresourcename.parser import LAYOUTS as COLLECTRESOURCENAME_LAYOUTS
 from _dbss.commandtooltip.parser import LAYOUTS as COMMANDTOOLTIP_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
+from _dbss.detail_dialog.parser import LAYOUTS as DETAIL_DIALOG_LAYOUTS
 from _dbss.displayexchangeitemnpc.parser import LAYOUTS as DISPLAYEXCHANGEITEMNPC_LAYOUTS
 from _dbss.dyeingpalette.parser import LAYOUTS as DYEINGPALETTE_LAYOUTS
 from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_LAYOUTS
@@ -193,6 +195,7 @@ from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
 from _dbss.specialemployeeinfostaticstatus.parser import LAYOUTS as SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS
 from _dbss.territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
 from _dbss.title.parser import LAYOUTS as TITLE_LAYOUTS
+from _dbss.tooltiptable.parser import LAYOUTS as TOOLTIPTABLE_LAYOUTS
 from _dbss.trainingvehicle.parser import LAYOUTS as TRAININGVEHICLE_LAYOUTS
 from _dbss.vehicleskill.parser import LAYOUTS as VEHICLESKILL_LAYOUTS
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
@@ -325,6 +328,7 @@ _HANDLER_LAYOUTS = {
     "alchemystonechange.dbss": ALCHEMYSTONECHANGE_LAYOUTS,
     "attendance.dbss": ATTENDANCE_LAYOUTS,
     "auction.dbss": AUCTION_LAYOUTS,
+    "base_dialog.dbss": BASE_DIALOG_LAYOUTS,
     "buff.dbss": BUFF_LAYOUTS,
     "challenge.dbss": CHALLENGE_LAYOUTS,
     "characterfunction.dbss": CHARACTERFUNCTION_LAYOUTS,
@@ -332,6 +336,7 @@ _HANDLER_LAYOUTS = {
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
     "collect.dbss": COLLECT_LAYOUTS,
     "cultivationweather.dbss": CULTIVATIONWEATHER_LAYOUTS,
+    "detail_dialog.dbss": DETAIL_DIALOG_LAYOUTS,
     "displayexchangeitemnpc.dbss": DISPLAYEXCHANGEITEMNPC_LAYOUTS,
     "dyeingpalette.dbss": DYEINGPALETTE_LAYOUTS,
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
@@ -400,6 +405,7 @@ _HANDLER_LAYOUTS = {
     "specialemployeeinfostaticstatus.dbss": SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS,
     "supportpointexperience.dbss": SUPPORT_POINT.layouts,
     "title.dbss": TITLE_LAYOUTS,
+    "tooltiptable.dbss": TOOLTIPTABLE_LAYOUTS,
     "trainingvehicle.dbss": TRAININGVEHICLE_LAYOUTS,
     "skillcommand.dbss": SKILLCOMMAND_LAYOUTS,
     "vehicleskill.dbss": VEHICLESKILL_LAYOUTS,

@@ -79,8 +79,11 @@ def parse_mentaltheme_records(
         child_count = _u32(dbss_data, entries_end)
         children_offset = entries_end + 4
         children_end = children_offset + child_count * 2
-        if children_end + 4 > len(dbss_data):
+        payload_end = min(payload_offset + payload_size, len(dbss_data))
+        if children_end > payload_end:
             continue
+        # Layout 1 (client 1226) ends with the child IDs.
+        has_text_no = children_end + 4 <= payload_end
 
         child_ids = [
             _u16(dbss_data, children_offset + index * 2)
@@ -117,7 +120,7 @@ def parse_mentaltheme_records(
             entry_names=" | ".join(entry_names),
             child_count=child_count,
             child_ids=", ".join(str(child_id) for child_id in child_ids),
-            unknown_after_child_ids=_u32(dbss_data, children_end),
+            text_no=_u32(dbss_data, children_end) if has_text_no else 0,
         ))
 
     return records

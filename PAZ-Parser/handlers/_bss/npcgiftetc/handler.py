@@ -14,15 +14,12 @@ _SIZE = 32
 _MAGIC = b"PABR"
 _LANG_DIR = Path(__file__).parent / "lang"
 
-# The named fields are the NpcGift_Option sheet columns, in sheet order.
+# The NpcGift_Option sheet columns, in sheet order. An empty string table and the trailer follow.
 _FIELDS = [
     ("use_gift_wp", 0x04, "u16", "Energy cost of a gift"),
     ("use_propose_wp", 0x06, "u16", "Energy cost of a confession"),
     ("min_propose_intimacy", 0x08, "u32", "Lowest amity for a confession"),
     ("limit_gift_price", 0x0C, "u64", "Highest item price for a gift"),
-    ("unknown_14", 0x14, "u32", "Observed zero"),
-    ("unknown_18", 0x18, "u32", "Global gift-system value"),
-    ("unknown_1c", 0x1C, "u32", "Observed zero"),
 ]
 
 _READERS = {"u16": u16, "u32": u32, "u64": u64}

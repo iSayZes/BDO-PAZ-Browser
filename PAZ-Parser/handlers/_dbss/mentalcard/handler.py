@@ -7,6 +7,7 @@ from bdo_preview import PreviewHandler
 
 from _common.character import character_name
 from _common.contents_group import assigned_contents_groups_text
+from _common.enum_name import enum_name
 from _common.html import Column, e, icon_cell, sort_keys, table, text_list_cell
 from _common.item_key import item_key_list_cell, item_key_text
 from _common.knowledge import LOC_KNOWLEDGE, knowledge_name, theme_name
@@ -21,11 +22,13 @@ from _common.offset_table import (
     offset_records,
     size_column,
 )
+from _dbss.characterfunction.layout import SHOP_TYPE_NAMES
 from .combo import combo_text, has_combo
 from .parser import (
     KNOWLEDGE_TYPE_NORMAL,
     KNOWLEDGE_TYPE_STORY,
     NO_MAP_STEP,
+    NO_POSITION,
     MentalCardRecord,
     parse_mentalcard_offset_records,
     parse_mentalcard_records,
@@ -39,6 +42,7 @@ _LOC_DESCRIPTION = 1
 _LOC_ACQUISITION = 2
 _EMPTY = "-"
 _LIST_PREVIEW_ITEMS = 3
+_SHOP_TYPE_NONE = 0
 _KNOWLEDGE_TYPES = (KNOWLEDGE_TYPE_NORMAL, KNOWLEDGE_TYPE_STORY)
 # Characters whose action script grants the card, then the monsters, NPCs and
 # gathering nodes that teach it through knowledgelearning.dbss.
@@ -63,6 +67,15 @@ def _combo_fields(record: MentalCardRecord) -> dict:
         "valid_turn": record.valid_turn,
         "apply_turn": record.apply_turn,
     }
+
+
+def _empty_shop_types(records: list[MentalCardRecord]) -> set[int]:
+    """The shop types that name no shop: None, and the default of a card without an owner NPC.
+
+    The default is 15, 16 or 17 by client. Only cards of an NPC on the map get
+    another one, and those have a position, so the cards without one hold it.
+    """
+    return {_SHOP_TYPE_NONE} | {record.owner_shop_type for record in records if record.position_source == NO_POSITION}
 
 
 def _granting_characters(card_id: int) -> list[int]:
@@ -126,6 +139,7 @@ class MentalCardHandler(PreviewHandler):
             Column(cols["obtain"], sort_key="obtain"),
             Column(cols["learnedFrom"]),
             Column(cols["learnedFromItems"]),
+            Column(cols["shopType"], sort_key="owner_shop_type_name"),
             Column(cols["position"]),
             Column(cols["mapStep"], "num", sort_key="map_step"),
             Column(cols["contentsGroups"], sort_key="contents_groups"),
@@ -155,6 +169,8 @@ class MentalCardHandler(PreviewHandler):
             raise ValueError(f"{_OFFSET_FILE} companion not found.")
 
         has_loc = is_loc_loaded()
+        cards = parse_mentalcard_records(data, offset_raw)
+        empty_shop_types = _empty_shop_types(cards)
         return [
             {
                 "entry_id": record.card_id,
@@ -181,13 +197,19 @@ class MentalCardHandler(PreviewHandler):
                 ),
                 "learned_from": _learned_from(record.card_id),
                 **_learned_from_items_fields(record.card_id),
+                "owner_shop_type": record.owner_shop_type,
+                "owner_shop_type_name": (
+                    None
+                    if record.owner_shop_type in empty_shop_types
+                    else enum_name(SHOP_TYPE_NAMES, record.owner_shop_type)
+                ),
                 "position": list(record.position),
                 "position_text": _position_text(record.position),
                 # The world map step that shows the position as `?`; None for no step.
                 "map_step": None if record.knowledge_level == NO_MAP_STEP else record.knowledge_level,
                 "contents_groups": assigned_contents_groups_text(record.contents_group_hashes),
             }
-            for record in parse_mentalcard_records(data, offset_raw)
+            for record in cards
         ]
 
     def render_records_page(
@@ -218,6 +240,7 @@ class MentalCardHandler(PreviewHandler):
                 pa_cell(r, "obtain"),
                 text_list_cell(r["learned_from"], _LIST_PREVIEW_ITEMS) or _EMPTY,
                 item_key_list_cell(r["learned_from_item_ids"], _LIST_PREVIEW_ITEMS) or _EMPTY,
+                e(r["owner_shop_type_name"] or _EMPTY),
                 e(r["position_text"] or _EMPTY),
                 _EMPTY if r["map_step"] is None else e(r["map_step"]),
                 e(r["contents_groups"] or _EMPTY),

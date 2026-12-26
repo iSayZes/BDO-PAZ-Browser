@@ -18,6 +18,7 @@
     "1": "▲",
     "2": "▼"
   },
+  "dialogOption": "{target}, option de dialogue {number}",
   "meta": {
     "count": "{count} PNJ"
   }

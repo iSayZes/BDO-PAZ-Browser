@@ -19,6 +19,7 @@
     "obtain": "Erhalten",
     "learnedFrom": "Erlernt durch",
     "learnedFromItems": "Erlernt durch Gegenstände",
+    "shopType": "Ladentyp",
     "position": "Position",
     "mapStep": "Kartenstufe",
     "contentsGroups": "Inhaltsgruppen"

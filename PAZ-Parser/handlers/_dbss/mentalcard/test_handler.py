@@ -12,6 +12,7 @@ from _common.contents_group import contents_group_key
 from _dbss.mentalcard.parser import (
     KNOWLEDGE_TYPE_NORMAL,
     NO_MAP_STEP,
+    NO_POSITION,
     MentalCardRecord,
     parse_mentalcard_records,
 )
@@ -53,7 +54,7 @@ CASE = HandlerCase(
         IndexKind.KNOWLEDGE_LEARNING_ITEMS: _KNOWLEDGE_LEARNING_ITEMS,
     },
     tests=[
-        SchemaTest(required_keys=["entry_id", "entry_name", "node_id", "node_name", "min_favor", "max_favor", "interest", "combo_text", "buff_type", "combo_value", "valid_turn", "apply_turn", "icon_path", "description", "obtain", "learned_from", "learned_from_item_ids", "learned_from_items", "position", "position_text", "knowledge_type", "map_step", "contents_groups"]),
+        SchemaTest(required_keys=["entry_id", "entry_name", "node_id", "node_name", "min_favor", "max_favor", "interest", "combo_text", "buff_type", "combo_value", "valid_turn", "apply_turn", "icon_path", "description", "obtain", "learned_from", "learned_from_item_ids", "learned_from_items", "owner_shop_type", "owner_shop_type_name", "position", "position_text", "knowledge_type", "map_step", "contents_groups"]),
         DeclaredCountTest(declared=header_count()),
         # Normal or Story, the two KnowledgeType values of the sheet.
         RangeTest(col="knowledge_type", min_val=0, max_val=1),
@@ -137,8 +138,24 @@ def _card(buff_type: int, value: float = 0.0, valid_turn: int = 0, apply_turn: i
         card_id=1, theme_id=1, min_favor=0.0, max_favor=0.0, interest=0.0,
         buff_type=buff_type, varied_value=value, valid_turn=valid_turn, apply_turn=apply_turn,
         name_kr="", description_kr="", knowledge_type=KNOWLEDGE_TYPE_NORMAL, knowledge_level=NO_MAP_STEP,
-        icon_path="", acquisition_kr="", position=(0.0, 0.0, 0.0), contents_group_hashes=(),
+        icon_path="", acquisition_kr="", position=(0.0, 0.0, 0.0), owner_shop_type=0, position_source=0, contents_group_hashes=(),
     )
+
+
+def test_a_card_without_a_position_names_no_shop(mentalcard_result: HandlerResult) -> None:
+    """The cards without a position hold the client's default type, which no shop has."""
+    named = [r for r in mentalcard_result.records if r["owner_shop_type_name"]]
+    assert named
+    assert all(any(r["position"]) for r in named)
+    assert "Weapon" in {r["owner_shop_type_name"] for r in named}
+
+
+def test_position_source_is_zero_exactly_without_a_position() -> None:
+    records = parse_mentalcard_records(
+        load_binary_fixture("mentalcard.dbss"), load_binary_fixture("mentalcardoffset.dbss")
+    )
+    wrong = [record.card_id for record in records if (record.position_source == NO_POSITION) == any(record.position)]
+    assert not wrong, wrong[:5]
 
 
 def test_every_contents_group_hash_names_a_key() -> None:

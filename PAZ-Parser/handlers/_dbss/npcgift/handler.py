@@ -11,9 +11,11 @@ from _common.icon_index import IconKind, icon_path
 from _common.item_grade import item_grade, item_grade_tagged
 from _common.lang import handler_text, load_handler_strings
 from _common.pa_text import pa_cell, pa_key
-from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, size_column
+from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
+from _common.pabr_offset import parse_bare_offset_rows
 from .parser import (
-    parse_gift_offset_records,
+    GIFT_DATA_OFFSET_FILE_NAME,
+    GIFT_OFFSET_FILE_NAME,
     parse_npcgift_records,
     parse_npcgiftdata_records,
 )
@@ -22,8 +24,15 @@ from .parser import (
 _LANG_DIR = Path(__file__).parent / "lang"
 
 
-def _read_gift_offsets(data: bytes) -> list[dict]:
-    return [dict(record) for record in parse_gift_offset_records(data)]
+def _companion_path(entry: PazEntry, file_name: str) -> str:
+    folder = entry.internal_path.rsplit("/", 1)[0]
+    return f"{folder}/{file_name}"
+
+
+def _amity_text(record: dict) -> str:
+    """`40`, or `40 - 50` when the two ends of the range differ."""
+    low, high = record["intimacy_min"], record["intimacy_max"]
+    return str(low) if low == high else f"{low} - {high}"
 
 
 def npc_gift_offset_handler() -> OffsetTableHandler:
@@ -35,7 +44,7 @@ def npc_gift_offset_handler() -> OffsetTableHandler:
             offset_column("data_offset", "dataOffset"),
             size_column("data_size", "dataSize"),
         ],
-        _read_gift_offsets,
+        offset_records(parse_bare_offset_rows, "npc_id", "data_offset", "data_size"),
     )
 
 
@@ -48,11 +57,14 @@ class NpcGiftHandler(PreviewHandler):
             Column(cols["itemId"], "num", sort_key="item_id"),
             Column(cols["icon"], sort_key="icon_path"),
             Column(cols["itemName"], sort_key="item_name"),
-            Column(cols["amity"], "num", sort_key="amity"),
+            Column(cols["amity"], "num", sort_key="intimacy_min"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
         return sort_keys(self._columns())
+
+    def companions(self, entry: PazEntry) -> list[str]:
+        return [_companion_path(entry, GIFT_OFFSET_FILE_NAME)]
 
     def get_records(
         self,
@@ -66,7 +78,7 @@ class NpcGiftHandler(PreviewHandler):
                 "icon_path": icon_path(IconKind.ITEM, record["item_id"]),
                 pa_key("item_name"): item_grade_tagged(record["item_name"], item_grade(record["item_id"])),
             }
-            for record in parse_npcgift_records(data)
+            for record in parse_npcgift_records(data, companions.get(GIFT_OFFSET_FILE_NAME))
         ]
 
     def render_records_page(
@@ -92,7 +104,7 @@ class NpcGiftHandler(PreviewHandler):
                 e(r["item_id"]),
                 icon_cell(r["icon_path"]),
                 pa_cell(r, "item_name"),
-                e(r["amity"]),
+                e(_amity_text(r)),
             ]
             for r in slice_
         ]
@@ -111,13 +123,16 @@ class NpcGiftDataHandler(PreviewHandler):
     def sortable_fields(self) -> tuple[str, ...]:
         return sort_keys(self._columns())
 
+    def companions(self, entry: PazEntry) -> list[str]:
+        return [_companion_path(entry, GIFT_DATA_OFFSET_FILE_NAME)]
+
     def get_records(
         self,
         data: bytes,
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> list[dict]:
-        return [dict(r) for r in parse_npcgiftdata_records(data)]
+        return [dict(r) for r in parse_npcgiftdata_records(data, companions.get(GIFT_DATA_OFFSET_FILE_NAME))]
 
     def render_records_page(
         self,

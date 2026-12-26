@@ -5,7 +5,7 @@ A `PABR` table of 46-byte rows with an empty string table:
     u32 item_id | u64 base_price_for_item_market | u64 its copy
     | u32 maxest_percent_for_item_market | u32 its copy
     | u32 minest_percent_for_item_market | u32 its copy
-    | u16 max_register_count_for_item_market | u16 its copy | bytes[6] unknown_28
+    | u16 max_register_count_for_item_market | i64 its copy
 
 `cashitemmarketsettingoffset.dbss` (the `PABR` u32 index of `skilloffset.dbss`)
 points 4 bytes into each row, past its `item_id`, and stores size `0`; reading
@@ -25,7 +25,7 @@ FILE_NAME = "cashitemmarketsetting.dbss"
 OFFSET_FILE = "cashitemmarketsettingoffset.dbss"
 KEY_FIELD = "item_id"
 
-_ROW = struct.Struct("<IQQIIIIHH6s")
+_ROW = struct.Struct("<IQQIIIIHq")
 ROW_SIZE = _ROW.size
 
 _FIELDS = (
@@ -42,8 +42,7 @@ _FIELDS = (
 
 
 def _record(values: tuple) -> dict:
-    *numbers, unknown_28 = values
-    return {**dict(zip(_FIELDS, numbers, strict=True)), "unknown_28": unknown_28.hex()}
+    return dict(zip(_FIELDS, values, strict=True))
 
 
 def parse_cashitemmarketsetting_records(data: bytes) -> list[dict]:

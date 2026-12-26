@@ -6,7 +6,7 @@ from pathlib import Path
 
 from _common.class_type import classes_label
 from _common.enum_name import enum_name
-from _common.html import Column, e, record_link
+from _common.html import Column, e, flag_cell, record_link
 from _common.item_key import item_key_list_cell, item_key_text
 from _common.lang import load_handler_strings
 from _common.pa_text import strip_pa_tags
@@ -48,6 +48,8 @@ class CashProductCacheDataHandler(RowTableHandler):
             Column(labels["category"], sort_key="category_text"),
             Column(labels["priceType"], sort_key="price_type_name"),
             Column(labels["price"], "num", sort_key="price"),
+            Column(labels["productTag"], "num", sort_key="product_tag"),
+            Column(labels["mainProduct"], sort_key="is_main_product"),
             Column(labels["displayOrder"], "num", sort_key="display_order"),
             Column(labels["offerGroup"], "num", sort_key="offer_group"),
             Column(labels["itemCount"], "num", sort_key="product_item_count"),
@@ -82,6 +84,8 @@ class CashProductCacheDataHandler(RowTableHandler):
             e(record["category_text"]) if record["category_text"] else _EMPTY,
             e(record["price_type_name"]),
             e(f"{record['price']:,}"),
+            e(record["product_tag"]) if record["product_tag"] else _EMPTY,
+            flag_cell(bool(record["is_main_product"])),
             e(record["display_order"]),
             e(record["offer_group"]) if record["offer_group"] else _EMPTY,
             e(record["product_item_count"]),

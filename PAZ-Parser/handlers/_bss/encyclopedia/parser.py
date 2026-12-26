@@ -5,12 +5,13 @@
     row: u16 key | u32 item_id | u32 type | u8 category | u8 rareness
          | base_size | u64 fish_exp_rate | u32 fish_exp_type
          | u32 desc_ref | u32 image_ref | 5 x (u32 count, u32 sides, i32 bonus)
-         | u32
+         | u32 text_no
 
-Layout 2 (client 2849 on) stores `base_size` as an f32 followed by the f32
-`unknown_10`, a 104-byte row. Layout 1 (clients 1280 to 2844) stores
-`base_size` as a u16 and has no `unknown_10`, a 98-byte row, so its records
-hold None there. A file is read with the first layout, in client order,
+Layout 3 (client 2849 on) stores `base_size` as an f32 followed by the f32
+`unknown_10`, a 104-byte row. Layout 2 (clients 1280 to 2844) stores
+`base_size` as a u16 and has no `unknown_10`, a 98-byte row. Layout 1
+(clients 805 to 1276) also ends before `text_no`, a 94-byte row. A field an
+older layout lacks is None. A file is read with the first layout, in client order,
 whose rows end where the string table starts.
 
 `desc_ref` and `image_ref` index the string table: the Korean description
@@ -33,7 +34,7 @@ FILE_NAME = "encyclopedia.bss"
 
 _DICE = struct.Struct("<IIi")
 _DICE_COUNT = 5
-_TAIL = struct.Struct("<I")
+_TEXT_NO = struct.Struct("<I")
 
 
 @dataclass(frozen=True)
@@ -45,19 +46,21 @@ class RowLayout:
     # base_size only when `has_unknown_10`.
     head: struct.Struct
     has_unknown_10: bool
+    has_text_no: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
     @property
     def row_size(self) -> int:
-        return self.head.size + _DICE_COUNT * _DICE.size + _TAIL.size
+        return self.head.size + _DICE_COUNT * _DICE.size + (_TEXT_NO.size if self.has_text_no else 0)
 
 
-# Newest first. Client 2849 widened base_size from u16 to f32 and added unknown_10.
+# Newest first. Client 2849 widened base_size from u16 to f32 and added unknown_10, client 1280 added text_no.
 LAYOUTS = (
-    RowLayout(2, struct.Struct("<HIIBBffQIII"), True, (ClientRange(2849),)),
-    RowLayout(1, struct.Struct("<HIIBBHQIII"), False, (ClientRange(1280, 2844),)),
+    RowLayout(3, struct.Struct("<HIIBBffQIII"), True, True, (ClientRange(2849),)),
+    RowLayout(2, struct.Struct("<HIIBBHQIII"), False, True, (ClientRange(1280, 2844),)),
+    RowLayout(1, struct.Struct("<HIIBBHQIII"), False, False, (ClientRange(805, 1276),)),
 )
 
 
@@ -70,7 +73,7 @@ def _read_dice(data: bytes, offset: int) -> list[dict]:
 
 
 def _read_head(data: bytes, offset: int, layout: RowLayout) -> tuple:
-    """The head fields in Layout 2 order, with None for an `unknown_10` the layout lacks."""
+    """The head fields in Layout 3 order, with None for an `unknown_10` the layout lacks."""
     fields = layout.head.unpack_from(data, offset)
     if layout.has_unknown_10:
         return fields
@@ -83,7 +86,7 @@ def _read_row(data: bytes, offset: int, strings: list[str], layout: RowLayout) -
         fish_exp_rate, fish_exp_type, desc_ref, image_ref,
     ) = _read_head(data, offset, layout)
     dice_offset = offset + layout.head.size
-    (unknown_64,) = _TAIL.unpack_from(data, dice_offset + _DICE_COUNT * _DICE.size)
+    text_no = _TEXT_NO.unpack_from(data, dice_offset + _DICE_COUNT * _DICE.size)[0] if layout.has_text_no else None
     return {
         "key": key,
         "item_id": item_id,
@@ -97,7 +100,7 @@ def _read_row(data: bytes, offset: int, strings: list[str], layout: RowLayout) -
         "image_path": ui_texture_path(string_at(strings, image_ref)),
         "vary_sizes": _read_dice(data, dice_offset),
         "unknown_10": unknown_10,
-        "unknown_64": unknown_64,
+        "text_no": text_no,
     }
 
 

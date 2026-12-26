@@ -27,6 +27,8 @@ class SubmenuBssHandler(PreviewHandler):
             Column(cols["position"], "num", sort_key="position"),
             Column(cols["icon"], sort_key="icon_path"),
             Column(cols["title"], sort_key="title"),
+            Column(cols["tag"], sort_key="tag_name"),
+            Column(cols["tagEnd"], sort_key="tag_end"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -49,11 +51,13 @@ class SubmenuBssHandler(PreviewHandler):
         # without menu.bss the category to its ID.
         hashes = title_hashes(companions.get(STRINGTABLE_FILE), [*records, *menus])
         categories = {m["menu_id"]: menu_title(m, hashes) for m in menus}
+        tag_names = load_handler_strings(self.lang, _LANG_DIR)["tags"]
         return [
             {
                 **record,
                 "category": categories.get(record["menu_id"], str(record["menu_id"])),
                 "title": menu_title(record, hashes),
+                "tag_name": tag_names.get(str(record["tag"]), str(record["tag"])) if record["tag"] else "",
             }
             for record in records
         ]
@@ -74,6 +78,8 @@ class SubmenuBssHandler(PreviewHandler):
                 e(r["position"]),
                 sprite_icon_cell(r["icon_path"], r["icon_region"]),
                 e(r["title"] or _EMPTY),
+                e(r["tag_name"] or _EMPTY),
+                e(r["tag_end"] or _EMPTY),
             ]
             for r in slice_
         ]

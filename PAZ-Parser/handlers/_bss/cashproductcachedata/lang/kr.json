@@ -5,6 +5,8 @@
     "category": "카테고리",
     "priceType": "가격 유형",
     "price": "가격",
+    "productTag": "태그",
+    "mainProduct": "대표 상품",
     "displayOrder": "표시 순서",
     "offerGroup": "상품 그룹",
     "itemCount": "아이템 수",

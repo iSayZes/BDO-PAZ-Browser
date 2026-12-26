@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import struct
 from collections import defaultdict
 
+import pytest
+
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 
 from .client_names import NO_RGB, rgb_text
@@ -20,7 +24,7 @@ _LED_DEVICE = "leddevice.bss"
 _BGM_EVENT_PREFIX = "BGM_STATE_"
 # Every Shadow Arena event is this prefix and its game condition (bgmstatesa_bss.md, Conditions).
 _SA_EVENT_PREFIX = "Set_State_SA_States_"
-_SHA_URL_FIELDS = ("record_client", "cash_shop", "replay", "payment")
+_SHA_URL_FIELDS = ("record_client", "event_banner", "cash_shop", "replay", "payment")
 _SCHEME = "https://"
 # The LED animations the client Lua starts: the boss notice and the client start (leddevice_bss.md).
 _BOSS_NOTICE_ANIMATION = 12
@@ -57,6 +61,22 @@ def test_every_shadow_arena_event_names_its_condition() -> None:
 def test_the_named_shadow_arena_urls_are_web_addresses() -> None:
     (record,) = _records(_SHA_WEB_URL)
     assert all(record[field].startswith(_SCHEME) for field in _SHA_URL_FIELDS), record
+    assert record["cash_shop_ref"] == record["cash_shop_ref_dup"] == record["cash_shop_ref_dup2"]
+
+
+@pytest.mark.parametrize(("client", "url_count"), [(1355, 1), (1474, 5), (1481, 6), (3483, 7)])
+def test_an_older_shadow_arena_row_ends_at_its_last_url(client: int, url_count: int) -> None:
+    set_handler_client(client)
+    values = struct.pack(f"<{url_count}I", *range(url_count))
+    texts = [f"{_SCHEME}{index}" for index in range(url_count)]
+    table = struct.pack("<I", url_count) + b"".join(struct.pack("<BI", 0, len(text)) + text.encode() for text in texts)
+    data = b"PABR" + values + table + struct.pack("<II", 4 + len(values), 0)
+
+    (record,) = parse_value_table(data, _TABLES[_SHA_WEB_URL])
+
+    assert [record[field] for field in _SHA_URL_FIELDS if field in record] == [
+        texts[index] for index in (0, 1, 2, 5, 6) if index < url_count
+    ]
 
 
 def test_every_animation_has_one_row_per_device_type() -> None:

@@ -329,6 +329,7 @@
     "lobbyMode": "Modo de lobby",
     "gameCondition": "Estado de juego",
     "recordClient": "URL del cliente de registro",
+    "eventBanner": "URL del banner de evento",
     "cashShop": "URL de la tienda",
     "replay": "URL de repetición",
     "payment": "URL de pago",

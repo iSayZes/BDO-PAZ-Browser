@@ -27,7 +27,7 @@ def _size_text(size: float) -> str:
 def _average_size(record: dict) -> float | None:
     """The window's Average Size (`getAverageValue()`), matched on four fish.
 
-    None for a Layout 1 row, which has no `unknown_10`.
+    None for a row before Layout 3, which has no `unknown_10`.
     """
     if record["unknown_10"] is None:
         return None

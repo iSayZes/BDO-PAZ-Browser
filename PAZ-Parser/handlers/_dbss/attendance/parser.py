@@ -1,20 +1,20 @@
 """`attendance.dbss`: the daily login reward (attendance) events.
 
     u32 count | count x row
-    row: u16 attendance_key | str16 title_kr | bytes[8] unknown_title_00
-         | str16 start_date | bytes[8] unknown_start_date_00
-         | str16 attendance_end_date | bytes[8] unknown_attendance_end_date_00
-         | str16 reward_end_date | bytes[8] unknown_reward_end_date_00
+    row: u16 attendance_key | str16 title_kr | i64 time_zone
+         | str16 start_date | str16 unknown_start_date_00
+         | str16 attendance_end_date | str16 unknown_attendance_end_date_00
+         | str16 reward_end_date | str16 unknown_reward_end_date_00
          | str16 event_period_kr | str16 event_expired_kr
-         | bytes[8] unknown_event_expired_kr_00 | u8 user_connection_type
+         | str16 accept_condition | u8 user_connection_type
          | u32 reward_count | reward_count x Reward
-         | u32 overlap_count | u32 overlap_waiting_time | u32 unknown_rewards_08
-         | u8[7] day_of_week | u32 display_order | bytes[4] unknown_rewards_17
+         | u32 overlap_count | i64 overlap_waiting_time
+         | u8[7] day_of_week | u32 display_order | u32 text_no
          | u32 guild_level_count | u16[guild_level_count] guild_level
     Reward: u32 day | u32 item_id | u64 item_count | u8 grade_type | str16 desc_kr
 
 That is Layout 3 (client 2235 on). Layout 2 (clients 1749 to 2229) rows end
-after `unknown_rewards_17`, with no guild levels. Layout 1 (clients 1250 to
+after `text_no`, with no guild levels. Layout 1 (clients 1250 to
 1743) also has no `desc_kr` in a Reward. Nothing in the file names its
 layout, so it is read with the first layout, in client order, whose rows end
 at the last byte. A field an older layout lacks reads as empty: `desc_kr` ""
@@ -42,13 +42,15 @@ KEY_FIELD = "attendance_key"
 DAYS_PER_WEEK = 7
 
 _KEY = struct.Struct("<H")
-_GAP = struct.Struct("<8s")
+_TIME_ZONE = struct.Struct("<q")
 _U8 = struct.Struct("<B")
 _U32 = struct.Struct("<I")
 _REWARD_HEAD = struct.Struct("<IIQB")
-_OVERLAP = struct.Struct("<III")
+# overlap_count, overlap_waiting_time
+_OVERLAP = struct.Struct("<Iq")
 _DAY_OF_WEEK = struct.Struct(f"<{DAYS_PER_WEEK}B")
-_DISPLAY_ORDER = struct.Struct("<I4s")
+# display_order, text_no
+_DISPLAY_ORDER = struct.Struct("<II")
 _GUILD_LEVEL = struct.Struct("<H")
 
 
@@ -70,11 +72,6 @@ LAYOUTS = (
     RowLayout(2, has_reward_desc=True, has_guild_levels=False, clients=(ClientRange(1749, 2229),)),
     RowLayout(1, has_reward_desc=False, has_guild_levels=False, clients=(ClientRange(1250, 1743),)),
 )
-
-
-def _gap(reader: RecordReader) -> str:
-    (raw,) = reader.unpack(_GAP)
-    return raw.hex(" ")
 
 
 def _read_reward(reader: RecordReader, layout: RowLayout) -> dict:
@@ -103,27 +100,27 @@ def _read_guild_levels(reader: RecordReader) -> list[int]:
 def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     (attendance_key,) = reader.unpack(_KEY)
     title_kr = reader.text(wide=True)
-    unknown_title_00 = _gap(reader)
+    (time_zone,) = reader.unpack(_TIME_ZONE)
     start_date = reader.text(wide=True)
-    unknown_start_date_00 = _gap(reader)
+    unknown_start_date_00 = reader.text(wide=True)
     attendance_end_date = reader.text(wide=True)
-    unknown_attendance_end_date_00 = _gap(reader)
+    unknown_attendance_end_date_00 = reader.text(wide=True)
     reward_end_date = reader.text(wide=True)
-    unknown_reward_end_date_00 = _gap(reader)
+    unknown_reward_end_date_00 = reader.text(wide=True)
     event_period_kr = reader.text(wide=True)
     event_expired_kr = reader.text(wide=True)
-    unknown_event_expired_kr_00 = _gap(reader)
+    accept_condition = reader.text(wide=True)
     (user_connection_type,) = reader.unpack(_U8)
     reward_count = _read_counted(reader, "reward", _REWARD_HEAD.size)
     rewards = [_read_reward(reader, layout) for _ in range(reward_count)]
-    overlap_count, overlap_waiting_time, unknown_rewards_08 = reader.unpack(_OVERLAP)
+    overlap_count, overlap_waiting_time = reader.unpack(_OVERLAP)
     day_of_week = list(reader.unpack(_DAY_OF_WEEK))
-    display_order, unknown_rewards_17 = reader.unpack(_DISPLAY_ORDER)
+    display_order, text_no = reader.unpack(_DISPLAY_ORDER)
     guild_level = _read_guild_levels(reader) if layout.has_guild_levels else []
     return {
         KEY_FIELD: attendance_key,
         "title_kr": title_kr,
-        "unknown_title_00": unknown_title_00,
+        "time_zone": time_zone,
         "start_date": start_date,
         "unknown_start_date_00": unknown_start_date_00,
         "attendance_end_date": attendance_end_date,
@@ -132,15 +129,14 @@ def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
         "unknown_reward_end_date_00": unknown_reward_end_date_00,
         "event_period_kr": event_period_kr,
         "event_expired_kr": event_expired_kr,
-        "unknown_event_expired_kr_00": unknown_event_expired_kr_00,
+        "accept_condition": accept_condition,
         "user_connection_type": user_connection_type,
         "rewards": rewards,
         "overlap_count": overlap_count,
         "overlap_waiting_time": overlap_waiting_time,
-        "unknown_rewards_08": unknown_rewards_08,
         "day_of_week": day_of_week,
         "display_order": display_order,
-        "unknown_rewards_17": unknown_rewards_17.hex(" "),
+        "text_no": text_no,
         "guild_level": guild_level,
     }
 

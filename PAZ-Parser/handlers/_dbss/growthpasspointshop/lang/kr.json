@@ -6,7 +6,10 @@
   },
   "columns": {
     "key": "키",
-    "keyDup": "키 사본"
+    "item": "아이템",
+    "itemCount": "수량",
+    "itemPrice": "가격",
+    "purchaseLimit": "가문 구매 가능 수량"
   },
   "meta": {
     "count": "성장 패스 포인트 상점 항목 {count}개"

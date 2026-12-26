@@ -42,12 +42,12 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(
             required_keys=[
-                "attendance_key", "title_kr", "unknown_title_00", "start_date", "unknown_start_date_00",
+                "attendance_key", "title_kr", "time_zone", "start_date", "unknown_start_date_00",
                 "attendance_end_date", "unknown_attendance_end_date_00", "reward_end_date",
                 "unknown_reward_end_date_00", "event_period_kr", "event_expired_kr",
-                "unknown_event_expired_kr_00", "user_connection_type", "rewards", "overlap_count",
-                "overlap_waiting_time", "unknown_rewards_08", "day_of_week", "display_order",
-                "unknown_rewards_17", "guild_level", "name", "event_period", "claim_period", "players",
+                "accept_condition", "user_connection_type", "rewards", "overlap_count",
+                "overlap_waiting_time", "day_of_week", "display_order",
+                "text_no", "guild_level", "name", "event_period", "claim_period", "players",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=0)),
@@ -136,9 +136,9 @@ def test_parse_reads_one_event() -> None:
         + struct.pack("<BI", 2, 2)
         + struct.pack("<IIQB", 1, 16001, 3, 0) + _str16("")
         + struct.pack("<IIQB", 2, 16080, 1, 2) + _str16("Note")
-        + struct.pack("<III", 1, 3600, 0)
+        + struct.pack("<Iq", 1, 3600)
         + bytes([1, 0, 0, 0, 0, 0, 1])
-        + struct.pack("<I4s", 9, bytes(4))
+        + struct.pack("<II", 9, 0)
         + struct.pack("<I3H", 3, 2, 3, 4)
     )
 

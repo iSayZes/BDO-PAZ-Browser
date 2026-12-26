@@ -61,7 +61,7 @@ CASE = HandlerCase(
                 "image_path",
                 "vary_sizes",
                 "unknown_10",
-                "unknown_64",
+                "text_no",
                 "item_name",
                 "category_name",
                 "average_size",
@@ -131,28 +131,29 @@ def _pstr(text: str) -> bytes:
     return struct.pack("<BI", 1, len(raw)) + raw
 
 
-def _layout_1_file(key: int, item_id: int) -> bytes:
-    """One 98-byte Layout 1 row: a u16 base_size and no unknown_10."""
+def _older_file(key: int, item_id: int, layout: int) -> bytes:
+    """One Layout 2 (98-byte) or Layout 1 (94-byte) row: a u16 base_size, no unknown_10, and text_no only in Layout 2."""
     head = struct.pack("<HIIBBHQIII", key, item_id, 0, 1, 3, 0, 0, 0, 0, 1)
-    row = head + _DICE.pack(1, 1, 0) * 5 + struct.pack("<I", 0)
+    row = head + _DICE.pack(1, 1, 0) * 5 + (struct.pack("<I", 0) if layout == 2 else b"")
     body = b"PABR" + struct.pack("<I", 1) + row
     strings = struct.pack("<I", 2) + _pstr("Desc") + _pstr("UI_Artwork/Encyclopedia/IC_08501.dds")
     return body + strings + struct.pack("<II", len(body), 0)
 
 
-def test_layout_1_reads_a_u16_base_size_and_no_unknown_10() -> None:
-    (record,) = parse_encyclopedia_records(_layout_1_file(_MUDSKIPPER_KEY, _MUDSKIPPER_ITEM))
+@pytest.mark.parametrize(("layout", "text_no"), [(2, 0), (1, None)])
+def test_the_older_layouts_read_a_u16_base_size_and_no_unknown_10(layout: int, text_no: int | None) -> None:
+    (record,) = parse_encyclopedia_records(_older_file(_MUDSKIPPER_KEY, _MUDSKIPPER_ITEM, layout))
 
     assert record["key"] == _MUDSKIPPER_KEY and record["item_id"] == _MUDSKIPPER_ITEM
     assert record["category"] == 1 and record["rareness"] == 3
-    assert record["unknown_10"] is None
+    assert record["unknown_10"] is None and record["text_no"] == text_no
     assert record["description_kr"] == "Desc"
     assert record["image_path"] == "ui_texture/ui_artwork/encyclopedia/ic_08501.dds"
     assert record["vary_sizes"][4] == {"count": 1, "sides": 1, "bonus": 0}
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+def test_client_1784_tries_layout_2_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 3: "):
         parse_encyclopedia_records(b"PABR" + struct.pack("<I", 1) + bytes(_ROW_SIZE + 1) + struct.pack("<II", 0, 0))

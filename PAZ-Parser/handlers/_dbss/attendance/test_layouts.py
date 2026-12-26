@@ -28,9 +28,9 @@ def _file(layout: int) -> bytes:
         + _str16("Expired") + _GAP
         + struct.pack("<BI", 0, 1)
         + reward
-        + struct.pack("<III", 1, 3600, 0)
+        + struct.pack("<Iq", 1, 3600)
         + bytes([1, 0, 0, 0, 0, 0, 1])
-        + struct.pack("<I4s", 9, bytes(4))
+        + struct.pack("<II", 9, 0)
         + guild_levels
     )
     return struct.pack("<I", 1) + row

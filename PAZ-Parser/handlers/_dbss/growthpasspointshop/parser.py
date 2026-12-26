@@ -1,9 +1,11 @@
 """`growthpasspointshop.dbss`: the Growth Pass point shop table.
 
-    u32 count | count x 28-byte record (u32 key | u32 key_dup | 5 x u32 unknown)
+    u32 count | count x 28-byte record
+    record: u32 key | u32 key_dup | u32 item_key | u32 item_count | u32 unknown_10
+            | u32 item_price | u32 family_purchase_count_limit
 
-Client 3473 ships the count `0` and no records; client 1784 holds 15 records
-(Layout 1). `growthpasspointshopoffset.dbss` holds bare u32-keyed index rows
+Clients 1717 to 3412 hold 15 records (Layout 1), client 3418 and later ship
+the count `0` and no records. `growthpasspointshopoffset.dbss` holds bare u32-keyed index rows
 that point just past each record's key. Layout in
 docs/file-formats/dbss/growthpasspointshop_dbss.md.
 """
@@ -19,10 +21,10 @@ FILE_NAME = "growthpasspointshop.dbss"
 OFFSET_FILE = "growthpasspointshopoffset.dbss"
 
 COUNT_SIZE = 4
-# u32 key | u32 key_dup | u32 unknown_08 | u32 unknown_0c | u32 unknown_10
-# | u32 unknown_14 | u32 unknown_18
 RECORD = struct.Struct("<7I")
-_FIELDS = ("key", "key_dup", "unknown_08", "unknown_0c", "unknown_10", "unknown_14", "unknown_18")
+_FIELDS = (
+    "key", "key_dup", "item_key", "item_count", "unknown_10", "item_price", "family_purchase_count_limit",
+)
 
 
 def parse_growthpasspointshop_records(data: bytes) -> list[dict]:

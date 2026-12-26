@@ -22,6 +22,18 @@ def _text(name: str, column: str) -> ValueField:
     return ValueField(f"{name}_ref", "I", text=TextRef(name, column))
 
 
+# The URLs of sha_weburl.bss. The source sheet has one CashShop column, stored three times.
+# Each older layout ends earlier in this list.
+_SHA_WEB_URL_FIELDS = (
+    _text("record_client", "recordClient"),
+    _text("event_banner", "eventBanner"),
+    _text("cash_shop", "cashShop"),
+    ValueField("cash_shop_ref_dup", "I"),
+    ValueField("cash_shop_ref_dup2", "I"),
+    _text("replay", "replay"),
+    _text("payment", "payment"),
+)
+
 # The row key of the two background music tables (bgmstate_bss.md, bgmstatesa_bss.md).
 _BGM_INDEX = ValueField("index", "H", "index")
 _BGM_EVENT_NAME = _text("event_name", "eventName")
@@ -115,14 +127,12 @@ CLIENT_TABLES: tuple[ValueTable, ...] = (
     _BGM_STATE_SA,
     ValueTable(
         "sha_weburl.bss",
-        (
-            _text("record_client", "recordClient"),
-            ValueField("unknown_08", "I"),
-            ValueField("unknown_0c", "I"),
-            _text("cash_shop", "cashShop"),
-            ValueField("unknown_14", "I"),
-            _text("replay", "replay"),
-            _text("payment", "payment"),
+        _SHA_WEB_URL_FIELDS,
+        clients=(ClientRange(1485),),
+        older_layouts=(
+            ValueTable("sha_weburl.bss", _SHA_WEB_URL_FIELDS[:6], clients=(ClientRange(1481, 1481),)),
+            ValueTable("sha_weburl.bss", _SHA_WEB_URL_FIELDS[:5], clients=(ClientRange(1358, 1474),)),
+            ValueTable("sha_weburl.bss", _SHA_WEB_URL_FIELDS[:1], clients=(ClientRange(1355, 1355),)),
         ),
     ),
     ValueTable(

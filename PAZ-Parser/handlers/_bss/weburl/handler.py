@@ -1,7 +1,7 @@
 """weburl.bss and weburlstaticstatusmanager.bss preview handler: one row per web address, with its insert points.
 
-The URL column shows the text with `<insert_type>` where the client fills in
-a value; which value each type is stays open (weburl_bss.md, Open Questions).
+The URL column shows the text with the source sheet's placeholder, such as
+`{userid}`, where the client fills in a value (weburl_bss.md, Insert Types).
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from _common.html import Column, e
 from _common.row_table import RowTableHandler
-from .parser import FILE_NAME, parse_weburl_records
+from .parser import FILE_NAME, insert_name, parse_weburl_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -19,8 +19,8 @@ _EMPTY = "-"
 
 
 def _inserts_text(inserts: list[dict]) -> str:
-    """Each insert point as `offset: type`, in file order."""
-    return ", ".join(f"{insert['insert_offset']}: {insert['insert_type']}" for insert in inserts)
+    """Each insert point as `offset: placeholder`, in file order."""
+    return ", ".join(f"{insert['insert_offset']}: {insert_name(insert['insert_type'])}" for insert in inserts)
 
 
 class WebUrlBssHandler(RowTableHandler):

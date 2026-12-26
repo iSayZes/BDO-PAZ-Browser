@@ -329,6 +329,7 @@
     "lobbyMode": "로비 모드",
     "gameCondition": "게임 상태",
     "recordClient": "기록 클라이언트 URL",
+    "eventBanner": "이벤트 배너 URL",
     "cashShop": "캐시샵 URL",
     "replay": "리플레이 URL",
     "payment": "결제 URL",

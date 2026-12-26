@@ -5,6 +5,8 @@
     "category": "Категория",
     "priceType": "Тип цены",
     "price": "Цена",
+    "productTag": "Метка",
+    "mainProduct": "Основной товар",
     "displayOrder": "Порядок показа",
     "offerGroup": "Группа предложения",
     "itemCount": "Предметов",

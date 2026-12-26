@@ -4,7 +4,15 @@
     "category": "Category",
     "position": "Position",
     "icon": "Icon",
-    "title": "Title"
+    "title": "Title",
+    "tag": "Tag",
+    "tagEnd": "Tag Ends"
+  },
+  "tags": {
+    "1": "New",
+    "2": "Hot",
+    "3": "Event",
+    "4": "Update"
   },
   "meta": {
     "count": "{count} menu entries"

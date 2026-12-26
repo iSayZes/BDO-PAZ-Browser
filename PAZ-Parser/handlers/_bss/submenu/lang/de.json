@@ -4,7 +4,15 @@
     "category": "Kategorie",
     "position": "Position",
     "icon": "Symbol",
-    "title": "Titel"
+    "title": "Titel",
+    "tag": "Markierung",
+    "tagEnd": "Markierung bis"
+  },
+  "tags": {
+    "1": "Neu",
+    "2": "Angesagt",
+    "3": "Event",
+    "4": "Update"
   },
   "meta": {
     "count": "{count} Menüeinträge"

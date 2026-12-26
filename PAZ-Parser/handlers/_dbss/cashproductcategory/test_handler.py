@@ -38,6 +38,8 @@ _OFFSET_ROW_SIZE = 10
 # CppEnums.CashProductCategory.eCashProductCategory_Normal: the "Function" tab,
 # UniqueNo 3 in the client 1784 CouponCategory_Table sheet.
 _NORMAL = 3
+# The `tag_order` of the ten Step Up categories on clients 2215 to 2487.
+_STEP_UP_TAG_ORDER = -99
 
 CASE = HandlerCase(
     handler_name=FILE_NAME,
@@ -136,8 +138,8 @@ def _str16(text: str) -> bytes:
 
 
 def _category(key: int, name: str, unique_no: int, children: bytes = b"", child_count: int = 0) -> bytes:
-    flags = struct.pack("<BBBBB3sII", 1, 2, 0, 1, 4, b"\0\0\0", unique_no, child_count)
-    return struct.pack("<H", key) + _str16(name) + flags + children + struct.pack("<HI", 0xFFFF, 0)
+    flags = struct.pack("<BBBBiII", 1, 2, 0, 1, _STEP_UP_TAG_ORDER, unique_no, child_count)
+    return struct.pack("<H", key) + _str16(name) + flags + children + struct.pack("<hI", -1, 0)
 
 
 def test_parse_walks_the_tree_depth_first() -> None:
@@ -150,4 +152,5 @@ def test_parse_walks_the_tree_depth_first() -> None:
     assert head["all_name_kr"] == "ALL"
     assert [(r["main_key"], r["middle_key"], r["small_key"]) for r in records] == [(9, None, None), (9, 2, None), (9, 2, 1)]
     assert [r["unique_no"] for r in records] == [10, 20, 30]
-    assert records[2]["tag_type"] == 1 and records[2]["tag_order"] == 4
+    assert (records[2]["tag_type"], records[2]["tag_order"]) == (1, _STEP_UP_TAG_ORDER)
+    assert (records[2]["highlight_category_key"], records[2]["text_no"]) == (-1, 0)

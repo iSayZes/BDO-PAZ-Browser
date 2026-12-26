@@ -329,6 +329,7 @@
     "lobbyMode": "Режим лобби",
     "gameCondition": "Состояние игры",
     "recordClient": "URL клиента записи",
+    "eventBanner": "URL ивент-баннера",
     "cashShop": "URL магазина",
     "replay": "URL повтора",
     "payment": "URL оплаты",

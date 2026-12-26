@@ -40,8 +40,8 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "index", "cash_coupon_category_main", "cash_coupon_category_middle", "cash_coupon_category_small",
-            "discount_start_period", "discount_end_period", "unknown_discount_end_period_00", "discount_steps",
-            "unknown_discount_end_period_a1", "max_discount_pearl", "event_type",
+            "discount_start_period", "discount_end_period", "sell_in_period", "discount_steps",
+            "discount_type", "max_discount_pearl", "event_type",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
         TargetTest(col="index", value=_EVENT_4, expected={"discount_start_period": "2021-07-21 09:00"}),

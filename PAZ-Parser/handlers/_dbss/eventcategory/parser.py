@@ -3,8 +3,8 @@
     u32 count | count x Row
     Row: u16 index | i16 cash_coupon_category_main | i16 cash_coupon_category_middle
          | i16 cash_coupon_category_small | str16 discount_start_period
-         | str16 discount_end_period | u8 unknown_discount_end_period_00
-         | 10 x (i64 discount_ceiling, i64 discount_price) | u8 unknown_discount_end_period_a1
+         | str16 discount_end_period | u8 sell_in_period
+         | 10 x (i64 discount_ceiling, i64 discount_price) | u8 discount_type
          | i64 max_discount_pearl | u8 event_type
 
 `eventcategoryoffset.dbss` (u32 count, then u16 index, offset and size per
@@ -37,9 +37,9 @@ def _read_row(reader: RecordReader) -> dict:
     key, category_main, category_middle, category_small = reader.unpack(_HEAD)
     start = reader.text(wide=True)
     end = reader.text(wide=True)
-    (unknown_discount_end_period_00,) = reader.unpack(_U8)
+    (sell_in_period,) = reader.unpack(_U8)
     steps = reader.unpack(_STEPS)
-    unknown_discount_end_period_a1, max_discount_pearl, event_type = reader.unpack(_TAIL)
+    discount_type, max_discount_pearl, event_type = reader.unpack(_TAIL)
     return {
         KEY_FIELD: key,
         "cash_coupon_category_main": category_main,
@@ -47,12 +47,12 @@ def _read_row(reader: RecordReader) -> dict:
         "cash_coupon_category_small": category_small,
         "discount_start_period": start,
         "discount_end_period": end,
-        "unknown_discount_end_period_00": unknown_discount_end_period_00,
+        "sell_in_period": sell_in_period,
         "discount_steps": [
             {"discount_ceiling": steps[i], "discount_price": steps[i + 1]}
             for i in range(0, len(steps), 2)
         ],
-        "unknown_discount_end_period_a1": unknown_discount_end_period_a1,
+        "discount_type": discount_type,
         "max_discount_pearl": max_discount_pearl,
         "event_type": event_type,
     }

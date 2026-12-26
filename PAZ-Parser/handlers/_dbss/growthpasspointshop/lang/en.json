@@ -6,7 +6,10 @@
   },
   "columns": {
     "key": "Key",
-    "keyDup": "Key Copy"
+    "item": "Item",
+    "itemCount": "Item Count",
+    "itemPrice": "Price",
+    "purchaseLimit": "Family Purchase Limit"
   },
   "meta": {
     "count": "{count} point shop records"

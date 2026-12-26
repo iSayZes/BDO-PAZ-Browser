@@ -6,7 +6,10 @@
   },
   "columns": {
     "key": "Schlüssel",
-    "keyDup": "Schlüssel-Kopie"
+    "item": "Gegenstand",
+    "itemCount": "Anzahl",
+    "itemPrice": "Preis",
+    "purchaseLimit": "Kauflimit (Familie)"
   },
   "meta": {
     "count": "{count} Growth-Pass-Punkteshop-Einträge"

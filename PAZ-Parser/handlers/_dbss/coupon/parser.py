@@ -1,7 +1,7 @@
 """`coupon.dbss`: the Pearl Shop discount coupons.
 
     u32 count | count x row
-    row: u16 coupon_key | u8 unknown_02 | u64 max_discount_pearl
+    row: u16 coupon_key | u8 coupon_type | u64 max_discount_pearl
          | u64 min_product_pearl | str16 name_kr | u32 expiration_days
          | u32 discount_rate | u64 discount_pearl | str16 icon_path
          | str16 category_expression_kr | u16 category_main
@@ -35,7 +35,7 @@ _CATEGORY = struct.Struct("<HHHI")
 
 
 def _read_row(reader: RecordReader) -> dict:
-    coupon_key, unknown_02, max_discount_pearl, min_product_pearl = reader.unpack(_HEAD)
+    coupon_key, coupon_type, max_discount_pearl, min_product_pearl = reader.unpack(_HEAD)
     name_kr = reader.text(wide=True)
     expiration_days, discount_rate, discount_pearl = reader.unpack(_DISCOUNT)
     icon_path = reader.text(wide=True)
@@ -43,7 +43,7 @@ def _read_row(reader: RecordReader) -> dict:
     category_main, category_middle, category_small, unknown_06 = reader.unpack(_CATEGORY)
     return {
         KEY_FIELD: coupon_key,
-        "unknown_02": unknown_02,
+        "coupon_type": coupon_type,
         "max_discount_pearl": max_discount_pearl,
         "min_product_pearl": min_product_pearl,
         "name_kr": name_kr,

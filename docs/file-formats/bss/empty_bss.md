@@ -44,7 +44,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                  | Bytes | Records        | Row bytes |
 | ------ | -------------- | ------------------------------------- | ----- | -------------- | --------- |
-| 1      | 1208 and later | `audiorenewal.bss`                    | 20    | 1 String Table | 4         |
+| 1      | 1327 and later | `audiorenewal.bss`                    | 20    | 1 String Table | 4         |
 | 1      | 1950 and later | `beginnerroadmaplinkurldata.bss`      | 20    | 1 String Table | 4         |
 | 1      | 1327 and later | `cashproduct_discountperiodcheck.bss` | 20    | 1 String Table | 4         |
 | 1      | 1774 and later | `commonskill.bss`                     | 20    | 1 String Table | 4         |

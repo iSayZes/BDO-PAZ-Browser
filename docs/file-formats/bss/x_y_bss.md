@@ -45,6 +45,7 @@ Every client the doc check read, and the layout its files fit.
 | 3561   | Layout 2             | `5abaed4b25fd`  |
 | 3537   | Layout 1             | `5abaed4b25fd`  |
 | 3483   | Layout 1             | `5abaed4b25fd`  |
+| 3482   | Layout 1             | `5abaed4b25fd`  |
 | 3474   | Layout 1             | `5abaed4b25fd`  |
 | 3473   | Layout 1             | `5abaed4b25fd`  |
 | 3464   | Layout 1             | `5abaed4b25fd`  |

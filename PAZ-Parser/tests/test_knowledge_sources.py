@@ -16,6 +16,8 @@ from tests.fixtures import load_binary_fixture
 # IDs no client has, so LOC never names them, loaded or not.
 _CARD = 9_000_001
 _OTHER_CARD = 9_000_002
+_UNNAMED_NPC = 9_000_003
+# A dialog key holds an NPC ID in 16 bits, so these can have a name. Their tests compare IDs only.
 _NPC = 65_001
 _OTHER_NPC = 65_002
 _KINDS = (
@@ -88,8 +90,8 @@ def test_givers_at_a_spot_are_the_npcs_that_stand_there() -> None:
         ("checkexplore(9000001, -1)", ((Condition("notExplored", "9000001"),),)),
         ("getItemCount(9000001,0) > 1;", ((Condition("items", "9000001", 2),),)),
         (
-            f"getintimacy(65001)>100;<or>getknowledge({_OTHER_CARD});",
-            ((Condition("amity", "65001", 100),), (Condition("learned", str(_OTHER_CARD)),)),
+            f"getintimacy({_UNNAMED_NPC})>100;<or>getknowledge({_OTHER_CARD});",
+            ((Condition("amity", str(_UNNAMED_NPC), 100),), (Condition("learned", str(_OTHER_CARD)),)),
         ),
         ("!checkFieldType(hadumField);", ((Condition("script", "!checkFieldType(hadumField)"),),)),
         ("getItemCount(9000001,0)<1;", ((Condition("script", "getItemCount(9000001,0)<1"),),)),

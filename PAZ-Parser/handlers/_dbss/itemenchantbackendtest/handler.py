@@ -7,9 +7,9 @@ from .parser import parse_itemenchantbackendtest_records
 
 
 class ItemEnchantBackendTestHandler(ItemEnchantHandler):
-    """The itemenchant.dbss view of the block fronts this file stores, without the crystal group."""
+    """The itemenchant.dbss view of the block fronts this file stores, without the fields after them."""
 
-    shows_crystal_group = False
+    has_back_part = False
 
     def companions(self, entry: PazEntry) -> list[str]:
         return []

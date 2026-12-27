@@ -9,6 +9,7 @@ from _common.buff import buff_label, buff_list_cell
 from _common.character import character_name
 from _common.character_group import character_group_cell, character_group_text
 from _common.duration import format_duration
+from _common.enum_name import enum_name
 from _common.html import Column, e, flag_cell, icon_cell, record_link, sort_keys, table
 from _common.item_grade import item_grade_tagged
 from _common.lang import handler_text, load_handler_strings
@@ -21,12 +22,14 @@ from _bss.jewelgroupstaticstatus.names import JewelGroup, jewel_groups
 from _bss.jewelgroupstaticstatus.parser import FILE_NAME as JEWEL_GROUP_FILE
 from _bss.lightstoneset.item_sets import item_set_ids, set_label_tagged
 from _dbss.customizeditem.parser import FILE_NAME as CUSTOMIZED_ITEM_FILE, KEY_FIELD as CUSTOMIZED_ITEM_KEY_FIELD
+from .connect_ui import CONNECT_UI_NAMES, NO_CONNECT_UI
 from .contents_event import (
     CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX,
     CONTENTS_EVENT_SOUL_COLLECT,
     NO_CONTENTS_EVENT,
     contents_event_text,
 )
+from .enchant_difficulty import ENCHANT_DIFFICULTY_NAMES, NO_ENCHANT_DIFFICULTY
 from .labels import binding_label, classes_label, crystal_group_label, trade_label
 from .parser import (
     parse_itemenchant_records,
@@ -41,6 +44,10 @@ from .weapon_types import weapon_type_names
 LANG_DIR = Path(__file__).parent / "lang"
 _OFFSET_FILE = "itemenchantoffset.dbss"
 _CRYSTAL_GROUP_SORT_KEY = "crystal_group_label"
+_ENCHANT_DIFFICULTY_SORT_KEY = "enchant_difficulty"
+_CONNECT_UI_SORT_KEY = "connect_ui"
+# The columns of fields stored after the Message Tail (`back_fields.py`).
+_BACK_PART_SORT_KEYS = (_CRYSTAL_GROUP_SORT_KEY, _ENCHANT_DIFFICULTY_SORT_KEY, _CONNECT_UI_SORT_KEY)
 
 # Item names are LOC type 0 keyed by item ID.
 _LOC_TYPE_ITEM = 0
@@ -89,6 +96,27 @@ def _contents_event_fields(record: dict) -> dict:
         "contents_event_param1": param1 or None,
         "contents_event_param2": record["contents_event_param2"] or None,
         "contents_event_param1_text": character_group_text(param1) if is_soul_collector else "",
+    }
+
+
+def _enum_text(names: tuple[str, ...], value: int) -> str:
+    """`4 DyePalette`, or the bare value outside the enum."""
+    name = enum_name(names, value)
+    return name if name == str(value) else f"{value} {name}"
+
+
+def _back_part_fields(record: dict) -> dict:
+    """The enhancement difficulty and the window the item opens, with their client names.
+
+    None for "no difficulty" and "no window" so they sort last and export empty.
+    """
+    difficulty, connect_ui = record["enchant_difficulty"], record["connect_ui"]
+    has_difficulty, has_window = difficulty != NO_ENCHANT_DIFFICULTY, connect_ui != NO_CONNECT_UI
+    return {
+        "enchant_difficulty": difficulty if has_difficulty else None,
+        "enchant_difficulty_text": _enum_text(ENCHANT_DIFFICULTY_NAMES, difficulty) if has_difficulty else "",
+        "connect_ui": connect_ui if has_window else None,
+        "connect_ui_text": _enum_text(CONNECT_UI_NAMES, connect_ui) if has_window else "",
     }
 
 
@@ -198,11 +226,12 @@ class ItemEnchantHandler(PreviewHandler):
     """One row per item, from its level-0 block.
 
     `itemenchantbackendtest.dbss` stores the same blocks up to Message Tail
-    `+0x2B`, without the crystal group at their end: its handler subclasses
-    this one with `shows_crystal_group` off and its own `parsed_records`.
+    `+0x2B`, without the fields after it (`back_fields.py`) and the crystal
+    group: its handler subclasses this one with `has_back_part` off and its own
+    `parsed_records`.
     """
 
-    shows_crystal_group = True
+    has_back_part = True
 
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, LANG_DIR)["columns"]
@@ -214,6 +243,8 @@ class ItemEnchantHandler(PreviewHandler):
             Column(cols["maxLevel"], "num", sort_key="max_enchant_level"),
             Column(cols["enchantKey"], "num", sort_key="enchant_key"),
             Column(cols["enhancementType"], "num", sort_key="enhancement_type"),
+            # Sorts by the number; the cell adds the CppEnums.EnchantDifficulty name.
+            Column(cols["enchantDifficulty"], sort_key=_ENCHANT_DIFFICULTY_SORT_KEY),
             Column(cols["slot"], sort_key="slot"),
             Column(cols["weaponType"], sort_key="weapon_type"),
             Column(cols["crystalGroup"], sort_key=_CRYSTAL_GROUP_SORT_KEY),
@@ -229,6 +260,7 @@ class ItemEnchantHandler(PreviewHandler):
             Column(cols["timeLimit"], "num", sort_key="expiration_minutes"),
             Column(cols["buyPrice"], "num", sort_key="buy_price"),
             Column(cols["sellPrice"], "num", sort_key="sell_price"),
+            Column(cols["repairPrice"], "num", sort_key="repair_price"),
             Column(cols["marketable"], sort_key="marketable"),
             Column(cols["familyInventory"], sort_key="family_inventory"),
             Column(cols["trade"], sort_key="trade"),
@@ -239,12 +271,14 @@ class ItemEnchantHandler(PreviewHandler):
             Column(cols["contentsEvent"], sort_key="contents_event_type"),
             Column(cols["eventParam1"], sort_key="contents_event_param1"),
             Column(cols["eventParam2"], "num", sort_key="contents_event_param2"),
+            # Sorts by the number; the cell adds the eConnectUiType name.
+            Column(cols["opensWindow"], sort_key=_CONNECT_UI_SORT_KEY),
             Column(cols["buffs"], sort_key="buff_count"),
             Column(cols["lightstoneSets"], sort_key="lightstone_set_count"),
         ]
-        if self.shows_crystal_group:
+        if self.has_back_part:
             return columns
-        return [column for column in columns if column.sort_key != _CRYSTAL_GROUP_SORT_KEY]
+        return [column for column in columns if column.sort_key not in _BACK_PART_SORT_KEYS]
 
     def sortable_fields(self) -> tuple[str, ...]:
         return sort_keys(self._columns())
@@ -272,7 +306,7 @@ class ItemEnchantHandler(PreviewHandler):
         classes = {mask: classes_label(mask, values) for mask in {record["class_mask"] for record in records}}
         slots = {slot: slot_label(slot) for slot in {record["equip_slot"] for record in records}}
         weapon_types = weapon_type_names(records)
-        groups = jewel_groups(companions.get(JEWEL_GROUP_FILE)) if self.shows_crystal_group else {}
+        groups = jewel_groups(companions.get(JEWEL_GROUP_FILE)) if self.has_back_part else {}
         return [
             {
                 **_with_links(
@@ -282,20 +316,22 @@ class ItemEnchantHandler(PreviewHandler):
                     _slot_text(record, slots),
                     weapon_types.get(record["equip_type"], ""),
                 ),
-                **self._crystal_group_fields(record, groups, values),
+                **self._back_part_values(record, groups, values),
             }
             for record in records
         ]
 
-    def _crystal_group_fields(self, record: dict, groups: dict[int, JewelGroup], values: dict[str, str]) -> dict:
-        if not self.shows_crystal_group:
+    def _back_part_values(self, record: dict, groups: dict[int, JewelGroup], values: dict[str, str]) -> dict:
+        if not self.has_back_part:
             return {}
-        return {"crystal_group_label": crystal_group_label(record["crystal_group"], groups, values)}
+        return {
+            **_back_part_fields(record),
+            "crystal_group_label": crystal_group_label(record["crystal_group"], groups, values),
+        }
 
-    def _crystal_group_cells(self, record: dict) -> list[str]:
-        if not self.shows_crystal_group:
-            return []
-        return [e(record["crystal_group_label"] or _EMPTY)]
+    def _back_part_cells(self, record: dict, field: str) -> list[str]:
+        """The cell of a text field after the Message Tail, in a list that is empty without that part."""
+        return [e(record[field] or _EMPTY)] if self.has_back_part else []
 
     def render_records_page(
         self,
@@ -321,9 +357,10 @@ class ItemEnchantHandler(PreviewHandler):
                 e(record["max_enchant_level"]),
                 _optional_cell(record["enchant_key"]),
                 _optional_cell(record["enhancement_type"]),
+                *self._back_part_cells(record, "enchant_difficulty_text"),
                 e(record["slot"] or _EMPTY),
                 e(record["weapon_type"] or _EMPTY),
-                *self._crystal_group_cells(record),
+                *self._back_part_cells(record, "crystal_group_label"),
                 _level_cell(record),
                 e(record["classes"] or _EMPTY),
                 e(record["binding"] or _EMPTY),
@@ -335,6 +372,7 @@ class ItemEnchantHandler(PreviewHandler):
                 e(record["time_limit"] or _EMPTY),
                 e(f"{record['buy_price']:,}"),
                 e(f"{record['sell_price']:,}"),
+                e(f"{record['repair_price']:,}"),
                 flag_cell(record["marketable"]),
                 flag_cell(record["family_inventory"]),
                 e(record["trade"] or _EMPTY),
@@ -344,6 +382,7 @@ class ItemEnchantHandler(PreviewHandler):
                 e(record["contents_event"] or _EMPTY),
                 _contents_event_param1_cell(record),
                 _optional_cell(record["contents_event_param2"]),
+                *self._back_part_cells(record, "connect_ui_text"),
                 buff_list_cell(record["buff_ids"], _LIST_PREVIEW_ITEMS) or _EMPTY,
                 pa_list_cell(record[pa_key("lightstone_sets")], _LIST_PREVIEW_ITEMS),
             ]

@@ -7,6 +7,7 @@
     "maxLevel": "Höchststufe",
     "enchantKey": "Verstärkungsschlüssel",
     "enhancementType": "Verstärkungstyp",
+    "enchantDifficulty": "Verstärkungsschwierigkeit",
     "slot": "Ausrüstungsplatz",
     "weaponType": "Waffentyp",
     "crystalGroup": "Kristall-Gruppe",
@@ -21,6 +22,7 @@
     "timeLimit": "Zeitlimit",
     "buyPrice": "Kaufpreis",
     "sellPrice": "Verkaufspreis",
+    "repairPrice": "Reparaturpreis",
     "marketable": "Marktfähig",
     "familyInventory": "Familieninventar",
     "trade": "Handel",
@@ -30,6 +32,7 @@
     "contentsEvent": "Verwendungsereignis",
     "eventParam1": "Ereignisparameter 1",
     "eventParam2": "Ereignisparameter 2",
+    "opensWindow": "Öffnet Fenster",
     "buffs": "Buffs",
     "lightstoneSets": "Lichtstein-Kombinationen"
   },

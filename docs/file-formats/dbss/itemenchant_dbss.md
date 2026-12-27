@@ -1144,7 +1144,7 @@ string" offsets of the Notes and Field Names.
 | ------- | --------------- | ------------------------ | ----- |
 | `+0x00` | u16             | unknown_00               | `itemenchantbackend.dbss` `unknown_d6` |
 | `+0x02` | bytes[7]        | unknown_02               | `itemenchantbackend.dbss` `unknown_d8` |
-| `+0x09` | u8              | enchant_difficulty       | |
+| `+0x09` | u8              | enchant_difficulty       | `0` none, `1` Easy, `2` Normal, `3` Hard, `4` NotExtractHard, see Enchant Difficulty in [`itemenchantbackend_dbss.md`](itemenchantbackend_dbss.md#enchant-difficulty) |
 | `+0x0A` | u8              | expiration_period_type   | |
 | `+0x0B` | i32             | expiration_period_param1 | |
 | `+0x0F` | i64             | expiration_period_param2 | |

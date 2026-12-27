@@ -7,6 +7,7 @@
     "maxLevel": "Max Level",
     "enchantKey": "Enchant Key",
     "enhancementType": "Enhancement Type",
+    "enchantDifficulty": "Enchant Difficulty",
     "slot": "Slot",
     "weaponType": "Weapon Type",
     "crystalGroup": "Crystal Group",
@@ -21,6 +22,7 @@
     "timeLimit": "Time Limit",
     "buyPrice": "Buy Price",
     "sellPrice": "Sell Price",
+    "repairPrice": "Repair Price",
     "marketable": "Marketable",
     "familyInventory": "Family Inventory",
     "trade": "Trade",
@@ -30,6 +32,7 @@
     "contentsEvent": "Use Event",
     "eventParam1": "Event Param 1",
     "eventParam2": "Event Param 2",
+    "opensWindow": "Opens Window",
     "buffs": "Buffs",
     "lightstoneSets": "Lightstone Sets"
   },

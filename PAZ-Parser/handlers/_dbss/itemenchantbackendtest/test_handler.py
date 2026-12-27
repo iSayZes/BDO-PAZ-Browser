@@ -15,6 +15,7 @@ from bdo_preview import get_handler
 from tests.empty_cells import assert_empty_cells_sort_last
 from tests.itemenchant_split import SplitFiles, split_files
 
+from _dbss.itemenchant.back_fields import BACK_FIELD_NAMES
 from _dbss.itemenchant.parser import parse_itemenchant_records
 from .parser import FILE_NAME, front_block_rows, parse_itemenchantbackendtest_records
 
@@ -30,7 +31,7 @@ _MARNIS_STONE_BASHIM = 40351
 _ITEMS = (_KZARKA_GAUNTLET, _OQUILLA_SAIL_BALANCE, _ANCIENT_SPIRIT_VIPER, _BALACS_LUNCHBOX, _MARNIS_STONE_BASHIM)
 _PEN = 20
 # Fields of the part of the block this file leaves out.
-_BACK_FIELDS = ("crystal_group", "second_string", "block_size")
+_BACK_FIELDS = (*BACK_FIELD_NAMES, "crystal_group", "second_string", "block_size")
 _ENTRY = PazEntry("", f"gamecommondata/binary/{FILE_NAME}", 0, 0, 0, 0, 0)
 
 
@@ -68,11 +69,11 @@ def test_walk_fails_when_the_blocks_do_not_end_at_the_file_end(files: SplitFiles
         front_block_rows(data)
 
 
-def test_view_is_the_itemenchant_view_without_the_crystal_group(files: SplitFiles) -> None:
+def test_view_is_the_itemenchant_view_without_the_back_part(files: SplitFiles) -> None:
     handler = get_handler(FILE_NAME, ".dbss")
     records = handler.get_records(files.front, _ENTRY, {})
 
     assert handler.companions(_ENTRY) == []
-    assert "crystal_group_label" not in handler.sortable_fields()
+    assert not {"crystal_group_label", "enchant_difficulty", "connect_ui"} & set(handler.sortable_fields())
     assert {record["item_id"] for record in records} == set(_ITEMS)
     assert_empty_cells_sort_last(handler, records)

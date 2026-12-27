@@ -782,9 +782,22 @@ The item tooltip (`Panel_Tooltip_Item_ShowInfo` in
 `itemSSW:get():getEnchantDifficulty()` and shows a difficulty line when the
 value is above `__eEnchantDifficulty_None`: Easy, Normal, or Hard for both
 `__eEnchantDifficulty_Hard` and `__eEnchantDifficulty_NotExtractHard`. The
-Lua does not give the numbers of these constants (an Open Question of the
-script doc), so the Block table gives the stored values only. Kzarka
-Gauntlet stores `3`.
+older `CppEnums.EnchantDifficulty` in `global_define_cpp_enum.luac` numbers
+the first four, on client 3561 too, and `NotExtractHard` is the only name left
+for the only other value items store. The `ExtractBlackStone` sheet names `1` to
+`3` the same way ([Difficulties](../bss/extractblackstone_bss.md#difficulties)).
+Counts of client 3561:
+
+| Value | Name             | Base items | Example               |
+| ----: | ---------------- | ---------: | --------------------- |
+| 0     | `None`           | 65,440     | Caphras Stone         |
+| 1     | `Easy`           | 5          | Forest Key            |
+| 2     | `Normal`         | 2,188      |                       |
+| 3     | `Hard`           | 3,672      | Kzarka Gauntlet       |
+| 4     | `NotExtractHard` | 595        | Blackstar Sacramentum |
+
+The tooltip of client 3561 words the line as "Enhancement Type: Flexible" for
+Easy and Normal and "Enhancement Type: Fixed" for the two Hard ones.
 
 ## Notes
 

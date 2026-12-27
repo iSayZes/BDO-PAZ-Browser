@@ -19,7 +19,8 @@ enhancement and extraction lines. Its `source` is
 
 `__eEnchantDifficulty_None`, `_Easy`, `_Normal`, `_Hard` and
 `_NotExtractHard` are client constants the Lua compares against but does
-not define.
+not define. Their numbers are `0` to `4` in that order, see Enchant Difficulty
+in [`itemenchantbackend.dbss`](../dbss/itemenchantbackend_dbss.md#enchant-difficulty).
 
 ## Versions
 
@@ -27,8 +28,4 @@ Checked on client 3482 only.
 
 ## Open Questions
 
-### The Numbers of the Difficulty Constants
-
-The script never gives the values of the five `__eEnchantDifficulty_*`
-constants, so which stored value (`1` to `4`) reads as Easy, Normal or Hard
-is open.
+None.

@@ -16,11 +16,12 @@ from .contents_event import (
     NO_CONTENTS_EVENT,
     no_contents_event_of,
 )
+from .back_fields import back_fields
 from .class_array_block import ArrayBlock, array_mesh_keys, array_skill_keys, read_block
 from .class_list_block import (
     BlockStrings,
     HeaderBases,
-    acquire_action,
+    back_parts,
     class_skills_at,
     header_bases,
     messages_end,
@@ -94,6 +95,9 @@ _MAX_LEVEL = 0x65
 # option of its itemsubgroup.dbss entry.
 _PRICES = 0x6E
 _PRICES_STRUCT = struct.Struct("<qq")
+# What repairing the item costs (i64).
+_REPAIR_PRICE = 0x7E
+_REPAIR_PRICE_STRUCT = struct.Struct("<q")
 # What using the item does, a `CppEnums.ContentsEventType` (u16,
 # `contents_event.py`), then its parameters (`BlockShape.event_param`).
 _CONTENTS_EVENT_TYPE = 0x86
@@ -224,6 +228,7 @@ def _header_fields(data: bytes, start: int, shape: BlockShape) -> dict:
         "weight": _WEIGHT_STRUCT.unpack_from(data, mid + _WEIGHT)[0],
         "buy_price": buy_price,
         "sell_price": sell_price,
+        "repair_price": _REPAIR_PRICE_STRUCT.unpack_from(data, bases.levels + _REPAIR_PRICE)[0],
         "is_cash": bool(data[bases.flags + _IS_CASH]),
         "guild_stock_level": data[bases.guild + _GUILD_STOCK_LEVEL],
         "class_mask": u64(data, mid + _CLASS_MASK),
@@ -395,6 +400,7 @@ def _array_block_records(data: bytes, offset_rows: list[dict], layout: FileLayou
             "icon_path": _icon_path(block.icon),
             **block.header,
             **block.after_icon,
+            **block.back,
             # Clients up to 1826 store no crystal group (itemenchant_dbss.md, Class Array Field Matches).
             "crystal_group": None,
             "second_string": block.second_string,
@@ -421,11 +427,13 @@ def parse_itemenchant_records(data: bytes, offset_data: bytes) -> list[dict]:
     records: list[dict] = []
     for row, fields, strings in base_records(data, offset_rows, _FILE_NAME, layout.shape):
         end = row["data_offset"] + row["data_size"]
+        parts = back_parts(data, strings.icon_end, end, layout.shape)
         records.append({
             **fields,
+            **back_fields(data, parts, layout.shape),
             # None sorts last and exports empty.
             "crystal_group": _crystal_group(data, end, layout.shape),
-            "second_string": acquire_action(data, strings.icon_end, end, layout.shape),
+            "second_string": parts.acquire_action,
             "block_size": row["data_size"],
         })
 

@@ -8,6 +8,7 @@ import pytest
 
 from bdo_preview import set_handler_client
 from _dbss.itemenchantbackendtest.parser import LAYOUTS as FRONT_LAYOUTS, parse_itemenchantbackendtest_records
+from .back_fields import BACK_FIELD_NAMES
 from .class_array_block import read_block
 from .class_array_shapes import SHAPE_1096, SHAPE_1118, SHAPE_1192, SHAPE_1754, ArrayShape
 from .class_list_block import check_block, front_end
@@ -64,7 +65,38 @@ _SALE_FIELDS = {
     "is_cash": True,
     "guild_stock_level": 6,
     "is_removable": True,
+    "repair_price": 100_000,
 }
+# The fields the newer blocks store after their Message Tail, with values that do not repeat.
+_BACK_FIELDS = {
+    "item_access_level": 10,
+    "repair_time": 4_500_000,
+    "maxest_percent_for_item_market": 150_000,
+    "minest_percent_for_item_market": 700_000,
+    "base_price_for_item_market": 6_000_000_000,
+    "max_register_count_for_item_market": 500,
+    "jewel_equip_type": 18,
+    "jewel_color_type": 6,
+    "jewel_demolition_rate": 900_000,
+    "collect_tool_type": 11,
+    "collect_time": 9_000,
+    "need_contribute": 50,
+    "target_type": 1,
+    "enchant_difficulty": 3,
+    "expiration_period_type": 2,
+    "expiration_period_param1": -1,
+    "expiration_period_param2": 86_400_000,
+    "connect_ui": 4,
+    "market_filter_1": 8,
+    "market_filter_2": 5,
+    "item_properties": 155,
+    "fairy_feed_key": 7,
+    "restore_type": 9,
+}
+
+
+def _back(*fields: str) -> tuple[int, ...]:
+    return tuple(_BACK_FIELDS[field] for field in fields)
 
 
 def _str16(text: str) -> bytes:
@@ -81,6 +113,13 @@ def _packed(size: int, *fields: tuple[int, str, tuple[int, ...]]) -> bytes:
     for offset, layout, values in fields:
         struct.pack_into(f"<{layout}", part, offset, *values)
     return bytes(part)
+
+
+_ITEM_MARKET = _back(
+    "maxest_percent_for_item_market", "minest_percent_for_item_market",
+    "base_price_for_item_market", "max_register_count_for_item_market",
+)
+_EXPIRATION_PERIOD = _back("expiration_period_type", "expiration_period_param1", "expiration_period_param2")
 
 
 def _array_header(key: int, shape: ArrayShape) -> bytes:
@@ -106,7 +145,10 @@ def _array_header(key: int, shape: ArrayShape) -> bytes:
         0x7A,
         (0x00, "II", (0, 0x7FFF_FFFF)),  # required_level, max_level
         (0x0D, "B", (1,)),  # is_removable
+        (0x0E, "B", _back("item_access_level")),
         (0x0F, "qq", (_SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"])),
+        (0x37, "qq", (_SALE_FIELDS["repair_price"], _BACK_FIELDS["repair_time"])),
+        (0x67, "iiqH", _ITEM_MARKET),
     )
     return front + masks + bytes(shape.mask_padding) + limits
 
@@ -114,9 +156,13 @@ def _array_header(key: int, shape: ArrayShape) -> bytes:
 def _array_event_part(shape: ArrayShape, event: int) -> bytes:
     part = _packed(
         0x47,
+        (0x00, "BBi", _back("jewel_equip_type", "jewel_color_type", "jewel_demolition_rate")),
         (0x0A, "Hii", (event, _CUSTOMIZED_ITEM, 0)),
+        (0x19, "Bq", _back("collect_tool_type", "collect_time")),
+        (0x29, "h", _back("need_contribute")),
         (0x2D, "B", (1,)),  # is_cash
         (0x32, "B", (_SALE_FIELDS["guild_stock_level"],)),
+        (0x36, "B", _back("target_type")),
         (0x38, "H", (_CHARACTER,)),
     )
     if not shape.has_unknown_a5:
@@ -150,7 +196,16 @@ def _array_block(
     event: int = CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX,
 ) -> bytes:
     """A block of a client up to 1784 with an entry in most of its lists, so the walk has to skip them."""
-    market = _packed(0x46, (0x22, "B", (1,)), (0x31, "H", (32_767,)))  # personal_trade, no durability
+    market = _packed(
+        0x46,
+        (0x10, "B", _back("enchant_difficulty")),
+        (0x22, "B", (1,)),  # personal_trade
+        (0x24, "Biq", _EXPIRATION_PERIOD),
+        (0x31, "H", (32_767,)),  # no durability
+        (0x34, "i", _back("connect_ui")),
+        (0x3A, "BB", _back("market_filter_1", "market_filter_2")),
+        (0x40, "B", _back("item_properties")),
+    )
     texts = (
         b"".join(_str8(text) if at in (2, 5) else _str16(text) for at, text in enumerate(_TEXTS))
         if shape.has_inline_texts
@@ -159,6 +214,7 @@ def _array_block(
     tail = bytearray(shape.tail_size)
     if shape.family_inventory_at is not None:
         tail[shape.family_inventory_at] = 2  # Family Inventory allowed
+        tail[shape.family_inventory_at + 1] = _BACK_FIELDS["restore_type"]
     return b"".join((
         _array_header(key, shape), struct.pack("<Q", 1), bytes(16),
         _array_event_part(shape, event), struct.pack("<Q", 0),
@@ -168,7 +224,7 @@ def _array_block(
         struct.pack("<II", 1, 0x6016CFF7), bytes(2),
         struct.pack("<II", 1, 5131) if shape.has_fifth_list else struct.pack("<I", 5131),
         struct.pack("<QH", 1, 0),
-        _packed(0x1B, (0x09, "I", (_ENCHANT_KEY,))),
+        _packed(0x1B, (0x09, "I", (_ENCHANT_KEY,)), (0x19, "H", _back("fairy_feed_key"))),
         texts, b"\x01", struct.pack("<I", 1), bytes(shape.tail_entry_size), tail,
         struct.pack("<IH", 1, 0) if shape.has_end_list else b"", b"\x00" if shape.has_end_byte else b"",
     ))
@@ -215,7 +271,7 @@ def _shaped_header(key: int, shape: BlockShape, equip_slot: int, character: int,
     limits = _packed(
         0x27,  # from +0x61
         (0x00, "II", (0, 0x7FFF_FFFF)),  # required_level, max_level
-        (0x0D, "qq", (_SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"])),
+        (0x0D, "qqq", (_SALE_FIELDS["buy_price"], _SALE_FIELDS["sell_price"], _SALE_FIELDS["repair_price"])),
         (0x25, "H", (NO_CONTENTS_EVENT,)),
     )
     params = shape.event_param.pack(_CUSTOMIZED_ITEM) + shape.event_param.pack(0) * 2
@@ -248,21 +304,56 @@ def _message_tail(shape: BlockShape) -> bytes:
     return bytes(tail)
 
 
+def _price_part(shape: BlockShape) -> bytes:
+    return _packed(
+        shape.price_part,
+        (0x00, "B", _back("item_access_level")),
+        (0x19, "q", _back("repair_time")),
+        (0x41, "iiqH", _ITEM_MARKET),
+    )
+
+
+def _jewel_part(shape: BlockShape) -> bytes:
+    # The documented offsets, by the size of the part.
+    collect, contribute, target = {32: (0x06, 0x13, 0x17), 36: (0x06, 0x14, 0x1A), 40: (0x0A, 0x18, 0x1E)}[shape.jewel_part]
+    return _packed(
+        shape.jewel_part,
+        (0x00, "BBi", _back("jewel_equip_type", "jewel_color_type", "jewel_demolition_rate")),
+        (collect, "Bq", _back("collect_tool_type", "collect_time")),
+        (contribute, "h", _back("need_contribute")),
+        (target, "B", _back("target_type")),
+    )
+
+
+def _window_part(shape: BlockShape) -> bytes:
+    difficulty, period = (0x09, 0x0A) if shape.window_part == 35 else (0x0C, 0x0F)
+    return _packed(
+        shape.window_part,
+        (difficulty, "B", _back("enchant_difficulty")),
+        (period, "Biq", _EXPIRATION_PERIOD),
+        (period + 0x0D, "i", _back("connect_ui")),
+        (period + 0x11, "BB", _back("market_filter_1", "market_filter_2")),
+        (period + 0x17, "B", _back("item_properties")),
+    )
+
+
 def _shaped_back(shape: BlockShape) -> bytes:
     """Everything after the icon, with an entry in most lists so the walk has to skip them."""
     # The one ASCII text is `second_string`, the others are read past.
     late = b"".join(_str16("설명") if is_wide else _str8(_SECOND_STRING) for is_wide in shape.texts.late)
+    fairy = _packed(shape.fairy_part, ({14: 0x0C, 15: 0x0D, 23: 0x15}[shape.fairy_part], "H", _back("fairy_feed_key")))
+    restore = _packed(shape.restore_part, ({1: 0x00, 5: 0x03, 6: 0x04}[shape.restore_part], "B", _back("restore_type")))
     end = bytearray(shape.end_part)
     if shape.crystal_group_from_end is not None:
         struct.pack_into("<H", end, shape.end_part - shape.crystal_group_from_end, _CRYSTAL_GROUP)
     return b"".join((
         _packed(shape.icon_tail, (0x00, "B", (1,)), (0x0D, "B", (2,))),  # marketable, family_inventory
-        _str16("메시지") * shape.texts.message_count, _message_tail(shape), bytes(shape.price_part),
-        struct.pack("<Q", 1), bytes(16 + shape.jewel_part),
+        _str16("메시지") * shape.texts.message_count, _message_tail(shape), _price_part(shape),
+        struct.pack("<Q", 1), bytes(16), _jewel_part(shape),
         struct.pack("<Q", 1) + bytes(16) if shape.has_wide_popup_items else struct.pack("<I", 1) + bytes(12), bytes(8),
-        struct.pack("<Q", 2), bytes(2 * shape.character_entry + shape.window_part),
-        struct.pack("<I", 1), bytes(4 + shape.fairy_part), late,
-        struct.pack("<I", 1), bytes(4 + shape.restore_part), struct.pack("<I", 1), bytes(2), end,
+        struct.pack("<Q", 2), bytes(2 * shape.character_entry), _window_part(shape),
+        struct.pack("<I", 1), bytes(4), fairy, late,
+        struct.pack("<I", 1), bytes(4), restore, struct.pack("<I", 1), bytes(2), end,
     ))
 
 
@@ -387,6 +478,7 @@ def test_every_newer_layout_reads_the_same_item(client: int, shape: BlockShape) 
 
     (item,) = parse_itemenchant_records(*files)
     assert {field: item[field] for field in _SALE_FIELDS} == _SALE_FIELDS
+    assert {field: item[field] for field in BACK_FIELD_NAMES} == _BACK_FIELDS
     assert (item["name_kr"], item["second_string"], item["enchant_key"]) == (_NAME, _SECOND_STRING, _ENCHANT_KEY)
     assert (item["equip_slot"], item["contents_event_type"]) == (NO_SLOT, NO_CONTENTS_EVENT)
     assert (item["class_mask"], item["servant_kinds"], item["skill_keys"]) == (_SKILL_CLASS_MASK, 1 << 1, [_SKILL_KEY])
@@ -456,6 +548,8 @@ def test_every_older_layout_reads_the_same_item(client: int, shape: ArrayShape) 
 
     (item,) = parse_itemenchant_records(*files)
     assert {field: item[field] for field in _SALE_FIELDS} == _SALE_FIELDS
+    restore_type = _BACK_FIELDS["restore_type"] if shape.family_inventory_at is not None else None
+    assert {field: item[field] for field in BACK_FIELD_NAMES} == {**_BACK_FIELDS, "restore_type": restore_type}
     assert (item["name_kr"], item["second_string"], item["enchant_key"]) == (_NAME, _SECOND_STRING, _ENCHANT_KEY)
     assert (item["class_mask"], item["servant_kinds"], item["skill_keys"]) == (_SKILL_CLASS_MASK, 1 << 1, [_SKILL_KEY])
     assert (item["contents_event_param1"], item["character_id"]) == (_CUSTOMIZED_ITEM, _CHARACTER)

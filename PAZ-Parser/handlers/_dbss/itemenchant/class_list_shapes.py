@@ -26,7 +26,7 @@ _TAIL_WITH_ENHANCEMENT_TYPE = 0x11
 class TextOrder:
     """The texts after the icon: those before the Message Tail and those after the lists.
 
-    `late` has one entry per text, True for UTF-16 and False for ASCII (`acquire_action`).
+    `late` has one entry per text, True for UTF-16 and False for ASCII (`back_parts`).
     """
 
     message_count: int
@@ -78,8 +78,15 @@ class BlockShape:
     character_entry: int = 4
     window_part: int = 35
     fairy_part: int = 14
+    # Where the named fields of those parts are, each counted from the start of its part (`back_fields.py`).
+    collect_tool_type_at: int = 0x06
+    need_contribute_at: int = 0x13
+    target_type_at: int = 0x17
+    enchant_difficulty_at: int = 0x09
+    expiration_period_at: int = 0x0A
     # After the last text: the bytes between the two lists, and those up to the block end.
     restore_part: int = 1
+    restore_type_at: int = 0x00
     end_part: int = 16
     # The crystal group counted from the block end, None when it is not stored.
     crystal_group_from_end: int | None = 2
@@ -103,7 +110,8 @@ SHAPE_3426 = replace(SHAPE_3435, message_tail=0x2E, life_restrict_type_at=0x2D, 
 SHAPE_3412 = replace(SHAPE_3426, message_tail=0x29, life_equip_type_at=None, life_restrict_type_at=None)
 SHAPE_3402 = replace(
     SHAPE_3412, message_tail=0x14, slot_gap=3, jewel_part=36, window_part=41, fairy_part=15,
-    restore_part=5, end_part=18,
+    restore_part=5, end_part=18, need_contribute_at=0x14, target_type_at=0x1A,
+    enchant_difficulty_at=0x0C, expiration_period_at=0x0F, restore_type_at=0x03,
 )
 SHAPE_3396 = replace(SHAPE_3402, message_tail=0x12, end_part=20, crystal_group_from_end=4)
 SHAPE_3387 = replace(SHAPE_3396, message_tail=0x11, slot_gap=4, price_part=108)
@@ -114,10 +122,13 @@ SHAPE_3037 = replace(SHAPE_3177, has_wide_popup_items=True)
 SHAPE_2900 = replace(SHAPE_3037, icon_tail=17)
 SHAPE_2601 = replace(SHAPE_2900, window_part=43)
 SHAPE_2498 = replace(SHAPE_2601, slot_count=45)
-SHAPE_2444 = replace(SHAPE_2498, restore_part=6)
+SHAPE_2444 = replace(SHAPE_2498, restore_part=6, restore_type_at=0x04)
 SHAPE_2302 = replace(SHAPE_2444, message_tail=0x09)
 SHAPE_2259 = replace(SHAPE_2302, slot_count=34)
-SHAPE_2218 = replace(SHAPE_2259, icon_tail=21, slot_gap=5, jewel_part=40, end_part=19, crystal_group_from_end=3)
+SHAPE_2218 = replace(
+    SHAPE_2259, icon_tail=21, slot_gap=5, jewel_part=40, end_part=19, crystal_group_from_end=3,
+    collect_tool_type_at=0x0A, need_contribute_at=0x18, target_type_at=0x1E,
+)
 SHAPE_2196 = replace(SHAPE_2218, message_tail=0x08)
 SHAPE_2189 = replace(SHAPE_2196, class_arrays=replace(SHAPE_1754, has_second_skill_keys=True))
 SHAPE_2151 = replace(SHAPE_2189, has_byte_after_a5=True, has_second_value_list=True)

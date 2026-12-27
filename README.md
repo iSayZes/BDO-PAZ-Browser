@@ -357,9 +357,10 @@ text output lists the failing files with their handler key and error, and
 the pass count goes to stderr. So does the progress: a line every 250 files,
 and after 10 seconds without one, a line with the file being read and its
 size. `--json` writes an object with
-`client_version`, `files`, `passed`, `failed` and `results` (every file:
-`file`, `handler`, `ok`, `records`, `error`, `seconds`); `--csv` writes the
-same rows. Run on an older client, the failures are the tables whose layout
+`client_version`, `region`, `files`, `passed`, `failed` and `results` (every
+file: `file`, `handler`, `ok`, `records`, `error`, `seconds`); `--csv` writes
+the same rows. `region` is `TYPE` in the `service.ini` next to the PAZ folder
+(`NA`, `RU`), `null` without that file. Run on an older client, the failures are the tables whose layout
 changed, and the reports of two clients can be diffed.
 
 The CLI always shows game text tags, whatever the GUI setting: `--render`
@@ -410,6 +411,7 @@ PAZ-Parser/
 │   ├── index.py            # --index
 │   ├── coverage.py         # --coverage
 │   ├── coverage_progress.py # progress lines of --coverage
+│   ├── client_region.py    # region of an install, from service.ini
 │   └── update.py           # --check-app-update, --update-app, --update-handlers
 │
 ├── updates/                # App and handler updates for the Windows exe

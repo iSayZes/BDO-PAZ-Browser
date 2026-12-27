@@ -139,9 +139,10 @@ def test_json_document_counts_and_lists_every_file() -> None:
         FileResult("b.dbss", ".dbss", False, None, "ValueError: x", 0.02),
     ]
 
-    document = coverage_document(results, 1784)
+    document = coverage_document(results, 1784, "NA")
 
     assert (document["client_version"], document["files"], document["passed"], document["failed"]) == (1784, 2, 1, 1)
+    assert document["region"] == "NA"
     assert [row["file"] for row in document["results"]] == ["a.bss", "b.dbss"]
     assert document["results"][1]["error"] == "ValueError: x"
 

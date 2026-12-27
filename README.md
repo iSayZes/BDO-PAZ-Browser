@@ -354,7 +354,9 @@ lookup indexes. A file passes when its records build. It fails when reading
 or parsing raises, or when the handler returns its "could not be parsed"
 record (the error page the GUI shows); an error ends only that file. The
 text output lists the failing files with their handler key and error, and
-the pass count goes to stderr. `--json` writes an object with
+the pass count goes to stderr. So does the progress: a line every 250 files,
+and after 10 seconds without one, a line with the file being read and its
+size. `--json` writes an object with
 `client_version`, `files`, `passed`, `failed` and `results` (every file:
 `file`, `handler`, `ok`, `records`, `error`, `seconds`); `--csv` writes the
 same rows. Run on an older client, the failures are the tables whose layout
@@ -407,6 +409,7 @@ PAZ-Parser/
 │   ├── render.py           # --render
 │   ├── index.py            # --index
 │   ├── coverage.py         # --coverage
+│   ├── coverage_progress.py # progress lines of --coverage
 │   └── update.py           # --check-app-update, --update-app, --update-handlers
 │
 ├── updates/                # App and handler updates for the Windows exe

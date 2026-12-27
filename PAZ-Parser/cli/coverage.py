@@ -16,14 +16,13 @@ from api.bdo_api_helpers import _norm, path_matcher
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler, get_handler, handler_key, has_parsed_view
 
+from .coverage_progress import CoverageProgress
 from .errors import CliError
 from .record_output import OutputFormat, format_json, write_records
 from .records import output_format
 from .session import open_session
 from .stdio import error, progress, write_raw
 
-# A progress line on stderr every this many files.
-_PROGRESS_EVERY = 250
 # Error texts are cut to this many characters.
 _MAX_ERROR_LENGTH = 300
 # A handler that catches its own parse error returns one record with this
@@ -121,10 +120,11 @@ def coverage_document(results: list[FileResult], client_version: int | None) -> 
 
 def check_files(read: ReadFile, targets: list[tuple[PazEntry, PreviewHandler]]) -> list[FileResult]:
     results: list[FileResult] = []
-    for done, (entry, handler) in enumerate(targets, start=1):
-        results.append(check_file(read, entry, handler))
-        if done % _PROGRESS_EVERY == 0:
-            progress(f"{done:,} of {len(targets):,} files checked…")
+    with CoverageProgress(len(targets)) as run_progress:
+        for number, (entry, handler) in enumerate(targets, start=1):
+            run_progress.start_file(number, entry)
+            results.append(check_file(read, entry, handler))
+            run_progress.finish_file(number)
     return results
 
 

@@ -17,7 +17,7 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.regionmapinfo.parser import ROW_SIZE, map_images, parse_regionmapinfo_records
+from _bss.regionmapinfo.parser import map_images, parse_regionmapinfo_records
 
 _FILE = "regionmapinfo.bss"
 _REGION_MAP_INDEX = 1
@@ -84,9 +84,21 @@ def _one_row_file(map_index: int, map_index_dup: int) -> bytes:
     """PABR with one row and a one-string table, as the client writes it."""
     row = struct.pack("<HBHiiiiI", map_index, 0, map_index_dup, -160, 160, 112, -88, 0)
     name = "A.bmp".encode("utf-16-le")
-    table_start = 8 + ROW_SIZE
+    table_start = 8 + len(row)
     strings = struct.pack("<IBI", 1, 1, len(name)) + name
     return b"PABR" + struct.pack("<I", 1) + row + strings + struct.pack("<II", table_start, 0)
+
+
+@pytest.mark.parametrize("edges_y", [(160, -88), (-88, 160)], ids=["client 485 on", "up to client 478"])
+def test_layout_1_reads_the_image_name_in_the_row(edges_y: tuple[int, int]) -> None:
+    row = struct.pack("<HBHiiii", 5, 4, 5, -160, edges_y[0], 112, edges_y[1])
+    data = struct.pack("<I", 1) + row + struct.pack("<Q", 5) + "A.bmp".encode("utf-16-le")
+
+    assert parse_regionmapinfo_records(data) == [{
+        "map_index": 5, "map_type": 4, "map_index_dup": 5,
+        "sector_start_x": -160, "sector_end_y": 160, "sector_end_x": 112, "sector_start_y": -88,
+        "image_path": "A.bmp",
+    }]
 
 
 def test_a_row_whose_key_copy_differs_is_rejected() -> None:

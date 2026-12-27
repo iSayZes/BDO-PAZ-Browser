@@ -73,8 +73,11 @@ def _pabr(body: bytes) -> bytes:
     return b"PABR" + body + _U32.pack(0) + _U32.pack(table_start) + _U32.pack(0)
 
 
-def test_rows_read_in_member_order() -> None:
-    data = _pabr(_U32.pack(1) + _ROW.pack(7, 7, 14201, 14301, 0))
+_ROWS = _U32.pack(1) + _ROW.pack(7, 7, 14201, 14301, 0)
+
+
+@pytest.mark.parametrize("data", [_pabr(_ROWS), _ROWS], ids=["layout 2", "layout 1"])
+def test_rows_read_in_member_order(data: bytes) -> None:
     assert parse_itemchange_records(data) == [
         {"key": 7, "key_dup": 7, "from_item_key": 14201, "to_item_key": 14301, "type": 0}
     ]

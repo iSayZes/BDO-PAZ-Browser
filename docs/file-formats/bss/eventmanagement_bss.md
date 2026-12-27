@@ -760,7 +760,8 @@ six `EventContents` columns.
   `s_changeselectrate` rows `8004` to `8006` and the EXP and drop rate rows
   `9001` to `9022` (`s_addexp`, `s_adddroprate`), the first rows whose
   `param_2` to `param_4` are not `0` (`s_addlifeexp` `2000000`, `2`).
-- The handler reads Layout 4 only.
+- The handler reads all four layouts. The parameters a Layout 1 or 2 row does
+  not have are empty.
 
 ## Open Questions
 

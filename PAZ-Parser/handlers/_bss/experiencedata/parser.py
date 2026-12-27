@@ -6,15 +6,22 @@
          | u32 delete_condition
 
 The four scripts are indexes into the string table
-(`_bss/sequence_scripts/reader.py`). Layout 1 in
+(`_bss/sequence_scripts/reader.py`). That is Layout 2 (client 805 on). Layout 1
+(clients 435 to 794) is the row count and the rows without the PABR frame, each
+script a str16 in the row. Layouts in
 docs/file-formats/bss/experiencedata_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from collections.abc import Callable, Sequence
 
 from _bss.sequence_scripts.reader import check_rows_end, open_table, read_string_refs
+from _common.client_versions import parse_with_layouts
+from _common.counted_rows import read_counted_records
+from _common.pabr_frame import frame_layouts
+from _common.record_reader import RecordReader
 
 
 FILE_NAME = "experiencedata.bss"
@@ -22,22 +29,46 @@ FILE_NAME = "experiencedata.bss"
 HEAD_SCRIPTS = ("once_condition", "constant_condition", "execute")
 TAIL_SCRIPTS = ("delete_condition",)
 
+LAYOUTS = frame_layouts(first_client=435)
+
 _REPEAT = struct.Struct("<B")
+
+# Reads the scripts of the named fields, in file order.
+_ScriptReader = Callable[[Sequence[str]], dict[str, str]]
 
 
 def parse_experiencedata_records(data: bytes) -> list[dict]:
-    """Every row in file order, its scripts resolved.
+    """Every row in file order, its scripts resolved. `row` is the place in the file.
 
-    Raises ValueError on a bad magic, a string index past the table, or rows
-    that do not end where the string table starts.
+    Raises ValueError on a string index past the table, or when under neither
+    layout the rows end where the string table or the file does.
     """
+    rows = parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: _read_pabr_rows(data) if layout.is_pabr else _read_text_rows(data)
+    )
+    return [{"row": index, **row} for index, row in enumerate(rows)]
+
+
+def _read_row(reader: RecordReader, read_scripts: _ScriptReader) -> dict:
+    head = read_scripts(HEAD_SCRIPTS)
+    (repeat,) = reader.unpack(_REPEAT)
+    return {**head, "repeat": repeat, **read_scripts(TAIL_SCRIPTS)}
+
+
+def _read_pabr_rows(data: bytes) -> list[dict]:
     table = open_table(data, FILE_NAME)
-    records: list[dict] = []
-    for index in range(table.row_count):
+
+    def read_row(index: int) -> dict:
         label = f"{FILE_NAME} row {index}"
-        head = read_string_refs(table, HEAD_SCRIPTS, label)
-        (repeat,) = table.reader.unpack(_REPEAT)
-        tail = read_string_refs(table, TAIL_SCRIPTS, label)
-        records.append({"row": index, **head, "repeat": repeat, **tail})
+        return _read_row(table.reader, lambda fields: read_string_refs(table, fields, label))
+
+    rows = [read_row(index) for index in range(table.row_count)]
     check_rows_end(table, FILE_NAME)
-    return records
+    return rows
+
+
+def _read_text_rows(data: bytes) -> list[dict]:
+    def read_row(reader: RecordReader) -> dict:
+        return _read_row(reader, lambda fields: {field: reader.text(wide=True) for field in fields})
+
+    return read_counted_records(data, read_row, FILE_NAME)

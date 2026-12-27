@@ -35,13 +35,16 @@ from _bss.charactervoice.parser import LAYOUTS as CHARACTERVOICE_LAYOUTS
 from _bss.cutscenecharacterdata.parser import LAYOUTS as CUTSCENECHARACTERDATA_LAYOUTS
 from _bss.deliverer.parser import LAYOUTS as DELIVERER_LAYOUTS
 from _bss.dropuihuntinggroundinfo.parser import LAYOUTS as DROPUIHUNTINGGROUNDINFO_LAYOUTS
+from _bss.effectfilename.parser import LAYOUTS as EFFECTFILENAME_LAYOUTS
 from _bss.elementalmonsterreward.parser import LAYOUTS as ELEMENTALMONSTERREWARD_LAYOUTS
 from _bss.elementalmonsterstat.parser import LAYOUTS as ELEMENTALMONSTERSTAT_LAYOUTS
 from _bss.employeeexp.parser import LAYOUTS as EMPLOYEEEXP_LAYOUTS
 from _bss.employeejobslotstaticstatus.parser import LAYOUTS as EMPLOYEEJOBSLOTSTATICSTATUS_LAYOUTS
 from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
 from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
+from _bss.eventmanagement.parser import LAYOUTS as EVENTMANAGEMENT_LAYOUTS
 from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
+from _bss.experiencedata.parser import LAYOUTS as EXPERIENCEDATA_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
 from _bss.fairyfeedenchantfailcount.parser import LAYOUTS as FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS
 from _bss.fairyupgraderate.parser import LAYOUTS as FAIRYUPGRADERATE_LAYOUTS
@@ -58,6 +61,7 @@ from _bss.instancefieldrank.layouts import LAYOUTS as INSTANCEFIELDRANK_LAYOUTS
 from _bss.instancespawninfo.parser import LAYOUTS as INSTANCESPAWNINFO_LAYOUTS
 from _bss.intimacyinfo.parser import LAYOUTS as INTIMACYINFO_LAYOUTS
 from _bss.itembuildkit.parser import LAYOUTS as ITEMBUILDKIT_LAYOUTS
+from _bss.itemchange.parser import LAYOUTS as ITEMCHANGE_LAYOUTS
 from _bss.itemexchangesource.parser import LAYOUTS as ITEMEXCHANGESOURCE_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.knowledgelearningcharacterkey.parser import LAYOUTS as KNOWLEDGELEARNINGCHARACTERKEY_LAYOUTS
@@ -86,6 +90,7 @@ from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.questnpc.parser import LAYOUTS as QUESTNPC_LAYOUTS
 from _bss.regiongroupinfo.parser import LAYOUTS as REGIONGROUPINFO_LAYOUTS
 from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
+from _bss.regionmapinfo.parser import LAYOUTS as REGIONMAPINFO_LAYOUTS
 from _bss.rewardmarket.parser import LAYOUTS as REWARDMARKET_LAYOUTS
 from _bss.rosewarrevivepositionstaticstatus.parser import LAYOUTS as ROSEWARREVIVEPOSITIONSTATICSTATUS_LAYOUTS
 from _bss.sequencedatatable.parser import LAYOUTS as SEQUENCEDATATABLE_LAYOUTS
@@ -96,6 +101,7 @@ from _bss.servantmating.parser import LAYOUTS as SERVANTMATING_LAYOUTS
 from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.shadowarenaskin.parser import LAYOUTS as SHADOWARENASKIN_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
+from _bss.skillawakeningability2.parser import LAYOUTS as SKILLAWAKENINGABILITY2_LAYOUTS
 from _bss.solareoptionstaticstatusmanager.parser import LAYOUTS as SOLAREOPTIONSTATICSTATUSMANAGER_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
 from _bss.specialenchantitem.parser import LAYOUTS as SPECIALENCHANTITEM_LAYOUTS
@@ -103,6 +109,7 @@ from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.tutorial.parser import LAYOUTS as TUTORIAL_LAYOUTS
 from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
+from _bss.uiskilltreelayout.parser import LAYOUTS as UISKILLTREELAYOUT_LAYOUTS
 from _bss.weburl.parser import LAYOUTS as WEBURL_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
 from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
@@ -260,13 +267,16 @@ _HANDLER_LAYOUTS = {
     "cutscenecharacterdata.bss": CUTSCENECHARACTERDATA_LAYOUTS,
     "deliverer.bss": DELIVERER_LAYOUTS,
     "dropuihuntinggroundinfo.bss": DROPUIHUNTINGGROUNDINFO_LAYOUTS,
+    "effectfilename.bss": EFFECTFILENAME_LAYOUTS,
     "elementalmonsterreward.bss": ELEMENTALMONSTERREWARD_LAYOUTS,
     "elementalmonsterstat.bss": ELEMENTALMONSTERSTAT_LAYOUTS,
     "employeeexp.bss": EMPLOYEEEXP_LAYOUTS,
     "employeejobslotstaticstatus.bss": EMPLOYEEJOBSLOTSTATICSTATUS_LAYOUTS,
     "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
     "encyclopedia.bss": ENCYCLOPEDIA_LAYOUTS,
+    "eventmanagement.bss": EVENTMANAGEMENT_LAYOUTS,
     "experience.bss": EXPERIENCE_LAYOUTS,
+    "experiencedata.bss": EXPERIENCEDATA_LAYOUTS,
     "exploration.bss": EXPLORATION_LAYOUTS,
     "fairyfeedenchantfailcount.bss": FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS,
     "fairyupgraderate.bss": FAIRYUPGRADERATE_LAYOUTS,
@@ -283,6 +293,7 @@ _HANDLER_LAYOUTS = {
     "instancespawninfo.bss": INSTANCESPAWNINFO_LAYOUTS,
     "intimacyinfo.bss": INTIMACYINFO_LAYOUTS,
     "itembuildkit.bss": ITEMBUILDKIT_LAYOUTS,
+    "itemchange.bss": ITEMCHANGE_LAYOUTS,
     "itemexchangesource.bss": ITEMEXCHANGESOURCE_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
     "buildingupgrade.dbss": BUILDINGUPGRADE_LAYOUTS,
@@ -322,6 +333,7 @@ _HANDLER_LAYOUTS = {
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
     "regiongroupinfo.bss": REGIONGROUPINFO_LAYOUTS,
     "regioninfo.bss": REGIONINFO_LAYOUTS,
+    "regionmapinfo.bss": REGIONMAPINFO_LAYOUTS,
     "rewardmarket.bss": REWARDMARKET_LAYOUTS,
     "rosewarrevivepositionstaticstatus.bss": ROSEWARREVIVEPOSITIONSTATICSTATUS_LAYOUTS,
     "sequencedatatable.bss": SEQUENCEDATATABLE_LAYOUTS,
@@ -331,10 +343,12 @@ _HANDLER_LAYOUTS = {
     "servantmating.bss": SERVANTMATING_LAYOUTS,
     "sessionleveloption.bss": SESSIONLEVELOPTION_LAYOUTS,
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
+    "skillawakeningability2.bss": SKILLAWAKENINGABILITY2_LAYOUTS,
     "specialenchantitem.bss": SPECIALENCHANTITEM_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
     "tutorial.bss": TUTORIAL_LAYOUTS,
     "ui_skillgroup_combat.bss": UI_SKILLGROUP_LAYOUTS,
+    "uiguildskilltreelayout.bss": UISKILLTREELAYOUT_LAYOUTS,
     "workertradeevent.bss": WORKERTRADE_LAYOUTS,
     "workertradeeventnode.bss": WORKERTRADEEVENTNODE_LAYOUTS,
     "workertradeitem.bss": WORKERTRADE_LAYOUTS,

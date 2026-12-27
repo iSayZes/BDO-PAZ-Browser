@@ -10,7 +10,10 @@
 
 Cells run column by column (cell index = column * height + row); cell type
 `2` holds a skill. `uipracticeskilltreelayout.bss` keeps one such grid per
-class and reads its cells with `read_cells`. Full layout in
+class and reads its cells with `read_cells`. That is Layout 2 (client 805 on).
+Layout 1 (clients 457 to 794, the fusion tree from 485 on) is the two sizes and
+the cells without the PABR frame. The territory policy files came later and
+have Layout 2 only. Layouts in
 docs/file-formats/bss/uiguildskilltreelayout_bss.md.
 """
 
@@ -19,7 +22,9 @@ from __future__ import annotations
 import struct
 from dataclasses import dataclass
 
-from _common.pabr_strings import check_rows_end, checked_string_table_start
+from _common.client_versions import parse_with_layouts
+from _common.pabr_frame import FrameLayout, frame_layouts
+from _common.pabr_strings import checked_string_table_start
 from _common.record_reader import RecordReader
 
 
@@ -34,13 +39,15 @@ SKILL_TREE_FILES = (
     *TERRITORY_POLICY_FILES,
 )
 
+LAYOUTS = frame_layouts(first_client=457)
+
 # ge::UISkillTreeLayout_CellValueType_Blank and _Skill (2016 PDB).
 CELL_TYPE_BLANK = 1
 CELL_TYPE_SKILL = 2
 
 _CELL = struct.Struct("<BBH")
 _GRID_SIZE = struct.Struct("<II")
-_GRID_SIZE_AT = 4
+_MAGIC_SIZE = 4
 
 
 @dataclass(frozen=True)
@@ -80,14 +87,20 @@ def read_cells(reader: RecordReader, width: int, height: int, label: str) -> lis
 def parse_skill_tree(data: bytes, file_name: str) -> SkillTree:
     """The grid size and its skill cells.
 
-    Raises ValueError on a bad magic, or when the grid runs past or ends
-    before the string table.
+    Raises ValueError when under neither layout the grid ends where the string
+    table or the file does.
     """
-    rows_end = checked_string_table_start(data, file_name)
-    width, height = _GRID_SIZE.unpack_from(data, _GRID_SIZE_AT)
-    reader = RecordReader(data, _GRID_SIZE_AT + _GRID_SIZE.size, rows_end, file_name)
+    return parse_with_layouts(LAYOUTS, file_name, lambda layout: _read_tree(data, file_name, layout))
+
+
+def _read_tree(data: bytes, file_name: str, layout: FrameLayout) -> SkillTree:
+    start = _MAGIC_SIZE if layout.is_pabr else 0
+    end = checked_string_table_start(data, file_name) if layout.is_pabr else len(data)
+    reader = RecordReader(data, start, end, file_name)
+    width, height = reader.unpack(_GRID_SIZE)
     cells = read_cells(reader, width, height, file_name)
-    check_rows_end(data, reader.pos, f"{file_name} grid")
+    if not reader.at_end():
+        raise ValueError(f"{file_name} grid ends at 0x{reader.pos:X}, not at 0x{end:X}")
     skill_cells = tuple(
         SkillCell(column=index // height, row=index % height, arrow_type=cell.arrow_type, skill_no=cell.skill_no)
         for index, cell in enumerate(cells)

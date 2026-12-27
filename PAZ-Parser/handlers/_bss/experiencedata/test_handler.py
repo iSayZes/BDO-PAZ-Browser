@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -17,7 +18,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME, HEAD_SCRIPTS, TAIL_SCRIPTS
+from .parser import FILE_NAME, HEAD_SCRIPTS, TAIL_SCRIPTS, parse_experiencedata_records
 
 
 _PABR_COUNT_OFFSET = 4
@@ -59,3 +60,16 @@ def test_experiencedata_bss(spec: Any, experience_result: HandlerResult) -> None
 def test_every_row_has_something_to_run(experience_result: HandlerResult) -> None:
     for r in experience_result.records:
         assert r["execute"], r["row"]
+
+
+def _str16(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+def test_layout_1_reads_the_scripts_in_the_row() -> None:
+    scripts = {"once_condition": "WhenShow(1);", "constant_condition": "", "execute": "ShowLua(a)"}
+    row = b"".join(map(_str16, scripts.values())) + b"\x01" + _str16("getLevel()>1")
+
+    assert parse_experiencedata_records(struct.pack("<I", 2) + row + row) == [
+        {"row": index, **scripts, "repeat": 1, "delete_condition": "getLevel()>1"} for index in range(2)
+    ]

@@ -5,21 +5,25 @@
          | ability_count x u32 ability_indexes
 
 `ability_indexes` are `skillawakeningability.dbss` ability indexes, in the
-order the Skill Add-on window lists them. Layout 2 in
-docs/file-formats/bss/skillawakeningability2_bss.md.
+order the Skill Add-on window lists them. That is Layout 2 (client 805 on).
+Layout 1 (clients 435 to 794) is the row count and the same rows without the
+PABR frame. Layouts in docs/file-formats/bss/skillawakeningability2_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
 
-from _common.binary import u32
-from _common.pabr_strings import HEADER_SIZE, U32_SIZE, checked_string_table_start
+from _common.client_versions import parse_with_layouts
+from _common.pabr_frame import frame_layouts, read_framed_records
+from _common.pabr_strings import U32_SIZE
 from _common.record_reader import RecordReader
 
 
 FILE_NAME = "skillawakeningability2.bss"
 KEY_FIELD = "skill_no"
+
+LAYOUTS = frame_layouts(first_client=435)
 
 _HEAD = struct.Struct("<HHQ")
 
@@ -40,12 +44,9 @@ def _read_row(reader: RecordReader) -> dict:
 def parse_skillawakeningability2_records(data: bytes) -> list[dict]:
     """Every skill row in file order.
 
-    Raises ValueError on a bad PABR magic or trailer, or when the rows do not
-    end where the string table starts.
+    Raises ValueError when under neither layout the rows end where the string
+    table or the file does.
     """
-    end = checked_string_table_start(data, FILE_NAME)
-    reader = RecordReader(data, HEADER_SIZE, end, FILE_NAME)
-    records = [_read_row(reader) for _ in range(u32(data, HEADER_SIZE - U32_SIZE))]
-    if not reader.at_end():
-        raise ValueError(f"{FILE_NAME} rows end at 0x{reader.pos:X}, the string table starts at 0x{end:X}")
-    return records
+    return parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: read_framed_records(data, _read_row, FILE_NAME, layout.is_pabr)
+    )

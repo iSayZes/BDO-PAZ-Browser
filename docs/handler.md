@@ -1128,6 +1128,7 @@ _common/
 ├── html.py
 ├── hunting_ground.py    # drop window hunting grounds: names (LOC type 116, else HUNTING_GROUND_NAME_KR), row links, zones per monster (CHARACTER_HUNTING_GROUNDS)
 ├── offset_table.py      # OffsetTableHandler: the one preview handler for every offset companion
+├── pabr_frame.py        # frame_layouts() and read_framed_records(): a .bss table that is a PABR file from client 805 on and a bare u32 count with rows before
 ├── pabr_offset.py       # offset companions: u8, u16 or u32 keys, with or without PABR magic
 ├── prefixed_string.py   # length-prefixed strings: strict and lenient readers
 ├── inline_text.py       # decode_inline_text(): the stored \n escape of inline text

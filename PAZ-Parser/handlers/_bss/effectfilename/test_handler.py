@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import struct
+from collections.abc import Callable
 from dataclasses import replace
 from typing import Any
 
@@ -17,7 +18,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import ATTACK_TABLES, FILE_NAME, GROUND_ROWS, SPECIAL_ATTACK_TABLES
+from .parser import ATTACK_TABLES, FILE_NAME, GROUND_ROWS, SPECIAL_ATTACK_TABLES, parse_effectfilename_cells
 
 
 _U32 = struct.Struct("<I")
@@ -107,3 +108,48 @@ def test_basic_attack_on_common_animals_has_an_effect(effect_result: HandlerResu
 
 def test_no_record_holds_an_empty_effect(effect_result: HandlerResult) -> None:
     assert all(r["effect"] for r in effect_result.records)
+
+
+def _pabr_file(ref_count: int, filled: set[int]) -> bytes:
+    """Grids whose `filled` refs point at `CO_Hit`, the others at the empty string."""
+    refs = struct.pack(f"<{ref_count}I", *(1 if index in filled else 0 for index in range(ref_count)))
+    strings = _U32.pack(2) + struct.pack("<BI", 0, 0) + struct.pack("<BI", 0, 6) + b"CO_Hit"
+    return b"PABR" + refs + strings + struct.pack("<II", _MAGIC_SIZE + len(refs), 0)
+
+
+def _text_file(cell_count: int, filled: set[int]) -> bytes:
+    return b"".join(
+        struct.pack("<Q", 6) + b"CO_Hit" if index in filled else struct.pack("<Q", 0) for index in range(cell_count)
+    )
+
+
+@pytest.mark.parametrize(
+    ("build", "attack", "special"),
+    [
+        (_pabr_file, (10, 100, 100), (10, 501, 100)),
+        (_pabr_file, (10, 100, 100), (10, 100, 100)),
+        (_pabr_file, (10, 100, 100), None),
+        (_pabr_file, (1, 100, 100), None),
+        (_text_file, (1, 100, 100), None),
+        (_text_file, (1, 35, 35), None),
+    ],
+    ids=["layout 6", "layout 5", "layout 4", "layout 3", "layout 2", "layout 1"],
+)
+def test_every_layout_places_the_last_cell_of_each_grid(
+    build: Callable[[int, set[int]], bytes], attack: tuple[int, int, int], special: tuple[int, int, int] | None
+) -> None:
+    grids = [(ATTACK_TABLES, attack), *([(SPECIAL_ATTACK_TABLES, special)] if special else [])]
+    end, filled, expected = 0, set(), []
+    for name, (tables, rows, columns) in grids:
+        end += tables * rows * columns
+        filled.add(end - 1)
+        expected.append((name, tables - 1, rows - 1, columns - 1))
+    end += _GROUND_ROW_COUNT * _GROUND_COLUMNS
+    filled.add(end - 1)
+    expected.append((GROUND_ROWS, None, _GROUND_ROW_COUNT - 1, _GROUND_COLUMNS - 1))
+
+    cells = parse_effectfilename_cells(build(end, filled))
+
+    assert [(c["grid"], c["table_index"], c["row_index"], c["column_index"]) for c in cells] == expected
+    assert {c["effect"] for c in cells} == {"CO_Hit"}
+    assert {c["effect_ref"] for c in cells} == ({1} if build is _pabr_file else {None})

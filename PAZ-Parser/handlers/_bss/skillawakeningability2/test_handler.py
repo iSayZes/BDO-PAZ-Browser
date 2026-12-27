@@ -20,6 +20,7 @@ from tests.framework import (
 )
 
 from _dbss.skillawakeningability.parser import FILE_NAME as ABILITY_FILE, parse_skillawakeningability_records
+from .handler import SkillAwakeningAbility2Handler
 from .parser import FILE_NAME, parse_skillawakeningability2_records
 
 
@@ -83,9 +84,10 @@ def test_every_option_is_an_ability_index() -> None:
     assert not missing, missing[:10]
 
 
-def test_parse_reads_the_u64_count_before_the_list() -> None:
+@pytest.mark.parametrize("is_pabr", [True, False], ids=["layout 2", "layout 1"])
+def test_parse_reads_the_u64_count_before_the_list(is_pabr: bool) -> None:
     body = struct.pack("<I", 1) + struct.pack("<HHQ3I", 700, 700, 3, 2, 5, 8)
-    data = b"PABR" + body + struct.pack("<III", 0, 4 + len(body), 0)
+    data = b"PABR" + body + struct.pack("<III", 0, 4 + len(body), 0) if is_pabr else body
 
     (record,) = parse_skillawakeningability2_records(data)
 
@@ -98,3 +100,11 @@ def test_parse_rejects_rows_that_miss_the_string_table() -> None:
 
     with pytest.raises(ValueError):
         parse_skillawakeningability2_records(data)
+
+
+def test_an_unreadable_companion_leaves_the_rows_readable() -> None:
+    data = struct.pack("<I", 1) + struct.pack("<HHQI", 700, 700, 1, 2)
+
+    (record,) = SkillAwakeningAbility2Handler().read_records(data, {ABILITY_FILE: b"\x01\x00\x00\x00"})
+
+    assert record["ability_indexes"] == [2]

@@ -832,15 +832,15 @@ in the guild mission window follows the level tier.
 ## Field Names
 
 The names follow the 2016 `gc::GuildQuestStaticStatus` and the
-`GuildQuest_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784. The 2016 struct lists `_completeConditionString`,
-`_completeConditionText`, `_activityPerDemand`, `_rewardGroup`,
-`_questLevel` (`unsigned short`), `_questName`, `_questDesc`, `_questIcon`,
-`_limitMinute`, `_itemKey`, `_itemCount` (`__int64`), `_isPreoccupancy`
-(`bool`), `_expectedPrice`, `_restricted`, `_questNo` and
-`_contentsGroupKey`. The row stores the strings, `quest_level` and the
-accept fields in that order; `quest_level` is the only u16 and
-`is_preoccupancy` the only u8 of the struct in their places.
+`GuildQuest_Table` sheet of the version 1784 server datasheets. The 2016
+struct lists `_completeConditionString`, `_completeConditionText`,
+`_activityPerDemand`, `_rewardGroup`, `_questLevel` (`unsigned short`),
+`_questName`, `_questDesc`, `_questIcon`, `_limitMinute`, `_itemKey`,
+`_itemCount` (`__int64`), `_isPreoccupancy` (`bool`), `_expectedPrice`,
+`_restricted`, `_questNo` and `_contentsGroupKey`. The row stores the
+strings, `quest_level` and the accept fields in that order; `quest_level` is
+the only u16 and `is_preoccupancy` the only u8 of the struct in their
+places.
 
 All 339 rows of client 1784 are in the sheet (762 rows), and the file
 matches it on all 339 for these columns:

@@ -620,15 +620,15 @@ Set`) are among them.
 
 ## Field Names
 
-The names come from the `CashItemMarketSetting` sheet of a private
-server's `DataSheets.bexcel` on client 1784. The sheet has one
-`basePriceForItemMarket` and `maxRegisterCountForItemMarket` column per
-service (`_3` to `_99` suffixes, plus one without a suffix) and one
-`minestPercentForItemMarket` and `maxestPercentForItemMarket` column for
-all; the file holds the `_12` columns. 12 is also the service code under
-which the en, de, fr and sp LOC files hold the Pearl Shop product names
-(LOC type 50, see `_dbss/cashproduct/text.py`). The sheet has 6,971 rows;
-6,863 are in the client 1784 file, which has no other keys.
+The names come from the `CashItemMarketSetting` sheet of the version 1784
+server datasheets. The sheet has one `basePriceForItemMarket` and
+`maxRegisterCountForItemMarket` column per service (`_3` to `_99` suffixes,
+plus one without a suffix) and one `minestPercentForItemMarket` and
+`maxestPercentForItemMarket` column for all; the file holds the `_12`
+columns. 12 is also the service code under which the en, de, fr and sp LOC
+files hold the Pearl Shop product names (LOC type 50, see
+`_dbss/cashproduct/text.py`). The sheet has 6,971 rows; 6,863 are in the
+client 1784 file, which has no other keys.
 
 | Field                                | Sheet column                       | Match (client 1784, 6,863 keys) | Match (client 3483, 6,537 shared keys) |
 | ------------------------------------ | ---------------------------------- | ------------------------------- | -------------------------------------- |
@@ -644,10 +644,10 @@ client 3483 the base price changed on all shared keys but the 84 dyes:
 6,427 of them hold 4.5917 times the client 1784 price (44,700,000 became
 205,250,000), the other 26 hold 2.755 to 6.6121 times it.
 
-The `CashItemMarketSetting` table of a private server on client 519 has the
-same columns (without the `_32` and `_34` services) and 4,747 rows. The
-2016 PDB has no struct for the table; its `gc::ItemEnchantStaticStatus`
-holds an `__int64 _basePriceForItemMarket`, the width of
+The `CashItemMarketSetting` table of the version 519 server emulator has the
+same columns (without the `_32` and `_34` services) and 4,747 rows. The 2016
+PDB has no struct for the table; its `gc::ItemEnchantStaticStatus` holds an
+`__int64 _basePriceForItemMarket`, the width of
 `base_price_for_item_market`.
 
 ## Notes

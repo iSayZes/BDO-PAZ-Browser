@@ -537,12 +537,12 @@ in `instance_field_map_key` and `0` in every other field.
 
 ## Field Names
 
-The names are the columns of the `SHA_ChampionMatchOption_Table` sheet of a
-private server's `DataSheets.bexcel` on client 1784, `ChampionMatChKillPoint`
-in the sheet's spelling. Checked in the game code of client 1784: the sheet
-loader stores each column where the file writer reads the field. The six
-values of client 1771 equal the sheet's row. The sheet lists
-`InstanceFieldMapKey` before `NotifyReadyUserCount`, the file after it.
+The names are the columns of the `SHA_ChampionMatchOption_Table` sheet of the
+version 1784 server datasheets, `ChampionMatChKillPoint` in the sheet's
+spelling. Checked in the game code of client 1784: the sheet loader stores
+each column where the file writer reads the field. The six values of client
+1771 equal the sheet's row. The sheet lists `InstanceFieldMapKey` before
+`NotifyReadyUserCount`, the file after it.
 
 The comments of the sheet give the meaning of four columns. The two rates are
 added to what the match pays: 24 tier points at `1500000` give 60, and 50

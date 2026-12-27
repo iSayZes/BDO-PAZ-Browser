@@ -642,8 +642,8 @@ Page text is LOC `str_type=18` keyed by the page's packed quest ID, like any que
 ## Field Names
 
 The Layout 1 names `journal_book_shape` and `journal_quest_icon` are the columns
-`JournalBookShape` and `JournalQuestIcon` of the `Quest_Journal` sheet of a
-private server on client 1784. Its `JournalChapter` is `book_key`.
+`JournalBookShape` and `JournalQuestIcon` of the `Quest_Journal` sheet of the
+version 1784 server datasheets. Its `JournalChapter` is `book_key`.
 
 `text_no` is the row the client opens when it runs with split language files,
 checked in the game code of client 1784. No sheet column fills it.

@@ -566,8 +566,8 @@ The row holds the item key once, so `data_offset` points at the row start.
 
 ## Field Names
 
-The names are the columns of the `SA_RankPointItem_Table` sheet of a private
-server on client 1784. All 6 rows equal the sheet.
+The names are the columns of the `SA_RankPointItem_Table` sheet of the
+version 1784 server datasheets. All 6 rows equal the sheet.
 
 ## Notes
 

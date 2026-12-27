@@ -564,23 +564,22 @@ its key.
 
 ## Field Names
 
-The names are the columns of the `ItemDropIncrease_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784: `Index`, `CoutRate` (sic),
-`DropRate`, `CostPercent` and `SkillNo`. Its two rows, (`1`, `500000`,
-`1000000`, `1000000`, `52597`) and (`2`, `1000000`, `1000000`, `2000000`,
-`52598`), match the file on 2 of 2 keys on clients 1784 and 3474, and the
-values place each column: only `CoutRate` holds `500000` and only
-`CostPercent` holds `2000000`. The 1784 and 3474 files are byte for byte the
-same.
+The names are the columns of the `ItemDropIncrease_Table` sheet of the
+version 1784 server datasheets: `Index`, `CoutRate` (sic), `DropRate`,
+`CostPercent` and `SkillNo`. Its two rows, (`1`, `500000`, `1000000`,
+`1000000`, `52597`) and (`2`, `1000000`, `1000000`, `2000000`, `52598`),
+match the file on 2 of 2 keys on clients 1784 and 3474, and the values place
+each column: only `CoutRate` holds `500000` and only `CostPercent` holds
+`2000000`. The 1784 and 3474 files are byte for byte the same.
 
-The client 1784 server dump of the same private server loads the sheet in
-`GameCommonParameterLoaderFromExcel::loadMain(loadItemCollectionScroll)`
-into `ItemCollectionScrollBuffManager`. The loader reads `Index`, `CoutRate`,
+The version 1784 server code loads the sheet in
+`GameCommonParameterLoaderFromExcel::loadMain(loadItemCollectionScroll)` into
+`ItemCollectionScrollBuffManager`. The loader reads `Index`, `CoutRate`,
 `DropRate` and `CostPercent` as ints, stores them as `Index`, `DropRate`,
 `CoutRate`, `CostPercent` (the order of this file) and logs a bad row as
-`%#:grade(%#) : ErrNo(%#)`. It does not read `SkillNo`, which is not in
-the file. `Index` is named `grade` here after that message and the client
-Lua, which reads the level with `getItemCollectionScrollGrade()` and the two
+`%#:grade(%#) : ErrNo(%#)`. It does not read `SkillNo`, which is not in the
+file. `Index` is named `grade` here after that message and the client Lua,
+which reads the level with `getItemCollectionScrollGrade()` and the two
 bonuses with `ToClient_GetHopeDropByGrade(grade)` and
 `ToClient_GetHopeCountByGrade(grade)`. The 2016 PDB has no item collection
 struct.

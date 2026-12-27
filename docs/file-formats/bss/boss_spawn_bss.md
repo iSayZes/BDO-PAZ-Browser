@@ -598,12 +598,12 @@ have is open there.
 
 ## Field Names
 
-The names follow the `BossSpawn_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784. Its rows `1` to `4` match the client 1784
-file on `BossSpawnCost` (`4, 4, 4, 5`), `BossSpawnKillCount`, `X`, `Y`, `Z` and
-`SpawnRange`, checked in the game code of client 1784 as well.
-`BossSpawnAuthority` is a list of grade numbers (`0, 1, 6` on keys 1 to 3,
-`0, 6` on key 4), and the client sets the flag at each number.
+The names follow the `BossSpawn_Table` sheet of the version 1784 server
+datasheets. Its rows `1` to `4` match the client 1784 file on `BossSpawnCost`
+(`4, 4, 4, 5`), `BossSpawnKillCount`, `X`, `Y`, `Z` and `SpawnRange`, checked
+in the game code of client 1784 as well. `BossSpawnAuthority` is a list of
+grade numbers (`0, 1, 6` on keys 1 to 3, `0, 6` on key 4), and the client sets
+the flag at each number.
 
 The sheet's `BossMaxSpawnCount` (`3, 3, 3, 1` on keys 1 to 4) is not in the
 Layout 3 row. The byte of Layout 2 holds these four values on client 1276, so

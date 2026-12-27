@@ -746,7 +746,7 @@ The file holds no layout number; the parser reads it with the layout whose rows 
 
 ## Field Names
 
-Every named field except `is_live_collect`, `fusion_group_key` and the four in [Filled From](#filled-from) carries the name of the [characterstatic.dbss](../dbss/characterstatic_dbss.md) field it equals, and each `*_ref` the name of the string it points at: on client 3474 all 24,553 rows hold the same value as that file's field for the same character, the six strings included. `characterstatic.dbss` takes those names from the `Character_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 (see its [Field Names](../dbss/characterstatic_dbss.md#field-names)).
+Every named field except `is_live_collect`, `fusion_group_key` and the four in [Filled From](#filled-from) carries the name of the [characterstatic.dbss](../dbss/characterstatic_dbss.md) field it equals, and each `*_ref` the name of the string it points at: on client 3474 all 24,553 rows hold the same value as that file's field for the same character, the six strings included. `characterstatic.dbss` takes those names from the `Character_Table` sheet of the version 1784 server datasheets (see its [Field Names](../dbss/characterstatic_dbss.md#field-names)).
 
 The other two match a `Character_Table` column by value on every row that shares a key with the sheet:
 

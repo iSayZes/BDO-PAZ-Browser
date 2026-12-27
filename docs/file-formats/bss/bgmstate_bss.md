@@ -587,14 +587,13 @@ Client 3482:
 ## Field Names
 
 The names are the `Index`, `ProcessorType`, `LobbyMode`, `BankName`,
-`EventName` and `MusicIndex` columns of the `BgmState_Table` sheet of a
-private server's `DataSheets.bexcel` on client 1784. The client 1784 file
-holds the sheet's 12 rows and all 12 match it on these six columns (an
-empty `LobbyMode` or `MusicIndex` is `0`); the sheet's `ClientType`
-column, `0` on every row, is not compiled. Layout 1 still has it as
-`client_type`: its 24 rows are the 12 states twice, rows `1` to `12` with
-`client_type` `0` and rows `13` to `24` with `1`, and it has no
-`music_index`.
+`EventName` and `MusicIndex` columns of the `BgmState_Table` sheet of the
+version 1784 server datasheets. The client 1784 file holds the sheet's 12
+rows and all 12 match it on these six columns (an empty `LobbyMode` or
+`MusicIndex` is `0`); the sheet's `ClientType` column, `0` on every row, is
+not compiled. Layout 1 still has it as `client_type`: its 24 rows are the 12
+states twice, rows `1` to `12` with `client_type` `0` and rows `13` to `24`
+with `1`, and it has no `music_index`.
 
 On client 3482 the rows match the sheet on `Index`, `ProcessorType`,
 `LobbyMode` and `EventName` (12 of 12). `bank_name_ref` and

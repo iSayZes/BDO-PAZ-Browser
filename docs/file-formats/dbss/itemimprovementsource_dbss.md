@@ -581,11 +581,11 @@ byte shorter. Only the Record differs from Layout 2.
 
 ## Field Names
 
-The record is the `Item_ImprovementSource_Table` sheet of a private server
-on client 1784. That server's dump (`Instance_dumpFull.exe`) reads the
-client file with the row reader at VA `0x140b365e0`: a u64 count and that
-many u32 values into a list, then `category`, `group` and
-`is_default_display`. Its sheet loader fills the same members:
+The record is the `Item_ImprovementSource_Table` sheet of the version 1784
+server datasheets. The version 1784 server code reads the client file with
+the row reader at VA `0x140b365e0`: a u64 count and that many u32 values
+into a list, then `category`, `group` and `is_default_display`. Its sheet
+loader fills the same members:
 
 | Field                | Sheet column                    |
 | -------------------- | ------------------------------- |
@@ -601,11 +601,11 @@ The loader formats the column name `result%d` for `0` to `4` (VA
 `result` columns at or under 1,000,000. It accepts `equipType` `1` to `3`
 only and a `Grade` above 0.
 
-The private server's own file holds 95 of the sheet's 98 stones; on all 95
-the five `results`, `category`, `group` and `is_default_display` equal the
+A private server's own file holds 95 of the sheet's 98 stones; on all 95 the
+five `results`, `category`, `group` and `is_default_display` equal the
 sheet. On that build six stones (`4906` to `4911`) have a `result0` of
-10,000, 20,000 or 50,000, and so do the same six on the official client
-1784. Client 3474 has `1,000,000` in all 505 slots.
+10,000, 20,000 or 50,000, and so do the same six on the official
+client 1784. Client 3474 has `1,000,000` in all 505 slots.
 
 ## Notes
 
@@ -625,7 +625,7 @@ sheet. On that build six stones (`4906` to `4911`) have a `result0` of
 
 The server caps each value at 1,000,000, the scale of rates elsewhere
 (`buff.dbss` `apply_rate`), and the window text says a higher-grade stone
-gives a higher chance of higher-grade gear, but no code in the client 1784
-server dump reads the list after loading it. Whether slot `i` pairs with
-the `i`-th result item of [`itemimprovement.dbss`](itemimprovement_dbss.md)
-is open.
+gives a higher chance of higher-grade gear, but no code in the version 1784
+server code reads the list after loading it. Whether slot `i` pairs with the
+`i`-th result item of [`itemimprovement.dbss`](itemimprovement_dbss.md) is
+open.

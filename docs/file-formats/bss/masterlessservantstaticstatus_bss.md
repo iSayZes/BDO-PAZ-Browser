@@ -557,8 +557,8 @@ Client 3561 widened `character_id`, a character key, to a u32.
 
 ## Notes
 
-- Client 1784 has no such file, and the `DataSheets.bexcel` of a private
-  server on that client has no sheet for it.
+- Client 1784 has no such file, and the version 1784 server datasheets have
+  no sheet for it.
 
 ## Open Questions
 

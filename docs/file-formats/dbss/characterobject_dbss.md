@@ -1033,7 +1033,7 @@ Grouped by model folder. Kinds `0` to `9` are the members of `gc::ObjectKind` in
 
 ## Field Names
 
-The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ObjectStaticStatus` starts with `_objectKind`, `_isSiegeTent` and `_isSiegeOrFortressTent`, and further on holds `_installationType`, `_subInstallationType`, `_installationActionNumber`, `_installablePlaceFlag[6]`, `_productionFacilityFlag[3]`, `_installationEffectRadius`, `_installationEffectType`, the recipe keys, `_exploreExp`, `_usingTime`, `_interiorSensePoint`, `_audioBankNo`, `_armorMaterial`, `_summonCharacterKey`, `_materialIndexForInstallation`, `_relocatePosForUsing` and `_usingAction`. The furniture block stores its named fields in that order and ends right before `action_name`. The server-side `Object_Table` of a private server on client 519 shares 2,041 furniture records with client 3464:
+The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ObjectStaticStatus` starts with `_objectKind`, `_isSiegeTent` and `_isSiegeOrFortressTent`, and further on holds `_installationType`, `_subInstallationType`, `_installationActionNumber`, `_installablePlaceFlag[6]`, `_productionFacilityFlag[3]`, `_installationEffectRadius`, `_installationEffectType`, the recipe keys, `_exploreExp`, `_usingTime`, `_interiorSensePoint`, `_audioBankNo`, `_armorMaterial`, `_summonCharacterKey`, `_materialIndexForInstallation`, `_relocatePosForUsing` and `_usingAction`. The furniture block stores its named fields in that order and ends right before `action_name`. The server-side `Object_Table` of the version 519 server emulator shares 2,041 furniture records with client 3464:
 
 | Field                        | `Object_Table` column        | Matching non-zero rows |
 | ---------------------------- | ---------------------------- | ---------------------: |
@@ -1050,7 +1050,7 @@ The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ObjectS
 | material_index               | `MaterialIndex`              | 103 of 103             |
 | relocate_position            | `RelocatePosX`, `Y`, `Z`     | 2,041 of 2,041 rows    |
 
-`armor_material` sits where the 2016 order has `_armorMaterial` and holds the same value as `baseobject.bss` `armor_material` on all 3,971 furniture records of client 3483 (`100` on 3,958, `0` on 13). That file takes the name from the client 1784 `Object_Table` column `ArmorMaterial`, which is empty on most rows and compiles to `100`; the client 519 table above holds `0` in that column on every row.
+`armor_material` sits where the 2016 order has `_armorMaterial` and holds the same value as `baseobject.bss` `armor_material` on all 3,971 furniture records of client 3483 (`100` on 3,958, `0` on 13). That file takes the name from the client 1784 `Object_Table` column `ArmorMaterial`, which is empty on most rows and compiles to `100`; the version 519 server emulator's table above holds `0` in that column on every row.
 
 `installation_type` follows `CppEnums.InstallationType` in `global_define_cpp_enum.luac` (`0` Default to `39` EventPersonalTent). `is_siege_tent` has no server column; it is named from the 2016 order and is set only on the King, Lord and Village tent kinds.
 

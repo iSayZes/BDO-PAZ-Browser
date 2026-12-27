@@ -555,11 +555,11 @@ Client 3561 widened `character_key`, a character key, to a u32. The hex in an
 
 ## Field Names
 
-Every key resolves to a LOC type 6 character name, so `character_key`
-names the meaning. The file is not in the archives of client 1784, no
-sheet or column of a private server's `DataSheets.bexcel` on that client
-has `SelfManager` in its name, and no client Lua on client 3482 names the
-file or calls a getter for it. `unknown_02` stays unknown.
+Every key resolves to a LOC type 6 character name, so `character_key` names
+the meaning. The file is not in the archives of client 1784, no sheet or
+column of the version 1784 server datasheets has `SelfManager` in its name,
+and no client Lua on client 3482 names the file or calls a getter for it.
+`unknown_02` stays unknown.
 
 ## Notes
 

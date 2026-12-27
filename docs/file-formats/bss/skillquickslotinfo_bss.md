@@ -540,17 +540,17 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `SkillQuickSlot_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `ClassType`, `SkillNo` and `SlotNo`, one
-row per filled slot (a `ClassType` of `28, 31` fills Wizard and Witch). Read
-with the row as `ClassType` and the slot as `SlotNo`, its 115 slots match
-the 115 filled slots of the official client 1784 file on `SkillNo` (115 of
-115) and all 115 of client 3482, which adds classes 6, 7, 15, 30, 33 and
-35 (145 filled slots). The developer workbook of the same server
+The `SkillQuickSlot_Table` sheet of the version 1784 server datasheets has
+the columns `ClassType`, `SkillNo` and `SlotNo`, one row per filled slot (a
+`ClassType` of `28, 31` fills Wizard and Witch). Read with the row as
+`ClassType` and the slot as `SlotNo`, its 115 slots match the 115 filled
+slots of the official client 1784 file on `SkillNo` (115 of 115) and all 115
+of client 3482, which adds classes 6, 7, 15, 30, 33 and 35 (145 filled
+slots). The developer workbook of the same server
 (`datasheet_skillquickslot.xlsm`) adds the note columns
-`#PcLevel_ForLearning` (the level that learns the skill) and
-`#SkillName`, and a memo that marks rows "expected to give a poor early
-experience" for change.
+`#PcLevel_ForLearning` (the level that learns the skill) and `#SkillName`,
+and a memo that marks rows "expected to give a poor early experience" for
+change.
 
 The 2016 `gc::QuickSlot` is a `pa::Array` of 20 `value_type`, which is why
 a row has 20 slots; its slot holds a `gc::SkillKey` (u32), an item key and

@@ -607,7 +607,7 @@ the row with its key. Only the Row differs from Layout 2.
 The 2016 `gc::CutSceneStaticStatus` has the members `_key` (`u32`),
 `_fileName`, `_cutSceneName` and `_description`, the Row of Layout 1;
 `unknown_description_00` came with Layout 2 and `key_prefix` with Layout
-3. The `CutScene_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `FileName`, `CutSceneName` and `Description`
-and 68 rows: all 68 match the client 1784 file, and 67 match client 3482
-(one name or place was edited).
+3. The `CutScene_Table` sheet of the version 1784 server datasheets has the
+   columns `FileName`, `CutSceneName` and `Description` and 68 rows: all 68
+   match the client 1784 file, and 67 match client 3482 (one name or place
+   was edited).

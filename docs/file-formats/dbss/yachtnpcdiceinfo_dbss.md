@@ -583,8 +583,8 @@ from Layout 2.
 
 ## Field Names
 
-The names are those of the `.bss` form. The `NPC_DiceList` sheet of a private
-server's `datasheet_minigame.xlsm` on client 1784 has the columns
+The names are those of the `.bss` form. The `NPC_DiceList` sheet of the
+version 1784 server workbook `datasheet_minigame.xlsm` has the columns
 `NpcDiceInfoKey`, `NPCKey`, `PresetList` (`dice_preset_key`),
 `HandRankKeyList`, `DeckLimit`, `MentalCardKey` (`knowledge_key`) and
 `RollCountMax`. All seven rows of the client 1784 file equal it in every

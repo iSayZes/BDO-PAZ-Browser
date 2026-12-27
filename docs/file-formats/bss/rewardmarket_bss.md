@@ -574,9 +574,9 @@ which two are new is open.
 - The tier 3 box goes with the pets whose `pet.dbss` `tier` is `2` (444
   trades), the tier 4 box and token with `tier` `3` (410 trades), on
   client 3482.
-- Client 1784 has no `rewardmarket.bss`, and a private server's
-  `DataSheets.bexcel` on client 1784 has no reward market sheet, so the
-  field names come from the Lua.
+- Client 1784 has no `rewardmarket.bss`, and the version 1784 server
+  datasheets have no reward market sheet, so the field names come from the
+  Lua.
 
 ## Open Questions
 

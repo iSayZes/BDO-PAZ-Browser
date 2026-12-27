@@ -562,8 +562,8 @@ every row.
   and `getKeyRaw()`, `getMode()` (`__eSnowBoardCourseMode_Item` or
   `_Speed`), `getName()` and `getCheckPointCount()`. None of these returns
   a 3-byte value.
-- The file is newer than client 1784: no sheet of a private server's
-  `DataSheets.bexcel` on that client has `Snowboard` in its name.
+- The file is newer than client 1784: no sheet of the version 1784 server
+  datasheets has `Snowboard` in its name.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews this
   file with the shared layout table in `_bss/pabr_values/tables.py`:
   `map_color` as `rrggbb`.

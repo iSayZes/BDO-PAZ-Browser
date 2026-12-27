@@ -573,16 +573,15 @@ Read by `parse_bare_offset_rows()` in `_common/pabr_offset.py`. On clients
 
 ## Field Names
 
-The names follow the `EventCategory_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784: `Index`, `CashCouponCategory_Main`,
-`_Middle`, `_Small`, `DiscountStartPeriod`, `DiscountEndPeriod`,
-`EventType`, `DiscountType`, `MaxDiscountPearl`, `SellInPeriod` and
-`DiscountCelling0` to `9` with `DiscountPrice0` to `9` (`Celling` sic,
-also in the Lua getter `getEventlDiscountCelling`). Its 4 rows match the
-file on all 4 keys and every value: categories `4`, empty, empty; both
-periods; `EventType` `1` only on index `2`; `MaxDiscountPearl` `10000`; the
-three or five filled steps. Client 1784 and client 3474 have the same file,
-byte for byte.
+The names follow the `EventCategory_Table` sheet of the version 1784 server
+datasheets: `Index`, `CashCouponCategory_Main`, `_Middle`, `_Small`,
+`DiscountStartPeriod`, `DiscountEndPeriod`, `EventType`, `DiscountType`,
+`MaxDiscountPearl`, `SellInPeriod` and `DiscountCelling0` to `9` with
+`DiscountPrice0` to `9` (`Celling` sic, also in the Lua getter
+`getEventlDiscountCelling`). Its 4 rows match the file on all 4 keys and
+every value: categories `4`, empty, empty; both periods; `EventType` `1`
+only on index `2`; `MaxDiscountPearl` `10000`; the three or five filled
+steps. Client 1784 and client 3474 have the same file, byte for byte.
 
 `SellInPeriod` and `DiscountType` are both `1` on all 4 rows, so the values
 do not tell the two bytes apart. The game code of client 1784 does: it writes

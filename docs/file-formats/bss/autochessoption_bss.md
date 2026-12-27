@@ -536,8 +536,8 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names are the columns of the `PapuCrioBattleOption` sheet of a private
-server on client 1784, a sheet of one row. Every field equals its column.
+The names are the columns of the `PapuCrioBattleOption` sheet of the version
+1784 server datasheets, a sheet of one row. Every field equals its column.
 `BattleTime` and `StartTime` are both `60`, so their order was checked in
 the game code of client 1784: the sheet loader stores each column where the
 file reader stores the field.

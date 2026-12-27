@@ -599,11 +599,11 @@ The row starts at `is_linked` and has one character key. An offset row's
 
 ## Field Names
 
-The names follow the `GuildBoss_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, columns `CharacterKey`, `SkillPointExp`
-and `GuildMoney`. Its one row, `23014`, `100000`, `100000000`, matches the
-file on clients 1784 and 3474 (1 of 1 keys, both values). The
-`GuildBoss_Table` of a private server on client 519 holds the same row.
+The names follow the `GuildBoss_Table` sheet of the version 1784 server
+datasheets, columns `CharacterKey`, `SkillPointExp` and `GuildMoney`. Its
+one row, `23014`, `100000`, `100000000`, matches the file on clients 1784
+and 3474 (1 of 1 keys, both values). The `GuildBoss_Table` of the version
+519 server emulator holds the same row.
 
 The game code of client 1784 reads `SkillPointExp` as a 32-bit integer and
 `GuildMoney` as a 64-bit one, so `skill_point_exp` is an `i32` and

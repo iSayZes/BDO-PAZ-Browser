@@ -548,21 +548,20 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The file is newer than client 1784: it is not in that client's archives
-and no sheet of a private server's `DataSheets.bexcel` on that client
-covers it. `panel_window_deadmessage_all_1.luac` (client 3482) shows the
-death window's `MinorSiegeOccupyModeRevivePosition0` to `3` buttons only
-while the button index is below `ToClient_GetSiege2024RevivePositionCount()`
-and the player takes part in the 2024 siege
-(`ToClient_IsSelfParticipateInSiege2024()`); `panel_itemwarp_all_1.luac`
-lists that many towns to warp to. The positions read as world
-coordinates on the scale of the `regioninfo.bss` return points, and the
-key is the territory they lie in: for 20 of the 21 positions of client
-3482 the region with the nearest return point belongs to the row's
-`territory_key` (LOC type 12: `0` Balenos, `1` Serendia, `2` Calpheon,
-`3` Mediah, `4` Valencia, `6` Kamasylvia, `11` Ulukita, `12` Outer
-Edania). The one other is a Calpheon position at `(-150360, -1424,
--144603)`, nearest the return point of Kamasylvia Castle.
+The file is newer than client 1784: it is not in that client's archives and
+no sheet of the version 1784 server datasheets covers it.
+`panel_window_deadmessage_all_1.luac` (client 3482) shows the death window's
+`MinorSiegeOccupyModeRevivePosition0` to `3` buttons only while the button
+index is below `ToClient_GetSiege2024RevivePositionCount()` and the player
+takes part in the 2024 siege (`ToClient_IsSelfParticipateInSiege2024()`);
+`panel_itemwarp_all_1.luac` lists that many towns to warp to. The positions
+read as world coordinates on the scale of the `regioninfo.bss` return
+points, and the key is the territory they lie in: for 20 of the 21 positions
+of client 3482 the region with the nearest return point belongs to the row's
+`territory_key` (LOC type 12: `0` Balenos, `1` Serendia, `2` Calpheon, `3`
+Mediah, `4` Valencia, `6` Kamasylvia, `11` Ulukita, `12` Outer Edania). The
+one other is a Calpheon position at `(-150360, -1424, -144603)`, nearest the
+return point of Kamasylvia Castle.
 
 ## Notes
 

@@ -760,13 +760,13 @@ The options end after the winner action.
 
 ## Field Names
 
-The names are columns of the `DeathMatchOption_Table` sheet of a private
-server on client 1784. Its one row equals the file in every column, the
+The names are columns of the `DeathMatchOption_Table` sheet of the version
+1784 server datasheets. Its one row equals the file in every column, the
 five action names through their hash (`ascii_key_hash` in
-`_common/string_hash.py`, lookup3 over the ASCII bytes with seed
-`0xC5EDE`). Some values occur in more than one field (`120`, `30`, `10` and
-`1`). Which of those is which comes from the order in which the game code of
-client 1784 stores the columns.
+`_common/string_hash.py`, lookup3 over the ASCII bytes with seed `0xC5EDE`).
+Some values occur in more than one field (`120`, `30`, `10` and `1`). Which
+of those is which comes from the order in which the game code of client 1784
+stores the columns.
 
 ## Notes
 

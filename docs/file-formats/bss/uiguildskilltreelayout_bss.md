@@ -596,16 +596,16 @@ The cell is the 2016 `ge::UISkillTreeLayout_CellValue`, 4 bytes: u8
 `_cellType`, u8 `_arrowType`, u16 `_skillNo`, in that order. The current Lua
 still reads `_cellType` and `_skillNo` by those names.
 
-A private server on client 1784 ships the sheets the eight files are built
-from, under `DataSheet/reboot_datasheet/uiskilltree/`. Each is a grid
+The version 1784 server datasheets include the sheets the eight files are
+built from, under `DataSheet/reboot_datasheet/uiskilltree/`. Each is a grid
 sheet with no column headers: `END` in the first row and in column A mark
 its right and bottom edges, a cell holds a skill number or one line
-character (`─ │ ┌ ┬ ┐ ├ ┼ ┤ └ ┴ ┘`), and the templates beside the grid
-list the line pieces and the arrows `← → ↑ ↓`. The sheet's note says blue
-cells take a skill number or `─` only and gray cells any line piece but no
-skill number. Read column by column, with a number as type `2`, a line
-character as its type and an empty cell as type `1`, the sheets match the
-1784 files on every cell:
+character (`─ │ ┌ ┬ ┐ ├ ┼ ┤ └ ┴ ┘`), and the templates beside the grid list
+the line pieces and the arrows `← → ↑ ↓`. The sheet's note says blue cells
+take a skill number or `─` only and gray cells any line piece but no skill
+number. Read column by column, with a number as type `2`, a line character
+as its type and an empty cell as type `1`, the sheets match the 1784 files
+on every cell:
 
 | Workbook                                | Sheet                 | File                                      | Grid    | Cells match |
 | --------------------------------------- | --------------------- | ----------------------------------------- | ------- | ----------- |

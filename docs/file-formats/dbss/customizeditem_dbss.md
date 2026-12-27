@@ -564,14 +564,14 @@ walked from the start of the file.
 
 ## Field Names
 
-The record is the `CustomizedItemList` sheet of a private server's
-`DataSheets.bexcel` on client 1784: `CustomizedItemKey`, then up to 25
-column triples `ConditionN`, `ItemN` and `EnchantN`. The file stores one
-item per filled `ConditionN` and packs `EnchantN` into the top byte of
-`ItemN`. The 2016 `gc::CustomizedItemStaticStatus` has the same shape:
-`_itemList` (a vector of `gc::CustomizedItem` with `_conditionString` and the
-`gc::ItemEnchantKey` `_itemKey`), then the u16 `_key`, which is
-`customized_item_key_dup`; the leading `customized_item_key` is the map key.
+The record is the `CustomizedItemList` sheet of the version 1784 server
+datasheets: `CustomizedItemKey`, then up to 25 column triples `ConditionN`,
+`ItemN` and `EnchantN`. The file stores one item per filled `ConditionN` and
+packs `EnchantN` into the top byte of `ItemN`. The 2016
+`gc::CustomizedItemStaticStatus` has the same shape: `_itemList` (a vector of
+`gc::CustomizedItem` with `_conditionString` and the `gc::ItemEnchantKey`
+`_itemKey`), then the u16 `_key`, which is `customized_item_key_dup`; the
+leading `customized_item_key` is the map key.
 
 | Field               | Column                    | Match                                                                                   |
 | ------------------- | ------------------------- | --------------------------------------------------------------------------------------- |
@@ -582,7 +582,7 @@ item per filled `ConditionN` and packs `EnchantN` into the top byte of
 On client 3482, 279 of the 445 shared records that differ keep the sheet's
 pairs as their first entries and add pairs behind them for class types the
 sheet has none for (`3`, `6`, `7`, `15`, `30`, `32` to `35`). The other 166
-differ from the private server's sheet in their items or conditions.
+differ from the version 1784 server sheet in their items or conditions.
 
 ## Conditions
 

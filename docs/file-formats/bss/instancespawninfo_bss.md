@@ -674,25 +674,24 @@ Client 1866 has one row and no texts: the row ends after `radius`.
 
 ## Field Names
 
-The names follow the getters of the wrapper the Personal Field window
-reads (`panel_window_personalfield_main_all_1.luac`,
+The names follow the getters of the wrapper the Personal Field window reads
+(`panel_window_personalfield_main_all_1.luac`,
 `panel_widget_personalfield_all_1.luac`, client 3482): `getAreaName()`,
-`getCenterPos()`, `getRadius()` (the window offers the entry button below
-80% of it), `getOffensePoint()` (shown after the "AP" label of
-`LUA_DROPINFO_MYVIEWSTATSINFO_ATT`), `getEnterItemKey()` and
-`getEnterType()`. The scrolls of `enter_item_key` say they are consumed on
-entry to that zone (`761679` Zephyros Castle Scroll, `980137` Event
-Horizon Scroll). `getEnterType()` is compared with
-`__ePersonalMirrorFieldEnterType_Edania` to pick the Edania or the
-Atoraxion button texture; `enter_type` is `1` on the ten zones whose
-scroll pays a tax to an Edana (the five castles `39` to `43` and the
-five zones `49` to `53`, Aphrodon Temple to Event Horizon) and `0` on Orzekea, whose entry item is
-Maha's Fragment `757182` of Atoraxion. The getters `getIndex()` and
-`getFieldNo()` match `key` or `unknown_12`; the two are equal on every row,
-so which is which is not shown. The box fields follow the corner order of
-the centre point: `max_x` is above and `min_x` below `x` on all 54 rows.
-The file is not in client 1784 and has no sheet in a private server's
-`DataSheets.bexcel` on client 1784.
+`getCenterPos()`, `getRadius()` (the window offers the entry button below 80% of
+it), `getOffensePoint()` (shown after the "AP" label of
+`LUA_DROPINFO_MYVIEWSTATSINFO_ATT`), `getEnterItemKey()` and `getEnterType()`.
+The scrolls of `enter_item_key` say they are consumed on entry to that zone
+(`761679` Zephyros Castle Scroll, `980137` Event Horizon Scroll).
+`getEnterType()` is compared with `__ePersonalMirrorFieldEnterType_Edania` to
+pick the Edania or the Atoraxion button texture; `enter_type` is `1` on the ten
+zones whose scroll pays a tax to an Edana (the five castles `39` to `43` and the
+five zones `49` to `53`, Aphrodon Temple to Event Horizon) and `0` on Orzekea,
+whose entry item is Maha's Fragment `757182` of Atoraxion. The getters
+`getIndex()` and `getFieldNo()` match `key` or `unknown_12`; the two are equal
+on every row, so which is which is not shown. The box fields follow the corner
+order of the centre point: `max_x` is above and `min_x` below `x` on all 54
+rows. The file is not in client 1784 and has no sheet in the version 1784 server
+datasheets.
 
 ## Notes
 

@@ -595,16 +595,16 @@ shows them in the Items column.
 
 ## Field Names
 
-The `DiceItemGroup_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `DiceDropGroupKey`, `DiceItemKey` and `Rate`,
-one sheet row per entry. Its 38 rows are the 38 entries of the client 1784
-file (27 groups), and all 38 are in the client 3482 file. In the `.xlsm`
-copy of the sheet (`datasheet_itemdatatable_marblegamedice.xlsm`) the
-column is `%Rate`, server-only, which the client build writes as `0`; the
-sheet's rates are parts of 1,000,000 (group `8`: `940000` on die `1`,
-`10000` on each of `2` to `7`). Its note column `#Desc` is not compiled.
-The count in front of the entries has no sheet column; the file groups the
-sheet rows by key, so it is `entry_count`.
+The `DiceItemGroup_Table` sheet of the version 1784 server datasheets has
+the columns `DiceDropGroupKey`, `DiceItemKey` and `Rate`, one sheet row per
+entry. Its 38 rows are the 38 entries of the client 1784 file (27 groups),
+and all 38 are in the client 3482 file. In the `.xlsm` copy of the sheet
+(`datasheet_itemdatatable_marblegamedice.xlsm`) the column is `%Rate`,
+server-only, which the client build writes as `0`; the sheet's rates are
+parts of 1,000,000 (group `8`: `940000` on die `1`, `10000` on each of `2`
+to `7`). Its note column `#Desc` is not compiled. The count in front of the
+entries has no sheet column; the file groups the sheet rows by key, so it is
+`entry_count`.
 
 ## Notes
 
@@ -618,5 +618,5 @@ sheet rows by key, so it is `entry_count`.
 ### Groups Without an Item
 
 Groups `8` (die `1` at 94% and the one-face dice `2` to `7` at 1% each, by
-the client 1784 sheet), `18` and `19` are granted by no item on client
+the version 1784 server sheet), `18` and `19` are granted by no item on client
 3482. Whether the web side draws them for the board's free rolls is open.

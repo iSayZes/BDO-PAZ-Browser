@@ -530,12 +530,12 @@ All multi-byte values are little-endian.
 
 ## Policy Sheet
 
-The `SiegeTerritoryPolicy` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has 117 rows with the columns `key`, `PolicyType`,
-`PolicySkillType`, `LevelType`, `UITreePolicyLevelSkillNo`, `TerritoryKey`,
-`Value` and `ContentsGroupKey`. `UITreePolicyLevelSkillNo` lists the skills
-of one policy, for example `62101, 62102, 62103, 62104, 62105` (key `1`,
-Protty Cave - Item Drop Rate +2% to +10%). Against the five 1784 files:
+The `SiegeTerritoryPolicy` sheet of the version 1784 server datasheets has
+117 rows with the columns `key`, `PolicyType`, `PolicySkillType`,
+`LevelType`, `UITreePolicyLevelSkillNo`, `TerritoryKey`, `Value` and
+`ContentsGroupKey`. `UITreePolicyLevelSkillNo` lists the skills of one
+policy, for example `62101, 62102, 62103, 62104, 62105` (key `1`, Protty
+Cave - Item Drop Rate +2% to +10%). Against the five 1784 files:
 
 - Every one of the 549 skills in the lists is placed on a grid, and every
   placed skill is in a list.
@@ -547,9 +547,9 @@ Protty Cave - Item Drop Rate +2% to +10%). Against the five 1784 files:
   which hold two one-skill policies each (`62801` to `62809`). The top row
   of Balenos holds one, `62805` Balenos - Abundant Fishing Resources.
 
-Each grid is a sheet of the private server's
-`uiterritorypolicyskilltreelayout.xlsm` (see
-[`uiguildskilltreelayout.bss` Field Names](uiguildskilltreelayout_bss.md#field-names)).
+Each grid is a sheet of the version 1784 server workbook
+`uiterritorypolicyskilltreelayout.xlsm` (see [`uiguildskilltreelayout.bss` Field
+Names](uiguildskilltreelayout_bss.md#field-names)).
 
 ## Notes
 

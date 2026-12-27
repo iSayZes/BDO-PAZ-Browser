@@ -655,10 +655,10 @@ and a `gc::MentalThemeStaticStatus*`), `KeyType<unsigned short> _key`, `float _m
 `float _maxDv`, `float _minPv`, `float _maxPv` and
 `KeyType<unsigned short> _zodiacSignOrderKey`.
 
-Checked in the game code of client 1784: it reads the 32 bytes past the leading key in file
-order into the 2016 member offsets, and fills the same members from the `Personality_Table`
-sheet of a private server on that client, one column per member. The offsets in the File
-column are the ones in Layout 2.
+Checked in the game code of client 1784: it reads the 32 bytes past the leading
+key in file order into the 2016 member offsets, and fills the same members from
+the `Personality_Table` sheet of the version 1784 server datasheets, one column
+per member. The offsets in the File column are the ones in Layout 2.
 
 | Field                | File    | Member (2016)                | Member  | Sheet column         |
 | -------------------- | ------- | ---------------------------- | ------- | -------------------- |
@@ -685,13 +685,14 @@ within 3 of its column on 838 to 962 of them, a mean distance of 1.4 to 2.1 agai
 more to each of the other three float columns. The sheet's `NPC등급` and `NPC_Importance`
 columns have no field in the file.
 
-`personality_type` keeps its name; the sheet calls it `ZodiacSignIndexKey` and the 2016
-member `_zodiacSignOrderKey`, the key of [`zodiacsignorder.dbss`](zodiacsignorder_dbss.md).
-`interest_*` and `favor_*` keep theirs too, from the in-game readings under Notes. The server
-code of a private server on client 519 reads `Personality_Table` the other way round:
-`CardGame` rolls `npcInterest` between `MinPv` and `MaxPv` and `npcSympathy` between
-`MinDv` and `MaxDv`. Ornella's in-game Interest of 22 to 23 fits `+0x10`, which holds
-`MinDv`, so these names follow the client.
+`personality_type` keeps its name; the sheet calls it `ZodiacSignIndexKey` and
+the 2016 member `_zodiacSignOrderKey`, the key of
+[`zodiacsignorder.dbss`](zodiacsignorder_dbss.md). `interest_*` and `favor_*`
+keep theirs too, from the in-game readings under Notes. The code of the version
+519 server emulator reads `Personality_Table` the other way round: `CardGame`
+rolls `npcInterest` between `MinPv` and `MaxPv` and `npcSympathy` between
+`MinDv` and `MaxDv`. Ornella's in-game Interest of 22 to 23 fits `+0x10`, which
+holds `MinDv`, so these names follow the client.
 
 The same server code (`PersonalityT`, `MentalCardHandler.newGame`) reads `NeedCount1` as the
 number of `Theme1` knowledge the player must hold to start the conversation game, and as the
@@ -731,7 +732,7 @@ The 2016 member is `_needCount` and the sheet column `NeedCount1` to `3` (see Fi
 
 ### Why do the official floats differ from the sheet?
 
-The private server on client 1784 compiled its `npcpersonality.dbss` with every float equal to its `Personality_Table` sheet, but the official client 1784 file matches that sheet exactly on only 230 to 310 of 1,055 records per float, while groups, need counts and `ZodiacSignIndexKey` match on all of them. Whether the official build rolls the ranges when it compiles the sheet, or the private server edited three quarters of the float cells, is open. A roll at compile time would also explain why the stored ranges move between client versions while the groups stay (see Notes).
+A private server on client 1784 compiled its `npcpersonality.dbss` with every float equal to its `Personality_Table` sheet, but the official client 1784 file matches that sheet exactly on only 230 to 310 of 1,055 records per float, while groups, need counts and `ZodiacSignIndexKey` match on all of them. Whether the official build rolls the ranges when it compiles the sheet, or a private server edited three quarters of the float cells, is open. A roll at compile time would also explain why the stored ranges move between client versions while the groups stay (see Notes).
 
 ### Are the upper bounds inclusive?
 

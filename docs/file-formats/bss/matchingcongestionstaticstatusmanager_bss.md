@@ -538,11 +538,11 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 covers
-the file, which clients 1784 to 3251 do not ship. The client Lua names two
-members of the enum the queue calls take, `__eMatchingContentsType_GuildMatch`
-and `__eMatchingContentsType_RedBattleField`, without their values, so no
-field is named yet.
+No sheet of the version 1784 server datasheets covers the file, which clients
+1784 to 3251 do not ship. The client Lua names two members of the enum the
+queue calls take, `__eMatchingContentsType_GuildMatch` and
+`__eMatchingContentsType_RedBattleField`, without their values, so no field is
+named yet.
 
 ## Notes
 

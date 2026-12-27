@@ -590,17 +590,16 @@ Which of plaza, inner gate and outer gate each of `1` to `3` is stays open.
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. `respawn_position_type`
-follows the Lua enum, whose six team names match the six team points and
-whose `FierceBattle` value matches the second group; the Lua error
-`eErrNoSelectRoseWarRevivePositionType` names the revive position type.
-`fierce_battle_key` matches the keys of
+The Rose War is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers it. `respawn_position_type` follows the Lua enum, whose six
+team names match the six team points and whose `FierceBattle` value matches the
+second group; the Lua error `eErrNoSelectRoseWarRevivePositionType` names the
+revive position type. `fierce_battle_key` matches the keys of
 [`rosewarfiercebattlemonsterstaticstatus.bss`](rosewarfiercebattlemonsterstaticstatus_bss.md):
-on client 3474 the sanctum points are `1` to `7` and `11` to `17`, the
-sanctums [`rosewarfiercebattlenodestaticstatus.bss`](rosewarfiercebattlenodestaticstatus_bss.md)
-links. The positions read as BDO world coordinates (y is the height,
-`-5,288` to `7,074`).
+on client 3474 the sanctum points are `1` to `7` and `11` to `17`, the sanctums
+[`rosewarfiercebattlenodestaticstatus.bss`](rosewarfiercebattlenodestaticstatus_bss.md)
+links. The positions read as BDO world coordinates (y is the height, `-5,288` to
+`7,074`).
 
 ## Notes
 

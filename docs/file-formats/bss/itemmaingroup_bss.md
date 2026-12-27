@@ -598,7 +598,7 @@ Group differs from Layout 2.
 
 ## Field Names
 
-The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ItemMainGroupStaticStatus` holds `_key`, the entry list, `_doSelectOnlyOne` (bool), `_pickCount` (i64), `_refreshStartHour` (i32) and `_refreshInterval` (u64); each entry (`value_type`) holds `_selectRate` (i32), `_conditionString`, a parsed condition list and `_itemSubGroupKey` (u16). The file stores the scalars in that order between `group_id` and `entry_count`, with the list moved to the end, and the entry stores `_selectRate`, the condition string index and `_itemSubGroupKey` in that order. The server-side `ItemMainGroup_Table` of a private server on client 519 shares 6,168 group IDs with client 3464:
+The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ItemMainGroupStaticStatus` holds `_key`, the entry list, `_doSelectOnlyOne` (bool), `_pickCount` (i64), `_refreshStartHour` (i32) and `_refreshInterval` (u64); each entry (`value_type`) holds `_selectRate` (i32), `_conditionString`, a parsed condition list and `_itemSubGroupKey` (u16). The file stores the scalars in that order between `group_id` and `entry_count`, with the list moved to the end, and the entry stores `_selectRate`, the condition string index and `_itemSubGroupKey` in that order. The server-side `ItemMainGroup_Table` of the version 519 server emulator shares 6,168 group IDs with client 3464:
 
 | Field              | `ItemMainGroup_Table` column | Matching groups                                    |
 | ------------------ | ---------------------------- | -------------------------------------------------- |
@@ -608,7 +608,7 @@ The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ItemMai
 
 The 465 `do_select_only_one` mismatches sit in key bands: 357 groups the server has at `0` and the client at `1` (1347 to 64037), and 108 the other way, all from 46001 up (46001 to 46015 and on, 65021, 65213 to 65219). 455 of them list the same subgroups on both sides; I read them as flags changed by patches since the server data.
 
-A private server's `ItemMainGroup_Table` on client 1784 holds all 9,323 groups of client 1784, and its `DoSelectOnlyOne` column matches `do_select_only_one` on every one of them.
+The `ItemMainGroup_Table` sheet of the version 1784 server datasheets holds all 9,323 groups of client 1784, and its `DoSelectOnlyOne` column matches `do_select_only_one` on every one of them.
 
 `plant_craft_result_count`, `refresh_interval` and the entry's `select_rate` are the columns `PlantCraftResultCount`, `RefreshInterval` and `SelectRate0` to `SelectRate3`, checked in the game code of client 1784. All three are `0` on every group and entry of clients 805 to 3561, while the server's sheet sets `SelectRate0` to `1,000,000` on 10,745 of its 11,098 groups and `RefreshInterval` to `-1` on 9,274. The selection weights of a `do_select_only_one` group are not in the client file.
 

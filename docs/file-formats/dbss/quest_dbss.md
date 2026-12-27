@@ -1480,11 +1480,11 @@ records of client 1784 and ends at the last byte of the file. The first three
 records start at `0x00000004`, `0x00000BD1` and `0x000015C6`; records are 569
 to 8,615 bytes long.
 
-The Notes name the column of `Quest_Table` in a private server's
-`DataSheets.bexcel` on client 1784 that holds the same value. The sheet has
-12,050 of the 12,361 quests, the sheets `GrowthPass_Data` and
-`Seasonpass_Data` hold the other 211 and 100. "Every record" means all 12,050.
-Counts in this section are from client 1784.
+The Notes name the column of `Quest_Table` in the version 1784 server
+datasheets that holds the same value. The sheet has 12,050 of the 12,361
+quests, the sheets `GrowthPass_Data` and `Seasonpass_Data` hold the other 211
+and 100. "Every record" means all 12,050. Counts in this section are from
+client 1784.
 
 ### Record (variable: 207 bytes + texts and lists)
 
@@ -1583,7 +1583,7 @@ the parser reads Family stats from both entry sizes.
 
 `reward_type` values `0` to `4` are the 2016 `gc::RewardType` (`eRewardCount` = `5`). On clients 1784 and 3474 each of these types holds its value in its own members of the Reward Entry and leaves every other member unset, so the member sizes of the 2016 struct place every offset of `+0x00` to `+0x2A`.
 
-The later types are not in the 2016 enum, and the 2016 `gc::QuestRewardElement` ends at `_intimacyValue`. Their script calls in the table are those of the `Quest_Table` `BaseReward` and `SelectReward` columns of a private server's `DataSheets.bexcel` on client 1784: there, on the 12,013 records whose `BaseReward` lists as many calls as the file has base entries and the 12,050 whose `SelectReward` does the same for the select entries, each entry type pairs with one call name, and the item, EXP, Skill EXP, Life EXP and Amity members equal the call arguments in every entry but 39 items. The exception is type `12`: 159 of its 171 entries pair with an `item` call, where the sheet lists an item in place of the Family stat the client file holds (`328511`: HP in the file, `item(17854,0,1)` in the sheet). Entries from client 3474, base and select rewards together:
+The later types are not in the 2016 enum, and the 2016 `gc::QuestRewardElement` ends at `_intimacyValue`. Their script calls in the table are those of the `Quest_Table` `BaseReward` and `SelectReward` columns of the version 1784 server datasheets: there, on the 12,013 records whose `BaseReward` lists as many calls as the file has base entries and the 12,050 whose `SelectReward` does the same for the select entries, each entry type pairs with one call name, and the item, EXP, Skill EXP, Life EXP and Amity members equal the call arguments in every entry but 39 items. The exception is type `12`: 159 of its 171 entries pair with an `item` call, where the sheet lists an item in place of the Family stat the client file holds (`328511`: HP in the file, `item(17854,0,1)` in the sheet). Entries from client 3474, base and select rewards together:
 
 | Value | `gc::RewardType`  | Client Lua               | Script call     | Members                            | Entries (client 3474) |
 | ----: | ----------------- | ------------------------ | --------------- | ---------------------------------- | --------------------: |
@@ -1706,10 +1706,9 @@ The first three records of client 3474:
 
 ## Field Names
 
-The names come from the columns of `Quest_Table` in a private server's
-`DataSheets.bexcel` on client 1784 (Notes of Layout 1). Layouts 2
-to 18 keep the values. Of the quests a client shares with client 1784, this
-many hold the same value:
+The names come from the columns of `Quest_Table` in the version 1784 server
+datasheets (Notes of Layout 1). Layouts 2 to 18 keep the values. Of the
+quests a client shares with client 1784, this many hold the same value:
 
 | Field                 | Client 2063 (12,344 shared) | Client 3537 (10,085 shared) |
 | --------------------- | --------------------------- | --------------------------- |

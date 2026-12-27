@@ -554,10 +554,10 @@ All multi-byte values are little-endian.
 No source names the five values. The client Lua on client 3473 (152 of the
 3,073 `.luac` files name Solare) has no function with `SolareEtc` or
 `SolareOption` in its name; the only `EtcOption` getter is
-`ToClient_GetEdaniaEtcOption`. The installed `BlackDesert64.exe` (client
-3474) holds no `Solare` text as ASCII or UTF-16, so it does not show the
-loader or its struct. The 2016 PDB has no `Solare` text. A private
-server's `DataSheets.bexcel` on client 1784 has no sheet or column with
-`Solare` in its name, its `.xlsm` folders no such file, and its server dump
-no such text; the `EtcOption` sheet there is the general option sheet, with
-house auction, trade and worker columns.
+`ToClient_GetEdaniaEtcOption`. The installed `BlackDesert64.exe`
+(client 3474) holds no `Solare` text as ASCII or UTF-16, so it does not show the
+loader or its struct. The 2016 PDB has no `Solare` text. The version 1784
+server datasheets have no sheet or column with `Solare` in its name, its
+`.xlsm` folders no such file, and the server code no such text; the
+`EtcOption` sheet there is the general option sheet, with house auction,
+trade and worker columns.

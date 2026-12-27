@@ -590,8 +590,8 @@ Client 1759 has three lines per row.
 ## Conditions
 
 The names come from the developer note on the `Condition` column in the
-`#참조` sheet of a private server's `datasheet_minigame.xlsm` on client
-1784; the speaker is the row's NPC, or the player in a player row.
+`#참조` sheet of the version 1784 server workbook `datasheet_minigame.xlsm`;
+the speaker is the row's NPC, or the player in a player row.
 
 | Value | Trigger                                  |
 | ----- | ---------------------------------------- |
@@ -611,9 +611,9 @@ other row three.
 
 ## Field Names
 
-The `YachtBubbleText` sheet of a private server's `datasheet_minigame.xlsm`
-on client 1784 has the columns `Index` (`bubble_text_key`), `CharacterKey`
-(`character_key`), `Condition` (`condition`), `HandRankKey`
+The `YachtBubbleText` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `Index` (`bubble_text_key`),
+`CharacterKey` (`character_key`), `Condition` (`condition`), `HandRankKey`
 (`hand_rank_key`) and `~Desc_1` to `~Desc_6` (`text_kr_indexes`, in slot
 order). Its 33 rows match the 33 rows of client 1784 and rows 1 to 33 of
 client 3474 in every column and line. The sheet has no column for

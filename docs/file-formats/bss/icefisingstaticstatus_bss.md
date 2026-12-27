@@ -588,8 +588,8 @@ differs from Layout 2.
 
 ## Groups
 
-The rows on the clients read, against the `IceFishing` sheet row of a
-private server on client 1784 (its values are edited, see Field Names):
+The rows on the clients read, against the `IceFishing` sheet row of the
+version 1784 server datasheets (its values are edited, see Field Names):
 
 | Field                  | Sheet (1784) | Client 1784 | Client 3482, groups `2` and `1` |
 | ---------------------- | ------------ | ----------- | ------------------------------- |
@@ -618,31 +618,30 @@ The two rows of client 3482 differ in `mini_game_group` only.
 
 ## Field Names
 
-The names follow the `IceFishing` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`datasheet_minigame_2.xlsm`: 20 columns from `MiniGameGroup` to
-`GameMaxTime`, one row. That server's `binary/icefisingstaticstatus.bss`,
-compiled from the sheet, has the 108-byte row of Layout 1 and holds each
-sheet value at one offset: `10000` and `20000` at `+0x02` and `+0x0A`
-and again at `+0x1A` and `+0x22`, `30000` at `+0x12`, `500` at `+0x32`,
-`7` (the sheet's `7.5`, cut to a whole number) at `+0x3E`, `3000` and
-`2000` at `+0x4A` and `+0x52`, `19840` at `+0x6A`, the others as in the
-table above.
+The names follow the `IceFishing` sheet of the version 1784 server
+datasheets, also in that server's `datasheet_minigame_2.xlsm`: 20 columns
+from `MiniGameGroup` to `GameMaxTime`, one row. That server's
+`binary/icefisingstaticstatus.bss`, compiled from the sheet, has the
+108-byte row of Layout 1 and holds each sheet value at one offset: `10000`
+and `20000` at `+0x02` and `+0x0A` and again at `+0x1A` and `+0x22`, `30000`
+at `+0x12`, `500` at `+0x32`, `7` (the sheet's `7.5`, cut to a whole number)
+at `+0x3E`, `3000` and `2000` at `+0x4A` and `+0x52`, `19840` at `+0x6A`,
+the others as in the table above.
 
-Four pairs of offsets hold equal sheet values (`10000`, `20000`, `30`
-and `3`), so the values alone do not place them. The server dump of the
-same build places them: its `IceFishing` loader reads `MiniGameGroup`,
+Four pairs of offsets hold equal sheet values (`10000`, `20000`, `30` and
+`3`), so the values alone do not place them. The version 1784 server code of
+the same build places them: its `IceFishing` loader reads `MiniGameGroup`,
 `MinWaitTime`, `MaxWaitTime`, `GameTotalTime`, `FishHP`, `DecreaseHP`,
-`TimePerTick`, `CriticalPercent`, `CriticalDecreaseHP`,
-`PossiblePercent`, `TotalBlock`, `MinigameTime`, `RandomMinigameTime`,
-`FishSpeed`, `RandomFishSpeed`, `PlayerMoveSpeed`, `EnduranceDecrease`
-and `RewardDropGroup` in this order, which is the file's field order, and
-keeps `RewardDropGroup` as a 16-bit value, as Layout 1 stores it. That
-places `CriticalPercent` before `PossiblePercent`, `RandomFishSpeed`
-before `EnduranceDecrease` and the wait times at `+0x02` and `+0x0A`.
-The loader does not read `GameMinTime` or `GameMaxTime`, so those two
-take the u64 fields left after `GameTotalTime`, the only other place the
-sheet values `10000` and `20000` occupy.
+`TimePerTick`, `CriticalPercent`, `CriticalDecreaseHP`, `PossiblePercent`,
+`TotalBlock`, `MinigameTime`, `RandomMinigameTime`, `FishSpeed`,
+`RandomFishSpeed`, `PlayerMoveSpeed`, `EnduranceDecrease` and
+`RewardDropGroup` in this order, which is the file's field order, and keeps
+`RewardDropGroup` as a 16-bit value, as Layout 1 stores it. That places
+`CriticalPercent` before `PossiblePercent`, `RandomFishSpeed` before
+`EnduranceDecrease` and the wait times at `+0x02` and `+0x0A`. The loader
+does not read `GameMinTime` or `GameMaxTime`, so those two take the u64
+fields left after `GameTotalTime`, the only other place the sheet values
+`10000` and `20000` occupy.
 
 The sheet writes the times in milliseconds (`MinWaitTime` `10000`); the
 client files store `10` where the sheet has `10000` and `3` where it has

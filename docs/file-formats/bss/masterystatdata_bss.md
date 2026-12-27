@@ -954,8 +954,8 @@ differs from Layout 2.
 
 ## Field Names
 
-The names the Lua does not give are sheet columns of a private server on
-client 1784. For the pairs of hunting and gathering they are `AddDropRate_0`
+The names the Lua does not give are sheet columns of the version 1784 server
+datasheets. For the pairs of hunting and gathering they are `AddDropRate_0`
 to `_3` and `AddDropCountRate_0` to `_3` of `HuntingStatData` and
 `CollectingStatData`, for the alchemy keys `EventDropKey1` to `EventDropKey3`
 of `AlchemyStatData`, and for processing `ReductionTimeRate` and `CountRate`

@@ -551,9 +551,9 @@ Read by `parse_bare_u32_offset_rows()` in `_common/pabr_offset.py`.
 
 ## Field Names
 
-The `SimpleCommandTooltip_Table` sheet of a private server on client 1784 has
-a `skillKey` column, the skill number, and the tooltip text. All 2,799 rows of
-client 1784 equal it, with level `1` in the low 16 bits of the key.
+The `SimpleCommandTooltip_Table` sheet of the version 1784 server datasheets
+has a `skillKey` column, the skill number, and the tooltip text. All 2,799
+rows of client 1784 equal it, with level `1` in the low 16 bits of the key.
 
 ## Notes
 

@@ -584,13 +584,13 @@ colours in the same order as this file.
 
 ## Field Names
 
-The `Siege_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `R`, `G`, `B`, `IsSiege` and `TerritoryKey`
-and six rows. The file is byte-identical on clients 1784 and 3482, and
-every sheet row matches one file row by its colour (6 of 6): `R`, `G` and
-`B` are the three low bytes of `map_color`, and `IsSiege` and
-`TerritoryKey` (`<null>` on the `200, 200, 200` row) are the last two
-fields. The sheet lists the rows in another order (territory 0 first).
+The `Siege_Table` sheet of the version 1784 server datasheets has the
+columns `R`, `G`, `B`, `IsSiege` and `TerritoryKey` and six rows. The file
+is byte-identical on clients 1784 and 3482, and every sheet row matches one
+file row by its colour (6 of 6): `R`, `G` and `B` are the three low bytes of
+`map_color`, and `IsSiege` and `TerritoryKey` (`<null>` on the `200, 200,
+200` row) are the last two fields. The sheet lists the rows in another order
+(territory 0 first).
 
 The colour is there twice because the file stores a map: first the key, then
 the record, and the record starts with the same colour (checked in the game

@@ -6,7 +6,7 @@ Stores every world region: towns, hunting grounds, castles, arenas, caves and se
 
 The layout follows [iDevelopThings/bdo-data-extractor](https://github.com/iDevelopThings/bdo-data-extractor) (`FORMATS.md`, section 11). I walked it against the client 3458 file: every record tiles exactly up to the string table and every span it calls reserved is zero in all 1594 records. One tail field is split wrongly there (see Region Tail). Field meanings marked confirmed below were checked against LOC, the client's Lua enums and the linked tables; the extractor's other names stay `unknown_*` here.
 
-Most of the zone flags and keys are named from two more sources (see Field Names below): the 2016 client's debug symbols, whose `gc::RegionInfo` lists its members in the order this record stores them, and the server-side `Region_Table` of a private server on client 519, whose columns match these offsets value for value. Five more of the extractor's names turned out wrong that way (`+0x0E`, `+0x10`, `+0x11`, `+0x1B`, `+0x66`).
+Most of the zone flags and keys are named from two more sources (see Field Names below): the 2016 client's debug symbols, whose `gc::RegionInfo` lists its members in the order this record stores them, and the server-side `Region_Table` of the version 519 server emulator, whose columns match these offsets value for value. Five more of the extractor's names turned out wrong that way (`+0x0E`, `+0x10`, `+0x11`, `+0x1B`, `+0x66`).
 
 ## Versions
 
@@ -1006,7 +1006,7 @@ named here, apart from the string indices, `village_tax_rate_sum`, `padding_96` 
 Two sources name most of the head fields:
 
 - The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::RegionInfo` lists the members `_regionKey`, `_colorKey`, `_regionType`, `_isSafeZone`, `_isArenaZone`, `_isSea`, `_isDesert`, `_isPrison`, seven town and war flags, `_accessibleArea`, `_villageTaxLevel`, `_dropGroupRerollCountOfSieger`, `_isLocator`, `_villainRespawnExploreKey`, `_villainRespawnPosition`, `_isAncientDungeon`, `_isEscape`, the day and night region skills, `_territoryKey`, `_areaName`, `_returnRegionName`, `_tradeOriginRegionKey`, `_regionGroupKey`, `_waypointKey`, `_exploreKey`, `_regionAttributeType`, `_returnPosition`, `_explorationPoint` ... `_isFreeRevivalArea` in this order. Today's record stores them in the same order without padding or pointers, with newer fields in between. Its loader, `GameCommonParameterLoaderFromExcel::LoadRegionInformation`, reads them from the columns of `Region_Table`.
-- A private server on client 519 ships the developers' `Region_Table` with its original column names and values. I matched every column against every head and tail offset over the 896 region keys it shares with the client file.
+- The version 519 server emulator ships the developers' `Region_Table` with its original column names and values. I matched every column against every head and tail offset over the 896 region keys it shares with the client file.
 
 Matches on client 3464 (896 shared region keys). The mismatches are regions changed since 2021:
 
@@ -1052,25 +1052,24 @@ Matches on client 3464 (896 shared region keys). The mismatches are regions chan
 
 
 `pc_delivery_region_keys` is the 2016 `gc::RegionInfo`
-`_pcDeliveryRegionKeyList`; the client 1784 server builds it from waypoint
+`_pcDeliveryRegionKeyList`; the version 1784 server builds it from waypoint
 paths and checks a PC delivery request against it, see
 [`regioninfo_linkandcheckvalid2.bss`](regioninfo_linkandcheckvalid2_bss.md)
 Field Names. The extractor's "warehouse group" reading does not fit that
 use.
 
-Layout 1 matches the sheets of a private server's `DataSheets.bexcel` on
-client 1784. Its `Region_Table` has 1,062 rows, one per record of the client
-1784 file. Every named head field of Layout 1 and `is_world_boss_reward`
-match their columns in the table above on all 1,062 rows, and `color`
-matches `R`, `G`, `B`. `name_index` and `is_accessible_area` match on all
-rows but the 95 records the client file names `UnKnown`. Its
-`SiegeOptionRegion` sheet has one row per node war region (82, keyed by
-region key) and matches the node war fields: `siege_ap_limit` is
-`SiegeMaxDD`, `siege_dr_limit` `SiegeMaxPV`, `siege_evasion_limit`
-`SiegeMaxDV`, `siege_accuracy_limit` `SiegeMaxHit`, `siege_dr_rate_limit`
-`SiegeDamageReduction` and `siege_resistance_limits` the four
-`SiegeMaxResist*` columns (equal in every row).
-Where a row is empty the file holds the `FLT_MAX` or `0x7FFFFFFF` filler.
+Layout 1 matches the sheets of the version 1784 server datasheets. Its
+`Region_Table` has 1,062 rows, one per record of the client 1784 file. Every
+named head field of Layout 1 and `is_world_boss_reward` match their columns
+in the table above on all 1,062 rows, and `color` matches `R`, `G`, `B`.
+`name_index` and `is_accessible_area` match on all rows but the 95 records
+the client file names `UnKnown`. Its `SiegeOptionRegion` sheet has one row
+per node war region (82, keyed by region key) and matches the node war
+fields: `siege_ap_limit` is `SiegeMaxDD`, `siege_dr_limit` `SiegeMaxPV`,
+`siege_evasion_limit` `SiegeMaxDV`, `siege_accuracy_limit` `SiegeMaxHit`,
+`siege_dr_rate_limit` `SiegeDamageReduction` and `siege_resistance_limits`
+the four `SiegeMaxResist*` columns (equal in every row). Where a row is
+empty the file holds the `FLT_MAX` or `0x7FFFFFFF` filler.
 
 The names below come from the same sheets and from the game code of client
 1784, where I checked that the reader stores each field in the slot the sheet
@@ -1094,12 +1093,12 @@ loader fills with that column. Rows are the ones with a filled cell:
 | `village_siege_score`         | `SiegeOptionRegion` | `VillageSiegeScore`                                          | 38 of 77                 |
 | `siege_occupy_guild_war`      | `Region_Table`      | `SiegeOccupyGuildWar`                                        | 3 of 3                   |
 
-The evasion rate and accuracy rate limits hold the same value in every row,
-and so do the horse limit and `siege_ap_limit`, so the order in the game code
-tells them apart, not the values. The last four `SiegeOptionRegion` columns
-differ on many rows because the private server changed them. `siege_volunteer_limit`
-also holds the 3 max war heroes the node tooltip shows, on all 63 node war
-regions of client 3537.
+The evasion rate and accuracy rate limits hold the same value in every row, and
+so do the horse limit and `siege_ap_limit`, so the order in the game code tells
+them apart, not the values. The last four `SiegeOptionRegion` columns differ on
+many rows because the sheet was edited later. `siege_volunteer_limit` also holds
+the 3 max war heroes the node tooltip shows, on all 63 node war regions of
+client 3537.
 
 More fields hold one value on every record, so only the game code of client
 1784 names them:
@@ -1108,7 +1107,7 @@ More fields hold one value on every record, so only the game code of client
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `skill_no_3`, `skill_apply_rate_3`  | `Region_Table` `SkillNo3` and `SkillApplyRate3`                                                      |
 | `drop_group_reroll_count_of_sieger` | `Region_Table` `DropGroupRerollCountOfSieger`                                                        |
-| `is_challenge_siege`                | `Region_Table` `IsChallengeSiege`. The private server's sheet sets it on some rows, the file on none |
+| `is_challenge_siege`                | `Region_Table` `IsChallengeSiege`. The version 1784 server sheet sets it on some rows, the file on none |
 | `select_weather_time`               | `RegionWeather_Table` `SelectWeatherTime`                                                            |
 | `min_participants`                  | The first number of `LimitMemberAtSiege` in `SiegeOptionByRegion`                                    |
 | `text_no`                           | Row of LOC type 17, which replaces the region name and the return point name when it is set          |

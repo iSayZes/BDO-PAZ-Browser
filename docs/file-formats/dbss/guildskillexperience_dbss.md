@@ -549,7 +549,7 @@ The rows are not in level order (0, 399, 944, ...); the parser returns the main 
 
 ## Field Names
 
-The row is the `GuildSkillPointEXP_Table` sheet of a private server on client 1784, read the way its server dump (`Instance_dumpFull.exe`) reads it. The dump fills one static status from the client's `guildskillexperience.dbss` (row reader at VA `0x140ae1f20`) and from the sheet (column reads at VA `0x1408c33c4` to `0x1408c3458`):
+The row is the `GuildSkillPointEXP_Table` sheet of the version 1784 server datasheets, read the way the version 1784 server code reads it. The dump fills one static status from the client's `guildskillexperience.dbss` (row reader at VA `0x140ae1f20`) and from the sheet (column reads at VA `0x1408c33c4` to `0x1408c3458`):
 
 | Field               | Member  | Read from the file | Sheet column           |
 | ------------------- | ------- | ------------------ | ---------------------- |
@@ -561,7 +561,7 @@ The row is the `GuildSkillPointEXP_Table` sheet of a private server on client 17
 
 `is_exp_defined` has no sheet column. The sheet loader starts it at `0`, and the row check (VA `0x140ae1c70`) sets it to `1` only when `exp` and `require_exp_limit` are both at least 0; otherwise it logs "guild skill point level key(%#): EXP is not defined" or "... the current level's max EXP is not defined". The client file stores the checked flag, `1` on every row. The name follows those messages.
 
-The sheet and the private server's own file hold the same 1,001 rows as client 3474: `exp` matches on every level, `AquiredPoint` and `RequireSkillExpLimit` are `0` on every row. Earlier versions of this doc read `+0x00` as a u32 level and `+0x04` as a u64 EXP; with those zero fields the values are the same.
+The sheet and a private server's own file hold the same 1,001 rows as client 3474: `exp` matches on every level, `AquiredPoint` and `RequireSkillExpLimit` are `0` on every row. Earlier versions of this doc read `+0x00` as a u32 level and `+0x04` as a u64 EXP; with those zero fields the values are the same.
 
 ## Notes
 

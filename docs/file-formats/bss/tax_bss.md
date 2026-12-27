@@ -570,11 +570,11 @@ _tax`; each `value` is `int _minPercentOrPrice`, `int _maxPercentOrPrice`
 and `int _systemPercent`. The file packs the key the table is read by,
 then `_key` in place of the padding, then the eight values.
 
-The `Tax` sheet of a private server's `DataSheets.bexcel` on client 1784
-has the columns `TerritoryKey`, `TaxType`, `MinPercentOrPrice`,
-`MaxPercentOrPrice` and `SystemPercent`, one row per territory and tax
-type. Its 80 rows (territories `0` to `9`, types `0` to `7`) match the
-80 values of the client 1784 file (10 rows) by territory, type and value.
+The `Tax` sheet of the version 1784 server datasheets has the columns
+`TerritoryKey`, `TaxType`, `MinPercentOrPrice`, `MaxPercentOrPrice` and
+`SystemPercent`, one row per territory and tax type. Its 80 rows
+(territories `0` to `9`, types `0` to `7`) match the 80 values of the client
+1784 file (10 rows) by territory, type and value.
 
 ## Notes
 

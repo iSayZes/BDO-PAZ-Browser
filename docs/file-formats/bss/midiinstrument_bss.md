@@ -643,20 +643,19 @@ The composer Lua names `__eInstrumentAdvancedType_Novice`,
 
 ## Field Names
 
-The `MidiInstrument_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `Index`, `BankName`, `EventName`,
-`ArticulationList`, `IngameName`, `IsOpened`, `ContentsGroupKey`,
-`StartAction`, `EndAction`, `IsProvided`, `IngAction`, `SoundEffector`,
-`AdvancedType`, `InstrumentNameType` and `InstrumentName`, 20 rows. The
-client file holds the 15 rows with `IsOpened` `1`; the five with `0` are
-not compiled. On those 15 rows every named field matches its column (15 of
-15, client 1784); the action hashes are `ascii_key_hash` of the
-`StartAction`, `EndAction` and `IngAction` names. `SoundEffector` holds the
-same values as `AdvancedType` on all 20 rows; the field is named after
-`AdvancedType`, which sits before `InstrumentNameType` in the sheet as the
-field does in the row, and the electronic tab rows of client 3482 hold `2`
-there. `ContentsGroupKey` and `InstrumentName`
-(`AUDIO_MIDI_INSTRUMENT_0`) are not in the client file.
+The `MidiInstrument_Table` sheet of the version 1784 server datasheets has
+the columns `Index`, `BankName`, `EventName`, `ArticulationList`,
+`IngameName`, `IsOpened`, `ContentsGroupKey`, `StartAction`, `EndAction`,
+`IsProvided`, `IngAction`, `SoundEffector`, `AdvancedType`,
+`InstrumentNameType` and `InstrumentName`, 20 rows. The client file holds
+the 15 rows with `IsOpened` `1`; the five with `0` are not compiled. On
+those 15 rows every named field matches its column (15 of 15, client 1784);
+the action hashes are `ascii_key_hash` of the `StartAction`, `EndAction` and
+`IngAction` names. `SoundEffector` holds the same values as `AdvancedType`
+on all 20 rows; the field is named after `AdvancedType`, which sits before
+`InstrumentNameType` in the sheet as the field does in the row, and the
+electronic tab rows of client 3482 hold `2` there. `ContentsGroupKey` and
+`InstrumentName` (`AUDIO_MIDI_INSTRUMENT_0`) are not in the client file.
 
 ## Notes
 

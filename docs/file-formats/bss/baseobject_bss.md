@@ -796,8 +796,8 @@ way.
 
 ## Field Names
 
-The `Object_Table` sheet of a private server's `DataSheets.bexcel` on client
-1784 shares 3,497 character IDs with client 3483:
+The `Object_Table` sheet of the version 1784 server datasheets shares 3,497
+character IDs with client 3483:
 
 | Field             | `Object_Table` column | Matching rows    |
 | ----------------- | --------------------- | ---------------- |
@@ -812,20 +812,19 @@ The `Object_Table` sheet of a private server's `DataSheets.bexcel` on client
 | is_on_the_table   | `IsOnTheTable`        | 3,275 of 3,497   |
 | is_carpet         | `IsCarpet`            | 3,497 of 3,497   |
 
-The other nine match on every shared row of the client 1784
-`baseobject.bss` (3,480 rows) and of the `baseobject.bss` the private
-server compiled from the same sheets (3,523 rows), so the misses on client
-3483 are values changed since. `ArmorMaterial` is empty on most rows; the
-compiled file holds `100` for every empty cell and the cell's value for
-the other 160. The one miss on client 3483 is Field Command Post (2097):
-`7` in the sheet, `6` in the client. On 8 house rows (2111 to 2113, 2229,
-2230, 2411 to 2413) the `ArmorMaterial` cell reads as description text;
-they are left out of the counts. `is_siege_tent` has no column; it keeps the name
-`characterobject.dbss` gives the same byte. `layer_count`, the hulls and the
-faces follow the `characterobject.dbss` Structure Body names. The 2016
-`gc::ObjectStaticStatus` holds `_isCollision`, then `_numberFloor` and
-`_floorBound`, a list of lists of `pa::Convex` (each a list of
-`pa::PlaneExtended`): the same nesting as layers, hulls and faces.
+The other nine match on every shared row of the client 1784 `baseobject.bss`
+(3,480 rows) and of the `baseobject.bss` a private server compiled from the same
+sheets (3,523 rows), so the misses on client 3483 are values changed since.
+`ArmorMaterial` is empty on most rows; the compiled file holds `100` for every
+empty cell and the cell's value for the other 160. The one miss on client 3483
+is Field Command Post (2097): `7` in the sheet, `6` in the client. On 8 house
+rows (2111 to 2113, 2229, 2230, 2411 to 2413) the `ArmorMaterial` cell reads as
+description text; they are left out of the counts. `is_siege_tent` has no
+column; it keeps the name `characterobject.dbss` gives the same byte.
+`layer_count`, the hulls and the faces follow the `characterobject.dbss`
+Structure Body names. The 2016 `gc::ObjectStaticStatus` holds `_isCollision`,
+then `_numberFloor` and `_floorBound`, a list of lists of `pa::Convex` (each a
+list of `pa::PlaneExtended`): the same nesting as layers, hulls and faces.
 
 The house fields have no sheet column; they are named from the client's
 `hosueholdall.xml` (see House Transforms) and the 2016 structs. The 2016
@@ -866,7 +865,7 @@ installation type `30` (Maid) rows, the maid dolls 18951 to 18977, and `0`
 everywhere else. The other two, 18972 and 18973 (added on client 2107),
 also have a `maid.dbss` row but no English LOC name. The 2016 struct has a
 `_maidStaticStatus` pointer, which a `maid.dbss` key would stand for. The
-`Install_Maid` column of the client 1784 sheet is `1` on the 21 maid rows
+`Install_Maid` column of the version 1784 server sheet is `1` on the 21 maid rows
 it has and on 535 rows of installation type `0`, so it does not match;
 `SummonCharacterKey` holds the maid NPC (`39801` on 18951), not the doll.
 
@@ -882,6 +881,6 @@ such attribute.
 
 `unknown_8b` comes with Layout 4 (client 1762) and is `1` on 193 rows of
 client 3483, all of installation type `0` and siege object kinds such as
-`3`, `17` and `18`. No `Object_Table` column of the client 1784 sheet
+`3`, `17` and `18`. No `Object_Table` column of the version 1784 server sheet
 matches it as a flag; the closest, `RentalFee`, agrees on 3,458 of the
 3,497 shared rows.

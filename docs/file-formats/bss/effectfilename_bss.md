@@ -683,9 +683,9 @@ effects.
 ## Weapon Types
 
 The developer comments on the weapon columns of the `AttackEffect_Table`
-sheet in a private server's `DataSheet_EffectDataTable.xlsm` on client
-1784 name types `0` to `50`. Client 3483 fills rows `51` to `68` too; no
-source names them.
+sheet in the version 1784 server workbook `DataSheet_EffectDataTable.xlsm`
+name types `0` to `50`. Client 3483 fills rows `51` to `68` too; no source
+names them.
 
 | Type | Weapon                                    | Type | Weapon                                        |
 | ---- | ----------------------------------------- | ---- | --------------------------------------------- |
@@ -780,16 +780,15 @@ clients 1784 and 3483.
 
 ## Field Names
 
-The grids are seven sheets of a private server's `DataSheets.bexcel` on
-client 1784: `AttackEffect_Table`, `AttackEffect_Table_2` and
-`AttackEffect_Table_5` are attack tables `0`, `2` and `5`;
-`Special_AttackEffect_Table`, `_2` and `_5` are special tables `0`, `2`
-and `5`; `GroundEffect_Table` is `ground_rows`. The client 1784 file
-matches every cell of the seven sheets (6 x 2,601 attack cells, 3 x 153
-special cells, 95 ground cells; a `<null>` cell is the empty string).
-The 2016 client names
-the two grids it had `_attackEffectFileNameArray` (35 x 35) and
-`_groundEffectFileNameArray` (30 x 5) of `gc::EffectFileNameManager`.
+The grids are seven sheets of the version 1784 server datasheets:
+`AttackEffect_Table`, `AttackEffect_Table_2` and `AttackEffect_Table_5` are
+attack tables `0`, `2` and `5`; `Special_AttackEffect_Table`, `_2` and `_5`
+are special tables `0`, `2` and `5`; `GroundEffect_Table` is `ground_rows`.
+The client 1784 file matches every cell of the seven sheets (6 x 2,601
+attack cells, 3 x 153 special cells, 95 ground cells; a `<null>` cell is the
+empty string). The 2016 client names the two grids it had
+`_attackEffectFileNameArray` (35 x 35) and `_groundEffectFileNameArray` (30
+x 5) of `gc::EffectFileNameManager`.
 
 ## Notes
 

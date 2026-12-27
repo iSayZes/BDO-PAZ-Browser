@@ -562,27 +562,26 @@ Normal, Difficult and Very Difficult.
 
 ## Field Names
 
-The `PersonalMonsterOption_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has one row. Its client columns are
-`DetectRange`, `MonsterIcon`, `MonsterIconImage`, `IconSize`,
-`UV Difficulty1` to `UV Difficulty3`, `UV Level1` to `UV Level5`,
-`MaxLevel` and `TotalAcceptCondition`; `MaxSpawnMonster`,
-`DailySpawnMonster`, `DailySpawnTime`, `DailySpawnVariableTime`,
-`LevelUpCycle`, `APDecreaseRate` and `DPDecreaseRate` are server-only
-(`%`) and not in the file. The file matches the row on every value it
-holds: `DetectRange` `2000000`, `MaxLevel` `5`, `IconSize` `119,119`, the
-32 numbers of the eight `UV` columns in column order, and
-`MonsterIconImage` as string 0. The sheet's developer notes call
+The `PersonalMonsterOption_Table` sheet of the version 1784 server
+datasheets has one row. Its client columns are `DetectRange`, `MonsterIcon`,
+`MonsterIconImage`, `IconSize`, `UV Difficulty1` to `UV Difficulty3`, `UV
+Level1` to `UV Level5`, `MaxLevel` and `TotalAcceptCondition`;
+`MaxSpawnMonster`, `DailySpawnMonster`, `DailySpawnTime`,
+`DailySpawnVariableTime`, `LevelUpCycle`, `APDecreaseRate` and
+`DPDecreaseRate` are server-only (`%`) and not in the file. The file matches
+the row on every value it holds: `DetectRange` `2000000`, `MaxLevel` `5`,
+`IconSize` `119,119`, the 32 numbers of the eight `UV` columns in column
+order, and `MonsterIconImage` as string 0. The sheet's developer notes call
 `DetectRange` the distance at which the world map shows the monster,
 `MaxLevel` the highest number of Dark Rift level-ups, and the `UV` columns
 the difficulty and level regions of the world map boss icon. The 2016
 client's debug symbols have no personal monster type.
 
-The server loader for the sheet in the client 1784 server dump reads
+The server loader for the sheet in the version 1784 server code reads
 `MonsterIconImage` first, as a narrow string, then `DetectRange`,
 `LevelUpCycle`, `MaxLevel`, `APDecreaseRate`, `DPDecreaseRate` and
-`IconSize`, and `TotalAcceptCondition` last, as a wide string, into the
-last member of its option struct. The file keeps that order without the
+`IconSize`, and `TotalAcceptCondition` last, as a wide string, into the last
+member of its option struct. The file keeps that order without the
 server-only columns: `monster_icon_image_ref` before `detect_range`, and
 `total_accept_condition_ref` after the regions. Each index points at a
 string of the matching kind: string 0 is narrow (`is_wide` `0`), string 1

@@ -605,7 +605,7 @@ the five player classes of the newer layouts, in the same order, each with the s
 ## Action Names
 
 The client stores the names only as `action_hash`. The handler names an
-action from the 29 action names of the client 1784 sheet (see Field
+action from the 29 action names of the version 1784 server sheet (see Field
 Names), each hashed with `ascii_key_hash`; an action whose hash is not one
 of them shows as hex. On client 3474 all 150 action hashes are one of the
 29.
@@ -619,17 +619,16 @@ of them shows as hex. On client 3474 all 150 action hashes are one of the
 
 ## Field Names
 
-The names follow the `ActionVerification_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784, columns `CharacterKey`,
-`ActionName` and `AbleCallTime`. All 150 sheet rows are in the client 1784
-and 3474 files: the `ascii_key_hash` of each `ActionName` is an
-`action_hash` of the row's `CharacterKey`, and its `AbleCallTime`, cut to a
-whole number, is the stored `able_call_time` (150 of 150 rows, client
-3474). The server dump of the same private server reads the sheet in the
-function at `0x1408f0b10`.
+The names follow the `ActionVerification_Table` sheet of the version 1784
+server datasheets, columns `CharacterKey`, `ActionName` and `AbleCallTime`.
+All 150 sheet rows are in the client 1784 and 3474 files: the
+`ascii_key_hash` of each `ActionName` is an `action_hash` of the row's
+`CharacterKey`, and its `AbleCallTime`, cut to a whole number, is the stored
+`able_call_time` (150 of 150 rows, client 3474). The version 1784 server
+code reads the sheet in the function at `0x1408f0b10`.
 
-The 2016 PDB has no action verification type and the client 519 tables
-have no such table.
+The 2016 PDB has no action verification type and the version 519 server
+emulator's tables have no such table.
 
 ## Notes
 

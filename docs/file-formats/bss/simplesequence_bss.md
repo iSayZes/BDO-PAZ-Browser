@@ -541,9 +541,9 @@ the largest 22). `unknown_0c` is `0` on all rows of 53 groups (`1` to `40`,
 ## Notes
 
 - The file is not in client 1784. The 2016 client's debug symbols, the
-  sheets of a private server's `DataSheets.bexcel` on client 1784 and its
-  server dump hold no `SimpleSequence` name; the only `sequence` sheet
-  column there is `sequenceFilePath` of `Emoticon_Table`.
+  sheets of the version 1784 server datasheets and the version 1784 server
+  code hold no `SimpleSequence` name; the only `sequence` sheet column there
+  is `sequenceFilePath` of `Emoticon_Table`.
 - The client Lua plays cutscenes ("sequences") through `ToClient_*Sequence*`
   calls such as `ToClient_isPlayingSequence`, none with a key.
 

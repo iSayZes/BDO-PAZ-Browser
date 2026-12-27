@@ -575,9 +575,9 @@ Alchemy Catalyst.
 
 ## Field Names
 
-Neither the 2016 PDB nor a private server's `DataSheets.bexcel` on client
-1784 has the table, and the client 1784 PAZ has no `accessorystepup.dbss`
-(clients 2519 to 3474 have it). The names follow the Lua getters above and
+Neither the 2016 PDB nor the version 1784 server datasheets have the table,
+and the client 1784 PAZ has no `accessorystepup.dbss` (clients 2519 to 3474
+have it). The names follow the Lua getters above and
 `getAccessoryStepUpManager()`, whose `getAccessoryGroupNo()` and
 `getAccessoryIndex()` pick a row; `need_count` is the value of
 `ToClient_getAccessoryStepUpMaterialNeedCount`.

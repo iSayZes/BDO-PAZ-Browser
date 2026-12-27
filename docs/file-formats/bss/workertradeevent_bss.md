@@ -588,10 +588,10 @@ The meanings are the developer comments on the `EventType`, `EventValue1` and
 
 ## Field Names
 
-The names are the columns of the `TradeEvent_Table` sheet of a private server on client 1784.
-All 81 rows of client 1784 equal the sheet in every column. Helper columns in
-the source sheet write the rates out: `EventRate` `350000` is `0.35`,
-`EventValue1` `500000` is `0.5` and `EventValue2` `300000` is `0.3`.
+The names are the columns of the `TradeEvent_Table` sheet of the version 1784
+server datasheets. All 81 rows of client 1784 equal the sheet in every column.
+Helper columns in the source sheet write the rates out: `EventRate` `350000` is
+`0.35`, `EventValue1` `500000` is `0.5` and `EventValue2` `300000` is `0.3`.
 
 ## Notes
 

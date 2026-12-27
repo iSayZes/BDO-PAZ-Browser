@@ -555,12 +555,11 @@ Client 3561 widened `character_key`, a character key, to a u32.
 ## Field Names
 
 The names are the `CharacterKey`, `ZoomInMax` and `ZoomOutMax` columns of
-the `CharacterLobby_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784, in that order; the sheet's `CharName` column (Korean
-character names such as `PC-워리어`) is not compiled. The client 1784 file
-holds 44 rows and all 44 match the sheet on both zoom values. The sheet
-lists key `29` twice (the young and the old Wizard, both `50` and `100`);
-the file holds it once.
+the `CharacterLobby_Table` sheet of the version 1784 server datasheets, in
+that order; the sheet's `CharName` column (Korean character names such as
+`PC-워리어`) is not compiled. The client 1784 file holds 44 rows and all 44
+match the sheet on both zoom values. The sheet lists key `29` twice (the
+young and the old Wizard, both `50` and `100`); the file holds it once.
 
 On client 3482, 23 of the 24 keys the file shares with the sheet match;
 key `29` holds `20` and `50` there. The keys `10`, `11`, `17`, `31` and

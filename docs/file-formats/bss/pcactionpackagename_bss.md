@@ -1385,14 +1385,14 @@ package for at least one class.
 
 The Enum column is `gc::ItemEquipType::Type` of the 2016 client's debug
 symbols (`BlackDesert64.pdb`), which names `0` to `62` and ends with
-`TypeCount = 63`. The sheet column is the `PcActionWeapon_Table` column of a
-private server's `DataSheets.bexcel` on client 1784 whose cells match that
-position in the client 1784 file, with the number of classes that match;
-types `93` and up have no column there. Where both name a type they agree,
-and the enum settles `Bow` (`4`) and `BowOneHanded` (`31`), which the sheet
-cannot tell apart (see [Field Names](#field-names)). The browser's Equip
-Type Name column shows the enum name, else the sheet column
-(`equip_types.py`), else nothing.
+`TypeCount = 63`. The sheet column is the `PcActionWeapon_Table` column of
+the version 1784 server datasheets whose cells match that position in the
+client 1784 file, with the number of classes that match; types `93` and up
+have no column there. Where both name a type they agree, and the enum
+settles `Bow` (`4`) and `BowOneHanded` (`31`), which the sheet cannot tell
+apart (see [Field Names](#field-names)). The browser's Equip Type Name
+column shows the enum name, else the sheet column (`equip_types.py`), else
+nothing.
 
 | Equip type | Enum (2016)    | Sheet column (client 1784) | Classes (client 3483) | Example package (client 3483) |
 | ---------- | -------------- | -------------------------- | --------------------- | ----------------------------- |
@@ -1477,21 +1477,20 @@ the maps, then the hash arrays and maps, with 68 to 77 equip types and 48 to
 hash as one Package Cell; the vehicle array became rows keyed by the vehicle
 type name, and the map one list per equip type.
 
-The `PcActionPackage_Table` workbook of a private server's
-`DataSheets.bexcel` on client 1784 has the four sheets the dump of that
-server (`Instance_dumpFull.exe`) loads with it: `PcActionWeapon_Table` (one
-row per class type, one column per weapon), `PcActionVehicle_Table` (one
-row per `VehicleTypeName`, one column per class type),
-`PcActionVehicleWithWeapon_Table` (`VehicleTypeName`, `WeaponTypeName`, a
-column per class type) and `CutScenePcAction_Table` (`classType`,
-`cutSceneAction`). The private server's paths are edited, so the values
-match in part only: on client 1784, 32 of the 32 `cutSceneAction` cells
-and 3,208 of the 5,565 filled `PcActionVehicle_Table` cells match the file
-by file name (26 of 32 and 2,137 of 5,809 on client 3483). Each weapon
-column that matches lands on one equip type, listed under
-[Equip Types](#equip-types), except `Bow` and `BowOneHanded`: class type
-`4` holds the same `elfaction_bow` package at `4` and `31`, so both columns
-match both.
+The `PcActionPackage_Table` workbook of the version 1784 server datasheets
+has the four sheets the version 1784 server code loads
+with it: `PcActionWeapon_Table` (one row per class type, one column per
+weapon), `PcActionVehicle_Table` (one row per `VehicleTypeName`, one column
+per class type), `PcActionVehicleWithWeapon_Table` (`VehicleTypeName`,
+`WeaponTypeName`, a column per class type) and `CutScenePcAction_Table`
+(`classType`, `cutSceneAction`). The sheet's paths were edited later, so the
+values match in part only: on client 1784, 32 of the 32 `cutSceneAction`
+cells and 3,208 of the 5,565 filled `PcActionVehicle_Table` cells match the
+file by file name (26 of 32 and 2,137 of 5,809 on client 3483). Each weapon
+column that matches lands on one equip type, listed under [Equip
+Types](#equip-types), except `Bow` and `BowOneHanded`: class type `4` holds
+the same `elfaction_bow` package at `4` and `31`, so both columns match
+both.
 
 `class_type` in Class Package Row is named by value: rows `6`, `15` and
 `32` (client 3483) hold `pc/29_pnyw/`, `pc/27_pkow/` and `pc/30_pdkl/`

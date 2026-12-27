@@ -636,10 +636,10 @@ is set, and its key skips `CATEGORY3`.
 
 ## Field Names
 
-The row is the `GuildManufactureInfo` sheet of a private server's
-`DataSheets.bexcel` on client 1784, matched by `ProductItemNo`. The 2016
-client has no guild crafting structure, so the names come from the sheet
-columns and the Lua getters.
+The row is the `GuildManufactureInfo` sheet of the version 1784 server
+datasheets, matched by `ProductItemNo`. The 2016 client has no guild
+crafting structure, so the names come from the sheet columns and the Lua
+getters.
 
 | Field                | Column                       | Same value (client 1784) | Same value (client 3474) |
 | -------------------- | ---------------------------- | ------------------------ | ------------------------ |

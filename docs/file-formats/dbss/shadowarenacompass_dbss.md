@@ -546,8 +546,8 @@ Bare offset table into `shadowarenacompass.dbss` (no PABR magic, no trailer).
 
 ## Field Names
 
-The names are the columns of the `BattleRoyaleCompass_Table` sheet of a
-private server on client 1784, a sheet with no rows. Its third column,
+The names are the columns of the `BattleRoyaleCompass_Table` sheet of the
+version 1784 server datasheets, a sheet with no rows. Its third column,
 `MapIconPath`, has no field in the rows of client 1261.
 
 ## Notes

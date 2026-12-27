@@ -589,12 +589,12 @@ each runs `ShowLua(move_tutorial1)`. `repeat` is `1` on 1,321 rows and
 
 `once_condition`, `constant_condition`, `execute`, `repeat` and
 `delete_condition` are the `OnceCondition`, `ConstCondition`, `Execute`,
-`Repeat` and `DeleteCondition` columns of the `FirstExperience` sheet of
-a private server's `DataSheets.bexcel` on client 1784, in that order. The
-sheet's 1,039 rows match the 1,039 rows of that client's
-`experiencedata.bss` in every column and in file order. The client's
-`ShowableFirstExperience()` (`panel_intromovie.luac`) turns the
-first-experience checks off while the intro video plays.
+`Repeat` and `DeleteCondition` columns of the `FirstExperience` sheet of the
+version 1784 server datasheets, in that order. The sheet's 1,039 rows match
+the 1,039 rows of that client's `experiencedata.bss` in every column and in
+file order. The client's `ShowableFirstExperience()`
+(`panel_intromovie.luac`) turns the first-experience checks off while the
+intro video plays.
 
 ## Notes
 

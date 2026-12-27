@@ -637,8 +637,8 @@ The names are the same on every client. The English is my translation.
 
 ## Notes
 
-- Key and name equal the sheets of a private server on client 1784 on every
-  row.
+- Key and name equal the sheets of the version 1784 server datasheets on
+  every row.
 - LOC has no type with these names on client 1784, so the handler shows the
   Korean text.
 

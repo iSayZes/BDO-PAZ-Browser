@@ -666,11 +666,11 @@ adds `9124` (Improved Galley) and `31025` (Panokseon).
 
 ## Field Names
 
-The row is the `CharacterShip_Setup` sheet of a private server's
-`DataSheets.bexcel` on client 1784, matched by `CharacterKey`. All 36 sheet
-keys are rows on both clients. The f32 fields hold the sheet's numbers as
-floats (`DamageDiagramRestorationCost` `1000000` is `1000000.0`), and an
-empty sheet cell is `0` in the file.
+The row is the `CharacterShip_Setup` sheet of the version 1784 server
+datasheets, matched by `CharacterKey`. All 36 sheet keys are rows on both
+clients. The f32 fields hold the sheet's numbers as floats
+(`DamageDiagramRestorationCost` `1000000` is `1000000.0`), and an empty
+sheet cell is `0` in the file.
 
 | Field                                           | Column                                      | Same value (client 1784) | Same value (client 3474) |
 | ----------------------------------------------- | ------------------------------------------- | ------------------------ | ------------------------ |
@@ -697,12 +697,12 @@ empty sheet cell is `0` in the file.
 
 The seven `EmployeeMax` misses are the Carracks `31045`, `31054` to `31057`,
 `31084` and `31085`: the bexcel holds `50` where the
-`DataSheet_EmployeeDataTable.xlsx` sheet of the same private server and
-the client 1784 file hold `100`. Client 3474 keeps `100` on `31045` and
-raises the other six to `110`. The other client 3474 misses are all
-`31020` (Epheria Galleon), retuned after client 1784: cannon setup `1800`
-to `2000`, ration recovery `1.25` to `1.5`, restoration cost `100000` to
-`100000000`, `12` to `8` cannons, cannon speed `16` to `10` and maximum
+`DataSheet_EmployeeDataTable.xlsx` sheet of the version 1784 server
+datasheets and the client 1784 file hold `100`. Client 3474 keeps `100` on
+`31045` and raises the other six to `110`. The other client 3474 misses are
+all `31020` (Epheria Galleon), retuned after client 1784: cannon setup
+`1800` to `2000`, ration recovery `1.25` to `1.5`, restoration cost `100000`
+to `100000000`, `12` to `8` cannons, cannon speed `16` to `10` and maximum
 fire length `20000` to `15000`.
 
 `NewCannonShipUI` and `ManualCannonFire` hold the same value on every row,
@@ -741,12 +741,12 @@ row. `ContentsGroupKey` has no place in the row.
   level above 80. On client 3474 the 12 rows with a condition are the 12
   rows with manual cannon fire lengths.
 - `employee_spawn_count` equals the number of rows per `CharacterKey` in the
-  `EmployeeShipSpawnPosition_Table` sheet of the same private server (1 for
-  the Epheria Sailboat, 3 for the Caravel and Galleass, 5 for the Carracks).
-  The client compiles that sheet to
-  [`employeeclientspawn.dbss`](employeeclientspawn_dbss.md), where 12 of
-  the 13 ships with a count above `0` have that many rows on client 3474;
-  the Panokseon (`31025`, count 5) has none.
+  `EmployeeShipSpawnPosition_Table` sheet of the version 1784 server
+  datasheets (1 for the Epheria Sailboat, 3 for the Caravel and Galleass, 5
+  for the Carracks). The client compiles that sheet to
+  [`employeeclientspawn.dbss`](employeeclientspawn_dbss.md), where 12 of the
+  13 ships with a count above `0` have that many rows on client 3474; the
+  Panokseon (`31025`, count 5) has none.
 - On client 3474, 15 rows hold only `food_max` and `is_summon_full`: the
   rowboats, rafts, fishing boats, the three Epheria Cogs and the Trader
   (`9096`). `is_summon_full` is `1` on all of them but the Trader, and on

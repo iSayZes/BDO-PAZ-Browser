@@ -652,11 +652,11 @@ The row ends at `fov`.
 
 ## Field Names
 
-The names are the columns of the `BasicLearnedSkill_Table` sheet of a private
-server on client 1784. The values of client 1771 are the sheet's. Every number
-is the same in all rows, so the order was checked in the game code of client
-1784: the sheet loader stores each column where the file reader stores the
-field. The sheet's `GroupNo` and `QuestNo` are not in the file.
+The names are the columns of the `BasicLearnedSkill_Table` sheet of the
+version 1784 server datasheets. The values of client 1771 are the sheet's.
+Every number is the same in all rows, so the order was checked in the game
+code of client 1784: the sheet loader stores each column where the file reader
+stores the field. The sheet's `GroupNo` and `QuestNo` are not in the file.
 
 ## Notes
 

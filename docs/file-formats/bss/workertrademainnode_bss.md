@@ -561,9 +561,10 @@ No `PABR` magic, no string table and no trailer.
 
 ## Field Names
 
-The names are the columns of the `TradeMainNode_Table` sheet of a private server on client 1784
-(`Waypoint`, `TradeItemKey`, `BuyPriceFromSystem`, `SellPriceToSystem`). All
-140 items of client 1784 equal the sheet in every column.
+The names are the columns of the `TradeMainNode_Table` sheet of the version 1784
+server datasheets (`Waypoint`, `TradeItemKey`, `BuyPriceFromSystem`,
+`SellPriceToSystem`). All 140 items of client 1784 equal the sheet in every
+column.
 
 ## Notes
 

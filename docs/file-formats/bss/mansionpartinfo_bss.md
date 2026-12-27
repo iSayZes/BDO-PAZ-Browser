@@ -584,10 +584,10 @@ Each row starts with a u32 `index`, so every later field sits 4 bytes later.
 
 ## Field Names
 
-The `MansionPart_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Index`, `CharacterKey`, `Floor`, `PartIndex`,
-`IconImageFile` and `LinkTextureName`. All 6 rows equal the file of that client,
-the repeated `Index` 5 included. `LinkTextureName` is filled on two rows
+The `MansionPart_Table` sheet of the version 1784 server datasheets has the
+columns `Index`, `CharacterKey`, `Floor`, `PartIndex`, `IconImageFile` and
+`LinkTextureName`. All 6 rows equal the file of that client, the repeated
+`Index` 5 included. `LinkTextureName` is filled on two rows
 (`mension_Floor_Plaster_01` and `Mansion_STR_border_01`), and an empty cell is
 the empty string in the file. Newer clients keep the field but hold no name in
 it.

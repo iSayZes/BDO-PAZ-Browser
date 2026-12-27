@@ -629,9 +629,9 @@ and `data_offset` is the row start + 2.
 
 ## Field Names
 
-The `InteriorRelationPoint_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has 17 columns: `CharacterKey`, the ten
-`On*` columns (`OnDresser` to `OnShelf`), the four `IsEmptyIn*` columns,
+The `InteriorRelationPoint_Table` sheet of the version 1784 server
+datasheets has 17 columns: `CharacterKey`, the ten `On*` columns
+(`OnDresser` to `OnShelf`), the four `IsEmptyIn*` columns,
 `MatchingCharacterKey` and `MatchingCharacterPoint`. The 2016
 `gc::InteriorRelationPointStaticStatus` holds `_installationCharacterKey`,
 `_relationPoint` (13 i32 then, 14 now) and `_matchingCharacterKey` and

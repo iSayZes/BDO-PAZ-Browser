@@ -595,8 +595,8 @@ A counted list of rates in place of the enter rate.
 
 ## Field Names
 
-The names are the columns of the `SA_SessionLevelOption_Table` sheet of a
-private server on client 1784. Both lists of the client 1784 file equal
+The names are the columns of the `SA_SessionLevelOption_Table` sheet of the
+version 1784 server datasheets. Both lists of the client 1784 file equal
 their columns on all 3 rows. The sheet's `EnterRate` is not in that file,
 and it equals the third value of the Layout 3 rows (client 1329).
 

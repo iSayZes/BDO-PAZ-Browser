@@ -550,10 +550,10 @@ Layout 2.
 
 ## Field Names
 
-The `LoadingMoviePath` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `MovieContentsType`, `BinkPath`, `WebPath` and
-`ImagePath`. Both rows of the client 1784 file equal it. The sheet's other
-14 rows have no path, and the file leaves them out.
+The `LoadingMoviePath` sheet of the version 1784 server datasheets has the
+columns `MovieContentsType`, `BinkPath`, `WebPath` and `ImagePath`. Both
+rows of the client 1784 file equal it. The sheet's other 14 rows have no
+path, and the file leaves them out.
 
 ## Rows
 

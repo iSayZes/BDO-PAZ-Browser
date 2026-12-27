@@ -583,11 +583,10 @@ Client 3482, in file order, with the LOC names.
 
 ## Field Names
 
-The Magnus is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers this file. The client 3482 Lua
-reads each row with `ToClient_GetMagnusEasyTeleportInfoByIndex(idx)` and
-three getters, `getName()`, `getMentalCardKeyRaw()` and
-`getRegionKeyRaw()`:
+The Magnus is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers this file. The client 3482 Lua reads each row with
+`ToClient_GetMagnusEasyTeleportInfoByIndex(idx)` and three getters,
+`getName()`, `getMentalCardKeyRaw()` and `getRegionKeyRaw()`:
 
 - `name_ref`: `PAGetString(Defines.StringSheet_GAME, info:getName())`
   sets the button text, and every string is a GAME sheet key.

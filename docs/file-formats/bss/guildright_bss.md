@@ -556,11 +556,11 @@ and `49` (`2, 3, 7, 10`).
 
 ## Field Names
 
-`index` and `grade` follow the `GuildRight_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784: its `Index` column is the row
-key and its `Grade` column lists the grade numbers whose flag is set (50 of
-50 rows match the client 1784 file). The sheet's third column,
-`ContentsGroupKey` (`1503` on every row), is not in the file.
+`index` and `grade` follow the `GuildRight_Table` sheet of the version 1784
+server datasheets: its `Index` column is the row key and its `Grade` column
+lists the grade numbers whose flag is set (50 of 50 rows match the client
+1784 file). The sheet's third column, `ContentsGroupKey` (`1503` on every
+row), is not in the file.
 
 ## Notes
 

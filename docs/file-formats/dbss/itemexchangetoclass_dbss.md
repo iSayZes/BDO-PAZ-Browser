@@ -596,15 +596,15 @@ An item key carries no enhancement level in any row on clients 1784 and
 | `1`   | Season item  | 9: `105` to `107`, `165` to `167`, `170` to `172` |
 
 The names come from the developer note on the `ExchangeType` column of the
-`Item_Exchange` sheet in a private server's `.xlsm` on client 1784: the
-column tells whether a group is exchanged with a normal weapon exchange
-coupon or a season one. Both coupons use `ContentsEventType` `38`
+`Item_Exchange` sheet in a version 1784 server workbook: the column tells
+whether a group is exchanged with a normal weapon exchange coupon or a
+season one. Both coupons use `ContentsEventType` `38`
 (`ContentsType_ItemExchangeToClass` in the client 3474 Lua enum) and
 `ContentsEventParam1` `-1`; `ContentsEventParam2` `0`, `1` and `2` (main,
 awakening, sub-weapon) are the normal coupons, `3`, `4` and `5` the season
 ones. The client data agrees: rows `165` to `167` hold the Tuvala main,
-sub-weapon and awakening weapons and rows `170` to `172` Combatant's
-Tuvala weapons, both season server gear.
+sub-weapon and awakening weapons and rows `170` to `172` Combatant's Tuvala
+weapons, both season server gear.
 
 ## Field Names
 
@@ -616,12 +616,12 @@ index key and again as `_key`. The 2016 struct has no exchange type; the
 `_mapKeyFromItemKey`, the item to group map that
 [`itemexchangetoclassmapkey.bss`](../bss/itemexchangetoclassmapkey_bss.md) stores.
 
-The values match the `Item_Exchange` sheet of a private server's
-`DataSheets.bexcel` on client 1784 by `Index`. Its item columns are named
-`ClassType0` to `ClassType32` after the class type, each followed by a note
-column with the Korean class name; slot `n` matches the column
-`ClassTypeN`. The sheet lists `ClassType26` and `ClassType27` twice, an
-empty pair first, and the second pair matches.
+The values match the `Item_Exchange` sheet of the version 1784 server
+datasheets by `Index`. Its item columns are named `ClassType0` to
+`ClassType32` after the class type, each followed by a note column with the
+Korean class name; slot `n` matches the column `ClassTypeN`. The sheet lists
+`ClassType26` and `ClassType27` twice, an empty pair first, and the second
+pair matches.
 
 | Field         | Column                           | Same value (client 1784) | Same value (client 3474) |
 | ------------- | -------------------------------- | ------------------------ | ------------------------ |

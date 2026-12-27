@@ -587,12 +587,12 @@ down).
 
 ## Field Names
 
-The `MusicLevel` sheet of a private server's `DataSheets.bexcel` on client
-1784 has the columns `MusicLevel`, `MusicLevelEXPTable`,
-`IncreasingBarNumber`, `IncreasingNoteNumber` and `MusicRank`, one row per
-level. All five match on 6 of 6 levels (client 1784) and on the same six
-levels of client 3482. The sheet writes `364.5` and `546.75` for levels 5
-and 6; the file holds the integer part.
+The `MusicLevel` sheet of the version 1784 server datasheets has the columns
+`MusicLevel`, `MusicLevelEXPTable`, `IncreasingBarNumber`,
+`IncreasingNoteNumber` and `MusicRank`, one row per level. All five match on
+6 of 6 levels (client 1784) and on the same six levels of client 3482. The
+sheet writes `364.5` and `546.75` for levels 5 and 6; the file holds the
+integer part.
 
 `max_level` and `count` are equal on every client that has the file (`5`, `6`
 or `16`), as no level is missing. The game code of client 1784 tells them

@@ -606,10 +606,10 @@ is a `Combine_Etc_BloodAltar_PopUpImg_Boss_<n>` UI texture ID.
 
 ## Field Names
 
-Blood Altar is newer than client 1784: the file is not in its archives
-and no sheet of a private server's `DataSheets.bexcel` on that client has
-`Blood` or `Altar` in its name. The names come from the getters of the
-stage menu Lua (`panel_window_bloodaltarmenu_all_1.luac`, client 3482):
+Blood Altar is newer than client 1784: the file is not in its archives and
+no sheet of the version 1784 server datasheets has `Blood` or `Altar` in its
+name. The names come from the getters of the stage menu Lua
+(`panel_window_bloodaltarmenu_all_1.luac`, client 3482):
 
 - `stage_key`: the menu lists `ToClient_getBloodAltarStageSize()` stages
   and passes `index + 1` as the stage key to every getter, so the keys run

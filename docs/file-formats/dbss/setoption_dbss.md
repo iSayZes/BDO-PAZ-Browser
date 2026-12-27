@@ -566,12 +566,12 @@ The 2016 `gc::SetOptionStaticStatus` has the members `_setOptionType`,
 `_key`, `_skillKeyList` (14 `gc::SkillKey`), `_equipList`,
 `_InstallationList` and `_pointList` (14 `int`), in that order; the file
 stores them in the order key, type, then the rest. The `EquipSetOption`
-sheet of a private server's `DataSheets.bexcel` on client 1784 matches 74
-of 74 rows of the client 1784 file and the 74 shared keys of client 3482
-(key `75` is newer): `SetType` is `set_option_type`, `Set_N_Option` is the
-skill number in slot `N` of a gear set and the points in slot `N` of a
-furniture set, and `Equip_1` to `Equip_40` are `equip_items` of a gear set
-and `installation_items` of a furniture set.
+sheet of the version 1784 server datasheets matches 74 of 74 rows of the
+client 1784 file and the 74 shared keys of client 3482 (key `75` is newer):
+`SetType` is `set_option_type`, `Set_N_Option` is the skill number in slot
+`N` of a gear set and the points in slot `N` of a furniture set, and
+`Equip_1` to `Equip_40` are `equip_items` of a gear set and
+`installation_items` of a furniture set.
 
 ## Notes
 

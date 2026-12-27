@@ -531,8 +531,8 @@ other file. All multi-byte values are little-endian.
 On client 3482 every one of the 386 `itempuzzle.dbss` puzzles is in exactly
 one record, and in all 386 the puzzle's `start_puzzle_item_key` is the
 record's item. The field names follow that file. The 2016 client's PDB has
-no `ItemEnchantPuzzle` type, and the `ItemPuzzle_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784 has no column for the list.
+no `ItemEnchantPuzzle` type, and the `ItemPuzzle_Table` sheet of the version
+1784 server datasheets has no column for the list.
 
 ## Notes
 

@@ -672,18 +672,17 @@ The House Row ends after `crafts`, with no `unknown_after_crafts`.
 
 `house_group` joins the floors of one building, each floor a house row of
 its own with `house_floor` `1`, `2` and up. On client 3474, 375 rows sit in
-179 groups (162 of two floors, 17 of three) and 448 rows have group `0`.
-The second floor of group 1, house 2109, needs 2108, the first floor. The
-three rows with floor `-1` are 2190 (group 64), 2612 (group 126) and 2696
-(group 101); the private server sheet holds `-1` for the same three keys.
+179 groups (162 of two floors, 17 of three) and 448 rows have group `0`. The
+second floor of group 1, house 2109, needs 2108, the first floor. The three
+rows with floor `-1` are 2190 (group 64), 2612 (group 126) and 2696 (group
+101); the version 1784 server sheet holds `-1` for the same three keys.
 
 ## Field Names
 
-The `HouseInfo_New` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `CharacterKey`, `HouseGroup`, `HouseFloor`,
-`NeedExplorePoint`, `NeedHouseKey`, `AffiliatedTown`, `ParentNode` and
-`CraftList` (`2:5, 1:3, 1556:2, 0:1`, receipe and level pairs). Matched by
-`CharacterKey`:
+The `HouseInfo_New` sheet of the version 1784 server datasheets has the
+columns `CharacterKey`, `HouseGroup`, `HouseFloor`, `NeedExplorePoint`,
+`NeedHouseKey`, `AffiliatedTown`, `ParentNode` and `CraftList` (`2:5, 1:3,
+1556:2, 0:1`, receipe and level pairs). Matched by `CharacterKey`:
 
 | Field                                  | Client 1784  | Client 3474 | Misses                                                              |
 | -------------------------------------- | ------------ | ----------- | ------------------------------------------------------------------- |

@@ -556,8 +556,8 @@ Only client 1737 has it, with 2 rows: a type and its reward.
 
 ## Field Names
 
-The names are the columns of the `ContentRotationManage` sheet of a private
-server on client 1784. All 5 rows equal the sheet in every column that the
+The names are the columns of the `ContentRotationManage` sheet of the version
+1784 server datasheets. All 5 rows equal the sheet in every column that the
 file stores. The sheet's `UI_Title` and `UI_Desc` are not in the file. Its
 `UI_Desc` names the contents: Altar of Blood (`1`), the Grand Prix horse race
 (`2` and `3`) and the Savage Rift (`4`).

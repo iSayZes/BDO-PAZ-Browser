@@ -601,20 +601,20 @@ female cut of one video.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 holds
-the table, and client 1784 has no `videotriggerdata.bss`. The script
-fields and the trigger area take their names from the
+No sheet of the version 1784 server datasheets holds the table, and client
+1784 has no `videotriggerdata.bss`. The script fields and the trigger area
+take their names from the
 [`sequencetriggerdata.bss`](sequencetriggerdata_bss.md) row, whose source
-XML names them: `StartCondition`, `StartExecute`, `EndExecute`,
-`Position`, `Radius` and `ContentsGroupOpen`, and that row also stores a
-copy of its name hash before the radius. The values agree: the 157 `PEDU2`
-sequences of `sequencetriggerdata.bss` all have contents group `2186`, as
-the five `PEDU2` videos do, and 149 sequences have `9`, as `Intro` does
-(client 3482). `folder` takes the name of the `sequencetriggerdata.bss`
-field that holds a sequence's folder: on client 3537 it is `Intro` for the
-`Intro` video and `Edania2` for the five `PEDU2` videos, the folders of
-their `.bk2` files under `ui_movie/pc/`, and Layout 1 wrote the same
-folder in front of the name (`Intro/Intro`).
+XML names them: `StartCondition`, `StartExecute`, `EndExecute`, `Position`,
+`Radius` and `ContentsGroupOpen`, and that row also stores a copy of its
+name hash before the radius. The values agree: the 157 `PEDU2` sequences of
+`sequencetriggerdata.bss` all have contents group `2186`, as the five
+`PEDU2` videos do, and 149 sequences have `9`, as `Intro` does (client
+3482). `folder` takes the name of the `sequencetriggerdata.bss` field that
+holds a sequence's folder: on client 3537 it is `Intro` for the `Intro`
+video and `Edania2` for the five `PEDU2` videos, the folders of their `.bk2`
+files under `ui_movie/pc/`, and Layout 1 wrote the same folder in front of
+the name (`Intro/Intro`).
 
 ## Notes
 

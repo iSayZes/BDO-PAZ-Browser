@@ -614,7 +614,7 @@ On client 3473:
   수정) stores 36 혹한, the 21 Dawn crystals 103 새벽, and 187 crystals 100
   (No Group), among them Magic Crystal of Infinity - Valor (`768751`).
   Groups 7, 31 and 32 have no crystal.
-- Neither the 2016 PDB nor a private server's `DataSheets.bexcel` on client
-  1784 has this table, and the client 1784 PAZ has no
-  `jewelgroupstaticstatus.bss`. The field names come from the Lua getters
-  `getJewelGroupNumber()` and `getJewelGroupMaxCount()`.
+- Neither the 2016 PDB nor the version 1784 server datasheets have this
+  table, and the client 1784 PAZ has no `jewelgroupstaticstatus.bss`. The
+  field names come from the Lua getters `getJewelGroupNumber()` and
+  `getJewelGroupMaxCount()`.

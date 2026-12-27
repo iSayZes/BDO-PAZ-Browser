@@ -586,31 +586,31 @@ and `buff_index`.
 ## Field Names
 
 The names are the columns of the `Villa_Skill` sheet: `SkillNo`,
-`Count_Villa` and `Cost`. The sheet is in a private server's
+`Count_Villa` and `Cost`. The sheet is in the version 1784 server workbook
 `DataSheet_AuctionDataTable.xlsm` and `DataSheets.bexcel` on client 1784 and
-in the `Villa_Skill` table of a private server on client 519.
+in the `Villa_Skill` table of the version 519 server emulator.
 
 | Source              | Rows | Shared skills with client 1784 | Shared skills with client 3474 |
 | ------------------- | ---- | ------------------------------ | ------------------------------ |
 | Client 519 table    | 6    | 6 of 6, same cost              | 4 of 4, same cost              |
 | Client 1784 `.xlsm` | 8    | 3 of 3, same cost              | 2 of 2, same cost              |
 
-The client 519 rows are skills `53657` to `53662` (90 and 180 minutes of
-the three client 1784 buffs). The client 1784 sheet adds five private
-server rows (`59790` to `59792`, `54132`, `56845`), and its compiled
+The client 519 rows are skills `53657` to `53662` (90 and 180 minutes of the
+three client 1784 buffs). The version 1784 server sheet has five rows a private
+server added (`59790` to `59792`, `54132`, `56845`), and its compiled
 `buildingbuff.dbss` holds the same eight rows in the same shape as this
 layout. Every row of both sheets has `Count_Villa` `1`, and every file has
 its rows in list 0.
 
-The client 1784 server dump of the same private server loads the sheet into
+The version 1784 server code loads the sheet into
 `BuildingBuffStaticStatusManager`. Its loader reads `Count_Villa` as an int
-and subtracts 1, logs "별채버프 인덱스는 최대 (%#)을 넘을 수 없습니다" (the
-villa buff index cannot exceed %#) for a result above 3, reads `SkillNo` as
-an int16 and `Cost` as an int64, and adds the row to the one of four maps
-that result picks, keyed by that map's size before the insert. That is the
-four lists, `buff_index` counting from 0 in each, and `villa_count` = list
-number + 1. Its getter logs `getXXX villaCount : %#, index : %#`. The client
-Lua reads the same pair: `ToClient_GetBuildingBuffCount()` lists, then
+and subtracts 1, logs "별채버프 인덱스는 최대 (%#)을 넘을 수 없습니다" (the villa buff index
+cannot exceed %#) for a result above 3, reads `SkillNo` as an int16 and
+`Cost` as an int64, and adds the row to the one of four maps that result
+picks, keyed by that map's size before the insert. That is the four lists,
+`buff_index` counting from 0 in each, and `villa_count` = list number + 1.
+Its getter logs `getXXX villaCount : %#, index : %#`. The client Lua reads
+the same pair: `ToClient_GetBuildingBuffCount()` lists, then
 `ToClient_GetCountPerBuffKeyCount(keyCount)` rows each,
 `ToClient_GetBuildingBuff(keyCount, buffIndex)` for the skill and
 `ToClient_GetBuildingBuffCost(keyCount, buffIndex)` for the price. The 2016
@@ -628,8 +628,9 @@ PDB has no building buff struct.
   The window's footer, `LUA_BUILDINGBUFF_BOTTOMDESC`, says a Villa Scroll
   needs a Villa Invitation from the Villa Manager and an orange-grade tent
   equipped.
-- The server dump's row object is 24 bytes: the skill number, the cost and
-  an 8-byte field the loader sets to `0`. The file stores only the first two.
+- The version 1784 server code's row object is 24 bytes: the skill number,
+  the cost and an 8-byte field the loader sets to `0`. The file stores only
+  the first two.
 - The client 1784 and 3474 files differ only in their rows; the list count,
   the empty lists and the index shape are the same.
 

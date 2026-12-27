@@ -581,7 +581,7 @@ one points at the main category with its key.
 
 ## Price Types
 
-`price_type` against the `PriceType` text of the client 1784 sheet (see
+`price_type` against the `PriceType` text of the version 1784 server sheet (see
 Field Names), 88 of 88 categories. The Lua knows the same four as
 `__ePriceType_Cash`, `__ePriceType_Pearl`, `__ePriceType_Mileage` and
 `__ePriceType_Sliver`.
@@ -604,12 +604,12 @@ key `(99, 65535, 255)` names the all-categories entry of the file head
 
 ## Field Names
 
-The `CouponCategory_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `CashCouponCategory_Main`, `_Middle` and
-`_Small` (the path), `IsUseable`, `MoneyType`, `PriceType`, `TagType`,
-`TagOrder`, `specialCategoryType`, `CashCouponCategory_Name`, `UniqueNo` and
-`IsHighLightCategory` (`0` on every row), 89 rows. 88 of them are the categories of the client
-1784 file; row `99` (`UniqueNo` 70) has the text of `all_name_kr`.
+The `CouponCategory_Table` sheet of the version 1784 server datasheets has the
+columns `CashCouponCategory_Main`, `_Middle` and `_Small` (the path),
+`IsUseable`, `MoneyType`, `PriceType`, `TagType`, `TagOrder`,
+`specialCategoryType`, `CashCouponCategory_Name`, `UniqueNo` and
+`IsHighLightCategory` (`0` on every row), 89 rows. 88 of them are the categories
+of the client 1784 file; row `99` (`UniqueNo` 70) has the text of `all_name_kr`.
 
 | Field                 | Column                    | Same value (client 1784) | Same value (client 3482) |
 | --------------------- | ------------------------- | ------------------------ | ------------------------ |

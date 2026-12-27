@@ -710,8 +710,8 @@ and has no type `5` row. Rows per type on client 3474:
 
 ## Field Names
 
-The names come from two sheets of a private server's `DataSheets.bexcel` on
-client 1784, and from the 2016 `gc::AuctionStaticStatus`:
+The names come from two sheets of the version 1784 server datasheets, and
+from the 2016 `gc::AuctionStaticStatus`:
 
 | Field                 | Sheet column                                       | 2016 member          |
 | --------------------- | -------------------------------------------------- | -------------------- |

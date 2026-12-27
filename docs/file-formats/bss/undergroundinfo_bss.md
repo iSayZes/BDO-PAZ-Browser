@@ -5,7 +5,7 @@
 The drop areas of the server's underground bitmap. A PABR list of
 colours. Each row is one colour key of the bitmap, a copy of it and a drop
 ID. Only clients 435 to 504 fill the copy and the drop ID, later files have
-`0` in both. On client 3482 it holds 29 colours. The client 1784 sheet notes name what each area drops:
+`0` in both. On client 3482 it holds 29 colours. The version 1784 server sheet notes name what each area drops:
 gold bars, ores and muddy water pouches by level, quest items, and
 treasure maps for harpoon fishing.
 
@@ -521,9 +521,9 @@ trailer.
 
 ## Colours
 
-The `Underground_Table` sheet of a private server's
-`datasheet_regiondatatable.xlsm` on client 1784 has 29 rows with a note
-each. `color_key` as `rrggbb`, grouped by the sheet note (client 1784):
+The `Underground_Table` sheet of the version 1784 server workbook
+`datasheet_regiondatatable.xlsm` has 29 rows with a note each. `color_key`
+as `rrggbb`, grouped by the sheet note (client 1784):
 
 | `color_key`                                                          | Sheet note                                                                      |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -539,22 +539,20 @@ each. `color_key` as `rrggbb`, grouped by the sheet note (client 1784):
 
 ## Field Names
 
-The `Underground_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `R`, `G`, `B` and `DropID`. All 29 of 29 file
-colours on clients 1784 and 3482 are sheet rows, and the file order is not
-the sheet order. The 2016
-`gc::UndergroundInfoManager` holds the same `gc::BitmapDropInfo` rows as
-`gc::WaterInfoManager`, keyed by `_colorKey`; the names follow
+The `Underground_Table` sheet of the version 1784 server datasheets has the
+columns `R`, `G`, `B` and `DropID`. All 29 of 29 file colours on clients
+1784 and 3482 are sheet rows, and the file order is not the sheet order. The
+2016 `gc::UndergroundInfoManager` holds the same `gc::BitmapDropInfo` rows
+as `gc::WaterInfoManager`, keyed by `_colorKey`; the names follow
 [`waterinfo.bss`](waterinfo_bss.md). On clients 435 and 504 the file holds
-20 colours, each with the colour copy and a `drop_id` that equals the client
-1784 sheet's `DropID` on 20 of 20 rows. The `Underground_Table` of a
-private server on client 519 has 28 of the 29 colours; `983535` is not
-there.
+20 colours, each with the colour copy and a `drop_id` that equals the version
+1784 server sheet's `DropID` on 20 of 20 rows. The `Underground_Table` of the
+version 519 server emulator has 28 of the 29 colours; `983535` is not there.
 
 ## Notes
 
 - On clients 606, 794, 1784 and 3482 every byte after the colour is `0`,
-  where the client 1784 sheet has drop IDs `10060` to `10077` and `10881`
+  where the version 1784 server sheet has drop IDs `10060` to `10077` and `10881`
   to `10890`, as in `waterinfo.bss`.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layouts in `_bss/pabr_values/server_tables.py`,

@@ -585,9 +585,9 @@ a pointer to its `gc::ItemMainGroupStaticStatus` that the file does not
 store) and `_checkVehicleType` (`gc::VehicleType`). The 2016 drop key is
 u16, as in Layout 1.
 
-The values match the `MiniGameReward` sheet of a private server's
-`DataSheets.bexcel` on client 1784 by `MiniGameKey`, 3 of 3 keys on clients
-1784 and 3474 in every column:
+The values match the `MiniGameReward` sheet of the version 1784 server
+datasheets by `MiniGameKey`, 3 of 3 keys on clients 1784 and 3474 in every
+column:
 
 | Field                | Column         | Same value (client 1784) | Same value (client 3474) |
 | -------------------- | -------------- | ------------------------ | ------------------------ |
@@ -614,8 +614,8 @@ writes `getWp()` / `getMaxWp()` into the character window's
   Stone Powder (4901) or Rough Stone (4006); 65023 gives one of 11 herbs
   (5401 to 5406, 5421 to 5425).
 - On client 3474, minigame `1` has `success_wp` 10 and `fail_wp` 4, the
-  other two 5 and 2. The `MiniGameReward` table of a private server on
-  client 519 has 5 and 2 for all three keys, with the same drop groups and
+  other two 5 and 2. The `MiniGameReward` table of the version 519 server
+  emulator has 5 and 2 for all three keys, with the same drop groups and
   vehicle types.
 - The client 794 and 1230 builds do not ship the file.
 

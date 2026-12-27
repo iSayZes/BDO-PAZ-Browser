@@ -557,11 +557,11 @@ from the start of the file.
 
 ## Field Names
 
-The record is the `ManufactureCondition_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, with the columns `ActionName`,
-`CheckVisibleCondition` and `CheckEnableCondition`. A `<null>` cell is
-stored as an empty string (count `0`). The sheet's second column,
-`가공 액션 명` (the action's Korean name), is not in the file.
+The record is the `ManufactureCondition_Table` sheet of the version 1784
+server datasheets, with the columns `ActionName`, `CheckVisibleCondition`
+and `CheckEnableCondition`. A `<null>` cell is stored as an empty string
+(count `0`). The sheet's second column, `가공 액션 명` (the action's Korean
+name), is not in the file.
 
 | Field                   | Column                  | Shared names, same value                      |
 | ----------------------- | ----------------------- | --------------------------------------------- |

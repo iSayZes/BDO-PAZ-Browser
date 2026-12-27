@@ -586,14 +586,13 @@ points 2 bytes into its row.
 
 ## Field Names
 
-The `MansionData_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `CharacterKey`, `Type`, `Kind` and
-`ContentsGroupKey`, 304 rows: `character_key` matches `CharacterKey` on 304
-of 304. Every row of the sheet holds `Type` `1`, `Kind` `2` and
-`ContentsGroupKey` `1622`. One constant value does not tell the columns apart, so
-I checked in the game code of client 1784 that the u16 after the key is `Type`.
-`Kind` and `ContentsGroupKey` have no field in the file. The 2016 client's
-debug symbols have no struct for the table.
+The `MansionData_Table` sheet of the version 1784 server datasheets has the
+columns `CharacterKey`, `Type`, `Kind` and `ContentsGroupKey`, 304 rows:
+`character_key` matches `CharacterKey` on 304 of 304. Every row of the sheet
+holds `Type` `1`, `Kind` `2` and `ContentsGroupKey` `1622`. One constant value
+does not tell the columns apart, so I checked in the game code of client 1784
+that the u16 after the key is `Type`. `Kind` and `ContentsGroupKey` have no
+field in the file. The 2016 client's debug symbols have no struct for the table.
 
 ## Notes
 

@@ -577,7 +577,7 @@ Pre-2026-09-27 fixture:
 
 ## Field Names
 
-The record is the `Group_Quest` sheet of a private server on client 1784
+The record is the `Group_Quest` sheet of the version 1784 server datasheets
 (`QuestGroup`, `GroupName`). `+0x02` to `+0x09` is the u64 code unit count of
 `name_kr`, and the text starts at `+0x0A`. Earlier versions of this doc read
 those 8 bytes as a u16 `name_len`, a u32 `unknown_04` and a u16 `unknown_08`.
@@ -588,8 +588,8 @@ list holds `(group, 1)`, `(group, 2)`, ... for as long as the quest exists.
 language files, checked in the game code of client 1784. No sheet column
 fills it. The [`newquest.bss`](../bss/newquest_bss.md) groups end in the same field.
 
-The sheet and the private server's own file hold the same 114 groups with
-the same names; client 3474 shares 110 of them, all with the same name.
+The sheet and a private server's own file hold the same 114 groups with the
+same names; client 3474 shares 110 of them, all with the same name.
 
 ## Notes
 

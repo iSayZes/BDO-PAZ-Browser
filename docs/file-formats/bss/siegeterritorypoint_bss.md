@@ -571,8 +571,8 @@ The file ends after the count.
 
 `territory_key` and `siege_territory_policy_point` are the columns
 `TerritoryKey` and `SiegeTerritoryPolicyPoint` of the `SiegeTerritoryPoint`
-sheet in a private server's `DataSheets.bexcel` on client 1784. The sheet has
-nine rows, which the client file leaves out.
+sheet in the version 1784 server datasheets. The sheet has nine rows, which
+the client file leaves out.
 
 ## Notes
 
@@ -584,7 +584,7 @@ nine rows, which the client file leaves out.
 ### The Second List and the Tail
 
 `unknown_rows` and the four tail fields are empty on every client. The
-`SiegeTerritoryPolicyEtc` sheet of the same private server has the columns
-`ReduceTaxRate`, `PolicyPossibleTime` and `VotePossibleTime`, but nothing
-ties them to the four tail fields. The game code that reads the loaded values
-would name them.
+`SiegeTerritoryPolicyEtc` sheet of the version 1784 server datasheets has the
+columns `ReduceTaxRate`, `PolicyPossibleTime` and `VotePossibleTime`, but
+nothing ties them to the four tail fields. The game code that reads the
+loaded values would name them.

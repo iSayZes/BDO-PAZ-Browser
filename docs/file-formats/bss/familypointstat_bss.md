@@ -546,21 +546,20 @@ All multi-byte values are little-endian.
 
 The names are the `Index`, `Point`, `OffencePoint`, `DefencePoint`, `Hp`,
 `Mp`, `Sp`, `Weight`, `Inventory`, `Hit` and `Dv` columns of the
-`FamilyPointStat` sheet of a private server's `DataSheets.bexcel` on
-client 1784, in that order. The client 1784 file and the client 3482 file
-hold the same ten rows, and all 10 of 10 match the sheet on all eleven
-columns. The values cannot order the fields by themselves: within a row
-`index`, `point`, AP, DP, `inventory`, `hit` and `dv` are all N and the
-four others all 100 times N, so the order of the names rests on the
-sheet's column order. The sheet has no column for `unknown_27`. The
-`FamilyPointStat` table of a private server on client 519 has the same
-columns and values.
+`FamilyPointStat` sheet of the version 1784 server datasheets, in that
+order. The client 1784 file and the client 3482 file hold the same ten rows,
+and all 10 of 10 match the sheet on all eleven columns. The values cannot
+order the fields by themselves: within a row `index`, `point`, AP, DP,
+`inventory`, `hit` and `dv` are all N and the four others all 100 times N,
+so the order of the names rests on the sheet's column order. The sheet has
+no column for `unknown_27`. The `FamilyPointStat` table of the version 519
+server emulator has the same columns and values.
 
 ## Notes
 
-- The Java server code of the private server on client 519 keys the steps
-  by `Point` and adds the step under the family's points to the
-  character's HP, MP, stamina, weight, inventory and accuracy.
+- The Java server code of the version 519 server emulator keys the steps by
+  `Point` and adds the step under the family's points to the character's HP,
+  MP, stamina, weight, inventory and accuracy.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/server_tables.py`.
 

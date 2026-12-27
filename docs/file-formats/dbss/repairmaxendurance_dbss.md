@@ -583,13 +583,13 @@ Material counts per row on client 3474: `3` on 1,212 rows, `8` on 176,
 The names follow the 2016 `gc::RepairMaxEnduranceStaticStatus`, keyed by a
 `gc::ItemEnchantKey`, with the members `_keyItem` (`ItemEnchantKey`),
 `_onlyMoney` (`__int64`), `_repairAmountOnlyMoney` (`short`) and
-`_materialList`, a vector of `gc::RepairMaxEnduranceMaterial` (`_itemKey`
-as an `ItemEnchantKey`, `_repairAmount` as a `short`, `_needMoney` as an
+`_materialList`, a vector of `gc::RepairMaxEnduranceMaterial` (`_itemKey` as
+an `ItemEnchantKey`, `_repairAmount` as a `short`, `_needMoney` as an
 `__int64`). Their sizes give the 8 + 2 bytes after `item_key_dup` and the
 4 + 2 + 8 bytes of a Material. The field names are the columns of the
-`RepairMaxEndurance` sheet of a private server's `DataSheets.bexcel` on
-client 1784: `BaseItem`, `OnlyNeedMoney`, `OnlyMoneyRepairCount`, then ten
-slots of `ItemN`, `RepairCountN` and `NeedMoneyN`.
+`RepairMaxEndurance` sheet of the version 1784 server datasheets:
+`BaseItem`, `OnlyNeedMoney`, `OnlyMoneyRepairCount`, then ten slots of
+`ItemN`, `RepairCountN` and `NeedMoneyN`.
 
 The sheet lists only the extra materials. A row of the file holds the item
 itself with `10`, the sheet's slots in sheet order, then Memory Fragment

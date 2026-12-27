@@ -769,13 +769,13 @@ The row ends at `lobby_illustrate_ref`.
 
 ## Field Names
 
-The names are the columns of the `SA_ClassTypeFilePath_Table` sheet of a
-private server on client 1784. All 20 rows of the client 1784 file equal
-the sheet in every column. Four groups of columns hold one path on every
-row (the Notes name them), so the values do not give their order. It was
-checked in the game code of client 1784: the sheet loader stores each column
-where the file reader stores the field. The sheet's own column order is
-another one.
+The names are the columns of the `SA_ClassTypeFilePath_Table` sheet of the
+version 1784 server datasheets. All 20 rows of the client 1784 file equal
+the sheet in every column. Four groups of columns hold one path on every row
+(the Notes name them), so the values do not give their order. It was checked
+in the game code of client 1784: the sheet loader stores each column where
+the file reader stores the field. The sheet's own column order is another
+one.
 
 The older layouts keep the order of Layout 11 with fewer fields. Where one
 field is left of a group with equal strings, its name is the first of the

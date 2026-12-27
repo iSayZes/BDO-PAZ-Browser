@@ -833,8 +833,8 @@ The skill window and skill tooltip Lua (`panel_window_skill_global.luac`,
 `BlackDesert64` on client 1784 that method reads no stored byte: it looks the
 rank up in the `skill.dbss` records and returns `1` when `need_level` is above
 `0`, `need_skill_point` is `0` and both `is_fusion` and
-`is_developing_contents` are `0`. The private server's `LearnSkill` on client
-1784 makes the same test on its rank record.
+`is_developing_contents` are `0`. The version 1784 server's `LearnSkill` on
+client 1784 makes the same test on its rank record.
 
 This byte is that rule, stored: it equals the rule computed from
 `skill.dbss` on all 22,932 shared ranks of client 1784 and all 30,547 of
@@ -987,8 +987,8 @@ an Elvia weapon buff is active: the buff comes from orbs that drop in Elvia,
 lasts 10 minutes, and enables the class's Elvia skill. `179` is the
 `buff.dbss` `effect_type` of the Elvia weapon blessings. Every other record
 stores `202` (`0xCA`) on client 3473, one past the highest `effect_type` in
-its `buff.dbss` (`201`); the private server's file on client 1784 stores
-`182` there.
+its `buff.dbss` (`201`); a private server's file on client 1784 stores `182`
+there.
 
 ## Notes
 
@@ -1013,11 +1013,11 @@ its `buff.dbss` (`201`); the private server's file on client 1784 stores
 
 ## Field Names
 
-The record joins two sheets of the private server's skill workbooks on
-client 1784: `SkillType_Table_New`, one row per skill number, and
+The record joins two sheets of the version 1784 server datasheets' skill
+workbooks: `SkillType_Table_New`, one row per skill number, and
 `Skill_Table_New`, one row per skill rank. I matched every record field
-against every column by value, twice: client 3473's file against the sheets
-of the server's `DataSheets.bexcel` (22,829 shared skill numbers and 22,876
+against every column by value, twice: client 3473's file against the sheets of
+the server's `DataSheets.bexcel` (22,829 shared skill numbers and 22,876
 shared ranks), and that server's own `skillsimply.dbss` against the `.xlsm`
 sheets it was compiled from (27,310 and 27,360). Where the 2016 client's
 `gc::SkillTypeStaticStatus` and `gc::SkillStaticStatus` have the member, it is
@@ -1070,12 +1070,11 @@ and the `has_need_skill_*` flags turn out to be the required skill's level.
   `panel_skillcooltimequickslot.luac`) replay the cooldown effect on each
   slot except the skills with this flag. On client 3473 it is set on 255 of
   the 750 "Black Spirit:" records and on nothing else.
-- `max_level` is the highest level of its skill number on all 30,487
-  records of client 3473 and all 27,580 of the private server's file. The
-  2016 struct calls it `_masterLevel` (a u16) and no sheet column holds it;
-  the field and the handler's column use "max level", the client's own term
-  ("Max Level", 최대 레벨), since "master level" appears nowhere in the client
-  text.
+- `max_level` is the highest level of its skill number on all 30,487 records
+  of client 3473 and all 27,580 of a private server's file. The 2016 struct
+  calls it `_masterLevel` (a u16) and no sheet column holds it; the field
+  and the handler's column use "max level", the client's own term ("Max
+  Level", 최대 레벨), since "master level" appears nowhere in the client text.
 - `condition` is a flag column whose sheet comment reads "all condition
   checks (work in progress)". On client 3473 it is set on 787 records, such
   as the Scholar Cores and "Black Spirit: Soul Shower"; what it gates is
@@ -1087,7 +1086,7 @@ and the `has_need_skill_*` flags turn out to be the required skill's level.
   [Equip Type Bytes](itemenchant_dbss.md#equip-type-bytes).
 - `is_attack_skill` and `related_cool_time_skill_keys` equal the
   `skill.dbss` fields of those names on every record and take their names
-  from there (`skill_dbss.md`, Field Names): the client 1784 server's file
+  from there (`skill_dbss.md`, Field Names): the version 1784 server's file
   reader puts the byte in the member the 2016 struct calls `_isAttackSkill`,
   and the list is the `RelatedCoolTimeSkillNo` column.
 

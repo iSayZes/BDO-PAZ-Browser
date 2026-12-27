@@ -582,19 +582,19 @@ are the 15-byte row, and the loader is
 The position fields use the `pos_x`, `pos_y`, `pos_z` names of
 [`employeespawnposition.dbss`](employeespawnposition_dbss.md).
 
-The `Pet_DetectPosition` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `No`, `PositionX`, `PositionY` and `PositionZ`
-and the keys 1 to 4, the same 4 of 4 keys as the file on clients 1784 and
-3474. Its developer workbook (`datasheet_petdatatable.xlsm`) marks the three
-position columns `%`, server-only, which is why the client files write `0`
-in them. The private server's own compiled `petdetectposition.dbss` is the
-same 64 bytes as the client files. The client 1784 server dump reads the
-sheet in `Load_Pet_DetectPosition` (VA `0x140870f20`): `No` with
-`ReadCellInt` into a u16 at `+0x00`, `PositionX`, `PositionY` and
-`PositionZ` with `ReadColumnFloat` at `+0x04`, `+0x08` and `+0x0C`, and a
-byte at `+0x10` it sets to `0` and never fills from the sheet, the 2016
-layout. The `Pet_DetectPosition` table of a private server on client 519 has
-the same 4 keys with `0` in all three positions.
+The `Pet_DetectPosition` sheet of the version 1784 server datasheets has the
+columns `No`, `PositionX`, `PositionY` and `PositionZ` and the keys 1 to 4,
+the same 4 of 4 keys as the file on clients 1784 and 3474. Its developer
+workbook (`datasheet_petdatatable.xlsm`) marks the three position columns
+`%`, server-only, which is why the client files write `0` in them. A private
+server's own compiled `petdetectposition.dbss` is the same 64 bytes as the
+client files. The version 1784 server code reads the sheet in
+`Load_Pet_DetectPosition` (VA `0x140870f20`): `No` with `ReadCellInt` into a
+u16 at `+0x00`, `PositionX`, `PositionY` and `PositionZ` with
+`ReadColumnFloat` at `+0x04`, `+0x08` and `+0x0C`, and a byte at `+0x10` it
+sets to `0` and never fills from the sheet, the 2016 layout. The
+`Pet_DetectPosition` table of the version 519 server emulator has the same 4
+keys with `0` in all three positions.
 
 ## Notes
 
@@ -607,7 +607,7 @@ the same 4 keys with `0` in all three positions.
   ancient ones' stone chamber). A `#` column is not compiled into the file.
 - The 2016 client has an AI proxy class `ge::AiPetDetectPositionProxy` with
   a `getPosition` method that returns a `pa::float3`. The AI target types of
-  a private server on client 519 include `PetDetectPosition` (`4194304`,
+  the version 519 server emulator include `PetDetectPosition` (`4194304`,
   bit 22).
 - Pet skill `5` is the only Location Find skill in `petskill.dbss` (client
   3474). Nothing in its row points at a `pet_detect_position_key`.

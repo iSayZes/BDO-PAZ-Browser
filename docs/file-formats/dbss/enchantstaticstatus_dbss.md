@@ -1189,7 +1189,7 @@ max HP:
 
 ## Field Names
 
-The names follow the `Enchant_Weapon`, `Enchant_Armor`, `Enchant_Accessory`, `Enchant_Servant`, `Enchant_Cash`, `Enchant_LifeEquipment` and `Enchant_Equipment` sheets of a private server's `DataSheets.bexcel` on client 1784 (one layout of 105 columns, keyed by `Index` and `Enchant`), which share 27,761 (key, level) blocks with client 3473. Matched value by value at every offset outside the strings:
+The names follow the `Enchant_Weapon`, `Enchant_Armor`, `Enchant_Accessory`, `Enchant_Servant`, `Enchant_Cash`, `Enchant_LifeEquipment` and `Enchant_Equipment` sheets of the version 1784 server datasheets (one layout of 105 columns, keyed by `Index` and `Enchant`), which share 27,761 (key, level) blocks with client 3473. Matched value by value at every offset outside the strings:
 
 | Column | Field | Equal (non-zero rows) |
 | ------ | ----- | --------------------- |

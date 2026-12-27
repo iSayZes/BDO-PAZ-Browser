@@ -596,9 +596,9 @@ item with that key gives the coupon:
 | 2   | `ECouponType_NpcWorking`      | House crafting                                           |
 | 3   | `ECouponType_Trade`           | General trade                                            |
 
-`ECouponType_Max` is `4`, the number of blocks. A private server's
-`ImperialTradeReward` sheet on client 1784 holds 2,038 rows of all four types.
-`global_define_cpp_enum.luac` has no coupon type enum.
+`ECouponType_Max` is `4`, the number of blocks. The `ImperialTradeReward`
+sheet of the version 1784 server datasheets holds 2,038 rows of all four
+types. `global_define_cpp_enum.luac` has no coupon type enum.
 
 ## Notes
 

@@ -677,11 +677,11 @@ No strings and no `unknown_04`.
 
 ## Field Names
 
-The names are the columns of the `Sha_Skin_Table` sheet of a private server on
-client 1784. The row of client 1771 equals the sheet's one row but for the
-slots, which the sheet holds as equipment types. The order was checked in the
-game code of client 1784: the sheet loader stores each column where the file
-reader stores the field.
+The names are the columns of the `Sha_Skin_Table` sheet of the version 1784
+server datasheets. The row of client 1771 equals the sheet's one row but for
+the slots, which the sheet holds as equipment types. The order was checked in
+the game code of client 1784: the sheet loader stores each column where the
+file reader stores the field.
 
 ## Notes
 

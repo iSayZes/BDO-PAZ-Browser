@@ -558,9 +558,9 @@ Aetherion, see [`edaniaregioninfo.bss`](edaniaregioninfo_bss.md#notes)).
 
 ## Field Names
 
-Edania is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers this file, and no Lua call reads
-it. The names come from the values:
+Edania is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers this file, and no Lua call reads it. The names come from
+the values:
 
 - `mark_texture_ref` indexes the string table, which holds one texture
   name per row in row order. Each name is a world map territory mark

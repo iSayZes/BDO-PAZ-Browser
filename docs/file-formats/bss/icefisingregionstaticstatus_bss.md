@@ -539,14 +539,14 @@ The parser takes the row count from the trailer: `(table_start - 4) / 4`.
 
 ## Field Names
 
-The names follow the `IceFishing_Region` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`datasheet_minigame_2.xlsm`. The sheet has the columns `MiniGameRegionGroup`
-and `MiniGameGroupIndex` and one row, `326` and `1`, with the note
-`2021년 크리스마스 고요한 샘` (2021 Christmas, Serene Spring). The client 1784
-archive's file holds that row: `46 01 01 00`, u16 `326` and u16 `1` (1 of 1
-rows). Region `326` is Serene Spring in `regioninfo.bss` and in LOC type 17,
-so `MiniGameRegionGroup` holds a region key and the field is `region_key`.
+The names follow the `IceFishing_Region` sheet of the version 1784 server
+datasheets, also in that server's `datasheet_minigame_2.xlsm`. The sheet has
+the columns `MiniGameRegionGroup` and `MiniGameGroupIndex` and one row,
+`326` and `1`, with the note `2021년 크리스마스 고요한 샘` (2021 Christmas, Serene
+Spring). The client 1784 archive's file holds that row: `46 01 01 00`, u16
+`326` and u16 `1` (1 of 1 rows). Region `326` is Serene Spring in
+`regioninfo.bss` and in LOC type 17, so `MiniGameRegionGroup` holds a region
+key and the field is `region_key`.
 
 Rows on the clients checked, `region_key` / `mini_game_group_index`, with
 the LOC type 17 names of client 3474:
@@ -573,11 +573,10 @@ count is `1` on client 1784 and `2` on client 3474, one per group above.
 
 - Raw bytes on client 3474:
   `50 41 42 52 98 04 01 00 CC 05 02 00 00 00 00 00 0C 00 00 00 00 00 00 00`.
-- The server dump of the private server on client 1784 has a loader for
-  `IceFishing_Region` that reads `MiniGameRegionGroup` as a number and
-  `MiniGameGroupIndex` through the text reader, and an
-  `IceFishingStaticStatusManager` that names `MinigameGroup` in its error
-  messages.
+- The version 1784 server code has a loader for `IceFishing_Region` that
+  reads `MiniGameRegionGroup` as a number and `MiniGameGroupIndex` through
+  the text reader, and an `IceFishingStaticStatusManager` that names
+  `MinigameGroup` in its error messages.
 - The client Lua opens the mini-game through `Panel_MiniGame_IceFishing_All`
   behind `_ContentsGroup_IceFishingGame`; it reads no region list.
 - `icefising` is the client's spelling.

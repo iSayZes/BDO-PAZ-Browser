@@ -584,11 +584,10 @@ Layout 2.
 ## Field Names
 
 The 2016 `gc::ProfilingStaticStatus` is a `_key` (`u16`) and a list of
-`gc::ProfilingInfo`, each a `_profileMessage`, a `_rewardsText` and the
-compiled `_rewards`, the Row of Layout 1 without the compiled list;
-`unknown_infos_00` came with Layout 2. The `Profiling` sheet of a private
-server's `DataSheets.bexcel` on client 1784 has one row per info with the columns
-`Key`, `DialogKey`, `ProfileMessage` and `Execute`: its 75 rows match the
-75 infos of the client 1784 file in key, message and script, and 74 of
-the 75 on client 3482 (one message was reworded). `DialogKey`
-(`Profiling_Balenos_01`) is not in the file.
+`gc::ProfilingInfo`, each a `_profileMessage`, a `_rewardsText` and the compiled
+`_rewards`, the Row of Layout 1 without the compiled list; `unknown_infos_00`
+came with Layout 2. The `Profiling` sheet of the version 1784 server datasheets
+has one row per info with the columns `Key`, `DialogKey`, `ProfileMessage` and
+`Execute`: its 75 rows match the 75 infos of the client 1784 file in key,
+message and script, and 74 of the 75 on client 3482 (one message was reworded).
+`DialogKey` (`Profiling_Balenos_01`) is not in the file.

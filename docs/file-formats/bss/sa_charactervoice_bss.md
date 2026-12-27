@@ -537,8 +537,8 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-`class_type` is `ClassType` of the `SHA_CharacterVoice_Table` sheet of a
-private server on client 1784, a sheet with no rows. Its other columns are
+`class_type` is `ClassType` of the `SHA_CharacterVoice_Table` sheet of the
+version 1784 server datasheets, a sheet with no rows. Its other columns are
 `VoiceType1` to `VoiceType7`. The game code of client 1784 reads seven u32
 after the class type, a row of 29 bytes that no client ships.
 

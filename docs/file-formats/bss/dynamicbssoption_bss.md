@@ -537,15 +537,15 @@ The entry count is `table_start - 4`.
 
 ## Field Names
 
-The `DynamicBSSOption_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has one row per `Index` (`0` to `106`)
-and one 0/1 column per service: `DEV`, `GT_REAL`, `KR_REAL`, `REAL`,
-`XB_REAL`, `CS_REAL` and `PS_REAL`. The client 1784 file holds 114 bytes;
-byte N equals the `REAL` value of index N on 114 of 114 bytes, with the
-seven bytes past index `106` read as `0`. `GT_REAL` and `KR_REAL` hold the
-same values as `REAL` on that sheet, `DEV` matches 109 of 114 and the
-three console columns 103 of 114, so the byte is named `real` after the
-PC service column. The index is not stored; it is the byte's position.
+The `DynamicBSSOption_Table` sheet of the version 1784 server datasheets has
+one row per `Index` (`0` to `106`) and one 0/1 column per service: `DEV`,
+`GT_REAL`, `KR_REAL`, `REAL`, `XB_REAL`, `CS_REAL` and `PS_REAL`. The client
+1784 file holds 114 bytes; byte N equals the `REAL` value of index N on 114
+of 114 bytes, with the seven bytes past index `106` read as `0`. `GT_REAL`
+and `KR_REAL` hold the same values as `REAL` on that sheet, `DEV` matches
+109 of 114 and the three console columns 103 of 114, so the byte is named
+`real` after the PC service column. The index is not stored; it is the
+byte's position.
 
 The sheet's `#StaticStatusName` note column (in the server's
 `datasheet_dynamicbsstable.xlsm`) names each index: `0` `Item`, `1`
@@ -558,7 +558,7 @@ names three members of the matching enum, `__eDynamicBSSType_Character`,
 
 - Client 1784 and client 3482 differ at eight indices: client 3482 has
   `0` where client 1784 has `1` at `22` (`SupportPointExperience` on the
-  client 1784 sheet), `51` (`FamilySkill`), `97` and `99` to `103`. Its
+  version 1784 server sheet), `51` (`FamilySkill`), `97` and `99` to `103`. Its
   bytes `99` to `108` are all `0`.
 - On client 1784 the zero bytes below index `104` are `0`, `6`, `16`, `17`,
   `38`, `41`, `44` and `47`; the sheet notes of `41` (`Stat`), `44`
@@ -574,7 +574,7 @@ names three members of the matching enum, `__eDynamicBSSType_Character`,
 
 ### The Type of Each Index on the Live Client
 
-The client 1784 sheet names every index, but client 3482 has 109 bytes
+The version 1784 server sheet names every index, but client 3482 has 109 bytes
 against 114 on client 1784, so types may have been added or removed since.
 The Lua uses the enum members by name only, so which index each of them
 has on client 3482 is open.

@@ -563,11 +563,11 @@ packed without padding: `_itemExchangeByNpcKey` (u16 `gc::KeyType`),
 The struct's two `gc::ItemEnchantStaticStatus` pointers are not in the file.
 The file writes the key once more in front of each row as the index key.
 
-The values match the `ItemExchangeByNpc_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 by `Index`, and the `ItemExchangeByNpc_Table`
-of a private server on client 519 by `Index`:
+The values match the `ItemExchangeByNpc_Table` sheet of the version 1784 server
+datasheets by `Index`, and the `ItemExchangeByNpc_Table` of the version 519
+server emulator by `Index`:
 
-| Field             | Column              | Same value (client 1784 sheet, 1784 file) | Same value (client 1784 sheet, 3474 file) | Same value (client 519 table, 3474 file) |
+| Field             | Column              | Same value (version 1784 server sheet, 1784 file) | Same value (version 1784 server sheet, 3474 file) | Same value (version 519 server emulator, 3474 file) |
 | ----------------- | ------------------- | ----------------------------------------- | ----------------------------------------- | ---------------------------------------- |
 | item_exchange_key | `Index`             | 222 of 222 rows                           | 209 of 209 rows                           | 207 of 209 rows                          |
 | need_item_key     | `Itemkey`           | 222 of 222                                | 209 of 209                                | 207 of 207                               |
@@ -575,7 +575,8 @@ of a private server on client 519 by `Index`:
 | result_item_key   | `ExchangeItemKey`   | 222 of 222                                | 209 of 209                                | 207 of 207                               |
 | result_item_count | `ExchangeItemCount` | 222 of 222                                | 209 of 209                                | 207 of 207                               |
 
-The client 519 table has no row for two of the 209 keys of client 3474.
+The version 519 server emulator's table has no row for two of the 209 keys
+of client 3474.
 
 ## Notes
 

@@ -555,8 +555,8 @@ Bare index into `fusion.dbss` (no PABR magic, no trailer).
 
 ## Field Names
 
-The names are the columns of the `Fusion_Table` sheet of a private server on
-client 1784 (`FusionItemKey`, `FusionGroup`, `ResultItemKey`,
+The names are the columns of the `Fusion_Table` sheet of the version 1784
+server datasheets (`FusionItemKey`, `FusionGroup`, `ResultItemKey`,
 `ResultNeedPoint`, `ApplyItemKey`, `ApplyPoint`, `IncinerationHandler`). All
 79 rows of client 1784 equal the sheet in every column. Its developer comments
 say that a row has either a result item with its points or an apply item with

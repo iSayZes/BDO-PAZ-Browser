@@ -532,10 +532,10 @@ All multi-byte values are little-endian.
 - The file is not in the archives of clients 1784 and 2107.
 - The two u32 fields are a reading of the bytes. `unknown_08` is `0` on
   every client checked, so its width is not shown by the data.
-- The `InstanceCommonOption` and `InstanceCamoDisableOption` sheets of a
-  private server's `DataSheets.bexcel` on client 1784 start with
-  `InstanceType` and `InstanceMode`; that client has no
-  `instanceetcoption.bss`, so neither sheet can be matched.
+- The `InstanceCommonOption` and `InstanceCamoDisableOption` sheets of the
+  version 1784 server datasheets start with `InstanceType` and
+  `InstanceMode`; that client has no `instanceetcoption.bss`, so neither
+  sheet can be matched.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews this
   file with the shared layout table in `_bss/pabr_values/tables.py`. With no
   confirmed field, the preview shows the raw value bytes.

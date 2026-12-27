@@ -573,12 +573,11 @@ room_count`.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 is named
-after the file. The 2016 `gc::InnStaticStatus` holds one member,
-`_innRoomList`, a list of `CharacterStaticStatus` pointers, and
-`gc::InnStaticStatusManager` keys the inns by a u16; so the list is
-`room_keys` and the key `inn_key`. Every key of the list resolves to a
-house name (LOC type 6).
+No sheet of the version 1784 server datasheets is named after the file. The
+2016 `gc::InnStaticStatus` holds one member, `_innRoomList`, a list of
+`CharacterStaticStatus` pointers, and `gc::InnStaticStatusManager` keys the
+inns by a u16; so the list is `room_keys` and the key `inn_key`. Every key
+of the list resolves to a house name (LOC type 6).
 
 ## Notes
 
@@ -592,10 +591,10 @@ house name (LOC type 6).
   holds the same keys in another order.
 - The house Lua asks `isInnRoom()` of a house's object static status
   (`panel_housing.luac`, `panel_window_installationmode_house_renew.luac`
-  and 12 more), next to `isFixedHouse()` and `isMansionLand()`. The server
-  dump of client 1784 has the transactions `TrRentInnRoomReq`
-  and `TrUpdateExpiredInnRoomReq`. The view shows one row per room, with
-  a link to the room's `houseinfo.bss` or `guildhouseinfo.dbss` row.
+  and 12 more), next to `isFixedHouse()` and `isMansionLand()`. The version
+  1784 server code has the transactions `TrRentInnRoomReq` and
+  `TrUpdateExpiredInnRoomReq`. The view shows one row per room, with a link
+  to the room's `houseinfo.bss` or `guildhouseinfo.dbss` row.
 
 ## Open Questions
 

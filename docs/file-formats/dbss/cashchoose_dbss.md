@@ -605,13 +605,12 @@ from Layout 2.
 
 ## Field Names
 
-The names come from the `ChooseCashProduct_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784 (`Index`, `IsChooseDuplicate`,
-`ChooseCount`, `IncludeProductNo0` to `9`, `StackCount0` to `9`,
-`DisplayIconPath`) and from the Pearl Shop Lua getters above.
-`choose_cash_count` has no sheet column; the name follows
-`chooseCashCount()`, which the Lua loops over before it calls
-`getChooseCashByIndex()`.
+The names come from the `ChooseCashProduct_Table` sheet of the version 1784
+server datasheets (`Index`, `IsChooseDuplicate`, `ChooseCount`,
+`IncludeProductNo0` to `9`, `StackCount0` to `9`, `DisplayIconPath`) and
+from the Pearl Shop Lua getters above. `choose_cash_count` has no sheet
+column; the name follows `chooseCashCount()`, which the Lua loops over
+before it calls `getChooseCashByIndex()`.
 
 | Field                | Match with the sheet (client 1784, 497 keys) | Match (client 3482, 497 shared keys) |
 | -------------------- | --------------------------------------------- | ------------------------------------- |

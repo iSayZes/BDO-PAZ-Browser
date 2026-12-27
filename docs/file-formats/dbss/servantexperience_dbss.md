@@ -974,7 +974,7 @@ brake die. The Stat Body is as in Layout 2.
 
 ## Field Names
 
-The names follow the `Servant_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 (9,893 (character, level) rows shared with client 3473) and the `Servant_Table` of a second private server on client 519 (7,241 rows), matched value by value at every offset of the fixed part:
+The names follow the `Servant_Table` sheet of the version 1784 server datasheets (9,893 (character, level) rows shared with client 3473) and the `Servant_Table` of the version 519 server emulator (7,241 rows), matched value by value at every offset of the fixed part:
 
 | Column | Field | Equal (client 1784) | Equal (client 519) |
 | ------ | ----- | -------------- | -------------- |
@@ -990,7 +990,7 @@ The names follow the `Servant_Table` sheet of a private server's `DataSheets.bex
 
 The constants are placed by value: the sheet's only columns that hold `5` on every row are `MaxCriticalRate`, `MaxDropItemLuck`, `MaxFishingLuck` and `MaxCollectionLuck`, the four i32 from `max_critical_rate` on, and its only `10` columns are `MaxAttackSpeed`, `MaxMoveSpeed` and `MaxCastingSpeed`, the three of `max_varied_speed`. The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::CharacterStatStaticStatus` holds `_maxCriticalHitPoint`, `_maxDropItemPoint`, `_maxFishingPoint` and `_maxCollectionPoint` in that order, which splits the four `5`s, and `_maxVariedSpeedPoint` as one array of three. The order inside the array is attack, movement, casting, checked in the game code of client 1784.
 
-`growth_dice` follows the sheet columns `VariedMaxHP`, `VariedMaxMP`, `VariedAccelerationRate`, `VariedMaxMoveSpeedRate`, `VariedCorneringSpeedRate` and `VariedBrakeSpeedRate`, and the 2016 `_variedMaxHp`, `_variedMaxMp` and `_variedStat[4]`, which the 2016 `LoadServantExperienceStaticInformation` reads from those columns in that order. The bexcel holds `0` in all six columns and the private server's own file `1D1`, so only the order ties the four movement slots to their stats; client 3473 rolls the same die in all four on every servant.
+`growth_dice` follows the sheet columns `VariedMaxHP`, `VariedMaxMP`, `VariedAccelerationRate`, `VariedMaxMoveSpeedRate`, `VariedCorneringSpeedRate` and `VariedBrakeSpeedRate`, and the 2016 `_variedMaxHp`, `_variedMaxMp` and `_variedStat[4]`, which the 2016 `LoadServantExperienceStaticInformation` reads from those columns in that order. The bexcel holds `0` in all six columns and a private server's own file `1D1`, so only the order ties the four movement slots to their stats; client 3473 rolls the same die in all four on every servant.
 
 `stun_gauge` is the sheet's `StunGauge` (`100`), after `max_mp` as in the 2016 `_stunGauge`. Client 2919 dropped it together with `damage_rate`.
 

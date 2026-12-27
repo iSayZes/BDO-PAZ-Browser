@@ -561,19 +561,19 @@ presets.
 
 ## Field Names
 
-The Magnus is newer than client 1784: the file is not in its archives and
-no sheet of a private server's `DataSheets.bexcel` on that client has
-`Abyss` in its name. The names come from the client Lua (client 3482):
+The Magnus is newer than client 1784: the file is not in its archives and no
+sheet of the version 1784 server datasheets has `Abyss` in its name. The
+names come from the client Lua (client 3482):
 `ToClient_GetAbyssOnePresetStaticStatus` takes the equip slot, the class
 type and the preset's index, and the Lua shows the item of
-`getEquipItemKey()` (an item key it passes to
-`getItemEnchantStaticStatus`) and the price of `getAbyssCoin()`, an s64
-that the u64 `abyss_coin` holds; a price of `0` marks a basic item there
-(`isBasicItem = needCoin_s64 <= 0`). `equip_slot` values match the
-tooltip slot of each item (Belt `12`, Helmet `6`, Main Weapon `0`). On
-client 3482 the `class_type` values of the main and sub-weapon slots are
-the 32 class types `0` to `35` without `13`, `14`, `18` and `22`, each
-with its own weapon; the awakening weapon slot lacks `35`.
+`getEquipItemKey()` (an item key it passes to `getItemEnchantStaticStatus`)
+and the price of `getAbyssCoin()`, an s64 that the u64 `abyss_coin` holds; a
+price of `0` marks a basic item there (`isBasicItem = needCoin_s64 <= 0`).
+`equip_slot` values match the tooltip slot of each item (Belt `12`, Helmet
+`6`, Main Weapon `0`). On client 3482 the `class_type` values of the main
+and sub-weapon slots are the 32 class types `0` to `35` without `13`, `14`,
+`18` and `22`, each with its own weapon; the awakening weapon slot lacks
+`35`.
 
 ## Notes
 

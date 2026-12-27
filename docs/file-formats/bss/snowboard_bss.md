@@ -624,15 +624,14 @@ second effect) to `_01F`. The first checkpoints store `0`, the last ones
 
 ## Field Names
 
-The file is not in client 1784, and no sheet of a private server's
-`DataSheets.bexcel` on that client has `Snowboard` in its name.
-`course_key`, `name_ref`, `mode` and `checkpoint_count` follow the Lua
-getters (`getKeyRaw`, `getName`, `getMode`, `getCheckPointCount`): the
-menu's tab count is the course count, and the three tabs carry the three
-names. `next_checkpoint_index` holds the next checkpoint's index on every
-checkpoint, and the last one's points back to `1`. `region_key` is the
-`regioninfo.bss` key whose LOC type 17 name is Snowfall Crasher: Alpine
-Glide.
+The file is not in client 1784, and no sheet of the version 1784 server
+datasheets has `Snowboard` in its name. `course_key`, `name_ref`, `mode` and
+`checkpoint_count` follow the Lua getters (`getKeyRaw`, `getName`,
+`getMode`, `getCheckPointCount`): the menu's tab count is the course count,
+and the three tabs carry the three names. `next_checkpoint_index` holds the
+next checkpoint's index on every checkpoint, and the last one's points back
+to `1`. `region_key` is the `regioninfo.bss` key whose LOC type 17 name is
+Snowfall Crasher: Alpine Glide.
 
 Every string an `*_effect_ref` points to is the name of an
 `effectbin/<name>.pae` file (`effectbin/fco_new_snowboard_item_01a.pae`,

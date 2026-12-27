@@ -592,8 +592,8 @@ No silver. `data_size` is `8`.
 
 ## Field Names
 
-The names are the columns of the `SA_RankPoint_Table` sheet of a private
-server on client 1784. All 50 rows of client 1771 equal the sheet in every
+The names are the columns of the `SA_RankPoint_Table` sheet of the version
+1784 server datasheets. All 50 rows of client 1771 equal the sheet in every
 column.
 
 ## Notes

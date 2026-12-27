@@ -589,12 +589,12 @@ house `2246` and the CarriageWorkshop rows of the four guild houses `2110`,
 
 ## Field Names
 
-The `HouseViewPostion` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `TerritoryKey`, `HouseKey`, `HouseGroupType`,
-`position` and `rotationYaw`. The 2016 `gc::HouseInfoViewPositionStaticStatus`
-holds `_position`, `_direction` and the 8-byte key
-`gc::HouseInfoViewPositionKey` (`_characterKey`, `_reserve`,
-`_housegrouptype`); the client stores the key first.
+The `HouseViewPostion` sheet of the version 1784 server datasheets has the
+columns `TerritoryKey`, `HouseKey`, `HouseGroupType`, `position` and
+`rotationYaw`. The 2016 `gc::HouseInfoViewPositionStaticStatus` holds
+`_position`, `_direction` and the 8-byte key `gc::HouseInfoViewPositionKey`
+(`_characterKey`, `_reserve`, `_housegrouptype`); the client stores the key
+first.
 
 | Field            | Column / member                          | Same value (client 1784) |
 | ---------------- | ---------------------------------------- | ------------------------ |

@@ -574,14 +574,14 @@ character, and the character key the same kind has on client 1784.
 
 ## Field Names
 
-The `SiegeObjectType_Name` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `ObjectKind` and `RepCharacterIndex` (the
-representative character) and two rows, `3, 12605` and `21, 2046`; both
-are rows of the client 1784 file (2 of 2). The other 12 rows are not in
-any sheet: that server's dump (client 1784) has the error text
+The `SiegeObjectType_Name` sheet of the version 1784 server datasheets has
+the columns `ObjectKind` and `RepCharacterIndex` (the representative
+character) and two rows, `3, 12605` and `21, 2046`; both are rows of the
+client 1784 file (2 of 2). The other 12 rows are not in any sheet: the
+version 1784 server code (client 1784) has the error text
 `CharacterStaticStatusManager::readFromBinary() siegeObjectKindListCache
-Open Failed.`, so the file is read with the character table, as a cache
-of one character per object kind.
+Open Failed.`, so the file is read with the character table, as a cache of
+one character per object kind.
 
 The client Lua of client 3482 reads the rows with
 `ToClient_getSiegeObjectKindCount()` and
@@ -605,9 +605,9 @@ the row's character; the window skips characters with
 
 ### Object Kind Names
 
-The server dump of client 1784 holds 24 `SiegeObjectType_*` names
+The version 1784 server code holds 24 `SiegeObjectType_*` names
 (`SiegeObjectType_Baricade`, `SiegeObjectType_BaricadeDoor`, ...,
-`SiegeObjectType_PlayerUpgradeBuilding`) but not their values, the 2016
-PDB has no `SiegeObjectType` enum, and the client Lua of client 3482 has
-no `__eSiegeObjectType` constant. Which name belongs to which kind number
-is open, so the preview shows the number and the character name.
+`SiegeObjectType_PlayerUpgradeBuilding`) but not their values, the 2016 PDB
+has no `SiegeObjectType` enum, and the client Lua of client 3482 has no
+`__eSiegeObjectType` constant. Which name belongs to which kind number is
+open, so the preview shows the number and the character name.

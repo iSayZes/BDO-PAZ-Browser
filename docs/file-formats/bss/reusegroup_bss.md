@@ -560,15 +560,15 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `Skill_Table_New` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has a `ReuseGroup` column, and its server dump reads it next
-to `ReuseCycle`, `IsGlobalCycle` and `isExpiredInOffline`. All 144 group
-keys of the client 1784 file are `ReuseGroup` values of that sheet, so the
-key is `reuse_group`. The flag matches `isExpiredInOffline` on 144 of 144
-groups: it is `1` on the six groups where at least one skill of the group
-sets `isExpiredInOffline` (`54`, `55`, `120`, `127`, `140`, `141`) and `0`
-on every group where no skill does. `IsGlobalCycle` is `0` on every skill
-of every group, so it does not place the flag.
+The `Skill_Table_New` sheet of the version 1784 server datasheets has a
+`ReuseGroup` column, and the server code reads it next to `ReuseCycle`,
+`IsGlobalCycle` and `isExpiredInOffline`. All 144 group keys of the client
+1784 file are `ReuseGroup` values of that sheet, so the key is
+`reuse_group`. The flag matches `isExpiredInOffline` on 144 of 144 groups:
+it is `1` on the six groups where at least one skill of the group sets
+`isExpiredInOffline` (`54`, `55`, `120`, `127`, `140`, `141`) and `0` on
+every group where no skill does. `IsGlobalCycle` is `0` on every skill of
+every group, so it does not place the flag.
 
 ## Notes
 

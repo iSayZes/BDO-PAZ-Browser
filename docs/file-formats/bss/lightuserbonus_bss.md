@@ -570,17 +570,17 @@ Layout 3 rows.
 
 ## Field Names
 
-The `LightUserBonus_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `Key`, then `DisConnectedTime1` and
-`Bonus1` to `DisConnectedTime10` and `Bonus10`, and one row: key `1`
-with every other column `<null>`. The client 1784 file holds that row, key
-`1` and 124 zero bytes. The 2016 `gc::LightUserBonusStaticStatus` gives the
-split of those bytes: a `KeyType<unsigned short>` `_key`, a
+The `LightUserBonus_Table` sheet of the version 1784 server datasheets has
+the columns `Key`, then `DisConnectedTime1` and `Bonus1` to
+`DisConnectedTime10` and `Bonus10`, and one row: key `1` with every other
+column `<null>`. The client 1784 file holds that row, key `1` and 124 zero
+bytes. The 2016 `gc::LightUserBonusStaticStatus` gives the split of those
+bytes: a `KeyType<unsigned short>` `_key`, a
 `pa::Array<gc::LightUserBonusReward,10>` `_reward` and an int
 `_validRewardCount`, and each `gc::LightUserBonusReward` is an `__int64`
 `_disconnectedTime` and a `gc::ItemEnchantKey` `_itemKey`. A u16, ten
-12-byte slots and a u32 add up to the 126-byte row exactly. The slot
-fields take the sheet's names, `valid_reward_count` the 2016 member's.
+12-byte slots and a u32 add up to the 126-byte row exactly. The slot fields
+take the sheet's names, `valid_reward_count` the 2016 member's.
 
 ## Notes
 

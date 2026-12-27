@@ -604,22 +604,21 @@ per tier, and the repeats hold nothing new.
 
 ## Field Names
 
-The names come from the `SiegeReward` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (keyed by `PA_GAME_SERVICE_TYPE`; the
-file is not in that client's archives). The Grid Block's Major Rewards
-match its Conquest War columns by value, 21 of 21 on client 3002, where
-the medal was still the sheet's `15692`: `WinMedal_Major`,
-`LoseMedal_Major`, `ReleaseMedal_Major` and `PlusMedal_Major` (`1, 1, 1,
-5`), `PlusItem_Major` (`44391`), `MajorWinMedal_ItemKey` (`45964`),
-`MajorLoseMedal_ItemKey` (`45971`), `MajorReleaseMedal_ItemKey`
-(`45970`), `MajorPlusMedal_ItemKey` (`15692`), the five
-`ReleaseMedal_Major_N` and `MajorReleaseMedal_ItemKey_N` pairs (`1`,
-`45965` to `45969`), `MajorReleaseWinMedal_ItemKey` (`59796`) and
-`ReleaseWinMedal_Major` (`1`). `medal_item_id` is `MedalItemKey`
-(`15692` on clients 2765 and 3002, `2` from client 3251). The LOC type
-0 text of the Tier Block's Conquest War items gives the roles: "How to
-Obtain: Tier 1 Conquest War victory", "defeat", "liberation", "Score
-1st" to "Score 6th", the same as the lists of
+The names come from the `SiegeReward` sheet of the version 1784 server
+datasheets (keyed by `PA_GAME_SERVICE_TYPE`; the file is not in that
+client's archives). The Grid Block's Major Rewards match its Conquest War
+columns by value, 21 of 21 on client 3002, where the medal was still the
+sheet's `15692`: `WinMedal_Major`, `LoseMedal_Major`, `ReleaseMedal_Major`
+and `PlusMedal_Major` (`1, 1, 1, 5`), `PlusItem_Major` (`44391`),
+`MajorWinMedal_ItemKey` (`45964`), `MajorLoseMedal_ItemKey` (`45971`),
+`MajorReleaseMedal_ItemKey` (`45970`), `MajorPlusMedal_ItemKey` (`15692`),
+the five `ReleaseMedal_Major_N` and `MajorReleaseMedal_ItemKey_N` pairs
+(`1`, `45965` to `45969`), `MajorReleaseWinMedal_ItemKey` (`59796`) and
+`ReleaseWinMedal_Major` (`1`). `medal_item_id` is `MedalItemKey` (`15692` on
+clients 2765 and 3002, `2` from client 3251). The LOC type 0 text of the
+Tier Block's Conquest War items gives the roles: "How to Obtain: Tier 1
+Conquest War victory", "defeat", "liberation", "Score 1st" to "Score 6th",
+the same as the lists of
 [`majorsiegerewardstaticstatus.bss`](majorsiegerewardstaticstatus_bss.md).
 
 A Tier holds the sheet's per-tier columns `WinRewardCount_N`,

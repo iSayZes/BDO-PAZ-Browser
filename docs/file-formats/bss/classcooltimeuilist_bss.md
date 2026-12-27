@@ -572,9 +572,9 @@ stores for every class.
 cooldown slot window calls (client 3482). The class type of a list is its
 position: the getters take no class argument, so the client picks the
 player's list. The 8 skills of the client 1784 file are exactly the 8 rows
-of the `SkillType_Table_New` sheet of a private server's
-`DataSheets.bexcel` on client 1784 whose `SkillCoolTimeUICheck` column is
-set, each to `1`, the value every `show_type` holds.
+of the `SkillType_Table_New` sheet of the version 1784 server datasheets
+whose `SkillCoolTimeUICheck` column is set, each to `1`, the value every
+`show_type` holds.
 
 ## Notes
 

@@ -565,14 +565,13 @@ Client 3482, in file order.
 
 ## Field Names
 
-The file is newer than client 1784, and no sheet or column name of a
-private server's `DataSheets.bexcel` on that client contains
-`ShipChange`. The names come from the client Lua
-(`panel_dialog_servantlist_all_2.luac`, client 3482): the confirm box
-shows `makeDotMoney(ToClient_oceanShipChangeItemFeeMoney())` as the
-`needSilver` of `LUA_OCEAN_SHIP_TRADE_ITEM_02`, so the value stored once
-before the rows is `fee_money`. `character_key` resolves to the ship's
-LOC type 6 name and `item_id` to the matching Ship License on every row.
+The file is newer than client 1784, and no sheet or column name of the
+version 1784 server datasheets contains `ShipChange`. The names come from
+the client Lua (`panel_dialog_servantlist_all_2.luac`, client 3482): the
+confirm box shows `makeDotMoney(ToClient_oceanShipChangeItemFeeMoney())` as
+the `needSilver` of `LUA_OCEAN_SHIP_TRADE_ITEM_02`, so the value stored once
+before the rows is `fee_money`. `character_key` resolves to the ship's LOC
+type 6 name and `item_id` to the matching Ship License on every row.
 
 ## Notes
 

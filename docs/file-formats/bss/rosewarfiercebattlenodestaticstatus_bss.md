@@ -591,14 +591,14 @@ has that row's key in its own `kamasylvia_side_keys`, and back.
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. `fierce_battle_key` matches
-the keys of [`rosewarfiercebattlemonsterstaticstatus.bss`](rosewarfiercebattlemonsterstaticstatus_bss.md),
-whose keys `1` to `10` are the Kamasylvia side sanctums (`ElfWar_Kama_N1`
-to `N10` images) and `11` to `20` the O'dyllita side ones (`ElfWar_Odyl_S1`
-to `S10`). The first two lists are named by the side their keys lie on:
-on every linked row the first list leads toward sanctum `1` and the second
-toward sanctum `11`.
+The Rose War is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers it. `fierce_battle_key` matches the keys of
+[`rosewarfiercebattlemonsterstaticstatus.bss`](rosewarfiercebattlemonsterstaticstatus_bss.md),
+whose keys `1` to `10` are the Kamasylvia side sanctums (`ElfWar_Kama_N1` to
+`N10` images) and `11` to `20` the O'dyllita side ones (`ElfWar_Odyl_S1` to
+`S10`). The first two lists are named by the side their keys lie on: on every
+linked row the first list leads toward sanctum `1` and the second toward sanctum
+`11`.
 
 ## Notes
 

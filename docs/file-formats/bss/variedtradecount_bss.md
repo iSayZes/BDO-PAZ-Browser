@@ -537,12 +537,12 @@ All multi-byte values are little-endian.
 ## Field Names
 
 The names are the `MinFamilyPoint`, `MaxFamilyPoint` and `AddTradeCount`
-columns of the `WorldMarketVariedTradeCount` sheet of a private server's
-`DataSheets.bexcel` on client 1784, in that order. The client 1784 file
-and the client 3482 file hold the same six rows, and all 6 of 6 match the
-sheet on all three columns. The `WorldMarketVariedTradeCount` table of a
-private server on client 519 has the same columns; its last
-`MaxFamilyPoint` is `9999` where the files hold `999,999`.
+columns of the `WorldMarketVariedTradeCount` sheet of the version 1784
+server datasheets, in that order. The client 1784 file and the client 3482
+file hold the same six rows, and all 6 of 6 match the sheet on all three
+columns. The `WorldMarketVariedTradeCount` table of the version 519 server
+emulator has the same columns; its last `MaxFamilyPoint` is `9999` where the
+files hold `999,999`.
 
 ## Notes
 

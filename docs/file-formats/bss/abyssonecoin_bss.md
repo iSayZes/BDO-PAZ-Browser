@@ -538,12 +538,11 @@ keys `4001` to `4061`. `4062` repeats the `650` of `4061`, so `4063` to
 
 ## Field Names
 
-The Magnus is newer than client 1784: the file is not in its archives and
-no sheet of a private server's `DataSheets.bexcel` on that client has
-`Abyss` in its name. The keys match no LOC type 17 region and no
-`regioninfo.bss` key, and their LOC entries in other types (item `4001`
-Iron Ore, knowledge `4001` Parasitic Bee) have nothing to do with the
-Magnus. Both fields stay unknown.
+The Magnus is newer than client 1784: the file is not in its archives and no
+sheet of the version 1784 server datasheets has `Abyss` in its name. The
+keys match no LOC type 17 region and no `regioninfo.bss` key, and their LOC
+entries in other types (item `4001` Iron Ore, knowledge `4001` Parasitic
+Bee) have nothing to do with the Magnus. Both fields stay unknown.
 
 ## Notes
 

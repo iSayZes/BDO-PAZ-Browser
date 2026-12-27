@@ -591,17 +591,16 @@ elsewhere. 22 of the 621 records are used by no buff.
 
 ## Field Names
 
-The record is the `Teleport_Table` sheet of a private server on client
-1784, with the columns `Type`, `Index`, `PositionX`, `PositionY`,
-`PositionZ` and `Destination`. That server's dump (`Instance_dumpFull.exe`)
-loads the sheet into an 18-byte struct in record order (VA `0x1409b8f83` to
-`0x1409b912e`): `Type` as a u8 at `+4` (the `section` byte), the three
-positions as f32 at `+8` to `+0x10` and `Destination` as a u8 at `+0x14`,
-which packs to `+0x11` in the file. On the 167 sheet rows, matched on
-section and position in the section, the private server's own
-`teleport.dbss` has the same position and the same `destination` on all 167;
-the four non-zero values (keys 1, 2, 23 and 24 store `1`, `2`, `1`, `2`)
-match client 3474 too.
+The record is the `Teleport_Table` sheet of the version 1784 server
+datasheets, with the columns `Type`, `Index`, `PositionX`, `PositionY`,
+`PositionZ` and `Destination`. The version 1784 server code loads the sheet
+into an 18-byte struct in record order (VA `0x1409b8f83` to `0x1409b912e`):
+`Type` as a u8 at `+4` (the `section` byte), the three positions as f32 at
+`+8` to `+0x10` and `Destination` as a u8 at `+0x14`, which packs to `+0x11`
+in the file. On the 167 sheet rows, matched on section and position in the
+section, a private server's own `teleport.dbss` has the same position and
+the same `destination` on all 167; the four non-zero values (keys 1, 2, 23
+and 24 store `1`, `2`, `1`, `2`) match client 3474 too.
 
 The teleport buff effect of that server (VA `0x140dbcf20`) reads
 `destination` only for section 0. On `1` it stores the point's position as

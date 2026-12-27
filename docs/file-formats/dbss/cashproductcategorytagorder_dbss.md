@@ -553,15 +553,15 @@ stays the same.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 holds
-the ranks (its `CashProduct_Table` has the per-product `ProductTag`
-column), and no Lua of client 3482 names the file or a tag order getter.
-The row position is the product tag: the Pearl Shop Lua of client 3482
-keeps a `tagTexture` table with one texture region for each tag `0` to
-`17`, 18 entries as the file has 18 rows, and draws every tag from `8` up
-with the same texture file (`CashShop_05.dds`), the tags that share rank
-`3`. `tag_order` takes its name from the file name; the values are a rank
-order with each rank once, except the shared rank of tags `8` to `17`.
+No sheet of the version 1784 server datasheets holds the ranks (its
+`CashProduct_Table` has the per-product `ProductTag` column), and no Lua of
+client 3482 names the file or a tag order getter. The row position is the
+product tag: the Pearl Shop Lua of client 3482 keeps a `tagTexture` table
+with one texture region for each tag `0` to `17`, 18 entries as the file has
+18 rows, and draws every tag from `8` up with the same texture file
+(`CashShop_05.dds`), the tags that share rank `3`. `tag_order` takes its
+name from the file name; the values are a rank order with each rank once,
+except the shared rank of tags `8` to `17`.
 
 ## Notes
 

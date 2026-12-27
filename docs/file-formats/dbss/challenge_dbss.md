@@ -874,14 +874,14 @@ with `_acceptConditionsText`, `_completeType`, `_completeParam1`,
 `_completeParam2`, `_resetType`, `_resetValue`, `_rewardGroup`
 (`gc::QuestRewardGroup`: `_baseReward`, `_selectReward`, `_expectedPrice`),
 `_isRewardOverlapable`, `_isSaveRepository` (bools) and `_expectedPrice`
-(`__int64`). The `Challenge_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `Key`, `Type`, `Title`,
-`Desc`, `ProgressCondition`, `RewardCondition`, `CompleteConditionType`,
-`ConditionParam1`, `ConditionParam2`, `ResetType`, `ResetValue`,
-`BaseReward`, `SelectReward`, `isRewardOverlapable`, `isSaveRepository`,
-`ExpectedPrice`, `optionalType`, `isShowIcon` and `SeasonAutoClose`, 1,114
-rows. Matched by `Key`, empty cells (`<null>`) as empty strings or `0`, the
-reward columns as their `item(id,level,count);` and `coupon(n);` calls:
+(`__int64`). The `Challenge_Table` sheet of the version 1784 server datasheets
+has the columns `Key`, `Type`, `Title`, `Desc`, `ProgressCondition`,
+`RewardCondition`, `CompleteConditionType`, `ConditionParam1`,
+`ConditionParam2`, `ResetType`, `ResetValue`, `BaseReward`, `SelectReward`,
+`isRewardOverlapable`, `isSaveRepository`, `ExpectedPrice`, `optionalType`,
+`isShowIcon` and `SeasonAutoClose`, 1,114 rows. Matched by `Key`, empty cells
+(`<null>`) as empty strings or `0`, the reward columns as their
+`item(id,level,count);` and `coupon(n);` calls:
 
 | Field                   | Column                  | Same value (client 1784) | Same value (client 3483) |
 | ----------------------- | ----------------------- | ------------------------ | ------------------------ |

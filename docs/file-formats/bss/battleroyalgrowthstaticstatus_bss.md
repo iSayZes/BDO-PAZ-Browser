@@ -535,10 +535,10 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names are the columns of the `BattleLoyaleGrowth_Table` sheet of a private
-server on client 1784 (that spelling). All 5 rows of client 1771 equal the
-sheet, whose `Level` column (`1` to `5`) is the row's position and is not
-stored.
+The names are the columns of the `BattleLoyaleGrowth_Table` sheet of the
+version 1784 server datasheets (that spelling). All 5 rows of client 1771
+equal the sheet, whose `Level` column (`1` to `5`) is the row's position and
+is not stored.
 
 ## Notes
 

@@ -586,17 +586,16 @@ Obtain" line.
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. The menu Lua
-(`panel_rosewar_menu_1.luac`, client 3474) reads the rewards with
-`ToClient_GetRoseWarWinReward(isGuild, index)`,
-`ToClient_GetRoseWarDrawReward` and `ToClient_GetRoseWarLoseReward`, each
-with a `...RewardSize(isGuild)`, and shows them as Win, Liberation and
-Lose. Each box's LOC text names its result: Victory boxes say "victory",
-Resolve boxes "defeat" and Battle boxes "liberation", which fixes the list
-order win, lose, draw. The Flourishing boxes say "Leading Guild" and the
-Blossoming ones "Third Legion", so the row whose last byte is `1` is the
-guild row.
+The Rose War is newer than client 1784, so no sheet of the version 1784
+server datasheets covers it. The menu Lua (`panel_rosewar_menu_1.luac`,
+client 3474) reads the rewards with `ToClient_GetRoseWarWinReward(isGuild,
+index)`, `ToClient_GetRoseWarDrawReward` and
+`ToClient_GetRoseWarLoseReward`, each with a `...RewardSize(isGuild)`, and
+shows them as Win, Liberation and Lose. Each box's LOC text names its
+result: Victory boxes say "victory", Resolve boxes "defeat" and Battle boxes
+"liberation", which fixes the list order win, lose, draw. The Flourishing
+boxes say "Leading Guild" and the Blossoming ones "Third Legion", so the row
+whose last byte is `1` is the guild row.
 
 ## Notes
 

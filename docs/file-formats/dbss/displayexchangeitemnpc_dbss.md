@@ -597,8 +597,8 @@ again after it. The 2016 `ge::wrapper::DisplayExchangeItemNpcStaticStatusWrapper
 holds a `gc::ItemExchangeByNpcStaticStatus` per list entry, whose
 `_itemExchangeByNpcKey` is the u16 key of `itemexchangebynpc.dbss`.
 
-The values match the `DisplayExchangeItemNpc` sheet of a private server's
-`DataSheets.bexcel` on client 1784 by `NPC` and `DialogIndex`:
+The values match the `DisplayExchangeItemNpc` sheet of the version 1784
+server datasheets by `NPC` and `DialogIndex`:
 
 | Field              | Column            | Same value (client 1784) | Same value (client 3474) |
 | ------------------ | ----------------- | ------------------------ | ------------------------ |

@@ -627,8 +627,8 @@ Only client 1276 has it: a stage ends after `need_coupon_for_enter`.
 
 ## Field Names
 
-The names are columns of the `InstanceDungeonLinkOption` sheet of a private
-server on client 1784. `UIName`, `UISimpleName`, `NeedLifePoint`,
+The names are columns of the `InstanceDungeonLinkOption` sheet of the
+version 1784 server datasheets. `UIName`, `UISimpleName`, `NeedLifePoint`,
 `NeedKnowledgeForClear` and `NeedCouponForEnter` equal the file on all ten
 stages. The game code calls the energy cost `_useWpPoint` and the coupons
 `_useDirectJoinCount`.

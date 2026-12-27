@@ -560,14 +560,14 @@ The box stores no key of its own; every entry repeats it.
 
 ## Field Names
 
-The `Item_SelectBox` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Key`, `TextureName`, `Type`, `ItemKey`,
-`ItemCount` and `ContentsGroupKey`, one sheet row per entry. All 214
-entries of the client 1784 file equal a sheet row on `Key`, `ItemKey`,
-`ItemCount` and the string `TextureName` points at, with `type` one less
-than the sheet's `Type` (`1` to `4`). The sheet has 232 rows; the 18 the file
-lacks are the rows of keys 42 and 48 to 50. `ContentsGroupKey` has no field,
-and the sheet's `Type` gives the name of `type`.
+The `Item_SelectBox` sheet of the version 1784 server datasheets has the
+columns `Key`, `TextureName`, `Type`, `ItemKey`, `ItemCount` and
+`ContentsGroupKey`, one sheet row per entry. All 214 entries of the client
+1784 file equal a sheet row on `Key`, `ItemKey`, `ItemCount` and the string
+`TextureName` points at, with `type` one less than the sheet's `Type` (`1` to
+`4`). The sheet has 232 rows; the 18 the file lacks are the rows of keys 42
+and 48 to 50. `ContentsGroupKey` has no field, and the sheet's `Type` gives
+the name of `type`.
 
 On client 3482, 216 of the 2,060 entries equal a sheet row; the file has 403
 boxes against the sheet's 43 keys.

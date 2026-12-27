@@ -536,10 +536,10 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of the client 1784 `DataSheets.bexcel` and no table of the client
-519 server data holds the file; client 2011 is the first test client that
-has it. The names follow [`audioinfo.bss`](audioinfo_bss.md), whose Row
-ends in the same four state indexes and ambience value:
+No sheet of the client 1784 `DataSheets.bexcel` and no table of the version
+519 server emulator's data holds the file; client 2011 is the first test
+client that has it. The names follow [`audioinfo.bss`](audioinfo_bss.md),
+whose Row ends in the same four state indexes and ambience value:
 
 - `field_no`: 49 of 49 keys are `fieldinfo.bss` fields, all named `A1_`
   (client 3482).

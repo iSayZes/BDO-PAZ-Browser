@@ -548,10 +548,10 @@ the same key:
 ## Field Names
 
 `boss_spawn_key` is the `bossKey` of the Lua calls above: all 6 keys of
-client 3474 are `boss_spawn.bss` keys, and 4 of the 6 points lie within
-1 unit of that boss's spawn point (x and z). The file is not in client
-1784, and no sheet of a private server's `DataSheets.bexcel` on client 1784
-holds it; the 2016 client's debug symbols have no guild boss field type.
+client 3474 are `boss_spawn.bss` keys, and 4 of the 6 points lie within 1
+unit of that boss's spawn point (x and z). The file is not in client 1784,
+and no sheet of the version 1784 server datasheets holds it; the 2016
+client's debug symbols have no guild boss field type.
 
 ## Open Questions
 

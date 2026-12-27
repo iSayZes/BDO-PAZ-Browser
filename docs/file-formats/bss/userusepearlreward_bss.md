@@ -558,12 +558,12 @@ The same rows with no `PABR` magic, string table or trailer.
 ## Field Names
 
 `stamp_count` is the `StampCount` column of the `UserUsePearlReward_Table`
-sheet of a private server's `DataSheets.bexcel` on client 1784. The sheet has
-one more column per service region, and the file keeps one of them: `100` is
-`NA_REAL`, while `KOR_REAL` holds `150`. The sheet's comment on the region
-columns reads "the Pearl amount of the product these stamps can buy (200:
-products of 200 Pearls or less can be bought or discounted)", which gives
-`max_pearl_price` its name.
+sheet of the version 1784 server datasheets. The sheet has one more column
+per service region, and the file keeps one of them: `100` is `NA_REAL`, while
+`KOR_REAL` holds `150`. The sheet's comment on the region columns reads "the
+Pearl amount of the product these stamps can buy (200: products of 200 Pearls
+or less can be bought or discounted)", which gives `max_pearl_price` its
+name.
 
 The LOC of client 1784 says the same: "If you collect 10 Stamps, you can use
 it to purchase an item worth up to 150 Pearls." and "You can purchase items

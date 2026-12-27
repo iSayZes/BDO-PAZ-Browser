@@ -646,10 +646,10 @@ TR `12`, ASIA `10`, CS `50`.
 
 ## Field Names
 
-The palace management content is newer than client 1784's sheets (the
-file first ships in client 2765), so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. The names come from the
-Lua of client 3482 and from the values:
+The palace management content is newer than client 1784's sheets (the file
+first ships in client 2765), so no sheet of the version 1784 server
+datasheets covers it. The names come from the Lua of client 3482 and from
+the values:
 
 | Field                                   | Lua (client 3482) and values                                                                    |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------- |

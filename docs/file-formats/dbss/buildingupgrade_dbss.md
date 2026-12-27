@@ -644,17 +644,17 @@ building's character key, so the field is `character_key`.
 
 | Source                                   | Rows | Matches                                                                            |
 | ---------------------------------------- | ---- | ---------------------------------------------------------------------------------- |
-| Private server `DataSheets.bexcel`, client 1784 | 17 | 16 of 16 client 1784 rows in every column; client 3474 shares 15 keys, with the same time, level and target on all 15 and the same items on 1 (`2056`) |
-| Private server `BuildingUpgrade_Table`, client 519 | 5 | `2022`, `2013`, `2056`, `2035`, `2036`, every column as in the client 1784 file |
+| Server datasheets, version 1784 | 17 | 16 of 16 client 1784 rows in every column; client 3474 shares 15 keys, with the same time, level and target on all 15 and the same items on 1 (`2056`) |
+| Server emulator `BuildingUpgrade_Table`, version 519 | 5 | `2022`, `2013`, `2056`, `2035`, `2036`, every column as in the client 1784 file |
 
 The 17th sheet row, `2085` with item `720767`, is not in any client file.
 The 14 client 3474 rows whose items differ from the sheet take Iron Ingot
 x10 and Melted Copper Shard x10 instead.
 
-The server dump of the same private server on client 1784 loads the sheet in
-`Load_BuildingUpgrade_Table` (VA `0x140934ae0`). It reads `Index` as an int,
-keeps the low u16 and rejects a key the character table does not hold, does
-the same for `TargetCharacterKey`, then reads `SourceItemKey%02d` and
+The version 1784 server code of the version 1784 server code loads the sheet
+in `Load_BuildingUpgrade_Table` (VA `0x140934ae0`). It reads `Index` as an
+int, keeps the low u16 and rejects a key the character table does not hold,
+does the same for `TargetCharacterKey`, then reads `SourceItemKey%02d` and
 `ItemCount%02d` for 0 to 4 as ints, stopping at the first empty
 `SourceItemKey`, and rejects an item key of `0` or one the item table does
 not hold. Each item goes into a vector of 16-byte (item key, int64 count)
@@ -680,11 +680,11 @@ the file stores no `_isBlockedUpgrade`.
 
 ### What `upgrade_level` Counts
 
-Every row of clients 1784 and 3474 and of the client 519 table has
-`UpgradeLevel` `1`. The 2016 struct has no such member, and the Lua reads
-only the target, the source items and their counts. It may be the step of a
-building that upgrades more than once, but no row upgrades a building that
-is itself an upgrade target.
+Every row of clients 1784 and 3474 and of the version 519 server emulator's
+table has `UpgradeLevel` `1`. The 2016 struct has no such member, and the
+Lua reads only the target, the source items and their counts. It may be the
+step of a building that upgrades more than once, but no row upgrades a
+building that is itself an upgrade target.
 
 ## In-Game Checks
 

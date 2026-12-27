@@ -557,9 +557,9 @@ links at `+0x06`.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 and no
-string in its server dump names this file or holds `ReverseLink`.
-`skill_no` and `receipe_key` take their names from
+No sheet of the version 1784 server datasheets and no string in the version
+1784 server code names this file or holds `ReverseLink`. `skill_no` and
+`receipe_key` take their names from
 [`guildhousecraftskill.dbss`](../dbss/guildhousecraftskill_dbss.md), whose key
 type `gc::KeyType<int,-1>` makes `receipe_key` an i32 here too.
 

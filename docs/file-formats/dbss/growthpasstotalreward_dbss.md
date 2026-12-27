@@ -680,8 +680,8 @@ The Reward Entry is 188 bytes: `edan_pass_open` follows `bonus_money_rate`.
 ## Notes
 
 - The item, its count and `total_clear_count` equal the
-  `GrowthPass_TotalReward` sheet of a private server on client 1784 on all 15
-  rows. The sheet's second reward column `CS_BaseReward` differs from
+  `GrowthPass_TotalReward` sheet of the version 1784 server datasheets on all
+  15 rows. The sheet's second reward column `CS_BaseReward` differs from
   `BaseReward` on keys 2, 7 and 13, and the file has `BaseReward` there.
 - The window reads the item with `getRewardItemWrapper()` and its count with
   `getRewardItemCount()` and `total_clear_count` with `getRewardClearCount()` from

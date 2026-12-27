@@ -541,9 +541,9 @@ the Black Shrine" (resetting at midnight on Sunday), which is the `5` at
 
 - Raw bytes on clients 2519, 3002, 3251 and 3474:
   `20 A1 07 00 00 00 00 00 80 84 1E 00 00 00 00 00 05` (17 bytes).
-- The file is not in the client 1784 archive. A private server's
-  `DataSheets.bexcel` on client 1784 has no sheet with `MorningLand` in its
-  name, so no column names carry over.
+- The file is not in the client 1784 archive. The version 1784 server
+  datasheets have no sheet with `MorningLand` in its name, so no column
+  names carry over.
 - The high four bytes of both u64 fields are `0`, so two u32 values with a
   u32 `0` after each fit the bytes too.
 - The installed `BlackDesert64.exe` (client 3474) holds neither the file

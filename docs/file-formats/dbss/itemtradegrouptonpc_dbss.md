@@ -698,18 +698,17 @@ bytes after `territory_supply_no` are 15 bytes on client 3473. On client
 
 ## Field Names
 
-The server dump of a private server on client 1784
-(`Instance_dumpFull.exe`) reads the client file into
-`ItemTradeGroupStaticStatus` rows of 184 bytes:
+The version 1784 server code reads the client file
+into `ItemTradeGroupStaticStatus` rows of 184 bytes:
 `ItemTradeGroupToNpcStaticStatusManager::readFromBinarybyDynamic()` (from VA
 `0x140b80e30`) calls the group reader at VA `0x140b7ffa0`, which reads each
 entry with the row reader at VA `0x140b7ea70`. The row reader copies the
 fields above in file order into members `+0x00` to `+0xb7`. The 2016 client's
 debug symbols (`BlackDesert64.pdb`) list the same members in the same order
 as `gc::ItemTradeGroupValue` up to `_eventPriceRatePerSell`; that struct also
-holds an item pointer and the parsed condition list. The sheet
-loader at VA `0x1408b66c0` fills the members from the `SellingToNpc_Table`
-sheet, or from `BuyingFromNpc_Table` when its flag argument is set:
+holds an item pointer and the parsed condition list. The sheet loader at VA
+`0x1408b66c0` fills the members from the `SellingToNpc_Table` sheet, or from
+`BuyingFromNpc_Table` when its flag argument is set:
 
 | Field                              | Member  | 2016 member                    | Sheet column                 |
 | ---------------------------------- | ------- | ------------------------------ | ---------------------------- |
@@ -770,9 +769,10 @@ The members without a sheet column are set in code:
 The names that rest on values:
 
 - `condition`, `trade_group_type` and `territory_supply_no` equal the
-  `Condition`, `TradeGroupType` and `TerritorySupply_No` columns of that
-  private server's `SellingToNpc_Table` on all 1,140 entries of the official
-  client 1784 file, joined on `NPCKey` and `ItemKey`.
+  `Condition`, `TradeGroupType` and `TerritorySupply_No` columns of the
+  `SellingToNpc_Table` sheet of the version 1784 server datasheets on all
+  1,140 entries of the official client 1784 file, joined on `NPCKey` and
+  `ItemKey`.
 - `trade_type` and `commerce_type` equal `TradeType` and `CommerceType` of
   the entry's item in the server's `Item_Table` on all 1,140 entries. On
   client 3474, `trade_type` equals the item's `trade_type` in

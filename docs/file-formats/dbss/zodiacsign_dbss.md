@@ -608,8 +608,8 @@ record start. Only the Record differs from Layout 2.
 
 `month_begin`, `day_begin`, `month_end` and `day_end` follow the columns
 `MonthBegin`, `DayBegin`, `MonthEnd` and `DayEnd` of the `ZodiacSign_Table`
-sheet of a private server's `DataSheets.bexcel` on client 1784: 12 of 12 signs
-match on all four. The file stores both months before both days.
+sheet of the version 1784 server datasheets: 12 of 12 signs match on all four.
+The file stores both months before both days.
 
 ## Reference Tables
 

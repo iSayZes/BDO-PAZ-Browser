@@ -571,11 +571,11 @@ All paths start with `UI_Artwork/` and end in `.dds`.
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. Every key resolves to a LOC
-type 6 character name, and every key is a character of the monster table.
-The two index fields are named by the strings they point to: the second
-one's paths all end in `_Tooltip.dds`.
+The Rose War is newer than client 1784, so no sheet of the version 1784
+server datasheets covers it. Every key resolves to a LOC type 6 character
+name, and every key is a character of the monster table. The two index
+fields are named by the strings they point to: the second one's paths all
+end in `_Tooltip.dds`.
 
 ## Notes
 

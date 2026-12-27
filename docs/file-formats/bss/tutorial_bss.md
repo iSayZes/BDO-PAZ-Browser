@@ -661,15 +661,14 @@ step uses them, so their bits are not known.
 
 ## Field Names
 
-The `Tutorial_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has 21 rows, and the file is the same from client 1784 to
-client 3482. Matched on all 21 rows: `Type` and `Index` (the key),
-`StartCondition`, `CompleteCondition`, `StartEventKeyList`, `Title`,
-`Desc`, `ImagePath`, `BasePosPanel` (hashed), `Pos` (as `pos` or as
-`attr`), `Pan`, `AcceptTutorialType` and `UsePopup`. `UseSkip` is `1` and
-`NotInput` `0` on all 21 rows and `AllowKey` is empty, as in the file. I
-took their place from the game code of client 1784, which does not read the
-sheet's `DoNotTranslate`. The Lua getters in
+The `Tutorial_Table` sheet of the version 1784 server datasheets has 21 rows,
+and the file is the same from client 1784 to client 3482. Matched on all 21
+rows: `Type` and `Index` (the key), `StartCondition`, `CompleteCondition`,
+`StartEventKeyList`, `Title`, `Desc`, `ImagePath`, `BasePosPanel` (hashed),
+`Pos` (as `pos` or as `attr`), `Pan`, `AcceptTutorialType` and `UsePopup`.
+`UseSkip` is `1` and `NotInput` `0` on all 21 rows and `AllowKey` is empty, as
+in the file. I took their place from the game code of client 1784, which does
+not read the sheet's `DoNotTranslate`. The Lua getters in
 [`panel_widget_tutorial_guideui_1.luac`](../lua/panel_widget_tutorial_guideui_1_luac.md)
 name the same fields (`getStartEventKey`, `getBasePosPanelID`, `getPan`,
 `getPos`, `isAttr`, `getImagePath`, `isUseSkip`).

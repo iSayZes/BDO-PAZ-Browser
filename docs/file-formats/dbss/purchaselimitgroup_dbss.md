@@ -576,19 +576,19 @@ Both rows hold `2` on clients 1784 and 3474.
 
 ## Field Names
 
-The names are the columns of the `PurchaseGroup_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784 (`GroupNo`, `PurchaseType`,
-`PurchaseCount`), a sheet of its `datasheet_cashproduct.xlsx` workbooks. The sheet's two rows (`1`, `2`, `1`) and (`2`, `2`, `1`) match the
-file on 2 of 2 keys on clients 1784 and 3474. The 1784 and 3474 files are
-byte for byte the same.
+The names are the columns of the `PurchaseGroup_Table` sheet of the version 1784
+server datasheets (`GroupNo`, `PurchaseType`, `PurchaseCount`), a sheet of its
+`datasheet_cashproduct.xlsx` workbooks. The sheet's two rows (`1`, `2`, `1`) and
+(`2`, `2`, `1`) match the file on 2 of 2 keys on clients 1784 and 3474. The 1784
+and 3474 files are byte for byte the same.
 
-The server dump of the same private server checks the sheet with the
-messages `PurchaseGroup_Table GroupNo(%#) : limitType` and `PurchaseGroup_Table
+The version 1784 server code checks the sheet with the messages
+`PurchaseGroup_Table GroupNo(%#) : limitType` and `PurchaseGroup_Table
 GroupNo(%#) : limitCount`, so `PurchaseType` is a limit type and
 `PurchaseCount` a limit count. A product stores the same pair: the 2016
 `gc::CashProductStaticStatus` has `_productCashPurchaseLimit`
-(`gc::CashPurchaseLimitType`, 1 byte) and `_productCashPurchaseCount` (`int`,
-4 bytes), the `PurchaseSubject` and `PurchaseCountLimit` columns of
+(`gc::CashPurchaseLimitType`, 1 byte) and `_productCashPurchaseCount` (`int`, 4
+bytes), the `PurchaseSubject` and `PurchaseCountLimit` columns of
 `CashProduct_Table`, which is why `purchase_count` is read as an `i32`. The
 2016 PDB has no purchase group struct.
 

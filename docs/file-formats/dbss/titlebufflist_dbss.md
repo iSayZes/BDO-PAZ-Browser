@@ -630,8 +630,8 @@ Pick the line by `internal_id`, not by matching the `Acquire x50:` prefix, since
 
 ## Field Names
 
-`skill_no` is the `SkillNo` column of the `TitleBuff_Table` sheet of a
-private server on client 1784, equal on 18 of 18 tiers. The two u16 are one
-skill key, `skill_no << 16 | skill_level`, checked in the game code of client
-1784. `58501` to `58503` are also `buff.dbss` keys (the title Luck buffs).
+`skill_no` is the `SkillNo` column of the `TitleBuff_Table` sheet of the
+version 1784 server datasheets, equal on 18 of 18 tiers. The two u16 are one
+skill key, `skill_no << 16 | skill_level`, checked in the game code of
+client 1784. `58501` to `58503` are also `buff.dbss` keys (the title Luck buffs).
 They are not what the tier points at: tier 3 gives Luck +2 / Max Energy +1.

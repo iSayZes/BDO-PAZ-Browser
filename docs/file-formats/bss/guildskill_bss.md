@@ -543,12 +543,11 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 has this
-shape; the guild skills are rows of its skill sheets
-(`DataSheet_SkillDataTable_Guild.xlsm`). The two u16 are the halves of a
-little-endian `skill_key` (`skill_no << 16 | level`, as in
-[fevertimeskill](fevertimeskill_bss.md)), and every `skill_no` names a
-skill in LOC type 10 or, for 34 variants such as `기습적인 행동A`, only in
+No sheet of the version 1784 server datasheets has this shape; the guild
+skills are rows of its skill sheets (`DataSheet_SkillDataTable_Guild.xlsm`).
+The two u16 are the halves of a little-endian `skill_key` (`skill_no << 16 |
+level`, as in [fevertimeskill](fevertimeskill_bss.md)), and every `skill_no`
+names a skill in LOC type 10 or, for 34 variants such as `기습적인 행동A`, only in
 the Korean skill name of `skilltype.dbss` (client 3474).
 
 ## Guild Skill Tree

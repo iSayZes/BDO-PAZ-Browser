@@ -593,10 +593,11 @@ is the record start. The Offset Record is the one of Layout 2.
 
 ## Field Names
 
-`money_rate` is the `MoneyRate` column of the `NpcGift_NpcData` sheet of a private server
-on client 1784, whose other columns are `NPC` and `ProposeTalk`. It has the same value on
-all 24 NPCs of the official client 1784 file, the `35` of Luwensley included. Earlier
-versions of this doc called it `unknown_param`, then `unknown_02`.
+`money_rate` is the `MoneyRate` column of the `NpcGift_NpcData` sheet of the
+version 1784 server datasheets, whose other columns are `NPC` and `ProposeTalk`.
+It has the same value on all 24 NPCs of the official client 1784 file, the `35`
+of Luwensley included. Earlier versions of this doc called it `unknown_param`,
+then `unknown_02`.
 
 ## Notes
 

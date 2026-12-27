@@ -620,23 +620,22 @@ type 37 text.
 
 ## Field Names
 
-No reference source has the file: it first appears on client 3186
-(absent on client 3177), and a private server's `DataSheets.bexcel` on
-client 1784 has no sheet with `Olvia` or `Academy` in its name. Every name
-comes from the getter the client Lua (client 3482) calls on the object the
-field belongs to: `panel_window_olviaacademy_main_all_1.luac` and
-`_2.luac` call `getCurriculumTitle()`, `getCurriculumIcon()`,
-`getSubjectCount()` and `getSubjectAt()` on a curriculum;
-`getPreviewTextCount()`, `getPreviewTextAt()`, `getPreviewTitle()`,
-`getPreviewDesc()`, `getPreviewTextureID()`, `getStartQuestNo()`,
-`getSubjectTitle()`, `getSubjectDesc()`, `getQuestCount()`,
-`getQuestNoAt()` and `getQuestTextureIDAt()` on a subject;
-`getRewardTitle()`, `getRewardSubTitle()`, `getRewardDesc()`,
-`getRewardIcon()`, `getRewardGroupCount()` and `getRewardGroupAt()` on a
-reward; `getRewardGroupTitle()`, `getQuestCount()` and `getQuestNoAt()` on
-a reward group. The texts go through `PAGetString(Defines.StringSheet_RESOURCE, ...)`
-and the icons and textures through `ChangeTextureInfoTextureIDAsync()`,
-which matches the `RESOURCE` keys and texture IDs the strings hold.
+No reference source has the file: it first appears on client 3186 (absent on
+client 3177), and the version 1784 server datasheets have no sheet with `Olvia`
+or `Academy` in its name. Every name comes from the getter the client Lua
+(client 3482) calls on the object the field belongs to:
+`panel_window_olviaacademy_main_all_1.luac` and `_2.luac` call
+`getCurriculumTitle()`, `getCurriculumIcon()`, `getSubjectCount()` and
+`getSubjectAt()` on a curriculum; `getPreviewTextCount()`, `getPreviewTextAt()`,
+`getPreviewTitle()`, `getPreviewDesc()`, `getPreviewTextureID()`,
+`getStartQuestNo()`, `getSubjectTitle()`, `getSubjectDesc()`, `getQuestCount()`,
+`getQuestNoAt()` and `getQuestTextureIDAt()` on a subject; `getRewardTitle()`,
+`getRewardSubTitle()`, `getRewardDesc()`, `getRewardIcon()`,
+`getRewardGroupCount()` and `getRewardGroupAt()` on a reward;
+`getRewardGroupTitle()`, `getQuestCount()` and `getQuestNoAt()` on a reward
+group. The texts go through `PAGetString(Defines.StringSheet_RESOURCE, ...)` and
+the icons and textures through `ChangeTextureInfoTextureIDAsync()`, which
+matches the `RESOURCE` keys and texture IDs the strings hold.
 
 ## Notes
 

@@ -542,8 +542,8 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names are the columns of the `FuelInsertInfo` sheet of a private server on
-client 1784. The row equals the sheet's one row. Its `ContentsGroupKey`
+The names are the columns of the `FuelInsertInfo` sheet of the version 1784
+server datasheets. The row equals the sheet's one row. Its `ContentsGroupKey`
 (`1636`) is not in the file.
 
 ## Notes

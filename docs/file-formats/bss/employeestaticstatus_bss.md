@@ -816,9 +816,9 @@ your maximum sailor count.").
 ## Field Names
 
 The names were checked in the game code of client 1784, whose loaders read
-the sheets `Employee_Table` and `Employee_Option`. In a private server's
-`DataSheets.bexcel` on that client, all 230 rows of `Employee_Table` match
-the file by `Type` and `Level`.
+the sheets `Employee_Table` and `Employee_Option`. In the version 1784
+server datasheets, all 230 rows of `Employee_Table` match the file by `Type`
+and `Level`.
 
 | Field             | Column            |
 | ----------------- | ----------------- |

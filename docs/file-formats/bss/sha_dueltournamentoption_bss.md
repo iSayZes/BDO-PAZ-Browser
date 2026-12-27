@@ -613,12 +613,11 @@ Two action hashes and six other numbers. The values are those of client
 
 ## Field Names
 
-The names are columns of the `SHA_DuelTournamentOption_Table` sheet of a
-private server's `DataSheets.bexcel` on client 1784, which has one row. Its
-`GameStartAction` `BS_START`, `FightStartAction` `START_CHARACTER` and
-`WinnerAction` `SHADOW_ENDING_STUN` give the three hashes of the client
-1784 file with `ascii_key_hash` (lookup3 over the ASCII bytes, seed
-`0xC5EDE`).
+The names are columns of the `SHA_DuelTournamentOption_Table` sheet of the
+version 1784 server datasheets, which has one row. Its `GameStartAction`
+`BS_START`, `FightStartAction` `START_CHARACTER` and `WinnerAction`
+`SHADOW_ENDING_STUN` give the three hashes of the client 1784 file with
+`ascii_key_hash` (lookup3 over the ASCII bytes, seed `0xC5EDE`).
 
 The numbers equal the sheet too: `PlayerMaxCount` 6, `DuelTimeLimit` 180,
 `AfterTimeReadyState` 60, `AfterTimePlayState` 60, `AfterTimeDuelState` 10,

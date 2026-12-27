@@ -617,10 +617,10 @@ All multi-byte values are little-endian.
 ## Field Names
 
 The Blue Battlefield is newer than client 1784: the file is not in its
-archives and no sheet of a private server's `DataSheets.bexcel` on that
-client covers it. The names come from the Lua of client 3482, which reads
-the row of each ocean group (`_eTerritoryOceanGroupType`, `BEGINNER = 0,
-COUNT = 1` in `panel_window_villagesiegemenu_all.luac`) by its index.
+archives and no sheet of the version 1784 server datasheets covers it. The
+names come from the Lua of client 3482, which reads the row of each ocean
+group (`_eTerritoryOceanGroupType`, `BEGINNER = 0, COUNT = 1` in
+`panel_window_villagesiegemenu_all.luac`) by its index.
 
 | Field                           | Lua (client 3482)                                    | Match                                                                                   |
 | ------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |

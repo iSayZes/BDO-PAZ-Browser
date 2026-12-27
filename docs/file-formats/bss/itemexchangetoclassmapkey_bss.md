@@ -550,10 +550,10 @@ starts with `745701` (group `203`), `737509` (`187`) and `930021` (`216`).
 The file is `_mapKeyFromItemKey` of the 2016
 `gc::ItemExchangeToClassStaticStatusManager`, a
 `pa_unordered_map<gc::ItemEnchantKey, gc::KeyType<int,0>>`: the map key is
-the item, the value the i32 group key. `item_key` and `key` take their
-names from [`itemexchangetoclass.dbss`](../dbss/itemexchangetoclass_dbss.md)
-(`_itemKey`, `_key`). No sheet of a private server's `DataSheets.bexcel` on
-client 1784 names the file; it is built from the `Item_Exchange` sheet.
+the item, the value the i32 group key. `item_key` and `key` take their names
+from [`itemexchangetoclass.dbss`](../dbss/itemexchangetoclass_dbss.md)
+(`_itemKey`, `_key`). No sheet of the version 1784 server datasheets names
+the file; it is built from the `Item_Exchange` sheet.
 
 Inverting `itemexchangetoclass.dbss` (every filled `item_keys` slot gives
 item and row key) gives exactly the items of this file, with no item

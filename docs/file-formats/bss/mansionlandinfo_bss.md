@@ -692,14 +692,14 @@ The Row ends after `day_pay`. The file holds Blue Maned Lion's Manor alone.
 
 ## Field Names
 
-The `MansionLand_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has one row with the columns `LandCharacterKey` (3814),
-`BuildingCharacterKey` (3815), `NeedPoint` (5), `Region` (1095),
-`SectorStartPosion` (`6, -1, -4`), `SectorEndPosition` (`8, 0, -2`),
-`Condition` (`2063,8;`) and `DayPay` (1000000). The one row of client 1784
-and the Blue Maned Lion's Manor row of client 3474 hold these values in
-this order, 1 of 1 keys on both clients. The game code of client 1784 reads
-`DayPay` as an i64. The sheet has no column for `unknown_20` to `unknown_51`.
+The `MansionLand_Table` sheet of the version 1784 server datasheets has one
+row with the columns `LandCharacterKey` (3814), `BuildingCharacterKey`
+(3815), `NeedPoint` (5), `Region` (1095), `SectorStartPosion` (`6, -1, -4`),
+`SectorEndPosition` (`8, 0, -2`), `Condition` (`2063,8;`) and `DayPay`
+(1000000). The one row of client 1784 and the Blue Maned Lion's Manor row of
+client 3474 hold these values in this order, 1 of 1 keys on both clients. The
+game code of client 1784 reads `DayPay` as an i64. The sheet has no column
+for `unknown_20` to `unknown_51`.
 
 - `land_character_key`: the four keys are the `_eMansionKey` values of the
   manor contract window (`_hidelOut` 3814, `_simHayngOut` 3841,

@@ -571,18 +571,17 @@ with a pet that has a row.
 
 ## Field Names
 
-The fusion key is the 2016 `gc::PetStaticStatus` member `_fusionKey`, a u32
-the pet doc splits into `variant`, `species`, `padding_04` and `tier`, and
-the 2016 client keys `gc::PetFusionStaticStatus` with a `gc::PetFusionKey`
-of one u32 `_value`. The four bytes of every row equal the four bytes of
-its pet in `pet.dbss` (1,287 of 1,287 rows, client 3474), so the fields
-take the `pet.dbss` names. The `Pet_Fusion_Table` of a private server on client 519 (4 rows:
-`Tier`, `SelectRate_0`, `SelectTier_0`, `SelectRate_1`, `SelectTier_1`) is
-the source of
-[`petfusionnew.dbss`](../dbss/petfusionnew_dbss.md), not of this file. A private
-server's `DataSheets.bexcel` on client 1784 has no sheet with `Possible` in
-its name: the client's pet manager writes this file together with
-`pet.dbss` (checked in the game code of client 1784).
+The fusion key is the 2016 `gc::PetStaticStatus` member `_fusionKey`, a u32 the
+pet doc splits into `variant`, `species`, `padding_04` and `tier`, and the 2016
+client keys `gc::PetFusionStaticStatus` with a `gc::PetFusionKey` of one u32
+`_value`. The four bytes of every row equal the four bytes of its pet in
+`pet.dbss` (1,287 of 1,287 rows, client 3474), so the fields take the `pet.dbss`
+names. The `Pet_Fusion_Table` of the version 519 server emulator (4 rows:
+`Tier`, `SelectRate_0`, `SelectTier_0`, `SelectRate_1`, `SelectTier_1`) is the
+source of [`petfusionnew.dbss`](../dbss/petfusionnew_dbss.md), not of this file.
+The version 1784 server datasheets have no sheet with `Possible` in its name:
+the client's pet manager writes this file together with `pet.dbss` (checked in
+the game code of client 1784).
 
 ## Notes
 

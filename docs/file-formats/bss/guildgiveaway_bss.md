@@ -546,16 +546,15 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 covers
-the file; client 1784 ships it with 0 rows. The names follow the client Lua
-of client 3474 (`panel_ingamecashshop_guildgiveaway_all_1.luac`): a
-giveaway reads its row with `dataWrapper:getKeyRaw()`, then
+No sheet of the version 1784 server datasheets covers the file; client 1784
+ships it with 0 rows. The names follow the client Lua of client 3474
+(`panel_ingamecashshop_guildgiveaway_all_1.luac`): a giveaway reads its row
+with `dataWrapper:getKeyRaw()`, then
 `ToClient_getGuildGiveawaySelectedListSize(keyRaw)`, and per entry
 `ToClient_getGuildGiveawaySelectedItemEnchantKey(keyRaw, i)` (passed to
 `getItemEnchantStaticStatus`, so an item key with its level) and
-`ToClient_getGuildGiveawaySelectedItemCount(keyRaw, i)`, a 64-bit count.
-The window shows one item when the list holds one entry and a list
-otherwise.
+`ToClient_getGuildGiveawaySelectedItemCount(keyRaw, i)`, a 64-bit count. The
+window shows one item when the list holds one entry and a list otherwise.
 
 ## Notes
 

@@ -564,13 +564,13 @@ group number and a tab band); this file keeps the 2016 one, and so do the
 eight one-grid files of
 [`uiguildskilltreelayout.bss`](uiguildskilltreelayout_bss.md).
 
-The developer workbook `UIPracticeSkillTreeLayout.xlsm` of a private
-server on client 1784 has one sheet per grid, named `0_SKill`, `4_Skill`,
+The developer workbook `UIPracticeSkillTreeLayout.xlsm` of the version 1784
+server datasheets has one sheet per grid, named `0_SKill`, `4_Skill`,
 `8_Skill`, `12_Skill`, `13_Skill`, `16_Skill`, `20_Skill` and `24_Skill`:
-the eight `class_type` values in file order. Each sheet marks its right
-edge with `END` in the first row of column X, which leaves 23 columns, the
-`width`. Every sheet holds no cell value, only the line templates beside
-the grid, which is why every cell is Blank.
+the eight `class_type` values in file order. Each sheet marks its right edge
+with `END` in the first row of column X, which leaves 23 columns, the
+`width`. Every sheet holds no cell value, only the line templates beside the
+grid, which is why every cell is Blank.
 
 ## Notes
 

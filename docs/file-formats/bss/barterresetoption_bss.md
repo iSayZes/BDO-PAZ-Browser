@@ -529,13 +529,13 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names follow the `BarterReset_Option` sheet of a private server's
-`DataSheets.bexcel` on client 1784: columns `Index`, `GeneralBarter` and
-`MaterialBarter`, rows `Index` 1 to 5. `GeneralBarter` holds `20, 40, 50`
-and `MaterialBarter` `40, 50`, the other cells `<null>`; the file keeps
-each column's filled cells in `Index` order as one list. All 3 of 3 and 2
-of 2 values match the client 1784 file, and that file is byte for byte the
-private server's compiled `binary/barterresetoption.bss`. The loader is
+The names follow the `BarterReset_Option` sheet of the version 1784 server
+datasheets: columns `Index`, `GeneralBarter` and `MaterialBarter`, rows
+`Index` 1 to 5. `GeneralBarter` holds `20, 40, 50` and `MaterialBarter` `40,
+50`, the other cells `<null>`; the file keeps each column's filled cells in
+`Index` order as one list. All 3 of 3 and 2 of 2 values match the client
+1784 file, and that file is byte for byte a private server's compiled
+`binary/barterresetoption.bss`. The loader is
 `GameCommonParameterLoaderFromExcel::loadMain(loadBarterResetOption)`.
 
 ## Barter Types

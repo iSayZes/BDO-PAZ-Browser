@@ -569,7 +569,7 @@ Example, group key 39:
 
 ## Field Names
 
-The `QuestBranch` sheet of a private server's `DataSheets.bexcel` on client 1784 names the columns `QuestBranchGroupKey` (`group_key`), `QuestBranchKey` (the quest as `chain,quest`, split into `quest_chain_id` and `quest_id`) and `isRootQuest` (`is_root_quest`). Its developer comment calls `isRootQuest` the parent/child setting of the quests bundled into one branch. On client 3474, 59 of 59 shared rows (17 shared groups) carry the same group key and `isRootQuest`; the sheet's groups 1, 4 and 7 are not in the live file, and groups 24 to 51 are newer than the sheet. The sheet's fourth column, `ContentsGroupKey`, is not compiled into the file.
+The `QuestBranch` sheet of the version 1784 server datasheets names the columns `QuestBranchGroupKey` (`group_key`), `QuestBranchKey` (the quest as `chain,quest`, split into `quest_chain_id` and `quest_id`) and `isRootQuest` (`is_root_quest`). Its developer comment calls `isRootQuest` the parent/child setting of the quests bundled into one branch. On client 3474, 59 of 59 shared rows (17 shared groups) carry the same group key and `isRootQuest`; the sheet's groups 1, 4 and 7 are not in the live file, and groups 24 to 51 are newer than the sheet. The sheet's fourth column, `ContentsGroupKey`, is not compiled into the file.
 
 ## Notes
 

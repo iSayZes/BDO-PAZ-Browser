@@ -664,10 +664,10 @@ is on its own stays open; see Open Questions.
 
 ## Field Names
 
-The fields are the columns of the `Encyclopedia_Table` sheet that a private
-server on client 1784 ships in its `DataSheets.bexcel` and in the developer
-workbook `DataSheet_Encyclopedia.xlsm`. Against client 3473 the workbook
-shares 202 keys:
+The fields are the columns of the `Encyclopedia_Table` sheet of the version
+1784 server datasheets, also in the developer workbook
+`DataSheet_Encyclopedia.xlsm`. Against client 3473 the workbook shares 202
+keys:
 
 | Field       | Column     | Matches (client 3473) |
 | ----------- | ---------- | --------------------- |
@@ -692,22 +692,21 @@ The workbook marks `BaseSize`, `VarySize_0` to `_4`, `FishExpType` and
 fills `base_size` again (7 for the Mudskipper, 40 for the Tuna, the workbook
 values) and keeps the other server-only columns empty.
 
-The private server's own `encyclopedia.bss` built from that sheet is
+A private server's own `encyclopedia.bss` built from that sheet is
 byte-identical to the client 1784 file. The field widths and their order
 come from the game code of client 1784: its `Encyclopedia_Table` loader
 reads `TypeKey` and `Type` as u32, `Category` and `Rareness` as u8,
 `BaseSize` as u16, `FishExpRate` as 8 bytes and `FishExpType` as u32, and
-stores them in that order, the order of the client row. That fixes the
-14 bytes at `+0x0C` of client 1784 (2 + 8 + 4) and so the
-`fish_exp_rate` and `fish_exp_type` slots, which are `0` in both clients.
-The same loader parses each `VarySize_N` string with the pattern
-`(d)|(D)|(\+)|(\-)` into three 4-byte values in text order (count, sides,
-bonus, negated after a `-`), and turns the string `0` into `1, 1, 0`: the
-`1D1+0` of every client row.
+stores them in that order, the order of the client row. That fixes the 14
+bytes at `+0x0C` of client 1784 (2 + 8 + 4) and so the `fish_exp_rate` and
+`fish_exp_type` slots, which are `0` in both clients. The same loader parses
+each `VarySize_N` string with the pattern `(d)|(D)|(\+)|(\-)` into three
+4-byte values in text order (count, sides, bonus, negated after a `-`), and
+turns the string `0` into `1, 1, 0`: the `1D1+0` of every client row.
 
-Neither the 2016 client with debug symbols nor the server code of a private
-server on client 519 has an encyclopedia type; that server's
-`Encyclopedia_Table` holds 189 rows with `0` in every server-only column.
+Neither the 2016 client with debug symbols nor the code of the version 519
+server emulator has an encyclopedia type; that server's `Encyclopedia_Table`
+holds 189 rows with `0` in every server-only column.
 
 ## Notes
 

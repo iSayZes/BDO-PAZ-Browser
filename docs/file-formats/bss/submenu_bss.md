@@ -592,10 +592,10 @@ The handler shows Korean time for both.
 ## Field Names
 
 `tag` and `date` are the columns `tag_Overseas` and `date_Overseas` of the
-`SubMenu` sheet of a private server's `DataSheets.bexcel` on client 1784:
-`tag` is equal on 120 of 120 rows, and all 9 dates match as Korean time. The
-sheet has two more pairs, `tag`/`date` and `tag_Console`/`date_Console`, and
-the loader picks one by service (checked in the game code of client 1784).
+`SubMenu` sheet of the version 1784 server datasheets: `tag` is equal on 120
+of 120 rows, and all 9 dates match as Korean time. The sheet has two more
+pairs, `tag`/`date` and `tag_Console`/`date_Console`, and the loader picks
+one by service (checked in the game code of client 1784).
 
 ## Notes
 

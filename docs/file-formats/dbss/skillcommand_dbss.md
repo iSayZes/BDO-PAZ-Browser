@@ -665,13 +665,13 @@ no `classskilllist.bss` row, so the filter never reads them.
 
 ## Field Names
 
-The `SkillCommand` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `ClassType`, `SkillNo`, `PcLevel_ForLearning`,
-`SkillName`, `Control`, `Console`, `IconImageFile`, `ShowCheck` and
-`AwakenCommand`. The file stores them in another order and has no
-`ClassType`; `classskilllist.bss` gives the class instead. The 2016
-client's debug symbols have no struct for the table. `extra_param` is
-named after its Lua getter.
+The `SkillCommand` sheet of the version 1784 server datasheets has the
+columns `ClassType`, `SkillNo`, `PcLevel_ForLearning`, `SkillName`,
+`Control`, `Console`, `IconImageFile`, `ShowCheck` and `AwakenCommand`. The
+file stores them in another order and has no `ClassType`;
+`classskilllist.bss` gives the class instead. The 2016 client's debug
+symbols have no struct for the table. `extra_param` is named after its Lua
+getter.
 
 | Field                 | Column                | Same value (client 1784) | Same value (client 3482) |
 | --------------------- | --------------------- | ------------------------ | ------------------------ |
@@ -715,15 +715,15 @@ command and the controller command differ on 13 rows with both set. Of the
 - `text_no` is the row the client opens when it runs with split language
   files (game code of client 1784). It is `0` on every row of every checked
   client.
-- The 41 rows `17051` to `17174` have no controller command and name
-  skills such as War Cry (`17062`) and Night Crow (`17105`), while
-  `skill.dbss` names these numbers Tamer and Valkyrie skills. Their
-  commands describe effects (`[Charge] + <Bound>`) instead of keys. A
-  private server's `datasheet_skillcommand_shadow.xlsm` on client 1784
-  holds these rows under class type `3`, with `17051` to `17058` in its
-  `SkillCheck` sheet. On client 3482 the `classskilllist.bss` row of class
-  type `3`, Wukong, lists `17051` to `17058` after nine Wukong skills. The
-  handler shows these skill numbers without a `skill.dbss` link.
+- The 41 rows `17051` to `17174` have no controller command and name skills
+  such as War Cry (`17062`) and Night Crow (`17105`), while `skill.dbss`
+  names these numbers Tamer and Valkyrie skills. Their commands describe
+  effects (`[Charge] + <Bound>`) instead of keys. The version 1784 server
+  workbook `datasheet_skillcommand_shadow.xlsm` holds these rows under class
+  type `3`, with `17051` to `17058` in its `SkillCheck` sheet. On client
+  3482 the `classskilllist.bss` row of class type `3`, Wukong, lists `17051`
+  to `17058` after nine Wukong skills. The handler shows these skill numbers
+  without a `skill.dbss` link.
 - 95 rows on client 3482 have an icon whose number is not the row's skill
   number (`5127` uses `PGW_Skill_5130.dds`). For a skill the player has
   learned, the widget shows the name and icon of the highest learned rank

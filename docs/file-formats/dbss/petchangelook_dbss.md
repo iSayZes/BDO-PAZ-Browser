@@ -672,14 +672,13 @@ skill:
 
 ## Field Names
 
-The `Pet_ChangeLook_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `PetChangeLookKey`, `ActionIndex`,
-`IconPath`, `IconPath1`, `IconPath2` and `SkillNo`, and its 560 rows match
-the file by (`PetChangeLookKey`, `ActionIndex`) on all 560 looks and all
-four value columns, on client 1784 (560 looks) and on client 3474 (653
-looks). Empty cells (`<null>`) are the empty strings and the zero
-`skill_no` of the file. The 2016 client's debug symbols have
-`gc::PetChangeLookStaticStatus` with a u16 `_petChangeLookKey` and a map
+The `Pet_ChangeLook_Table` sheet of the version 1784 server datasheets has the
+columns `PetChangeLookKey`, `ActionIndex`, `IconPath`, `IconPath1`, `IconPath2`
+and `SkillNo`, and its 560 rows match the file by (`PetChangeLookKey`,
+`ActionIndex`) on all 560 looks and all four value columns, on client 1784 (560
+looks) and on client 3474 (653 looks). Empty cells (`<null>`) are the empty
+strings and the zero `skill_no` of the file. The 2016 client's debug symbols
+have `gc::PetChangeLookStaticStatus` with a u16 `_petChangeLookKey` and a map
 from a u32 to `_PET_LOOK_DATA` (`_iconPath` only), the `action_index` to
 `icon_path` part of the record. `skill_level` and `skill_no` are one
 `gc::SkillKey`, level first, as in

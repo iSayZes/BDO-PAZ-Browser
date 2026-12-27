@@ -539,13 +539,12 @@ and (Superior) on row `2`: skills `58478, 58479`, `58477, 58478` and
 
 ## Field Names
 
-The file is newer than client 1784: it is not in that client's archives
-and no sheet of a private server's `DataSheets.bexcel` on that client
-covers it. The rows have the shape of
-[`oceansiegereward.bss`](oceansiegereward_bss.md), whose names they
-take: `item_id` names an item with a LOC type 0
-name on all 69 rewards of client 3482, and `skill_key_1` and
-`skill_key_2` name skills with a LOC type 10 name.
+The file is newer than client 1784: it is not in that client's archives and
+no sheet of the version 1784 server datasheets covers it. The rows have the
+shape of [`oceansiegereward.bss`](oceansiegereward_bss.md), whose names they
+take: `item_id` names an item with a LOC type 0 name on all 69 rewards of
+client 3482, and `skill_key_1` and `skill_key_2` name skills with a LOC type
+10 name.
 
 ## Notes
 

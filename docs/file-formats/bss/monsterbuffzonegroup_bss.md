@@ -587,12 +587,12 @@ Cyclops `21693`. The two Turo entries are always together.
 ## Field Names
 
 `region_key` resolves to a LOC type 17 region name on all 28 rows, and the
-regions hold the structure monsters of their entries (Turo Totem in
-Tunkuta, Lava Phlogiston Condenser in Roud Sulfur Works). The character
-keys resolve to LOC type 6 names. The file is not in client 1784, no sheet
-of a private server's `DataSheets.bexcel` on client 1784 has a column
-with `BuffZone` in its name, and no client Lua function on client 3482
-reads the table, so the other fields keep `unknown_` names.
+regions hold the structure monsters of their entries (Turo Totem in Tunkuta,
+Lava Phlogiston Condenser in Roud Sulfur Works). The character keys resolve
+to LOC type 6 names. The file is not in client 1784, no sheet of the version
+1784 server datasheets has a column with `BuffZone` in its name, and no
+client Lua function on client 3482 reads the table, so the other fields keep
+`unknown_` names.
 
 ## Notes
 

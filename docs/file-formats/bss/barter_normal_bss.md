@@ -630,12 +630,12 @@ the second, and every key exists there.
 
 ## Field Names
 
-The two lists are the `BarterData` and `MaterialBarterData` sheets of a
-private server's `DataSheets.bexcel` on client 1784. Each list holds the
-sheet's region keys (`RegionIndex`) once, 81 on client 1784, and a region's
-entries are that region's sheet rows in sheet order: matched by region and
-place in the region, all 3,240 and 3,321 rows line up. The regions
-themselves are in another order than the sheet's.
+The two lists are the `BarterData` and `MaterialBarterData` sheets of the
+version 1784 server datasheets. Each list holds the sheet's region keys
+(`RegionIndex`) once, 81 on client 1784, and a region's entries are that
+region's sheet rows in sheet order: matched by region and place in the
+region, all 3,240 and 3,321 rows line up. The regions themselves are in
+another order than the sheet's.
 
 On the 2,958 trade item rows and 3,316 material rows without a
 `BarterSubGroup`, every column matches: `RegionIndex`, `SelectRate`,

@@ -616,11 +616,12 @@ Row is the one of Layout 2.
 
 ## Field Names
 
-`text_no` and `is_chatting_text` were one 5-byte `unknown_end` in earlier versions
-of this doc. I checked both in the game code of client 1784. `IsChattingText` is a
-column of the `Dialog_Table` sheet of a private server on client 1784, which holds
-`0` for all 34,396 dialogs of the official client 1784 file. The match rests on the
-position of the byte in the code, as every value is `0`.
+`text_no` and `is_chatting_text` were one 5-byte `unknown_end` in earlier
+versions of this doc. I checked both in the game code of client 1784.
+`IsChattingText` is a column of the `Dialog_Table` sheet of the version 1784
+server datasheets, which holds `0` for all 34,396 dialogs of the official client
+1784 file. The match rests on the position of the byte in the code, as every
+value is `0`.
 
 ## Notes
 

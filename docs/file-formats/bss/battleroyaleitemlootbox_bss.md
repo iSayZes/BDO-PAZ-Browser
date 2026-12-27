@@ -549,8 +549,9 @@ No item for a drop from a player.
 
 ## Field Names
 
-The names are the columns of the `Itemchange_Table` sheet of a private server
-on client 1784. All 504 rows of client 1771 equal the sheet in every column.
+The names are the columns of the `Itemchange_Table` sheet of the version 1784
+server datasheets. All 504 rows of client 1771 equal the sheet in every
+column.
 
 ## Notes
 

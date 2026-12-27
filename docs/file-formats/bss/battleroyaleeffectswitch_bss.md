@@ -572,9 +572,10 @@ The row ends at `effect_switches`.
 
 ## Field Names
 
-The names are the columns of the `BattlePointEffect_Table` sheet of a private
-server on client 1784, where `EffectSwitchName` lists the names with commas
-between them. All 4 rows of client 1771 equal the sheet in every column.
+The names are the columns of the `BattlePointEffect_Table` sheet of the
+version 1784 server datasheets, where `EffectSwitchName` lists the names with
+commas between them. All 4 rows of client 1771 equal the sheet in every
+column.
 
 ## Notes
 

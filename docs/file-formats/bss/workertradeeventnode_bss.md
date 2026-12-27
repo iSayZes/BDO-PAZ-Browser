@@ -568,11 +568,11 @@ The event count is a u32. Only the Row differs from Layout 2.
 
 ## Field Names
 
-The names come from the `TradeEventNode_Table` sheet of a private server on client 1784
-(`Waypoint`, `EventKey` and `EventKey1` to `EventKey6`). On all 174 rows of
-client 1784 the list holds `EventKey1` to `EventKey6` in that order. The value
-of the plain `EventKey` column is in the list of no row, so that column does
-not reach the file.
+The names come from the `TradeEventNode_Table` sheet of the version 1784 server
+datasheets (`Waypoint`, `EventKey` and `EventKey1` to `EventKey6`). On all 174
+rows of client 1784 the list holds `EventKey1` to `EventKey6` in that order. The
+value of the plain `EventKey` column is in the list of no row, so that column
+does not reach the file.
 
 ## Open Questions
 

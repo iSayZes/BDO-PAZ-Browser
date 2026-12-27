@@ -571,12 +571,12 @@ key order (96, 79 to 64, 95 to 80, 47 to 32, ... on client 3482).
 
 ## Field Names
 
-The `Awakening_Ability_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `Index`, `Buff`,
-`BuffTarget`, `Description`, `VariedDirectDamage`, `VariedRangeDamage`,
-`VariedMagicalDamage`, `VariedDirectHit`, `VariedRangeHit` and
-`VariedMagicalHit`. Its 93 rows match the 93 rows of the official client
-1784 file on `Index`, `Buff` and `Description` (93 of 93 each).
+The `Awakening_Ability_Table` sheet of the version 1784 server datasheets
+has the columns `Index`, `Buff`, `BuffTarget`, `Description`,
+`VariedDirectDamage`, `VariedRangeDamage`, `VariedMagicalDamage`,
+`VariedDirectHit`, `VariedRangeHit` and `VariedMagicalHit`. Its 93 rows
+match the 93 rows of the official client 1784 file on `Index`, `Buff` and
+`Description` (93 of 93 each).
 
 | Field          | Column        | Same value (client 1784) | Same value (client 3482) |
 | -------------- | ------------- | ------------------------ | ------------------------ |

@@ -534,15 +534,14 @@ The rows are in no key order: client 3482 opens with keys 2049, 1, 1025,
 
 ## Field Names
 
-The `WorlmapDeco_Table` sheet (sic) of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `Index`,
-`WorldMapObjectFile`, `LocationX`, `LocationY`, `LocationZ`, `Rotation`
-and `Scale`. Joined on `Index` = `deco_index`, every column matches on 488
-of 488 shared keys (client 3482); the file stores `Scale` before
-`Rotation`. The table of the same name of a private server on client 519
-matches on 453 of 455 keys for the position and on 455 of 455 for scale
-and rotation; its keys `1975` and `1976` hold other models or positions.
-No column of either source holds the trailing u16.
+The `WorlmapDeco_Table` sheet (sic) of the version 1784 server datasheets
+has the columns `Index`, `WorldMapObjectFile`, `LocationX`, `LocationY`,
+`LocationZ`, `Rotation` and `Scale`. Joined on `Index` = `deco_index`, every
+column matches on 488 of 488 shared keys (client 3482); the file stores
+`Scale` before `Rotation`. The table of the same name of the version 519
+server emulator matches on 453 of 455 keys for the position and on 455 of
+455 for scale and rotation; its keys `1975` and `1976` hold other models or
+positions. No column of either source holds the trailing u16.
 
 ## Notes
 

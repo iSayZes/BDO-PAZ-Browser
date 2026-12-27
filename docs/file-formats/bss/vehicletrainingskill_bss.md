@@ -530,16 +530,15 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `VehicleTrainingSkill_Item_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`datasheet_vehicleskill.xlsm`, has the columns `ItemKey`, `SkillKey`,
-`Experience` and `Desc` and 13 rows. Its `SkillKey` values are `49`, `50`
-and `51`, the three keys of the client 1784 file (3 of 3) and of the live
-file (client 3474). The file keeps only the distinct skill keys; the item
-rows are in [`vehicletraining.bss`](vehicletraining_bss.md). The `Desc`
-texts name the three trainings
-(`기술 훈련`, `기품 훈련`, `체력 훈련`), and a note column of the workbook
-says one training skill can be raised with several items (dated
+The `VehicleTrainingSkill_Item_Table` sheet of the version 1784 server
+datasheets, also in that server's `datasheet_vehicleskill.xlsm`, has the
+columns `ItemKey`, `SkillKey`, `Experience` and `Desc` and 13 rows. Its
+`SkillKey` values are `49`, `50` and `51`, the three keys of the client 1784
+file (3 of 3) and of the live file (client 3474). The file keeps only the
+distinct skill keys; the item rows are in
+[`vehicletraining.bss`](vehicletraining_bss.md). The `Desc` texts name the
+three trainings (`기술 훈련`, `기품 훈련`, `체력 훈련`), and a note column of the
+workbook says one training skill can be raised with several items (dated
 2016-12-12).
 
 The keys are the mount skills `기술`, `기품` and `체력` in `vehicleskill.dbss`

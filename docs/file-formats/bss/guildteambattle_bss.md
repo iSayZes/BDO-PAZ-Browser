@@ -632,14 +632,13 @@ no string table.
 
 ## Field Names
 
-The names come from two sheets of a private server's `DataSheets.bexcel` on
-client 1784. `GuildTeamBattleGlobalInfo` has the three skills and
-`RingoutTime`. `GuildTeamBattleTerritoryInfo` has `TerritoryKey`,
-`RingoutBoxPos`, `RingoutBoxSize`, `AttackTeamPos1`, `AttackTeamPos2`,
-`DefenceTeamPos1`, `DefenceTeamPos2`, `AttackTeamDoorPos` and
-`DefenceTeamDoorPos`. Every value of the client 1784 file equals them. The
-angles are the fourth number of the position cells. `AttackAttendBuffSkillNo`
-is not in the file.
+The names come from two sheets of the version 1784 server datasheets.
+`GuildTeamBattleGlobalInfo` has the three skills and `RingoutTime`.
+`GuildTeamBattleTerritoryInfo` has `TerritoryKey`, `RingoutBoxPos`,
+`RingoutBoxSize`, `AttackTeamPos1`, `AttackTeamPos2`, `DefenceTeamPos1`,
+`DefenceTeamPos2`, `AttackTeamDoorPos` and `DefenceTeamDoorPos`. Every value
+of the client 1784 file equals them. The angles are the fourth number of the
+position cells. `AttackAttendBuffSkillNo` is not in the file.
 
 The sheet has the same values in `AttackTeamPos1` and `AttackTeamPos2`. The
 older clients show which one the later layouts keep: Layout 1 stores both,

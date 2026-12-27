@@ -548,13 +548,12 @@ The 21 rows of client 3483:
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 holds
-these rows, and client 1784 has no `itemsortprioritytype.bss`. The client
-3482 Lua has no string with `sortpriority` or `itemsort` in it; the
-inventory sort window (`panel_window_inventory_autosortfunction_1.luac`)
-reads only the `__eInventorySortPropertyType_*` and
-`__eInventorySortByType_*` settings through `ToClient_GetSortPropertyType`
-and `ToClient_GetSortByType`.
+No sheet of the version 1784 server datasheets holds these rows, and client
+1784 has no `itemsortprioritytype.bss`. The client 3482 Lua has no string
+with `sortpriority` or `itemsort` in it; the inventory sort window
+(`panel_window_inventory_autosortfunction_1.luac`) reads only the
+`__eInventorySortPropertyType_*` and `__eInventorySortByType_*` settings
+through `ToClient_GetSortPropertyType` and `ToClient_GetSortByType`.
 
 ## Notes
 

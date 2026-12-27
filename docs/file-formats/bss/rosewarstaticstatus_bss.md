@@ -668,9 +668,8 @@ war calendar in two time zones. The client Lua names the war states
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. The named fields resolve by
-value:
+The Rose War is newer than client 1784, so no sheet of the version 1784
+server datasheets covers it. The named fields resolve by value:
 
 - The two boss keys are LOC type 6 Narchillan and Sephir; the Lua reads a
   team's boss with `ToClient_GetRoseWarBossInfoXXX(roseWarTeamNo)`, and

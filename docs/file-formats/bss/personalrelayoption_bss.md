@@ -600,14 +600,13 @@ in Layout 1.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 covers
-the file, which clients 1784 to 2519 do not ship. `name_ref` points to the
-field name the relay widget shows with
-`ToClient_GetCurrentPersonalRelayFieldName()`
+No sheet of the version 1784 server datasheets covers the file, which
+clients 1784 to 2519 do not ship. `name_ref` points to the field name the
+relay widget shows with `ToClient_GetCurrentPersonalRelayFieldName()`
 (`panel_widget_personalfield_all`). `npc_character_key` and
 `monster_character_key` resolve to LOC type 6 names: `62194` is Munsik with
-the title Golden Pig Cave Subjugation, `21948` Golden Pig and `24711`
-Golden Pigs, the monsters of the cave.
+the title Golden Pig Cave Subjugation, `21948` Golden Pig and `24711` Golden
+Pigs, the monsters of the cave.
 
 `summon_item_id` and `token_item_id` follow the LOC type 0 item names and
 descriptions of the first row (client 3474), which

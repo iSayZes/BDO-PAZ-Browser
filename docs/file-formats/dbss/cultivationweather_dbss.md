@@ -642,14 +642,14 @@ info window (`panel_housing_farminfo_all_1.luac`) asks for kinds `Water`,
 
 ## Field Names
 
-The `CultivationWeather_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `ExchangeKey`,
-`WeatherKind`, `WeatherStartRate`, `WeatherEndRate` and `ProductSpeedRate`,
-one sheet row per range. Grouped by key and kind, its 3,870 rows match the
-298 records of client 1784 on every range and value, 298 of 298. The sheet
-lives in `datasheet_collectdatatable.xlsm`, whose `#Nodename` note column
-names key `57001` `재배용 후추` (pepper for farming); `characterobject.dbss`
-documents character `1201` Pepper Crop with `product_recipe_key` `57001`.
+The `CultivationWeather_Table` sheet of the version 1784 server datasheets
+has the columns `ExchangeKey`, `WeatherKind`, `WeatherStartRate`,
+`WeatherEndRate` and `ProductSpeedRate`, one sheet row per range. Grouped by
+key and kind, its 3,870 rows match the 298 records of client 1784 on every
+range and value, 298 of 298. The sheet lives in
+`datasheet_collectdatatable.xlsm`, whose `#Nodename` note column names key
+`57001` `재배용 후추` (pepper for farming); `characterobject.dbss` documents
+character `1201` Pepper Crop with `product_recipe_key` `57001`.
 
 The 2016 client has no table of this name. Its debug symbols have
 `gc::PlantZoneStaticStatus::WeatherRate` as `_maxRate` (f32) and

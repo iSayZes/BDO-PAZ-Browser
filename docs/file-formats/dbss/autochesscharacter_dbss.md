@@ -571,10 +571,10 @@ The same characters, each with its key in front of the row count.
 
 ## Field Names
 
-The names are the columns of the `CharaterOption` sheet (that spelling) of a
-private server on client 1784. All 40 rows equal the sheet in every column.
-The sheet has `ClassType` before `Grade`. The preview labels
-`DD` as AP and `PV` as DP.
+The names are the columns of the `CharaterOption` sheet (that spelling) of
+the version 1784 server datasheets. All 40 rows equal the sheet in every
+column. The sheet has `ClassType` before `Grade`. The preview labels `DD` as
+AP and `PV` as DP.
 
 ## Notes
 

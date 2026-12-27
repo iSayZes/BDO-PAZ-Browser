@@ -591,14 +591,13 @@ The entries rise as `0:1, 1:2, 2:2, 3:3, 4:4, 5:5, 6:5, 7:5, 8:6, 9:6,
 ## Field Names
 
 `ToClient_getEmployeePresetJobCount(shipCharacterKey, job)` in
-`panel_window_sailorpresetmanager_all_1.luac` (client 3482) gives the
-number of slots of one preset job on a ship, for `job` from `1` to
-`__eEmployeePresetJob_Count - 1`, and hides a job whose count is `0`.
-The row is a ship character key and eight counts, the eight preset jobs
-of that window (`ViceCaptain`, `Sail`, `Deck`, `Helmsman`, `CannonSlot`,
-`Cook`, `Fishing`, `Cabin`), so the array is named `job_slot_counts`. The
-file is not in client 1784 and has no sheet in a private server's
-`DataSheets.bexcel` on client 1784.
+`panel_window_sailorpresetmanager_all_1.luac` (client 3482) gives the number
+of slots of one preset job on a ship, for `job` from `1` to
+`__eEmployeePresetJob_Count - 1`, and hides a job whose count is `0`. The
+row is a ship character key and eight counts, the eight preset jobs of that
+window (`ViceCaptain`, `Sail`, `Deck`, `Helmsman`, `CannonSlot`, `Cook`,
+`Fishing`, `Cabin`), so the array is named `job_slot_counts`. The file is
+not in client 1784 and has no sheet in the version 1784 server datasheets.
 
 ## Notes
 

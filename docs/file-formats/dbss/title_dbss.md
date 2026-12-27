@@ -745,8 +745,8 @@ seconds, all whole hours or days. The six node and conquest war titles `1134`
 to `1139` store 2 hours and 7 days, many event titles 30 days in one or both.
 The handler shows them as `2h` and `30d`.
 
-Both names are columns of the `Title_Table` sheet of a private server on
-client 1784. `applyExpirationDate` equals the file on 1,949 of 1,949 titles.
+Both names are columns of the `Title_Table` sheet of the version 1784 server
+datasheets. `applyExpirationDate` equals the file on 1,949 of 1,949 titles.
 `acquiredExpirationDate` equals it on the 1,454 titles whose cell is a
 number. The other 495 cells hold text and the file has `0`.
 

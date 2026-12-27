@@ -629,11 +629,10 @@ only the rows.
 
 ## Field Names
 
-A private server's `DataSheets.bexcel` on client 1784 holds the source
-sheets. `CameraSkipInfo` has the columns `SkipKey`, `MainTitle`,
-`SubDialog`, `NPCDialog`, `BoxIcon` and `DoNotTranslate`, 6 rows.
-`CameraScriptInfo` has `ScriptKey`, `Tick`, `Audio`, `Dialog` and
-`DoNotTranslate`, 170 rows. On client 1784:
+The version 1784 server datasheets hold the source sheets. `CameraSkipInfo`
+has the columns `SkipKey`, `MainTitle`, `SubDialog`, `NPCDialog`, `BoxIcon`
+and `DoNotTranslate`, 6 rows. `CameraScriptInfo` has `ScriptKey`, `Tick`,
+`Audio`, `Dialog` and `DoNotTranslate`, 170 rows. On client 1784:
 
 | Field           | Column       | Same value |
 | --------------- | ------------ | ---------- |

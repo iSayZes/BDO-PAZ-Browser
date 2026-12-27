@@ -751,9 +751,9 @@ the crop needs pruning and the second when it has pests, and the drop group of
 the exchange gives the items (Monk's Branch and Weeds for `28023`). The second
 key is the first plus 5 on every worker.
 
-The names are the columns `LopExchangeKey` and `PestControlExchangeKey` of a
-private server's `PlantWorker_Table` on client 1784, equal on 89 of 89 workers
-and checked in the game code of client 1784.
+The names are the columns `LopExchangeKey` and `PestControlExchangeKey` of the
+`PlantWorker_Table` sheet of the version 1784 server datasheets, equal on 89
+of 89 workers and checked in the game code of client 1784.
 
 ## Worker Species
 

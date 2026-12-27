@@ -559,13 +559,13 @@ Client 1784 has the last two rows only.
 
 ## Field Names
 
-The names follow the `Enchant_Protect` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`datasheet_enchantdatatable_new.xlsm`: columns `ItemKey` and
-`ProtectType`, 6 rows. Both rows of the client 1784 file match a sheet row
-on both columns (2 of 2: `45077` with `1`, `45078` with `0`). The other 4
-sheet rows (`994457` to `994460`, each named `J의 정밀한 망치` in the xlsm's
-`#ItemName` column, which is not compiled) are not in the client 1784 file.
+The names follow the `Enchant_Protect` sheet of the version 1784 server
+datasheets, also in that server's `datasheet_enchantdatatable_new.xlsm`:
+columns `ItemKey` and `ProtectType`, 6 rows. Both rows of the client 1784
+file match a sheet row on both columns (2 of 2: `45077` with `1`, `45078`
+with `0`). The other 4 sheet rows (`994457` to `994460`, each named `J의 정밀한
+망치` in the xlsm's `#ItemName` column, which is not compiled) are not in the
+client 1784 file.
 
 ## Notes
 

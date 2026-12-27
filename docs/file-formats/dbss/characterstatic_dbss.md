@@ -4,7 +4,7 @@
 
 Variable-length character/NPC static data table: one record per character template (player classes, NPCs, monsters, mounts, objects). Each record is keyed by a character ID and stores display flags, two inline scripts, the character's kind, grade, group and tribe, the karma and naval fame change when it dies, its box and body size, the static stat block it shares with [experience.bss](../bss/experience_bss.md), its level, vehicle settings, spawn hours, the AI script, the action-chart path, its Korean name, label and title, the voice bank, the items it can hold, its attribute types and contents groups, the item that places or summons it and, for player characters, the gameplay class type. Many NPC records have a `getknowledge(<id>);` script, which links the character to the knowledge entry the player gains by talking to it.
 
-Most field names follow the `Character_Table` sheet of a private server's `DataSheets.bexcel` on client 1784; see [Field Names](#field-names). `npc_kind` and `class_type` follow the notes of [bdo-data-extractor](https://github.com/iDevelopThings/bdo-data-extractor) (`npcKind`, `classType`).
+Most field names follow the `Character_Table` sheet of the version 1784 server datasheets; see [Field Names](#field-names). `npc_kind` and `class_type` follow the notes of [bdo-data-extractor](https://github.com/iDevelopThings/bdo-data-extractor) (`npcKind`, `classType`).
 
 ## Versions
 
@@ -1056,14 +1056,14 @@ trying the layout whose Versions clients cover the loaded client first
 
 ## Layout 1
 
-The client 1784 file (15,704 records). Character Fields is 298
-bytes: it has a `stun_gauge`, `damage_resistance` before `varied_speed_rate` and
-four other zero runs, and lacks `unknown_c7` and `unknown_99`. The tail has
-16 more zero bytes before `time_attack_type`, a constant `1000.0` and a
-constant `1` around `attribute_type_mask`, and ends before `reset_distance`.
-Only Payload and Character Fields differ from Layout 2. Values on client 1784
-match the private server's `Character_Table` on every row; see [Field
-Names](#field-names).
+The client 1784 file (15,704 records). Character Fields is 298 bytes: it has a
+`stun_gauge`, `damage_resistance` before `varied_speed_rate` and four other zero
+runs, and lacks `unknown_c7` and `unknown_99`. The tail has 16 more zero bytes
+before `time_attack_type`, a constant `1000.0` and a constant `1` around
+`attribute_type_mask`, and ends before `reset_distance`. Only Payload and
+Character Fields differ from Layout 2. Values on client 1784 match the
+`Character_Table` sheet of the version 1784 server datasheets on every row; see
+[Field Names](#field-names).
 
 `vehicle_type` `63` means "not a vehicle" here; on client 3474 `63` is
 GuildDragon and `65` is "not a vehicle" (see [Vehicle Type](#vehicle-type)), so
@@ -1217,11 +1217,11 @@ value the file stores the name the live enum gives it; the one renamed value,
 
 ## Field Names
 
-The private server's `DataSheets.bexcel` (client 1784) has a `Character_Table`
-sheet of 17,471 rows; 16,396 share a key with the client 1784 file and 16,058
-with client 3474. Each field below matches its column by value on the shared
-rows. The client 1784 file was compiled from the same data, so it matches on
-nearly every row; client 3474 differs where characters were changed since.
+The version 1784 server datasheets (client 1784) has a `Character_Table` sheet
+of 17,471 rows; 16,396 share a key with the client 1784 file and 16,058 with
+client 3474. Each field below matches its column by value on the shared rows.
+The client 1784 file was compiled from the same data, so it matches on nearly
+every row; client 3474 differs where characters were changed since.
 
 | Field | `Character_Table` column | Rows that agree, client 1784 | Rows that agree, client 3474 |
 | ----- | ------------------------ | ---------------------------- | ---------------------------- |
@@ -1320,9 +1320,9 @@ How the compiler writes a column:
   `monster/partyleader/dri_dragon_boss_ghost` (Garmoth).
 - Text cells lose trailing spaces (`Pet_SnowMan ` is stored as `Pet_SnowMan`).
 
-Where client 1784 differs from the sheet, the private server edited the
-sheet: the 255 `action_script` rows that differ store `getknowledge(19);`
-where the sheet names another knowledge (`50781`: `getknowledge(1626);`).
+Where client 1784 differs from the sheet, a private server edited the sheet:
+the 255 `action_script` rows that differ store `getknowledge(19);` where the
+sheet names another knowledge (`50781`: `getknowledge(1626);`).
 
 The names `max_critical_rate`, the three luck limits and `max_varied_speed`
 follow [experience.bss](../bss/experience_bss.md#field-names), where the same
@@ -1468,12 +1468,12 @@ the slots in the same order, and the loader puts these columns there
 | `+0xA0` | unknown_91 | none | `0` on every record |
 
 Counts are from the 15,704 records of client 1784, all of which have a row in
-the private server's `Character_Table`. That sheet holds `0` in `MPRegen`,
-the three `*DamageResistance` columns and the three `Varied*SpeedRate`
-columns on all 17,471 rows, so `mp_regen`, `damage_resistance` and
-`varied_speed_rate` agree with it on 15,704 of 15,704 records. The values
-alone do not tell these zero columns apart, so the names rest on the game
-code and the value check only does not contradict them.
+the `Character_Table` sheet of the version 1784 server datasheets. That sheet
+holds `0` in `MPRegen`, the three `*DamageResistance` columns and the three
+`Varied*SpeedRate` columns on all 17,471 rows, so `mp_regen`,
+`damage_resistance` and `varied_speed_rate` agree with it on 15,704 of 15,704
+records. The values alone do not tell these zero columns apart, so the names
+rest on the game code and the value check only does not contradict them.
 
 `HPRegen` is also `0` on every sheet row and `InjuryHPRegen` is `0` or empty,
 but both fields hold `1.0` on exactly the 9,487 records whose `HP` cell is `0`.
@@ -1540,18 +1540,18 @@ type" note onto it; the tribe is [`tribe_type`](#tribe-type).
 
 The quest condition `killMonsterGroup(group, count)` takes this key. The
 2016 `gc::KillMonsterGroup` holds `_characterGroupKey`
-(`gc::KeyType<short,-1>`) and `_count`, and on client 3474 the 878 calls
-in [`quest.dbss`](quest_dbss.md) completion scripts use 167 keys, the 16
-in [`guildquest.dbss`](guildquest_dbss.md) use `84` and `125`, and every
-one of these keys is a `character_group` value. No client file lists or
-names the groups: membership is this field alone, and
+(`gc::KeyType<short,-1>`) and `_count`, and on client 3474 the 878 calls in
+[`quest.dbss`](quest_dbss.md) completion scripts use 167 keys, the 16 in
+[`guildquest.dbss`](guildquest_dbss.md) use `84` and `125`, and every one of
+these keys is a `character_group` value. No client file lists or names the
+groups: membership is this field alone, and
 [`monstergroup.dbss`](monstergroup_dbss.md) is a separate key set. The
-`#MonsterGroup` sheet of a private server's `datasheet_titletable.xlsm`
-(client 1784) names 122 groups in two columns, `CharacterGroup` and
-`MonsterGroup`, for example `84` `대양 몬스터` (sea monsters) and `116`
-`별무덤` (Star's End); all 122 keys have characters on client 3474. Like the
-other `#` sheets of that workbook it is not in the compiled
-`DataSheets.bexcel`.
+`#MonsterGroup` sheet of the version 1784 server workbook
+`datasheet_titletable.xlsm` names 122 groups in two columns,
+`CharacterGroup` and `MonsterGroup`, for example `84` `대양 몬스터` (sea
+monsters) and `116` `별무덤` (Star's End); all 122 keys have characters on
+client 3474. Like the other `#` sheets of that workbook it is not in the
+compiled `DataSheets.bexcel`.
 
 The app groups the characters by this field into the
 `CHARACTER_GROUP_MEMBERS` lookup index (`build_character_group_index`), 258

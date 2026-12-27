@@ -559,9 +559,9 @@ rows are not in file order, and each one points at the row with its key.
 
 ## Field Names
 
-The `RegionDropItem` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Index`, `RegionKey`, `Itemkey`,
-`NeedAttackPoint` and `ContentsGroupKey`. The regions and the AP match on all
-59 rows of the client 1784 file. The item lists match on 16 rows, and the
-sheet has five more rows than the file, so it was edited after the file was
-built. No field of the file holds `ContentsGroupKey`.
+The `RegionDropItem` sheet of the version 1784 server datasheets has the
+columns `Index`, `RegionKey`, `Itemkey`, `NeedAttackPoint` and
+`ContentsGroupKey`. The regions and the AP match on all 59 rows of the client
+1784 file. The item lists match on 16 rows, and the sheet has five more rows
+than the file, so it was edited after the file was built. No field of the
+file holds `ContentsGroupKey`.

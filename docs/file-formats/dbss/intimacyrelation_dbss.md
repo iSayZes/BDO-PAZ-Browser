@@ -658,10 +658,10 @@ The 2016 `gc::IntimacyRelationStaticStatus` holds `_conditionList` (five
 (five wide strings each), `_coveredDialog` (wide), `_discoverCutScene`
 (narrow, as the `str8` here), `_discoverDialog` (wide), `_discoverExecutes`
 (a `gc::DlgCommonExecute` list), `_key` (u16) and `_supportPointPercent`
-(i32). The `NpcRelation` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `NpcKey`, `NPC_Importance`, `NpcIcon`,
-`CoveredDialog`, `DiscoverDialog`, `DiscoverFunction`, `DiscoverCutScene`
-and `DiscoverCondition1` to `5` with `DiscoverDialog1` to `5`, 1,643 rows.
+(i32). The `NpcRelation` sheet of the version 1784 server datasheets has the
+columns `NpcKey`, `NPC_Importance`, `NpcIcon`, `CoveredDialog`,
+`DiscoverDialog`, `DiscoverFunction`, `DiscoverCutScene` and
+`DiscoverCondition1` to `5` with `DiscoverDialog1` to `5`, 1,643 rows.
 Matched by `NpcKey`, empty cells (`<null>`) as empty strings:
 
 | Field               | Column                          | Same value (client 1784) | Same value (client 3483) |
@@ -686,8 +686,8 @@ percent. So `npc_importance` is `_supportPointPercent`, and `text_no` is a field
 the 2016 struct did not have yet.
 
 I checked the rest of a Layout 2 row in the game code of client 1784: after the
-five lines it reads `text_no`, for which the `NpcRelation` sheet of a private
-server on client 1784 has no column. Earlier versions of this doc called it
+five lines it reads `text_no`, for which the `NpcRelation` sheet of the version
+1784 server datasheets has no column. Earlier versions of this doc called it
 `unknown_discover_dialogs_kr_00`.
 
 ## Discover Conditions
@@ -724,15 +724,14 @@ server still has a `gc::CheckFalse` class.
 - On client 3483, LOC type 23 holds 103 texts for 53 NPC keys with no row
   here. 51 of the 53 keys have no `characterstatic.dbss` row, while every
   key with a row here has one. The 2016 loader drops a `NpcRelation` row
-  whose `NpcKey` has no character and logs
-  `(로컬라이징때문인지)캐릭터가 존재하지 않기에, 제외합니다.` ("the
-  character does not exist, perhaps because of localization, so it is left
-  out"); the texts still reach the LOC. 38 of the 53 keys are rows of the
-  private server `NpcRelation` sheets on clients 1485 and 1784: Girgo Viano
-  copies (`45563`, `45592`, `46040`, `47021`, `47054`, `49494` to `49517`,
-  most of them PC-room or paid-service merchants by the sheet's comment
-  column), the Eiorah global test server merchants (`50751` to `50757`),
-  Devan `49490` and Fuba `44634`.
+  whose `NpcKey` has no character and logs `(로컬라이징때문인지)캐릭터가 존재하지 않기에,
+  제외합니다.` ("the character does not exist, perhaps because of localization,
+  so it is left out"); the texts still reach the LOC. 38 of the 53 keys are
+  rows of the `NpcRelation` sheets of the server datasheets of versions 1485
+  and 1784: Girgo Viano copies (`45563`, `45592`, `46040`, `47021`, `47054`,
+  `49494` to `49517`, most of them PC-room or paid-service merchants by the
+  sheet's comment column), the Eiorah global test server merchants (`50751`
+  to `50757`), Devan `49490` and Fuba `44634`.
 - The `covered_dialog_kr` lines that send the player to another NPC end
   with a note, in the English LOC of client 3483 (Zaaira, `40002`): "※ You
   must meet a certain requirement to obtain this NPC's knowledge. Visit the

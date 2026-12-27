@@ -604,11 +604,11 @@ The 2016 `gc::SocialActionStaticStatus` holds `_key`, `_name`,
 `_conditionString`, `_conditions` (parsed, not stored), `_chattingCommand`,
 `_chattingCommandHash`, `_chattingKeywordBuffer`, `_actionName`,
 `_actionHashKey`, `_iconPath` and `_conditionMessage` in the file's order.
-The `SocialAction_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Index`, `SocialActionName`, `UseCondition`,
-`ChattingCommand`, `ChattingKeyword`, `ActionName`, `ActionName_Mount`,
-`IconImage`, `ConditionMessage` and `ContentsGroupKey` (a comma list), 64
-rows; client 3482 shares 56 keys with it.
+The `SocialAction_Table` sheet of the version 1784 server datasheets has the
+columns `Index`, `SocialActionName`, `UseCondition`, `ChattingCommand`,
+`ChattingKeyword`, `ActionName`, `ActionName_Mount`, `IconImage`,
+`ConditionMessage` and `ContentsGroupKey` (a comma list), 64 rows; client
+3482 shares 56 keys with it.
 
 | Field                 | Column             | Same value (client 3482) |
 | --------------------- | ------------------ | ------------------------ |

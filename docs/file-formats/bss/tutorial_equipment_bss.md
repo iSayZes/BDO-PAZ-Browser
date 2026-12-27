@@ -569,16 +569,15 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 holds
-these tables, and neither file is in that client. The slot names come
-from the items: on client 3482 the 32 `main_weapon_item_id` items are
-main weapons (Longsword, Shamshir, Kyve), the 32 `sub_weapon_item_id`
-items sub-weapons (Shield, Haladie, Dagger), and the helmet, armor,
-gloves and shoes fields hold only items of that piece (Helmet, Headpiece
-or Hat; Armor, Clothes or Robe; Gloves; Shoes), counted over both files.
-Each item's `[Class]` name prefix matches the LOC type 21 name of the
-entry's `class_type`; only the two development items below have no
-prefix.
+No sheet of the version 1784 server datasheets holds these tables, and
+neither file is in that client. The slot names come from the items: on
+client 3482 the 32 `main_weapon_item_id` items are main weapons (Longsword,
+Shamshir, Kyve), the 32 `sub_weapon_item_id` items sub-weapons (Shield,
+Haladie, Dagger), and the helmet, armor, gloves and shoes fields hold only
+items of that piece (Helmet, Headpiece or Hat; Armor, Clothes or Robe;
+Gloves; Shoes), counted over both files. Each item's `[Class]` name prefix
+matches the LOC type 21 name of the entry's `class_type`; only the two
+development items below have no prefix.
 
 ## Notes
 

@@ -719,16 +719,15 @@ File Layout differs from Layout 2.
 
 ## Grid Squares
 
-A field grid square is 3,700 world units on a side, counted from the
-field's `world_start_x` and `world_start_z` in
-[fieldinfo.bss](fieldinfo_bss.md): square (`grid_x`, `grid_z`) covers
-`world_start_x + grid_x * 3700` up to the next square in x, and the same in
-z. Field `1` starts at (-2,035,200, -1,113,600), the corner of sector
-(-159, -87). On client 3482 every one of the 95,787 field `1` spawns lies
-inside the square it is listed under, and 3,700 is the only square size
-from 3,600.0 to 3,800.0 (in steps of 0.1) that places them all. The
-[instancefield.dbss](../dbss/instancefield_dbss.md) loader of a private server on
-client 1784 multiplies `field_grid_sector_count` by the same 3,700.
+A field grid square is 3,700 world units on a side, counted from the field's
+`world_start_x` and `world_start_z` in [fieldinfo.bss](fieldinfo_bss.md): square
+(`grid_x`, `grid_z`) covers `world_start_x + grid_x * 3700` up to the next
+square in x, and the same in z. Field `1` starts at (-2,035,200, -1,113,600),
+the corner of sector (-159, -87). On client 3482 every one of the 95,787 field
+`1` spawns lies inside the square it is listed under, and 3,700 is the only
+square size from 3,600.0 to 3,800.0 (in steps of 0.1) that places them all. The
+[instancefield.dbss](../dbss/instancefield_dbss.md) loader of the version 1784
+server code multiplies `field_grid_sector_count` by the same 3,700.
 
 A cell file covers 7 x 7 squares, 25,900 units on a side: its name is its
 first square, a multiple of 7 on both axes (the folder `7`), and every
@@ -741,12 +740,12 @@ inside it on 95,785 of the 95,787 field `1` spawns.
 
 ## Field Names
 
-The names follow the `SpawnPlacement` XML a private server on client 1784
-compiles these files from (`Spawnplacement/MapData_real/1/<x>_0_<z>_<Kind>.xml`,
-925,171 entries, most of them gathering points that the grid leaves out).
-Its `Key` attribute is the spawn's eight key bytes read as a u64; 57,557 of
-the 95,787 field `1` spawns of client 3482 have their key there. Matches
-over those keys, by value:
+The names follow the `SpawnPlacement` XML the version 1784 server compiles these
+files from (`Spawnplacement/MapData_real/1/<x>_0_<z>_<Kind>.xml`, 925,171
+entries, most of them gathering points that the grid leaves out). Its `Key`
+attribute is the spawn's eight key bytes read as a u64; 57,557 of the 95,787
+field `1` spawns of client 3482 have their key there. Matches over those keys,
+by value:
 
 | Field                                    | XML                                                         | Match (client 3482)                 |
 | ---------------------------------------- | ----------------------------------------------------------- | ----------------------------------- |
@@ -802,14 +801,14 @@ which stores each field at the place the XML attribute has:
 
 ## Notes
 
-- `has_character` is `0` on 47 spawns of client 3482 (38 in field `1`, the
-  9 `key_type` `11` spawns of fields 700 and 701), and those spawns have no
+- `has_character` is `0` on 47 spawns of client 3482 (38 in field `1`, the 9
+  `key_type` `11` spawns of fields 700 and 701), and those spawns have no
   `character_key` bytes. In field `1` their XML entries name characters
   `986` (32 spawns), `759` (4) and `59622` (2), none of which has a
-  `characterstatic.dbss` row on client 3482. The private server's copy on
-  client 1784 also leaves out `23411` (296 spawns), which client 3482
-  writes and has a row for. The key seems to be written only when the
-  character exists when the file is built.
+  `characterstatic.dbss` row on client 3482. A private server's copy on
+  client 1784 also leaves out `23411` (296 spawns), which client 3482 writes
+  and has a row for. The key seems to be written only when the character
+  exists when the file is built.
 - The grid holds key types `2` and `3` only; the XML's gathering
   (`_Collect.xml`), vehicle and stable files have no spawns in it.
 - On client 1784 field `1` has 1,015 cell files with 58,988 spawns.
@@ -825,7 +824,7 @@ which stores each field at the place the XML attribute has:
 
 Fields 700 and 701 hold 9 spawns with `key_type` `11` and no character
 (`3377553690460161` and up in `700/7/427_238.bss`). The 1784 XML of those
-fields is not in the private server's files, so the source file kind of
+fields is not in the version 1784 server files, so the source file kind of
 type `11` is open.
 
 ### What `territory` Keys

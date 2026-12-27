@@ -559,13 +559,12 @@ File Layout differs from Layout 2.
 
 ## Field Names
 
-The 2016 `gc::ItemChangeStaticStatus` holds `_key` (u16), `_fromItemKey`
-and `_toItemKey` (`gc::ItemEnchantKey`), `_type` (int) and a pointer to each
+The 2016 `gc::ItemChangeStaticStatus` holds `_key` (u16), `_fromItemKey` and
+`_toItemKey` (`gc::ItemEnchantKey`), `_type` (int) and a pointer to each
 item's `gc::ItemEnchantStaticStatus`; its manager keys the rows by a u16
 `gc::KeyType`, which the file stores before the row. The `ItemChange_Table`
-sheet of a private server's `DataSheets.bexcel` on client 1784 has the
-columns `Index`, `FromItemKey`, `FromEnchantLevel`, `ToItemKey`,
-`ToEnchantLevel` and `Type`:
+sheet of the version 1784 server datasheets has the columns `Index`,
+`FromItemKey`, `FromEnchantLevel`, `ToItemKey`, `ToEnchantLevel` and `Type`:
 
 | Field         | Column                              | Same value (client 1784) | Same value (client 3482) |
 | ------------- | ----------------------------------- | ------------------------ | ------------------------ |

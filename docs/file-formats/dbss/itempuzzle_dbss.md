@@ -564,15 +564,15 @@ index row points at the row with its key.
 
 ## Field Names
 
-The 2016 client's debug symbols have `gc::ItemPuzzleStaticStatus` as
-`_key` (u16), `_puzzle` (25 `gc::ItemEnchantKey`), `_startPuzzleItem`,
+The 2016 client's debug symbols have `gc::ItemPuzzleStaticStatus` as `_key`
+(u16), `_puzzle` (25 `gc::ItemEnchantKey`), `_startPuzzleItem`,
 `_startPuzzleItemIndex`, `_widthMaxIndex`, `_heightMaxIndex`,
 `_makeItemKey`, a pointer to the made item's `gc::ItemEnchantStaticStatus`
 and `_lineCount`; the file holds every member but the pointer, in that
-order. The `ItemPuzzle_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `PuzzleKey`, `Puzzle0`
-to `Puzzle4`, `MakeItemKey` and `MakeItemEnchantLevel`, five sheet rows per
-key (one per grid row). It matches the file:
+order. The `ItemPuzzle_Table` sheet of the version 1784 server datasheets
+has the columns `PuzzleKey`, `Puzzle0` to `Puzzle4`, `MakeItemKey` and
+`MakeItemEnchantLevel`, five sheet rows per key (one per grid row). It
+matches the file:
 
 | Field            | Column                           | Same value (client 1784) | Same value (client 3474) |
 | ---------------- | -------------------------------- | ------------------------ | ------------------------ |
@@ -580,15 +580,15 @@ key (one per grid row). It matches the file:
 | puzzle_item_keys | `Puzzle0` to `Puzzle4`, 5 rows   | 311 of 311               | 282 of 283               |
 | make_item_key    | `MakeItemKey`, `MakeItemEnchantLevel` | 311 of 311          | 283 of 283               |
 
-The sheet has 337 keys, 26 more than client 1784 ships; client 3474 adds
-103 keys and lays one shared puzzle out differently. The developer
-workbook (`datasheet_itemdatatable_quest.xlsm`) marks `MakeItemKey` and
+The sheet has 337 keys, 26 more than client 1784 ships; client 3474 adds 103
+keys and lays one shared puzzle out differently. The developer workbook
+(`datasheet_itemdatatable_quest.xlsm`) marks `MakeItemKey` and
 `MakeItemEnchantLevel` with `%`, server only: the compiled sheet and both
-clients hold `0`. The client 519 server table `ItemPuzzle_Table` has the
-same columns with the made items filled in (key `94` makes item `12034`).
-`start_puzzle_item_key`, `start_puzzle_item_index`, `width_max_index`,
-`height_max_index` and `line_count` have no sheet column; the 2016 names
-fit what every row of clients 1784 and 3474 holds (Notes).
+clients hold `0`. The version 519 server emulator's table `ItemPuzzle_Table`
+has the same columns with the made items filled in (key `94` makes item
+`12034`). `start_puzzle_item_key`, `start_puzzle_item_index`,
+`width_max_index`, `height_max_index` and `line_count` have no sheet column;
+the 2016 names fit what every row of clients 1784 and 3474 holds (Notes).
 
 ## Notes
 

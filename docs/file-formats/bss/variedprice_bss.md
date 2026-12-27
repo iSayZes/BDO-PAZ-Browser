@@ -554,14 +554,13 @@ All multi-byte values are little-endian.
 
 The names are the `StartRangePrice`, `EndRangePrice`, `UnitPrice`,
 `PassBiddingCount` and `WorldMarketPricePoint` columns of the
-`WorldMarketVariedPrice` sheet of a private server's `DataSheets.bexcel` on
-client 1784, in that order. The client 1784 file and the client 3482 file
-hold the same 23 rows, and 22 of 23 match the sheet on all five columns.
-The last row has an `EndRangePrice` of `0` on the sheet and `2^63 - 1` in
-the file, so an empty upper bound compiles to the largest i64. The
-`WorldMarketVariedPrice` table of a private server on client 519 has the
-first four columns and the same 23 ranges, the shape of Layout 1, which
-has no `world_market_price_point`.
+`WorldMarketVariedPrice` sheet of the version 1784 server datasheets, in
+that order. The client 1784 file and the client 3482 file hold the same 23
+rows, and 22 of 23 match the sheet on all five columns. The last row has an
+`EndRangePrice` of `0` on the sheet and `2^63 - 1` in the file, so an empty
+upper bound compiles to the largest i64. The `WorldMarketVariedPrice` table
+of the version 519 server emulator has the first four columns and the same
+23 ranges, the shape of Layout 1, which has no `world_market_price_point`.
 
 ## Notes
 

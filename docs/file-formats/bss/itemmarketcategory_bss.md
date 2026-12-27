@@ -558,13 +558,13 @@ A list is a u32 count followed by that many Category Values.
 
 ## Field Names
 
-The names are the `MarketCategoryNameTag` sheet of a private server's
-`DataSheets.bexcel` on client 1784, with the columns `MarketCategory1`,
-`MarketCategory2`, `MarketFilter1`, `MarketFilter2` and `NameTag`. A sheet
-row with only `MarketCategory1` set is a `main_category`, one with
-`MarketCategory2` set a `sub_categories` entry, and one with `MarketFilter1`
-or `MarketFilter2` set a `filter1_values` or `filter2_values` entry; its
-`NameTag` is the string `name_ref` points at.
+The names are the `MarketCategoryNameTag` sheet of the version 1784 server
+datasheets, with the columns `MarketCategory1`, `MarketCategory2`,
+`MarketFilter1`, `MarketFilter2` and `NameTag`. A sheet row with only
+`MarketCategory1` set is a `main_category`, one with `MarketCategory2` set a
+`sub_categories` entry, and one with `MarketFilter1` or `MarketFilter2` set
+a `filter1_values` or `filter2_values` entry; its `NameTag` is the string
+`name_ref` points at.
 
 | Keys compared                          | Same name (client 1784) | Same name (client 3474) |
 | -------------------------------------- | ----------------------- | ----------------------- |

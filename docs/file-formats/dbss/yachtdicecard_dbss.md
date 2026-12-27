@@ -553,11 +553,11 @@ its key (clients 1784 and 3474).
 
 ## Field Names
 
-The `DiceCardList` sheet of a private server's `datasheet_minigame.xlsm` on
-client 1784 has the columns `DicecardIndex` (`card_key`), `Symbol`
-(`symbol`) and `Eye` (`eye`). Its 40 rows match the 40 rows of clients 1784
-and 3474 in every column. The file writes the key twice: once as the index
-key, once inside the row.
+The `DiceCardList` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `DicecardIndex` (`card_key`),
+`Symbol` (`symbol`) and `Eye` (`eye`). Its 40 rows match the 40 rows of
+clients 1784 and 3474 in every column. The file writes the key twice: once
+as the index key, once inside the row.
 
 ## Notes
 

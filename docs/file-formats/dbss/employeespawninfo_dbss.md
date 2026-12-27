@@ -626,8 +626,8 @@ A row ends after `refuse_text_kr`: client 1280 added `text_no`.
 The Hire Block is the `EmployeeSpawn_Table` sheet, checked in the game code of
 client 1784: `SpawnCoolTime`, `SpawnVariableTime`, `DisappearSpawnTime`,
 `Spawnprobability` (the sheet's spelling), `NeedItemKey`, `NeedItemCount` and
-`EmploySuccessRate`. All of them equal the sheet of a private server on that
-client on 20 of 20 rows. The sheet's `ActionIndex` holds `employee_key`.
+`EmploySuccessRate`. All of them equal the sheet of the version 1784 server
+datasheets on 20 of 20 rows. The sheet's `ActionIndex` holds `employee_key`.
 
 The source workbook of that server marks `SpawnCoolTime` and
 `SpawnVariableTime` with `%`, the prefix of server-only columns. It holds

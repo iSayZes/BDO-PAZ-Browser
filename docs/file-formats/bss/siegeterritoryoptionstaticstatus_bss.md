@@ -779,10 +779,9 @@ Ulukita nodes, Tier2 on client 3482), and FLT_MAX for Unlimited, where
 
 ## Field Names
 
-The table is newer than client 1784: the file is not in its archives and
-no sheet of a private server's `DataSheets.bexcel` on that client has
-`TerritoryOption` in its name. The names come from the Lua of client 3482
-and the node tooltips:
+The table is newer than client 1784: the file is not in its archives and no
+sheet of the version 1784 server datasheets has `TerritoryOption` in its
+name. The names come from the Lua of client 3482 and the node tooltips:
 
 | Field                                   | Source                                                          |
 | --------------------------------------- | --------------------------------------------------------------- |

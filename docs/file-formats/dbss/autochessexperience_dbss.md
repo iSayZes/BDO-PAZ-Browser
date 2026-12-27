@@ -545,8 +545,8 @@ Read by `parse_bare_u32_offset_rows()` in `_common/pabr_offset.py`.
 
 ## Field Names
 
-The names are the columns of the `LevelOption` sheet of a private server on
-client 1784. All 10 rows equal the sheet.
+The names are the columns of the `LevelOption` sheet of the version 1784
+server datasheets. All 10 rows equal the sheet.
 
 ## Notes
 

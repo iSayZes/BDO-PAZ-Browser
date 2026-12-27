@@ -567,16 +567,16 @@ order. On client 3482 every step of pass `n` (from `0`) is chain 2324 with
 
 ## Field Names
 
-No reference source has the file: it first appears on client 3186
-(absent on client 3177), and a private server's `DataSheets.bexcel` on
-client 1784 has no sheet with `Olvia` or `Academy` in its name. The
-names come from the client Lua of client 3482:
+No reference source has the file: it first appears on client 3186 (absent on
+client 3177), and the version 1784 server datasheets have no sheet with `Olvia`
+or `Academy` in its name. The names come from the client Lua of client 3482:
 `panel_window_olviaacademy_pass_all_1.luac` reads `passSize` from
 `ToClient_GetOlviaAcademyPassSize(passType)` and asks for each step with
-`ToClient_GetOlviaAcademyQuest(passType, questIndex, __eOlviaAcademyPassQuestType_Base)`
-and `..._Pass`. The base quest of every step is the quest whose title the
-tab shows, the pass quest is that title with `(Olvia Academy Pass)`, whose
-reward stays locked while `ToClient_HasOlviaAcademyPass(passType)` is false.
+`ToClient_GetOlviaAcademyQuest(passType, questIndex,
+__eOlviaAcademyPassQuestType_Base)` and `..._Pass`. The base quest of every step
+is the quest whose title the tab shows, the pass quest is that title with
+`(Olvia Academy Pass)`, whose reward stays locked while
+`ToClient_HasOlviaAcademyPass(passType)` is false.
 
 ## Notes
 

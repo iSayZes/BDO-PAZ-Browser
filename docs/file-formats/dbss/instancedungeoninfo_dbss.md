@@ -552,9 +552,8 @@ trailer).
 
 ## Field Names
 
-The record is the `InstanceDungeonInfo_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784. Every column matches on all 4 keys of
-client 3474:
+The record is the `InstanceDungeonInfo_Table` sheet of the version 1784
+server datasheets. Every column matches on all 4 keys of client 3474:
 
 | Field                           | Sheet column       | Match                                                        |
 | ------------------------------- | ------------------ | ------------------------------------------------------------ |
@@ -563,14 +562,13 @@ client 3474:
 | `enter_x`, `enter_y`, `enter_z` | `EnterPosition`    | 4 of 4; the sheet writes the three as `768000,11542,102400`   |
 | `enter_rotation`                | `EnterRotationDeg` | 4 of 4 once converted: the sheet's `90` is `1.5707964` (pi / 2) here, its `0` is `0` |
 
-The `InstanceDungeonInfo_Table` of a private server on client 519 has the
+The `InstanceDungeonInfo_Table` of the version 519 server emulator has the
 same columns and rows, except that it gives `EnterRotationDeg` `0` for key
-`1`. The server's loader for the sheet (`loadInstanceDungeonInformation`
-in its log strings) reads `EnterPosition` as a string and
-`EnterRotationDeg` as a float, and logs "인던필드의 EnterPosition의 Y값이
-비정상입니다" ("the instance field's EnterPosition Y value is invalid"), and
-the same for Z, when a coordinate is bad. The 2016 PDB has no instance
-dungeon struct.
+`1`. The server's loader for the sheet (`loadInstanceDungeonInformation` in
+its log strings) reads `EnterPosition` as a string and `EnterRotationDeg` as
+a float, and logs "인던필드의 EnterPosition의 Y값이 비정상입니다" ("the instance field's
+EnterPosition Y value is invalid"), and the same for Z, when a coordinate is
+bad. The 2016 PDB has no instance dungeon struct.
 
 `FieldNo` is the key column of the `Field_Table` sheet of the same 1784
 source, whose client copy is [fieldinfo.bss](../bss/fieldinfo_bss.md). The sheet

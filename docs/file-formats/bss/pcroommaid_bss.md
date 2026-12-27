@@ -567,12 +567,12 @@ the key changed.
 
 ## Field Names
 
-The `Maid_Table` sheet of a private server's `DataSheets.bexcel` on client
-1784 has a `PcRoomType` column, `1` on `18964` to `18967` and `0` on its
-other 17 rows; the file on client 1784 lists exactly those four keys. The
-sheet names the key column `CharacterKey`, hence `character_key`. No sheet
-of that workbook is named after the file; its only PC room maid data is
-the `PcRoomType` column.
+The `Maid_Table` sheet of the version 1784 server datasheets has a
+`PcRoomType` column, `1` on `18964` to `18967` and `0` on its other 17 rows;
+the file on client 1784 lists exactly those four keys. The sheet names the
+key column `CharacterKey`, hence `character_key`. No sheet of that workbook
+is named after the file; its only PC room maid data is the `PcRoomType`
+column.
 
 ## Notes
 
@@ -583,15 +583,15 @@ the `PcRoomType` column.
   file lists them in the order `maidoffset.dbss` lists the rows.
 - Clients 1230, 1485, 1784 and 2107 hold the 12-byte file with `18967` to
   `18964`; clients 2519, 3002, 3251 and 3474 hold the 20-byte file with
-  `18977` to `18974` added in front. Client 794 has no file. The private
+  `18977` to `18974` added in front. Client 794 has no file. A private
   server's own compiled `pcroommaid.bss` (client 1784) is the same 12 bytes
   as the client file.
 - The client Lua of the maid list (`panel_window_maidlist_all`) shows a PC
   room button when `_ContentsGroup_KR_Transfer` is on and
   `ToClient_isShowRegistPcRoomMaidButton()` returns true, and the button
   calls `ToClient_RegistPcRoomMaid()`. With the same content group the maid
-  list opens in a premium PC room (`isPremiumPcRoom()`) even when the
-  player has no maids. The client 1784 server dump has the request
+  list opens in a premium PC room (`isPremiumPcRoom()`) even when the player
+  has no maids. The version 1784 server code has the request
   `eTrRegistPcRoomMaidReq` and `gm::PlayerActor::registPcRoomMaid`. No
   client Lua reads the keys directly.
 

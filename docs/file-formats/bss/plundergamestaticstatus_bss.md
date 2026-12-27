@@ -537,7 +537,7 @@ The value alone, with no magic, string table or trailer.
 ## Field Names
 
 The game code of client 1784 reads eight bytes in one read. The
-`PlunderGameOption_Table` sheet of a private server on client 1784 has the
+`PlunderGameOption_Table` sheet of the version 1784 server datasheets has the
 columns `VoteCount`, `TotalConsumedTax`, `DefenceTaxRate`, `GameReadyHour` and
 five more, and none of them is tied to the value.
 

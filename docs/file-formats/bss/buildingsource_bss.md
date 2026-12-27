@@ -637,8 +637,8 @@ kit's item key, so the field is `item_key`; `RepairItemKey`,
 
 | Source                                          | Rows | Matches                                                                            |
 | ----------------------------------------------- | ---- | ---------------------------------------------------------------------------------- |
-| Private server `DataSheets.bexcel`, client 1784 | 37   | 37 of 37 client 1784 rows in every column; client 1784's file is byte for byte the private server's compiled `buildingsource.bss`. Client 3474 holds all 37 keys, with the same `BuildTime` and `WorkAniType` on 37 and the same `RepairTime` on 36 |
-| Private server `BuildingSource_Table`, client 519 | 12 | `44294`, `56005`, `56006`, `56010`, `56011`, `56039`, `56060`, `56061`, `56070`, `56071`, `56073` and `56118`: `BuildTime`, `WorkAniType` and `RepairTime` as in the client 1784 file on all 12; one `RepairItemKey` and `RepairItemCount` per row, the last of the client 1784 lists, and no `RepairPercent` column |
+| Server datasheets, version 1784 | 37   | 37 of 37 client 1784 rows in every column; client 1784's file is byte for byte a private server's compiled `buildingsource.bss`. Client 3474 holds all 37 keys, with the same `BuildTime` and `WorkAniType` on 37 and the same `RepairTime` on 36 |
+| Server emulator `BuildingSource_Table`, version 519 | 12 | `44294`, `56005`, `56006`, `56010`, `56011`, `56039`, `56060`, `56061`, `56070`, `56071`, `56073` and `56118`: `BuildTime`, `WorkAniType` and `RepairTime` as in the client 1784 file on all 12; one `RepairItemKey` and `RepairItemCount` per row, the last of the client 1784 lists, and no `RepairPercent` column |
 
 On client 3474 the repair lists of the 37 shared keys differ from the
 sheet: each holds one item at `10000` (see Purpose). `56775`, `[Guild]

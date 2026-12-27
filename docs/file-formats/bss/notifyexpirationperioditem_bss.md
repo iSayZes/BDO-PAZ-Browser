@@ -541,14 +541,13 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names follow the `Notice_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`datasheet_itemdatatable_cash.xlsm`: columns `ItemKey`,
-`ExpirationPeriodNotify` and `ContentsGroupKey`, 187 rows. All 153 rows of
-the client 1784 file have their key in the sheet (153 of 153), and the
-sheet's `ExpirationPeriodNotify` is `1440` on every row, as in the file.
-`ContentsGroupKey` is not in the file; the xlsm's `#아이템 명` column (the
-Korean item name) is not compiled.
+The names follow the `Notice_Table` sheet of the version 1784 server
+datasheets, also in that server's `datasheet_itemdatatable_cash.xlsm`:
+columns `ItemKey`, `ExpirationPeriodNotify` and `ContentsGroupKey`, 187
+rows. All 153 rows of the client 1784 file have their key in the sheet (153
+of 153), and the sheet's `ExpirationPeriodNotify` is `1440` on every row, as
+in the file. `ContentsGroupKey` is not in the file; the xlsm's `#아이템 명`
+column (the Korean item name) is not compiled.
 
 ## Notes
 

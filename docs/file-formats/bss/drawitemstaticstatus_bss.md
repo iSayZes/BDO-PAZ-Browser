@@ -565,9 +565,9 @@ with `item_count` `5000`; every other prize of the four clients has
 
 ## Field Names
 
-The file is not in the archives of client 1784, and no sheet of a private
-server's `DataSheets.bexcel` on that client has `Draw` in its name. The
-names follow the draw wrapper getters of the client Lua (client 3482,
+The file is not in the archives of client 1784, and no sheet of the version
+1784 server datasheets has `Draw` in its name. The names follow the draw
+wrapper getters of the client Lua (client 3482,
 `panel_event_ticketshop_all_1` and `_2`):
 
 - `getItemkey()` and `getItemCount()` fill the prize slot; the prize varies

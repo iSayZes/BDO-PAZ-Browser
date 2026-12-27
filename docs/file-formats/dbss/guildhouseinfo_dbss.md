@@ -625,12 +625,12 @@ The count is a u64, so the rows and every `data_offset` start 4 bytes later.
 
 ## Field Names
 
-The `GuildHouseInfo` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `CharacterKey`, `AffiliatedTown`, `ParentNode`
-and `CraftList` (`1601:2, 1610:1, 2:5, 50001:3`). The 2016
-`gc::GuildHouseInfoStaticStatus` holds `_affiliatedTownKey`,
-`_parentNodeKey`, `_houseCraftList` (`gc::HouseInfoCraft`: `_receipeKey`,
-`_level`) and `_key`, in the file's order.
+The `GuildHouseInfo` sheet of the version 1784 server datasheets has the
+columns `CharacterKey`, `AffiliatedTown`, `ParentNode` and `CraftList`
+(`1601:2, 1610:1, 2:5, 50001:3`). The 2016 `gc::GuildHouseInfoStaticStatus`
+holds `_affiliatedTownKey`, `_parentNodeKey`, `_houseCraftList`
+(`gc::HouseInfoCraft`: `_receipeKey`, `_level`) and `_key`, in the file's
+order.
 
 | Field           | Column           | Same value (client 1784) |
 | --------------- | ---------------- | ------------------------ |

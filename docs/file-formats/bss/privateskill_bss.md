@@ -588,10 +588,10 @@ set with a high half of `0`.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 has a
-publicskill or privateskill name, and no client Lua on client 3482 names
-either file; the `binary/` folder of that private server holds both files
-in the same layouts. The names come from the matching `skill.dbss` and
+No sheet of the version 1784 server datasheets has a publicskill or
+privateskill name, and no client Lua on client 3482 names either file; the
+`binary/` folder of a private server on client 1784 holds both files in the
+same layouts. The names come from the matching `skill.dbss` and
 `skillsimply.dbss` fields on client 3482:
 
 | Field          | Source                                                                              |

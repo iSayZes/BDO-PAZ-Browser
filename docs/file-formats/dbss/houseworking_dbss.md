@@ -606,13 +606,12 @@ The exchange key is a u16, so a work entry is 6 bytes and a row 12
 
 ## Field Names
 
-The `PlantHouseWorking_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `InstallObjectKey`,
-`ExchangeKey` and `UnitProduction`, 17 rows. The 2016
-`gc::HouseWorkingStaticStatus` holds `_key` (u16) and `_availableWorkList`,
-a map of u16 exchange key to `gc::PlantWorking` (`_key`, `_unitProduction`);
-the client file stores the map as `work_count` and its entries, before the
-key.
+The `PlantHouseWorking_Table` sheet of the version 1784 server datasheets
+has the columns `InstallObjectKey`, `ExchangeKey` and `UnitProduction`, 17
+rows. The 2016 `gc::HouseWorkingStaticStatus` holds `_key` (u16) and
+`_availableWorkList`, a map of u16 exchange key to `gc::PlantWorking`
+(`_key`, `_unitProduction`); the client file stores the map as `work_count`
+and its entries, before the key.
 
 | Field              | Column             | Same value (client 1784) | Same value (client 3482) |
 | ------------------ | ------------------ | ------------------------ | ------------------------ |

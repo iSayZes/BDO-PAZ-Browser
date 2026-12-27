@@ -543,12 +543,12 @@ The same record with no `PABR` magic, string table or trailer.
 
 ## Field Names
 
-The names are the four columns of the `Election_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784, in the order of the file. Its row
-holds `61`, `100000000`, `530` and `532`. The game code of client 1784 checks
-each field and names the level and both weapon values in its error texts as
-the sheet does. It calls the Silver `canRegisterMoney`. The level must be 60
-or more and the other three must not be negative.
+The names are the four columns of the `Election_Table` sheet of the version
+1784 server datasheets, in the order of the file. Its row holds `61`,
+`100000000`, `530` and `532`. The game code of client 1784 checks each field
+and names the level and both weapon values in its error texts as the sheet
+does. It calls the Silver `canRegisterMoney`. The level must be 60 or more and
+the other three must not be negative.
 
 The comments of the sheet give the meaning: the level a candidate needs, the
 Silver a registration needs, and the sum of AP and DP. Reaching one of the

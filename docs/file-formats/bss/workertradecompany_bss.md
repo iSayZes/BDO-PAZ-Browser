@@ -579,10 +579,10 @@ The same values with no `PABR` magic, string table or trailer.
 
 ## Field Names
 
-The names are the columns of the `EmployPrice_Table` sheet of a private server on client 1784.
-The sheet has one row, and all 18 columns hold the value of their field on
-client 1784. The meanings are its developer comments. The comment on
-`HorsePrice` calls it the price of the lucky charm (`행운부적`), so the column
+The names are the columns of the `EmployPrice_Table` sheet of the version 1784
+server datasheets. The sheet has one row, and all 18 columns hold the value of
+their field on client 1784. The meanings are its developer comments. The comment
+on `HorsePrice` calls it the price of the lucky charm (`행운부적`), so the column
 kept an older name.
 
 | Field                   | Value (client 1784) |

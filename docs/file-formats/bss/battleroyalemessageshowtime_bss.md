@@ -526,9 +526,9 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names are the columns of the `SHA_DisplayEnding_Table` sheet of a private
-server on client 1784, one row of `3000` and `3000`. The order of the two
-equal values was checked in the game code of client 1784.
+The names are the columns of the `SHA_DisplayEnding_Table` sheet of the
+version 1784 server datasheets, one row of `3000` and `3000`. The order of
+the two equal values was checked in the game code of client 1784.
 
 ## Notes
 

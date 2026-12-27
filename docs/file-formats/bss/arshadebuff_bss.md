@@ -550,11 +550,11 @@ The same rows with no magic, string table or trailer.
 
 ## Field Names
 
-The names are columns of the `ArshaDebuff_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784: `debuffTimer`, `decreaseMaxHp`
-and `decreaseRecoveryHp`. `debuff_timer` matches 3 of 3 rows of the client
-1784 file. The other two columns are `0` on every row, in the sheet and in
-the file. I checked their order in the game code of client 1784.
+The names are columns of the `ArshaDebuff_Table` sheet of the version 1784
+server datasheets: `debuffTimer`, `decreaseMaxHp` and `decreaseRecoveryHp`.
+`debuff_timer` matches 3 of 3 rows of the client 1784 file. The other two
+columns are `0` on every row, in the sheet and in the file. I checked their
+order in the game code of client 1784.
 
 ## Notes
 

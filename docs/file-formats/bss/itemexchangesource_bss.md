@@ -628,7 +628,7 @@ The table has the shape of the [`itemmaingroup.bss` String Table](itemmaingroup_
 
 Layout 1 stores `key`, `key_dup` and both drop keys as u16, so the row head is 4 bytes and the drop keys 4 bytes shorter. Only the Row differs from Layout 2. On client 2717 the keys run up to `65,535`, the u16 limit, and client 2726 has 226 keys above it.
 
-The `ItemExchangeSource` sheet of a private server's `DataSheets.bexcel` on client 1784 has a row for each of the 7,053 keys of client 1784. Read with this layout, `exchange_type`, `product_category`, `luck_drop_key`, `craft_character_key`, `repeat_group_keys`, `daily_working_count` and `first_working_index` match the sheet on all 7,053 rows, `product_time` on 7,051. `product_drop_key` matches `ItemDropID` on 6,890: the 163 misses are all the Gamble rows the file leaves at `0`.
+The `ItemExchangeSource` sheet of the version 1784 server datasheets has a row for each of the 7,053 keys of client 1784. Read with this layout, `exchange_type`, `product_category`, `luck_drop_key`, `craft_character_key`, `repeat_group_keys`, `daily_working_count` and `first_working_index` match the sheet on all 7,053 rows, `product_time` on 7,051. `product_drop_key` matches `ItemDropID` on 6,890: the 163 misses are all the Gamble rows the file leaves at `0`.
 
 ### Row (variable: 188 bytes + materials and lists)
 
@@ -721,7 +721,7 @@ The 2016 enum also has 0 Undefined, 1 Recipe, 2 Disassemble and 7 Improved; no r
 
 The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ItemExchangeSourceStaticStatus` holds `_key` (u16), `_isBlockedNpcWork`, `_itemExchangeType`, three item slots (`_recipeItem`, `_publicNeedItem`, `_privateNeedItem`; each an item key and an i64 count), the material list, `_distintSourceItem`, `_productCategory`, `_productSkillPointExp`, `_productCharacterExp`, `_productTime`, `_usingEndurance`, `_productItemDropKey`, `_npcWorkerDropKeyForLuck`, `_characterKey`, `_icon`, `_description`, `_detailDescription`, `_lifeNpcWorkingCondition` (i32[9]), `_workAniType`, `_dynamicEnchantLevelIndex`, `_itemExchangeRepatGroupKeyList` (u16 list), `_dailyWorkingCount`, `_firstWorkingIndex` and `_contentsGroupKey`. The file stores them in that order.
 
-The `ItemExchangeSource` sheet of a private server's `DataSheets.bexcel` on client 1784 shares 7,193 keys with client 3474:
+The `ItemExchangeSource` sheet of the version 1784 server datasheets shares 7,193 keys with client 3474:
 
 | Field               | Sheet column                                   | Matching keys (client 3474)                                    |
 | ------------------- | ---------------------------------------------- | -------------------------------------------------------------- |

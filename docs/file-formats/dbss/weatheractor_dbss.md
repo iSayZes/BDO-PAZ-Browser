@@ -755,15 +755,14 @@ The row has no `key`. An index row's `offset` points at the row start, and its
 
 ## Field Names
 
-The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::WeatherActorStaticStatus` lists `_key`, `_weatherApplyType`, `_weatherApplyRadius`, `_weatherRainAmount`, `_weatherCloudRate`, `_weatherDamageMax`, `_weatherDamageRadiusMax`, `_weatherDamageRadiusRate`, `_weatherPushPullSpeed`, `_weatherSkillKey` and `_weatherSkillApplyRate` in the order this row stores them from `+0x03`. The server-side `WeatherActor_Table` of a private server on client 519 holds 11 of the 101 actors (the storms, Sandstorm, Vell, Kzarka and the Margoria actors), and on all 11 its columns `Type`, `Radius`, `DamageMax`, `DamageRadius`, `DamageRadiusRate`, `SkillNo` and `SkillApplyRate` equal the fields named after them. Its `RainAmount` and `CloudRate` are the same values in millionths (`800000` for `0.8`), and `PushPullSpeed` is `0` like `push_pull_speed`.
+The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::WeatherActorStaticStatus` lists `_key`, `_weatherApplyType`, `_weatherApplyRadius`, `_weatherRainAmount`, `_weatherCloudRate`, `_weatherDamageMax`, `_weatherDamageRadiusMax`, `_weatherDamageRadiusRate`, `_weatherPushPullSpeed`, `_weatherSkillKey` and `_weatherSkillApplyRate` in the order this row stores them from `+0x03`. The server-side `WeatherActor_Table` of the version 519 server emulator holds 11 of the 101 actors (the storms, Sandstorm, Vell, Kzarka and the Margoria actors), and on all 11 its columns `Type`, `Radius`, `DamageMax`, `DamageRadius`, `DamageRadiusRate`, `SkillNo` and `SkillApplyRate` equal the fields named after them. Its `RainAmount` and `CloudRate` are the same values in millionths (`800000` for `0.8`), and `PushPullSpeed` is `0` like `push_pull_speed`.
 
 `wave_scale`, `weather_color_table`, `time`, `inter_weather_color_table`,
 `inter_time` and `is_client` follow the columns `WaveScale`,
 `WeatherColorTable`, `Time`, `InterWeatherColorTable`, `InterTime` and
-`isClient` of the `WeatherActor_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784. The 84 rows of the client 1784 file
-match the sheet on all six columns. The game code of client 1784
-reads them in this order.
+`isClient` of the `WeatherActor_Table` sheet of the version 1784 server
+datasheets. The 84 rows of the client 1784 file match the sheet on all six
+columns. The game code of client 1784 reads them in this order.
 
 `is_linked` is my name, no source has one. The sheet loader leaves the byte `0`, and
 a later step sets it to `1` once it has found the character and the skill. The

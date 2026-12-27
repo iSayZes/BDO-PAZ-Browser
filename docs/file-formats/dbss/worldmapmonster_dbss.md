@@ -640,8 +640,9 @@ the file holds 127 records.
 `fever_quests` is the `FeverQuestGroup` column of the `WorldmapMonster` sheet:
 the client splits it into quest group and quest number pairs and looks each
 one up as a quest (checked in the game code of client 1784). The column is
-empty on every row of a private server's `WorldmapMonster` on client 1784, and
-the count is `0` on every record of the clients Layouts 1 and 2 read.
+empty on every row of the `WorldmapMonster` sheet of the version 1784 server
+datasheets, and the count is `0` on every record of the clients Layouts 1 and
+2 read.
 
 ## Notes
 

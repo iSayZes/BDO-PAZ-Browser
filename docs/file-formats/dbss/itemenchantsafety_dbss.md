@@ -557,10 +557,10 @@ file order.
 
 ## Gear Types
 
-The developer comment on the `Type` column of the `Enchant_Safetymode`
-sheet (a private server's `datasheet_enchantdatatable_new.xlsm`, client
-1784) names types `0` to `4`. Type `5` came between clients 3002 and 3251:
-clients 3251 and 3474 have it, 3002 and older do not.
+The developer comment on the `Type` column of the `Enchant_Safetymode` sheet
+(the version 1784 server workbook `datasheet_enchantdatatable_new.xlsm`)
+names types `0` to `4`. Type `5` came between clients 3002 and 3251: clients
+3251 and 3474 have it, 3002 and older do not.
 
 | Type | Gear (sheet comment)                                                                      | Levels (client 3474) | `stack` | `caution_stack` | `caution_rate` |
 | ---- | ----------------------------------------------------------------------------------------- | -------------------- | ------- | --------------- | -------------- |
@@ -576,12 +576,12 @@ On client 1784 types `0` and `1` read `0` to `17`, `caution_stack` `50` and
 
 ## Field Names
 
-The `Enchant_Safetymode` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Type`, `Min`, `Max`, `Stack`, `CautionStack`
-and `CautionRate`, and its 5 rows match the client 1784 file on all 5 types
-and every column. The developer comments on the sheet's header cells
-(`datasheet_enchantdatatable_new.xlsm`, dated 2019-08-22 for the two
-caution columns) say:
+The `Enchant_Safetymode` sheet of the version 1784 server datasheets has the
+columns `Type`, `Min`, `Max`, `Stack`, `CautionStack` and `CautionRate`, and
+its 5 rows match the client 1784 file on all 5 types and every column. The
+developer comments on the sheet's header cells
+(`datasheet_enchantdatatable_new.xlsm`, dated 2019-08-22 for the two caution
+columns) say:
 
 | Column         | Comment (translated)                                                                                          |
 | -------------- | ------------------------------------------------------------------------------------------------------------- |

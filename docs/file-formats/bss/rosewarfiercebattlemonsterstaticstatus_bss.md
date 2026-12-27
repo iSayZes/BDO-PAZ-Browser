@@ -583,9 +583,9 @@ Keys `8` to `10` repeat the skills of `5` to `7`, and `18` to `20` those of
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it; the names come from the
-client Lua and the companion tables:
+The Rose War is newer than client 1784, so no sheet of the version 1784
+server datasheets covers it; the names come from the client Lua and the
+companion tables:
 
 - `fierce_battle_key`: the Lua reads a sanctum with
   `ToClient_GetRoseWarFierceBattleObjectInfoWrapper(fierceBattleKey)` and

@@ -552,13 +552,12 @@ Client 3561 widened `character_key`, a character key, to a u32.
 
 ## Field Names
 
-The `MajorSiegeLiberationObjectPoint` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `CharacterKey` and
-`MajorSiegeObjectPoint`, and its 25 rows match the 25 rows of the
-client 1784 file by key and value (25 of 25). `object_point` is
-`MajorSiegeObjectPoint`; the sheet's `#CharacterKeyName` note column
-names the keys `[길드] 점령전 바리케이드` ([Guild] Conquest War
-barricade) and the other Conquest War buildings.
+The `MajorSiegeLiberationObjectPoint` sheet of the version 1784 server
+datasheets has the columns `CharacterKey` and `MajorSiegeObjectPoint`, and
+its 25 rows match the 25 rows of the client 1784 file by key and value (25
+of 25). `object_point` is `MajorSiegeObjectPoint`; the sheet's
+`#CharacterKeyName` note column names the keys `[길드] 점령전 바리케이드` ([Guild]
+Conquest War barricade) and the other Conquest War buildings.
 
 ## Notes
 

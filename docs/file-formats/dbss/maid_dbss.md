@@ -693,15 +693,14 @@ window's horse portraits; every one of them is in the client 3474 PAZ.
 
 ## Field Names
 
-The `Maid_Table` sheet of a private server's `DataSheets.bexcel` on client
-1784 has the columns `CharacterKey`, `CoolTime`, `IsAbleInWareHouse`,
-`IsAbleOutWareHouse`, `IsAbleSubmitMarket`, `IsAbleBuyMarket`,
-`IsAbleRepair`, `PcRoomType`, `IsMaidChief`, `IsMaidChiefMarket`,
-`MaxActionIndex`, `Skill_0` and `Skill_1`, and four `IsAble*CoolTime`
-columns. The `MaidFormList_Table` sheet has `CharacterKey`, `ActionIndex`
-and `IconImageFile1`, one row per form. Matched by value over the 21 keys
-both hold, on clients 1784 (21 of 21 rows) and 3474 (21 of 27 rows; the
-sheet lacks `18972` to `18977`):
+The `Maid_Table` sheet of the version 1784 server datasheets has the columns
+`CharacterKey`, `CoolTime`, `IsAbleInWareHouse`, `IsAbleOutWareHouse`,
+`IsAbleSubmitMarket`, `IsAbleBuyMarket`, `IsAbleRepair`, `PcRoomType`,
+`IsMaidChief`, `IsMaidChiefMarket`, `MaxActionIndex`, `Skill_0` and
+`Skill_1`, and four `IsAble*CoolTime` columns. The `MaidFormList_Table`
+sheet has `CharacterKey`, `ActionIndex` and `IconImageFile1`, one row per
+form. Matched by value over the 21 keys both hold, on clients 1784 (21 of 21
+rows) and 3474 (21 of 27 rows; the sheet lacks `18972` to `18977`):
 
 | Field                   | Column               | Rows matching |
 | ----------------------- | -------------------- | ------------- |
@@ -719,20 +718,19 @@ sheet lacks `18972` to `18977`):
 | `is_maid_chief`         | `IsMaidChief`        | 21 of 21      |
 | `is_maid_chief_market`  | `IsMaidChiefMarket`  | 21 of 21      |
 
-The client 1784 server dump has the loader of `Maid_Table` (VA
-`0x140866390`). It reads `CharacterKey` with `ReadCellInt` and keeps the
-low u16, then `MaxActionIndex` (`ReadColumnInt32B`), `CoolTime`
+The version 1784 server code has the loader of `Maid_Table` (VA
+`0x140866390`). It reads `CharacterKey` with `ReadCellInt` and keeps the low
+u16, then `MaxActionIndex` (`ReadColumnInt32B`), `CoolTime`
 (`ReadColumnTime`, 8 bytes), the six bools `IsAbleInWareHouse` to
 `PcRoomType`, `Skill_0` and `Skill_1` (a `Skill_%d` loop with
 `ReadColumnInt`, the cell optional), then `IsMaidChief` and
-`IsMaidChiefMarket`. The file holds the fields in that order, with the
-forms between the skills and the head maid flags. `max_action_index`,
+`IsMaidChiefMarket`. The file holds the fields in that order, with the forms
+between the skills and the head maid flags. `max_action_index`,
 `is_able_repair`, `skill_0` and `skill_1` match only as zeros, so their
 names rest on that read order. The four `IsAble*CoolTime` columns are not
 read and have no bytes in the file. The `MaidFormList_Table` loader (VA
-`0x140866ea0`) reads `ActionIndex` with `ReadColumnInt` and
-`IconImageFile1` with `ReadColumnWString`. The 2016 client's debug symbols
-have no maid type.
+`0x140866ea0`) reads `ActionIndex` with `ReadColumnInt` and `IconImageFile1`
+with `ReadColumnWString`. The 2016 client's debug symbols have no maid type.
 
 ## Notes
 
@@ -741,7 +739,7 @@ have no maid type.
   Client 2107 adds `18972` and `18973`, client 2519 `18974` to `18977`.
   Clients 794 and 1230 have no `maid.dbss`; they ship a `maid.bss`
   (`gamecommondata/binary/en/maid.bss` on client 794), which has no doc.
-- The private server's own compiled `maid.dbss` and `maidoffset.dbss`
+- A private server's own compiled `maid.dbss` and `maidoffset.dbss`
   (client 1784) are the same bytes as the client files.
 - `18974` to `18977` are the bytes of `18964` to `18967` with only the key
   changed, as [`pcroommaid.bss`](../bss/pcroommaid_bss.md) notes.
@@ -757,12 +755,12 @@ have no maid type.
 
 ### What the Skills and the Action Index Hold
 
-`skill_0`, `skill_1`, `max_action_index` and every form's `action_index`
-are `0` on all rows of every client checked. The client 1784 server
-loader stores a set `Skill_N` cell as `(value << 16) | 1` in a 4-byte
-slot, so a set skill would read as an odd u32 here; with no set cell in
-any sheet row or file, neither that encoding in the client file nor what
-the skill numbers point at can be confirmed.
+`skill_0`, `skill_1`, `max_action_index` and every form's `action_index` are
+`0` on all rows of every client checked. The version 1784 server loader
+stores a set `Skill_N` cell as `(value << 16) | 1` in a 4-byte slot, so a
+set skill would read as an odd u32 here; with no set cell in any sheet row
+or file, neither that encoding in the client file nor what the skill numbers
+point at can be confirmed.
 
 ### What the Form Icons Are For
 

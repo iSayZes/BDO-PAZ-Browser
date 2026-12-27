@@ -554,20 +554,21 @@ Within each section, skills of the same `skill_type` form a tier group (e.g., al
 
 ## Field Names
 
-The client 1784 private server loads `Pet_EquipSkill_Table` and `Pet_BaseSkill_Table` into one 24-byte entry per
-record: `Index` (`equip_skill_id`) at `+0x00`, `GroupNo` (`skill_type`) at
-`+0x04`, a runtime skill pointer at `+0x08` and a `gc::SkillKey` at `+0x10`.
-The loader (VA `0x14086beaf` to `0x14086bebc`, and `0x14086c434` for the base skills) writes the key as `(SkillNo << 16) | 1`, so its low u16
-is the skill level (always `1`) and its high u16 the sheet's `SkillNo`. The
-2016 client's `gc::SkillKey` is one `unsigned int _value` whose `getLevel()`
-reads the low u16 and `getSkillNo()` the high u16, which places
-`skill_level` at `+0x08` and `skill_no` at `+0x0A`. The server has no reader
-for this file; the record is that entry in loader order without the pointer
-and the padding. After loading, it looks up every key in the skill table and
-logs "펫 착용 스킬에 알수 없는 스킬(%#)의 데이터가 있습니다!" ("pet equip
-skill has data for an unknown skill (%#)!") for a missing one.
-`petequipskill.bss` and `fairyequipskill.bss` share the entry, the loader
-shape and the per-entry checks.
+The version 1784 server code loads `Pet_EquipSkill_Table` and
+`Pet_BaseSkill_Table` into one 24-byte entry per record: `Index`
+(`equip_skill_id`) at `+0x00`, `GroupNo` (`skill_type`) at `+0x04`, a runtime
+skill pointer at `+0x08` and a `gc::SkillKey` at `+0x10`. The loader (VA
+`0x14086beaf` to `0x14086bebc`, and `0x14086c434` for the base skills) writes
+the key as `(SkillNo << 16) | 1`, so its low u16 is the skill level (always `1`)
+and its high u16 the sheet's `SkillNo`. The 2016 client's `gc::SkillKey` is one
+`unsigned int _value` whose `getLevel()` reads the low u16 and `getSkillNo()`
+the high u16, which places `skill_level` at `+0x08` and `skill_no` at `+0x0A`.
+The server has no reader for this file; the record is that entry in loader order
+without the pointer and the padding. After loading, it looks up every key in the
+skill table and logs "펫 착용 스킬에 알수 없는 스킬(%#)의 데이터가 있습니다!" ("pet equip skill has
+data for an unknown skill (%#)!") for a missing one. `petequipskill.bss` and
+`fairyequipskill.bss` share the entry, the loader shape and the per-entry
+checks.
 
 The client 1784 build's own file matches `Pet_EquipSkill_Table` on all
 43 equip records and `Pet_BaseSkill_Table` on all 60 base records (Index,

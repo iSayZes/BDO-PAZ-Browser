@@ -647,21 +647,20 @@ Four revival values, before the Conquest War fields.
 
 ## Field Names
 
-The `SiegeOption` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has 24 columns and one row. Twelve of them are the twelve
-fields of the client 1784 file, in sheet order and with the sheet's
-values (12 of 12): `SiegeRevivalTime`, `SiegeDeathRevivalTime`,
-`SiegeRecoveryRevivalTime`, `MajorSiegeRecoveryRevivalTime`,
-`SiegeResourceRevivalTime`, `MajorSiegeLiberationFortressPoint`,
-`MajorSiegeLiberationKillPoint`, `MajorSiegeLiberationDeathPoint`,
-`MajorSiegeLiberationRewardTime`, `MajorSiegeEnterClothesItemKey`,
-`SiegeFortressShortDistanceRevival` and `SiegeShortDistanceRevivalAvoid`.
-The other twelve (`SiegeStartDistanceTeleport`, the
-`majorSiegeAttackGuildReward*` columns, `SiegeMaxResource`,
-`SiegeKeepCount1` to `5` and `CastellanImpossibleMinorSiege`) are not in
-this file.
+The `SiegeOption` sheet of the version 1784 server datasheets has 24 columns
+and one row. Twelve of them are the twelve fields of the client 1784 file,
+in sheet order and with the sheet's values (12 of 12): `SiegeRevivalTime`,
+`SiegeDeathRevivalTime`, `SiegeRecoveryRevivalTime`,
+`MajorSiegeRecoveryRevivalTime`, `SiegeResourceRevivalTime`,
+`MajorSiegeLiberationFortressPoint`, `MajorSiegeLiberationKillPoint`,
+`MajorSiegeLiberationDeathPoint`, `MajorSiegeLiberationRewardTime`,
+`MajorSiegeEnterClothesItemKey`, `SiegeFortressShortDistanceRevival` and
+`SiegeShortDistanceRevivalAvoid`. The other twelve
+(`SiegeStartDistanceTeleport`, the `majorSiegeAttackGuildReward*` columns,
+`SiegeMaxResource`, `SiegeKeepCount1` to `5` and
+`CastellanImpossibleMinorSiege`) are not in this file.
 
-That server's dump (client 1784) has check messages for the struct
+The version 1784 server code (client 1784) has check messages for the struct
 members `SiegeOptionStaticStatus _respawnTimePerMinute`,
 `_respawnTimePerDeathCount`, `_respawnTimePerHealingTower`,
 `_respawnTimePerHealingTowerMajor`, `_respawnResourcePerCost`,

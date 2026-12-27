@@ -534,7 +534,7 @@ The PABR string table, here with no strings.
 
 ## Entries
 
-The entries on client 3473, in file order. The use column follows the developer comments of the private server's sheet (see Field Names).
+The entries on client 3473, in file order. The use column follows the developer comments of the version 1784 server sheet (see Field Names).
 
 | Key | Max Level | Use | Referenced by |
 | --: | --------: | --- | ------------- |
@@ -550,6 +550,6 @@ The entries on client 3473, in file order. The use column follows the developer 
 
 ## Field Names
 
-The names follow the 2016 `gc::PlantUpgradeParamStaticStatus` (`_key`, `_param` as `int[6]`, `_maxLevel` as a short) and the `PlantUpgradeParam_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 (columns `Index`, `Level0` to `Level5`). The sheet's four `Index` values are the file's four keys. Its note column `#참고용 Count` holds `5`, `5`, `0`, `0`, equal to `max_level` on all four entries, and the 2016 member order places `_maxLevel` after the key. The six `_param` values (`Level0` to `Level5`, 40 to 90 warehouse slots for key 1) have no bytes in the client file.
+The names follow the 2016 `gc::PlantUpgradeParamStaticStatus` (`_key`, `_param` as `int[6]`, `_maxLevel` as a short) and the `PlantUpgradeParam_Table` sheet of the version 1784 server datasheets (columns `Index`, `Level0` to `Level5`). The sheet's four `Index` values are the file's four keys. Its note column `#참고용 Count` holds `5`, `5`, `0`, `0`, equal to `max_level` on all four entries, and the 2016 member order places `_maxLevel` after the key. The six `_param` values (`Level0` to `Level5`, 40 to 90 warehouse slots for key 1) have no bytes in the client file.
 
 The client Lua enums in `global_define_cpp_enum.luac` name the two level types of each user: `CppEnums.PlantTownLevelType` (`ePlantTownLevelType_Warehouse` `0`, `ePlantTownLevelType_WorkerCapacity` `1`) for the town keys 1 and 2, and `CppEnums.PlantZoneLevelType` (`ePlantZoneLevelType_GeneralEfficiency` `0`, `ePlantZoneLevelType_LuckEfficiency` `1`) for the zone keys 101 and 201.

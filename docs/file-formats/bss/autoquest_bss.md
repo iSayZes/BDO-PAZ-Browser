@@ -576,7 +576,7 @@ the same quests and types:
 ## Notes
 
 - `quest_chain_id`, `quest_id` and `type` equal the `AutoQuest_Table` sheet
-  of a private server on client 1784 on all 193 rows.
+  of the version 1784 server datasheets on all 193 rows.
 - Client 531 keeps the file in `gamecommondata/binary/en/`, and clients 837
   to 1102 ship only its `#na#` copy.
 

@@ -565,12 +565,12 @@ points at the row with its key.
 
 ## Field Names
 
-The `Emoticon_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `key`, `name`, `RowCol`, `count`, `filepath`,
-`sequenceFilePath`, `keyWord` and `group`, 16 rows. Every column matches
-the file by value on the 16 shared keys, on client 1784 (16 rows) and on
-client 3482 (87 rows). `RowCol` holds both grid sizes as `5,5`; row and
-column order follows the column name.
+The `Emoticon_Table` sheet of the version 1784 server datasheets has the
+columns `key`, `name`, `RowCol`, `count`, `filepath`, `sequenceFilePath`,
+`keyWord` and `group`, 16 rows. Every column matches the file by value on
+the 16 shared keys, on client 1784 (16 rows) and on client 3482 (87 rows).
+`RowCol` holds both grid sizes as `5,5`; row and column order follows the
+column name.
 
 | Field                     | Column             | Same value (client 1784) | Same value (client 3482) |
 | ------------------------- | ------------------ | ------------------------ | ------------------------ |

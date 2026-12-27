@@ -542,14 +542,13 @@ A list of item IDs after the rows.
 
 ## Field Names
 
-The Magnus is newer than client 1784: the file is not in its archives and
-no sheet of a private server's `DataSheets.bexcel` on that client has
-`Abyss` in its name. Both fields are named by what they resolve to. Every
-`region_key` has a LOC type 17 name and is a town with a storage
-(Heidel, Calpheon City, Altinova, Grána, Duvencrune, O'draxxia, Eilton,
-Nampo's Moodle Village and more on client 3482). Every `knowledge_key` has
-a LOC type 34 name: eleven Abyssal Vein entries, one per area, and
-`11358` The Magnus.
+The Magnus is newer than client 1784: the file is not in its archives and no
+sheet of the version 1784 server datasheets has `Abyss` in its name. Both
+fields are named by what they resolve to. Every `region_key` has a LOC type
+17 name and is a town with a storage (Heidel, Calpheon City, Altinova,
+Grána, Duvencrune, O'draxxia, Eilton, Nampo's Moodle Village and more on
+client 3482). Every `knowledge_key` has a LOC type 34 name: eleven Abyssal
+Vein entries, one per area, and `11358` The Magnus.
 
 ## Notes
 

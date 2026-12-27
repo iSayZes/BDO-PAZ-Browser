@@ -574,11 +574,11 @@ client 3482 adds the four type `4` skills `62845` to `62848`.
 
 ## Field Names
 
-The `SiegeAngerSkill` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `SkillNo`, `ResourcePoint`, `SkillType` and
-`ResourceType`, and its 11 rows match the 11 rows of the client 1784 file
-in order and value (11 of 11). That server's dump (client 1784) names the
-members `SiegeAngerSkillStaticStatus _skillNo`, `_resourcePoint`,
+The `SiegeAngerSkill` sheet of the version 1784 server datasheets has the
+columns `SkillNo`, `ResourcePoint`, `SkillType` and `ResourceType`, and its
+11 rows match the 11 rows of the client 1784 file in order and value (11 of
+11). The version 1784 server code (client 1784) names the members
+`SiegeAngerSkillStaticStatus _skillNo`, `_resourcePoint`,
 `_siegeAngerSkillType` and `_siegeSkillResourceType`; the field names are
 these members.
 

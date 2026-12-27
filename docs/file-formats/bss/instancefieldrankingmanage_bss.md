@@ -554,15 +554,15 @@ shows the values as UTC.
 
 ## Field Names
 
-The names follow the `InstanceRankingManage` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (`RankingIdx`, `InstanceType`,
-`RankingName`, `StartDateRank`, `EndDateRank`). On the 12 keys the sheet
-shares with client 1784, `instance_type` and `ranking_name` equal the
-sheet on every row and both times equal it read in Korean time; on client
-3482 the same 12 keys equal it read as UTC. The developer notes of the
-sheet's `.xlsm` copy (`#Desc`) name ranking `1` and `2` "테스트용 그믐달
-그랑프리 시즌 1 / 2" (test Old Moon Grand Prix season 1 and 2) and `3` to
-`12` the season 1 of one service each (`7`: NA/EU).
+The names follow the `InstanceRankingManage` sheet of the version 1784
+server datasheets (`RankingIdx`, `InstanceType`, `RankingName`,
+`StartDateRank`, `EndDateRank`). On the 12 keys the sheet shares with client
+1784, `instance_type` and `ranking_name` equal the sheet on every row and
+both times equal it read in Korean time; on client 3482 the same 12 keys
+equal it read as UTC. The developer notes of the sheet's `.xlsm` copy
+(`#Desc`) name ranking `1` and `2` "테스트용 그믐달 그랑프리 시즌 1 / 2" (test Old Moon
+Grand Prix season 1 and 2) and `3` to `12` the season 1 of one service each
+(`7`: NA/EU).
 
 ## Notes
 

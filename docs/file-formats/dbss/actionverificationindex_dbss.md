@@ -8,7 +8,7 @@ records, class types `52`, `53`, `55`, `58`, `60`, `61`, `63`, `65`, `69`,
 `71`, `81` and `87`, which LOC type 21 names Jordine, Peony, Ahon Kirus,
 Povios, Syaki, Sanmyoung, Nelydormin, Elgriffin, Orwen, `[PH] 12`, `[PH] 22`
 and `[PH] 28`. The source sheets (see Field Names) also give each class type
-a list of action names with an index; every list is empty in the client 1784
+a list of action names with an index; every list is empty in the version 1784 server
 sheets, and the client 1784 and 3474 files hold no list data past the class
 type. Companion `actionverificationindexoffset.dbss` lists where every record
 sits.
@@ -574,12 +574,12 @@ that each record's `key_prefix` and `class_type` equal the offset row's key.
 
 ## Field Names
 
-The names follow the `VerificationClassType` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
+The names follow the `VerificationClassType` sheet of the version 1784
+server datasheets, also in that server's
 `DataSheet_VerificationDataTable_Shadow.xlsm`. The sheet has the columns
-`Index` (`1` to `12`, in ascending class type order) and `ClassType`. Its
-12 class types are the 12 keys of the client 1784 file and of the live
-file (12 of 12, client 3474). The file stores no `Index`.
+`Index` (`1` to `12`, in ascending class type order) and `ClassType`. Its 12
+class types are the 12 keys of the client 1784 file and of the live file (12
+of 12, client 3474). The file stores no `Index`.
 
 The same workbook has one sheet per class type, named after it (`52` to
 `87`), each with the columns `ClassType`, `Index` and `ActionName` and no
@@ -589,22 +589,23 @@ rows, and the `ActionVerification_Table` sheet (`CharacterKey`,
 Its character keys `65002` and up are the same heroes in LOC type 6
 (`65002` Jordine, `65003` Peony).
 
-The client 1784 server dump of the same private server names the type
+The version 1784 server code names the type
 `gc::ActionVerificationIndexStaticStatus` and keeps the records in a
-`StaticStatusManager` keyed by `gc::ClassType` (RTTI). Its loader reads
-the `ClassType` column of `VerificationClassType` as text, opens the sheet
-of that name, and takes the class type from the sheet name. From each row
-of that sheet it reads `ClassType` and `Index` as ints and hashes
-`ActionName` to a u32, and adds `ActionName` hash -> `Index` to a map in
-the record. A check after each row logs an error for an `Index` of `0` or
-less or a class type of `101` or more. The record is 80 bytes in memory: an
-8-byte field the loader sets to `0`, the action map and the class type as
-one byte. A second check walks the class type list, binary-searching each
-class type in the manager's map sorted by `class_type XOR 0xDEADBEEF`, and
-logs an error for a missing one.
+`StaticStatusManager` keyed by `gc::ClassType` (RTTI). Its loader reads the
+`ClassType` column of `VerificationClassType` as text, opens the sheet of
+that name, and takes the class type from the sheet name. From each row of
+that sheet it reads `ClassType` and `Index` as ints and hashes `ActionName`
+to a u32, and adds `ActionName` hash -> `Index` to a map in the record. A
+check after each row logs an error for an `Index` of `0` or less or a class
+type of `101` or more. The record is 80 bytes in memory: an 8-byte field the
+loader sets to `0`, the action map and the class type as one byte. A second
+check walks the class type list, binary-searching each class type in the
+manager's map sorted by `class_type XOR 0xDEADBEEF`, and logs an error for a
+missing one.
 
-The 2016 PDB has no action verification type, the client 519 tables have no
-such table, and no client Lua file (client 3474) names it.
+The 2016 PDB has no action verification type, the version 519 server
+emulator's tables have no such table, and no client Lua file (client 3474)
+names it.
 
 ## Notes
 

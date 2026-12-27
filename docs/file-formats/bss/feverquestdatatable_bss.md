@@ -545,13 +545,13 @@ quest order, chain first.
 
 ## Field Names
 
-The `FeverQuest` sheet of a private server's `DataSheets.bexcel` on client
-1784 has three columns: `QuestGroup` (`quest_chain_id`, the name the other
-quest tables use), `QuestID` (`quest_id`) and `ConsumptionFeverPoint`
+The `FeverQuest` sheet of the version 1784 server datasheets has three
+columns: `QuestGroup` (`quest_chain_id`, the name the other quest tables
+use), `QuestID` (`quest_id`) and `ConsumptionFeverPoint`
 (`consumption_fever_point`). Its 18 rows match the client 1784 file in all
-18 rows, in order. The client 3474 file keeps the first 11 of them (chain
-9026) with the same values. The server executable of that private server
-names the record type `FeverQuestStaticStatus` and its manager
+18 rows, in order. The client 3474 file keeps the first 11 of them
+(chain 9026) with the same values. The version 1784 server code names the record
+type `FeverQuestStaticStatus` and its manager
 `FeverQuestStaticStatusManager`, which links each row to a quest by
 `QuestNo`. The 2016 PDB has no `Fever` symbol.
 

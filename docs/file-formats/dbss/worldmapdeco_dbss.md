@@ -600,16 +600,15 @@ here, and `data_size` counts the key.
 ## Field Names
 
 The names are those of the `.bss` form. The `WorlmapDeco_Table` sheet (sic)
-of a private server's `DataSheets.bexcel` on client 1784 has the columns
-`Index`, `WorldMapObjectFile`, `LocationX`, `LocationY`, `LocationZ`,
-`Rotation` and `Scale`. On client 1784 490 of 491 rows equal it in every
-column. Row `403` has the text `s` as `Rotation` in the sheet and `0` in the
-file.
+of the version 1784 server datasheets has the columns `Index`,
+`WorldMapObjectFile`, `LocationX`, `LocationY`, `LocationZ`, `Rotation` and
+`Scale`. On client 1784 490 of 491 rows equal it in every column. Row `403`
+has the text `s` as `Rotation` in the sheet and `0` in the file.
 
 ## Open Questions
 
 ### Trailing U16
 
 `unknown_world_map_object_file_14` came in between clients 2134 and 2138 and
-has no column in the client 1784 sheet. It is the open question of the
+has no column in the version 1784 server sheet. It is the open question of the
 [`.bss` form](../bss/worldmapdecostaticstatusmanager_bss.md#trailing-u16).

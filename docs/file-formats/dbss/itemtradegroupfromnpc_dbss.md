@@ -615,14 +615,14 @@ members up to `trade_group_type` `unknown_condition_00`, `is_sell_to_npc`
 
 ## Field Names
 
-The server dump of a private server on client 1784 reads this file and
-`itemtradegrouptonpc.dbss` into the same `ItemTradeGroupStaticStatus` rows
-with the same row reader; the member list, the 2016 names and the sheet
-columns are in the
-[`itemtradegrouptonpc.dbss` Field Names](itemtradegrouptonpc_dbss.md#field-names).
-Its sheet loader fills them for this file from `BuyingFromNpc_Table`, the
-only sheet it reads `BuyableStockAmountPerTick`, `IntimacyVariation`,
-`TerritoryTrade_No` and `IsForMagnate` from.
+The version 1784 server code reads this file and `itemtradegrouptonpc.dbss` into
+the same `ItemTradeGroupStaticStatus` rows with the same row reader; the member
+list, the 2016 names and the sheet columns are in the
+[`itemtradegrouptonpc.dbss` Field
+Names](itemtradegrouptonpc_dbss.md#field-names). Its sheet loader fills them for
+this file from `BuyingFromNpc_Table`, the only sheet it reads
+`BuyableStockAmountPerTick`, `IntimacyVariation`, `TerritoryTrade_No` and
+`IsForMagnate` from.
 
 On the official client 1784 file all 451 entries are in the
 `BuyingFromNpc_Table` sheet of that server's `DataSheets.bexcel` by

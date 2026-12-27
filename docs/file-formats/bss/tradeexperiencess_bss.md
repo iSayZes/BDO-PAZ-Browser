@@ -528,10 +528,10 @@ On client 3483 the file is 4 + 180 x 8 = 1,444 bytes.
 
 `trade_exp` is the 2016 PDB member `_tradeExp` of `gc::ActionExpStaticStatus`
 (`+0x40`, see [`actionexp.dbss`](../dbss/actionexp_dbss.md)), filled from the
-`%Trade` column of the `ActionEXP_Table` sheet. In a private server's
-`datasheet_pcdatatable.xlsm` on client 1784 that column runs from level 1
-to 130 and is the same for all 31 classes. The sheet value at level `n`
-matches row `n - 1` of the file:
+`%Trade` column of the `ActionEXP_Table` sheet. In the version 1784 server
+workbook `datasheet_pcdatatable.xlsm` that column runs from level 1 to 130
+and is the same for all 31 classes. The sheet value at level `n` matches row
+`n - 1` of the file:
 
 - Level 41 is 133,805.76 in the sheet and row 40 is `133806`.
 - On client 3483, 88 of the 180 rows equal the sheet value rounded to a
@@ -548,9 +548,9 @@ Trading level, and my readings below fit the result.
 
 ## Trading EXP of a Sale
 
-`CalcTradeSellRewards` (VA `0x1412413f0`) in a private server's server dump
-on client 1784 computes the Trading EXP of a sale. With `d` the trade
-distance and `trade_exp` the row of the seller's Trading level:
+`CalcTradeSellRewards` (VA `0x1412413f0`) in the version 1784 server code
+computes the Trading EXP of a sale. With `d` the trade distance and
+`trade_exp` the row of the seller's Trading level:
 
 ```
 g   = 0.95 * sqrt(d / 1000)          when d <= 500
@@ -563,7 +563,7 @@ EXP = max(1, trunc(GetSellingTradeExpRate / 1000000 * E1)) * item count
 | ---- | ------ |
 | `d` | The distance the trade window shows as Distance Bonus: the bonus is `68` millionths per unit of `d` (0.0068%), up to `1500000` (150%). These are `trade_bonus_gold_percent` and `max_distance_bonus` of [`gameoption.bss`](gameoption_bss.md), read by the bonus function at VA `0x140a99cb0`. |
 | `g` | The function cuts `g` to six decimals before the multiplication. `g` is `1.0` at `d = 1000`, a 6.8% bonus. The square root is a call to a redirected CRT function in the dump, so it rests on my readings below. |
-| `GetSellingTradeExpRate` | Per item, in millionths: the server-only `%GetSellingTradeExpRate` column of `SellingToNpc_Table` in a private server's `datasheet_tradedatatable.xlsm` on client 1784 (developer comment 무역경험치습득비율, trade EXP gain rate). 149 of the 199 fish there have `100000` (0.1) and 50 rarer fish `1000000` (1.0). The client file [`itemtradegrouptonpc.dbss`](../dbss/itemtradegrouptonpc_dbss.md) has the member, but it is `0` in every entry on client 1784 and inside the all-zero `unknown_6d` on client 3474. |
+| `GetSellingTradeExpRate` | Per item, in millionths: the server-only `%GetSellingTradeExpRate` column of `SellingToNpc_Table` in the version 1784 server workbook `datasheet_tradedatatable.xlsm` (developer comment 무역경험치습득비율, trade EXP gain rate). 149 of the 199 fish there have `100000` (0.1) and 50 rarer fish `1000000` (1.0). The client file [`itemtradegrouptonpc.dbss`](../dbss/itemtradegrouptonpc_dbss.md) has the member, but it is `0` in every entry on client 1784 and inside the all-zero `unknown_6d` on client 3474. |
 
 The item's price and grade do not enter the formula. At a 0% bonus `g` is
 `0`, and the two `max(1, ...)` steps leave 1 EXP per item. The EXP
@@ -576,7 +576,7 @@ My character had Trading at Artisan 1 (level 41: 47,501,047 EXP to the next
 level, `trade_exp` 133,806) and the window multiplier x1.49 (only D,
 Character Applied Stats, at 49%). I sold one item per sale to the Heidel
 trade manager with a 100% bargain. The seven named fish have rate 0.1 in
-the client 1784 sheet. The bar started at 86.49%.
+the version 1784 server sheet. The bar started at 86.49%.
 
 | Sale | Item                 | Silver  | Distance bonus | Predicted EXP | Predicted gain | Bar after | Predicted bar |
 | ---- | -------------------- | ------- | -------------- | ------------- | -------------- | --------- | ------------- |
@@ -653,10 +653,10 @@ level Trading can reach, and row 179 is Guru 100, the Trading max level of
 
 ### Live Trade EXP Rates
 
-The per-item `GetSellingTradeExpRate` values come from the client 1784
-sheet of a private server. `itemtradegrouptonpc.dbss` of client 3474 holds
-no non-zero copy of the value, so the rates of client 3483 are assumed to
-be the same. My readings fit rate 0.1 for the seven fish I sold.
+The per-item `GetSellingTradeExpRate` values come from the version 1784
+server datasheets. `itemtradegrouptonpc.dbss` of client 3474 holds no
+non-zero copy of the value, so the rates of client 3483 are assumed to be
+the same. My readings fit rate 0.1 for the seven fish I sold.
 
 ### Where the EXP Multiplier Applies
 
@@ -677,7 +677,7 @@ Needs item (any one):
 Needs skill: Trading at Artisan 1, with the x1.49 multiplier of my readings
 
 This check settles whether the live rate of these fish is 1.0, as in the
-client 1784 sheet.
+version 1784 server sheet.
 
 1. Carry one of the fish to a trade manager where the trade window shows
    about 7.7% Distance Bonus.

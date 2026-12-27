@@ -611,24 +611,23 @@ silk, leather, glossy leather, metal and shiny metal.
 
 ## Field Names
 
-The `DyeingPalette_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Type`, `Env`, `Specular`, `ColorR`, `ColorG`
-and `ColorB`, one sheet row per colour in file order. Its 1,161 rows match
-all 1,161 colours of the file on all six columns, on client 1784 and on
-client 3474: `Type` is `palette_type`, the colour's position among the rows
-of its type is `palette_index`. The 2016 client's debug symbols name the
-colour `gc::DyeingPaletteValue` (`_color`, `_environment`, `_specular`, the
+The `DyeingPalette_Table` sheet of the version 1784 server datasheets has the
+columns `Type`, `Env`, `Specular`, `ColorR`, `ColorG` and `ColorB`, one sheet
+row per colour in file order. Its 1,161 rows match all 1,161 colours of the
+file on all six columns, on client 1784 and on client 3474: `Type` is
+`palette_type`, the colour's position among the rows of its type is
+`palette_index`. The 2016 client's debug symbols name the colour
+`gc::DyeingPaletteValue` (`_color`, `_environment`, `_specular`, the
 `pa::Color` with the members `b`, `g`, `r`, `a`) and the row
-`gc::DyeingPaletteStaticStauts` (sic) with `_dyeingPaletteValueList` and a
-u8 `_type`, held in a map by u8 type. In the game code of client 1784 the
-loader stores the type only as the map key and leaves the `_type` byte of the
-row `0`, so `type` is always `0`. The developer workbook
-(`datasheet_itemdatatable_cash.xlsm`) adds the note columns `#참조 -Index`
-(the palette index), `#참조 -RGB색상표` (the colour as `#867e7e`) and
-`#참조-색상명` with the colour's name: `염색약 - 탁한 빨강 #1` ("dye - dull
-red #1") in type 1, `Type1 스노우 레드` ("Type1 snow red") in type 2, and
-`노란색 랜턴` ("yellow lantern") to `아타니스 반딧불` ("Atanis firefly")
-in type 100.
+`gc::DyeingPaletteStaticStauts` (sic) with `_dyeingPaletteValueList` and a u8
+`_type`, held in a map by u8 type. In the game code of client 1784 the loader
+stores the type only as the map key and leaves the `_type` byte of the row
+`0`, so `type` is always `0`. The developer workbook
+(`datasheet_itemdatatable_cash.xlsm`) adds the note columns `#참조 -Index` (the
+palette index), `#참조 -RGB색상표` (the colour as `#867e7e`) and `#참조-색상명` with
+the colour's name: `염색약 - 탁한 빨강 #1` ("dye - dull red #1") in type 1, `Type1
+스노우 레드` ("Type1 snow red") in type 2, and `노란색 랜턴` ("yellow lantern") to
+`아타니스 반딧불` ("Atanis firefly") in type 100.
 
 ## Notes
 

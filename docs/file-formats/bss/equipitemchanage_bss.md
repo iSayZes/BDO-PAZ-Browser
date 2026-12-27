@@ -556,9 +556,9 @@ at `+4`, so `to_item_key` is the item made. The season equipment window
 shows that item in its result slot
 ([`panel_window_season_equipment_upgrade_all_1.luac`](../lua/panel_window_season_equipment_upgrade_all_1_luac.md)).
 
-The `EquipItemChange_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `FromItemKey`, `FromEnchantLevel`,
-`ToItemKey` and `ToEnchantLevel`, one sheet row per row:
+The `EquipItemChange_Table` sheet of the version 1784 server datasheets has
+the columns `FromItemKey`, `FromEnchantLevel`, `ToItemKey` and
+`ToEnchantLevel`, one sheet row per row:
 
 | Field         | Columns                           | Same value (client 1784) |
 | ------------- | --------------------------------- | ------------------------ |

@@ -629,16 +629,16 @@ The rows on client 3482.
 
 ## Field Names
 
-Edania is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers this file. The Edania window
-(`panel_window_edania_contents_all_1.luac` and `_2.luac`, client 3482)
-loops `regionIndex` from `0` to `__eEdaniaRegion_Count - 1` and reads, per
-castle, `getLimitStat(regionIndex, isBossRoom, isOffence)`,
+Edania is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers this file. The Edania window
+(`panel_window_edania_contents_all_1.luac` and `_2.luac`, client 3482) loops
+`regionIndex` from `0` to `__eEdaniaRegion_Count - 1` and reads, per castle,
+`getLimitStat(regionIndex, isBossRoom, isOffence)`,
 `checkContentsOption(regionIndex)`, `getEdanaBossClearItemKey(regionIndex)`
 and `getEdanaPersonalFieldTaxPercent(regionIndex)`, and once
 `getEdanaDropBuffTime()`, `getEdanaDropBuffPercent()` and
-`getEdanaDropBuffCount()`. The file has one row per castle and one block
-of settings, which fits that split.
+`getEdanaDropBuffCount()`. The file has one row per castle and one block of
+settings, which fits that split.
 
 | Field                 | Source                                                                                                         |
 | --------------------- | -------------------------------------------------------------------------------------------------------------- |

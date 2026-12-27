@@ -548,8 +548,8 @@ A bare table: the same rows with no magic, string table or trailer.
 
 ## Field Names
 
-The names are columns of the `DefenceShopTable` sheet of a private server on
-client 1784. All 14 pairs of `ItemKey` and `price` equal the file, in
+The names are columns of the `DefenceShopTable` sheet of the version 1784
+server datasheets. All 14 pairs of `ItemKey` and `price` equal the file, in
 another order. The sheet's `Index` is not in the file.
 
 ## Notes

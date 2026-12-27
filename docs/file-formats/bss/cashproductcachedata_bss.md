@@ -749,7 +749,7 @@ There are no `unknown_3a` and `unknown_3b`. Only the Row differs from Layout 3.
 
 ## Price Types
 
-`price_type` against the `PriceType` text of the client 1784 sheet (see
+`price_type` against the `PriceType` text of the version 1784 server sheet (see
 Field Names), the same four values as `price_type` of
 [`cashproductcategory.dbss`](../dbss/cashproductcategory_dbss.md#price-types):
 
@@ -778,9 +778,9 @@ by [`panel_ingamecashshop.luac`](../lua/panel_ingamecashshop_luac.md)),
 `is_main_product` (`isMainProduct()`, no column) and `product_tag`
 (`getTag()`). A time of `-2` is none, the default of the record.
 
-The `CashProduct_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 holds 11,836 products, every key of the client 1784 file among
-them. Sheet rows against the client 1784 file:
+The `CashProduct_Table` sheet of the version 1784 server datasheets holds
+11,836 products, every key of the client 1784 file among them. Sheet rows
+against the client 1784 file:
 
 | Field                | Column                                                        | Same value (client 1784) |
 | -------------------- | ------------------------------------------------------------- | ------------------------ |
@@ -803,11 +803,11 @@ them. Sheet rows against the client 1784 file:
 | buy_condition_index  | `BuyCondition`                                                | 11,517 of 11,517         |
 
 An empty sheet cell matches `-1` in the category fields. `DisplayFilter` is
-`82217` on product 82217, which the u16 holds as `16681`. The private
-server's own compiled `cashproductcachedata.bss` (11,835 rows) matches
+`82217` on product 82217, which the u16 holds as `16681`. A private server's
+own compiled `cashproductcachedata.bss` (11,835 rows) matches
 `IsMallDisplay` and `DisplayOrder` on every row: it differs from the client
 1784 file in `is_mall_display` on exactly the 719 rows the sheet misses and
-in `display_order` on the 2 (products 22067 and 22068), so those are the
+in `display_order` on the 2 (products 22067 and 22068), so those are a
 private server's edits. Every row with a `DisplayClassType` (7,812) has that
 class type's bit set in `class_mask`.
 

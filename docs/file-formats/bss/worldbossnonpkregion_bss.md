@@ -559,14 +559,14 @@ Client 3561 widened the character keys `key` and `character_key` to u32.
 
 ## Field Names
 
-The `WorldBossNonPkRegion` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `CharacterKey`, `RegionKey` (a list) and
-`ContentsGroupKey` (`1` on every row). Its 17 character keys are the 17 rows
-of the client 1784 file. Its region lists are the file's lists with region
-877 (Garmoth's Nest) added to each, except Garmoth's own row, which lists
-877 alone in both; the private server's compiled file has the same extra
-877, so the sheet was edited after the client file was built. The file does
-not store `ContentsGroupKey`. The private server's server executable logs
+The `WorldBossNonPkRegion` sheet of the version 1784 server datasheets has
+the columns `CharacterKey`, `RegionKey` (a list) and `ContentsGroupKey` (`1`
+on every row). Its 17 character keys are the 17 rows of the client 1784
+file. Its region lists are the file's lists with region 877 (Garmoth's Nest)
+added to each, except Garmoth's own row, which lists 877 alone in both; a
+private server's compiled file has the same extra 877, so the sheet was
+edited after the client file was built. The file does not store
+`ContentsGroupKey`. The version 1784 server code logs
 `WorldBossNonPkRegionStaticStatus::set() _key, key(%#)`, which names `key`.
 
 ## Notes

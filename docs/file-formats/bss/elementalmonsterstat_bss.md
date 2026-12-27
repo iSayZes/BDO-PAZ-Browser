@@ -696,10 +696,10 @@ alone (`300` to `430`). `unlock_character_key`, `unlock_mental_card_key`,
 
 ## Field Names
 
-No reference source has the file. It first appears on client 2519 (absent
-on client 2107), so a private server's `DataSheets.bexcel`, `.xlsm` sheets
-and server dump on client 1784 have no `Elemental` sheet or column, and the
-2016 client and the client 519 server tables predate it.
+No reference source has the file. It first appears on client 2519 (absent on
+client 2107), so the version 1784 server datasheets, `.xlsm` workbooks and
+code have no `Elemental` sheet or column, and the 2016 client and the
+version 519 server emulator's tables predate it.
 
 The names follow the getters the client Lua of client 3474 calls on a row
 (`panel_window_morningland_boss_all_1.luac`,

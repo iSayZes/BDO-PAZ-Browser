@@ -533,10 +533,10 @@ on both clients where the items could be counted:
 | 1784   | `11`              | 11                         | `ContentsEventType` of the `Item_Table` sheet     |
 | 3474   | `10`              | 10                         | `contents_event_type` of `itemenchant.dbss` base blocks |
 
-The `Item_Table` sheet is the one in a private server's `DataSheets.bexcel`
-on client 1784, whose compiled `binary/petfeedcount.bss` holds `11` as the
-client 1784 archive does. On client 3474 the ten items are `17728`, `18041`,
-`18408`, `18409`, `18963`, `54016`, `54017`, `54018`, `757431` and `830088`
+The `Item_Table` sheet is the one in the version 1784 server datasheets,
+whose compiled `binary/petfeedcount.bss` holds `11` as the client 1784
+archive does. On client 3474 the ten items are `17728`, `18041`, `18408`,
+`18409`, `18963`, `54016`, `54017`, `54018`, `757431` and `830088`
 (`contents_event_type` at `unknown_61+0x25` of
 [`itemenchant.dbss`](../dbss/itemenchant_dbss.md)). The enum value comes from
 `global_define_cpp_enum.luac`: `ContentsType_PetFeed = 13`.
@@ -548,10 +548,10 @@ Clients 2107 to 3251 hold `11`, `12`, `12` and `10` (clients 2107, 2519,
 
 - Raw bytes on client 3474:
   `50 41 42 52 0A 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00`.
-- The server dump of the private server on client 1784 reads `petFeedCount`
-  in `ItemEnchantStaticStatusManager::readFromBinary()`, next to
-  `itemMaxLevel` and `itemEnchantOffset`, and logs "Can't Find petFeedCount"
-  when the file is missing. The value so belongs to the item tables.
+- The version 1784 server code reads `petFeedCount` in
+  `ItemEnchantStaticStatusManager::readFromBinary()`, next to `itemMaxLevel`
+  and `itemEnchantOffset`, and logs "Can't Find petFeedCount" when the file
+  is missing. The value so belongs to the item tables.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews this
   file with the shared layout table in `_bss/pabr_values/tables.py`.
 

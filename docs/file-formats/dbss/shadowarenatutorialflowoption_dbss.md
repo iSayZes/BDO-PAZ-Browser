@@ -544,12 +544,12 @@ No `tutorial_class_type`.
 
 ## Field Names
 
-The names are the columns of the `SHA_TutorialOption_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784. Checked in the game code of
-client 1784: the sheet loader stores each column where the file reader stores
-the field. The sheet lists `TutoClickDelay` before `TutoForcedExitTime`, the
-file has it last. The sheet's row (`53`, `700`, `700`, `1800`) differs from
-the client file in every value.
+The names are the columns of the `SHA_TutorialOption_Table` sheet of the
+version 1784 server datasheets. Checked in the game code of client 1784: the
+sheet loader stores each column where the file reader stores the field. The
+sheet lists `TutoClickDelay` before `TutoForcedExitTime`, the file has it
+last. The sheet's row (`53`, `700`, `700`, `1800`) differs from the client
+file in every value.
 
 The comments of the sheet call the first column the class type the tutorial
 is played with, both delays the delay when the dialog moves on, and the last

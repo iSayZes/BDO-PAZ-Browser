@@ -510,13 +510,12 @@ All multi-byte values are little-endian.
 
 ## Notes
 
-- The source sheet `ProductSkill` of a private server's
-  `uiproductskilltreelayout.xlsm` on client 1784 has `END` in V1 and A16,
-  the 21 by 15 grid, and no value inside it (see
-  [`uiguildskilltreelayout.bss` Field Names](uiguildskilltreelayout_bss.md#field-names)).
-  Its template column lists four cell colours: 선행 스킬 (prerequisite
-  skill), 단독 스킬 (standalone skill), 선택 스킬 (choice skill) and 선행
-  조건 만족 스킬 (skill whose prerequisite is met).
+- The source sheet `ProductSkill` of the version 1784 server workbook
+  `uiproductskilltreelayout.xlsm` has `END` in V1 and A16, the 21 by 15 grid,
+  and no value inside it (see [`uiguildskilltreelayout.bss` Field
+  Names](uiguildskilltreelayout_bss.md#field-names)). Its template column lists
+  four cell colours: 선행 스킬 (prerequisite skill), 단독 스킬 (standalone skill), 선택 스킬
+  (choice skill) and 선행 조건 만족 스킬 (skill whose prerequisite is met).
 - The client Lua of 3482 calls `getCombatSkillTree`,
   `getAwakeningWeaponSkillTree`, `getSuccessionSkillTree`,
   `getFusionSkillTree` and `getGuildSkillTree`; none reads a product or life

@@ -553,10 +553,9 @@ Row differs from Layout 2.
 
 ## Field Names
 
-The names come from the `Item_Mesh_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, matched by `Index` against
-`mesh_key`. The sheet shares 14,593 of its 14,599 keys with the 25,749
-rows of client 3483:
+The names come from the `Item_Mesh_Table` sheet of the version 1784 server
+datasheets, matched by `Index` against `mesh_key`. The sheet shares 14,593
+of its 14,599 keys with the 25,749 rows of client 3483:
 
 | Field                 | Column              | Same value on                    |
 | --------------------- | ------------------- | -------------------------------- |

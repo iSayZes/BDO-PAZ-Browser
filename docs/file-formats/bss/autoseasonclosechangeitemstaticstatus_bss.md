@@ -570,10 +570,10 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-A private server's `DataSheets.bexcel` on client 1784 has the rows in the
+The version 1784 server datasheets have the rows in the
 `SeasonAutoChangeItem` sheet (`Index`, `ChangeItemKey`, `BeforeItemKey`,
-`AfterItemKey`), 63 of 63 rows equal to the file of that client. The
-lists come from two sheets of the same workbook:
+`AfterItemKey`), 63 of 63 rows equal to the file of that client. The lists
+come from two sheets of the same workbook:
 
 | Field                           | Sheet and column                                   | Client 1784                                    |
 | ------------------------------- | -------------------------------------------------- | ---------------------------------------------- |
@@ -582,11 +582,11 @@ lists come from two sheets of the same workbook:
 | `quest` of a Graduation Quest   | `SeasonEtc` `SeasonAutoGraduationQuest`            | `40041, 2` against `40036/2` in the file        |
 | `items` of a Graduation Quest   | `SeasonEtc` `SeasonAutoGraduationItem`             | `8089, 8200`, equal                             |
 
-The quest differs (private server values are edited); the column order
+The quest differs (some sheet values were edited later); the column order
 places it. `SeasonEtc` also has the graduation mail title, sender and text
-(`{TextBind:SEASON_TITLE5}`) and `RunSeasonAutoGraduation`, which the
-file does not hold. The sheet names each challenge entry's four numbers as
-one `ChallengesKey` cell, so the two u8 stay unnamed.
+(`{TextBind:SEASON_TITLE5}`) and `RunSeasonAutoGraduation`, which the file
+does not hold. The sheet names each challenge entry's four numbers as one
+`ChallengesKey` cell, so the two u8 stay unnamed.
 
 ## Notes
 

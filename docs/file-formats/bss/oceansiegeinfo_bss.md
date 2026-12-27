@@ -587,16 +587,15 @@ record, and the record starts with the same colour. The top byte is `0` on
 every row.
 
 The Blue Battlefield is newer than client 1784: the file is not in its
-archives and no sheet of a private server's `DataSheets.bexcel` on that
-client has `Ocean` and `Siege` in its name. `map_color` follows
+archives and no sheet of the version 1784 server datasheets has `Ocean` and
+`Siege` in its name. `map_color` follows
 [`hardcorechannelinfo.bss`](hardcorechannelinfo_bss.md), Field Names: on
 client 3482 `oceansiegemap.bmp.rid` lists 28 colours, and all 28 are
 `map_color` values of this file, `10 0D 10` first. `region_keys` are
-`regioninfo.bss` keys: all 27 are islands (region type Hunting, node war
-day Friday), 15 in Balenos and 12 in Calpheon, the two territories of
-`CppEnums.OceanSiegeTerritoryName` in `global_define_cpp_enum.luac`
-(client 3482). `area_number` is named from the grid that stores it; see
-Area Number.
+`regioninfo.bss` keys: all 27 are islands (region type Hunting, node war day
+Friday), 15 in Balenos and 12 in Calpheon, the two territories of
+`CppEnums.OceanSiegeTerritoryName` in `global_define_cpp_enum.luac` (client
+3482). `area_number` is named from the grid that stores it; see Area Number.
 
 ## Area Number
 

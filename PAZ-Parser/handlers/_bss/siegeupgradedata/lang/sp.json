@@ -3,11 +3,20 @@
     "target": "Objetivo de mejora",
     "type": "Tipo de mejora",
     "step": "Paso",
-    "upgradeRate": "Probabilidad de éxito",
+    "upgradeRate": "Aumento de estadísticas",
     "resources": "Recursos",
     "time": "Tiempo"
   },
   "meta": {
     "count": "{steps} pasos de mejora, {slots} casillas de recompensa"
+  },
+  "targets": {
+    "0": "Jugador",
+    "1": "Elefante",
+    "2": "Cañón"
+  },
+  "types": {
+    "0": "Ataque",
+    "1": "Defensa"
   }
 }

@@ -3,11 +3,20 @@
     "target": "Verbesserungsziel",
     "type": "Verbesserungstyp",
     "step": "Stufe",
-    "upgradeRate": "Erfolgschance",
+    "upgradeRate": "Werterhöhung",
     "resources": "Ressourcen",
     "time": "Zeit"
   },
   "meta": {
     "count": "{steps} Verbesserungsstufen, {slots} Belohnungsplätze"
+  },
+  "targets": {
+    "0": "Spieler",
+    "1": "Elefant",
+    "2": "Kanone"
+  },
+  "types": {
+    "0": "Angriff",
+    "1": "Verteidigung"
   }
 }

@@ -4,7 +4,7 @@
     Row (132 bytes): u32 product_no | u32 product_no_dup | i64 discount_price
         | i64 start_sell_time | i64 end_sell_time | i64 start_discount_time
         | i64 end_discount_time | u8 is_mall_display | u8 price_type | u64 price
-        | u8 unknown_3a | u8[7] unknown_3b | u8 policy_able | u8 unknown_43
+        | u8 has_sales_day_of_week | u8[7] sales_day_of_week | u8 policy_able | u8 is_gallery
         | u8 is_main_product
         | Coupon Category x 3 (coupon_category, _sub1, _sub2)
         | u8 product_tag | u32 offer_group | u32 display_order
@@ -16,9 +16,9 @@
 `buy_condition_index` points into the string table. That is Layout 5 (clients
 1950 to 2347). The older rows lack fields, which read as None:
 
-    Layout 4 (1602 to 1945, 131 bytes): no unknown_43
+    Layout 4 (1602 to 1945, 131 bytes): no is_gallery
     Layout 3 (1346 to 1598, 130 bytes): nor policy_able
-    Layout 2 (1327 to 1341, 122 bytes): nor unknown_3a and unknown_3b
+    Layout 2 (1327 to 1341, 122 bytes): nor has_sales_day_of_week and sales_day_of_week
     Layout 1 (1286 to 1324, 118 bytes): u16 product_no and product_no_dup
 
 The live client ships the file with no rows (Layout 6). Nothing in the file
@@ -50,8 +50,8 @@ _TAIL = struct.Struct("<BIIHIIBBQI")
 _HEAD_FIELDS = (
     (KEY_FIELD, "I"), ("product_no_dup", "I"), ("discount_price", "q"), ("start_sell_time", "q"),
     ("end_sell_time", "q"), ("start_discount_time", "q"), ("end_discount_time", "q"), ("is_mall_display", "B"),
-    ("price_type", "B"), ("price", "Q"), ("unknown_3a", "B"), ("unknown_3b", "7s"), ("policy_able", "B"),
-    ("unknown_43", "B"), ("is_main_product", "B"),
+    ("price_type", "B"), ("price", "Q"), ("has_sales_day_of_week", "B"), ("sales_day_of_week", "7s"), ("policy_able", "B"),
+    ("is_gallery", "B"), ("is_main_product", "B"),
 )
 _COUPON_CATEGORY_FIELDS = ("main", "middle", "small", "tiny", "unknown_08", "padding_09")
 _TAIL_FIELDS = (
@@ -89,9 +89,9 @@ class TableLayout:
         return self.head.size + len(COUPON_CATEGORY_FIELDS) * _COUPON_CATEGORY.size + _TAIL.size
 
 
-_BEFORE_1950 = frozenset({"unknown_43"})
+_BEFORE_1950 = frozenset({"is_gallery"})
 _BEFORE_1602 = _BEFORE_1950 | {"policy_able"}
-_BEFORE_1346 = _BEFORE_1602 | {"unknown_3a", "unknown_3b"}
+_BEFORE_1346 = _BEFORE_1602 | {"has_sales_day_of_week", "sales_day_of_week"}
 
 # Newest first. The live client ships the table with no rows.
 LAYOUTS = (
@@ -144,7 +144,7 @@ def _read_row(data: bytes, start: int, strings: list[str], layout: TableLayout) 
     tail = dict(zip(_TAIL_FIELDS, _TAIL.unpack_from(data, pos)))
     return {
         **head,
-        "unknown_3b": None if head["unknown_3b"] is None else list(head["unknown_3b"]),
+        "sales_day_of_week": None if head["sales_day_of_week"] is None else list(head["sales_day_of_week"]),
         **categories,
         **tail,
         "buy_condition": string_at(strings, tail["buy_condition_index"]),

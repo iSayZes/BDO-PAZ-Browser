@@ -1,11 +1,18 @@
 {
   "columns": {
     "class": "Clase",
-    "list": "Lista",
+    "slot": "Ranura rápida",
     "skillNo": "N.º de habilidad",
-    "skill": "Habilidad"
+    "skill": "Habilidad",
+    "effect": "Efecto"
   },
   "meta": {
     "count": "{count} habilidades"
+  },
+  "quickViewIcons": {
+    "0": "Ninguno",
+    "1": "Defensa",
+    "2": "Control de masas",
+    "3": "Agarre"
   }
 }

@@ -979,11 +979,17 @@ file's value (`120` against `40.0` at 2000).
 - Most curves change slope at mastery 2000: below it many values are perfect
   squares (Cooking `+0x0C` at 1200 is `78,400` = 280²), above it they rise by
   a fixed step per 50 mastery.
-- `15690`, `15691` and `15692` in the Alchemy rows are not the extra items:
-  item 15690 is "Glorious Crystal of Gallantry - Ah'krad", 15691 the Olucas
-  crystal and 15692 "Resplendent Medal of Honor". They are not
-  `itemsubgroup.dbss` keys, and `itemmaingroup.bss` holds none of them as a
-  u32 or u16 at any byte offset, nor as ASCII digits (client 3464).
+- The keys `15690`, `15691` and `15692` of the Alchemy rows are main groups of
+  the `ItemMainGroup_Table` sheet that only the server has. The version 1784
+  server code rolls `EventDropRate`, then picks one group by the three rates and
+  adds its items to the result. The sheet's comments call them the low, middle
+  and high reward of a mini game: Black Stones and reagents, gold ingots and Cron
+  Stones, and Caphras Stones with Sharp Black Crystal Shards. The client's
+  `itemmaingroup.bss` holds none of the three (clients 1784 and 3464).
+- A gathering pair is for the sub group at the same place in the gathered
+  object's main group (version 1784 server code). Pairs 0 to 2 are the basic,
+  special and rare resources. The fourth is `ItemSubGroupKey3`, on that server a
+  group of season items and a Pearl box, which the tooltip leaves out.
 - bdo-data-extractor (`FORMATS.md`, "Life-skill mastery and level-effect
   tables") lists the eight shapes and the `1,000,000` = 100% scale, and calls
   the gathering pairs dropRate / quantityRate and the processing fields
@@ -995,20 +1001,15 @@ file's value (`120` against `40.0` at 2000).
 
 ## Open Questions
 
-### The Alchemy Keys
-
-What `event_drop_key_1` to `event_drop_key_3` (`15690` to `15692`) point at.
-They read like keys of the basic, special and rare extra item groups, but no
-decoded table holds them.
-
 ### What `add_pv` Adds
 
 No Lua and no code I checked on client 1784 uses the value.
 
-### The Gathering Groups 8 To 18 And The Fourth Pair
+### The Gathering Groups 16 To 18
 
-`collectingstatdata.bss` ends with eleven empty groups after Mining. The
-tool types after Pickax in `CppEnums.CollectToolTypeName` (Tweezers, Pray,
-MagnifyingLens, MassStone, FishingChair, Whip, Oar, Reserve) are eight, not
-eleven. The tooltip skips the fourth pair, so which resources it is for is
-open.
+The group index is the tool type. Client 1784 has 15 groups and registers the
+types 0 BareHands, 1 EmptyBottle, 2 Axe, 3 Syringe, 4 Hoe, 5 ButcheryKnife,
+6 SkinKnife, 7 Pickax, 8 Tweezers, 9 Pray, 10 MagnifyingLens, 11 MassStone,
+12 FishingChair, 13 Whip and 14 Oar. Clients 2134 and 2717 have 16 groups, which
+fits the `Reserve` of the live client's `CppEnums.CollectToolTypeName`. The
+types of the three groups after it are open.

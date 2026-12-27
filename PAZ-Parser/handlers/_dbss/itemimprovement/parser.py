@@ -2,7 +2,7 @@
 
 Both are a u32 count, then records back to back to the end of the file: a u32
 key, a u64 count, that many u32 values and a tail. The gear records hold the
-result and input item IDs, then u8 `unknown_tail_0` and the u32 reform group.
+result and input item IDs, then u8 `needs_certain_stone` and the u32 reform group.
 Layout 4 (client 2507 on) adds a u64-counted u16 list, Layout 2 (clients 1396
 to 1445) a u8 and Layout 3 (clients 1346 to 2498) nothing. The records of
 Layout 1 (clients 1280 to 1341) have no key. The stone records hold five
@@ -57,7 +57,7 @@ class TailLayout:
     has_tail_list: bool = False
 
 
-# Newest first. unknown_tail_0, group, and in Layout 2 unknown_tail_5.
+# Newest first. needs_certain_stone, group, and in Layout 2 unknown_tail_5.
 GEAR_LAYOUTS = (
     TailLayout(4, struct.Struct("<BI"), (ClientRange(2507),), has_tail_list=True),
     TailLayout(3, struct.Struct("<BI"), (ClientRange(1346, 1391), ClientRange(1450, 2498))),
@@ -130,7 +130,7 @@ def parse_itemimprovement_records(data: bytes) -> list[dict]:
 
 
 def _gear_record(record: _KeyedList) -> dict:
-    unknown_tail_0, group, *_unknown_tail_5 = record.tail
+    needs_certain_stone, group, *_later_tail = record.tail
     values = record.values
     if len(values) == _RESULT_AND_INPUTS:
         result_id, *inputs = values
@@ -149,7 +149,7 @@ def _gear_record(record: _KeyedList) -> dict:
         "input_id": inputs[0],
         "group": group,
         "offset": record.start,
-        "unknown_tail_0": unknown_tail_0,
+        "needs_certain_stone": needs_certain_stone,
         "unknown_list": list(record.tail_list),
     }
 

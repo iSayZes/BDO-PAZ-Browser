@@ -1,23 +1,29 @@
-"""`instancedungeonskillinfo.bss`: per class type, 20 lists of skill keys, then a table keyed by skill.
+"""`instancedungeonskillinfo.bss`: the skills per class type and quick slot, then a table keyed by skill.
 
-    PABR | 97 x Class Row | u32 skill_entry_count | skill_entry_count x Skill Entry
+    PABR | 2 x Slot Table | u32 skill_entry_count | skill_entry_count x Skill Entry
     | string table | u32 table_start | u32 0
-    Class Row: 20 x (u64 skill_key_count | skill_key_count x u32 skill_key)
-    Skill Entry: u16 skill_no | u16 skill_level | u32 unknown_04 | unknown_04 x u8 unknown_08
+    Slot Table: class_row_count x Class Row
+    Class Row: 10 x (u64 skill_key_count | skill_key_count x u32 skill_key)
+    Skill Entry: u16 skill_no | u16 skill_level | u32 quick_view_icon_count
+        | quick_view_icon_count x u8 quick_view_icon
 
-The file stores no class row count. Each layout has its own: 97 in Layout 5
-(client 3381 on, the row count of `skillquickslotinfo.bss` too), 87 in
-Layout 4 (clients 2250 to 3373), 82 in Layout 3 (clients 1598 to 2243) and 41
-in Layout 2 (clients 1250 to 1594) and Layout 1 (clients 1173 to 1246). Layout
-1 also has a list of descriptions after the entries, which later clients keep
-in `instancedungeonskillstatic.dbss`:
+The first table holds the skills everyone learns and the default skills, the
+second the extra mastery skills. The file stores no class row count: 97 in
+Layout 5 (client 3381 on, the row count of `skillquickslotinfo.bss` too), 87 in
+Layout 4 (clients 2250 to 3373) and 82 before. Layout 2 (clients 1250 to 1594)
+and Layout 1 (clients 1173 to 1246) have only the first table. Layout 1 also
+has a list of descriptions after the entries, which later clients keep in
+`instancedungeonskillstatic.dbss`:
 
     u32 description_count | description_count x
     (u16 skill_no | u16 skill_level | u32 description_kr_ref)
 
+82 rows are the class types 0 to 100 without 32 to 50. The lists of clients
+from 2243 on are empty, so the class types of their added rows are not known.
+
 The file is read with the first layout, in client order, whose entries end
-where the string table starts. Client 3482 ships every list empty and no
-entries. Layouts in docs/file-formats/bss/instancedungeonskillinfo_bss.md.
+where the string table starts. Layouts in
+docs/file-formats/bss/instancedungeonskillinfo_bss.md.
 """
 
 from __future__ import annotations
@@ -32,7 +38,9 @@ from _common.record_reader import RecordReader
 
 
 FILE_NAME = "instancedungeonskillinfo.bss"
-LIST_COUNT = 20
+SLOT_COUNT = 10
+# Rows 0 to 31 are their own class type, rows 32 to 81 the class types 51 to 100.
+_CLASS_TYPES_82 = (*range(32), *range(51, 101))
 
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
@@ -45,30 +53,33 @@ _ROWS_AT = 4
 
 @dataclass(frozen=True)
 class ClassRowLayout:
-    """One documented class row count. `number` is its Layout N in the doc."""
+    """One documented set of Slot Tables. `number` is its Layout N in the doc."""
 
     number: int
-    class_row_count: int
+    # The class type of each row of a Slot Table.
+    class_types: tuple[int, ...]
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    slot_table_count: int = 2
     has_descriptions: bool = False
 
 
 # Newest first. The count grows with the class types of the client.
 LAYOUTS = (
-    ClassRowLayout(5, 97, (ClientRange(3381),)),
-    ClassRowLayout(4, 87, (ClientRange(2250, 3373),)),
-    ClassRowLayout(3, 82, (ClientRange(1598, 2243),)),
-    ClassRowLayout(2, 41, (ClientRange(1250, 1594),)),
-    ClassRowLayout(1, 41, (ClientRange(1173, 1246),), has_descriptions=True),
+    ClassRowLayout(5, tuple(range(97)), (ClientRange(3381),)),
+    ClassRowLayout(4, tuple(range(87)), (ClientRange(2250, 3373),)),
+    ClassRowLayout(3, _CLASS_TYPES_82, (ClientRange(1598, 2243),)),
+    ClassRowLayout(2, _CLASS_TYPES_82, (ClientRange(1250, 1594),), slot_table_count=1),
+    ClassRowLayout(1, _CLASS_TYPES_82, (ClientRange(1173, 1246),), slot_table_count=1, has_descriptions=True),
 )
 
 
 @dataclass(frozen=True)
 class SkillList:
+    slot_table: int
     class_type: int
-    list_index: int
+    slot: int
     skill_keys: tuple[int, ...]
 
 
@@ -76,12 +87,12 @@ class SkillList:
 class SkillEntry:
     skill_no: int
     skill_level: int
-    unknown_08: tuple[int, ...]
+    quick_view_icons: tuple[int, ...]
 
 
 @dataclass(frozen=True)
 class InstanceDungeonSkills:
-    # The lists that hold keys, class row by class row.
+    # The lists that hold keys, in file order.
     lists: tuple[SkillList, ...]
     entries: tuple[SkillEntry, ...]
     # Korean quick slot description by skill number, in Layout 1 only.
@@ -114,11 +125,16 @@ def _read_descriptions(data: bytes, reader: RecordReader) -> dict[int, str]:
 def _parse(data: bytes, rows_end: int, layout: ClassRowLayout) -> InstanceDungeonSkills:
     reader = RecordReader(data, _ROWS_AT, rows_end, FILE_NAME)
     lists: list[SkillList] = []
-    for class_type in range(layout.class_row_count):
-        for list_index in range(LIST_COUNT):
-            keys = _read_keys(reader, f"{FILE_NAME} class {class_type} list {list_index}")
-            if keys:
-                lists.append(SkillList(class_type, list_index, keys))
+    addresses = (
+        (slot_table, class_type, slot)
+        for slot_table in range(layout.slot_table_count)
+        for class_type in layout.class_types
+        for slot in range(SLOT_COUNT)
+    )
+    for slot_table, class_type, slot in addresses:
+        keys = _read_keys(reader, f"{FILE_NAME} table {slot_table} class {class_type} slot {slot}")
+        if keys:
+            lists.append(SkillList(slot_table, class_type, slot, keys))
     (entry_count,) = reader.unpack(_U32)
     entries = tuple(_read_entry(reader) for _ in range(entry_count))
     descriptions_kr = _read_descriptions(data, reader) if layout.has_descriptions else {}

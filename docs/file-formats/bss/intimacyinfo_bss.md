@@ -677,6 +677,16 @@ client 3482 Lua getters and the data:
 
 Earlier versions of this doc called `option_index` `unknown_quest_id_02`.
 
+A shop entry picks an item group of the NPC's
+[`characterfunction.dbss`](../dbss/characterfunction_dbss.md) record (game code
+of client 1784). `shop_list_index` is `0` for `shop_buy_group`, `1` for
+`shop_sell_group` and `2` for `trade_group`, and every entry of the clients I
+checked stores `0`. `option_index` counts the subgroups of that
+[`itemmaingroup.bss`](itemmaingroup_bss.md) group from `0`. `-1` is the shop
+button itself, so the entry says at which Amity the shop opens. On client 1784
+all 166 shop entries belong to an NPC with a `shop_buy_group`, and the 132 with
+an index stay below its number of subgroups.
+
 ## Notes
 
 - Every entry of client 3482 has `knowledge_key` `0` unless its type is
@@ -686,11 +696,3 @@ Earlier versions of this doc called `option_index` `unknown_quest_id_02`.
   (the Lua spells the function `ToClinet`).
 - The `CppEnums.IntimacyInformationTypeInfo` values `2` (Buff) and `5`
   (Item) have no entry on client 3482.
-
-## Open Questions
-
-### Which Three Lists `shop_list_index` Picks From
-
-A shop entry picks one of three lists of the NPC's `characterfunction.dbss` record, but every
-shop entry of the clients I checked stores `0`, and which lists they are is not known. `option_index` is
-`-1`, `0`, `1`, `2` or `3` there (34, 3, 61, 46 and 31 entries on client 3561).

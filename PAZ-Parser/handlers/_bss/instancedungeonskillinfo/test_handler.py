@@ -2,15 +2,18 @@ from __future__ import annotations
 
 import struct
 from dataclasses import replace
+from itertools import product
 from typing import Any
 
 import pytest
 
+from bdo_models import PazEntry
 from bdo_preview import set_handler_client
 from tests.framework import HandlerCase, HandlerResult, RangeTest, SchemaTest, case_id, run_case
 
 from _common.skill import skill_key
-from .parser import FILE_NAME, LAYOUTS, LIST_COUNT, ClassRowLayout, SkillEntry, SkillList, parse_instancedungeonskillinfo
+from .handler import InstanceDungeonSkillInfoBssHandler
+from .parser import FILE_NAME, LAYOUTS, SLOT_COUNT, ClassRowLayout, SkillEntry, SkillList, parse_instancedungeonskillinfo
 
 
 _ERROR_FIELD = "_error"
@@ -26,8 +29,8 @@ CASE = HandlerCase(
     loc_fields=["class", "skill"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["class_type", "class", "list_index", "skill_key", "skill_no", "skill", "skill_level", "unknown_08", "description_kr"]),
-        RangeTest(col="list_index", min_val=0, max_val=LIST_COUNT - 1),
+        SchemaTest(required_keys=["class_type", "class", "slot_table", "slot", "skill_key", "skill_no", "skill", "skill_level", "quick_view_icons", "description_kr"]),
+        RangeTest(col="slot", min_val=0, max_val=SLOT_COUNT - 1),
     ],
 )
 
@@ -51,21 +54,20 @@ def test_live_file_parses(skill_info_result: HandlerResult) -> None:
     assert not errors, errors
 
 
-_NEWEST_CLASS_ROWS = LAYOUTS[0].class_row_count
+_NEWEST = LAYOUTS[0]
 
 
 def _pabr_file(
-    lists: dict[tuple[int, int], list[int]],
+    lists: dict[tuple[int, int, int], list[int]],
     entries: list[tuple[int, int, bytes]],
-    class_row_count: int = _NEWEST_CLASS_ROWS,
+    layout: ClassRowLayout = _NEWEST,
     descriptions: dict[int, str] | None = None,
 ) -> bytes:
-    """A file of `class_row_count` class rows with the given filled lists and skill entries."""
+    """A file of `layout` with the given lists, by table, class type and slot, and skill entries."""
     body = bytearray(b"PABR")
-    for class_type in range(class_row_count):
-        for list_index in range(LIST_COUNT):
-            keys = lists.get((class_type, list_index), [])
-            body += struct.pack(f"<Q{len(keys)}I", len(keys), *keys)
+    for address in product(range(layout.slot_table_count), layout.class_types, range(SLOT_COUNT)):
+        keys = lists.get(address, [])
+        body += struct.pack(f"<Q{len(keys)}I", len(keys), *keys)
     body += struct.pack("<I", len(entries))
     for skill_no, skill_level, values in entries:
         body += struct.pack("<HHI", skill_no, skill_level, len(values)) + values
@@ -79,9 +81,9 @@ def _pabr_file(
 
 def test_lists_and_entries_read_in_file_order() -> None:
     keys = [skill_key(17055, _LEVEL), skill_key(17501, _LEVEL)]
-    data = _pabr_file({(_TAMER, 0): keys}, [(17055, _LEVEL, bytes([2])), (17054, _LEVEL, bytes([1, 2]))])
+    data = _pabr_file({(1, _TAMER, 0): keys}, [(17055, _LEVEL, bytes([2])), (17054, _LEVEL, bytes([1, 2]))])
     parsed = parse_instancedungeonskillinfo(data)
-    assert parsed.lists == (SkillList(_TAMER, 0, tuple(keys)),)
+    assert parsed.lists == (SkillList(1, _TAMER, 0, tuple(keys)),)
     assert parsed.entries == (SkillEntry(17055, _LEVEL, (2,)), SkillEntry(17054, _LEVEL, (1, 2)))
 
 
@@ -95,20 +97,36 @@ def test_a_short_class_row_count_fails() -> None:
 @pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout_{layout.number}")
 def test_each_layout_reads_its_class_rows(layout: ClassRowLayout) -> None:
     keys = [skill_key(17055, _LEVEL)]
-    last_class = layout.class_row_count - 1
+    last_table, last_class = layout.slot_table_count - 1, layout.class_types[-1]
     descriptions = {17055: "바운드", 17054: "경직"} if layout.has_descriptions else None
-    data = _pabr_file({(last_class, 0): keys}, [(17055, _LEVEL, bytes([2]))], layout.class_row_count, descriptions)
+    data = _pabr_file({(last_table, last_class, 0): keys}, [(17055, _LEVEL, bytes([2]))], layout, descriptions)
 
     parsed = parse_instancedungeonskillinfo(data)
 
-    assert parsed.lists == (SkillList(last_class, 0, tuple(keys)),)
+    assert parsed.lists == (SkillList(last_table, last_class, 0, tuple(keys)),)
     assert parsed.entries == (SkillEntry(17055, _LEVEL, (2,)),)
     assert parsed.descriptions_kr == (descriptions or {})
 
 
 def test_client_1784_tries_layout_3_first() -> None:
     set_handler_client(1784)
-    data = _pabr_file({}, [], LAYOUTS[-1].class_row_count - 1)
+    data = _pabr_file({}, [], replace(_NEWEST, class_types=(0,)))
 
     with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 5: .*; Layout 4: .*; Layout 2: .*; Layout 1: "):
         parse_instancedungeonskillinfo(data)
+
+
+def test_82_rows_skip_the_class_types_32_to_50() -> None:
+    layout = next(layout for layout in LAYOUTS if layout.number == 3)
+
+    assert (len(layout.class_types), layout.class_types[31:33], layout.class_types[-1]) == (82, (31, 51), 100)
+
+
+def test_the_quick_view_icons_show_their_names() -> None:
+    handler = InstanceDungeonSkillInfoBssHandler()
+    handler.lang = "en"
+    entry = PazEntry("PAD00001.PAZ", CASE.internal_path, 0, 0, 0, 0, 0)
+
+    records = handler.get_records(_pabr_file({}, [(17054, _LEVEL, bytes([1, 2]))]), entry, {})
+
+    assert "Defense, Crowd Control" in handler.render_records_page(records, 0, 1)

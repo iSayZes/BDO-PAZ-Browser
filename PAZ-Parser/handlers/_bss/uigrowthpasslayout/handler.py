@@ -23,10 +23,10 @@ _BLANK = 1
 _QUEST = 2
 # The window has three guide link buttons per quest cell.
 _MAX_LINKS_SHOWN = 3
-# `__eGrowthPass_CellType_*` members, matched to values by where each value
-# sits in the grids (docs/file-formats/bss/uigrowthpasslayout_bss.md). 0, 9 and 10
-# do not occur, so they stay numbers.
+# `__eGrowthPass_CellType_*` members, numbered as the game code registers them
+# (docs/file-formats/bss/uigrowthpasslayout_bss.md). 0, 9, 10 and 15 are in no file.
 CELL_TYPE_NAMES: dict[int, str] = {
+    0: "Undefined",
     _BLANK: "Blank",
     _QUEST: "Value",
     3: "Vertical",
@@ -35,10 +35,13 @@ CELL_TYPE_NAMES: dict[int, str] = {
     6: "LT",
     7: "RB",
     8: "BL",
+    9: "LRB",
+    10: "LTR",
     11: "LTRB",
     12: "LTB",
     13: "TRB",
     14: "MiniVertical",
+    15: "InvalidValue",
 }
 
 
@@ -93,7 +96,7 @@ class UiGrowthPassLayoutBssHandler(PreviewHandler):
                     "col": cell.col,
                     "cell_type": cell.cell_type,
                     "cell_type_name": CELL_TYPE_NAMES.get(cell.cell_type, str(cell.cell_type)),
-                    "unknown_05": cell.unknown_05,
+                    "has_short_line": cell.has_short_line,
                     # Only quest cells hold a quest; None keeps the line cells' dashes sorting last.
                     "quest_chain_id": cell.quest_chain_id or None,
                     "quest_id": cell.quest_id or None,

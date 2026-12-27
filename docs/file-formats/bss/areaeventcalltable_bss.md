@@ -522,17 +522,17 @@ All multi-byte values are little-endian.
 
 ### Row (41 bytes)
 
-| Offset  | Type | Field       | Notes                                          |
-| ------- | ---- | ----------- | ---------------------------------------------- |
-| `+0x00` | f32  | position_x  | World position                                 |
-| `+0x04` | f32  | position_y  | World position, height                         |
-| `+0x08` | f32  | position_z  | World position                                 |
-| `+0x0C` | u32  | index       | Row key                                        |
-| `+0x10` | f32  | radius      | `200` on client 1784                           |
-| `+0x14` | u8   | param_type  | `1` on every client                            |
-| `+0x15` | u32  | param_0_ref | String table index of the parameter            |
-| `+0x19` | i64  | cool_time   | `3` on client 1784                             |
-| `+0x21` | i64  | unknown_21  | `0` on every client                            |
+| Offset  | Type | Field       | Notes                               |
+| ------- | ---- | ----------- | ----------------------------------- |
+| `+0x00` | f32  | position_x  | World position                      |
+| `+0x04` | f32  | position_y  | World position, height              |
+| `+0x08` | f32  | position_z  | World position                      |
+| `+0x0C` | u32  | index       | Row key                             |
+| `+0x10` | f32  | radius      | `200` on client 1784                |
+| `+0x14` | u8   | param_type  | `1` on every client                 |
+| `+0x15` | u32  | param_0_ref | String table index of the parameter |
+| `+0x19` | i64  | cool_time   | Seconds, `3` on client 1784         |
+| `+0x21` | i64  | unknown_21  | `0` on every client                 |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -566,6 +566,7 @@ columns `PositionX`, `PositionY`, `PositionZ`, `Index`, `Radius`,
 `ParamType`, `Param0` and `CoolTime`. Its one row equals the client 1784 file
 in every column. The game code of client 1784 refuses a row with a position
 of 0, 0, 0, a negative index, radius or cooldown, or a `param_type` of `0`.
+The developer comment on `CoolTime` gives its unit, `1` is one second.
 
 ## Notes
 
@@ -579,7 +580,3 @@ of 0, 0, 0, a negative index, radius or cooldown, or a `param_type` of `0`.
 `unknown_21` is `0` on every client and has no column in the sheet. A row
 with another value, or the game code that reads the loaded struct, would name
 it.
-
-### Unit of the Cooldown
-
-`cool_time` is `3` on the only row. The sheet gives no unit.

@@ -1,11 +1,18 @@
 {
   "columns": {
     "class": "Classe",
-    "list": "Liste",
+    "slot": "Raccourci",
     "skillNo": "N° de compétence",
-    "skill": "Compétence"
+    "skill": "Compétence",
+    "effect": "Effet"
   },
   "meta": {
     "count": "{count} compétences"
+  },
+  "quickViewIcons": {
+    "0": "Aucun",
+    "1": "Défense",
+    "2": "Contrôle",
+    "3": "Saisie"
   }
 }

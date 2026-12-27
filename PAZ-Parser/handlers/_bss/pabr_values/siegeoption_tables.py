@@ -15,7 +15,7 @@ from _common.rate import rate_percent
 from _common.skill import skill_name
 from .layout import Framing, NameLookup, RowCount, ValueField, ValueTable, without_fields
 from .siege_fields import territory_key_field
-from .siegeoption_names import cost_step_text, number_text, vector_text
+from .siegeoption_names import cost_step_text, number_text, siege_object_type_text, vector_text
 
 
 # siegemercenarycost_bss.md: Layout 1 has no rows and one more u32.
@@ -47,8 +47,10 @@ _TERRITORY_POINT = ValueTable(
     count_key="policyPoints",
     tail=(
         ValueField("unknown_rows", "Iqq", is_counted_list=True),
-        ValueField("unknown_tail_00", "I"),
-        *(ValueField(f"unknown_tail_{offset:02x}", "q") for offset in (0x04, 0x0C, 0x14)),
+        ValueField("reduce_tax_rate", "I", "reduceTaxRate", display=rate_percent),
+        ValueField("policy_possible_time", "q", "policyPossibleTime"),
+        ValueField("vote_possible_time_start", "q", "votePossibleTimeStart"),
+        ValueField("vote_possible_time_end", "q", "votePossibleTimeEnd"),
     ),
     clients=(ClientRange(1584, 2468),),
 )
@@ -162,6 +164,7 @@ SIEGE_OPTION_TABLES: tuple[ValueTable, ...] = (
         RowCount.TO_TABLE_START,
         count_key="siegeObjectTypes",
         index_column="siegeObjectType",
+        index_display=siege_object_type_text,
         clients=(ClientRange(1519, 3293),),
     ),
     _SIEGE_TERRITORY_POINT,

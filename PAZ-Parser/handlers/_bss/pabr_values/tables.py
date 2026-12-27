@@ -89,8 +89,12 @@ _MUSIC_OPTION = replace(
 )
 
 
-# plundergamestaticstatus_bss.md: one u64, 0 on every client, in a bare file up to client 794.
-_PLUNDER_GAME = ValueTable("plundergamestaticstatus.bss", unknown_fields((0x04, "Q")), clients=(ClientRange(805, 2468),))
+# plundergamestaticstatus_bss.md: the silver price of taking a dislike vote back, 0 on every client, in a bare file up to client 794.
+_PLUNDER_GAME = ValueTable(
+    "plundergamestaticstatus.bss",
+    (ValueField("decreased_dislike_price", "q", "decreasedDislikePrice"),),
+    clients=(ClientRange(805, 2468),),
+)
 
 
 # interaction_bss.md: Layout 1 is Layout 2 without the PABR frame.

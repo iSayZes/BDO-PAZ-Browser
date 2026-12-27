@@ -518,9 +518,9 @@ All multi-byte values are little-endian.
 
 ### Row (1 byte)
 
-| Offset  | Type | Field     | Notes                            |
-| ------- | ---- | --------- | -------------------------------- |
-| `+0x00` | u8   | max_count | Most objects of the type, or `0` |
+| Offset  | Type | Field     | Notes                                                        |
+| ------- | ---- | --------- | ------------------------------------------------------------ |
+| `+0x00` | u8   | max_count | Most objects of the type over all forts of a guild. `0` has no limit here |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -536,11 +536,48 @@ The number of types changes with the client: 35 on client 1519, 36 on 1524 to
 on. Four types have a limit on every client: type 11 (`6`), 17 (`10`), 18
 (`20`, `30` on client 1519) and 26 (`10`).
 
+The meanings are my translation of the developer comment on `Type`. The columns
+of the `Object_Table` sheet have the same numbers in the game code of client
+1784:
+
+| Type    | Meaning                                                      | `SiegeObjectType_...` column |
+| ------- | ------------------------------------------------------------ | ---------------------------- |
+| 0, 1, 2 | Tent, fixed house, house or workshop installation            | -                            |
+| 3       | Barricade                                                    | `Baricade`                   |
+| 4 to 9  | Siege tent, inn, fortress, trap, small second league fortress, annex | -                            |
+| 10      | Recovery centre                                              | `Healling`                   |
+| 11      | Cannon observatory                                           | `Cannon`                     |
+| 12      | Elephant nursery                                             | `Elephant`                   |
+| 13      | Fortress repair shop                                         | `Repair`                     |
+| 14      | Mine workshop                                                | `Mine`                       |
+| 15      | Bomb workshop                                                | `Bomb`                       |
+| 16      | Tank workshop                                                | `Tank`                       |
+| 17      | Rocket launcher                                              | `Catapult`                   |
+| 18      | Flame tower                                                  | `Flame`                      |
+| 19      | Supply depot                                                 | `SupplyBase`                 |
+| 20      | Wooden fence gate                                            | `BaricadeDoor`               |
+| 21      | Wooden fence                                                 | `WoodenFenceBase`            |
+| 22      | Siege defence tower                                          | `DefenceTower`               |
+| 23      | Medium siege tower workshop                                  | `SiegeTower`                 |
+| 24      | Large siege tower workshop                                   | `LargeSiegeTower`            |
+| 25      | Outpost                                                      | `AdvancedBase`               |
+| 26      | Outpost workshop, or flag tower                              | `AdvancedBaseTower`          |
+| 27, 28  | Savage Rift rocket launcher and flame tower, Savage Rift barricade | -                            |
+| 29      | Ballista workshop                                            | `BallistaFactory`            |
+| 30      | Resource workshop                                            | `ResourceFactory`            |
+| 31      | War enhancement lab                                          | `PlayerUpgradeBuilding`      |
+| 32      | Strategic skill support centre                               | `SiegeSkillBuilding`         |
+| 33      | Ogre workshop                                                | `OgreBuilding`               |
+| 34      | Shield or fence of a Shai skill                              | -                            |
+| 35      | -                                                            | `AutoFlameBuilding`          |
+
 ## Field Names
 
 The `SiegeObjectTotalLimit` sheet of the version 1784 server datasheets has
 the columns `Type` and `Count`. Its nine rows equal the client 1784 file at
-the position of their `Type`. The other types are `0` in the file.
+the position of their `Type`. The other types are `0` in the file, which does not
+forbid them: by the comment on `Count`, the limit per fort in `Object_Table`
+applies then. A number is the most a guild can hold over all its forts.
 
 ## Notes
 
@@ -549,7 +586,7 @@ the position of their `Type`. The other types are `0` in the file.
 
 ## Open Questions
 
-### Names of the Object Types
+### Type 36 and Up
 
-No sheet and no string names the types. The game code that checks a guild's
-objects against this limit would.
+The comment names the types up to 34 and `Object_Table` one more. Type 36 of
+clients 1594 to 2243 and the types newer clients add have no name.

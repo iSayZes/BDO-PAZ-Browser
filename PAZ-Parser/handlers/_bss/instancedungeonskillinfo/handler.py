@@ -1,4 +1,4 @@
-"""instancedungeonskillinfo.bss preview handler: one row per skill of each class list."""
+"""instancedungeonskillinfo.bss preview handler: one row per skill of each class type and quick slot."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -20,6 +20,7 @@ from .parser import FILE_NAME, InstanceDungeonSkills, SkillEntry, parse_instance
 _LANG_DIR = Path(__file__).parent / "lang"
 _ERROR_FIELD = "_error"
 _EMPTY = "-"
+_LIST_SEPARATOR = ", "
 
 
 def _skill_fields(skill_no: int, entry: SkillEntry | None, description_kr: str | None) -> dict:
@@ -28,7 +29,7 @@ def _skill_fields(skill_no: int, entry: SkillEntry | None, description_kr: str |
         "skill_no": skill_no,
         **pa_fields("skill", skill_name_tagged(skill_no)),
         "skill_level": entry.skill_level if entry else None,
-        "unknown_08": list(entry.unknown_08) if entry else None,
+        "quick_view_icons": list(entry.quick_view_icons) if entry else None,
         "description_kr": description_kr,
     }
 
@@ -44,7 +45,8 @@ def _records(parsed: InstanceDungeonSkills) -> list[dict]:
                 {
                     "class_type": skill_list.class_type,
                     "class": class_name(skill_list.class_type),
-                    "list_index": skill_list.list_index,
+                    "slot_table": skill_list.slot_table,
+                    "slot": skill_list.slot,
                     "skill_key": skill_key,
                     **_skill_fields(skill_no, entries.get(skill_no), parsed.descriptions_kr.get(skill_no)),
                 }
@@ -54,7 +56,8 @@ def _records(parsed: InstanceDungeonSkills) -> list[dict]:
         {
             "class_type": None,
             "class": None,
-            "list_index": None,
+            "slot_table": None,
+            "slot": None,
             "skill_key": None,
             **_skill_fields(entry.skill_no, entry, parsed.descriptions_kr.get(entry.skill_no)),
         }
@@ -69,16 +72,22 @@ class InstanceDungeonSkillInfoBssHandler(PreviewHandler):
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
         return [
             Column(cols["class"], sort_key="class"),
-            Column(cols["list"], "num", sort_key="list_index"),
+            Column(cols["slot"], "num", sort_key="slot"),
             Column(cols["skillNo"], "num", sort_key="skill_no"),
             Column(cols["skill"], sort_key="skill"),
+            Column(cols["effect"], sort_key="quick_view_icons"),
         ]
+
+    def _effects_text(self, icons: list[int] | None) -> str:
+        """The names of a skill's quick view icons, a number where one has no name."""
+        names = load_handler_strings(self.lang, _LANG_DIR)["quickViewIcons"]
+        return _LIST_SEPARATOR.join(names.get(str(icon), str(icon)) for icon in icons or ())
 
     def sortable_fields(self) -> tuple[str, ...]:
         return sort_keys(self._columns())
 
     def default_sort(self) -> TableSort | None:
-        # File order: class type, then list, then position in the list.
+        # File order: table, then class type, then slot, then position in the slot.
         return None
 
     def get_records(
@@ -105,9 +114,10 @@ class InstanceDungeonSkillInfoBssHandler(PreviewHandler):
         rows = [
             [
                 e(r["class"]) if r["class"] is not None else _EMPTY,
-                e(r["list_index"]) if r["list_index"] is not None else _EMPTY,
+                e(r["slot"]) if r["slot"] is not None else _EMPTY,
                 skill_link(r["skill_no"], str(r["skill_no"])),
                 icon_html_label_cell(icon_path(IconKind.SKILL, r["skill_no"]), pa_cell(r, "skill")),
+                e(self._effects_text(r["quick_view_icons"])) or _EMPTY,
             ]
             for r in records[start : start + page_size]
         ]

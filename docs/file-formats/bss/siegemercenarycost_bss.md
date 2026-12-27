@@ -521,11 +521,11 @@ All multi-byte values are little-endian.
 
 ### Row (variable: 8 bytes + costs)
 
-| Offset  | Type             | Field      | Notes                             |
-| ------- | ---------------- | ---------- | --------------------------------- |
-| `+0x00` | u32              | cost_index | Row key, `39` or `12`             |
-| `+0x04` | u32              | cost_count | Number of `costs`                 |
-| `+0x08` | Cost[cost_count] | costs      | See Cost, ascending by base value |
+| Offset  | Type             | Field      | Notes                                                        |
+| ------- | ---------------- | ---------- | ------------------------------------------------------------ |
+| `+0x00` | u32              | cost_index | The stat, `39` AP or `12` damage reduction. See Cost Indexes |
+| `+0x04` | u32              | cost_count | Number of `costs`                                            |
+| `+0x08` | Cost[cost_count] | costs      | See Cost, ascending by base value                            |
 
 ### Cost (8 bytes)
 
@@ -557,6 +557,16 @@ The file has no rows, and one more u32 follows them.
 | `string_table+0x00` | u32          | table_start     |                            |
 | `string_table+0x04` | u32          | zero            |                            |
 
+## Cost Indexes
+
+The version 1784 server code adds up 42 stats over a player's equipment, and
+`cost_index` is a place in that array. `39` is the AP of the player's attack
+kind, `ap_display` in
+[`enchantstaticstatus.dbss`](../dbss/enchantstaticstatus_dbss.md). `12` is the
+damage reduction of the three attack kinds added together. `base_value` is a
+value of that stat and `cost_value` the cost per point from there on: AP 240
+costs 480, and with 5 points at `2` more, AP 245 costs 490.
+
 ## Field Names
 
 The `SetCost` sheet of the version 1784 server datasheets has the columns
@@ -569,11 +579,6 @@ the client 1784 file, in order.
   file with the layout in `_bss/pabr_values/siegeoption_tables.py`.
 
 ## Open Questions
-
-### The Two Cost Indexes
-
-No sheet names the indexes `39` and `12`, and none says what `base_value`
-counts. The game code that looks a cost up would.
 
 ### Rows of Layout 1
 

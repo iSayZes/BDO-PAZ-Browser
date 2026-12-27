@@ -855,7 +855,10 @@ The last string of a Layout 6 record is empty on all but two records of client 3
 which hold `Combine_Etc_DialogueNpc_01_06` and `Combine_Etc_DialogueNpc_01_07`. The
 version 1784 server sheet has no such column.
 
-### What Do the Two Numbers of `default_voice` Pick?
+### Which Sound Each `default_voice` Is
 
-`2, 0` on almost every record. The column name says a voice, but nothing shows what the
-first and the second number select.
+The client plays this voice when the dialog opens (game code of client 1784). The
+first number is the switch `Character_VoiceCallType_<n>` (`0` to `3`) and the
+second `Audio_Index_<n>` (`0` to `199`) of the sound engine. It plays nothing for
+an NPC without a voice event or more than 5,000 units away. What call type `2` is
+called and which sound each index is are open.

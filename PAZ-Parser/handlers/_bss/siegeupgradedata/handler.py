@@ -31,8 +31,8 @@ class SiegeUpgradeDataBssHandler(SiegeRewardDataBssHandler):
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
         return [
-            Column(cols["target"], "num", sort_key="siege_upgrade_target"),
-            Column(cols["type"], "num", sort_key="siege_upgrade_type"),
+            Column(cols["target"], sort_key="siege_upgrade_target"),
+            Column(cols["type"], sort_key="siege_upgrade_type"),
             Column(cols["step"], "num", sort_key="step"),
             Column(cols["upgradeRate"], "num", sort_key="upgrade_rate"),
             Column(cols["resources"], "num", sort_key="require_resources"),
@@ -54,12 +54,16 @@ class SiegeUpgradeDataBssHandler(SiegeRewardDataBssHandler):
             *({**no_upgrade, **slot} for slot in self._named_rewards(reward_slot_records(parsed))),
         ]
 
+    def _enum_text(self, section: str, value: int) -> str:
+        """The name of an upgrade target or type, or the number of an unknown one."""
+        return load_handler_strings(self.lang, _LANG_DIR)[section].get(str(value), str(value))
+
     def _row_cells(self, record: dict) -> list[str]:
         if record["step"] is None:
             return [_EMPTY] * len(_UPGRADE_FIELDS) + self._reward_cells(record)
         return [
-            e(record["siege_upgrade_target"]),
-            e(record["siege_upgrade_type"]),
+            e(self._enum_text("targets", record["siege_upgrade_target"])),
+            e(self._enum_text("types", record["siege_upgrade_type"])),
             e(record["step"]),
             e(rate_percent(record["upgrade_rate"])),
             e(f"{record['require_resources']:,}"),

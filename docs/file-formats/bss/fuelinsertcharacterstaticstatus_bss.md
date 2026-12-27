@@ -523,19 +523,19 @@ All multi-byte values are little-endian.
 
 ### Row (variable: 43 bytes + region and character lists)
 
-| Offset                      | Type                           | Field                     | Notes                                                                   |
-| --------------------------- | ------------------------------ | ------------------------- | ----------------------------------------------------------------------- |
-| `+0x00`                     | u8                             | type                      | `Type`: `1`                                                             |
-| `+0x01`                     | u32                            | success_reward            | `SuccessReward`: `0`                                                    |
-| `+0x05`                     | u32                            | fail_reward               | `FailReward`: `0`                                                       |
-| `+0x09`                     | i64                            | max_count                 | `maxCount`: `100`                                                       |
-| `+0x11`                     | i64                            | expiration_date           | `ExpirationDate`: `2592000`, 30 days in seconds                         |
+| Offset                      | Type                           | Field                     | Notes                                                        |
+| --------------------------- | ------------------------------ | ------------------------- | ------------------------------------------------------------ |
+| `+0x00`                     | u8                             | type                      | `Type`: `1`                                                  |
+| `+0x01`                     | u32                            | success_reward            | `SuccessReward`: `0`, an item main group key                 |
+| `+0x05`                     | u32                            | fail_reward               | `FailReward`: `0`, an item main group key                    |
+| `+0x09`                     | i64                            | max_count                 | `maxCount`: `100`                                            |
+| `+0x11`                     | i64                            | expiration_date           | `ExpirationDate`: `2592000`, 30 days in seconds              |
 | `+0x19`                     | u16                            | character_key             | `CharacterKey`: `31089` ([Guild] Blackstone Drill), LOC type 6 names it |
-| `+0x1B`                     | i64                            | check_fuel_time           | `checkFuelTime`: `540`                                                  |
-| `+0x23`                     | u32                            | check_desert_region_count | `1`                                                                     |
-| `+0x27`                     | u16[check_desert_region_count] | check_desert_regions      | `CheckDesertRegion`, `regioninfo.bss` regions: `230`                    |
-| `check_desert_regions+0x00` | u32                            | check_character_count     | `2`                                                                     |
-| `check_desert_regions+0x04` | u16[check_character_count]     | check_characters          | `CheckCharacter`: `31089` and `31090`                                   |
+| `+0x1B`                     | i64                            | check_fuel_time           | `checkFuelTime`: `540`                                       |
+| `+0x23`                     | u32                            | check_desert_region_count | `1`                                                          |
+| `+0x27`                     | u16[check_desert_region_count] | check_desert_regions      | `CheckDesertRegion`, `regioninfo.bss` regions: `230`         |
+| `check_desert_regions+0x00` | u32                            | check_character_count     | `2`                                                          |
+| `check_desert_regions+0x04` | u16[check_character_count]     | check_characters          | `CheckCharacter`: `31089` and `31090`                        |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -584,5 +584,6 @@ order was checked in the game code of client 1784. The sheet's
 
 ### Rewards
 
-`success_reward` and `fail_reward` are `0` in every client file. Whether the
-sheet's `19016` and `19017` are item keys or drop groups is unknown.
+`success_reward` and `fail_reward` are item main group keys: the game code of
+client 1784 looks both up in the main groups after the load. The same code can
+set both to `0`. Whether that made the `0` in every client file is open.

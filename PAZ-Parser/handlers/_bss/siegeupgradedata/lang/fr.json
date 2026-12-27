@@ -3,11 +3,20 @@
     "target": "Cible d'amélioration",
     "type": "Type d'amélioration",
     "step": "Étape",
-    "upgradeRate": "Taux de réussite",
+    "upgradeRate": "Hausse des stats",
     "resources": "Ressources",
     "time": "Temps"
   },
   "meta": {
     "count": "{steps} étapes d'amélioration, {slots} emplacements de récompense"
+  },
+  "targets": {
+    "0": "Joueur",
+    "1": "Éléphant",
+    "2": "Canon"
+  },
+  "types": {
+    "0": "Attaque",
+    "1": "Défense"
   }
 }

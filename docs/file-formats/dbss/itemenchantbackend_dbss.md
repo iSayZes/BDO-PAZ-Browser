@@ -552,11 +552,11 @@ items both clients have; the `Item_Table` column of each is in Field Names.
 | Offset                      | Type                                       | Field                              | Notes |
 | --------------------------- | ------------------------------------------ | ---------------------------------- | ----- |
 | `+0x00`                     | u8[47]                                     | unknown_00                         | A list of up to three numbers, the rest filled with `0x78` (120; `0x77` in Layout 1); set in 3,770 base blocks, such as `11, 12, 13` on chest armour and `24, 25` on outfits. The numbers are not `__eEquipSlotNo` values. Equals client 1784 `unknown_old_30` (32 entries, filled with 92) on 41,262 shared items |
-| `+0x2F`                     | u8                                         | unknown_2e                         | `0` in every base block, as client 1784 `unknown_old_50` |
+| `+0x2F`                     | u8                                         | unknown_2e                         | `0` in every base block, as client 1784 `is_dual_wield` |
 | `+0x30`                     | u8                                         | item_access_level                  | 2016 `_itemAccessLevel`, see Field Names in `itemenchant_dbss.md`: `0` (31,713 base items), `1` (21,179), `10` (12,389), `99` (3,204), `20` (2,298), and `15`, `19` and `40` on 41 more. Client 1784 value on 98.2% |
 | `+0x31`                     | i32[3]                                     | original_price_rates               | `1000000` in all six rates of 69,637 base blocks. With `price_rates`, client 1784 `unknown_old_93` on every shared item |
 | `+0x3D`                     | i32[3]                                     | price_rates                        |       |
-| `+0x49`                     | i64                                        | repair_time                        | Set in 9,754 base blocks; client 1784 `unknown_old_b3` on every shared item but one |
+| `+0x49`                     | i64                                        | repair_time                        | Set in 9,754 base blocks; client 1784 `repair_time` on every shared item but one |
 | `+0x51`                     | i64[4]                                     | unknown_50                         | Four prices where client 1784 has `unknown_old_bb` (the 2016 `_maxPrice`, `_minPrice`, `_maxestPrice`, `_minestPrice`); the client 1784 value on 86.5% |
 | `+0x71`                     | i32                                        | maxest_percent_for_item_market     | `0` in 55,226 base blocks, `150000` in 9,980; client 1784 value on 98.0% |
 | `+0x75`                     | i32                                        | minest_percent_for_item_market     | Client 1784 value on 98.8% |
@@ -601,13 +601,13 @@ items both clients have; the `Item_Table` column of each is in Field Names.
 | `unknown_f9_entries+0x00`   | u32                                        | unknown_fd                         | `9` in 70,026 base blocks, else `0` to `7`; client 1784 `unknown_old_44d` first u32 on every shared item |
 | `unknown_f9_entries+0x04`   | u32                                        | unknown_101                        | `0` in 70,026 base blocks, `100` in 795, `500` in 5; client 1784 `unknown_old_44d` second u32 on every shared item but five |
 | `unknown_f9_entries+0x08`   | i32                                        | unknown_105                        | `0` in every base block but one |
-| `unknown_f9_entries+0x0C`   | u16                                        | fairy_feed_key                     | `1` in 2,761 base blocks, `2` in 323, `3` to `7` in 6; client 1784 `unknown_old_465` on 99.8% |
+| `unknown_f9_entries+0x0C`   | u16                                        | fairy_feed_key                     | `1` in 2,761 base blocks, `2` in 323, `3` to `7` in 6; client 1784 `fairy_feed_key` on 99.8% |
 | `unknown_f9_entries+0x0E`   | str16                                      | use_condition                      | A condition script such as `!checkcompetition()` (970 base items) or `getlevel()>55;`; empty in 42,884. Client 1784 `use_condition` |
 | `use_condition+0x00`        | str8                                       | acquire_action                     | `ITEM_BIC_HIT_1` to `ITEM_BIC_HIT_4` (9,330 base items) and `ITEM_BIC_HIT_6` (1); the `second_string` of the `itemenchant.dbss` parser |
 | `acquire_action+0x00`       | str16                                      | description_kr                     | Korean item description; empty in 7,851 base blocks |
 | `description_kr+0x00`       | u32                                        | unknown_tail_count                 | Entry count of `unknown_tail`, set in 20,531 base blocks |
 | `description_kr+0x04`       | u32[unknown_tail_count]                    | unknown_tail                       | Values such as `112298` and `21040`; client 1784 `unknown_tail_entries`. Black Stone (Weapon) ends its 8 entries with the 2 of client 1784 |
-| `unknown_tail+0x00`         | u8                                         | restore_type                       | `1` in 5,935 base blocks; client 1784 Tail `unknown_11` on 97.1% |
+| `unknown_tail+0x00`         | u8                                         | restore_type                       | `1` in 5,935 base blocks; client 1784 `restore_type` on 97.1% |
 | `unknown_tail+0x01`         | u32                                        | unknown_end_count                  | Entry count of `unknown_end`: `1` in 1,110 base blocks, `2` in 31, `3` in 48 |
 | `unknown_tail+0x05`         | u16[unknown_end_count]                     | unknown_end                        | Client 1784 `unknown_end_entries` on 99.6% |
 | `unknown_end+0x00`          | bytes[10]                                  | unknown_after_unknown_end          | Only the third byte is set: `3` (30,095 base blocks), `100` (9,863), `1`, `50`; no client 1784 field holds it |

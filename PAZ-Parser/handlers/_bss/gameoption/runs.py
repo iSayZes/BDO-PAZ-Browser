@@ -1,9 +1,10 @@
-"""Reader for the option runs of `gameoption.bss` past the head.
+"""Reader for the option runs of `gameoption.bss`.
 
-A run is the part of the record one option sheet's loader fills, in the
-loader's read order (`ServantOption`, `EtcOption`, ...). Each field is one
-number, a fixed array, or a counted array whose count is an earlier field of
-the same run. The field lists are in `run_fields.py`; the layout is in
+A run is the part of the record that holds the columns of one option sheet
+(`BattleOption`, `EtcOption`, ...). Each field is one number, a fixed array, or
+a counted array whose count is an earlier field of the same run. The field
+lists are in `head_fields.py`, `run_fields.py`, `balance_fields.py`,
+`localizing_fields.py`, `tail_fields.py` and `live_fields.py`. The layout is in
 docs/file-formats/bss/gameoption_bss.md.
 """
 
@@ -13,6 +14,10 @@ import struct
 from dataclasses import dataclass
 
 from _common.record_reader import RecordReader
+from .zero_fields import ZERO_FIELDS
+
+
+_LIST_COUNT = struct.Struct("<I")
 
 
 @dataclass(frozen=True)
@@ -22,16 +27,22 @@ class RunField:
     `fmt` is the `struct` format of one element (`"Q"`, `"If"` for a pair,
     `"41s"` for a byte run). `count` is empty for a single element, a number
     for a fixed array, or the name of the earlier field that counts the
-    elements. `kind` says what the value names: `item` (an item key), `items`
-    (item keys), `string` (a string-table index), `buffs` (buff keys packed
-    as `key << 16 | 1`), `flag` (0 or 1), or `count` (the count of a later
-    field).
+    elements. `list_fmt` is set when each element ends in a u32 count and that
+    many values of its own. `sheet` is empty for a column of the run's sheet.
+
+    `kind` says what the value names: `item` (an item key), `items` (item
+    keys), `item_counts` (pairs of an item key and a count), `string` (a
+    string-table index), `strings` (several of them), `buffs` (buff keys packed
+    as `key << 16 | 1`), `flag` (0 or 1), `count` (the count of a later field),
+    or `groups` (the contents group lists, which `contents_groups.py` reads).
     """
 
     name: str
     fmt: str
     count: str = ""
     kind: str = ""
+    list_fmt: str = ""
+    sheet: str = ""
 
     @property
     def is_unknown(self) -> bool:
@@ -39,13 +50,24 @@ class RunField:
 
     @property
     def is_shown(self) -> bool:
-        """Named and not just the count of the next field."""
-        return not self.is_unknown and self.kind != "count"
+        """Named, and neither the count of the next field nor a contents group list."""
+        return not self.is_unknown and self.kind not in ("count", "groups")
+
+
+def counted(
+    name: str, fmt: str, *, count_fmt: str = "I", kind: str = "", list_fmt: str = "", sheet: str = "",
+) -> tuple[RunField, RunField]:
+    """The count field `<name>_count` and the array it counts."""
+    count = f"{name}_count"
+    return (
+        RunField(count, count_fmt, "", "count", sheet=sheet),
+        RunField(name, fmt, count, kind, list_fmt, sheet),
+    )
 
 
 @dataclass(frozen=True)
 class Run:
-    """The fields one sheet's loader fills, in file order; `sheet` is empty for blocks no loader explains."""
+    """The fields of one sheet, in file order; `sheet` is empty for blocks no loader explains."""
 
     sheet: str
     fields: tuple[RunField, ...]
@@ -53,10 +75,11 @@ class Run:
 
 @dataclass(frozen=True)
 class RunValue:
-    """One field as read: its offset and size in the file, its run's sheet and its value.
+    """One field as read: its offset and size in the file, its sheet and its value.
 
     A single number is an int or a float, a byte run is bytes, an array is a
-    tuple (of tuples for a pair format).
+    tuple (of tuples for a pair format). An element with a list of its own is
+    a tuple that ends in that list, or the list alone when it holds nothing else.
     """
 
     offset: int
@@ -64,6 +87,15 @@ class RunValue:
     sheet: str
     field: RunField
     value: int | float | bytes | tuple
+
+    @property
+    def is_shown(self) -> bool:
+        """A shown field, unless it is one that has always been 0 and still is."""
+        return self.field.is_shown and (self.field.name not in ZERO_FIELDS or _has_value(self.value))
+
+
+def _has_value(value: int | float | bytes | tuple) -> bool:
+    return any(map(_has_value, value)) if isinstance(value, tuple) else bool(value)
 
 
 def read_run(reader: RecordReader, run: Run) -> list[RunValue]:
@@ -74,17 +106,44 @@ def read_run(reader: RecordReader, run: Run) -> list[RunValue]:
         offset = reader.pos
         value = _read_field(reader, field, values)
         values[field.name] = value
-        out.append(RunValue(offset, reader.pos - offset, run.sheet, field, value))
+        out.append(RunValue(offset, reader.pos - offset, field.sheet or run.sheet, field, value))
     return out
 
 
 def _read_field(reader: RecordReader, field: RunField, values: dict) -> int | float | bytes | tuple:
-    element = struct.Struct("<" + field.fmt)
     if not field.count:
-        unpacked = reader.unpack(element)
-        return unpacked[0] if len(unpacked) == 1 else unpacked
+        return _read_element(reader, field)
     count = int(field.count) if field.count.isdigit() else values[field.count]
-    if not isinstance(count, int) or count * element.size > reader.remaining():
+    if not isinstance(count, int) or count * struct.calcsize("<" + field.fmt) > reader.remaining():
         raise ValueError(f"`{field.name}` counts {count!r} elements, past the record at 0x{reader.pos:X}")
-    elements = [reader.unpack(element) for _ in range(count)]
-    return tuple(e[0] if len(e) == 1 else e for e in elements)
+    if field.list_fmt:
+        return tuple(_read_element(reader, field) for _ in range(count))
+    element = struct.Struct("<" + field.fmt)
+    (raw,) = reader.unpack(struct.Struct(f"{count * element.size}s"))
+    return _elements(element, raw)
+
+
+def _read_element(reader: RecordReader, field: RunField) -> int | float | bytes | tuple:
+    unpacked = reader.unpack(struct.Struct("<" + field.fmt))
+    if field.list_fmt:
+        values = _read_list(reader, field)
+        return (*unpacked, values) if unpacked else values
+    return unpacked[0] if len(unpacked) == 1 else unpacked
+
+
+def _read_list(reader: RecordReader, field: RunField) -> tuple:
+    """The u32 count and the values at the end of one element."""
+    element = struct.Struct("<" + field.list_fmt)
+    offset = reader.pos
+    (count,) = reader.unpack(_LIST_COUNT)
+    if count * element.size > reader.remaining():
+        raise ValueError(f"a list of `{field.name}` counts {count} values, past the record at 0x{offset:X}")
+    (raw,) = reader.unpack(struct.Struct(f"{count * element.size}s"))
+    return _elements(element, raw)
+
+
+def _elements(element: struct.Struct, raw: bytes) -> tuple:
+    """The elements packed in `raw`: numbers, or tuples for a format of several values."""
+    if not raw:
+        return ()
+    return tuple(values[0] if len(values) == 1 else values for values in element.iter_unpack(raw))

@@ -14,5 +14,17 @@
     "3": "Ibellab Oasis",
     "99": "Shared Goods",
     "tooltip": "* Named after the trade NPCs and goods that hold the code; the client does not name it"
+  },
+  "workerSpecies": {
+    "label": "Worker Race",
+    "0": "Goblin",
+    "1": "Human",
+    "2": "Giant",
+    "3": "Papu",
+    "4": "Fadus",
+    "5": "Dwarf",
+    "6": "Dokkebi",
+    "7": "Dolswe",
+    "8": "Shellfolk"
   }
 }

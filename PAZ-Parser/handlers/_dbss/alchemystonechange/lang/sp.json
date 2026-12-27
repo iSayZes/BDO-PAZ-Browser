@@ -6,7 +6,11 @@
     "material": "Material",
     "condition": "Condición",
     "resultId": "ID del resultado",
-    "result": "Resultado"
+    "result": "Resultado",
+    "mainGroup": "Grupo principal",
+    "breakRate": "Índice de destrucción",
+    "downRate": "Índice de bajada de grado",
+    "downGroup": "Grupo de bajada de grado"
   },
   "offsetColumns": {
     "itemId": "ID del objeto",

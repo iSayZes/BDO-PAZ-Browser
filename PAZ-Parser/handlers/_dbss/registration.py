@@ -3,6 +3,7 @@ from __future__ import annotations
 from bdo_preview import register_handler
 
 from _common.empty_table import EmptyTableHandler
+from _bss.pabr_values.handler import PabrValuesBssHandler
 
 from .title.handler import TitleDbssHandler
 from .titlebuff.handler import TitleBuffListHandler, title_buff_list_offset_handler
@@ -26,7 +27,8 @@ from .npcpersonality.handler import NpcPersonalityHandler, npc_personality_offse
 from .quest.handler import QuestDbssHandler, quest_offset_handler
 from .questgroup.handler import QuestGroupDbssHandler, quest_group_offset_handler
 from .empty_tables.tables import EMPTY_TABLES
-from .itemcouponreward.handler import ItemCouponRewardOffsetHandler
+from .itemcouponreward.handler import ItemCouponRewardHandler
+from .itemcouponreward.parser import FILE_NAME as ITEMCOUPONREWARD_FILE, OFFSET_FILE as ITEMCOUPONREWARD_OFFSET_FILE
 from .worldmapmonster.handler import WorldMapMonsterHandler, world_map_monster_offset_handler
 from .cashproduct.handler import (
     CashProductHandler,
@@ -39,6 +41,10 @@ from .itemenchant.handler import (
 from .itemenchantbackend.handler import ItemEnchantBackendHandler
 from .itemenchantbackendtest.handler import ItemEnchantBackendTestHandler
 from .guaranteeenchantss.handler import GuaranteeEnchantHandler
+from .enchantfailcountexpstaticstatus.handler import (
+    EnchantFailCountExpDbssHandler,
+    enchant_fail_count_exp_offset_handler,
+)
 from .enchantstaticstatus.handler import (
     EnchantStaticStatusHandler,
     enchant_static_status_offset_handler,
@@ -293,6 +299,9 @@ from .autochesscharacter.handler import AutoChessCharacterHandler, auto_chess_ch
 from .autochessexperience.handler import AutoChessExperienceHandler, auto_chess_experience_offset_handler
 from .battletier.handler import BattleTierHandler, battle_tier_offset_handler
 from .itemscore.handler import ItemScoreHandler, item_score_offset_handler
+from .shadowarenacompass.handler import ShadowArenaCompassHandler, shadow_arena_compass_offset_handler
+from .value_tables.offsets import value_offset_handlers
+from .value_tables.tables import VALUE_DBSS_TABLES
 
 
 def register_dbss_handlers() -> None:
@@ -429,7 +438,14 @@ def register_dbss_handlers() -> None:
     register_handler("questgroupoffset.dbss", quest_group_offset_handler())
     for name in EMPTY_TABLES:
         register_handler(name, EmptyTableHandler(name))
-    register_handler("itemcouponrewardoffset.dbss", ItemCouponRewardOffsetHandler())
+    for value_table in VALUE_DBSS_TABLES:
+        register_handler(value_table.file_name, PabrValuesBssHandler(value_table))
+    for name, offset_handler in value_offset_handlers().items():
+        register_handler(name, offset_handler)
+    register_handler("shadowarenacompass.dbss", ShadowArenaCompassHandler())
+    register_handler("shadowarenacompassoffset.dbss", shadow_arena_compass_offset_handler())
+    for name in (ITEMCOUPONREWARD_FILE, ITEMCOUPONREWARD_OFFSET_FILE):
+        register_handler(name, ItemCouponRewardHandler(name))
     register_handler("cashproduct.dbss", CashProductHandler())
     register_handler("cashproductoffset.dbss", cash_product_offset_handler())
     register_handler("itemenchant.dbss", ItemEnchantHandler())
@@ -438,6 +454,8 @@ def register_dbss_handlers() -> None:
     # The same index layout and keys as itemenchantoffset.dbss.
     register_handler("itemenchantbackendoffset.dbss", item_enchant_offset_handler())
     register_handler("itemenchantbackendtest.dbss", ItemEnchantBackendTestHandler())
+    register_handler("enchantfailcountexpstaticstatus.dbss", EnchantFailCountExpDbssHandler())
+    register_handler("enchantfailcountexpstaticstatusoffset.dbss", enchant_fail_count_exp_offset_handler())
     register_handler("enchantstaticstatus.dbss", EnchantStaticStatusHandler())
     register_handler("enchantstaticstatusoffset.dbss", enchant_static_status_offset_handler())
     register_handler("guaranteeenchantss.dbss", GuaranteeEnchantHandler())

@@ -42,7 +42,7 @@ class PetOldFusionHandler(PreviewHandler):
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
         columns = [
-            Column(cols["fusionKey"], "num", sort_key="key_prefix"),
+            Column(cols["fusionKey"], "num", sort_key="fusion_key"),
             Column(cols["species"], "num", sort_key="species"),
             Column(cols["variant"], "num", sort_key="variant"),
             Column(cols["mainTier"], "num", sort_key="tier"),
@@ -73,7 +73,7 @@ class PetOldFusionHandler(PreviewHandler):
         except ValueError as ex:
             return [{_ERROR_FIELD: f"{FILE_NAME} could not be parsed: {ex}"}]
         return [
-            {**record, "pet_names": pet_names_text(pets_by_key.get(record["key_prefix"], []))}
+            {**record, "pet_names": pet_names_text(pets_by_key.get(record["fusion_key"], []))}
             for record in records
         ]
 
@@ -82,7 +82,7 @@ class PetOldFusionHandler(PreviewHandler):
 
     def _cells(self, record: dict) -> list[str]:
         cells = [
-            e(fusion_key_text(record["key_prefix"])),
+            e(fusion_key_text(record["fusion_key"])),
             e(record["species"]),
             e(record["variant"]),
             e(self._tier_text(record["tier"])),

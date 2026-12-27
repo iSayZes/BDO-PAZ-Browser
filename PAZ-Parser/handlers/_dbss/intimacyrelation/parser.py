@@ -4,7 +4,7 @@
     row: npc_key | str16 covered_dialog_kr | str8 discover_cutscene
          | str16 discover_dialog_kr | str16 discover_function
          | [u32 npc_importance] | str16[5] discover_conditions
-         | str16[5] discover_dialogs_kr | u32 unknown_discover_dialogs_kr_00
+         | str16[5] discover_dialogs_kr | u32 text_no
 
 `key_prefix` repeats `npc_key`. Both are u32 in Layout 4 (client 3561 on) and
 u16 in the older layouts. Layout 3 covers clients 2583 to 3537. Layout 2
@@ -93,7 +93,7 @@ def _read_row(reader: RecordReader, layout: RelationLayout) -> dict:
     importance = {"npc_importance": reader.unpack(_U32)[0]} if layout.has_npc_importance else {}
     discover_conditions = _read_texts(reader)
     discover_dialogs_kr = _read_texts(reader)
-    (unknown_discover_dialogs_kr_00,) = reader.unpack(_U32)
+    (text_no,) = reader.unpack(_U32)
     return {
         KEY_FIELD: npc_key,
         "covered_dialog_kr": covered_dialog_kr,
@@ -103,7 +103,7 @@ def _read_row(reader: RecordReader, layout: RelationLayout) -> dict:
         **importance,
         "discover_conditions": discover_conditions,
         "discover_dialogs_kr": discover_dialogs_kr,
-        "unknown_discover_dialogs_kr_00": unknown_discover_dialogs_kr_00,
+        "text_no": text_no,
     }
 
 

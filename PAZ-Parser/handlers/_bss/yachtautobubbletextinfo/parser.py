@@ -4,22 +4,23 @@
     | string table | u32 string_table_start | u32 0
 
     row: u32 bubble_text_key | character_key | u32 hand_rank_key
-         | u32[6] text_kr_indexes | u8 condition | u8 unknown_23
+         | u32[slots] text_kr_indexes | u8 condition | u8 is_player
 
 The player's rows come first, then the NPCs' rows. Each text index points
 into the string table, and unused slots point at an empty string.
-`character_key` is a u32 in Layout 2 (client 3561 on, a 38-byte row) and a u16
-in Layout 1 (a 36-byte row). Layouts in
+`character_key` is a u32 in Layout 3 (client 3561 on) and a u16 before.
+Layouts 3 and 2 have six text slots, Layout 1 (client 1759) three. Layouts in
 docs/file-formats/bss/yachtautobubbletextinfo_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.character_key import character_key_layouts
-from _common.client_versions import parse_with_layouts
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, check_rows_end, checked_string_table_start, read_string_table, string_at
 
 
@@ -33,12 +34,32 @@ TEXT_SLOTS = 6
 
 _COUNT_SIZE = 4
 
-LAYOUTS = character_key_layouts(2, first_client=1762)
+
+@dataclass(frozen=True)
+class BubbleLayout:
+    """One documented row. `number` is its Layout N in the doc, `key_code` the `struct` code of the character key."""
+
+    number: int
+    key_code: str
+    text_slots: int
+    # The doc's Versions table. The ranges only order the tries.
+    clients: tuple[ClientRange, ...]
+
+    @property
+    def row(self) -> struct.Struct:
+        return struct.Struct(f"<I{self.key_code}I{self.text_slots}IBB")
+
+
+# Newest first.
+LAYOUTS = (
+    BubbleLayout(3, "I", TEXT_SLOTS, (ClientRange(WIDE_KEY_CLIENT),)),
+    BubbleLayout(2, "H", TEXT_SLOTS, (ClientRange(1762, LAST_NARROW_KEY_CLIENT),)),
+    BubbleLayout(1, "H", 3, (ClientRange(1759, 1759),)),
+)
 
 
 def _parse_row(data: bytes, row: struct.Struct, start: int, group: str, strings: list[str]) -> dict:
-    key, character_key, hand_rank_key, *rest = row.unpack_from(data, start)
-    text_indexes, (condition, unknown_23) = rest[:TEXT_SLOTS], rest[TEXT_SLOTS:]
+    key, character_key, hand_rank_key, *text_indexes, condition, is_player = row.unpack_from(data, start)
     return {
         "bubble_text_key": key,
         "group": group,
@@ -48,7 +69,7 @@ def _parse_row(data: bytes, row: struct.Struct, start: int, group: str, strings:
         # Every slot's text, empty ones included, so a slot keeps its LOC `str_id4`.
         "texts_kr": [string_at(strings, index) for index in text_indexes],
         "condition": condition,
-        "unknown_23": unknown_23,
+        "is_player": bool(is_player),
     }
 
 
@@ -57,15 +78,11 @@ def parse_yachtautobubbletextinfo_records(data: bytes) -> list[dict]:
     layout, in client order, whose rows end where the string table starts.
 
     Raises ValueError on a bad magic, a string that runs past the table, or
-    when neither layout fits.
+    when no layout fits.
     """
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
-    return parse_with_layouts(
-        LAYOUTS,
-        FILE_NAME,
-        lambda layout: _parse_groups(data, struct.Struct(f"<I{layout.code}I{TEXT_SLOTS}IBB"), end, strings),
-    )
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_groups(data, layout.row, end, strings))
 
 
 def _parse_groups(data: bytes, row: struct.Struct, end: int, strings: list[str]) -> list[dict]:

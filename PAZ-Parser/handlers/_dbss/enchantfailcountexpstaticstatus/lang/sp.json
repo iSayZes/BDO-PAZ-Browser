@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "stack": "Acumulación",
+    "stackExp": "EXP necesaria"
+  },
+  "offsetColumns": {
+    "stack": "Acumulación",
+    "dataOffset": "Desplazamiento de datos",
+    "size": "Tamaño"
+  },
+  "meta": {
+    "count": "{count} acumulaciones"
+  }
+}

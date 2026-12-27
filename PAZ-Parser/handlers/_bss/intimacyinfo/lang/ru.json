@@ -18,6 +18,7 @@
     "1": "▲",
     "2": "▼"
   },
+  "dialogOption": "{target}, вариант {number}",
   "meta": {
     "count": "НИП: {count}"
   }

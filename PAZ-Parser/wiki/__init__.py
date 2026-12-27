@@ -14,13 +14,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from format_docs import format_doc_paths
+from format_docs.client_files import read_client_files
 from format_docs.doc_index import index_rows
 from format_docs.versions import read_clients, read_rows
 
-from .client_index import clients_script
+from .client_index import clients_script, documented_tables
 from .doc_page import doc_page
 from .doc_source import read_doc
-from .format_list import documented_counts, format_entry, formats_script, game_totals
+from .format_list import format_entry, formats_script
 from .index_page import index_page
 from .page_shell import CLIENTS_SCRIPT, FAVICON, FORMATS_SCRIPT, INDEX_PAGE, REPO_URL, STATIC_DIR
 
@@ -28,7 +29,7 @@ __all__ = ["BuildResult", "RenderedSite", "build_site", "render_site"]
 
 FORMATS_DIR = "file-formats"
 DOCUMENTED_FORMATS = "documented-formats.md"
-README = "README.md"
+CLIENT_FILES = "client-files.json"
 _STATIC_SOURCE = Path(__file__).parent / "static"
 _FAVICON_SOURCE = Path(__file__).parent.parent / "ui" / FAVICON
 
@@ -55,13 +56,11 @@ def render_site(docs_dir: Path) -> RenderedSite:
     documented = docs_dir / DOCUMENTED_FORMATS
     rows = index_rows(documented.read_text(encoding="utf-8")) if documented.exists() else {}
     entries = [format_entry(doc, rows.get(doc.path.name, [])) for doc in docs]
-    readme = docs_dir.parent / README
-    totals = game_totals(readme.read_text(encoding="utf-8")) if readme.exists() else {}
     pages = {_repo_path(docs_dir, doc.path): doc.page for doc in docs}
     axis = _timeline_axis(doc.text for doc in docs)
     files = {
-        FORMATS_SCRIPT: formats_script(entries, documented_counts(rows), totals),
-        CLIENTS_SCRIPT: clients_script(docs),
+        FORMATS_SCRIPT: formats_script(entries),
+        CLIENTS_SCRIPT: clients_script(docs, read_client_files(docs_dir / CLIENT_FILES), documented_tables(docs, rows)),
         INDEX_PAGE: index_page(),
         **{doc.page: doc_page(doc, _links(pages, _repo_path(docs_dir, doc.path.parent)), axis) for doc in docs},
     }

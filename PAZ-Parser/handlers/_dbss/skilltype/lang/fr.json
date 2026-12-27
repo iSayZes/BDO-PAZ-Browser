@@ -5,6 +5,8 @@
     "name": "Nom",
     "kind": "Genre",
     "awakeningType": "Éveil",
+    "usableWeapons": "Armes utilisables",
+    "toggle": "Activable",
     "pcCommand": "Commandes PC",
     "consoleCommand": "Commandes manette"
   },
@@ -15,6 +17,11 @@
   },
   "awakeningType": {
     "1": "Arme d'éveil"
+  },
+  "usableWeapon": {
+    "0": "Basique",
+    "1": "Arme principale",
+    "2": "Arme d'éveil"
   },
   "meta": {
     "count": "{count} compétences · {with_icon} avec icône"

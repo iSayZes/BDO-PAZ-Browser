@@ -77,7 +77,7 @@ CASE = HandlerCase(
                 "optional_type",
                 "is_possible_all_receive",
                 "is_show_icon",
-                "unknown_season_rewards_10",
+                "text_no",
                 "title",
                 "description",
                 "challenge_type_name",

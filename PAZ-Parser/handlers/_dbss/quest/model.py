@@ -100,7 +100,6 @@ class QuestRecord(TypedDict):
     growth_pass_icon_path: str
     adventurer_notes: list[AdventurerNoteGroup] | None
     unknown_q07: int | None
-    unknown_region_keys_00: int | None
+    text_no: int
     unknown_end_0c: int | None
-    unknown_contents_group_hashes_09: int | None
     family_stats: list[FamilyStat]

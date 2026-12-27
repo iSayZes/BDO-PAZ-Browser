@@ -6,7 +6,11 @@
     "material": "Material",
     "condition": "Bedingung",
     "resultId": "Ergebnis-ID",
-    "result": "Ergebnis"
+    "result": "Ergebnis",
+    "mainGroup": "Hauptgruppe",
+    "breakRate": "Zerstörungsrate",
+    "downRate": "Abstufungsrate",
+    "downGroup": "Abstufungsgruppe"
   },
   "offsetColumns": {
     "itemId": "Gegenstands-ID",

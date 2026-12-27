@@ -4,8 +4,8 @@ The doc check writes it between the two markers. A client widens its
 layout's range, and sizes come from the newest client checked: the last client of
 a row's range, or for the newest layout the newest Clients row that fits it
 (the Sizes table holds no column for it). Rows shrink
-only after a renumber, when the Clients table says a client of a row now
-fits another layout (`current_rows`).
+only when the Clients table says a client of a row now fits another layout
+or none (`current_rows`).
 The Clients table lists every client the doc check read, with the layout
 the files fit, `No documented layout` when they are there but no layout of
 the doc reads them, or `No file` when none of the doc's files is in that
@@ -100,15 +100,14 @@ def merge_rows(old: Iterable[VersionRow], new: Iterable[VersionRow]) -> tuple[Ve
 
 
 def current_rows(rows: Iterable[VersionRow], clients: Sequence[ClientCheck]) -> tuple[VersionRow, ...]:
-    """`rows` without what a renumber left stale, judged by the Clients table.
+    """`rows` without what a newer check made stale, judged by the Clients table.
 
-    A row whose newest client now fits another layout is dropped, and a
-    range whose first client does starts at the next client that still fits.
-    Only another layout number counts: a client the table does not hold, or
-    one without a layout (a doc of several files is `No file` where one of
-    them is missing), leaves a row as it is.
+    A row whose newest client now fits another layout or none is dropped,
+    as its sizes are that client's. A range whose first client does starts at
+    the next client that still fits. A client the table does not hold, or one
+    with `No file`, leaves a row as it is.
     """
-    layouts = {check.client: check.layout for check in clients if check.layout is not None}
+    layouts = {check.client: check.layout for check in clients if check.has_file}
 
     def moved(client: int, layout: int) -> bool:
         return layouts.get(client, layout) != layout

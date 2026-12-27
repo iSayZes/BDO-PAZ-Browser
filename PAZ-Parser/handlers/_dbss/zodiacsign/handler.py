@@ -23,6 +23,11 @@ _LANG_DIR = Path(__file__).parent / "lang"
 _TRAIT_PREVIEW_CHARS = 100
 
 
+def _month_day(month: int, day: int) -> str:
+    """A date without a year as `MM-DD`, which sorts by calendar order."""
+    return f"{month:02d}-{day:02d}"
+
+
 class ZodiacSignHandler(PreviewHandler):
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
@@ -32,6 +37,8 @@ class ZodiacSignHandler(PreviewHandler):
             Column(cols["stars"], "num", sort_key="float_count"),
             Column(cols["pairs"], "num", sort_key="pairs_count"),
             Column(cols["traits"], sort_key="trait"),
+            Column(cols["start"], sort_key="start_date"),
+            Column(cols["end"], sort_key="end_date"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -53,6 +60,8 @@ class ZodiacSignHandler(PreviewHandler):
                 "constellation_name": rec["constellation_name"],
                 "trait_text": rec["trait_text"],
                 "trait": zodiac_trait(rec["zodiac_id"], rec["trait_text"]),
+                "start_date": _month_day(rec["month_begin"], rec["day_begin"]),
+                "end_date": _month_day(rec["month_end"], rec["day_end"]),
             }
             for rec in parse_zodiacsign_records(data)
         ]
@@ -74,6 +83,8 @@ class ZodiacSignHandler(PreviewHandler):
                 e(r["float_count"]),
                 e(r["pairs_count"]),
                 e(truncate(r["trait"], _TRAIT_PREVIEW_CHARS)),
+                e(r["start_date"]),
+                e(r["end_date"]),
             ]
             for r in slice_
         ]

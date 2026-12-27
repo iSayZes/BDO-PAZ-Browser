@@ -7,17 +7,18 @@
 
 The row key sits after the crafts. `guildhouseinfooffset.dbss` (u32 count,
 then character key, offset and size per row) points at the row start.
-`character_key` is a u32 in Layout 2 (client 3561 on) and a u16 in Layout 1.
+`character_key` is a u32 in Layout 3 (client 3561 on) and a u16 in the older ones.
+Layout 1 (clients 1292 to 1341) has a u64 count.
 Layouts in docs/file-formats/dbss/guildhouseinfo_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.character_key import character_key_layouts
-from _common.client_versions import parse_with_layouts
-from _common.counted_rows import read_counted_records
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_bare_offset_rows
 from _common.record_reader import RecordReader
 
@@ -26,7 +27,29 @@ FILE_NAME = "guildhouseinfo.dbss"
 OFFSET_FILE = "guildhouseinfooffset.dbss"
 KEY_FIELD = "character_key"
 
-LAYOUTS = character_key_layouts(2, first_client=1346)
+_U32 = struct.Struct("<I")
+_U64 = struct.Struct("<Q")
+
+
+@dataclass(frozen=True)
+class HouseLayout:
+    """One documented file shape. `number` is its Layout N in the doc."""
+
+    number: int
+    count: struct.Struct
+    # character_key | u16 unknown_crafts_02
+    tail: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+
+# Newest first.
+LAYOUTS = (
+    *(HouseLayout(keys.number, _U32, struct.Struct(f"<{keys.code}H"), keys.clients)
+      for keys in character_key_layouts(3, first_client=1346)),
+    HouseLayout(1, _U64, struct.Struct("<HH"), (ClientRange(1292, 1341),)),
+)
 
 _HEAD = struct.Struct("<HII")
 _CRAFT = struct.Struct("<II")
@@ -46,12 +69,19 @@ def _read_row(reader: RecordReader, tail: struct.Struct) -> dict:
 
 
 def parse_guildhouseinfo_records(data: bytes) -> list[dict]:
-    """Every row in file order. Raises ValueError when in neither layout the rows end where the file does."""
-    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, struct.Struct(f"<{layout.code}H")))
+    """Every row in file order. Raises ValueError when in no layout the rows end where the file does."""
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
 
 
-def _read_rows(data: bytes, tail: struct.Struct) -> list[dict]:
-    return read_counted_records(data, lambda reader: _read_row(reader, tail), FILE_NAME)
+def _read_rows(data: bytes, layout: HouseLayout) -> list[dict]:
+    reader = RecordReader(data, 0, len(data), FILE_NAME)
+    (count,) = reader.unpack(layout.count)
+    if count * (_HEAD.size + layout.tail.size) > reader.remaining():
+        raise ValueError(f"{FILE_NAME} is too short for its {count:,} rows")
+    rows = [_read_row(reader, layout.tail) for _ in range(count)]
+    if not reader.at_end():
+        raise ValueError(f"{FILE_NAME} rows end at 0x{reader.pos:X}, the file at 0x{len(data):X}")
+    return rows
 
 
 def parse_guildhouseinfooffset_rows(data: bytes) -> list[PabrOffsetRow]:

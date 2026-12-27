@@ -17,7 +17,7 @@ from .layout import (
     unknown_fields,
     without_fields,
 )
-from .names import item_icon_path
+from .names import duration_seconds, item_icon_path
 from .siege_names import territory_text
 
 
@@ -126,10 +126,9 @@ SIEGE_OBJECT_TABLES: tuple[ValueTable, ...] = (
             (
                 CHARACTER_KEY,
                 _TERRITORY_KEY,
-                ValueField("start_time", "Q", "carriageStartTime"),
+                ValueField("max_term", "Q", "maxTerm", display=duration_seconds),
                 ValueField("action_index", "I", "actionIndex"),
-                *unknown_fields((0x10, "I")),
-                ValueField("max_term", "Q", "maxTerm"),
+                ValueField("start_times", "Q", "carriageStartTime", display=duration_seconds, is_counted_list=True),
                 ValueField("spawn_position_list", "I", "spawnPositions", is_counted_list=True),
             ),
             RowCount.COUNTED,

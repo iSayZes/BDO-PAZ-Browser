@@ -1,0 +1,10 @@
+{
+  "offsetColumns": {
+    "itemId": "ID предмета",
+    "rank": "Ранг",
+    "level": "Уровень",
+    "territoryKey": "Ключ территории",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  }
+}

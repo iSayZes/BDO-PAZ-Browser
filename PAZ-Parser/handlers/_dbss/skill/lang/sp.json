@@ -12,6 +12,7 @@
     "resourceCost": "Recurso",
     "staminaCost": "Aguante",
     "buffs": "Bonificadores",
+    "partyBuff": "Bonificador de grupo",
     "nextSkills": "Habilidades siguientes",
     "baseSkill": "Habilidad base",
     "script": "Script"

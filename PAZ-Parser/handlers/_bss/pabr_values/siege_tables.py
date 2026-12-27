@@ -8,8 +8,8 @@ from __future__ import annotations
 from dataclasses import replace
 
 from _common.client_versions import ClientRange
-from .fields import MAP_COLOR
-from .layout import RowCount, ValueField, ValueTable, unknown_fields
+from .fields import MAP_COLORS
+from .layout import Framing, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .names import map_color_text
 from .oceansiege_names import siege_days_text
 from .rosewar_names import region_text
@@ -24,15 +24,6 @@ _STAT_LIMITS_AT = 0x08
 # A row's fields after its start_days list, at start_days+0x11 to +0x48:
 # twelve u32 in six pairs, then two more (siegeterritoryoptionstaticstatus_bss.md).
 _TAIL_U32_AT = range(0x11, 0x49, 4)
-
-# The colour the table is keyed by, then the struct's own pa::Color copy
-# (siegeinfo_bss.md, Field Names).
-_MAP_COLOR_FIELDS: tuple[ValueField, ...] = (
-    MAP_COLOR,
-    *unknown_fields((0x03, "B")),
-    ValueField("map_color_dup", "3s"),
-    *unknown_fields((0x07, "B")),
-)
 
 
 def _day_territories(day: str) -> ValueField:
@@ -105,42 +96,56 @@ _VILLAGE_SIEGE_REGION_KEYS = ValueField("region_keys", "H", "regionKeys", displa
 # The value the worldmapsiegeregionforconquest.bss grid cells store (worldmapgrid_bss.md).
 _AREA_NUMBER = ValueField("area_number", "H", "areaNumber")
 
-# Layout 1 has a string-table index before area_number and a u32 after it
-# (villagesiegeinfo_bss.md); neither is named, so both stay off the table.
-_VILLAGE_SIEGE_INFO_LAYOUT_1 = ValueTable(
-    "villagesiegeinfo.bss",
-    (
-        *_MAP_COLOR_FIELDS,
-        _VILLAGE_SIEGE_REGION_KEYS,
-        ValueField("unknown_str_ref", "I"),
-        _AREA_NUMBER,
-        ValueField("unknown_region_keys_06", "I"),
+# Up to client 2970 a row names its area with a string-table index before
+# area_number (villagesiegeinfo_bss.md): VillageSiege_Table.RegionName up to
+# client 1717, the region's return position name from client 1762 on.
+_AREA_NAME_INDEX = ValueField("area_name_index", "I", text=TextRef("area_name_kr"))
+
+
+def _village_siege_info(fields: tuple[ValueField, ...], clients: ClientRange) -> ValueTable:
+    """One layout of villagesiegeinfo.bss: `fields` after the map colours and the region keys."""
+    return ValueTable(
+        "villagesiegeinfo.bss",
+        (*MAP_COLORS, _VILLAGE_SIEGE_REGION_KEYS, *fields),
+        RowCount.COUNTED,
+        count_key="mapColors",
+        clients=(clients,),
+    )
+
+
+_VILLAGE_SIEGE_INFO = replace(
+    _village_siege_info((_AREA_NUMBER,), ClientRange(2978)),
+    older_layouts=(
+        # text_no is the area's row in Head_LanguageData_11, `0` for none.
+        _village_siege_info((_AREA_NAME_INDEX, _AREA_NUMBER, ValueField("text_no", "I")), ClientRange(1276, 2970)),
+        _village_siege_info((_AREA_NAME_INDEX, _AREA_NUMBER), ClientRange(805, 1267)),
     ),
-    RowCount.COUNTED,
-    count_key="mapColors",
-    clients=(ClientRange(1276, 2970),),
 )
 
-_VILLAGE_SIEGE_INFO = ValueTable(
-    "villagesiegeinfo.bss",
-    (*_MAP_COLOR_FIELDS, _VILLAGE_SIEGE_REGION_KEYS, _AREA_NUMBER),
-    RowCount.COUNTED,
-    count_key="mapColors",
-    clients=(ClientRange(2978),),
-    older_layouts=(_VILLAGE_SIEGE_INFO_LAYOUT_1,),
+_SIEGE_INFO_FIELDS: tuple[ValueField, ...] = (*MAP_COLORS, ValueField("is_siege", "B", "isSiege"))
+
+
+def _siege_info(fields: tuple[ValueField, ...], clients: ClientRange, framing: Framing = Framing.PABR) -> ValueTable:
+    return ValueTable(
+        "siegeinfo.bss", fields, RowCount.COUNTED, framing, count_key="mapColors", clients=(clients,)
+    )
+
+
+# Layout 2 has no territory key, and Layout 1 is its rows with no PABR magic,
+# string table or trailer (siegeinfo_bss.md).
+_SIEGE_INFO = replace(
+    _siege_info(
+        (*_SIEGE_INFO_FIELDS, ValueField("territory_key", "h", "territoryKey", display=territory_text)),
+        ClientRange(1749),
+    ),
+    older_layouts=(
+        _siege_info(_SIEGE_INFO_FIELDS, ClientRange(805, 1743)),
+        _siege_info(_SIEGE_INFO_FIELDS, ClientRange(435, 794), Framing.BARE),
+    ),
 )
 
 SIEGE_TABLES: tuple[ValueTable, ...] = (
-    ValueTable(
-        "siegeinfo.bss",
-        (
-            *_MAP_COLOR_FIELDS,
-            ValueField("is_siege", "B", "isSiege"),
-            ValueField("territory_key", "h", "territoryKey", display=territory_text),
-        ),
-        RowCount.COUNTED,
-        count_key="mapColors",
-    ),
+    _SIEGE_INFO,
     _VILLAGE_SIEGE_INFO,
     ValueTable(
         "siegedayoption.bss",

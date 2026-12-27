@@ -54,7 +54,7 @@ def _with_display_fields(record: dict) -> dict:
     key = record["key"]
     texts: dict = {}
     for field, str_id4, korean_field in _LOC_TEXTS:
-        texts.update(pa_fields(field, _text(key, str_id4, record[korean_field])))
+        texts.update(pa_fields(field, _text(key, str_id4, record[korean_field] or "")))
     stored_icon = clean_stored_icon_path(record["icon_path"])
     return {
         **record,

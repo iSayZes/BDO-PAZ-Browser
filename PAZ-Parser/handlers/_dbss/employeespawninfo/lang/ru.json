@@ -11,7 +11,9 @@
     "towns": "Поселения",
     "spawnPositions": "Точки появления",
     "hireItem": "Предмет для найма",
-    "respawn": "Возрождение",
+    "successRate": "Шанс успеха",
+    "spawnRate": "Шанс появления",
+    "disappearsAfter": "Исчезает через",
     "acceptText": "Фраза согласия",
     "refuseText": "Фраза отказа"
   },

@@ -24,7 +24,7 @@ FILE_NAME = "eventmanagement.bss"
 # Separates the `event_contents_no` values of `setted_event`.
 SETTED_EVENT_SEPARATOR = ","
 
-_EVENT_FIELDS = ("event_no", "event_name_ref", "condition_ref", "setted_event_ref", "unknown_0e")
+_EVENT_FIELDS = ("event_no", "event_name_ref", "condition_ref", "setted_event_ref", "is_running")
 _EVENT_ROW = struct.Struct("<HIIIB")
 _CONTENTS_FIELDS = (
     "event_contents_no",

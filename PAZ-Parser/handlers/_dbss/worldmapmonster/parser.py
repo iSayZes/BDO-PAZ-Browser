@@ -12,8 +12,8 @@ Layouts 1 (clients 1565 to 1908) and 2 (clients 3251 to 3483):
 
 Each record holds two Korean label lines and a name, the world position, the
 marker illustration and an optional condition script. Layout 1 records hold
-one label line and end after `unknown_str`, with no tail. Layout 3 drops the
-key copy and `unknown_str` and reorders the tail. A file with an offset file
+one label line and end after the fever quests, with no tail. Layout 3 drops
+the key copy and the fever quests and reorders the tail. A file with an offset file
 is read with the first of Layouts 2 and 1, in client order, whose records
 fill their offset rows. Full layouts in
 docs/file-formats/dbss/worldmapmonster_dbss.md.
@@ -39,6 +39,9 @@ MANAGER_FILE_NAME = "worldmapmonsterstaticstatusmanager.bss"
 
 _KEY = struct.Struct("<H")
 _POSITION = struct.Struct("<3f")
+# Layouts 1 and 2, after the condition: u32 unknown_condition_00 | u32 fever_quest_count
+_FEVER_HEAD = struct.Struct("<II")
+_QUEST_KEY = struct.Struct("<HH")
 # Layout 2: i32 unknown_ref | u8 unknown_kind | u8 unknown_flag | u8 unknown_end
 _LAYOUT_2_TAIL = struct.Struct("<iBBx")
 # Layout 3: i32 unknown_ref | u8 unknown_flag | u8 unknown_condition_05 | u8 unknown_kind | u32 unknown_end
@@ -76,13 +79,24 @@ def _read_marker_text(reader: RecordReader) -> dict:
     }
 
 
+def _read_fever_quests(reader: RecordReader) -> dict:
+    """The quests of Layouts 1 and 2 as (quest group, quest) pairs. No checked client lists one."""
+    unknown_condition_00, count = reader.unpack(_FEVER_HEAD)
+    if count * _QUEST_KEY.size > reader.remaining():
+        raise ValueError(f"a list of {count} fever quests runs past its record")
+    return {
+        "unknown_condition_00": unknown_condition_00,
+        "fever_quests": [reader.unpack(_QUEST_KEY) for _ in range(count)],
+    }
+
+
 def _read_layout_2_fields(reader: RecordReader) -> dict:
     text = _read_marker_text(reader)
-    unknown_str = reader.text(wide=True)
+    fever_quests = _read_fever_quests(reader)
     unknown_ref, unknown_kind, unknown_flag = reader.unpack(_LAYOUT_2_TAIL)
     return {
         **text,
-        "unknown_str": unknown_str,
+        **fever_quests,
         "unknown_ref": unknown_ref,
         "unknown_kind": unknown_kind,
         "unknown_flag": unknown_flag,
@@ -90,14 +104,14 @@ def _read_layout_2_fields(reader: RecordReader) -> dict:
 
 
 def _read_layout_1_fields(reader: RecordReader) -> dict:
-    """One label line, and no tail after `unknown_str`."""
+    """One label line, and no tail after the fever quests."""
     line1_kr = reader.text(wide=True)
     name_kr = reader.text(wide=True)
     return {
         "line1_kr": line1_kr,
         "name_kr": name_kr,
         **_read_position_to_condition(reader),
-        "unknown_str": reader.text(wide=True),
+        **_read_fever_quests(reader),
     }
 
 

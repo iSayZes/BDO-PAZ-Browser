@@ -30,7 +30,7 @@ def test_every_map_color_is_unique() -> None:
 
 def test_each_map_color_is_stored_twice() -> None:
     for record in _records(_GREAT_SEA):
-        assert record["unknown_04"] == record["map_color"], record
+        assert record["map_color_dup"] == record["map_color"], record
 
 
 def test_every_area_value_is_a_finite_float() -> None:

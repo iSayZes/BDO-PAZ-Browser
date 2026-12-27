@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -17,6 +18,8 @@ from tests.framework import (
     header_count,
     run_case,
 )
+
+from .parser import LAYOUTS, TutorialLayout, parse_tutorial_records
 
 
 _FILE_NAME = "tutorial.bss"
@@ -38,7 +41,7 @@ CASE = HandlerCase(
             required_keys=[
                 "tutorial_type", "tutorial_index", "start_condition", "complete_condition", "start_event_keys",
                 "title_kr", "desc_kr", "image_path", "base_pos_panel_hash", "pos", "pan", "attr",
-                "unknown_start_event_keys_24", "accept_tutorial_type", "unknown_start_event_keys_26", "use_popup",
+                "use_skip", "accept_tutorial_type", "not_input", "allow_keys", "use_popup",
                 "step", "title", "desc", "start_events_text", "base_pos_panel", "image_texture",
             ],
         ),
@@ -95,3 +98,23 @@ def test_every_panel_hash_names_a_panel(tutorial_result: HandlerResult) -> None:
         if r["base_pos_panel"] and not r["base_pos_panel"].startswith("Panel_")
     ]
     assert not unnamed, unnamed
+
+
+def _row(index: int, allow_keys: list[int], layout: TutorialLayout) -> bytes:
+    return b"".join((
+        struct.pack("<HHIIQI", index, 1, 0, 0, 1, 17),
+        struct.pack("<IIII2f2fI", 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        struct.pack(f"<BHBQ{len(allow_keys)}I", 1, 0x102, 0, len(allow_keys), *allow_keys),
+        b"\x01" if layout.has_use_popup else b"",
+    ))
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout_{layout.number}")
+def test_the_allow_keys_move_the_rest_of_the_row(layout: TutorialLayout) -> None:
+    body = b"PABR" + struct.pack("<I", 2) + _row(0, [5, 6], layout) + _row(1, [], layout)
+    data = body + struct.pack("<IBI", 1, 0, 0) + struct.pack("<II", len(body), 0)
+    (first, second), _ = parse_tutorial_records(data)
+
+    assert (first["use_skip"], first["accept_tutorial_type"], first["allow_keys"]) == (1, 0x102, [5, 6])
+    assert (second["tutorial_index"], second["allow_keys"]) == (1, [])
+    assert first["use_popup"] == (1 if layout.has_use_popup else None)

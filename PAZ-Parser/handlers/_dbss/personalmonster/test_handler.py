@@ -40,7 +40,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "character_key", "description_kr", "difficulty", "monster_image", "drop_item_count",
-            "drop_item_keys", "unknown_drop_item_keys_00", "name", "difficulty_name", "description",
+            "drop_item_keys", "text_no", "name", "difficulty_name", "description",
             "drop_item_names", "has_character_row",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),

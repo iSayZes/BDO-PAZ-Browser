@@ -6,7 +6,11 @@
     "material": "Материал",
     "condition": "Условие",
     "resultId": "ID результата",
-    "result": "Результат"
+    "result": "Результат",
+    "mainGroup": "Основная группа",
+    "breakRate": "Шанс разрушения",
+    "downRate": "Шанс понижения уровня",
+    "downGroup": "Группа понижения уровня"
   },
   "offsetColumns": {
     "itemId": "ID предмета",

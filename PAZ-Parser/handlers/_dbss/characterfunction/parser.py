@@ -5,7 +5,7 @@ inline copy of the character ID, a u32 from client 3561 on and a u16 before
 it. The record there is the head, the
 function slots and the tail of one layout in `layout.py`, read in order:
 
-    u8[4] head | 40 x (name, condition, slot fields) | tail
+    u8[4] head | n x (name, condition, slot fields) | tail
 
 Nothing in the file names its layout. Every record must end exactly at its
 row's size, so the file is read with the first layout, in client order, whose

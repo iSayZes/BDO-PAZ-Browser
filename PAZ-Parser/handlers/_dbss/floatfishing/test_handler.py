@@ -114,13 +114,14 @@ def _layout_1_row(key: int, rare_drop: int) -> bytes:
     drops = [0] * DROP_SLOT_COUNT
     rates = [0] * DROP_SLOT_COUNT
     drops[1], rates[1] = rare_drop, 1_000_000
-    return struct.pack(f"<H28s{DROP_SLOT_COUNT}H{DROP_SLOT_COUNT}I", key, bytes(28), *drops, *rates)
+    return struct.pack(f"<H7I{DROP_SLOT_COUNT}H{DROP_SLOT_COUNT}I", key, *range(1, 8), *drops, *rates)
 
 
 def test_layout_1_reads_u16_drop_ids() -> None:
     (record,) = parse_floatfishing_records(struct.pack("<I", 1) + _layout_1_row(239, 10940))
 
     assert record["fishing_group_key"] == 239
+    assert (record["min_wait_time"], record["observe_fishing_level"]) == (1, 7)
     assert record["drop_ids"] == [0, 10940, 0, 0, 0]
     assert record["drop_rates"] == [0, 1_000_000, 0, 0, 0]
 

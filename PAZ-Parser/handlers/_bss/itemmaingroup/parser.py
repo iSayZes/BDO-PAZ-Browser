@@ -2,10 +2,12 @@
 
     PABR | u32 count | count x group | string table | u32 string_table_start | u32 0
 
-    group: u32 group_id | u8 do_select_only_one | 8 zero bytes
-           | i32 refresh_start_hour | 8 zero bytes | u32 entry_count
+    group: u32 group_id | u8 do_select_only_one | i64 plant_craft_result_count
+           | i32 refresh_start_hour | i64 refresh_interval | u32 entry_count
            | entry_count x entry
-    entry: u32 unknown_00 (always 0) | u32 condition_ref | u32 subgroup_key
+    entry: u32 select_rate | u32 condition_ref | u32 subgroup_key
+
+`plant_craft_result_count`, `refresh_interval` and `select_rate` are 0 on every client.
 
 `condition_ref` indexes the string table. String 0 is empty (no condition).
 Layout 3 (client 3537 on) stores `subgroup_key` as a u32, a 12-byte entry.
@@ -35,8 +37,8 @@ from _dbss.itemsubgroup.parser import ItemSubgroup
 _FILE_NAME = "itemmaingroup.bss"
 # PAZ path for links from tables that store a group ID (`characterfunction.dbss`).
 ITEMMAINGROUP_PATH = f"gamecommondata/binary/{_FILE_NAME}"
-# group_id, do_select_only_one, then entry_count. Skips unknown_05,
-# refresh_start_hour and unknown_11.
+# group_id, do_select_only_one, then entry_count. Skips
+# plant_craft_result_count, refresh_start_hour and refresh_interval.
 _WIDE_HEAD = struct.Struct("<IB8x4x8xI")
 _NARROW_HEAD = struct.Struct("<HB8x4x8xI")
 
@@ -48,7 +50,7 @@ class GroupLayout:
     number: int
     # Reads group_id, do_select_only_one and entry_count.
     head: struct.Struct
-    # Skips unknown_00, then condition_ref and subgroup_key.
+    # Skips select_rate, then condition_ref and subgroup_key.
     entry: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).

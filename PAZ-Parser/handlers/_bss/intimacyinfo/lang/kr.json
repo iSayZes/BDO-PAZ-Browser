@@ -18,6 +18,7 @@
     "1": "▲",
     "2": "▼"
   },
+  "dialogOption": "{target}, 선택지 {number}",
   "meta": {
     "count": "NPC {count}명"
   }

@@ -4,7 +4,8 @@ The tables are listed in `_dbss/empty_tables/tables.py` (a bare count) and
 `_bss/empty_tables/tables.py` (PABR, the count after the magic, read by that
 package's parser). The preview is one status row with the header count. A
 file that declares records raises ValueError, so a patch that fills the table
-shows as a parse error instead of an empty preview. Labels come from
+shows as a parse error instead of an empty preview. A few files hold more than
+one count, all of them 0. Any other byte after the first count raises too. Labels come from
 `_common/lang/` (`emptyColumns`).
 """
 
@@ -27,17 +28,22 @@ _COUNT_SIZE = 4
 EmptyTableParser = Callable[[bytes, str, str], list[dict]]
 
 
+def check_empty_counts(values: bytes, file_name: str) -> None:
+    """Raise ValueError unless `values`, one or more u32 counts, are all 0."""
+    count = struct.unpack_from("<I", values, 0)[0]
+    if count != 0:
+        raise ValueError(f"{file_name} declares {count} records, but only the empty layout is documented.")
+    if any(values):
+        raise ValueError(f"{file_name} holds values after its count of 0, but only the empty layout is documented.")
+
+
 def parse_empty_table(data: bytes, file_name: str, status: str) -> list[dict]:
     """One status row for a zero-count table; `extra_bytes` counts bytes after the count."""
     if len(data) < _COUNT_SIZE:
         raise ValueError(f"{file_name} is too short to contain a record-count header.")
 
-    count = struct.unpack_from("<I", data, 0)[0]
-    if count != 0:
-        raise ValueError(
-            f"{file_name} declares {count} records, but only the empty layout is documented."
-        )
-    return [{"count": count, "status": status, "extra_bytes": len(data) - _COUNT_SIZE}]
+    check_empty_counts(data, file_name)
+    return [{"count": 0, "status": status, "extra_bytes": len(data) - _COUNT_SIZE}]
 
 
 class EmptyTableHandler(PreviewHandler):

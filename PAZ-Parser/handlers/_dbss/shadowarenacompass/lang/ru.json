@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "characterId": "ID персонажа",
+    "character": "Персонаж",
+    "icon": "Значок компаса"
+  },
+  "offsetColumns": {
+    "characterId": "ID персонажа",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Персонажей: {count}"
+  }
+}

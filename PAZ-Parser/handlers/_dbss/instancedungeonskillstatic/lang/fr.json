@@ -1,13 +1,15 @@
 {
   "offsetColumns": {
-    "key": "Clé",
+    "skillKey": "Clé de compétence",
     "dataOffset": "Décalage des données",
     "size": "Taille"
   },
   "columns": {
-    "key": "Clé"
+    "skillNo": "N° de compétence",
+    "skill": "Compétence",
+    "description": "Description"
   },
   "meta": {
-    "count": "{count} entrées de compétence"
+    "count": "{count} descriptions de compétence"
   }
 }

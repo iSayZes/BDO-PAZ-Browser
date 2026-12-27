@@ -1,13 +1,15 @@
 """`houseinforeceipe.dbss`: the house uses (receipes) a node house can be set to.
 
 A u32 row count, then the rows back to back with no `PABR` magic and no
-string table. A Layout 2 row (client 2726 on) is the receipe key, the
+string table. A Layout 4 row (client 2726 on) is the receipe key, the
 `houseinfoneeditem.dbss` key, a u64-prefixed UTF-16LE Korean name, the use
 type, icon type and one unknown byte, five counted u32 lists of item exchange
-keys (house levels 1 to 5), an unknown u32 and a counted u8 list. A Layout 1
-row (clients 1304 to 2138) holds the use type only, lists its exchange keys
-as u16 and ends after the unknown u32. Nothing in the file names its layout,
-so it is read with the first layout, in client order, that reads every row
+keys (house levels 1 to 5), a u32 text_no and a counted u8 list of worker
+species. Layout 3 (clients 2207 to 2717) lists the exchange keys as u16, and so
+do the older ones. Layout 2 (clients 2142 to 2203) holds the use type only, and
+Layout 1 (clients 1304 to 2138) also ends after text_no. Nothing in the file
+names its layout, so it is read with the first layout, in client order, that
+reads every row
 to the end of the file. `houseinforeceipeoffset.dbss` points at each row's
 key. Layout in docs/file-formats/dbss/houseinforeceipe_dbss.md.
 """
@@ -38,9 +40,10 @@ class ReceipeLayout:
     """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
-    # Layout 2 only: icon_type and unknown_tail_02 after house_use_type, and
-    # the counted unknown_end bytes at the end of the row.
-    has_icon_and_end: bool
+    # icon_type and unknown_tail_02 after house_use_type.
+    has_icon: bool
+    # The counted worker_species at the end of the row.
+    has_species: bool
     # Size and struct code of one level list exchange key.
     key_size: int
     key_code: str
@@ -51,8 +54,10 @@ class ReceipeLayout:
 
 # Newest first.
 LAYOUTS = (
-    ReceipeLayout(2, has_icon_and_end=True, key_size=4, key_code="I", clients=(ClientRange(2726),)),
-    ReceipeLayout(1, has_icon_and_end=False, key_size=2, key_code="H", clients=(ClientRange(1304, 2138),)),
+    ReceipeLayout(4, has_icon=True, has_species=True, key_size=4, key_code="I", clients=(ClientRange(2726),)),
+    ReceipeLayout(3, has_icon=True, has_species=True, key_size=2, key_code="H", clients=(ClientRange(2207, 2717),)),
+    ReceipeLayout(2, has_icon=False, has_species=True, key_size=2, key_code="H", clients=(ClientRange(2142, 2203),)),
+    ReceipeLayout(1, has_icon=False, has_species=False, key_size=2, key_code="H", clients=(ClientRange(1304, 2138),)),
 )
 
 
@@ -85,16 +90,16 @@ def _read_rows(data: bytes, layout: ReceipeLayout) -> list[dict]:
 def _read_row(data: bytes, start: int, layout: ReceipeLayout, label: str) -> tuple[dict, int]:
     """The row at `start` and where the next row starts.
 
-    The Layout 2 fields Layout 1 does not store are None.
+    The fields the layout does not store are None.
     """
     reader = RecordReader(data, start, len(data), label)
     receipe_key, need_item_key = reader.unpack(_HEAD)
     name_kr = reader.text(wide=True)
     (house_use_type,) = reader.unpack(_U8)
-    icon_type, unknown_tail_02 = reader.unpack(_ICON_AND_TAIL) if layout.has_icon_and_end else (None, None)
+    icon_type, unknown_tail_02 = reader.unpack(_ICON_AND_TAIL) if layout.has_icon else (None, None)
     level_exchanges = [_read_list(reader, layout.key_size, layout.key_code) for _ in range(LEVEL_COUNT)]
-    (unknown_after_level_exchanges,) = reader.unpack(_U32)
-    unknown_end = _read_list(reader, 1, "B") if layout.has_icon_and_end else None
+    (text_no,) = reader.unpack(_U32)
+    worker_species = _read_list(reader, 1, "B") if layout.has_species else None
     record = {
         "receipe_key": receipe_key,
         "need_item_key": need_item_key,
@@ -103,8 +108,8 @@ def _read_row(data: bytes, start: int, layout: ReceipeLayout, label: str) -> tup
         "icon_type": icon_type,
         "unknown_tail_02": unknown_tail_02,
         "level_exchanges": level_exchanges,
-        "unknown_after_level_exchanges": unknown_after_level_exchanges,
-        "unknown_end": unknown_end,
+        "text_no": text_no,
+        "worker_species": worker_species,
     }
     return record, reader.pos
 

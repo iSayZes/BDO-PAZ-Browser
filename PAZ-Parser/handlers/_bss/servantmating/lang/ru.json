@@ -8,6 +8,11 @@
     "imperialSteed": "Имперская лошадь",
     "imperialSteedRate": "Шанс имперской лошади"
   },
+  "offsetColumns": {
+    "key": "Диапазон",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
   "meta": {
     "count": "{count} диапазонов рангов"
   }

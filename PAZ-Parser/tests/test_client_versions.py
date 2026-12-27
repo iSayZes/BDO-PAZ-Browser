@@ -9,6 +9,8 @@ import pytest
 from bdo_preview import set_handler_client
 from _common.client_versions import ClientRange, client_order, parse_with_layouts
 from _common.data_deps import CLIENT, client_ranges_dep, client_ranges_digest, recording
+from _common.equipskill_roll import LAYOUTS as EQUIPSKILL_ROLL_LAYOUTS
+from _common.zodiacsign.parser import LAYOUTS as ZODIACSIGN_LAYOUTS
 from _bss.actionverification.parser import LAYOUTS as ACTIONVERIFICATION_LAYOUTS
 from _bss.audioinfo.parser import LAYOUTS as AUDIOINFO_LAYOUTS
 from _bss.autoquest.parser import LAYOUTS as AUTOQUEST_LAYOUTS
@@ -41,11 +43,14 @@ from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
 from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
 from _bss.fairyfeedenchantfailcount.parser import LAYOUTS as FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS
+from _bss.fairyupgraderate.parser import LAYOUTS as FAIRYUPGRADERATE_LAYOUTS
+from _bss.gameoption.layouts import LAYOUTS as GAMEOPTION_LAYOUTS
 from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.hardcorecharacterstatstaticstatus.parser import LAYOUTS as HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS
 from _bss.hardcorerandomspawncharacterstaticstatusmanager.parser import LAYOUTS as HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
 from _bss.instancedungeonskillinfo.parser import LAYOUTS as INSTANCEDUNGEONSKILLINFO_LAYOUTS
+from _bss.instancefieldcommon.parser import LAYOUTS as INSTANCEFIELDCOMMON_LAYOUTS
 from _bss.instancefieldmapinfo.parser import LAYOUTS as INSTANCEFIELDMAPINFO_LAYOUTS
 from _bss.instancefieldrank.layouts import LAYOUTS as INSTANCEFIELDRANK_LAYOUTS
 from _bss.intimacyinfo.parser import LAYOUTS as INTIMACYINFO_LAYOUTS
@@ -69,6 +74,7 @@ from _bss.pcroommaid.parser import LAYOUTS as PCROOMMAID_LAYOUTS
 from _bss.petupgraderesult.parser import LAYOUTS as PETUPGRADERESULT_LAYOUTS
 from _bss.plantexchangegroup.parser import LAYOUTS as PLANTEXCHANGEGROUP_LAYOUTS
 from _bss.plantworker.parser import LAYOUTS as PLANTWORKER_LAYOUTS
+from _bss.plantworkerpassiveskill.parser import LAYOUTS as PLANTWORKERPASSIVESKILL_LAYOUTS
 from _bss.plantworkerselect.parser import LAYOUTS as PLANTWORKERSELECT_LAYOUTS
 from _bss.playercharacterstatic.parser import LAYOUTS as PLAYERCHARACTERSTATIC_LAYOUTS
 from _bss.possiblefusionpet.parser import LAYOUTS as POSSIBLEFUSIONPET_LAYOUTS
@@ -82,9 +88,14 @@ from _bss.servant.parser import LAYOUTS as SERVANT_LAYOUTS
 from _bss.servantexperiencemaxlevel.parser import LAYOUTS as SERVANTEXPERIENCEMAXLEVEL_LAYOUTS
 from _bss.servantmating.parser import LAYOUTS as SERVANTMATING_LAYOUTS
 from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
+from _bss.shadowarenaskin.parser import LAYOUTS as SHADOWARENASKIN_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
+from _bss.specialenchantitem.parser import LAYOUTS as SPECIALENCHANTITEM_LAYOUTS
+from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
+from _bss.tutorial.parser import LAYOUTS as TUTORIAL_LAYOUTS
+from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
 from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
 from _bss.worldmaphousedecostaticstatusmanager.parser import LAYOUTS as WORLDMAPHOUSEDECOSTATICSTATUSMANAGER_LAYOUTS
@@ -96,6 +107,7 @@ from _dbss.alchemystonechange.parser import LAYOUTS as ALCHEMYSTONECHANGE_LAYOUT
 from _dbss.attendance.parser import LAYOUTS as ATTENDANCE_LAYOUTS
 from _dbss.auction.parser import LAYOUTS as AUCTION_LAYOUTS
 from _dbss.battletier.parser import LAYOUTS as BATTLETIER_LAYOUTS
+from _dbss.base_dialog.parser import LAYOUTS as BASE_DIALOG_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.buildingupgrade.parser import LAYOUTS as BUILDINGUPGRADE_LAYOUTS
 from _dbss.challenge.parser import LAYOUTS as CHALLENGE_LAYOUTS
@@ -106,8 +118,11 @@ from _dbss.characterspawntype.parser import LAYOUTS as CHARACTERSPAWNTYPE_LAYOUT
 from _dbss.characterstatic.layouts import LAYOUTS as CHARACTERSTATIC_LAYOUTS
 from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
 from _dbss.collectresourcename.parser import LAYOUTS as COLLECTRESOURCENAME_LAYOUTS
+from _dbss.commandtooltip.parser import LAYOUTS as COMMANDTOOLTIP_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
+from _dbss.detail_dialog.parser import LAYOUTS as DETAIL_DIALOG_LAYOUTS
 from _dbss.displayexchangeitemnpc.parser import LAYOUTS as DISPLAYEXCHANGEITEMNPC_LAYOUTS
+from _dbss.dyeingpalette.parser import LAYOUTS as DYEINGPALETTE_LAYOUTS
 from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_LAYOUTS
 from _dbss.employeeclientspawn.parser import LAYOUTS as EMPLOYEECLIENTSPAWN_LAYOUTS
 from _dbss.employeespawninfo.parser import LAYOUTS as EMPLOYEESPAWNINFO_LAYOUTS
@@ -128,6 +143,7 @@ from _dbss.houseinforeceipe.parser import LAYOUTS as HOUSEINFORECEIPE_LAYOUTS
 from _dbss.houseworking.parser import LAYOUTS as HOUSEWORKING_LAYOUTS
 from _dbss.innstaticstatus.parser import LAYOUTS as INNSTATICSTATUS_LAYOUTS
 from _dbss.instancedungeonpc.parser import LAYOUTS as INSTANCEDUNGEONPC_LAYOUTS
+from _dbss.instancedungeonskillstatic.parser import LAYOUTS as INSTANCEDUNGEONSKILLSTATIC_LAYOUTS
 from _dbss.instancefieldreward.parser import LAYOUTS as INSTANCEFIELDREWARD_LAYOUTS
 from _dbss.instancefieldscript.parser import LAYOUTS as INSTANCEFIELDSCRIPT_LAYOUTS
 from _dbss.interiorrelationpoint.parser import LAYOUTS as INTERIORRELATIONPOINT_LAYOUTS
@@ -135,6 +151,7 @@ from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemenchantbackend.layout import LAYOUTS as ITEMENCHANTBACKEND_LAYOUTS
 from _dbss.itemenchantbackendtest.parser import LAYOUTS as ITEMENCHANTBACKENDTEST_LAYOUTS
+from _dbss.itemimprovement.parser import GEAR_LAYOUTS as ITEMIMPROVEMENT_LAYOUTS
 from _dbss.itemmesh.parser import LAYOUTS as ITEMMESH_LAYOUTS
 from _dbss.itemscore.parser import LAYOUTS as ITEMSCORE_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
@@ -154,11 +171,17 @@ from _dbss.npcpersonality.parser import LAYOUTS as NPCPERSONALITY_LAYOUTS
 from _dbss.pcgrowth.parser import LAYOUTS as PCGROWTH_LAYOUTS
 from _dbss.personalmonster.parser import LAYOUTS as PERSONALMONSTER_LAYOUTS
 from _dbss.personalmonsterposition.parser import LAYOUTS as PERSONALMONSTERPOSITION_LAYOUTS
+from _dbss.pet.grade_parser import LAYOUTS as PETGRADE_LAYOUTS
 from _dbss.pet.parser import PET_LAYOUTS
+from _dbss.petaction.parser import LAYOUTS as PETACTION_LAYOUTS
 from _dbss.petchangelook.parser import LAYOUTS as PETCHANGELOOK_LAYOUTS
 from _dbss.petexp.parser import LAYOUTS as PETEXP_LAYOUTS
+from _dbss.petfusionnew.parser import LAYOUTS as PETFUSIONNEW_LAYOUTS
+from _dbss.petoldfusion.parser import LAYOUTS as PETOLDFUSION_LAYOUTS
 from _dbss.petpcroom.parser import LAYOUTS as PETPCROOM_LAYOUTS
+from _dbss.petskill.parser import LAYOUTS as PETSKILL_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
+from _dbss.producttool.parser import LAYOUTS as PRODUCTTOOL_LAYOUTS
 from _dbss.quest.layouts import LAYOUTS as QUEST_LAYOUTS
 from _dbss.racecourse.parser import LAYOUTS as RACECOURSE_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
@@ -168,10 +191,16 @@ from _dbss.servanttransformdata.parser import LAYOUTS as SERVANTTRANSFORMDATA_LA
 from _dbss.servantupgrade.parser import LAYOUTS as SERVANTUPGRADE_LAYOUTS
 from _dbss.skill.parser import LAYOUTS as SKILL_LAYOUTS
 from _dbss.skillawakeningability.parser import LAYOUTS as SKILLAWAKENINGABILITY_LAYOUTS
+from _dbss.skillcommand.parser import LAYOUTS as SKILLCOMMAND_LAYOUTS
+from _dbss.skillsimply.parser import LAYOUTS as SKILLSIMPLY_LAYOUTS
+from _dbss.skilltype.parser import LAYOUTS as SKILLTYPE_LAYOUTS
 from _dbss.socialaction.parser import LAYOUTS as SOCIALACTION_LAYOUTS
 from _dbss.specialemployeeinfostaticstatus.parser import LAYOUTS as SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS
 from _dbss.territorypointexp.parser import EXPLORE_POINT, SUPPORT_POINT
+from _dbss.title.parser import LAYOUTS as TITLE_LAYOUTS
+from _dbss.tooltiptable.parser import LAYOUTS as TOOLTIPTABLE_LAYOUTS
 from _dbss.trainingvehicle.parser import LAYOUTS as TRAININGVEHICLE_LAYOUTS
+from _dbss.vehicleskill.parser import LAYOUTS as VEHICLESKILL_LAYOUTS
 from _dbss.vehicleskillowner.parser import LAYOUTS as VEHICLESKILLOWNER_LAYOUTS
 from _dbss.weatheractor.parser import LAYOUTS as WEATHERACTOR_LAYOUTS
 from _dbss.worldmapdeco.parser import LAYOUTS as WORLDMAPDECO_LAYOUTS
@@ -229,11 +258,14 @@ _HANDLER_LAYOUTS = {
     "experience.bss": EXPERIENCE_LAYOUTS,
     "exploration.bss": EXPLORATION_LAYOUTS,
     "fairyfeedenchantfailcount.bss": FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS,
+    "fairyupgraderate.bss": FAIRYUPGRADERATE_LAYOUTS,
+    "gameoption.bss": GAMEOPTION_LAYOUTS,
     "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
     "hardcorecharacterstatstaticstatus.bss": HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS,
     "hardcorerandomspawncharacterstaticstatusmanager.bss": HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
     "instancedungeonskillinfo.bss": INSTANCEDUNGEONSKILLINFO_LAYOUTS,
+    "instancefieldcommon.bss": INSTANCEFIELDCOMMON_LAYOUTS,
     "instancefieldmapinfo.bss": INSTANCEFIELDMAPINFO_LAYOUTS,
     "instancefieldrank.bss": INSTANCEFIELDRANK_LAYOUTS,
     "intimacyinfo.bss": INTIMACYINFO_LAYOUTS,
@@ -243,6 +275,7 @@ _HANDLER_LAYOUTS = {
     "characteraudioradius.dbss": CHARACTERAUDIORADIUS_LAYOUTS,
     "characterobject.dbss": CHARACTEROBJECT_LAYOUTS,
     "collectresourcename.dbss": COLLECTRESOURCENAME_LAYOUTS,
+    "commandtooltip.dbss": COMMANDTOOLTIP_LAYOUTS,
     "employeeclientspawn.dbss": EMPLOYEECLIENTSPAWN_LAYOUTS,
     "employeespawninfo.dbss": EMPLOYEESPAWNINFO_LAYOUTS,
     "floatfishingpoint.dbss": FLOATFISHINGPOINT_LAYOUTS,
@@ -268,6 +301,7 @@ _HANDLER_LAYOUTS = {
     "petupgraderesult.bss": PETUPGRADERESULT_LAYOUTS,
     "plantexchangegroup.bss": PLANTEXCHANGEGROUP_LAYOUTS,
     "plantworker.bss": PLANTWORKER_LAYOUTS,
+    "plantworkerpassiveskill.bss": PLANTWORKERPASSIVESKILL_LAYOUTS,
     "plantworkerselect.bss": PLANTWORKERSELECT_LAYOUTS,
     "playercharacterstatic.bss": PLAYERCHARACTERSTATIC_LAYOUTS,
     "possiblefusionpet.bss": POSSIBLEFUSIONPET_LAYOUTS,
@@ -281,7 +315,10 @@ _HANDLER_LAYOUTS = {
     "servantmating.bss": SERVANTMATING_LAYOUTS,
     "sessionleveloption.bss": SESSIONLEVELOPTION_LAYOUTS,
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
+    "specialenchantitem.bss": SPECIALENCHANTITEM_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
+    "tutorial.bss": TUTORIAL_LAYOUTS,
+    "ui_skillgroup_combat.bss": UI_SKILLGROUP_LAYOUTS,
     "workertradeevent.bss": WORKERTRADE_LAYOUTS,
     "workertradeeventnode.bss": WORKERTRADEEVENTNODE_LAYOUTS,
     "workertradeitem.bss": WORKERTRADE_LAYOUTS,
@@ -295,6 +332,7 @@ _HANDLER_LAYOUTS = {
     "alchemystonechange.dbss": ALCHEMYSTONECHANGE_LAYOUTS,
     "attendance.dbss": ATTENDANCE_LAYOUTS,
     "auction.dbss": AUCTION_LAYOUTS,
+    "base_dialog.dbss": BASE_DIALOG_LAYOUTS,
     "buff.dbss": BUFF_LAYOUTS,
     "challenge.dbss": CHALLENGE_LAYOUTS,
     "characterfunction.dbss": CHARACTERFUNCTION_LAYOUTS,
@@ -302,9 +340,12 @@ _HANDLER_LAYOUTS = {
     "characterstatic.dbss": CHARACTERSTATIC_LAYOUTS,
     "collect.dbss": COLLECT_LAYOUTS,
     "cultivationweather.dbss": CULTIVATIONWEATHER_LAYOUTS,
+    "detail_dialog.dbss": DETAIL_DIALOG_LAYOUTS,
     "displayexchangeitemnpc.dbss": DISPLAYEXCHANGEITEMNPC_LAYOUTS,
+    "dyeingpalette.dbss": DYEINGPALETTE_LAYOUTS,
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "enchantstaticstatus.dbss": ENCHANTSTATICSTATUS_LAYOUTS,
+    "fairyequipskillaquire.dbss": EQUIPSKILL_ROLL_LAYOUTS,
     "familyskill.dbss": FAMILYSKILL_LAYOUTS,
     "explorepointexperience.dbss": EXPLORE_POINT.layouts,
     "fieldboss.dbss": FIELDBOSS_LAYOUTS,
@@ -324,6 +365,7 @@ _HANDLER_LAYOUTS = {
     "itemenchant.dbss": ITEMENCHANT_LAYOUTS,
     "itemenchantbackend.dbss": ITEMENCHANTBACKEND_LAYOUTS,
     "itemenchantbackendtest.dbss": ITEMENCHANTBACKENDTEST_LAYOUTS,
+    "itemimprovement.dbss": ITEMIMPROVEMENT_LAYOUTS,
     "itemmesh.dbss": ITEMMESH_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "itemtrade.dbss": ITEMTRADE_LAYOUTS,
@@ -343,10 +385,17 @@ _HANDLER_LAYOUTS = {
     "personalmonster.dbss": PERSONALMONSTER_LAYOUTS,
     "personalmonsterposition.dbss": PERSONALMONSTERPOSITION_LAYOUTS,
     "pet.dbss": PET_LAYOUTS,
+    "petaction.dbss": PETACTION_LAYOUTS,
     "petchangelook.dbss": PETCHANGELOOK_LAYOUTS,
+    "petequipskillaquire.dbss": EQUIPSKILL_ROLL_LAYOUTS,
     "petexp.dbss": PETEXP_LAYOUTS,
+    "petfusionnew.dbss": PETFUSIONNEW_LAYOUTS,
+    "petgrade.dbss": PETGRADE_LAYOUTS,
+    "petoldfusion.dbss": PETOLDFUSION_LAYOUTS,
     "petpcroom.dbss": PETPCROOM_LAYOUTS,
+    "petskill.dbss": PETSKILL_LAYOUTS,
     "plantzone.dbss": PLANTZONE_LAYOUTS,
+    "producttool.dbss": PRODUCTTOOL_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
     "racecourse.dbss": RACECOURSE_LAYOUTS,
     "servantbuff.dbss": SERVANTBUFF_LAYOUTS,
@@ -354,18 +403,28 @@ _HANDLER_LAYOUTS = {
     "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,
     "servanttransformdata.dbss": SERVANTTRANSFORMDATA_LAYOUTS,
     "servantupgrade.dbss": SERVANTUPGRADE_LAYOUTS,
+    "instancedungeonskillstatic.dbss": INSTANCEDUNGEONSKILLSTATIC_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
     "skillawakeningability.dbss": SKILLAWAKENINGABILITY_LAYOUTS,
+    "skillsimply.dbss": SKILLSIMPLY_LAYOUTS,
+    "skilltype.dbss": SKILLTYPE_LAYOUTS,
     "socialaction.dbss": SOCIALACTION_LAYOUTS,
     "specialemployeeinfostaticstatus.dbss": SPECIALEMPLOYEEINFOSTATICSTATUS_LAYOUTS,
     "supportpointexperience.dbss": SUPPORT_POINT.layouts,
+    "title.dbss": TITLE_LAYOUTS,
+    "tooltiptable.dbss": TOOLTIPTABLE_LAYOUTS,
     "trainingvehicle.dbss": TRAININGVEHICLE_LAYOUTS,
+    "skillcommand.dbss": SKILLCOMMAND_LAYOUTS,
+    "vehicleskill.dbss": VEHICLESKILL_LAYOUTS,
     "vehicleskillowner.dbss": VEHICLESKILLOWNER_LAYOUTS,
     "weatheractor.dbss": WEATHERACTOR_LAYOUTS,
     "worldmapdeco.dbss": WORLDMAPDECO_LAYOUTS,
     "worldmaphousedeco.dbss": WORLDMAPHOUSEDECO_LAYOUTS,
     "yachtnpcdiceinfo.dbss": YACHTNPCDICEINFO_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,
+    "shadowarenaskin.bss": SHADOWARENASKIN_LAYOUTS,
+    "stringtable.bss": STRINGTABLE_LAYOUTS,
+    "zodiacsign.dbss": ZODIACSIGN_LAYOUTS,
 }
 
 

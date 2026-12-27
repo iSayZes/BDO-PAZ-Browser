@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "stack": "Stack",
+    "stackExp": "Required EXP"
+  },
+  "offsetColumns": {
+    "stack": "Stack",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
+  "meta": {
+    "count": "{count} stacks"
+  }
+}

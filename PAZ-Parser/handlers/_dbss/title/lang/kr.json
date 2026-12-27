@@ -5,7 +5,9 @@
     "title": "칭호",
     "titleRequirements": "칭호 조건",
     "special": "스페셜",
-    "effect": "효과"
+    "effect": "효과",
+    "acquiredExpiration": "획득 후 만료",
+    "applyExpiration": "적용 후 만료"
   },
   "meta": {
     "count": "읽은 칭호 {count}개"

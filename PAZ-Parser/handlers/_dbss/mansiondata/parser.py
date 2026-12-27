@@ -1,7 +1,6 @@
 """`mansiondata.dbss`: the furniture characters that belong to the manor.
 
-    u32 count | count x (character_key | character_key_dup
-                         | u8 unknown_04 | u8 unknown_05)
+    u32 count | count x (character_key | character_key_dup | u16 type)
 
 `mansiondataoffset.dbss` (u32 count, then key, offset and size per
 row) points at the `character_key_dup` of a row. The keys of both files are u32
@@ -25,7 +24,7 @@ KEY_FIELD = "character_key"
 
 LAYOUTS = character_key_layouts(2, first_client=1537)
 
-_FIELDS = (KEY_FIELD, "character_key_dup", "unknown_04", "unknown_05")
+_FIELDS = (KEY_FIELD, "character_key_dup", "type")
 
 
 def parse_mansiondata_records(data: bytes) -> list[dict]:
@@ -34,7 +33,7 @@ def parse_mansiondata_records(data: bytes) -> list[dict]:
     return parse_with_layouts(
         LAYOUTS,
         FILE_NAME,
-        lambda layout: parse_counted_rows(data, struct.Struct(f"<2{layout.code}BB"), _FIELDS, FILE_NAME),
+        lambda layout: parse_counted_rows(data, struct.Struct(f"<2{layout.code}H"), _FIELDS, FILE_NAME),
     )
 
 

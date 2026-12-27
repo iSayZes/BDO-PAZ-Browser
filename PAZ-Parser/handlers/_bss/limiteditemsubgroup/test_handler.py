@@ -26,9 +26,10 @@ from .parser import FILE_NAME, KEY_FIELD, parse_limiteditemsubgroup_records
 _U32 = struct.Struct("<I")
 _ROW_COUNT_AT = 4
 _ROWS_AT = 8
-# Layout 3 (client 3537 on) entries hold a u32 subgroup_key, Layout 2 ones a u16.
-_ENTRY = struct.Struct("<IIBIBI")
-_LAYOUT_2_ENTRY = struct.Struct("<HIBIBI")
+# Layout 3 (client 3537 on) entries hold a u32 subgroup_key, older ones a u16. Layout 1 has no ad_summary.
+_ENTRY = struct.Struct("<IIBIBf")
+_LAYOUT_2_ENTRY = struct.Struct("<HIBIBf")
+_LAYOUT_1_ENTRY = struct.Struct("<HIBIB")
 
 
 def _walk_entries(data: bytes, entry_size: int) -> tuple[int, int]:
@@ -51,7 +52,7 @@ def _declared_entries(source: CaseInput) -> int:
     """
     data = source.data
     table_start = string_table_start(data)
-    for entry in (_ENTRY, _LAYOUT_2_ENTRY):
+    for entry in (_ENTRY, _LAYOUT_2_ENTRY, _LAYOUT_1_ENTRY):
         rows_end, total = _walk_entries(data, entry.size)
         if rows_end == table_start:
             return total
@@ -74,7 +75,7 @@ CASE = HandlerCase(
                 "purchase_subject",
                 "purchase_count_limit",
                 "reset_type",
-                "unknown_0e",
+                "ad_summary",
                 "item_name",
             ],
         ),
@@ -124,9 +125,9 @@ def test_a_row_reads_its_entries() -> None:
     records = parse_limiteditemsubgroup_records(_pabr(_U32.pack(1) + _U32.pack(2) + entries))
     assert records == [
         {KEY_FIELD: 51658, "item_key": 16001, "purchase_subject": 2, "purchase_count_limit": 10,
-         "reset_type": 1, "unknown_0e": 0},
+         "reset_type": 1, "ad_summary": 0},
         {KEY_FIELD: 51658, "item_key": 4998, "purchase_subject": 2, "purchase_count_limit": 1,
-         "reset_type": 4, "unknown_0e": 0},
+         "reset_type": 4, "ad_summary": 0},
     ]
 
 
@@ -134,6 +135,14 @@ def test_a_layout_2_row_reads_its_u16_key() -> None:
     entry = _LAYOUT_2_ENTRY.pack(51658, 16001, 2, 10, 1, 0)
     records = parse_limiteditemsubgroup_records(_pabr(_U32.pack(1) + _U32.pack(1) + entry))
     assert [(record[KEY_FIELD], record["item_key"]) for record in records] == [(51658, 16001)]
+
+
+def test_a_layout_1_entry_has_no_summary() -> None:
+    entries = _LAYOUT_1_ENTRY.pack(51658, 16001, 2, 10, 1) + _LAYOUT_1_ENTRY.pack(51658, 4998, 2, 1, 4)
+    records = parse_limiteditemsubgroup_records(_pabr(_U32.pack(1) + _U32.pack(2) + entries))
+    assert [(record["item_key"], record["reset_type"], record["ad_summary"]) for record in records] == [
+        (16001, 1, None), (4998, 4, None),
+    ]
 
 
 def test_rows_that_stop_short_of_the_string_table_raise() -> None:

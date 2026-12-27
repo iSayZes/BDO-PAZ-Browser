@@ -11,7 +11,9 @@
     "towns": "Towns",
     "spawnPositions": "Spawn Positions",
     "hireItem": "Hire Item",
-    "respawn": "Respawn",
+    "successRate": "Success Rate",
+    "spawnRate": "Spawn Rate",
+    "disappearsAfter": "Disappears After",
     "acceptText": "Accept Line",
     "refuseText": "Refuse Line"
   },

@@ -73,21 +73,42 @@ def test_every_node_war_grid_value_is_an_area_number() -> None:
     assert set(cells) <= numbers
 
 
-def test_a_layout_1_village_siege_file_reads_its_two_extra_values() -> None:
-    """The live rows with a u32 before area_number and one after it read as Layout 1 (clients 1276 to 2970)."""
+def _pabr(values: bytes, strings: tuple[str, ...] = ()) -> bytes:
+    """A PABR file of `values` and a string table of `strings`."""
+    entries = b"".join(struct.pack("<BI", 0, len(text)) + text.encode() for text in strings)
+    return b"PABR" + values + struct.pack("<I", len(strings)) + entries + struct.pack("<II", PABR_VALUES_START + len(values), 0)
+
+
+@pytest.mark.parametrize("has_text_no", [True, False], ids=["layout 2", "layout 1"])
+def test_an_older_village_siege_file_names_its_areas(has_text_no: bool) -> None:
+    """The live rows with an area name index before area_number (clients 805 to 2970) and a text_no after it (from 1276)."""
     rows = parse_value_rows(load_binary_fixture(_VILLAGE_SIEGE_INFO), _TABLES[_VILLAGE_SIEGE_INFO])
     area_size = struct.calcsize("<H")
-    layout_1_rows = [
-        raw[:-area_size] + struct.pack("<I", index) + raw[-area_size:] + struct.pack("<I", 0)
+    names = tuple(f"town {index}" for index in range(len(rows)))
+    tail = struct.pack("<I", 0) if has_text_no else b""
+    older_rows = [
+        raw[:-area_size] + struct.pack("<I", index) + raw[-area_size:] + tail
         for index, raw in enumerate(bytes.fromhex(raw) for _, raw in rows)
     ]
-    values = struct.pack("<I", len(rows)) + b"".join(layout_1_rows)
-    layout_1 = b"PABR" + values + struct.pack("<III", 0, PABR_VALUES_START + len(values), 0)
+    values = struct.pack("<I", len(rows)) + b"".join(older_rows)
 
-    expected = [
-        {**record, "unknown_str_ref": index, "unknown_region_keys_06": 0} for index, (record, _) in enumerate(rows)
+    records = parse_value_table(_pabr(values, names), _TABLES[_VILLAGE_SIEGE_INFO])
+    text_no = {"text_no": 0} if has_text_no else {}
+    assert records == [
+        {**record, "area_name_index": index, "area_name_kr": names[index], **text_no}
+        for index, (record, _) in enumerate(rows)
     ]
-    assert parse_value_table(layout_1, _TABLES[_VILLAGE_SIEGE_INFO]) == expected
+
+
+@pytest.mark.parametrize("is_pabr", [True, False], ids=["layout 2", "layout 1"])
+def test_an_older_siege_file_has_no_territory(is_pabr: bool) -> None:
+    """The live rows without their territory key, in a PABR file (clients 805 to 1743) and bare (up to 794)."""
+    rows = parse_value_rows(load_binary_fixture(_SIEGE_INFO), _TABLES[_SIEGE_INFO])
+    key_size = struct.calcsize("<h")
+    values = struct.pack("<I", len(rows)) + b"".join(bytes.fromhex(raw)[:-key_size] for _, raw in rows)
+
+    records = parse_value_table(_pabr(values) if is_pabr else values, _TABLES[_SIEGE_INFO])
+    assert records == [{key: value for key, value in record.items() if key != "territory_key"} for record, _ in rows]
 
 
 def test_the_day_option_is_one_record_of_seven_day_lists() -> None:

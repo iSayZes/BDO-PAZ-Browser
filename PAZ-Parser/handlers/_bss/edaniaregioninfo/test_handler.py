@@ -29,7 +29,7 @@ CASE = HandlerCase(
     loc_fields=["Castle"],
     internal_path="gamecommondata/binary/edaniaregioninfo.bss",
     tests=[
-        SchemaTest(required_keys=["edania_region", "castle_name", "map_color", "unknown_04"]),
+        SchemaTest(required_keys=["edania_region", "castle_name", "map_color", "map_color_dup"]),
         DeclaredCountTest(declared=header_count(offset=4)),
         # __eEdaniaRegion values plus _Count, the "no region" value.
         RangeTest(col="edania_region", min_val=0, max_val=len(EDANIA_REGION_NAMES)),
@@ -59,6 +59,10 @@ def test_edaniaregioninfo_bss(spec: Any, edaniaregioninfo_result: HandlerResult)
 def test_edania_regions_are_unique(edaniaregioninfo_result: HandlerResult) -> None:
     regions = [record["edania_region"] for record in edaniaregioninfo_result.records]
     assert len(regions) == len(set(regions))
+
+
+def test_the_colour_is_stored_twice(edaniaregioninfo_result: HandlerResult) -> None:
+    assert all(record["map_color"] == record["map_color_dup"] for record in edaniaregioninfo_result.records)
 
 
 def test_every_castle_has_a_name(edaniaregioninfo_result: HandlerResult) -> None:

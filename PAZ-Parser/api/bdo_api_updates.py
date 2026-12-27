@@ -8,6 +8,7 @@ import logging
 import threading
 import webbrowser
 
+from app_log import logged_error
 from app_version import build_info
 from ui_text import ui_text
 from updates.install import fetch_release, other_instances_running, running_app_dir, start_swap, unpack
@@ -98,8 +99,8 @@ class UpdateMixin(ApiState):
             zip_path.unlink(missing_ok=True)
             start_swap(update, restart_gui=True)
         except UpdateError as ex:
-            logging.warning("Update to %s failed", release.version, exc_info=True)
-            self._push_js(f"app.onAppUpdateFailed({json.dumps(str(ex))})")
+            message = logged_error(f"Update to {release.version} failed", ex)
+            self._push_js(f"app.onAppUpdateFailed({json.dumps(message)})")
             return
         if self._window is not None:
             self._window.destroy()

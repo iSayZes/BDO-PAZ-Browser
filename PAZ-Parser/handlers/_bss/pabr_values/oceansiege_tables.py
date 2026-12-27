@@ -6,7 +6,7 @@ and have their own handlers.
 
 from __future__ import annotations
 
-from .fields import MAP_COLOR
+from .fields import MAP_COLORS
 from .layout import RowCount, ValueField, ValueTable, unknown_fields
 from .oceansiege_names import siege_days_text
 from .rosewar_names import region_text
@@ -21,8 +21,7 @@ OCEAN_SIEGE_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "oceansiegeinfo.bss",
         (
-            MAP_COLOR,
-            *unknown_fields((0x03, "B"), (0x04, "3s"), (0x07, "B")),
+            *MAP_COLORS,
             ValueField("region_keys", "H", "regionKeys", display=region_text, is_counted_list=True),
             # The value the worldmapoceansiegeregionforconquest.bss grid cells store (worldmapgrid_bss.md).
             ValueField("area_number", "H", "areaNumber"),

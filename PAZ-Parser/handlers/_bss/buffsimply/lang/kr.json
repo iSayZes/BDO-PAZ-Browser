@@ -3,7 +3,8 @@
     "buffId": "버프 ID",
     "icon": "아이콘",
     "description": "설명",
-    "shown": "표시"
+    "shown": "표시",
+    "displayOrder": "표시 순서"
   },
   "values": {
     "yes": "예",

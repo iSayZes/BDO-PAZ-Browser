@@ -20,11 +20,10 @@ from tests.framework import (
 
 from _common.skill import skill_key
 from _dbss.skillsimply.parser import parse_skillsimply_records
-from .parser import FILE_NAME, parse_publicskill_keys
+from .parser import FILE_NAME, ITEM_KIND, KEY_FIELD, PRODUCT_KIND, parse_publicskill_keys, parse_publicskill_records
 
 # "Warrior: Awakening: Goyen's Greatsword", an item skill in the file since client 1784.
 _GOYENS_GREATSWORD = 16501
-_ITEM_SKILL_KIND = 0
 _SKILLSIMPLY_FILE = "skillsimply.dbss"
 _SKILLSIMPLY_OFFSET_FILE = "skillsimplyoffset.dbss"
 
@@ -37,12 +36,12 @@ CASE = HandlerCase(
     loc_fields=["skill"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["skill_key", "skill_no", "level", "skill"]),
+        SchemaTest(required_keys=["skill_key", "skill_no", "skill_level", "skill", "kind"]),
         DeclaredCountTest(declared=header_count(offset=8)),
         TargetTest(
             col="skill_key",
             value=skill_key(_GOYENS_GREATSWORD, 1),
-            expected={"skill_no": _GOYENS_GREATSWORD, "level": 1, "skill": "Warrior: Awakening: Goyen's Greatsword"},
+            expected={"skill_no": _GOYENS_GREATSWORD, "skill_level": 1, "skill": "Warrior: Awakening: Goyen's Greatsword"},
         ),
     ],
 )
@@ -64,46 +63,53 @@ def test_publicskill_bss(spec: Any, publicskill_result: HandlerResult) -> None:
 
 def test_every_key_is_level_1_of_a_unique_skill(publicskill_result: HandlerResult) -> None:
     records = publicskill_result.records
-    assert {r["level"] for r in records} == {1}
+    assert {r["skill_level"] for r in records} == {1}
     assert len({r["skill_no"] for r in records}) == len(records)
 
 
-def test_every_key_is_an_item_skill() -> None:
+def test_every_key_has_the_kind_of_its_list() -> None:
     kinds = {
         record.skill_key: record.kind
         for record in parse_skillsimply_records(
             load_binary_fixture(_SKILLSIMPLY_FILE), load_binary_fixture(_SKILLSIMPLY_OFFSET_FILE)
         )
     }
-    keys = parse_publicskill_keys(load_binary_fixture(FILE_NAME))
-    wrong = [key for key in keys if kinds.get(key) != _ITEM_SKILL_KIND]
+    records = parse_publicskill_records(load_binary_fixture(FILE_NAME))
+    wrong = [record[KEY_FIELD] for record in records if kinds.get(record[KEY_FIELD]) != record["kind"]]
     assert not wrong, wrong
 
 
 _U32 = struct.Struct("<I")
 
 
-def _file(head: int, count: int, *keys: int) -> bytes:
-    """PABR, `head`, a key count, the given keys and an empty string table."""
-    body = b"PABR" + _U32.pack(head) + _U32.pack(count) + b"".join(_U32.pack(key) for key in keys)
+def _keys(keys: tuple[int, ...]) -> bytes:
+    return b"".join(_U32.pack(key) for key in keys)
+
+
+def _file(count: int, *keys: int, product_keys: tuple[int, ...] = ()) -> bytes:
+    """PABR, the product list, a key count, the given keys and an empty string table."""
+    body = b"PABR" + _U32.pack(len(product_keys)) + _keys(product_keys) + _U32.pack(count) + _keys(keys)
     return body + _U32.pack(0) + _U32.pack(len(body)) + bytes(4)
 
 
 def test_keys_are_read_up_to_the_string_table() -> None:
     keys = (skill_key(57005, 1), skill_key(16501, 1))
-    assert parse_publicskill_keys(_file(0, 2, *keys)) == list(keys)
+    assert parse_publicskill_keys(_file(2, *keys)) == list(keys)
 
 
-def test_a_non_zero_unknown_04_is_rejected() -> None:
-    with pytest.raises(ValueError, match="unknown_04"):
-        parse_publicskill_keys(_file(1, 1, skill_key(57005, 1)))
+def test_a_filled_product_list_is_read_before_the_item_skills() -> None:
+    product, item = skill_key(100, 1), skill_key(57005, 1)
+    assert parse_publicskill_records(_file(1, item, product_keys=(product,))) == [
+        {KEY_FIELD: product, "kind": PRODUCT_KIND},
+        {KEY_FIELD: item, "kind": ITEM_KIND},
+    ]
 
 
 def test_keys_short_of_the_string_table_are_rejected() -> None:
     with pytest.raises(ValueError, match="string table starts"):
-        parse_publicskill_keys(_file(0, 1, skill_key(57005, 1), skill_key(16501, 1)))
+        parse_publicskill_keys(_file(1, skill_key(57005, 1), skill_key(16501, 1)))
 
 
 def test_a_count_past_the_string_table_is_rejected() -> None:
     with pytest.raises(ValueError, match="runs past the end"):
-        parse_publicskill_keys(_file(0, 3, skill_key(57005, 1)))
+        parse_publicskill_keys(_file(3, skill_key(57005, 1)))

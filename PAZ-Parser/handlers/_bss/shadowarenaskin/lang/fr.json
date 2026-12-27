@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "skinIndex": "Index du skin",
+    "skinName": "Skin",
+    "skinStory": "Histoire",
+    "class": "Classe",
+    "skinType": "Type de skin",
+    "image": "Image",
+    "meshes": "Clé de maillage : emplacements d'équipement"
+  },
+  "meta": {
+    "count": "{count} skins"
+  }
+}

@@ -5,7 +5,8 @@
     "level": "Мин. ур.",
     "quest": "Задание",
     "questName": "Название задания",
-    "message": "Сообщение"
+    "message": "Сообщение",
+    "camoDisabledTypes": "Типы без маскировки"
   },
   "meta": {
     "count": "Ограничений входа: {count}"

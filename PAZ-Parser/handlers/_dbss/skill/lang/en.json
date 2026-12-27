@@ -12,6 +12,7 @@
     "resourceCost": "Resource",
     "staminaCost": "Stamina",
     "buffs": "Buffs",
+    "partyBuff": "Party Buff",
     "nextSkills": "Next Skills",
     "baseSkill": "Base Skill",
     "script": "Script"

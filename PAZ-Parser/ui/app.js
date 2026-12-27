@@ -28,6 +28,11 @@ import { mapViewMethods } from "./js/features/map-view.js";
 import { mapPinMethods } from "./js/features/map-pins.js";
 import { mapNodeMethods } from "./js/features/map-nodes.js";
 import { mapFilterMethods } from "./js/features/map-filters.js";
+import { knowledgeViewMethods } from "./js/features/knowledge-view.js";
+import { knowledgeTreeMethods } from "./js/features/knowledge-tree.js";
+import { knowledgeDetailMethods } from "./js/features/knowledge-detail.js";
+import { mapKnowledgeMethods } from "./js/features/map-knowledge.js";
+import { installPageErrorLog } from "./js/core/page-errors.js";
 import { installProfiler } from "./js/core/profiler.js";
 import { installIconSprite } from "./js/core/icons.js";
 
@@ -60,8 +65,13 @@ Object.assign(
   mapPinMethods,
   mapNodeMethods,
   mapFilterMethods,
+  mapKnowledgeMethods,
+  knowledgeViewMethods,
+  knowledgeTreeMethods,
+  knowledgeDetailMethods,
 );
 
+installPageErrorLog();
 installProfiler(app);
 installIconSprite();
 

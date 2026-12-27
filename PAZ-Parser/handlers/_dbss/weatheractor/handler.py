@@ -68,6 +68,8 @@ class WeatherActorHandler(PreviewHandler):
             Column(cols["radius"], "num", sort_key="radius"),
             Column(cols["skillId"], "num", sort_key="skill_no"),
             Column(cols["skill"], sort_key="skill_name"),
+            Column(cols["colorTable"], "num", sort_key="weather_color_table"),
+            Column(cols["time"], "num", sort_key="time"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -105,6 +107,8 @@ class WeatherActorHandler(PreviewHandler):
                 e(f"{r['radius']:g}"),
                 e(r["skill_no"]) if r["skill_no"] is not None else _EMPTY,
                 _skill_cell(r),
+                e(r["weather_color_table"]),
+                e(f"{r['time']:g}"),
             ]
             for r in records[start : start + page_size]
         ]

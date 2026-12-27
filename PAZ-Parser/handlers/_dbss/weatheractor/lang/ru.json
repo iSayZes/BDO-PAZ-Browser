@@ -6,7 +6,9 @@
     "weatherType": "Тип погоды",
     "radius": "Радиус",
     "skillId": "ID навыка",
-    "skill": "Навык"
+    "skill": "Навык",
+    "colorTable": "Таблица цветов",
+    "time": "Время"
   },
   "offsetColumns": {
     "characterId": "ID персонажа",

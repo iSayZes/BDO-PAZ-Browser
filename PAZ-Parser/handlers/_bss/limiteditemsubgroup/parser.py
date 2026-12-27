@@ -4,13 +4,13 @@
     | u32 table_start | u32 0
     row: u32 entry_count | entry_count x entry
     entry: u32 subgroup_key | u32 item_key | u8 purchase_subject
-    | u32 purchase_count_limit | u8 reset_type | u32 unknown_0e
+    | u32 purchase_count_limit | u8 reset_type | f32 ad_summary
 
 Every entry of one row holds the same `subgroup_key`. Layout 3 (client 3537
-on) stores it as a u32, an 18-byte entry; Layout 2 (clients 1594 to 3483) as a
-u16, a 16-byte entry. A file is read with the first layout, in client order,
-whose rows end where the string table starts. Clients 1348 and 1485 have no
-`unknown_0e` (Layout 1), which this parser does not read. Full layout in
+on) stores it as a u32, an 18-byte entry. Layout 2 (clients 1594 to 3483) as a
+u16, a 16-byte entry. Layout 1 (clients 1327 to 1590) has no `ad_summary`, a
+12-byte entry. A file is read with the first layout, in client order, whose rows
+end where the string table starts. Full layout in
 docs/file-formats/bss/limiteditemsubgroup_bss.md.
 """
 
@@ -29,17 +29,16 @@ FILE_NAME = "limiteditemsubgroup.bss"
 KEY_FIELD = "subgroup_key"
 
 _U32 = struct.Struct("<I")
-# After subgroup_key: item_key | purchase_subject | purchase_count_limit
-# | reset_type | unknown_0e.
-_AFTER_KEY = "IBIBI"
+# subgroup_key is a u32 or a u16, then item_key | purchase_subject
+# | purchase_count_limit | reset_type, and from Layout 2 on ad_summary.
 _ENTRY_FIELDS = (
     KEY_FIELD,
     "item_key",
     "purchase_subject",
     "purchase_count_limit",
     "reset_type",
-    "unknown_0e",
 )
+_ENTRY_FIELDS_WITH_SUMMARY = (*_ENTRY_FIELDS, "ad_summary")
 
 
 @dataclass(frozen=True)
@@ -48,17 +47,20 @@ class EntryLayout:
 
     number: int
     entry: struct.Struct
+    fields: tuple[str, ...]
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 3537 widened subgroup_key from u16 to u32.
+# Newest first. Client 1594 added ad_summary, client 3537 widened subgroup_key
+# from u16 to u32.
 LAYOUTS = (
-    EntryLayout(3, struct.Struct("<I" + _AFTER_KEY), (ClientRange(3537),)),
-    EntryLayout(2, struct.Struct("<H" + _AFTER_KEY), (ClientRange(1594, 3483),)),
+    EntryLayout(3, struct.Struct("<IIBIBf"), _ENTRY_FIELDS_WITH_SUMMARY, (ClientRange(3537),)),
+    EntryLayout(2, struct.Struct("<HIBIBf"), _ENTRY_FIELDS_WITH_SUMMARY, (ClientRange(1594, 3483),)),
+    EntryLayout(1, struct.Struct("<HIBIB"), _ENTRY_FIELDS, (ClientRange(1327, 1590),)),
 )
-assert [layout.entry.size for layout in LAYOUTS] == [18, 16]
+assert [layout.entry.size for layout in LAYOUTS] == [18, 16, 12]
 
 
 def parse_limiteditemsubgroup_records(data: bytes) -> list[dict]:
@@ -72,13 +74,13 @@ def parse_limiteditemsubgroup_records(data: bytes) -> list[dict]:
 
 
 def _read_rows(data: bytes, end: int, layout: EntryLayout) -> list[dict]:
-    """Every entry under `layout`. Raises ValueError where the layout breaks."""
+    """Every entry under `layout`. `ad_summary` is None where it stores none. Raises ValueError where it breaks."""
     reader = RecordReader(data, HEADER_SIZE - _U32.size, end, FILE_NAME)
     (row_count,) = reader.unpack(_U32)
     records = [
-        entry
+        {"ad_summary": None, **entry}
         for row in range(row_count)
-        for entry in read_counted_structs(reader, layout.entry, _ENTRY_FIELDS, f"{FILE_NAME} row {row}")
+        for entry in read_counted_structs(reader, layout.entry, layout.fields, f"{FILE_NAME} row {row}")
     ]
     check_rows_end(data, reader.pos, f"{FILE_NAME} rows")
     return records

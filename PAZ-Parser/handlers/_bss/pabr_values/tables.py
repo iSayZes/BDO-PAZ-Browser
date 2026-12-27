@@ -13,7 +13,7 @@ from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.rate import rate_percent
 from _common.town import town_name
-from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR, TITLE_ID, with_narrow_keys
+from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLOR_DUP, MAP_COLOR_KEY, TITLE_ID, with_narrow_keys
 from .layout import Framing, IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
 from .names import (
     aura_name,
@@ -30,9 +30,11 @@ from .names import (
 )
 from .abyssone_tables import ABYSS_ONE_TABLES
 from .autochess_tables import AUTO_CHESS_TABLES
+from .battleroyale_tables import BATTLE_ROYALE_TABLES
 from .client_tables import CLIENT_TABLES
 from .edania_tables import EDANIA_TABLES
 from .enchantshop_tables import ENCHANT_SHOP_TABLES
+from .fuelinsert_tables import FUEL_INSERT_TABLES
 from .greatsea_tables import GREAT_SEA_TABLES
 from .guild_tables import GUILD_TABLES
 from .hardcore_tables import HARDCORE_TABLES
@@ -41,6 +43,7 @@ from .item_tables import ITEM_TABLES
 from .lifeskill_tables import LIFE_SKILL_TABLES
 from .majorsiege_tables import MAJOR_SIEGE_TABLES
 from .oceansiege_tables import OCEAN_SIEGE_TABLES
+from .older_client_tables import OLDER_CLIENT_TABLES
 from .personalmonster_tables import PERSONAL_MONSTER_TABLES
 from .pvp_tables import PVP_TABLES
 from .rosewar_tables import ROSE_WAR_TABLES
@@ -86,6 +89,40 @@ _MUSIC_OPTION = replace(
 )
 
 
+# plundergamestaticstatus_bss.md: one u64, 0 on every client, in a bare file up to client 794.
+_PLUNDER_GAME = ValueTable("plundergamestaticstatus.bss", unknown_fields((0x04, "Q")), clients=(ClientRange(805, 2468),))
+
+
+# interaction_bss.md: Layout 1 is Layout 2 without the PABR frame.
+_INTERACTION_PABR = with_narrow_keys(
+    ValueTable(
+        "interaction.bss",
+        (
+            ValueField("interaction_type", "B", "interactionType"),
+            ValueField("condition", "I"),
+            # The item the interaction uses; interaction_bss.md Notes.
+            ValueField(
+                "execute",
+                "I",
+                "execute",
+                NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
+                IconLookup("icon_path", "icon", item_icon_path),
+            ),
+            CHARACTER_KEY,
+        ),
+        RowCount.COUNTED,
+    ),
+    805,
+)
+_INTERACTION = replace(
+    _INTERACTION_PABR,
+    older_layouts=(
+        *_INTERACTION_PABR.older_layouts,
+        replace(_INTERACTION_PABR.older_layouts[0], framing=Framing.BARE, clients=(ClientRange(517, 794),)),
+    ),
+)
+
+
 VALUE_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "barterresetoption.bss",
@@ -113,7 +150,15 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         Framing.BARE,
         "blackShrineAuras",
     ),
-    ValueTable("employeeloyalismitemetc.bss", unknown_fields((0x04, "I"), (0x08, "I"), (0x0C, "I"), (0x10, "I"))),
+    # The item slots of the sailor windows, as ToClient_getRecoveryItemCount()
+    # and ToClient_getResurrectionItemCount() return them.
+    ValueTable(
+        "employeeloyalismitemetc.bss",
+        (
+            ValueField("recovery_item_count", "q", "recoveryItemCount"),
+            ValueField("resurrection_item_count", "q", "resurrectionItemCount"),
+        ),
+    ),
     # Every house character: node houses, guild houses and villas (householdlist_bss.md).
     with_narrow_keys(
         ValueTable("householdlist.bss", (CHARACTER_KEY,), RowCount.COUNTED, count_key="houseCharacters"),
@@ -128,26 +173,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
         RowCount.TO_TABLE_START,
     ),
     ValueTable("instanceetcoption.bss", (ValueField("unknown_04", "I"), ValueField("unknown_08", "I"))),
-    with_narrow_keys(
-        ValueTable(
-            "interaction.bss",
-            (
-                ValueField("interaction_type", "I", "interactionType"),
-                ValueField("unknown_04", "B"),
-                # The item the interaction uses; interaction_bss.md Notes.
-                ValueField(
-                    "execute",
-                    "I",
-                    "execute",
-                    NameLookup("item_name", "item", item_name_tagged, is_tagged=True),
-                    IconLookup("icon_path", "icon", item_icon_path),
-                ),
-                CHARACTER_KEY,
-            ),
-            RowCount.COUNTED,
-        ),
-        805,
-    ),
+    _INTERACTION,
     ValueTable("maidactoroption.bss", (ValueField("unknown_04", "B"), ValueField("unknown_05", "B"))),
     ValueTable(
         "morninglandoption.bss",
@@ -198,7 +224,7 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     ),
     ValueTable(
         "snowboardcourseinfo.bss",
-        (MAP_COLOR, *unknown_fields((0x03, "B"), (0x04, "B"), (0x05, "3s"), (0x08, "B"))),
+        (MAP_COLOR_KEY, *unknown_fields((0x04, "B")), MAP_COLOR_DUP),
         RowCount.COUNTED,
         count_key="mapColors",
     ),
@@ -302,4 +328,11 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     *WORKER_TRADE_TABLES,
     *SHADOW_ARENA_TABLES,
     *AUTO_CHESS_TABLES,
+    *BATTLE_ROYALE_TABLES,
+    *FUEL_INSERT_TABLES,
+    replace(
+        _PLUNDER_GAME,
+        older_layouts=(replace(_PLUNDER_GAME, framing=Framing.BARE, clients=(ClientRange(683, 794),)),),
+    ),
+    *OLDER_CLIENT_TABLES,
 )

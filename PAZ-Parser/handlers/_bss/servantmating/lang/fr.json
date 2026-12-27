@@ -8,6 +8,11 @@
     "imperialSteed": "Cheval impérial",
     "imperialSteedRate": "Chance de cheval impérial"
   },
+  "offsetColumns": {
+    "key": "Tranche",
+    "dataOffset": "Décalage des données",
+    "size": "Taille"
+  },
   "meta": {
     "count": "{count} tranches de niveau"
   }

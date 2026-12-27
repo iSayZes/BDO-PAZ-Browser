@@ -10,7 +10,7 @@ from bdo_preview import set_handler_client
 from tests.framework import HandlerCase, HandlerResult, RangeTest, SchemaTest, case_id, run_case
 
 from _common.skill import skill_key
-from .parser import FILE_NAME, LAYOUTS, LIST_COUNT, SkillEntry, SkillList, parse_instancedungeonskillinfo
+from .parser import FILE_NAME, LAYOUTS, LIST_COUNT, ClassRowLayout, SkillEntry, SkillList, parse_instancedungeonskillinfo
 
 
 _ERROR_FIELD = "_error"
@@ -26,7 +26,7 @@ CASE = HandlerCase(
     loc_fields=["class", "skill"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["class_type", "class", "list_index", "skill_key", "skill_no", "skill", "unknown_02", "unknown_08"]),
+        SchemaTest(required_keys=["class_type", "class", "list_index", "skill_key", "skill_no", "skill", "skill_level", "unknown_08", "description_kr"]),
         RangeTest(col="list_index", min_val=0, max_val=LIST_COUNT - 1),
     ],
 )
@@ -52,13 +52,13 @@ def test_live_file_parses(skill_info_result: HandlerResult) -> None:
 
 
 _NEWEST_CLASS_ROWS = LAYOUTS[0].class_row_count
-_LAYOUT_1_CLASS_ROWS = LAYOUTS[-1].class_row_count
 
 
 def _pabr_file(
     lists: dict[tuple[int, int], list[int]],
     entries: list[tuple[int, int, bytes]],
     class_row_count: int = _NEWEST_CLASS_ROWS,
+    descriptions: dict[int, str] | None = None,
 ) -> bytes:
     """A file of `class_row_count` class rows with the given filled lists and skill entries."""
     body = bytearray(b"PABR")
@@ -67,10 +67,14 @@ def _pabr_file(
             keys = lists.get((class_type, list_index), [])
             body += struct.pack(f"<Q{len(keys)}I", len(keys), *keys)
     body += struct.pack("<I", len(entries))
-    for skill_no, unknown_02, values in entries:
-        body += struct.pack("<HHI", skill_no, unknown_02, len(values)) + values
-    table_start = len(body)
-    return bytes(body + struct.pack("<3I", 0, table_start, 0))
+    for skill_no, skill_level, values in entries:
+        body += struct.pack("<HHI", skill_no, skill_level, len(values)) + values
+    if descriptions is not None:
+        body += struct.pack("<I", len(descriptions))
+        body += b"".join(struct.pack("<HHI", skill_no, _LEVEL, ref) for ref, skill_no in enumerate(descriptions))
+    texts = [text.encode("utf-16-le") for text in (descriptions or {}).values()]
+    strings = b"".join(struct.pack("<BI", 1, len(raw)) + raw for raw in texts)
+    return bytes(body + struct.pack("<I", len(texts)) + strings + struct.pack("<II", len(body), 0))
 
 
 def test_lists_and_entries_read_in_file_order() -> None:
@@ -88,20 +92,23 @@ def test_a_short_class_row_count_fails() -> None:
         parse_instancedungeonskillinfo(truncated)
 
 
-def test_layout_1_reads_its_class_rows() -> None:
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout_{layout.number}")
+def test_each_layout_reads_its_class_rows(layout: ClassRowLayout) -> None:
     keys = [skill_key(17055, _LEVEL)]
-    last_class = _LAYOUT_1_CLASS_ROWS - 1
-    data = _pabr_file({(last_class, 0): keys}, [(17055, _LEVEL, bytes([2]))], _LAYOUT_1_CLASS_ROWS)
+    last_class = layout.class_row_count - 1
+    descriptions = {17055: "바운드", 17054: "경직"} if layout.has_descriptions else None
+    data = _pabr_file({(last_class, 0): keys}, [(17055, _LEVEL, bytes([2]))], layout.class_row_count, descriptions)
 
     parsed = parse_instancedungeonskillinfo(data)
 
     assert parsed.lists == (SkillList(last_class, 0, tuple(keys)),)
     assert parsed.entries == (SkillEntry(17055, _LEVEL, (2,)),)
+    assert parsed.descriptions_kr == (descriptions or {})
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+def test_client_1784_tries_layout_3_first() -> None:
     set_handler_client(1784)
-    data = _pabr_file({}, [], _LAYOUT_1_CLASS_ROWS - 1)
+    data = _pabr_file({}, [], LAYOUTS[-1].class_row_count - 1)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 5: .*; Layout 4: .*; Layout 2: .*; Layout 1: "):
         parse_instancedungeonskillinfo(data)

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -35,8 +36,8 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "instance_mode", "instance_type", "limited_character_level", "limited_quest_group",
-            "limited_quest_id", "limited_quest_string", "unknown_10", "unknown_14",
-            "limited_quest_text_kr", "quest", "quest_name",
+            "limited_quest_id", "limited_quest_string", "camo_disable_instance_types",
+            "limited_quest_text_kr", "quest", "quest_name", "camo_disabled_types",
         ]),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
         TargetTest(col="instance_type", value=_AWAKENING_INSTANCE_TYPE, expected={
@@ -63,9 +64,21 @@ def test_instancefieldcommon_bss(spec: Any, common_result: HandlerResult) -> Non
     common_result.check(spec)
 
 
-def test_list_length_follows_its_count(common_result: HandlerResult) -> None:
-    for record in common_result.records:
-        assert len(record["unknown_14"]) == record["unknown_10"]
+def _file(row_count: int, camo_disable_types: list[int] | None) -> bytes:
+    """`row_count` rows, the camouflage list unless None, and one empty string."""
+    body = b"PABR" + struct.pack("<I", row_count)
+    body += b"".join(struct.pack("<HHIHHI", 0, 4 + row, 56, 804, 1, 0) for row in range(row_count))
+    if camo_disable_types is not None:
+        body += struct.pack(f"<I{len(camo_disable_types)}H", len(camo_disable_types), *camo_disable_types)
+    return body + struct.pack("<IBI", 1, 0, 0) + struct.pack("<II", len(body), 0)
+
+
+@pytest.mark.parametrize("camo_disable_types", [[4, 7], [], None], ids=["layout_2", "layout_2_empty", "layout_1"])
+def test_the_camouflage_list_follows_all_rows(camo_disable_types: list[int] | None) -> None:
+    records = parse_instancefieldcommon_records(_file(2, camo_disable_types))
+
+    assert [record["instance_type"] for record in records] == [4, 5]
+    assert all(record["camo_disable_instance_types"] == camo_disable_types for record in records)
 
 
 def test_every_message_index_names_a_string(common_result: HandlerResult) -> None:

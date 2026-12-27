@@ -4,7 +4,9 @@
     "name": "이름",
     "stars": "별",
     "pairs": "쌍",
-    "traits": "특성"
+    "traits": "특성",
+    "start": "시작",
+    "end": "종료"
   },
   "offsetColumns": {
     "zodiacId": "별자리 ID",

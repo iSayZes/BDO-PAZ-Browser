@@ -2,7 +2,7 @@
 
 The file has no offset index: a u32 count, then the blocks back to back in
 the order of itemenchantoffset.dbss. Each block ends where
-`_dbss.itemenchant.layout_2.front_end` finds the end of its Message Tail part,
+`_dbss.itemenchant.class_list_block.front_end` finds the end of its Message Tail part,
 so the walk reads every block's lists and strings
 (itemenchantbackendtest_dbss.md).
 """
@@ -14,7 +14,8 @@ from dataclasses import dataclass
 from _common.binary import u32
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow
-from _dbss.itemenchant.layout_2 import SHAPE_2, SHAPE_3, BlockShape, front_end
+from _dbss.itemenchant.class_list_block import front_end
+from _dbss.itemenchant.class_list_shapes import SHAPE_3426, SHAPE_3435, SHAPE_3561, BlockShape
 from _dbss.itemenchant.parser import base_records, offset_record
 
 FILE_NAME = "itemenchantbackendtest.dbss"
@@ -36,8 +37,9 @@ class FrontLayout:
 
 # Newest first.
 LAYOUTS = (
-    FrontLayout(3, SHAPE_3, (ClientRange(3561),)),
-    FrontLayout(2, SHAPE_2, (ClientRange(3435, 3537),)),
+    FrontLayout(3, SHAPE_3561, (ClientRange(3561),)),
+    FrontLayout(2, SHAPE_3435, (ClientRange(3435, 3537),)),
+    FrontLayout(1, SHAPE_3426, (ClientRange(3426, 3426),)),
 )
 
 

@@ -2,20 +2,14 @@
 from __future__ import annotations
 
 import json
-import re
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 
-from format_docs.doc_index import IndexRows, is_file_pattern
 from format_docs.doc_paths import doc_group
 
 from .doc_source import DocSource, first_sentence
 from .layout_view import layout_views
 from .versions_html import layout_versions
-
-_COUNTED_EXTS = ("bss", "dbss")
-# README's Supported Formats lines, kept current from the game files by the pre-commit hook.
-_GAME_TOTAL = re.compile(r"`\.(?P<ext>bss|dbss)`: \d+ of (?P<total>\d+) files with a handler")
 
 
 @dataclass(frozen=True)
@@ -62,20 +56,6 @@ def format_entry(doc: DocSource, rows: list[tuple[str, str]]) -> FormatEntry:
     )
 
 
-def documented_counts(rows: IndexRows) -> dict[str, int]:
-    """How many `.bss` and `.dbss` files the index rows document; patterns like `*.ai` are left out."""
-    files = {file for doc_rows in rows.values() for file, _ in doc_rows if not is_file_pattern(file)}
-    return {ext: sum(1 for file in files if file.endswith(f".{ext}")) for ext in _COUNTED_EXTS}
-
-
-def game_totals(readme: str) -> dict[str, int]:
-    """The `.bss` and `.dbss` file counts of the game, from README's Supported Formats lines."""
-    return {match.group("ext"): int(match.group("total")) for match in _GAME_TOTAL.finditer(readme)}
-
-
-def formats_script(entries: Iterable[FormatEntry], documented: dict[str, int], totals: dict[str, int]) -> str:
+def formats_script(entries: Iterable[FormatEntry]) -> str:
     data = json.dumps([asdict(entry) for entry in entries], ensure_ascii=False, separators=(",", ":"))
-    summary = json.dumps({"documented": documented, "totals": totals}, separators=(",", ":"))
-    return f"var FORMATS = {data};\nvar SUMMARY = {summary};\n"
-
-
+    return f"var FORMATS = {data};\n"

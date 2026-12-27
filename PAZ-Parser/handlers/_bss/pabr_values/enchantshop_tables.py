@@ -5,9 +5,10 @@ Each file's doc is `docs/file-formats/bss/<stem>_bss.md`
 `enchant_blackstonestack.bss` and `mansionrentaldiscount.bss` follow the
 `Enchant_BlackStoneStack`, `MantionRental_Percent` and
 `MantionReturn_Percent` sheets of a private server's `DataSheets.bexcel` on
-client 1784. Those of `reforgestonestaticstatusmanager.bss`,
-`drawitemstaticstatus.bss` and `pearlusedchallengegroup.bss` follow the
-getters of the client Lua; `cashproductcategorytagorder.dbss` has neither
+client 1784, `max_reset` of `pearlusedchallengegroup.bss` its
+`PearlPayback_Group` sheet. The other names of that file and those of
+`reforgestonestaticstatusmanager.bss` and `drawitemstaticstatus.bss` follow
+the getters of the client Lua. `cashproductcategorytagorder.dbss` has neither
 and takes its name from the file.
 """
 
@@ -70,7 +71,7 @@ ENCHANT_SHOP_TABLES: tuple[ValueTable, ...] = (
                 "mainChallengeId",
                 NameLookup("main_challenge_name", "mainChallenge", challenge_name),
             ),
-            *unknown_fields((0x02, "I")),
+            ValueField("max_reset", "I", "maxResetCount"),
             ValueField("challenge_keys", "H", "challenges", display=challenge_text, is_counted_list=True),
         ),
         RowCount.COUNTED,

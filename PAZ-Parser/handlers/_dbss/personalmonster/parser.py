@@ -3,7 +3,7 @@
     u32 count | count x Row
     Row: character_key | str16 description_kr | u32 difficulty
          | str8 monster_image | u32 drop_item_count | u32 drop_item_keys[drop_item_count]
-         | u32 unknown_drop_item_keys_00
+         | u32 text_no
 
 `personalmonsteroffset.dbss` (u32 count, then key, offset and size per
 row) points at each row start. The keys of both files are u32 in Layout 2 (client
@@ -38,7 +38,7 @@ def _read_row(reader: RecordReader, key: struct.Struct) -> dict:
     monster_image = reader.text(wide=False)
     (drop_item_count,) = reader.unpack(_U32)
     drop_item_keys = [reader.unpack(_U32)[0] for _ in range(drop_item_count)]
-    (unknown_drop_item_keys_00,) = reader.unpack(_U32)
+    (text_no,) = reader.unpack(_U32)
     return {
         KEY_FIELD: character_key,
         "description_kr": description_kr,
@@ -46,7 +46,7 @@ def _read_row(reader: RecordReader, key: struct.Struct) -> dict:
         "monster_image": monster_image,
         "drop_item_count": drop_item_count,
         "drop_item_keys": drop_item_keys,
-        "unknown_drop_item_keys_00": unknown_drop_item_keys_00,
+        "text_no": text_no,
     }
 
 

@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "skinIndex": "Skin-Index",
+    "skinName": "Skin",
+    "skinStory": "Geschichte",
+    "class": "Klasse",
+    "skinType": "Skin-Typ",
+    "image": "Bild",
+    "meshes": "Mesh-Schlüssel: Ausrüstungsplätze"
+  },
+  "meta": {
+    "count": "{count} Skins"
+  }
+}

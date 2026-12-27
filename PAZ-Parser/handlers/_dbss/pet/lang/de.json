@@ -11,8 +11,13 @@
     "baseSkill": "Basistalent",
     "lootSkill": "Looten-Talent",
     "specialSkill": "Spezialtalent",
+    "onlyOneAllowed": "Nur einer erlaubt",
     "grade": "Seltenheit",
     "icon": "Symbol"
+  },
+  "values": {
+    "yes": "Ja",
+    "no": "Nein"
   },
   "grades": {
     "5": "Spezial",

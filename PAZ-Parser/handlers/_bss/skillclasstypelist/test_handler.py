@@ -38,17 +38,17 @@ CASE = HandlerCase(
     loc_fields=["skill"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["skill_key", "skill_no", "level", "skill", "class_mask"]),
+        SchemaTest(required_keys=["skill_key", "skill_no", "skill_level", "skill", "class_mask"]),
         DeclaredCountTest(declared=header_count(offset=4)),
         TargetTest(
             col="skill_key",
             value=skill_key(_GROUND_ROAR, 1),
-            expected={"skill_no": _GROUND_ROAR, "level": 1, "skill": "Ground Roar I"},
+            expected={"skill_no": _GROUND_ROAR, "skill_level": 1, "skill": "Ground Roar I"},
         ),
         TargetTest(
             col="skill_key",
             value=skill_key(_GOYENS_GREATSWORD, 1),
-            expected={"skill_no": _GOYENS_GREATSWORD, "level": 1, "skill": "Warrior: Awakening: Goyen's Greatsword"},
+            expected={"skill_no": _GOYENS_GREATSWORD, "skill_level": 1, "skill": "Warrior: Awakening: Goyen's Greatsword"},
         ),
     ],
 )

@@ -68,8 +68,8 @@ def test_layout_1_books_read_the_unlock_text_and_icon() -> None:
 
     assert [b["entry_no"] for b in books] == [1, 2]
     first = books[0]
-    assert (first["unlock_condition"], first["unknown_unlock_requirement_kr_00"]) == (_UNLOCK, 5)
-    assert first["unknown_icon_path"] == "Icon/Quest/Journal_BlackSpirit.dds"
+    assert (first["unlock_condition"], first["journal_book_shape"]) == (_UNLOCK, 5)
+    assert first["journal_quest_icon"] == "Icon/Quest/Journal_BlackSpirit.dds"
     assert [p["raw_ref"] for p in first["page_refs"]] == _PAGES
     assert "is_record_book" not in first and "page_vol_title" not in first
 

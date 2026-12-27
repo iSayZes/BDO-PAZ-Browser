@@ -31,7 +31,7 @@ BUFF_CASE = HandlerCase(
     loc_fields=["Text"],
     internal_path="gamecommondata/binary/titlebufflist.dbss",
     tests=[
-        SchemaTest(required_keys=["tier_id", "level", "required_titles", "label_kr", "effect_kr", "text", "offset"]),
+        SchemaTest(required_keys=["tier_id", "level", "required_titles", "skill_level", "skill_no", "label_kr", "effect_kr", "text", "offset"]),
         DeclaredCountTest(declared=header_count(companion="titlebufflistoffset.dbss")),
         # The first tier follows the u32 count.
         TargetTest(col="level", value=1, expected={"offset": 4}),
@@ -97,3 +97,9 @@ def test_titlebufflist_text_matches_required_titles(buff_result: HandlerResult) 
     for record in buff_result.records:
         prefix = f"Acquire x{record['required_titles']:,}:"
         assert record["text"].startswith(prefix), f"level {record['level']}: {record['text']!r}"
+
+
+def test_each_tier_has_its_own_first_rank_skill(buff_result: HandlerResult) -> None:
+    skills = [record["skill_no"] for record in buff_result.records]
+    assert len(set(skills)) == len(skills)
+    assert all(record["skill_level"] == 1 for record in buff_result.records)

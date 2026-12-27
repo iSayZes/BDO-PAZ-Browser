@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -18,9 +19,12 @@ from tests.framework import (
 )
 
 from .display import effect_sort_values, format_effect, format_effect_type
+from .handler import PlantWorkerPassiveSkillBssHandler
+from .parser import LAYOUTS, NO_EFFECT_TYPE, SkillLayout, parse_plantworkerpassiveskill_records
 
 
 _ICON_FOLDER = "/New_UI_Common_forLua/Skill/WorkerSkill/"
+_ADEPT_WORKER = 1012
 
 
 CASE = HandlerCase(
@@ -44,20 +48,16 @@ CASE = HandlerCase(
                 "display_description",
                 "acquisition_weight",
                 "effect_type",
-                "apply_mode",
-                "apply_scope",
-                "effect_type_copy",
-                "effect_target",
-                "effect_value_a",
-                "effect_value_b",
-                "unknown_3c",
-                "unknown_40",
+                "second_effect_type",
+                "third_effect_type",
+                "effects",
+                "unknown_third_effect_00",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
-        # Zero words inside each 0x38-byte record; a stride slip lands data on them.
+        # Zero in every record; a stride slip lands data on them.
         RangeTest(col="unknown_14", min_val=0, max_val=0),
-        RangeTest(col="unknown_34", min_val=0, max_val=0),
+        RangeTest(col="unknown_third_effect_00", min_val=0, max_val=0),
         TargetTest(
             col="skill_id",
             value=1603,
@@ -74,9 +74,6 @@ CASE = HandlerCase(
             expected={
                 "icon_path": f"{_ICON_FOLDER}1910.dds",
                 "effect_type": 6,
-                "effect_type_copy": 6,
-                # Packing production category.
-                "effect_target": 9001,
             },
         ),
         TargetTest(
@@ -84,16 +81,16 @@ CASE = HandlerCase(
             value=1203,
             expected={"display_name": "Thrifty C", "effect_type": 1},
         ),
-        # The only record with the extra 16-byte block; its zero words frame it.
+        # The one skill with two effects, Move Speed and Work Speed.
         TargetTest(
             col="skill_id",
-            value=1012,
+            value=_ADEPT_WORKER,
             expected={
                 "display_name": "Adept Worker",
                 "icon_path": f"{_ICON_FOLDER}1012_N.dds",
                 "effect_type": 0,
-                "unknown_38": 0,
-                "unknown_44": 0,
+                "second_effect_type": 0,
+                "third_effect_type": NO_EFFECT_TYPE,
             },
         ),
     ],
@@ -115,6 +112,25 @@ def test_plantworkerpassiveskill_bss(
     plantworkerpassiveskill_result: HandlerResult,
 ) -> None:
     plantworkerpassiveskill_result.check(spec)
+
+
+def test_a_skill_lists_one_effect_per_type(plantworkerpassiveskill_result: HandlerResult) -> None:
+    for record in plantworkerpassiveskill_result.records:
+        types = (record["effect_type"], record["second_effect_type"], record["third_effect_type"])
+        assert [effect["effect_type"] for effect in record["effects"]] == [
+            kind for kind in types if kind != NO_EFFECT_TYPE
+        ]
+
+
+def test_both_effects_of_adept_worker_show(plantworkerpassiveskill_result: HandlerResult) -> None:
+    (skill,) = [r for r in plantworkerpassiveskill_result.records if r["skill_id"] == _ADEPT_WORKER]
+    html = PlantWorkerPassiveSkillBssHandler().render_records_page([skill], 0, 1)
+    assert "Move Speed<br>Work Speed" in html
+
+
+def test_packing_skill_targets_its_category(plantworkerpassiveskill_result: HandlerResult) -> None:
+    (skill,) = [r for r in plantworkerpassiveskill_result.records if r["skill_id"] == 1910]
+    assert [effect["effect_target"] for effect in skill["effects"]] == [9001]
 
 
 # (effect_type, effect_target, effect_value_a, effect_value_b) -> (Target, Effect A, Effect B)
@@ -162,3 +178,44 @@ def test_effect_sort_values_match_cells(
 )
 def test_effect_type_names(effect_type: int, label: str) -> None:
     assert format_effect_type(effect_type) == label
+
+
+_TEXTS = ("이름", "a.dds", "설명")
+_NO_EFFECT = NO_EFFECT_TYPE
+
+
+def _skill_file(layout: SkillLayout, types: tuple[int, int, int], effects: list[tuple[int, int, int, int]]) -> bytes:
+    """A file of `layout` with one skill, 1012, whose texts are `_TEXTS`."""
+    texts = [text.encode("utf-16-le") for text in _TEXTS]
+    row = struct.pack("<HH", 1012, 1012)
+    if layout.is_pabr:
+        row += struct.pack("<III", 0, 1, 2)
+    else:
+        row += b"".join(struct.pack("<Q", len(text)) + raw for text, raw in zip(_TEXTS, texts))
+    row += struct.pack("<II", 30, 0)
+    if layout.has_effects:
+        row += struct.pack("<III", *types) + b"".join(struct.pack("<IIII", *effect) for effect in effects)
+    if layout.has_tail:
+        row += struct.pack("<I", 0)
+    if not layout.is_pabr:
+        return struct.pack("<I", 1) + row
+    strings = struct.pack("<I", len(texts)) + b"".join(struct.pack("<BI", 1, len(raw)) + raw for raw in texts)
+    return b"PABR" + struct.pack("<I", 1) + row + strings + struct.pack("<II", 8 + len(row), 0)
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_every_layout_reads_the_same_skill(layout: SkillLayout) -> None:
+    effects = [(0, 0, 70_000, 0), (0, 0, 2_000_000, 1)]
+
+    (skill,) = parse_plantworkerpassiveskill_records(_skill_file(layout, (0, 0, _NO_EFFECT), effects))
+
+    assert (skill["skill_id"], skill["acquisition_weight"]) == (1012, 30)
+    assert (skill["inline_name"], skill["icon_path"], skill["inline_description"]) == _TEXTS
+    expected = effects if layout.has_effects else []
+    assert [tuple(effect.values()) for effect in skill["effects"]] == expected
+
+
+def test_an_effect_of_another_type_than_the_row_gives_raises() -> None:
+    data = _skill_file(LAYOUTS[0], (0, _NO_EFFECT, _NO_EFFECT), [(1, 0, 70_000, 0)])
+    with pytest.raises(ValueError, match="skill 1012 has an effect of type 1, not 0"):
+        parse_plantworkerpassiveskill_records(data)

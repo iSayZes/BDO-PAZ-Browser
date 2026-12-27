@@ -44,7 +44,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "skill_key", "skill_no", "icon_path", "name", "name_kr", "kind", "kind_label", "awakening_type",
-            "awakening_type_label", "pattern_control", "pc_command", "console_command",
+            "awakening_type_label", "skill_flags", "is_toggle", "usable_weapon_types", "usable_weapons", "pattern_control", "pc_command", "console_command",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
         DeclaredCountTest(declared=header_count(offset=4, companion=_OFFSET_FILE)),
@@ -132,3 +132,18 @@ def test_every_pattern_control_has_its_command(skilltype_result: HandlerResult) 
 
     assert keyed
     assert all(r["pc_command"] for r in keyed)
+
+
+def test_the_toggle_flag_is_the_first_skill_flag(skilltype_result: HandlerResult) -> None:
+    """`skill_flags` repeats `is_toggle` in bit 0x01 and sets bit 0x02 on every skill."""
+    assert any(record["is_toggle"] for record in skilltype_result.records)
+    for record in skilltype_result.records:
+        assert record["is_toggle"] == bool(record["skill_flags"] & 0x01), record["skill_key"]
+        assert record["skill_flags"] & 0x02, record["skill_key"]
+
+
+def test_usable_weapons_name_every_stored_type(skilltype_result: HandlerResult) -> None:
+    labels = {0: "Basic", 1: "Main", 2: "Awakening"}
+    assert any(record["usable_weapon_types"] for record in skilltype_result.records)
+    for record in skilltype_result.records:
+        assert record["usable_weapons"] == ", ".join(labels[value] for value in record["usable_weapon_types"])

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from _common.character import character_name
 from _common.rate import rate_percent
-from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLOR, with_narrow_keys
+from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLORS, with_narrow_keys
 from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable
 from .names import vehicle_skill_name
 from .servant_names import servant_kind_text
@@ -33,10 +33,7 @@ SERVANT_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "horsemap.bss",
         (
-            MAP_COLOR,
-            ValueField("unknown_03", "B"),
-            ValueField("map_color_dup", "3s"),
-            ValueField("unknown_07", "B"),
+            *MAP_COLORS,
             ValueField("horse_speed_apply_rate", "I", "horseSpeedApplyRate", display=rate_percent),
         ),
         RowCount.COUNTED,

@@ -508,6 +508,7 @@ Every client the doc check read, and the layout its files fit.
 | ------------------------ | -------- | ----------------------------------------------------------------------------- |
 | `itempaletteoffset.dbss` | Optional | `item_key -> (data_offset, data_size)` of every row; the parser walks the main file without it |
 | `dyeingpalette.dbss`     | Optional | The colour at `palette_type` and `palette_index`, for the Color column         |
+| `dyeingpaletteoffset.dbss` | Optional | The palette types of `dyeingpalette.dbss` before client 1346, whose rows lack them |
 | `languagedata_en.loc`    | Optional | Item names (type `0`) and the dye window's tab names (type `37`)               |
 
 All multi-byte values are little-endian.

@@ -27,6 +27,7 @@ class BuffSimplyBssHandler(PreviewHandler):
             Column(cols["icon"], sort_key="icon_path"),
             Column(cols["description"], sort_key="description"),
             Column(cols["shown"], sort_key="is_shown"),
+            Column(cols["displayOrder"], "num", sort_key="display_order"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -61,6 +62,7 @@ class BuffSimplyBssHandler(PreviewHandler):
                 icon_cell(r["icon_path"]) if r["icon_path"] else _EMPTY,
                 pa_cell(r, "description"),
                 e(yes if r["is_shown"] else no),
+                e(r["display_order"]),
             ]
             for r in slice_
         ]

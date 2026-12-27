@@ -25,7 +25,9 @@ from _dbss.growthpasspointshop.parser import (
 
 # Client 3473 ships both files as a count of 0; the Layout 1 tests below build
 # client 1784 records from the doc.
-_RECORD_KEYS = ["key", "key_dup", "unknown_08", "unknown_0c", "unknown_10", "unknown_14", "unknown_18"]
+_RECORD_KEYS = [
+    "key", "key_dup", "item_key", "item_count", "unknown_10", "item_price", "family_purchase_count_limit", "item_text",
+]
 
 
 def _case(name: str, required_keys: list[str]) -> HandlerCase:
@@ -68,10 +70,11 @@ def _table(*records: tuple[int, ...]) -> bytes:
 
 def test_layout_1_records_read_back() -> None:
     records = parse_growthpasspointshop_records(_table((15, 15, 750367, 2, 0, 10, 1), (14, 14, 750367, 2, 0, 100, 10)))
-    assert [(r["key"], r["key_dup"], r["unknown_14"], r["unknown_18"]) for r in records] == [
-        (15, 15, 10, 1),
-        (14, 14, 100, 10),
+    assert [(r["key"], r["item_key"], r["item_count"], r["item_price"]) for r in records] == [
+        (15, 750367, 2, 10),
+        (14, 750367, 2, 100),
     ]
+    assert [r["family_purchase_count_limit"] for r in records] == [1, 10]
 
 
 @pytest.mark.parametrize(

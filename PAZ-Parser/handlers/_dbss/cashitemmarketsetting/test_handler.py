@@ -59,7 +59,7 @@ CASE = HandlerCase(
         SchemaTest(
             required_keys=[
                 KEY_FIELD, "item_name", "icon_path", *_COPIED_FIELDS,
-                *(f"{field}_dup" for field in _COPIED_FIELDS), "unknown_28",
+                *(f"{field}_dup" for field in _COPIED_FIELDS),
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
@@ -142,7 +142,7 @@ def test_every_offset_row_points_just_past_its_rows_item_id() -> None:
 def _table(*rows: tuple[int, int, int, int, int]) -> bytes:
     """A PABR table of (item, price, max %, min %, register count) rows, each value stored twice."""
     body = b"".join(
-        struct.pack("<IQQIIIIHH6x", item, price, price, maxest, maxest, minest, minest, count, count)
+        struct.pack("<IQQIIIIHq", item, price, price, maxest, maxest, minest, minest, count, count)
         for item, price, maxest, minest, count in rows
     )
     rows_end = _FIRST_ROW + len(body)
@@ -161,7 +161,6 @@ def test_a_small_table_reads_back() -> None:
         "minest_percent_for_item_market_dup": 700000,
         "max_register_count_for_item_market": 1,
         "max_register_count_for_item_market_dup": 1,
-        "unknown_28": "000000000000",
     }
 
 

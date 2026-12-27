@@ -6,7 +6,8 @@
   "columns": {
     "level": "Уровень",
     "requiredTitles": "Требуемые титулы",
-    "text": "Текст"
+    "text": "Текст",
+    "skill": "Навык"
   },
   "meta": {
     "count": "Ступеней эффектов титулов: {count}"

@@ -5,6 +5,8 @@
     "category": "Category",
     "priceType": "Price Type",
     "price": "Price",
+    "productTag": "Tag",
+    "mainProduct": "Main Product",
     "displayOrder": "Display Order",
     "offerGroup": "Offer Group",
     "itemCount": "Items",

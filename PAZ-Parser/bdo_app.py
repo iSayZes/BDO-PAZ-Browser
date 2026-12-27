@@ -22,6 +22,7 @@ import webview
 from api.bdo_api import Api
 from api.bdo_config import LEGACY_CONFIG_FILE
 from app_dirs import adopt_legacy_config, server_info_file
+from app_log import start_file_log
 from cli.coverage import run_coverage
 from cli.files import run_extract, run_list
 from cli.formats import run_formats, run_handler_version, run_handlers
@@ -29,6 +30,7 @@ from cli.index import run_index
 from cli.records import run_records
 from cli.render import run_render
 from cli.update import run_check_app_update, run_update_app, update_handlers
+from single_instance import WINDOW_TITLE, claim_single_instance
 from cli.world_map import DEFAULT_IMAGE_ZOOM, run_map_image, run_map_tiles
 from world_map import MAX_ZOOM, MIN_ZOOM
 from cli.stdio import close_stdout_quietly, configure_logging, is_closed_pipe, use_utf8_stdio
@@ -42,16 +44,23 @@ def main() -> None:
     parser = _build_parser()
     args = parser.parse_args()
     _check_options(parser, args)
+    command = _command(args)
+    is_gui = command is None and not args.update_handlers
+    if is_gui and not claim_single_instance(is_restart=args.after_update):
+        print("The app is already open.")
+        return
+    if is_gui:
+        start_file_log()
+    else:
+        use_utf8_stdio()
+        configure_logging()
     adopt_legacy_config(LEGACY_CONFIG_FILE)
     _load_handlers()
 
-    command = _command(args)
-    if command is None and not args.update_handlers:
+    if is_gui:
         _launch_gui(profile=args.profile, after_update=args.after_update)
         return
 
-    use_utf8_stdio()
-    configure_logging()
     try:
         code = _run_command(command, args)
     except OSError as ex:
@@ -279,7 +288,7 @@ def _launch_gui(profile: bool = False, after_update: bool = False) -> None:
         # Not fatal: only programs that call the map API need it.
         logging.warning("Could not write %s", info_file, exc_info=True)
     window = webview.create_window(
-        title="BDO PAZ Browser",
+        title=WINDOW_TITLE,
         url=url,
         js_api=api,
         # Opens maximized; width and height are the size it restores down to.

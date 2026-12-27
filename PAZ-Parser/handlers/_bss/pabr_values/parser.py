@@ -10,7 +10,7 @@ A `Framing.BARE` file is the values alone, from +0x00 to the end of the file.
 The values end where the string table starts or the file ends; values that
 do not fill that space exactly raise ValueError, since every field would
 then be read from the wrong place. A string-table index field (`TextRef`)
-also stores the string it points to. Head fields, read once before the row
+also stores the string it points to, a list of indexes its list of strings. Head fields, read once before the row
 count, and tail fields, read once after the last row, go on every record. `parse_value_rows` also gives each row's bytes
 as hex text, for the files with no named field. A table with older layouts
 is read with the first one, in client order, that fits.
@@ -92,6 +92,12 @@ def _field_value(data: bytes, field: ValueField, offset: int, end: int, table: V
     return _entries(raws, field.fmt), stop
 
 
+def _entry_string(entry: object, strings: list[str]) -> str:
+    """The string of one list entry, whose last value is the index."""
+    index = entry[-1] if isinstance(entry, list) else entry
+    return string_at(strings, index) if isinstance(index, int) else ""
+
+
 def _read_values(
     data: bytes,
     table: ValueTable,
@@ -108,6 +114,8 @@ def _read_values(
         values[field.name] = value
         if field.text is not None and isinstance(value, int):
             values[field.text.field] = string_at(strings, value)
+        elif field.text is not None and isinstance(value, list):
+            values[field.text.field] = [_entry_string(entry, strings) for entry in value]
     return _Row(values, offset, stop)
 
 

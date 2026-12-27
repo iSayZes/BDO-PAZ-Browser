@@ -10,9 +10,9 @@ decimal key (`"203"`). `key_hash` is that key's `key_hash()`. The open hashes
 are the groups `ToClient_IsContentsGroupOpen` answers true for. From client
 3072 on the lists are in `contentsgroupoptionstaticstatusmanager.bss` instead.
 
-The lists follow the `LocalizingOption` run, after unknown runs that change
-size with most patches, so no layout walks up to them. They are found by their
-shape instead: a count, then that many pairs whose hash is the hash of the
+The lists sit in the middle of the `LocalizingOption` columns. Only the layouts
+of clients 1685 to 1980 walk up to them, so on every client they are found by
+their shape: a count, then that many pairs whose hash is the hash of the
 decimal string they point at. Layout in docs/file-formats/bss/gameoption_bss.md.
 """
 

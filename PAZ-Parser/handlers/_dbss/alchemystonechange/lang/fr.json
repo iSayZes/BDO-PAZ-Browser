@@ -6,7 +6,11 @@
     "material": "Matériau",
     "condition": "Condition",
     "resultId": "ID du résultat",
-    "result": "Résultat"
+    "result": "Résultat",
+    "mainGroup": "Groupe principal",
+    "breakRate": "Taux de destruction",
+    "downRate": "Taux de baisse de niveau",
+    "downGroup": "Groupe de baisse de niveau"
   },
   "offsetColumns": {
     "itemId": "ID d'objet",

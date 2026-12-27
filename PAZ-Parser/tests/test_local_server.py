@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 import urllib.error
 import urllib.request
 from collections.abc import Iterator
@@ -8,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from bdo_server import LocalServer
+from bdo_server import LocalServer, ignore_dropped_connections
 from map_icons_build import build_icons
 from map_pins import PinStore
 from tests.map_icon_samples import sample_files
@@ -190,3 +192,18 @@ def test_server_info_file_is_written_and_removed_only_by_its_server(server: Loca
     server.write_info(path)
     server.remove_info(path)
     assert not path.exists()
+
+@pytest.mark.parametrize(
+    ("error", "is_logged"),
+    [(ConnectionResetError(10054, "closed by the remote host"), False), (ValueError("a real bug"), True)],
+)
+def test_only_a_dropped_connection_stays_out_of_the_log(
+    error: Exception, is_logged: bool, caplog: pytest.LogCaptureFixture
+) -> None:
+    loop = asyncio.new_event_loop()
+    try:
+        with caplog.at_level(logging.ERROR, logger="asyncio"):
+            ignore_dropped_connections(loop, {"message": "Exception in callback", "exception": error})
+    finally:
+        loop.close()
+    assert bool(caplog.records) is is_logged

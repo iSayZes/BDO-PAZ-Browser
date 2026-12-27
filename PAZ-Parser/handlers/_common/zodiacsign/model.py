@@ -12,4 +12,7 @@ class ZodiacSignRecord(TypedDict):
     trait_text: str
     icon_small: str
     icon_large: str
-    next_zodiac_id: int
+    month_begin: int
+    month_end: int
+    day_begin: int
+    day_end: int

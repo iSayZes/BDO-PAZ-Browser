@@ -4,7 +4,15 @@
     "category": "Categoría",
     "position": "Posición",
     "icon": "Icono",
-    "title": "Título"
+    "title": "Título",
+    "tag": "Etiqueta",
+    "tagEnd": "Fin de la etiqueta"
+  },
+  "tags": {
+    "1": "Nuevo",
+    "2": "Popular",
+    "3": "Evento",
+    "4": "Actualización"
   },
   "meta": {
     "count": "{count} entradas de menú"

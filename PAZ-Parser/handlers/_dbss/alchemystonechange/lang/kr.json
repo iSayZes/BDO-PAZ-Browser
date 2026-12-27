@@ -6,7 +6,11 @@
     "material": "재료",
     "condition": "조건",
     "resultId": "결과 ID",
-    "result": "결과"
+    "result": "결과",
+    "mainGroup": "메인 그룹",
+    "breakRate": "파괴 확률",
+    "downRate": "단계 하락 확률",
+    "downGroup": "단계 하락 그룹"
   },
   "offsetColumns": {
     "itemId": "아이템 ID",

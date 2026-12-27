@@ -22,10 +22,13 @@ from tests.framework import (
 from bdo_preview import set_handler_client
 from _dbss.pet.joins import PET_FILE, PET_OFFSET_FILE
 from _dbss.pet.parser import parse_pet_records
+from .handler import PetChangeLookHandler
 from .parser import (
     FILE_NAME,
     KEY_PREFIX_SIZE,
+    LAYOUTS,
     OFFSET_FILE,
+    LookLayout,
     parse_petchangelook_records,
     parse_petchangelookoffset_records,
 )
@@ -176,22 +179,50 @@ def test_parser_reads_a_look_and_rejects_extra_or_missing_bytes() -> None:
         parse_petchangelook_records(data[:-1])
 
 
-def _text(value: str) -> bytes:
-    return struct.pack("<Q", len(value)) + value.encode("ascii")
+def _text(value: str, *, wide: bool = False) -> bytes:
+    return struct.pack("<Q", len(value)) + value.encode("utf-16-le" if wide else "ascii")
 
 
-def test_layout_1_looks_end_after_the_skill() -> None:
-    look = struct.pack("<I", 6) + _text("a.dds") + _text("") + _text("") + struct.pack("<HH", 1, 49166)
+def _look_file(layout: LookLayout) -> bytes:
+    """A petchangelook.dbss of one look, in the shape of `layout`."""
+    look = struct.pack("<I", 6) + _text("a.dds") + _text("") + _text("")
+    if layout.has_skill:
+        look += struct.pack("<HH", 1, 49166)
+    if layout.has_skill_flag:
+        look += b"\x01"
+    if layout.has_skin_name:
+        look += _text("요정", wide=True) + bytes(4)
+    key_prefix = struct.pack("<H", 25001) if layout.has_key_prefix else b""
+    return struct.pack("<I", 1) + key_prefix + struct.pack("<HI", 25001, 1) + look
 
-    (record,) = parse_petchangelook_records(struct.pack("<IHHI", 1, 25001, 25001, 1) + look)
 
-    assert (record["action_index"], record["icon_path"], record["skill_no"]) == (6, "a.dds", 49166)
-    assert record["skin_name_kr"] is None and record["unknown_icon_path_2_04"] is None
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_every_layout_is_read_back(layout: LookLayout) -> None:
+    data = _look_file(layout)
+
+    (record,) = parse_petchangelook_records(data)
+
+    assert (record["change_look_key"], record["action_index"], record["icon_path"]) == (25001, 6, "a.dds")
+    assert (record["skill_level"], record["skill_no"]) == ((1, 49166) if layout.has_skill else (None, None))
+    assert record["unknown_icon_path_2_04"] == (1 if layout.has_skill_flag else None)
+    assert record["skin_name_kr"] == ("요정" if layout.has_skin_name else None)
+    # One extra byte would turn a Layout 3 file of one look into a Layout 4 one.
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_petchangelook_records(data + bytes(2))
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+def test_a_look_without_a_skill_field_shows_a_dash() -> None:
+    handler = PetChangeLookHandler()
+    handler.lang = "en"
+    record = {**parse_petchangelook_records(_look_file(LAYOUTS[-1]))[0], "pet_names": "", "skill_name": ""}
+
+    html = handler.render_records_page([record], 0, 1)
+
+    assert "None" not in html and '<td class="">-</td>' in html
+
+
+def test_client_1784_tries_layout_3_first() -> None:
     set_handler_client(1784)
-    look = struct.pack("<I", 6) + _text("") + _text("") + _text("") + struct.pack("<HH", 0, 0)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
-        parse_petchangelook_records(struct.pack("<IHHI", 1, 1, 1, 1) + look + b"\x00")
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 5: "):
+        parse_petchangelook_records(_look_file(LAYOUTS[-1])[:-1])

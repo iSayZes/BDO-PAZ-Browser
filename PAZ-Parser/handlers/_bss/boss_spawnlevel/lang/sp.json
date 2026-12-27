@@ -4,6 +4,7 @@
     "level": "Nivel",
     "image": "Imagen",
     "boss": "Jefe",
+    "skill": "Habilidad",
     "reward": "Recompensa"
   },
   "meta": {

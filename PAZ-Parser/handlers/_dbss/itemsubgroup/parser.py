@@ -2,38 +2,49 @@
 
     u32 record_count | record_count x variable-length subgroup record
 
-    subgroup record: u32 subgroup_key | 12 zero bytes | u32 entry_count
-                     | entry_count x 135-byte item entry (u32 item_key first)
+    subgroup record: u32 subgroup_key | str16 unknown_text (empty) | u32 unknown_text_00 (0)
+                     | u32 entry_count | entry_count x item entry
+    item entry: u32 item_key | u32 select_rate | str16 condition (empty) | 119 bytes
 
-`itemsubgroupoffset.dbss` addresses the records. Layout 2 (client 3537 on)
-has 12-byte index rows with a u32 key and 12 zero bytes in the record head;
-Layout 1 (clients 1529 to 3483) 10-byte index rows with a u16 key and 10 zero
-bytes. The index rows end where its trailer says in one layout only, which
-picks the layout. Each entry is read for its item key, intimacy variation, rent
-time and price option; the trade stock fields are in the doc only. Full layout
+`itemsubgroupoffset.dbss` addresses the records. Layout 3 (client 3537 on)
+has 12-byte index rows and a u32 key, Layout 2 (clients 1529 to 3483) 10-byte
+index rows and a u16 key. Layout 1 (clients 1246 to 1524) also lacks
+`do_sechi_add_drop`, one byte of each entry. The layout is the first, in client
+order, whose index rows end where the trailer says and whose records fill
+their size. Each entry is read for its item key, intimacy variation, rent time
+and price option. The trade stock fields are in the doc only. Full layout
 in docs/file-formats/dbss/itemsubgroup_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from typing import NamedTuple
 
-from _common.binary import u32
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows, parse_pabr_u32_offset_rows
 from _common.pabr_strings import HEADER_SIZE, check_rows_end
+from _common.record_reader import RecordReader
 
 
+_FILE_NAME = "itemsubgroup.dbss"
 _OFFSET_FILE = "itemsubgroupoffset.dbss"
-# u32 item_key, i32 intimacy_variation at +0x22, u8 rent_time at +0x2F and
-# u32 price_option at +0x33 of a 135-byte entry.
-_ENTRY = struct.Struct("<I30xi9xB3xI80x")
+# item_key, select_rate, then the UTF-16 unit count of the condition.
+_ENTRY_HEAD = struct.Struct("<IIQ")
+# After the condition: i32 intimacy_variation, i32 rent_time and u32
+# price_option, with the drop flags, counts and exploration point before and
+# the trade fields after them. Layout 1 has one drop flag, later layouts two.
+_ENTRY_TAIL = struct.Struct("<18xi9xiI80x")
+_ENTRY_TAIL_LAYOUT_1 = struct.Struct("<17xi9xiI80x")
+_UTF16_SIZE = 2
 # u32 data_offset and u32 size after the key of an index row.
 _INDEX_ROW_TAIL = 8
-_ENTRY_COUNT_SIZE = 4
+# After unknown_text in a record: unknown_text_00, then entry_count.
+_AFTER_TEXT = struct.Struct("<4xI")
+_U32_KEY = struct.Struct("<I")
+_U16_KEY = struct.Struct("<H")
 
 
 @dataclass(frozen=True)
@@ -41,35 +52,32 @@ class SubgroupLayout:
     """One documented Subgroup Record and Offset Row shape. `number` is its Layout N in the doc."""
 
     number: int
-    # Bytes of the key in an index row: u32 or u16.
-    key_size: int
-    # Where entry_count sits in a record, after the key and the zero bytes.
-    entry_count_at: int
+    # subgroup_key, in the index row and at the start of the record.
+    key: struct.Struct
+    # The entry after its condition.
+    entry_tail: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
-    @property
-    def entries_at(self) -> int:
-        return self.entry_count_at + _ENTRY_COUNT_SIZE
-
     def parse_rows(self, offset_data: bytes) -> list[PabrOffsetRow]:
         parse: Callable[[bytes], list[PabrOffsetRow]] = (
-            parse_pabr_u32_offset_rows if self.key_size == 4 else parse_pabr_offset_rows
+            parse_pabr_u32_offset_rows if self.key.size == _U32_KEY.size else parse_pabr_offset_rows
         )
         return parse(offset_data)
 
 
-# Newest first. Client 3537 widened the index key from u16 to u32 and the
-# record's zero block from 10 to 12 bytes.
+# Newest first. Client 1529 added do_sechi_add_drop to the entry, client 3537
+# widened the key from u16 to u32.
 LAYOUTS = (
-    SubgroupLayout(2, key_size=4, entry_count_at=0x10, clients=(ClientRange(3537),)),
-    SubgroupLayout(1, key_size=2, entry_count_at=0x0E, clients=(ClientRange(1529, 3483),)),
+    SubgroupLayout(3, _U32_KEY, _ENTRY_TAIL, clients=(ClientRange(3537),)),
+    SubgroupLayout(2, _U16_KEY, _ENTRY_TAIL, clients=(ClientRange(1529, 3483),)),
+    SubgroupLayout(1, _U16_KEY, _ENTRY_TAIL_LAYOUT_1, clients=(ClientRange(1246, 1524),)),
 )
 
 
 class SubgroupEntry(NamedTuple):
-    """One item of a subgroup, in the order `_ENTRY` unpacks it."""
+    """One item of a subgroup."""
 
     # Packed `enchant_level << 24 | item_id` key, see `_common/item_key.py`.
     item_key: int
@@ -91,18 +99,10 @@ class ItemSubgroup:
         return tuple(entry.item_key for entry in self.entries)
 
 
-def _layout_rows(offset_data: bytes) -> tuple[SubgroupLayout, list[PabrOffsetRow]]:
-    """The first layout, in client order, whose index rows end where the trailer says, and its rows.
-
-    Raises ValueError when no layout's rows end there.
-    """
-    return parse_with_layouts(LAYOUTS, _OFFSET_FILE, lambda layout: (layout, _offset_rows(offset_data, layout)))
-
-
 def _offset_rows(offset_data: bytes, layout: SubgroupLayout) -> list[PabrOffsetRow]:
     """The index rows in the layout's key width. Raises ValueError unless they end where the trailer says."""
     rows = layout.parse_rows(offset_data)
-    rows_end = HEADER_SIZE + len(rows) * (layout.key_size + _INDEX_ROW_TAIL)
+    rows_end = HEADER_SIZE + len(rows) * (layout.key.size + _INDEX_ROW_TAIL)
     check_rows_end(offset_data, rows_end, f"{_OFFSET_FILE} rows")
     return rows
 
@@ -110,18 +110,17 @@ def _offset_rows(offset_data: bytes, layout: SubgroupLayout) -> list[PabrOffsetR
 def parse_itemsubgroup_offset_rows(offset_data: bytes) -> list[PabrOffsetRow]:
     """Every `itemsubgroupoffset.dbss` row, in file order: u32 keys from client 3537, u16 before.
 
-    Raises ValueError like `_layout_rows()`.
+    Raises ValueError when in no layout the rows end where the trailer says.
     """
-    return _layout_rows(offset_data)[1]
+    return parse_with_layouts(LAYOUTS, _OFFSET_FILE, lambda layout: _offset_rows(offset_data, layout))
 
 
 def parse_itemsubgroup_records(data: bytes, offset_data: bytes) -> list[ItemSubgroup]:
     """Every subgroup in offset table order.
 
-    Raises ValueError when the index fits no layout or a record does not match its offset row.
+    Raises ValueError when no layout fits the index and every record.
     """
-    layout, rows = _layout_rows(offset_data)
-    return [_read_subgroup(data, row, layout) for row in rows]
+    return _read_subgroups(data, offset_data, None)
 
 
 def subgroups_by_key(data: bytes, offset_data: bytes, keys: set[int]) -> dict[int, ItemSubgroup]:
@@ -129,34 +128,54 @@ def subgroups_by_key(data: bytes, offset_data: bytes, keys: set[int]) -> dict[in
 
     Keys the table lacks are left out.
     """
-    layout, rows = _layout_rows(offset_data)
-    return {row.entry_id: _read_subgroup(data, row, layout) for row in rows if row.entry_id in keys}
+    return {subgroup.subgroup_key: subgroup for subgroup in _read_subgroups(data, offset_data, keys)}
+
+
+def _read_subgroups(data: bytes, offset_data: bytes, keys: Collection[int] | None) -> list[ItemSubgroup]:
+    """The subgroups among `keys` (every one for None), under the first layout that fits the index and those records."""
+
+    def read(layout: SubgroupLayout) -> list[ItemSubgroup]:
+        return [
+            _read_subgroup(data, row, layout)
+            for row in _offset_rows(offset_data, layout)
+            if keys is None or row.entry_id in keys
+        ]
+
+    return parse_with_layouts(LAYOUTS, _FILE_NAME, read)
 
 
 def _read_subgroup(data: bytes, row: PabrOffsetRow, layout: SubgroupLayout) -> ItemSubgroup:
     """The subgroup record an offset row points at.
 
-    Raises ValueError when the record runs past the file, repeats a different
-    key, or its entry count does not fill the size the row gives.
+    Raises ValueError when the record runs past its size, repeats a different
+    key, or its entries do not fill the size the row gives.
     """
-    start, end = row.offset, row.offset + row.size
-    if row.size < layout.entries_at or end > len(data):
-        raise ValueError(f"itemsubgroup record {row.entry_id} at 0x{start:X} is outside the file")
-
-    subgroup_key = u32(data, start)
+    label = f"{_FILE_NAME} record {row.entry_id}"
+    reader = RecordReader(data, row.offset, row.offset + row.size, label)
+    (subgroup_key,) = reader.unpack(layout.key)
     if subgroup_key != row.entry_id:
-        raise ValueError(
-            f"itemsubgroup record at 0x{start:X} has key {subgroup_key}, "
-            f"its offset row says {row.entry_id}"
-        )
-
-    entry_count = u32(data, start + layout.entry_count_at)
-    if layout.entries_at + entry_count * _ENTRY.size != row.size:
-        raise ValueError(
-            f"itemsubgroup record {subgroup_key} holds {entry_count:,} entries "
-            f"but is {row.size:,} bytes"
-        )
-
-    first = start + layout.entries_at
-    entries = tuple(SubgroupEntry._make(fields) for fields in _ENTRY.iter_unpack(data[first:end]))
+        raise ValueError(f"{label} at 0x{row.offset:X} has key {subgroup_key}")
+    reader.skip_text(wide=True)
+    (entry_count,) = reader.unpack(_AFTER_TEXT)
+    entries = _read_entries(data, reader.pos, row.offset + row.size, entry_count, layout.entry_tail, label)
     return ItemSubgroup(subgroup_key, entries)
+
+
+def _read_entries(
+    data: bytes, pos: int, end: int, count: int, tail: struct.Struct, label: str
+) -> tuple[SubgroupEntry, ...]:
+    """`count` entries that fill `data[pos:end]`. Raises ValueError when they do not."""
+    fixed_size = _ENTRY_HEAD.size + tail.size
+    entries: list[SubgroupEntry] = []
+    for _ in range(count):
+        if pos + fixed_size > end:
+            break
+        item_key, _select_rate, condition_length = _ENTRY_HEAD.unpack_from(data, pos)
+        next_pos = pos + fixed_size + condition_length * _UTF16_SIZE
+        if next_pos > end:
+            break
+        entries.append(SubgroupEntry(item_key, *tail.unpack_from(data, next_pos - tail.size)))
+        pos = next_pos
+    if len(entries) != count or pos != end:
+        raise ValueError(f"{label} holds {count:,} entries that do not fill its size")
+    return tuple(entries)

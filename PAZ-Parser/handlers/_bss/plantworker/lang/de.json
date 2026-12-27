@@ -7,7 +7,9 @@
     "stamina": "Ausdauer",
     "luck": "Glück",
     "baseWorkSpeed": "Arbeitstempo",
-    "icon": "Symbol"
+    "icon": "Symbol",
+    "lopExchange": "Stutzen",
+    "pestControlExchange": "Schädlingsbekämpfung"
   },
   "meta": {
     "count": "{count} Arbeitereinträge",

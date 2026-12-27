@@ -4,25 +4,35 @@
 keyed record holding a flat array of roll weights, indexed by the
 `equip_skill_id` of the matching equip-skill catalog. A weight of `0` means that
 skill cannot be rolled by that acquire type.
+
+    u32 count | count x (u16 key_prefix | u16 acquire_type_id | u32[43] weights)
+
+The `*offset.dbss` companion (u32 count, then u16 key, u32 offset, u32 size per
+row) points at each `acquire_type_id`. That is Layout 2 (client 1346 on).
+Layout 1 (clients 1261 to 1341) has no key prefix.
 """
 
 from __future__ import annotations
 
 import struct
 from collections.abc import Callable
+from dataclasses import dataclass
 
+from _common.binary import u32
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.loc import loc_text
+from _common.pabr_offset import PabrOffsetRow, check_payloads_fill_file, key_prefix_size, parse_bare_offset_rows
 
 
 HEADER_SIZE = 4
-OFFSET_RECORD_SIZE = 10
-KEY_PREFIX_SIZE = 2
-RECORD_SIZE = 176
-DATA_SIZE = RECORD_SIZE - KEY_PREFIX_SIZE
-
-# 4-byte packed key followed by 43 u32 weights fills the 176-byte record.
-WEIGHT_TABLE_OFFSET = 4
 WEIGHT_COUNT = 43
+_WEIGHTS = struct.Struct(f"<{WEIGHT_COUNT}I")
+# acquire_type_id, then the weights
+_PAYLOAD = struct.Struct(f"<H{_WEIGHTS.size}s")
+# key_prefix, then the payload
+_KEYED_PAYLOAD = struct.Struct(f"<HH{_WEIGHTS.size}s")
+DATA_SIZE = _PAYLOAD.size
+assert DATA_SIZE == 174
 
 # Fairy tables normalise to this total; pet tables do not (see format docs).
 PPM_SCALE = 1_000_000
@@ -36,86 +46,95 @@ _CATALOG_NULL_ID = 200
 EQUIP_SKILL_LOC_TYPE = 10
 
 
+@dataclass(frozen=True)
+class RollLayout:
+    """One documented Record shape. `number` is its Layout N in both docs."""
+
+    number: int
+    record: struct.Struct
+    # Test clients this layout reads (the Versions table of both docs, written
+    # by check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+    @property
+    def prefix_size(self) -> int:
+        return self.record.size - DATA_SIZE
+
+
+# Newest first.
+LAYOUTS = (
+    RollLayout(2, _KEYED_PAYLOAD, (ClientRange(1346),)),
+    RollLayout(1, _PAYLOAD, (ClientRange(1261, 1341),)),
+)
+
+
 def equip_skill_name(skill_no: int) -> str:
     """Name of an equip-skill catalog entry, or '' on a miss or without LOC."""
     return loc_text(EQUIP_SKILL_LOC_TYPE, skill_no)
 
 
-def parse_roll_offset_records(data: bytes, label: str) -> list[dict]:
-    """Parse an `*aquireoffset.dbss` index."""
-    if len(data) < HEADER_SIZE:
-        return []
-
-    (count,) = struct.unpack_from("<I", data, 0)
-    records: list[dict] = []
-
-    for index in range(count):
-        pos = HEADER_SIZE + index * OFFSET_RECORD_SIZE
-        if pos + OFFSET_RECORD_SIZE > len(data):
-            break
-
-        acquire_type_id, data_offset, data_size, unknown_08 = struct.unpack_from(
-            "<HIHH", data, pos
-        )
-        records.append({
+def _indexed_records(rows: list[PabrOffsetRow], prefix_size: int) -> list[dict]:
+    return [
+        {
             "source_index": index,
-            "acquire_type_id": acquire_type_id,
-            "data_offset": data_offset,
-            "data_size": data_size,
-            "record_start": data_offset - KEY_PREFIX_SIZE,
-            "unknown_08": unknown_08,
-        })
+            "acquire_type_id": row.entry_id,
+            "data_offset": row.offset,
+            "data_size": row.size,
+            "record_start": row.offset - prefix_size,
+        }
+        for index, row in enumerate(rows)
+    ]
 
-    return records
+
+def parse_roll_offset_records(data: bytes) -> list[dict]:
+    """Every row of an `*aquireoffset.dbss` index. Raises ValueError on a count the file cannot hold."""
+    rows = parse_bare_offset_rows(data)
+    return _indexed_records(rows, key_prefix_size(rows, HEADER_SIZE))
 
 
-def parse_roll_records(data: bytes, offset_data: bytes, label: str) -> list[dict]:
-    """Parse an `*aquire.dbss` weight table, using its offset companion for seeks."""
+def _read_record(data: bytes, offset_record: dict, layout: RollLayout) -> dict:
+    """The weights of the record one offset row points at.
+
+    Raises ValueError when the row's size or one of the copies of its key differs.
+    """
+    acquire_type_id = offset_record["acquire_type_id"]
+    if offset_record["data_size"] != DATA_SIZE:
+        raise ValueError(f"acquire type {acquire_type_id} has unexpected size {offset_record['data_size']}")
+    if offset_record["record_start"] < HEADER_SIZE or offset_record["data_offset"] + DATA_SIZE > len(data):
+        raise ValueError(f"acquire type {acquire_type_id} exceeds file size")
+
+    *keys, weights_raw = layout.record.unpack_from(data, offset_record["record_start"])
+    if set(keys) != {acquire_type_id}:
+        raise ValueError(f"the record of acquire type {acquire_type_id} is keyed {keys}")
+    weights = list(_WEIGHTS.unpack(weights_raw))
+    total_weight = sum(weights)
+    return {
+        **offset_record,
+        "weights": weights,
+        "total_weight": total_weight,
+        "rollable_count": sum(1 for weight in weights if weight),
+        "is_normalized": total_weight == PPM_SCALE,
+    }
+
+
+def _read_layout(data: bytes, rows: list[PabrOffsetRow], file_name: str, layout: RollLayout) -> list[dict]:
+    check_payloads_fill_file(rows, data, file_name, header_size=HEADER_SIZE, prefix_size=layout.prefix_size)
+    return [_read_record(data, record, layout) for record in _indexed_records(rows, layout.prefix_size)]
+
+
+def parse_roll_records(data: bytes, offset_data: bytes, file_name: str) -> list[dict]:
+    """Every record of an `*aquire.dbss` weight table, in the order of its offset companion.
+
+    Raises ValueError when the two files count different records and, naming
+    where each layout broke, when none fits.
+    """
     if len(data) < HEADER_SIZE:
-        return []
-
-    (count,) = struct.unpack_from("<I", data, 0)
-    offsets = parse_roll_offset_records(offset_data, label)
-    if len(offsets) != count:
-        raise ValueError(
-            f"{label} count mismatch: main has {count}, offset has {len(offsets)}"
-        )
-
-    records: list[dict] = []
-    for offset_record in offsets:
-        source_index = offset_record["source_index"]
-        data_offset = offset_record["data_offset"]
-        data_size = offset_record["data_size"]
-        record_start = offset_record["record_start"]
-
-        if data_size != DATA_SIZE:
-            raise ValueError(
-                f"{label} record {source_index} has unexpected size {data_size}"
-            )
-        if record_start < HEADER_SIZE or data_offset + data_size > len(data):
-            raise ValueError(f"{label} record {source_index} exceeds file size")
-
-        weights = list(
-            struct.unpack_from(
-                f"<{WEIGHT_COUNT}I", data, record_start + WEIGHT_TABLE_OFFSET
-            )
-        )
-        total_weight = sum(weights)
-
-        records.append({
-            "source_index": source_index,
-            "acquire_type_id": offset_record["acquire_type_id"],
-            "packed_key": struct.unpack_from("<I", data, record_start)[0],
-            "weights": weights,
-            "total_weight": total_weight,
-            "rollable_count": sum(1 for weight in weights if weight),
-            "is_normalized": total_weight == PPM_SCALE,
-            "data_offset": data_offset,
-            "data_size": data_size,
-            "record_start": record_start,
-        })
-
-    return records
+        raise ValueError(f"{file_name} is too short to hold its record count")
+    count = u32(data, 0)
+    rows = parse_bare_offset_rows(offset_data)
+    if len(rows) != count:
+        raise ValueError(f"{file_name} count mismatch: main has {count}, offset has {len(rows)}")
+    return parse_with_layouts(LAYOUTS, file_name, lambda layout: _read_layout(data, rows, file_name, layout))
 
 
 def read_skill_nos(catalog_data: bytes, max_records: int = WEIGHT_COUNT) -> dict[int, int]:

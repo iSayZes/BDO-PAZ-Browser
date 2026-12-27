@@ -63,6 +63,7 @@ def test_each_group_lists_its_main_challenge() -> None:
     assert records
     for record in records:
         assert record["main_challenge_key"] in record["challenge_keys"], record
+        assert record["max_reset"] > 0, record
 
 
 def test_a_group_has_one_row_per_challenge() -> None:

@@ -47,18 +47,21 @@ CASE = HandlerCase(
                 "remove_on_dead",
                 "effect_name",
                 "need_equip_type",
-                "need_equip_slot",
-                "unknown_07",
-                "unknown_08",
-                "unknown_09",
-                "unknown_0c",
+                "is_weapon",
+                "is_sub_weapon",
+                "is_extractable",
+                "is_use_avatar_mesh",
+                "range_type",
+                "is_two_handed",
+                "equip_slot",
+                "enchant_fail_type",
                 "unknown_12",
-                "unknown_18",
+                "display_order",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
         # An itemenchant.dbss equip_slot; the highest value is the one of no slot.
-        RangeTest(col="need_equip_slot", min_val=0, max_val=NO_SLOT),
+        RangeTest(col="equip_slot", min_val=0, max_val=NO_SLOT),
         TargetTest(
             col="buff_id",
             value=48830,
@@ -95,7 +98,7 @@ def test_rows_copy_their_buff_dbss_record(buffsimply_result: HandlerResult) -> N
     source = buffsimply_result.source
     fields = (
         "buff_id", "icon_path", "is_shown", "effect_name",
-        "is_debuff", "remove_on_dead", "need_equip_type", "need_equip_slot",
+        "is_debuff", "remove_on_dead", "need_equip_type", "equip_slot", "display_order",
     )
     expected = [
         {field: record[field] for field in fields}

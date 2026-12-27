@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -15,6 +16,8 @@ from tests.framework import (
     case_id,
     run_case,
 )
+
+from .parser import LAYOUTS, FileLayout, SkillCell, Tab, parse_ui_skillgroup
 
 _COMPANIONS = {"skillgroup.bss": "skillgroup.bss", "stringtable.bss": "stringtable.bss"}
 _CLASS_TYPE_DRAKANIA = 7
@@ -33,7 +36,7 @@ _SUBGROUP_DRAGONBLOOD = 2
 
 _REQUIRED_KEYS = [
     "class_type", "class", "subgroup", "tab", "card_column", "card_column_label",
-    "row", "column", "group_no", "skill_no", "icon_path", "skill",
+    "row", "column", "group_no", "skill_no", "icon_path", "skill", "root_skill_group_no",
 ]
 
 
@@ -125,3 +128,51 @@ def test_every_placed_group_is_a_skill_group(result_name: str, request: Any) -> 
     # Every group a grid places is in skillgroup.bss, so each cell has a skill.
     result: HandlerResult = request.getfixturevalue(result_name)
     assert all(r["skill_no"] is not None for r in result.records)
+
+
+_RANGER = 4
+_GROUP = 596
+_ROOT_GROUP = 563
+_MAIN_SKILLS_KEY = "LUA_SKILLTREE_PANEL_NAME0"
+_TAB_SUBGROUP = 1
+
+
+def _cell(cell_type: int, group_no: int, layout: FileLayout) -> bytes:
+    if layout.cell is None:
+        return struct.pack("<IBHBB", 1, cell_type, group_no, 0, _TAB_SUBGROUP)
+    rest = (0, _TAB_SUBGROUP, 0) if layout.has_shared_tabs else ()
+    return layout.cell.pack(cell_type, group_no, *rest)
+
+
+def _window_file(layout: FileLayout) -> bytes:
+    """One Ranger grid of 2 columns and 2 rows as the doc writes `layout`, a skill group in its third cell."""
+    grid = struct.pack("<BII", _RANGER, 2, 2) + b"".join(_cell(kind, no, layout) for kind, no in ((1, 0), (12, 0), (2, _GROUP), (1, 0)))
+    body = b"PABR" + struct.pack("<I", 1) + grid
+    tab = struct.pack("<IB", 0, _TAB_SUBGROUP)
+    if layout.has_class_tabs:
+        body += struct.pack("<IBQ", 1, _RANGER, 1) + tab
+    elif layout.has_shared_tabs:
+        body += struct.pack("<I", 1) + tab
+    if layout.has_class_table:
+        body += struct.pack("<I5H", 5, 0, 0, 0, 0, _ROOT_GROUP)
+    key = _MAIN_SKILLS_KEY.encode()
+    return body + struct.pack("<IBI", 1, 0, len(key)) + key + struct.pack("<II", len(body), 0)
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout_{layout.number}")
+def test_each_layout_reads_its_grid_and_tabs(layout: FileLayout) -> None:
+    has_tabs = layout.has_class_tabs or layout.has_shared_tabs
+
+    window = parse_ui_skillgroup(_window_file(layout))
+
+    (grid,) = window.grids
+    subgroup = _TAB_SUBGROUP if has_tabs else None
+    assert (grid.class_type, grid.cells) == (_RANGER, (SkillCell(row=0, column=1, group_no=_GROUP, subgroup=subgroup),))
+    assert window.tabs == ({_RANGER: (Tab(_MAIN_SKILLS_KEY, _TAB_SUBGROUP),)} if has_tabs else {})
+    assert window.root_skill_group_nos == ((0, 0, 0, 0, _ROOT_GROUP) if layout.has_class_table else ())
+
+
+def test_fields_short_of_the_string_table_are_rejected() -> None:
+    data = _window_file(LAYOUTS[0])
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_ui_skillgroup(data[:8] + b"\x01" + data[8:])

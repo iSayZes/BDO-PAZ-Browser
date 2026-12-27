@@ -1,10 +1,11 @@
 """`fevertimeskill.bss`: the Agris Fever drop skills and their drop bonus.
 
-    PABR | u32 count | u16 unknown_08 | count x 10-byte row | string table
+    PABR | u32 count | u16 max_index | count x 10-byte row | string table
     | u32 string_table_start | u32 0
 
     row: u16 index | u16 skill_level | u16 skill_no | u32 description
 
+`max_index` is the highest `index` of the rows, not a second count.
 `skill_level` and `skill_no` are one gc::SkillKey. The string table is empty.
 Layout in docs/file-formats/bss/fevertimeskill_bss.md.
 """
@@ -20,7 +21,7 @@ from _common.skill import skill_key
 
 FILE_NAME = "fevertimeskill.bss"
 
-# The u16 `unknown_08` sits between the PABR count and the first row.
+# The u16 `max_index` sits between the PABR count and the first row.
 _ROWS_START = HEADER_SIZE + 2
 _ROW = struct.Struct("<HHHI")
 

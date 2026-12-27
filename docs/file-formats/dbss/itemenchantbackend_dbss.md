@@ -545,7 +545,7 @@ walks to its last byte by this table, and the key it ends with is the key of
 its offset row.
 
 The value counts are over the 70,826 base blocks of client 3483. "Client
-1784" is `unknown_old_*` or the named field of Layout 1 in
+1784" is `unknown_old_*` or the named field of Layout 30 in
 [`itemenchant_dbss.md`](itemenchant_dbss.md), compared on the 41,408 base
 items both clients have; the `Item_Table` column of each is in Field Names.
 
@@ -602,7 +602,7 @@ items both clients have; the `Item_Table` column of each is in Field Names.
 | `unknown_f9_entries+0x04`   | u32                                        | unknown_101                        | `0` in 70,026 base blocks, `100` in 795, `500` in 5; client 1784 `unknown_old_44d` second u32 on every shared item but five |
 | `unknown_f9_entries+0x08`   | i32                                        | unknown_105                        | `0` in every base block but one |
 | `unknown_f9_entries+0x0C`   | u16                                        | fairy_feed_key                     | `1` in 2,761 base blocks, `2` in 323, `3` to `7` in 6; client 1784 `unknown_old_465` on 99.8% |
-| `unknown_f9_entries+0x0E`   | str16                                      | use_condition                      | A condition script such as `!checkcompetition()` (970 base items) or `getlevel()>55;`; empty in 42,884. Client 1784 `unknown_condition` |
+| `unknown_f9_entries+0x0E`   | str16                                      | use_condition                      | A condition script such as `!checkcompetition()` (970 base items) or `getlevel()>55;`; empty in 42,884. Client 1784 `use_condition` |
 | `use_condition+0x00`        | str8                                       | acquire_action                     | `ITEM_BIC_HIT_1` to `ITEM_BIC_HIT_4` (9,330 base items) and `ITEM_BIC_HIT_6` (1); the `second_string` of the `itemenchant.dbss` parser |
 | `acquire_action+0x00`       | str16                                      | description_kr                     | Korean item description; empty in 7,851 base blocks |
 | `description_kr+0x00`       | u32                                        | unknown_tail_count                 | Entry count of `unknown_tail`, set in 20,531 base blocks |
@@ -797,7 +797,7 @@ Gauntlet stores `3`.
   bytes longer than on client 3412: 2 more bytes before
   `item_access_level`, and the rest spread over the zero runs between
   `jewel_need_items` and `acquire_action`.
-- The order follows the client 1784 record of `itemenchant.dbss` (Layout 1
+- The order follows the client 1784 record of `itemenchant.dbss` (Layout 29
   there) from `item_access_level` on, without the fields client 3483 keeps in
   the `itemenchant.dbss` header, Icon Tail or Message Tail, such as the
   prices, `contents_event_type`, the skill keys and the Tail fields. Client

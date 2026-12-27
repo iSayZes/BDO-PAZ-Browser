@@ -18,7 +18,8 @@ from paz.na_copy import find_or_na_copy, shown_name
 from table_sort import TableSort
 
 from updates.releases import Release
-from app_dirs import map_pins_file
+from app_dirs import knowledge_progress_file, map_pins_file
+from knowledge_progress import KnowledgeProgress
 from map_pins import Pin, PinStore
 from map_pins_file import SavedPinsFile
 from world_map import Sector
@@ -128,6 +129,8 @@ class ApiState:
         # Data Folder; the page redraws on every change.
         self._map_pins = PinStore(SavedPinsFile(map_pins_file))
         self._map_pins.subscribe(self._push_map_pins)
+        # The cards marked learned in the Knowledge view (`KnowledgeMixin`).
+        self._knowledge_progress = KnowledgeProgress(knowledge_progress_file)
 
     def _wait_for_folder_text(self) -> None:
         """Block until the loaded folder's LOC and lookup indexes are in.

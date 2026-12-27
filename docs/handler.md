@@ -1158,8 +1158,9 @@ Read an offset companion with `parse_pabr_offset_rows()` (PABR magic, count,
 u16-keyed rows), `parse_pabr_u32_offset_rows()` (the same with u32 keys, e.g.
 `mentalcardoffset.dbss`), `parse_pabr_u8_offset_rows()` (u8 keys,
 `vehicleskilloffset.dbss`), `parse_bare_offset_rows()`,
-`parse_bare_u32_offset_rows()` or `parse_bare_u8_offset_rows()` (count, rows;
-the u8 key of `pcgrowthoffset.dbss`), never by hand. A u16 field
+`parse_bare_u32_offset_rows()`, `parse_bare_u8_offset_rows()` (count, rows;
+the u8 key of `pcgrowthoffset.dbss`) or `parse_bare_u64_offset_rows()` (the
+u64 key of `enchantfailcountexpstaticstatusoffset.dbss`), never by hand. A u16 field
 followed by a zero u16 (`plantzoneoffset.dbss` keys, `petoffset.dbss` sizes)
 reads as one u32. Walk a record of fixed fields
 and u64-prefixed strings with `RecordReader(data, start, end, label)`: `unpack`,
@@ -1169,18 +1170,20 @@ strings at unknown positions, `read_prefixed_at()` reads a prefix at a known
 position and returns the next one; `read_prefixed_utf16()` and
 `find_prefixed_ascii()` are for text whose position is only a guess.
 
-A table the client ships with a u32 count of `0` gets no package of its
-own: add its file name to `EMPTY_TABLES` in `_dbss/empty_tables/tables.py`,
-and the registration gives it an `EmptyTableHandler(file_name)`. The preview
-is one status row with the count, and a file that declares records raises
-ValueError; the table then needs its own handler. A PABR `.bss` with a
-count of `0` and no strings goes into `EMPTY_PABR_TABLES` in
-`_bss/empty_tables/tables.py` instead, which registers
-`EmptyTableHandler(file_name, parse_empty_pabr_table)` with the PABR reader
-of `_bss/empty_tables/parser.py`. A table that is empty on
-the live client but holds records on an older one gets its own package that
-reads the older records and returns no rows for the count of `0`
-(`growthpasspointshop.dbss`, `instancedungeonskillstatic.dbss`,
+A table the client ships with a u32 count of `0` gets no package of its own:
+add its file name to `EMPTY_TABLES` in `_dbss/empty_tables/tables.py`, and the
+registration gives it an `EmptyTableHandler(file_name)`. The preview is one
+status row with the count, and a file that declares records raises ValueError;
+the table then needs its own handler. A PABR `.bss` with a count of `0` and no
+strings goes into `EMPTY_PABR_TABLES` in `_bss/empty_tables/tables.py`
+instead, which registers `EmptyTableHandler(file_name,
+parse_empty_pabr_table)` with the PABR reader of
+`_bss/empty_tables/parser.py`. A table with more counts, all `0`, goes in the
+same lists, and `check_empty_counts()` rejects any other byte. A table the
+live client no longer ships goes in `GONE_TABLES` or `GONE_PABR_TABLES`. A
+table that is empty on the live client but holds records on an older one gets
+its own package that reads the older records and returns no rows for the count
+of `0` (`growthpasspointshop.dbss`, `instancedungeonskillstatic.dbss`,
 `itemtradegroupfromnpc.dbss`, client 1784).
 
 Name a character with `character_name()` from `character.py` (LOC type 6,
@@ -1403,6 +1406,9 @@ IDs (`LookupValue`).
 | `KNOWLEDGE_CHARACTERS` | `characterstatic.dbss`, `characterstaticoffset.dbss` | character IDs (tuple) |
 | `KNOWLEDGE_LEARNING_CHARACTERS` | `knowledgelearning.dbss`, `knowledgelearningoffset.dbss` | character IDs (tuple) |
 | `KNOWLEDGE_LEARNING_ITEMS` | `knowledgelearning.dbss`, `knowledgelearningoffset.dbss` | item IDs (tuple) |
+| `KNOWLEDGE_DIALOGS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | dialog keys (tuple) |
+| `KNOWLEDGE_DIALOG_CONDITIONS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | conditions, one per line |
+| `DIALOG_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `detail_dialogoffset.dbss` | flat `(x, z, ...)` (tuple) |
 | `CHARACTER_AI_SCRIPT` | `characterstatic.dbss`, `characterstaticoffset.dbss` | `.ai` file stem |
 | `CHARACTER_NAME_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean name |
 | `CHARACTER_TITLE_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean title |
@@ -1727,7 +1733,7 @@ built by `build_node_parent_index()` in `_bss/exploration/parser.py`.
 waypoint and a radius above 0, as its `node_kind`, the waypoint's x and z in
 whole world cm, `is_sub_node` and whether it is a sea node (`is_sea_node()`:
 a Normal main node with no contribution cost, which colours its links). A sub-node has a waypoint of its own, while its
-`exploration.bss` position repeats its parent's. `NODE_NAME_KR` is the Korean
+`exploration.bss` resurrection point repeats its parent's. `NODE_NAME_KR` is the Korean
 `exploration.bss` name of each node, the fallback when LOC type 29 has none.
 The core reads both in `map_nodes.py`; `build_map_node_index()` and
 `build_node_name_kr_index()` in `_bss/exploration/parser.py` build them.
@@ -1735,6 +1741,28 @@ The core reads both in `map_nodes.py`; `build_map_node_index()` and
 every link is listed under both its ends; `map_nodes.py` keeps the links
 between two map nodes for the Map view's link lines. It is built by
 `build_node_link_index()` in `_bwp/waypoint/worldmap.py`.
+
+The `KNOWLEDGE_THEME*` and `KNOWLEDGE_CARD*` kinds hold the Knowledge view's
+tree, which the core builds in `knowledge_tree.py`. `KNOWLEDGE_THEME` maps a
+[mentaltheme.dbss](file-formats/dbss/mentaltheme_dbss.md) theme to
+`(parent_id, increase_wp, need_count, increase_wp_2, need_count_2)`, and
+`KNOWLEDGE_THEME_ENTRIES` and `KNOWLEDGE_THEME_CHILDREN` to its card IDs and
+child theme IDs in stored order. `KNOWLEDGE_CARD_ICON` and
+`KNOWLEDGE_CARD_POSITION` hold the icon path and the whole-cm `(x, y, z)` of a
+[mentalcard.dbss](file-formats/dbss/mentalcard_dbss.md) card, without an entry
+for a card that has none. `KNOWLEDGE_THEME_NAME_KR` and
+`KNOWLEDGE_CARD_NAME_KR` are the Korean fallbacks for LOC types 9 and 34. They
+are built in `_dbss/mentaltheme/indexes.py` and `_dbss/mentalcard/indexes.py`.
+
+`KNOWLEDGE_DIALOGS` maps a card to the key of the dialog of each option whose
+action gives it (`Pushknowledge(3284,0);`), and `KNOWLEDGE_DIALOG_CONDITIONS`
+to the conditions of the same options in the same order. Both are built in
+`_dbss/detail_dialog/knowledge.py`. `DIALOG_SPAWN` maps a dialog key to the
+whole-cm x and z of each spawn of its NPC with that dialog, built in
+`_common/region_spawns.py`. The core's `knowledge_sources.py` joins the three
+with `KNOWLEDGE_CARD_POSITION` and `KNOWLEDGE_CHARACTERS` into the spots of a
+card on the Map view and the NPCs that give it. Spots within 1 m of each other
+count as one.
 
 `TELEPORT_BUFFS` maps a [teleport.dbss](file-formats/dbss/teleport_dbss.md) point
 to the effect type 23 buffs that go there, and `TELEPORT_BUFF_NAME_KR` maps
@@ -2173,7 +2201,7 @@ A value table the live client no longer ships ends the `clients` of its newest
 layout (`workertradecompany.bss`, 805 to 3144). Its `is_live` is then False, the
 fixture tests leave it out, and its own test module builds the file
 (`test_workertrade_tables.py`).
-`itemenchant.dbss` tries each layout on its first eight base blocks instead of
+`itemenchant.dbss` tries each layout on up to 256 base blocks spread over the file instead of
 the whole 194 MB file, then reads every block with the one that fits
 (`_dbss/itemenchant/layouts.py`); its lookup index builders pick the layout the
 same way. `characterstatic.dbss` does the same with its first eight records

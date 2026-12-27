@@ -44,7 +44,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(
             required_keys=[
-                "coupon_key", "unknown_02", "max_discount_pearl", "min_product_pearl", "name_kr",
+                "coupon_key", "coupon_type", "max_discount_pearl", "min_product_pearl", "name_kr",
                 "expiration_days", "discount_rate", "discount_pearl", "icon_path", "category_expression_kr",
                 "category_main", "category_middle", "category_small", "unknown_category_expression_kr_06",
                 "name", "category",

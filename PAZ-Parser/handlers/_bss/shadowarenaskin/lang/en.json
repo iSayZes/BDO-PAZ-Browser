@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "skinIndex": "Skin Index",
+    "skinName": "Skin",
+    "skinStory": "Story",
+    "class": "Class",
+    "skinType": "Skin Type",
+    "image": "Image",
+    "meshes": "Mesh Key: Equipment Slots"
+  },
+  "meta": {
+    "count": "{count} skins"
+  }
+}

@@ -27,7 +27,8 @@
     "specialQuantity": "Особые ресурсы: количество",
     "rareDropRate": "Редкие ресурсы: вероятность получения",
     "rareQuantity": "Редкие ресурсы: количество",
-    "massProcessBatches": "Партий при массовой обработке"
+    "massProcessBatches": "Партий при массовой обработке",
+    "timeReduction": "Уменьшение времени"
   },
   "meta": {
     "count": "Ступеней мастерства: {count}",

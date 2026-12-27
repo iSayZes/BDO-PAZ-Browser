@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "skinIndex": "Índice de la skin",
+    "skinName": "Skin",
+    "skinStory": "Historia",
+    "class": "Clase",
+    "skinType": "Tipo de skin",
+    "image": "Imagen",
+    "meshes": "Clave de malla: ranuras de equipo"
+  },
+  "meta": {
+    "count": "{count} skins"
+  }
+}

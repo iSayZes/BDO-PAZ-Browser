@@ -1,18 +1,16 @@
 """`instancefieldmapinfo.bss`: map data per instance field key.
 
     PABR | u32 count | count x record | string table | u32 table_start | u32 0
-    record: 196 fixed bytes | u32 hash_count | u32[hash_count]
+    record: fixed fields | u32 hash_count | u32[hash_count]
             | u32 spawn_count | f32[3][spawn_count] | (f32, u32) when spawn_count
 
 The key is the `instancefield.dbss` field key. Title and description are
 `GAME` sheet keys, the image a `ui_texture` path with a pixel region.
-Field names follow the `InstanceEnterPosition` sheet columns (MaxUser,
-MaxTeamCount, isSeasonOnly, MinUser, isShowNameWnehCamoflage,
-restrictTerritory). That is Layout 2 (client 2503 on). A Layout 1 record
-(clients 1685 to 2005) is 180 fixed bytes: no description, a 12-byte
-unknown_a0 and nothing after unknown_b0. Nothing in the file names its
-layout, so it is read with the first layout, in client order, whose records
-end where the string table starts. Layouts in
+Field names follow the `InstanceEnterPosition` sheet columns. Clients added
+the fields one group at a time, so a layout is the set of optional groups its
+record holds (`RecordPart`), always in the same order. Nothing in the file
+names its layout: it is read with the first layout, in client order, whose
+records end where the string table starts. Layouts in
 docs/file-formats/bss/instancefieldmapinfo_bss.md.
 """
 
@@ -21,6 +19,8 @@ from __future__ import annotations
 import struct
 from collections.abc import Callable
 from dataclasses import dataclass
+from enum import Enum
+from typing import Any
 
 from _bss.stringtable.parser import GAME_SHEET, parse_sheet_key_hashes
 from _common.binary import u32
@@ -37,89 +37,120 @@ from _common.ui_texture import ui_texture_path
 
 
 _FILE = "instancefieldmapinfo.bss"
-_HEAD = struct.Struct("<HII4fIIBII4H")
-# +0x33 unknown_33, the same in every record
-_FILLER_SIZE = 0x9D - 0x33
-# +0x9D u8, +0x9E u16, +0xA0 zero
-_MIDDLE = struct.Struct("<BH8x")
-# +0xA8 entry item, +0xAC, +0xB0 zero, +0xB4, +0xB8 zero
-_TAIL = struct.Struct("<II4xI4x")
-# Where `description` sits in `_HEAD`.
-_DESCRIPTION_AT = 8
-# Layout 1: no description, a 12-byte unknown_a0 and nothing after unknown_b0.
-_HEAD_1 = struct.Struct("<HII4fIBII4H")
-_MIDDLE_1 = struct.Struct("<BH12x")
-_TAIL_1 = struct.Struct("<II4x")
-_COUNT = struct.Struct("<I")
+# key, max_user, max_team_count, x, y, z, radius, title
+_HEAD = struct.Struct("<HII4fI")
+# image, image_region
+_IMAGE = struct.Struct("<I4H")
+# An enter_replay buffer of 51 UTF-16 units, empty in every record.
+_ENTER_REPLAY_SIZE = 51 * 2
+_U8 = struct.Struct("<B")
+_U16 = struct.Struct("<H")
+_U32 = struct.Struct("<I")
+# An item key and its u64 count.
+_ITEM = struct.Struct("<IQ")
+_UNKNOWN_A0_SIZE = 8
 _VEC3 = struct.Struct("<3f")
 _SPAWN_TAIL = struct.Struct("<fI")
 # restrict_territory value for "no territory".
 _NO_TERRITORY = 0xFFFF
 
 
-RecordRead = Callable[[RecordReader, list[str]], dict]
+class RecordPart(Enum):
+    """A group of fields only some layouts store, in record order."""
+
+    DESCRIPTION = "description"
+    SEASON_ONLY = "season_only"
+    MIN_USER = "min_user"
+    IMAGE = "image"
+    ENTER_CAMERA = "enter_camera"
+    ENTER_REPLAY = "enter_replay"
+    CAMOUFLAGE_NAME = "camouflage_name"
+    TERRITORY = "territory"
+    # The item an entry exchange takes, before the entry item.
+    EXCHANGE_ITEM = "exchange_item"
+    # Eight zero bytes where EXCHANGE_ITEM was.
+    UNKNOWN_A0 = "unknown_a0"
+    ENTRY_ITEM = "entry_item"
+    UNKNOWN_B4 = "unknown_b4"
+    HASHES = "hashes"
+    SPAWNS = "spawns"
 
 
-def _record(head: tuple, strings: list[str], middle: tuple, entry_item_id: int, unknown_ac: int) -> dict:
-    """The fields both layouts store, from Layout 2 `head` order without the description."""
-    key, max_user, max_team_count, x, y, z, radius, title_ref, is_season_only, min_user, image_ref, *region = head
-    is_show_name_when_camouflage, restrict_territory = middle
-    return {
-        "key": key,
-        "title_key": string_at(strings, title_ref),
-        "x": x,
-        "y": y,
-        "z": z,
-        "radius": radius,
-        "image_path": ui_texture_path(string_at(strings, image_ref)),
-        "image_region": region,
-        "entry_item_id": entry_item_id,
-        "max_user": max_user,
-        "min_user": min_user,
-        "max_team_count": max_team_count,
-        "is_season_only": bool(is_season_only),
-        "is_show_name_when_camouflage": bool(is_show_name_when_camouflage),
-        "restrict_territory_key": None if restrict_territory == _NO_TERRITORY else restrict_territory,
-        "unknown_ac": unknown_ac,
-    }
+# Every field of an optional part: None in the records of a layout without it.
+_ABSENT_FIELDS: dict[str, Any] = dict.fromkeys((
+    "description_key", "is_season_only", "min_user", "image_path", "image_region", "enter_camera",
+    "is_show_name_when_camouflage", "restrict_territory_key", "exchange_item_key", "exchange_item_count",
+    "entry_item_key", "entry_item_count", "unknown_b4", "unknown_str_ref", "unknown_hashes", "spawns",
+    "unknown_spawn_f32", "unknown_spawn_u32",
+))
+
+PartRead = Callable[[RecordReader, list[str]], dict[str, Any]]
 
 
-def _read_record_2(reader: RecordReader, strings: list[str]) -> dict:
-    head = reader.unpack(_HEAD)
-    reader.skip(_FILLER_SIZE)
-    middle = reader.unpack(_MIDDLE)
-    entry_item_id, unknown_ac, unknown_b4 = reader.unpack(_TAIL)
-    (hash_count,) = reader.unpack(_COUNT)
-    hashes = [reader.unpack(_COUNT)[0] for _ in range(hash_count)]
-    (spawn_count,) = reader.unpack(_COUNT)
-    spawns = [list(reader.unpack(_VEC3)) for _ in range(spawn_count)]
-    spawn_f32, spawn_u32 = reader.unpack(_SPAWN_TAIL) if spawn_count else (None, None)
-    return {
-        **_record(head[:_DESCRIPTION_AT] + head[_DESCRIPTION_AT + 1 :], strings, middle, entry_item_id, unknown_ac),
-        "description_key": string_at(strings, head[_DESCRIPTION_AT]),
-        "spawns": spawns,
-        "unknown_b4": unknown_b4,
-        "unknown_hashes": hashes,
-        "unknown_spawn_f32": spawn_f32,
-        "unknown_spawn_u32": spawn_u32,
-    }
+def _one(reader: RecordReader, fmt: struct.Struct) -> int:
+    (value,) = reader.unpack(fmt)
+    return value
 
 
-def _read_record_1(reader: RecordReader, strings: list[str]) -> dict:
-    head = reader.unpack(_HEAD_1)
-    reader.skip(_FILLER_SIZE)
-    middle = reader.unpack(_MIDDLE_1)
-    entry_item_id, unknown_ac = reader.unpack(_TAIL_1)
-    # Fields and lists Layout 1 does not store.
-    return {
-        **_record(head, strings, middle, entry_item_id, unknown_ac),
-        "description_key": None,
-        "spawns": None,
-        "unknown_b4": None,
-        "unknown_hashes": None,
-        "unknown_spawn_f32": None,
-        "unknown_spawn_u32": None,
-    }
+def _read_image(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    image_ref, *region = reader.unpack(_IMAGE)
+    return {"image_path": ui_texture_path(string_at(strings, image_ref)), "image_region": region}
+
+
+def _read_enter_replay(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    """Skip the replay name: it is empty, and the bytes behind it are leftover memory."""
+    reader.skip(_ENTER_REPLAY_SIZE)
+    return {}
+
+
+def _read_territory(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    territory = _one(reader, _U16)
+    return {"restrict_territory_key": None if territory == _NO_TERRITORY else territory}
+
+
+def _read_unknown_a0(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    reader.skip(_UNKNOWN_A0_SIZE)
+    return {}
+
+
+def _item_read(role: str) -> PartRead:
+    def read(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+        item_key, item_count = reader.unpack(_ITEM)
+        return {f"{role}_key": item_key, f"{role}_count": item_count}
+
+    return read
+
+
+def _read_unknown_b4(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    return {"unknown_b4": _one(reader, _U32), "unknown_str_ref": string_at(strings, _one(reader, _U32))}
+
+
+def _read_hashes(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    return {"unknown_hashes": [_one(reader, _U32) for _ in range(_one(reader, _U32))]}
+
+
+def _read_spawns(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    spawns = [list(reader.unpack(_VEC3)) for _ in range(_one(reader, _U32))]
+    spawn_f32, spawn_u32 = reader.unpack(_SPAWN_TAIL) if spawns else (None, None)
+    return {"spawns": spawns, "unknown_spawn_f32": spawn_f32, "unknown_spawn_u32": spawn_u32}
+
+
+_PART_READS: dict[RecordPart, PartRead] = {
+    RecordPart.DESCRIPTION: lambda reader, strings: {"description_key": string_at(strings, _one(reader, _U32))},
+    RecordPart.SEASON_ONLY: lambda reader, strings: {"is_season_only": bool(_one(reader, _U8))},
+    RecordPart.MIN_USER: lambda reader, strings: {"min_user": _one(reader, _U32)},
+    RecordPart.IMAGE: _read_image,
+    RecordPart.ENTER_CAMERA: lambda reader, strings: {"enter_camera": string_at(strings, _one(reader, _U32))},
+    RecordPart.ENTER_REPLAY: _read_enter_replay,
+    RecordPart.CAMOUFLAGE_NAME: lambda reader, strings: {"is_show_name_when_camouflage": bool(_one(reader, _U8))},
+    RecordPart.TERRITORY: _read_territory,
+    RecordPart.EXCHANGE_ITEM: _item_read("exchange_item"),
+    RecordPart.UNKNOWN_A0: _read_unknown_a0,
+    RecordPart.ENTRY_ITEM: _item_read("entry_item"),
+    RecordPart.UNKNOWN_B4: _read_unknown_b4,
+    RecordPart.HASHES: _read_hashes,
+    RecordPart.SPAWNS: _read_spawns,
+}
 
 
 @dataclass(frozen=True)
@@ -127,16 +158,59 @@ class RecordLayout:
     """One documented Record shape. `number` is its Layout N in the doc."""
 
     number: int
-    read: RecordRead
+    parts: frozenset[RecordPart]
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
+    def read(self, reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+        key, max_user, max_team_count, x, y, z, radius, title_ref = reader.unpack(_HEAD)
+        record: dict[str, Any] = {
+            "key": key,
+            "title_key": string_at(strings, title_ref),
+            "x": x,
+            "y": y,
+            "z": z,
+            "radius": radius,
+            "max_user": max_user,
+            "max_team_count": max_team_count,
+            **_ABSENT_FIELDS,
+        }
+        for part, read_part in _PART_READS.items():
+            if part in self.parts:
+                record |= read_part(reader, strings)
+        return record
 
-# Newest first. Layout 2 added the description and the lists.
+
+_LAYOUT_8 = frozenset({
+    RecordPart.SEASON_ONLY, RecordPart.MIN_USER, RecordPart.IMAGE, RecordPart.ENTER_CAMERA,
+    RecordPart.ENTER_REPLAY, RecordPart.CAMOUFLAGE_NAME, RecordPart.TERRITORY,
+})
+_LAYOUT_7 = _LAYOUT_8 - {RecordPart.TERRITORY}
+_LAYOUT_6 = _LAYOUT_7 - {RecordPart.CAMOUFLAGE_NAME}
+_LAYOUT_5 = _LAYOUT_6 - {RecordPart.ENTER_REPLAY}
+_LAYOUT_4 = _LAYOUT_5 - {RecordPart.ENTER_CAMERA}
+_LAYOUT_3 = _LAYOUT_4 - {RecordPart.IMAGE}
+_LAYOUT_2 = _LAYOUT_3 - {RecordPart.MIN_USER}
+_LAYOUT_10 = _LAYOUT_8 | {
+    RecordPart.DESCRIPTION, RecordPart.UNKNOWN_A0, RecordPart.ENTRY_ITEM, RecordPart.HASHES,
+}
+_LAYOUT_11 = _LAYOUT_10 | {RecordPart.UNKNOWN_B4}
+
+# Newest first.
 LAYOUTS = (
-    RecordLayout(2, _read_record_2, (ClientRange(2503),)),
-    RecordLayout(1, _read_record_1, (ClientRange(1685, 2005),)),
+    RecordLayout(12, _LAYOUT_11 | {RecordPart.SPAWNS}, (ClientRange(2503),)),
+    RecordLayout(11, _LAYOUT_11, (ClientRange(2025, 2498),)),
+    RecordLayout(10, _LAYOUT_10, (ClientRange(2011, 2011),)),
+    RecordLayout(9, _LAYOUT_8 | {RecordPart.EXCHANGE_ITEM, RecordPart.ENTRY_ITEM}, (ClientRange(1685, 2005),)),
+    RecordLayout(8, _LAYOUT_8, (ClientRange(1659, 1680),)),
+    RecordLayout(7, _LAYOUT_7, (ClientRange(1622, 1649),)),
+    RecordLayout(6, _LAYOUT_6, (ClientRange(1608, 1614),)),
+    RecordLayout(5, _LAYOUT_5, (ClientRange(1565, 1602),)),
+    RecordLayout(4, _LAYOUT_4, (ClientRange(1481, 1559),)),
+    RecordLayout(3, _LAYOUT_3, (ClientRange(1439, 1474),)),
+    RecordLayout(2, _LAYOUT_2, (ClientRange(1416, 1433),)),
+    RecordLayout(1, frozenset(), (ClientRange(1409, 1409),)),
 )
 
 

@@ -27,7 +27,8 @@
     "specialQuantity": "Spezialressource: Erwerbsmenge",
     "rareDropRate": "Seltene Ressource: Erwerbsrate",
     "rareQuantity": "Seltene Ressource: Erwerbsmenge",
-    "massProcessBatches": "Materialeinheiten bei Massenverarbeitung"
+    "massProcessBatches": "Materialeinheiten bei Massenverarbeitung",
+    "timeReduction": "Zeitreduktion"
   },
   "meta": {
     "count": "{count} Meisterungsstufen",

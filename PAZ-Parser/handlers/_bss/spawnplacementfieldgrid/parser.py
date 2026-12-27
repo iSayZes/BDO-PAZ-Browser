@@ -5,10 +5,12 @@
     fieldgridinfo.bss  PABR | (u16 grid_x | u16 grid_z) up to table_start | string table | trailer
     fileinfo.bss       PABR | (u16 cell_x | u16 cell_z) up to table_start | string table | trailer
 
-The string table is empty in every file of client 3482. A spawn is a
-variable-size record: a character key only when `has_character` is 1 (a u32
-from client 3561 on, a u16 before), then
-counted waypoint, index position and spawn condition lists. Layouts in
+The string table is empty in every file of client 3482. A cell file of clients
+771 to 794 is only the squares, up to the end of the file. A spawn is a
+variable-size record: a group key only when `has_spawn_group` is 1, a character
+key only when `has_character` is 1 (a u32 from client 3561 on, a u16 before),
+then counted waypoint and index position lists, and a spawn condition when
+`has_condition` is 1. Layouts in
 docs/file-formats/bss/x_y_bss.md, fieldgridinfo_bss.md and fileinfo_bss.md.
 """
 
@@ -41,20 +43,20 @@ _U16 = struct.Struct("<H")
 _U32 = struct.Struct("<I")
 
 # (record key, struct code) runs of the spawn record, split where a variable part follows.
-_KEY_TO_CHARACTER_FLAG = (
+_KEY_TO_GROUP_FLAG = (
     ("is_spawnable", "B"),
     ("key_index", "H"),
     ("key_sector_z", "h"),
     ("key_sector_x", "h"),
     ("key_type", "B"),
-    ("unknown_08", "B"),
+    ("key_top_byte", "B"),
     ("position_x", "f"),
     ("position_y", "f"),
     ("position_z", "f"),
     ("spawn_range", "H"),
     ("direction", "f"),
-    ("unknown_1b", "H"),
-    ("has_character", "B"),
+    ("spawn_type", "B"),
+    ("has_spawn_group", "B"),
 )
 _SCENE_TO_HOUSE = (
     ("scene_sector_x", "i"),
@@ -62,46 +64,46 @@ _SCENE_TO_HOUSE = (
     ("scene_sector_z", "i"),
     ("scene_type", "H"),
     ("scene_index", "H"),
-    ("unknown_character_key_10", "I"),
-    ("unknown_character_key_14", "I"),
-    ("unknown_character_key_18", "I"),
-    ("unknown_character_key_1c", "B"),
+    ("spawn_quantity", "B"),
+    ("stable_key", "H"),
+    ("stable_out_key", "H"),
+    ("boot_time", "I"),
+    ("boot_variable_time", "I"),
     ("spawn_delay_time", "I"),
     ("spawn_delay_variable_time", "I"),
-    ("unknown_character_key_25", "B"),
-    ("unknown_character_key_26", "3s"),
-    ("respawn_number", "I"),
-    ("unknown_character_key_2d", "B"),
+    ("is_spawn_on_boot", "B"),
+    ("is_spawn_on_real_time", "B"),
+    ("is_main_channel_sync", "B"),
+    ("is_command_spawn", "B"),
+    ("respawn_number", "B"),
+    ("spawn_squad_key", "I"),
     ("event_object_key", "I"),
-    ("unknown_character_key_32", "I"),
+    ("interaction_event_key", "I"),
     ("live_world_event_key", "I"),
     ("territory", "h"),
     ("action_index", "I"),
     ("dialog_index", "H"),
-    ("dialog_update_time", "I"),
-    ("unknown_character_key_46", "4s"),
-    ("team_no", "i"),
-    ("unknown_character_key_4e", "i"),
+    ("dialog_update_time", "Q"),
+    ("team_no", "q"),
     ("house_x", "f"),
     ("house_y", "f"),
     ("house_z", "f"),
     ("waypoint_count", "I"),
 )
 _WAYPOINTS_TAIL = (
-    ("go_home_type", "B"),
-    ("unknown_waypoints_01", "B"),
+    ("go_home_type", "H"),
     ("index_position_count", "I"),
 )
 _WAYPOINT = (("using_type", "B"), ("waypoint_key", "i"))
 _INDEX_POSITION = (
-    ("unknown_00", "H"),
+    ("page_index", "H"),
     ("x", "f"),
     ("y", "f"),
     ("z", "f"),
     ("direction", "f"),
 )
 _CONDITION = (
-    ("unknown_00", "B"),
+    ("spawn_condition_type", "B"),
     ("spawn_start_hour", "h"),
     ("spawn_end_hour", "h"),
 )
@@ -111,7 +113,7 @@ def _run(fields: tuple[tuple[str, str], ...]) -> tuple[struct.Struct, tuple[str,
     return struct.Struct("<" + "".join(code for _, code in fields)), tuple(key for key, _ in fields)
 
 
-_HEAD_RUN = _run(_KEY_TO_CHARACTER_FLAG)
+_HEAD_RUN = _run(_KEY_TO_GROUP_FLAG)
 _BODY_RUN = _run(_SCENE_TO_HOUSE)
 _TAIL_RUN = _run(_WAYPOINTS_TAIL)
 _WAYPOINT_RUN = _run(_WAYPOINT)
@@ -121,8 +123,7 @@ _CONDITION_RUN = _run(_CONDITION)
 
 def _read(reader: RecordReader, run: tuple[struct.Struct, tuple[str, ...]]) -> dict:
     layout, keys = run
-    values = (value.hex() if isinstance(value, bytes) else value for value in reader.unpack(layout))
-    return dict(zip(keys, values))
+    return dict(zip(keys, reader.unpack(layout), strict=True))
 
 
 def _read_list(reader: RecordReader, count: int, run: tuple[struct.Struct, tuple[str, ...]]) -> list[dict]:
@@ -135,6 +136,8 @@ class CellLayout:
 
     number: int
     character_key: struct.Struct
+    # PABR before the squares, and a string table and trailer after them.
+    has_string_table: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...]
@@ -142,20 +145,23 @@ class CellLayout:
 
 # Newest first.
 LAYOUTS = (
-    CellLayout(2, _U32, (ClientRange(3561),)),
-    CellLayout(1, _U16, (ClientRange(805, 3537),)),
+    CellLayout(3, _U32, True, (ClientRange(3561),)),
+    CellLayout(2, _U16, True, (ClientRange(805, 3537),)),
+    CellLayout(1, _U16, False, (ClientRange(771, 794),)),
 )
 
 
 def _read_spawn(reader: RecordReader, character_key: struct.Struct) -> dict:
     spawn = _read(reader, _HEAD_RUN)
+    spawn["spawn_group_key"] = reader.unpack(_U16)[0] if spawn["has_spawn_group"] == 1 else None
+    (spawn["has_character"],) = reader.unpack(_U8)
     spawn["character_key"] = reader.unpack(character_key)[0] if spawn["has_character"] == 1 else None
     spawn.update(_read(reader, _BODY_RUN))
     spawn["waypoints"] = _read_list(reader, spawn["waypoint_count"], _WAYPOINT_RUN)
     spawn.update(_read(reader, _TAIL_RUN))
     spawn["index_positions"] = _read_list(reader, spawn["index_position_count"], _INDEX_POSITION_RUN)
-    (spawn["condition_count"],) = reader.unpack(_U8)
-    spawn["conditions"] = _read_list(reader, spawn["condition_count"], _CONDITION_RUN)
+    (spawn["has_condition"],) = reader.unpack(_U8)
+    spawn["condition"] = _read(reader, _CONDITION_RUN) if spawn["has_condition"] == 1 else None
     return spawn
 
 
@@ -178,16 +184,15 @@ def _rows_end(data: bytes, file_name: str) -> int:
 def parse_cell_spawns(data: bytes, file_name: str) -> list[dict]:
     """Every spawn of a cell file in file order, with the grid square it is listed under.
 
-    Raises ValueError on a bad magic or trailer, a spawn that runs past the
-    string table, or a non-empty string table.
+    Raises ValueError, naming where each layout broke, on a bad magic or
+    trailer, a spawn that runs past the squares, or a non-empty string table.
     """
-    rows_end = _rows_end(data, file_name)
-    return parse_with_layouts(LAYOUTS, file_name, lambda layout: _cell_spawns(data, rows_end, file_name, layout))
+    return parse_with_layouts(LAYOUTS, file_name, lambda layout: _cell_spawns(data, file_name, layout))
 
 
-def _cell_spawns(data: bytes, rows_end: int, file_name: str, layout: CellLayout) -> list[dict]:
+def _cell_spawns(data: bytes, file_name: str, layout: CellLayout) -> list[dict]:
+    pos, rows_end = (_MAGIC_SIZE, _rows_end(data, file_name)) if layout.has_string_table else (0, len(data))
     spawns: list[dict] = []
-    pos = _MAGIC_SIZE
     while pos < rows_end:
         reader = RecordReader(data, pos, rows_end, f"{file_name} square at 0x{pos:X}")
         grid_x, grid_z, spawn_count = reader.unpack(_SQUARE_HEAD)

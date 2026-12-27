@@ -5,7 +5,8 @@
     "level": "Niveau min.",
     "quest": "Quête",
     "questName": "Nom de la quête",
-    "message": "Message"
+    "message": "Message",
+    "camoDisabledTypes": "Types sans camouflage"
   },
   "meta": {
     "count": "{count} limites d'accès"

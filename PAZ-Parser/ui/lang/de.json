@@ -42,7 +42,8 @@
       "markers": "Markierungen",
       "links": "Verbindungen",
       "toggleGroup": "Alle ein- oder ausblenden",
-      "collapse": "Ein- oder ausklappen"
+      "collapse": "Ein- oder ausklappen",
+      "knowledge": "Wissen"
     },
     "nodeKinds": {
       "node": "Normaler Posten",
@@ -65,6 +66,69 @@
     "pinTypes": {
       "player": "Spieler",
       "marker": "Markierung"
+    },
+    "knowledge": {
+      "missing": "Fehlend",
+      "learned": "Erlernt",
+      "open": "In Wissen öffnen",
+      "npc": "NPC: {name} ({id})",
+      "origin": {
+        "client": "Aus dem Client"
+      }
+    }
+  },
+  "knowledge": {
+    "noFolder": "Öffne einen PAZ-Ordner, um das Wissen zu sehen.",
+    "loading": "Wird geladen…",
+    "loadFailed": "Wissen konnte nicht geladen werden: {message}",
+    "noThemes": "Dieser Client hat keine Wissenstabellen, die die App lesen kann.",
+    "search": "Name oder Karten-ID…",
+    "onlyMissing": "Nur fehlende",
+    "onlyPositioned": "Nur mit Position",
+    "learnedTotal": "Erlernt",
+    "energyTotal": "Energie",
+    "energy": "{earned} / {total} Energie",
+    "notInClient": "{count} erlernte Karten gibt es in diesem Client nicht.",
+    "import": "Fortschritt importieren",
+    "importHint": "Fügt die erlernten Karten einer Fortschrittsdatei hinzu. Keine wird entfernt.",
+    "imported": "Importiert: {known} von {total} Karten-IDs gibt es in diesem Client.",
+    "importFailed": "Import fehlgeschlagen: {message}",
+    "noMatches": "Kein Wissen gefunden.",
+    "toggleAll": "Alle umschalten",
+    "learned": "Erlernt",
+    "learnedLabel": "Erlernt: {name}",
+    "selectCard": "Wähle eine Karte, um ihre Details zu sehen.",
+    "openBdocodex": "Auf bdocodex öffnen",
+    "openInFiles": "In Dateien öffnen",
+    "description": "Beschreibung",
+    "obtain": "Erhalten",
+    "learnedFrom": "Erlernt durch",
+    "learnedFromItems": "Erlernt durch Gegenstände",
+    "interest": "Interesse",
+    "favor": "Freundschaft",
+    "combo": "Kombo",
+    "position": "Position",
+    "cardId": "Wissens-ID",
+    "source": "Quelle: {file}",
+    "showOnMap": "Auf Karte zeigen",
+    "dialogs": "Von NPCs erhalten",
+    "condition": {
+      "notExplored": "Nicht erkundet: {name}",
+      "learned": "Erlernt: {name}",
+      "notLearned": "Nicht erlernt: {name}",
+      "amity": "Freundschaft mit {name} über {count}",
+      "level": "Level über {count}",
+      "questDone": "Quest abgeschlossen: {name}",
+      "questActive": "Quest aktiv: {name}",
+      "items": "Mindestens {count} × {name}",
+      "equipped": "Angelegt: {name}",
+      "riding": "Reitet: {name}",
+      "class": "Klasse: {name}",
+      "questNotDone": "Quest nicht abgeschlossen: {name}",
+      "questNotActive": "Quest nicht aktiv: {name}",
+      "objectiveDone": "Questschritt erledigt: {name}",
+      "objectiveNotDone": "Questschritt offen: {name}",
+      "notClass": "Jede Klasse außer {name}"
     }
   },
   "sidebar": {
@@ -279,6 +343,9 @@
     "sectionTables": "Tabellen",
     "sectionUpdates": "Updates",
     "sectionData": "Daten und Cache",
+    "sectionLog": "Protokolldatei",
+    "logHint": "Fehler werden in diese Datei geschrieben. Hänge sie an einen Fehlerbericht auf GitHub an.",
+    "showLogFile": "Im Ordner anzeigen",
     "locMissing": "LOC fehlt",
     "rowHeightDown": "Kleinere Zeilen",
     "rowHeightUp": "Höhere Zeilen",
@@ -379,7 +446,12 @@
     "parsedNotCached": "Keine ausgewerteten Daten zwischengespeichert, lade die Datei neu",
     "invalidSearchPattern": "Ungültiges Suchmuster",
     "noFilesMatchExtensions": "Keine Dateien mit den gewählten Endungen",
-    "unknownCache": "Unbekannter Cache: {id}"
+    "unknownCache": "Unbekannter Cache: {id}",
+    "notKnowledgeProgress": "Die Datei enthält keine Liste von Wissens-IDs",
+    "knowledgeNotSaved": "Das erlernte Wissen konnte nicht gespeichert werden",
+    "withLog": "{message} (Details in {path})",
+    "notJson": "{name} ist keine gültige JSON-Datei",
+    "noLogFile": "Es gibt noch keine Protokolldatei: {path}"
   },
   "locWarning": {
     "missing": "Dir fehlt {file} für {language}, daher ist nur die Oberfläche der App auf {language}. Spieltexte in den Tabellen bleiben koreanisch.",

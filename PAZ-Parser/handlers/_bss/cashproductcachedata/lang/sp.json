@@ -5,6 +5,8 @@
     "category": "Categoría",
     "priceType": "Tipo de precio",
     "price": "Precio",
+    "productTag": "Etiqueta",
+    "mainProduct": "Producto principal",
     "displayOrder": "Orden de visualización",
     "offerGroup": "Grupo de oferta",
     "itemCount": "Objetos",

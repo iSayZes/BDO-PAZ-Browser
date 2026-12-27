@@ -41,10 +41,14 @@ APP_NAME = "BDO-PAZ-Browser"
 CONFIG_NAME = "paz_config.json"
 # The map pins placed with `save` (`map_pins_file.py`).
 MAP_PINS_FILE = "map_pins.json"
+# The knowledge cards marked learned (`knowledge_progress.py`).
+KNOWLEDGE_PROGRESS_FILE = "knowledge_progress.json"
 # What the user made: copied when another Data Folder is picked.
-USER_FILES = (CONFIG_NAME, MAP_PINS_FILE)
+USER_FILES = (CONFIG_NAME, MAP_PINS_FILE, KNOWLEDGE_PROGRESS_FILE)
 # In the default Data Folder: {"data_folder": "<picked folder>"}, only while one is picked.
 LOCATION_FILE = "location.json"
+# In the default Data Folder: the log a bug report can carry (`app_log.py`).
+LOG_FILE = "app.log"
 # Next to the exe: the Data Folder of the Windows build.
 PORTABLE_FOLDER = "data"
 _CACHE_FOLDER = "cache"
@@ -139,6 +143,20 @@ def map_pins_file() -> Path:
     return data_dir() / MAP_PINS_FILE
 
 
+def knowledge_progress_file() -> Path:
+    """`knowledge_progress.json` in the Data Folder in use."""
+    return data_dir() / KNOWLEDGE_PROGRESS_FILE
+
+
+def log_file() -> Path:
+    """`app.log`, always in the default Data Folder.
+
+    Not in a picked one, so a picked folder that is gone can be logged and
+    switching folders never moves an open file.
+    """
+    return default_data_dir() / LOG_FILE
+
+
 def adopt_legacy_config(legacy: Path) -> None:
     """Move a config an older version kept at `legacy` into the Data Folder.
 
@@ -157,7 +175,7 @@ def adopt_legacy_config(legacy: Path) -> None:
 
 
 def copy_user_files(source: Path, target: Path) -> None:
-    """Copy the config and saved map pins of Data Folder `source` into `target`, replacing any there.
+    """Copy the `USER_FILES` of Data Folder `source` into `target`, replacing any there.
 
     A file `source` doesn't have is left alone in `target`. The copies in
     `source` stay. Raises OSError when one cannot be copied.

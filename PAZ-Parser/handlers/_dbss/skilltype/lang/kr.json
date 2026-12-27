@@ -5,6 +5,8 @@
     "name": "이름",
     "kind": "종류",
     "awakeningType": "각성",
+    "usableWeapons": "사용 가능 무기",
+    "toggle": "토글",
     "pcCommand": "PC 조작",
     "consoleCommand": "콘솔 조작"
   },
@@ -15,6 +17,11 @@
   },
   "awakeningType": {
     "1": "각성 무기"
+  },
+  "usableWeapon": {
+    "0": "기본",
+    "1": "주무기",
+    "2": "각성 무기"
   },
   "meta": {
     "count": "기술 {count}개 · 아이콘 있음 {with_icon}개"

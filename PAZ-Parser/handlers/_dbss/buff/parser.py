@@ -50,14 +50,18 @@ _DURATION_MS = 0x68
 _TICK_MS = 0x6C
 # 1 on debuffs, which the buff bar lists apart (2016 `_isDebuff`).
 _IS_DEBUFF = 0x63
+# 1 when the buff goes to the whole party (`ApplyToGroup` 1).
+_IS_PARTY_BUFF = 0x64
 # 1 when dying ends the buff (2016 `_doRemoveOnDead`).
 _REMOVE_ON_DEAD = 0x83
 # The equipment the buff needs, from its `_needEquipType` copy of an
 # itemenchant.dbss equip type: the `equip_type` (0 for none) and the
-# `equip_slot` (46 for none, 47 from client 3561 on).
+# `equip_slot` (46 for none, 47 from client 3561 on), which follows from it.
 _NEED_EQUIP_TYPE = 0x7A
-_NEED_EQUIP_SLOT = 0x81
+_EQUIP_SLOT = 0x81
 
+# In the tail head: 0 buff, 1 debuff, 2 character buff (`DisplayOrder`).
+_DISPLAY_ORDER = 0x02
 # The tail head (unknown_00 to unknown_0b) runs up to ui_effect.
 _UI_EFFECT = 0x0F
 # From the end of ui_effect: 1 on the buffs whose name, icon and description
@@ -144,7 +148,8 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: BuffLayout) -> dict:
     is_shown = data[pos]
     apply_rate = u32(data, pos + 1)
     description, pos = read_prefixed_at(data, pos + 5, end, wide=True)
-    ui_effect, pos = read_prefixed_at(data, pos + _UI_EFFECT, end, wide=False)
+    tail = pos
+    ui_effect, pos = read_prefixed_at(data, tail + _UI_EFFECT, end, wide=False)
 
     if pos + layout.tail_end_size != end:
         raise ValueError(
@@ -164,9 +169,11 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: BuffLayout) -> dict:
         # Tick interval of a periodic effect; 0 on everything else.
         "tick_ms": u32(data, stats + _TICK_MS),
         "is_debuff": bool(data[stats + _IS_DEBUFF]),
+        "is_party_buff": bool(data[stats + _IS_PARTY_BUFF]),
+        "display_order": u32(data, tail + _DISPLAY_ORDER),
         "remove_on_dead": bool(data[stats + _REMOVE_ON_DEAD]),
         "need_equip_type": data[stats + _NEED_EQUIP_TYPE],
-        "need_equip_slot": data[stats + _NEED_EQUIP_SLOT],
+        "equip_slot": data[stats + _EQUIP_SLOT],
         "effect_name": effect_name,
         "icon_path": buff_icon_path(icon),
         "is_shown": bool(is_shown),

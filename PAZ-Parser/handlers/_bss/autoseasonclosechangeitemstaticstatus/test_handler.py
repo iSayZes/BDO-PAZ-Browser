@@ -79,7 +79,8 @@ def test_every_item_has_a_name(autoseason_result: HandlerResult) -> None:
 
 def test_the_graduation_lists_are_filled(autoseason_result: HandlerResult) -> None:
     parsed = parse_autoseasonclose_file(autoseason_result.source.data)
-    assert parsed.season_challenges and parsed.auto_graduation_quests and parsed.auto_graduation_items
+    assert parsed.season_challenges and parsed.auto_graduation_quests
+    assert all(quest["items"] for quest in parsed.auto_graduation_quests)
 
 
 def _pabr(body: bytes) -> bytes:
@@ -92,16 +93,18 @@ def test_the_lists_follow_the_rows() -> None:
         _U32.pack(1) + struct.pack("<IIII", 1, 8046, 694105, 695105)
         + _U32.pack(1) + struct.pack("<HIBB", 2964, 694111, 5, 1)
         + _U32.pack(1) + struct.pack("<BB", 1, 0)
-        + _U32.pack(1) + _U32.pack(2 << 16 | 40071)
-        + _U32.pack(2) + struct.pack("<II", 890081, 8445)
-        + _U32.pack(0)
+        + _U32.pack(2)
+        + _U32.pack(2 << 16 | 40071) + struct.pack("<III", 2, 890081, 8445) + _U32.pack(0x69AA0000)
+        + _U32.pack(3 << 16 | 40071) + struct.pack("<II", 1, 8089) + _U32.pack(0)
     )
     parsed = parse_autoseasonclose_file(_pabr(body))
     assert parsed.rows == [{"index": 1, **_HELMET_ROW}]
     assert parsed.season_challenges == [{"challenge_key": 2964, "item_id": 694111, "unknown_06": 5, "unknown_07": 1}]
     assert parsed.auto_graduation_character_types == [{"unknown_00": 1, "unknown_01": 0}]
-    assert parsed.auto_graduation_quests == [2 << 16 | 40071]
-    assert parsed.auto_graduation_items == [890081, 8445]
+    assert parsed.auto_graduation_quests == [
+        {"quest": 2 << 16 | 40071, "items": [890081, 8445], "unknown_items_00": 0x69AA0000},
+        {"quest": 3 << 16 | 40071, "items": [8089], "unknown_items_00": 0},
+    ]
 
 
 def test_lists_that_stop_short_of_the_string_table_raise() -> None:

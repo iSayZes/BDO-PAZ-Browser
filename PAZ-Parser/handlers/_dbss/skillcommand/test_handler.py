@@ -67,7 +67,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "skill_no", "skill_no_dup", "command_kr", "name_kr", "icon_path", "pc_level_for_learning",
-            "show_check", "awaken_command", "extra_param", "unknown_icon_path_07", "console_command_kr",
+            "show_check", "awaken_command", "extra_param", "text_no", "console_command_kr",
             "has_skill_link", "name", "icon", "command", "console_command", "class_types", "classes", "form",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
@@ -199,7 +199,7 @@ def test_parse_reads_each_field() -> None:
         "show_check": 1,
         "awaken_command": 0,
         "extra_param": 0,
-        "unknown_icon_path_07": 0,
+        "text_no": 0,
         "console_command_kr": _CONSOLE_COMMAND,
     }
     assert records[1]["extra_param"] == 2

@@ -7,7 +7,7 @@ from _common.equipskill_roll import (
 from _common.fairy import FAIRY_GRADES
 
 
-_LABEL = "fairyequipskillaquire"
+_FILE_NAME = "fairyequipskillaquire.dbss"
 
 __all__ = [
     "FAIRY_GRADES",
@@ -17,11 +17,11 @@ __all__ = [
 
 
 def parse_fairyequipskillaquireoffset_records(data: bytes) -> list[dict]:
-    return parse_roll_offset_records(data, f"{_LABEL}offset")
+    return parse_roll_offset_records(data)
 
 
 def parse_fairyequipskillaquire_records(data: bytes, offset_data: bytes) -> list[dict]:
-    records = parse_roll_records(data, offset_data, _LABEL)
+    records = parse_roll_records(data, offset_data, _FILE_NAME)
 
     for record in records:
         grade, grade_name = FAIRY_GRADES.get(record["acquire_type_id"], (0, ""))

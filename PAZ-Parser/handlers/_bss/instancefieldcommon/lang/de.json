@@ -5,7 +5,8 @@
     "level": "Mindeststufe",
     "quest": "Quest",
     "questName": "Questname",
-    "message": "Meldung"
+    "message": "Meldung",
+    "camoDisabledTypes": "Typen ohne Tarnung"
   },
   "meta": {
     "count": "{count} Zugangsgrenzen"

@@ -5,7 +5,9 @@
     "title": "Title",
     "titleRequirements": "Title Requirements",
     "special": "Special",
-    "effect": "Effect"
+    "effect": "Effect",
+    "acquiredExpiration": "Expires After Acquiring",
+    "applyExpiration": "Expires After Applying"
   },
   "meta": {
     "count": "{count} titles decoded"

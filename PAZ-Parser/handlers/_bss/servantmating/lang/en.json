@@ -8,6 +8,11 @@
     "imperialSteed": "Imperial Steed",
     "imperialSteedRate": "Imperial Steed Chance"
   },
+  "offsetColumns": {
+    "key": "Band",
+    "dataOffset": "Data Offset",
+    "size": "Size"
+  },
   "meta": {
     "count": "{count} grade bands"
   }

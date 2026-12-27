@@ -175,14 +175,14 @@ def test_layout_1_reads_the_two_f32_after_the_condition() -> None:
     (record,) = parse_employeecharactership_records(struct.pack("<I", 1) + _layout_1_row(_EPHERIA_CARAVEL, ""))
 
     assert record["character_key"] == _EPHERIA_CARAVEL
-    assert (record["unknown_tail_00"], record["unknown_tail_04"]) == (0.6, 1000.0)
+    assert (record["ship_food_tent_recovery"], record["ship_cannon_tent_recovery"]) == (0.6, 1000.0)
 
 
 @pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
 def test_newer_rows_have_no_tail(key: str) -> None:
     (record,) = parse_employeecharactership_records(struct.pack("<I", 1) + _row(_EPHERIA_CARAVEL, "", key))
 
-    assert (record["unknown_tail_00"], record["unknown_tail_04"]) == (None, None)
+    assert (record["ship_food_tent_recovery"], record["ship_cannon_tent_recovery"]) == (None, None)
 
 
 def test_client_1784_tries_layout_1_first() -> None:

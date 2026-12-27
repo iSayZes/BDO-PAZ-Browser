@@ -27,7 +27,8 @@
     "specialQuantity": "Ressource spéciale : quantité d'acquisition",
     "rareDropRate": "Ressource rare : taux d'acquisition",
     "rareQuantity": "Ressource rare : quantité d'acquisition",
-    "massProcessBatches": "Lots en transformation de masse"
+    "massProcessBatches": "Lots en transformation de masse",
+    "timeReduction": "Réduction du temps"
   },
   "meta": {
     "count": "{count} paliers de maîtrise",

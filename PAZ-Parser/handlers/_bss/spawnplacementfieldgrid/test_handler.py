@@ -39,7 +39,7 @@ _FIELDINFO_FILE = FIELDINFO_PATH.rsplit("/", 1)[-1]
 # Two Heidel NPCs in sector (2, 19), the same since client 1784.
 _SMALL_CELL = "553_364.bss"
 _VILLAGER_KEY = 844433521311746
-# A cell whose spawns include spawn hours (`conditions`) on client 3482.
+# A cell whose spawns include spawn hours (`condition`) on client 3482.
 _CONDITION_CELL = "574_266.bss"
 # A cell file holds 7 x 7 grid squares from the square its name gives.
 _CELL_SQUARES = 7
@@ -49,7 +49,7 @@ _SPAWN_KEYS = [
     "position_x", "position_y", "position_z", "direction", "has_character", "character_key",
     "spawn_delay_time", "action_index", "dialog_index", "territory", "team_no",
     "house_x", "waypoint_count", "waypoints", "go_home_type", "index_position_count",
-    "index_positions", "condition_count", "conditions",
+    "index_positions", "has_condition", "condition",
     "spawn_key", "type_label", "character_name", "has_character_row", "go_home_waypoint",
 ]
 
@@ -167,7 +167,8 @@ def test_every_list_holds_its_count(name: str, results: dict[str, HandlerResult]
     for r in results[name].records:
         assert len(r["waypoints"]) == r["waypoint_count"]
         assert len(r["index_positions"]) == r["index_position_count"]
-        assert len(r["conditions"]) == r["condition_count"]
+        assert (r["condition"] is None) == (r["has_condition"] == 0)
+        assert (r["spawn_group_key"] is None) == (r["has_spawn_group"] == 0)
         assert (r["character_key"] is None) == (r["has_character"] == 0)
 
 
@@ -206,16 +207,22 @@ def _trailer(body: bytes) -> bytes:
 
 
 def _spawn(
-    *, character_key: int | None, waypoint_keys: tuple[int, ...], hours: tuple[int, int] | None, key_code: str = "H"
+    *,
+    character_key: int | None,
+    waypoint_keys: tuple[int, ...],
+    hours: tuple[int, int] | None,
+    key_code: str = "H",
+    group_key: int | None = None,
 ) -> bytes:
-    head = struct.pack("<BHhhBBfffHfH", 1, 7, 19, 2, 3, 0, 100.0, -5.0, 200.0, 0, 1.5, 0)
+    head = struct.pack("<BHhhBBfffHfB", 1, 7, 19, 2, 3, 0, 100.0, -5.0, 200.0, 0, 1.5, 0)
+    head += struct.pack("<B", 0) if group_key is None else struct.pack("<BH", 1, group_key)
     head += struct.pack(f"<B{key_code}", 1, character_key) if character_key is not None else struct.pack("<B", 0)
-    body = struct.pack("<iiiHH", 0, 0, 0, 0, 0) + struct.pack("<III", 1, 0, 0) + b"\x00"
-    body += struct.pack("<II", 120000, 30000) + b"\x01" + bytes(3) + struct.pack("<I", 0) + b"\x00"
-    body += struct.pack("<III", 0, 0, 0) + struct.pack("<hIHI", -1, 17, 5, 0) + bytes(4)
-    body += struct.pack("<iifff", 0, 0, 0.0, 0.0, 0.0) + struct.pack("<I", len(waypoint_keys))
+    body = struct.pack("<iiiHH", 0, 0, 0, 0, 0) + struct.pack("<BHHII", 1, 0, 0, 0, 0)
+    body += struct.pack("<II", 120000, 30000) + struct.pack("<5BI", 1, 0, 0, 0, 2, 0)
+    body += struct.pack("<III", 0, 0, 0) + struct.pack("<hIHQ", -1, 17, 5, 0)
+    body += struct.pack("<qfff", -1, 0.0, 0.0, 0.0) + struct.pack("<I", len(waypoint_keys))
     body += b"".join(struct.pack("<Bi", slot, key) for slot, key in enumerate(waypoint_keys, 1))
-    tail = struct.pack("<BBI", 2, 0, 0)
+    tail = struct.pack("<HI", 2, 0)
     tail += struct.pack("<B", 1) + struct.pack("<Bhh", 0, *hours) if hours else struct.pack("<B", 0)
     return head + body + tail
 
@@ -229,7 +236,7 @@ def test_a_cell_reads_spawns_with_and_without_a_character() -> None:
 
     assert (first["character_key"], first["action_index"], first["dialog_index"]) == (624, 17, 5)
     assert [w["waypoint_key"] for w in first["waypoints"]][:2] == [253, -253]
-    assert first["conditions"] == [{"unknown_00": 0, "spawn_start_hour": 2, "spawn_end_hour": 22}]
+    assert first["condition"] == {"spawn_condition_type": 0, "spawn_start_hour": 2, "spawn_end_hour": 22}
     assert (second["character_key"], second["waypoints"], second["go_home_type"]) == (None, [], 2)
     assert (second["grid_x"], second["grid_z"]) == (559, 369)
 
@@ -240,6 +247,21 @@ def test_layout_2_reads_a_character_key_above_16_bits() -> None:
     (spawn,) = parse_cell_spawns(_trailer(struct.pack("<HHI", 559, 369, 1) + spawns), _SMALL_CELL)
 
     assert (spawn["character_key"], spawn["action_index"], spawn["dialog_index"]) == (70_001, 17, 5)
+
+
+def test_a_group_key_follows_its_flag() -> None:
+    spawns = _spawn(character_key=624, waypoint_keys=(), hours=None, group_key=55)
+
+    (spawn,) = parse_cell_spawns(_trailer(struct.pack("<HHI", 559, 369, 1) + spawns), _SMALL_CELL)
+
+    assert (spawn["spawn_group_key"], spawn["character_key"]) == (55, 624)
+    assert (spawn["respawn_number"], spawn["team_no"], spawn["spawn_quantity"]) == (2, -1, 1)
+
+
+def test_layout_1_is_the_squares_alone() -> None:
+    body = struct.pack("<HHI", 559, 369, 1) + _spawn(character_key=624, waypoint_keys=(253,), hours=(2, 22))
+
+    assert parse_cell_spawns(body, _SMALL_CELL) == parse_cell_spawns(_trailer(body), _SMALL_CELL)
 
 
 def test_an_empty_list_reads_as_no_pairs() -> None:

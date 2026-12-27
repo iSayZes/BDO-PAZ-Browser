@@ -97,7 +97,7 @@ def _theme_record(record: MentalThemeRecord) -> dict:
         "child_ids": record["child_ids"],
         "payload_offset": record["payload_offset"],
         "payload_size": record["payload_size"],
-        "unknown_after_child_ids": record["unknown_after_child_ids"],
+        "text_no": record["text_no"],
     }
 
 

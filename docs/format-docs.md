@@ -183,7 +183,7 @@ The check rejects a name that states a value in place of a meaning
 The Wiki workflow (`.github/workflows/wiki.yml`) publishes the docs as a
 static site on GitHub Pages. It runs `build_wiki.py` on every push to `main`
 that adds, changes or deletes a doc in `docs/file-formats/`, or changes
-`docs/documented-formats.md` or the generator (`PAZ-Parser/wiki/`,
+`docs/documented-formats.md`, `docs/client-files.json` or the generator (`PAZ-Parser/wiki/`,
 `PAZ-Parser/format_docs/`, `build_wiki.py`) or the app icon
 (`PAZ-Parser/ui/favicon.ico`), so the site shows the released
 docs. `python build_wiki.py` builds the same
@@ -195,7 +195,7 @@ site into `_site/` for a local preview. The generator is
 | `index.html`        | Every doc with its description, known share, open questions and in-game checks, searchable and sortable; grouped as the app's tree view: the LOC docs, the `.bss` / `.dbss` docs, then Others (the doc-page sidebar too) |
 | `<doc>.html`        | One page per doc, e.g. `buffsimply_bss.html`; a converted doc shows the layout picked on its Versions timeline, each structure with a byte map and its field table |
 | `formats.js`        | The doc list both page kinds read                                       |
-| `clients.js`        | Each doc's result per client and the bytes of each layout, for the index's client picker |
+| `clients.js`        | Each doc's result and bytes per client and how many of a client's tables have a doc, for the index's client picker |
 | `static/`           | The CSS and JS, copied from `PAZ-Parser/wiki/static/`, and the app's `favicon.ico` from `PAZ-Parser/ui/` |
 
 A doc page's Versions card opens with the layout timeline: one axis for
@@ -228,25 +228,32 @@ their pages, links to other repo files to GitHub, and `#section` links work
 as on GitHub.
 
 The index opens with the client picker: a graph over every client the docs
-are checked against, newest on the left, of how many docs read it, how many
-have files no documented layout reads and how many are not checked yet. The
-slider over the graph, the version box and the buttons (Newest, and Last
-full check while that is an older client) pick a client.
-The Known and Fully known tiles and the table's Known column then show that
-client: the layout its files fit with its known share, `no layout`,
-`not in client` or `not checked`. The page opens on the newest client at
-least 95% of the docs are checked against (`MOST_DOCS` in
+are checked against, newest on the left. Each client stacks the docs that
+are fully known on it (green), the docs that read it with an `unknown_*`
+field (red), those whose files no documented layout reads (orange) and those
+not tested (gray), mostly because a pruned test client lacks their archives.
+The height is how many docs the client has. The slider over the graph, the
+version box and the buttons (Newest, and Last full check while that is an
+older client) pick a client.
+The Known, Documented and Fully known tiles and the table's Known column
+then show that client: the layout its files fit with its known share,
+`no layout`, `not in client` or `not tested`. The page opens on the newest
+client at least 95% of the docs are checked against (`MOST_DOCS` in
 `PAZ-Parser/wiki/client_index.py`), and any other client goes in the URL
-(`index.html?client=2005`). Versions hold a layout's bytes only from the
-newest client it fits, so the total of an older client is an estimate and
-reads "About". A doc without Versions stays out of the total. The open
-questions, in-game checks and Documented tiles are the same for every client.
+(`index.html?client=2005`).
+
+- Known adds up the bytes [`client-files.json`](#client-files) holds for the
+  client. A doc without bytes there counts with those of the newest client
+  its layout fits, and the total reads "About".
+- Documented counts the client's `.bss` and `.dbss` tables that a doc covers
+  against all it ships, both from `client-files.json`.
+- Fully known counts the docs whose layout for the client has no `unknown_*`
+  field in any structure its files use, also when the list holding the field
+  is empty.
+- The open questions and in-game checks are the same for every client.
 
 The descriptions and file lists come from
-[`documented-formats.md`](documented-formats.md). The index's Documented
-tile counts its `.bss` and `.dbss` rows against the game totals in the
-README's Supported Formats lines, which the pre-commit hook keeps current
-from a PAZ folder.
+[`documented-formats.md`](documented-formats.md).
 
 ## Versions
 
@@ -277,9 +284,15 @@ walks to its last byte by. Three tables follow:
 | Coverage | One per layout per file | Layout, File, Known and Unknown bytes over the whole file, every instance of every field counted |
 | Clients  | One per client read     | Client, Result: `Layout N`; `No documented layout` when the files are there but no layout of the doc reads them; `No file` when none of the doc's files is in that client's `.meta`; Checked against: the layouts hash the result was read against |
 
-- A client range only widens: each check adds its client to the layout it
-  fits, and a layout's row stays once a client has fit it. The newest layout
-  reads `<first client> and later`, an older one `<first> to <last>`.
+- Each check adds its client to the range of the layout it fits. The newest
+  layout reads `<first client> and later`, an older one `<first> to <last>`.
+- A range shrinks when a client at one of its ends is read again and now
+  fits another layout or none, such as after a second sample file joins the
+  doc. At the first client, the range starts at the next client that still
+  fits. At the last client, the row is dropped, as its sizes are that
+  client's. A run over every client writes it again from the newest client
+  that fits. After a run over a few clients, read that one with `--recheck`.
+  A client with `No file` changes no range.
 - Sizes and coverage come from the newest client checked for that layout;
   an older client never overwrites them. That client is the last of the
   row's range, or for `<first client> and later` the newest Clients row
@@ -314,7 +327,8 @@ walks to its last byte by. Three tables follow:
   read that client against, such as `37e1249bfa22`: the layout tables
   (structure names and sizes; field offsets, types and names) and the doc's
   files. Line numbers, notes and prose leave it as it is. A client whose row
-  holds the doc's current hash is not read again, and a client every doc
+  holds the doc's current hash is not read again once
+  [`client-files.json`](#client-files) has its bytes, and a client every doc
   checked before is not opened at all. After a layout change each row keeps
   its old hash until a run reads that client again, so a stopped run goes on
   where it left off. A row from before the column (`-`) is read again once.
@@ -333,10 +347,31 @@ walks to its last byte by. Three tables follow:
   which writes the docs every 2 minutes (`FLUSH_SECONDS`), at the end and
   when the run stops. A PC crash loses at most the last 2 minutes of
   clients, which the next run reads again.
-- The workers check the docs of up to 3 clients at once
-  (`CLIENTS_IN_FLIGHT`) and keep those clients open, so they go on with the
-  next client while one walks a large file (`itemenchantbackendtest.dbss`
-  takes 14 s on client 3426). Each client is still reported in order.
+- The docs of 3 clients are queued at once (`CLIENTS_IN_FLIGHT`), so the
+  workers go on with the next client while one walks a large file
+  (`itemenchantbackendtest.dbss` takes 14 s on client 3426). A run over few
+  docs queues more clients, two checks per worker (`QUEUED_PER_WORKER`): one
+  doc over every client runs on all sixteen workers. A worker keeps the last
+  3 clients it read open. Each client is still reported in order.
+
+### Client Files
+
+`check_docs.py` also writes `docs/client-files.json`, which the wiki's index
+reads. Versions keep a layout's bytes from its newest client only; this file
+has every client's own:
+
+| Entry     | Holds |
+| --------- | ----- |
+| `clients` | Every client in the file, newest first: the order of the runs below |
+| `tables`  | One line per `.bss` / `.dbss` table: how many clients in a row ship it, then how many do not, and so on in turn. The names come from the client's `.meta`, an NA copy under its plain name. Files named by two numbers are one table: `553_364.bss` is `x_y.bss` |
+| `docs`    | One line per doc: `[count, known, unknown]` for clients in a row with the same bytes, `[count]` for clients without any |
+
+A client whose bytes are missing here is read again by the layout its
+Clients row names, also when that row is current. Editing the file by hand
+has no use: the next run that reads a client writes its values over it. The
+code is `PAZ-Parser/format_docs/client_files.py`.
+
+### Commands
 
 | Command | Checks |
 | ------- | ------ |
@@ -350,7 +385,7 @@ walks to its last byte by. Three tables follow:
 | `python check_docs.py --files itemenchantbackend_dbss.md --versions all --from 3418 --to 1964` | Only the clients from 3418 down to 1964; `--to` alone stops the run at that client |
 | `python check_docs.py --files all --versions 1784 --recheck` | Test client 1784 again for every doc, also where Versions list it against the same layouts; with `--versions all`, every client |
 | `python check_docs.py --files all --docs-only` | The doc rules only, no game files |
-| `python check_docs.py --files buffsimply_bss.md --no-write` | Which layout each doc's files fit; Versions stay as they are |
+| `python check_docs.py --files buffsimply_bss.md --no-write` | Which layout each doc's files fit; Versions and `client-files.json` stay as they are |
 | `python check_docs.py --files all --versions 2107 --jobs 4` | The same check on four worker processes; the default is sixteen (or the core count when lower), and `--jobs 1` checks in one process |
 | `python check_docs.py --files all --paz-folder DIR --client N` | Another client's folder, by hand, with its real client number |
 
@@ -360,6 +395,6 @@ opened in the app, the live client, and names it by the number its `.meta` holds
 `.meta` that says `1` (a private server or a leaked client) needs
 `--client`. The command exits 1 when a doc breaks a rule, when a client's
 files fit no layout (it names the layout, structure, field and offset where
-the walk broke), or when it rewrote a Versions section; the hook then stops
+the walk broke), or when it rewrote a Versions section or `client-files.json`; the hook then stops
 the commit for a review and `git add`. A staged handler `parser.py` whose
 doc is not staged gets a warning, not a stop.

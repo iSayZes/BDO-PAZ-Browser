@@ -6,7 +6,10 @@
   },
   "columns": {
     "key": "Clave",
-    "keyDup": "Copia de la clave"
+    "item": "Objeto",
+    "itemCount": "Cantidad",
+    "itemPrice": "Precio",
+    "purchaseLimit": "Límite de compra (familia)"
   },
   "meta": {
     "count": "{count} entradas de la tienda de puntos del Growth Pass"

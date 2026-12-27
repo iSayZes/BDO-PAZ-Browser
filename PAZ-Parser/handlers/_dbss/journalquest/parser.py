@@ -5,7 +5,7 @@ Each book record is self-describing:
     u32 journal_key | u32 book_key | u8 is_record_book
     | journal_name | journal_description | book_name | unlock_requirement
     | bookshelf_scene | book_model
-    | u32 page_count | u32[page_count] page_quest_ids | u32 unknown_end
+    | u32 page_count | u32[page_count] page_quest_ids | u32 text_no
 
 Strings are a u64 code-unit count followed by the text with no terminator: the
 first four are UTF-16LE, the two model names ASCII. Page quest IDs pack
@@ -95,15 +95,15 @@ def _book_fields_layout_1(reader: RecordReader) -> dict:
     journal_title = reader.text(wide=True)
     subtitle = reader.text(wide=True)
     unlock_condition = reader.text(wide=True)
-    (unknown_unlock_requirement_kr_00,) = reader.unpack(_U32)
+    (journal_book_shape,) = reader.unpack(_U32)
     return {
         "group_id": group_id,
         "entry_no": entry_no,
         "journal_title": journal_title,
         "subtitle": subtitle,
         "unlock_condition": unlock_condition,
-        "unknown_unlock_requirement_kr_00": unknown_unlock_requirement_kr_00,
-        "unknown_icon_path": reader.text(wide=False),
+        "journal_book_shape": journal_book_shape,
+        "journal_quest_icon": reader.text(wide=False),
     }
 
 
@@ -133,7 +133,7 @@ def _parse_book(block: bytes, row: int, offset_record: dict, layout: BookLayout)
     fields = layout.read_fields(reader)
     (page_count,) = reader.unpack(_U32)
     packed_ids = reader.unpack(struct.Struct(f"<{page_count}I"))
-    (terminal,) = reader.unpack(_U32)
+    (text_no,) = reader.unpack(_U32)
     if not reader.at_end():
         raise ValueError(f"journalquest record {row} has bytes after its page list")
 
@@ -148,7 +148,7 @@ def _parse_book(block: bytes, row: int, offset_record: dict, layout: BookLayout)
         "page_count": page_count,
         "page_refs": pages,
         "page_refs_text": ", ".join(f"{p['journal_cat_id']}:{p['page_no']}" for p in pages),
-        "terminal": terminal,
+        "text_no": text_no,
     }
 
 

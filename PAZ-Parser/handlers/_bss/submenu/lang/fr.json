@@ -4,7 +4,15 @@
     "category": "Catégorie",
     "position": "Position",
     "icon": "Icône",
-    "title": "Titre"
+    "title": "Titre",
+    "tag": "Étiquette",
+    "tagEnd": "Fin de l'étiquette"
+  },
+  "tags": {
+    "1": "Nouveau",
+    "2": "Tendance",
+    "3": "Événement",
+    "4": "Mise à jour"
   },
   "meta": {
     "count": "{count} entrées de menu"

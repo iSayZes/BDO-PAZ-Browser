@@ -79,7 +79,7 @@ def _case(spec: MasteryTable, extra_keys: list[str], tests: list) -> HandlerCase
         loc_fields=[],
         internal_path=f"gamecommondata/binary/{spec.file_name}",
         tests=[
-            SchemaTest(required_keys=["mastery", *spec.fields, *extra_keys]),
+            SchemaTest(required_keys=["mastery", *spec.fields, *spec.counted_fields, *extra_keys]),
             DeclaredCountTest(declared=header_count(offset=4)),
             # Every table ends on mastery 0.
             TargetTest(col="mastery", value=0, expected={"mastery": 0}),
@@ -110,7 +110,7 @@ COOKING_CASE = _case(COOKING, [], [])
 HUNTING_CASE = _case(HUNTING, [], [])
 ALCHEMY_CASE = _case(ALCHEMY, _DERIVED_ALCHEMY_FIELDS, [])
 SAIL_CASE = _case(SAIL, [], [
-    RangeTest(col="unknown_08", min_val=_SERVANT_STAT_TYPES, max_val=_SERVANT_STAT_TYPES),
+    RangeTest(col="value_count", min_val=_SERVANT_STAT_TYPES, max_val=_SERVANT_STAT_TYPES),
 ])
 TRAINING_CASE = _case(TRAINING, [], [])
 GATHERING_CASE = _grouped_case(GATHERING, [
@@ -188,7 +188,7 @@ def test_every_column_has_an_english_label() -> None:
 def test_shown_columns_are_record_fields() -> None:
     derived = set(_DERIVED_ALCHEMY_FIELDS)
     for spec in MASTERY_TABLES:
-        fields = set(spec.fields) | (derived if spec.derive else set())
+        fields = {*spec.fields, *spec.counted_fields} | (derived if spec.derive else set())
         for column in spec.columns:
             assert column.field in fields, (spec.file_name, column.field)
 
@@ -216,11 +216,29 @@ def test_rows_map_to_the_spec_fields() -> None:
 
 
 def test_a_float_field_is_read_as_f32() -> None:
-    row = (100.0, 2.0, 8, 1, 2, 3, 4, 5, 6, 7, 8)
-    (record,) = parse_mastery_records(_file(SAIL, [row]), SAIL)
+    (record,) = parse_mastery_records(_sail_file([(100.0, 2.0, 8)], [1, 2, 3, 4, 5, 6, 7, 8]), SAIL)
 
-    assert record["unknown_04"] == 2.0
+    assert record["add_pv"] == 2.0
     assert record["max_angle"] == 8
+
+
+def _sail_file(rows: list[tuple], values: list[int]) -> bytes:
+    """A `sailstatdata.bss` whose rows all end in `values`."""
+    tail = struct.pack(f"<{len(values)}I", *values)
+    body = b"PABR" + struct.pack("<I", len(rows)) + b"".join(SAIL.row.pack(*row) + tail for row in rows)
+    return body + struct.pack("<III", 0, len(body), 0)
+
+
+def test_a_sailing_row_with_four_values_has_no_cannon_values() -> None:
+    first, second = parse_mastery_records(_sail_file([(50.0, 1.0, 4), (0.0, 0.0, 4)], [1, 2, 3, 4]), SAIL)
+
+    assert (first["acceleration"], first["brake_speed"], first["cannon_cool_time"]) == (1, 4, None)
+    assert second["mastery"] == 0.0
+
+
+def test_a_sailing_row_with_too_many_values_is_rejected() -> None:
+    with pytest.raises(ValueError, match="lists 9 values"):
+        parse_mastery_records(_sail_file([(0.0, 0.0, 9)], [0] * 9), SAIL)
 
 
 def test_a_count_that_misses_the_string_table_is_rejected() -> None:
@@ -240,15 +258,15 @@ def _grouped_file(spec: MasteryTable, groups: list[list[tuple]], declared: list[
 
 
 def test_grouped_rows_carry_their_group_index() -> None:
-    rows = [(1.0, 0, 10, 0), (19.0, 90_909, 11, 0)]
+    rows = [(1.0, 0, 10), (19.0, 90_909, 11)]
     records = parse_mastery_records(_grouped_file(PROCESSING, [[], rows, []]), PROCESSING)
 
     assert [r["sub_type"] for r in records] == [1, 1]
-    assert records[1] == {"sub_type": 1, "mastery": 19.0, "unknown_04": 90_909, "count_rate": 11, "unknown_0c": 0}
+    assert records[1] == {"sub_type": 1, "mastery": 19.0, "reduction_time_rate": 90_909, "count_rate": 11}
 
 
 def test_a_group_count_past_the_string_table_is_rejected() -> None:
-    data = _grouped_file(PROCESSING, [[], [(1.0, 0, 10, 0)]], declared=[0, 2])
+    data = _grouped_file(PROCESSING, [[], [(1.0, 0, 10)]], declared=[0, 2])
     with pytest.raises(ValueError, match="string table starts"):
         parse_mastery_records(data, PROCESSING)
 
@@ -286,7 +304,7 @@ def test_alchemy_layout_1_reads_u16_item_keys() -> None:
     row = (2000.0, 500_000, 458_308, 15690, 1_000_000, 15691, 350_000, 15692, 40_000, 57_288)
     (record,) = parse_mastery_records(_alchemy_layout_1_file([row]), ALCHEMY)
 
-    assert (record["unknown_0c"], record["unknown_14"], record["unknown_1c"]) == (15690, 15691, 15692)
+    assert tuple(record[f"event_drop_key_{number}"] for number in (1, 2, 3)) == (15690, 15691, 15692)
     assert record["event_drop_rate_2"] == 40_000
     assert record["event_drop_rate"] == 57_288
 

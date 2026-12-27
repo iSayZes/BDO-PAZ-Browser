@@ -11,8 +11,13 @@
     "baseSkill": "기본 기술",
     "lootSkill": "줍기 기술",
     "specialSkill": "특기",
+    "onlyOneAllowed": "한 마리만 가능",
     "grade": "등급",
     "icon": "아이콘"
+  },
+  "values": {
+    "yes": "예",
+    "no": "아니오"
   },
   "grades": {
     "5": "스페셜",

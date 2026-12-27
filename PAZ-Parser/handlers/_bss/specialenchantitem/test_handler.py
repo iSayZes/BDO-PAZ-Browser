@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.framework import (
     DeclaredCountTest,
     HandlerCase,
@@ -17,7 +19,7 @@ from tests.framework import (
     run_case,
 )
 
-from _bss.specialenchantitem.parser import build_item_key_icon_index
+from _bss.specialenchantitem.parser import build_item_key_icon_index, parse_specialenchantitem_records
 from _common.prefixed_string import find_prefixed_ascii
 from _common.ui_texture import UI_TEXTURE_ICON_ROOT
 from _dbss.itemenchant.parser import parse_itemenchantoffset_records
@@ -54,12 +56,12 @@ CASE = HandlerCase(
                 "icon_path",
                 "name_kr",
                 "name",
-                "unknown_11",
+                "unknown_12",
                 "family_name_exception",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
-        RangeTest(col="unknown_11", min_val=0, max_val=1),
+        RangeTest(col="unknown_12", min_val=0, max_val=1),
         RangeTest(col="family_name_exception", min_val=0, max_val=1),
         TargetTest(
             col="item_key",
@@ -130,3 +132,37 @@ def test_item_key_icon_index_matches_the_icon_column(
 
     assert index == {r["item_key"]: r["icon_path"] for r in specialenchantitem_result.records}
 
+
+
+def _pstr(text: str, is_wide: bool) -> bytes:
+    payload = text.encode("utf-16-le" if is_wide else "ascii")
+    return struct.pack("<BI", is_wide, len(payload)) + payload
+
+
+def _file(flags: tuple[int, ...]) -> bytes:
+    """One row that ends in `flags`, and its string table."""
+    rows = struct.pack("<IBIII", _DEC << 24 | _SOVEREIGN_LONGSWORD, _DEC_DISPLAY_LEVEL, 0, 1, 0) + bytes(flags)
+    body = b"PABR" + struct.pack("<I", 1) + rows
+    strings = struct.pack("<I", 2) + _pstr("a.dds", False) + _pstr("\uac80", True)
+    return body + strings + struct.pack("<II", len(body), 0)
+
+
+@pytest.mark.parametrize(("flags", "unknown_12"), [((1, 0), 0), ((1,), None)], ids=["layout 2", "layout 1"])
+def test_each_layout_reads_its_row(flags: tuple[int, ...], unknown_12: int | None) -> None:
+    (record,) = parse_specialenchantitem_records(_file(flags))
+
+    assert (record["item_id"], record["enchant_level"], record["name_kr"]) == (_SOVEREIGN_LONGSWORD, _DEC, "\uac80")
+    assert (record["family_name_exception"], record["unknown_12"]) == (1, unknown_12)
+
+
+@pytest.mark.parametrize(
+    ("client", "flags"),
+    [(1731, (1, None)), (1784, (1, None)), (1908, (1, None)), (1927, (0, 1)), (None, (0, 1))],
+)
+def test_the_client_picks_the_order_of_the_flags(client: int | None, flags: tuple[int, int | None]) -> None:
+    """A last byte of 1 is family_name_exception up to client 1908, unknown_12 on newer or unknown clients."""
+    set_handler_client(client)
+
+    (record,) = parse_specialenchantitem_records(_file((0, 1)))
+
+    assert (record["family_name_exception"], record["unknown_12"]) == flags

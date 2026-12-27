@@ -7,15 +7,17 @@ Layout 3, `weburlstaticstatusmanager.bss` from client 3537 on:
 
 Layout 2, `weburl.bss` up to client 3483:
 
-    PABR | url first_url | url[while url_ref != 0] urls | u32 unknown_after_urls
+    PABR | url first_url | url[while url_ref != 0] urls | u32 extra_set_count
     | u32 string_count | strings | u32 table_start | u32 0
     url: u32 url_ref | u32 insert_count | insert_count x (u32 insert_offset | u8 insert_type)
 
+Layout 1, clients 1309 to 1355, is Layout 2 without `extra_set_count`.
+
 Layout 2 has no URL count. String 0 is the first URL's text (the string table
 is in first-use order), so the URLs after the first run up to the `url_ref`
-of `0` that `unknown_after_urls` holds, 4 bytes before the string table.
-Layout 3 has no `unknown_after_urls`: its URLs run up to the string table. A
-file is read with the first layout, in client order, that fits it.
+of `0` that `extra_set_count` holds, 4 bytes before the string table.
+Layouts 3 and 1 have no `extra_set_count`: their URLs run up to the string
+table. A file is read with the first layout, in client order, that fits it.
 
 docs/file-formats/bss/weburl_bss.md.
 """
@@ -41,8 +43,9 @@ _U32 = struct.Struct("<I")
 _INSERT_FIELDS = ("insert_offset", "insert_type")
 # The Layout 2 `url_ref` that ends the list; only the first URL reads string 0.
 _END_URL_REF = 0
-# How the URL text shows an insert point: `<insert_type>`, as the doc writes it.
-_INSERT_MARK = "<{}>"
+# The placeholder the source sheet writes for each `insert_type`, as `{userid}`
+# (weburl_bss.md, Insert Types). The name of type 7 is open.
+INSERT_NAMES = ("userid", "ticket", "steamticket", "langtype", "alphatag", "nationtag", "webCultureCode")
 
 
 @dataclass(frozen=True)
@@ -52,7 +55,7 @@ class UrlLayout:
     number: int
     insert_count: struct.Struct
     insert: struct.Struct
-    # Layout 2 ends the URLs with `unknown_after_urls`; Layout 3 runs them up to the string table.
+    # Layout 2 ends the URLs with `extra_set_count`, the others run them up to the string table.
     has_end_value: bool
     # Test clients this layout reads (the doc's Versions table). They only order the tries.
     clients: tuple[ClientRange, ...] = ()
@@ -62,17 +65,23 @@ class UrlLayout:
 LAYOUTS = (
     UrlLayout(3, struct.Struct("<Q"), struct.Struct("<II"), False, (ClientRange(3537),)),
     UrlLayout(2, _U32, struct.Struct("<IB"), True, (ClientRange(1358, 3483),)),
+    UrlLayout(1, _U32, struct.Struct("<IB"), False, (ClientRange(1309, 1355),)),
 )
 
 
+def insert_name(insert_type: int) -> str:
+    """`userid` for type 0, the number for a type with no known name."""
+    return INSERT_NAMES[insert_type] if insert_type < len(INSERT_NAMES) else str(insert_type)
+
+
 def url_template(url: str, inserts: list[dict]) -> str:
-    """The URL text with `<insert_type>` at each insert point, in offset order."""
+    """The URL text with the `{placeholder}` of each insert point, in offset order."""
     parts: list[str] = []
     start = 0
     for insert in inserts:
         offset = insert["insert_offset"]
         parts.append(url[start:offset])
-        parts.append(_INSERT_MARK.format(insert["insert_type"]))
+        parts.append(f"{{{insert_name(insert['insert_type'])}}}")
         start = offset
     parts.append(url[start:])
     return "".join(parts)
@@ -104,16 +113,16 @@ def _next_url_ref(data: bytes, reader: RecordReader) -> int:
 
 
 def _read_urls_to_end_value(data: bytes, reader: RecordReader, strings: list[str], layout: UrlLayout) -> list[dict]:
-    """Layout 2: the first URL, the URLs up to the `url_ref` of 0, then `unknown_after_urls` on each."""
+    """Layout 2: the first URL, the URLs up to the `url_ref` of 0, then `extra_set_count` on each."""
     records = [_read_url(reader, strings, 0, layout)]
     while _next_url_ref(data, reader) != _END_URL_REF:
         records.append(_read_url(reader, strings, len(records), layout))
-    (unknown_after_urls,) = reader.unpack(_U32)
-    return [{**record, "unknown_after_urls": unknown_after_urls} for record in records]
+    (extra_set_count,) = reader.unpack(_U32)
+    return [{**record, "extra_set_count": extra_set_count} for record in records]
 
 
 def _read_urls_to_table(reader: RecordReader, strings: list[str], layout: UrlLayout) -> list[dict]:
-    """Layout 3: URLs up to the string table."""
+    """Layouts 3 and 1: URLs up to the string table."""
     records: list[dict] = []
     while not reader.at_end():
         records.append(_read_url(reader, strings, len(records), layout))
@@ -132,7 +141,7 @@ def _read_layout(data: bytes, table_start: int, strings: list[str], layout: UrlL
 
 
 def parse_weburl_records(data: bytes) -> list[dict]:
-    """One record per URL, in file order; Layout 2 records also hold `unknown_after_urls`.
+    """One record per URL, in file order. Layout 2 records also hold `extra_set_count`.
 
     Raises ValueError on a bad PABR magic or trailer, or when no layout fits:
     an insert list that runs past the string table, insert offsets outside

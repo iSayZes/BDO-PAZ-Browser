@@ -1,7 +1,7 @@
 """`floatfishing.dbss`: the fish drop groups of the floating fishing points.
 
     u32 count | count x 70-byte row:
-    u16 fishing_group_key | 28 bytes | u32 drop_ids[5] | u32 drop_rates[5]
+    u16 fishing_group_key | seven u32 that are 0 in the client | u32 drop_ids[5] | u32 drop_rates[5]
 
 The five slots are treasure, rare, large, general and junk; a rate is on the
 1,000,000 = 100% scale, `0` with an empty slot. That is Layout 2 (client
@@ -27,7 +27,17 @@ FILE_NAME = "floatfishing.dbss"
 OFFSET_FILE = "floatfishingoffset.dbss"
 KEY_FIELD = "fishing_group_key"
 DROP_SLOT_COUNT = 5
-
+# Columns of the FloatFishing_Table sheet that a client build writes as 0.
+_SERVER_FIELDS = (
+    "min_wait_time",
+    "max_wait_time",
+    "point_remain_time",
+    "min_fish_count",
+    "max_fish_count",
+    "available_fishing_level",
+    "observe_fishing_level",
+)
+_SERVER_FIELD_COUNT = len(_SERVER_FIELDS)
 
 
 @dataclass(frozen=True)
@@ -43,16 +53,17 @@ class RowLayout:
 
 # Newest first. Client 2726 widened drop_ids from u16 to u32.
 LAYOUTS = (
-    RowLayout(2, struct.Struct(f"<H28s{DROP_SLOT_COUNT}I{DROP_SLOT_COUNT}I"), (ClientRange(2726),)),
-    RowLayout(1, struct.Struct(f"<H28s{DROP_SLOT_COUNT}H{DROP_SLOT_COUNT}I"), (ClientRange(1267, 2717),)),
+    RowLayout(2, struct.Struct(f"<H{_SERVER_FIELD_COUNT}I{DROP_SLOT_COUNT}I{DROP_SLOT_COUNT}I"), (ClientRange(2726),)),
+    RowLayout(1, struct.Struct(f"<H{_SERVER_FIELD_COUNT}I{DROP_SLOT_COUNT}H{DROP_SLOT_COUNT}I"), (ClientRange(1267, 2717),)),
 )
 
 
 def _record(values: tuple) -> dict:
-    key, unknown_02, *drops = values
+    key, *rest = values
+    server_values, drops = rest[:_SERVER_FIELD_COUNT], rest[_SERVER_FIELD_COUNT:]
     return {
         KEY_FIELD: key,
-        "unknown_02": unknown_02.hex(),
+        **dict(zip(_SERVER_FIELDS, server_values, strict=True)),
         "drop_ids": list(drops[:DROP_SLOT_COUNT]),
         "drop_rates": list(drops[DROP_SLOT_COUNT:]),
     }

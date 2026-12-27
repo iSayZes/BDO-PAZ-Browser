@@ -3,7 +3,8 @@
     "buffId": "ID del bonificador",
     "icon": "Icono",
     "description": "Descripción",
-    "shown": "Visible"
+    "shown": "Visible",
+    "displayOrder": "Orden de visualización"
   },
   "values": {
     "yes": "Sí",

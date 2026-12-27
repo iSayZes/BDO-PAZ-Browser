@@ -7,7 +7,9 @@
     "stamina": "행동력",
     "luck": "행운",
     "baseWorkSpeed": "작업 속도",
-    "icon": "아이콘"
+    "icon": "아이콘",
+    "lopExchange": "가지치기",
+    "pestControlExchange": "벌레 잡기"
   },
   "meta": {
     "count": "일꾼 {count}명",

@@ -155,7 +155,7 @@ def test_the_dawnbound_reform_lists_its_cup(results: dict[str, HandlerResult]) -
 
 
 def _gear(key: int, ids: list[int], group: int) -> bytes:
-    return struct.pack(f"<IQ{len(ids)}I", key, len(ids), *ids) + struct.pack("<BB11s", 0, group, bytes(11))
+    return struct.pack(f"<IQ{len(ids)}I", key, len(ids), *ids) + struct.pack("<BIQ", 0, group, 0)
 
 
 def _file(*records: bytes) -> bytes:

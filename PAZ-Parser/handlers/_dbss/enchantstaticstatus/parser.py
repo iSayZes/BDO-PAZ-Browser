@@ -4,12 +4,12 @@ The enchant key is the u32 that `itemenchant.dbss` stores just before an
 item's Korean name; many items share one key. Block `level` holds the stats of
 the item at that level and what the attempt to reach it costs.
 
-Layout 3 (client 3561 on) is the current block. Layout 2 (clients 3356 to 3537)
-has 72 zero bytes at `+0x4E` instead of 80. Layout 1 (clients 1642 to 2783) has
-68, a u32 (`unknown_old_30`)
-after the defense values, and one aid item with no count and no
-`is_cronable`. Nothing in the file names its layout, so it is read with the
-first layout, in client order, whose blocks all end at their last byte.
+The block grew over the clients, and each change is a layout: the zero bytes at
+`+0x4E` went from 68 to 72 and 80, the swim speed, the cannon values, the aid
+items and the last flags came in one after the other, and the dice scale after
+the defense values went away. `LAYOUTS` holds what each one stores. Nothing in
+the file names its layout, so it is read with the first layout, in client
+order, whose blocks all end at their last byte.
 Layouts and evidence are in docs/file-formats/dbss/enchantstaticstatus_dbss.md.
 """
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 import struct
 from collections.abc import Sequence
 from dataclasses import dataclass
+from enum import Enum, auto
 
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import parse_pabr_u32_offset_rows
@@ -30,17 +31,10 @@ _LEVEL_SHIFT = 24
 _ENCHANT_KEY_MASK = 0x00FFFFFF
 
 # +0x00 to +0x42: key, level, material and count, perfect enhancement count,
-# black_count_for_item_market, 8 zero bytes, success rate, downgrade rate,
-# 4 zero bytes, durability, durability lost on failure,
-# recover_max_endurance, unknown_3b, durability lost by a perfect
-# enhancement, max HP.
-_HEADER = struct.Struct("<IBIQQQ8xII4xHHHBHf")
-# +0x42 to +0xAF: max MP, HP and MP regen, 80 zero bytes (72 in Layout 2, 68 in
-# Layout 1), weight, 8 zero bytes, socket count. The names follow the Enchant_* sheet
-# columns.
-_VARIED = struct.Struct("<ifi80xq8xB")
-_VARIED_LAYOUT_2 = struct.Struct("<ifi72xq8xB")
-_VARIED_LAYOUT_1 = struct.Struct("<ifi68xq8xB")
+# black_count_for_item_market, unknown_21, success rate, the two failure rates,
+# durability, durability lost on failure, recover_max_endurance,
+# do_not_cron_key, durability lost by a perfect enhancement, max HP.
+_HEADER = struct.Struct("<IBIQQQ8xIIIHHHBHf")
 _U32 = struct.Struct("<I")
 _F32 = struct.Struct("<f")
 # Seven stats, three f32 each (melee, ranged, magic): added damage, the
@@ -59,7 +53,7 @@ _HIDDEN_MONSTER_DDD, _HIDDEN_MONSTER_DPV, _HIDDEN_PC_DDD = (_HIDDEN_STAT * _LANE
 _SKILL_NO_SHIFT = 16
 # After the effect script, 13 bytes: is_notify_world, what a failed attempt
 # does (the EnchantType column), item_market_added_price, an unknown u32,
-# the two market filters and a zero byte.
+# the two market filters and enchant_stack_only_one.
 _AFTER_SCRIPT = struct.Struct("<BBII2Bx")
 # Fail results: the client's danger types (Safe, Broken, Gradedown); 0 is
 # stored on attempts that cannot fail.
@@ -69,21 +63,28 @@ FAIL_CANNOT_FAIL, FAIL_SAFE, FAIL_DESTROYED, FAIL_DOWNGRADE = 0, 1, 2, 3
 _DEFENSE = struct.Struct("<4f")
 _DEFENSE_FIELDS = ("evasion", "hidden_evasion", "damage_reduction", "hidden_damage_reduction")
 # The ReservationExtraMaxRate, ReservationExtraGetRate and ReservationSellRate
-# columns (three i32, -1 is an empty cell, empty in every block), then 65
-# bytes: life main and sub type, life stat, group level, the new perfect
-# enhancement item, count and durability loss, prevent cron count, three
-# adjust values, max food, four cannon values.
+# columns (three i32, -1 is an empty cell, empty in every block), then the
+# life main and sub type, life stat, group level, the new perfect enhancement
+# item, count and durability loss, prevent cron count, three adjust values, max
+# food and its text_no.
 _EMPTY_RESERVATION_RATES = b"\xff" * 12
 _RESERVATION_RATES = struct.Struct(f"{len(_EMPTY_RESERVATION_RATES)}s")
-_LATE_FIELDS = struct.Struct("<BBfBIqHq3fq4i")
-# Layout 1 only: unknown_old_30, a u32 between the defense values and the
-# reservation rates.
+_LATE_FIELDS = struct.Struct("<BBfBIqHq3fi4x")
+# varied_cannon_cool_time, _accuracy, _max_length and _max_angle.
+_CANNON = struct.Struct("<4i")
 _UNKNOWN_OLD_30_SIZE = 4
-# cronable, guild_rental, need_perfect_enchant_stack, 2 zero bytes.
-_FOOTER = struct.Struct("<BBH2x")
-# Layout 1: one aid item (0 for none), guild_rental,
-# need_perfect_enchant_stack, 2 zero bytes. It stores no is_cronable.
-_FOOTER_LAYOUT_1 = struct.Struct("<IBH2x")
+# The flags at the end of the block, in file order, and how each is stored.
+_FOOTER_CODES = {"is_cronable": "B", "is_guild_rental": "B", "need_perfect_enchant_stack": "I"}
+
+
+class AidItems(Enum):
+    """How a block stores the items an attempt can use as an aid."""
+
+    NONE = auto()
+    # One u32, 0 for none.
+    SINGLE = auto()
+    # A u32 count and that many u32.
+    LIST = auto()
 
 
 @dataclass(frozen=True)
@@ -91,28 +92,54 @@ class BlockLayout:
     """One documented Block shape. `number` is its Layout N in the doc."""
 
     number: int
-    # max MP to socket count
-    varied: struct.Struct
-    # The u32 after the defense values.
+    # Bytes from varied_recov_mp to varied_possessable_weight, 0 in every block.
+    unknown_4e_size: int
+    # unknown_old_30, the u32 between the defense values and the reservation rates.
     has_unknown_old_30: bool
-    # A u32 aid item count, the aid items and is_cronable. Without it, one
-    # aid item and no is_cronable.
-    has_aid_list: bool
+    aid_items: AidItems
+    # The last fields of the block, keys of _FOOTER_CODES.
+    footer: tuple[str, ...]
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
-    clients: tuple[ClientRange, ...] = ()
+    clients: tuple[ClientRange, ...]
+    has_cannon: bool = True
+    has_swim_speed: bool = True
+    # The failure rate that is the downgrade rate: the client's code names the
+    # first enchant_broken_rate and the second enchant_down_rate up to
+    # Layout 8. Both are 0 there, and only the first has values later.
+    downgrade_rate_index: int = 0
+
+    @property
+    def varied(self) -> struct.Struct:
+        """Max MP, HP and MP regen, weight, suspension, swim speed and socket
+        count. The names follow the Enchant_* sheet columns."""
+        swim_speed = "i" if self.has_swim_speed else ""
+        return struct.Struct(f"<ifi{self.unknown_4e_size}xqi{swim_speed}B")
+
+    @property
+    def footer_struct(self) -> struct.Struct:
+        return struct.Struct("<" + "".join(_FOOTER_CODES[name] for name in self.footer))
 
 
-# Newest first. Layout 3 has 8 more bytes in unknown_4e than Layout 2. Next to
-# Layout 1, Layout 2 has 4 more bytes in unknown_4e,
-# no unknown_old_30, and a counted aid item list with is_cronable. Clients
-# 2794 to 3349 fit neither.
+_RENTAL_AND_STACK = ("is_guild_rental", "need_perfect_enchant_stack")
+_FULL_FOOTER = ("is_cronable", *_RENTAL_AND_STACK)
+
+# Newest first.
 LAYOUTS = (
-    BlockLayout(3, _VARIED, has_unknown_old_30=False, has_aid_list=True, clients=(ClientRange(3561),)),
-    BlockLayout(2, _VARIED_LAYOUT_2, has_unknown_old_30=False, has_aid_list=True,
-                clients=(ClientRange(3356, 3537),)),
-    BlockLayout(1, _VARIED_LAYOUT_1, has_unknown_old_30=True, has_aid_list=False,
-                clients=(ClientRange(1642, 2783),)),
+    BlockLayout(11, 80, False, AidItems.LIST, _FULL_FOOTER, (ClientRange(3561),)),
+    BlockLayout(10, 72, False, AidItems.LIST, _FULL_FOOTER, (ClientRange(3356, 3537),)),
+    BlockLayout(9, 72, False, AidItems.LIST, _RENTAL_AND_STACK, (ClientRange(3012, 3349),)),
+    BlockLayout(8, 68, False, AidItems.LIST, _RENTAL_AND_STACK, (ClientRange(2919, 3002),), downgrade_rate_index=1),
+    BlockLayout(7, 68, True, AidItems.LIST, _RENTAL_AND_STACK, (ClientRange(2794, 2907),), downgrade_rate_index=1),
+    BlockLayout(6, 68, True, AidItems.SINGLE, _RENTAL_AND_STACK, (ClientRange(1642, 2783),), downgrade_rate_index=1),
+    BlockLayout(5, 68, True, AidItems.SINGLE, ("is_guild_rental",), (ClientRange(1547, 1636),),
+                downgrade_rate_index=1),
+    BlockLayout(4, 68, True, AidItems.SINGLE, (), (ClientRange(1466, 1537),), downgrade_rate_index=1),
+    BlockLayout(3, 68, True, AidItems.NONE, (), (ClientRange(1340, 1462),), downgrade_rate_index=1),
+    BlockLayout(2, 68, True, AidItems.NONE, (), (ClientRange(1309, 1338),), has_cannon=False,
+                downgrade_rate_index=1),
+    BlockLayout(1, 68, True, AidItems.NONE, (), (ClientRange(1210, 1304),), has_cannon=False,
+                has_swim_speed=False, downgrade_rate_index=1),
 )
 
 # Rates are stored in millionths; shown as a percentage.
@@ -156,13 +183,14 @@ def _read_header(
 ) -> tuple[_Header, dict]:
     """The cost and durability fields, and the fields kept as they are stored."""
     (stored_key, stored_level, material, count, perfect_count, black_count_for_item_market,
-     rate, downgrade_rate, durability, fail_loss, recover_max_endurance, _unknown_3b,
+     rate, failure_rate_1, failure_rate_2, durability, fail_loss, recover_max_endurance, _do_not_cron_key,
      perfect_loss, max_hp) = reader.unpack(_HEADER)
     if (stored_key, stored_level) != (enchant_key, level):
         raise ValueError(
             f"enchantstaticstatus block {enchant_key}/{level} stores {stored_key}/{stored_level}"
         )
-    max_mp, recov_hp, recov_mp, weight, socket_count = reader.unpack(layout.varied)
+    downgrade_rate = (failure_rate_1, failure_rate_2)[layout.downgrade_rate_index]
+    max_mp, recov_hp, recov_mp, weight, suspension, *swim_speed, socket_count = reader.unpack(layout.varied)
     header = _Header(material, count, perfect_count, rate, downgrade_rate, durability, fail_loss, perfect_loss, max_hp)
     return header, {
         "black_count_for_item_market": black_count_for_item_market,
@@ -171,6 +199,8 @@ def _read_header(
         "varied_recov_hp": recov_hp,
         "varied_recov_mp": recov_mp,
         "varied_possessable_weight": weight,
+        "varied_suspension": suspension,
+        "varied_swim_speed_rate": swim_speed[0] if swim_speed else None,
         "socket_count": socket_count,
     }
 
@@ -213,34 +243,32 @@ def _defense_fields(defense: list[tuple[float, ...]]) -> dict:
 
 
 def _read_aids_and_footer(reader: RecordReader, layout: BlockLayout) -> dict:
-    """The aid items, is_cronable (None in Layout 1), is_guild_rental and need_perfect_enchant_stack."""
-    if layout.has_aid_list:
+    """The aid items, and the flags after them. A flag the layout does not store is None."""
+    aids: list[int] = []
+    if layout.aid_items is AidItems.LIST:
         (count,) = reader.unpack(_U32)
         aids = list(reader.unpack(struct.Struct(f"<{count}I")))
-        cronable, guild_rental, need_perfect_enchant_stack = reader.unpack(_FOOTER)
-        is_cronable: bool | None = bool(cronable)
-    else:
-        aid, guild_rental, need_perfect_enchant_stack = reader.unpack(_FOOTER_LAYOUT_1)
-        aids = [aid] if aid else []
-        is_cronable = None
+    elif layout.aid_items is AidItems.SINGLE:
+        aids = [aid for aid in reader.unpack(_U32) if aid]
+    stored = dict(zip(layout.footer, reader.unpack(layout.footer_struct), strict=True))
+    flags = {name: bool(stored[name]) if name in stored else None for name in ("is_cronable", "is_guild_rental")}
     return {
         "aid_item_ids": aids,
-        "is_cronable": is_cronable,
-        "is_guild_rental": bool(guild_rental),
-        "need_perfect_enchant_stack": need_perfect_enchant_stack,
+        **flags,
+        "need_perfect_enchant_stack": stored.get("need_perfect_enchant_stack"),
     }
 
 
 def _read_late_fields(reader: RecordReader, layout: BlockLayout, label: str) -> dict:
-    """unknown_old_30 (Layout 1), the reservation rates, the 65 bytes after them, the aid items and the footer."""
+    """Everything from the defense values to the end of the block."""
     if layout.has_unknown_old_30:
         reader.skip(_UNKNOWN_OLD_30_SIZE)
     if reader.unpack(_RESERVATION_RATES)[0] != _EMPTY_RESERVATION_RATES:
         raise ValueError(f"{label}: the reservation rates are not three -1 values")
     (life_main_type, life_sub_type, life_stat, group_level, new_perfect_item, new_perfect_count,
      new_perfect_loss, prevent_cron_count, adjust_strength, adjust_speed, adjust_health,
-     max_food, cannon_cool_time, _cannon_accuracy, _cannon_max_length, _cannon_max_angle,
-     ) = reader.unpack(_LATE_FIELDS)
+     max_food) = reader.unpack(_LATE_FIELDS)
+    cannon_cool_time = reader.unpack(_CANNON)[0] if layout.has_cannon else None
     aids_and_footer = _read_aids_and_footer(reader, layout)
     if not reader.at_end():
         raise ValueError(f"{label}: {reader.remaining()} bytes left after the footer")

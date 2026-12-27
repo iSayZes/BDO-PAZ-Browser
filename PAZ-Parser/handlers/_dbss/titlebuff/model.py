@@ -7,8 +7,7 @@ class TitleBuffRecord(TypedDict):
     tier_id: int
     offset: int
     required_titles: int
-    unknown_08: int
-    unknown_09: int
-    unknown_0a: int
+    skill_level: int
+    skill_no: int
     label_kr: str
     effect_kr: str

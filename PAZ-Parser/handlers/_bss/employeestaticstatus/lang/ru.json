@@ -15,17 +15,17 @@
     "focus": "Сосредоточенность",
     "force": "Сила",
     "vision": "Обзор",
-    "maxCondition": "Здоровье",
+    "loyalism": "Здоровье",
     "appetite": "Аппетит",
     "cabinCost": "Требуется кают",
     "weight": "Вес",
     "firstMateSkill": "Навык штабс-капитана"
   },
-  "jobs": {
+  "categories": {
     "sailor": "Матрос",
     "firstMate": "Штабс-капитан"
   },
   "meta": {
-    "count": "{count} строк · матросов: {employees}"
+    "count": "{count} строк · матросов: {employees} · доп. слотов для матросов: до {slots}"
   }
 }

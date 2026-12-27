@@ -37,6 +37,26 @@ class IndexKind(Enum):
     KNOWLEDGE_LEARNING_CHARACTERS = "knowledge_learning_characters"
     # Items that teach a card through knowledgelearning.dbss.
     KNOWLEDGE_LEARNING_ITEMS = "knowledge_learning_items"
+    # (parent_id, increase_wp, need_count, increase_wp_2, need_count_2) of each
+    # mentaltheme.dbss theme, parent 0 for a root, for the Knowledge view's tree.
+    KNOWLEDGE_THEME = "knowledge_theme"
+    # Card IDs and child theme IDs of each theme, in stored order.
+    KNOWLEDGE_THEME_ENTRIES = "knowledge_theme_entries"
+    KNOWLEDGE_THEME_CHILDREN = "knowledge_theme_children"
+    # Korean mentaltheme.dbss and mentalcard.dbss names, the fallbacks when LOC
+    # type 9 or 34 has none.
+    KNOWLEDGE_THEME_NAME_KR = "knowledge_theme_name_kr"
+    KNOWLEDGE_CARD_NAME_KR = "knowledge_card_name_kr"
+    KNOWLEDGE_CARD_ICON = "knowledge_card_icon"
+    # (x, y, z) in whole world cm of each mentalcard.dbss card that has a position.
+    KNOWLEDGE_CARD_POSITION = "knowledge_card_position"
+    # Keys of the detail_dialog.dbss dialogs with an option that gives a card, one
+    # per option, and the condition of each of those options, one per line.
+    KNOWLEDGE_DIALOGS = "knowledge_dialogs"
+    KNOWLEDGE_DIALOG_CONDITIONS = "knowledge_dialog_conditions"
+    # Flat (x, z, ...) in whole world cm of the NPC spawns with each dialog key
+    # (regionclientdata_en_.xml).
+    DIALOG_SPAWN = "dialog_spawn"
     # Stem of the `.ai` script each character runs (characterstatic.dbss), as written.
     CHARACTER_AI_SCRIPT = "character_ai_script"
     # Korean characterstatic.dbss names, the fallback when LOC type 6 has none;

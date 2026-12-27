@@ -6,7 +6,9 @@
     "weatherType": "날씨 종류",
     "radius": "반경",
     "skillId": "기술 ID",
-    "skill": "기술"
+    "skill": "기술",
+    "colorTable": "색상 테이블",
+    "time": "시간"
   },
   "offsetColumns": {
     "characterId": "캐릭터 ID",

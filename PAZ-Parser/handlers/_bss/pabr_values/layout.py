@@ -68,6 +68,7 @@ class TextRef:
 
     `column` is None to keep the string off the table. `lookup` names the
     string (a GAME sheet key to its LOC text) and has its own column.
+    On a list field, `field` holds the string of each entry, in list order.
     """
 
     field: str
@@ -97,7 +98,8 @@ class ValueField:
     entry as a list. `fixed_count` reads a list of that many entries with no
     count before it. `display` then draws each entry on its own line, and
     `list_display` draws the whole list as one text. `text` reads the value
-    as a string-table index. A value of `limit` or more raises, for a layout
+    as a string-table index: on a list the last value of each entry, and it
+    takes no `lookup` there. A value of `limit` or more raises, for a layout
     whose rows a file of an older layout would also fill.
     """
 
@@ -119,8 +121,10 @@ class ValueField:
             raise ValueError(f"{self.name}: a list has a count in the file or a fixed count, not both")
         if self.fixed_count is not None and self.fixed_count < 1:
             raise ValueError(f"{self.name}: a fixed list needs at least one entry")
-        if self.is_list and (self.lookup is not None or self.icon is not None or self.text is not None):
-            raise ValueError(f"{self.name}: a counted list takes no name, icon or text lookup")
+        if self.is_list and (self.lookup is not None or self.icon is not None):
+            raise ValueError(f"{self.name}: a counted list takes no name or icon lookup")
+        if self.is_list and self.text is not None and self.text.lookup is not None:
+            raise ValueError(f"{self.name}: the strings of a counted list take no name lookup")
         if self.list_display is not None and (not self.is_list or self.display is not None):
             raise ValueError(f"{self.name}: list_display needs a counted list without display")
 

@@ -85,6 +85,20 @@ def test_every_wagon_spawn_points_at_a_spawn_position() -> None:
         assert set(record["spawn_position_list"]) <= indexes, record
 
 
+def test_every_wagon_has_a_start_time_and_a_term() -> None:
+    for record in _records(_CARRIAGE_SPAWN):
+        assert record["start_times"] and all(record["start_times"]), record
+        assert record["max_term"], record
+
+
+def test_a_wagon_row_reads_its_start_time_list() -> None:
+    """max_term comes first, and the start times are a counted list."""
+    row = struct.pack("<IHQI", 59670, 2, 1800, 0) + struct.pack("<I2Q", 2, 3600, 7200) + struct.pack("<I3I", 3, 0, 1, 2)
+    (record,) = parse_value_table(_pabr(struct.pack("<I", 1) + row), _TABLES[_CARRIAGE_SPAWN])
+    assert (record["max_term"], record["start_times"]) == (1800, [3600, 7200])
+    assert record["spawn_position_list"] == [0, 1, 2]
+
+
 def test_the_spawn_positions_count_up_from_zero() -> None:
     records = _records(_CARRIAGE_POSITION)
     assert [record["index"] for record in records] == list(range(len(records)))

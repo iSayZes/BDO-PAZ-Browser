@@ -7,7 +7,7 @@ from pathlib import Path
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
 
-from _common.html import Column, e, icon_cell, sort_keys, table
+from _common.html import Column, e, flag_cell, icon_cell, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.pa_text import pa_cell, pa_fields, pa_line_cell
 from _common.skill import skill_name_tagged
@@ -57,6 +57,10 @@ def _record_dict(record: SkillTypeRecord, labels: dict, tooltips: Mapping[int, d
         # 0, a normal skill, is None and an empty cell, so it sorts last.
         "awakening_type": record.awakening_type or None,
         "awakening_type_label": _label(labels["awakeningType"], record.awakening_type) if record.awakening_type else "",
+        "skill_flags": record.skill_flags,
+        "is_toggle": record.is_toggle,
+        "usable_weapon_types": list(record.usable_weapon_types),
+        "usable_weapons": ", ".join(_label(labels["usableWeapon"], value) for value in record.usable_weapon_types),
         "pattern_control": record.pattern_control,
         **_command_dict(record.pattern_control, tooltips),
     }
@@ -71,6 +75,8 @@ class SkillTypeHandler(PreviewHandler):
             Column(cols["name"], sort_key="name"),
             Column(cols["kind"], sort_key="kind"),
             Column(cols["awakeningType"], sort_key="awakening_type"),
+            Column(cols["usableWeapons"], sort_key="usable_weapons"),
+            Column(cols["toggle"], sort_key="is_toggle"),
             Column(cols["pcCommand"], sort_key="pc_command"),
             Column(cols["consoleCommand"], sort_key="console_command"),
         ]
@@ -116,6 +122,8 @@ class SkillTypeHandler(PreviewHandler):
                 pa_cell(r, "name"),
                 e(r["kind_label"]),
                 e(r["awakening_type_label"] or _EMPTY),
+                e(r["usable_weapons"] or _EMPTY),
+                flag_cell(r["is_toggle"]),
                 pa_line_cell(r, "pc_command"),
                 pa_line_cell(r, "console_command"),
             ]

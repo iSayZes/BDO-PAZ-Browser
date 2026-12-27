@@ -484,15 +484,15 @@ def test_every_block_opens_and_closes_with_its_packed_key(itemenchant_result: Ha
 
 def test_every_block_walks_to_its_name_and_icon(itemenchant_result: HandlerResult) -> None:
     """The counted lists lead to the Korean name and an icon path in every block, every level."""
-    from _dbss.itemenchant.layout_2 import read_block_strings
-    from _dbss.itemenchant.layouts import block_layout
+    from _dbss.itemenchant.class_list_block import BlockShape, read_block_strings
+    from _dbss.itemenchant.layouts import file_layout
     from _dbss.itemenchant.parser import base_rows, parse_itemenchantoffset_records
 
     source = itemenchant_result.source
     data = source.data
     rows = parse_itemenchantoffset_records(source.file(_OFFSET_FILE))
-    shape = block_layout(data, list(base_rows(rows))).shape
-    assert shape is not None
+    shape = file_layout(data, list(base_rows(rows))).shape
+    assert isinstance(shape, BlockShape)
     bad = []
     for row in rows:
         start = row["data_offset"]

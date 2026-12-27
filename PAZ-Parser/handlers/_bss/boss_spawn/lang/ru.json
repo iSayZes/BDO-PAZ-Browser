@@ -3,10 +3,12 @@
     "key": "Ключ",
     "boss": "Босс",
     "levels": "Уровни",
+    "scrollPieces": "Обрывки",
     "x": "X",
     "y": "Y",
     "z": "Z",
-    "range": "Радиус"
+    "range": "Радиус",
+    "grades": "Ранги"
   },
   "meta": {
     "count": "Боссов гильдии: {count}"

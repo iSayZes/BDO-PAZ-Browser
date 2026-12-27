@@ -29,6 +29,11 @@
     "canMix": "혼합 가능",
     "canMating": "교배 가능"
   },
+  "offsetColumns": {
+    "characterId": "캐릭터 ID",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
   "meta": {
     "count": "탑승물과 선박 {count}개"
   }

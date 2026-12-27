@@ -3,7 +3,8 @@
     "buffId": "ID du bonus",
     "icon": "Icône",
     "description": "Description",
-    "shown": "Affiché"
+    "shown": "Affiché",
+    "displayOrder": "Ordre d'affichage"
   },
   "values": {
     "yes": "Oui",

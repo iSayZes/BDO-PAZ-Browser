@@ -22,13 +22,14 @@ _ERROR_FIELD = "_error"
 _EMPTY = "-"
 
 
-def _skill_fields(skill_no: int, entry: SkillEntry | None) -> dict:
-    """The skill's name and, when the file has one, its skill entry's unknown fields."""
+def _skill_fields(skill_no: int, entry: SkillEntry | None, description_kr: str | None) -> dict:
+    """The skill's name and, when the file has one, its skill entry's fields and Korean description."""
     return {
         "skill_no": skill_no,
         **pa_fields("skill", skill_name_tagged(skill_no)),
-        "unknown_02": entry.unknown_02 if entry else None,
+        "skill_level": entry.skill_level if entry else None,
         "unknown_08": list(entry.unknown_08) if entry else None,
+        "description_kr": description_kr,
     }
 
 
@@ -45,12 +46,18 @@ def _records(parsed: InstanceDungeonSkills) -> list[dict]:
                     "class": class_name(skill_list.class_type),
                     "list_index": skill_list.list_index,
                     "skill_key": skill_key,
-                    **_skill_fields(skill_no, entries.get(skill_no)),
+                    **_skill_fields(skill_no, entries.get(skill_no), parsed.descriptions_kr.get(skill_no)),
                 }
             )
     listed = {record["skill_no"] for record in records}
     records.extend(
-        {"class_type": None, "class": None, "list_index": None, "skill_key": None, **_skill_fields(entry.skill_no, entry)}
+        {
+            "class_type": None,
+            "class": None,
+            "list_index": None,
+            "skill_key": None,
+            **_skill_fields(entry.skill_no, entry, parsed.descriptions_kr.get(entry.skill_no)),
+        }
         for entry in parsed.entries
         if entry.skill_no not in listed
     )

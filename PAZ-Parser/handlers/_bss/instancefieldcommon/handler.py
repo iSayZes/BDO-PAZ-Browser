@@ -26,6 +26,7 @@ class InstanceFieldCommonHandler(RowTableHandler):
             Column(labels["quest"], sort_key="quest"),
             Column(labels["questName"], sort_key="quest_name"),
             Column(labels["message"], sort_key="limited_quest_text_kr"),
+            Column(labels["camoDisabledTypes"], sort_key="camo_disabled_types"),
         ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
@@ -34,6 +35,7 @@ class InstanceFieldCommonHandler(RowTableHandler):
                 **record,
                 "quest": f"{record['limited_quest_group']}, {record['limited_quest_id']}",
                 "quest_name": quest_title(record["limited_quest_group"], record["limited_quest_id"]) or None,
+                "camo_disabled_types": ", ".join(map(str, record["camo_disable_instance_types"] or ())) or None,
             }
             for record in parse_instancefieldcommon_records(data)
         ]
@@ -46,4 +48,5 @@ class InstanceFieldCommonHandler(RowTableHandler):
             e(record["quest"]),
             e(record["quest_name"] or _EMPTY),
             e(record["limited_quest_text_kr"] or _EMPTY),
+            e(record["camo_disabled_types"] or _EMPTY),
         ]

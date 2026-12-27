@@ -1,6 +1,6 @@
 """audioinfo.bss preview handler: music and ambience per audio map colour, special states and radio channels.
 
-Layout 1 rows (client 1862 and older) have a sound bank and music number per
+Layout 1 to 5 rows (client 1862 and older) have a sound bank and music number per
 situation in place of the BGM states. The Bank:Music column shows them.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ from _common.lang import load_handler_strings
 from _common.row_table import RowTableHandler
 from _dbss.dyeingpalette.display import color_cell
 from .bgm_states import bgm_states_cell
-from .parser import FILE_NAME, SECTION_AREA, parse_audioinfo_records
+from .parser import FILE_NAME, SECTION_AREA, SITUATION_COUNT, parse_audioinfo_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -27,12 +27,16 @@ def _color_hex(color: int) -> str:
 
 
 def _music_text(record: dict) -> str | None:
-    """`bank:music` per situation of a Layout 1 area row, else None."""
+    """`bank:music` per situation of a sound bank row, with a dash for one its layout lacks. None for other rows."""
     if "bank_nos" not in record:
         return None
-    return _PAIR_SEPARATOR.join(
-        f"{bank}:{music}" for bank, music in zip(record["bank_nos"], record["music_indexes"], strict=True)
-    )
+    pairs = {
+        situation: f"{bank}:{music}"
+        for situation, bank, music in zip(
+            record["situations"], record["bank_nos"], record["music_indexes"], strict=True
+        )
+    }
+    return _PAIR_SEPARATOR.join(pairs.get(situation, _EMPTY) for situation in range(SITUATION_COUNT))
 
 
 def _with_display_fields(record: dict, section_names: Mapping[str, str]) -> dict:

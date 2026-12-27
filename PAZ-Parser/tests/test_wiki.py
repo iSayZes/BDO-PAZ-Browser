@@ -10,9 +10,11 @@ import pytest
 
 from wiki import build_site, render_site
 from wiki.client_index import NO_FILE_CODE, NO_LAYOUT_CODE, NOT_CHECKED_CODE, client_runs, start_client
-from wiki.format_list import game_totals
+from wiki.doc_source import read_doc
+from wiki.layout_view import layout_views
 from wiki.markdown_html import render_inline, render_markdown
 from format_docs import format_doc_paths
+from format_docs.client_files import ClientFiles, DocBytes, write_client_files
 from format_docs.versions import ClientCheck
 from wiki.timeline_model import LAYOUT, NO_FILE, NO_LAYOUT, UNDATED, TimelineLayout, build_timeline
 from wiki.type_html import type_html
@@ -166,8 +168,6 @@ def test_formats_js_counts_known_bytes_of_converted_docs_only(docs_dir: Path, tm
         "oq": 1, "ig": 0, "converted": True, "known": 8, "unknown": 4, "client": 0,
     }
     assert formats["other_dbss.html"]["converted"] is False
-    summary = (tmp_path / "site" / "formats.js").read_text(encoding="utf-8").splitlines()[1]
-    assert json.loads(summary.removeprefix("var SUMMARY = ").rstrip(";")) == {"documented": {"bss": 1, "dbss": 0}, "totals": {}}
     assert formats["other_dbss.html"]["desc"] == "Other rows."
 
 
@@ -242,12 +242,52 @@ def test_clients_js_holds_each_docs_result_per_client_and_the_bytes_of_its_layou
     marker = "<!-- versions:begin - written by the doc check from the PAZ folder; edits between the markers are overwritten -->"
     doc.write_text(CONVERTED_DOC.replace(f"{marker}\n\n<!-- versions:end -->", VERSIONS_BLOCK), encoding="utf-8")
 
+    tables = {3473: frozenset({"test.bss", "new.bss", "x.dbss"}), 1230: frozenset({"old.bss"})}
+    write_client_files(docs_dir / "client-files.json", ClientFiles(tables, {"test_bss.md": {3464: DocBytes(204, 200)}}))
+
     build_site(docs_dir, tmp_path / "site")
 
     script = (tmp_path / "site" / "clients.js").read_text(encoding="utf-8")
     clients = json.loads(script.removeprefix("var CLIENTS = ").rstrip().rstrip(";"))
     assert (clients["axis"], clients["start"]) == ([3473, 3464, 1230], 3473)
-    assert clients["docs"] == {"test_bss.html": {"runs": [[2, 1], [1, NO_FILE_CODE]], "sizes": {"1": [404, 400, 3473]}}}
+    assert clients["docs"] == {"test_bss.html": {
+        "runs": [[2, 1], [1, NO_FILE_CODE]], "sizes": {"1": [404, 400, 3473, True]}, "bytes": [[1], [1, 204, 200], [1]],
+    }}
+    assert clients["tables"] == [[[1, 2], [0, 1]], None, [[0, 1], [0, 0]]]
+
+
+EMPTY_LIST_DOC = """# `test.bss` Format
+
+## Layout 1
+
+### File Layout
+
+| Offset  | Type           | Field     | Notes |
+| ------- | -------------- | --------- | ----- |
+| `+0x00` | u32            | row_count |       |
+| `+0x04` | Row[row_count] | rows      |       |
+
+### Row (4 bytes)
+
+| Offset  | Type | Field      | Notes |
+| ------- | ---- | ---------- | ----- |
+| `+0x00` | u32  | unknown_00 |       |
+
+### `testoffset.bss`
+
+| Offset  | Type | Field | Notes |
+| ------- | ---- | ----- | ----- |
+| `+0x00` | u32  | count |       |
+"""
+
+
+def test_a_layout_has_an_unknown_field_only_through_the_files_that_use_it(tmp_path: Path) -> None:
+    path = tmp_path / "test_bss.md"
+    path.write_text(EMPTY_LIST_DOC, encoding="utf-8")
+    layout = layout_views(read_doc(path))[0]
+
+    assert layout.has_unknown_field(["test.bss"])
+    assert not layout.has_unknown_field(["testoffset.bss"])
 
 
 def test_client_runs_tell_no_layout_no_file_and_not_checked_apart() -> None:
@@ -335,16 +375,6 @@ def test_a_layout_with_no_checked_client_sits_between_the_layouts_numbered_aroun
 
     assert [(band.kind, band.layout) for band in model.bands] == [(LAYOUT, 3), (UNDATED, 2), (LAYOUT, 1)]
     assert (model.bands[1].left, model.bands[1].right) == (model.at[3473], model.at[1784])
-
-
-def test_game_totals_come_from_the_readme_supported_formats_lines() -> None:
-    readme = (
-        "- `.bss`: 83 of 402 files with a handler.\n"
-        "- `.dbss`: 162 of 374 files with a handler.\n"
-        "- Other formats: 31 with a handler.\n"
-    )
-
-    assert game_totals(readme) == {"bss": 402, "dbss": 374}
 
 
 def test_the_repo_wiki_has_a_page_for_every_doc_and_no_dead_page_links() -> None:

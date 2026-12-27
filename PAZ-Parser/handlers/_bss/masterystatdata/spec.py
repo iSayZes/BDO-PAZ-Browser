@@ -1,12 +1,11 @@
 """Row fields and table columns of the life skill mastery tables.
 
-Every row is an f32 mastery threshold followed by 4-byte fields; only the
-fields differ per file. Older clients store some fields as u16
-(`OlderRow`). Rates are stored with 1,000,000 = 100%. The gathering
-and processing tables hold one row group per type (`sub_types`). Field names
-come from the client Lua that reads each table (see
-docs/file-formats/bss/masterystatdata_bss.md); fields the Lua does not name are
-`unknown_<offset>` and stay out of the table.
+Every row is an f32 mastery threshold followed by the file's fields. Older
+clients store some fields as u16 (`OlderRow`). Rates are stored with
+1,000,000 = 100%. The gathering and processing tables hold one row group per
+type (`sub_types`). Field names come from the client Lua that reads each
+table, or from the sheet columns where no Lua reads the field (see
+docs/file-formats/bss/masterystatdata_bss.md).
 """
 
 from __future__ import annotations
@@ -66,13 +65,16 @@ LIVE_LAYOUT = 2
 @dataclass(frozen=True)
 class MasteryTable:
     file_name: str
-    # Fields after the f32 mastery at +0x00, in row order, each 4 bytes in
-    # the live row.
+    # Fields after the f32 mastery at +0x00, in row order.
     fields: tuple[str, ...]
     # Columns after the Mastery column.
     columns: tuple[ShownColumn, ...]
-    # Fields stored as f32; every other field is a u32.
+    # Fields stored as f32 or i64. Every other field is a u32.
     float_fields: frozenset[str] = frozenset()
+    i64_fields: frozenset[str] = frozenset()
+    # The names of a u32 list at the end of the row, whose length is the last
+    # of `fields`. A row that stores fewer values leaves the rest None.
+    counted_fields: tuple[str, ...] = ()
     # Extra record fields computed from the parsed row.
     derive: Callable[[dict], dict] | None = None
     # Group index -> type name, for files that hold one row group per type;
@@ -84,14 +86,18 @@ class MasteryTable:
     live_clients: tuple[ClientRange, ...] = ()
 
     def _row(self, u16_fields: frozenset[str]) -> struct.Struct:
-        codes = "".join(
-            "f" if name in self.float_fields else "H" if name in u16_fields else "I" for name in self.fields
-        )
-        return struct.Struct("<f" + codes)
+        return struct.Struct("<f" + "".join(self._code(name, u16_fields) for name in self.fields))
+
+    def _code(self, name: str, u16_fields: frozenset[str]) -> str:
+        if name in self.float_fields:
+            return "f"
+        if name in self.i64_fields:
+            return "q"
+        return "H" if name in u16_fields else "I"
 
     @property
     def row(self) -> struct.Struct:
-        """The live row."""
+        """The live row, up to the counted list."""
         return self._row(frozenset())
 
     @property
@@ -127,17 +133,18 @@ COOKING = MasteryTable(
     ),
 )
 
+# hunting_rate is the sheet's AddDropCountRate_0, the only pair field that is not 0 from client 911 on.
 HUNTING = MasteryTable(
     file_name="huntingstatdata.bss",
     fields=(
-        "unknown_04",
+        "add_drop_rate_0",
         "hunting_rate",
-        "unknown_0c",
-        "unknown_10",
-        "unknown_14",
-        "unknown_18",
-        "unknown_1c",
-        "unknown_20",
+        "add_drop_rate_1",
+        "add_drop_count_rate_1",
+        "add_drop_rate_2",
+        "add_drop_count_rate_2",
+        "add_drop_rate_3",
+        "add_drop_count_rate_3",
     ),
     columns=(ShownColumn("hunting_rate", "butcheringRate"),),
 )
@@ -147,11 +154,11 @@ ALCHEMY = MasteryTable(
     fields=(
         "basic_max_drop_rate",
         "add_royal_trade_bonus",
-        "unknown_0c",
+        "event_drop_key_1",
         "event_drop_rate_0",
-        "unknown_14",
+        "event_drop_key_2",
         "event_drop_rate_1",
-        "unknown_1c",
+        "event_drop_key_3",
         "event_drop_rate_2",
         "event_drop_rate",
     ),
@@ -163,18 +170,25 @@ ALCHEMY = MasteryTable(
         ShownColumn("add_royal_trade_bonus", "imperialProfit"),
     ),
     derive=extra_item_rates,
-    # Client 2726 widened the three item keys from u16 to u32.
-    older_rows=(OlderRow(1, frozenset({"unknown_0c", "unknown_14", "unknown_1c"}), (ClientRange(1338, 2717),)),),
+    # Client 2726 widened the three keys from u16 to u32.
+    older_rows=(
+        OlderRow(
+            1, frozenset({"event_drop_key_1", "event_drop_key_2", "event_drop_key_3"}), (ClientRange(946, 2717),),
+        ),
+    ),
     live_clients=(ClientRange(2726),),
 )
 
-# The eight values from +0x0C follow CppEnums.ServantStatType; the Lua reads
-# the first four (getVariedStatByIndex 0 to 3), no UI shows the cannon four.
+# The counted values follow CppEnums.ServantStatType. The Lua reads the first
+# four (getVariedStatByIndex 0 to 3), no UI shows the cannon four, and clients
+# before 1338 do not store them.
 SAIL = MasteryTable(
     file_name="sailstatdata.bss",
     fields=(
-        "unknown_04",
-        "unknown_08",
+        "add_pv",
+        "value_count",
+    ),
+    counted_fields=(
         "acceleration",
         "max_move_speed",
         "cornering_speed",
@@ -190,7 +204,7 @@ SAIL = MasteryTable(
         ShownColumn("cornering_speed", "turn"),
         ShownColumn("brake_speed", "brake"),
     ),
-    float_fields=frozenset({"unknown_04"}),
+    float_fields=frozenset({"add_pv"}),
 )
 
 # Columns in tooltip order (rate1 to rate3), which differs from row order.
@@ -215,8 +229,8 @@ GATHERING = MasteryTable(
         "add_drop_count_rate_1",
         "add_drop_rate_2",
         "add_drop_count_rate_2",
-        "unknown_1c",
-        "unknown_20",
+        "add_drop_rate_3",
+        "add_drop_count_rate_3",
     ),
     columns=(
         ShownColumn("add_drop_rate_0", "basicDropRate"),
@@ -233,8 +247,12 @@ GATHERING = MasteryTable(
 # number of mass processing batches.
 PROCESSING = MasteryTable(
     file_name="manufacturingstat.bss",
-    fields=("unknown_04", "count_rate", "unknown_0c"),
-    columns=(ShownColumn("count_rate", "massProcessBatches", CellFormat.COUNT),),
+    fields=("reduction_time_rate", "count_rate"),
+    i64_fields=frozenset({"count_rate"}),
+    columns=(
+        ShownColumn("count_rate", "massProcessBatches", CellFormat.COUNT),
+        ShownColumn("reduction_time_rate", "timeReduction"),
+    ),
     sub_types=PROCESSING_TYPES,
 )
 

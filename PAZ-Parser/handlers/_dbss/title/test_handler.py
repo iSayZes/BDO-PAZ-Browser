@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -18,7 +19,8 @@ from tests.framework import (
     run_case,
 )
 
-from .handler import _category_label, _title_cell
+from .handler import _category_label, _expiration_text, _title_cell
+from .parser import LAYOUTS, TitleLayout, extract_title_records
 
 
 def _title_record(record: dict) -> dict:
@@ -150,8 +152,36 @@ def test_requirement_label_keeps_its_colour(title_result: HandlerResult) -> None
     assert html.startswith('<span class="pa-color" style="color: rgba(')
     assert "PAColor" not in html
 
+
 def test_styled_title_counts_as_special(title_result: HandlerResult) -> None:
     """MASTER WARRIOR names itself in tags, so the Special column marks it."""
     record = next(r for r in title_result.records if r["Title"] == "MASTER WARRIOR")
 
     assert record["Special"] is True
+
+
+@pytest.mark.parametrize(
+    ("seconds", "text"),
+    [(0, None), (7_200, "2h"), (2_592_000, "30d")],
+)
+def test_an_expiration_shows_days_or_hours(seconds: int, text: str | None) -> None:
+    assert _expiration_text(seconds) == text
+
+
+def _str(text: str, encoding: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode(encoding)
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout_{layout.number}")
+def test_a_layout_reads_the_expirations_and_the_colour(layout: TitleLayout) -> None:
+    record = b"".join((
+        struct.pack("<III", 1, 7, 44),
+        _str("칭호", "utf-16-le"), _str("조건", "utf-16-le"),
+        struct.pack("<II20xqq", 0, 3, 7_200, 1 << 33),
+        _str("", "ascii"), _str("FFFF7124", "ascii"),
+        struct.pack("<I", 0xFFFF7124), bytes(layout.end_size),
+    ))
+    (title,) = extract_title_records(struct.pack("<I", 1) + record, {44: (4, len(record))})
+
+    assert (title["category_id"], title["title_color_argb"]) == (3, "0xFFFF7124")
+    assert (title["acquired_expiration_date"], title["apply_expiration_date"]) == (7_200, 1 << 33)

@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.case_input import CaseInput
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
@@ -22,7 +23,9 @@ from tests.framework import (
 from _common.binary import u32
 from .parser import (
     FILE_NAME,
+    LAYOUTS,
     OFFSET_FILE,
+    RowLayout,
     parse_specialemployeeinfostaticstatus_records,
     parse_specialemployeeinfostaticstatusoffset_rows,
 )
@@ -49,12 +52,12 @@ CASE = HandlerCase(
     companion_files={OFFSET_FILE: OFFSET_FILE},
     loc_file="languagedata_en.loc",
     uses_loc=True,
-    loc_fields=["character_name"],
+    loc_fields=["character_name", "employ_success_word", "employ_fail_word"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
         SchemaTest(required_keys=[
             "category", "type", "character_key", "need_item_key", "need_item_count", "employ_success_rate",
-            "employ_success_word_kr", "employ_fail_word_kr", "unknown_employ_fail_word_kr_00",
+            "employ_success_word_kr", "employ_fail_word_kr", "text_no", "employ_success_word", "employ_fail_word",
             "character_name", "need_item",
         ]),
         DeclaredCountTest(declared=_offset_rows),
@@ -63,7 +66,7 @@ CASE = HandlerCase(
             value=_ARKAHN_TYPE,
             expected={"character_key": _ARKAHN, "need_item_key": _OLD_COMPASS},
         ),
-        UserLanguageTest(fields=["character_name"]),
+        UserLanguageTest(fields=["character_name", "employ_success_word"]),
     ],
 )
 
@@ -121,10 +124,25 @@ def test_offset_rows_point_at_their_rows() -> None:
     assert sum(row.size for row in rows) + group_count * _COUNT_SIZE == len(data)
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
-def test_both_key_widths_read_the_same_row(key: str) -> None:
+def test_lines_fall_back_to_the_korean_ones() -> None:
+    """Without LOC the two lines are the inline Korean text."""
+    records = run_case(replace(CASE, tests=[], loc_file=None, uses_loc=False)).records
+    assert records
+    for record in records:
+        assert record["employ_success_word"] == record["employ_success_word_kr"].strip()
+        assert record["employ_fail_word"] == record["employ_fail_word_kr"].strip()
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_every_layout_reads_the_same_row(layout: RowLayout) -> None:
     texts = struct.pack("<Q", 1) + "a".encode("utf-16-le") + struct.pack("<Q", 1) + "b".encode("utf-16-le")
-    row = struct.pack(f"<BH{key}IQI", 0, _ARKAHN_TYPE, _ARKAHN, _OLD_COMPASS, 1, 1_000_000) + texts + bytes(4)
-    (record,) = parse_specialemployeeinfostaticstatus_records(struct.pack("<I", 1) + row)
+    row = layout.head.pack(0, _ARKAHN_TYPE, _ARKAHN, _OLD_COMPASS, 1, 1_000_000) + texts
+    row += struct.pack("<I", 7) if layout.has_text_no else b""
+    group_count = struct.pack("<I", 1) if layout.has_group_count else b""
+    set_handler_client(layout.clients[0].first)
+
+    (record,) = parse_specialemployeeinfostaticstatus_records(group_count + struct.pack("<I", 1) + row)
+
     assert (record["type"], record["character_key"], record["need_item_key"]) == (_ARKAHN_TYPE, _ARKAHN, _OLD_COMPASS)
     assert (record["employ_success_word_kr"], record["employ_fail_word_kr"]) == ("a", "b")
+    assert record["text_no"] == (7 if layout.has_text_no else None)

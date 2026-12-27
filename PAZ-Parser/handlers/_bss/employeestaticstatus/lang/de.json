@@ -15,17 +15,17 @@
     "focus": "Fokus",
     "force": "Kraft",
     "vision": "Sehkraft",
-    "maxCondition": "Kondition",
+    "loyalism": "Kondition",
     "appetite": "Vorliebe",
     "cabinCost": "Benötigte Kajüte",
     "weight": "Gewicht",
     "firstMateSkill": "Talent (Erster Offizier)"
   },
-  "jobs": {
+  "categories": {
     "sailor": "Seefahrer",
     "firstMate": "Erster Offizier"
   },
   "meta": {
-    "count": "{count} Zeilen · {employees} Seefahrer"
+    "count": "{count} Zeilen · {employees} Seefahrer · bis zu {slots} zusätzliche Seefahrerplätze"
   }
 }

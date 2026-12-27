@@ -85,13 +85,13 @@ _BATCH_SUMMON = with_narrow_keys(
 )
 
 _IS_EXPIRED_IN_OFFLINE = ValueField("is_expired_in_offline", "B", "isExpiredInOffline")
-# Layout 1 has a u16 key and a u16 after the rows (reusegroup_bss.md).
+# Layout 1 has a u16 key and the highest key after the rows (reusegroup_bss.md).
 _REUSE_GROUP_LAYOUT_1 = ValueTable(
     "reusegroup.bss",
     (ValueField("reuse_group", "H", "reuseGroup"), _IS_EXPIRED_IN_OFFLINE),
     RowCount.COUNTED,
     count_key="reuseGroups",
-    tail=(ValueField("unknown_after_rows", "H"),),
+    tail=(ValueField("max_reuse_group", "H"),),
     clients=(ClientRange(1187, 3235),),
 )
 _REUSE_GROUP = replace(

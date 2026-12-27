@@ -13,11 +13,8 @@ from _common.node import node_name
 from _common.production_items import production_item_fields, production_luck_item_fields
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, size_column
 from _common.work_ani_type import WORK_ANI_TYPE_NAMES
-from .parser import (
-    WORKER_SPECIES_NAMES,
-    parse_offset_records,
-    parse_plantzone_records,
-)
+from _common.worker import worker_species_label, worker_species_text
+from .parser import parse_offset_records, parse_plantzone_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -46,6 +43,7 @@ class PlantZoneHandler(PreviewHandler):
             Column(cols["workAnimation"], sort_key="work_animation"),
             Column(cols["productionKey"], "num", sort_key="production_key"),
             # List columns: they would only sort by their string form.
+            Column(worker_species_label(self.lang)),
             Column(cols["producedItems"]),
             Column(cols["luckItems"]),
         ]
@@ -74,11 +72,8 @@ class PlantZoneHandler(PreviewHandler):
                 **production_luck_item_fields(record["production_key"]),
                 "node_name": node_name(record["record_id"]),
                 "work_animation": enum_name(WORK_ANI_TYPE_NAMES, record["work_ani_type"]),
-                # Not shown: the list is not a worker lock and its use is
-                # unknown. Kept for search and export. Layout 1 has no list.
-                "worker_species_text": ", ".join(
-                    enum_name(WORKER_SPECIES_NAMES, species) for species in record["worker_species"] or ()
-                ),
+                # Not a worker lock (plantzone_dbss.md). Layout 1 has no list.
+                "worker_species_text": worker_species_text(self.lang, record["worker_species"] or ()),
             }
             for record in parse_plantzone_records(data, offset_raw)
         ]
@@ -102,6 +97,7 @@ class PlantZoneHandler(PreviewHandler):
                 e(r["node_name"] or _EMPTY),
                 e(r["work_animation"]),
                 e(r["production_key"]),
+                e(r["worker_species_text"] or _EMPTY),
                 item_key_list_cell(r["item_keys"] or [], _LIST_PREVIEW_ITEMS) or _EMPTY,
                 item_key_list_cell(r["luck_item_keys"] or [], _LIST_PREVIEW_ITEMS) or _EMPTY,
             ]

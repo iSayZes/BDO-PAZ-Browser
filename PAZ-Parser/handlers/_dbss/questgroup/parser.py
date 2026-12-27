@@ -68,7 +68,7 @@ def parse_questgroup_records(data: bytes) -> list[QuestGroupRecord]:
             )
             offset += 4
 
-        unknown_end = _u32(data, offset)
+        text_no = _u32(data, offset)
         offset += 4
 
         records.append(
@@ -80,7 +80,7 @@ def parse_questgroup_records(data: bytes) -> list[QuestGroupRecord]:
                 name_kr=name_kr,
                 quest_count=quest_count,
                 quests=quests,
-                unknown_end=unknown_end,
+                text_no=text_no,
             )
         )
 

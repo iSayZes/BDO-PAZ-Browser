@@ -2,6 +2,7 @@
   "columns": {
     "manorId": "ID особняка",
     "manor": "Особняк",
+    "floor": "Этаж",
     "part": "Часть",
     "icon": "Значок"
   },

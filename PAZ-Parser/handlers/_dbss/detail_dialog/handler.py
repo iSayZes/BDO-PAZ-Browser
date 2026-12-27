@@ -58,14 +58,16 @@ def _record_dict(record: DialogRecord, has_loc: bool) -> dict:
         "key": record.key,
         "character_id": record.character_id,
         "dialog_index": record.dialog_index,
-        # LOC first; the internal name stands in without it, then the Korean
+        # LOC first; the main scene, often the NPC's name, stands in without it, then the Korean
         # characterstatic.dbss name for the dialogs without one.
         "character": (
             character_loc_name(record.character_id)
-            or record.internal_name
+            or record.main_scene
             or character_name_kr(record.character_id)
         ),
-        "internal_name": record.internal_name,
+        "main_scene": record.main_scene,
+        "func_scene": record.func_scene,
+        "default_voice": list(record.default_voice),
         # User language first, the Korean source as fallback.
         **pa_fields(
             "greeting",

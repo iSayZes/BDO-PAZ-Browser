@@ -11,7 +11,9 @@
     "towns": "Pueblos",
     "spawnPositions": "Puntos de aparición",
     "hireItem": "Objeto de contratación",
-    "respawn": "Reaparición",
+    "successRate": "Prob. éxito",
+    "spawnRate": "Probabilidad de aparición",
+    "disappearsAfter": "Desaparece tras",
     "acceptText": "Frase de aceptación",
     "refuseText": "Frase de rechazo"
   },

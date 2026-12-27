@@ -23,15 +23,15 @@ from _common.pabr_strings import fixed_row_offsets, read_string_table, string_at
 FILE_NAME = "buffsimply.bss"
 
 
-# After buff_id: u8 need_equip_type | 2x | u8 unknown_07 | u8 unknown_08
-# | u8 unknown_09 | x | u8 need_equip_slot | u8 unknown_0c | u32 effect_name_ref
+# After buff_id: u8 need_equip_type | u8 is_weapon | u8 is_sub_weapon
+# | u8 is_extractable | u8 is_use_avatar_mesh | u8 range_type | u8 is_two_handed
+# | u8 equip_slot | u8 enchant_fail_type | u32 effect_name_ref
 # | u8 is_debuff | u32 unknown_12_ref | u8 remove_on_dead | u8 is_shown
-# | u32 unknown_18 | u32 icon_ref
-# The bytes from need_equip_type to unknown_0c copy the buff.dbss
-# `_needEquipType`, an itemenchant.dbss equip type; 46 (47 from client 3561 on)
-# is the `equip_slot` of no slot. unknown_12_ref is a string-table index like icon_ref (the client
+# | u32 display_order | u32 icon_ref
+# The eight bytes after need_equip_type follow from it (itemenchant_dbss.md,
+# Equip Type Bytes); 46 (47 from client 3561 on) is the `equip_slot` of no slot. unknown_12_ref is a string-table index like icon_ref (the client
 # 1784 reader reads both with its 8-bit string reader).
-_AFTER_BUFF_ID = "B2xBBBxBBIBIBBII"
+_AFTER_BUFF_ID = "BBBBBBBBBIBIBBII"
 
 
 @dataclass(frozen=True)
@@ -73,9 +73,9 @@ def parse_buffsimply_records(data: bytes) -> list[dict]:
     records: list[dict] = []
     for offset in offsets:
         (
-            buff_id, need_equip_type, unknown_07, unknown_08, unknown_09,
-            need_equip_slot, unknown_0c, effect_name_ref, is_debuff, unknown_12_ref,
-            remove_on_dead, is_shown, unknown_18, icon_ref,
+            buff_id, need_equip_type, is_weapon, is_sub_weapon, is_extractable, is_use_avatar_mesh,
+            range_type, is_two_handed, equip_slot, enchant_fail_type, effect_name_ref, is_debuff,
+            unknown_12_ref, remove_on_dead, is_shown, display_order, icon_ref,
         ) = layout.row.unpack_from(data, offset)
         records.append({
             "buff_id": buff_id,
@@ -85,13 +85,17 @@ def parse_buffsimply_records(data: bytes) -> list[dict]:
             "remove_on_dead": bool(remove_on_dead),
             "effect_name": string_at(strings, effect_name_ref),
             "need_equip_type": need_equip_type,
-            "need_equip_slot": need_equip_slot,
-            "unknown_07": unknown_07,
-            "unknown_08": unknown_08,
-            "unknown_09": unknown_09,
-            "unknown_0c": unknown_0c,
+            "is_weapon": bool(is_weapon),
+            "is_sub_weapon": bool(is_sub_weapon),
+            "is_extractable": bool(is_extractable),
+            "is_use_avatar_mesh": bool(is_use_avatar_mesh),
+            "range_type": range_type,
+            "is_two_handed": bool(is_two_handed),
+            "equip_slot": equip_slot,
+            "enchant_fail_type": enchant_fail_type,
             "unknown_12": string_at(strings, unknown_12_ref),
-            "unknown_18": unknown_18,
+            # 0 buff, 1 debuff, 2 character buff.
+            "display_order": display_order,
         })
     return records
 

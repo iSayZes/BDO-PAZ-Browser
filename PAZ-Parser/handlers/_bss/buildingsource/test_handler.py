@@ -28,7 +28,7 @@ _MAX_WORK_ANI_TYPE = NO_WORK_ANI_TYPE
 _COMMAND_POST = 56006
 _FIELD_HQ = 56073
 _POLISHED_STONE = 4068
-_EMPTY_REST = (0, 0)
+_CHARACTER = 60123
 
 
 CASE = HandlerCase(
@@ -42,10 +42,10 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(
             required_keys=[
-                "item_key", "item_key_dup", "unknown_08", "build_time", "work_ani_type",
+                "source_character_key", "item_key", "item_key_dup", "character_key", "build_time", "work_ani_type",
                 "repair_item_keys_count", "repair_item_keys", "repair_item_counts_count",
                 "repair_item_counts", "repair_time", "repair_percents_count", "repair_percents",
-                "unknown_repair_percents_00", "name", "work_ani_type_name", "repair_items",
+                "source_items", "name", "work_ani_type_name", "repair_items",
             ]
         ),
         DeclaredCountTest(declared=header_count(offset=COUNT_OFFSET)),
@@ -56,23 +56,32 @@ CASE = HandlerCase(
 )
 
 
-def _row(key: int, items: list[tuple[int, int, int]], rest: tuple[int, int] = _EMPTY_REST, unknown_08_code: str = "I") -> bytes:
-    unknown_08, tail = rest
+def _row(
+    key: int,
+    items: list[tuple[int, int, int]],
+    character_key: int = 0,
+    source_items: tuple[tuple[int, int], ...] = (),
+    key_code: str = "I",
+) -> bytes:
     keys = [item[0] for item in items]
     counts = [item[1] for item in items]
     percents = [item[2] for item in items]
     return (
-        struct.pack(f"<II{unknown_08_code}IB", key, key, unknown_08, 50000, 5)
+        struct.pack(f"<II{key_code}IB", key, key, character_key, 50000, 5)
         + struct.pack(f"<Q{len(keys)}I", len(keys), *keys)
         + struct.pack(f"<Q{len(counts)}q", len(counts), *counts)
         + struct.pack("<Q", 40000)
         + struct.pack(f"<Q{len(percents)}I", len(percents), *percents)
-        + struct.pack("<I", tail)
+        + struct.pack("<I", len(source_items))
+        + b"".join(struct.pack("<Ii", *item) for item in source_items)
     )
 
 
-def _table(rows: list[bytes], after_rows: int = 0, extra: bytes = b"") -> bytes:
-    body = b"PABR" + struct.pack("<I", len(rows)) + b"".join(rows) + struct.pack("<I", after_rows) + extra
+def _table(rows: list[bytes], character_rows: tuple[bytes, ...] = (), extra: bytes = b"") -> bytes:
+    body = (
+        b"PABR" + struct.pack("<I", len(rows)) + b"".join(rows)
+        + struct.pack("<I", len(character_rows)) + b"".join(character_rows) + extra
+    )
     return body + struct.pack("<III", 0, len(body), 0)
 
 
@@ -102,11 +111,11 @@ def test_repair_lists_run_in_step(source_result: HandlerResult) -> None:
         assert r["repair_item_keys_count"] == r["repair_item_counts_count"] == r["repair_percents_count"]
 
 
-@pytest.mark.parametrize("unknown_08_code", ["I", "H"], ids=["layout 2", "layout 1"])
-def test_a_small_table_reads_back(unknown_08_code: str) -> None:
+@pytest.mark.parametrize("key_code", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_a_small_table_reads_back(key_code: str) -> None:
     data = _table([
-        _row(_COMMAND_POST, [(8184, 1, 7500), (4901, 5, 5000)], unknown_08_code=unknown_08_code),
-        _row(_FIELD_HQ, [], rest=(3, 7), unknown_08_code=unknown_08_code),
+        _row(_COMMAND_POST, [(8184, 1, 7500), (4901, 5, 5000)], key_code=key_code),
+        _row(_FIELD_HQ, [], _CHARACTER, ((_POLISHED_STONE, 7),), key_code),
     ])
     records = parse_buildingsource_records(data)
     assert [r["item_key"] for r in records] == [_COMMAND_POST, _FIELD_HQ]
@@ -115,7 +124,8 @@ def test_a_small_table_reads_back(unknown_08_code: str) -> None:
     assert records[0]["repair_percents"] == [7500, 5000]
     assert records[0]["repair_time"] == 40000
     assert records[1]["repair_item_keys_count"] == 0
-    assert (records[1]["unknown_08"], records[1]["unknown_repair_percents_00"]) == (3, 7)
+    assert records[1]["character_key"] == _CHARACTER
+    assert records[1]["source_items"] == [{"item_key": _POLISHED_STONE, "count": 7}]
 
 
 def test_a_cut_row_raises() -> None:
@@ -129,9 +139,12 @@ def test_bytes_before_the_string_table_raise() -> None:
         parse_buildingsource_records(_table([_row(_COMMAND_POST, [])], extra=b"\x00"))
 
 
-def test_a_nonzero_after_rows_raises() -> None:
-    with pytest.raises(ValueError):
-        parse_buildingsource_records(_table([_row(_COMMAND_POST, [])], after_rows=1))
+@pytest.mark.parametrize("key_code", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_rows_keyed_by_a_character_follow_the_item_rows(key_code: str) -> None:
+    character_row = struct.pack(f"<{key_code}", _CHARACTER) + _row(0, [(_POLISHED_STONE, 1, 10000)], key_code=key_code)
+    records = parse_buildingsource_records(_table([_row(_COMMAND_POST, [], key_code=key_code)], (character_row,)))
+    assert [(r["source_character_key"], r["item_key"]) for r in records] == [(None, _COMMAND_POST), (_CHARACTER, 0)]
+    assert records[1]["repair_item_keys"] == [_POLISHED_STONE]
 
 
 def test_a_list_count_past_the_rows_raises() -> None:

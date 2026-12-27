@@ -14,5 +14,17 @@
     "3": "Oasis d'Ibellab",
     "99": "Marchandises communes",
     "tooltip": "* Nommé d'après les PNJ marchands et les marchandises qui portent ce code ; le client ne le nomme pas"
+  },
+  "workerSpecies": {
+    "label": "Race de l'ouvrier",
+    "0": "Gobelin",
+    "1": "Humain",
+    "2": "Géant",
+    "3": "Papu",
+    "4": "Fadus",
+    "5": "Nain",
+    "6": "Dokkebi",
+    "7": "Dolswe",
+    "8": "Tortue"
   }
 }

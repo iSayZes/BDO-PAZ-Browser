@@ -1,10 +1,11 @@
 """Checks that tell a `gameoption.bss` read with the right layout from a shifted one.
 
 Nothing in the file names its layout, and a wrong one can walk to its end: the
-live layout reads every client from 805 to 2970 without an error. A shifted
+live runs up to `ItemMarket` read every client from 805 to 2970 without an error. A shifted
 read shows in the values instead: a needed field is 0, a flag is neither 0 nor
-1, or a float has a size no option value has. No file of the 415 test clients
-from 805 to 3537 passes these checks under two layouts.
+1, or a float has a size no option value has. The layouts that cover the whole
+record also have to end at the string table (`parser.py`). Each test client
+from 1474 to 3561 passes under one full layout at most.
 """
 
 from __future__ import annotations
@@ -13,8 +14,8 @@ from collections.abc import Sequence
 from typing import Protocol
 
 
-# The first block of every head is zero bytes; a head read from a newer, longer
-# block would swallow the field after it.
+# The first block of the newer heads is zero bytes. An older, shorter block read
+# with it would swallow the field after it.
 _ZERO_BLOCK = "unknown_04"
 # Fields that hold a value on every client the layouts cover.
 _NEVER_ZERO = frozenset({

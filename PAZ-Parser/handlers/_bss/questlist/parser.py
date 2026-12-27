@@ -28,7 +28,7 @@ _GROUP_HEADER = struct.Struct("<HIBI")
 # u16 quest_chain_id | u16 quest_id | u32 condition_index | u32 hide_conditions_index
 # | u32 visible_conditions_index | u8 is_sub_quest
 _ROW = struct.Struct("<HHIIIB")
-# u32 event_start_index | u32 event_end_index | u32 zero
+# u32 event_start_index | u32 event_end_index | u32 text_no (0, skipped)
 _GROUP_TRAILER = struct.Struct("<II4x")
 
 # Event times are stored without zero padding (`2018-10-3 10:00`).

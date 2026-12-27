@@ -47,6 +47,7 @@ export const folderMethods = {
     }
     this._loadTreeRoot();
     this._resetMapView();
+    this._resetKnowledgeView();
     this.checkLocWarning();
   },
 };

@@ -54,7 +54,7 @@ CASE = HandlerCase(
                 "discover_function",
                 "discover_conditions",
                 "discover_dialogs_kr",
-                "unknown_discover_dialogs_kr_00",
+                "text_no",
                 "npc_name",
                 "knowledge_key",
                 "knowledge_name",
@@ -65,7 +65,7 @@ CASE = HandlerCase(
         ),
         DeclaredCountTest(declared=header_count(offset=0)),
         TargetTest(col="npc_key", value=_LILLIA, expected={"discover_cutscene": _LILLIA_CUTSCENE}),
-        RangeTest(col="unknown_discover_dialogs_kr_00", min_val=0, max_val=0),
+        RangeTest(col="text_no", min_val=0, max_val=0),
         UserLanguageTest(fields=["npc_name", "knowledge_name", "covered_dialog", "discover_dialog", "discover_dialogs"]),
     ],
 )
@@ -161,7 +161,7 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes(key: str) -> None
             "discover_function": "Pushknowledge(388,0)",
             "discover_conditions": lines[0],
             "discover_dialogs_kr": lines[1],
-            "unknown_discover_dialogs_kr_00": 0,
+            "text_no": 0,
         }
     ]
     assert len(lines[0]) == DIALOG_LINE_COUNT

@@ -3,23 +3,23 @@
     PABR | u32 count | count x 9-byte row | u32 0 (empty string table)
     | u32 string_table_start | u32 0
 
-A row is the region map colour and a copy, each 3 bytes and a zero byte, and the
+A row is the region map colour and a copy, each a u32 `0x00rrggbb`, and the
 `__eEdaniaRegion` value at +0x08. Full layout in docs/file-formats/bss/edaniaregioninfo_bss.md.
 """
 
 from __future__ import annotations
 
 from _common.binary import u8, u32
-from _common.pabr_strings import fixed_row_offsets, string_table_start
+from _bss.pabr_values.names import rgb_text
+from _common.pabr_strings import fixed_row_offsets
 
 
 ROW_SIZE = 9
 
 # Row field offsets.
 _MAP_COLOR = 0x00
-_UNKNOWN_04 = 0x04
+_MAP_COLOR_DUP = 0x04
 _EDANIA_REGION = 0x08
-_RGB_SIZE = 3
 
 # The __eEdaniaRegion names in value order, without the prefix. The client Lua
 # lists them in this order and loops 0..Zephyros for the first Edana group and
@@ -31,16 +31,11 @@ EDANIA_REGION_NAMES: tuple[str, ...] = (
 )
 
 
-def _rgb_hex(data: bytes, offset: int) -> str:
-    """Three bytes stored blue, green, red as `rrggbb`, the way regioninfo.bss reads its colour."""
-    return data[offset : offset + _RGB_SIZE][::-1].hex()
-
-
 def _parse_row(data: bytes, pos: int) -> dict:
     return {
         "edania_region": u8(data, pos + _EDANIA_REGION),
-        "map_color": _rgb_hex(data, pos + _MAP_COLOR),
-        "unknown_04": _rgb_hex(data, pos + _UNKNOWN_04),
+        "map_color": rgb_text(u32(data, pos + _MAP_COLOR)),
+        "map_color_dup": rgb_text(u32(data, pos + _MAP_COLOR_DUP)),
     }
 
 

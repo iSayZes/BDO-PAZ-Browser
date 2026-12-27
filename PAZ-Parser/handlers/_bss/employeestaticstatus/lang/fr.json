@@ -15,17 +15,17 @@
     "focus": "Concentration",
     "force": "Force",
     "vision": "Vision",
-    "maxCondition": "Santé",
+    "loyalism": "Santé",
     "appetite": "Préférence",
     "cabinCost": "Coût de la cabine",
     "weight": "Poids",
     "firstMateSkill": "Compétence (Second)"
   },
-  "jobs": {
+  "categories": {
     "sailor": "Marin",
     "firstMate": "Second"
   },
   "meta": {
-    "count": "{count} lignes · {employees} marins"
+    "count": "{count} lignes · {employees} marins · jusqu'à {slots} emplacements de marins ajoutés"
   }
 }

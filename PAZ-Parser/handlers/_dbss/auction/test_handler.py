@@ -52,8 +52,8 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "auction_no", "auction_type", "auction_type_name", "start_tick_count",
-            "interval_tick_count", "desc_kr", "unknown_desc_kr_01", "houses", "items",
-            "unknown_items_00",
+            "interval_tick_count", "desc_kr", "workers", "houses", "items",
+            "text_no",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
         DeclaredCountTest(declared=header_count(offset=_OFFSET_COUNT_AT, companion=OFFSET_FILE)),
@@ -153,7 +153,7 @@ def _row(
     return body + struct.pack("<I", 0)
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 4", "layout 3"])
 def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes(key: str) -> None:
     data = struct.pack("<I", 1) + _row(7, "빌라", [(_KUNID_VILLA, 1000)], [(320009, 5, "리베", "설명")], key)
     (record,) = parse_auction_records(data)
@@ -162,7 +162,7 @@ def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes(key: s
     assert record["houses"] == [{"character_key": _KUNID_VILLA, "lower_price": 1000}]
     assert record["items"] == [{
         "item_key": 320009, "price": 5, "exhibitor_kr": "리베", "description_kr": "설명",
-        "unknown_description_kr_00": 0,
+        "text_no": 0,
     }]
     with pytest.raises(ValueError):
         parse_auction_records(data + b"\x00")
@@ -170,15 +170,36 @@ def test_parser_reads_houses_and_items_and_rejects_extra_or_missing_bytes(key: s
         parse_auction_records(data[:-1])
 
 
-def test_layout_1_reads_the_territory_trade_good() -> None:
+def test_layout_2_reads_the_territory_trade_good() -> None:
     row = _row(109, "", [], [])
-    # Layout 1 holds territory_key and territory_lower_price after auction_type.
+    # Layout 2 holds territory_key and territory_lower_price after auction_type.
     type_end = struct.calcsize("<HQQQ") + 1
-    layout_1_row = row[:type_end] + struct.pack("<hq", 0, 10000) + row[type_end:]
+    layout_2_row = row[:type_end] + struct.pack("<hq", 0, 10000) + row[type_end:]
 
-    (record,) = parse_auction_records(struct.pack("<I", 1) + layout_1_row)
+    (record,) = parse_auction_records(struct.pack("<I", 1) + layout_2_row)
 
     assert (record["auction_no"], record["territory_key"], record["territory_lower_price"]) == (109, 0, 10000)
+    assert record["houses"] == [] and record["items"] == []
+
+
+def test_layout_1_has_no_text_no() -> None:
+    set_handler_client(1267)
+    row = struct.pack("<HQQQBhq", 109, 1, 2, 0, 0, 0, 10000) + struct.pack("<II", 0, 0)
+    row += struct.pack("<I", 1) + struct.pack("<IqQQ", 320009, 5, 0, 0)
+
+    (record,) = parse_auction_records(struct.pack("<I", 1) + row)
+
+    assert (record["auction_no"], record["territory_lower_price"], record["text_no"]) == (109, 10000, None)
+    assert [(item["item_key"], item["text_no"]) for item in record["items"]] == [(320009, None)]
+
+
+def test_a_worker_list_reads_like_a_house_list() -> None:
+    row = struct.pack("<HQQQBI", 140, 1, 2, 0, _WORKER_TYPE, 1) + struct.pack("<Iq", 7001, 500)
+    row += struct.pack("<III", 0, 0, 0)
+
+    (record,) = parse_auction_records(struct.pack("<I", 1) + row)
+
+    assert record["workers"] == [{"character_key": 7001, "lower_price": 500}]
     assert record["houses"] == [] and record["items"] == []
 
 
@@ -187,8 +208,8 @@ def test_newer_layouts_have_no_territory_trade_good() -> None:
     assert (record["territory_key"], record["territory_lower_price"]) == (None, None)
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+def test_client_1784_tries_layout_2_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 3: "):
         parse_auction_records(struct.pack("<I", 1) + _row(7, "", [], []) + b"\x00")

@@ -7,7 +7,9 @@
     "stamina": "Stamina",
     "luck": "Luck",
     "baseWorkSpeed": "Work Speed",
-    "icon": "Icon"
+    "icon": "Icon",
+    "lopExchange": "Pruning",
+    "pestControlExchange": "Kill Pests"
   },
   "meta": {
     "count": "{count} worker records",

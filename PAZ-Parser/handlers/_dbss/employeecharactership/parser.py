@@ -8,7 +8,7 @@ u64-prefixed UTF-16 condition script. `employeecharactershipoffset.dbss`
 points at each row start, so the walk from the start needs no index.
 That is Layout 3 (client 3561 on). Layout 2 (clients 1340 to 1481 and 3144 to
 3537) has a u16 character key. Layout 1 (clients 1485 to 3133) does too and
-ends each row with two more f32, `unknown_tail_00` and `unknown_tail_04`,
+ends each row with two more f32, `ship_food_tent_recovery` and `ship_cannon_tent_recovery`,
 which are None under the others. Nothing in the file names its layout, so it is read with the first layout, in client order, whose rows
 end at the last byte. Layouts in
 docs/file-formats/dbss/employeecharactership_dbss.md.
@@ -61,7 +61,7 @@ _FLOAT_FIELDS = frozenset(
 _WIDE_FIXED = struct.Struct(f"<I{_SETTINGS_FORMAT}")
 _NARROW_FIXED = struct.Struct(f"<H{_SETTINGS_FORMAT}")
 _TAIL = struct.Struct("<ff")
-_TAIL_FIELDS = ("unknown_tail_00", "unknown_tail_04")
+_TAIL_FIELDS = ("ship_food_tent_recovery", "ship_cannon_tent_recovery")
 
 
 @dataclass(frozen=True)

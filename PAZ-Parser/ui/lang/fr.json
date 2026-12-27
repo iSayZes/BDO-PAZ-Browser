@@ -42,7 +42,8 @@
       "markers": "Repères",
       "links": "Connexions",
       "toggleGroup": "Tout afficher ou masquer",
-      "collapse": "Replier ou déplier"
+      "collapse": "Replier ou déplier",
+      "knowledge": "Connaissances"
     },
     "nodeKinds": {
       "node": "Géopoint normal",
@@ -65,6 +66,69 @@
     "pinTypes": {
       "player": "Joueur",
       "marker": "Repère"
+    },
+    "knowledge": {
+      "missing": "Manquantes",
+      "learned": "Apprises",
+      "open": "Ouvrir dans Connaissances",
+      "npc": "PNJ : {name} ({id})",
+      "origin": {
+        "client": "Depuis le client"
+      }
+    }
+  },
+  "knowledge": {
+    "noFolder": "Ouvrez un dossier PAZ pour voir les connaissances.",
+    "loading": "Chargement…",
+    "loadFailed": "Impossible de charger les connaissances : {message}",
+    "noThemes": "Ce client n'a pas de tables de connaissances lisibles par l'application.",
+    "search": "Nom ou ID de carte…",
+    "onlyMissing": "Manquantes seulement",
+    "onlyPositioned": "Avec position seulement",
+    "learnedTotal": "Apprises",
+    "energyTotal": "Énergie",
+    "energy": "{earned} / {total} Énergie",
+    "notInClient": "{count} cartes apprises ne sont pas dans ce client.",
+    "import": "Importer la progression",
+    "importHint": "Ajoute les cartes apprises d'un fichier de progression. Aucune n'est retirée.",
+    "imported": "Importé : {known} ID de carte sur {total} sont dans ce client.",
+    "importFailed": "Échec de l'importation : {message}",
+    "noMatches": "Aucune connaissance trouvée.",
+    "toggleAll": "Tout basculer",
+    "learned": "Apprise",
+    "learnedLabel": "Apprise : {name}",
+    "selectCard": "Sélectionnez une carte pour voir ses détails.",
+    "openBdocodex": "Ouvrir sur bdocodex",
+    "openInFiles": "Ouvrir dans Fichiers",
+    "description": "Description",
+    "obtain": "Obtenir",
+    "learnedFrom": "Apprise auprès de",
+    "learnedFromItems": "Apprise grâce aux objets",
+    "interest": "Intérêt",
+    "favor": "Amitié",
+    "combo": "Combo",
+    "position": "Position",
+    "cardId": "ID de connaissance",
+    "source": "Source : {file}",
+    "showOnMap": "Afficher sur la carte",
+    "dialogs": "Donnée par des PNJ",
+    "condition": {
+      "notExplored": "Non exploré : {name}",
+      "learned": "Apprise : {name}",
+      "notLearned": "Non apprise : {name}",
+      "amity": "Amitié avec {name} supérieure à {count}",
+      "level": "Niveau supérieur à {count}",
+      "questDone": "Quête terminée : {name}",
+      "questActive": "Quête en cours : {name}",
+      "items": "Au moins {count} × {name}",
+      "equipped": "Équipé : {name}",
+      "riding": "Monture : {name}",
+      "class": "Classe : {name}",
+      "questNotDone": "Quête non terminée : {name}",
+      "questNotActive": "Quête pas en cours : {name}",
+      "objectiveDone": "Étape de quête faite : {name}",
+      "objectiveNotDone": "Étape de quête non faite : {name}",
+      "notClass": "Toutes les classes sauf {name}"
     }
   },
   "sidebar": {
@@ -279,6 +343,9 @@
     "sectionTables": "Tableaux",
     "sectionUpdates": "Mises à jour",
     "sectionData": "Données et cache",
+    "sectionLog": "Fichier journal",
+    "logHint": "Les erreurs sont écrites dans ce fichier. Joignez-le à un rapport de bug sur GitHub.",
+    "showLogFile": "Afficher dans le dossier",
     "locMissing": "LOC manquant",
     "rowHeightDown": "Lignes plus petites",
     "rowHeightUp": "Lignes plus hautes",
@@ -379,7 +446,12 @@
     "parsedNotCached": "Aucune donnée analysée en cache, rechargez le fichier",
     "invalidSearchPattern": "Motif de recherche non valide",
     "noFilesMatchExtensions": "Aucun fichier ne correspond aux extensions choisies",
-    "unknownCache": "Cache inconnu : {id}"
+    "unknownCache": "Cache inconnu : {id}",
+    "notKnowledgeProgress": "Le fichier ne contient pas de liste d'ID de connaissance",
+    "knowledgeNotSaved": "Impossible d'enregistrer les connaissances apprises",
+    "withLog": "{message} (détails dans {path})",
+    "notJson": "{name} n'est pas un fichier JSON valide",
+    "noLogFile": "Il n'y a pas encore de fichier journal : {path}"
   },
   "locWarning": {
     "missing": "Il vous manque {file} pour {language} : seule l'interface de l'application est en {language}. Les textes du jeu dans les tableaux restent en coréen.",

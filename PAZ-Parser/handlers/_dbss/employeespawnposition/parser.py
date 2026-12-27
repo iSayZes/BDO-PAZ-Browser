@@ -3,7 +3,7 @@
 The main file is a u32 count and one 34-byte row per spawn position:
 
     u32 spawn_position_key | f32 pos_x, pos_y, pos_z
-    | f32 dir_x, dir_y, dir_z | f32 unknown_1c | u16 region_key
+    | f32 dir_x, dir_y, dir_z | f32 spawn_distance | u16 region_key
 
 `employeespawnpositionoffset.dbss` is a bare offset table of 12-byte
 [u32 spawn_position_key][u32 offset][u32 size] rows. Full layout in
@@ -36,7 +36,7 @@ def _spawn_position_record(data: bytes, offset_row: dict) -> dict:
     if data_offset + data_size > len(data):
         raise ValueError(f"{label}: row exceeds file size")
 
-    key, pos_x, pos_y, pos_z, dir_x, dir_y, dir_z, unknown_1c, region_key = _ROW.unpack_from(data, data_offset)
+    key, pos_x, pos_y, pos_z, dir_x, dir_y, dir_z, spawn_distance, region_key = _ROW.unpack_from(data, data_offset)
     if key != offset_row["spawn_position_key"]:
         raise ValueError(f"{label}: row holds key {key}")
 
@@ -48,7 +48,7 @@ def _spawn_position_record(data: bytes, offset_row: dict) -> dict:
         "dir_x": dir_x,
         "dir_y": dir_y,
         "dir_z": dir_z,
-        "unknown_1c": unknown_1c,
+        "spawn_distance": spawn_distance,
         "region_key": region_key,
     }
 

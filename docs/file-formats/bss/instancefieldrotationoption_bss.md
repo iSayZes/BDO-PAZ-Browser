@@ -558,8 +558,9 @@ equals ten of its 12 rows, the ones whose rotation is `1, 2`.
 ## Notes
 
 - In the sheets a rotation number is the `Index` of a row of
-  `ContentRotationManage`, which holds an instance field type, a mode and a
-  map key. That link is from the sheets only.
+  `ContentRotationManage`, the rows of
+  [`instancefieldrotation.bss`](instancefieldrotation_bss.md). That link is
+  from the sheets only.
 - The handler for the small option tables (`_bss/pabr_values/`) previews
   this file with the layouts in `instancefield_tables.py`.
 

@@ -2,6 +2,7 @@
   "columns": {
     "manorId": "Anwesen-ID",
     "manor": "Anwesen",
+    "floor": "Stockwerk",
     "part": "Teil",
     "icon": "Symbol"
   },

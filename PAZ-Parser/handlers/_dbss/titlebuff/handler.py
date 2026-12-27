@@ -15,6 +15,7 @@ from _common.offset_table import (
     offset_column,
     offset_map_records,
 )
+from _common.skill import skill_name
 from _bss.stringtable.parser import GAME_SHEET
 from _bss.stringtable.text import STRINGTABLE_FILE, ui_key_hashes, ui_key_tagged
 from .model import TitleBuffRecord
@@ -40,6 +41,11 @@ def _tier_text(record: TitleBuffRecord, lines: list[str]) -> str:
     return lines[record["tier_id"]] if lines else record["label_kr"] + record["effect_kr"]
 
 
+def _skill_text(skill_no: int) -> str:
+    """`58501 <name>`, a cell text: the Korean names come from a lookup index."""
+    return f"{skill_no} {skill_name(skill_no)}".rstrip()
+
+
 def title_buff_list_offset_handler() -> OffsetTableHandler:
     return OffsetTableHandler(
         _LANG_DIR,
@@ -58,6 +64,7 @@ class TitleBuffListHandler(PreviewHandler):
             Column(cols["level"], "num", sort_key="level"),
             Column(cols["requiredTitles"], "num", sort_key="required_titles"),
             Column(cols["text"], sort_key="text"),
+            Column(cols["skill"], sort_key="skill_no"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -100,7 +107,7 @@ class TitleBuffListHandler(PreviewHandler):
 
         meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records))
         rows = [
-            [e(r["level"]), e(r["required_titles"]), pa_cell(r, "text")]
+            [e(r["level"]), e(r["required_titles"]), pa_cell(r, "text"), e(_skill_text(r["skill_no"]))]
             for r in slice_
         ]
         return table(meta, self._columns(), rows)

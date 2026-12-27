@@ -10,7 +10,8 @@ from pathlib import Path
 
 import webview
 
-from app_dirs import data_dir, default_data_dir, is_same_folder, picked_data_dir
+from app_dirs import data_dir, default_data_dir, is_same_folder, log_file, picked_data_dir
+from app_log import logged_error
 from app_version import build_info, is_frozen
 from .bdo_api_cache_usage import CacheUsageMixin
 from .bdo_api_handler_updates import HandlerUpdateMixin
@@ -34,6 +35,8 @@ from .bdo_api_helpers import _DISK_VIRTUAL_PREFIX, FOLDER_ICON, _norm, file_row_
 from .bdo_api_file_search import FileSearchMixin
 from .bdo_api_preview import PreviewMixin
 from .bdo_api_search import SearchMixin
+from .bdo_api_knowledge import KnowledgeMixin
+from .bdo_api_log import LogMixin
 from .bdo_api_map_pins import MapPinsMixin
 from .bdo_api_model_rigs import ModelRigsMixin
 from .bdo_api_model_textures import ModelTexturesMixin
@@ -94,7 +97,11 @@ def _data_folder(text: str) -> str | None:
     return str(path)
 
 
-class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, ModelTexturesMixin, ModelRigsMixin):
+# A full disk fails every file left; the first ones tell why.
+_MAX_LOGGED_EXTRACT_FAILURES = 20
+
+
+class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, KnowledgeMixin, ModelTexturesMixin, ModelRigsMixin, LogMixin):
     """Backend the UI calls through pywebview; the CLI loads folders through it too."""
 
     @property
@@ -179,6 +186,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
             "update_handlers": update_handlers_setting(cfg),
             "keep_map_updated": keep_map_updated_setting(cfg),
             "output_path": output_path_setting(cfg),
+            "log_file": str(log_file()),
             # None from source: the settings hide the update checks then.
             "app_version": info.version if (info := build_info()) is not None else None,
         }
@@ -328,10 +336,12 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
                 self._push_js("app.onFolderLoaded()")
                 self._load_folder_text(msg, loc_raw, load_loc=True, load_indexes=True, cache_records=True)
                 self._push_status(msg)
+                logging.info("Loaded %s, client %s, %d files", self._paz_root, self._meta_version, len(self._entries))
                 self._keep_map_updated()
             except Exception as ex:
-                self._push_status({"key": "status.error", "args": {"message": str(ex)}})
-                self._push_js(f"app.showError({json.dumps(str(ex))})")
+                message = logged_error(f"Could not load {self._paz_root}", ex)
+                self._push_status({"key": "status.error", "args": {"message": message}})
+                self._push_js(f"app.showError({json.dumps(message)})")
             finally:
                 self._folder_text_ready.set()
 
@@ -499,10 +509,8 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
                     on_skip=skipped.append,
                 )
             except Exception as ex:
-                logging.warning("Could not build the lookup indexes", exc_info=True)
-                self._push_status(
-                    {"key": "status.indexFailed", "args": {"message": str(ex)}}
-                )
+                message = logged_error("Could not build the lookup indexes", ex)
+                self._push_status({"key": "status.indexFailed", "args": {"message": message}})
                 return
             if skipped:
                 self._push_status(
@@ -538,6 +546,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
                 entry=entry,
             )
         except Exception:
+            logging.warning("Could not read %s from %s", entry.internal_path, entry.archive_name, exc_info=True)
             return None
 
     def _load_companions_parallel(self, handler, entry: PazEntry) -> dict[str, bytes]:
@@ -705,6 +714,8 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
                         extracted += 1
                 except Exception:
                     failed += 1
+                    if failed <= _MAX_LOGGED_EXTRACT_FAILURES:
+                        logging.warning("Could not extract %s", entry.internal_path, exc_info=True)
 
                 if i % 25 == 0 or i == total:
                     self._push_status(

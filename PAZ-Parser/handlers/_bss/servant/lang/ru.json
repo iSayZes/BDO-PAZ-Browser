@@ -29,6 +29,11 @@
     "canMix": "Можно смешать",
     "canMating": "Можно скрестить"
   },
+  "offsetColumns": {
+    "characterId": "ID персонажа",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
   "meta": {
     "count": "{count} транспорта и кораблей"
   }

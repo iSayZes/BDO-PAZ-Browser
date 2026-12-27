@@ -14,5 +14,17 @@
     "3": "Oasis de Ibellab",
     "99": "Mercancías comunes",
     "tooltip": "* Nombrado según los PNJ comerciantes y las mercancías con este código; el cliente no lo nombra"
+  },
+  "workerSpecies": {
+    "label": "Raza del trabajador",
+    "0": "Goblin",
+    "1": "Humano",
+    "2": "Gigante",
+    "3": "Papú",
+    "4": "Fadus",
+    "5": "Enano",
+    "6": "Dokkebi",
+    "7": "Dolswe",
+    "8": "Tortuga"
   }
 }

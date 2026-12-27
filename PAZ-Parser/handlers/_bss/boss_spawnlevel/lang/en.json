@@ -4,6 +4,7 @@
     "level": "Level",
     "image": "Image",
     "boss": "Boss",
+    "skill": "Skill",
     "reward": "Reward"
   },
   "meta": {

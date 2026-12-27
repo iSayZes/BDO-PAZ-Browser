@@ -1,17 +1,18 @@
-"""The field lists of the option runs past the head of `gameoption.bss`, in file order (Layout 7, the live client).
+"""The field lists of the option runs past the head of `gameoption.bss`, in file order (Layout 25, the live client).
 
-Each run follows its sheet loader's read order; a field the loader reads but
-no value on client 1784 confirms is `unknown_<offset>`. Offsets and the
+A field no sheet column fills is `unknown_<offset>`. Offsets and the
 evidence for each name are in docs/file-formats/bss/gameoption_bss.md.
 `layouts.py` derives the runs of older clients from these lists.
 """
 
 from __future__ import annotations
 
-from .runs import Run, RunField
+from .balance_fields import LOCAL_MARKET_PRICE, TRANSLATE_STAT
+from .run_edits import without
+from .runs import Run, RunField, counted
 
-# Twelve arrays of 1000 four-byte values between the head and the first run.
-LEVEL_ARRAYS = Run("", (RunField("unknown_c5", "48000s"),))
+# Six arrays of 2000 four-byte values between the head and the first run.
+UNKNOWN_ARRAYS = Run("", (RunField("unknown_c5", "48000s"),))
 
 # Three counted lists and two i32 before the ServantOption run; new in client 3464.
 UNKNOWN_LISTS = Run(
@@ -153,8 +154,8 @@ ETC_OPTION = Run(
         RunField("npc_worker_upgrade_point_price", "q"),
         RunField("npc_worker_auction_expire_time", "Q"),
         RunField("guild_house_craft_max_working_count", "i"),
-        RunField("unknown_6c", "I"),
-        RunField("unknown_70", "i"),
+        *counted("working_trash_exchange_keys", "H"),
+        RunField("weaken_item_rate_in_siege", "i"),
         RunField("detect_player_price", "q"),
         RunField("tendency_from_seal", "i"),
         RunField("tendency_from_trade", "i"),
@@ -167,8 +168,8 @@ ETC_OPTION = Run(
         RunField("guard_pvp_rate_in_battle_royal", "f"),
         RunField("collect_consume_wp", "h"),
         RunField("quote_view_consume_wp", "f"),
-        RunField("unknown_9e", "i"),
-        RunField("unknown_a2", "i"),
+        RunField("unknown_working_trash_exchange_keys_2e", "i"),
+        RunField("unknown_working_trash_exchange_keys_32", "i"),
         RunField("world_chat_condition", "i"),
         RunField("max_endurance_increase_rate", "i"),
         RunField("trade_bonus_exp_percent", "i"),
@@ -189,10 +190,10 @@ ETC_OPTION = Run(
         RunField("territory_supply_max_sell_rate", "i"),
         RunField("trade_supply_max_sell_rate", "i"),
         RunField("dyeing_combine_item", "I", "", "item"),
-        RunField("unknown_f2", "f"),
-        RunField("unknown_f6", "f"),
-        RunField("unknown_fa", "f"),
-        RunField("unknown_fe", "f"),
+        RunField("camp_bottom_scale", "f"),
+        RunField("camp_slope_limit", "f"),
+        RunField("camp_area_scale", "f"),
+        RunField("unknown_working_trash_exchange_keys_8e", "f"),
         RunField("day_random_shop_consume_wp", "H"),
         RunField("free_revival_level", "i"),
         RunField("fishing_add_rate", "f"),
@@ -204,8 +205,8 @@ ETC_OPTION = Run(
         RunField("cook_residue_item_key", "I", "", "item"),
         RunField("cook_residue_error_count", "i"),
         RunField("node_increase_item_drop_percent", "i"),
-        RunField("unknown_12c", "i"),
-        RunField("unknown_130", "i"),
+        RunField("unknown_working_trash_exchange_keys_bc", "i"),
+        RunField("unknown_working_trash_exchange_keys_c0", "i"),
         RunField("supply_shop_interval", "h"),
         RunField("supply_shop_refresh_percent", "i"),
         RunField("territory_supply_shop_interval", "h"),
@@ -233,9 +234,9 @@ ETC_OPTION = Run(
         RunField("manufacture_cook_validity_time", "i"),
         RunField("manufacture_cook_add_exp", "i"),
         RunField("item_upgrade_need_count_percent", "i"),
-        RunField("unknown_add_resist_values_20", "i"),
-        RunField("unknown_add_resist_values_24", "i"),
-        RunField("unknown_add_resist_values_28", "h"),
+        RunField("vehicle_transport_price", "i", sheet="ServantOption"),
+        RunField("vehicle_transport_time", "i", sheet="ServantOption"),
+        RunField("decrease_max_endurance_to_upgrade_item", "h"),
         RunField("keep_random_item_time", "q"),
     ),
 )
@@ -263,18 +264,6 @@ GUILD_OPTION = Run(
     ),
 )
 
-# Seven arrays of 100 i32 between the EtcOption and GuildOption runs.
-INDEX_ARRAYS = Run("", (RunField("unknown_etc_option_00", "2800s"),))
-
-# A counted list of (u8, u32) pairs between the GuildOption and ItemMarket runs.
-PAIR_LIST = Run(
-    "",
-    (
-        RunField("unknown_guild_option_00", "I"),
-        RunField("unknown_guild_option_04", "BI", "unknown_guild_option_00"),
-    ),
-)
-
 ITEM_MARKET = Run(
     "ItemMarket",
     (
@@ -286,19 +275,26 @@ ITEM_MARKET = Run(
         RunField("item_market_register_random_tick", "Q"),
         RunField("item_market_display_tick", "Q"),
         RunField("item_market_register_count_per_user", "h"),
-        RunField("unknown_2a", "41s"),
+        RunField("item_market_price_update_tick", "q"),
+        RunField("item_market_broadcasting_price", "q"),
+        RunField("item_market_unregister_restricted_tick", "q"),
+        RunField("item_market_varied_percent_as_no_traded", "i"),
+        RunField("item_market_add_bidding_percent_per_one_fail", "i"),
+        RunField("displayable_price", "i"),
+        RunField("item_market_lowest_buy_percent", "i"),
+        RunField("is_load_master_from_repository", "B"),
     ),
 )
 
 # The record past the head up to the end of the ItemMarket run, in file order.
 BODY_RUNS: tuple[Run, ...] = (
-    LEVEL_ARRAYS,
+    UNKNOWN_ARRAYS,
     UNKNOWN_LISTS,
     SERVANT_OPTION,
     MOVEMENT_VERIFY_OPTION,
     ETC_OPTION,
-    INDEX_ARRAYS,
+    TRANSLATE_STAT,
     GUILD_OPTION,
-    PAIR_LIST,
+    *without((LOCAL_MARKET_PRICE,), "need_tick_for_update"),
     ITEM_MARKET,
 )

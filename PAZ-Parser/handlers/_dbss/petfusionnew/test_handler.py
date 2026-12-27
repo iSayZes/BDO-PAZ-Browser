@@ -166,6 +166,15 @@ def test_parser_reads_a_row_and_rejects_partial_rows() -> None:
         parse_petfusionnew_records(data[:-1])
 
 
+def test_layout_1_counts_its_rows() -> None:
+    row = struct.pack("<BB3sIB3sI", 0, 2, b"\x01\x00\x00", 100, 1, b"\xff\xff\xff", _FULL_RATE)
+    rows = row + b"\x01" + row[1:]
+
+    assert parse_petfusionnew_records(struct.pack("<I", 2) + rows) == parse_petfusionnew_records(rows)
+    with pytest.raises(ValueError, match="Layout 1: the row count does not match the 2 rows"):
+        parse_petfusionnew_records(struct.pack("<I", 3) + rows)
+
+
 def test_add_rate_parser_splits_the_last_array_by_main_tier() -> None:
     rates = list(range(1, ADD_RATE_TIERS * ADD_RATE_TIERS + 1))
     gosphy = [100, 200, 300, 400]

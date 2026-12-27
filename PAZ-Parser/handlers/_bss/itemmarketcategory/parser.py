@@ -7,10 +7,11 @@
          | u32 count, count x category value   sub_categories
          | u32 count, count x category value   filter1_values
          | u32 count, count x category value   filter2_values
-         | u32 unknown_filter2_values_00
+         | u32 text_no
     category value: u8 category_no | u32 name_ref (string table index)
 
-Layout in docs/file-formats/bss/itemmarketcategory_bss.md.
+`text_no` is the row number of the names in the client's language files. The
+values in the file have no meaning. Layout in docs/file-formats/bss/itemmarketcategory_bss.md.
 """
 
 from __future__ import annotations
@@ -53,7 +54,7 @@ def _parse_row(reader: RecordReader, strings: list[str]) -> dict:
     record: dict = {"key": key, "main_category": _value(reader, strings)}
     for field in LIST_FIELDS:
         record[field] = _value_list(reader, strings)
-    (record["unknown_filter2_values_00"],) = reader.unpack(_U32)
+    (record["text_no"],) = reader.unpack(_U32)
     return record
 
 

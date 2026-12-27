@@ -71,7 +71,7 @@ CASE = HandlerCase(
     ],
 )
 
-_EVENT_FIELDS = ("event_no", "event_name_ref", "condition_ref", "setted_event_ref", "unknown_0e", "event_name", "condition", "setted_event")
+_EVENT_FIELDS = ("event_no", "event_name_ref", "condition_ref", "setted_event_ref", "is_running", "event_name", "condition", "setted_event")
 _CONTENTS_FIELDS = ("event_contents_no", "function_ref", "function", *(f"param_{i}" for i in range(1, 5)), *(f"param_{i}_ref" for i in range(1, 5)))
 
 

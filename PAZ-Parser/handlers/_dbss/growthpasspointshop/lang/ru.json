@@ -6,7 +6,10 @@
   },
   "columns": {
     "key": "Ключ",
-    "keyDup": "Копия ключа"
+    "item": "Предмет",
+    "itemCount": "Кол-во",
+    "itemPrice": "Цена",
+    "purchaseLimit": "Лимит покупки (аккаунт)"
   },
   "meta": {
     "count": "Записей магазина очков Growth Pass: {count}"

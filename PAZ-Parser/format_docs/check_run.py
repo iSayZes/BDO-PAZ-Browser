@@ -14,7 +14,8 @@ from pathlib import Path
 from paz.na_copy import find_or_na_copy
 
 from .doc_checks import check_doc, is_converted, read_layouts
-from .doc_fit import fit_layouts
+from .client_files import DocBytes
+from .doc_fit import fit_layout, fit_layouts
 from .doc_index import IndexRows, doc_files
 from .fingerprint import layouts_fingerprint
 from .model import Layout
@@ -65,6 +66,13 @@ class VersionsUpdate:
     check: ClientCheck
     rows: tuple[VersionRow, ...] = ()
 
+    @property
+    def doc_bytes(self) -> DocBytes | None:
+        """The doc's bytes on this client; None when the check did not walk its files to the end."""
+        if not self.rows:
+            return None
+        return DocBytes(sum(row.known for row in self.rows), sum(row.unknown for row in self.rows))
+
     def apply(self, text: str) -> str:
         """`text` with this update merged into its Versions section."""
         return apply_updates(text, (self,))
@@ -81,12 +89,16 @@ def apply_updates(text: str, updates: Sequence[VersionsUpdate]) -> str:
 
 @dataclass(frozen=True)
 class DocOutcome:
-    """A doc's check; `update` is the Versions change when the caller merges and writes it (`defer_write`)."""
+    """A doc's check; `update` is the Versions change when the caller merges and writes it (`defer_write`).
+
+    `measured` is the doc's bytes on the client, for docs/client-files.json; None when the check did not count them.
+    """
 
     doc: Path
     status: Status
     messages: tuple[str, ...] = ()
     update: VersionsUpdate | None = None
+    measured: DocBytes | None = None
 
 
 @dataclass(frozen=True)
@@ -192,6 +204,38 @@ def check_doc_file(
         return DocOutcome(path, Status.OK, notes + (f"fits Layout {result.layout}",))
     update = VersionsUpdate(newest, ClientCheck(client.number, result.layout, True, fingerprint), rows_from_fit(result, client.number))
     return _outcome(path, text, Status.OK, notes, update, defer_write)
+
+
+def check_and_measure(path: Path, rows: IndexRows, client: Client, *, recheck: bool = False, is_measured: bool = False) -> DocOutcome:
+    """`check_doc_file` with its write deferred, and the doc's bytes on `client` in the outcome.
+
+    A check that walks the files counts the bytes as it goes. One that keeps an earlier result
+    walks them here by that result's layout, unless the bytes are on file already (`is_measured`).
+    """
+    outcome = check_doc_file(path, rows, client, recheck=recheck, defer_write=True)
+    if outcome.update is not None and outcome.update.doc_bytes is not None:
+        return replace(outcome, measured=outcome.update.doc_bytes)
+    if is_measured or outcome.status not in (Status.OK, Status.UPDATED, Status.CHECKED_BEFORE):
+        return outcome
+    check = outcome.update.check if outcome.update is not None else next(
+        (check for check in read_clients(path.read_text(encoding="utf-8")) if check.client == client.number), None
+    )
+    if check is None or check.layout is None:
+        return outcome
+    return replace(outcome, measured=measure_doc(path, rows, client, check.layout))
+
+
+def measure_doc(path: Path, rows: IndexRows, client: Client, layout: int) -> DocBytes | None:
+    """The known and unknown bytes of `path`'s files on `client`, which fits `layout`; None when they cannot be read by it."""
+    layouts, _ = read_layouts(path.read_text(encoding="utf-8"), path.parent)
+    try:
+        found = {name: client.read_doc_file(name) for name in doc_files(path.name, layouts, rows)}
+        fit = fit_layout(layouts, layout, {name: data for name, data in found.items() if data is not None})
+    except (UnreadableFile, Unwalkable):
+        return None
+    if not isinstance(fit, LayoutFit) or not fit.files:
+        return None
+    return DocBytes(sum(file.known for file in fit.files), sum(file.unknown for file in fit.files))
 
 
 def _check_newest(

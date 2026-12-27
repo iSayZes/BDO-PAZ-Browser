@@ -1,0 +1,315 @@
+/* ── Knowledge view ───────────────────────────────────────────────────────── */
+
+#knowledge-view {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  background: var(--color-bg);
+  color: var(--color-text);
+  /* Dark checkboxes. */
+  color-scheme: dark;
+}
+.knowledge-message {
+  margin: auto;
+}
+.knowledge-panes {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+/* Left: search, filters, totals and one progress row per root theme. */
+.knowledge-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  overflow-y: auto;
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-line);
+}
+.knowledge-sidebar .input-box {
+  flex-shrink: 0;
+}
+.knowledge-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-soft);
+  font-size: 12px;
+}
+.knowledge-filter .knowledge-bar-count {
+  margin-left: auto;
+}
+.knowledge-sidebar input[type="checkbox"],
+.knowledge-learned {
+  accent-color: var(--color-accent);
+}
+.knowledge-totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+.knowledge-roots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.knowledge-root {
+  padding: 6px;
+  background: transparent;
+  border-color: transparent;
+  text-align: left;
+  white-space: normal;
+}
+.knowledge-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: 12px;
+}
+.knowledge-bar-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-soft);
+}
+.knowledge-bar-count {
+  flex-shrink: 0;
+  color: var(--color-text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.knowledge-bar-track {
+  height: 6px;
+  overflow: hidden;
+  background: var(--color-line);
+  border-radius: 3px;
+}
+.knowledge-bar-fill {
+  height: 100%;
+  background: var(--color-accent);
+}
+.knowledge-note {
+  color: var(--color-text-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.knowledge-notice-error {
+  color: var(--color-danger);
+}
+
+/* Middle: the theme tree. */
+.knowledge-tree {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+.knowledge-empty {
+  padding: var(--space-5);
+  text-align: center;
+}
+.knowledge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 var(--space-3) 0 calc(var(--space-3) + var(--depth) * 20px);
+  border-bottom: 1px solid var(--color-line);
+  cursor: pointer;
+}
+/* Rows off screen are not laid out: a search can open thousands. */
+.knowledge-card-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 34px;
+}
+.knowledge-row:hover {
+  background: var(--color-hover);
+}
+.knowledge-theme-row {
+  background: var(--color-surface);
+  box-shadow: inset 3px 0 0 var(--theme-color, transparent);
+}
+.knowledge-toggle,
+.knowledge-card-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--color-text);
+  font-size: 13px;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+.knowledge-toggle:hover,
+.knowledge-card-name:hover {
+  background: transparent;
+}
+.knowledge-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.knowledge-toggle .icon {
+  flex-shrink: 0;
+  color: var(--color-text-3);
+}
+.knowledge-toggle[aria-expanded="true"] .icon {
+  transform: rotate(90deg);
+}
+.knowledge-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.knowledge-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  background: var(--color-raised);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-2);
+  font-size: 11px;
+}
+.knowledge-badge.complete,
+.knowledge-theme-row.complete .knowledge-count {
+  color: var(--color-data);
+}
+/* The game writes a finished theme in this colour (C_FF6DC6FF). */
+.knowledge-theme-row.complete .knowledge-name {
+  color: #6dc6ff;
+}
+.knowledge-toggle-all {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.knowledge-card-icon {
+  display: inline-flex;
+  justify-content: center;
+  width: 26px;
+  flex-shrink: 0;
+}
+.knowledge-card-row .icon-cell-thumb {
+  width: 26px;
+  height: 26px;
+}
+.knowledge-card-name {
+  color: var(--color-text-soft);
+}
+.knowledge-card-row.learned .knowledge-card-name {
+  color: var(--color-text-3);
+}
+.knowledge-card-row.selected {
+  background: var(--color-accent-soft);
+}
+.knowledge-card-row.selected .knowledge-card-name {
+  color: var(--color-accent);
+}
+.knowledge-icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 4px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-3);
+  font-size: 14px;
+}
+.knowledge-learned {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Right: the selected card. */
+.knowledge-detail {
+  width: 340px;
+  flex-shrink: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-line);
+  user-select: text;
+}
+.knowledge-detail-head {
+  display: flex;
+  gap: var(--space-3);
+}
+.knowledge-detail-icon .icon-cell-thumb {
+  width: 72px;
+  height: 72px;
+}
+.knowledge-detail-title {
+  min-width: 0;
+}
+.knowledge-detail-title h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.knowledge-detail-path {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.knowledge-detail-learned {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+}
+.knowledge-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-4);
+}
+.knowledge-field {
+  margin-bottom: var(--space-3);
+}
+.knowledge-field-label {
+  margin-bottom: 2px;
+  color: var(--color-text-3);
+  font-size: 11px;
+}
+.knowledge-field-value {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.knowledge-game-text {
+  white-space: pre-line;
+}
+.knowledge-source {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-3);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* The NPCs whose dialog gives the selected card. */
+.knowledge-dialogs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.knowledge-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.knowledge-dialog-condition {
+  color: var(--color-text-3);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

@@ -13,20 +13,18 @@ from _common.item_key import item_key_text
 from _common.lang import handler_text, load_handler_strings
 from _common.pabr_strings import string_at
 from .contents_groups import OpenContentsGroup
-from .parser import FILE_NAME, FieldValue, GameOption, parse_gameoption
+from .parser import FILE_NAME, GameOption, parse_gameoption
 from .runs import RunValue
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
 
-# The head is the first columns of this sheet's loader.
-HEAD_SHEET = "BattleOption"
-
-# Head fields whose value names something: an item key, or a string-table index.
-_HEAD_KINDS = {"re_awakening_item_key": "item", "final_level_up_condition_ref": "string"}
-
-# A cheer buff is stored as `buff_key << 16 | 1`.
+# A buff is stored as `buff_key << 16 | 1`, and key 0 is no buff.
 _BUFF_KEY_SHIFT = 16
+# The arrays by stat hold up to 2000 values. A longer text is cut at a comma.
+_LONGEST_ARRAY_TEXT = 200
+# The decimal digits an f32 holds.
+_F32_DIGITS = 7
 
 _Value = int | float | bytes | tuple
 
@@ -37,35 +35,35 @@ def _value_text(kind: str, value: _Value, strings: tuple[str, ...]) -> str | Non
         return item_key_text(value)
     if kind == "items" and isinstance(value, tuple):
         return ", ".join(item_key_text(key) for key in value) or None
+    if kind == "item_counts" and isinstance(value, tuple):
+        return ", ".join(f"{item_key_text(key)} x{count}" for key, count in value) or None
     if kind == "string" and isinstance(value, int):
         return string_at(list(strings), value)
-    if kind == "buffs" and isinstance(value, tuple):
-        return ", ".join(str(packed >> _BUFF_KEY_SHIFT) for packed in value)
+    if kind == "strings" and isinstance(value, tuple):
+        return ", ".join(string_at(list(strings), ref) or "-" for ref in value)
+    if kind == "buffs":
+        return _buff_keys_text(value if isinstance(value, tuple) else (value,))
     return None
 
 
+def _buff_keys_text(packed_keys: tuple) -> str | None:
+    """The buff keys without the empty places, or None when all are empty."""
+    keys = [packed >> _BUFF_KEY_SHIFT for packed in packed_keys]
+    return ", ".join(str(key) for key in keys if key) or None
+
+
 def _shown_value(value: _Value) -> int | float | str:
-    """A number as read, a whole float as an int, an array as comma-joined numbers."""
+    """A number as read, a whole float as an int, an array as comma-joined numbers with a nested one in brackets."""
     if isinstance(value, float):
-        return whole_float(value)
+        return whole_float(float(f"{value:.{_F32_DIGITS}g}"))
     if isinstance(value, tuple):
-        return ", ".join(str(_shown_value(v)) for v in value)
+        return ", ".join(f"({_shown_value(v)})" if isinstance(v, tuple) else str(_shown_value(v)) for v in value)
     if isinstance(value, bytes):
         return value.hex(" ")
     return value
 
 
-def _head_record(item: FieldValue, strings: tuple[str, ...]) -> dict:
-    return {
-        "offset": item.offset,
-        "sheet": HEAD_SHEET,
-        "field": item.field.name,
-        "value": _shown_value(item.value),
-        "text": _value_text(_HEAD_KINDS.get(item.field.name, ""), item.value, strings),
-    }
-
-
-def _run_record(item: RunValue, strings: tuple[str, ...]) -> dict:
+def _field_record(item: RunValue, strings: tuple[str, ...]) -> dict:
     return {
         "offset": item.offset,
         "sheet": item.sheet,
@@ -87,15 +85,22 @@ def _open_group_record(index: int, group: OpenContentsGroup) -> dict:
 
 
 def _records(option: GameOption) -> list[dict]:
-    head = [_head_record(item, option.strings) for item in option.head if not item.field.is_unknown]
-    runs = [_run_record(item, option.strings) for item in option.runs if item.field.is_shown]
+    fields = [_field_record(item, option.strings) for item in (*option.head, *option.runs) if item.is_shown]
     open_groups = option.contents_groups.open_groups if option.contents_groups else ()
     groups = [_open_group_record(index, group) for index, group in enumerate(open_groups)]
     strings = [
         {"offset": None, "sheet": None, "field": f"strings[{index}]", "value": text, "text": None}
         for index, text in enumerate(option.strings)
     ]
-    return head + runs + groups + strings
+    return fields + groups + strings
+
+
+def _cut_text(value: int | float | str | None) -> str:
+    """The value, cut at a comma when it is a long array."""
+    text = "-" if value in (None, "") else str(value)
+    if len(text) <= _LONGEST_ARRAY_TEXT or ", " not in text[:_LONGEST_ARRAY_TEXT]:
+        return text
+    return text[:_LONGEST_ARRAY_TEXT].rpartition(", ")[0] + ", ..."
 
 
 def _offset_text(offset: int | None) -> str:
@@ -154,8 +159,8 @@ class GameOptionBssHandler(PreviewHandler):
                 e(_offset_text(r["offset"])),
                 e(r["sheet"] or "-"),
                 e(r["field"]),
-                e(r["value"]),
-                e(r["text"] or "-"),
+                e(_cut_text(r["value"])),
+                e(_cut_text(r["text"])),
             ]
             for r in records[start : start + page_size]
         ]

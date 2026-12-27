@@ -49,12 +49,12 @@ CASE = HandlerCase(
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
         SchemaTest(required_keys=[
-            KEY_FIELD, "pc_command_kr", "console_command_kr", "unknown_console_command_kr_00",
+            KEY_FIELD, "pc_command_kr", "console_command_kr", "text_no",
             "pc_command", "console_command",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
         TargetTest(col=KEY_FIELD, value=_COMMON_01, expected={KEY_FIELD: _COMMON_01}),
-        RangeTest(col="unknown_console_command_kr_00", min_val=0, max_val=0),
+        RangeTest(col="text_no", min_val=0, max_val=0),
         PaFieldTest(field="pc_command"),
         UserLanguageTest(fields=["pc_command", "console_command"]),
     ],
@@ -142,7 +142,7 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
         KEY_FIELD: 7,
         "pc_command_kr": "A",
         "console_command_kr": "B",
-        "unknown_console_command_kr_00": 0,
+        "text_no": 0,
     }]
     with pytest.raises(ValueError):
         parse_commandtooltip_records(data + b"\0")
@@ -150,12 +150,12 @@ def test_parser_reads_a_row_and_rejects_extra_or_missing_bytes() -> None:
         parse_commandtooltip_records(data[:-1])
 
 
-def _layout_1_row(key: int, pc: str) -> bytes:
+def _layout_2_row(key: int, pc: str) -> bytes:
     return struct.pack("<IQ", key, len(pc)) + pc.encode("utf-16-le") + struct.pack("<I", 0)
 
 
-def test_parser_reads_a_layout_1_row_without_a_console_text() -> None:
-    data = struct.pack("<I", 2) + _layout_1_row(7, "F") + _layout_1_row(8, "")
+def test_parser_reads_a_layout_2_row_without_a_console_text() -> None:
+    data = struct.pack("<I", 2) + _layout_2_row(7, "F") + _layout_2_row(8, "")
 
     first, second = parse_commandtooltip_records(data)
 
@@ -166,8 +166,23 @@ def test_parser_reads_a_layout_1_row_without_a_console_text() -> None:
 def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1346)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 2: .*; Layout 3: .*; Layout 1: "):
         parse_commandtooltip_records(struct.pack("<I", 1) + bytes(1))
+
+
+def _layout_1_file(rows: list[tuple[int, int]], strings: list[str]) -> bytes:
+    """A PABR file: a hash and a string index per row, then the wide strings."""
+    body = b"PABR" + struct.pack("<I", len(rows)) + b"".join(struct.pack("<III", key, ref, 0) for key, ref in rows)
+    texts = [text.encode("utf-16-le") for text in strings]
+    table = struct.pack("<I", len(texts)) + b"".join(struct.pack("<BI", 1, len(raw)) + raw for raw in texts)
+    return body + table + struct.pack("<II", len(body), 0)
+
+
+def test_parser_reads_a_layout_1_file_from_its_string_table() -> None:
+    first, second, third = parse_commandtooltip_records(_layout_1_file([(7, 1), (8, 0), (9, 1)], ["패시브", "V"]))
+
+    assert first == {KEY_FIELD: 7, "pc_command_kr": "V", "console_command_kr": None, "text_no": 0}
+    assert (second["pc_command_kr"], third["pc_command_kr"]) == ("패시브", "V")
 
 
 def test_command_fields_leave_a_missing_console_text_empty() -> None:

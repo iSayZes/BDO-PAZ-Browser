@@ -11,6 +11,7 @@ from _dbss.itemsubgroup.parser import (
     SubgroupEntry,
     parse_itemsubgroup_offset_rows,
     parse_itemsubgroup_records,
+    subgroups_by_key,
 )
 from tests.framework import (
     DeclaredCountTest,
@@ -135,29 +136,39 @@ def test_entry_lists_have_one_value_per_item(itemsubgroup_result: HandlerResult)
             assert len(record[field]) == record["entry_count"], f"{field} of subgroup {record['subgroup_key']}"
 
 
-_ENTRY_SIZE = 135
 _FULL_PRICE = 1_000_000
 # Two shop items: one at half price that costs 200 Amity, one rented at full price.
 _AMITY_ENTRY = SubgroupEntry(45197, intimacy_variation=-200, rent_time=0, price_option=500_000)
 _RENT_ENTRY = SubgroupEntry(721003, intimacy_variation=0, rent_time=3, price_option=_FULL_PRICE)
+_CONDITION = "getLevel()>50;"
+# Per layout: the struct code of the key and the drop flags of an entry.
+_LAYOUT_SHAPES = {3: ("I", 2), 2: ("H", 2), 1: ("H", 1)}
 
 
-def _entry(entry: SubgroupEntry) -> bytes:
-    """The 135 bytes of an entry, every other byte 0xFF so a field read off its place shows."""
-    block = bytearray(b"\xff" * _ENTRY_SIZE)
-    struct.pack_into("<I", block, 0x00, entry.item_key)
-    struct.pack_into("<i", block, 0x22, entry.intimacy_variation)
-    struct.pack_into("<B", block, 0x2F, entry.rent_time)
-    struct.pack_into("<I", block, 0x33, entry.price_option)
-    return bytes(block)
+def _text(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+def _entry(entry: SubgroupEntry, condition: str, drop_flags: int) -> bytes:
+    """An entry whose bytes the parser skips are 0xFF, so a field read off its place shows."""
+    return (
+        struct.pack("<II", entry.item_key, 0xFFFFFFFF)
+        + _text(condition)
+        + b"\xff" * (drop_flags + 16)
+        + struct.pack("<i", entry.intimacy_variation)
+        + b"\xff" * 9
+        + struct.pack("<iI", entry.rent_time, entry.price_option)
+        + b"\xff" * 80
+    )
 
 
 def _subgroup_files(
-    key: int, entries: tuple[SubgroupEntry, ...], key_format: str, zero_bytes: int
+    key: int, entries: tuple[SubgroupEntry, ...], layout: int, condition: str = "", text: str = ""
 ) -> tuple[bytes, bytes]:
-    """One subgroup record and its offset table: `key_format` is the index key, `zero_bytes` the record's zero block."""
-    blocks = b"".join(_entry(entry) for entry in entries)
-    record = struct.pack("<I", key) + bytes(zero_bytes) + struct.pack("<I", len(entries)) + blocks
+    """One subgroup record in the shape of `layout` and its offset table."""
+    key_format, drop_flags = _LAYOUT_SHAPES[layout]
+    blocks = b"".join(_entry(entry, condition, drop_flags) for entry in entries)
+    record = struct.pack(f"<{key_format}", key) + _text(text) + struct.pack("<II", 0, len(entries)) + blocks
     data = struct.pack("<I", 1) + record
     row = struct.pack(f"<{key_format}II", key, _COUNT_SIZE, len(record))
     rows_end = 8 + len(row)
@@ -165,21 +176,40 @@ def _subgroup_files(
     return data, offset_data
 
 
-def test_layout_2_reads_a_u32_key() -> None:
+@pytest.mark.parametrize("layout", sorted(_LAYOUT_SHAPES))
+def test_each_layout_reads_its_entries(layout: int) -> None:
     entries = (_AMITY_ENTRY, _RENT_ENTRY)
-    data, offset_data = _subgroup_files(4_100_000_000, entries, "I", 12)
-    (subgroup,) = parse_itemsubgroup_records(data, offset_data)
-    assert subgroup == ItemSubgroup(4_100_000_000, entries)
+    (subgroup,) = parse_itemsubgroup_records(*_subgroup_files(42356, entries, layout))
+    assert subgroup == ItemSubgroup(42356, entries)
     assert subgroup.item_keys == (45197, 721003)
 
 
-def test_layout_1_reads_a_u16_key() -> None:
+@pytest.mark.parametrize("layout", sorted(_LAYOUT_SHAPES))
+def test_the_texts_move_the_fields_after_them(layout: int) -> None:
     entries = (_AMITY_ENTRY, _RENT_ENTRY)
-    data, offset_data = _subgroup_files(42356, entries, "H", 10)
-    assert parse_itemsubgroup_records(data, offset_data) == [ItemSubgroup(42356, entries)]
+    files = _subgroup_files(42356, entries, layout, condition=_CONDITION, text="text")
+    assert parse_itemsubgroup_records(*files) == [ItemSubgroup(42356, entries)]
+
+
+def test_the_newest_layout_reads_a_key_above_u16() -> None:
+    (subgroup,) = parse_itemsubgroup_records(*_subgroup_files(4_100_000_000, (_AMITY_ENTRY,), 3))
+    assert subgroup.subgroup_key == 4_100_000_000
+
+
+def test_only_the_wanted_subgroups_are_read() -> None:
+    files = _subgroup_files(42356, (_AMITY_ENTRY,), 2)
+    assert list(subgroups_by_key(*files, {42356, 1})) == [42356]
+    assert subgroups_by_key(*files, {1}) == {}
 
 
 def test_an_index_that_fits_no_layout_raises() -> None:
-    data, offset_data = _subgroup_files(42356, (_AMITY_ENTRY,), "H", 10)
+    data, offset_data = _subgroup_files(42356, (_AMITY_ENTRY,), 2)
     with pytest.raises(ValueError, match="fits no known layout"):
         parse_itemsubgroup_records(data, offset_data[:-12] + bytes(12))
+
+
+def test_a_record_with_one_entry_too_many_raises() -> None:
+    data, offset_data = _subgroup_files(42356, (_AMITY_ENTRY,), 2)
+    count_at = _COUNT_SIZE + struct.calcsize("<HQI")
+    with pytest.raises(ValueError, match="do not fill its size"):
+        parse_itemsubgroup_records(data[:count_at] + struct.pack("<I", 2) + data[count_at + 4:], offset_data)

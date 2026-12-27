@@ -6,8 +6,9 @@ such as `mentalcardoffset.dbss`, store a u32 ID
 instead (`parse_pabr_u32_offset_rows`), and `vehicleskilloffset.dbss` a u8 ID
 (`parse_pabr_u8_offset_rows`). A few, such as `petexpoffset.dbss`,
 store the u16 layout with no magic and no trailer, and `dialogtextoffset.dbss`
-the u32 layout that way (`parse_bare_u32_offset_rows`), and
-`pcgrowthoffset.dbss` a u8 ID that way (`parse_bare_u8_offset_rows`). Whether `offset`
+the u32 layout that way (`parse_bare_u32_offset_rows`),
+`pcgrowthoffset.dbss` a u8 ID that way (`parse_bare_u8_offset_rows`) and
+`enchantfailcountexpstaticstatusoffset.dbss` a u64 ID (`parse_bare_u64_offset_rows`). Whether `offset`
 points at an inline copy of the ID or just past it differs per table, so
 callers interpret the offset themselves.
 
@@ -32,6 +33,7 @@ PABR_TAIL_SIZE = 12
 _ROW = struct.Struct("<HII")
 _U32_ROW = struct.Struct("<III")
 _U8_ROW = struct.Struct("<BII")
+_U64_ROW = struct.Struct("<QII")
 
 
 @dataclass(frozen=True)
@@ -98,6 +100,17 @@ def parse_bare_u8_offset_rows(data: bytes) -> list[PabrOffsetRow]:
     return _parse_rows(data, 0, _U8_ROW)
 
 
+def parse_bare_u64_offset_rows(data: bytes) -> list[PabrOffsetRow]:
+    """Return every index row of a bare offset table keyed by a u64 ID.
+
+    Raises ValueError on a count the file cannot hold.
+    """
+    if len(data) < _COUNT_SIZE:
+        raise ValueError("offset table is too short to hold its row count")
+
+    return _parse_rows(data, 0, _U64_ROW)
+
+
 def _keyed_row(data: bytes, count_at: int, tail_size: int) -> struct.Struct:
     """The u32-keyed row when the file is exactly that many of them, else the u16-keyed one."""
     rows_start = count_at + _COUNT_SIZE
@@ -128,3 +141,20 @@ def _parse_rows(data: bytes, count_at: int, row: struct.Struct) -> list[PabrOffs
         PabrOffsetRow(entry_id, offset, size)
         for entry_id, offset, size in row.iter_unpack(data[rows_start:rows_end])
     ]
+
+
+def key_prefix_size(rows: list[PabrOffsetRow], header_size: int) -> int:
+    """Bytes between a table's header and its first indexed payload: the key prefix, `0` when it has none."""
+    return min((row.offset for row in rows), default=header_size) - header_size
+
+
+def check_payloads_fill_file(
+    rows: list[PabrOffsetRow], data: bytes, file_name: str, *, header_size: int, prefix_size: int
+) -> None:
+    """Raise ValueError unless a header and the indexed payloads, each after its key prefix, add up to the file.
+
+    Tells apart two layouts that differ only in the header or the key prefix.
+    """
+    expected = header_size + sum(prefix_size + row.size for row in rows)
+    if len(data) != expected:
+        raise ValueError(f"{file_name} is {len(data):,} bytes, {len(rows):,} indexed payloads need {expected:,}")

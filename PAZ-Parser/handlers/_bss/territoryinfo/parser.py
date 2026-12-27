@@ -4,12 +4,12 @@
     row: u16 territory_key | u8 is_king_territory_only | u8 is_lord_territory_only
          | f32[3] x positions | u32 national_key | 4 x u32 string ref
          | counted lists (booty items, territory trade keys, territory supply keys)
-         | u32 unknown_tail
+         | u32 text_no
 
 Rows are byte-packed and grow with their lists, so they are walked in order
 and must end exactly where the string table (or, before PABR, the file)
 ends. The layouts differ in the position count, the list count width, which
-lists a row holds, the supply key width, the tail, where the flags sit and,
+lists a row holds, the supply key width, `text_no`, where the flags sit and,
 before PABR, inline UTF-16LE strings in place of string table refs. Layout 10
 has no flags after the key: it ends a row with a u32 and
 `is_king_territory_only`, and stores no `is_lord_territory_only`. A file is
@@ -35,7 +35,7 @@ FILE_NAME = "territoryinfo.bss"
 # u16 territory_key | u8 is_king_territory_only | u8 is_lord_territory_only
 _HEAD = struct.Struct("<HBB")
 _KEY = struct.Struct("<H")
-# Layout 10, after unknown_tail: u32 unknown_territory_supply_keys_04 | u8 is_king_territory_only
+# Layout 10, after text_no: u32 unknown_territory_supply_keys_04 | u8 is_king_territory_only
 _FLAG_TAIL = struct.Struct("<IB")
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
@@ -66,7 +66,7 @@ class RowLayout:
     position_count: int
     has_trade_keys: bool
     supply_key_format: str
-    has_tail: bool
+    has_text_no: bool
     # True when the row ends with the king flag instead of holding both flags after the key.
     has_flag_tail: bool = False
     # Test clients this layout reads (the doc's Versions table, written by
@@ -143,8 +143,8 @@ def _read_row(reader: RecordReader, layout: RowLayout, strings: list[str]) -> di
     nation, name, icon_large, icon_small = _row_strings(reader, layout, strings)
     lists = _lists(reader, layout)
     tail: dict[str, int] = {}
-    if layout.has_tail:
-        (tail["unknown_tail"],) = reader.unpack(_U32)
+    if layout.has_text_no:
+        (tail["text_no"],) = reader.unpack(_U32)
     if layout.has_flag_tail:
         tail["unknown_territory_supply_keys_04"], is_king_territory_only = reader.unpack(_FLAG_TAIL)
         flags = {"is_king_territory_only": bool(is_king_territory_only)}

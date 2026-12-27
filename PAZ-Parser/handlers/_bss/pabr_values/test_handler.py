@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from bdo_models import PazEntry
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     CaseInput,
@@ -689,8 +690,13 @@ def test_rows_up_to_the_string_table_take_no_counted_list() -> None:
 
 
 def test_a_counted_list_takes_no_lookup() -> None:
-    with pytest.raises(ValueError, match="no name, icon or text lookup"):
+    with pytest.raises(ValueError, match="no name or icon lookup"):
         ValueField("a", "I", "skillId", NameLookup("name", "skill", str), is_counted_list=True)
+
+
+def test_the_strings_of_a_list_take_no_lookup() -> None:
+    with pytest.raises(ValueError, match="no name lookup"):
+        ValueField("a", "I", text=TextRef("a_kr", lookup=NameLookup("name", "skill", str)), is_counted_list=True)
 
 
 def test_every_sanctum_link_points_both_ways() -> None:
@@ -787,6 +793,18 @@ def test_a_string_index_stores_its_string() -> None:
     data = _pabr_with_strings(_U32.pack(2) + struct.pack("<BIBI", 1, 1, 2, 0), ["a", "b"])
     expected = [{"key": 1, "name_ref": 1, "name_kr": "b"}, {"key": 2, "name_ref": 0, "name_kr": "a"}]
     assert parse_value_table(data, _TEXT) == expected
+
+
+def test_a_list_of_string_indexes_stores_its_strings() -> None:
+    fields = (
+        ValueField("a", "I", text=TextRef("a_text", "sanctum"), is_counted_list=True),
+        ValueField("b", "II", text=TextRef("b_text", "skill"), is_counted_list=True),
+    )
+    value_table = ValueTable("lists.bss", fields)
+    data = _pabr_with_strings(struct.pack("<IIIIII", 2, 1, 0, 1, 9, 1), ["x", "y"])
+    (record,) = parse_value_table(data, value_table)
+    assert record == {"a": [1, 0], "a_text": ["y", "x"], "b": [[9, 1]], "b_text": ["y"]}
+    assert "y | x" in _render_table(value_table, [record])
 
 
 def test_first_fields_lead_the_columns() -> None:
@@ -915,3 +933,16 @@ def test_an_older_layout_drops_or_ends_at_named_fields() -> None:
         without_fields(_ABC, "d")
     with pytest.raises(ValueError, match="no field d"):
         fields_through(_ABC, "d")
+
+
+@pytest.mark.parametrize("client", [787, None], ids=["client", "no client"])
+def test_interaction_layout_1_is_the_rows_without_a_pabr_frame(client: int | None) -> None:
+    table = next(table for table in VALUE_TABLES if table.file_name == "interaction.bss")
+    data = struct.pack("<I", 2) + struct.pack("<BIIH", 61, 0, 40414, 23751) + struct.pack("<BIIH", 61, 0, 40414, 23767)
+    if client:
+        set_handler_client(client)
+    records = parse_value_table(data, table)
+    assert [(record["interaction_type"], record["execute"], record["character_key"]) for record in records] == [
+        (61, 40414, 23751),
+        (61, 40414, 23767),
+    ]

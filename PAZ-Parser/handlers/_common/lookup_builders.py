@@ -17,11 +17,13 @@ shapes the result.
 from __future__ import annotations
 
 import logging
+import struct
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import cast
 
 from _common.icon_index import borrow_icons
+from _common.region_spawns import build_dialog_spawn_index
 from _bss.buffsimply.parser import build_buff_icon_index
 from _bss.dropuihuntinggroundinfo.parser import (
     build_character_hunting_ground_index,
@@ -65,9 +67,21 @@ from _dbss.itemenchant.parser import (
     build_marble_dice_group_item_index,
     build_mesh_key_item_index,
 )
+from _dbss.detail_dialog.knowledge import build_knowledge_dialog_condition_index, build_knowledge_dialog_index
 from _dbss.knowledgelearning.parser import (
     build_knowledge_learning_character_index,
     build_knowledge_learning_item_index,
+)
+from _dbss.mentalcard.indexes import (
+    build_knowledge_card_icon_index,
+    build_knowledge_card_name_kr_index,
+    build_knowledge_card_position_index,
+)
+from _dbss.mentaltheme.indexes import (
+    build_knowledge_theme_children_index,
+    build_knowledge_theme_entries_index,
+    build_knowledge_theme_index,
+    build_knowledge_theme_name_kr_index,
 )
 from _dbss.quest.parser import build_quest_icon_index
 from _dbss.skill.parser import build_skill_buff_index
@@ -86,8 +100,13 @@ CHARACTERSTATIC = f"{_BINARY}/characterstatic.dbss"
 CHARACTERSTATIC_OFFSET = f"{_BINARY}/characterstaticoffset.dbss"
 KNOWLEDGELEARNING = f"{_BINARY}/knowledgelearning.dbss"
 KNOWLEDGELEARNING_OFFSET = f"{_BINARY}/knowledgelearningoffset.dbss"
+MENTALTHEME = f"{_BINARY}/mentaltheme.dbss"
+MENTALTHEME_OFFSET = f"{_BINARY}/mentalthemeoffset.dbss"
+MENTALCARD = f"{_BINARY}/mentalcard.dbss"
+MENTALCARD_OFFSET = f"{_BINARY}/mentalcardoffset.dbss"
 DETAIL_DIALOG = f"{_BINARY}/detail_dialog.dbss"
 DETAIL_DIALOG_OFFSET = f"{_BINARY}/detail_dialogoffset.dbss"
+REGIONCLIENTDATA = "gamecommondata/regionclientdata_en_.xml"
 SKILL = f"{_BINARY}/skill.dbss"
 SKILL_OFFSET = f"{_BINARY}/skilloffset.dbss"
 SKILLTYPE = f"{_BINARY}/skilltype.dbss"
@@ -222,6 +241,41 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
         (KNOWLEDGELEARNING, KNOWLEDGELEARNING_OFFSET),
         build_knowledge_learning_item_index,
     ),
+    # The Knowledge view's tree (knowledge_tree.py): themes, their cards and child themes.
+    IndexSpec(IndexKind.KNOWLEDGE_THEME, (MENTALTHEME, MENTALTHEME_OFFSET), build_knowledge_theme_index),
+    IndexSpec(
+        IndexKind.KNOWLEDGE_THEME_ENTRIES,
+        (MENTALTHEME, MENTALTHEME_OFFSET),
+        build_knowledge_theme_entries_index,
+    ),
+    IndexSpec(
+        IndexKind.KNOWLEDGE_THEME_CHILDREN,
+        (MENTALTHEME, MENTALTHEME_OFFSET),
+        build_knowledge_theme_children_index,
+    ),
+    IndexSpec(
+        IndexKind.KNOWLEDGE_THEME_NAME_KR,
+        (MENTALTHEME, MENTALTHEME_OFFSET),
+        build_knowledge_theme_name_kr_index,
+    ),
+    IndexSpec(
+        IndexKind.KNOWLEDGE_CARD_NAME_KR,
+        (MENTALCARD, MENTALCARD_OFFSET),
+        build_knowledge_card_name_kr_index,
+    ),
+    IndexSpec(IndexKind.KNOWLEDGE_CARD_ICON, (MENTALCARD, MENTALCARD_OFFSET), build_knowledge_card_icon_index),
+    IndexSpec(
+        IndexKind.KNOWLEDGE_CARD_POSITION,
+        (MENTALCARD, MENTALCARD_OFFSET),
+        build_knowledge_card_position_index,
+    ),
+    IndexSpec(IndexKind.KNOWLEDGE_DIALOGS, (DETAIL_DIALOG, DETAIL_DIALOG_OFFSET), build_knowledge_dialog_index),
+    IndexSpec(
+        IndexKind.KNOWLEDGE_DIALOG_CONDITIONS,
+        (DETAIL_DIALOG, DETAIL_DIALOG_OFFSET),
+        build_knowledge_dialog_condition_index,
+    ),
+    IndexSpec(IndexKind.DIALOG_SPAWN, (REGIONCLIENTDATA, DETAIL_DIALOG_OFFSET), build_dialog_spawn_index),
     IndexSpec(
         IndexKind.CHARACTER_LEASES,
         (DETAIL_DIALOG, DETAIL_DIALOG_OFFSET),
@@ -306,6 +360,11 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
 )
 
 
+# What a parser raises on a table of another layout: its own ValueError, or the
+# error of a read past the end of the file.
+_PARSE_ERRORS = (ValueError, struct.error, IndexError)
+
+
 def build_indexes(
     read: Callable[[str], bytes | None],
     exists: Callable[[str], bool],
@@ -316,7 +375,7 @@ def build_indexes(
 
     `read` returns a PAZ payload or None; `exists` answers whether a PAZ path
     is shipped, for the character icon borrowing step. A source that does not
-    parse (raises ValueError) drops its own specs only; each one is logged and
+    parse (raises one of `_PARSE_ERRORS`) drops its own specs only; each one is logged and
     passed to `on_skip`. An old client's table, read as its NA copy
     (`paz/na_copy.py`), can predate the layout the parser reads.
     """
@@ -336,7 +395,7 @@ def build_indexes(
             continue
         try:
             indexes[spec.kind.value] = dict(spec.build(*data))
-        except ValueError as ex:
+        except _PARSE_ERRORS as ex:
             logging.warning("Could not build the %s lookup index: %s", spec.kind.value, ex)
             if on_skip is not None:
                 on_skip(spec)

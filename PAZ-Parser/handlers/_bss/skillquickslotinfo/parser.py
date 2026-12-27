@@ -2,10 +2,11 @@
 
     PABR | Class Rows up to table_start | string table
     | u32 table_start | u32 0
-    Class Row (80 bytes): 20 x (u16 skill_no | u16 unknown_02)
+    Class Row (80 bytes): 20 x (u16 skill_no | u16 skill_level)
 
 No row count: the rows run to the string table, one per class type from `0`
-(`80` bytes each). An empty slot is all zero. Full layout in
+(`80` bytes each). The two halves are one
+skill key, stored number first. An empty slot is all zero. Full layout in
 docs/file-formats/bss/skillquickslotinfo_bss.md.
 """
 
@@ -41,7 +42,7 @@ def parse_skillquickslotinfo(data: bytes) -> list[dict]:
     for class_type in range(row_bytes // CLASS_ROW_SIZE):
         row_start = _ROWS_AT + class_type * CLASS_ROW_SIZE
         for slot in range(SLOT_COUNT):
-            skill_no, unknown_02 = _SLOT.unpack_from(data, row_start + slot * _SLOT.size)
-            if skill_no or unknown_02:
-                records.append({"class_type": class_type, "slot": slot, "skill_no": skill_no, "unknown_02": unknown_02})
+            skill_no, skill_level = _SLOT.unpack_from(data, row_start + slot * _SLOT.size)
+            if skill_no or skill_level:
+                records.append({"class_type": class_type, "slot": slot, "skill_no": skill_no, "skill_level": skill_level})
     return records

@@ -3,7 +3,7 @@
     u32 count | count x row
     row: u16 skill_no | u16 skill_no_dup | str16 command_kr | str16 name_kr
          | str16 icon_path | u32 pc_level_for_learning | u8 show_check
-         | u8 awaken_command | u8 extra_param | u32 unknown_icon_path_07
+         | u8 awaken_command | u8 extra_param | u32 text_no
          | str16 console_command_kr
 
 A str16 is a u64 count of UTF-16LE code units, then the text.
@@ -77,7 +77,7 @@ def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     icon_path = reader.text(wide=True)
     pc_level_for_learning, show_check, awaken_command = reader.unpack(_LEARNING)
     extra_param = reader.unpack(_U8)[0] if layout.has_extra_param else None
-    (unknown_icon_path_07,) = reader.unpack(_U32)
+    (text_no,) = reader.unpack(_U32)
     console_command_kr = reader.text(wide=True) if layout.has_console_command else None
     return {
         KEY_FIELD: skill_no,
@@ -89,7 +89,7 @@ def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
         "show_check": show_check,
         "awaken_command": awaken_command,
         "extra_param": extra_param,
-        "unknown_icon_path_07": unknown_icon_path_07,
+        "text_no": text_no,
         "console_command_kr": console_command_kr,
     }
 

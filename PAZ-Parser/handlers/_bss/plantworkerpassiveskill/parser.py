@@ -1,122 +1,141 @@
+"""`plantworkerpassiveskill.bss`: the passive skills a worker can learn.
+
+    PABR | u32 count | count x row | string table | u32 table_start | u32 0
+    row: u16 skill_id | u16 duplicate_skill_id | u32 name_index | u32 icon_index
+         | u32 description_index | u32 acquisition_weight | u32 unknown_14
+         | u32 effect_type | u32 second_effect_type | u32 third_effect_type
+         | one effect for each of the three types that is not 7
+         | u32 unknown_third_effect_00
+    effect: u32 effect_type | u32 effect_target | u32 effect_value_a | u32 effect_value_b
+
+That is Layout 4 (client 1280 on). Layout 3 (clients 805 to 1276) ends a row
+after its effects. Layouts 1 and 2 (clients 435 to 794) have no PABR frame: a
+u32 count, then rows that hold their three texts, and on Layout 1 (up to client
+542) no effect fields. Layouts in
+docs/file-formats/bss/plantworkerpassiveskill_bss.md.
+"""
+
 from __future__ import annotations
 
-from _common.binary import u16, u32
+import struct
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from _common.client_versions import ClientRange, parse_with_layouts
+from _common.counted_rows import read_counted_records
+from _common.pabr_strings import checked_string_table_start, read_pabr_records, read_string_table, string_at
+from _common.record_reader import RecordReader
 
 
-_MAGIC = b"PABR"
-_HEADER_SIZE = 8
-_RECORD_START = 8
-_RECORD_SIZE = 0x38
-_EXTRA_SIZE = 0x10
-_TRAILER_SIZE = 8
+FILE_NAME = "plantworkerpassiveskill.bss"
+
+# An effect type that stands for no effect.
+NO_EFFECT_TYPE = 7
+
+_IDS = struct.Struct("<HH")
+_STRING_REFS = struct.Struct("<III")
+_WEIGHT = struct.Struct("<II")
+_EFFECT_TYPES = struct.Struct("<III")
+_EFFECT = struct.Struct("<IIII")
+_EFFECT_FIELDS = ("effect_type", "effect_target", "effect_value_a", "effect_value_b")
+_U32 = struct.Struct("<I")
 
 
-def _read_utf16le_string_table(data: bytes, offset: int) -> list[str]:
-    if offset + 4 > len(data):
-        return []
+@dataclass(frozen=True)
+class SkillLayout:
+    """One documented Skill Record shape. `number` is its Layout N in the doc."""
 
-    count = u32(data, offset)
-    pos = offset + 4
-    strings: list[str] = []
-
-    for _ in range(count):
-        if pos + 5 > len(data):
-            break
-
-        present = data[pos]
-        size = u32(data, pos + 1)
-        pos += 5
-        end = pos + size
-        if end > len(data):
-            break
-
-        raw = data[pos:end]
-        pos = end
-        if not present:
-            strings.append("")
-            continue
-
-        strings.append(raw.decode("utf-16-le", errors="replace").rstrip("\x00"))
-
-    return strings
+    number: int
+    # The PABR frame with a string table. Without it each row holds its texts.
+    is_pabr: bool
+    has_effects: bool
+    # The u32 unknown_third_effect_00 that ends the row.
+    has_tail: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
 
 
-def _string_at(strings: list[str], index: int) -> str:
-    if 0 <= index < len(strings):
-        return strings[index]
-    return ""
+# Newest first.
+LAYOUTS = (
+    SkillLayout(4, is_pabr=True, has_effects=True, has_tail=True, clients=(ClientRange(1280),)),
+    SkillLayout(3, is_pabr=True, has_effects=True, has_tail=False, clients=(ClientRange(805, 1276),)),
+    SkillLayout(2, is_pabr=False, has_effects=True, has_tail=False, clients=(ClientRange(554, 794),)),
+    SkillLayout(1, is_pabr=False, has_effects=False, has_tail=False, clients=(ClientRange(435, 542),)),
+)
 
 
 def parse_plantworkerpassiveskill_records(data: bytes) -> list[dict]:
-    if len(data) < _HEADER_SIZE + _TRAILER_SIZE:
-        return []
+    """Every skill in file order, read with the first layout, in client order,
+    whose rows end where the string table or the file does.
 
-    if data[:4] != _MAGIC:
-        raise ValueError("plantworkerpassiveskill.bss has invalid magic.")
+    `effects` lists one dict per effect, empty on Layout 1. Raises ValueError,
+    naming where each layout broke, when none fits.
+    """
+    records = parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
+    return [{"slot": slot, **record} for slot, record in enumerate(records)]
 
-    count = u32(data, 4)
-    string_table_start = u32(data, len(data) - _TRAILER_SIZE)
-    if (
-        string_table_start < _RECORD_START
-        or string_table_start > len(data) - _TRAILER_SIZE
-    ):
-        string_table_start = len(data) - _TRAILER_SIZE
 
-    strings = _read_utf16le_string_table(data, string_table_start)
+def _read_rows(data: bytes, layout: SkillLayout) -> list[dict]:
+    if not layout.is_pabr:
+        return read_counted_records(data, lambda reader: _read_row(reader, layout, _inline_texts), FILE_NAME)
+    checked_string_table_start(data, FILE_NAME)
+    strings = read_string_table(data)
 
-    records: list[dict] = []
-    pos = _RECORD_START
-    for slot in range(count):
-        if pos + _RECORD_SIZE > string_table_start:
-            break
-
-        skill_id = u16(data, pos)
-        name_index = u32(data, pos + 0x04)
-        icon_index = u32(data, pos + 0x08)
-        description_index = u32(data, pos + 0x0C)
-
-        record = {
-            "slot": slot,
-            "skill_id": skill_id,
-            "duplicate_skill_id": u16(data, pos + 0x02),
+    def table_texts(reader: RecordReader) -> dict:
+        name_index, icon_index, description_index = reader.unpack(_STRING_REFS)
+        return {
             "name_index": name_index,
             "icon_index": icon_index,
             "description_index": description_index,
-            "inline_name": _string_at(strings, name_index),
-            "icon_path": _string_at(strings, icon_index),
-            "inline_description": _string_at(strings, description_index),
-            "acquisition_weight": u32(data, pos + 0x10),
-            "unknown_14": u32(data, pos + 0x14),
-            "effect_type": u32(data, pos + 0x18),
-            "apply_mode": u32(data, pos + 0x1C),
-            "apply_scope": u32(data, pos + 0x20),
-            "effect_type_copy": u32(data, pos + 0x24),
-            "effect_target": u32(data, pos + 0x28),
-            "effect_value_a": u32(data, pos + 0x2C),
-            "effect_value_b": u32(data, pos + 0x30),
-            "unknown_34": u32(data, pos + 0x34),
-            "unknown_38": None,
-            "unknown_3c": None,
-            "unknown_40": None,
-            "unknown_44": None,
+            "inline_name": _table_text(strings, name_index),
+            "icon_path": _table_text(strings, icon_index),
+            "inline_description": _table_text(strings, description_index),
         }
 
-        pos += _RECORD_SIZE
+    return read_pabr_records(data, lambda reader: _read_row(reader, layout, table_texts), FILE_NAME)
 
-        remaining_records = count - slot - 1
-        expected_remaining = remaining_records * _RECORD_SIZE
-        extra_remaining = string_table_start - pos - expected_remaining
-        if (
-            skill_id == 1012
-            and extra_remaining >= _EXTRA_SIZE
-            and pos + _EXTRA_SIZE <= string_table_start
-        ):
-            record["unknown_38"] = u32(data, pos)
-            record["unknown_3c"] = u32(data, pos + 0x04)
-            record["unknown_40"] = u32(data, pos + 0x08)
-            record["unknown_44"] = u32(data, pos + 0x0C)
-            pos += _EXTRA_SIZE
 
-        records.append(record)
+def _table_text(strings: list[str], index: int) -> str:
+    return string_at(strings, index).rstrip("\x00")
 
-    return records
+
+def _inline_texts(reader: RecordReader) -> dict:
+    """The three texts a Layout 1 or 2 row holds itself, without string table indexes."""
+    return {
+        "name_index": None,
+        "icon_index": None,
+        "description_index": None,
+        "inline_name": reader.text(wide=True),
+        "icon_path": reader.text(wide=True),
+        "inline_description": reader.text(wide=True),
+    }
+
+
+def _read_row(reader: RecordReader, layout: SkillLayout, read_texts: Callable[[RecordReader], dict]) -> dict:
+    """One skill. Fields the layout does not store are None."""
+    skill_id, duplicate_skill_id = reader.unpack(_IDS)
+    texts = read_texts(reader)
+    acquisition_weight, unknown_14 = reader.unpack(_WEIGHT)
+    types = reader.unpack(_EFFECT_TYPES) if layout.has_effects else ()
+    effect_type, second_effect_type, third_effect_type = types or (None, None, None)
+    return {
+        "skill_id": skill_id,
+        "duplicate_skill_id": duplicate_skill_id,
+        **texts,
+        "acquisition_weight": acquisition_weight,
+        "unknown_14": unknown_14,
+        "effect_type": effect_type,
+        "second_effect_type": second_effect_type,
+        "third_effect_type": third_effect_type,
+        "effects": [_read_effect(reader, kind, skill_id) for kind in types if kind != NO_EFFECT_TYPE],
+        "unknown_third_effect_00": reader.unpack(_U32)[0] if layout.has_tail else None,
+    }
+
+
+def _read_effect(reader: RecordReader, effect_type: int, skill_id: int) -> dict:
+    """The next effect. Raises ValueError when it does not repeat the type the row gives for it."""
+    effect = dict(zip(_EFFECT_FIELDS, reader.unpack(_EFFECT), strict=True))
+    if effect["effect_type"] != effect_type:
+        raise ValueError(f"skill {skill_id} has an effect of type {effect['effect_type']}, not {effect_type}")
+    return effect

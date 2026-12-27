@@ -652,8 +652,17 @@ class entries the class type matches the class folder of the group's level
 `0` model (class type `0` and `1_pc/1_phm/`, for one). Mesh `336000` is worn
 by Blackstar Longsword (715001) and three more items. The `MESH_KEY_ITEMS`
 lookup index turns the list around, and the Items column shows the items of
-each entry's mesh. `itemenchant.dbss` Layout 1 (clients 1754 to 1784) has
-no class entries, so the index and the Items column are empty there.
+each entry's mesh.
+
+Up to client 1784 `itemenchant.dbss` has the keys as `class_mesh_keys`, one u16
+per class type with the low 16 bits of the key, as Layout 1 stores them here. On
+client 1784 all 68 groups have items, 157 item and mesh pairs in total, and the
+class type matches the class folder of the level `0` model in every pair. The
+same holds on clients 1276, 1500 and 1725. Client 1341 has 38 groups, and 19 of
+them have an item. From client 1832 on some groups have no item yet: 68 of 114
+groups have one on client 1832, 188 of 188 on 1933, 202 of 262 on 2196, 292 of 328
+on 2498, 548 of 584 on 3177 and 459 of 584 on 3373. Every class type names one
+model folder on all of them.
 
 ## Notes
 

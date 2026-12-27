@@ -29,6 +29,11 @@
     "canMix": "Mélange possible",
     "canMating": "Élevage possible"
   },
+  "offsetColumns": {
+    "characterId": "ID du personnage",
+    "dataOffset": "Décalage des données",
+    "size": "Taille"
+  },
   "meta": {
     "count": "{count} montures et navires"
   }

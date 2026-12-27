@@ -515,19 +515,23 @@ None. The file has no offset index.
 
 ## Values per Client
 
-The byte against `vehicleskill.dbss` on every test client that has the
-file. The keys run from 1 to the record count with no gap on all of them,
-so the byte is also the record count plus one.
+The byte against `vehicleskill.dbss`. Where the keys run from 1 with no gap it
+is also the record count plus one. Clients 1832, 2243, 2774 and 3561 have
+gaps, and there it follows the highest key.
 
 | Client | `count` | `vehicleskill.dbss` records | Highest key |
 | ------ | ------- | --------------------------- | ----------- |
 | 1485   | 72      | 71                          | 71          |
 | 1784   | 77      | 76                          | 76          |
+| 1832   | 87      | 83                          | 86          |
 | 2107   | 88      | 87                          | 87          |
+| 2243   | 92      | 88                          | 91          |
 | 2519   | 95      | 94                          | 94          |
+| 2774   | 105     | 99                          | 104         |
 | 3002   | 106     | 105                         | 105         |
 | 3251   | 107     | 106                         | 106         |
 | 3474   | 107     | 106                         | 106         |
+| 3561   | 129     | 127                         | 128         |
 
 Clients 794 and 1230 have neither file; their skills are in
 `vehicleskill.bss`.
@@ -548,6 +552,6 @@ and `panel_window_vehicleinfo_all` loops up to the value itself.
 
 ## Notes
 
-- The first byte of `vehicleskill.dbss` (`unknown_00` there) holds the
-  same value on every client in the table above.
+- The first byte of `vehicleskill.dbss` (`max_key_plus_one` there) holds the
+  same value on every client from 1346 on.
 - `count` is a u8 because the skill key is one; it cannot pass 255.

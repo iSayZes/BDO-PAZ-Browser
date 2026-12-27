@@ -27,7 +27,8 @@
     "specialQuantity": "특수 채집물 획득 수량",
     "rareDropRate": "희귀 채집물 획득 확률",
     "rareQuantity": "희귀 채집물 획득 수량",
-    "massProcessBatches": "대량 가공 횟수"
+    "massProcessBatches": "대량 가공 횟수",
+    "timeReduction": "시간 감소"
   },
   "meta": {
     "count": "숙련도 단계 {count}개",

@@ -44,7 +44,7 @@ SPAWN_INFO_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "character_key", "employee_key", "name", "title", "towns", "spawn_position_keys",
-            "respawn_time_s", "hire_item_key", "hire_item_count", "hire_item", "accept_text_kr", "refuse_text_kr",
+            "disappear_spawn_time", "spawn_probability", "employ_success_rate", "text_no", "hire_item_key", "hire_item_count", "hire_item", "accept_text_kr", "refuse_text_kr",
             "accept_text", "refuse_text",
         ]),
         DeclaredCountTest(declared=header_count()),
@@ -135,14 +135,19 @@ def test_employeespawninfooffset_dbss(spec: Any, offset_result: HandlerResult) -
     offset_result.check(spec)
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
-def test_both_key_widths_read_the_same_sailor(key: str) -> None:
-    hire_block = struct.pack("<7IIQI", 0, 0, 0, 0, 3600, 0, 0, _SAILOR_CONTRACT_CERTIFICATE, 1, 0)
+@pytest.mark.parametrize(
+    ("key", "text_no"), [("I", 7), ("H", 7), ("H", None)], ids=["layout 3", "layout 2", "layout 1"]
+)
+def test_every_layout_reads_the_same_sailor(key: str, text_no: int | None) -> None:
+    hire_block = struct.pack("<qqqIIQI", 0, 0, 3600, 1_000_000, _SAILOR_CONTRACT_CERTIFICATE, 1, 500_000)
     texts = struct.pack("<Q", 1) + "a".encode("utf-16-le") + struct.pack("<Q", 1) + "b".encode("utf-16-le")
-    row = struct.pack(f"<{key}3I", 59053, 1, 1, 41) + hire_block + texts + bytes(4)
+    row = struct.pack(f"<{key}3I", 59053, 1, 1, 41) + hire_block + texts
+    row += b"" if text_no is None else struct.pack("<I", text_no)
     offsets = struct.pack("<I", 1) + struct.pack(f"<{key}II", 59053, 4, len(row))
 
     (record,) = parse_employeespawninfo_records(struct.pack("<I", 1) + row, offsets)
 
     assert (record["character_key"], record["employee_key"], record["spawn_position_keys"]) == (59053, 1, [41])
     assert (record["hire_item_key"], record["refuse_text_kr"]) == (_SAILOR_CONTRACT_CERTIFICATE, "b")
+    assert (record["disappear_spawn_time"], record["spawn_probability"]) == (3600, 1_000_000)
+    assert (record["employ_success_rate"], record["text_no"]) == (500_000, text_no)

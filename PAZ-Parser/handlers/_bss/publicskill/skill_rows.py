@@ -18,12 +18,12 @@ SKILL_FIELD = "skill"
 
 
 def skill_key_fields(skill_key: int) -> dict:
-    """`skill_key`, its `skill_no` and `level`, and the skill name as `pa_fields`."""
-    skill_no, level = split_skill_key(skill_key)
+    """`skill_key`, its `skill_no` and `skill_level`, and the skill name as `pa_fields`."""
+    skill_no, skill_level = split_skill_key(skill_key)
     return {
         "skill_key": skill_key,
         SKILL_NO_FIELD: skill_no,
-        "level": level,
+        "skill_level": skill_level,
         **pa_fields(SKILL_FIELD, skill_name_tagged(skill_no)),
     }
 

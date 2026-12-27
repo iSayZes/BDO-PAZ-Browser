@@ -27,7 +27,8 @@
     "specialQuantity": "Special Resources Quantity",
     "rareDropRate": "Rare Resources Drop Rate",
     "rareQuantity": "Rare Resources Quantity",
-    "massProcessBatches": "Mass Process Batches"
+    "massProcessBatches": "Mass Process Batches",
+    "timeReduction": "Time Reduction"
   },
   "meta": {
     "count": "{count} mastery steps",

@@ -138,6 +138,12 @@ def test_both_key_widths_read_the_same_record(key: str) -> None:
     assert (read["personality_id"], read["group_c_need_count"], read["interest_min"], read["personality_type"]) == (47727, 7, 11.0, 301)
 
 
+def test_layout_1_takes_the_npc_from_the_copy() -> None:
+    record = struct.pack("<7H4fH", 30949, 5, 24202, 6, 25012, 7, 47727, 11.0, 23.0, 10.0, 14.0, 301)
+    (read,) = parse_npcpersonality_records(struct.pack("<I", 1) + record)
+    assert (read["personality_id"], read["group_a_id"], read["interest_min"], read["personality_type"]) == (47727, 30949, 11.0, 301)
+
+
 def test_a_cut_file_raises() -> None:
     with pytest.raises(ValueError, match="fits no known layout"):
-        parse_npcpersonality_records(struct.pack("<I", 2) + bytes(34))
+        parse_npcpersonality_records(struct.pack("<I", 2) + bytes(33))

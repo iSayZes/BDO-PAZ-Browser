@@ -536,7 +536,7 @@ All multi-byte values are little-endian.
 | `+0x00` | u16  | quest_chain_id | `getQuestGroup()`; `0` on every cell that is not a quest    |
 | `+0x02` | u16  | quest_id       | `getQuestId()`; `0` on every cell that is not a quest       |
 | `+0x04` | u8   | cell_type      | `getCellType()`, see Cell Types                             |
-| `+0x05` | u8   | unknown_05     | `1` on two cells, see Open Questions                        |
+| `+0x05` | u8   | unknown_05     | `0` or `1`, `0` on every cell of client 3561, see Open Questions |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -579,7 +579,16 @@ The Lua draws even rows quest-tall and odd rows as thin line rows, even columns 
 
 ### Cell Byte `unknown_05`
 
-`1` on quests 4472 / 11 (`[Content Stats] Stats from Quests and Logs`) and 4472 / 12 (row 4 and row 6 of column 6), `0` on every other cell (client 3464). Both sit in the right-hand column next to the right line; 4472 / 13 in the same column has `0`.
+A flag set on quest cells (`cell_type` `2`) only. The Lua cell object has no getter for it, checked in the game code of client 1784.
+
+| Clients      | Quest cells with `1`                                                           |
+| ------------ | ------------------------------------------------------------------------------ |
+| 1717         | 33                                                                             |
+| 1725 to 3412 | 36: 11 in category 1, 4 in 3, 11 in 4, 6 in 5, 1 in 6 and 3 in 8 (client 1784) |
+| 3418 to 3537 | 2: quests 4472 / 11 and 4472 / 12                                              |
+| 3561         | none                                                                           |
+
+What the flag marks is open.
 
 ### LTR and LRB Values
 

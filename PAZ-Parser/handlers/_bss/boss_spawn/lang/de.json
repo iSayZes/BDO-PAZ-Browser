@@ -3,10 +3,12 @@
     "key": "Schlüssel",
     "boss": "Boss",
     "levels": "Stufen",
+    "scrollPieces": "Teile einer Beschwörungsrolle",
     "x": "X",
     "y": "Y",
     "z": "Z",
-    "range": "Reichweite"
+    "range": "Reichweite",
+    "grades": "Ränge"
   },
   "meta": {
     "count": "{count} Gildenbosse"

@@ -23,6 +23,7 @@ _CAT_ICON = "New_UI_Common_forLua\\Window\\Stable\\Pet\\Pet_Cat_0991.dds"
 # A pet record is the ID (a u16, a u32 from client 3561 on), 30 bytes, the icon
 # path and a 94-byte footer.
 _PET_SIZES = tuple(id_size + 30 + len(_CAT_ICON) + 94 for id_size in (2, 4))
+_KUKU_SPECIES = 21
 # petexp.dbss stores at most 50 levels per EXP table.
 _MAX_PET_LEVEL = 50
 # Percents and rates in pet.dbss are millionths.
@@ -74,14 +75,20 @@ PET_CASE = HandlerCase(
                 "pet_type",
                 "loot_skill_id",
                 "race_skill_id",
+                "can_summon_several",
                 "is_joker_pet_use",
                 "pc_room_type",
+                "bone_scale",
                 "pet_id_match",
             ]
         ),
         DeclaredCountTest(declared=header_count()),
         # The key prefix, the header and the offset row all carry the same pet ID.
         RangeTest(col="pet_id_match", min_val=True, max_val=True),
+        # The client row check sets it once every check passed.
+        RangeTest(col="is_valid", min_val=True, max_val=True),
+        # The third fusion key byte, which the client loader never sets.
+        RangeTest(col="padding_04", min_val=0, max_val=0),
         RangeTest(col="max_level", min_val=1, max_val=_MAX_PET_LEVEL),
         # The 2016 _skillMaxCount: the loot and the race skill.
         RangeTest(col="skill_max_count", min_val=2, max_val=2),
@@ -95,6 +102,7 @@ PET_CASE = HandlerCase(
                 "species": 1,
                 "tier": 1,
                 "exp_key": 2,
+                "can_summon_several": True,
                 "base_skill_id": 21,
                 "base_skill_name": "Life EXP +2%",
                 "loot_skill_name": "Loot (every ? sec)",
@@ -133,7 +141,6 @@ OFFSET_CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=["pet_id", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count()),
-        # The u16 size and the zero u16 after it read as one u32.
         RangeTest(col="data_size", min_val=0, max_val=0xFFFF),
     ],
 )
@@ -197,7 +204,7 @@ GRADE_OFFSET_CASE = HandlerCase(
         SchemaTest(required_keys=["key", "variant", "species", "data_offset", "data_size"]),
         DeclaredCountTest(declared=header_count()),
         RangeTest(col="data_size", min_val=8, max_val=8),
-        # The u16 key and the zero u16 after it read as one u32.
+        # Species and variant are a byte each.
         RangeTest(col="key", min_val=0, max_val=0xFFFF),
         TargetTest(col="key", value=262, expected={"variant": 6, "species": 1}),
         TargetTest(col="key", value=9744, expected={"variant": 16, "species": 38}),
@@ -252,6 +259,16 @@ def test_pet_market_prices_follow_the_percents(pet_result: HandlerResult) -> Non
         base = record["base_price_for_pet_market"]
         assert record["min_price_for_pet_market"] * _MILLION == base * record["minest_percent_for_pet_market"]
         assert record["max_price_for_pet_market"] * _MILLION == base * record["maxest_percent_for_pet_market"]
+
+
+def test_only_one_pet_flag_follows_the_species(pet_result: HandlerResult) -> None:
+    """Every pet of a species has the same flag, and Kuku is one the client allows once."""
+    flags: dict[int, set[bool]] = {}
+    for record in pet_result.records:
+        flags.setdefault(record["species"], set()).add(record["can_summon_several"])
+
+    assert all(len(values) == 1 for values in flags.values())
+    assert flags[_KUKU_SPECIES] == {False}
 
 
 def test_pet_has_ten_action_rates(pet_result: HandlerResult) -> None:

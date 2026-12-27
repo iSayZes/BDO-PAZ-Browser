@@ -2,87 +2,68 @@
 
 > **Work in progress.** Format coverage is incomplete and the API may change. Contributions and corrections are welcome.
 
-A Python tool for browsing, extracting, and previewing files from Black Desert Online's `.paz` game archives, with a plugin system for parsing BDO-specific binary formats.
+A Black Desert Online (BDO) tool to browse and extract the game's `.paz` archives, view 3D models, read game data tables, explore the world map and track your knowledge. It is written in Python, and each binary format is read by its own handler file.
 
-![BDO PAZ Browser](docs/assets/screenshot.png)
+![The item table itemenchant.dbss open in the Files view](docs/assets/screenshot.png)
 
 ## Download
 
 For Windows 10 and 11: download `BDO-PAZ-Browser-v<version>-windows.zip` from the
 [latest release](../../releases/latest), unzip it into a folder you can write
-to, and run `BDO-PAZ-Browser.exe`. The zip holds `BDO-PAZ-Browser.exe`,
-`bdo-paz-cli.exe` (the command-line version, see [CLI](#cli)) and the
-`_internal` folder both need.
+to, and run `BDO-PAZ-Browser.exe`.
 
-- The exe is not code-signed, so SmartScreen warns on the first start: click
-  **More info**, then **Run anyway**. Each release has a `.sha256` file to check
-  the download with `certutil -hashfile <zip> SHA256`.
-- The window uses Microsoft Edge WebView2, which Windows 10 and 11 already have.
-- Settings and caches go into a `data` folder next to the exe, so moving or
-  deleting the folder takes them along. A folder the exe can't write to, such as
-  one in Program Files, uses `%LOCALAPPDATA%\BDO-PAZ-Browser` instead.
-- A newer release shows up as a teal notice next to the settings button;
-  **Update** installs it in a few seconds and keeps `data`. It checks the zip's
-  SHA-256 and puts the old version back when the new one can't load its
-  handlers. Nothing updates without a click. From the command line:
-  `bdo-paz-cli.exe --update-app`.
-- New and fixed handlers come without a new release: on start the app
-  downloads the changed handler files in the background, then offers a restart
-  to use them. A pack that needs a newer app, or fails to load, is skipped and
-  the app keeps its own handlers ([Handler Packs](docs/handler.md#handler-packs)).
-  From the command line: `bdo-paz-cli.exe --update-handlers`.
-- On start the app contacts GitHub twice: the releases API for a newer release
-  and the `handlers-latest` release for a newer handler pack. Turn off **Check
-  for updates on start** and **Update handlers on start** in the settings and it
-  stays offline.
-- The bottom bar shows the status and the version, `app version v2026.10.12`,
-  and with a parsed file selected the version of its handler,
-  `buffsimply.bss 2026.10.14`. Its Output folder and Extract buttons show in
-  the Files view only; the Output folder is saved in `paz_config.json`.
-  From source both are commits: the checkout's, and the last commit that
-  changed the handler's files (with a `+` for uncommitted edits). The bug
-  report form asks for both. `--handler-version` prints the handler version
-  on the command line, and `--records --json` writes it and the client
-  version into the export.
+The exe is not code-signed, so SmartScreen warns on the first start: click
+**More info**, then **Run anyway**. Settings and caches stay in a `data` folder
+next to the exe. The app checks GitHub for new versions and handlers on start,
+which you can turn off in the settings. [Windows App](docs/windows-app.md) has
+the checksum check, updates and offline use.
 
 To run from source or write handlers, see [Requirements](#requirements).
 
 ## Features
 
-- Tree view of every file in the PAZ archives, with live name search (every match, by folder, then file name, loaded 1,000 at a time as you scroll), content search and a preview panel.
-- A Map view next to Files in the toolbar: the world map in Leaflet, built from the client's radar images (`ui_texture/new_ui_common_forlua/widget/rader/minimap_data_pack/rader_X_Y.dds`, one 128 px image per 12,800-unit sector). The first open asks to build the map tiles into the cache folder: on client 3464, 9,802 JPEG tiles over zoom 1 to 7, 216 MB, 13 s with 8 worker processes. Sectors without a radar image, and 2,803 sectors of placeholder art listed in `world_map.py` (client 3464), get one of 12 open sea images picked at random. The map uses world units, so the readout under the cursor shows the game's X and Z.
-- The world map's nodes on the Map view: 1,074 nodes on client 3464, each with the game icon of its kind (32 px at every zoom) at its `mapdata_realexplore2.bwp` waypoint and its name as tooltip, and the graph's 1,230 links between them, drawn while both ends show, blue when an end is an open-sea node (Margoria, Ross Sea, Vadabin, Juur Sea) and orange on land (sub-nodes read `Velia - Bahar Investment Bank`). Main nodes show at every zoom, sub-nodes from zoom 6. A Filters panel has a node search (every match, at any zoom), Hide All, layer chips (Player, Markers) and a Nodes card with a toggle, icon and count per kind, a Links option and a shown / total badge. Only the node kinds start on; Player and Markers stay disabled until such a pin exists, and Player turns on when a player pin appears. The filter choices are saved in `paz_config.json` and come back on the next start.
-- Map pins from other programs while the app runs: a local HTTP API with a `player` pin (one at a time) and `marker` pins at world positions. Pins can carry one of 29 game world map icons, built with the map tiles from the client's files (the node and position icons of `worldmap_grand_base.xml`, and the radar's own-character pointer for `player`). A marker placed with `save` comes back after a restart, and a click on a pin opens a Remove button. See [Map API](docs/map-api.md).
-- Previews for text, hex dumps, DDS images, 3D models and the parsed tables of the formats in [Supported Formats](#supported-formats). Hex and table tabs are paged, so a large file opens without loading every row. Each file type opens on the tab last picked for it (Parsed, Text or Hex) when the file has that tab, else on its first tab; the tab is saved per extension in `paz_config.json`, with `.bss` and `.dbss` as one type and `.dds`, `.dds1` and `.dds11` as another.
-- Text files show numbered lines, their encoding (UTF-8 or CP949) and line ending, with a Wrap lines toggle. XML files (`.xml`, `.ai`, `.cl`, `.mxml`, `.weathercolortablexml`, `.xmp`, `.svg`) colour tags, attributes, values and comments. Images show their size, and for DDS the format and mip count (`DXT5 · 11 mips`), with Fit, 100% and 200% zoom, three backgrounds and the color of the pixel under the cursor. Both have a Hex tab next to them.
-- Meshes (`.pam` static objects, `.pcm` simple meshes, `.pac` character meshes), skeletons (`.pab`) and animation clips (`.paa`) open on a Model tab: the vertex, triangle and submesh counts, the mesh drawn with WebGL with its textures (found by name in the mesh's folder, `object/texture/` or `character/texture/`, with a count of the ones found), in a tint per submesh, or as a wireframe; drag to orbit, right-drag to pan, the wheel to zoom and a double-click or Reset camera to fit it again. A `.pac` shows its most detailed LOD and finds its skeleton: the nearest `.pab` up its folders that holds the bones it names. Bones draws that skeleton over the mesh, and Animation lists the `.paa` clips of the matching `character/motion/` folder (type to search); a picked clip plays on the bones and the mesh, with Play / Pause and the time. A skeleton (`.pab`) opens on the Model tab as its bones, and a clip (`.paa`) plays itself on the skeleton under the matching `character/model/` folder that holds most of its bones. See [mesh_pam](https://isayzes.github.io/BDO-PAZ-Browser/mesh_pam.html), [mesh_pcm](https://isayzes.github.io/BDO-PAZ-Browser/mesh_pcm.html), [mesh_pac](https://isayzes.github.io/BDO-PAZ-Browser/mesh_pac.html), [skeleton_pab](https://isayzes.github.io/BDO-PAZ-Browser/skeleton_pab.html) and [animation_paa](https://isayzes.github.io/BDO-PAZ-Browser/animation_paa.html).
-- NPC and monster AI scripts (`.ai`) get an AI Script tab: a summary of states, HP gates, variables, the characters that run the script (from `characterstatic.dbss`), macros and imports, behavior filter chips, then one row per state with its developer comment, behavior, cycle time, actions, transitions with their conditions (`300 < distance ≤ 500`, character IDs with names), and the states that lead to it. State names jump to their row; a Text tab keeps the XML. See [aiscript](https://isayzes.github.io/BDO-PAZ-Browser/aiscript_ai.html).
-- Class combo lists (`.cl`) get a Combo List tab: one row per combo with its weapon type, the skills it checks as learned and off cooldown (named from LOC), and its steps with skill names, pad keys and the keyboard and mouse input of each action. A Text tab keeps the XML. See [combolist](https://isayzes.github.io/BDO-PAZ-Browser/combolist_cl.html).
-- Parsed tables sort on any column across all pages. A table opens sorted by its first column, highest first, and remembers another sort per file.
-- Ctrl+F inside the hex tab (byte offset, string or hex pattern), the table tab (records) and the Text tab (lines).
-- Export of the open file as raw binary, or its parsed table as CSV, from the Export menu next to the entry details. The CSV file name holds the client and handler versions, `buffsimply_3464_2026.10.12.csv`.
-- Game text in the language you pick, with the colours of its `<PAColor>` tags as in game; **Show game text tags** shows the tags too. A client ships only its region's LOC files, so for a missing one the tables show their Korean text and a corner warning says so.
-- **Show only handled tables** limits the file tree, searches and folder extraction to files with a parsed table, plus the LOC file.
-- A command-line version that lists, extracts and queries parsed records (see [CLI](#cli)).
-- New formats are handler files dropped into `handlers/` (see [Writing a Preview Handler](CONTRIBUTING.md#writing-a-preview-handler)).
-- The PAZ index and parsed tables are cached on disk: `detail_dialog.dbss` reopens in 0.25 s instead of 1.3 s (see [Settings and Data Folder](#settings-and-data-folder)).
-- The Windows exe updates itself and its handlers from GitHub (see [Download](#download)).
+| Map view | Knowledge view |
+|---|---|
+| [![World map with nodes, links and knowledge dots](docs/assets/map-view.jpg)](docs/assets/map-view.jpg) | [![Knowledge themes with learned cards and one card open](docs/assets/knowledge-view.jpg)](docs/assets/knowledge-view.jpg) |
+| World map nodes, their links, and a dot for each knowledge card: red is missing, green is learned, purple is selected. | Tick off learned cards, follow the energy per theme, and see where and from whom to get a card. |
+
+| Model tab | AI Script tab |
+|---|---|
+| [![Textured manticore mesh on the Model tab](docs/assets/model-view.jpg)](docs/assets/model-view.jpg) | [![Kzarka's AI script with its HP gates](docs/assets/ai-script.jpg)](docs/assets/ai-script.jpg) |
+| A manticore `.pac` mesh with its textures, skeleton and animation clips. | Kzarka's `.ai` script: the HP gates, variables and states behind its attacks. |
+
+- Browse every file in the PAZ archives in a tree, search by name or content, and extract files or whole folders.
+- Read game tables with names, icons and links filled in, sort them by any column and export them as CSV (see [Supported Formats](#supported-formats)).
+- View 3D models with their textures, skeleton and animations.
+- Read NPC and monster AI scripts as a table of states, HP gates and transitions, and class combo lists as steps with their keys.
+- Preview images, text, XML and hex dumps.
+- Explore the world map with its nodes and links, and let other programs place pins on it through the [Map API](docs/map-api.md).
+- Track your knowledge: tick off cards, see the energy per theme and find the missing ones on the map.
+- Show game text in the languages your client ships. The app itself comes in six languages.
+- List, extract and query records from the command line (see [CLI](#cli)).
+- Add a format by dropping a handler file into `handlers/` (see [Writing a Preview Handler](CONTRIBUTING.md#writing-a-preview-handler)).
+
+[Features in Detail](docs/features.md) describes each view.
 
 ## Contributing
 
 Format research, doc corrections, in-game checks, UI translations and new handlers are all welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers how to take part, setup, writing a preview handler, the checks to run before a pull request and the project conventions.
 
+Ask questions in [Discussions](../../discussions) and report bugs as an [issue](../../issues/new/choose).
+
 ## Documented Formats
 
-The [format docs wiki](https://isayzes.github.io/BDO-PAZ-Browser/) lists every documented file with its known
+**[Open the format docs wiki: isayzes.github.io/BDO-PAZ-Browser](https://isayzes.github.io/BDO-PAZ-Browser/)**
+
+It lists every documented file with its known
 share, open questions and in-game checks, and has one page per doc with its
 layouts, byte maps and the clients each layout fits. The Wiki workflow
 rebuilds it from `docs/file-formats/` whenever a release changes the docs.
 
 ## Supported Formats
 
-- `.bss`: 447 of 447 files with a handler.
-- `.dbss`: 422 of 422 files with a handler.
+- `.bss`: 487 of 487 files with a handler.
+- `.dbss`: 502 of 502 files with a handler.
 - Other formats: 39 with a handler.
 
 ## Requirements
@@ -220,16 +201,20 @@ python browser.py
 
 On first launch, click **Open Folder** and select your BDO PAZ directory (typically `Black Desert/Paz`). The index is parsed and cached, and later launches load it from the cache.
 
+Only one app window can be open per Windows user, the exe and a run from source
+counted together. Starting the app again brings the open window to the front.
+The command-line options work while it is open.
+
 ### Settings and Data Folder
 
-Settings (`paz_config.json`), saved map pins (`map_pins.json`), caches and
-downloaded handler packs live in the data folder: `data\` next to the exe in
-the Windows build, or `%LOCALAPPDATA%\BDO-PAZ-Browser` from source and when
+Settings (`paz_config.json`), saved map pins (`map_pins.json`), learned
+knowledge (`knowledge_progress.json`), the log (`app.log`), caches and downloaded
+handler packs live in the data folder: `data\` next to the exe in the Windows build, or `%LOCALAPPDATA%\BDO-PAZ-Browser` from source and when
 the exe folder can't be written. Caches sit in its `cache` folder, one
 subfolder per PAZ folder, so a test client keeps its own.
 
 The Settings dialog has one tab per area: **General** (Language, PAZ Folder,
-Data Folder, the update checks and the caches every view reads), **Files**
+Data Folder, the update checks, the log file and the caches every view reads), **Files**
 (Table Row Height, game text tags, Show only handled tables, Parsed Table
 Cache) and **Map** (Keep map updated, the world map). A view adds its tab
 once it exists. It opens on General; Save and Cancel cover every tab.
@@ -239,6 +224,14 @@ pins are copied there (replacing any already in it; the old copy stays), the cac
 old folder are deleted, and the loaded client's PAZ index is saved again in
 the new one. A picked folder that is gone, such as an unplugged drive, is
 replaced by the default until it is back.
+
+The window writes warnings, crashes and script errors with their tracebacks to
+`app.log`, and an error message on screen ends with that path. The file starts
+over at 1 MB, with the one before it kept as `app.log.1`. It stays in the default data folder when
+another one is picked. **Show in folder** under Log file on General opens its folder, to attach it to a
+[bug report](../../issues/new/choose). The home folder in it reads
+`%USERPROFILE%`, so it does not hold the Windows user name of that path. The
+CLI writes its warnings to stderr instead.
 
 The **Parsed Table Cache** setting is Off, Cache tables when opened (default)
 or Cache all tables in the background. The background mode parses every
@@ -375,9 +368,12 @@ CSV leaves those fields out, like the app's export.
 
 ```
 PAZ-Parser/
+├── app_log.py              # The log file app.log: uncaught exceptions, logged_error() for messages on screen
 ├── app_dirs.py             # Data folder: config, its location pointer, cache folder per PAZ folder
 ├── app_version.py          # Exe version and commit from build_info.json; none from source
 ├── bdo_app.py              # Entry point, GUI launch + CLI argument parsing
+├── single_instance.py      # One app window: a second start shows the open one
+├── file_retry.py           # Another try at a settings or pin file that is in use
 ├── bdo_models.py           # Data models (shared by all handlers)
 ├── bdo_preview.py          # Preview handler registry + built-in handlers
 ├── preview_views.py        # Text, image and model view markup, DDS header facts
@@ -388,6 +384,10 @@ PAZ-Parser/
 ├── world_map_export.py     # Map tiles and single map images for --map-tiles / --map-image
 ├── map_pins.py             # Map pins: types, validation, the session's pin store
 ├── map_pins_file.py        # Saved map pins in map_pins.json
+├── user_json_file.py       # Safe read and write of the user's JSON files in the Data Folder
+├── knowledge_tree.py       # The Knowledge view's themes, cards and energy, from the KNOWLEDGE_* lookup indexes
+├── knowledge_sources.py    # Where a card comes from: NPC dialogs, their conditions and spawns
+├── knowledge_progress.py   # Learned knowledge cards in knowledge_progress.json, and the import
 ├── map_icons.py            # Map pin icons cut from the client's world map and radar textures
 ├── map_icons_build.py      # Map pin icons as PNG files in the map's cache folder
 ├── map_nodes.py            # Worldmap nodes for the Map view, from the MAP_NODE lookup index
@@ -444,7 +444,9 @@ PAZ-Parser/
 │   ├── bdo_api_updates.py  # The update banner check and one-click install (UpdateMixin)
 │   ├── bdo_api_handler_updates.py# Handler pack update on start, Check now, restart, versions
 │   ├── bdo_api_world_map.py# Map view state, build prompt, background builds, pin icons (WorldMapMixin)
+│   ├── bdo_api_log.py      # Page errors into the log, Show in folder (LogMixin)
 │   ├── bdo_api_map_pins.py # Map pins for the page and the popup's Remove (MapPinsMixin)
+│   ├── bdo_api_knowledge.py# Knowledge view: tree, learned cards, card details, bdocodex links (KnowledgeMixin)
 │   ├── bdo_api_model_textures.py# Model view textures by file name (ModelTexturesMixin)
 │   └── config_migrations.py# paz_config.json versions and the steps between them
 │
@@ -515,6 +517,8 @@ PAZ-Parser/
 
 docs/
 ├── handler.md              # Guide for writing preview handlers
+├── features.md             # What each view does in detail
+├── windows-app.md          # The Windows exe: first start, updates, network use, versions
 ├── format-docs.md          # How a format doc is written; format_docs/ checks it
 ├── style-guide.md          # UI color palette and component reference
 ├── benchmarking.md         # benchmark.py workloads, stages and comparable runs

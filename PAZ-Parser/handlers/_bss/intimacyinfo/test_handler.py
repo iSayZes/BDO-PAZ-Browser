@@ -6,6 +6,8 @@ from typing import Any
 
 import pytest
 
+from _common.quest.dialog_key import dialog_key
+from _dbss.detail_dialog.parser import parse_detail_dialog_records
 from tests.fixtures import load_binary_fixture
 from tests.framework import (
     DeclaredCountTest,
@@ -18,7 +20,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME, QUEST_TYPE, parse_intimacyinfo_records
+from .parser import FILE_NAME, QUEST_TYPE, SHOP_TYPE, parse_intimacyinfo_records
 
 
 # CppEnums.IntimacyInformationTypeInfo has six values, DlgCommonConditionOperatorType three.
@@ -72,9 +74,8 @@ def test_only_quests_carry_a_quest_and_only_knowledge_a_knowledge_key() -> None:
         for info in record["infos"]:
             is_quest = info["type_index"] == QUEST_TYPE
             assert ("quest_group" in info) == is_quest
-            assert ("dialog_index" in info) != is_quest
-            if not is_quest:
-                assert info["quest_id"] == 0
+            assert ("dialog_index" in info) == (info["type_index"] not in (QUEST_TYPE, SHOP_TYPE))
+            assert info["option_index"] >= (-1 if info["type_index"] == SHOP_TYPE else 0)
             assert (info["knowledge_key"] != 0) == (info["type_index"] == _KNOWLEDGE_TYPE)
 
 
@@ -82,12 +83,34 @@ def test_entries_name_their_target(intimacy_result: HandlerResult) -> None:
     lines = [line for record in intimacy_result.records for line in record["_entries"]]
     assert any(line.startswith("Quest: ") for line in lines)
     assert any(line.startswith("Knowledge: ") for line in lines)
+    velia = next(line for line in lines if line.startswith("Knowledge: Velia (3001)"))
+    assert ", option " in velia
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_knowledge_and_talk_entries_name_an_option_of_their_dialog() -> None:
+    """The option a knowledge entry names pushes that knowledge."""
+    dialogs = {
+        dialog.key: dialog
+        for dialog in parse_detail_dialog_records(
+            load_binary_fixture("detail_dialog.dbss"), load_binary_fixture("detail_dialogoffset.dbss")
+        )
+    }
+    checked = 0
+    for record in parse_intimacyinfo_records(load_binary_fixture(FILE_NAME)):
+        for info in record["infos"]:
+            if "dialog_index" not in info:
+                continue
+            option = dialogs[dialog_key(record["character_key"], info["dialog_index"])].options[info["option_index"]]
+            if info["type_index"] == _KNOWLEDGE_TYPE:
+                assert f"({info['knowledge_key']}" in option.action.replace(" ", ""), record["character_key"]
+            checked += 1
+    assert checked
+
+
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 4", "layout 3"])
 def test_parse_reads_a_quest_and_a_talk_entry(key: str) -> None:
     quest = struct.pack(f"<{key}iIIIHHI", 507, 100, QUEST_TYPE, 1, 0, 2023, 4, 0)
-    talk = struct.pack(f"<{key}iIIIHHI", 507, 50, 4, 2, 0, 7, 0, 3)
+    talk = struct.pack(f"<{key}iIIIIi", 507, 50, 4, 2, 0, 7, 3)
     rows = struct.pack(f"<{key}I", 507, 2) + quest + talk
     table_start = 8 + len(rows)
     data = b"PABR" + struct.pack("<I", 1) + rows + struct.pack("<I", 0) + struct.pack("<II", table_start, 0)
@@ -97,7 +120,7 @@ def test_parse_reads_a_quest_and_a_talk_entry(key: str) -> None:
     assert record["character_key"] == 507
     first, second = record["infos"]
     assert (first["quest_group"], first["quest_id"]) == (2023, 4)
-    assert (second["dialog_index"], second["unknown_quest_id_02"]) == (7, 3)
+    assert (second["dialog_index"], second["option_index"]) == (7, 3)
 
 
 def test_parse_rejects_rows_that_miss_the_string_table() -> None:
@@ -105,3 +128,21 @@ def test_parse_rejects_rows_that_miss_the_string_table() -> None:
     data = b"PABR" + struct.pack("<I", 1) + rows + struct.pack("<I", 0) + struct.pack("<II", 8 + len(rows) + 1, 0)
     with pytest.raises(ValueError):
         parse_intimacyinfo_records(data)
+
+
+@pytest.mark.parametrize("row_key", [struct.pack("<H", 507), b""], ids=["layout 2", "layout 1"])
+def test_the_files_without_a_pabr_frame_hold_texts(row_key: bytes) -> None:
+    description = "고블린".encode()
+    condition = "getintimacy(507)>100;"
+    info = struct.pack("<HiII", 507, 100, 3, 1) + struct.pack("<Q", len(description)) + description
+    info += struct.pack("<Q", len(condition)) + condition.encode("utf-16-le") + struct.pack("<I", 3001)
+    type_names = b"".join(struct.pack("<Q", 2) + b"ab" for _ in range(6))
+
+    data = struct.pack("<I", 1) + row_key + struct.pack("<I", 1) + info + type_names
+    (record,) = parse_intimacyinfo_records(data)
+
+    (entry,) = record["infos"]
+    assert record["character_key"] == 507
+    assert (entry["type_description"], entry["condition"], entry["knowledge_key"]) == ("고블린", condition, 3001)
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_intimacyinfo_records(data + b"\x00")

@@ -4,6 +4,7 @@
     "level": "단계",
     "image": "이미지",
     "boss": "보스",
+    "skill": "기술",
     "reward": "보상"
   },
   "meta": {

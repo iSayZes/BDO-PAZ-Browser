@@ -1,13 +1,15 @@
 {
   "offsetColumns": {
-    "key": "Schlüssel",
+    "skillKey": "Talentschlüssel",
     "dataOffset": "Daten-Offset",
     "size": "Größe"
   },
   "columns": {
-    "key": "Schlüssel"
+    "skillNo": "Talent-Nr.",
+    "skill": "Talent",
+    "description": "Beschreibung"
   },
   "meta": {
-    "count": "{count} Talent-Einträge"
+    "count": "{count} Talentbeschreibungen"
   }
 }

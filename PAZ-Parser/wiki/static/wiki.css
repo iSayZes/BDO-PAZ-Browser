@@ -840,7 +840,8 @@ a.fmt-name { color: var(--color-data); }
 /* Half a thumb on each side, so the line sits on its client. */
 .cp-graph > div { position: absolute; inset: 0 1px; }
 .cp-graph svg { display: block; width: 100%; height: 100%; }
-.cp-graph .reads { fill: color-mix(in srgb, var(--color-data) 55%, var(--color-bg)); }
+.cp-graph .known { fill: color-mix(in srgb, var(--state-known) 55%, var(--color-bg)); }
+.cp-graph .unknown { fill: color-mix(in srgb, var(--state-unknown) 55%, var(--color-bg)); }
 .cp-graph .nolayout { fill: var(--color-warning); }
 .cp-graph .unchecked { fill: var(--color-line-strong); }
 .cp-graph input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
@@ -858,7 +859,8 @@ a.fmt-name { color: var(--color-data); }
 .cp-counts > span { display: inline-flex; align-items: center; gap: 6px; }
 .cp-counts b { color: var(--color-text); font-family: var(--font-mono); font-weight: 500; }
 .cp-counts .zero { opacity: 0.55; }
-.dot.reads { background: color-mix(in srgb, var(--color-data) 55%, var(--color-bg)); }
+.cp-counts .dot.known { background: color-mix(in srgb, var(--state-known) 55%, var(--color-bg)); }
+.cp-counts .dot.unknown { background: color-mix(in srgb, var(--state-unknown) 55%, var(--color-bg)); }
 .dot.nolayout { background: var(--color-warning); }
 .dot.nofile { border: 1px solid var(--color-line-hover); }
 .dot.unchecked { background: var(--color-line-strong); }

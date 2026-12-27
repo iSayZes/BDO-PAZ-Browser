@@ -5,6 +5,8 @@
     "category": "Kategorie",
     "priceType": "Preisart",
     "price": "Preis",
+    "productTag": "Markierung",
+    "mainProduct": "Hauptprodukt",
     "displayOrder": "Anzeigereihenfolge",
     "offerGroup": "Angebotsgruppe",
     "itemCount": "Gegenstände",

@@ -20,11 +20,11 @@ from tests.framework import (
 )
 
 from _bss.employeestaticstatus.display import stat_text, weight_text
-from _bss.employeestaticstatus.parser import STAT_FIELDS, parse_employeestaticstatus_records
+from _bss.employeestaticstatus.parser import LAYOUTS, STAT_FIELDS, FileLayout, parse_employeestaticstatus_records
 from _common.pabr_strings import string_table_start
 
 
-# The row of Layout 3 and of Layout 2.
+# The row of Layout 8 and of Layout 7.
 _ROW_SIZES = (132, 130)
 _BLOCK_SIZE = 64
 _ICON_FOLDER = "Icon/New_Icon/11_Employee/"
@@ -55,8 +55,8 @@ CASE = HandlerCase(
             required_keys=[
                 "employee_key",
                 "level",
-                "job",
-                "job_label",
+                "category",
+                "category_label",
                 "character_id",
                 "name",
                 "title",
@@ -69,26 +69,28 @@ CASE = HandlerCase(
                 "weight",
                 "cabin_cost",
                 "appetite",
-                "max_condition",
-                "unknown_74",
+                "loyalism",
+                "loyal_reduce_tick",
+                "action_index",
+                "employee_add_slot_max",
             ],
         ),
         DeclaredCountTest(declared=_both_list_counts),
-        RangeTest(col="job", min_val=0, max_val=1),
+        RangeTest(col="category", min_val=0, max_val=1),
         TargetTest(
             col="employee_key",
             value=23,
             expected={
                 "character_id": 59228,
                 "name": "Pacuna",
-                "job_label": "Sailor",
+                "category_label": "Sailor",
                 "icon_path": f"{_ICON_FOLDER}Employee_59228.dds",
             },
         ),
         TargetTest(col="employee_key", value=1, expected={"character_id": 59053, "title": "<Ambitious>"}),
         # The First Mates sit in the second list; the sailor Lua names their skills by these keys.
-        TargetTest(col="character_id", value=62167, expected={"employee_key": 24, "job": 1, "name": "Cleia"}),
-        TargetTest(col="character_id", value=62169, expected={"employee_key": 26, "job_label": "First Mate"}),
+        TargetTest(col="character_id", value=62167, expected={"employee_key": 24, "category": 1, "name": "Cleia"}),
+        TargetTest(col="character_id", value=62169, expected={"employee_key": 26, "category_label": "First Mate"}),
     ],
 )
 
@@ -120,7 +122,7 @@ def test_sailors_have_ship_stats_and_first_mates_none(employeestaticstatus_resul
     # Checks the stat names: every sailor has all four ship stats, a First Mate none.
     for record in employeestaticstatus_result.records:
         has_stats = [record[field] > 0 for field in _SHIP_STATS]
-        assert all(has_stats) if record["job"] == 0 else not any(has_stats), record
+        assert all(has_stats) if record["category"] == 0 else not any(has_stats), record
 
 
 _SKILLED_FIRST_MATES = {62167, 62168, 62169}
@@ -144,58 +146,59 @@ def test_bad_magic_raises() -> None:
         parse_employeestaticstatus_records(b"XXXX" + bytes(16))
 
 
-# Layout 1 (client 1784): 17 ability slots, no First Mate list, a 40-byte block.
-_LAYOUT_1_SLOTS = 17
-_LAYOUT_1_BLOCK_SIZE = 40
+def test_action_index_is_the_employee_key(employeestaticstatus_result: HandlerResult) -> None:
+    for record in employeestaticstatus_result.records:
+        assert record["action_index"] == record["employee_key"], record
+
+
 _PACUNA = 23
 _PACUNA_CHARACTER = 59228
+# The Employee_Option values of client 1784.
+_OPTIONS = struct.pack("<qqIqqI", 5, 5, 300_000, 1, 19, 1000)
 
 
-def _row(ability_slots: int, endurance: int, key: str) -> bytes:
+def _row(layout: FileLayout, endurance: int) -> bytes:
     """Pacuna's level 1 row with `endurance` in slot 0."""
-    slots = [(6, endurance)] + [(19, 0)] * (ability_slots - 1)
+    slots = [(6, endurance)] + [(19, 0)] * (layout.ability_slots - 1)
     row = struct.pack("<BHH", 0, 1, _PACUNA)
     row += b"".join(struct.pack("<BI", kind, value) for kind, value in slots)
-    return row + struct.pack(f"<IIIIII{key}HH", 1_000_000, 5, 80, 46, 5, 0, _PACUNA_CHARACTER, _PACUNA, 0)
+    tail = (1_000_000, 5, 80, 46, 5, 0, _PACUNA_CHARACTER, _PACUNA)
+    if layout.number == 1:
+        tail = tail[:-1]
+    return row + layout.row_tail.pack(*tail)
 
 
-def _file(lists: bytes) -> bytes:
-    """The counted lists and the block, then one icon path and the trailer."""
-    body = b"PABR" + lists
+def _file(layout: FileLayout) -> bytes:
+    """One row per list, the options, one icon path and the trailer."""
+    lists = b"".join(struct.pack("<I", 1) + _row(layout, 5000 - 1000 * index) for index in range(layout.list_count))
+    body = b"PABR" + lists + _OPTIONS + struct.pack("<I", 7) * layout.newer_option_count
     icon = f"{_ICON_FOLDER}Employee_{_PACUNA_CHARACTER}.dds".encode("utf-16-le")
     table = struct.pack("<IBI", 1, 1, len(icon)) + icon
     return body + table + struct.pack("<II", len(body), 0)
 
 
-def _layout_1_file(endurance: int) -> bytes:
-    """One 120-byte Layout 1 sailor row and the 40-byte block."""
-    return _file(struct.pack("<I", 1) + _row(_LAYOUT_1_SLOTS, endurance, "H") + bytes(_LAYOUT_1_BLOCK_SIZE))
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_every_layout_reads_its_rows_and_options(layout: FileLayout) -> None:
+    set_handler_client(layout.clients[0].first)
+
+    records = parse_employeestaticstatus_records(_file(layout))
+
+    assert [record["endurance"] for record in records] == [5000, 4000][: layout.list_count]
+    for record in records:
+        assert (record["employee_key"], record["level"], record["character_id"]) == (_PACUNA, 1, _PACUNA_CHARACTER)
+        assert (record["loyalism"], record["loyal_reduce_tick"]) == (46, 5)
+        assert record["action_index"] == (None if layout.number == 1 else _PACUNA)
+        assert record["icon_path"] == f"{_ICON_FOLDER}Employee_{_PACUNA_CHARACTER}.dds"
+        assert (record["escape_rate"], record["employee_add_slot_max"]) == (300_000, 19)
+        assert record["unknown_first_mate_rows_28"] == (7 if layout.newer_option_count else None)
+        assert record["unknown_first_mate_rows_3c"] == (7 if layout.newer_option_count == 6 else None)
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
-def test_both_character_id_widths_read_the_same_rows(key: str) -> None:
-    sailor, first_mate = _row(19, 5000, key), _row(19, 0, key)
-    lists = struct.pack("<I", 1) + sailor + struct.pack("<I", 1) + first_mate + bytes(_BLOCK_SIZE)
-
-    records = parse_employeestaticstatus_records(_file(lists))
-
-    assert [(r["employee_key"], r["character_id"]) for r in records] == [(_PACUNA, _PACUNA_CHARACTER)] * 2
-    assert [r["endurance"] for r in records] == [5000, 0]
-
-
-def test_layout_1_reads_a_120_byte_row_and_no_first_mate_list() -> None:
-    (record,) = parse_employeestaticstatus_records(_layout_1_file(5000))
-
-    assert (record["employee_key"], record["level"], record["character_id"]) == (_PACUNA, 1, _PACUNA_CHARACTER)
-    assert (record["endurance"], record["max_condition"]) == (5000, 46)
-    assert record["icon_path"] == f"{_ICON_FOLDER}Employee_{_PACUNA_CHARACTER}.dds"
-
-
-def test_client_1784_tries_layout_1_first() -> None:
-    data = bytearray(_layout_1_file(5000))
+def test_client_1784_tries_layout_3_first() -> None:
+    data = bytearray(_file(next(layout for layout in LAYOUTS if layout.number == 3)))
     # A second row the file does not hold: no layout's lists end at the string table.
     struct.pack_into("<I", data, 4, 2)
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 8: .*; Layout 7: "):
         parse_employeestaticstatus_records(bytes(data))

@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "stack": "Стек",
+    "stackExp": "Необходимый опыт"
+  },
+  "offsetColumns": {
+    "stack": "Стек",
+    "dataOffset": "Смещение данных",
+    "size": "Размер"
+  },
+  "meta": {
+    "count": "Стеков: {count}"
+  }
+}

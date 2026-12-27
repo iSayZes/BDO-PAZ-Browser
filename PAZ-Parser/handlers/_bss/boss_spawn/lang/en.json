@@ -3,10 +3,12 @@
     "key": "Key",
     "boss": "Boss",
     "levels": "Levels",
+    "scrollPieces": "Summon Scroll Pieces",
     "x": "X",
     "y": "Y",
     "z": "Z",
-    "range": "Range"
+    "range": "Range",
+    "grades": "Grades"
   },
   "meta": {
     "count": "{count} guild bosses"

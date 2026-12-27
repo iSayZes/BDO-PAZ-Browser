@@ -39,8 +39,8 @@ CASE = HandlerCase(
                 "manor",
                 "part_index",
                 "icon_path",
-                "unknown_02",
-                "unknown_str",
+                "floor",
+                "link_texture_name",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
@@ -100,21 +100,21 @@ def _pabr_file(rows: bytes, row_count: int) -> bytes:
     return body + struct.pack("<III", 0, len(body), 0)
 
 
-def test_layout_1_opens_each_row_with_unknown_00() -> None:
+def test_layout_1_opens_each_row_with_index() -> None:
     rows = struct.pack("<IHBBII", 4, 3815, 1, 0, 0, 0) + struct.pack("<IHBBII", 5, 3815, 1, 1, 0, 0)
 
     records = parse_mansionpartinfo_records(_pabr_file(rows, 2))
 
-    assert [(r["unknown_00"], r["character_id"], r["part_index"], r["unknown_02"]) for r in records] == [
+    assert [(r["index"], r["character_id"], r["part_index"], r["floor"]) for r in records] == [
         (4, 3815, 0, 1),
         (5, 3815, 1, 1),
     ]
 
 
 @pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
-def test_the_newer_layouts_have_no_unknown_00(key: str) -> None:
+def test_the_newer_layouts_have_no_index(key: str) -> None:
     (record,) = parse_mansionpartinfo_records(_pabr_file(struct.pack(f"<{key}BBII", _SHIMHYANGJE, 1, 0, 0, 0), 1))
-    assert (record["character_id"], record["unknown_00"]) == (_SHIMHYANGJE, None)
+    assert (record["character_id"], record["index"]) == (_SHIMHYANGJE, None)
 
 
 def test_client_1784_tries_layout_1_first() -> None:

@@ -1,0 +1,15 @@
+{
+  "columns": {
+    "characterId": "캐릭터 ID",
+    "character": "캐릭터",
+    "icon": "나침반 아이콘"
+  },
+  "offsetColumns": {
+    "characterId": "캐릭터 ID",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
+  "meta": {
+    "count": "캐릭터 {count}개"
+  }
+}

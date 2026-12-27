@@ -15,7 +15,7 @@ from .text import hand_rank_desc, hand_rank_name
 _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
 # Checks the sheet leaves `<null>` and the file stores as 0.
-_CHECK_FIELDS = ("target_eye", "target_count", "straight_count", "made_point")
+_CHECK_FIELDS = ("target_count", "straight_count", "made_point")
 
 
 def _display_record(record: dict) -> dict:
@@ -24,6 +24,8 @@ def _display_record(record: dict) -> dict:
         **record,
         "name": hand_rank_name(record["hand_rank_key"], record["name_kr"]),
         "desc": hand_rank_desc(record["hand_rank_key"], record["desc_kr"]),
+        # An eye of 0 checks no eye.
+        "target_eyes_shown": ", ".join(str(eye) for eye in record["target_eyes"] if eye) or None,
         **{f"{field}_shown": record[field] or None for field in _CHECK_FIELDS},
     }
 
@@ -39,7 +41,7 @@ class YachtHandRankHandler(PreviewHandler):
             Column(cols["key"], "num", sort_key="hand_rank_key"),
             Column(cols["name"], sort_key="name"),
             Column(cols["description"], sort_key="desc"),
-            Column(cols["targetEye"], "num", sort_key="target_eye_shown"),
+            Column(cols["targetEye"], "num", sort_key="target_eyes_shown"),
             Column(cols["targetCount"], "num", sort_key="target_count_shown"),
             Column(cols["straightCount"], "num", sort_key="straight_count_shown"),
             Column(cols["twoPair"], sort_key="is_two_pair"),
@@ -79,7 +81,7 @@ class YachtHandRankHandler(PreviewHandler):
                 e(r["hand_rank_key"]),
                 e(r["name"] or _EMPTY),
                 e(r["desc"] or _EMPTY),
-                _number_cell(r["target_eye_shown"]),
+                e(r["target_eyes_shown"] or _EMPTY),
                 _number_cell(r["target_count_shown"]),
                 _number_cell(r["straight_count_shown"]),
                 flag_cell(bool(r["is_two_pair"])),

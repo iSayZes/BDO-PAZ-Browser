@@ -10,7 +10,7 @@ from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from _common.title import title_name
 from .layout import IconLookup, NameLookup, ValueField, ValueTable
-from .names import item_icon_path, map_color_text
+from .names import item_icon_path, rgb_text
 
 
 CHARACTER_NAME = NameLookup("character_name", "character", character_name)
@@ -29,8 +29,12 @@ ITEM_ID = item_field("item_id")
 ITEM_KEY = item_field("item_key")
 TITLE_ID = ValueField("title_id", "I", "titleId", NameLookup("title_name", "title", title_name))
 # A colour of a region map bitmap (`ui_texture/minimap/area/<name>map.bmp`),
-# as its `.rid` palette lists it; hardcorechannelinfo_bss.md, Field Names.
-MAP_COLOR = ValueField("map_color", "3s", "mapColor", display=map_color_text)
+# as its `.rid` palette lists it (hardcorechannelinfo_bss.md, Field Names). A
+# u32 `0x00RRGGBB`: the key of the map the file stores, then the copy the
+# record starts with (siegeinfo_bss.md, Field Names).
+MAP_COLOR_KEY = ValueField("map_color", "I", "mapColor", display=rgb_text)
+MAP_COLOR_DUP = ValueField("map_color_dup", "I")
+MAP_COLORS: tuple[ValueField, ...] = (MAP_COLOR_KEY, MAP_COLOR_DUP)
 
 
 def _narrow(field: ValueField) -> ValueField:

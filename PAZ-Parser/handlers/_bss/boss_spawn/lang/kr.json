@@ -3,10 +3,12 @@
     "key": "키",
     "boss": "보스",
     "levels": "단계 수",
+    "scrollPieces": "소환서 조각",
     "x": "X",
     "y": "Y",
     "z": "Z",
-    "range": "범위"
+    "range": "범위",
+    "grades": "등급"
   },
   "meta": {
     "count": "길드 보스 {count}개"

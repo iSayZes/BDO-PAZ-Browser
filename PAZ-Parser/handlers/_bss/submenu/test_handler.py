@@ -8,6 +8,7 @@ import pytest
 from tests.framework import (
     HandlerCase,
     HandlerResult,
+    RangeTest,
     SchemaTest,
     TargetTest,
     case_id,
@@ -38,10 +39,14 @@ CASE = HandlerCase(
                 "title_key",
                 "title",
                 "category",
-                "unknown_0c",
-                "unknown_14",
+                "tag",
+                "date",
+                "tag_name",
+                "tag_end",
             ],
         ),
+        # None, New, Hot, Event, Update.
+        RangeTest(col="tag", min_val=0, max_val=4),
         # A GAME sheet key and a RESOURCE sheet key, both in Information.
         TargetTest(
             col="title_key",

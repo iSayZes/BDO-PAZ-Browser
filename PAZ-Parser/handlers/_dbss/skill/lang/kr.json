@@ -12,6 +12,7 @@
     "resourceCost": "자원",
     "staminaCost": "행동력",
     "buffs": "버프",
+    "partyBuff": "파티 버프",
     "nextSkills": "다음 기술",
     "baseSkill": "기본 기술",
     "script": "스크립트"

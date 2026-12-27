@@ -27,7 +27,8 @@
     "specialQuantity": "Recurso especial: cantidad de obtención",
     "rareDropRate": "Recurso inusual: probabilidad de obtención",
     "rareQuantity": "Recurso inusual: cantidad de obtención",
-    "massProcessBatches": "Lotes al procesar en masa"
+    "massProcessBatches": "Lotes al procesar en masa",
+    "timeReduction": "Reducción de tiempo"
   },
   "meta": {
     "count": "{count} niveles de maestría",

@@ -15,6 +15,8 @@ from _common.character_link import (
 from _common.duration import format_duration
 from _common.html import Column, e, flag_cell, sort_keys, table, text_list_cell
 from _common.lang import handler_text, load_handler_strings
+from _common.offset_table import OffsetTableHandler, keyed_offset_handler
+from _common.pabr_offset import parse_bare_offset_rows
 from _common.servant_kind import servant_kind_name
 from _common.vehicle_skill import VEHICLE_SKILL_FILE, vehicle_skill_companion, vehicle_skill_name
 from _dbss.vehicleskill.parser import vehicle_skill_names_kr
@@ -38,6 +40,10 @@ _FLAG_COLUMNS_END = (
     ("can_mix", "canMix"),
     ("can_mating", "canMating"),
 )
+
+
+def servant_offset_handler() -> OffsetTableHandler:
+    return keyed_offset_handler(_LANG_DIR, parse_bare_offset_rows, "character_id", "characterId")
 
 
 def _number(value: int) -> str:

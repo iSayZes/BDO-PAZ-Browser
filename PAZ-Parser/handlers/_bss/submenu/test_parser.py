@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import struct
 from collections import Counter
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
 
 from _bss.menu.parser import parse_menu_records
@@ -15,6 +17,11 @@ from _bss.submenu.parser import (
 
 
 _SHEET_DIR = "ui_texture/combine/icon/"
+_EVENT_TAG = 3
+# 2022-02-02 06:00 Korean time: as UTC, and as the clock time read as UTC.
+_TAG_END = "2022-02-02 06:00"
+_TAG_END_UTC = 1_643_749_200
+_TAG_END_CLOCK = 1_643_781_600
 
 
 @pytest.fixture(scope="module")
@@ -58,3 +65,32 @@ def test_icon_indexes_match_the_records(submenu_data: bytes) -> None:
     assert build_submenu_icon_region_index(submenu_data) == {
         r["entry_id"]: r["icon_region"] for r in records
     }
+
+
+def test_a_tag_and_its_date_come_together(submenu_data: bytes) -> None:
+    for record in parse_submenu_records(submenu_data):
+        assert bool(record["tag"]) == bool(record["date"]) == bool(record["tag_end"]), record["entry_id"]
+
+
+def _one_entry_file(tag: int, date: int) -> bytes:
+    entry = struct.pack("<IIIBqIIIIIII", 118, 2, 1, tag, date, 0, 1, 1, 56, 56, 0, 0)
+    body = b"PABR" + struct.pack("<II", 1, 1) + entry
+    strings = struct.pack("<IBI", 1, 0, 4) + b"GAME"
+    return body + strings + struct.pack("<II", len(body), 0)
+
+
+@pytest.mark.parametrize(
+    ("client", "date"), [(1784, _TAG_END_UTC), (2932, _TAG_END_UTC), (2935, _TAG_END_CLOCK), (None, _TAG_END_CLOCK)]
+)
+def test_the_tag_end_is_korean_time_on_every_client(client: int | None, date: int) -> None:
+    set_handler_client(client)
+
+    (record,) = parse_submenu_records(_one_entry_file(_EVENT_TAG, date))
+
+    assert (record["tag"], record["date"], record["tag_end"]) == (_EVENT_TAG, date, _TAG_END)
+
+
+def test_an_entry_without_a_tag_has_no_end() -> None:
+    (record,) = parse_submenu_records(_one_entry_file(0, 0))
+
+    assert (record["tag"], record["tag_end"]) == (0, "")

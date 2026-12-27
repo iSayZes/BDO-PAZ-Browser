@@ -26,12 +26,15 @@ from .parser import FILE_NAME, OFFSET_FILE, parse_fieldboss_records
 
 _GARMOTH = 23120
 _COUNT_OFFSET = 0
-# Layout 3, Layout 2 and Layout 1.
-_ROW_FORMATS = ("<IBI12xB15x", "<HBH12xB15x", "<HBH12xB13x")
+# Layout 5 to Layout 1, each with one type 0 drop group.
+_ROW_FORMATS = ("<IBIqIIIII", "<HBHqIIIII", "<HBHqIIIHI", "<HBHIIIHI", "<BHIIIHI")
+_LISTS = (0, 1, 7, 9, 0)
 
 
 def _row(character_id: int, row_format: str = _ROW_FORMATS[0]) -> bytes:
-    return struct.pack(row_format, character_id, 1, character_id, 1)
+    is_keyed, has_rank = row_format[2:4] != "HI", "q" in row_format
+    head = (character_id, 1, character_id) if is_keyed else (1, character_id)
+    return struct.pack(row_format, *head, *((0,) if has_rank else ()), *_LISTS)
 
 
 CASE = HandlerCase(
@@ -43,7 +46,10 @@ CASE = HandlerCase(
     loc_fields=["name"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["key", "character_id", "unknown_02", "unknown_11", "name", "title"]),
+        SchemaTest(required_keys=[
+            "key", "is_linked", "character_id", "type_3_rank", "type_1_drop_groups", "type_0_drop_groups",
+            "type_2_drop_groups", "name", "title",
+        ]),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
         TargetTest(col="character_id", value=_GARMOTH, expected={"name": "Garmoth"}),
     ],
@@ -110,11 +116,25 @@ def test_every_offset_row_points_past_its_key() -> None:
     assert not problems, problems
 
 
-@pytest.mark.parametrize("row_format", _ROW_FORMATS, ids=["layout 3", "layout 2", "layout 1"])
+@pytest.mark.parametrize("row_format", _ROW_FORMATS, ids=[f"layout {number}" for number in range(5, 0, -1)])
 def test_every_layout_reads_the_same_row(row_format: str) -> None:
-    assert parse_fieldboss_records(struct.pack("<I", 1) + _row(_GARMOTH, row_format)) == [
-        {"key": _GARMOTH, "character_id": _GARMOTH, "unknown_02": 1, "unknown_11": 1},
-    ]
+    first, second = parse_fieldboss_records(struct.pack("<I", 2) + _row(_GARMOTH, row_format) * 2)
+
+    assert first == second
+    assert (first["character_id"], first["is_linked"]) == (_GARMOTH, 1)
+    assert first["key"] in (_GARMOTH, None) and first["type_3_rank"] in (0, None)
+    assert first["type_0_drop_groups"] == [{"rank": 7, "drop_group_key": 9}]
+    assert first["type_1_drop_groups"] == first["type_2_drop_groups"] == []
+
+
+def test_a_row_holds_as_many_drop_groups_as_it_counts() -> None:
+    row = struct.pack("<IBIq", _GARMOTH, 1, _GARMOTH, 0) + struct.pack("<3I", 1, 5, 6)
+    row += struct.pack("<5I", 2, 1, 10, 2, 11) + struct.pack("<I", 0)
+
+    (record,) = parse_fieldboss_records(struct.pack("<I", 1) + row)
+
+    assert record["type_1_drop_groups"] == [{"rank": 5, "drop_group_key": 6}]
+    assert [group["drop_group_key"] for group in record["type_0_drop_groups"]] == [10, 11]
 
 
 def test_a_short_file_raises() -> None:
@@ -122,8 +142,8 @@ def test_a_short_file_raises() -> None:
         parse_fieldboss_records(struct.pack("<I", 2) + _row(_GARMOTH))
 
 
-def test_client_1784_tries_layout_1_first() -> None:
+def test_client_1784_tries_layout_3_first() -> None:
     set_handler_client(1784)
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
-        parse_fieldboss_records(struct.pack("<I", 1) + _row(_GARMOTH, _ROW_FORMATS[-1]) + b"\x00")
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 5: .*; Layout 4: "):
+        parse_fieldboss_records(struct.pack("<I", 1) + _row(_GARMOTH, _ROW_FORMATS[2]) + b"\x00")

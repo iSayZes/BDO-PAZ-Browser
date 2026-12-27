@@ -21,8 +21,10 @@ CASE = HandlerCase(
     loc_fields=["class", "skill"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["class_type", "class", "slot", "skill_no", "unknown_02", "skill"]),
+        SchemaTest(required_keys=["class_type", "class", "slot", "skill_no", "skill_level", "skill"]),
         RangeTest(col="slot", min_val=0, max_val=SLOT_COUNT - 1),
+        # The low half of the skill key; skill levels start at 1.
+        RangeTest(col="skill_level", min_val=1, max_val=0xFFFF),
         TargetTest(col="class_type", value=_WARRIOR, expected={"class": "Warrior"}),
         UserLanguageTest(fields=["skill"]),
     ],

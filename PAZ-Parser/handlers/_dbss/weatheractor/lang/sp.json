@@ -6,7 +6,9 @@
     "weatherType": "Tipo de clima",
     "radius": "Radio",
     "skillId": "ID de habilidad",
-    "skill": "Habilidad"
+    "skill": "Habilidad",
+    "colorTable": "Tabla de colores",
+    "time": "Tiempo"
   },
   "offsetColumns": {
     "characterId": "ID del personaje",

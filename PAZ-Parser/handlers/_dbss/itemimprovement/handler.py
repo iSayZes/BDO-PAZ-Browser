@@ -51,13 +51,13 @@ def _stones_by_group(source_data: bytes | None) -> dict[int, list[int]]:
 
 
 def _gear_record(record: dict, stones: dict[int, list[int]]) -> dict:
-    result_id = record["result_id"]
+    result_id, input_id = record["result_id"], record["input_id"]
     stone_ids = stones.get(record["group"], [])
     return {
         **record,
         # None sorts last, as the dash of a record without a result.
         "result": item_key_text(result_id) if result_id is not None else None,
-        "input": item_key_text(record["input_id"]),
+        "input": item_key_text(input_id) if input_id is not None else None,
         "stone_ids": stone_ids,
         "stones": [item_key_text(stone_id) for stone_id in stone_ids],
     }
@@ -101,9 +101,9 @@ class ItemImprovementHandler(PreviewHandler):
         meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records))
         rows = [
             [
-                e(r["key"]),
+                e(r["key"]) if r["key"] is not None else _EMPTY,
                 item_key_list_cell([r["result_id"]], 1) if r["result_id"] is not None else _EMPTY,
-                item_key_list_cell([r["input_id"]], 1),
+                item_key_list_cell([r["input_id"]], 1) if r["input_id"] is not None else _EMPTY,
                 e(r["group"]),
                 item_key_list_cell(r["stone_ids"], _LIST_PREVIEW_ITEMS) or _EMPTY,
             ]

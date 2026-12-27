@@ -8,6 +8,11 @@
     "imperialSteed": "황실 보마",
     "imperialSteedRate": "황실 보마 확률"
   },
+  "offsetColumns": {
+    "key": "구간",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  },
   "meta": {
     "count": "등급 구간 {count}개"
   }

@@ -1,10 +1,8 @@
 from __future__ import annotations
 
 # Tables the client ships with a u32 count of 0 (docs/file-formats/dbss/empty_dbss.md).
-# Each main file and its offset companion is only that count;
-# itemcouponreward.dbss has 12 zero bytes after it. itemcouponrewardoffset.dbss
-# declares 4 entries and has its own raw view in _dbss/itemcouponreward/.
-EMPTY_TABLES: tuple[str, ...] = (
+# Each main file and its offset companion is only that count.
+_LIVE_TABLES: tuple[str, ...] = (
     "alchemystatus.dbss",
     "alchemystatusoffset.dbss",
     "buffcondition.dbss",
@@ -17,7 +15,6 @@ EMPTY_TABLES: tuple[str, ...] = (
     "grenadedataoffset.dbss",
     "installation.dbss",
     "installationoffset.dbss",
-    "itemcouponreward.dbss",
     "petmarketsetting.dbss",
     "petmarketsettingoffset.dbss",
     "petset.dbss",
@@ -25,5 +22,75 @@ EMPTY_TABLES: tuple[str, ...] = (
     "servantcategory.dbss",
     "servantcategoryoffset.dbss",
     "worldquest.dbss",
+)
+
+# Tables the live client no longer ships, all empty on every client that has them.
+# shadowarenatutorialflow.dbss holds one to four counts, all 0.
+GONE_TABLES: tuple[str, ...] = (
+    "growstep.dbss",
+    "growstepoffset.dbss",
+    "itemhiddengroup.dbss",
+    "itemhiddengroupoffset.dbss",
+    "itemrandomoption.dbss",
+    "itemrandomoptionmapping.dbss",
+    "itemrandomoptionmappingoffset.dbss",
+    "itemrandomoptionoffset.dbss",
+    "itemrandomoptiontype.dbss",
+    "itemrandomoptiontypeoffset.dbss",
+    "lottery.dbss",
+    "lotteryoffset.dbss",
+    "mission.dbss",
+    "missionoffset.dbss",
+    "shadowarenabot.dbss",
+    "shadowarenabotoffset.dbss",
+    "shadowarenabuffdisplay.dbss",
+    "shadowarenabuffdisplayoffset.dbss",
+    "shadowarenabufftooltip.dbss",
+    "shadowarenabufftooltipoffset.dbss",
+    "shadowarenacharacterspawntimer.dbss",
+    "shadowarenacharacterspawntimeroffset.dbss",
+    "shadowarenacustom.dbss",
+    "shadowarenacustomoffset.dbss",
+    "shadowarenaitemcombination.dbss",
+    "shadowarenaitemcombinationoffset.dbss",
+    "shadowarenaitemcompose.dbss",
+    "shadowarenaitemcomposeoffset.dbss",
+    "shadowarenaitemdecompose.dbss",
+    "shadowarenaitemdecomposeoffset.dbss",
+    "shadowarenakillbuffdisplay.dbss",
+    "shadowarenakillbuffdisplayoffset.dbss",
+    "shadowarenalootitemtooltip.dbss",
+    "shadowarenalootitemtooltipoffset.dbss",
+    "shadowarenamapcategory.dbss",
+    "shadowarenamapcategoryoffset.dbss",
+    "shadowarenamapcharactertype.dbss",
+    "shadowarenamapcharactertypeoffset.dbss",
+    "shadowarenamodeoption.dbss",
+    "shadowarenamodeoptionoffset.dbss",
+    "shadowarenaoccupy.dbss",
+    "shadowarenaoccupyoffset.dbss",
+    "shadowarenaoccupysuccesstype.dbss",
+    "shadowarenaoccupysuccesstypeoffset.dbss",
+    "shadowarenaonoffuilink.dbss",
+    "shadowarenaonoffuilinkoffset.dbss",
+    "shadowarenapartybuffcounting.dbss",
+    "shadowarenapartybuffcountingoffset.dbss",
+    "shadowarenarewardrate.dbss",
+    "shadowarenarewardrateoffset.dbss",
+    "shadowarenaselectskinlist.dbss",
+    "shadowarenaselectskinlistoffset.dbss",
+    "shadowarenashowguide.dbss",
+    "shadowarenashowguideoffset.dbss",
+    "shadowarenasimpleguide.dbss",
+    "shadowarenasimpleguideoffset.dbss",
+    "shadowarenasummoninfo.dbss",
+    "shadowarenatutorialflow.dbss",
+    "shadowarenatutorialflowoffset.dbss",
+    "shadowarenatutorialflowtype.dbss",
+    "shadowarenatutorialflowtypeoffset.dbss",
+    "vendor.dbss",
+    "vendoroffset.dbss",
     "worldquestoffset.dbss",
 )
+
+EMPTY_TABLES: tuple[str, ...] = (*_LIVE_TABLES, *GONE_TABLES)

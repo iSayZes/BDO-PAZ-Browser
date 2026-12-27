@@ -54,8 +54,8 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "skill_key", "skill_no", "level", "max_level", "icon_path", "name", "class_mask", "classes",
-            "kind", "kind_label", "branch", "require_equip_type", "require_equip_slot", "weapon",
-            "skill_owner_type", "is_fusion", "can_quick_slot", "condition", "is_except_cool_time",
+            "kind", "kind_label", "branch", "require_equip_type", "equip_slot", "weapon",
+            "skill_owner_type", "is_fusion", "can_quick_slot", "condition", "is_attack_skill", "is_except_cool_time",
             "need_buff_module_type", "contents_group_keys", "is_auto_learn_skill_by_level",
             "need_level", "need_skill_point", "need_skill_nos", "need_skills", "previous_rank_no",
             "previous_rank", "next_rank_keys", "first_rank_key", "exclusive_skill_nos", "related_cool_time_skill_keys",

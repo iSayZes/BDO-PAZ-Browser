@@ -17,6 +17,29 @@ from .parser import parse_fairyupgraderate_records
 _LANG_DIR = Path(__file__).parent / "lang"
 
 _CHANCE_DECIMALS = 4
+_NO_VALUE = "-"
+
+
+def _percent_text(percent: float | None) -> str:
+    return _NO_VALUE if percent is None else f"{round(percent, _CHANCE_DECIMALS):g}%"
+
+
+def _count_text(count: int | None) -> str:
+    return _NO_VALUE if count is None else f"{count:,}"
+
+
+def _cells(record: dict) -> list[str]:
+    item_id = _NO_VALUE if record["item_id"] is None else record["item_id"]
+    return [
+        e(record["step"]),
+        e(record["upgrade"] or record["step"]),
+        icon_cell(record["icon_path"]),
+        pa_cell(record, "item_name") if record["item_name"] else e(item_id),
+        e(item_id),
+        e(_percent_text(record["chance_pct"])),
+        e(_count_text(record["rate_ppm"])),
+        e(_count_text(record["items_for_max"])),
+    ]
 
 
 class FairyUpgradeRateBssHandler(PreviewHandler):
@@ -48,8 +71,9 @@ class FairyUpgradeRateBssHandler(PreviewHandler):
             row = dict(record)
             item_id = row["item_id"]
             row["upgrade"] = upgrade_step_label(row["step"])
-            row.update(pa_fields("item_name", item_name_tagged(item_id)))
-            row["icon_path"] = icon_path(IconKind.ITEM, item_id)
+            # Client 683 stores one rate per grade and no items.
+            row.update(pa_fields("item_name", item_name_tagged(item_id) if item_id is not None else ""))
+            row["icon_path"] = icon_path(IconKind.ITEM, item_id) if item_id is not None else ""
             records.append(row)
 
         return records
@@ -69,18 +93,5 @@ class FairyUpgradeRateBssHandler(PreviewHandler):
         if localized:
             meta += handler_text(self.lang, _LANG_DIR, "meta.localized", localized=localized)
 
-        rows = [
-            [
-                e(record["step"]),
-                e(record["upgrade"] or record["step"]),
-                icon_cell(record["icon_path"]),
-                pa_cell(record, "item_name") if record["item_name"] else e(record["item_id"]),
-                e(record["item_id"]),
-                e(f"{round(record['chance_pct'], _CHANCE_DECIMALS):g}%"),
-                e(f"{record['rate_ppm']:,}"),
-                e(f"{record['items_for_max']:,}"),
-            ]
-            for record in slice_
-        ]
-
+        rows = [_cells(record) for record in slice_]
         return table(meta, self._columns(), rows)

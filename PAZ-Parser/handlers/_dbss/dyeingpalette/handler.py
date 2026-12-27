@@ -20,7 +20,7 @@ from _common.pabr_offset import parse_bare_u8_offset_rows
 from _common.row_table import RowTableHandler
 from _dbss.itempalette.parser import FILE_NAME as ITEM_PALETTE_FILE, parse_itempalette_records
 from .display import color_cell, color_hex, palette_name
-from .parser import FILE_NAME, parse_dyeingpalette_rows
+from .parser import FILE_NAME, OFFSET_FILE, parse_dyeingpalette_rows
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -66,15 +66,15 @@ class DyeingPaletteHandler(RowTableHandler):
 
     def companions(self, entry: PazEntry) -> list[str]:
         folder = entry.internal_path.rsplit("/", 1)[0]
-        return [f"{folder}/{ITEM_PALETTE_FILE}"]
+        return [f"{folder}/{ITEM_PALETTE_FILE}", f"{folder}/{OFFSET_FILE}"]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         items = _dye_items(companions.get(ITEM_PALETTE_FILE))
         records = []
-        for row in parse_dyeingpalette_rows(data):
+        for row in parse_dyeingpalette_rows(data, companions.get(OFFSET_FILE)):
             palette = {
                 "palette_type": row["palette_type"],
-                "unknown_01": row["unknown_01"],
+                "type": row["type"],
                 "palette_name": palette_name(row["palette_type"]),
             }
             for index, color in enumerate(row["colors"]):
@@ -93,7 +93,7 @@ class DyeingPaletteHandler(RowTableHandler):
 
     def cells(self, record: dict) -> list[str]:
         return [
-            e(record["palette_type"]),
+            e("-" if record["palette_type"] is None else record["palette_type"]),
             e(record["palette_name"] or "-"),
             e(record["palette_index"]),
             color_cell(record["color_hex"]),

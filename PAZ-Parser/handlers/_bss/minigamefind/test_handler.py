@@ -115,13 +115,26 @@ def test_grid_counts_fit_the_grid(field: str, find_result: HandlerResult) -> Non
         assert all(0 <= value <= max(r["col"], r["row"]) for value in r[field]), r
 
 
-@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
-def test_both_key_widths_read_the_same_lakiaro(key: str) -> None:
-    rate = struct.pack(f"<{key}I4HIBIBH", 34001, 0, 1, 2, 3, 4, 0, 5, 1_000_000, 3, 10)
-    body = b"PABR" + struct.pack("<II", 0, 1) + rate
+def _file(key: str, row_count: int, rows: int) -> bytes:
+    """A file with no game types and one Lakiaro of `rows` rows, dig depth 1 on, that declares `row_count`."""
+    rates = b"".join(struct.pack("<4HIBIBH", 1, 2, 3, 4, 0, 5, 1_000_000, depth, 10) for depth in range(1, rows + 1))
+    body = b"PABR" + struct.pack("<II", 0, 1) + struct.pack(f"<{key}I", 34001, row_count) + rates
     image = "Lakiaro.dds".encode("ascii")
-    data = body + struct.pack("<IBI", 1, 0, len(image)) + image + struct.pack("<II", len(body), 0)
+    return body + struct.pack("<IBI", 1, 0, len(image)) + image + struct.pack("<II", len(body), 0)
 
-    (record,) = parse_minigamefind(data).collect_rates
-    assert (record["character_key"], record["slot_coordinate"], record["image_file"]) == (34001, [1, 2, 3, 4], "Lakiaro.dds")
-    assert (record["main_game_type"], record["collect_rate"], record["depth"], record["vary_wp"]) == (5, 1_000_000, 3, 10)
+
+@pytest.mark.parametrize("rows", [1, 2])
+@pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_both_key_widths_read_every_row_of_a_lakiaro(key: str, rows: int) -> None:
+    records = parse_minigamefind(_file(key, rows, rows)).collect_rates
+
+    assert [record["depth"] for record in records] == list(range(1, rows + 1))
+    for record in records:
+        assert (record["character_key"], record["slot_coordinate"], record["image_file"]) == (34001, [1, 2, 3, 4], "Lakiaro.dds")
+        assert (record["main_game_type"], record["collect_rate"], record["vary_wp"]) == (5, 1_000_000, 10)
+
+
+@pytest.mark.parametrize("row_count", [0, 2, 0xFFFFFFFF])
+def test_a_wrong_row_count_raises(row_count: int) -> None:
+    with pytest.raises(ValueError, match="fits no known layout"):
+        parse_minigamefind(_file("H", row_count, 1))

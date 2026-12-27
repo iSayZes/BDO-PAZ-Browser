@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from pathlib import PurePosixPath
 
+from app_log import logged_error
 from ui_text import ui_text
 
 from .bdo_api_helpers import _norm
@@ -66,7 +67,7 @@ class ModelTexturesMixin(ApiState):
                 try:
                     url = preview_data_url(open_image(self.read_entry(path)))
                 except Exception as ex:
-                    return {"error": str(ex)}
+                    return {"error": logged_error(f"Could not decode texture {path}", ex)}
             cache[path] = url
             while len(cache) > _TEXTURE_CACHE_SIZE:
                 cache.pop(next(iter(cache)))

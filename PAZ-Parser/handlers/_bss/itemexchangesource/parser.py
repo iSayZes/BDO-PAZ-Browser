@@ -2,17 +2,17 @@
 
     PABR | u32 count | count x row | string table | u32 string_table_start | u32 0
 
-    row:  u32 key | u32 key_dup | u8 unknown_08 | u8 exchange_type | 36 zero bytes
+    row:  u32 key | u32 key_dup | u8 unknown_08 | u8 exchange_type
+          | material crafting_recipe_item | material public_need_item | material private_need_item
           | u32 material_count | material_count x material
-          | material source_item (copy of the first) | u8 product_category | 12 zero bytes
-          | u64 product_time | i16 unknown_materials_21 | u32 product_drop_key
-          | u32 luck_drop_key | u32 craft_character_key | u32 icon_ref
-          | u32 description_ref | u32 detail_description_ref | 60 zero bytes
-          | u8 work_ani_type | i32 unknown_materials_76
-          | u32 unknown_list_count | unknown_list_count x u16
-          | u16 unknown_list_00 | u16 repeat_group_key | i32 daily_working_count
-          | i32 first_working_index | u32 contents_group_count
-          | contents_group_count x u32 hash | u32 unknown_end
+          | material source_item (copy of the first) | u8 product_category
+          | i32 product_exp_skill_point | i64 exp | u64 product_time | i16 using_endurance
+          | u32 product_drop_key | u32 luck_drop_key | u32 craft_character_key | u32 icon_ref
+          | u32 description_ref | u32 detail_description_ref | i32[15] life_level_condition
+          | u8 work_ani_type | i32 dynamic_enchant_level_index
+          | u64 repeat_group_key_count | repeat_group_key_count x u16
+          | i32 daily_working_count | i32 first_working_index | u32 contents_group_count
+          | contents_group_count x u32 hash | u32 text_no
     material: u32 item_key | u64 count
 
 That is Layout 3 (client 3561 on). `craft_character_key` is a u16 in Layout 2
@@ -21,8 +21,9 @@ key, key_dup, product_drop_key and luck_drop_key as u16. Nothing in the file
 names its layout, so it is read with the first layout, in client order, whose
 rows end where the string table starts.
 
-The `*_ref` fields index the string table. String 0 is empty. The always-zero
-byte blocks are skipped. Full layout in docs/file-formats/bss/itemexchangesource_bss.md.
+The `*_ref` fields index the string table. String 0 is empty. The three item
+slots before the materials, the two experience fields and
+`life_level_condition` are 0 on every client and skipped. Full layout in docs/file-formats/bss/itemexchangesource_bss.md.
 """
 
 from __future__ import annotations
@@ -42,8 +43,9 @@ from _common.record_reader import RecordReader
 
 FILE_NAME = "itemexchangesource.bss"
 _MATERIAL = struct.Struct("<IQ")
-_TAIL = struct.Struct("<HHiiI")
+_TAIL = struct.Struct("<iiI")
 _U32 = struct.Struct("<I")
+_U16_SIZE = 2
 
 
 @dataclass(frozen=True)
@@ -51,9 +53,9 @@ class RowLayout:
     """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
-    # key | key_dup | unknown_08 | exchange_type | 36 zero bytes | material_count
+    # key | key_dup | unknown_08 | exchange_type | three item slots (skipped) | material_count
     head: struct.Struct
-    # From source_item (skipped, it repeats the first material) to unknown_list_count.
+    # From source_item (skipped, it repeats the first material) to repeat_group_key_count.
     body: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
@@ -65,7 +67,7 @@ def _row_layout(number: int, key_format: str, character_format: str, clients: tu
     return RowLayout(
         number,
         struct.Struct(f"<{key_format * 2}BB36xI"),
-        struct.Struct(f"<12xB12xQh{key_format * 2}{character_format}III60xBiI"),
+        struct.Struct(f"<12xB12xQh{key_format * 2}{character_format}III60xBiQ"),
         clients,
     )
 
@@ -101,16 +103,17 @@ class ItemExchange:
     description_kr: str
     detail_description_kr: str
     work_ani_type: int
-    repeat_group_key: int
+    # The slots as stored: a row with one key holds a 0 and the key.
+    repeat_group_keys: tuple[int, ...]
     daily_working_count: int
     first_working_index: int
     contents_group_hashes: tuple[int, ...]
     unknown_08: int
-    unknown_materials_21: int
-    unknown_materials_76: int
-    unknown_list: tuple[int, ...]
-    unknown_list_00: int
-    unknown_end: int
+    using_endurance: int
+    # The material slot with a dynamic enchant level, -1 for none.
+    dynamic_enchant_level_index: int
+    # Row number of the exchange's texts in Head_LanguageData_*.dbss (LOC type 24), 0 for none.
+    text_no: int
 
 
 def parse_itemexchangesource_records(data: bytes) -> list[ItemExchange]:
@@ -151,14 +154,16 @@ def _read_row(reader: RecordReader, strings: list[str], layout: RowLayout) -> It
         raise ValueError(f"{FILE_NAME} row {key} repeats its key as {key_dup}")
     materials = tuple(Material(*reader.unpack(_MATERIAL)) for _ in range(material_count))
     (
-        product_category, product_time, unknown_materials_21, product_drop_key, luck_drop_key,
+        product_category, product_time, using_endurance, product_drop_key, luck_drop_key,
         craft_character_key, icon_ref, description_ref, detail_description_ref,
-        work_ani_type, unknown_materials_76, list_count,
+        work_ani_type, dynamic_enchant_level_index, repeat_group_count,
     ) = reader.unpack(layout.body)
-    unknown_list = reader.unpack(struct.Struct(f"<{list_count}H"))
-    unknown_list_00, repeat_group_key, daily_working_count, first_working_index, hash_count = reader.unpack(_TAIL)
+    if repeat_group_count * _U16_SIZE > reader.remaining():
+        raise ValueError(f"{FILE_NAME} row {key} holds {repeat_group_count:,} repeat group keys, more than fit")
+    repeat_group_keys = reader.unpack(struct.Struct(f"<{repeat_group_count}H"))
+    daily_working_count, first_working_index, hash_count = reader.unpack(_TAIL)
     contents_group_hashes = reader.unpack(struct.Struct(f"<{hash_count}I"))
-    (unknown_end,) = reader.unpack(_U32)
+    (text_no,) = reader.unpack(_U32)
     return ItemExchange(
         key=key,
         exchange_type=exchange_type,
@@ -172,16 +177,14 @@ def _read_row(reader: RecordReader, strings: list[str], layout: RowLayout) -> It
         description_kr=_string(strings, description_ref, key),
         detail_description_kr=_string(strings, detail_description_ref, key),
         work_ani_type=work_ani_type,
-        repeat_group_key=repeat_group_key,
+        repeat_group_keys=repeat_group_keys,
         daily_working_count=daily_working_count,
         first_working_index=first_working_index,
         contents_group_hashes=contents_group_hashes,
         unknown_08=unknown_08,
-        unknown_materials_21=unknown_materials_21,
-        unknown_materials_76=unknown_materials_76,
-        unknown_list=unknown_list,
-        unknown_list_00=unknown_list_00,
-        unknown_end=unknown_end,
+        using_endurance=using_endurance,
+        dynamic_enchant_level_index=dynamic_enchant_level_index,
+        text_no=text_no,
     )
 
 

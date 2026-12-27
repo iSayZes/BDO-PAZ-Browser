@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bdo_preview import set_handler_client
 from tests.case_input import CaseInput
 from tests.framework import DeclaredCountTest, HandlerCase, HandlerResult, SchemaTest, case_id, run_case
 
@@ -93,7 +94,7 @@ def test_only_the_first_url_reads_string_zero(weburl_result: HandlerResult) -> N
 def test_the_template_marks_each_insert_point() -> None:
     url = "https://a.com?userId="
     inserts = [{"insert_offset": 8, "insert_type": 4}, {"insert_offset": len(url), "insert_type": 0}]
-    assert url_template(url, inserts) == "https://<4>a.com?userId=<0>"
+    assert url_template(url, inserts) == "https://{alphatag}a.com?userId={userid}"
     assert url_template("", []) == ""
 
 
@@ -111,8 +112,10 @@ def _layout_3_url(url_ref: int, *inserts: tuple[int, int]) -> bytes:
 def test_layout_3_urls_run_up_to_the_string_table() -> None:
     values = _layout_3_url(0, (8, 4)) + _layout_3_url(1) + _layout_3_url(1, (8, 4), (13, 7))
     records = parse_weburl_records(_pabr(values, ["https://a.com", "https://b.com"]))
-    assert [r["url_template"] for r in records] == ["https://<4>a.com", "https://b.com", "https://<4>b.com<7>"]
-    assert all("unknown_after_urls" not in r for r in records)
+    assert [r["url_template"] for r in records] == [
+        "https://{alphatag}a.com", "https://b.com", "https://{alphatag}b.com{7}",
+    ]
+    assert all("extra_set_count" not in r for r in records)
 
 
 def test_layout_3_urls_that_run_past_the_string_table_raise() -> None:
@@ -128,8 +131,18 @@ def _layout_2_url(url_ref: int, *inserts: tuple[int, int]) -> bytes:
 def test_layout_2_urls_end_at_the_value_after_them() -> None:
     values = _layout_2_url(0, (8, 4)) + _layout_2_url(1) + _layout_2_url(1, (8, 4)) + _U32.pack(0)
     records = parse_weburl_records(_pabr(values, ["https://a.com", "https://b.com"]))
-    assert [r["url_template"] for r in records] == ["https://<4>a.com", "https://b.com", "https://<4>b.com"]
-    assert {r["unknown_after_urls"] for r in records} == {0}
+    assert [r["url_template"] for r in records] == [
+        "https://{alphatag}a.com", "https://b.com", "https://{alphatag}b.com",
+    ]
+    assert {r["extra_set_count"] for r in records} == {0}
+
+
+def test_layout_1_urls_run_up_to_the_string_table() -> None:
+    set_handler_client(1355)
+    values = _layout_2_url(0, (8, 4)) + _layout_2_url(1) + _layout_2_url(2)
+    records = parse_weburl_records(_pabr(values, ["https://a.com", "https://b.com", ""]))
+    assert [r["url_template"] for r in records] == ["https://{alphatag}a.com", "https://b.com", ""]
+    assert all("extra_set_count" not in r for r in records)
 
 
 def test_urls_that_stop_short_of_the_string_table_raise() -> None:
@@ -144,7 +157,7 @@ def test_an_insert_past_its_url_raises() -> None:
         parse_weburl_records(_pabr(values, ["https://a.com"]))
 
 
-def test_urls_with_no_end_value_raise() -> None:
-    values = _layout_2_url(0) + _layout_2_url(1)
-    with pytest.raises(ValueError, match="string table"):
+def test_urls_cut_inside_an_insert_list_raise() -> None:
+    values = _layout_2_url(0) + _layout_2_url(1, (8, 4))[:-1]
+    with pytest.raises(ValueError, match="fits no known layout"):
         parse_weburl_records(_pabr(values, ["https://a.com", "https://b.com"]))

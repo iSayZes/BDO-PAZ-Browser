@@ -7,7 +7,9 @@
     "stamina": "Aguante",
     "luck": "Suerte",
     "baseWorkSpeed": "Vel. trabajo",
-    "icon": "Icono"
+    "icon": "Icono",
+    "lopExchange": "Poda",
+    "pestControlExchange": "Exterminar plagas"
   },
   "meta": {
     "count": "{count} trabajadores",

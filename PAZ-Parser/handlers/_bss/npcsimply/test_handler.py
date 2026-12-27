@@ -20,7 +20,7 @@ from tests.framework import (
 )
 from tests.runner import load_case
 
-from _bss.npcsimply.parser import parse_npcsimply_records
+from _bss.npcsimply.parser import NO_TERRITORY, parse_npcsimply_records
 from _bss.npcsimply.leases import character_leases
 from _common.lease import Lease
 from _common.loc import LOC_NULL
@@ -29,9 +29,6 @@ from _dbss.characterspawntype.navi_labels import navi_label
 from _dbss.characterspawntype.parser import ROLE_COUNT
 from _dbss.characterspawntype.role_labels import role_label_overrides
 
-
-# unknown_12 reads 0xFFFF on every row without a lease item.
-_NO_LEASE_ITEM = 0xFFFF
 
 CASE = HandlerCase(
     handler_name="npcsimply.bss",
@@ -54,12 +51,12 @@ CASE = HandlerCase(
                 "role",
                 "script",
                 "knowledge_id",
-                "unknown_02",
+                "dialog_index",
                 "lease_item_id",
                 "leases",
                 "lease_count",
                 "lease_cost",
-                "unknown_12",
+                "territory_key",
                 "has_lease_condition",
             ],
         ),
@@ -137,13 +134,13 @@ def test_npcsimply_bss(spec: Any, npcsimply_result: HandlerResult) -> None:
     npcsimply_result.check(spec)
 
 
-def test_npcsimply_unknown_12_marks_rows_without_lease_item(npcsimply_result: HandlerResult) -> None:
+def test_npcsimply_only_a_lease_has_a_territory(npcsimply_result: HandlerResult) -> None:
     mismatched = [
         record["character_id"]
         for record in npcsimply_result.records
-        if (record["unknown_12"] == _NO_LEASE_ITEM) != (record["lease_item_id"] is None)
+        if (record["territory_key"] == NO_TERRITORY) != (record["lease_item_id"] is None)
     ]
-    assert not mismatched, f"unknown_12 and lease_item_id disagree on characters {mismatched[:5]}"
+    assert not mismatched, f"territory_key and lease_item_id disagree on characters {mismatched[:5]}"
 
 
 def test_npcsimply_every_kind_has_an_english_label(npcsimply_result: HandlerResult) -> None:
@@ -179,10 +176,11 @@ def test_npcsimply_loc_null_title_reads_as_no_role(npcsimply_result: HandlerResu
 
 @pytest.mark.parametrize(("key_code", "character_id"), [("H", 40_024), ("I", 70_001)], ids=["layout1", "layout2"])
 def test_each_layout_reads_its_character_id(key_code: str, character_id: int) -> None:
-    row = struct.pack(f"<{key_code}BBIIIHHBIII", character_id, 1, 0, 2, 0, 58_010, 3, 4, 1, 0, 0, 0)
+    row = struct.pack(f"<{key_code}HIIIHHBIII", character_id, 258, 2, 0, 58_010, 3, 4, 1, 0, 0, 0)
     body = b"PABR" + struct.pack("<I", 1) + row
     data = body + struct.pack("<IBI", 1, 1, 0) + struct.pack("<II", len(body), 0)
 
     (record,) = parse_npcsimply_records(data)
 
     assert (record["character_id"], record["lease_item_id"], record["lease_cost"]) == (character_id, 58_010, 3)
+    assert (record["dialog_index"], record["territory_key"]) == (258, 4)

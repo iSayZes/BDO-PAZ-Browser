@@ -1,20 +1,19 @@
 """`alchemystonechange.dbss`: the Growth recipe of each item that grows a tier.
 
 A u32 row count, then the rows back to back with no `PABR` magic and no
-string table. A Layout 2 row (client 3045 on) is a fixed head (key, item,
-material and count), a u64-prefixed UTF-16LE condition script and a 12-byte
-tail (result item and two unknown u32). A Layout 1 row (clients 1346 to
-2717) holds the u16 main group after the item, the break and down rates and
-the u16 down group before the condition, and no tail. Nothing in the file names its layout, so it is read with the first
-layout, in client order, whose rows end at the last byte.
-`alchemystonechangeoffset.dbss` points at each row's `item_id`, 4 bytes past
-its key. Layout in docs/file-formats/dbss/alchemystonechange_dbss.md.
+string table. A row is a head (item, main group, material and count, break
+and down rates, down group) and a u64-prefixed UTF-16LE condition script.
+Layout 4 (client 3045 on) adds a 12-byte tail with the result item, Layout 3
+(clients 2726 to 3037) has none, Layout 2 (clients 1346 to 2717) stores the two
+groups as u16, and Layout 1 (clients 1256 to 1341) also stores the item once
+instead of twice. Nothing in the file names its layout, so it is read with the
+first layout, in client order, whose rows end at the last byte.
+`alchemystonechangeoffset.dbss` points at each row's `item_id`. Layouts in docs/file-formats/dbss/alchemystonechange_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
-from collections.abc import Callable
 from dataclasses import dataclass
 
 from _common.binary import u32
@@ -26,64 +25,14 @@ FILE_NAME = "alchemystonechange.dbss"
 OFFSET_FILE = "alchemystonechangeoffset.dbss"
 
 _COUNT_SIZE = 4
-_HEAD = struct.Struct("<IIIII")
-_UNKNOWN_14 = struct.Struct("<16s")
+_KEY = struct.Struct("<I")
 _TAIL = struct.Struct("<III")
-# key, item_id, main_group, material_item_id, material_count, unknown_12,
-# break_rate, down_rate, down_group
-_OLD_HEAD = struct.Struct("<IIHIIIIIH")
-
-# Fields only one layout stores. The other layout's records hold None.
-_LAYOUT_2_ONLY = ("unknown_08", "unknown_14", "result_item_id", "unknown_tail_04", "unknown_tail_08")
-_LAYOUT_1_ONLY = ("main_group", "unknown_12", "break_rate", "down_rate", "down_group")
-
-
-def _read_row_v2(reader: RecordReader) -> dict:
-    key, item_id, unknown_08, material_item_id, material_count = reader.unpack(_HEAD)
-    (unknown_14,) = reader.unpack(_UNKNOWN_14)
-    condition = reader.text(wide=True)
-    result_item_id, unknown_tail_04, unknown_tail_08 = reader.unpack(_TAIL)
-    return {
-        "key": key,
-        "item_id": item_id,
-        "unknown_08": unknown_08,
-        "material_item_id": material_item_id,
-        "material_count": material_count,
-        "unknown_14": unknown_14.hex(),
-        "condition": condition,
-        "result_item_id": result_item_id,
-        "unknown_tail_04": unknown_tail_04,
-        "unknown_tail_08": unknown_tail_08,
-        **dict.fromkeys(_LAYOUT_1_ONLY),
-    }
-
-
-def _read_row_v1(reader: RecordReader) -> dict:
-    (
-        key,
-        item_id,
-        main_group,
-        material_item_id,
-        material_count,
-        unknown_12,
-        break_rate,
-        down_rate,
-        down_group,
-    ) = reader.unpack(_OLD_HEAD)
-    condition = reader.text(wide=True)
-    return {
-        "key": key,
-        "item_id": item_id,
-        "material_item_id": material_item_id,
-        "material_count": material_count,
-        "condition": condition,
-        **dict.fromkeys(_LAYOUT_2_ONLY),
-        "main_group": main_group,
-        "unknown_12": unknown_12,
-        "break_rate": break_rate,
-        "down_rate": down_rate,
-        "down_group": down_group,
-    }
+_HEAD_FIELDS = (
+    "item_id", "main_group", "material_item_id", "material_count", "break_rate", "down_rate", "down_group",
+)
+_TAIL_FIELDS = ("result_item_id", "unknown_tail_04", "unknown_tail_08")
+_WIDE_GROUPS = struct.Struct("<IIIqIII")
+_NARROW_GROUPS = struct.Struct("<IHIqIIH")
 
 
 @dataclass(frozen=True)
@@ -91,7 +40,9 @@ class ChangeLayout:
     """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
-    read_row: Callable[[RecordReader], dict]
+    has_key: bool
+    head: struct.Struct
+    has_tail: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -99,9 +50,20 @@ class ChangeLayout:
 
 # Newest first.
 LAYOUTS = (
-    ChangeLayout(2, _read_row_v2, (ClientRange(3045),)),
-    ChangeLayout(1, _read_row_v1, (ClientRange(1346, 2717),)),
+    ChangeLayout(4, True, _WIDE_GROUPS, True, (ClientRange(3045),)),
+    ChangeLayout(3, True, _WIDE_GROUPS, False, (ClientRange(2726, 3037),)),
+    ChangeLayout(2, True, _NARROW_GROUPS, False, (ClientRange(1346, 2717),)),
+    ChangeLayout(1, False, _NARROW_GROUPS, False, (ClientRange(1256, 1341),)),
 )
+
+
+def _read_row(reader: RecordReader, layout: ChangeLayout) -> dict:
+    """One row. A field its layout does not store is None."""
+    key = reader.unpack(_KEY)[0] if layout.has_key else None
+    head = dict(zip(_HEAD_FIELDS, reader.unpack(layout.head), strict=True))
+    condition = reader.text(wide=True)
+    tail = reader.unpack(_TAIL) if layout.has_tail else (None,) * len(_TAIL_FIELDS)
+    return {"key": key, **head, "condition": condition, **dict(zip(_TAIL_FIELDS, tail, strict=True))}
 
 
 def parse_alchemystonechange_records(data: bytes) -> list[dict]:
@@ -122,7 +84,7 @@ def _read_rows(data: bytes, layout: ChangeLayout) -> list[dict]:
     records: list[dict] = []
     for index in range(count):
         reader = RecordReader(data, cursor, len(data), f"{FILE_NAME} row {index}")
-        records.append(layout.read_row(reader))
+        records.append(_read_row(reader, layout))
         cursor = reader.pos
 
     if cursor != len(data):

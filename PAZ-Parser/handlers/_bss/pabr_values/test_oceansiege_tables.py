@@ -32,7 +32,7 @@ def test_every_map_color_is_unique() -> None:
 
 def test_each_map_color_is_stored_twice() -> None:
     for record in _records(_INFO):
-        assert record["unknown_04"] == record["map_color"], record
+        assert record["map_color_dup"] == record["map_color"], record
 
 
 def test_each_area_number_is_unique() -> None:

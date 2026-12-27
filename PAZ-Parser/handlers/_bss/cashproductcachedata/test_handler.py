@@ -9,7 +9,7 @@ import pytest
 from bdo_preview import set_handler_client
 from tests.framework import DeclaredCountTest, HandlerCase, HandlerResult, SchemaTest, case_id, header_count, run_case
 
-from .parser import FILE_NAME, ROW_SIZE, parse_cashproductcachedata_records
+from .parser import FILE_NAME, LAYOUTS, parse_cashproductcachedata_records
 
 
 # PABR magic, then the u32 row count.
@@ -33,7 +33,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(
             required_keys=[
-                "product_no", "product_no_dup", "price_type", "price", "coupon_category", "offer_group",
+                "product_no", "product_no_dup", "price_type", "price", "coupon_category", "offer_group", "product_tag", "is_main_product",
                 "display_order", "product_item_count", "product_item_key0", "class_mask", "buy_condition_index",
                 "buy_condition", "name", "category_text", "price_type_name", "item_text", "classes_text",
             ]
@@ -61,10 +61,14 @@ def _category(main: int, middle: int, padding: int) -> bytes:
     return struct.pack("<hhhhBB", main, middle, -1, -1, 0, padding)
 
 
-def _row() -> bytes:
-    head = struct.pack(
-        "<IIQqqqqBBQB7sBB", _PRODUCT_NO, _PRODUCT_NO, 0, -2, -2, -2, -2, 1, 2, 2200, 0, bytes(7), 1, 1
-    )
+def _row(layout: int = 4) -> bytes:
+    """The row of product 52602 as Layout `layout` stores it, each older one with fewer fields."""
+    head = struct.pack("<HH" if layout == 1 else "<II", _PRODUCT_NO, _PRODUCT_NO)
+    head += struct.pack("<qqqqqBBQ", 0, -2, -2, -2, -2, 1, 2, 2200)
+    head += bytes(8) if layout >= 3 else b""
+    head += b"\1" if layout >= 4 else b""
+    head += b"\0" if layout >= 5 else b""
+    head += b"\1"
     categories = _category(4, 2, 0x00) + _category(-1, -1, 0x5C) + _category(9, 4, 0x01)
     tail = struct.pack("<BIIHIIBBQI", 4, 0, 330, 11, 1, 601012, 0, 1, _GUARDIAN_MASK, 1)
     return head + categories + tail
@@ -78,21 +82,33 @@ def _pabr(rows: bytes, row_count: int, strings: tuple[str, ...]) -> bytes:
     return b"PABR" + _U32.pack(row_count) + rows + table + _U32.pack(8 + len(rows)) + _U32.pack(0)
 
 
-def test_a_row_is_131_bytes() -> None:
-    assert len(_row()) == ROW_SIZE == 131
+@pytest.mark.parametrize(
+    ("number", "client", "row_size"), [(5, 2347, 132), (4, 1945, 131), (3, 1598, 130), (2, 1341, 122), (1, 1324, 118)]
+)
+def test_every_row_layout_reads_the_same_product(number: int, client: int, row_size: int) -> None:
+    layout = next(layout for layout in LAYOUTS if layout.number == number)
+    assert len(_row(number)) == layout.row_size == row_size
+    set_handler_client(client)
+
+    (record,) = parse_cashproductcachedata_records(_pabr(_row(number), 1, ("", _CONDITION)))
+
+    assert (record["product_no"], record["product_no_dup"], record["price"]) == (_PRODUCT_NO, _PRODUCT_NO, 2200)
+    assert (record["start_sell_time"], record["end_discount_time"]) == (-2, -2)
+    assert (record["is_main_product"], record["product_tag"], record["class_mask"]) == (1, 4, _GUARDIAN_MASK)
+    assert {name for name, value in record.items() if value is None} == layout.missing
 
 
-def test_a_layout_1_row_reads_in_member_order() -> None:
+def test_a_layout_4_row_reads_in_member_order() -> None:
     set_handler_client(1784)
     (record,) = parse_cashproductcachedata_records(_pabr(_row(), 1, ("", _CONDITION)))
 
     assert (record["product_no"], record["product_no_dup"]) == (_PRODUCT_NO, _PRODUCT_NO)
     assert (record["price_type"], record["price"], record["policy_able"]) == (2, 2200, 1)
     assert record["coupon_category"] == {
-        "main": 4, "middle": 2, "small": -1, "tiny": -1, "unknown_08": 0, "unknown_09": 0,
+        "main": 4, "middle": 2, "small": -1, "tiny": -1, "unknown_08": 0, "padding_09": 0,
     }
     assert record["coupon_category_sub2"]["main"] == 9
-    assert (record["unknown_62"], record["display_order"], record["display_filter"]) == (4, 330, 11)
+    assert (record["product_tag"], record["display_order"], record["display_filter"]) == (4, 330, 11)
     assert (record["product_item_count"], record["product_item_key0"]) == (1, 601012)
     assert (record["adult"], record["class_mask"]) == (1, _GUARDIAN_MASK)
     assert (record["buy_condition_index"], record["buy_condition"]) == (1, _CONDITION)
@@ -105,4 +121,4 @@ def test_the_empty_live_table_reads_no_rows() -> None:
 
 def test_rows_that_stop_short_of_the_string_table_raise() -> None:
     with pytest.raises(ValueError, match="fits no known layout"):
-        parse_cashproductcachedata_records(_pabr(_row() + bytes(1), 1, ("",)))
+        parse_cashproductcachedata_records(_pabr(_row(5) + bytes(1), 1, ("",)))

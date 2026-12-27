@@ -6,7 +6,8 @@
   "columns": {
     "level": "Niveau",
     "requiredTitles": "Titres requis",
-    "text": "Texte"
+    "text": "Texte",
+    "skill": "Compétence"
   },
   "meta": {
     "count": "{count} paliers d'effet de titre"

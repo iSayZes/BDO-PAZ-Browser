@@ -33,24 +33,30 @@ export const mapNodeMethods = {
     map.createPane(NODE_PANE).style.zIndex = String(NODE_PANE_Z_INDEX);
     map.createPane(LINK_PANE).style.zIndex = String(LINK_PANE_Z_INDEX);
     // entries: {node, marker, name} per node, name lowercased for the search;
-    // links: {line, a, b} per link, a and b the entries of its two nodes.
+    // links: {line, a, b} per link, a and b the entries of its two nodes;
+    // isLoaded: the nodes are in, or could not be read.
     this._mapNodes = {
       layer: L.layerGroup().addTo(map),
       linkLayer: L.layerGroup().addTo(map),
       entries: [],
       links: [],
+      isLoaded: false,
     };
     map.on("zoomend", () => this._applyMapNodeFilter());
   },
 
   async _loadMapNodes() {
+    const mapNodes = this._mapNodes;
     let nodes = [];
     try {
       nodes = await window.pywebview.api.get_map_nodes();
     } catch {
       // The map works without its node layer.
     }
-    if (this._mapNodes) this._setMapNodes(nodes);
+    // Another folder may have opened a map of its own meanwhile.
+    if (!mapNodes || mapNodes !== this._mapNodes) return;
+    mapNodes.isLoaded = true;
+    this._setMapNodes(nodes);
   },
 
   _setMapNodes(nodes) {

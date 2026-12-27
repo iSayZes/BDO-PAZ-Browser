@@ -1,0 +1,10 @@
+{
+  "offsetColumns": {
+    "itemId": "아이템 ID",
+    "rank": "순위",
+    "level": "레벨",
+    "territoryKey": "영지 키",
+    "dataOffset": "데이터 오프셋",
+    "size": "크기"
+  }
+}

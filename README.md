@@ -341,7 +341,7 @@ file name, or a pattern that matches one file. Options:
 | `--where field*=text` | Text contains `text`, ignoring case. Text fields are searched as stored, so `*=\n` finds the two-character newline escape |
 | `--fields a,b,c` | Only these fields, in this order |
 | `--sort field[:desc]` | Sort as the GUI table does (empty values last, text ignoring case, ties in file order), before `--limit` |
-| `--json` / `--csv` | Full values as JSON, or CSV like the app's export. The default is an aligned text table; long cells are cut in the middle so both ends stay (a path keeps its file name), and a single row is shown whole. JSON is an object: `file` (the PAZ path), `client_version` (the `.meta` header version), `handler` (its key), `handler_version` (as `--handler-version` prints it, `null` from source without git) and `records` |
+| `--json` / `--csv` | Full values as JSON, or CSV like the app's export. The default is an aligned text table; long cells are cut in the middle so both ends stay (a path keeps its file name), and a single row is shown whole. JSON is an object: `file` (the PAZ path), `client_version` (the `.meta` header version), `region` (`TYPE` in the `service.ini` next to the PAZ folder, such as `NA` or `RU`, `null` without that file), `handler` (its key), `handler_version` (as `--handler-version` prints it, `null` from source without git) and `records` |
 | `--limit N` | At most N rows, after filtering |
 | `--no-loc` | Skip loading LOC (faster; text columns fall back to inline text) |
 

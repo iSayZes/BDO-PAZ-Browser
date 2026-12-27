@@ -46,7 +46,7 @@ class VideoTriggerDataBssHandler(RowTableHandler):
     def cells(self, record: dict) -> list[str]:
         return [
             e(record["video_name"]),
-            # Layout 2 (clients 3458 to 3483) stores no folder.
+            # Clients 3482 and 3483 store no folder.
             e(record["folder"] or EMPTY),
             e(record["contents_group_open"] or EMPTY),
             e(record["position_text"]),

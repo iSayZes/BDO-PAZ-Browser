@@ -61,5 +61,5 @@ class LetterBssHandler(RowTableHandler):
             e(record["main_desc_string_key"]) if record["main_desc_string_key"] else _EMPTY,
             pa_line_cell(record, "text"),
             icon_cell(record["_texture_file"]),
-            flag_cell(bool(record["is_center_alignment"])),
+            _EMPTY if record["is_center_alignment"] is None else flag_cell(bool(record["is_center_alignment"])),
         ]

@@ -87,3 +87,16 @@ def test_parse_reads_the_strings_by_index() -> None:
     assert record["main_desc_string_key"] == "PANEL_LETTER_X"
     assert record["texture_path"] == "Combine/ETC/Letter.dds"
     assert record["is_center_alignment"] == 1
+
+
+def test_layout_1_has_no_alignment() -> None:
+    rows = struct.pack("<6I", 65950, 1, 0, 65951, 1, 0)
+    strings = struct.pack("<I", 2) + _pstr("Letter.dds") + _pstr("PANEL_LETTER_X")
+    data = b"PABR" + struct.pack("<I", 2) + rows + strings + struct.pack("<II", 8 + len(rows), 0)
+
+    records = parse_letter_records(data)
+
+    assert [record["item_key"] for record in records] == [65950, 65951]
+    for record in records:
+        assert (record["main_desc_string_key"], record["texture_path"]) == ("PANEL_LETTER_X", "Letter.dds")
+        assert record["is_center_alignment"] is None

@@ -100,15 +100,25 @@ def test_no_two_sheet_names_share_a_hash() -> None:
 def test_a_synthetic_file_reads_every_action_in_order(key: str) -> None:
     data = _file([(7, [(11, 100), (12, 200)]), (8, []), (9, [(13, 300)])], key=key)
     assert parse_actionverification_records(data) == [
-        {"character_key": 7, "action_hash": 11, "able_call_time": 100},
-        {"character_key": 7, "action_hash": 12, "able_call_time": 200},
-        {"character_key": 9, "action_hash": 13, "able_call_time": 300},
+        {"character_key": 7, "action_hash": 11, "able_call_time": 100, "unknown_00": None, "unknown_04": None},
+        {"character_key": 7, "action_hash": 12, "able_call_time": 200, "unknown_00": None, "unknown_04": None},
+        {"character_key": 9, "action_hash": 13, "able_call_time": 300, "unknown_00": None, "unknown_04": None},
+    ]
+
+
+def test_layout_1_has_one_action_without_a_hash_per_character() -> None:
+    rows = struct.pack("<8I", 8, 0, 1, 3450, 8, 0, 2, 6300)
+    data = PABR_MAGIC + struct.pack("<I", 2) + rows + struct.pack("<III", 0, 8 + len(rows), 0)
+    assert parse_actionverification_records(data) == [
+        {"character_key": 1, "action_hash": None, "able_call_time": 3450, "unknown_00": 8, "unknown_04": 0},
+        {"character_key": 2, "action_hash": None, "able_call_time": 6300, "unknown_00": 8, "unknown_04": 0},
     ]
 
 
 def test_an_action_count_past_the_characters_raises() -> None:
-    data = bytearray(_file([(7, [(11, 100)])]))
-    struct.pack_into("<I", data, len(PABR_MAGIC) + 4 + 4, 2)
+    # Two actions: one would make the character as long as a Layout 1 row.
+    data = bytearray(_file([(7, [(11, 100), (12, 200)])]))
+    struct.pack_into("<I", data, len(PABR_MAGIC) + 4 + 4, 3)
     with pytest.raises(ValueError, match="past the end of the characters"):
         parse_actionverification_records(bytes(data))
 

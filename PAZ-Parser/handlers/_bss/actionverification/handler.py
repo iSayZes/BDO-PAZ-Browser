@@ -23,8 +23,9 @@ _LANG_DIR = Path(__file__).parent / "lang"
 _EMPTY = "-"
 
 
-def _hash_text(action_hash: int) -> str:
-    return f"0x{action_hash:08X}"
+def _hash_text(action_hash: int | None) -> str:
+    """The hash in hex, or '-' for a file without action hashes (Layout 1)."""
+    return _EMPTY if action_hash is None else f"0x{action_hash:08X}"
 
 
 class ActionVerificationBssHandler(PreviewHandler):
@@ -61,7 +62,7 @@ class ActionVerificationBssHandler(PreviewHandler):
                 **record,
                 "character_name": character_name(record["character_key"]),
                 "has_character_row": has_character_row(row_ids, record["character_key"]),
-                "action_name": action_name(record["action_hash"]),
+                "action_name": "" if record["action_hash"] is None else action_name(record["action_hash"]),
             }
             for record in records
         ]

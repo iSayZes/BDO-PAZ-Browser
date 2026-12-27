@@ -34,7 +34,7 @@ class LandscapePaintingDropBssHandler(RowTableHandler):
             {
                 **record,
                 "name": loc_text(LOC_LANDSCAPE_PAINTING, record[KEY_FIELD]) or record["name_kr"],
-                "drop_item_name": item_key_text(record["drop_item_key"]),
+                "drop_item_name": None if record["drop_item_key"] is None else item_key_text(record["drop_item_key"]),
             }
             for record in parse_landscapepaintingdrop_records(data)
         ]
@@ -43,5 +43,5 @@ class LandscapePaintingDropBssHandler(RowTableHandler):
         return [
             e(record[KEY_FIELD]),
             e(record["name"]) if record["name"] else _EMPTY,
-            item_key_list_cell([record["drop_item_key"]], _ONE_ITEM),
+            _EMPTY if record["drop_item_key"] is None else item_key_list_cell([record["drop_item_key"]], _ONE_ITEM),
         ]

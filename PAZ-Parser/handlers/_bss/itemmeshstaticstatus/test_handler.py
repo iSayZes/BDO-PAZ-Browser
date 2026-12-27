@@ -144,3 +144,21 @@ def test_rows_that_stop_before_the_end_fail() -> None:
         parse_itemmesh_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_itemmesh_records(data[:-1])
+
+
+def test_layout_1_has_no_weapon_numbers() -> None:
+    row = struct.pack("<Q", 5) + b"a.pac" + struct.pack("<Q", 1) + b"0" + struct.pack("<QI3B", 0, 7, 2, 1, 0)
+
+    first, second = parse_itemmesh_records(struct.pack("<I", 2) + row + row)
+
+    assert first == second == {
+        "mesh_file": "a.pac",
+        "effect_file": "0",
+        "unknown_effect_file_00": 0,
+        KEY_FIELD: 7,
+        "weapon_material": None,
+        "weapon_material_convert_key": None,
+        "armor_material": 2,
+        "adult": 1,
+        "effects_change_type": 0,
+    }

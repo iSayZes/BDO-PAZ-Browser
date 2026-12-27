@@ -515,7 +515,8 @@ Every client the doc check read, and the layout its files fit.
 None. The handler reads this file alone. Each of a step's
 `start_event_keys` links to its
 [`tutorial_startevent.bss`](tutorial_startevent_bss.md) row, and that
-view links each start event back to the steps that list it.
+view links each start event back to the steps that list it. The steps of
+clients 1704 and 1710 list none, so their Start Events cells are empty.
 
 All multi-byte values are little-endian.
 

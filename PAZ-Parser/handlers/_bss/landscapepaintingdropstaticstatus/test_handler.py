@@ -86,15 +86,19 @@ def test_every_painting_has_a_korean_name(landscape_result: HandlerResult) -> No
     assert all(record["name_kr"] for record in landscape_result.records)
 
 
-# Layout 3 and Layout 2: the character key, a 3 and a second byte.
-_CHARACTER_FORMATS = ("<IBB2x", "<HBB")
+# Per layout: the character key, a 3 and a second byte, then the drop item key.
+_LAYOUTS = [
+    pytest.param("<IBB2x", 44273, id="layout 3"),
+    pytest.param("<HBB", 44273, id="layout 2"),
+    pytest.param("<HBB", None, id="layout 1"),
+]
 
 
-def _row(painting_type: int, name_index: int, keys: list[int], drop_item_key: int, character_format: str) -> bytes:
+def _row(painting_type: int, name_index: int, keys: list[int], drop_item_key: int | None, character_format: str) -> bytes:
     return (
         struct.pack("<BII", painting_type, 30009 + painting_type, name_index)
         + _U32.pack(len(keys)) + b"".join(struct.pack(character_format, key, 3, 1) for key in keys)
-        + _U32.pack(drop_item_key)
+        + (b"" if drop_item_key is None else _U32.pack(drop_item_key))
     )
 
 
@@ -104,9 +108,9 @@ def _pabr(body: bytes, names: list[str]) -> bytes:
     return b"PABR" + body + _U32.pack(len(names)) + strings + _U32.pack(table_start) + _U32.pack(0)
 
 
-@pytest.mark.parametrize("character_format", _CHARACTER_FORMATS, ids=["layout 3", "layout 2"])
-def test_a_row_reads_its_characters_and_drop_item(character_format: str) -> None:
-    body = _U32.pack(1) + _row(0, 0, [21011, 21012], 44273, character_format)
+@pytest.mark.parametrize(("character_format", "drop_item_key"), _LAYOUTS)
+def test_a_row_reads_its_characters_and_drop_item(character_format: str, drop_item_key: int | None) -> None:
+    body = _U32.pack(1) + _row(0, 0, [21011, 21012], drop_item_key, character_format)
     records = parse_landscapepaintingdrop_records(_pabr(body, ["루드 유황 광산"]))
     assert records == [
         {
@@ -119,7 +123,7 @@ def test_a_row_reads_its_characters_and_drop_item(character_format: str) -> None
                 {"character_key": 21011, "unknown_02": 3, "unknown_03": 1},
                 {"character_key": 21012, "unknown_02": 3, "unknown_03": 1},
             ],
-            "drop_item_key": 44273,
+            "drop_item_key": drop_item_key,
         }
     ]
 

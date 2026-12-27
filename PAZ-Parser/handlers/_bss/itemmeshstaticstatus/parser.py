@@ -7,13 +7,18 @@
 
 No PABR magic and no string table. `mesh_key` is the `item_mesh_key` of
 the itemenchant.dbss class entries, `mesh_file` a `.pac` path under
-`character/model/`. Layout 1 in docs/file-formats/bss/itemmeshstaticstatus_bss.md.
+`character/model/`. Layout 1 (clients 3052 to 3381) has no `weapon_material`
+and no `weapon_material_convert_key`, which are None there. Layouts in
+docs/file-formats/bss/itemmeshstaticstatus_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
+from functools import partial
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.record_reader import RecordReader
 
@@ -21,7 +26,6 @@ from _common.record_reader import RecordReader
 FILE_NAME = "itemmeshstaticstatus.bss"
 KEY_FIELD = "mesh_key"
 
-_TAIL = struct.Struct("<QI5B")
 _TAIL_FIELDS = (
     "unknown_effect_file_00",
     KEY_FIELD,
@@ -31,21 +35,46 @@ _TAIL_FIELDS = (
     "adult",
     "effects_change_type",
 )
+_OLD_TAIL_FIELDS = ("unknown_effect_file_00", KEY_FIELD, "armor_material", "adult", "effects_change_type")
 
 
-def _read_row(reader: RecordReader) -> dict:
+@dataclass(frozen=True)
+class MeshLayout:
+    """One documented row. `number` is its Layout N in the doc."""
+
+    number: int
+    # The fields after effect_file.
+    tail: struct.Struct
+    tail_fields: tuple[str, ...]
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+
+# Newest first.
+LAYOUTS = (
+    MeshLayout(2, struct.Struct("<QI5B"), _TAIL_FIELDS, (ClientRange(3387),)),
+    MeshLayout(1, struct.Struct("<QI3B"), _OLD_TAIL_FIELDS, (ClientRange(3052, 3381),)),
+)
+
+
+def _read_row(reader: RecordReader, layout: MeshLayout) -> dict:
     mesh_file = reader.text(wide=False)
     effect_file = reader.text(wide=False)
     return {
         "mesh_file": mesh_file,
         "effect_file": effect_file,
-        **dict(zip(_TAIL_FIELDS, reader.unpack(_TAIL), strict=True)),
+        **dict.fromkeys(_TAIL_FIELDS),
+        **dict(zip(layout.tail_fields, reader.unpack(layout.tail), strict=True)),
     }
 
 
 def parse_itemmesh_records(data: bytes) -> list[dict]:
-    """Every row in file order.
+    """Every row in file order, read with the first layout, in client order, that fits.
 
-    Raises ValueError when a row runs past the file or the rows end before it.
+    Raises ValueError when under every layout a row runs past the file or the
+    rows end before it.
     """
-    return read_counted_records(data, _read_row, FILE_NAME)
+    return parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: read_counted_records(data, partial(_read_row, layout=layout), FILE_NAME)
+    )

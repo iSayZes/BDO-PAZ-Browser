@@ -88,7 +88,7 @@ def test_the_folder_column_shows_the_folder_or_the_empty_marker(folder: str | No
     assert "Folder" in html and re.findall(r"<td[^>]*>(.*?)</td>", html)[1] == cell
 
 
-_STRINGS = ["Intro", "", "acceptQuest(21125,4);", "9"]
+_STRINGS = ["Intro", "", "acceptQuest(21125,4);", "9", "Edania2/PEDU2_C6A"]
 
 
 def _pabr(row: bytes) -> bytes:
@@ -115,3 +115,11 @@ def test_both_row_sizes_read_back(head_refs: tuple[int, ...], folder: str | None
     (record,) = parse_videotriggerdata_records(_pabr(_row(head_refs)))
     assert (record["video_name"], record["folder"], record["start_execute"]) == (_INTRO, folder, "acceptQuest(21125,4);")
     assert (record["position"], record["contents_group_open"], record["unknown_30"]) == ([1.0, 2.0, 3.0], "9", 1)
+
+
+@pytest.mark.parametrize("unknown_30", [1, None], ids=["layout2", "layout1"])
+def test_the_folder_in_front_of_the_name_goes_to_the_folder_field(unknown_30: int | None) -> None:
+    flag = b"" if unknown_30 is None else bytes([unknown_30])
+    (record,) = parse_videotriggerdata_records(_pabr(_row((4, 1, 2, 1))[:-1] + flag))
+    assert (record["folder"], record["video_name"], record["unknown_30"]) == ("Edania2", "PEDU2_C6A", unknown_30)
+    assert (record["radius"], record["contents_group_open"]) == (2000.0, "9")

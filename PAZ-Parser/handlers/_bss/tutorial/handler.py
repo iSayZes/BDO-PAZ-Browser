@@ -29,8 +29,8 @@ def _point_text(point: list[float]) -> str:
     return ", ".join(f"{value:g}" for value in point)
 
 
-def _start_events_cell(keys: list[int]) -> str:
-    """Each start event key as a link to its `tutorial_startevent.bss` row, or '-'."""
+def _start_events_cell(keys: list[int] | None) -> str:
+    """Each start event key as a link to its `tutorial_startevent.bss` row, or '-' (None before client 1717)."""
     if not keys:
         return _EMPTY
     shown = [start_event_link(key) for key in keys[:_MAX_EVENTS]]
@@ -68,12 +68,12 @@ class TutorialHandler(RowTableHandler):
                 "step": step_text(row["tutorial_type"], row["tutorial_index"]),
                 **pa_fields("title", row["title_kr"]),
                 **pa_fields("desc", decode_inline_text(row["desc_kr"])),
-                "start_events_text": ", ".join(str(key) for key in row["start_event_keys"]),
+                "start_events_text": ", ".join(str(key) for key in row["start_event_keys"] or ()),
                 # The hash in hex when no name fits; None for the screen.
                 "base_pos_panel": ui_name(ui_names, row["base_pos_panel_hash"]) or None,
                 "pos_text": _point_text(row["pos"]),
                 "pan_text": _point_text(row["pan"]),
-                "image_texture": ui_texture_path(row["image_path"]),
+                "image_texture": ui_texture_path(row["image_path"] or ""),
             }
             for row in rows
         ]
@@ -85,7 +85,7 @@ class TutorialHandler(RowTableHandler):
             e(record["tutorial_index"]),
             pa_cell(record, "title"),
             pa_line_cell(record, "desc"),
-            e(record["start_condition"]) or _EMPTY,
+            e(record["start_condition"] or _EMPTY),
             e(record["complete_condition"]) or _EMPTY,
             _start_events_cell(record["start_event_keys"]),
             e(record["base_pos_panel"]) if record["base_pos_panel"] else _EMPTY,

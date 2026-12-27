@@ -153,14 +153,24 @@ def _pabr(rows: bytes, row_count: int) -> bytes:
     return b"PABR" + struct.pack("<I", row_count) + rows + struct.pack("<III", 0, rows_end, 0)
 
 
+def _has_layers(layout: RowLayout) -> bool:
+    return "layer_count" in layout.head_end_fields
+
+
 def _row(character_id: int, layers: list[list[int]], place_flags: tuple[int, ...], layout: RowLayout) -> bytes:
     """One row; `layers` lists the face count of each hull per layer."""
-    head = layout.head.pack(character_id, 100, 5, 0, *_FLAT_IDENTITY, *_FLAT_IDENTITY, 7, 1, 0, 0, len(layers), len(layers))
+    values = {
+        "household_index": 7, "is_collision": 1, "is_siege_tent": 0, "unknown_8b": 0,
+        "layer_count": len(layers), "unknown_90": len(layers), "unknown_layers_00": 0,
+        **dict(zip(PLACE_FLAG_FIELDS, place_flags, strict=True)),
+    }
+    head_end = [values[field] for field in layout.head_end_fields]
+    head = layout.head.pack(character_id, 100, 5, 0, *_FLAT_IDENTITY, *_FLAT_IDENTITY, *head_end)
     body = b"".join(
         struct.pack("<I", len(hulls)) + b"".join(struct.pack("<I", faces) + bytes(faces * layout.face_size) for faces in hulls)
-        for hulls in layers
+        for hulls in (layers if _has_layers(layout) else [])
     )
-    return head + body + layout.tail.pack(0, *place_flags)
+    return head + body + layout.tail.pack(*(values[field] for field in layout.tail_fields))
 
 
 @_EVERY_LAYOUT
@@ -168,11 +178,19 @@ def test_a_small_table_reads_back(layout: RowLayout) -> None:
     rows = _row(3823, [[12, 12], [4]], (0, 1, 1, 0, 0, 0), layout) + _row(16111, [], (1, 0, 1, 0, 1, 0), layout)
     house, vase = parse_baseobject_records(_pabr(rows, 2))
 
-    assert (house[KEY_FIELD], house["object_kind"], house["layer_count"], house["unknown_90"]) == (3823, 5, 2, 2)
-    assert (house["hull_count"], house["face_count"], house["household_index"]) == (3, 28, 7)
-    assert (house["is_outside"], house["is_floor"], house["is_inside"]) == (1, 1, 0)
+    assert (house[KEY_FIELD], house["object_kind"], house["household_index"], house["is_collision"]) == (3823, 5, 7, 1)
     assert house["parent_world_tm"] == _IDENTITY
-    assert (vase[KEY_FIELD], vase["layer_count"], vase["face_count"], vase["is_on_the_table"]) == (16111, 0, 0, 1)
+    assert vase[KEY_FIELD] == 16111
+
+    has_layers = _has_layers(layout)
+    layer_values = [house[field] for field in ("layer_count", "unknown_90", "hull_count", "face_count")]
+    assert layer_values == ([2, 2, 3, 28] if has_layers else [None] * 4)
+    assert (vase["layer_count"], vase["face_count"]) == ((0, 0) if has_layers else (None, None))
+
+    has_flags = PLACE_FLAG_FIELDS[0] in layout.tail_fields
+    assert [house[field] for field in PLACE_FLAG_FIELDS] == ([0, 1, 1, 0, 0, 0] if has_flags else [None] * 6)
+    assert vase["is_on_the_table"] == (1 if has_flags else None)
+    assert house["unknown_8b"] == (0 if "unknown_8b" in layout.head_end_fields else None)
 
 
 @_EVERY_LAYOUT

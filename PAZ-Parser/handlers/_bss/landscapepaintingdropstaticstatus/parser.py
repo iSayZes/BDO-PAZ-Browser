@@ -9,8 +9,8 @@
 `name_index` points into the string table (the Korean name). In Layout 3
 (client 3561 on) `character_key` is a u32 and two bytes that are always 0 end
 the character, 8 bytes in all. In Layout 2 it is a u16 and the character is 4
-bytes. Layout 1 (clients 3012 to 3381) has no `drop_item_key` and is not read.
-Layouts in docs/file-formats/bss/landscapepaintingdropstaticstatus_bss.md.
+bytes. Layout 1 (clients 3012 to 3381) is Layout 2 without `drop_item_key`,
+which is None there. Layouts in docs/file-formats/bss/landscapepaintingdropstaticstatus_bss.md.
 """
 
 from __future__ import annotations
@@ -40,12 +40,13 @@ _CHARACTER_FIELDS = ("character_key", "unknown_02", "unknown_03")
 
 
 @dataclass(frozen=True)
-class CharacterLayout:
-    """One documented Character shape. `number` is its Layout N in the doc."""
+class PaintingLayout:
+    """One documented Row and Character shape. `number` is its Layout N in the doc."""
 
     number: int
     # character_key, unknown_02, unknown_03
     character: struct.Struct
+    has_drop_item: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -53,17 +54,18 @@ class CharacterLayout:
 
 # Newest first. Client 3561 widened character_key and added two zero bytes.
 LAYOUTS = (
-    CharacterLayout(3, struct.Struct("<IBB2x"), (ClientRange(3561),)),
-    CharacterLayout(2, struct.Struct("<HBB"), (ClientRange(3387, 3537),)),
+    PaintingLayout(3, struct.Struct("<IBB2x"), True, (ClientRange(3561),)),
+    PaintingLayout(2, struct.Struct("<HBB"), True, (ClientRange(3387, 3537),)),
+    PaintingLayout(1, struct.Struct("<HBB"), False, (ClientRange(3012, 3381),)),
 )
 
 
-def _read_row(reader: RecordReader, layout: CharacterLayout, strings: list[str]) -> dict:
+def _read_row(reader: RecordReader, layout: PaintingLayout, strings: list[str]) -> dict:
     head = dict(zip(_HEAD_FIELDS, reader.unpack(_HEAD), strict=True))
     characters = read_counted_structs(
         reader, layout.character, _CHARACTER_FIELDS, f"{FILE_NAME} type {head[KEY_FIELD]} character"
     )
-    (drop_item_key,) = reader.unpack(_U32)
+    drop_item_key = reader.unpack(_U32)[0] if layout.has_drop_item else None
     return {
         **head,
         "name_kr": string_at(strings, head["name_index"]),
@@ -83,7 +85,7 @@ def parse_landscapepaintingdrop_records(data: bytes) -> list[dict]:
     return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
 
 
-def _read_rows(data: bytes, layout: CharacterLayout) -> list[dict]:
+def _read_rows(data: bytes, layout: PaintingLayout) -> list[dict]:
     end = checked_string_table_start(data, FILE_NAME)
     strings = read_string_table(data)
     reader = RecordReader(data, HEADER_SIZE - _U32.size, end, FILE_NAME)

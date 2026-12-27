@@ -43,6 +43,7 @@ from _bss.employeeexp.parser import LAYOUTS as EMPLOYEEEXP_LAYOUTS
 from _bss.employeejobslotstaticstatus.parser import LAYOUTS as EMPLOYEEJOBSLOTSTATICSTATUS_LAYOUTS
 from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
 from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
+from _bss.eventguidess.parser import LAYOUTS as EVENTGUIDESS_LAYOUTS
 from _bss.eventmanagement.parser import LAYOUTS as EVENTMANAGEMENT_LAYOUTS
 from _bss.exchangecoin.parser import LAYOUTS as EXCHANGECOIN_LAYOUTS
 from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
@@ -65,10 +66,14 @@ from _bss.instancespawninfo.parser import LAYOUTS as INSTANCESPAWNINFO_LAYOUTS
 from _bss.intimacyinfo.parser import LAYOUTS as INTIMACYINFO_LAYOUTS
 from _bss.itembuildkit.parser import LAYOUTS as ITEMBUILDKIT_LAYOUTS
 from _bss.itemchange.parser import LAYOUTS as ITEMCHANGE_LAYOUTS
+from _bss.itemeffectgroupstaticstatus.parser import LAYOUTS as ITEMEFFECTGROUPSTATICSTATUS_LAYOUTS
 from _bss.itemexchangesource.parser import LAYOUTS as ITEMEXCHANGESOURCE_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
+from _bss.itemmeshstaticstatus.parser import LAYOUTS as ITEMMESHSTATICSTATUS_LAYOUTS
+from _bss.journalinfostaticstatus.parser import LAYOUTS as JOURNALINFOSTATICSTATUS_LAYOUTS
 from _bss.knowledgelearningcharacterkey.parser import LAYOUTS as KNOWLEDGELEARNINGCHARACTERKEY_LAYOUTS
 from _bss.landscapepaintingdropstaticstatus.parser import LAYOUTS as LANDSCAPEPAINTINGDROPSTATICSTATUS_LAYOUTS
+from _bss.letter.parser import LAYOUTS as LETTER_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
 from _bss.majorsiegerewardstaticstatus.parser import LAYOUTS as MAJORSIEGEREWARDSTATICSTATUS_LAYOUTS
 from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
@@ -79,6 +84,7 @@ from _bss.masterystatdata.spec import ALCHEMY as ALCHEMY_MASTERY
 from _bss.midiinstrument.parser import LAYOUTS as MIDIINSTRUMENT_LAYOUTS
 from _bss.minigamefind.parser import LAYOUTS as MINIGAMEFIND_LAYOUTS
 from _bss.monsterbuffzonegroup.parser import LAYOUTS as MONSTERBUFFZONEGROUP_LAYOUTS
+from _bss.nakmessagerenewelss.parser import LAYOUTS as NAKMESSAGERENEWELSS_LAYOUTS
 from _bss.npcsimply.parser import LAYOUTS as NPCSIMPLY_LAYOUTS
 from _bss.oceansiegereward.parser import LAYOUTS as OCEANSIEGEREWARD_LAYOUTS
 from _bss.palacemanagementstaticstatus.parser import LAYOUTS as PALACEMANAGEMENTSTATICSTATUS_LAYOUTS
@@ -108,6 +114,7 @@ from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.shadowarenaskin.parser import LAYOUTS as SHADOWARENASKIN_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
 from _bss.skillawakeningability2.parser import LAYOUTS as SKILLAWAKENINGABILITY2_LAYOUTS
+from _bss.skillclasstypelist.parser import LAYOUTS as SKILLCLASSTYPELIST_LAYOUTS
 from _bss.solareoptionstaticstatusmanager.parser import LAYOUTS as SOLAREOPTIONSTATICSTATUSMANAGER_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
 from _bss.specialenchantitem.parser import LAYOUTS as SPECIALENCHANTITEM_LAYOUTS
@@ -115,8 +122,10 @@ from _bss.specialpass.parser import LAYOUTS as SPECIALPASS_LAYOUTS
 from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.tutorial.parser import LAYOUTS as TUTORIAL_LAYOUTS
+from _bss.tutorial_startevent.parser import LAYOUTS as TUTORIAL_STARTEVENT_LAYOUTS
 from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
 from _bss.uiskilltreelayout.parser import LAYOUTS as UISKILLTREELAYOUT_LAYOUTS
+from _bss.videotriggerdata.parser import LAYOUTS as VIDEOTRIGGERDATA_LAYOUTS
 from _bss.weburl.parser import LAYOUTS as WEBURL_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
 from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
@@ -287,6 +296,7 @@ _HANDLER_LAYOUTS = {
     "employeejobslotstaticstatus.bss": EMPLOYEEJOBSLOTSTATICSTATUS_LAYOUTS,
     "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
     "encyclopedia.bss": ENCYCLOPEDIA_LAYOUTS,
+    "eventguidess.bss": EVENTGUIDESS_LAYOUTS,
     "eventmanagement.bss": EVENTMANAGEMENT_LAYOUTS,
     "exchangecoin.bss": EXCHANGECOIN_LAYOUTS,
     "experience.bss": EXPERIENCE_LAYOUTS,
@@ -309,6 +319,7 @@ _HANDLER_LAYOUTS = {
     "intimacyinfo.bss": INTIMACYINFO_LAYOUTS,
     "itembuildkit.bss": ITEMBUILDKIT_LAYOUTS,
     "itemchange.bss": ITEMCHANGE_LAYOUTS,
+    "itemeffectgroupstaticstatus.bss": ITEMEFFECTGROUPSTATICSTATUS_LAYOUTS,
     "itemexchangesource.bss": ITEMEXCHANGESOURCE_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
     "buildingupgrade.dbss": BUILDINGUPGRADE_LAYOUTS,
@@ -327,8 +338,11 @@ _HANDLER_LAYOUTS = {
     "innstaticstatus.dbss": INNSTATICSTATUS_LAYOUTS,
     "interiorrelationpoint.dbss": INTERIORRELATIONPOINT_LAYOUTS,
     "itemscore.dbss": ITEMSCORE_LAYOUTS,
+    "itemmeshstaticstatus.bss": ITEMMESHSTATICSTATUS_LAYOUTS,
+    "journalinfostaticstatus.bss": JOURNALINFOSTATICSTATUS_LAYOUTS,
     "knowledgelearningcharacterkey.bss": KNOWLEDGELEARNINGCHARACTERKEY_LAYOUTS,
     "landscapepaintingdropstaticstatus.bss": LANDSCAPEPAINTINGDROPSTATICSTATUS_LAYOUTS,
+    "letter.bss": LETTER_LAYOUTS,
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
     "majorsiegerewardstaticstatus.bss": MAJORSIEGEREWARDSTATICSTATUS_LAYOUTS,
     "mansionlandinfo.bss": MANSIONLANDINFO_LAYOUTS,
@@ -338,6 +352,7 @@ _HANDLER_LAYOUTS = {
     "midiinstrument.bss": MIDIINSTRUMENT_LAYOUTS,
     "minigamefind.bss": MINIGAMEFIND_LAYOUTS,
     "monsterbuffzonegroup.bss": MONSTERBUFFZONEGROUP_LAYOUTS,
+    "nakmessagerenewelss.bss": NAKMESSAGERENEWELSS_LAYOUTS,
     "npcsimply.bss": NPCSIMPLY_LAYOUTS,
     "oceansiegereward.bss": OCEANSIEGEREWARD_LAYOUTS,
     "palacemanagementstaticstatus.bss": PALACEMANAGEMENTSTATICSTATUS_LAYOUTS,
@@ -365,12 +380,15 @@ _HANDLER_LAYOUTS = {
     "sessionleveloption.bss": SESSIONLEVELOPTION_LAYOUTS,
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
     "skillawakeningability2.bss": SKILLAWAKENINGABILITY2_LAYOUTS,
+    "skillclasstypelist.bss": SKILLCLASSTYPELIST_LAYOUTS,
     "specialenchantitem.bss": SPECIALENCHANTITEM_LAYOUTS,
     "specialpass.bss": SPECIALPASS_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
     "tutorial.bss": TUTORIAL_LAYOUTS,
+    "tutorial_startevent.bss": TUTORIAL_STARTEVENT_LAYOUTS,
     "ui_skillgroup_combat.bss": UI_SKILLGROUP_LAYOUTS,
     "uiguildskilltreelayout.bss": UISKILLTREELAYOUT_LAYOUTS,
+    "videotriggerdata.bss": VIDEOTRIGGERDATA_LAYOUTS,
     "workertradeevent.bss": WORKERTRADE_LAYOUTS,
     "workertradeeventnode.bss": WORKERTRADEEVENTNODE_LAYOUTS,
     "workertradeitem.bss": WORKERTRADE_LAYOUTS,

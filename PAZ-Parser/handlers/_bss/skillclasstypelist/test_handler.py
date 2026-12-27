@@ -106,3 +106,10 @@ def test_rows_short_of_the_string_table_are_rejected() -> None:
 def test_a_bad_magic_is_rejected() -> None:
     with pytest.raises(ValueError, match="invalid magic"):
         parse_skillclasstypelist_rows(b"XXXX" + _file(0)[4:])
+
+
+def test_layout_1_class_bytes_become_the_mask() -> None:
+    rows = [(skill_key(57005, 1), bytes([1] * 32)), (skill_key(_GROUND_ROAR, 1), bytes([0, 0, 1, *[0] * 29]))]
+    body = b"PABR" + _U32.pack(len(rows)) + b"".join(_U32.pack(key) + flags for key, flags in rows)
+    data = body + _U32.pack(0) + _U32.pack(len(body)) + bytes(4)
+    assert [row["class_mask"] for row in parse_skillclasstypelist_rows(data)] == [0xFFFF_FFFF, 0b100]

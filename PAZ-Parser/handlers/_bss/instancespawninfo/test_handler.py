@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -17,6 +18,7 @@ from tests.framework import (
     run_case,
 )
 
+from .handler import InstanceSpawnInfoHandler
 from .parser import FILE_NAME, parse_instancespawninfo_records
 
 
@@ -37,7 +39,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "key", "max_x", "max_z", "min_x", "min_z", "unknown_12", "x", "y", "z", "radius",
-            "area_name_kr", "offense_point", "unknown_area_name_kr_04", "enter_item_key",
+            "area_name_kr", "offense_point", "offense_text_kr", "unknown_area_name_kr_04", "enter_item_key",
             "unknown_area_name_kr_0a", "unknown_area_name_kr_0e", "enter_type", "unknown_item_key",
             "unknown_area_name_kr_17", "offense", "enter_item", "radius_m",
         ]),
@@ -85,6 +87,45 @@ def test_centre_lies_in_its_sector_box(spawn_result: HandlerResult) -> None:
 def test_entry_flag_follows_the_entry_item(spawn_result: HandlerResult) -> None:
     for record in spawn_result.records:
         assert record["unknown_area_name_kr_0a"] == (1 if record["enter_item_key"] else 0), record["key"]
+
+
+def _text(value: str) -> bytes:
+    return struct.pack("<Q", len(value)) + value.encode("utf-16-le")
+
+
+_ROW_HEAD = struct.pack("<H4iH4f", 7, 12_800, 25_600, 0, 0, 7, 100.0, 200.0, 300.0, 5_000.0)
+# Layout 1 ends its row after `unknown_12`, before the centre and radius.
+_BOX_SIZE = struct.calcsize("<H4iH")
+_ROW_NAMES = _text("오크 캠프") + _text("추천 공격력 210")
+_ENTRY = struct.pack("<HIIIB", 1, _ZEPHYROS_CASTLE_SCROLL, 1, 0, 1)
+
+
+@pytest.mark.parametrize(
+    ("row", "expected"),
+    [
+        (_ROW_HEAD + _text("오크 캠프") + struct.pack("<f", 210) + _ENTRY + struct.pack("<IB", 65330, 4),
+         ("오크 캠프", 210, 1, _ZEPHYROS_CASTLE_SCROLL, 1, 65330)),
+        (_ROW_HEAD + _ROW_NAMES + _ENTRY + struct.pack("<IB", 65330, 4),
+         ("오크 캠프", 210, 1, _ZEPHYROS_CASTLE_SCROLL, 1, 65330)),
+        (_ROW_HEAD + _ROW_NAMES + _ENTRY, ("오크 캠프", 210, 1, _ZEPHYROS_CASTLE_SCROLL, 1, None)),
+        (_ROW_HEAD + _ROW_NAMES + struct.pack("<H", 1), ("오크 캠프", 210, 1, None, None, None)),
+        (_ROW_HEAD + _ROW_NAMES, ("오크 캠프", 210, None, None, None, None)),
+        (_ROW_HEAD, (None, None, None, None, None, None)),
+        (_ROW_HEAD[:_BOX_SIZE], (None, None, None, None, None, None)),
+    ],
+    ids=[f"layout {number}" for number in (7, 6, 5, 4, 3, 2, 1)],
+)
+def test_each_layout_reads_its_rows(row: bytes, expected: tuple) -> None:
+    """Up to client 3426 the AP is a Korean text, and each older layout ends its row earlier."""
+    data = struct.pack("<I", 2) + row * 2
+    handler = InstanceSpawnInfoHandler()
+
+    records = handler.read_records(data, {})
+
+    fields = ("area_name_kr", "offense", "unknown_area_name_kr_04", "enter_item_key", "enter_type", "unknown_item_key")
+    assert [tuple(record[field] for field in fields) for record in records] == [expected] * 2
+    assert [record["radius_m"] for record in records] == [None if len(row) == _BOX_SIZE else 50] * 2
+    assert "None" not in "".join(handler.cells(records[0]))
 
 
 def test_short_file_raises() -> None:

@@ -544,10 +544,10 @@ All multi-byte values are little-endian.
 No sheet has the table's shape; it is `skillfusion.dbss` grouped by class
 and `slot_no`. Every key in rows 0 to 50 is a `skillfusion.dbss` key whose
 `slot_no` is the slot it sits in: 192 of 192 keys on client 3482, and on
-client 1784 the 138 keys of the `SkillFusion` sheet of a private server's
-`DataSheets.bexcel`, whose `SlotNo` matches 138 of 138. The list order is
-not the sheet's `OrderNo`: on client 3482, 60 of the 96 class lists hold
-order `1` first.
+client 1784 the 138 keys of the `SkillFusion` sheet of the version 1784
+server datasheets, whose `SlotNo` matches 138 of 138. The list order is not
+the sheet's `OrderNo`: on client 3482, 60 of the 96 class lists hold order
+`1` first.
 
 ## Notes
 

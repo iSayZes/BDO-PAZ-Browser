@@ -565,7 +565,7 @@ reward boxes:
 ## Field Names
 
 No reference source has this table: the file is not in clients 1784, 2107
-and 2519, and neither the 2016 symbols nor the client 1784 sheets name it.
+and 2519, and neither the 2016 symbols nor the version 1784 server sheets name it.
 The names follow the client Lua of client 3474:
 
 - `grade`: the contest window colours each fish by

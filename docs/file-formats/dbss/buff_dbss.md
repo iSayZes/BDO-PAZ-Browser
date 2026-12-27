@@ -907,15 +907,15 @@ The module names also fit most types without an Effect text, on client 3464:
 
 Five types do not fit their module and keep no name: `13`
 `eHungerStateVariationAmountBuffModule` (Plague God and Dragon God energies),
-`15` `eShieldGuardVariationAmountBuffModule` (`65376` Doomcaller's Oath),
-`19` (above), `82` `eCollectorEquipmentBuffModule` (`Monsters in Balenos are
-not aware.`) and `124` `eVaryGuildProtectMemberCountModule` (`Elephant Trap
-Trip`). The client 1784 server still registers these five types under the
-same module classes (see Client 1784 Server Modules): the numbering held and
-the buffs changed. No buff stores `12`, `20` to `22`, `26`, `27`, `42`, `44`, `55`, `61`,
+`15` `eShieldGuardVariationAmountBuffModule` (`65376` Doomcaller's Oath), `19`
+(above), `82` `eCollectorEquipmentBuffModule` (`Monsters in Balenos are not
+aware.`) and `124` `eVaryGuildProtectMemberCountModule` (`Elephant Trap Trip`).
+The version 1784 server still registers these five types under the same module
+classes (see Version 1784 Server Modules): the numbering held and the buffs
+changed. No buff stores `12`, `20` to `22`, `26`, `27`, `42`, `44`, `55`, `61`,
 `74`, `78`, `92`, `96`, `113` or `118`. The browser's Effect Type cell adds the
-module name for the types that fit (`9 MoveSpeedVariationRate`),
-from `_dbss/buff/effect/type_names.py`.
+module name for the types that fit (`9 MoveSpeedVariationRate`), from
+`_dbss/buff/effect/type_names.py`.
 
 The client 1784 `Module_Table` names `82` `특정 지역에서 몬스터 인식 안 함`
 ("monsters in a region do not notice you", `param_1` the territory: `0`
@@ -960,7 +960,7 @@ as `151` Black Spirit's Rage regeneration, `157` combat EXP from life skills
 turn and brake per million) and `179` and `180` the attribute weapon checks
 (awakening and main weapon).
 
-### Client 1784 Server Modules
+### Version 1784 Server Modules
 
 Checked in the game code of client 1784: the server program registers one
 module object per effect type. Its code and struct offsets come from Pearl
@@ -1470,10 +1470,10 @@ English text that states an amount.
   these buff items.
 
 The batch of 2026-10-17 took three types without a LOC type 5 text. The
-client 519 private server has one buff effect class per type, and its
+version 519 server emulator has one buff effect class per type, and its
 `ModuleBuffType` enum gives each type a name; where its classes read the
-parameters the same way as the client data below, that is noted. Counts
-are from client 3473.
+parameters the same way as the client data below, that is noted. Counts are
+from client 3473.
 
 - **70** shares of max HP, 32 buffs: `param_1` is `2` on all and `param_2`
   is per million, signed. The Korean names give the share (`피격자 총 HP 3%
@@ -1958,7 +1958,7 @@ A zero duration already shows a dash.
 
 ## Field Names
 
-The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::BuffStaticStatus` holds `_key`, `_name`, `_level`, `_group`, `_conditionKey`, `_moduleType`, `_isModuleParamSetted[10]`, `_moduleParam[10]`, `_stringModuleParam`, `_isDebuff`, `_isPartyBuff`, `_isGuildBuff`, `_isOverlapped`, `_validityTime`, `_repeatTime`, `_repeatBoomerangTime`, `_maxConditionApplyingCount`, `_needEquipType` (a `gc::ItemEquipType`: `_value`, `_isWeapon`, `_isSubWeapon`, `_isExtractable`, `_isUseAvatarMesh`, `_rangeType`, `_isTwoHanded`, `_equipSlotNo`, `_enchantFailType`), `_doRemoveOnDead`, `_onlyApplyToCharacter`, `_effectName`, `_iconName`, `_isDisPlayBuff`, `_applyRate` and `_description`. The stats block stores the scalars from `_level` to `_onlyApplyToCharacter` in that order, and the record stores `_effectName` to `_description` in that order after it. The server-side `Buff_Table` of a private server on client 519 shares 33,172 buff IDs with client 3464:
+The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::BuffStaticStatus` holds `_key`, `_name`, `_level`, `_group`, `_conditionKey`, `_moduleType`, `_isModuleParamSetted[10]`, `_moduleParam[10]`, `_stringModuleParam`, `_isDebuff`, `_isPartyBuff`, `_isGuildBuff`, `_isOverlapped`, `_validityTime`, `_repeatTime`, `_repeatBoomerangTime`, `_maxConditionApplyingCount`, `_needEquipType` (a `gc::ItemEquipType`: `_value`, `_isWeapon`, `_isSubWeapon`, `_isExtractable`, `_isUseAvatarMesh`, `_rangeType`, `_isTwoHanded`, `_equipSlotNo`, `_enchantFailType`), `_doRemoveOnDead`, `_onlyApplyToCharacter`, `_effectName`, `_iconName`, `_isDisPlayBuff`, `_applyRate` and `_description`. The stats block stores the scalars from `_level` to `_onlyApplyToCharacter` in that order, and the record stores `_effectName` to `_description` in that order after it. The server-side `Buff_Table` of the version 519 server emulator shares 33,172 buff IDs with client 3464:
 
 | Field | Offset | 2016 member | `Buff_Table` column | Matching non-zero rows |
 | ----- | ------ | ----------- | ------------------- | ---------------------: |
@@ -1983,17 +1983,17 @@ The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::BuffSta
 | amplification_rate | tail `+0x07` | - | `AmplificationRate` | 17 of 18 |
 | stacking_category | tail `ui_effect+0x01` | - | `Category` | 803 of 842 |
 
-The nine bytes at stats `+0x7A` are the 2016 `gc::ItemEquipType`. Only `need_equip_type` is data, the other eight come from the fixed table in [Equip Type Bytes](itemenchant_dbss.md#equip-type-bytes). Buff 2078 (`[장착용] 두건 효과 : 정체 감추기`, a hood effect) stores `13, 0, 0, 1, 1, 2, 0, 6, 1`, the same bytes as an item of `equip_type` `13`. The 519 server's `NeedEquipType` is `0` on every row, buff 2078 included.
+The nine bytes at stats `+0x7A` are the 2016 `gc::ItemEquipType`. Only `need_equip_type` is data, the other eight come from the fixed table in [Equip Type Bytes](itemenchant_dbss.md#equip-type-bytes). Buff 2078 (`[장착용] 두건 효과 : 정체 감추기`, a hood effect) stores `13, 0, 0, 1, 1, 2, 0, 6, 1`, the same bytes as an item of `equip_type` `13`. The version 519 server emulator's `NeedEquipType` is `0` on every row, buff 2078 included.
 
-`is_use_avatar_mesh` means nothing on the other buffs. Checked in the game code of client 1784: the table writes every byte of type `0` but this one, and the `Buff_Table` loader fills one buffer for all rows, so the byte keeps what the last row with another type left there. Buff 2078 sets it to `1`. On client 3561, 95 buffs hold `0` and all others `1`. In a private server's `Buff_Table` (PC workbook) on client 1784, those 95 buffs are the 95 rows above buff 2078.
+`is_use_avatar_mesh` means nothing on the other buffs. Checked in the game code of client 1784: the table writes every byte of type `0` but this one, and the `Buff_Table` loader fills one buffer for all rows, so the byte keeps what the last row with another type left there. Buff 2078 sets it to `1`. On client 3561, 95 buffs hold `0` and all others `1`. In the `Buff_Table` sheet of the version 1784 server datasheets, those 95 buffs are the 95 rows above buff 2078.
 
-The client 1784 server program (see Client 1784 Server Modules) reads every
+The version 1784 server program (see Version 1784 Server Modules) reads every
 field of the record into a 0x178-byte struct, which its `Buff_Table` loader
-fills column by column, so a member names the column of each field. The
-client 1784 exe holds the same loader, and its record reader writes the struct that loader fills, field by field in file
-order: the same columns and the same field-to-column mapping as the server,
-at other offsets (Client member). The 519 server table above has none of
-these columns:
+fills column by column, so a member names the column of each field. The client
+1784 exe holds the same loader, and its record reader writes the struct that
+loader fills, field by field in file order: the same columns and the same
+field-to-column mapping as the server, at other offsets (Client member). The
+version 519 server emulator's table above has none of these columns:
 
 | Field | Offset | Member | Client member | Column | Notes |
 | ----- | ------ | ------ | ------------- | ------ | ----- |
@@ -2036,18 +2036,18 @@ client 1784 file stores either.
 
 `tick_ms` matches `RepeatTime` on 914 of 6,911 server rows because the server leaves 5,953 of them as `-`; on the 27,215 rows where it is a number, 27,073 agree. The server sets `only_apply_to_character` on 4,357 fewer buffs than the client; I read that as patches since the server data. `amplification_type`, `amplification_rate` and `stacking_category` are newer than the 2016 struct, so their names rest on the server column.
 
-The client 1784 server builds one buff table from the `Buff_Table` sheets
-of nine workbooks (PC, Monster, Pet, Wiki, Explore, Item, Guild, Buff and
-Vehicle), and no buff ID is in two of them. Against that table, client
-1784's `effect_type` equals `ModuleType` on 27,183 buffs. 683 sheet buffs are
-not in the client file, and three differ: 1126 and 1127 (sheet `18`) and
-1128 (sheet `34`) store `43` in the file, the passives `(99)패시브 : 기사단의
-호신술` I to III. The private server on client 1784 edited some sheets, so
-the file is the reading for these three. The buffs a skill applies match as
-well: the `skill.dbss` `buff_ids` of all 1,035 level 1 skills of the client
-1784 monster workbook hold the buffs of `Skill_Table_New` `Buff0` to `Buff9`
-in the same slots. The file stores no empty slots after the last buff
-(skill 40011's sheet row ends in two `0` slots, its `buff_ids` do not).
+The version 1784 server builds one buff table from the `Buff_Table` sheets of
+nine workbooks (PC, Monster, Pet, Wiki, Explore, Item, Guild, Buff and
+Vehicle), and no buff ID is in two of them. Against that table, client 1784's
+`effect_type` equals `ModuleType` on 27,183 buffs. 683 sheet buffs are not in
+the client file, and three differ: 1126 and 1127 (sheet `18`) and 1128 (sheet
+`34`) store `43` in the file, the passives `(99)패시브 : 기사단의 호신술` I to III.
+Some version 1784 server sheets were edited later, so the file is the reading
+for these three. The buffs a skill applies match as well: the `skill.dbss`
+`buff_ids` of all 1,035 level 1 skills of the client 1784 monster workbook
+hold the buffs of `Skill_Table_New` `Buff0` to `Buff9` in the same slots. The
+file stores no empty slots after the last buff (skill 40011's sheet row ends
+in two `0` slots, its `buff_ids` do not).
 
 ## Open Questions
 
@@ -2082,8 +2082,9 @@ a buff, but what that step does with it is not traced.
 
 ### Is `is_debuff` the sheet's `BuffType` `1` on client 1784?
 
-Field Names maps `is_debuff` to `BuffType` from the client 519 server sheet.
-The client 1784 sheets were not compared with the client 1784 file.
+Field Names maps `is_debuff` to `BuffType` from the version 519 server
+emulator's sheet. The version 1784 server sheets were not compared with the client
+1784 file.
 
 ### What names the type 180 property keys?
 
@@ -2109,24 +2110,24 @@ they are server data and the column keeps the dash. The client 1784
 `Module_Table` describes `param_1` of types 179 and 180 (the attribute weapon
 checks) with 153 Valtarra, 154 Okiara (`오기에르`) and 155 Narc only.
 
-The client 1784 server checks only the range: the validity checks of the
-two modules accept `param_1` from `0` to `199`, so the keys
-index a fixed set of 200 properties, and no data table is looked up there.
-Client 3483 uses `51` to `199` on type 180 (35 values) and `153` to `155` on
-type 179. No other server code compares a module with type `0xB3` or
-`0xB4`; where a key is matched against its target is not traced.
+The version 1784 server checks only the range: the validity checks of the
+two modules accept `param_1` from `0` to `199`, so the keys index a fixed
+set of 200 properties, and no data table is looked up there. Client 3483
+uses `51` to `199` on type 180 (35 values) and `153` to `155` on type 179.
+No other server code compares a module with type `0xB3` or `0xB4`; where a
+key is matched against its target is not traced.
 
 ### What are the type 176 kinds?
 
-The client 1784 server's `EnterToInstanceDungeonBuffModuleForServer` reads
-the parameters as follows. Its check wants `param_1` below `20` and
-`param_3` either `-1` or an instance field key. Its apply builds the key
-`(param_1 << 16) | param_2` and enters the field `param_3` through a call
-that rejects a `param_1` whose
-flag at manager `+0x199 + param_1` is clear. So `param_1` is a kind and
-`param_2` a number within it; `instancefield.dbss` key 17 (`CrimsonField`)
-is unrelated. All 48 buffs store `17` and `0`, and the `Module_Table` row for
-176 describes no parameter; no client table read so far names the kinds.
+The version 1784 server's `EnterToInstanceDungeonBuffModuleForServer` reads
+the parameters as follows. Its check wants `param_1` below `20` and `param_3`
+either `-1` or an instance field key. Its apply builds the key `(param_1
+<< 16) | param_2` and enters the field `param_3` through a call that rejects a
+`param_1` whose flag at manager `+0x199 + param_1` is clear. So `param_1` is
+a kind and `param_2` a number within it; `instancefield.dbss` key 17
+(`CrimsonField`) is unrelated. All 48 buffs store `17` and `0`, and the
+`Module_Table` row for 176 describes no parameter; no client table read so
+far names the kinds.
 
 ## In-Game Checks
 

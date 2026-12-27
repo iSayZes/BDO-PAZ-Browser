@@ -627,8 +627,8 @@ Sack, `5439` Wild Grass and `5600` Weeds, as on client 1784.
 ## Field Names
 
 The type rows are the `MiniGameFindType` sheet and the Lakiaro rows the
-`MiniGameFindCollectRate` sheet of a private server's `DataSheets.bexcel` on
-client 1784. Matched by key on the client 1784 file:
+`MiniGameFindCollectRate` sheet of the version 1784 server datasheets.
+Matched by key on the client 1784 file:
 
 | Field                                 | Column                         | Same value (client 1784) |
 | ------------------------------------- | ------------------------------ | ------------------------ |

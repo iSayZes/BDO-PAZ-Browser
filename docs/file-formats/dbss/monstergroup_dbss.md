@@ -620,14 +620,14 @@ opens no companion for them.
 
 ## Field Names
 
-The fields are named from the `MonsterGroup` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (columns `Group`, `Character`,
-`Percent`). All 185 (group, character) pairs of client 3474 are sheet rows,
-and all 185 have the same `Percent`. The sheet has 188 rows; the 3 extra are
-group 18 (`21035` to `21037`, the Basilisk Den monsters), which has no
-members in the client file on clients 1784 and 3474. None of the three keys
-has a `characterstatic.dbss` row on either client, so the client build leaves
-out members whose character it does not ship.
+The fields are named from the `MonsterGroup` sheet of the version 1784 server
+datasheets (columns `Group`, `Character`, `Percent`). All 185 (group,
+character) pairs of client 3474 are sheet rows, and all 185 have the same
+`Percent`. The sheet has 188 rows; the 3 extra are group 18 (`21035` to
+`21037`, the Basilisk Den monsters), which has no members in the client file
+on clients 1784 and 3474. None of the three keys has a `characterstatic.dbss`
+row on either client, so the client build leaves out members whose character
+it does not ship.
 
 The `.xlsm` copy of the sheet has two note columns that are not compiled:
 `#GroupName`, a hunting zone name per group (`폐철광산`, Abandoned Iron Mine,

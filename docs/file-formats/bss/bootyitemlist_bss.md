@@ -542,14 +542,14 @@ All multi-byte values are little-endian.
 ## Field Names
 
 The lists follow the `BootyItem_0` to `BootyItem_8` columns of the
-`MedalTable` and `SiegeReward` sheets of a private server's
-`DataSheets.bexcel` on client 1784 (`datasheet_siegedatatable.xlsm` for
-`MedalTable`), one row per `PA_GAME_SERVICE_TYPE`. The 9 rows of the client
-1784 file are those 9 columns in order: each list matches its column
-value for value (`731901,731906,45113` for `BootyItem_0`) in 10 of the 17
-`MedalTable` rows (`DEV`, `KOR_REAL`, `NA_REAL` and 7 more) and 2 of the
-17 `SiegeReward` rows. The other rows list the permanent pairs
-(`23381,23386` for `BootyItem_0`).
+`MedalTable` and `SiegeReward` sheets of the version 1784 server datasheets
+(`datasheet_siegedatatable.xlsm` for `MedalTable`), one row per
+`PA_GAME_SERVICE_TYPE`. The 9 rows of the client 1784 file are those 9
+columns in order: each list matches its column value for value
+(`731901,731906,45113` for `BootyItem_0`) in 10 of the 17 `MedalTable` rows
+(`DEV`, `KOR_REAL`, `NA_REAL` and 7 more) and 2 of the 17 `SiegeReward`
+rows. The other rows list the permanent pairs (`23381,23386` for
+`BootyItem_0`).
 
 The column number is the territory key: the `Territory_Table` sheet of the
 same file gives `TerritoryKey` `0` to `9` a `BootyItem` list with the

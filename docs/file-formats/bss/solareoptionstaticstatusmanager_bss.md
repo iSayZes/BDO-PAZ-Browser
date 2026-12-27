@@ -910,23 +910,23 @@ The tier fields follow the getters of the object that
 `panel_solrare_ranking_2.luac` (client 3482): `getRankTierKey()` with
 `getRankGroup()` and `getTier()`, `getDescription()` (shown with
 `PAGetString(Defines.StringSheet_GAME, ...)`), `getIconTextureID()` and
-`getFrameTextureID(isLeft, isHPWidget)`; the four frame strings name the
-side and the widget. The getter takes the game mode, which is the key of
-a Mode, and a rating and ranking: `min_rating` falls by 100 from tier to
-tier, and `max_ranking` limits the two top tiers to rank 1 and the top 30.
-The preset fields follow `ToClient_GetSolareEquipPresetItemKey(equipSlotNo,
-classType, presetLevel)` and `ToClient_GetSolareJewelPresetItemKey(equipSlot,
-socketIndex)` in `panel_solrare_equippresetlist.luac`; the window passes
-`__eClassType_Count` as the class type for every tab but the weapon tab,
-and only the shared preset holds jewel items. The footprint tier fields
-follow [`panel_solrare_matching_1.luac`](../lua/panel_solrare_matching_1_luac.md)
+`getFrameTextureID(isLeft, isHPWidget)`; the four frame strings name the side
+and the widget. The getter takes the game mode, which is the key of a Mode, and
+a rating and ranking: `min_rating` falls by 100 from tier to tier, and
+`max_ranking` limits the two top tiers to rank 1 and the top 30. The preset
+fields follow `ToClient_GetSolareEquipPresetItemKey(equipSlotNo, classType,
+presetLevel)` and `ToClient_GetSolareJewelPresetItemKey(equipSlot, socketIndex)`
+in `panel_solrare_equippresetlist.luac`; the window passes `__eClassType_Count`
+as the class type for every tab but the weapon tab, and only the shared preset
+holds jewel items. The footprint tier fields follow
+[`panel_solrare_matching_1.luac`](../lua/panel_solrare_matching_1_luac.md)
 (client 3537): `ToClient_GetSolareFootPrintStaticStatus(score, winCount)`
-returns an object whose `getEmblemTextureID()` sets the rank icon and
-whose `getName()` is shown with `PAGetString(Defines.StringSheet_RESOURCE,
-...)`; the `Solare_Emblem_NN` strings are texture keys and the
-`PANEL_SOLARE_FOOTPRINT_TIERLIST_N` strings `RESOURCE` keys. The file is not in client
-1784, and no sheet of a private server's `DataSheets.bexcel` on client
-1784 has `Solare` in its name.
+returns an object whose `getEmblemTextureID()` sets the rank icon and whose
+`getName()` is shown with `PAGetString(Defines.StringSheet_RESOURCE, ...)`; the
+`Solare_Emblem_NN` strings are texture keys and the
+`PANEL_SOLARE_FOOTPRINT_TIERLIST_N` strings `RESOURCE` keys. The file is not in
+client 1784, and no sheet of the version 1784 server datasheets has `Solare` in
+its name.
 
 ## Notes
 

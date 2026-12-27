@@ -576,20 +576,19 @@ Client 3482, in file order. Every row has `character_key` `59670`
 
 ## Field Names
 
-The `MajorSiegeTankSpawn` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `MajorSiegeRegion`, `CharacterKey`,
-`ActionIndex`, `StartTime`, `MaxTerm` and `IndexPosition` and three rows.
-Client 1784 ships the file empty, so the field order comes from the game code
-of client 1784, which reads `MaxTerm` before `ActionIndex` and `StartTime` as a
-list, and the values are checked against client 3482: `CharacterKey`
-(`59670`), `MajorSiegeRegion` (`2`, `3`, `4`), `ActionIndex` (`0`, `1`, `2`)
-and `IndexPosition` (`0,1,2`, `3,4,5`, `6,7,8`) match all three rows. The two
-times differ: the sheet has `StartTime` `7200` and `MaxTerm` `3600`, the file
-`3600` and `1800`. That server's dump (client 1784) names the members
-`MajorSiegeTankSpawnStaticStatus _territoryKey`, `_characterKey`, `_startTime`
-and `_spawnPositionList`.
-The server calls the wagon a tank (`MajorSiegeTank`); the client file
-name calls it the governor's carriage.
+The `MajorSiegeTankSpawn` sheet of the version 1784 server datasheets has the
+columns `MajorSiegeRegion`, `CharacterKey`, `ActionIndex`, `StartTime`,
+`MaxTerm` and `IndexPosition` and three rows. Client 1784 ships the file empty,
+so the field order comes from the game code of client 1784, which reads
+`MaxTerm` before `ActionIndex` and `StartTime` as a list, and the values are
+checked against client 3482: `CharacterKey` (`59670`), `MajorSiegeRegion` (`2`,
+`3`, `4`), `ActionIndex` (`0`, `1`, `2`) and `IndexPosition` (`0,1,2`, `3,4,5`,
+`6,7,8`) match all three rows. The two times differ: the sheet has `StartTime`
+`7200` and `MaxTerm` `3600`, the file `3600` and `1800`. The version 1784
+server code (client 1784) names the members `MajorSiegeTankSpawnStaticStatus
+_territoryKey`, `_characterKey`, `_startTime` and `_spawnPositionList`. The
+server calls the wagon a tank (`MajorSiegeTank`); the client file name calls it
+the governor's carriage.
 
 ## Spawn Time
 

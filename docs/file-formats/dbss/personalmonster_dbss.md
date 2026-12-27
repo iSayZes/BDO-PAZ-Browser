@@ -605,18 +605,18 @@ difficulty `3` also turns on the special background of the list row.
 
 ## Field Names
 
-The `PersonalMonster_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `CharacterKey`, `Difficulty`,
-`Description`, `MonsterImage` and `DropItemList`, and the server-only
-(`%`) columns `FirstSpawnTime`, `FirstVariableTime`, `SpawnCoolTime`,
-`SpawnVariableTime`, `PositionIndex` and `AcceptCondition`, which the file
-does not hold. The client 1784 file has 12 rows, and the sheet matches it on
-all 12 keys for `Difficulty`, `Description`, `MonsterImage` (empty where
-the sheet has none) and `DropItemList` in order. On client 3474 the 6 rows
-still match on `Difficulty`, `Description` and `MonsterImage`; every drop
-list changed. The sheet's developer notes call the columns the monster key,
-the difficulty (`1` easy, `2` normal, `3` hard), the description and image
-shown on world map mouse-over, and the item keys the monster drops.
+The `PersonalMonster_Table` sheet of the version 1784 server datasheets has
+the columns `CharacterKey`, `Difficulty`, `Description`, `MonsterImage` and
+`DropItemList`, and the server-only (`%`) columns `FirstSpawnTime`,
+`FirstVariableTime`, `SpawnCoolTime`, `SpawnVariableTime`, `PositionIndex`
+and `AcceptCondition`, which the file does not hold. The client 1784 file
+has 12 rows, and the sheet matches it on all 12 keys for `Difficulty`,
+`Description`, `MonsterImage` (empty where the sheet has none) and
+`DropItemList` in order. On client 3474 the 6 rows still match on
+`Difficulty`, `Description` and `MonsterImage`; every drop list changed. The
+sheet's developer notes call the columns the monster key, the difficulty
+(`1` easy, `2` normal, `3` hard), the description and image shown on world
+map mouse-over, and the item keys the monster drops.
 
 `text_no` is checked in the game code of client 1784: when it is not `0`, the
 client replaces the Korean description with that row of the language file.

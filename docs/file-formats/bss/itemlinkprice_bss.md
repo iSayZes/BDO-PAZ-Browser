@@ -541,14 +541,14 @@ clients 1784 and 3474.
 
 ## Field Names
 
-The `LinkPrice` sheet of a private server's `DataSheets.bexcel` on client
-1784 has the columns `PriceFollowItem` and `PriceTargetItem`. All 2,366
-pairs of client 1784 are sheet rows (the sheet has 2,381; 15 more), and
-all 2,381 sheet pairs are pairs of client 3474, in the same column order.
-The developer workbook (`datasheet_itemdatatable_equip.xlsm`) adds the note
-columns `#가격을따라가는아이템명` ("name of the item that follows the
-price") and `#가격대상이되는아이템명` ("name of the item that is the
-price target"): `Fiery Kutum Shield` and `Kutum Shield` in the first row.
+The `LinkPrice` sheet of the version 1784 server datasheets has the columns
+`PriceFollowItem` and `PriceTargetItem`. All 2,366 pairs of client 1784 are
+sheet rows (the sheet has 2,381; 15 more), and all 2,381 sheet pairs are
+pairs of client 3474, in the same column order. The developer workbook
+(`datasheet_itemdatatable_equip.xlsm`) adds the note columns `#가격을따라가는아이템명`
+("name of the item that follows the price") and `#가격대상이되는아이템명` ("name of the
+item that is the price target"): `Fiery Kutum Shield` and `Kutum Shield` in
+the first row.
 
 ## Notes
 

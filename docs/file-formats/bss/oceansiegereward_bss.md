@@ -612,19 +612,19 @@ Resolve Box x1 and Combat Secret Book (S) x2.
 ## Field Names
 
 The Blue Battlefield is newer than client 1784: the file is not in its
-archives and no sheet of a private server's `DataSheets.bexcel` on that
-client covers it, and no Lua function of client 3482 reads its rewards
-(the result window shows the reward item the server sends). The reward
-entries have the shape of the rewards of
+archives and no sheet of the version 1784 server datasheets covers it, and
+no Lua function of client 3482 reads its rewards (the result window shows
+the reward item the server sends). The reward entries have the shape of the
+rewards of
 [`rosewarrewardstaticstatus.bss`](rosewarrewardstaticstatus_bss.md), whose
 names they take: every `item_id` is an item with a LOC type 0 name, the
 count a plain number. `skill_key_1` and `skill_key_2` are skill numbers:
-`47462` and `47463` are 영예로운 생활 (하) and (최하), Glorious Life
-(Standard) and (Basic) in LOC type 10, and the land siege table
+`47462` and `47463` are 영예로운 생활 (하) and (최하), Glorious Life (Standard) and
+(Basic) in LOC type 10, and the land siege table
 `siege2024rewardstaticstatus.bss`, which has the same row shape, ends its
-three rows with the pairs of 영예로운 전투, 생활 (Glorious Combat, Life)
-`58478, 58479`, `58477, 58478` and `58475, 58476`. What each list and each
-skill is for stays open.
+three rows with the pairs of 영예로운 전투, 생활 (Glorious Combat, Life) `58478,
+58479`, `58477, 58478` and `58475, 58476`. What each list and each skill is
+for stays open.
 
 ## Notes
 

@@ -4,9 +4,9 @@
 
 The speed zones of the horse race course: per colour of the course map
 `ui_texture/minimap/area/horseracecoursemap.bmp` the share of the horse's
-speed that applies where the map has that colour. The server dump of a
-private server on client 1784 names the row `HorseRaceMapStaticStatus` and
-logs it as `RGB(%#,%#,%#) _horseSpeedApplyRate(%#)`.
+speed that applies where the map has that colour. The version 1784 server
+code names the row `HorseRaceMapStaticStatus` and logs it as `RGB(%#,%#,%#)
+_horseSpeedApplyRate(%#)`.
 
 ## Versions
 
@@ -552,14 +552,14 @@ palette of the course map, lists these 5 colours and no other.
 
 ## Field Names
 
-The names follow the `HorseRace_CourseSpeed` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
+The names follow the `HorseRace_CourseSpeed` sheet of the version 1784
+server datasheets, also in that server's
 `datasheet_horseracedatatable.xlsm`. The sheet has the columns `R`, `G`,
 `B`, `HorseSpeedApplyRate` and `HorseSpeedRate` and 5 rows; each file row
 holds one sheet row's `R`, `G` and `B` in both colour fields and its
-`HorseSpeedApplyRate` (5 of 5 rows, clients 1784 and 3482). The file
-stores no `HorseSpeedRate` (`500000` on the `1e1e1e` row, `1000000` on
-the others), so that column is server-only.
+`HorseSpeedApplyRate` (5 of 5 rows, clients 1784 and 3482). The file stores
+no `HorseSpeedRate` (`500000` on the `1e1e1e` row, `1000000` on the others),
+so that column is server-only.
 
 The colour is there twice because the file stores a map: first the key, then
 the record, and the record starts with the same colour (checked in the game

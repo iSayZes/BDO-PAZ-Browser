@@ -3856,11 +3856,11 @@ differ: on client 3062, 1,356 groups are open in both, 27 only in
 
 The names are the columns of the one-row option sheets and of the short tables
 between them. The order of the file and the column behind each field are
-checked in the game code of client 1784, and the values against a private
-server's sheets on client 1784 (`BattleOption`, `ServantOption`,
+checked in the game code of client 1784, and the values against the version
+1784 server datasheets (`BattleOption`, `ServantOption`,
 `MovementVerifyOption`, `EtcOption`, `GuildOption`, `ItemMarket`,
 `SiegeOption` and the `LocalizingOption` rows with `PA_GAME_SERVICE_TYPE` `8`
-and `12` (`NA_REAL`)). The private server's values are edited, so only the
+and `12` (`NA_REAL`)). The sheet's values were edited later, so only the
 column names carry over. The file has its own order, which is not the column
 order of the sheets.
 

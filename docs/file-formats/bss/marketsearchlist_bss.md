@@ -10,12 +10,12 @@ equals the Korean name `itemenchant.dbss` stores for that item (12,842 of
 12,842).
 
 The Central Market window (`panel_window_marketplace_itemmarket_renew.luac`,
-client 3482) passes the typed text to `ToClient_searchWorldMarketItem`,
-lists the hits with `ToClient_getSearchWorldMarketItemListSize`,
+client 3482) passes the typed text to `ToClient_searchWorldMarketItem`, lists
+the hits with `ToClient_getSearchWorldMarketItemListSize`,
 `ToClient_getSearchWorldMarketItemName(index)` and
 `ToClient_getSearchWorldMarketItemKey(index)`, and draws each hit with
-`PaGlobalFunc_ItemMarket_CreateControlMarketSearchList`. In a private server's server executable on
-client 1784 the file is read by
+`PaGlobalFunc_ItemMarket_CreateControlMarketSearchList`. In the version 1784
+server code the file is read by
 `ItemEnchantStaticStatusManager::readFromBinary`, whose error text names
 `marketSearchList()`.
 
@@ -580,20 +580,20 @@ order.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 is named
-after this file; the rows are a selection of its `Item_Table`. `item_key`
-is the `Item_Table` `Index` of the row's item: the official client 1784
-file's 9,000 keys are all in that sheet. `item_name_ref` points at the
-item's `ItemName`; the live client check above (12,842 of 12,842 against
-`itemenchant.dbss`, client 3483) confirms it without the sheet.
+No sheet of the version 1784 server datasheets is named after this file; the
+rows are a selection of its `Item_Table`. `item_key` is the `Item_Table`
+`Index` of the row's item: the official client 1784 file's 9,000 keys are
+all in that sheet. `item_name_ref` points at the item's `ItemName`; the live
+client check above (12,842 of 12,842 against `itemenchant.dbss`,
+client 3483) confirms it without the sheet.
 
 ## Notes
 
-- Every key of the official client 1784 file has `isDisplayWorldMarket`
-  `1` in the `Item_Table` of a private server's `DataSheets.bexcel` on
-  client 1784 (9,000 of 9,000). The flag does not decide the list alone:
-  1,491 items of that sheet with the flag are missing from the file, 922 of
-  them `ItemClassify` `9` (Pearl Shop goods). See Open Questions.
+- Every key of the official client 1784 file has `isDisplayWorldMarket` `1`
+  in the `Item_Table` of the version 1784 server datasheets (9,000 of
+  9,000). The flag does not decide the list alone: 1,491 items of that sheet
+  with the flag are missing from the file, 922 of them `ItemClassify` `9`
+  (Pearl Shop goods). See Open Questions.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/item_tables.py`: the item
   ID, its icon and its name. The Korean name of the row stays on the record
@@ -605,18 +605,18 @@ item's `ItemName`; the live client check above (12,842 of 12,842 against
 
 Every item of the official client 1784 file has `isDisplayWorldMarket` `1`
 in the client 1784 `Item_Table`, but 1,491 items with the flag are not in
-the file. The sheet is a private server's, built later than the official
-1784 client, so part of the gap can be items the official build did not
-have yet; the rest (922 Pearl Shop goods, `ItemClassify` `9`) needs a
-second condition. The tool that builds the file is not in any source I
-have; the live client's `ToClient_searchWorldMarketItem` code could show
-whether the client filters the list further.
+the file. The sheet was edited later than the official 1784 client, so part
+of the gap can be items the official build did not have yet; the rest (922
+Pearl Shop goods, `ItemClassify` `9`) needs a second condition. The tool
+that builds the file is not in any source I have; the live client's
+`ToClient_searchWorldMarketItem` code could show whether the client filters
+the list further.
 
 ### What `unknown_08` Holds
 
 `unknown_08` is `0` on all 12,842 rows of client 3483 and on all 9,000 rows
 of client 1784. It came with Layout 2: Layout 1 rows end after
 `item_name_ref`. It can be a field that no item fills yet, or
-`item_name_ref` widened to a u64. The loader in a private server's server
-executable on client 1784 (`ItemEnchantStaticStatusManager::readFromBinary`,
-error text `marketSearchList()`) would show which width it reads.
+`item_name_ref` widened to a u64. The loader in the version 1784 server code
+(`ItemEnchantStaticStatusManager::readFromBinary`, error text
+`marketSearchList()`) would show which width it reads.

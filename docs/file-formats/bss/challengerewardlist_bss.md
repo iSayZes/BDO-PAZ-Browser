@@ -531,13 +531,12 @@ All multi-byte values are little-endian.
 
 The keys are the reward items of the challenges: the `BaseReward` and
 `SelectReward` columns (`item(7,0,100);`, item, level, count) of the
-`Challenge_Table` sheet of a private server's `DataSheets.bexcel` on client
-1784 hold 655 item keys, and 652 of the 653 keys of that client's file are
-among them. The one left over is `0`; three sheet keys (`18461`, `50142`,
-`750022`) are not in the file. The `WorldChallenge_Table` of a private
-server on client 519 has the challenge columns (`Key`, `BaseReward`,
-`SelectReward`): it is the twin of `challenge.dbss`, and this file is
-derived from its rewards.
+`Challenge_Table` sheet of the version 1784 server datasheets hold 655 item
+keys, and 652 of the 653 keys of that client's file are among them. The one
+left over is `0`; three sheet keys (`18461`, `50142`, `750022`) are not in
+the file. The `WorldChallenge_Table` of the version 519 server emulator has
+the challenge columns (`Key`, `BaseReward`, `SelectReward`): it is the twin
+of `challenge.dbss`, and this file is derived from its rewards.
 
 ## Notes
 

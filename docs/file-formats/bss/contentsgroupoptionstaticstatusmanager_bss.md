@@ -536,16 +536,16 @@ the `key_hash` of one group.
 ## Field Names
 
 `contents_group_key` is the `ContentsGroupKey` column of the
-`ContentsGroupOption` sheet in a private server's `DataSheets.bexcel` on
-client 1784. The sheet has one `0`/`1` column per service (`DEV`,
-`KOR_REAL`, `JPN_REAL`, `RUS_REAL`, `NA_REAL`, `TW_REAL`, `SA_REAL`,
-`KOR_2`, `TH_REAL`, `ID_REAL`, `TR_REAL`, `XB_REAL`, `PS_REAL`, `GT_REAL`,
-`CS_REAL`, `LV_REAL`, `DD_SERVER`) and a `TranslationRegionKey`. 1,551 of
-its 1,561 keys are groups of the client 3474 file. Over those 1,551 keys,
-membership in `open_key_hashes` agrees with `NA_REAL` on 1,468, more than
-any other column (`TW_REAL` 1,446, `KOR_REAL` 1,391, `DEV` 1,050). That and
-the Lua function name give `open_key_hashes` its name: the groups whose
-service column is `1` for the client's service.
+`ContentsGroupOption` sheet in the version 1784 server datasheets. The sheet
+has one `0`/`1` column per service (`DEV`, `KOR_REAL`, `JPN_REAL`,
+`RUS_REAL`, `NA_REAL`, `TW_REAL`, `SA_REAL`, `KOR_2`, `TH_REAL`, `ID_REAL`,
+`TR_REAL`, `XB_REAL`, `PS_REAL`, `GT_REAL`, `CS_REAL`, `LV_REAL`,
+`DD_SERVER`) and a `TranslationRegionKey`. 1,551 of its 1,561 keys are
+groups of the client 3474 file. Over those 1,551 keys, membership in
+`open_key_hashes` agrees with `NA_REAL` on 1,468, more than any other column
+(`TW_REAL` 1,446, `KOR_REAL` 1,391, `DEV` 1,050). That and the Lua function
+name give `open_key_hashes` its name: the groups whose service column is `1`
+for the client's service.
 
 ## Notes
 

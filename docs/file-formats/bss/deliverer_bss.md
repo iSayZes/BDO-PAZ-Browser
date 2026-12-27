@@ -607,12 +607,11 @@ the type follows the model on every row but two `WoodenBoat_small` ships.
 The 2016 `gc::DelivererStaticStatus` holds `_characterKey`,
 `_deliveryRoute`, `_loadAge`, `_fee`, `_waypointNameList` (20 strings),
 `_waypointList` (resolved, not stored) and `_objectFile`; the file stores
-the object file before the waypoint names. The `Carriage_Table` sheet of a
-private server's `DataSheets.bexcel` on client 1784 has the columns
-`CharacterKey`, `Loadage`, `Price`, `MoveSpeed`, `Way Index`,
-`WaypointName0` to `WaypointName19`, `Waypoint0` to `Waypoint19`,
-`ObjectName` and `ContentsGroupKey`, 23 rows. `MoveSpeed`, the waypoint
-numbers and the contents groups have no field.
+the object file before the waypoint names. The `Carriage_Table` sheet of the
+version 1784 server datasheets has the columns `CharacterKey`, `Loadage`,
+`Price`, `MoveSpeed`, `Way Index`, `WaypointName0` to `WaypointName19`,
+`Waypoint0` to `Waypoint19`, `ObjectName` and `ContentsGroupKey`, 23 rows.
+`MoveSpeed`, the waypoint numbers and the contents groups have no field.
 
 | Field                 | Column                      | Same value (client 1784) | Same value (client 3482) |
 | --------------------- | --------------------------- | ------------------------ | ------------------------ |

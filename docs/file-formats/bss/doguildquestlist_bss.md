@@ -514,7 +514,7 @@ All multi-byte values are little-endian.
 
 ## Source Sheet
 
-The `Quest_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 has a `DoGuide` column holding a condition script, for example `getLifeLevel(4)>15;` on quest 3500 / 310 `[Alchemy] A Small Favor`. 33 rows of the sheet fill it, and they are exactly the 33 entries of `doguildquestlist.bss` on client 1784, as a set. The file order is neither the sheet order nor the quest order.
+The `Quest_Table` sheet of the version 1784 server datasheets has a `DoGuide` column holding a condition script, for example `getLifeLevel(4)>15;` on quest 3500 / 310 `[Alchemy] A Small Favor`. 33 rows of the sheet fill it, and they are exactly the 33 entries of `doguildquestlist.bss` on client 1784, as a set. The file order is neither the sheet order nor the quest order.
 
 On client 3474, 32 of those 33 quests are still in the list; 1100 / 1 `[Gathering Basics] Introduction to Processing` is gone from the list but still a quest in `allquestlist.bss`. The seven new entries are 3208 / 6 and the opening quests of chains 9101 to 9104, 9110 and 9320 (Edania regions, `[Edana's Defense Gear]`, `[Godslayer Skill]`).
 
@@ -529,4 +529,4 @@ On client 3474, 32 of those 33 quests are still in the list; 1100 / 1 `[Gatherin
 
 ### Filtered Count
 
-The Lua shows `questList_getDoGuideQuestCount()` on the guide button and hides the button at `0`. Whether the client counts every entry of this file or only the quests whose `DoGuide` condition (client 1784 sheet) the character meets is not visible in the Lua; a count that hides the button at `0` points to a filter.
+The Lua shows `questList_getDoGuideQuestCount()` on the guide button and hides the button at `0`. Whether the client counts every entry of this file or only the quests whose `DoGuide` condition (version 1784 server sheet) the character meets is not visible in the Lua; a count that hides the button at `0` points to a filter.

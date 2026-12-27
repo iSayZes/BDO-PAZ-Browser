@@ -874,14 +874,13 @@ and `_territorySupplyKeyList` in this order, with one position as the 2016
 struct. Layouts 4 to 6 hold five positions, and Layout 6 adds `text_no`
 after the last list.
 
-`Territory_Table` in a private server's `DataSheets.bexcel` on client 1784
-(and the same sheet in its `.xlsm`, and in a second private server's database
-on client 519) has the columns `TerritoryKey`, `NationalName`,
-`TerritoryName`, `TerritoryImage`, `TerritorySmallImage`,
-`OccupyingTentPositionX` to `Z`, `BootyItem`, `WorldMapColor`,
-`VolunteerAttackX` to `Z`, `VolunteerDefenseX` to `Z`, `PlunderAttackX` to
-`Z` and `PlunderDefenseX` to `Z`. The sheet shares territory keys 0 to 9 with
-both clients:
+`Territory_Table` in the version 1784 server datasheets (and the same sheet
+in its `.xlsm`, and in the version 519 server emulator's database) has the
+columns `TerritoryKey`, `NationalName`, `TerritoryName`, `TerritoryImage`,
+`TerritorySmallImage`, `OccupyingTentPositionX` to `Z`, `BootyItem`,
+`WorldMapColor`, `VolunteerAttackX` to `Z`, `VolunteerDefenseX` to `Z`,
+`PlunderAttackX` to `Z` and `PlunderDefenseX` to `Z`. The sheet shares
+territory keys 0 to 9 with both clients:
 
 | Column                          | Field                        | Equal (client 1784, 10 keys) | Equal (client 3473, 10 keys) |
 | ------------------------------- | ---------------------------- | ---------------------------- | ---------------------------- |

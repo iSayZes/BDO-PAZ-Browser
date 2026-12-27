@@ -962,13 +962,13 @@ and `0` elsewhere, so the column leaves the level out. "Spirit Arrow II"
 `need_money_for_learning`, `need_item_key_for_learning` and
 `need_item_count_for_learning` are `0` on every record of client 1784 too.
 
-Client 1784's own file holds 22,209 ranks that the private server's
-`Skill_Table_New` sheets (Field Names) also have. `is_prompt_for_learning`
-equals `IsPrompt_ForLearning` on all of them, `need_skill_no_1` and
-`need_skill_no_2` equal their columns on 22,145 and 22,170. The other
-differences are sheet edits: "Earth Kick I" (`3343`) needs level `3` in the
-file and `1` in the sheet. No client Lua of client 1784 reads
-`is_prompt_for_learning`.
+Client 1784's own file holds 22,209 ranks that the `Skill_Table_New` sheet
+of the version 1784 server datasheets (Field Names) also have.
+`is_prompt_for_learning` equals `IsPrompt_ForLearning` on all of them,
+`need_skill_no_1` and `need_skill_no_2` equal their columns on 22,145 and
+22,170. The other differences are sheet edits: "Earth Kick I" (`3343`) needs
+level `3` in the file and `1` in the sheet. No client Lua of client 1784
+reads `is_prompt_for_learning`.
 
 ## `next_skill_keys` and `related_cool_time_skill_keys`
 
@@ -1040,9 +1040,9 @@ skills; what that does for a Core in game is not checked.
 
 ## Field Names
 
-The record is one row of the `Skill_Table_New` sheet of a private server on
-client 1784. I matched every record field against every column by value,
-twice: that server's own `skill.dbss` against the sheet in the
+The record is one row of the `Skill_Table_New` sheet of the version 1784
+server datasheets. I matched every record field against every column by
+value, twice: that server's own `skill.dbss` against the sheet in the
 `datasheet_skilldatatable_*.xlsm` workbooks it was compiled from (27,563
 sheet rows of ranks the file has), and client 3474's file against the sheet
 in the server's `DataSheets.bexcel` (22,876 shared ranks).
@@ -1108,12 +1108,12 @@ the same place in the member order.
 | `target_search_angle` | `TargetSearchAngle` | `+0x1B8` | | 27,563 | 22,862 |
 | `is_except_cool_time` | `ExceptCoolTime` | `+0x185` | | 27,563 | 22,875 |
 
-Most columns are `0` or empty on nearly every row, so the equal counts
-alone say little for them; the member chain names them. The client 3474
-counts are lower where the private server edited balance values (skill
-points, costs, cooldowns, buffs) or the live client added text. The fields
-that were `name`, `name_hash` and `base_skill_keys` in earlier versions of
-this doc take the column names `action_name`, `action_hash` and
+Most columns are `0` or empty on nearly every row, so the equal counts alone
+say little for them; the member chain names them. The client 3474 counts are
+lower where a private server edited balance values (skill points, costs,
+cooldowns, buffs) or the live client added text. The fields that were
+`name`, `name_hash` and `base_skill_keys` in earlier versions of this doc
+take the column names `action_name`, `action_hash` and
 `related_cool_time_skill_keys`, and `unknown_f32` is `target_search_angle`.
 `resource_cost` and `stamina_cost` are u32, as the server reads them; their
 values fit the u16 the doc gave them before.

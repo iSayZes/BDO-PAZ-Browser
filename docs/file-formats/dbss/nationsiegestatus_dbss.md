@@ -580,8 +580,8 @@ No `territory_key_dup`. `data_offset` points at `territory_key`.
 
 ## Field Names
 
-The names are the columns of the `NationSiege` sheet of a private server on
-client 1784. Both rows of client 1771 equal the sheet in every column.
+The names are the columns of the `NationSiege` sheet of the version 1784
+server datasheets. Both rows of client 1771 equal the sheet in every column.
 
 ## Notes
 

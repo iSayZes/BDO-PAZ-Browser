@@ -660,13 +660,13 @@ in the game code of client 1784). The handler shows it counted from 1, as `Knowl
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 holds
-these rows; `DataSheet_IntimacyDataTable.xlsm` holds the NPC to NPC amity
-table instead. The 2016 `gc::IntimacyInformation` holds `_characterKey`,
-`_intimacy`, `_typeIndex` (`gc::IntimacyInformationTypeInfo`),
-`_operatorType` (`gc::DlgCommonCondition::OperatorType`), `_typeDescription`
-and a condition list pointer, in that order. The names after
-`operator_type` follow the client 3482 Lua getters and the data:
+No sheet of the version 1784 server datasheets holds these rows;
+`DataSheet_IntimacyDataTable.xlsm` holds the NPC to NPC amity table instead.
+The 2016 `gc::IntimacyInformation` holds `_characterKey`, `_intimacy`,
+`_typeIndex` (`gc::IntimacyInformationTypeInfo`), `_operatorType`
+(`gc::DlgCommonCondition::OperatorType`), `_typeDescription` and a condition
+list pointer, in that order. The names after `operator_type` follow the
+client 3482 Lua getters and the data:
 
 | Field          | Evidence (client 3482)                                                                 |
 | -------------- | -------------------------------------------------------------------------------------- |

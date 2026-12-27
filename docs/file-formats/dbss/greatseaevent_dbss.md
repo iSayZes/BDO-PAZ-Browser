@@ -590,10 +590,10 @@ same groups with 33 events in groups 4 and 5.
 `group_key` and `select_index` are the arguments of
 `ToClient_getGreatSeaEventResultString(groupKey, selectIndex)` and
 `ToClient_getGreatSeaEventImagePath(groupKey, selectIndex)`, which return
-the two texts (`panel_widget_greatseaevent_2.luac`). The client 1784
-server dump (`Instance_dumpFull.exe`) names the table
-`GreatSeaEventStaticStatus` and logs `GreatSeaGroupKey(%#), Index(%#),
-textNo(%#)` for a missing text, and "이미지 경로가 없습니다" ("no image path").
+the two texts (`panel_widget_greatseaevent_2.luac`). The version 1784 server
+code names the table `GreatSeaEventStaticStatus` and logs
+`GreatSeaGroupKey(%#), Index(%#), textNo(%#)` for a missing text, and "이미지
+경로가 없습니다" ("no image path").
 
 ## Notes
 
@@ -606,7 +606,7 @@ textNo(%#)` for a missing text, and "이미지 경로가 없습니다" ("no imag
 
 ### unknown_image_path_00
 
-The u32 after the image path is `0` on all 101 events of client 3474 and
-all 107 of client 1784. The server dump's checks name a sign ("부호는 0
-혹은 1입니다", "the sign is 0 or 1"), a type and an item key for
+The u32 after the image path is `0` on all 101 events of client 3474 and all
+107 of client 1784. The version 1784 server code's checks name a sign ("부호는
+0 혹은 1입니다", "the sign is 0 or 1"), a type and an item key for
 `GreatSeaEventStaticStatus`; whether the u32 is one of them is open.

@@ -585,14 +585,13 @@ The other members are `Dev` (0), `KR` (1), `JP` (3), `CN` (4), `RU` (5),
 
 ## Field Names
 
-The record is the `GrowthPass_Link` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (288 rows; columns
-`PA_GAME_SERVICE_TYPE`, `PA_SERVICE_RESOURCE_TYPE`, `QuestGroup`, `QuestID`,
-then `AdventurerNotesLink1` / `AdventurerNotesAuthor1` to
-`AdventurerNotesLink3` / `AdventurerNotesAuthor3`). The client 1784 test
-client has no `growthpasslinkdata.bss`; clients 2107 to 3251 hold one file,
-byte for byte the same, built from the sheet's 51 rows with `PA_GAME_SERVICE_TYPE` `12`. Over
-those rows, keyed by `QuestGroup` modulo 65,536, `QuestID` and
+The record is the `GrowthPass_Link` sheet of the version 1784 server datasheets
+(288 rows; columns `PA_GAME_SERVICE_TYPE`, `PA_SERVICE_RESOURCE_TYPE`,
+`QuestGroup`, `QuestID`, then `AdventurerNotesLink1` / `AdventurerNotesAuthor1`
+to `AdventurerNotesLink3` / `AdventurerNotesAuthor3`). The client 1784 test
+client has no `growthpasslinkdata.bss`; clients 2107 to 3251 hold one file, byte
+for byte the same, built from the sheet's 51 rows with `PA_GAME_SERVICE_TYPE`
+`12`. Over those rows, keyed by `QuestGroup` modulo 65,536, `QuestID` and
 `PA_SERVICE_RESOURCE_TYPE`:
 
 | Field                   | Sheet column                     | Match (client 2107) |

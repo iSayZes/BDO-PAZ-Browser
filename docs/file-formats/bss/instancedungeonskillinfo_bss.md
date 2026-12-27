@@ -639,15 +639,15 @@ description of 157 skills. Clients from 1276 on hold these in
 
 ## Field Names
 
-No sheet of the private server's `DataSheets.bexcel` on client 1784 and no
-2016 struct has this shape, so only the skill fields are named, by value:
-every list key is a skill key whose skill number has a LOC type 10 name,
-and every entry's `skill_no` is a skill of the lists (166 of 166 on client
-1784). The two halves store a skill differently: a list key has the skill
-number in the high half (`01 00 9F 42`, skill 17055 level 1), an entry the
-skill number first (`AD 44 01 00`, skill 17581, then `1`). Checked in the game
-code of client 1784: the entry is one skill key split into its halves, and the
-reader's log text names them `skillNo` and `skillLevel`.
+No sheet of the version 1784 server datasheets and no 2016 struct has this
+shape, so only the skill fields are named, by value: every list key is a skill
+key whose skill number has a LOC type 10 name, and every entry's `skill_no` is
+a skill of the lists (166 of 166 on client 1784). The two halves store a skill
+differently: a list key has the skill number in the high half (`01 00 9F 42`,
+skill 17055 level 1), an entry the skill number first (`AD 44 01 00`, skill
+17581, then `1`). Checked in the game code of client 1784: the entry is one
+skill key split into its halves, and the reader's log text names them
+`skillNo` and `skillLevel`.
 
 ## Notes
 
@@ -655,9 +655,9 @@ reader's log text names them `skillNo` and `skillLevel`.
   class rows 16 to 25: 110 lists, 80 of three keys and 30 of one.
 - All 157 keys of the client 1784 `instancedungeonskillstatic.dbss` are
   skills of these lists. That file is empty from client 2243 on.
-- The `InstanceDungeonPcStat` sheet of the same private server indexes its
-  32 rows the same way (`0` `F0 파이터`, `4` `E0 레인저`, `16` `P0 금수랑`,
-  `24` `K0 발키리`, `28` `N0 백마법사`), four rows per class letter.
+- The `InstanceDungeonPcStat` sheet of the version 1784 server datasheets
+  indexes its 32 rows the same way (`0` `F0 파이터`, `4` `E0 레인저`, `16` `P0
+  금수랑`, `24` `K0 발키리`, `28` `N0 백마법사`), four rows per class letter.
 
 ## Open Questions
 

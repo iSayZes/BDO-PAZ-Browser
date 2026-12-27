@@ -567,12 +567,12 @@ gives its exact size, so the index adds nothing to a sequential read.
 
 ## Field Names
 
-The record is the `InstanceField_Table` sheet of a private server on client
-1784. That server's dump (`Instance_dumpFull.exe`) reads the client record
-with the row reader at VA `0x140b056e0`: the u16 key into `+0x00`, the two
-12-byte boxes into `+0x04` and `+0x10`, a u32 into `+0x20`, the name into
-`+0x30` and a u16 into `+0x50`. Its sheet loader (VA `0x1409e18f0`) fills
-the same members:
+The record is the `InstanceField_Table` sheet of the version 1784 server
+datasheets. The version 1784 server code reads the client record with the
+row reader at VA `0x140b056e0`: the u16 key into `+0x00`, the two 12-byte
+boxes into `+0x04` and `+0x10`, a u32 into `+0x20`, the name into `+0x30`
+and a u16 into `+0x50`. Its sheet loader (VA `0x1409e18f0`) fills the same
+members:
 
 | Field                     | Struct member | Sheet column                           |
 | ------------------------- | ------------- | -------------------------------------- |
@@ -594,7 +594,7 @@ number is invalid") when it is missing. `FieldNo` is the key of the
 [fieldinfo.bss](../bss/fieldinfo_bss.md), which holds every `field_no` of client
 3474.
 
-The sheet and the private server's own file hold the same 92 fields; every
+The sheet and a private server's own file hold the same 92 fields; every
 column above matches on all 92, and client 3474 has the same
 `field_grid_sector_count` and `field_no` on all 92 keys it shares.
 
@@ -634,9 +634,9 @@ column above matches on all 92, and client 3474 has the same
 ### What do the `field_grid_sector_count` values select?
 
 On client 3464 it is `1` on 189 records, `3` on `Shadow_Ser_Main` (key 1)
-and `2` on nine: keys 2 to 8 (`1`, `3_Ser_CentralGuardCamp`,
-`4_Bal_Ehwaz`, `5_Cal_CalpheonCastle`, `6_Cal_SounilFortress`,
-`7_Val_Desert`, `8_Kam_Naban`) and 98 / 99 (`Practice1`, `Practice`). None
-of these ten has an `instancefieldmapinfo.bss` record. The client 1784
-server multiplies it by 3,700 and stores the result as a float next to the
-box; what a count of 2 or 3 changes in game is open.
+and `2` on nine: keys 2 to 8 (`1`, `3_Ser_CentralGuardCamp`, `4_Bal_Ehwaz`,
+`5_Cal_CalpheonCastle`, `6_Cal_SounilFortress`, `7_Val_Desert`,
+`8_Kam_Naban`) and 98 / 99 (`Practice1`, `Practice`). None of these ten has
+an `instancefieldmapinfo.bss` record. The version 1784 server multiplies it
+by 3,700 and stores the result as a float next to the box; what a count of 2
+or 3 changes in game is open.

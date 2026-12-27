@@ -633,7 +633,7 @@ Client 3473:
 
 ## Skill Types
 
-`skill_type` is the 2016 `gc::PetSkillParam::PetSkillType`, which Lua reads as `skillParam._type`. It equals the `PetSkillType` column of the `Pet_Skill_Table` sheet of a private server on client 1784 on all 46 shared skills. The pet info window (`setPetSkillType` in `panel_window_petinfo_all_1.luac`) shows one GAME sheet string per type, prefixed `LUA_PETINFO_PETSKILLTYPE_`. Types 11 to 14 are newer than the 2016 enum. English text from client 3473:
+`skill_type` is the 2016 `gc::PetSkillParam::PetSkillType`, which Lua reads as `skillParam._type`. It equals the `PetSkillType` column of the `Pet_Skill_Table` sheet of the version 1784 server datasheets on all 46 shared skills. The pet info window (`setPetSkillType` in `panel_window_petinfo_all_1.luac`) shows one GAME sheet string per type, prefixed `LUA_PETINFO_PETSKILLTYPE_`. Types 11 to 14 are newer than the 2016 enum. English text from client 3473:
 
 | Type | 2016 enum | Key suffix | English text |
 | ---: | --------- | ---------- | ------------ |
@@ -662,7 +662,7 @@ The parser yields one record per level entry, ten per pet skill.
 - `petskilloffset.dbss` size is 494 bytes on client 3473: 4-byte count plus 49 x 10-byte offset rows.
 - Offset rows are sorted descending for high IDs first, not ascending by key.
 - The 2016 client's `gc::PetSkillStaticStatus` holds `_petSkillKey` (u16), `_type` (u8), `_petRequireLevel` (i32), `_skillMaxCount` (u32) and `_skillList`, a map from int to `gc::PetSkillParam`. The payload follows that order: `first_level` sits in the place of `_petRequireLevel` and `level_count_dup` in that of `_skillMaxCount`. `Pet_Skill_Table` has no column for either. The client sets both to `0` and fills them while it walks the levels, which have to rise (checked in the game code of client 1784).
-- `skill_type`, `level`, `param_0` and `param_1` follow the `Pet_Skill_Table` sheet (`PetSkillNo`, `PetSkillType`, `Level`, `Param0`, `Param1`) of a private server's `DataSheets.bexcel` on client 1784. The private server's own file matches it on all 460 level entries. Client 3473 matches `PetSkillType` on all 460 shared entries, `Param0` on 190 and `Param1` on 274; the other values changed since.
+- `skill_type`, `level`, `param_0` and `param_1` follow the `Pet_Skill_Table` sheet (`PetSkillNo`, `PetSkillType`, `Level`, `Param0`, `Param1`) of the version 1784 server datasheets. A private server's own file matches it on all 460 level entries. Client 3473 matches `PetSkillType` on all 460 shared entries, `Param0` on 190 and `Param1` on 274; the other values changed since.
 - This file is distinct from `petequipskill.bss`, which stores localized equip-skill catalog entries.
 - [pet.dbss](pet_dbss.md) keys this file twice per pet: `loot_skill_id` and `race_skill_id`. Every value of both is a `pet_skill_id` here.
 

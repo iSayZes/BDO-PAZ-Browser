@@ -671,7 +671,7 @@ and 20,000, every other territory 300, 1,500, 3,000, 9,000 and 30,000. Levels
 ## Notes
 
 - The name and the ten levels of the ten territories of client 1784 equal the
-  `SupportPointEXP_Table` sheet of a private server on the same client. The
+  `SupportPointEXP_Table` sheet of the version 1784 server datasheets. The
   sheet's `BonusKey1` to `BonusKey10` are not in the file, and none of them
   holds a value.
 - The members of the 2016 struct are `_supportPoint`, `_requireExp`,

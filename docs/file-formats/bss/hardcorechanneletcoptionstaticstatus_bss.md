@@ -572,15 +572,14 @@ unused class types 13, 14, 18 and 22.
 
 ## Field Names
 
-The Hardcore channel is newer than client 1784: no sheet of a private
-server's `DataSheets.bexcel` on that client and no string of its server
-dump has `HardCore` in the name. `possible_class_types` follows the client
-Lua of client 3474: the class select windows
-(`panel_lobby_classselect_renew.luac` and `panel_lobby_main.luac`) read
-the classes a Hardcore character can take with
-`ToClient_getHardCorePossbieClassCount()` and
-`ToClient_getHardCorePossbieClassFromIndex(index)`, a count and a class
-type per index, and every value of the list has a LOC type 21 class name.
+The Hardcore channel is newer than client 1784: no sheet of the version 1784
+server datasheets and no string of the version 1784 server code has
+`HardCore` in the name. `possible_class_types` follows the client Lua of
+client 3474: the class select windows (`panel_lobby_classselect_renew.luac`
+and `panel_lobby_main.luac`) read the classes a Hardcore character can take
+with `ToClient_getHardCorePossbieClassCount()` and
+`ToClient_getHardCorePossbieClassFromIndex(index)`, a count and a class type
+per index, and every value of the list has a LOC type 21 class name.
 
 ## Notes
 

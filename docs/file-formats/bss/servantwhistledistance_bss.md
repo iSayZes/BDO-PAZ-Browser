@@ -537,11 +537,11 @@ All multi-byte values are little-endian.
 
 ### Whistle Distance
 
-The `ServantOption` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has `PCRoomWhistleDistance` (read as a float by that server's
-loader) and `PCRoomWhistleType`, but that client has no
-`servantwhistledistance.bss`, and two bytes cannot hold the float. The
-client Lua (client 3474) has no whistle distance function; it only checks
+The `ServantOption` sheet of the version 1784 server datasheets has
+`PCRoomWhistleDistance` (read as a float by that server's loader) and
+`PCRoomWhistleType`, but that client has no `servantwhistledistance.bss`,
+and two bytes cannot hold the float. The client Lua (client 3474) has no
+whistle distance function; it only checks
 `_ContentsGroup_PremeumPCRoomSuperWhistle` and the whistle type. Whether
 `unknown_04` is one u16, two u8 values or a flag, and what reads it, is
 unknown.

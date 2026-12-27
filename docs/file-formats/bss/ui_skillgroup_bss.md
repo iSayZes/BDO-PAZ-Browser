@@ -795,16 +795,16 @@ while one of the items is equipped. Taebaek's Belt: see the GrumpyG guide
 
 ## Developer Sheets
 
-A private server on client 1784 ships the sheets the files are built from,
-under `DataSheet/skilldatasheet/uiskilltree/`:
+The version 1784 server datasheets include the sheets the files are built
+from, under `DataSheet/skilldatasheet/uiskilltree/`:
 `ui_tree_awakening_weaponskill.xlsm` is the source of its
 `ui_skillgroup_awakening.bss`, and `ui_tree_main_weaponskillNew.xlsm` and
 `ui_tree_main_weaponskill2.xlsm` are older combat versions. Each class is a
 grid sheet with no column headers: `END` in the first row and in column A
 mark the grid's edges ("END marks the limit of the data, so it must be
-written at the end of the first column and the end of the first row", a
-note in `uiguildskilltreelayout.xlsm`), column I lists the tab keys, and a
-cell holds a group number or a comma-separated list of line characters. A
+written at the end of the first column and the end of the first row", a note
+in `uiguildskilltreelayout.xlsm`), column I lists the tab keys, and a cell
+holds a group number or a comma-separated list of line characters. A
 trailing comma (`─,─,`) compiles to an extra type `1`. Read column by
 column, the awakening sheet matches the 1784 file on 6,383 of 6,384 cells
 (type list and group number); the one miss is Shai, whose sheet ends a row

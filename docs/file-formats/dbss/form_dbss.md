@@ -620,9 +620,8 @@ sheet leaves `Type` blank on 166 rows; the client file holds `1` there.
 The 2016 `gc::FormStaticStatus` holds `_index` (u16), `_type`
 (`gc::FormType`, u8), `_actionIndex` (u32), `_tier` (u16), `_icon1` and
 `_icon2` in this order, the members of Layout 1 packed. The `Form_Table`
-sheet of a private server's `DataSheets.bexcel` on client 1784 has the
-columns `Index`, `Type`, `ActionIndex`, `Tier`, `IconImageFile1` and
-`IconImageFile2`, 274 rows.
+sheet of the version 1784 server datasheets has the columns `Index`, `Type`,
+`ActionIndex`, `Tier`, `IconImageFile1` and `IconImageFile2`, 274 rows.
 
 | Field        | Column           | Same value (client 1784) | Same value (client 3482) |
 | ------------ | ---------------- | ------------------------ | ------------------------ |

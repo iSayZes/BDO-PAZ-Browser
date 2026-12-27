@@ -584,9 +584,9 @@ Client 1784 repeats `character_id` and has 166 rows and 20 titles; its
 
 ## Field Names
 
-The names follow the `ServantTitleName_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (`CharacterKey`, `TitleName`,
-`ContentsOption`), matched value by value:
+The names follow the `ServantTitleName_Table` sheet of the version 1784
+server datasheets (`CharacterKey`, `TitleName`, `ContentsOption`), matched
+value by value:
 
 | Column | Field | Equal (client 1784) | Equal (client 3474) |
 | ------ | ----- | ------------------- | ------------------- |

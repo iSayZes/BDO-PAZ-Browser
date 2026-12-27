@@ -2,13 +2,14 @@
 
 ## Purpose
 
-The Fishing God NPCs: NPCs that take the look of a player character. Each
-row names the player character by its character number, places the NPC in
-the world with a position and a facing angle, gives the action it plays
-(`FISHING_GOD_WAIT`) and the class it is drawn as. The server dump of a
-private server on client 1784 loads the table into `UserNpcStaticStatusManager`
-(`loadUserNpcInformation`). The same dump has the database call
-`SqlCharacter::getUserNpcCumtomize`; the file itself holds no appearance data.
+The Fishing God NPCs: NPCs that take the look of a player character. Each row
+names the player character by its character number, places the NPC in the world
+with a position and a facing angle, gives the action it plays
+(`FISHING_GOD_WAIT`) and the class it is drawn as. The version 1784 server code
+of the version 1784 server code loads the table into
+`UserNpcStaticStatusManager` (`loadUserNpcInformation`). The same dump has the
+database call `SqlCharacter::getUserNpcCumtomize`; the file itself holds no
+appearance data.
 
 ## Versions
 
@@ -559,8 +560,8 @@ One string on client 3474, `FISHING_GOD_WAIT`, which both rows point at.
 
 ## Field Names
 
-The names follow the `FishingGod_NPC` sheet of a private server's
-`DataSheets.bexcel` on client 1784 and of the developer workbook
+The names follow the `FishingGod_NPC` sheet of the version 1784 server
+datasheets and of the developer workbook
 `datasheet_characterdatatable.xlsm`. Its columns are `PA_GAME_SERVICE_TYPE`,
 `Player_CharacterNo`, `Position`, `Direction`, `ActionName`, `ItemNo` and
 `ClassType`. The row stores five of them in sheet order, `Position` as three
@@ -585,13 +586,13 @@ service 1 development, Ranger), and both rows have `ClassType` `4`, the
 Ranger class type. Their `ItemNo` `22250,16152` is [Ranger] Da-Dum Da-Dum
 Diving Suit and Golden Fishing Rod, the outfit of a Ranger.
 
-The private server's own `usernpc.bss` and the one of client 1784 are 20
-bytes with no rows, so no build of the sheet can be compared byte for byte.
-The column-to-offset match rests on the values of the first row of client
-3474 and on the column order.
+A private server's own `usernpc.bss` and the one of client 1784 are 20 bytes
+with no rows, so no build of the sheet can be compared byte for byte. The
+column-to-offset match rests on the values of the first row of client 3474
+and on the column order.
 
-Neither the 2016 client with debug symbols nor the tables of a private server on
-client 519 have a user NPC type or table.
+Neither the 2016 client with debug symbols nor the tables of the version 519
+server emulator have a user NPC type or table.
 
 ## Notes
 

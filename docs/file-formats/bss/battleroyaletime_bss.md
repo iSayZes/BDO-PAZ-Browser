@@ -570,10 +570,10 @@ The nation is a u32 too.
 
 ## Field Names
 
-The names are the columns of the `BattleRoyaleTime_Table` sheet of a private
-server on client 1784, which has one column per weekday (`SundayTime` to
-`SaturdayTime`), each two hours. The rows of client 1771 equal the sheet's
-rows of service type `12` for the nations `0` and `1`.
+The names are the columns of the `BattleRoyaleTime_Table` sheet of the
+version 1784 server datasheets, which has one column per weekday
+(`SundayTime` to `SaturdayTime`), each two hours. The rows of client 1771
+equal the sheet's rows of service type `12` for the nations `0` and `1`.
 
 ## Notes
 

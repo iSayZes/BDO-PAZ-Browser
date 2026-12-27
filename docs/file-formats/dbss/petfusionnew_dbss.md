@@ -590,18 +590,17 @@ for the add rates.
 
 ## Field Names
 
-The `Pet_Fusion_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Tier`, `SelectRate_0`, `SelectTier_0`,
-`SelectRate_1` and `SelectTier_1`, and its 4 rows match the file on all 4
-keys and all four value columns (clients 1784 and 3474). The file stores
-each tier before its rate; the sheet lists the rate first. The empty
-`SelectRate_1` and `SelectTier_1` cells of tier `3` (`<null>`) are the
-zeros of the file. The developer workbook (`datasheet_petdatatable.xlsm`)
-adds the note columns `#SelectCharacterName_0` and
-`#SelectCharacterName_1`, which name each select tier as a generation
-(`세대`): `3세대` for `2`, `4세대` for `3`, `2세대` for `1`, so the stored
-tier plus 1 is the game's tier. A third note column reads `#참조 : 합성 세대
-정보` ("reference: fusion generation info").
+The `Pet_Fusion_Table` sheet of the version 1784 server datasheets has the
+columns `Tier`, `SelectRate_0`, `SelectTier_0`, `SelectRate_1` and
+`SelectTier_1`, and its 4 rows match the file on all 4 keys and all four
+value columns (clients 1784 and 3474). The file stores each tier before its
+rate; the sheet lists the rate first. The empty `SelectRate_1` and
+`SelectTier_1` cells of tier `3` (`<null>`) are the zeros of the file. The
+developer workbook (`datasheet_petdatatable.xlsm`) adds the note columns
+`#SelectCharacterName_0` and `#SelectCharacterName_1`, which name each
+select tier as a generation (`세대`): `3세대` for `2`, `4세대` for `3`, `2세대` for
+`1`, so the stored tier plus 1 is the game's tier. A third note column reads
+`#참조 : 합성 세대 정보` ("reference: fusion generation info").
 
 The client Lua of the exchange window (`panel_window_petfusion_all_1.luac`,
 `setRate`) reads `ToClient_getMainFusionRate(mainPetTier) / 10000` as the

@@ -642,14 +642,13 @@ Velia, Heidel, Altinova and Valencia City, whose colours
 with a `max_participants` above `0`, the node war regions and the four
 capitals.
 
-The `VillageSiege_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 (`VillageSiegeKey`, `R`, `G`, `B`, `RegionKey`,
-`RegionName`) holds 33 rows with up to six region keys each. The client 1565
-file is that sheet: `area_number` is `VillageSiegeKey`, `region_keys` is
-`RegionKey` and `area_name_index` is `RegionName` on 33 of 33 rows. The client
-1784 file has 82 rows with one region each, which the client builds from
-its siege options and numbers in sheet order (checked in the game code of
-client 1784).
+The `VillageSiege_Table` sheet of the version 1784 server datasheets
+(`VillageSiegeKey`, `R`, `G`, `B`, `RegionKey`, `RegionName`) holds 33 rows
+with up to six region keys each. The client 1565 file is that sheet:
+`area_number` is `VillageSiegeKey`, `region_keys` is `RegionKey` and
+`area_name_index` is `RegionName` on 33 of 33 rows. The client 1784 file has
+82 rows with one region each, which the client builds from its siege options
+and numbers in sheet order (checked in the game code of client 1784).
 
 ## Area Name
 

@@ -590,20 +590,18 @@ group by story: `AbyssEntranceS1` (34), `EternalWinter` (33), `AbyssOneS1`
 
 ## Field Names
 
-`region_key`, `cutscene_file_name`, `start_condition`, `start_execute`
-and `end_execute` are the `RegionKey`, `CutsceneFileName`,
-`StartCondition`, `StartExecute` and `EndExecute` columns of the
-`CutsceneBeginningLocationInfo` sheet in a private server's
-`DataSheets.bexcel` on client 1784. The sheet's 10 rows match the 10 rows
-of that client's `newcutscenedatatable.bss` in every column. 9 of the 10
-file names are in client 3482's file; the region matches on 8 of them and
-all four text columns on 4; the other 5 check and grant other quest steps
-now (`CS_Tutorial_01_EternalWinter_0000` added `isContentsGroupOpen(0,8)`
-and checks on four more quests). The sheet stores the file name without
-`.pas`; both clients' files add it. The sheet's `#RegionName` note column names each
-start place (`드벤크룬 산 : 깨어났을 때`, Duvencrune Mountain: on waking up).
-`file_name_hash` is not a sheet column; the hash matches the name on all
-185 rows of client 3482.
+`region_key`, `cutscene_file_name`, `start_condition`, `start_execute` and
+`end_execute` are the `RegionKey`, `CutsceneFileName`, `StartCondition`,
+`StartExecute` and `EndExecute` columns of the `CutsceneBeginningLocationInfo`
+sheet in the version 1784 server datasheets. The sheet's 10 rows match the 10
+rows of that client's `newcutscenedatatable.bss` in every column. 9 of the 10
+file names are in client 3482's file; the region matches on 8 of them and all
+four text columns on 4; the other 5 check and grant other quest steps now
+(`CS_Tutorial_01_EternalWinter_0000` added `isContentsGroupOpen(0,8)` and checks
+on four more quests). The sheet stores the file name without `.pas`; both
+clients' files add it. The sheet's `#RegionName` note column names each start
+place (`드벤크룬 산 : 깨어났을 때`, Duvencrune Mountain: on waking up). `file_name_hash`
+is not a sheet column; the hash matches the name on all 185 rows of client 3482.
 
 ## Notes
 

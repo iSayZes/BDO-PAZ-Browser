@@ -536,7 +536,7 @@ The rows fill the file exactly: 4 + 10 x 16 = 164 bytes on client 3561.
 | `+0x08` | u32  | equip_skill_id_1 | Section 1 `equip_skill_id` of `petequipskill.bss`                            |
 | `+0x0C` | u32  | equip_skill_id_2 | Section 1 `equip_skill_id` of `petequipskill.bss`                            |
 
-The rows have no padding: the client 1784 server loader fills a 24-byte
+The rows have no padding: the version 1784 server loader fills a 24-byte
 entry with the key at `+0x00` and the three skill ids at `+0x04`, `+0x08`
 and `+0x0C`, and the file packs those members back to back.
 
@@ -599,34 +599,34 @@ names of the catalog's `skill_no` (client 3474).
 
 ## Field Names
 
-The `Pet_PcRoom_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `CharacterKey`, `Skillindex_0`, `Skillindex_1`
-and `Skillindex_2`, and its 10 rows match the file on all 10 keys and all
-three skill columns (clients 1784 and 3474). The developer workbook
+The `Pet_PcRoom_Table` sheet of the version 1784 server datasheets has the
+columns `CharacterKey`, `Skillindex_0`, `Skillindex_1` and `Skillindex_2`,
+and its 10 rows match the file on all 10 keys and all three skill columns
+(clients 1784 and 3474). The developer workbook
 (`datasheet_petdatatable.xlsm`) adds note columns: `#CharName` names each
-pet with a `_PC방` (PC room) suffix (`반려동물_황백 악동개_T4_PC방` for
-`55663`), and `#SkillName_0` to `#SkillName_2` name each skill index with
-the skill Section 1 of `petequipskill.bss` holds at that `equip_skill_id`
-(`전투 경험치 +5%`, combat EXP +5%, for `4`; `행운 1단계`, luck level 1,
-for `9`). `CharacterKey` is the `pet.dbss` key, named `pet_id` there.
+pet with a `_PC방` (PC room) suffix (`반려동물_황백 악동개_T4_PC방` for `55663`), and
+`#SkillName_0` to `#SkillName_2` name each skill index with the skill
+Section 1 of `petequipskill.bss` holds at that `equip_skill_id` (`전투 경험치
++5%`, combat EXP +5%, for `4`; `행운 1단계`, luck level 1, for `9`).
+`CharacterKey` is the `pet.dbss` key, named `pet_id` there.
 
-The client 1784 server dump names the type `gc::PetPcRoomStaticStatus`,
+The version 1784 server code names the type `gc::PetPcRoomStaticStatus`,
 held in a `BinaryUnorderedMap` keyed by `KeyType<unsigned short>`, with the
 manager `PetPcRoomStaticStatusManager`. Its sheet loader (VA `0x14086f440`)
 reads `CharacterKey` with `ReadCellInt` and keeps the low u16 at `+0x00`,
 then formats `Skillindex_%#` for indexes 0 to 2 and reads each with
 `ReadCellInt` into a 4-byte slot at `+0x04`, `+0x08` and `+0x0C`. Each slot
 starts at `43` (`0x2B`) before the read, one past the last Section 1
-`equip_skill_id`. The 2016 client's debug symbols and the client 519
-server tables have no PC room pet type.
+`equip_skill_id`. The 2016 client's debug symbols and the version 519 server
+emulator's tables have no PC room pet type.
 
 ## Notes
 
-- Clients 1485, 1784, 2107, 2519, 3002, 3251 and 3474 have the same
-  144-byte file and 104-byte offset file, byte for byte. Clients 794 and
-  1230 have neither file. The private server's own compiled
-  `petpcroom.dbss` and `petpcroomoffset.dbss` (client 1784) are the same
-  bytes as the client files.
+- Clients 1485, 1784, 2107, 2519, 3002, 3251 and 3474 have the same 144-byte
+  file and 104-byte offset file, byte for byte. Clients 794 and 1230 have
+  neither file. A private server's own compiled `petpcroom.dbss` and
+  `petpcroomoffset.dbss` (client 1784) are the same bytes as the client
+  files.
 - `pet.dbss` gives all 20 PC room pets `acquire_type_id` `0`, the same
   roll group as 344 other pets (client 3474), so the roll tables in
   [`petequipskillaquire.dbss`](petequipskillaquire_dbss.md) do not single

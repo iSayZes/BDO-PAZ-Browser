@@ -631,11 +631,11 @@ slot and grade match, so neither slot nor grade decides the count.
 
 ## Notes
 
-- Neither the 2016 PDB nor a private server's `DataSheets.bexcel` on client
-  1784 has this table, and the client 1784 PAZ has no
-  `itemviewstackenchantgroupss.bss`. No client Lua script names the file or
-  its rows. The field names come from the join with
-  `enchantstaticstatus.dbss` and the counts in the table above.
+- Neither the 2016 PDB nor the version 1784 server datasheets have this
+  table, and the client 1784 PAZ has no `itemviewstackenchantgroupss.bss`.
+  No client Lua script names the file or its rows. The field names come from
+  the join with `enchantstaticstatus.dbss` and the counts in the table
+  above.
 - Read as item IDs, the group keys name unrelated items (key 10 is Crow
   Coin, 12 and 16 Pure Black Stone, 21 Bartali Gold Bar in one group); as
   enchant keys the same group is the Rusty, Elsh and Azwell longswords.

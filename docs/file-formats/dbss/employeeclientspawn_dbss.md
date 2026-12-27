@@ -593,13 +593,12 @@ The index rows are in another order than the file; on clients 1784 and
 
 ## Field Names
 
-The `EmployeeShipSpawnPosition_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `CharacterKey`, `Index`,
-`SpawnPosition` (three numbers, `100, 300, -450`) and `SpawnDirection`; its
-36 rows match the file on all 36 keys and all four values, on client 1784
-and on client 3474. The `.xlsx` copy of the sheet names each ship in a note
-column (`#DisplayName`, `에페리아 범선` for `31001`). The client Lua has no
-getter for the table.
+The `EmployeeShipSpawnPosition_Table` sheet of the version 1784 server
+datasheets has the columns `CharacterKey`, `Index`, `SpawnPosition` (three
+numbers, `100, 300, -450`) and `SpawnDirection`; its 36 rows match the file
+on all 36 keys and all four values, on client 1784 and on client 3474. The
+`.xlsx` copy of the sheet names each ship in a note column (`#DisplayName`,
+`에페리아 범선` for `31001`). The client Lua has no getter for the table.
 
 | Field            | Column                     |
 | ---------------- | -------------------------- |

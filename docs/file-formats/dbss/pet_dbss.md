@@ -778,7 +778,7 @@ Client 1261 has `0` on species 4, 21, 39 and 40 only, client 1286 also on
 
 ## Field Names
 
-The names follow the `Pet_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 (keyed by `CharacterKey`), which shares 1,264 records with client 3473, and the 2016 `gc::PetStaticStatus` member order: `_maxLevel`, `_maxHungry`, `_petExpKey`, `_isIndexed`, `_defaultActionIndex`, `_changeLookKey`, `_iconPath`, `_basePriceForPetMarket`, `_minPriceForPetMarket`, `_maxPriceForPetMarket`, `_minestPricePercent`, `_maxestPricePercent`, `_skillMaxCount`, `_skillList[2]`, `_learnAttractList[10]`, `_petEquipSkillAquireKey`. In the 2016 struct the four bytes after `pet_id` are one u32 `_fusionKey`.
+The names follow the `Pet_Table` sheet of the version 1784 server datasheets (keyed by `CharacterKey`), which shares 1,264 records with client 3473, and the 2016 `gc::PetStaticStatus` member order: `_maxLevel`, `_maxHungry`, `_petExpKey`, `_isIndexed`, `_defaultActionIndex`, `_changeLookKey`, `_iconPath`, `_basePriceForPetMarket`, `_minPriceForPetMarket`, `_maxPriceForPetMarket`, `_minestPricePercent`, `_maxestPricePercent`, `_skillMaxCount`, `_skillList[2]`, `_learnAttractList[10]`, `_petEquipSkillAquireKey`. In the 2016 struct the four bytes after `pet_id` are one u32 `_fusionKey`.
 
 | Column | Field | Equal (non-zero rows) |
 | ------ | ----- | --------------------- |

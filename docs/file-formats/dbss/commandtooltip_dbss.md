@@ -621,10 +621,10 @@ text.
 
 ## Field Names
 
-The `Command_Tooltip_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `Key`, `PC`, `Console`, `Sura` and `Nachal`,
-5,822 rows. `key_hash()` of every `Key` is a `key_hash` of client 1784,
-whose file also has 5,822 rows. Matched by that hash:
+The `Command_Tooltip_Table` sheet of the version 1784 server datasheets has
+the columns `Key`, `PC`, `Console`, `Sura` and `Nachal`, 5,822 rows.
+`key_hash()` of every `Key` is a `key_hash` of client 1784, whose file also
+has 5,822 rows. Matched by that hash:
 
 | Field              | Column    | Same value (client 1784) | Same value (client 3483) |
 | ------------------ | --------- | ------------------------ | ------------------------ |

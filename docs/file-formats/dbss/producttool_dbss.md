@@ -607,15 +607,15 @@ has the same 18 records without the four 767xxx rods.
 
 ## Field Names
 
-The record is the `ProductTool_Property` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (columns `ItemKey`, `EnchantLevel`,
-`ItemName`, `Param_0` to `Param_3`, `AutofishingTimePercents`). Its 18 rows
-match the live file on all 18 shared keys (client 3474): `ItemKey` and
-`EnchantLevel` are `item_id` and `enchant_level`, `AutofishingTimePercents`
-is `autofishing_time_percents`. `Param_0` to `Param_3` are `0` in the sheet and in
-the file, so I checked their order in the game code of client 1784. The client
-1784 file holds exactly these 18 records. The four 767xxx rods are newer than
-the sheet. The game code keeps each record as a `gc::ProductToolStaticStatus`, keyed by `gc::ItemEnchantKey`.
+The record is the `ProductTool_Property` sheet of the version 1784 server
+datasheets (columns `ItemKey`, `EnchantLevel`, `ItemName`, `Param_0` to
+`Param_3`, `AutofishingTimePercents`). Its 18 rows match the live file on all 18
+shared keys (client 3474): `ItemKey` and `EnchantLevel` are `item_id` and
+`enchant_level`, `AutofishingTimePercents` is `autofishing_time_percents`.
+`Param_0` to `Param_3` are `0` in the sheet and in the file, so I checked their
+order in the game code of client 1784. The client 1784 file holds exactly these
+18 records. The four 767xxx rods are newer than the sheet. The game code keeps
+each record as a `gc::ProductToolStaticStatus`, keyed by `gc::ItemEnchantKey`.
 The 2016 PDB has no `ProductTool` type.
 
 ## Notes

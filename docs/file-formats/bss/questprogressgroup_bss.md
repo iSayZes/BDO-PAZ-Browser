@@ -573,7 +573,7 @@ In `quest.dbss` the final quest ends the chain's main line and the higher quest 
 
 ## Field Names
 
-The names come from the data. The file is not in the client 1784 archive. A private server's `DataSheets.bexcel` and compiled `binary/` folder on client 1784 have no sheet or file for it, and no text in the server dump or the 2016 PDB has `ProgressGroup` in it; their `QuestProgress` names are the quest state flags (`gc::QuestProgressType`, `QuestProgressingState`, `IsQuestProgressing`). `final_quest_id` follows the group 1 match with the board's `_finalId` and the group 2 conditions above.
+The names come from the data. The file is not in the client 1784 archive. The version 1784 server datasheets and compiled `binary/` folder have no sheet or file for it, and no text in the version 1784 server code or the 2016 PDB has `ProgressGroup` in it; their `QuestProgress` names are the quest state flags (`gc::QuestProgressType`, `QuestProgressingState`, `IsQuestProgressing`). `final_quest_id` follows the group 1 match with the board's `_finalId` and the group 2 conditions above.
 
 ## Notes
 

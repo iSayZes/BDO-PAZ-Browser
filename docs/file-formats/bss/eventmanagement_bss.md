@@ -703,11 +703,10 @@ row each.
 ## Field Names
 
 The event rows are the `EventManage` sheet and the event contents rows the
-`EventContents` sheet of a private server's `DataSheets.bexcel` on client
-1784. The private server's own compiled `eventmanagement.bss` matches its
-sheets on 387 of 387 event keys and 229 of 229 contents keys in every
-column (`function` ignoring case). The official client 1784 file matches by
-key:
+`EventContents` sheet of the version 1784 server datasheets. A private
+server's own compiled `eventmanagement.bss` matches its sheets on 387 of 387
+event keys and 229 of 229 contents keys in every column (`function` ignoring
+case). The official client 1784 file matches by key:
 
 | Field                                    | Column            | Same value (client 1784) |
 | ---------------------------------------- | ----------------- | ------------------------ |
@@ -719,13 +718,13 @@ key:
 | `function_ref`                           | `Function`        | 229 of 229, ignoring case |
 | `param_1_ref` to `param_4_ref`           | `Param1` to `Param4` | 229 of 229            |
 
-The name and condition misses are the private server's edits: boss spawn
-names and times one hour apart (`BossSpawn_Sun_1400_NA` in the sheet,
+The name and condition misses are a private server's edits: boss spawn names
+and times one hour apart (`BossSpawn_Sun_1400_NA` in the sheet,
 `BossSpawn_Sun_1500_NA` in the file) and periods moved to other dates. The
 official file has 402 event rows, 15 more than the sheet. Neither sheet has
 a column for `is_running`.
 
-The 29-row `EventManage` table of a private server on client 519 has the
+The 29-row `EventManage` table of the version 519 server emulator has the
 same four columns but holds 2017 events (`Flond_or_Goose` is key `2` there,
 `4` on client 1784), so it names no field. Its `EventContents` table has the
 six `EventContents` columns.
@@ -774,7 +773,7 @@ table the second number keys and what the fourth one scales is not known.
 
 ### What `checkPeriodbyGMT` Reads From Its First Argument
 
-`checkPeriodbyGMT` takes a number before its two times: `0` on every call
-of the official clients 1784 (178 calls) and 3483 (470 calls). Only the
-private server's client 1784 sheet writes `3` on some rows. It may be a
-time zone offset or a mode; the data does not show which.
+`checkPeriodbyGMT` takes a number before its two times: `0` on every call of
+the official clients 1784 (178 calls) and 3483 (470 calls). Only the version
+1784 server sheet writes `3` on some rows. It may be a time zone offset or a
+mode; the data does not show which.

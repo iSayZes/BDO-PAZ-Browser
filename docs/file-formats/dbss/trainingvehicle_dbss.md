@@ -579,23 +579,22 @@ and `size` is `6`.
 
 ## Field Names
 
-The names follow the `TrainingVehicle_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 and the same sheet in its
-`datasheet_characterdatatable.xlsm`, columns `^Index`, `Grade`, `%ExpRate`
-and `ContentsGroupKey`. The sheet has 5 rows; the 3 with `ContentsGroupKey`
-`0` match the file by key and `grade` on clients 1784 and 3474 (3 of 3). The
-other 2, Cart (`31551`) and Rowboat (`31552`) with contents group `1520`, are
-missing from the file on both clients and have no `characterstatic.dbss` row
-on client 3474. `%ExpRate` is a server-only column and `ContentsGroupKey` is
-not in the file either.
+The names follow the `TrainingVehicle_Table` sheet of the version 1784 server
+datasheets and the same sheet in its `datasheet_characterdatatable.xlsm`,
+columns `^Index`, `Grade`, `%ExpRate` and `ContentsGroupKey`. The sheet has 5
+rows; the 3 with `ContentsGroupKey` `0` match the file by key and `grade` on
+clients 1784 and 3474 (3 of 3). The other 2, Cart (`31551`) and Rowboat
+(`31552`) with contents group `1520`, are missing from the file on both
+clients and have no `characterstatic.dbss` row on client 3474. `%ExpRate` is
+a server-only column and `ContentsGroupKey` is not in the file either.
 
-The client 1784 server dump names the static status
+The version 1784 server code names the static status
 `gc::TrainingVehicleStaticStatus`, keyed by a `KeyType<unsigned short>`, with
 the members `_key`, `_grade` and `_expRate` (from its check messages). Its
 sheet loader reads `Grade` with `ReadCellInt` into a 4-byte member at `+0x04`,
 after the u16 key, and `ExpRate` as a float at `+0x08`. The file holds the key
-and the 4-byte grade, so `grade` is an `i32`. The `TrainingVehicle_Table` of a
-private server on client 519 has the same 3 rows with the same grades.
+and the 4-byte grade, so `grade` is an `i32`. The `TrainingVehicle_Table` of
+the version 519 server emulator has the same 3 rows with the same grades.
 
 ## Notes
 
@@ -615,6 +614,6 @@ Advanced Scarecrow has `grade` `2`, the other two `1`. No client Lua reads the
 table: none of the 3,073 `.luac` files of client 3474 holds the text
 `TrainingVehicle`. The AI scripts `TrainingMonster` and `TrainingMonsterHouse` do not
 use a grade. Whether the grade scales the training EXP on the server, picks
-which Books of Training work, or something else, is open. In the client 1784
+which Books of Training work, or something else, is open. In the version 1784 server
 sheet the server-only `%ExpRate` is `1.5` on the grade `2` row and `1` on the
 others, but those values come from a private server and are not evidence.

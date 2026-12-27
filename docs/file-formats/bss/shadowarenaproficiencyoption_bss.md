@@ -1420,15 +1420,15 @@ The values end at `random_proficience_experience_max`.
 
 ## Field Names
 
-The names are the columns of the `SA_ETC_Option_Table` sheet of a private
-server on client 1784. Checked in the game code of client 1784: the sheet
+The names are the columns of the `SA_ETC_Option_Table` sheet of the version
+1784 server datasheets. Checked in the game code of client 1784: the sheet
 loader stores each column where the file reader stores the field. The client
 1784 file has no values to compare, but on client 1771 every named field
 equals its column, `new_account_free_hero_use_time` as seconds of the
 sheet's hours. `ping_output_values_in_ui` and the two
 `account_level_exp_param` fields are named by these values alone: `60, 120,
-200, 300` and `300`, `10` are `PingOutputValueInUI`,
-`AccountLevelExpParam1` and `AccountLevelExpParam2`.
+200, 300` and `300`, `10` are `PingOutputValueInUI`, `AccountLevelExpParam1`
+and `AccountLevelExpParam2`.
 
 `pc_room_character_add_exp` and `pc_room_add_silver` hold the same number on
 every client, as do `boost_add_character_exp` and `boost_add_silver`. Their

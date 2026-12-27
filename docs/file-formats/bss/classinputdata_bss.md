@@ -4,7 +4,7 @@
 
 Key commands by index: for each index and each `ClassNo` the list of
 action inputs (`CppEnums.ActionInputType`) that make up one command, such
-as TAB to draw the weapon or Shift + S. The client 1784 sheet writes the
+as TAB to draw the weapon or Shift + S. The version 1784 server sheet writes the
 commands as key names (`TAB`, `Shift,S`, `LC`, `S,LC,RC`); the file stores
 the action input values.
 
@@ -559,14 +559,14 @@ same commands on clients 1784 and 3482:
 
 ## Field Names
 
-`index`, `class_no` and `commands` are the `Index`, `ClassNo` and
-`Command` columns of the `ClassInputData` sheet of a private server's
-`DataSheets.bexcel` on client 1784. The sheet has 8 rows, one per index
-and `ClassNo`, and the client 1784 file holds all 8: each `Command` key
-list is the `commands` list once the key names are read as action inputs
-(`TAB` WeaponInOut, `Shift` Dash, `S` MoveBack, `LC` Attack1, `RC`
-Attack2, the default bindings). The sheet rows sharing an `Index` become
-the class entries of one index row. Client 3482 adds index `5`.
+`index`, `class_no` and `commands` are the `Index`, `ClassNo` and `Command`
+columns of the `ClassInputData` sheet of the version 1784 server datasheets.
+The sheet has 8 rows, one per index and `ClassNo`, and the client 1784 file
+holds all 8: each `Command` key list is the `commands` list once the key
+names are read as action inputs (`TAB` WeaponInOut, `Shift` Dash, `S`
+MoveBack, `LC` Attack1, `RC` Attack2, the default bindings). The sheet rows
+sharing an `Index` become the class entries of one index row. Client 3482
+adds index `5`.
 
 ## Notes
 

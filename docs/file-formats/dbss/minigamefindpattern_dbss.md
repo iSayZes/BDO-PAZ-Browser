@@ -607,10 +607,9 @@ cell both store four `0` flags.
 
 ## Field Names
 
-The rows are the `MiniGameFindData` sheet of a private server's
-`DataSheets.bexcel` on client 1784, keyed by `SlotIndex` and
-`PatternIndex`. The client 1784 and 3482 files are the same bytes, and
-every column matches on 307 of 307 keys:
+The rows are the `MiniGameFindData` sheet of the version 1784 server
+datasheets, keyed by `SlotIndex` and `PatternIndex`. The client 1784 and
+3482 files are the same bytes, and every column matches on 307 of 307 keys:
 
 | Field                        | Column                    |
 | ---------------------------- | ------------------------- |

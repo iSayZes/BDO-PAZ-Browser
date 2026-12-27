@@ -527,9 +527,9 @@ All multi-byte values are little-endian.
 ## Field Names
 
 No reference source has the table: the file is in the client 2107 archive
-but not in the client 1784 one, and a private server's `DataSheets.bexcel`
-and `.xlsm` sheets on client 1784 have no sheet or column with `Leader` in
-its name. The names come from the client Lua of client 3474:
+but not in the client 1784 one, and the version 1784 server datasheets and
+`.xlsm` sheets have no sheet or column with `Leader` in its name. The names
+come from the client Lua of client 3474:
 
 - `panel_dialog_petleader_all_1.luac` and `panel_window_petlist_all_1.luac`
   call `ToClient_getPetLeaderBuff(petStaticStatus:getPetTier())` and fill the

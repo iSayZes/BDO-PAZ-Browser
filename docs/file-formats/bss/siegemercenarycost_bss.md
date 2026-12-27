@@ -559,9 +559,9 @@ The file has no rows, and one more u32 follows them.
 
 ## Field Names
 
-The `SetCost` sheet of a private server's `DataSheets.bexcel` on client 1784
-has the columns `CostIndex`, `BaseValue` and `CostValue`. Its 31 rows equal
-the 31 costs of the client 1784 file, in order.
+The `SetCost` sheet of the version 1784 server datasheets has the columns
+`CostIndex`, `BaseValue` and `CostValue`. Its 31 rows equal the 31 costs of
+the client 1784 file, in order.
 
 ## Notes
 

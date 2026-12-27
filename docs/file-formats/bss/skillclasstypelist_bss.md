@@ -623,13 +623,13 @@ row holds every class bit, and every class gets every item skill.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 has a
-skill class type name, no string of that server's executable names the
-file, the 2016 PDB has no type of that name, and no `.luac` on client 3482
-holds a name with `SkillClassType` in it. The client 1784 executable names
-the file (`skillClassTypeList`) and reads the field as a class bit mask. The `binary/` folder of that
-private server holds the file, 26,806 rows in the same layout, every row
-level `1` and `0xFFFFFFFFFFFFFFFF`.
+No sheet of the version 1784 server datasheets has a skill class type name, no
+string of that server's executable names the file, the 2016 PDB has no type of
+that name, and no `.luac` on client 3482 holds a name with `SkillClassType` in
+it. The client 1784 executable names the file (`skillClassTypeList`) and reads
+the field as a class bit mask. The `binary/` folder of a private server on
+client 1784 holds the file, 26,806 rows in the same layout, every row level `1`
+and `0xFFFFFFFFFFFFFFFF`.
 
 | Field     | Source                                                                  |
 | --------- | ----------------------------------------------------------------------- |

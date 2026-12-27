@@ -569,16 +569,15 @@ little-endian. All 4 rows of client 3483 have a LOC type 101 name that way
 
 ## Field Names
 
-The names follow the `Auto_Warehouse_Order_Filter` sheet of a private
-server's `DataSheets.bexcel` on client 1784, also in that server's
+The names follow the `Auto_Warehouse_Order_Filter` sheet of the version 1784
+server datasheets, also in that server's
 `datasheet_itemdatatable_contribution.xlsm`: columns `Index`,
 `ExceptionFilterNameTag`, `ItemType`, `ItemClassify` and
 `ContentsEventType`, 4 rows. All 4 rows of the client 1784 file match a
-sheet row on `Index`, `ExceptionFilterNameTag` (the Korean name),
-`ItemType` and `ItemClassify` (4 of 4), and 3 of 4 on
-`ContentsEventType`: the sheet leaves row `1` empty (`<null>`), where the
-client 1784 file stores `125`. The file stores the sheet's columns after
-`Index` in reverse order.
+sheet row on `Index`, `ExceptionFilterNameTag` (the Korean name), `ItemType`
+and `ItemClassify` (4 of 4), and 3 of 4 on `ContentsEventType`: the sheet
+leaves row `1` empty (`<null>`), where the client 1784 file stores `125`.
+The file stores the sheet's columns after `Index` in reverse order.
 
 ## Notes
 

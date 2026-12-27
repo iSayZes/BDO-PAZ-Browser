@@ -577,17 +577,16 @@ Client 1784 has no `unknown_14`: its rows are 20 bytes, and the file is
 
 ## Field Names
 
-The `PersonalMonsterPosition_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `Index`,
-`SpawnPosition` (three numbers) and `SpawnDistance`. Its 47 rows match the
-client 1784 file on all 47 indexes for the position (to 0.01) and the
-distance. On client 3474, 37 of those 47 points are unchanged, 10 moved
-(indexes `5`, `7`, `8`, `9`, `12`, `14`, `15`, `16`, `17` and `40`) and
-index `48` is new. The sheet's developer note on `SpawnDistance` says it
-sets how far from the place the monster spawns. `position_index` is the
-sheet's `Index`, which the server-only `PositionIndex` column of
-`PersonalMonster_Table` names; the 2016 client's debug symbols have no
-personal monster type.
+The `PersonalMonsterPosition_Table` sheet of the version 1784 server
+datasheets has the columns `Index`, `SpawnPosition` (three numbers) and
+`SpawnDistance`. Its 47 rows match the client 1784 file on all 47 indexes
+for the position (to 0.01) and the distance. On client 3474, 37 of those 47
+points are unchanged, 10 moved (indexes `5`, `7`, `8`, `9`, `12`, `14`,
+`15`, `16`, `17` and `40`) and index `48` is new. The sheet's developer note
+on `SpawnDistance` says it sets how far from the place the monster spawns.
+`position_index` is the sheet's `Index`, which the server-only
+`PositionIndex` column of `PersonalMonster_Table` names; the 2016 client's
+debug symbols have no personal monster type.
 
 ## Notes
 

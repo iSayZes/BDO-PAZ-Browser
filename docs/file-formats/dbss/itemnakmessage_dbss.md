@@ -567,14 +567,14 @@ every index row points at the row with its key.
 
 ## Field Names
 
-The `BigNakMessage` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `itemkey`, `mainMsg` and `subMsg`, and its 8
-rows match the 8 rows of client 1784 on all three columns. Client 3474 has
-the same 8 items and 3 more (`53803`, `59418`, `65299`), and new keys in
-both columns: the 1784 keys `LUA_NAKMESSAGE_LUXURYFIND_MAIN`, `_MAIN2` and
-`_MAIN3` (three wordings of the adventurer's title) and the shared
-`LUA_NAKMESSAGE_LUXURYFIND_SUB` became one `NAKMESSAGE_LUXURYFIND_MAIN` and
-one `NAKMESSAGE_LUXURYFIND_SUB_NN` per item. The developer workbook
+The `BigNakMessage` sheet of the version 1784 server datasheets has the
+columns `itemkey`, `mainMsg` and `subMsg`, and its 8 rows match the 8 rows
+of client 1784 on all three columns. Client 3474 has the same 8 items and 3
+more (`53803`, `59418`, `65299`), and new keys in both columns: the 1784
+keys `LUA_NAKMESSAGE_LUXURYFIND_MAIN`, `_MAIN2` and `_MAIN3` (three wordings
+of the adventurer's title) and the shared `LUA_NAKMESSAGE_LUXURYFIND_SUB`
+became one `NAKMESSAGE_LUXURYFIND_MAIN` and one
+`NAKMESSAGE_LUXURYFIND_SUB_NN` per item. The developer workbook
 (`datasheet_bignakmessage.xlsm`) adds the note column `#itemname` with the
 Korean item name. The field names here add `_key`, since the values are
 string keys.

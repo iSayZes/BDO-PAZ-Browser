@@ -593,9 +593,9 @@ A row does not store its class. The offset file names it, and its
 
 ## Field Names
 
-The names follow the `InstanceDungeonPcStat` sheet of a private server on
-client 1784. Its 18 stat columns equal the file on all 32 rows. A prefix
-gives the attack type, `D` melee, `R` ranged and `M` magic.
+The names follow the `InstanceDungeonPcStat` sheet of the version 1784
+server datasheets. Its 18 stat columns equal the file on all 32 rows. A
+prefix gives the attack type, `D` melee, `R` ranged and `M` magic.
 
 | Field | Column |
 | ----- | ------ |

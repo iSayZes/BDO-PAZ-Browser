@@ -643,19 +643,17 @@ bartering".
 
 ## Field Names
 
-The Special Pass is newer than client 1784: the file is not in its archives
-and no sheet of a private server's `DataSheets.bexcel` on that client
-covers it. The names follow the getters of
-`panel_event_specialpass_all_1.luac` (client 3482); the free item is the
-`isPass` `false` slot because every step's second item is the better one
-(Black Friday Box I and II, a 7-day Value Pack and a Classic Outfit Box).
-The three times are named by the texts the row indexes: the period text
-holds the dates of `start_time` and `end_time`, and every description
-ends with the pass sale period, whose last day is `sale_end_time` on all
-31 rows. Pass 5 starts at 2023-08-22 21:01 UTC, the evening before its
-text's 23 August; pass 16 ends a week after its text's 27 November 2025.
-`texture_indices` follows `ToClient_GetSpecialPassTextureID(passKey,
-textureType)` in
+The Special Pass is newer than client 1784: the file is not in its archives and
+no sheet of the version 1784 server datasheets covers it. The names follow the
+getters of `panel_event_specialpass_all_1.luac` (client 3482); the free item is
+the `isPass` `false` slot because every step's second item is the better one
+(Black Friday Box I and II, a 7-day Value Pack and a Classic Outfit Box). The
+three times are named by the texts the row indexes: the period text holds the
+dates of `start_time` and `end_time`, and every description ends with the pass
+sale period, whose last day is `sale_end_time` on all 31 rows. Pass 5 starts at
+2023-08-22 21:01 UTC, the evening before its text's 23 August; pass 16 ends a
+week after its text's 27 November 2025. `texture_indices` follows
+`ToClient_GetSpecialPassTextureID(passKey, textureType)` in
 [`panel_event_specialpass_all_1.luac`](../lua/panel_event_specialpass_all_1_luac.md)
 (client 3537); see Textures.
 

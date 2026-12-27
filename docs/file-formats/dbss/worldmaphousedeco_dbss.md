@@ -572,6 +572,6 @@ here, and `data_size` counts the key.
 ## Field Names
 
 The names are those of the `.bss` form. The `WorlmapHouse_Table` sheet (sic)
-of a private server's `DataSheets.bexcel` on client 1784 has the columns
-`CharacterKey`, `ObjectChangeLevel` and `WorldMapObjectFile`, and all five
-rows of the client 1784 file equal it.
+of the version 1784 server datasheets has the columns `CharacterKey`,
+`ObjectChangeLevel` and `WorldMapObjectFile`, and all five rows of the
+client 1784 file equal it.

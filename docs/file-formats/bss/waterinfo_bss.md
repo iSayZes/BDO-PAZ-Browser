@@ -6,7 +6,7 @@ The water kinds of the server's water bitmap. A PABR list of colours; each
 row is one colour key of the bitmap, a copy of it and a drop ID. Only
 clients 435 to 504 fill the copy and the drop ID, later files have `0` in
 both. On client 3482 it holds four
-colours, one per water kind of the client 1784 sheet notes: sea,
+colours, one per water kind of the version 1784 server sheet notes: sea,
 freshwater, murky water and clean water.
 [`undergroundinfo.bss`](undergroundinfo_bss.md) has the same layout for
 the underground bitmap.
@@ -568,10 +568,10 @@ Layout 2 rows.
 ## Colours
 
 `color_key` read as `rrggbb`, in file order, with the note of the
-`Water_Table` sheet in a private server's `datasheet_regiondatatable.xlsm`
-on client 1784 and its `DropID`. Clients 1784 and 3482 hold the same four
-colours in this order, and so do clients 435 and 504, with these drop
-IDs in their rows (see Notes).
+`Water_Table` sheet in the version 1784 server workbook
+`datasheet_regiondatatable.xlsm` and its `DropID`. Clients 1784 and 3482
+hold the same four colours in this order, and so do clients 435 and 504,
+with these drop IDs in their rows (see Notes).
 
 | `color_key` | Sheet note           | `DropID` on the sheet |
 | ----------- | -------------------- | --------------------- |
@@ -582,18 +582,18 @@ IDs in their rows (see Notes).
 
 ## Field Names
 
-The `Water_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `R`, `G`, `B` and `DropID` and four rows.
-All 4 of 4 file colours on clients 1784 and 3482 are sheet rows. The 2016 `gc::WaterInfoManager` holds
-`gc::BitmapDropInfo` rows in a map keyed by colour; a
-`gc::BitmapDropInfo` is `_colorKey`, a `pa::Color` of the bytes `b`, `g`,
-`r` and `a`, followed by a u16 `_dropItemKey`. The first field takes that
-member's name. Each row is that map written out, the colour as the key and
-the `gc::BitmapDropInfo` after it. On clients 435 and 504 `color_key_dup`
-equals `color_key` and `drop_id` the sheet's `DropID` on 4 of 4 rows. The game
-code of client 1784 still writes both fields, and its sheet has the drop IDs,
-so the shipped files were written without them. The `Water_Table` of a private server on client 519 has
-the same four colours and drop IDs.
+The `Water_Table` sheet of the version 1784 server datasheets has the columns
+`R`, `G`, `B` and `DropID` and four rows. All 4 of 4 file colours on clients
+1784 and 3482 are sheet rows. The 2016 `gc::WaterInfoManager` holds
+`gc::BitmapDropInfo` rows in a map keyed by colour; a `gc::BitmapDropInfo` is
+`_colorKey`, a `pa::Color` of the bytes `b`, `g`, `r` and `a`, followed by a u16
+`_dropItemKey`. The first field takes that member's name. Each row is that map
+written out, the colour as the key and the `gc::BitmapDropInfo` after it. On
+clients 435 and 504 `color_key_dup` equals `color_key` and `drop_id` the sheet's
+`DropID` on 4 of 4 rows. The game code of client 1784 still writes both fields,
+and its sheet has the drop IDs, so the shipped files were written without them.
+The `Water_Table` of the version 519 server emulator has the same four colours
+and drop IDs.
 
 ## Notes
 

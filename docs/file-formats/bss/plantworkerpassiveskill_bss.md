@@ -649,14 +649,13 @@ The Skill Record holds no effect fields.
 
 ## Field Names
 
-The `PlantWorkerPassiveSkill_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has `BuffType0` to `BuffType2`, each with
-`BuffValue0` to `BuffValue2` (`Type0_BuffValue0` and so on). `BuffType0` to
-`BuffType2` equal the three type fields on 71 of 71 skills, where an empty cell
-is `7` in the file. The three values equal `effect_target`, `effect_value_a`
-and `effect_value_b` on 71 of 71. Skill `1012` is the only one with a
-`BuffType1`: values `0`, `2000000` and `1`. I also checked the columns in the
-game code of client 1784.
+The `PlantWorkerPassiveSkill_Table` sheet of the version 1784 server datasheets
+has `BuffType0` to `BuffType2`, each with `BuffValue0` to `BuffValue2`
+(`Type0_BuffValue0` and so on). `BuffType0` to `BuffType2` equal the three type
+fields on 71 of 71 skills, where an empty cell is `7` in the file. The three
+values equal `effect_target`, `effect_value_a` and `effect_value_b` on 71
+of 71. Skill `1012` is the only one with a `BuffType1`: values `0`, `2000000` and
+`1`. I also checked the columns in the game code of client 1784.
 
 ## Effect Types
 
@@ -766,7 +765,7 @@ Extra-work effects. `effect_target` identifies the production category and `effe
 - Observed file size is `13,090` bytes (2026-09-27 client: `13,294`).
 - The 2026-09-27 client retunes the Thrifty skills: `effect_target` `50000`/`70000`/`100000` became `7000`/`10000`/`15000` for C/B/A, both effect values `100000` became `1000000`, and Thrifty C now reads "0.7% Chance to Fully Refund One Material, Selected with Equal Probability". The tables above show the pre-2026-09-27 values.
 - BDO Codex lists every worker skill with Level `Naive` and Class `Warrior`. These look like the defaults for zero values (class `0` is Warrior), not data: no field in this record varies that way, and `unknown_14` and `unknown_third_effect_00` are `0` on every skill.
-- `acquisition_weight` is most likely the weight for rolling the skill when a worker learns one, but the private server sheet on client 1784 calls the same numbers `Skill_Price` (equal on 71 of 71 skills). The game does not show the value, so it cannot be checked in game.
+- `acquisition_weight` is most likely the weight for rolling the skill when a worker learns one, but the version 1784 server sheet calls the same numbers `Skill_Price` (equal on 71 of 71 skills). The game does not show the value, so it cannot be checked in game.
 - The string table starts at `0xFD8`; the EOF trailer repeats this offset as `string_table_start`.
 - The string table contains `174` entries: names, icon paths, and descriptions in one shared pool.
 - Icon paths are UTF-16LE strings under `/New_UI_Common_forLua/Skill/WorkerSkill/`.

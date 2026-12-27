@@ -617,13 +617,12 @@ animations `6`, `10`, `12`, `15` and `16` (`Loading1`, `LoadingMouse1`).
 
 ## Field Names
 
-The names are the `AnimationNo`, `DeviceType`, `Asus`, `Razer` and
-`RealRGB` columns of the `Leddevice` sheet of a private server's
-`DataSheets.bexcel` on client 1784; the file stores `DeviceType` before
-`AnimationNo`. All 80 of the sheet's rows match the file on all five
-columns, keyed by animation and device type (an empty cell is the empty
-string or `-1`). The client 1784 and client 3482 files are the same
-3,028 bytes.
+The names are the `AnimationNo`, `DeviceType`, `Asus`, `Razer` and `RealRGB`
+columns of the `Leddevice` sheet of the version 1784 server datasheets; the
+file stores `DeviceType` before `AnimationNo`. All 80 of the sheet's rows
+match the file on all five columns, keyed by animation and device type (an
+empty cell is the empty string or `-1`). The client 1784 and client 3482
+files are the same 3,028 bytes.
 
 The client Lua of client 3482 calls `ToClient_StartLedDeviceAnimation(12)`
 on a Kzarka or Nuberu boss notice (`noticealert.lua`) and

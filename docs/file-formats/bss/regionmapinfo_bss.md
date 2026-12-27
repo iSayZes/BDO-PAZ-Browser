@@ -618,12 +618,12 @@ The village siege maps share one value, and it moved between clients:
 
 ## Field Names
 
-The row is the `RegionMap_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (10 rows, developer workbook
-`datasheet_regiondatatable.xlsm`). The `regionmapinfo.bss` of the client
-1784 test client is byte for byte the private server's build of that sheet:
-7 rows, the sheet without keys 2 (`FishingMap.bmp`), 3 (`WaterMap.bmp`) and
-6 (`Undergroundmap.bmp`). Over the 7 shared keys:
+The row is the `RegionMap_Table` sheet of the version 1784 server datasheets
+(10 rows, developer workbook `datasheet_regiondatatable.xlsm`). The
+`regionmapinfo.bss` of the client 1784 test client is byte for byte a
+private server's build of that sheet: 7 rows, the sheet without keys 2
+(`FishingMap.bmp`), 3 (`WaterMap.bmp`) and 6 (`Undergroundmap.bmp`). Over
+the 7 shared keys:
 
 | Field                      | Sheet column                     | Match                       |
 | -------------------------- | -------------------------------- | --------------------------- |
@@ -652,8 +652,8 @@ the key and the rectangle. `map_type` takes its name from
   every file with that name. No row on any client read uses `*`.
 - The 2016 client has a map class for each named type (`RegionMapInfo`,
   `FishingMapInfo`, `WaterMapInfo`, `SiegeMapInfo`, `VillageSiegeMapInfo`,
-  `UndergroundMapInfo`). The server build of a private server on client 1784
-  adds `AudioMapInfo`, `GreatSeaMapInfo` and `HorseRaceMapInfo`.
+  `UndergroundMapInfo`). The version 1784 server code adds `AudioMapInfo`,
+  `GreatSeaMapInfo` and `HorseRaceMapInfo`.
 - Client 2107 also has six `_Morning` maps keyed `10000` plus the key of the
   map they copy (`10000` `RegionMap_Morning.bmp` to `10009`
   `VillageSiegemap_New_Morning.bmp`), each with the `map_type` of that map.

@@ -539,13 +539,13 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `InstanceRanking` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has one row per `PA_GAME_SERVICE_TYPE` and the columns
-`instanceFieldType_0` to `instanceFieldType_23`; each cell is a list of
-`RankingIdx` values of the `InstanceRankingManage` sheet. The file of the
-NA/EU client 1784 holds the cells of the `NA_REAL` row (service type
-`12`): `instanceFieldType_11` is `7` there and in the file. The row key is
-the `N` of the column name, so it is named `instance_field_type`.
+The `InstanceRanking` sheet of the version 1784 server datasheets has one
+row per `PA_GAME_SERVICE_TYPE` and the columns `instanceFieldType_0` to
+`instanceFieldType_23`; each cell is a list of `RankingIdx` values of the
+`InstanceRankingManage` sheet. The file of the NA/EU client 1784 holds the
+cells of the `NA_REAL` row (service type `12`): `instanceFieldType_11` is
+`7` there and in the file. The row key is the `N` of the column name, so it
+is named `instance_field_type`.
 
 ## Notes
 

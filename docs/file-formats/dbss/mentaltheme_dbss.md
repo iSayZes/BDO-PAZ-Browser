@@ -614,7 +614,7 @@ A payload ends with `child_ids`, without `text_no`. The File Layout is the one o
 
 The 2016 client's debug symbols (`BlackDesert64.pdb`) list the members of `gc::MentalThemeStaticStatus` in this order: `_key`, `_name`, `_parentKey`, `short _increaseMaxWp`, `int _wpNeedCount`, `short _increaseMaxWp2`, `int _wpNeedCount2`, `bool _isCopyRight`, `gc::ItemEnchantKey _itemKey`, then the child theme list `_childs`, `_parent` and the card list `_childCards`. The struct has no member for `text_no`.
 
-The `Theme_Table` sheet of a private server on client 1784 has the columns `Theme`, `Name`, `Parent`, `IncreaseWP`, `NeedCount`, `IncreaseWP2`, `NeedCount2`, `BookCase`, `isCopyRightAble` and `IsDevelopingContents`. I checked in the game code of client 1784 that it reads the file in the order below, and which member each column fills:
+The `Theme_Table` sheet of the version 1784 server datasheets has the columns `Theme`, `Name`, `Parent`, `IncreaseWP`, `NeedCount`, `IncreaseWP2`, `NeedCount2`, `BookCase`, `isCopyRightAble` and `IsDevelopingContents`. I checked in the game code of client 1784 that it reads the file in the order below, and which member each column fills:
 
 | Field                     | Sheet column      | Member (2016)     | Read from the file | Matches on client 1784 |
 | ------------------------- | ----------------- | ----------------- | ------------------ | ---------------------- |
@@ -633,7 +633,7 @@ The `Theme_Table` sheet of a private server on client 1784 has the columns `Them
 
 `text_no` has no column: the build leaves it `0`, and the client looks the theme name up in row `text_no` when it is set.
 
-The match counts compare the official client 1784 `mentaltheme.dbss` (701 themes, all in the sheet) with the sheet. The one miss is Upper Class of Heidel (`111`), where the sheet holds `201`, `1` and `202` against the client's `1`, `6` and `2`, a private-server edit.
+The match counts compare the official client 1784 `mentaltheme.dbss` (701 themes, all in the sheet) with the sheet. The one miss is Upper Class of Heidel (`111`), where the sheet holds `201`, `1` and `202` against the client's `1`, `6` and `2`, a private server edit.
 
 The `isCopyRightAble` column carries the comment "0: Book compilation is impossible (no rating) / 1: It is possible to compile books (levels are created)". The comment on `IsDevelopingContents` asks for `1` on knowledge that is in development and must not be public. The loader reads that column only to skip a row set to `1` unless a server option byte is set; no member and no file byte holds it.
 

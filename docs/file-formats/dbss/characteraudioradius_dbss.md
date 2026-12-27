@@ -577,7 +577,7 @@ Client 3561 widened `character_key`, a character key, to a u32.
 
 ## Field Names
 
-The names come from the `Monster_SoundRadius` sheet of a private server's `DataSheets.bexcel` on client 1784, columns `CharacterKey` and `SoundRadius`. The sheet's third column, `ContentsGroupKey`, is not in the file. Of the sheet's 12 rows, 11 are in the client 3474 file and all 11 match `sound_radius`. The 12th, Lekrashan `29779` (`8,000`, contents group `705`), is missing from both the client 1784 and the client 3474 file.
+The names come from the `Monster_SoundRadius` sheet of the version 1784 server datasheets, columns `CharacterKey` and `SoundRadius`. The sheet's third column, `ContentsGroupKey`, is not in the file. Of the sheet's 12 rows, 11 are in the client 3474 file and all 11 match `sound_radius`. The 12th, Lekrashan `29779` (`8,000`, contents group `705`), is missing from both the client 1784 and the client 3474 file.
 
 ## Notes
 

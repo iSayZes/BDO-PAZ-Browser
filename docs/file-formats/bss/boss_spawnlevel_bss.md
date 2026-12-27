@@ -619,11 +619,11 @@ The entry has no character. Only the Entry differs from Layout 2.
 ## Field Names
 
 `skill_key` and `spawn_character_id` follow `BossSpawnSkillKey` and
-`BossSpawnCharacterKey` of the `BossSpawn_Level` sheet of a private server's
-`DataSheets.bexcel` on client 1784. All 16 entries of the client 1784 file
-match the sheet on both, and the game code of client 1784 reads them the same
-way. `skilltype.dbss` names the skills after their entries: 65304 is
-`[길드 토벌] 거대 진흙 괴물 소형` (Guild Subjugation, Giant Mudster, small).
+`BossSpawnCharacterKey` of the `BossSpawn_Level` sheet of the version 1784
+server datasheets. All 16 entries of the client 1784 file match the sheet on
+both, and the game code of client 1784 reads them the same way.
+`skilltype.dbss` names the skills after their entries: 65304 is `[길드 토벌] 거대
+진흙 괴물 소형` (Guild Subjugation, Giant Mudster, small).
 
 `character_id` came with client 3412. Up to client 3402 `spawn_character_id` is
 the boss, so the handler takes the boss name from it there.

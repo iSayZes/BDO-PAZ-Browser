@@ -527,10 +527,10 @@ The fields fill the 48-byte file exactly.
 
 ## Field Names
 
-No reference source has the file: it first appears on client 3186 (absent
-on client 3177), and a private server's `DataSheets.bexcel` on client 1784
-has no sheet with `Olvia` or `Academy` in its name. The names come from the
-client Lua and LOC of client 3474:
+No reference source has the file: it first appears on client 3186 (absent on
+client 3177), and the version 1784 server datasheets have no sheet with
+`Olvia` or `Academy` in its name. The names come from the client Lua and LOC
+of client 3474:
 
 - `season_no`: the Lua reads `ToClient_GetOlviaAcademyCurrentSeasonNo()`
   into `seasonNo` for the invitation letter (`LUA_OLVIAACADEMY_INVITATION_MESSAGE`,

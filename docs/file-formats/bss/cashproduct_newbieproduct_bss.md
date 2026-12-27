@@ -544,9 +544,8 @@ name and the `cashproduct.dbss` match name the field, not a source sheet.
 
 - Raw bytes on client 3474:
   `50 41 42 52 AD 8C 01 00 00 00 00 00 08 00 00 00 00 00 00 00`.
-- The file is not in the client 1784 archive, and no sheet of a private
-  server's `DataSheets.bexcel` on client 1784 has `Newbie` in a sheet or
-  column name.
+- The file is not in the client 1784 archive, and no sheet of the version
+  1784 server datasheets has `Newbie` in a sheet or column name.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews this
   file with the shared layout table in `_bss/pabr_values/tables.py`.
 

@@ -802,8 +802,7 @@ The file holds only the upgrades.
 
 ## Field Names
 
-The names come from three sheets of a private server's `DataSheets.bexcel` on
-client 1784.
+The names come from three sheets of the version 1784 server datasheets.
 
 | Sheet          | Part          | Check                                                                                                                                                     |
 | -------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |

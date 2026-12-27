@@ -548,13 +548,12 @@ The title text is the LOC type 37 entry of the key's GAME sheet hash
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. `score` follows the file
-name (kill name score tag) and the scoreboard's
-`getRoseWarPersonalScore()`; `title_key_ref` points at the
-`LUA_ROSEWAR_CHARTITLE_*` keys, which no client Lua file reads, so the
-client code reads them from this table. `color` holds four ARGB values with
-full alpha.
+The Rose War is newer than client 1784, so no sheet of the version 1784
+server datasheets covers it. `score` follows the file name (kill name score
+tag) and the scoreboard's `getRoseWarPersonalScore()`; `title_key_ref`
+points at the `LUA_ROSEWAR_CHARTITLE_*` keys, which no client Lua file
+reads, so the client code reads them from this table. `color` holds four
+ARGB values with full alpha.
 
 ## Notes
 

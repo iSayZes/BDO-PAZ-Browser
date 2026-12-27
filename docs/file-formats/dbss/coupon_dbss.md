@@ -573,12 +573,12 @@ The index rows are in another order than the file; on clients 1784 and
 
 ## Field Names
 
-The `Coupon_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `CouponKey`, `Name`, `ExpirationDate`,
-`DisCountRate`, `MaxDiscountPearl`, `MinProductPearl`, `DiscountPearl`,
-`Categorys`, `CouponCategory_Main`, `CouponCategory_Middle`,
-`CouponCategory_Small` and `IconPath`, 65 rows. An empty cell compares as
-`0`, an empty category as `65535`.
+The `Coupon_Table` sheet of the version 1784 server datasheets has the
+columns `CouponKey`, `Name`, `ExpirationDate`, `DisCountRate`,
+`MaxDiscountPearl`, `MinProductPearl`, `DiscountPearl`, `Categorys`,
+`CouponCategory_Main`, `CouponCategory_Middle`, `CouponCategory_Small` and
+`IconPath`, 65 rows. An empty cell compares as `0`, an empty category as
+`65535`.
 
 | Field              | Column                  | Same value (client 1784) | Same value (client 3482) |
 | ------------------ | ----------------------- | ------------------------ | ------------------------ |

@@ -562,16 +562,15 @@ for trade seals."). No LOC type holds an English copy.
 
 ## Field Names
 
-The names follow the `VehicleTrainingSkill_Item_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784, also in that server's
-`datasheet_vehicleskill.xlsm`: columns `ItemKey`, `SkillKey`, `Experience`
-and `Desc`, 13 rows. The 9 file rows match 9 sheet rows on all four
-columns by `ItemKey` (clients 1784 and 3482); the 4 sheet rows the file
-leaves out are the QA items `50811` to `50814` (`Desc` `QA아이템은 명령어로
-획득 할 수 있습니다.`, Experience `30000`). The server dump of the same
-build reads `SkillKey` as an int, `Experience` through its 32-bit reader
-and `Desc` as a wide string. The sheet's `#비고` note columns are not
-compiled.
+The names follow the `VehicleTrainingSkill_Item_Table` sheet of the version
+1784 server datasheets, also in that server's `datasheet_vehicleskill.xlsm`:
+columns `ItemKey`, `SkillKey`, `Experience` and `Desc`, 13 rows. The 9 file
+rows match 9 sheet rows on all four columns by `ItemKey` (clients 1784 and
+3482); the 4 sheet rows the file leaves out are the QA items `50811` to
+`50814` (`Desc` `QA아이템은 명령어로 획득 할 수 있습니다.`, Experience `30000`). The version
+1784 server code of the same build reads `SkillKey` as an int, `Experience`
+through its 32-bit reader and `Desc` as a wide string. The sheet's `#비고`
+note columns are not compiled.
 
 ## Notes
 

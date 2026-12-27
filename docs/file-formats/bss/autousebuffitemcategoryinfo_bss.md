@@ -557,11 +557,10 @@ The Korean name and the LOC text of category `3` both end in a space.
 
 ## Field Names
 
-Client 1784 has no `autousebuffitemcategoryinfo.bss`, and no sheet of a
-private server's `DataSheets.bexcel` on client 1784 holds these rows. The
-names follow the client 3482 Lua getters
-`ToClient_getAutoUseBuffItemCategoryKey` and `getCategoryName`, and
-`category_key` is the name
+Client 1784 has no `autousebuffitemcategoryinfo.bss`, and no sheet of the
+version 1784 server datasheets holds these rows. The names follow the client
+3482 Lua getters `ToClient_getAutoUseBuffItemCategoryKey` and
+`getCategoryName`, and `category_key` is the name
 [`buffitemautousestaticstatus.bss`](buffitemautousestaticstatus_bss.md)
 gives the same key.
 

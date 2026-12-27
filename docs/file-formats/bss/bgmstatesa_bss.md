@@ -578,9 +578,9 @@ game condition.
 ## Field Names
 
 The names are the `Index`, `BankName`, `EventName`, `MusicIndex` and
-`GameCondition` columns of the `BgmStateSA_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784. The client 1784 file holds
-the sheet's 7 rows and all 7 match it on these five columns.
+`GameCondition` columns of the `BgmStateSA_Table` sheet of the version 1784
+server datasheets. The client 1784 file holds the sheet's 7 rows and all 7
+match it on these five columns.
 
 On client 3482 rows `1` to `7` match the sheet on `Index`, `EventName`
 and `GameCondition` (7 of 7); `bank_name_ref` and `music_index` are gone,

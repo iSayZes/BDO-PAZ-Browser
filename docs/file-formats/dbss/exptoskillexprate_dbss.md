@@ -552,16 +552,16 @@ index row points at the row with its key.
 
 ## Field Names
 
-The 2016 client's debug symbols have `gc::ExpToSkillExpRateStaticStatus`
-as `_level` and `_expToSkillExpRate` (8 bytes): the part of the row the
-offset index points at. The `ExpToSkillExpRate_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784 has the columns `Level` and
-`ExpToSkillExpRate`; its 100 rows match the file on all 100 levels and
-both values, on client 1784 and on client 3474. In the `.xlsm` copy of the
-sheet (`datasheet_pcdatatable.xlsm`) the column is `%ExpToSkillExpRate`,
-server-only, which the client build writes as `0`; the sheet's values are
-`0` as well. Its note columns `#필요 스킬 포인트` (skill points needed) and
-`#필요 PC 경험치` (character EXP needed) are not compiled.
+The 2016 client's debug symbols have `gc::ExpToSkillExpRateStaticStatus` as
+`_level` and `_expToSkillExpRate` (8 bytes): the part of the row the offset
+index points at. The `ExpToSkillExpRate_Table` sheet of the version 1784
+server datasheets has the columns `Level` and `ExpToSkillExpRate`; its 100
+rows match the file on all 100 levels and both values, on client 1784 and on
+client 3474. In the `.xlsm` copy of the sheet (`datasheet_pcdatatable.xlsm`)
+the column is `%ExpToSkillExpRate`, server-only, which the client build
+writes as `0`; the sheet's values are `0` as well. Its note columns `#필요 스킬
+포인트` (skill points needed) and `#필요 PC 경험치` (character EXP needed) are not
+compiled.
 
 ## Notes
 

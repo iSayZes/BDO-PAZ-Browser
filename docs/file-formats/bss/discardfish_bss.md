@@ -555,13 +555,12 @@ client shows for each level (`PaGlobalFunc_Util_CraftLevelReplace`):
 
 ## Field Names
 
-The names follow the `DiscardFish` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`DataSheet_Encyclopedia.xlsm`: columns `Index`, `FishingLevel` and
-`Grade`, 4 rows. All 4 rows match the client 1784 and client 3482 files
-value for value (the files are the same 56 bytes). The server dump of the
-same build names the table `DiscardFishStaticStatus` and its loader
-`loadDiscardFishInfo`.
+The names follow the `DiscardFish` sheet of the version 1784 server
+datasheets, also in that server's `DataSheet_Encyclopedia.xlsm`: columns
+`Index`, `FishingLevel` and `Grade`, 4 rows. All 4 rows match the client
+1784 and client 3482 files value for value (the files are the same 56
+bytes). The version 1784 server code of the same build names the table
+`DiscardFishStaticStatus` and its loader `loadDiscardFishInfo`.
 
 ## Notes
 

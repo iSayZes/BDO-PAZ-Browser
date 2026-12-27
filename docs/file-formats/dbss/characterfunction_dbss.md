@@ -1941,7 +1941,7 @@ The 9 records with `16` (47022, 46041, 50973, 49525 to 49529, 49548) store the e
 
 ## Field Names
 
-Most names above come from two sources. The 2016 client (build of 2016-01-11) ships with debug symbols: its `gc::CharacterFunctionStaticStatus` starts with `_shopType`, `_tradeGroupType`, `_isSmuggleShop` and `_servantType`, then holds a name, a condition and the slot fields for each function in this order: BuyingFromNpc, SellingToNpc, BuyingFromGuildShopNpc, SellingToGuildShopNpc, Trading, Auction (`_auctionKey`), Mating (`_matingKey`), Inn (`_innKey`), RewardExplore, TrainSkill, Repair, Warehouse, Stable, Transfer, TransferPerson, IntimacyGame (`_isIntimacyGame`, `_isGreet`), Guild, Explore (`_exploreWaypoints`, `_guideWaypoints`), LordMenu, MinorLordMenu (`_minorLordRegionKey`), Extract, TerritoryTrade, TerritorySupply, ItemMarket, Knowledge, SupplyShop, FishSupplyShop and GuildSupplyShop. The server-side `CharacterFunction_Table` of a private server on client 519 has a column for each, and I matched every column against every field over the 1,318 characters it shares with the client file.
+Most names above come from two sources. The 2016 client (build of 2016-01-11) ships with debug symbols: its `gc::CharacterFunctionStaticStatus` starts with `_shopType`, `_tradeGroupType`, `_isSmuggleShop` and `_servantType`, then holds a name, a condition and the slot fields for each function in this order: BuyingFromNpc, SellingToNpc, BuyingFromGuildShopNpc, SellingToGuildShopNpc, Trading, Auction (`_auctionKey`), Mating (`_matingKey`), Inn (`_innKey`), RewardExplore, TrainSkill, Repair, Warehouse, Stable, Transfer, TransferPerson, IntimacyGame (`_isIntimacyGame`, `_isGreet`), Guild, Explore (`_exploreWaypoints`, `_guideWaypoints`), LordMenu, MinorLordMenu (`_minorLordRegionKey`), Extract, TerritoryTrade, TerritorySupply, ItemMarket, Knowledge, SupplyShop, FishSupplyShop and GuildSupplyShop. The server-side `CharacterFunction_Table` of the version 519 server emulator has a column for each, and I matched every column against every field over the 1,318 characters it shares with the client file.
 
 The LOC index of a button is the function's place in that column order: `0` BuyingFromNpc, `2` Trading, `4` BuyingFromGuildShopNpc, `6` Auction, `10` TrainSkill ... `23` TerritorySupply, `27` GuildSupplyShop, `31` NewItemMarket, `32` Employee.
 
@@ -1968,13 +1968,13 @@ Matches on client 3464 (1,318 shared characters):
 
 The `territory_key` fields hold `0xFFFF` where the server column is empty, and `employee_job` holds `2`. `is_smuggle_shop`, `servant_type`, `inn_key` and the slots `reward_explore`, `transport_person`, `minor_lord_menu` and `guild_supply_shop` have no server column with values; they are named from their place in the 2016 member order between matched fields. `servant_type` follows `gc::ServantType` (`0` Vehicle, `1` Ship, `2` Pet), which the stable records bear out (see Function Record). The old `auction` slot fields (`unknown_078` u32, 14 skipped bytes, `unknown_08a` u32, 32 skipped bytes) were the auction key and the empty Mating, Inn and RewardExplore slots read across.
 
-A private server's `CharacterFunction_Table` sheet on client 1784 has the
-2016 functions plus Gift, WeakenEnchant, DiceGame, NewItemMarket, Barter,
-Employee, Edan, SeasonReward, Wanted, IsCrew and Yarr. Its server reads them
-in Layout 6's slot order, Wanted after Repair. The `unknown_*` fields below keep
-their names: their columns match on all 1,458 records of client 1784
-(or are empty there), but have no values to match on the live client, or
-match it on fewer than all shared records.
+The `CharacterFunction_Table` sheet of the version 1784 server datasheets has
+the 2016 functions plus Gift, WeakenEnchant, DiceGame, NewItemMarket, Barter,
+Employee, Edan, SeasonReward, Wanted, IsCrew and Yarr. Its server reads them in
+Layout 6's slot order, Wanted after Repair. The `unknown_*` fields below keep
+their names: their columns match on all 1,458 records of client 1784 (or are
+empty there), but have no values to match on the live client, or match it on
+fewer than all shared records.
 
 | Field                                    | Slot          | `CharacterFunction_Table` column (client 1784)                     | Client 3537 (1,557 shared characters) |
 | ---------------------------------------- | ------------- | ------------------------------------------------------------------ | ------------------------------------- |

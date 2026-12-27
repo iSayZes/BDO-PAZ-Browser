@@ -598,16 +598,15 @@ The row ends after `barter_sub_group`: there is no `barter_category`.
 
 ## Field Names
 
-The row is the `SpecialBarterData` sheet of a private server's
-`DataSheets.bexcel` on client 1784. The client 1784 file holds the 148
-sheet rows in sheet order, and these columns match on all 148:
-`SelectRate`, `GivedItemKey` with `GivedEnchantLevel` (one packed key),
-`GivedMinCount`, `GivedMaxCount`, `TakedItemKey` with `TakedEnchantLevel`,
-`TakedMinCount`, `TakedMaxCount`, `ExchangeMin` and `ExchangeMax`. The
-sheet's `SpecialBarterIndex` (`1` to `148` in row order) is not stored;
-`ContentsGroup` and `TradeEmployeeExp` are not in the file. The Exchange
-field names and the `from` and `to` naming are explained in
-[`bartersubgroup.bss`](bartersubgroup_bss.md#field-names).
+The row is the `SpecialBarterData` sheet of the version 1784 server
+datasheets. The client 1784 file holds the 148 sheet rows in sheet order,
+and these columns match on all 148: `SelectRate`, `GivedItemKey` with
+`GivedEnchantLevel` (one packed key), `GivedMinCount`, `GivedMaxCount`,
+`TakedItemKey` with `TakedEnchantLevel`, `TakedMinCount`, `TakedMaxCount`,
+`ExchangeMin` and `ExchangeMax`. The sheet's `SpecialBarterIndex` (`1` to
+`148` in row order) is not stored; `ContentsGroup` and `TradeEmployeeExp`
+are not in the file. The Exchange field names and the `from` and `to` naming
+are explained in [`bartersubgroup.bss`](bartersubgroup_bss.md#field-names).
 
 The sheet has no column for `barter_region_key`, `barter_sub_group`,
 `barter_category`, `barter_need_point` or `exchange_max_count`. The last two

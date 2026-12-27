@@ -537,12 +537,12 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The file is newer than client 1784: no sheet of a private server's
-`DataSheets.bexcel` on that client and no string of its server dump has
-`Voxel` in the name, and the 2016 client predates it. `skill_key` is named
-by value: both values (`2785345537` and `2785411073`) are row keys of
-`skill.dbss` on client 3474, skills 42501 and 42502 at level 1, and the
-LOC type 10 description of each names an Edania region debuff.
+The file is newer than client 1784: no sheet of the version 1784 server
+datasheets and no string of the version 1784 server code has `Voxel` in the
+name, and the 2016 client predates it. `skill_key` is named by value: both
+values (`2785345537` and `2785411073`) are row keys of `skill.dbss` on
+client 3474, skills 42501 and 42502 at level 1, and the LOC type 10
+description of each names an Edania region debuff.
 
 ## Notes
 

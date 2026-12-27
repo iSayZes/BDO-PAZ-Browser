@@ -669,11 +669,11 @@ from Layout 2.
 
 ## Field Names
 
-The names follow the `FieldBoss_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, columns `CharacterKey`, `Type`, `Rank` and
-`DropGroupKey`. In the game code of client 1784 the loader puts each sheet row
-into the list of its `Type`. All 833 rows of the sheet have `Type` 0, `Rank` 0
-and `DropGroupKey` 0, and so does the one drop group of every file row.
+The names follow the `FieldBoss_Table` sheet of the version 1784 server
+datasheets, columns `CharacterKey`, `Type`, `Rank` and `DropGroupKey`. In the
+game code of client 1784 the loader puts each sheet row into the list of its
+`Type`. All 833 rows of the sheet have `Type` 0, `Rank` 0 and `DropGroupKey`
+0, and so does the one drop group of every file row.
 
 `is_linked` is my name, no source has one. The sheet loader leaves the byte `0`, and
 a later step sets it to `1` once it has found the character and the drop

@@ -553,8 +553,8 @@ to 1261 the values of Layout 2.
 
 ## Field Names
 
-The names are columns of the `InfinityDefenceOption` sheet of a private
-server on client 1784, one row per service type. The file of client 1784
+The names are columns of the `InfinityDefenceOption` sheet of the version
+1784 server datasheets, one row per service type. The file of client 1784
 equals the rows with level 56 and quest `3430, 7`. The sheet's `MinUser`,
 `MaxUser`, `Teleportpos` and `Towerpos` are not in the file. The first four
 fields have the names and order of

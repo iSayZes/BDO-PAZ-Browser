@@ -575,13 +575,13 @@ items of palette type N are the dyes of tab N - 1: type `2` holds the
 
 ## Field Names
 
-The 2016 client's debug symbols have `gc::ItemPaletteStaticStatus` as
-`_key` (a `gc::ItemEnchantKey`), `_paletteType` and `_paletteIndex`, then a
-pointer to the `gc::DyeingPaletteStaticStauts` (sic) it resolves to; the
-file holds the first three. The `DyeingItem_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784 has the columns `ItemKey`,
-`PaletteType` and `PaletteIndex`, and its 1,127 rows match the file on all
-1,127 keys and both values, on client 1784 and on client 3474.
+The 2016 client's debug symbols have `gc::ItemPaletteStaticStatus` as `_key`
+(a `gc::ItemEnchantKey`), `_paletteType` and `_paletteIndex`, then a pointer
+to the `gc::DyeingPaletteStaticStauts` (sic) it resolves to; the file holds
+the first three. The `DyeingItem_Table` sheet of the version 1784 server
+datasheets has the columns `ItemKey`, `PaletteType` and `PaletteIndex`, and
+its 1,127 rows match the file on all 1,127 keys and both values, on client
+1784 and on client 3474.
 
 ## Notes
 

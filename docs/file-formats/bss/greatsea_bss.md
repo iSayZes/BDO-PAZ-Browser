@@ -545,14 +545,14 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `GreatSea_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `R`, `G`, `B`, `X`, `Y`, `Z`,
-`Magnification`, `VehicleType`, `RestrictedAreaState` and `WindImpact` and
-139 rows. Keyed by colour, all 139 rows of the client 1784 file match the
-sheet on every column (139 of 139). `VehicleType` holds the list as text,
-`60,56,46,44,34`. That server's dump names the members `GreatSeaStaticStatus
-x`, `z`, `magnitude`, `WindImpact` and `State` in its check messages; the
-field names follow the sheet columns.
+The `GreatSea_Table` sheet of the version 1784 server datasheets has the
+columns `R`, `G`, `B`, `X`, `Y`, `Z`, `Magnification`, `VehicleType`,
+`RestrictedAreaState` and `WindImpact` and 139 rows. Keyed by colour, all
+139 rows of the client 1784 file match the sheet on every column (139 of
+139). `VehicleType` holds the list as text, `60,56,46,44,34`. The version
+1784 server code names the members `GreatSeaStaticStatus x`, `z`,
+`magnitude`, `WindImpact` and `State` in its check messages; the field names
+follow the sheet columns.
 
 On client 3482 the same 139 colours carry the same values except
 `magnification`: seven rows read `1.25` where the sheet and the client

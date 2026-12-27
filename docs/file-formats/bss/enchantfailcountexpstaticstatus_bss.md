@@ -624,11 +624,11 @@ values directly.
 
 ## Field Names
 
-The server code of a private server on client 1784 loads this table into
+The server code of the version 1784 server code loads this table into
 `EnchantFailCountExpStaticStatusManager` and logs "Insert Fail Stack(%#) ,
 NeedExp(%#)". The `FairyFeed_Range` sheet of the same server's
-`DataSheets.bexcel` has the columns `Stack` and `StackExp`:
-the client 1784 `.dbss` matches it on 251 of 251 rows, both columns.
+`DataSheets.bexcel` has the columns `Stack` and `StackExp`: the client 1784
+`.dbss` matches it on 251 of 251 rows, both columns.
 
 On client 3474 the record key is again a u64 stack, 0 to 399, so it keeps
 the name `stack`. The client 3474 file has no `StackExp` column.

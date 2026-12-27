@@ -583,14 +583,13 @@ The `CS_REAL` entries of group `8` run `23, 5`, `16, 22` and `10, 16` for
 ## Field Names
 
 `service_type` takes its name from the value set: the 26 keys are exactly
-the `ALPHA` / `REAL` pairs of `CppEnums.GameServiceType` (`2` / `3`
-`KOR`, `11` / `12` `NA`, `33` / `34` `CS`, `35` / `36` `ASIA`), and every
-entry repeats its row's key. The file is not in client 1784. The client
-1784 server dump (`Instance_dumpFull.exe`) names the loader
-`loadInstanceFieldLimitEnterTime` and the manager
-`InstanceFieldCommonLimitEnterTimeManager`, but no sheet of a private
-server's `DataSheets.bexcel` on client 1784 holds the table, so no column
-names are known.
+the `ALPHA` / `REAL` pairs of `CppEnums.GameServiceType` (`2` / `3` `KOR`,
+`11` / `12` `NA`, `33` / `34` `CS`, `35` / `36` `ASIA`), and every entry
+repeats its row's key. The file is not in client 1784. The version 1784
+server code names the loader `loadInstanceFieldLimitEnterTime` and the
+manager `InstanceFieldCommonLimitEnterTimeManager`, but no sheet of the
+version 1784 server datasheets holds the table, so no column names are
+known.
 
 ## Notes
 

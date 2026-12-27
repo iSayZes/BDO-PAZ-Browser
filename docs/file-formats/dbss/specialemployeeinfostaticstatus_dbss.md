@@ -647,18 +647,18 @@ A row ends after `employ_fail_word_kr`: client 1280 added `text_no`.
 
 ## Field Names
 
-The `SpecialEmployee_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `Category`, `Type`, `CharacterKey`,
-`ActionIndex`, `EmploySuccessRate`, `NeedItemKey`, `NeedItemCount`,
-`EmploySuccessWord` and `EmployFailWord`. Its three rows match the file on
-all three types and on every column but `ActionIndex`, on client 1784 and
-on client 3474; the file stores the columns in its own order. `Category`
-is `0` on every row of the sheet and the file. `ActionIndex` holds the same
-values as `Type` (`21` to `23`), but the client does not read that column, so
-the field is `Type` (checked in the game code of client 1784). `text_no` has
-no column: the client reads the two lines by it from its language files and
-puts them over the Korean ones. No client Lua names the table, and the 2016
-client's debug symbols have no struct for it.
+The `SpecialEmployee_Table` sheet of the version 1784 server datasheets has
+the columns `Category`, `Type`, `CharacterKey`, `ActionIndex`,
+`EmploySuccessRate`, `NeedItemKey`, `NeedItemCount`, `EmploySuccessWord` and
+`EmployFailWord`. Its three rows match the file on all three types and on
+every column but `ActionIndex`, on client 1784 and on client 3474; the file
+stores the columns in its own order. `Category` is `0` on every row of the
+sheet and the file. `ActionIndex` holds the same values as `Type` (`21` to
+`23`), but the client does not read that column, so the field is `Type`
+(checked in the game code of client 1784). `text_no` has no column: the
+client reads the two lines by it from its language files and puts them over
+the Korean ones. No client Lua names the table, and the 2016 client's debug
+symbols have no struct for it.
 
 ## Notes
 

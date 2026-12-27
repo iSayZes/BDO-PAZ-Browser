@@ -597,11 +597,10 @@ The row is the 2016 `gc::CollectStaticStatus` in member order: `_name`,
 `_collectItemDropKey[3]`, `_actionPoint`, `_spawnDelayTime`,
 `_spawnVariableTime`. The 2016 drop keys are u16, as in Layout 1.
 
-The values match the `Collect_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 by `Index`, the `character_key`: all 606
-sheet keys are rows on both clients. An empty sheet cell in a tool slot is
-tool `15` with drop key `0` on client 1784, and tool `19` with drop key `0`
-on client 3474.
+The values match the `Collect_Table` sheet of the version 1784 server
+datasheets by `Index`, the `character_key`: all 606 sheet keys are rows on
+both clients. An empty sheet cell in a tool slot is tool `15` with drop key
+`0` on client 1784, and tool `19` with drop key `0` on client 3474.
 
 | Field                  | Column                           | Same value (client 1784) | Same value (client 3474) |
 | ---------------------- | -------------------------------- | ------------------------ | ------------------------ |
@@ -680,7 +679,7 @@ is `19` while the Lua lists 16 names.
 - None of the 564 distinct drop keys on client 3474 is a group of
   `itemmaingroup.bss` or a subgroup of `itemsubgroup.dbss`, so the drops
   cannot be resolved from the client. 481 of them are keys of the
-  `ItemMainGroup_Table` sheet of a private server on client 1784, where
+  `ItemMainGroup_Table` sheet of the version 1784 server datasheets, where
   main group `10002` holds subgroup `10002` and three subgroups many
   gathering groups share.
 - The tool slot fill follows the gathering kind: logging rows hold Axe and
@@ -697,4 +696,4 @@ is `19` while the Lua lists 16 names.
 
 `unknown_name_22` is 12 bytes that Layout 1 does not have, `0` on every row
 of client 3474. The 2016 struct has nothing between `_collectItemDropKey`
-and `_actionPoint`, and the client 1784 sheet has no column for it.
+and `_actionPoint`, and the version 1784 server sheet has no column for it.

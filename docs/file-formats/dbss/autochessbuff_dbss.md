@@ -550,8 +550,8 @@ Read by `parse_bare_u32_offset_rows()` in `_common/pabr_offset.py`.
 
 ## Field Names
 
-The names are the columns of the `SetEffectOption` sheet of a private server
-on client 1784. All 3 rows equal the sheet in every column. The sheet has
+The names are the columns of the `SetEffectOption` sheet of the version 1784
+server datasheets. All 3 rows equal the sheet in every column. The sheet has
 `SkillNo` before `Condition` and `Desc`.
 
 ## Notes

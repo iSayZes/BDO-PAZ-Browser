@@ -590,9 +590,8 @@ there the rows show without a name.
   one or two skills.
 - A list may repeat a skill: class type `21` lists `3183` twice in both
   files (client 3482).
-- Neither file is in client 1784, and no sheet of a private server's
-  `DataSheets.bexcel` on that client named for sequences, cutscenes or
-  tutorials holds skill lists.
+- Neither file is in client 1784, and no sheet of the version 1784 server
+  datasheets named for sequences, cutscenes or tutorials holds skill lists.
 - The client Lua has a skill command panel for each kind:
   `panel_sequence_skillcommandguide.luac` calls
   `ToClient_RequestCommandListForSequence()` and

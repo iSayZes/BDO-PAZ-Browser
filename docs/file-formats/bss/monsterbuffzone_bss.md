@@ -538,10 +538,9 @@ The rows run `0x004` down to `0x000`, then `0x104` down to `0x100`.
 
 ## Notes
 
-- The file is not in client 1784, and no sheet of a private server's
-  `DataSheets.bexcel` on client 1784 or member of the 2016 client's debug
-  symbols holds it. The client 1784 server dump has no monster buff zone
-  text either.
+- The file is not in client 1784, and no sheet of the version 1784 server
+  datasheets or member of the 2016 client's debug symbols holds it. The
+  version 1784 server code has no monster buff zone text either.
 - The two key bytes repeat as the last two bytes of the row, in the order
   second byte, first byte.
 

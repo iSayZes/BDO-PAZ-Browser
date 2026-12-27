@@ -763,9 +763,9 @@ LOC type 107 names keys 1 to 9 (`Quest/`, `PvE`, `Gathering`, `Farming/`, `Hunti
 
 `base_rewards` and `clear_counts` are the columns `BaseReward_0` to
 `BaseReward_4` and `ClearCount_0` to `ClearCount_4` of the
-`GrowthPass_UI_Category` sheet of a private server's `DataSheets.bexcel` on
-client 1784. The name, the icon, the items with their counts and the clear
-counts equal the file on all 8 records. `quest_chain_id` is the sheet's
+`GrowthPass_UI_Category` sheet of the version 1784 server datasheets. The
+name, the icon, the items with their counts and the clear counts equal the
+file on all 8 records. `quest_chain_id` is the sheet's
 `Category_UseQuestGroup` cut to a u16: `70000` to `70007` in the sheet, `4464`
 to `4471` in the file. `reward_sell_price` equals the rule in Reward Group
 Value on all 8 records of client 1784.

@@ -773,7 +773,7 @@ LOC type 21 has a name and a description for all 47 class types on client 3464, 
 
 ## Field Names
 
-The 2016 client (build of 2016-01-11) ships with debug symbols, and its `gc::PcGrowthStaticStatus` lists `_key`, `_characterKey`, `_backgroundCharacterKey`, `_alteregoCharacterKey`, `_workerCharacterKey`, `_parentKey`, `_defaultItemListKey`, `_startPosition`, three endurance decrease rates, `_fieldNo`, `_combatResourceType`, `_baseExploreNode`, `_name`, `_desc`, `_classMovie`, `_isWoman`, `_resourceSaveEffect[4]`, `_comboColor`, `_mainAttackType` and three default weapon keys in this order, the order this record stores them in. The server-side `PC_Set_Table` of a private server on client 519 has a column for each; I matched them over the 32 class types it shares with client 3464. Several classes have been reworked since, so the matches are partial but each one is the best column for its field:
+The 2016 client (build of 2016-01-11) ships with debug symbols, and its `gc::PcGrowthStaticStatus` lists `_key`, `_characterKey`, `_backgroundCharacterKey`, `_alteregoCharacterKey`, `_workerCharacterKey`, `_parentKey`, `_defaultItemListKey`, `_startPosition`, three endurance decrease rates, `_fieldNo`, `_combatResourceType`, `_baseExploreNode`, `_name`, `_desc`, `_classMovie`, `_isWoman`, `_resourceSaveEffect[4]`, `_comboColor`, `_mainAttackType` and three default weapon keys in this order, the order this record stores them in. The server-side `PC_Set_Table` of the version 519 server emulator has a column for each; I matched them over the 32 class types it shares with client 3464. Several classes have been reworked since, so the matches are partial but each one is the best column for its field:
 
 | Field                    | `PC_Set_Table` column  | Matching (of 32) |
 | ------------------------ | ---------------------- | ---------------: |
@@ -787,7 +787,7 @@ The 2016 client (build of 2016-01-11) ships with debug symbols, and its `gc::PcG
 | combat_type              | `MainAttackType`       | 22               |
 | class_weapons            | `DefaultVisibleWeapon`, `DefaultVisibleSubWeapon`, `DefaultVisibleAwakenWeapon` | 21 |
 
-The `PC_Set_Table` sheet of a private server on client 1784 holds the
+The `PC_Set_Table` sheet of the version 1784 server datasheets holds the
 columns of the official client 1784 file in record order. Matched over all
 82 class types of that file:
 

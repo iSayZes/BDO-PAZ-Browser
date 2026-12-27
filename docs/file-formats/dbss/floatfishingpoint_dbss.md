@@ -596,14 +596,14 @@ the row with its key.
 
 ## Field Names
 
-The `FloatFishingPoint_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `PointKey`, `PointSize`, `StartPositionX`,
-`StartPositionY`, `StartPositionZ`, `EndPositionX`, `EndPositionZ`,
-`FishingGroupKey`, `SpawnRate`, `SpawnCharacterKey`, `SpawnActionIndex` and
-`ContentsGroupKey`, in the order of the named fields above. Its 402 rows with
-`ContentsGroupKey` `0` match the 402 rows of client 1784 on the key and all
-nine named values (the positions to 0.1), 402 of 402. The developer comments
-in `datasheet_regiondatatable.xlsm` call `PointSize` the point size,
+The `FloatFishingPoint_Table` sheet of the version 1784 server datasheets has
+the columns `PointKey`, `PointSize`, `StartPositionX`, `StartPositionY`,
+`StartPositionZ`, `EndPositionX`, `EndPositionZ`, `FishingGroupKey`,
+`SpawnRate`, `SpawnCharacterKey`, `SpawnActionIndex` and `ContentsGroupKey`,
+in the order of the named fields above. Its 402 rows with `ContentsGroupKey`
+`0` match the 402 rows of client 1784 on the key and all nine named values
+(the positions to 0.1), 402 of 402. The developer comments in
+`datasheet_regiondatatable.xlsm` call `PointSize` the point size,
 `FishingGroupKey` the fish drop group, `SpawnCharacterKey` the character to
 spawn at the point and `SpawnActionIndex` its action index.
 

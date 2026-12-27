@@ -577,8 +577,8 @@ The row has no `unknown_12`. Only the Item Level Row differs from Layout 2.
 ## Field Names
 
 The rows are the `Enchant_Special` sheet (`ItemKey`, `Enchant`,
-`EnchantImage`, `ItemName`, `ItemIcon`, `FamilyNameException`) of a private
-server on client 1784. `display_level` is `EnchantImage`.
+`EnchantImage`, `ItemName`, `ItemIcon`, `FamilyNameException`) of the
+version 1784 server datasheets. `display_level` is `EnchantImage`.
 
 `family_name_exception` is `FamilyNameException`. In a private server's file on
 client 1784 the byte at `+0x12` equals the column on all 1,020 rows (852 `1`,

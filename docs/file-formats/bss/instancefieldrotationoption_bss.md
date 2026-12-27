@@ -550,8 +550,8 @@ Only client 1737 has it: 122 bytes follow the reset time.
 
 ## Field Names
 
-The names are columns of the `ContentRotationLocalizingOption` sheet of a
-private server on client 1784, which has one row per service type and
+The names are columns of the `ContentRotationLocalizingOption` sheet of the
+version 1784 server datasheets, which has one row per service type and
 nation and names the rotation columns `1` to `15`. The file of client 1784
 equals ten of its 12 rows, the ones whose rotation is `1, 2`.
 

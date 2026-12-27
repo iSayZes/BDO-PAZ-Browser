@@ -601,14 +601,13 @@ names.
 
 ## Field Names
 
-The file is not in client 1784, and a private server's
-`DataSheets.bexcel` on client 1784 has no sheet with `Photo` in its name.
-`weather_name_ref` follows the `weatherName` argument of
-`FromClient_SetPhotoModeWeatherPresetIndex`, which the window passes to
-`PAGetString(Defines.StringSheet_GAME, weatherName)`; every string of the
-file is such a key. `unknown_region_keys` is named for what its values are,
-all 29 of them `regioninfo.bss` region keys on client 3537; what the client
-does with the list is open.
+The file is not in client 1784, and the version 1784 server datasheets have
+no sheet with `Photo` in its name. `weather_name_ref` follows the
+`weatherName` argument of `FromClient_SetPhotoModeWeatherPresetIndex`, which
+the window passes to `PAGetString(Defines.StringSheet_GAME, weatherName)`;
+every string of the file is such a key. `unknown_region_keys` is named for
+what its values are, all 29 of them `regioninfo.bss` region keys on client
+3537; what the client does with the list is open.
 
 ## Notes
 

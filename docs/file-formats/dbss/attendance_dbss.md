@@ -653,17 +653,17 @@ differs from Layout 2. The Row is the same as there.
 
 ## Field Names
 
-The `Attendance_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Key`, `Title`, `DisplayOrder`,
-`UserConnectionType`, `OverlapCount`, `OverlapWaitingTime`, `DayOfWeek`,
-`GuildLevel`, `StartDate`, `EventPeriod`, `TimeZone`, `AttendanceEndDate`,
-`AcceptCondition`, `EventExpired`, `RewardEndDate`, and per day `dayN`,
-`rewardN` (item and count), `GradeTypeN` and `descN` for N = 1 to 60, 155
-rows. Keys 1 to 131 (130 rows, no key 46) are the events of the 1784
-client file; from key 132 on the sheet holds other events than the client
-(month rows `January` to `December`, keys 132 to 144 and 445 to 456). The
-comparison covers the 130 keys. `DayOfWeek` is a list of day numbers (`0, 6`), each
-setting that `day_of_week` flag; `GuildLevel` is a list (`2,3,4`).
+The `Attendance_Table` sheet of the version 1784 server datasheets has the
+columns `Key`, `Title`, `DisplayOrder`, `UserConnectionType`, `OverlapCount`,
+`OverlapWaitingTime`, `DayOfWeek`, `GuildLevel`, `StartDate`, `EventPeriod`,
+`TimeZone`, `AttendanceEndDate`, `AcceptCondition`, `EventExpired`,
+`RewardEndDate`, and per day `dayN`, `rewardN` (item and count), `GradeTypeN`
+and `descN` for N = 1 to 60, 155 rows. Keys 1 to 131 (130 rows, no key 46) are
+the events of the 1784 client file; from key 132 on the sheet holds other events
+than the client (month rows `January` to `December`, keys 132 to 144 and 445 to
+456). The comparison covers the 130 keys. `DayOfWeek` is a list of day numbers
+(`0, 6`), each setting that `day_of_week` flag; `GuildLevel` is a list
+(`2,3,4`).
 
 | Field                | Column               | Same value (client 1784) | Same value (client 3482) |
 | -------------------- | -------------------- | ------------------------ | ------------------------ |

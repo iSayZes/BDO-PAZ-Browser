@@ -642,20 +642,20 @@ read "Invincible for {p0} sec", "Invincible while moving", the bit-9 rows
 | `17` | Counter Attack | 7                  |
 | `18` | Speed Attack   | 4                  |
 
-A row can set several bits ("Super Armor -> Invincible -> Super Armor"
-sets bits `0` and `1`). On client 1784 bits `0` to `14` are the same, and
-bits `15` to `18` are Counter Attack, Speed Attack, HP Recovery and
-Resource Recovery: the `#Table` sheet of a private server's
-`datasheet_tooltip_table.xlsm` on client 1784 lists the skill window icons
-`1` to `19` in that order (`0` is no icon, `20` unassigned), and on client
-1784 icon `N` is bit `N - 1` on every row.
+A row can set several bits ("Super Armor -> Invincible -> Super Armor" sets
+bits `0` and `1`). On client 1784 bits `0` to `14` are the same, and bits
+`15` to `18` are Counter Attack, Speed Attack, HP Recovery and Resource
+Recovery: the `#Table` sheet of the version 1784 server workbook
+`datasheet_tooltip_table.xlsm` lists the skill window icons `1` to `19` in
+that order (`0` is no icon, `20` unassigned), and on client 1784 icon `N` is
+bit `N - 1` on every row.
 
 ## Field Names
 
-The `Tooltip_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Type`, `Key`, `StringFormat`, `ParamCount`,
-`DoNotTranslate` and `Icon`, 3,703 rows. Matched by `(Type,
-key_hash(Key))`, 3,496 of the 3,498 rows of client 1784 have a sheet row:
+The `Tooltip_Table` sheet of the version 1784 server datasheets has the
+columns `Type`, `Key`, `StringFormat`, `ParamCount`, `DoNotTranslate` and
+`Icon`, 3,703 rows. Matched by `(Type, key_hash(Key))`, 3,496 of the 3,498
+rows of client 1784 have a sheet row:
 
 | Field        | Column         | Same value (client 1784) | Same value (client 3483) |
 | ------------ | -------------- | ------------------------ | ------------------------ |

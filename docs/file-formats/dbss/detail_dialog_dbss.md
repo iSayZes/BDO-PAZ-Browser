@@ -806,9 +806,9 @@ same on all records and changes from build to build: `0x91CF73A0` on client 1784
 ## Field Names
 
 `main_scene`, `func_scene` and `default_voice` are the columns `MainScene`,
-`FuncScene` and `DefaultVoice` of the `Dialog_Table` sheet of a private server on
-client 1784. Matched on `Npc` and `DialogIndex` with the first row that has no
-`Button`, for all 34,396 dialogs of the official client 1784 file:
+`FuncScene` and `DefaultVoice` of the `Dialog_Table` sheet of the version 1784
+server datasheets. Matched on `Npc` and `DialogIndex` with the first row that
+has no `Button`, for all 34,396 dialogs of the official client 1784 file:
 
 | Field           | Column         | Same value (client 1784) |
 | --------------- | -------------- | ------------------------ |
@@ -853,7 +853,7 @@ A lease is an option whose `action` is `buyItemByPoint(item, 0, 1, 5, cost)`: th
 
 The last string of a Layout 6 record is empty on all but two records of client 3561,
 which hold `Combine_Etc_DialogueNpc_01_06` and `Combine_Etc_DialogueNpc_01_07`. The
-client 1784 sheet has no such column.
+version 1784 server sheet has no such column.
 
 ### What Do the Two Numbers of `default_voice` Pick?
 

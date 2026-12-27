@@ -557,7 +557,7 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names come from three sheets of a private server on client 1784:
+The names come from three sheets of the version 1784 server datasheets:
 
 | Field                           | Sheet and column                                             | Same value (client 1784) |
 | ------------------------------- | ------------------------------------------------------------ | ------------------------ |

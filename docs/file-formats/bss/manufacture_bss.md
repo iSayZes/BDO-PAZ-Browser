@@ -563,8 +563,9 @@ fills (see [Field Names](#field-names)), so `material_count` sits at `+0x1B`
 and the fixed part is 31 bytes. Only the Row differs from Layout 2. On
 client 2717 `result_group` runs from `4,426` to `64,918`, and client 2726
 stores the same values as u32. The official client 1784 file is byte for
-byte the `manufacture.bss` of the private server on client 1784, so the
-client 1784 figures below and under Field Names hold for both.
+byte the `manufacture.bss` a private server compiled from the version 1784
+server datasheets, so the client 1784 figures below and under Field Names
+hold for both.
 
 ### Row (variable: 31 bytes + materials)
 
@@ -591,12 +592,12 @@ The 2016 client's debug symbols (`BlackDesert64.pdb`) list the members of
 The manager keeps the rows in a multimap keyed by `gc::ItemEnchantKey`, the
 role of `first_item_key`.
 
-The `Manufacture_Table` sheet of a private server on client 1784 has one
+The `Manufacture_Table` sheet of the version 1784 server datasheets has one
 column per member: `MaterialItem1` to `5` with `MaterialItemCount` and
 `EnchantLevel`, `ResultDropGroup`, `CheckTime`, `SuccessPercent`,
-`ActionName`, `UsingInstallationType` and `ContentsGroupKey`. That server's
-dump (`Instance_dumpFull.exe`) loads the sheet (loader at VA `0x1409ac090`)
-into members in the 2016 order:
+`ActionName`, `UsingInstallationType` and `ContentsGroupKey`. The version
+1784 server code loads the sheet (loader at VA `0x1409ac090`) into members
+in the 2016 order:
 
 | Field               | Sheet column            | Member (2016)         | Column read in the dump                                          |
 | ------------------- | ----------------------- | --------------------- | ---------------------------------------------------------------- |
@@ -609,14 +610,14 @@ into members in the 2016 order:
 No reader for the client file turned up in the dump, so the names rest on
 the values:
 
-- The private server's own `manufacture.bss`, compiled from that sheet,
+- A private server's own `manufacture.bss`, compiled from that sheet,
   matches it: 8,648 of its 8,651 rows join exactly one sheet row on action
   and material list, and so do 4,538 of the 4,542 rows of the client 1784
-  file. `CheckTime`, `SuccessPercent` and `ResultDropGroup` are `0` on
-  every sheet row, as are `check_time`, `success_percent` and
-  `result_group` in both files. `ContentsGroupKey` is set on 7,190 of the
-  private server file's joined rows and has no field in the file.
-- 1,232 rows of the `Manufacture_Table` of a private server on client 519
+  file. `CheckTime`, `SuccessPercent` and `ResultDropGroup` are `0` on every
+  sheet row, as are `check_time`, `success_percent` and `result_group` in
+  both files. `ContentsGroupKey` is set on 7,190 of the joined rows of a
+  private server's file and has no field in the file.
+- 1,232 rows of the `Manufacture_Table` of the version 519 server emulator
   join exactly one row of client 3474 on action and material list.
   `success_percent` equals `SuccessPercent` on 1,091 of the 1,130 of them
   where the column is not `0`, and `result_group` equals `ResultDropGroup`
@@ -674,7 +675,7 @@ The display keys are `ALCHEMY_MANUFACTURE_HEATING`, `LUA_ALCHEMY_MANUFACTURE_ALC
 
 ### What `check_time` Holds
 
-`check_time` is `0` on every row of client 3474 and client 1784. The client 519 private server's `CheckTime` values (`7000`, `9000`, `10000`) read like a processing time in milliseconds, but no client row sets one and no client Lua reads the field.
+`check_time` is `0` on every row of client 3474 and client 1784. The version 519 server emulator's `CheckTime` values (`7000`, `9000`, `10000`) read like a processing time in milliseconds, but no client row sets one and no client Lua reads the field.
 
 ### Missing Result Groups
 

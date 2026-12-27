@@ -610,9 +610,9 @@ texts as string table indexes. The index file is the one of Layout 2 with
 
 The names are those of
 [`itemmeshstaticstatus.bss`](../bss/itemmeshstaticstatus_bss.md#field-names),
-from the `Item_Mesh_Table` sheet of a private server on client 1784. That
-sheet has 14,599 rows and shares 12,552 keys with the 12,680 rows of
-client 1784:
+from the `Item_Mesh_Table` sheet of the version 1784 server datasheets. That
+sheet has 14,599 rows and shares 12,552 keys with the 12,680 rows of client
+1784:
 
 | Field                       | Column                     | Same value (client 1784)        |
 | --------------------------- | -------------------------- | ------------------------------- |

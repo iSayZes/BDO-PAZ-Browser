@@ -556,11 +556,11 @@ Client 1784 has the five event groups only (20 rows).
 
 ## Field Names
 
-`max_reset` is the column `maxReset` of the `PearlPayback_Group` sheet of a
-private server's `DataSheets.bexcel` on client 1784. Its 5 rows are the five
-event groups by `MainGroupKey` (`2984` to `3000`), all with a `maxReset` of
-`2`, the value of the client 1784 file, and `ResetKeyList` lists the group's
-challenges. The Lua reads the value through
+`max_reset` is the column `maxReset` of the `PearlPayback_Group` sheet of
+the version 1784 server datasheets. Its 5 rows are the five event groups by
+`MainGroupKey` (`2984` to `3000`), all with a `maxReset` of `2`, the value
+of the client 1784 file, and `ResetKeyList` lists the group's challenges.
+The Lua reads the value through
 `ToClient_maxPearlUsedChallengeResetCount(mainNo)` (checked in the game code
 of client 1784).
 

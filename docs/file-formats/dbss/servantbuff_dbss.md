@@ -584,10 +584,9 @@ Client 1784 stores both keys and the index key as u16 and has 3 records
 The record follows the 2016 `gc::ServantBuffStaticStatus` member for member:
 `_key`, `_conditionString`, `_actionName`, `_actionHashKey`,
 `_servantActionName`, `_servantActionHashKey`, `_skillNo`. The
-`ServantBuff_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 (`Index`, `UseCondition`, `ActionName`, `SkillNo`,
-`ServantActionName`) matches all 3 records of clients 1784 and 3474 by
-value in every column.
+`ServantBuff_Table` sheet of the version 1784 server datasheets (`Index`,
+`UseCondition`, `ActionName`, `SkillNo`, `ServantActionName`) matches all 3
+records of clients 1784 and 3474 by value in every column.
 
 ## Action Hashes
 

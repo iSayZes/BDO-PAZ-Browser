@@ -574,17 +574,16 @@ Client 3482, with the life skill of each list (the Life Skill tab order of
 
 ## Field Names
 
-The file is not in client 1784, and no sheet of a private server's
-`DataSheets.bexcel` on that client has `LifeEquip` in its name except
-`Enchant_LifeEquipment`, an item enchant sheet. `effect_types` names what
-the values are: every value is an effect type of `buff.dbss`, and the
-effect types each list adds to the four shared ones are the ones of that
-list's life skill (`121` and `126` only on the Fishing list, `128` only on
-Sailing, `50` only on Training, `111` only on the three crafting lists).
-The 15 lists match the `__ePlayerLifeStatType` values `0` to `14`, the
-same count as `CppEnums.LifeExperienceType` (`gather` `0` to `temp4`
-`14`); `itemenchant.dbss` stores `15` (`__ePlayerLifeStatType_Count`) as
-"any tab".
+The file is not in client 1784, and no sheet of the version 1784 server
+datasheets has `LifeEquip` in its name except `Enchant_LifeEquipment`, an
+item enchant sheet. `effect_types` names what the values are: every value is
+an effect type of `buff.dbss`, and the effect types each list adds to the
+four shared ones are the ones of that list's life skill (`121` and `126`
+only on the Fishing list, `128` only on Sailing, `50` only on Training,
+`111` only on the three crafting lists). The 15 lists match the
+`__ePlayerLifeStatType` values `0` to `14`, the same count as
+`CppEnums.LifeExperienceType` (`gather` `0` to `temp4` `14`);
+`itemenchant.dbss` stores `15` (`__ePlayerLifeStatType_Count`) as "any tab".
 
 ## Notes
 

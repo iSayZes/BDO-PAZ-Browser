@@ -586,11 +586,10 @@ Client 1784 has the same entries without `23`.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 has
-`Delegate` in its name. `character_key` follows the getter: the Lua passes
-a servant kind to `getDelegateServantKey` and uses the result as
-`characterKeyRaw`, and every non-zero entry is the LOC type 6 character
-of that kind.
+No sheet of the version 1784 server datasheets has `Delegate` in its name.
+`character_key` follows the getter: the Lua passes a servant kind to
+`getDelegateServantKey` and uses the result as `characterKeyRaw`, and every
+non-zero entry is the LOC type 6 character of that kind.
 
 ## Notes
 

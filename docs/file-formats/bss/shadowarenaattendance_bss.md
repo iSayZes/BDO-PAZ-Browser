@@ -560,7 +560,7 @@ The client 1784 file has no reward row. The rows below are those of client
 
 ## Field Names
 
-The names are columns of two sheets of a private server on client 1784.
+The names are columns of two sheets of the version 1784 server datasheets.
 `SHA_AttendanceOption_Table` has one row, and the option equals it.
 `SHA_AttendanceReward_Table` has 28 rows, and the 28 rewards of the client
 1771 file equal them in every column. The client 1784 file leaves the

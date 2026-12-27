@@ -580,8 +580,8 @@ length.
 
 ## Field Names
 
-The record is the `CollectResourceName_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, with the columns `ResourceFileName` and
+The record is the `CollectResourceName_Table` sheet of the version 1784
+server datasheets, with the columns `ResourceFileName` and
 `CharacterObjectIndex`. The compiled name is the sheet's `ResourceFileName`
 in lower case, trimmed, with its last extension (`.pam`, `.srt`) cut off:
 `00_Common/Lamp/Lamp_Stand_FirePot_01.On.pam` is stored as

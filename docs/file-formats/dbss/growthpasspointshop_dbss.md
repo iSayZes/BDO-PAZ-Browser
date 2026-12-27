@@ -568,9 +568,8 @@ On client 1784 the table holds 15 records, each with an index row in
 
 ## Field Names
 
-The names come from the `GrowthPass_PointShop` sheet of a private server's
-`DataSheets.bexcel` on client 1784, whose 15 rows are the records of the
-client 1784 file:
+The names come from the `GrowthPass_PointShop` sheet of the version 1784
+server datasheets, whose 15 rows are the records of the client 1784 file:
 
 | Field                         | Column                     | Same value (client 1784) |
 | ----------------------------- | -------------------------- | ------------------------ |

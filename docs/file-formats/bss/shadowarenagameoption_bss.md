@@ -777,7 +777,7 @@ One lobby character and `base_item_point`.
 ## Field Names
 
 The names are the columns of the `BattleLoyaleOption_Table` sheet (that
-spelling) of a private server on client 1784. Checked in the game code of
+spelling) of the version 1784 server datasheets. Checked in the game code of
 client 1784: the sheet loader stores each column where the file reader
 stores the field. The client 1784 file has no values to compare, but on
 client 1771 every named field equals its column. The two hashes are

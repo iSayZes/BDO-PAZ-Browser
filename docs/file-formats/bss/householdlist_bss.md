@@ -549,10 +549,10 @@ Client 3561 widened `character_key`, a character key, to a u32.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 is named
-after the file; the server dump of that client holds the string
-`houseHoldList`. Every key resolves to a house name (LOC type 6), so
-`character_key` names the meaning.
+No sheet of the version 1784 server datasheets is named after the file; the
+version 1784 server code of that client holds the string `houseHoldList`.
+Every key resolves to a house name (LOC type 6), so `character_key` names
+the meaning.
 
 ## Notes
 

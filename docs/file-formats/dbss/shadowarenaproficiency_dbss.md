@@ -560,10 +560,10 @@ No `reward_enchant_point`. `data_size` is `12`.
 
 ## Field Names
 
-The names are the columns of the `SA_ProficiencyLevel_Table` sheet of a
-private server on client 1784. All 10 rows of client 1771 equal the sheet in
-these columns. Its `RewardItemKey` and `RewardEffectFileName` are not in the
-file.
+The names are the columns of the `SA_ProficiencyLevel_Table` sheet of the
+version 1784 server datasheets. All 10 rows of client 1771 equal the sheet
+in these columns. Its `RewardItemKey` and `RewardEffectFileName` are not in
+the file.
 
 ## Notes
 

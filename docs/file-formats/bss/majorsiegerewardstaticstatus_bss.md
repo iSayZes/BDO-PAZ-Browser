@@ -638,20 +638,19 @@ the Tier 2 and Unlimited boxes of the same kinds.
 
 ## Field Names
 
-The lists take the names of the Conquest War columns of the
-`SiegeReward` sheet of a private server's `DataSheets.bexcel` on client
-1784, where they are single items: `MajorWinMedal_ItemKey`,
-`MajorLoseMedal_ItemKey`, `MajorReleaseWinMedal_ItemKey`,
-`MajorReleaseMedal_ItemKey_0` to `_4`, `MajorReleaseMedal_ItemKey`,
-`MajorPlusMedal_ItemKey` with `PlusMedal_Major` (`5`) and
-`PlusItem_Major` (`44391`, Battlefield Glory, the same item as client
-3482's `plus_item_rewards`). That sheet's item IDs are older boxes of
+The lists take the names of the Conquest War columns of the `SiegeReward`
+sheet of the version 1784 server datasheets, where they are single items:
+`MajorWinMedal_ItemKey`, `MajorLoseMedal_ItemKey`,
+`MajorReleaseWinMedal_ItemKey`, `MajorReleaseMedal_ItemKey_0` to `_4`,
+`MajorReleaseMedal_ItemKey`, `MajorPlusMedal_ItemKey` with `PlusMedal_Major`
+(`5`) and `PlusItem_Major` (`44391`, Battlefield Glory, the same item as
+client 3482's `plus_item_rewards`). That sheet's item IDs are older boxes of
 the same names (Glorious Victor Reward `45964`, Fighting Spirit Reward
-`45971`, Burning Spirit Reward (V) to (I) `45965` to `45969`). The LOC
-type 0 text of each client 3482 box confirms the list: "How to Obtain:
-Tier 1 Conquest War victory", "defeat", "Score 1st" to "Score 6th" and
-"liberation", so `Release` is the liberation and `ReleaseWin` the
-first score place. The same columns name the Major Rewards of
+`45971`, Burning Spirit Reward (V) to (I) `45965` to `45969`). The LOC type
+0 text of each client 3482 box confirms the list: "How to Obtain: Tier 1
+Conquest War victory", "defeat", "Score 1st" to "Score 6th" and
+"liberation", so `Release` is the liberation and `ReleaseWin` the first
+score place. The same columns name the Major Rewards of
 [`siegerewarddata.bss`](siegerewarddata_bss.md).
 
 The booty lists match the `BootyItem_0` to `BootyItem_4` columns of the

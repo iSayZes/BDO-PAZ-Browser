@@ -545,14 +545,13 @@ A `PABR` table of u32 rows with an empty string table, read by
 
 ## Field Names
 
-`item_ids` is the `ItemKey` column of the `ManufactureNaming_Table` sheet
-of a private server's `DataSheets.bexcel` on client 1784: 4 of 4 keys match
-client 3474, in the same order. The same sheet in the 1784
-`datasheet_alchemydatatable.xlsm` has no developer comment beyond the
-column name. The 1784 server binary loads the sheet in
-`loadManufactureNamingInformation` into `ManufactureItemNamingStaticStatus`,
-and keeps the stamped names per item in its database
-(`uspRegistItemNaming`, `uspListItemNaming`).
+`item_ids` is the `ItemKey` column of the `ManufactureNaming_Table` sheet of
+the version 1784 server datasheets: 4 of 4 keys match client 3474, in the
+same order. The same sheet in the 1784 `datasheet_alchemydatatable.xlsm` has
+no developer comment beyond the column name. The 1784 server binary loads
+the sheet in `loadManufactureNamingInformation` into
+`ManufactureItemNamingStaticStatus`, and keeps the stamped names per item in
+its database (`uspRegistItemNaming`, `uspListItemNaming`).
 
 ## Notes
 

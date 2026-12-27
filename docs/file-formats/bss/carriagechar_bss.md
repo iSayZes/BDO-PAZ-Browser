@@ -560,16 +560,14 @@ and rejects a file whose rows do not fill that space.
 
 ## Field Names
 
-The names follow the `New_Carriage_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (also in its
-`datasheet_plantdatatable.xlsm`, next to `New_Carriage2_Table`, the source of
-`carriagespec.dbss`). Its columns are `CharacterKey` and `ObjectName`; the
-note column `#^E_Merge Index` and a `<주석>` row hold no developer comments.
-All 3 sheet rows match the file in both columns, in order, on clients 1784
-and 3474 (3 of 3 keys). The server dump of client 1784
-(`Instance_dumpFull.exe`) names the class `CarriageCharacterStaticStatus`
-in the errors `CarriageCharacterStaticStatus::set()` writes for a bad
-`Characterkey` and `_objectName`, and names the loader step
+The names follow the `New_Carriage_Table` sheet of the version 1784 server
+datasheets (also in its `datasheet_plantdatatable.xlsm`, next to
+`New_Carriage2_Table`, the source of `carriagespec.dbss`). Its columns are
+`CharacterKey` and `ObjectName`; the note column `#^E_Merge Index` and a `<주석>`
+row hold no developer comments. All 3 sheet rows match the file in both columns,
+in order, on clients 1784 and 3474 (3 of 3 keys). The version 1784 server code names the class `CarriageCharacterStaticStatus` in the
+errors `CarriageCharacterStaticStatus::set()` writes for a bad `Characterkey`
+and `_objectName`, and names the loader step
 `GameCommonParameterLoaderFromExcel::loadMain(loadCarriageCharacterInfomation)`.
 
 The 2016 client's debug symbols have no `CarriageCharacterStaticStatus`.

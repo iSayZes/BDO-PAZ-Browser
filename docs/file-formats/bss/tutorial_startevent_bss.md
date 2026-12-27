@@ -607,20 +607,19 @@ source sheet stores (Field Names). The handler resolves all 21.
 
 ## Field Names
 
-Every field is a column of the `Tutorial_Start_Event_Table` sheet of a
-private server's `DataSheets.bexcel` on client 1784: `Key`,
-`ItemWhereType`, `ItemKey`, `UseBlackBG`, `BlackPanel`,
-`BlackChildControl`, `BlackChildControlIndex`, `BlackOffset`, the same
-five `White` columns, `WhiteIgnore`, `SnappingEffectOn`, `DoLua`,
-`SelectedPanel` and `SelectedChildControl_0` to `_4` with their
-`SelectedChildControlIndex_0` to `_4`. All of them match on the sheet's
-17 rows, against client 1784's file and client 3482's file; panel and
-control names match as their hashes. The sheet also has five `Focus`
-columns (`UseFocusBG`, `FocusPanel`, `FocusChildControl`,
-`FocusChildControlIndex`, `FocusOffset`); the file does not store them,
-and they match the `white_bg` bytes on only 10 of the 17 rows. The Lua
-getters in `panel_widget_tutorial_guideui_1.luac` (`startEvent__XXX()`)
-read the same fields and no focus frame.
+Every field is a column of the `Tutorial_Start_Event_Table` sheet of the
+version 1784 server datasheets: `Key`, `ItemWhereType`, `ItemKey`,
+`UseBlackBG`, `BlackPanel`, `BlackChildControl`, `BlackChildControlIndex`,
+`BlackOffset`, the same five `White` columns, `WhiteIgnore`,
+`SnappingEffectOn`, `DoLua`, `SelectedPanel` and `SelectedChildControl_0` to
+`_4` with their `SelectedChildControlIndex_0` to `_4`. All of them match on
+the sheet's 17 rows, against client 1784's file and client 3482's file;
+panel and control names match as their hashes. The sheet also has five
+`Focus` columns (`UseFocusBG`, `FocusPanel`, `FocusChildControl`,
+`FocusChildControlIndex`, `FocusOffset`); the file does not store them, and
+they match the `white_bg` bytes on only 10 of the 17 rows. The Lua getters
+in `panel_widget_tutorial_guideui_1.luac` (`startEvent__XXX()`) read the
+same fields and no focus frame.
 
 ## Notes
 

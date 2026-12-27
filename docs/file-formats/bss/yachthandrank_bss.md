@@ -585,17 +585,17 @@ On every row exactly one of `made_point` and `is_sum_point` is set.
 
 ## Field Names
 
-The `HandRanking` sheet of a private server's `datasheet_minigame.xlsm` on
-client 1784 has the columns `HandRankKey` (`hand_rank_key`), `HandType`
-(`hand_type`), `TargetSymbol` (`target_symbols`), `TargetEye`
-(`target_eyes`), `IsTwoPair` (`is_two_pair`),
-`IsFullHouse` (`is_full_house`), `TargetCount` (`target_count`),
-`StraightCount` (`straight_count`), `MadePoint` (`made_point`), `SumPoint`
-(`is_sum_point`), `UI_Texture`, `~Name` and `~Desc`. Its 15 rows match the
-15 rows of clients 1784 and 3474 in every named column and string, with
-`<null>` stored as `0`; the file writes `IsFullHouse` before `IsTwoPair`.
-The two files are byte for byte the same. The client Lua reads the strings
-through `getIconTextureName()`, `getName()` and `getDesc()` on
+The `HandRanking` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `HandRankKey` (`hand_rank_key`),
+`HandType` (`hand_type`), `TargetSymbol` (`target_symbols`), `TargetEye`
+(`target_eyes`), `IsTwoPair` (`is_two_pair`), `IsFullHouse`
+(`is_full_house`), `TargetCount` (`target_count`), `StraightCount`
+(`straight_count`), `MadePoint` (`made_point`), `SumPoint` (`is_sum_point`),
+`UI_Texture`, `~Name` and `~Desc`. Its 15 rows match the 15 rows of clients
+1784 and 3474 in every named column and string, with `<null>` stored as `0`;
+the file writes `IsFullHouse` before `IsTwoPair`. The two files are byte for
+byte the same. The client Lua reads the strings through
+`getIconTextureName()`, `getName()` and `getDesc()` on
 `ToClient_getHandRankStaticStatusWrapper(key)`
 (`panel_window_minigame_yachtdice_invite_1.luac`).
 

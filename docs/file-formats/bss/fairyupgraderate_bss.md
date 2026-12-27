@@ -601,10 +601,10 @@ Client 683 stores one rate per grade and no items.
 
 ## Field Names
 
-The `Fairy_Upgrade` sheet of a private server on client 1784 has `Rate`
+The `Fairy_Upgrade` sheet of the version 1784 server datasheets has `Rate`
 (`success_cap_ppm`) and `ItemCount` (`items_for_max`), equal on 6 of 6
-entries. `rate_ppm` is not a column: the loader computes it as
-`Rate / ItemCount` (checked in the game code of client 1784).
+entries. `rate_ppm` is not a column: the loader computes it as `Rate /
+ItemCount` (checked in the game code of client 1784).
 
 ## Item IDs
 

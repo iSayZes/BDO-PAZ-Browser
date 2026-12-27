@@ -559,12 +559,12 @@ The steps of clients 1784 and 3483, the same on both.
 
 ## Field Names
 
-The names follow two sheets of a private server's `DataSheets.bexcel` on
-client 1784: `MantionRental_Percent` (columns `Day` and
-`Discount_Percent`) and `MantionReturn_Percent` (columns `Day` and
-`Return_Percent`), 5 rows each. All 5 steps of each list in the client
-1784 file match their sheet row on both columns (5 of 5 and 5 of 5), in
-sheet order. The list names follow the sheet names.
+The names follow two sheets of the version 1784 server datasheets:
+`MantionRental_Percent` (columns `Day` and `Discount_Percent`) and
+`MantionReturn_Percent` (columns `Day` and `Return_Percent`), 5 rows each.
+All 5 steps of each list in the client 1784 file match their sheet row on
+both columns (5 of 5 and 5 of 5), in sheet order. The list names follow the
+sheet names.
 
 ## Notes
 

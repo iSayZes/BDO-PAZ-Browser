@@ -666,10 +666,10 @@ High Jump, Quick Stop and Instant Accel then match to the last digit too.
 
 ## Field Names
 
-The names follow the `VehicleSkillOwner_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784: one row per `CharacterKey` with
-`Able_N`, `AddExp_N` and `IsLearn_N` for skill keys 1 to 76. On client 1784
-(288 records, every one in the sheet) the entries match by value:
+The names follow the `VehicleSkillOwner_Table` sheet of the version 1784
+server datasheets: one row per `CharacterKey` with `Able_N`, `AddExp_N` and
+`IsLearn_N` for skill keys 1 to 76. On client 1784 (288 records, every one
+in the sheet) the entries match by value:
 
 | Column | Field | Equal (client 1784, 4,134 entries) | Equal (client 3474, 3,899 entries of 279 shared records) |
 | ------ | ----- | ---------------------------------- | -------------------------------------------------------- |

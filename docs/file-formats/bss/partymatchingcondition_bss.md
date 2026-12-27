@@ -539,16 +539,16 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 covers
-the file, which client 1784 does not ship. `instance_field_key` follows
-`instancefield.dbss`: the four keys are the odd keys of the Atoraxxion
-fields `150` to `157`, the `_EZ` ones, and the party matching window
+No sheet of the version 1784 server datasheets covers the file, which client
+1784 does not ship. `instance_field_key` follows `instancefield.dbss`: the
+four keys are the odd keys of the Atoraxxion fields `150` to `157`, the
+`_EZ` ones, and the party matching window
 (`panel_partycontentsrecurit.luac`) offers the same four Atoraxxion kinds
-(`__ePartyContentsType_AtoraxionDesert`, `...Sea`, `...Velly`,
-`...Thorn`). `min_ap` and `min_dp` follow the RESOURCE sheet text of the
-window on client 3474 (LOC type 37, hash `4156161109`): "At least 220 AP
-and 270 DP is required to use (normal) Atoraxxion Party Matching. However,
-at least 300 AP and 380 DP is required for Orzekea."
+(`__ePartyContentsType_AtoraxionDesert`, `...Sea`, `...Velly`, `...Thorn`).
+`min_ap` and `min_dp` follow the RESOURCE sheet text of the window on client
+3474 (LOC type 37, hash `4156161109`): "At least 220 AP and 270 DP is
+required to use (normal) Atoraxxion Party Matching. However, at least 300 AP
+and 380 DP is required for Orzekea."
 
 ## Notes
 

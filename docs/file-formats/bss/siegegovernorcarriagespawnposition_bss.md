@@ -537,12 +537,11 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `TankSpawnPosition` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Index`, `PositionX`, `PositionY` and
-`PositionZ`, and its nine rows match the nine rows of the client 3482 file
-in order and value (9 of 9); client 1784 ships the file empty. That
-server's dump (client 1784) names the member
-`TankSpawnPositionStaticStatus _index`.
+The `TankSpawnPosition` sheet of the version 1784 server datasheets has the
+columns `Index`, `PositionX`, `PositionY` and `PositionZ`, and its nine rows
+match the nine rows of the client 3482 file in order and value (9 of 9);
+client 1784 ships the file empty. The version 1784 server code (client 1784)
+names the member `TankSpawnPositionStaticStatus _index`.
 
 ## Notes
 

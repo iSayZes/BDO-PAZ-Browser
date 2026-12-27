@@ -579,13 +579,13 @@ is a literal "or".
 
 ## Field Names
 
-The `Skill_Combo` sheet of a private server's `DataSheets.bexcel` on client
-1784 has the columns `ClassType`, `ComboSkillCount`, `ComboType`, then
-`Combo1` to `Combo10` and `Command1` to `Command10`; the developer workbook
+The `Skill_Combo` sheet of the version 1784 server datasheets has the
+columns `ClassType`, `ComboSkillCount`, `ComboType`, then `Combo1` to
+`Combo10` and `Command1` to `Command10`; the developer workbook
 `datasheet_skillcomboguide.xlsm` adds the note columns `#ComboIndex`,
 `#LimitLevel`, `#Reward` and `#Desc`. Its 280 rows match the file combo by
-combo in class, position within the class, skills and command texts: 280
-of 280 on client 1784 and 280 of 280 on client 3482.
+combo in class, position within the class, skills and command texts: 280 of
+280 on client 1784 and 280 of 280 on client 3482.
 
 | Field             | Column            |
 | ----------------- | ----------------- |

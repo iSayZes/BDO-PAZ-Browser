@@ -528,18 +528,17 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `CultivationEventType_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `CultivationEventType`,
-`Pruning_Min`, `Pruning_Max`, `BugRemoval_Min`, `BugRemoval_Max`,
-`BirdCall_Min`, `BirdCall_Max` and `Wilt_Harvest`, and two rows,
-`CultivationEventType` `0` and `1`. The file holds those 2 of 2 keys and
-none of the other columns; the client 1784 file is byte for byte the
-private server's compiled `binary/cultivationevent.bss`.
+The `CultivationEventType_Table` sheet of the version 1784 server datasheets
+has the columns `CultivationEventType`, `Pruning_Min`, `Pruning_Max`,
+`BugRemoval_Min`, `BugRemoval_Max`, `BirdCall_Min`, `BirdCall_Max` and
+`Wilt_Harvest`, and two rows, `CultivationEventType` `0` and `1`. The file
+holds those 2 of 2 keys and none of the other columns; the client 1784 file
+is byte for byte a private server's compiled `binary/cultivationevent.bss`.
 
-The width comes from the server dump on client 1784: its RTTI names
+The width comes from the version 1784 server code: its RTTI names
 `gc::CultivationEventStaticStatusManager`, a `StaticStatusManager` keyed by
-`KeyType<short,-1>` (`KeyType@F$0?0@` in the mangled name), so the key is
-an i16 with `-1` for no type. The loader is
+`KeyType<short,-1>` (`KeyType@F$0?0@` in the mangled name), so the key is an
+i16 with `-1` for no type. The loader is
 `GameCommonParameterLoaderFromExcel::loadMain(loadCultivationEvent)`.
 
 ## Notes

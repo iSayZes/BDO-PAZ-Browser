@@ -554,8 +554,8 @@ the row whose `index` is its key.
 
 ## Field Names
 
-The `BlackSpirit_InfoTable` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `Index` and `Condition`, 10 rows.
+The `BlackSpirit_InfoTable` sheet of the version 1784 server datasheets has
+the columns `Index` and `Condition`, 10 rows.
 
 | Field     | Column      | Same value (client 1784) |
 | --------- | ----------- | ------------------------ |
@@ -564,8 +564,8 @@ on client 1784 has the columns `Index` and `Condition`, 10 rows.
 
 The four conditions that differ (forms `2`, `3`, `4` and `7`) end with one
 more `<or>clearquest(40022,N);` alternative in the client file, which the
-private server's sheet leaves out. The 2016 client's debug symbols have no
-struct for the table; the server dump of client 1784 names its loader
+version 1784 server sheet leaves out. The 2016 client's debug symbols have
+no struct for the table; the version 1784 server code names its loader
 `BlackSpiritStaticStatusManager`.
 
 ## Notes

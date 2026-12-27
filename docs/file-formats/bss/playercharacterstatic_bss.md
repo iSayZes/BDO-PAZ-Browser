@@ -554,12 +554,12 @@ The character keys are u16.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 is named
-after the file; its `Pc_Table` holds stats per class and level (`Class`,
-`Level`, `RequireEXP`, ...), not this list. The server dump of client 1784 logs `readFromBinarybyDynamic()
-Failed. (playerCharacterStatic)` from `CharacterStaticStatusManager`. Every
-key has a `characterstatic.dbss` row on client 3482, so `character_key`
-names the meaning.
+No sheet of the version 1784 server datasheets is named after the file; its
+`Pc_Table` holds stats per class and level (`Class`, `Level`, `RequireEXP`,
+...), not this list. The version 1784 server code logs
+`readFromBinarybyDynamic() Failed. (playerCharacterStatic)` from
+`CharacterStaticStatusManager`. Every key has a `characterstatic.dbss` row on
+client 3482, so `character_key` names the meaning.
 
 ## Notes
 

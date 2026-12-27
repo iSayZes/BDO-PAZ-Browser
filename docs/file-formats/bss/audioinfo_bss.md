@@ -778,7 +778,7 @@ A row count and the rows, with no `PABR` magic and no string table. A row has
 ## Situations
 
 The order of `bank_nos` and `music_indexes` in Layout 5, with the column
-pair of the client 1784 sheet each slot matches:
+pair of the version 1784 server sheet each slot matches:
 
 | Slot | Columns                                              |
 | ---- | ---------------------------------------------------- |
@@ -836,15 +836,15 @@ state.
 
 ## Field Names
 
-The `AudioMap_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Index`, `RegionGroupKey`, `R`, `G`, `B`,
-`AreaName`, `BankNo_Environment` and a `BankNo_` and `MusicIdx_` pair per
-situation. Joined on `R`, `G`, `B` = `color`, 811 of 811 sheet rows have a
-Layout 5 row (client 1784). `bank_no_environment` matches on 811 of 811,
-the 18 `music_indexes` on 811 of 811 each. `bank_nos` slot 7 matches on
-811 of 811 and the other 17 slots on 810: the sheet row `1087` holds bank
-`109` in them where the file holds `110`.
-`Index`, `RegionGroupKey` and the `AreaName` note are not in the file.
+The `AudioMap_Table` sheet of the version 1784 server datasheets has the
+columns `Index`, `RegionGroupKey`, `R`, `G`, `B`, `AreaName`,
+`BankNo_Environment` and a `BankNo_` and `MusicIdx_` pair per situation.
+Joined on `R`, `G`, `B` = `color`, 811 of 811 sheet rows have a Layout 5 row
+(client 1784). `bank_no_environment` matches on 811 of 811, the 18
+`music_indexes` on 811 of 811 each. `bank_nos` slot 7 matches on 811 of 811
+and the other 17 slots on 810: the sheet row `1087` holds bank `109` in them
+where the file holds `110`. `Index`, `RegionGroupKey` and the `AreaName`
+note are not in the file.
 
 In Layout 11, `bank_no_environment` equals the client 1784 value on 810 of
 the 811 colours both clients have (client 3482), and every value is an

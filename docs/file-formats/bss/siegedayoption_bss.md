@@ -563,15 +563,14 @@ The territories of each day. The keys are those of
 
 ## Field Names
 
-The `MinorSiegeDayOption` sheet of a private server's `DataSheets.bexcel`
-on client 1784 (Node War is `MinorSiege` in the client's names, the
-Conquest War `MajorSiege`) has one row with the columns `Sunday` to
-`Saturday`, each a comma list. All seven lists equal the lists of the
-client 3482 file in order and value (7 of 7); `Saturday` is `<null>`.
-The client 1784 file holds other lists: all six territories on Sunday
-and Tuesday to Friday, none on Monday; its `ForeignMinorSiegeDayOption`
-sheet has all six on Monday too. The day order is that of `CppEnums.VillageSiegeType` (Sunday `0`
-to Saturday `6`).
+The `MinorSiegeDayOption` sheet of the version 1784 server datasheets (Node War
+is `MinorSiege` in the client's names, the Conquest War `MajorSiege`) has one
+row with the columns `Sunday` to `Saturday`, each a comma list. All seven lists
+equal the lists of the client 3482 file in order and value (7 of 7); `Saturday`
+is `<null>`. The client 1784 file holds other lists: all six territories on
+Sunday and Tuesday to Friday, none on Monday; its `ForeignMinorSiegeDayOption`
+sheet has all six on Monday too. The day order is that of
+`CppEnums.VillageSiegeType` (Sunday `0` to Saturday `6`).
 
 ## Notes
 

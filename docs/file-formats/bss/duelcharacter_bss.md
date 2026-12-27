@@ -534,9 +534,9 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 holds
-the table, and client 1784 ships no `duelcharacter.bss`. The three names
-follow the client Lua (3482) that reads them and the records they point at:
+No sheet of the version 1784 server datasheets holds the table, and client
+1784 ships no `duelcharacter.bss`. The three names follow the client Lua
+(3482) that reads them and the records they point at:
 
 | Field                         | Lua call                                         | Evidence (client 3482)                                                                 |
 | ----------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
@@ -549,7 +549,7 @@ keys to `getItemEnchantStaticStatus()`.
 
 ## Notes
 
-- The server dump of client 1784 names `DuelCharacterExpValue` with
+- The version 1784 server code names `DuelCharacterExpValue` with
   `_mainCharacterExpRate`, `_subCharacterExpRate` and
   `_mainCharacterSkillExpRate` under `LocalizingOption`, not under this
   table.

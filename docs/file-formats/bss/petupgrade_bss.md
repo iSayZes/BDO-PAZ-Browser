@@ -529,10 +529,10 @@ All multi-byte values are little-endian.
 ## Field Names
 
 No reference source has the table: the file is in the client 2107 archive
-but not in the client 1784 one, and a private server's `DataSheets.bexcel`
-on client 1784 has no sheet with `Pet` and `Upgrade` in its name. The names
-come from the client Lua of client 3474 (`panel_dialog_petleader_all_1.luac`
-and `_2.luac`, the Tier 5 Pet Training window):
+but not in the client 1784 one, and the version 1784 server datasheets have
+no sheet with `Pet` and `Upgrade` in its name. The names come from the
+client Lua of client 3474 (`panel_dialog_petleader_all_1.luac` and
+`_2.luac`, the Tier 5 Pet Training window):
 
 - `pet_tier` and `item_id`: the window asks for the training item with
   `ToClient_getPetUpgradeItem(petStaticStatus:getPetTier())` for the pet in
@@ -574,10 +574,10 @@ and `_2.luac`, the Tier 5 Pet Training window):
 ### Second Rate Value
 
 `success_rate` and `unknown_11` are both `1000000`, 100% on the client's
-1,000,000 = 100% rate scale. A private server's `Fairy_Upgrade` sheet on
-client 1784 has the columns `Tier`, `NeedItem`, `ItemCount` and `Rate`, the
-order of the first four fields here, with `Rate` `1000000` on every row,
-and in game my Tier 5 Pet Training always succeeds; so the field after the
-count is the success rate. No Lua reads a rate from the training window,
-and the official Black Desert wiki page "Tier 5 Pet Training/Alpha
+1,000,000 = 100% rate scale. The `Fairy_Upgrade` sheet of the version 1784
+server datasheets has the columns `Tier`, `NeedItem`, `ItemCount` and
+`Rate`, the order of the first four fields here, with `Rate` `1000000` on
+every row, and in game my Tier 5 Pet Training always succeeds; so the field
+after the count is the success rate. No Lua reads a rate from the training
+window, and the official Black Desert wiki page "Tier 5 Pet Training/Alpha
 Appointment" names no success rate. What `unknown_11` holds is unknown.

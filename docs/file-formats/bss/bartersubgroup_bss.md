@@ -640,18 +640,17 @@ Every trade item entry of client 3474 has exactly one bit set.
 
 ## Field Names
 
-The entry is the `BarterSubGroup` sheet of a private server's
-`DataSheets.bexcel` on client 1784, and the material list its
-`MaterialBarterSubGroup` sheet. The client 1784 file holds the 443 and 85
-sheet rows in sheet order, and every column matches on all of them:
-`BarterSubGroup`, `SelectRate`, `BarterCost`, `GivedItemKey` with
-`GivedEnchantLevel` (one packed key), `GivedMinCount`, `GivedMaxCount`,
-`TakedItemKey` with `TakedEnchantLevel`, `TakedMinCount`, `TakedMaxCount`,
-`BarterNeedPoint`, `ExchangeMaxCount`, `ExchangeMin`, `ExchangeMax` and, in
-the trade item list, `BarterCategory`. The material sheet has no
-`BarterCategory` column; its entries hold `8` on client 1784 and `0` on
-client 3474. The sheet columns `ContentsGroup`, `TradeEmployeeExp` and
-`BarterTradeExp` are not in the file.
+The entry is the `BarterSubGroup` sheet of the version 1784 server
+datasheets, and the material list its `MaterialBarterSubGroup` sheet. The
+client 1784 file holds the 443 and 85 sheet rows in sheet order, and every
+column matches on all of them: `BarterSubGroup`, `SelectRate`, `BarterCost`,
+`GivedItemKey` with `GivedEnchantLevel` (one packed key), `GivedMinCount`,
+`GivedMaxCount`, `TakedItemKey` with `TakedEnchantLevel`, `TakedMinCount`,
+`TakedMaxCount`, `BarterNeedPoint`, `ExchangeMaxCount`, `ExchangeMin`,
+`ExchangeMax` and, in the trade item list, `BarterCategory`. The material
+sheet has no `BarterCategory` column; its entries hold `8` on client 1784
+and `0` on client 3474. The sheet columns `ContentsGroup`,
+`TradeEmployeeExp` and `BarterTradeExp` are not in the file.
 
 `SelectRate` and `ExchangeMax` are `1000000` on every row of the sheet, so
 the sheet alone does not tell them apart. The `SpecialBarterData` sheet

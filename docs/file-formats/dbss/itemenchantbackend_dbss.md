@@ -804,8 +804,8 @@ Gauntlet stores `3`.
   1784 has no field for `unknown_82`, `unknown_8a`, `unknown_92` and
   `unknown_after_unknown_end`.
 - The lists that hold item IDs match their `Item_Table` columns of the
-  private server's `DataSheets.bexcel` on client 1784: `jewel_need_items`
-  lists the items of `JewelSubtractionNeedItem` with the count of
+  version 1784 server datasheets: `jewel_need_items` lists the items of
+  `JewelSubtractionNeedItem` with the count of
   `JewelSubtractionNeedItemCount` on all 279 items the sheet and client 3483
   share that set it, and `popup_result_items` holds the `item:count` pairs of
   `PopupResultItem` (`1:1000000`) on all 12.
@@ -815,14 +815,13 @@ Gauntlet stores `3`.
 
 ## Field Names
 
-Each name is the `Item_Table` column of the private server's
-`DataSheets.bexcel` on client 1784 that the field holds, taken from the
-client 1784 field at the same place: its column in Layout 1 of
-`itemenchant_dbss.md`, or the row field the 1784 server dump's record
-reader (`0x140b57130`) reads it into. The client 3483 value matches the
-client 1784 value on the share the Block table gives, so the names rest on
-the live file as well as on the private server's. The lists and strings
-were matched with the sheet directly (Notes).
+Each name is the `Item_Table` column of the version 1784 server datasheets
+that the field holds, taken from the client 1784 field at the same place:
+its column in Layout 1 of `itemenchant_dbss.md`, or the row field the
+version 1784 server code's record reader (`0x140b57130`) reads it into. The
+client 3483 value matches the client 1784 value on the share the Block table
+gives, so the names rest on the live file as well as on the server sheet.
+The lists and strings were matched with the sheet directly (Notes).
 
 | Field | `Item_Table` column | Other evidence |
 | ----- | ------------------- | -------------- |
@@ -883,4 +882,4 @@ values.
 `unknown_00` holds runs like `11, 12, 13` and `24, 25`, numbers the
 `__eEquipSlotNo` enum gives other slots, and the fill grew from 92 on client
 1784 to 119. Which slot numbering it uses (the `NewEquipSlot` sheet of the
-private server is a candidate) is open.
+version 1784 server datasheets is a candidate) is open.

@@ -609,7 +609,7 @@ The file is byte-identical in the pre-2026-09-27 fixture and the 2026-09-27 clie
 
 - `petaction.dbss` itself starts with action ID 0, not a count. Always use `petactionoffset.dbss` to enumerate records.
 - `action_hash` is Bob Jenkins' lookup3 `hashlittle` with seed `0xC5EDE`, the hash the client uses for its other action names (`ascii_key_hash` in `_common/string_hash.py`). `0xDEBA1DCD` is its value for an empty text, which `action` is.
-- The `PetAction_Table` sheet of a private server on client 1784 has the columns `Index`, `Name`, `Action`, `Icon` and `Desc`, with `Run` as the `Action` of every row and the name again as `Desc`. The client's loader reads only `Index`, `Name` and `Icon` (checked in the game code of client 1784), so `action` and `desc_kr` stay empty in the file.
+- The `PetAction_Table` sheet of the version 1784 server datasheets has the columns `Index`, `Name`, `Action`, `Icon` and `Desc`, with `Run` as the `Action` of every row and the name again as `Desc`. The client's loader reads only `Index`, `Name` and `Icon` (checked in the game code of client 1784), so `action` and `desc_kr` stay empty in the file.
 - Action names resolve through `languagedata_en.loc` with `str_type=19` and `str_id1=action_id`. The icon filename suffix is an asset name and does not always match the UI label.
 
 ## Open Questions

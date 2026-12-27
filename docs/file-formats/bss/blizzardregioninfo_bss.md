@@ -553,7 +553,7 @@ The value ranges are from client 3473. The spawn chances and `wind_x` come in a 
 
 ## Field Names
 
-The names are the columns of the `Blizzard_Region_Table` sheet that a private server on client 1784 ships in its `DataSheets.bexcel` and in the developer workbook `datasheet_regiondatatable.xlsm`: `Index`, `RegionIndex`, `EffectSpawnPercentMin`, `EffectSpawnPercentMax`, `Wind_X`, `Wind_Y`, `Wind_Z`. The sheet holds 5 rows. The same private server's `blizzardregioninfo.bss`, built from that sheet, is 150 bytes: 5 rows of this 26-byte layout with the seven columns in sheet order, `Wind_X` to `Wind_Z` as f32. The column-to-offset match rests on that build, because the sheet and the client file share only keys 1 and 2:
+The names are the columns of the `Blizzard_Region_Table` sheet of the version 1784 server datasheets, also in the developer workbook `datasheet_regiondatatable.xlsm`: `Index`, `RegionIndex`, `EffectSpawnPercentMin`, `EffectSpawnPercentMax`, `Wind_X`, `Wind_Y`, `Wind_Z`. The sheet holds 5 rows. A private server's `blizzardregioninfo.bss`, built from that sheet, is 150 bytes: 5 rows of this 26-byte layout with the seven columns in sheet order, `Wind_X` to `Wind_Z` as f32. The column-to-offset match rests on that build, because the sheet and the client file share only keys 1 and 2:
 
 | Key | Region | Sheet (client 1784)       | Client 3473               |
 | --- | ------ | ------------------------- | ------------------------- |
@@ -562,9 +562,9 @@ The names are the columns of the `Blizzard_Region_Table` sheet that a private se
 
 The region keys of both rows and every column of key 2 match. `Wind_Y` and `Wind_Z` are `0` on every row of the sheet and of the client file.
 
-The server dump of that private server holds the loader messages for `BlizzardRegionInfoStaticStatus` (sheet `Blizzard_Region_Table`, loader `loadBlizzardRegionInfo`). They reject an `EffectSpawnPercentMin` or `EffectSpawnPercentMax` outside "1~100%", a minimum above the maximum, and a `RegionIndex` with no region info. The sheet's largest value is `1000000` (key 5, both columns), so the chances are on the 1,000,000 = 100% scale.
+The version 1784 server code holds the loader messages for `BlizzardRegionInfoStaticStatus` (sheet `Blizzard_Region_Table`, loader `loadBlizzardRegionInfo`). They reject an `EffectSpawnPercentMin` or `EffectSpawnPercentMax` outside "1~100%", a minimum above the maximum, and a `RegionIndex` with no region info. The sheet's largest value is `1000000` (key 5, both columns), so the chances are on the 1,000,000 = 100% scale.
 
-Neither the 2016 client with debug symbols nor the tables of a private server on client 519 have a blizzard type or table. The client Lua has no blizzard text.
+Neither the 2016 client with debug symbols nor the tables of the version 519 server emulator have a blizzard type or table. The client Lua has no blizzard text.
 
 ## Notes
 

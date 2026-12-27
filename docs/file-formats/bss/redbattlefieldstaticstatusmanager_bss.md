@@ -665,8 +665,8 @@ Values without a client are the same on clients 3002, 3251 and 3474.
 ## Field Names
 
 The Red Battlefield file is newer than client 1784 and 2107, which do not
-ship it, so no sheet of a private server's `DataSheets.bexcel` covers it.
-The named fields follow the client Lua of client 3474:
+ship it, so no sheet of the version 1784 server datasheets covers it. The
+named fields follow the client Lua of client 3474:
 
 - `panel_redbattlefieldinfo_all` reads `ToClient_GetRedBattleFieldRewardSize(isWin)`,
   then per index `...RewardItemKey(isWin, index)` and `...RewardItemCount`,

@@ -575,14 +575,14 @@ in an `unknown_<hex>` name is the offset in Layout 1.
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it. The five `character_key_*`
-values and `gimmick_character_key` resolve to LOC type 6 character names.
-The minimap Lua (`panel_rosewar_minimap_*.luac`, client 3474) checks a
-sanctum with `ToClient_IsRoseWarGimicFierceBattle(characterKeyRaw)` and
-reads its buff with `ToClient_GetRoseWarGimicFierceBattleBuffStaticStatusWrapper(fierceBattleKeyRaw):getBuffType()`,
-so the row is keyed by the gimmick sanctum's character. The key sits
-after the pairs in the row.
+The Rose War is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers it. The five `character_key_*` values and
+`gimmick_character_key` resolve to LOC type 6 character names. The minimap Lua
+(`panel_rosewar_minimap_*.luac`, client 3474) checks a sanctum with
+`ToClient_IsRoseWarGimicFierceBattle(characterKeyRaw)` and reads its buff with
+`ToClient_GetRoseWarGimicFierceBattleBuffStaticStatusWrapper(fierceBattleKeyRaw):getBuffType()`,
+so the row is keyed by the gimmick sanctum's character. The key sits after the
+pairs in the row.
 
 ## Notes
 

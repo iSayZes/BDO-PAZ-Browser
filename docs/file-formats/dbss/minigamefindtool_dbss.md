@@ -589,13 +589,12 @@ points at `0x00` for the first row.
 
 ## Field Names
 
-The rows are the `MiniGameFindToolData` sheet of a private server's
-`DataSheets.bexcel` on client 1784, keyed by `ItemGrade` and
-`EnchantLevel` (105 rows, grades 0 to 4). The group index is `ItemGrade` and
-the index key `EnchantLevel`; `r_click_count`, `open_slot_count` and
-`decrease_damage_rate` match `RClickCount`, `OpenSlotCount` and
-`DecreaseDamageRate` on 105 of 105 keys on clients 1784 and 3482. Grade 5
-(client 3482 only) has no sheet rows.
+The rows are the `MiniGameFindToolData` sheet of the version 1784 server
+datasheets, keyed by `ItemGrade` and `EnchantLevel` (105 rows, grades 0 to
+4). The group index is `ItemGrade` and the index key `EnchantLevel`;
+`r_click_count`, `open_slot_count` and `decrease_damage_rate` match
+`RClickCount`, `OpenSlotCount` and `DecreaseDamageRate` on 105 of 105 keys
+on clients 1784 and 3482. Grade 5 (client 3482 only) has no sheet rows.
 
 The minigame window Lua (`panel_minigame_find_all_1`, `updateValue`) passes
 the equipped hoe's `getGradeType()` and, when its durability is not 0, its

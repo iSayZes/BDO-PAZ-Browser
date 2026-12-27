@@ -533,10 +533,10 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The row is the `BarterLifeLevel_Option` sheet of a private server's
-`DataSheets.bexcel` on client 1784, with the columns `Level` and
-`DiscountPoint`. The sheet stores `DiscountPoint` with decimals
-(`27329.009460`); the file holds the whole part.
+The row is the `BarterLifeLevel_Option` sheet of the version 1784 server
+datasheets, with the columns `Level` and `DiscountPoint`. The sheet stores
+`DiscountPoint` with decimals (`27329.009460`); the file holds the whole
+part.
 
 | Field          | Column          | Same value (client 1784) | Same value (client 3474) |
 | -------------- | --------------- | ------------------------ | ------------------------ |

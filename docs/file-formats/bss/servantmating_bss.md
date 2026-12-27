@@ -632,9 +632,9 @@ pair here) is not in this file.
 
 ## Field Names
 
-The names follow the `ServantMating_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (24 rows, `Index`, `AverageGrade`,
-`ResultMinGrade`, `ResultMaxGrade`), matched value by value:
+The names follow the `ServantMating_Table` sheet of the version 1784 server
+datasheets (24 rows, `Index`, `AverageGrade`, `ResultMinGrade`,
+`ResultMaxGrade`), matched value by value:
 
 | Column | Field | Equal (client 1784) | Equal (client 3474) |
 | ------ | ----- | ------------------- | ------------------- |

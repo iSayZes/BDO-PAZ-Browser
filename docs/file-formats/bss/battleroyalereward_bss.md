@@ -535,10 +535,10 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names are the columns of the `BattleLoyaleReward_Table` sheet of a private
-server on client 1784 (that spelling). All 40 rows of client 1771 equal the
-sheet, which goes on to rank `50`. The client Lua reads the items with
-`ToClient_GetBattleRoyaleRewardBasicItemKey` and
+The names are the columns of the `BattleLoyaleReward_Table` sheet of the
+version 1784 server datasheets (that spelling). All 40 rows of client 1771
+equal the sheet, which goes on to rank `50`. The client Lua reads the items
+with `ToClient_GetBattleRoyaleRewardBasicItemKey` and
 `ToClient_GetBattleRoyaleRewardBoostItemKey`.
 
 ## Notes

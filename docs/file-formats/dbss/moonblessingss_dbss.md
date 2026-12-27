@@ -616,17 +616,16 @@ item fields.
 ## Field Names
 
 The Moon's Blessing is newer than client 1784: the file is not in its
-archives and no sheet of a private server's `DataSheets.bexcel` on that
-client covers it. The level and reward names are the getters of
+archives and no sheet of the version 1784 server datasheets covers it. The
+level and reward names are the getters of
 `panel_ingamecashshop_moonblessing_renew_all_1.luac` (client 3482).
 `max_used_pearl` follows `ToClient_GetCurrentMoonblessingMaxUsedPearl()`,
 which the same Lua multiplies by the reset count for the progress bar; the
 field equals the top level's target on all 11 rows. `start_time` and
-`end_time` are named by their values: Unix seconds at 09:00 or 10:00 UTC
-on maintenance days, and on 10 of 11 rows `start_time` is the start date of
-the description (`기간 : 2025년 3월 13일 정기 점검 후 ~ ...`). Row 1 runs
-from 2025-02-20 to 2025-02-23 while its text names 27 February to
-20 March 2025.
+`end_time` are named by their values: Unix seconds at 09:00 or 10:00 UTC on
+maintenance days, and on 10 of 11 rows `start_time` is the start date of the
+description (`기간 : 2025년 3월 13일 정기 점검 후 ~ ...`). Row 1 runs from 2025-02-20
+to 2025-02-23 while its text names 27 February to 20 March 2025.
 
 ## Notes
 

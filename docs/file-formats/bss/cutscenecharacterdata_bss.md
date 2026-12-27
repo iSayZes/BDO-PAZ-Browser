@@ -556,8 +556,7 @@ A `PABR` table of u32 rows with an empty string table, the shape of
 ## Key Groups
 
 Key ranges and the developer notes of the `Character_Table_CutScene` sheet
-in a private server's `.xlsm` on client 1784; counts and LOC names from
-client 3474.
+in a version 1784 server workbook; counts and LOC names from client 3474.
 
 | Keys             | Keys in file | Sheet note (translated)                     | LOC type 6 names                                   |
 | ---------------- | ------------ | ------------------------------------------- | -------------------------------------------------- |
@@ -572,10 +571,10 @@ client 3474.
 ## Field Names
 
 `character_keys` is the `Index` column of the `Character_Table_CutScene`
-sheet in a private server's `DataSheets.bexcel` on client 1784, its only
-compiled column: the 79 rows match the 79 keys of that client's file in
-order, and all 79 are in the client 3474 file. The sheet's note columns
-(`#참조1(캐릭터)`, character reference) name each row by its character.
+sheet in the version 1784 server datasheets, its only compiled column: the
+79 rows match the 79 keys of that client's file in order, and all 79 are in
+the client 3474 file. The sheet's note columns (`#참조1(캐릭터)`, character
+reference) name each row by its character.
 
 ## Notes
 
@@ -585,7 +584,7 @@ order, and all 79 are in the client 3474 file. The sheet's note columns
   meaning found so far.
 - On client 3474, `62070` and `62071` have no `characterstatic.dbss` row
   and no LOC type 6 name; every other key has both.
-- The server dump of a private server on client 1784 holds the error text
+- The version 1784 server code holds the error text
   `CutSceneCharacterStaticStatusManager - linkAndCheckValid` (UTF-16), so
   the server builds a manager over these keys and checks them against the
   character table.

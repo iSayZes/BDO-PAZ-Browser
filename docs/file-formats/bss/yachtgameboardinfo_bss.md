@@ -590,13 +590,13 @@ want to battle a stranger."
 
 ## Field Names
 
-The `PVP_GameBoard` sheet of a private server's `datasheet_minigame.xlsm`
-on client 1784 has the columns `GameBoardKey` (`game_board_key`),
+The `PVP_GameBoard` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `GameBoardKey` (`game_board_key`),
 `HandRankKeyList` (`hand_rank_keys`, one comma-separated list),
 `RollCountMax` (`roll_count_max`), `~Name`, `Level` (`level`), `~Desc`,
-`IconTexture` and `BigTexture`. Its 8 rows match rows 1 to 8 of clients
-1784 and 3474 in every named column and in the description and texture
-strings, hand rank order included. `~Name` holds the level as star text
+`IconTexture` and `BigTexture`. Its 8 rows match rows 1 to 8 of clients 1784
+and 3474 in every named column and in the description and texture strings,
+hand rank order included. `~Name` holds the level as star text
 (`★★<PAColor0xff6c6c6c>☆☆☆<PAOldColor>`) and is not in the file. The file
 writes `~Desc` before the textures and `Level` after them.
 

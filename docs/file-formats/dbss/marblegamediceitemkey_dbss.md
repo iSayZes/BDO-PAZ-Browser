@@ -558,8 +558,8 @@ points at the row with its key.
 The keys fall in ranges. The Item column names the items whose contents
 event `98` grants a drop group that holds the key alone (see
 [`marblegamediceitemgroup.dbss`](marblegamediceitemgroup_dbss.md)), on
-client 3482; the Sheet Note column translates the Korean `#Desc` note
-column of the `DiceItem_Table` sheet of a private server on client 1784.
+client 3482; the Sheet Note column translates the Korean `#Desc` note column
+of the `DiceItem_Table` sheet of the version 1784 server datasheets.
 
 | Keys         | Item (client 3482)                                                  | Sheet Note (client 1784)                     |
 | ------------ | ------------------------------------------------------------------- | -------------------------------------------- |
@@ -577,14 +577,13 @@ column of the `DiceItem_Table` sheet of a private server on client 1784.
 
 ## Field Names
 
-The `DiceItem_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `DiceItemKey` and `ItemType`; its 28 keys are
-the 28 keys of the client 1784 file, and all 28 are in the client 3482
-file. The `.xlsm` copy of the sheet
-(`datasheet_itemdatatable_marblegamedice.xlsm`) adds the note column
-`#Desc`, which is not compiled. `ItemType` (`0` on `1` to `8`, `2` on `11`
-to `14`, `1` on the board cards from `101`) is not in the client file: a
-row is the key alone.
+The `DiceItem_Table` sheet of the version 1784 server datasheets has the
+columns `DiceItemKey` and `ItemType`; its 28 keys are the 28 keys of the
+client 1784 file, and all 28 are in the client 3482 file. The `.xlsm` copy
+of the sheet (`datasheet_itemdatatable_marblegamedice.xlsm`) adds the note
+column `#Desc`, which is not compiled. `ItemType` (`0` on `1` to `8`, `2` on
+`11` to `14`, `1` on the board cards from `101`) is not in the client file:
+a row is the key alone.
 
 ## Notes
 

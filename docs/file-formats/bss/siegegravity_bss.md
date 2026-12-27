@@ -550,14 +550,13 @@ Client 3482, in file order.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 holds
-these rows, and client 1784 does not ship the file. The territory keys
-are the three Conquest War territories of `siegegovernorcarriagespawn.bss`
-(`MajorSiegeRegion`). The three coordinates are a world position: each
-lies within about 1,000 units of the four castle gate positions the
-`SiegeCastleTeleportPos` sheet (client 1784) gives for the same territory
-key, e.g. Calpheon `-348487` to `-354847` (X) and `-55022` to `-61718`
-(Z).
+No sheet of the version 1784 server datasheets holds these rows, and client
+1784 does not ship the file. The territory keys are the three Conquest War
+territories of `siegegovernorcarriagespawn.bss` (`MajorSiegeRegion`). The
+three coordinates are a world position: each lies within about 1,000 units
+of the four castle gate positions the `SiegeCastleTeleportPos` sheet
+(client 1784) gives for the same territory key, e.g. Calpheon `-348487` to `-354847`
+(X) and `-55022` to `-61718` (Z).
 
 ## Notes
 

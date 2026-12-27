@@ -641,7 +641,7 @@ cover the loaded client first.
 
 ## Field Names
 
-The named fields take the names of the `buff.dbss` fields they copy, which come from the 2016 `gc::BuffStaticStatus` and the `Buff_Table` of a private server on client 519 ([buff.dbss Field Names](../dbss/buff_dbss.md#field-names)). In the game code of client 1784 the reader copies `+0x02` to `+0x0A` of a Layout 1 row in one 9-byte read, the item equip type. `display_order` is the `DisplayOrder` column of `Buff_Table`: the client's loader of that table reads it into the member this file and `buff.dbss` fill.
+The named fields take the names of the `buff.dbss` fields they copy, which come from the 2016 `gc::BuffStaticStatus` and the `Buff_Table` of the version 519 server emulator ([buff.dbss Field Names](../dbss/buff_dbss.md#field-names)). In the game code of client 1784 the reader copies `+0x02` to `+0x0A` of a Layout 1 row in one 9-byte read, the item equip type. `display_order` is the `DisplayOrder` column of `Buff_Table`: the client's loader of that table reads it into the member this file and `buff.dbss` fill.
 
 ## Open Questions
 

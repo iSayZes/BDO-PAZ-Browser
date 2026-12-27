@@ -585,12 +585,12 @@ record's `+0x00`, a string into `+0x08` (`BinaryStreamReadString`: a u32
 index into the PABR string table) and a u8 into `+0x28`. The record's
 constructor (VA `0x141703d60`) sets `+0x00` to `2` and `+0x28` to `0`.
 
-The `TriggerObject_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `Index`, `TriggerType`,
-`TriggerScriptClassName` and `NotDeleteFarFromSelf`, 9 rows. The same sheet
-in its `datasheet_triggerdatatable.xlsm` adds the note columns `#CharName`
-and `#DisplayName` (the Korean character names) and a developer note per
-column: `TriggerType` as in Trigger Types, `TriggerScriptClassName` "the
+The `TriggerObject_Table` sheet of the version 1784 server datasheets has
+the columns `Index`, `TriggerType`, `TriggerScriptClassName` and
+`NotDeleteFarFromSelf`, 9 rows. The same sheet in its
+`datasheet_triggerdatatable.xlsm` adds the note columns `#CharName` and
+`#DisplayName` (the Korean character names) and a developer note per column:
+`TriggerType` as in Trigger Types, `TriggerScriptClassName` "the
 TriggerScript file name", and `NotDeleteFarFromSelf` "a client spawn cannot
 be set to Giant, whether it is not deleted when it gets far from
 selfPlayer". Sheet rows against the client 1784 file, in read order:

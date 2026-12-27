@@ -548,7 +548,7 @@ The PABR string table, here with no strings.
 
 ## Level Groups
 
-The groups on client 3473. The names translate the developer comments of the private server's sheet (see Field Names).
+The groups on client 3473. The names translate the developer comments of the version 1784 server sheet (see Field Names).
 
 | Group | Levels | Name | Referenced by |
 | ----: | -----: | ---- | ------------- |
@@ -565,7 +565,7 @@ The groups on client 3473. The names translate the developer comments of the pri
 
 ## Field Names
 
-The names follow the 2016 `gc::PlantUpgradeResourceStaticStatus` (`_key` as `PlantUpgradeResourceLevelKey` of a u16 key and a short level, `_needTime`, `_needItems` as three `NeedItem` of an `ItemEnchantKey` and an `__int64` count, `_needPoint` as a short, `_needMoney` as an `__int64`) and the `PlantUpgradeLevel_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 (columns `LevelGoup`, `Level`, `NeedTime`, `NeedExplorePoint`, `NeedMoney`, `NeedItem1` to `NeedItemCount3`). Matched by (group, level) over the 76 entries both hold: every column equals its field on 76 of 76 (client 3473), `NeedExplorePoint` included, the one column whose values vary. The 2016 `_isBlockedNpcWork` bool has no byte in the record.
+The names follow the 2016 `gc::PlantUpgradeResourceStaticStatus` (`_key` as `PlantUpgradeResourceLevelKey` of a u16 key and a short level, `_needTime`, `_needItems` as three `NeedItem` of an `ItemEnchantKey` and an `__int64` count, `_needPoint` as a short, `_needMoney` as an `__int64`) and the `PlantUpgradeLevel_Table` sheet of the version 1784 server datasheets (columns `LevelGoup`, `Level`, `NeedTime`, `NeedExplorePoint`, `NeedMoney`, `NeedItem1` to `NeedItemCount3`). Matched by (group, level) over the 76 entries both hold: every column equals its field on 76 of 76 (client 3473), `NeedExplorePoint` included, the one column whose values vary. The 2016 `_isBlockedNpcWork` bool has no byte in the record.
 
 ## Open Questions
 

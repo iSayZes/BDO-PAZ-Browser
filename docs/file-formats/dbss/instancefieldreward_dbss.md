@@ -588,15 +588,15 @@ Client 1784 stores the five item groups as u16.
 
 The 2016 client's debug symbols have `gc::InstanceFieldRewardStaticStatus`
 as `_fieldNo` (short), `_itemGroupList` (5 u16 keys), resolved pointers, a
-`_pushItemStaticList` of 3 `gc::ItemStaticInformation`, `_learnSkillKey`
-and `_relatedRegion` (a vector of u16 region keys). The
-`Instance_Reward` sheet of a private server's `DataSheets.bexcel` on client
-1784 has the columns `InstanceDundeonNo` (sic), `LearnSkill`, `RegionNo`,
-`PushItem1` to `PushItem3` and `Grade1` to `Grade5`. Its 2 rows match the
-client 1784 file on both keys: `LearnSkill` and the push items are empty
-(`0`), `Grade1` to `Grade5` are `56001` to `56005`, and `RegionNo` of `291`
-is `62, 63, 37`. The u32 before the item groups is `LearnSkill` by the
-2016 member list; the file moves it ahead of the groups.
+`_pushItemStaticList` of 3 `gc::ItemStaticInformation`, `_learnSkillKey` and
+`_relatedRegion` (a vector of u16 region keys). The `Instance_Reward` sheet
+of the version 1784 server datasheets has the columns `InstanceDundeonNo`
+(sic), `LearnSkill`, `RegionNo`, `PushItem1` to `PushItem3` and `Grade1` to
+`Grade5`. Its 2 rows match the client 1784 file on both keys: `LearnSkill`
+and the push items are empty (`0`), `Grade1` to `Grade5` are `56001` to
+`56005`, and `RegionNo` of `291` is `62, 63, 37`. The u32 before the item
+groups is `LearnSkill` by the 2016 member list; the file moves it ahead of
+the groups.
 
 ## Notes
 

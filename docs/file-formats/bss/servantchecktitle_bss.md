@@ -550,12 +550,12 @@ Client 3561 widened `character_key`, a character key, to a u32.
 
 ## Field Names
 
-The file is newer than client 1784: no sheet of a private server's
-`DataSheets.bexcel` on that client and no string of its server dump has
-`CheckTitle` in the name. The two names come from the values, which agree
-with each other: `2705` is a `title.dbss` title whose LOC type 1
-requirement text reads "Exchange Epheria Galleon Ship License", and
-`31020` is the LOC type 6 name Epheria Galleon.
+The file is newer than client 1784: no sheet of the version 1784 server
+datasheets and no string of the version 1784 server code has `CheckTitle` in
+the name. The two names come from the values, which agree with each other:
+`2705` is a `title.dbss` title whose LOC type 1 requirement text reads
+"Exchange Epheria Galleon Ship License", and `31020` is the LOC type 6 name
+Epheria Galleon.
 
 ## Notes
 

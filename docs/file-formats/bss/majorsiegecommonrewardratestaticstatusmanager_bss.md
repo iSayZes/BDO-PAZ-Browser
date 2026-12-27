@@ -534,12 +534,11 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The file is newer than client 1784: it is not in that client's archives
-and no sheet of a private server's `DataSheets.bexcel` on that client
-holds a column of these values. No client Lua of client 3482 reads it.
-`reward_rate` takes its name from the file name, `CommonRewardRate`: it
-is the one field on the 1,000,000 = 100% scale the handlers read rates
-on (`_common/rate.py`).
+The file is newer than client 1784: it is not in that client's archives and
+no sheet of the version 1784 server datasheets holds a column of these
+values. No client Lua of client 3482 reads it. `reward_rate` takes its name
+from the file name, `CommonRewardRate`: it is the one field on the 1,000,000
+= 100% scale the handlers read rates on (`_common/rate.py`).
 
 ## Notes
 

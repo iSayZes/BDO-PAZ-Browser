@@ -593,8 +593,8 @@ give `60` as the size.
 ## Drop Slots
 
 The slot names are the developer comments (`<주석>` row) of the
-`FloatFishing_Table` sheet in a private server's `datasheet_regiondatatable.xlsm`
-on client 1784.
+`FloatFishing_Table` sheet in the version 1784 server workbook
+`datasheet_regiondatatable.xlsm`.
 
 | Slot | `drop_ids` / `drop_rates` index | Sheet columns          | Comment          |
 | ---- | ------------------------------- | ---------------------- | ---------------- |
@@ -612,14 +612,14 @@ On clients 1784 and 3474 every row fills slot 2 only, with rate
 
 ## Field Names
 
-The `FloatFishing_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `FishingGroupKey`, `DropRate1`, `DropID1` to
-`DropRate5`, `DropID5`, `MinWaitTime`, `MaxWaitTime`, `PointRemainTime`,
-`MinFishCount`, `MaxFishCount`, `AvailableFishingLevel`,
-`ObserveFishingLevel` and `ContentsGroupKey`. Its 410 rows match the 410
-rows of client 1784 on the key, all five `DropID` values and `DropRate2`
-(410 of 410). The sheet holds `100` in the empty slots' `DropRate`
-columns; the client file holds `0` there.
+The `FloatFishing_Table` sheet of the version 1784 server datasheets has the
+columns `FishingGroupKey`, `DropRate1`, `DropID1` to `DropRate5`, `DropID5`,
+`MinWaitTime`, `MaxWaitTime`, `PointRemainTime`, `MinFishCount`,
+`MaxFishCount`, `AvailableFishingLevel`, `ObserveFishingLevel` and
+`ContentsGroupKey`. Its 410 rows match the 410 rows of client 1784 on the
+key, all five `DropID` values and `DropRate2` (410 of 410). The sheet holds
+`100` in the empty slots' `DropRate` columns; the client file holds `0`
+there.
 
 The seven u32 after the key follow the order of `MinWaitTime` to
 `ObserveFishingLevel` in the sheet (checked in the game code of client 1784).

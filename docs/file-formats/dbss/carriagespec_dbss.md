@@ -566,35 +566,34 @@ rest are the same on both rows and both clients (see the Row notes).
 
 ## Field Names
 
-The names follow the `New_Carriage2_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (the same sheet sits in its
-`datasheet_plantdatatable.xlsm`, with no developer comments). Its columns are
-`CarriageKey`, `DistancePerMinute`, `Loadage`, `BaseFee`,
-`TransportMaxWeight`, `OverLoadWeight`, `FeePerWeight`, `NonStackTrade`,
-`StackTrade`, `ExpirationPeriodTrade` and `CamasilbAddTransportMaxWeight`.
-Both of its rows match the file on client 1784 in all 11 columns (2 of 2
-keys). On client 3474 key `1` still matches in all 11; key `2` differs in
-`BaseFee`, `TransportMaxWeight` and `OverLoadWeight` (table above), a
-rebalance after client 1784.
+The names follow the `New_Carriage2_Table` sheet of the version 1784 server
+datasheets (the same sheet sits in its `datasheet_plantdatatable.xlsm`, with
+no developer comments). Its columns are `CarriageKey`, `DistancePerMinute`,
+`Loadage`, `BaseFee`, `TransportMaxWeight`, `OverLoadWeight`, `FeePerWeight`,
+`NonStackTrade`, `StackTrade`, `ExpirationPeriodTrade` and
+`CamasilbAddTransportMaxWeight`. Both of its rows match the file on client
+1784 in all 11 columns (2 of 2 keys). On client 3474 key `1` still matches in
+all 11; key `2` differs in `BaseFee`, `TransportMaxWeight` and
+`OverLoadWeight` (table above), a rebalance after client 1784.
 
-The file order is not the sheet order. The client 1784 server dump
-(`Instance_dumpFull.exe`) reads the sheet in the function at VA
-`0x140a05260`: `CarriageKey` with `ReadCellInt8` into a byte at `+0x00`,
-then `DistancePerMinute`, `Loadage`, `TransportMaxWeight` and
-`CamasilbAddTransportMaxWeight` with `ReadColumnInt` at `+0x04` to `+0x10`,
-`BaseFee` with `ReadColumnInt` widened to 8 bytes at `+0x18`,
-`OverLoadWeight` with `ReadColumnInt` at `+0x20`, `FeePerWeight` with
-`ReadColumnInt64` at `+0x28` and the three trade columns with
-`ReadColumnBool` at `+0x30` to `+0x32`. Packed with no padding, that order
-and those widths give the 40-byte row of the file, and the values of both
-clients land in the matching fields. `CamasilbAddTransportMaxWeight` keeps
-the sheet's spelling as `camasilb_add_transport_max_weight`.
+The file order is not the sheet order. The version 1784 server code reads
+the sheet in the function at VA `0x140a05260`: `CarriageKey` with
+`ReadCellInt8` into a byte at `+0x00`, then `DistancePerMinute`, `Loadage`,
+`TransportMaxWeight` and `CamasilbAddTransportMaxWeight` with
+`ReadColumnInt` at `+0x04` to `+0x10`, `BaseFee` with `ReadColumnInt`
+widened to 8 bytes at `+0x18`, `OverLoadWeight` with `ReadColumnInt` at
+`+0x20`, `FeePerWeight` with `ReadColumnInt64` at `+0x28` and the three
+trade columns with `ReadColumnBool` at `+0x30` to `+0x32`. Packed with no
+padding, that order and those widths give the 40-byte row of the file, and
+the values of both clients land in the matching fields.
+`CamasilbAddTransportMaxWeight` keeps the sheet's spelling as
+`camasilb_add_transport_max_weight`.
 
 The 2016 client's debug symbols have no carriage spec struct; their
 `ge::wrapper::DeliveryCarriageInfo` (character key and name) belongs to the
-older delivery system. The `Carriage_Table` of a private server on client
-519 is that older table (per-route waypoints and prices) and has none of
-these columns.
+older delivery system. The `Carriage_Table` of the version 519 server
+emulator is that older table (per-route waypoints and prices) and has none
+of these columns.
 
 ## Notes
 

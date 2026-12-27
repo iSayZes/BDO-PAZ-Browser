@@ -567,12 +567,11 @@ to `1` 00:00, and `4` 00:00 to `0` 17:00) and the same rows `1` and `2`.
 
 ## Field Names
 
-Edania is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers this file. `day_of_week`,
-`hour` and `minute` follow the Time of
-[`rosewarstaticstatus.bss`](rosewarstaticstatus_bss.md), which has the
-same u8-then-times entries: the values stay in `0` to `6`, `0` to `23` and
-`0` to `59`, and a client update moves the hours of one entry by a whole
+Edania is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers this file. `day_of_week`, `hour` and `minute` follow the
+Time of [`rosewarstaticstatus.bss`](rosewarstaticstatus_bss.md), which has
+the same u8-then-times entries: the values stay in `0` to `6`, `0` to `23`
+and `0` to `59`, and a client update moves the hours of one entry by a whole
 hour.
 
 ## Notes

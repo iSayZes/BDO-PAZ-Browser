@@ -570,10 +570,10 @@ A row stores its key once, and `data_offset` is the start of the row.
 
 ## Field Names
 
-The names are columns of the `HorseRaceCourse` sheet of a private server on
-client 1784. All 13 rows equal the file in every column, the positions as
-f32. The sheet has five node columns, `Node1` to `Node5`, and the file leaves
-the empty ones out.
+The names are columns of the `HorseRaceCourse` sheet of the version 1784
+server datasheets. All 13 rows equal the file in every column, the positions
+as f32. The sheet has five node columns, `Node1` to `Node5`, and the file
+leaves the empty ones out.
 
 ## Notes
 

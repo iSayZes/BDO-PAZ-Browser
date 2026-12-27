@@ -935,8 +935,8 @@ Awakening weapon.
 
 The client's sheet loader and the step after it set these bits, checked in the
 game code of client 1784. A bit equals its `SkillType_Table_New` column on all
-22,885 skills that client shares with a private server's `DataSheets.bexcel`
-on client 1784. The meaning is the sheet comment.
+22,885 skills that client shares with the version 1784 server datasheets. The
+meaning is the sheet comment.
 
 | Bit    | Column               | Meaning                                                                                  | Client 1784 | Client 3561 |
 | ------ | -------------------- | ---------------------------------------------------------------------------------------- | ----------: | ----------: |
@@ -1001,11 +1001,11 @@ puts the keyboard text into `control` and the console text into
 
 ## Field Names
 
-The columns are from the `SkillType_Table_New` sheet of a private server's
-`DataSheets.bexcel` on client 1784. The game code of client 1784 reads the
-file field by field in Layout 4's order into the row its sheet loader fills,
-which gives the column of each field. Every column with a count equals its
-field on all 22,885 skills in both.
+The columns are from the `SkillType_Table_New` sheet of the version 1784
+server datasheets. The game code of client 1784 reads the file field by
+field in Layout 4's order into the row its sheet loader fills, which gives
+the column of each field. Every column with a count equals its field on all
+22,885 skills in both.
 
 | Field                                              | Column                                                                       | Equal on client 1784 | Equal on client 3561 (of 22,830) |
 | -------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------: | -------------------------------: |

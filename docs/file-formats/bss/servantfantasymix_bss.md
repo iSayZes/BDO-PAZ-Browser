@@ -576,18 +576,17 @@ window draws the left horse's portrait for the same male keys (`9989`,
 
 ## Field Names
 
-The names follow the `ServantFantasy_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`datasheet_servantdatatable.xlsm`: columns `MaleCharacterKey`,
-`FemaleCharacterKey`, `ResultCharacterCount`, `UpgradeCharacterKey` and
-`UpgradeRate`, one row (`9989`, `9889`, `1`, `31539`, `1000000`). It
-matches the client 1784 file's row value for value (1 of 1). The xlsm
-notes `ResultCharacterCount` as "환상마 업그레이드 성공 시 나올 환상마
-캐릭터키 개수 설정" (how many Mythical horse character keys a successful
-upgrade gives), `UpgradeCharacterKey` as "업그레이드 시 캐릭터키 종류" (the
-character key of the upgrade) and `UpgradeRate` as "업그레이드 시 나올
-캐릭터키 확률" (the chance of that character key). Its two `#` columns hold
-the Korean names (`아두아나트`) and are not compiled.
+The names follow the `ServantFantasy_Table` sheet of the version 1784 server
+datasheets, also in that server's `datasheet_servantdatatable.xlsm`: columns
+`MaleCharacterKey`, `FemaleCharacterKey`, `ResultCharacterCount`,
+`UpgradeCharacterKey` and `UpgradeRate`, one row (`9989`, `9889`, `1`,
+`31539`, `1000000`). It matches the client 1784 file's row value for value
+(1 of 1). The xlsm notes `ResultCharacterCount` as "환상마 업그레이드 성공 시 나올 환상마
+캐릭터키 개수 설정" (how many Mythical horse character keys a successful upgrade
+gives), `UpgradeCharacterKey` as "업그레이드 시 캐릭터키 종류" (the character key of the
+upgrade) and `UpgradeRate` as "업그레이드 시 나올 캐릭터키 확률" (the chance of that
+character key). Its two `#` columns hold the Korean names (`아두아나트`) and are
+not compiled.
 
 ## Notes
 

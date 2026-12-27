@@ -607,9 +607,9 @@ is `172`.
 
 ## Field Names
 
-The names follow the `OceanShipUpgrade_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, matched value by value over the 12
-upgrades it shares with clients 1784 and 3474:
+The names follow the `OceanShipUpgrade_Table` sheet of the version 1784
+server datasheets, matched value by value over the 12 upgrades it shares
+with clients 1784 and 3474:
 
 | Column | Field | Equal (client 1784) | Equal (client 3474) |
 | ------ | ----- | ------------------- | ------------------- |

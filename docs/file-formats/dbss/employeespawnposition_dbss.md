@@ -557,10 +557,10 @@ The rows are in file order, which is not key order (41, 1, 42, 2, 43, 3, 4, 5, 4
 
 ## Field Names
 
-`spawn_distance` is the `SpawnDistance` column of the `EmployeeSpawnPosition_Table`
-sheet, checked in the game code of client 1784. The sheet of a private server on
-that client holds `5000` on its rows too. Its unit is not named. As a distance
-in world units, `5000` is 50 m.
+`spawn_distance` is the `SpawnDistance` column of the
+`EmployeeSpawnPosition_Table` sheet, checked in the game code of client 1784.
+The sheet of the version 1784 server datasheets holds `5000` on its rows too.
+Its unit is not named. As a distance in world units, `5000` is 50 m.
 
 ## Notes
 

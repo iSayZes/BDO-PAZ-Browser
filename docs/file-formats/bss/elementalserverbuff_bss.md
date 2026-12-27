@@ -535,10 +535,10 @@ the order `9`, `8`, `7`, `6`.
 
 ## Field Names
 
-No reference source has the file. It first appears on client 2519 (absent
-on client 2107), so a private server's `DataSheets.bexcel` on client 1784
-has no sheet with `Elemental` in its name, and the 2016 client and the
-client 519 server tables predate it.
+No reference source has the file. It first appears on client 2519 (absent on
+client 2107), so the version 1784 server datasheets have no sheet with
+`Elemental` in its name, and the 2016 client and the version 519 server
+emulator's tables predate it.
 
 The three blessing fields follow the client Lua and LOC of client 3474.
 `panel_personalicon_left_remaster.luac` shows one icon for the three

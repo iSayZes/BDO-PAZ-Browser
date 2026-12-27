@@ -590,16 +590,16 @@ layout, with `data_size` `10`.
 
 ## Field Names
 
-The flags are the `Ban_Function` sheet of a private server's
-`DataSheets.bexcel` on client 1784: `RegionGroupKey`, then `Ban_Maid`,
-`Ban_WorldMap`, `Ban_CharacterChange`, `Ban_Muster`, `Ban_Camp`,
-`Ban_Compass`, `Ban_ItemMap` and `Ban_MiniMap`. Its 24 rows match the
-client 1784 file on all 24 keys and all eight flags (an empty `Ban_Camp`
-cell is `0`). The client 1784 server dump (`Instance_dumpFull.exe`) reads
-the eight columns with its bool reader into consecutive bytes of the row in
-this order (loader at VA `0x1408fad80`). Its check messages name the key
-`_regionKey` and log "존재하지 않는 지역입니다" ("a region that does not exist")
-for an unknown key, so the key is a region key, not a region group key.
+The flags are the `Ban_Function` sheet of the version 1784 server
+datasheets: `RegionGroupKey`, then `Ban_Maid`, `Ban_WorldMap`,
+`Ban_CharacterChange`, `Ban_Muster`, `Ban_Camp`, `Ban_Compass`,
+`Ban_ItemMap` and `Ban_MiniMap`. Its 24 rows match the client 1784 file on
+all 24 keys and all eight flags (an empty `Ban_Camp` cell is `0`). The
+version 1784 server code reads the eight columns with its bool reader into
+consecutive bytes of the row in this order (loader at VA `0x1408fad80`). Its
+check messages name the key `_regionKey` and log "존재하지 않는 지역입니다" ("a region
+that does not exist") for an unknown key, so the key is a region key, not a
+region group key.
 
 Client 3474 keeps the 24 keys of client 1784 and adds 24, and its flags
 differ: `ban_maid` is `0` on every row, `ban_world_map` `1` on every row,

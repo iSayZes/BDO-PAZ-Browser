@@ -573,10 +573,10 @@ have no row and no HAN version in LOC type 0.
 
 ## Field Names
 
-The file is newer than client 1784: it is not in that client's archives,
-and no sheet of a private server's `DataSheets.bexcel` on that client has
-`Reforge` in its name. The names follow the getters of the client Lua
-(client 3482, `panel_window_reforgestonepreset_all_1` and `_2`):
+The file is newer than client 1784: it is not in that client's archives, and
+no sheet of the version 1784 server datasheets has `Reforge` in its name.
+The names follow the getters of the client Lua (client 3482,
+`panel_window_reforgestonepreset_all_1` and `_2`):
 
 - `ToClient_GetReforgeStoneItemEnchantKey(index, stoneLevel)` returns the
   item key the window looks up in the inventory and passes to

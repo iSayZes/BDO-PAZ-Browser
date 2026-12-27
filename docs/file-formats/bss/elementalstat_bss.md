@@ -544,11 +544,11 @@ the order `2`, `1`, `0`.
 
 ## Field Names
 
-No reference source has the file. It first appears on client 2519 (absent
-on client 2107), so a private server's `DataSheets.bexcel`, `.xlsm` sheets
-and server dump on client 1784 have no `Elemental` sheet or column, the 2016
-client and the client 519 server tables predate it, and the live client exe
-holds no readable strings.
+No reference source has the file. It first appears on client 2519 (absent on
+client 2107), so the version 1784 server datasheets, `.xlsm` workbooks and
+code have no `Elemental` sheet or column, the 2016 client and the version
+519 server emulator's tables predate it, and the live client exe holds no
+readable strings.
 
 `element_type` follows the client Lua of the Black Shrine window
 (`panel_window_morningland_boss_all.luac` and `_all_1.luac`). It passes

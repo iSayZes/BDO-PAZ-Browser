@@ -568,9 +568,9 @@ No `item_key_dup`. `data_offset` points at `item_key`.
 
 ## Field Names
 
-The names are the columns of the `BattleRoyaleItem_Table` sheet of a private
-server on client 1784. All 11 rows of client 1771 equal the sheet in every
-column.
+The names are the columns of the `BattleRoyaleItem_Table` sheet of the
+version 1784 server datasheets. All 11 rows of client 1771 equal the sheet
+in every column.
 
 ## Notes
 

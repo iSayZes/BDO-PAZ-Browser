@@ -604,7 +604,7 @@ slots unlock in game:
 - The rows hold only the special slots that limit their groups. Slots 12,
   13, 15 and 16 have no row on client 3473 and take any crystal; their
   unlock condition (awakening weapon, Kkebiwater) is not in this file.
-- Neither the 2016 PDB nor a private server's `DataSheets.bexcel` on client
-  1784 has this table, and the client 1784 PAZ has no
+- Neither the 2016 PDB nor the version 1784 server datasheets have this
+  table, and the client 1784 PAZ has no
   `jewelspecialslotsgroupstaticstatus.bss`. The field names come from the
   Lua (`ToClient_IsJewelInSpecialGroup`, `__eJewelSpecialSlot*`).

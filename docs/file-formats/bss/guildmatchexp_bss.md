@@ -538,15 +538,15 @@ All multi-byte values are little-endian.
 ## Field Names
 
 The Guild League is newer than client 1784 and 2107, which do not ship the
-file, so no sheet of a private server's `DataSheets.bexcel` covers it.
+file, so no sheet of the version 1784 server datasheets covers it.
 `combat_exp` follows the two reward items of clients 2519 to 3251 in
-[guildmatchoption](guildmatchoption_bss.md): Guild League Victory Combat
-EXP (56276) and Guild League Defeat Combat EXP (56277), whose LOC texts
-read "Gain a certain amount of Combat EXP according to level for winning
-(losing) in the Guild League". 100 values per row fit one per level, and
-the values fall from level 41 on and reach their floor of `31` at level 68
-(client 3251), which fits EXP by level; the EXP items' LOC text adds "EXP
-gained diminishes from Lv. 60".
+[guildmatchoption](guildmatchoption_bss.md): Guild League Victory Combat EXP
+(56276) and Guild League Defeat Combat EXP (56277), whose LOC texts read
+"Gain a certain amount of Combat EXP according to level for winning (losing)
+in the Guild League". 100 values per row fit one per level, and the values
+fall from level 41 on and reach their floor of `31` at level 68 (client
+3251), which fits EXP by level; the EXP items' LOC text adds "EXP gained
+diminishes from Lv. 60".
 
 ## Notes
 

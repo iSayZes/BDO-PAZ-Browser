@@ -558,16 +558,16 @@ icon.
 
 ## Field Names
 
-The `ClassTypeTextureInfo` sheet of a private server's
-`datasheet_minigame.xlsm` on client 1784 has the columns `ClassType`
-(`class_type`) and `TextureId` (`texture_id`), and a note column `#설명`
-with the Korean class name. Its 32 rows match the 32 rows of client 1784
-in both columns. On client 3474, 27 of the 32 sheet rows keep the sheet's
-texture: class types 3, 6, 7, 15 and 30 (Wukong, Scholar, Drakania, Maegu,
-Woosa), which the sheet gives the Warrior, Ranger, Berserker or Kunoichi
-icon, have their own (`Profile_31`, `28`, `25`, `27`, `26`), and class
-types 32 to 35 are new rows. The file writes the class type twice: once as
-the index key, once inside the row.
+The `ClassTypeTextureInfo` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `ClassType` (`class_type`) and
+`TextureId` (`texture_id`), and a note column `#설명` with the Korean class
+name. Its 32 rows match the 32 rows of client 1784 in both columns. On
+client 3474, 27 of the 32 sheet rows keep the sheet's texture: class types
+3, 6, 7, 15 and 30 (Wukong, Scholar, Drakania, Maegu, Woosa), which the
+sheet gives the Warrior, Ranger, Berserker or Kunoichi icon, have their own
+(`Profile_31`, `28`, `25`, `27`, `26`), and class types 32 to 35 are new
+rows. The file writes the class type twice: once as the index key, once
+inside the row.
 
 ## Notes
 

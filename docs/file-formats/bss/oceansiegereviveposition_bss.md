@@ -574,15 +574,14 @@ point lies nearest.
 
 ## Field Names
 
-The Blue Battlefield is newer than client 1784: the file is not in its
-archives and no sheet of a private server's `DataSheets.bexcel` on that
-client covers it, and no Lua function of client 3482 names it. `territory_key` holds `0`
-and `2`, the two keys of `CppEnums.OceanSiegeTerritoryName`
-(`global_define_cpp_enum.luac`, client 3482: Balenos and Calpheon), and
-each row's harbour positions lie in that territory: Velia for `0`, Port
-Epheria for `2`. The positions read as BDO world coordinates on the
-scale of the `regioninfo.bss` return points, y the height near sea
-level.
+The Blue Battlefield is newer than client 1784: the file is not in its archives
+and no sheet of the version 1784 server datasheets covers it, and no Lua
+function of client 3482 names it. `territory_key` holds `0` and `2`, the two
+keys of `CppEnums.OceanSiegeTerritoryName` (`global_define_cpp_enum.luac`,
+client 3482: Balenos and Calpheon), and each row's harbour positions lie in that
+territory: Velia for `0`, Port Epheria for `2`. The positions read as BDO world
+coordinates on the scale of the `regioninfo.bss` return points, y the height
+near sea level.
 
 ## Notes
 

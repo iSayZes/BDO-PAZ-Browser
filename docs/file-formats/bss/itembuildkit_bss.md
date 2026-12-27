@@ -617,11 +617,11 @@ differs from Layout 2.
 
 ## Field Names
 
-The `SiegeItemInstallation` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `ItemKey`, `CharacterKey`, `UseCondition`,
-`ContentsEventType`, `ContentsEventParam1`, `IconImageFile` and
-`Description`, one sheet row per entry, in another order than the file.
-Matched on (`ItemKey`, `CharacterKey`):
+The `SiegeItemInstallation` sheet of the version 1784 server datasheets has
+the columns `ItemKey`, `CharacterKey`, `UseCondition`, `ContentsEventType`,
+`ContentsEventParam1`, `IconImageFile` and `Description`, one sheet row per
+entry, in another order than the file. Matched on (`ItemKey`,
+`CharacterKey`):
 
 | Field                 | Column                | Same value (client 1784) | Same value (client 3482) |
 | --------------------- | --------------------- | ------------------------ | ------------------------ |

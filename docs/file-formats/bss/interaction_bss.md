@@ -580,18 +580,17 @@ the file:
 
 ## Field Names
 
-The names follow the `Interaction_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`DataSheet_Interaction.xlsm`: `InteractionType`, `Condition`, `Excute` and
-`CharacterKey`, in this order. Its 2 rows (`61`, `<NULL>`, `40414`,
-`23751` and `61`, `<NULL>`, `40414`, `23767`) equal the 2 rows of the
-client 1784 file value by value, and the client 1784 file is byte for byte
-the private server's compiled `binary/interaction.bss`. `execute` spells
-out the sheet's `Excute`. The `Condition` column is `<NULL>` on both rows, so
-its width and place are checked in the game code of client 1784: a u8 type,
-then a u32 condition. Earlier versions of this doc read a u32 type and a u8
-`unknown_04`. The column
-comments in the workbook belong to another sheet (`0: 퀘스트 전용`, a
+The names follow the `Interaction_Table` sheet of the version 1784 server
+datasheets, also in that server's `DataSheet_Interaction.xlsm`:
+`InteractionType`, `Condition`, `Excute` and `CharacterKey`, in this order.
+Its 2 rows (`61`, `<NULL>`, `40414`, `23751` and `61`, `<NULL>`, `40414`,
+`23767`) equal the 2 rows of the client 1784 file value by value, and the
+client 1784 file is byte for byte a private server's compiled
+`binary/interaction.bss`. `execute` spells out the sheet's `Excute`. The
+`Condition` column is `<NULL>` on both rows, so its width and place are
+checked in the game code of client 1784: a u8 type, then a u32 condition.
+Earlier versions of this doc read a u32 type and a u8 `unknown_04`. The
+column comments in the workbook belong to another sheet (`0: 퀘스트 전용`, a
 dungeon and a desert prison).
 
 ## Notes

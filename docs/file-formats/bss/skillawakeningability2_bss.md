@@ -555,10 +555,10 @@ rows, which have the Row of Layout 2.
 
 ## Field Names
 
-The `Awakening_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `SkillNo`, `Ability_Index1` to
-`Ability_Index32` and `IsDevelopingContents`. Its 631 rows match the 631
-rows of the official client 1784 file:
+The `Awakening_Table` sheet of the version 1784 server datasheets has the
+columns `SkillNo`, `Ability_Index1` to `Ability_Index32` and
+`IsDevelopingContents`. Its 631 rows match the 631 rows of the official
+client 1784 file:
 
 | Field           | Column                                      | Same value (client 1784) | Same value (client 3482) |
 | --------------- | ------------------------------------------- | ------------------------ | ------------------------ |

@@ -726,7 +726,7 @@ The names and meanings come from the developer sheets of client 1784, joined on 
 
 The first seven match on all 271 trade goods rows of client 1784 and all 247 of client 3537. The last three, and the two flags no column holds, are checked in the game code of client 1784: `unknown_condition_27` is set to `1` for every row of `TradeItemGroup_Table`, and `unknown_condition_2a` to `1` when `MaxSellCount` is above `0`. The nine i64 stock members of the 2016 struct fill `condition+0x2B` to `condition+0x72` in their member order, and `_experience` is the u32 after them. The four that are always `0` are named by that order. The sheet has `%ReverseAmountForStock`, `%MinSteadyAmountForStock` and `%MaxSteadyAmountForStock` as server-only columns, which fits the zeros.
 
-`min_count` and `max_count` sit where the 2016 struct has `_minCount` and `_maxCount`, just before `_intimacy`. The `ItemSubGroup_Table` of a private server on client 519 has `-1` in `MinCount_0` and `MaxCount_0` on 6,720 rows where this file does too (client 3464). Where that sheet has a count (`1`, `20` to `40` ...) this file stores `0`: the client 1784 sheets mark both columns server-only.
+`min_count` and `max_count` sit where the 2016 struct has `_minCount` and `_maxCount`, just before `_intimacy`. The `ItemSubGroup_Table` of the version 519 server emulator has `-1` in `MinCount_0` and `MaxCount_0` on 6,720 rows where this file does too (client 3464). Where that sheet has a count (`1`, `20` to `40` ...) this file stores `0`: the version 1784 server sheets mark both columns server-only.
 
 ## Open Questions
 

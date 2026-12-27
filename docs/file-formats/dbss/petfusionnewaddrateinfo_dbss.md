@@ -550,14 +550,14 @@ six tier pairs of the first three rows: 55%, 65%, 80%, 15%, 25% and 35%.
 
 ## Field Names
 
-The `Pet_Fusion_AddRate_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `Tier`, `Tier0`,
-`Tier1`, `Tier2` and `Tier3`, and 8 rows. Rows `Tier` `0` to `3` match
-`rows` on all 16 values, `Tier0` to `Tier3` in column order (clients 1784
-and 3474); their empty cells (`<null>`) are the zeros of the file. Rows
-`Tier` `10` to `13` fill only `Tier0`, with `650000`, `750000`, `200000`
-and `0`: the four values of `gosphy_add_rate`, in row order. The developer
-workbook (`datasheet_petdatatable.xlsm`) has no note column on this sheet.
+The `Pet_Fusion_AddRate_Table` sheet of the version 1784 server datasheets
+has the columns `Tier`, `Tier0`, `Tier1`, `Tier2` and `Tier3`, and 8 rows.
+Rows `Tier` `0` to `3` match `rows` on all 16 values, `Tier0` to `Tier3` in
+column order (clients 1784 and 3474); their empty cells (`<null>`) are the
+zeros of the file. Rows `Tier` `10` to `13` fill only `Tier0`, with
+`650000`, `750000`, `200000` and `0`: the four values of `gosphy_add_rate`,
+in row order. The developer workbook (`datasheet_petdatatable.xlsm`) has no
+note column on this sheet.
 
 The client Lua of the exchange window (`panel_window_petfusion_all_1.luac`,
 `setRate`) adds `ToClient_getAddFusionRate(mainPetTier, subTier, subRace)

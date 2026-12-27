@@ -568,11 +568,11 @@ Client 3482, in file order.
 
 ## Field Names
 
-Every key resolves to a LOC type 6 character name, so `character_key`
-names the meaning. The file is not in the archives of client 1784, no
-sheet or column of a private server's `DataSheets.bexcel` on that client
-has `MonsterManager` in its name, and no client Lua on client 3482 names
-the file or calls a getter for it. Both values stay unknown.
+Every key resolves to a LOC type 6 character name, so `character_key` names
+the meaning. The file is not in the archives of client 1784, no sheet or
+column of the version 1784 server datasheets has `MonsterManager` in its
+name, and no client Lua on client 3482 names the file or calls a getter for
+it. Both values stay unknown.
 
 ## Notes
 

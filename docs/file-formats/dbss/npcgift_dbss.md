@@ -598,10 +598,11 @@ is the record start. The Offset Record is the one of Layout 2.
 
 ## Field Names
 
-`intimacy_min` and `intimacy_max` are the columns `IntimacyMin` and `IntimacyMax` of
-the `NpcGift_Table` sheet of a private server on client 1784, in the order the game code
-of client 1784 reads them. Earlier versions of this doc called them `amity_a` and
-`amity_b`, and the upper half of `data_size` `unknown_08`.
+`intimacy_min` and `intimacy_max` are the columns `IntimacyMin` and
+`IntimacyMax` of the `NpcGift_Table` sheet of the version 1784 server
+datasheets, in the order the game code of client 1784 reads them. Earlier
+versions of this doc called them `amity_a` and `amity_b`, and the upper half of
+`data_size` `unknown_08`.
 
 ## Notes
 

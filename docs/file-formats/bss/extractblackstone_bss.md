@@ -547,7 +547,7 @@ and `16004` Concentrated Magical Black Stone for 16 to 18 (PRI to TRI).
 ## Difficulties
 
 The developer comment on the `Difficulty` column of the `ExtractBlackStone`
-sheet (a private server's `datasheet_contentsoptions.xlsm`, client 1784)
+sheet (the version 1784 server workbook `datasheet_contentsoptions.xlsm`)
 names `1` Easy, `2` Normal and `3` Hard. The item tooltip Lua
 (`panel_tooltip_item.luac`) knows `__eEnchantDifficulty_None`, `_Easy`,
 `_Normal`, `_Hard` and `_NotExtractHard`, and the extraction window turns
@@ -579,15 +579,15 @@ in every group.
 getter `ToClient_GetExtractBlackStoneResultItemKey`. Neither the 2016 PDB nor
 the client 1784 PAZ has the file (clients 3251 and 3474 have it).
 
-The `ExtractBlackStone` sheet of a private server's `DataSheets.bexcel` on
-client 1784 is the server-side table of the older extraction: per difficulty
-several rows with a `Rate` weight and one count per column (`Weapon8` to
-`Weapon15`, `Armor6` to `Armor15`, all `%` server-only). Read with the first
-entry list as weapons, `unknown_0d` equals the smallest count of that
-column on 52 of the 54 entries for levels the sheet has (34 of 36 outside
-Easy, where every row holds the level), and `unknown_05` is at most its
-largest count on all 54. Read with the lists swapped, 30 of 54 match. The
-first list is the weapon list.
+The `ExtractBlackStone` sheet of the version 1784 server datasheets is the
+server-side table of the older extraction: per difficulty several rows with
+a `Rate` weight and one count per column (`Weapon8` to `Weapon15`, `Armor6`
+to `Armor15`, all `%` server-only). Read with the first entry list as
+weapons, `unknown_0d` equals the smallest count of that column on 52 of the
+54 entries for levels the sheet has (34 of 36 outside Easy, where every row
+holds the level), and `unknown_05` is at most its largest count on all 54.
+Read with the lists swapped, 30 of 54 match. The first list is the weapon
+list.
 
 ## Notes
 

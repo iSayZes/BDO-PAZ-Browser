@@ -557,12 +557,11 @@ Client 3482: each row's region and the region of its `0` move.
 
 ## Field Names
 
-The Magnus is newer than client 1784: the file is not in its archives and
-no sheet of a private server's `DataSheets.bexcel` on that client has
-`Abyss` in its name. `move_cost` follows the file name; the two region
-keys resolve to LOC type 17 names on every move. Which of the two is the
-start of a move is not known, so they keep the numbers of their order in
-the move.
+The Magnus is newer than client 1784: the file is not in its archives and no
+sheet of the version 1784 server datasheets has `Abyss` in its name.
+`move_cost` follows the file name; the two region keys resolve to LOC type
+17 names on every move. Which of the two is the start of a move is not
+known, so they keep the numbers of their order in the move.
 
 ## Notes
 

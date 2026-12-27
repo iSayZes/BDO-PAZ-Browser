@@ -561,12 +561,11 @@ Layout 2. The one client of this layout holds the same event at a height of
 
 ## Field Names
 
-The `AreaEventCall` sheet of a private server's `DataSheets.bexcel` on client
-1784 has the columns `PositionX`, `PositionY`, `PositionZ`, `Index`,
-`Radius`, `ParamType`, `Param0` and `CoolTime`. Its one row equals the client
-1784 file in every column. The game code of client 1784 refuses a row with a
-position of 0, 0, 0, a negative index, radius or cooldown, or a `param_type`
-of `0`.
+The `AreaEventCall` sheet of the version 1784 server datasheets has the
+columns `PositionX`, `PositionY`, `PositionZ`, `Index`, `Radius`,
+`ParamType`, `Param0` and `CoolTime`. Its one row equals the client 1784 file
+in every column. The game code of client 1784 refuses a row with a position
+of 0, 0, 0, a negative index, radius or cooldown, or a `param_type` of `0`.
 
 ## Notes
 

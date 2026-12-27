@@ -563,9 +563,8 @@ points at the row with its key.
 
 ## Field Names
 
-The `EmoticonPackage_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `key`, `EmoticonKey` (a comma list) and
-`name`, 7 rows.
+The `EmoticonPackage_Table` sheet of the version 1784 server datasheets has
+the columns `key`, `EmoticonKey` (a comma list) and `name`, 7 rows.
 
 | Field         | Column        | Same value (client 1784) | Same value (client 3482) |
 | ------------- | ------------- | ------------------------ | ------------------------ |

@@ -544,13 +544,12 @@ No `unknown_08`: the string table follows the distance.
 
 ## Field Names
 
-The name follows the `MusicOption` sheet of a private server's
-`DataSheets.bexcel` on client 1784, also in that server's
-`DataSheet_MusicNoteTable.xlsm`. The sheet has one column,
-`PlayableDistance`, and one row, `1500`. The server's loader reads it as a
-float, and the client 1784 file is the Layout 1 file above with f32
-`1500.0` (1 of 1 values). The value is the same on every client checked,
-1784 to 3474.
+The name follows the `MusicOption` sheet of the version 1784 server
+datasheets, also in that server's `DataSheet_MusicNoteTable.xlsm`. The sheet
+has one column, `PlayableDistance`, and one row, `1500`. The server's loader
+reads it as a float, and the client 1784 file is the Layout 1 file above
+with f32 `1500.0` (1 of 1 values). The value is the same on every client
+checked, 1784 to 3474.
 
 ## Notes
 

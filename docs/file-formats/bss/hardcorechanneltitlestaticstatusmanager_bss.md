@@ -565,17 +565,17 @@ group 100, 1,000, 3,000, 5,000 and 10,000.
 
 ## Field Names
 
-The Hardcore channel is newer than client 1784: no sheet of a private
-server's `DataSheets.bexcel` on that client and no string of its server
-dump has `HardCore` in the name. The names follow the Hardcore character
-window of client 3474 (`panel_characterinfo_hardcore_basic_all_1.luac` and
-`_2.luac`): it lists the titles with `ToClient_getHardCoreTitleCount()` and
+The Hardcore channel is newer than client 1784: no sheet of the version 1784
+server datasheets and no string of the version 1784 server code has
+`HardCore` in the name. The names follow the Hardcore character window of
+client 3474 (`panel_characterinfo_hardcore_basic_all_1.luac` and `_2.luac`):
+it lists the titles with `ToClient_getHardCoreTitleCount()` and
 `ToClient_getHardCoreTitleKeyByIndex(index)`, then shows each key's
-`ToClient_getHardCoreTitleNameByKey`, `...DescByKey` and
-`...ConditionByKey` text and colours the name with
-`ToClient_GetHardCoreTitleGradeColor`. The three strings of every row are
-a name, a description ("<난폭한> 사막 나가 처치", defeat the Desert Naga) and
-a condition with a count ("... 100마리 처치", defeat 100), in that order.
+`ToClient_getHardCoreTitleNameByKey`, `...DescByKey` and `...ConditionByKey`
+text and colours the name with `ToClient_GetHardCoreTitleGradeColor`. The
+three strings of every row are a name, a description ("<난폭한> 사막 나가 처치",
+defeat the Desert Naga) and a condition with a count ("... 100마리 처치", defeat
+100), in that order.
 
 ## Notes
 

@@ -617,17 +617,16 @@ Tier 4 at 100% and one Tier 3 row with Tier 4 at 10%.
 
 ## Field Names
 
-The `Pet_OldFusion_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has the columns `Race`, `Kind`, `Tier`, `SelectRate_0` to
-`SelectRate_3` and `SelectTier_0` to `SelectTier_3`, and its 380 rows match
-the file on all 380 keys (`Race` = `species`, `Kind` = `variant`) and all
-eight value columns, on client 1784 (380 rows) and on client 3474 (384
-rows; the four more are species `84`, variant `1`). The file stores each
-tier before its rate; the sheet lists the rate first, and its empty cells
-(`<null>`) are the zeros of the file. The developer workbook
-(`datasheet_petdatatable.xlsm`) adds the note columns
-`#SelectCharacterName_0` to `#SelectCharacterName_3`, which name each select
-tier as a generation (`3세대` for `2`), and `#참조 : 합성 세대 정보`
+The `Pet_OldFusion_Table` sheet of the version 1784 server datasheets has
+the columns `Race`, `Kind`, `Tier`, `SelectRate_0` to `SelectRate_3` and
+`SelectTier_0` to `SelectTier_3`, and its 380 rows match the file on all 380
+keys (`Race` = `species`, `Kind` = `variant`) and all eight value columns,
+on client 1784 (380 rows) and on client 3474 (384 rows; the four more are
+species `84`, variant `1`). The file stores each tier before its rate; the
+sheet lists the rate first, and its empty cells (`<null>`) are the zeros of
+the file. The developer workbook (`datasheet_petdatatable.xlsm`) adds the
+note columns `#SelectCharacterName_0` to `#SelectCharacterName_3`, which
+name each select tier as a generation (`3세대` for `2`), and `#참조 : 합성 세대 정보`
 ("reference: fusion generation info") with the tier pairs a row stands for
 (`1+1` on tier `0`, `1+2, 2+2` on tier `1`).
 

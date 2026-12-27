@@ -720,10 +720,9 @@ The record ends with `vehicle_skill_lock`.
 
 ## Field Names
 
-The names follow the `VehicleSkill_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, matched value by value against client
-1784 (76 records, every one in the sheet) and the 76 client 3474 records in
-the sheet:
+The names follow the `VehicleSkill_Table` sheet of the version 1784 server
+datasheets, matched value by value against client 1784 (76 records, every
+one in the sheet) and the 76 client 3474 records in the sheet:
 
 | Column | Field | Equal (client 1784) | Equal (client 3474) |
 | ------ | ----- | ------------------- | ------------------- |
@@ -744,12 +743,12 @@ the sheet:
 `ContentsGroupKey` `284,80` is stored as the two hashes of `"284"` and
 `"80"`, and an empty cell as the hash of `"0"`.
 
-`need_life_level_for_auto_skill` is 41 on client 1784 and 31 on client 3474
-for Sprint (4), `빠른발걸음` (22), `빠른 뛰기` (28), `숲의 질주` (55) and
-`달려달려` (62); the sheet and the private server's own compiled file hold 0
-there. The client Lua confirms the field: the horse stamina widget
-(`horsemp`, `panel_widget_horsemp_renew`) blocks auto-sprint while the
-player's life level is below `vehicleProxy:getNeedLifeLevelForAutoSkill(skillKey)`
+`need_life_level_for_auto_skill` is 41 on client 1784 and 31 on client 3474 for
+Sprint (4), `빠른발걸음` (22), `빠른 뛰기` (28), `숲의 질주` (55) and `달려달려` (62); the sheet
+and a private server's own compiled file hold 0 there. The client Lua confirms
+the field: the horse stamina widget (`horsemp`, `panel_widget_horsemp_renew`)
+blocks auto-sprint while the player's life level is below
+`vehicleProxy:getNeedLifeLevelForAutoSkill(skillKey)`
 (`LUA_AUTOSPRINT_CANNOTUSE`).
 
 `skill_order` holds the column `isSkillOrder`, which is a number, not a flag:
@@ -788,4 +787,4 @@ field.
 
 `unknown_contents_group_key_hashes_00` is a text that is empty on every record
 of every checked client. No sheet column fills it, in the client's sheet loader
-or in a private server's on client 1784.
+or in the version 1784 server's.

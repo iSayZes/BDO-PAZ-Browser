@@ -554,10 +554,10 @@ One more i64 before `number_of_monster` and no `summon_condition`.
 
 ## Field Names
 
-The names are the columns of the `AreaOfHadumOption` sheet (one row) of a
-private server's `DataSheets.bexcel` on client 1784. The game code of client
-1784 reads the fields under the same names, and all six values of the client
-1784 file equal the sheet.
+The names are the columns of the `AreaOfHadumOption` sheet (one row) of the
+version 1784 server datasheets. The game code of client 1784 reads the
+fields under the same names, and all six values of the client 1784 file
+equal the sheet.
 
 The comments of the sheet give the meaning of four columns: the condition for
 opening the realm, for now a character level only, the attack increase of the

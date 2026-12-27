@@ -566,11 +566,11 @@ The two rewards are u16.
 
 ## Field Names
 
-The names are the columns of the `FuelInsertCharacterInfo` sheet of a private
-server on client 1784. The row equals the sheet's one row but for the rewards,
-which are `19016` and `19017` there and `0` in every client file. The order
-was checked in the game code of client 1784. The sheet's `ContentsGroupKey`
-(`1636`) is not in the file.
+The names are the columns of the `FuelInsertCharacterInfo` sheet of the
+version 1784 server datasheets. The row equals the sheet's one row but for the
+rewards, which are `19016` and `19017` there and `0` in every client file. The
+order was checked in the game code of client 1784. The sheet's
+`ContentsGroupKey` (`1636`) is not in the file.
 
 ## Notes
 

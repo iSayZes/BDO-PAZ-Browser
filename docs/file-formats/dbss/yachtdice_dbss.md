@@ -564,11 +564,11 @@ symbol and dice 12 to 15 the odd or even eyes of two symbols.
 
 ## Field Names
 
-The `DiceList` sheet of a private server's `datasheet_minigame.xlsm` on
-client 1784 has the columns `DiceIndex` (`dice_key`) and `DiceCardIndex`
-(`card_keys`, one comma-separated list). Its 15 rows match the 15 rows of
-clients 1784 and 3474, card order included. The note column `#주사위 참고`
-names dice 1 to 4 after their symbol (`해 특화`: sun only) and die 5
+The `DiceList` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `DiceIndex` (`dice_key`) and
+`DiceCardIndex` (`card_keys`, one comma-separated list). Its 15 rows match
+the 15 rows of clients 1784 and 3474, card order included. The note column
+`#주사위 참고` names dice 1 to 4 after their symbol (`해 특화`: sun only) and die 5
 `ETC..`. The file writes the key twice: once as the index key, once inside
 the row.
 

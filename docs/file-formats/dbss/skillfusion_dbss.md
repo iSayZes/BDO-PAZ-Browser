@@ -564,12 +564,12 @@ every index row points at the row with its key.
 
 ## Field Names
 
-The `SkillFusion` sheet of a private server's `DataSheets.bexcel` on client
-1784 has the columns `SkillFusionKey`, `MainSkillNo`, `SubSkillNo`,
-`SlotNo`, `OrderNo` and `ContentsGroup`. The file stores the three skill
-numbers as level 1 skill keys; the table compares the skill number half.
-`ContentsGroup` (`947` for the Warrior rows) is not in the client file.
-The 2016 client's debug symbols have no struct for the table.
+The `SkillFusion` sheet of the version 1784 server datasheets has the
+columns `SkillFusionKey`, `MainSkillNo`, `SubSkillNo`, `SlotNo`, `OrderNo`
+and `ContentsGroup`. The file stores the three skill numbers as level 1
+skill keys; the table compares the skill number half. `ContentsGroup` (`947`
+for the Warrior rows) is not in the client file. The 2016 client's debug
+symbols have no struct for the table.
 
 | Field            | Column           | Same value (client 1784) | Same value (client 3474) |
 | ---------------- | ---------------- | ------------------------ | ------------------------ |

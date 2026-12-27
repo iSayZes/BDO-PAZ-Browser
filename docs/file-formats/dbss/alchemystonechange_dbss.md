@@ -662,10 +662,9 @@ the row. Only the Row differs from Layout 2.
 
 ## Field Names
 
-The Layout 2 fields match the `AlchemyStoneChange_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784 by `ItemKey`, the `item_id`:
-all 164 sheet keys are rows of the client 1784 file. An empty sheet cell
-counts as `0`.
+The Layout 2 fields match the `AlchemyStoneChange_Table` sheet of the
+version 1784 server datasheets by `ItemKey`, the `item_id`: all 164 sheet
+keys are rows of the client 1784 file. An empty sheet cell counts as `0`.
 
 | Field            | Column          | Same value (client 1784) |
 | ---------------- | --------------- | ------------------------ |

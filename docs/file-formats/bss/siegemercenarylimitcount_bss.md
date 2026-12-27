@@ -534,12 +534,12 @@ All multi-byte values are little-endian.
 
 The stage of each field comes from the developer comments on the
 `SiegeStage_0` to `SiegeStage_6` columns of the `SiegeMercenaryLimitCount`
-sheet in a private server's `datasheet_siegedatatable.xlsm` on client 1784.
+sheet in the version 1784 server workbook `datasheet_siegedatatable.xlsm`.
 Each comment reads "the number of War Heroes (mercenaries) that can take
-part, per Node War stage and in the Conquest War; a guild can hire more,
-but no more than this number can join the war". The client's English word
-for `단계` is "Tier" (`LUA_NODEGRADE_1`, `2단계`, is "Tier 2"). The preview
-labels its columns with these client 1784 stages.
+part, per Node War stage and in the Conquest War; a guild can hire more, but
+no more than this number can join the war". The client's English word for
+`단계` is "Tier" (`LUA_NODEGRADE_1`, `2단계`, is "Tier 2"). The preview labels
+its columns with these client 1784 stages.
 
 | Field           | Stage on client 1784 (comment)  | Client 1784 to 2519 | Clients 3002 to 3474 |
 | --------------- | ------------------------------- | ------------------- | -------------------- |
@@ -554,14 +554,14 @@ labels its columns with these client 1784 stages.
 ## Field Names
 
 The field names are the `SiegeStage_0` to `SiegeStage_6` columns of the
-`SiegeMercenaryLimitCount` sheet in a private server's `DataSheets.bexcel`
-on client 1784. The sheet has one row per `PA_GAME_SERVICE_TYPE`; every row
-with values (JPN, RUS, NA, TW, SA, TH, ID, TR, GT and CS) holds
-`<null>, <null>, <null>, 3, 4, 5, 5`, and a `<null>` compiles to `0`. All 7
-of 7 columns match the client 1784 file by value, and that client's file is
-byte for byte the private server's compiled `binary/siegemercenarylimitcount.bss`.
-The server dump on client 1784 has the sheet name `SiegeMercenaryLimitCount`
-and the column format `SiegeStage_%d` as UTF-16 strings.
+`SiegeMercenaryLimitCount` sheet in the version 1784 server datasheets. The
+sheet has one row per `PA_GAME_SERVICE_TYPE`; every row with values (JPN, RUS,
+NA, TW, SA, TH, ID, TR, GT and CS) holds `<null>, <null>, <null>, 3, 4, 5, 5`,
+and a `<null>` compiles to `0`. All 7 of 7 columns match the client 1784 file by
+value, and that client's file is byte for byte a private server's compiled
+`binary/siegemercenarylimitcount.bss`. The version 1784 server code has the
+sheet name `SiegeMercenaryLimitCount` and the column format `SiegeStage_%d` as
+UTF-16 strings.
 
 ## Notes
 
@@ -586,7 +586,7 @@ and the column format `SiegeStage_%d` as UTF-16 strings.
 
 ### Stages on the Live Client
 
-The stage of each field comes from the client 1784 sheet comments. The
+The stage of each field comes from the version 1784 server sheet comments. The
 client 3474 string table has Node War tiers `LUA_NODEGRADE_0` to
 `LUA_NODEGRADE_4` ("Tier 1" to "Tier 5") and Conquest tiers
 `LUA_NODEGRADE2_1` to `LUA_NODEGRADE2_3`, and no client Lua function on

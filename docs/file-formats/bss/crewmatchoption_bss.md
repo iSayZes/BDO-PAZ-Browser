@@ -548,10 +548,10 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names are the columns of the `CrewBattleFieldOption` sheet of a private
-server on client 1784, a sheet of one row. Every field equals its column.
-`EndStateTime` and `RestrictJoinTime` are both `120`, so their order was
-checked in the game code of client 1784. The hashes are `ascii_key_hash`
+The names are the columns of the `CrewBattleFieldOption` sheet of the
+version 1784 server datasheets, a sheet of one row. Every field equals its
+column. `EndStateTime` and `RestrictJoinTime` are both `120`, so their order
+was checked in the game code of client 1784. The hashes are `ascii_key_hash`
 (lookup3 over the ASCII bytes, seed `0xC5EDE`) of the sheet's action names.
 
 A reward in the sheet is `1,0,10;`: item, enchant level and count. Every

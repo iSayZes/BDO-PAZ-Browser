@@ -555,11 +555,10 @@ index row points at the row with its key.
 
 ## Field Names
 
-The `ServantMarketTax_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `LifeLevel` and `HorseMarketTaxPercent`. Its
-note column `#조련 레벨` (Training level) labels each row with the rank
-(`초급 Lv.1`, Beginner 1). The 2016 client's debug symbols have no struct
-for the table.
+The `ServantMarketTax_Table` sheet of the version 1784 server datasheets has
+the columns `LifeLevel` and `HorseMarketTaxPercent`. Its note column `#조련
+레벨` (Training level) labels each row with the rank (`초급 Lv.1`, Beginner 1).
+The 2016 client's debug symbols have no struct for the table.
 
 | Field                    | Column                  | Same value (client 1784) | Same value (client 3474) |
 | ------------------------ | ----------------------- | ------------------------ | ------------------------ |

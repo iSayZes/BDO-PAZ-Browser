@@ -3331,12 +3331,12 @@ on that many of them:
 | `for_trade` | `IsForTrade` | 42,548 | 44,710 |
 | `personal_trade` | `IsPersonalTrade` | 42,548 | 44,710 |
 
-The private server's `DataSheets.bexcel` on client 1784 holds `Item_Table`,
-the sheet its `itemenchant.dbss` was built from. Its 50,116 base items match
-the Layout 29 fields column by column; the Notes of Block and Tail name the
-column of each `unknown_old_*` field that equals one. These stay unnamed,
-since only the private server's own file matches them. Tail
-`season_item_type` is the `SeasonItemType` column (After the Icon).
+The version 1784 server datasheets hold `Item_Table`, the sheet its
+`itemenchant.dbss` was built from. Its 50,116 base items match the Layout 29
+fields column by column; the Notes of Block and Tail name the column of each
+`unknown_old_*` field that equals one. These stay unnamed, since only a
+private server's own file matches them. Tail `season_item_type` is the
+`SeasonItemType` column (After the Icon).
 
 ## Class Arrays on Older Clients
 
@@ -3800,7 +3800,7 @@ same class entries as its base block (client 3482).
 | --------------------------------------------------------------------- | ---------------------------- |
 | `itemeffectchange.dbss` mesh keys that are an `item_mesh_key`          | 471 of 596, on 739 base items |
 | Those class entries whose class type matches the class folder of the mesh's level `0` model (`0` `1_phm`, `4` `3_pew`, `24` `7_pvw`, ...) | 1,482 of 1,482, 32 class types |
-| Distinct `item_mesh_key` values that are an `Index` of the `Item_Mesh_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 | 12,124 of 22,859 |
+| Distinct `item_mesh_key` values that are an `Index` of the `Item_Mesh_Table` sheet of the version 1784 server datasheets | 12,124 of 22,859 |
 | Class entries naming such a row whose `UseMeshFile` lies in the folder of the entry's class type | 33,959 of 34,947 |
 
 Blackstar Longsword (715001) names mesh `336000` for the Warrior, the
@@ -3903,9 +3903,9 @@ the items that hold them. Client 3473, base items:
 | 2 | `__eSeasonItemTypeUseAll` | 21,512 | Pearl Shop items (18,874), Tuvala gear, Basteer Longsword |
 | 3 | `__eSeasonItemTypeUseHardCoreCharacter` | 879 | Crow gear (Sand Crow, Blood Crow), Pure Black Stone |
 
-The name is the `SeasonItemType` column of the private server's
-`Item_Table` on client 1784 (Class Array Field Matches); that private server's
-server build reads the column as a number and stores it unchanged. On client
+The name is the `SeasonItemType` column of the `Item_Table` sheet of the
+version 1784 server datasheets (Class Array Field Matches); the version 1784
+server code reads the column as a number and stores it unchanged. On client
 1784 the Kzarka weapons and Combatant's Tuvala gear store `2`, on client 3473
 `0`; Tuvala gear stores `2` on both (Open Questions, Tuvala Conversion
 Stones).
@@ -4009,7 +4009,7 @@ only approach that covers items whose icon is named after a 3D asset
 
 ## Field Names
 
-The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ItemEnchantStaticStatus` holds `_itemType`, `_itemClassify`, `_gradeType`, the equip type (`_value`, `_isWeapon`, `_isSubWeapon`, `_isExtractable`, `_isUseAvatarMesh`, `_rangeType`, `_isTwoHanded`, `_equipSlotNo`, `_enchantFailType`), `_occupiedEquipNos` (31 slots then, 46 now), `_isDualWield`, `_itemMaterial`, `_dropAudioIndex`, `_weight`, `_isStackableXXX`, `_doApplyDirectly`, `_expirationPeriod`, `_vestedType`, `_isUserVested`, `_isDropableByDead`, `_isForJustTrade`, `_tradeType`, the usable class and servant flags, `_minLevel`, `_maxLevel`, `_lifeExperienceType`, `_lifeMinLevel`, the prices up to `_repairPrice`, the jewel fields, `_contentsEventType`, `_contentsEventParam1`, `_contentsEventParam2`, `_commerceType`, `_collectToolType`, `_collectTime`, `_checkItemActionNum`, `_dropRateByKill`, `_isNavigation`, `_needExplorePoint`, `_isAbandon`, `_hideFromNote`, `_isCash`, `_itemProductCategory`, `_isTerm`, `_isSellFromNpc`, `_guildStockLevel`, `_isDyeable`, `_isNotifyWorld`, `_targetType`, `_isTargetAlive`, the skill keys and further on `_objectKey`. The header stores the members it keeps in that order and leaves out the others, such as `_isDualWield`, `_dropAudioIndex`, the price levels and the jewel fields. The server-side `Item_Table` of a private server on client 519 shares 31,057 base items with client 3464:
+The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ItemEnchantStaticStatus` holds `_itemType`, `_itemClassify`, `_gradeType`, the equip type (`_value`, `_isWeapon`, `_isSubWeapon`, `_isExtractable`, `_isUseAvatarMesh`, `_rangeType`, `_isTwoHanded`, `_equipSlotNo`, `_enchantFailType`), `_occupiedEquipNos` (31 slots then, 46 now), `_isDualWield`, `_itemMaterial`, `_dropAudioIndex`, `_weight`, `_isStackableXXX`, `_doApplyDirectly`, `_expirationPeriod`, `_vestedType`, `_isUserVested`, `_isDropableByDead`, `_isForJustTrade`, `_tradeType`, the usable class and servant flags, `_minLevel`, `_maxLevel`, `_lifeExperienceType`, `_lifeMinLevel`, the prices up to `_repairPrice`, the jewel fields, `_contentsEventType`, `_contentsEventParam1`, `_contentsEventParam2`, `_commerceType`, `_collectToolType`, `_collectTime`, `_checkItemActionNum`, `_dropRateByKill`, `_isNavigation`, `_needExplorePoint`, `_isAbandon`, `_hideFromNote`, `_isCash`, `_itemProductCategory`, `_isTerm`, `_isSellFromNpc`, `_guildStockLevel`, `_isDyeable`, `_isNotifyWorld`, `_targetType`, `_isTargetAlive`, the skill keys and further on `_objectKey`. The header stores the members it keeps in that order and leaves out the others, such as `_isDualWield`, `_dropAudioIndex`, the price levels and the jewel fields. The server-side `Item_Table` of the version 519 server emulator shares 31,057 base items with client 3464:
 
 | Field | Offset | 2016 member | `Item_Table` column | Matching non-zero rows |
 | ----- | ------ | ----------- | ------------------- | ---------------------: |
@@ -4048,10 +4048,10 @@ The current client Lua reads several of these by name: `_minLevel`, `_maxLevel` 
 The header fields named before also match their columns: `ItemType`, `GradeType`, `EquipType`, `Weight`, `IsStack`, `ExpirationPeriod`, `VestedType`, `IsUserVested`, `IsForTrade`, `TradeType`, `OriginalPrice`, `SellPriceToNpc`, `IsDyeable`, `Character_Key`, `EnduranceLimit`, `MarketCategory1` and `MarketCategory2`; the class columns `0` to `31` are the `class_mask` bits and `Pet_0` to `Pet_28` the `servant_kinds` bits. `marketable` (icon end `+0x00`) matches `isDisplayWorldMarket`.
 
 The game code of client 1784 reads `itemenchant.dbss` with its own record
-reader, into the row its `Item_Table` loader fills. The
-Layout 29 fields below go into the row field of the column named; only that
-read and the private server's sheet name them, and client 3483 holds none of
-their values, so they keep their `unknown_*` names:
+reader, into the row its `Item_Table` loader fills. The Layout 29 fields
+below go into the row field of the column named; only that read and the
+version 1784 server sheet name them, and client 3483 holds none of their
+values, so they keep their `unknown_*` names:
 
 | Field | Read | `Item_Table` column |
 | ----- | ---- | ------------------- |
@@ -4104,8 +4104,8 @@ nor my own items could confirm (2026-10-05):
 - **Trade type `4`**: Redfin Anthias, Opah and 107 other fish. bdocodex says
   they sell to Trade Managers, like the `0` fish (Cano Toadfish); what sets
   them apart is open. The Trade column shows both as Trade Manager.
-- No `Item_Table` column of the client 519 server matches Icon Tail
-  `unknown_0e` and `unknown_10` or `unknown_limit`.
+- No `Item_Table` column of the version 519 server emulator matches Icon
+  Tail `unknown_0e` and `unknown_10` or `unknown_limit`.
 - **`unknown_limit`** (market registration limit there): neither the
   listing nor the pre-order limit.
 - **Dye parts**: `+0xAC` is not the count (it is `repair_endurance_count`),

@@ -684,7 +684,7 @@ them on every client.
 ## Notes
 
 - The name and the 20 levels of the ten territories of client 1784 equal the
-  `ContributionEXP_Table` sheet of a private server on the same client.
+  `ContributionEXP_Table` sheet of the version 1784 server datasheets.
 - `padding_02` holds what was in memory when the file was written. Read as a
   u32, some of the points turn into numbers such as `1548812388`.
 - LOC type 4 calls key 1 `North Serendia Territory`. LOC type 14, which names

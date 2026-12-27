@@ -711,13 +711,12 @@ On client 1784 the `RegionMap_Table` sheet of the same source lists keys
 
 ## Field Names
 
-The row is the `Field_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (306 rows, developer workbook
-`datasheet_regiondatatable.xlsm`). The `fieldinfo.bss` of the client 1784
-test client is byte for byte the private server's build of that sheet: 306
-rows of Layout 1. Over its 306 field numbers every column below matches on
-every row, except `ResourceName` on field `0` (`_empty` in the file,
-`_real` in the sheet):
+The row is the `Field_Table` sheet of the version 1784 server datasheets
+(306 rows, developer workbook `datasheet_regiondatatable.xlsm`). The
+`fieldinfo.bss` of the client 1784 test client is byte for byte a private
+server's build of that sheet: 306 rows of Layout 1. Over its 306 field
+numbers every column below matches on every row, except `ResourceName` on
+field `0` (`_empty` in the file, `_real` in the sheet):
 
 | Field                                  | Sheet column                                   |
 | -------------------------------------- | ---------------------------------------------- |
@@ -799,7 +798,7 @@ dungeons that need no loading), `FieldType`, `ObstaclePrecision`,
 
 ### What Field Type 5 Is
 
-The 2016 enum ends at `4` (`ChannelInstanceField`) and the client 1784
+The 2016 enum ends at `4` (`ChannelInstanceField`) and the version 1784 server
 sheet comment at `3`. Type `5` is on every `A1_` field (35 on client 1784,
 66 on client 3474) and on no other row, so it names the kind of field The
 Magnus runs in. No string in the client 3474 `.luac` files names a field

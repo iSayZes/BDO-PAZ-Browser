@@ -666,30 +666,28 @@ to `1000000`.
 
 ## Field Names
 
-The `IslandExplore_Option` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has 24 columns and one row. The client
-1784 file holds 16 values, all of them sheet values, in close to sheet
-order: `FoodConsume` (`100000`), `ExploreCoolTime` (`1200`),
-`ShipManagementRange` (`15000`), `BarterRange` (`5000`), `ResetCoolTime`
-(`4`), `MaxExchangeCount` and `OverMaxCount` (both `1000000`),
-`MaxResetCount` (`100`), `DiscountRate` (`100000`), `AddResetCount`
-(`50`), `ResetNeedCount` (`30`), `TimeDiscount` (`10000`),
-`TimeDiscountLimit` (`50000`), `SubEmployeeExp` (`20`), `SubTradeExp`
-(`499`) and `KamasylveDiscount` (`500000`). `BarterResetTime` is `6` in that
-sheet and absent from the client 1784 file; Layout 5 adds a u16 `6` at `+0x22`, the only sheet column with
-that value.
+The `IslandExplore_Option` sheet of the version 1784 server datasheets has 24
+columns and one row. The client 1784 file holds 16 values, all of them sheet
+values, in close to sheet order: `FoodConsume` (`100000`), `ExploreCoolTime`
+(`1200`), `ShipManagementRange` (`15000`), `BarterRange` (`5000`),
+`ResetCoolTime` (`4`), `MaxExchangeCount` and `OverMaxCount` (both `1000000`),
+`MaxResetCount` (`100`), `DiscountRate` (`100000`), `AddResetCount` (`50`),
+`ResetNeedCount` (`30`), `TimeDiscount` (`10000`), `TimeDiscountLimit`
+(`50000`), `SubEmployeeExp` (`20`), `SubTradeExp` (`499`) and
+`KamasylveDiscount` (`500000`). `BarterResetTime` is `6` in that sheet and
+absent from the client 1784 file; Layout 5 adds a u16 `6` at `+0x22`, the only
+sheet column with that value.
 
-Three pairs share one value, so the sheet's column order decides:
-`FoodConsume` and `DiscountRate` (`100000`), `MaxExchangeCount` and
-`OverMaxCount` (`1000000`), and `BarterRange` and
-`SpecialBarterInvokationCost` (`5000`), where the f32 type, the same as
-`ShipManagementRange`, picks the range. That server's dump holds the
-sheet's column names as UTF-16 strings in this order: `FoodConsume`, `ExploreCoolTime`,
-`ShipManagementRange`, `VoyageExploreCoolTime`,
-`SpecialBarterInvokationCost`, `BarterRange`, `MaxExchangeCount`,
-`ResetCoolTime`, `MaxResetCount`, `OverMaxCount`, `AddResetCount`,
-`BarterResetTime`, `TimeDiscount`, `ResetNeedCount`, `SubTradeExp`,
-`TimeDiscountLimit`, then `KamasylveDiscount`, `SubEmployeeExp`,
+Three pairs share one value, so the sheet's column order decides: `FoodConsume`
+and `DiscountRate` (`100000`), `MaxExchangeCount` and `OverMaxCount`
+(`1000000`), and `BarterRange` and `SpecialBarterInvokationCost` (`5000`), where
+the f32 type, the same as `ShipManagementRange`, picks the range. The version
+1784 server code holds the sheet's column names as UTF-16 strings in this order:
+`FoodConsume`, `ExploreCoolTime`, `ShipManagementRange`,
+`VoyageExploreCoolTime`, `SpecialBarterInvokationCost`, `BarterRange`,
+`MaxExchangeCount`, `ResetCoolTime`, `MaxResetCount`, `OverMaxCount`,
+`AddResetCount`, `BarterResetTime`, `TimeDiscount`, `ResetNeedCount`,
+`SubTradeExp`, `TimeDiscountLimit`, then `KamasylveDiscount`, `SubEmployeeExp`,
 `OceanPenaltyMin`, `OceanPenaltyRate` and `OceanPenaltyMax`.
 
 The sheet's `VoyageExploreCoolTime` (`300`), `ResetBarter` (`45504`),

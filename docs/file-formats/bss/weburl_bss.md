@@ -632,9 +632,9 @@ matching place of its Shadow Arena URLs.
 `extra_set_count` counts further sets of URLs, one per resource type. Each set
 is a u8 with the resource type and then the same number of URLs again. No
 client holds one, so the layout does not list them. They come from the
-`URLSetting_Resource` sheet, whose `ResourceType` column names the type
-(`PT` and `ES` in a private server's sheet on client 1784). Checked in the game
-code of client 1784.
+`URLSetting_Resource` sheet, whose `ResourceType` column names the type (`PT`
+and `ES` in the version 1784 server sheet). Checked in the game code of
+client 1784.
 
 ## URLs
 
@@ -664,11 +664,11 @@ Client 3482, the URL text with each insert point as its placeholder (see Insert 
 ## Field Names
 
 The placeholder names and the 17 URLs of client 1784 come from the
-`URLSetting` sheet of a private server's `DataSheets.bexcel` on that client,
-one row per `PA_GAME_SERVICE_TYPE`. The placeholders of its NA and EU row
-(`12`) sit at the file's insert points. Its columns are the positions `0` to
-`16`, in the order the game code of client 1784 stores them. Clients 1649 to
-1804 hold these 17 URLs, the other clients another number:
+`URLSetting` sheet of the version 1784 server datasheets, one row per
+`PA_GAME_SERVICE_TYPE`. The placeholders of its NA and EU row (`12`) sit at
+the file's insert points. Its columns are the positions `0` to `16`, in the
+order the game code of client 1784 stores them. Clients 1649 to 1804 hold
+these 17 URLs, the other clients another number:
 
 | Position | Column                                             |
 | -------- | -------------------------------------------------- |

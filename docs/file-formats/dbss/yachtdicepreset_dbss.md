@@ -558,13 +558,13 @@ use presets 1, 25, 26 and 31.
 
 ## Field Names
 
-The `DicePreset` sheet of a private server's `datasheet_minigame.xlsm` on
-client 1784 has the columns `PresetIndex` (`dice_preset_key`) and
-`DiceList` (`dice_keys`, one comma-separated list). Its 31 rows match the
-31 rows of clients 1784 and 3474, dice order included. The note column
-`#참고` names each preset by its symbol, eye and odd or even dice
-(`해,1,홀수`: sun, 1, odd). The file writes the key twice: once as the
-index key, once inside the row.
+The `DicePreset` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `PresetIndex` (`dice_preset_key`)
+and `DiceList` (`dice_keys`, one comma-separated list). Its 31 rows match
+the 31 rows of clients 1784 and 3474, dice order included. The note column
+`#참고` names each preset by its symbol, eye and odd or even dice (`해,1,홀수`:
+sun, 1, odd). The file writes the key twice: once as the index key, once
+inside the row.
 
 ## Notes
 

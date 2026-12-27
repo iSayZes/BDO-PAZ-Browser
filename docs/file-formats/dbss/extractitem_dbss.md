@@ -589,11 +589,10 @@ at each offset equals the index `item_id`.
 
 ## Field Names
 
-The row is the `Item_ImprovementExtract_Table` sheet that a private server
-on client 1784 ships in its `DataSheets.bexcel`. Its columns are
-`ExtractionItem`, `NeedExtractMaterialKey`, `NeedExtractMaterialCount`,
-`ExtractDropItem1`, `ExtractDropItem2` and `ContentsGroupKey`; the last one
-is not in the row.
+The row is the `Item_ImprovementExtract_Table` sheet of the version 1784
+server datasheets. Its columns are `ExtractionItem`,
+`NeedExtractMaterialKey`, `NeedExtractMaterialCount`, `ExtractDropItem1`,
+`ExtractDropItem2` and `ContentsGroupKey`; the last one is not in the row.
 
 | Field                 | Column                     |
 | --------------------- | -------------------------- |
@@ -607,11 +606,11 @@ Matched by `ExtractionItem` against client 3473, the sheet and the client
 file share 1,127 keys. `need_item_id` and `result_item_id` match on all
 1,127 and `result_material_id` on 1,086; the other 41 are Cups whose key
 changed (sheet `8135`, `8146` and `8147`, client `8141`, `8148`, `8149`,
-`8181` and `8182`). That private server's own `extractitem.dbss`, built from
+`8181` and `8182`). A private server's own `extractitem.dbss`, built from
 the sheet, holds 1,196 rows; all three item columns match on every one.
 
 `NeedExtractMaterialCount` is `1` on every sheet row, so the values do not
-place it. The server dump of that private server does. Its
+place it. The version 1784 server code does. Its
 `Item_ImprovementExtract_Table` loader builds four (item key, 8-byte count)
 pairs per row, in row order: `ExtractionItem` with a literal count of `1`,
 `NeedExtractMaterialKey` with `NeedExtractMaterialCount`, then
@@ -620,8 +619,8 @@ read for 1 and 2), each with a literal `1`. It rejects a row when any key is
 `0` or any count is not above `0`. So `need_item_count` is the only count
 the sheet sets, and the other three are `1` by the loader.
 
-Neither the 2016 client with debug symbols nor the tables of a private server on
-client 519 have an extraction type or table.
+Neither the 2016 client with debug symbols nor the tables of the version 519
+server emulator have an extraction type or table.
 
 ## Notes
 

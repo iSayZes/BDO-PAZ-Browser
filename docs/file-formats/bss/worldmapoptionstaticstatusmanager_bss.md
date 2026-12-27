@@ -557,11 +557,10 @@ of the row's `unknown_00`:
 
 ## Field Names
 
-No reference source names the fields. The file is not in client 1784, a
-private server's `DataSheets.bexcel` on client 1784 has no sheet with
-`WorldMapOption` in its name, and no client Lua file of client 3482
-names the table or a getter that returns one of the positions. The
-fields stay `unknown_<offset>`.
+No reference source names the fields. The file is not in client 1784, the
+version 1784 server datasheets have no sheet with `WorldMapOption` in its
+name, and no client Lua file of client 3482 names the table or a getter that
+returns one of the positions. The fields stay `unknown_<offset>`.
 
 ## Notes
 

@@ -592,8 +592,8 @@ threshold. `data_offset` points at `tier`, the row start.
 
 ## Field Names
 
-The names are the columns of the `SA_RankTier_Table` sheet of a private
-server on client 1784. All 27 rows of the client 1784 file equal the sheet
+The names are the columns of the `SA_RankTier_Table` sheet of the version
+1784 server datasheets. All 27 rows of the client 1784 file equal the sheet
 in every column the file has. The two columns it lacks, `RankRatioMin` and
 `RankRatioMax`, are in the files of Layout 1, where they equal the sheet on
 all 27 rows.

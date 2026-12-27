@@ -539,11 +539,11 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names follow the `GuildSpecialSkillRight_Table` sheet of a private
-server's `DataSheets.bexcel` on client 1784: `GuildSkillNo` and `Grade`, the
-grade numbers whose flag is set (4 of 4 rows match the client 1784 file).
-The sheet's third column, `ContentsGroupKey` (`1503` and `1648`), is not in
-the file. Every skill number is a guild skill: all 8 are rows of
+The names follow the `GuildSpecialSkillRight_Table` sheet of the version
+1784 server datasheets: `GuildSkillNo` and `Grade`, the grade numbers whose
+flag is set (4 of 4 rows match the client 1784 file). The sheet's third
+column, `ContentsGroupKey` (`1503` and `1648`), is not in the file. Every
+skill number is a guild skill: all 8 are rows of
 [guildskill](guildskill_bss.md) on client 3474.
 
 ## Notes

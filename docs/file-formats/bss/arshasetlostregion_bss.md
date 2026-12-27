@@ -542,8 +542,8 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names are columns of the `SpearOfArsha` sheet of a private server on
-client 1784: `Index`, `SetTime`, `PositionX`, `PositionY`, `PositionZ`,
+The names are columns of the `SpearOfArsha` sheet of the version 1784 server
+datasheets: `Index`, `SetTime`, `PositionX`, `PositionY`, `PositionZ`,
 `MinRadius`, `MaxRadius` and `DebuffSkillNo`. All 3 rows equal the client
 1784 file. The sheet's `MinToMaxRadiusTime` (`8`) is not in the file.
 `41292` is also a `buff.dbss` key (Morning Sun: AP -200), which does not fit

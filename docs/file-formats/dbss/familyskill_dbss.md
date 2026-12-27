@@ -612,12 +612,12 @@ columns of the source sheet, and the LOC texts of client 1784 say the same
 
 ## Field Names
 
-The names are the columns of the `FamilySkill_Table` sheet of a private server
-on client 1784 (`Index`, `Level`, `Name`, `Desc`, `ModuleNo`, `ModuleParam`,
-`NeedPoint`, `LimitGrade`, `IconImageFile`, `IconBackgroundImageFile`,
-`BackgoundUV`, `DefaultBackgoundUV`). All 20 rows of client 1784 equal the
-sheet in every column. The developer comments explain `NeedPoint` and
-`LimitGrade`.
+The names are the columns of the `FamilySkill_Table` sheet of the version 1784
+server datasheets (`Index`, `Level`, `Name`, `Desc`, `ModuleNo`,
+`ModuleParam`, `NeedPoint`, `LimitGrade`, `IconImageFile`,
+`IconBackgroundImageFile`, `BackgoundUV`, `DefaultBackgoundUV`). All 20 rows
+of client 1784 equal the sheet in every column. The developer comments explain
+`NeedPoint` and `LimitGrade`.
 
 ## Open Questions
 

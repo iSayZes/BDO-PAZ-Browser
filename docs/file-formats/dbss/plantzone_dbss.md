@@ -677,7 +677,7 @@ Earlier versions of the handler read `+0x06` as an `itemsubgroup.dbss` key, whic
 
 ## Field Names
 
-The names of `work_ani_type`, `productivity_upgrade_group_index`, `luck_productivity_upgrade_group_index`, `production_key` and `max_capacity_level` follow the `PlantZone_Table` and `PlantZoneWorking_Table` sheets of a private server's `DataSheets.bexcel` on client 1784 (columns `WorkAniType`, `ProductivityUpgradeGroupIndex`, `LuckProductivityUpgradeGroupIndex`, `ExchangeGroupIndex`, `MaxCapacityLevel`) and the same tables of a second private server on client 519. Matched by value over the zone keys (`WaypointKey`) each shares with client 3473:
+The names of `work_ani_type`, `productivity_upgrade_group_index`, `luck_productivity_upgrade_group_index`, `production_key` and `max_capacity_level` follow the `PlantZone_Table` and `PlantZoneWorking_Table` sheets of the version 1784 server datasheets (columns `WorkAniType`, `ProductivityUpgradeGroupIndex`, `LuckProductivityUpgradeGroupIndex`, `ExchangeGroupIndex`, `MaxCapacityLevel`) and the same tables of the version 519 server emulator. Matched by value over the zone keys (`WaypointKey`) each shares with client 3473:
 
 | Column | Field | Equal (client 1784, 304 keys) | Equal (client 519, 288 keys) |
 | ------ | ----- | ------------------------ | ------------------------ |
@@ -689,7 +689,7 @@ Both sheets store `101` and `201` in the two upgrade-group columns on every row,
 
 The five fields from `+0x04` to `+0x0D` are the `PlantZone_Table` columns `PlantObjectKind`, `MaxLevel`, `isRandomRecipeLevel`, `WorkableCount` and `UpgradeResource`. Each holds one value on every sheet row and every record, so the values alone fix no order. I checked the order and the widths in the game code of client 1784. The 2016 struct calls them `_productCategory` (`2` is `ProductCategory_Farm`), `_maxLevel`, `_workableCountMax` and `_upgradeResourceKey`.
 
-The file has no field for `ContentsGroupKey` (10 distinct values in the bexcel). The private server's own `plantzone.dbss` (client 1784) has 309 zones of 27 bytes each: the same fields up to `max_capacity_level`, with no worker species list.
+The file has no field for `ContentsGroupKey` (10 distinct values in the bexcel). A private server's own `plantzone.dbss` (client 1784) has 309 zones of 27 bytes each: the same fields up to `max_capacity_level`, with no worker species list.
 
 ## Notes
 
@@ -704,7 +704,7 @@ The file has no field for `ContentsGroupKey` (10 distinct values in the bexcel).
 
 ### What `max_capacity_level` Controls
 
-It is `1` to `7` only on 19 zones, mostly consecutive Specialties nodes. The client 519 private server loads `MaxCapacityLevel` into `PlantZoneWorkingT` but never reads it back, and the client Lua has no getter for it.
+It is `1` to `7` only on 19 zones, mostly consecutive Specialties nodes. The version 519 server emulator loads `MaxCapacityLevel` into `PlantZoneWorkingT` but never reads it back, and the client Lua has no getter for it.
 
 ### What `worker_species` Controls
 

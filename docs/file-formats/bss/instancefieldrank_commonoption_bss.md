@@ -535,9 +535,9 @@ the same.
 
 ## Field Names
 
-The names are columns of the `SHA_RankCommonOption_Table` sheet of a private
-server on client 1784. Its one row has the same six values. The sheet's
-`NotCreateBotOverSessionLevel`, `RankPointEnteringLowestRoom` and
+The names are columns of the `SHA_RankCommonOption_Table` sheet of the
+version 1784 server datasheets. Its one row has the same six values. The
+sheet's `NotCreateBotOverSessionLevel`, `RankPointEnteringLowestRoom` and
 `RankPointEnteringLowestRoomConstant` are not in the file.
 
 ## Notes

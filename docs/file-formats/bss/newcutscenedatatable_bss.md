@@ -567,11 +567,10 @@ every client checked.
 
 ## Field Names
 
-The `CutsceneBeginningLocationInfo` sheet of a private server's
-`DataSheets.bexcel` on client 1784 has the columns `RegionKey`,
-`CutsceneFileName`, `StartCondition`, `StartExecute` and `EndExecute`. All 10
-rows of the client 1784 file equal it. The sheet writes the file name without
-`.pas`.
+The `CutsceneBeginningLocationInfo` sheet of the version 1784 server
+datasheets has the columns `RegionKey`, `CutsceneFileName`, `StartCondition`,
+`StartExecute` and `EndExecute`. All 10 rows of the client 1784 file equal
+it. The sheet writes the file name without `.pas`.
 
 ## Notes
 
@@ -585,4 +584,4 @@ rows of the client 1784 file equal it. The sheet writes the file name without
 ### The Last U32 of Layout 2
 
 `unknown_16` differs on every row and looks like a row number of the source
-sheet. The client 1784 sheet predates it.
+sheet. The version 1784 server sheet predates it.

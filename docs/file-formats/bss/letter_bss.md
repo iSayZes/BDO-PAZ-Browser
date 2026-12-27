@@ -557,9 +557,9 @@ Layout 2.
 
 ## Field Names
 
-The `Letter` sheet of a private server's `DataSheets.bexcel` on client 1784
-has the columns `itemkey`, `mainDescStringKey`, `texturePath` and
-`CenterAlignment` (`1` or empty), 26 rows.
+The `Letter` sheet of the version 1784 server datasheets has the columns
+`itemkey`, `mainDescStringKey`, `texturePath` and `CenterAlignment` (`1` or
+empty), 26 rows.
 
 | Field                  | Column              | Same value (client 1784) | Same value (client 3482) |
 | ---------------------- | ------------------- | ------------------------ | ------------------------ |

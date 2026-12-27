@@ -586,12 +586,12 @@ points at the row with its key.
 
 ## Field Names
 
-The names are the columns of the `SetCoolTimeWidget` sheet of a private
-server's `DataSheets.bexcel` on client 1784: `ClassType`, `SkillNoFrom`,
-`SkillNoTo`, `SkillLearnCheckNo` and `ContentsOption`. Its 7 rows match the
-7 rows of the official client 1784 file in every stored column, and client
-3474 shares 3 of them (`5831`, `1209`, `94`) unchanged; its other 3 rows are
-new. The server dump of the same private server holds the RTTI names
+The names are the columns of the `SetCoolTimeWidget` sheet of the version
+1784 server datasheets: `ClassType`, `SkillNoFrom`, `SkillNoTo`,
+`SkillLearnCheckNo` and `ContentsOption`. Its 7 rows match the 7 rows of the
+official client 1784 file in every stored column, and client 3474 shares 3
+of them (`5831`, `1209`, `94`) unchanged; its other 3 rows are new. The
+version 1784 server code holds the RTTI names
 `ExceptionSkillCoolTimeWidgetStaticStatus` and
 `ExceptionSkillCoolTimeWidgetStaticStatusManager`.
 
@@ -606,7 +606,7 @@ and the order:
   in the sheet). The loader skips a row whose list fails its contents
   option check; the file has no column for them.
 
-The client 519 tables of a private server and the 2016 PDB have no such
+The version 519 server emulator's tables and the 2016 PDB have no such
 table.
 
 ## Notes

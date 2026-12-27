@@ -545,14 +545,13 @@ Client 2519 has the 18 Taebaek's Belt rows only.
 
 ## Field Names
 
-Neither the 2016 PDB nor a private server's `DataSheets.bexcel` on client
-1784 has the table, and the client 1784 PAZ has no
-`enchantactiveskillitem.bss`. `item_key` and `skill_key` follow their
-values: every `item_key` is an item of LOC type 0 with level `0` to `5`, and
-every `skill_key` splits into a skill number of LOC type 10 (`10189`
-Blessing of Taebaek, `10216` TET: Fury of Asadal) and level `1`. The skill
-window (`panel_window_skillgroup_all_1.luac`) shows skills with
-`_isActiveItemSkill` as "active item skills" while
+Neither the 2016 PDB nor the version 1784 server datasheets have the table,
+and the client 1784 PAZ has no `enchantactiveskillitem.bss`. `item_key` and
+`skill_key` follow their values: every `item_key` is an item of LOC type 0
+with level `0` to `5`, and every `skill_key` splits into a skill number of
+LOC type 10 (`10189` Blessing of Taebaek, `10216` TET: Fury of Asadal) and
+level `1`. The skill window (`panel_window_skillgroup_all_1.luac`) shows
+skills with `_isActiveItemSkill` as "active item skills" while
 `ToClient_IsActiveItemSkillEquipBySkillKey(skillKey)` is true; no Lua names
 this file.
 

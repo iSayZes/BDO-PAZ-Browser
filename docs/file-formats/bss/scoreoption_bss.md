@@ -708,8 +708,8 @@ One solo kill value and two team kill values.
 
 ## Field Names
 
-The names are the columns of the `SA_RankPointOption_Table` sheet of a
-private server on client 1784, a sheet of one row. All 27 fields of the
+The names are the columns of the `SA_RankPointOption_Table` sheet of the
+version 1784 server datasheets, a sheet of one row. All 27 fields of the
 client 1784 file equal their column. Several values repeat (`10`, `300`,
 `100`), so the order was checked in the game code of client 1784: the sheet
 loader stores each column where the file reader stores the field.

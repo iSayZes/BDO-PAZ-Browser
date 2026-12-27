@@ -552,13 +552,12 @@ The 2016 `gc::InstantCashItem::value_type`, 16 bytes with its padding.
 
 ## Field Names
 
-The 2016 `gc::InstantCashItem` holds a vector `_pearlList` of
-`value_type { unsigned short _minute; __int64 _pearlCount; }` and a
-`gc::InstantCashType _instantType`. The `InstantCashItem` sheet of a private
-server's `DataSheets.bexcel` on client 1784 has the columns `InstantType`,
-`Pearl`, `Minute`, `Hour` and `Second` (the last two derived from
-`Minute`), 70 rows per type. Entry `n` of group `t` is compared with the
-`n`-th sheet row of `InstantType` `t`.
+The 2016 `gc::InstantCashItem` holds a vector `_pearlList` of `value_type {
+unsigned short _minute; __int64 _pearlCount; }` and a `gc::InstantCashType
+_instantType`. The `InstantCashItem` sheet of the version 1784 server
+datasheets has the columns `InstantType`, `Pearl`, `Minute`, `Hour` and
+`Second` (the last two derived from `Minute`), 70 rows per type. Entry `n`
+of group `t` is compared with the `n`-th sheet row of `InstantType` `t`.
 
 | Field       | Column   | Same value (client 1784) | Same value (client 3482) |
 | ----------- | -------- | ------------------------ | ------------------------ |

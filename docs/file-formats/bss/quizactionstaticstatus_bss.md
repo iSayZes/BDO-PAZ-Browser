@@ -551,15 +551,15 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The names follow the `Social_Quiz` sheet of a private server's
-`DataSheets.bexcel` on client 1784, columns `AnswerType`, `ActionName`
-and `ContentsGroupKey`. The file stores `AnswerType` first. Its 2 rows
-match both rows of the client 1784 and client 3482 files (the files are
-the same 62 bytes): each comma-separated `ActionName` list is the
-`action_hashes` list by `ascii_key_hash` (`SOCIAL_PutUP_R_Start` is
-`0x31C83250`), and `ContentsGroupKey` `1671` is `key_hash("1671")`,
-`0x035FC574`. The sheet sits in `datasheet_socialaction.xlsm`, whose
-`#^E_Merge Index` column is not compiled.
+The names follow the `Social_Quiz` sheet of the version 1784 server
+datasheets, columns `AnswerType`, `ActionName` and `ContentsGroupKey`. The
+file stores `AnswerType` first. Its 2 rows match both rows of the client
+1784 and client 3482 files (the files are the same 62 bytes): each
+comma-separated `ActionName` list is the `action_hashes` list by
+`ascii_key_hash` (`SOCIAL_PutUP_R_Start` is `0x31C83250`), and
+`ContentsGroupKey` `1671` is `key_hash("1671")`, `0x035FC574`. The sheet
+sits in `datasheet_socialaction.xlsm`, whose `#^E_Merge Index` column is not
+compiled.
 
 ## Notes
 

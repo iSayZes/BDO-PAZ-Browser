@@ -564,13 +564,12 @@ message.
 
 ## Field Names
 
-The names follow the `InstanceCommonOption` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (`InstanceType`, `InstanceMode`,
-`LimitedCharacterLevel`, `LimitedQuestGroup`, `LimitedQuestID`,
-`LimitedQuestString`). The sheet has one row, and every one of those six
-values equals the file of client 1784, which is byte for byte the file of
-client 3482. The sheet's last column, `ContentsGroupKey` (`7`), is not in
-the file.
+The names follow the `InstanceCommonOption` sheet of the version 1784 server
+datasheets (`InstanceType`, `InstanceMode`, `LimitedCharacterLevel`,
+`LimitedQuestGroup`, `LimitedQuestID`, `LimitedQuestString`). The sheet has
+one row, and every one of those six values equals the file of client 1784,
+which is byte for byte the file of client 3482. The sheet's last column,
+`ContentsGroupKey` (`7`), is not in the file.
 
 `camo_disable_instance_types` is the `InstanceType` column (`4`) of the
 `InstanceCamoDisableOption` sheet of the same server. The list follows all

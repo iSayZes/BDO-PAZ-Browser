@@ -617,8 +617,8 @@ vector of `gc::ItemStaticInformation`, whose `_key` is a
 `gc::ItemEnchantKey` and `_count` an `__int64`. The six-slot array is why a
 row holds slot 0.
 
-The values match the `House_Transfer_New` sheet of a private server's
-`DataSheets.bexcel` on client 1784 by `TransferKey` and `Level`:
+The values match the `House_Transfer_New` sheet of the version 1784 server
+datasheets by `TransferKey` and `Level`:
 
 | Field         | Column                     | Same value (client 1784) | Same value (client 3474) |
 | ------------- | -------------------------- | ------------------------ | ------------------------ |

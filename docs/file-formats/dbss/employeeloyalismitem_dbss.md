@@ -560,9 +560,9 @@ In `panel_window_sailormanager_all_1.luac` the Restore button of a sailor in the
 
 ## Field Names
 
-The names follow the `Employee_Loyalism` sheet of a private server's `DataSheets.bexcel` on client 1784 (`Type`, `RecoveryItemKey`, `RecoveryCount`, in this order). Its 4 rows equal the 4 rows of the live file value by value (client 3474), and the client 1784 file is byte for byte the same as the client 3474 file.
+The names follow the `Employee_Loyalism` sheet of the version 1784 server datasheets (`Type`, `RecoveryItemKey`, `RecoveryCount`, in this order). Its 4 rows equal the 4 rows of the live file value by value (client 3474), and the client 1784 file is byte for byte the same as the client 3474 file.
 
-| Column            | Field            | Developer comment (sheet in the private server's `DataSheet_EmployeeDataTable.xlsx`) |
+| Column            | Field            | Developer comment (sheet in the version 1784 server workbook `DataSheet_EmployeeDataTable.xlsx`) |
 | ----------------- | ---------------- | ------------------------------------------------------------------------------------- |
 | `Type`            | `loyalism_type`  | `선원의 충성도 회복 타입` ("sailor condition recovery type"), see Loyalism Type        |
 | `RecoveryItemKey` | `item_id`        | `선원 충성도 회복 아이템키 설정` ("sailor condition recovery item key")                |

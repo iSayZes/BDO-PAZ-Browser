@@ -561,21 +561,21 @@ Client 1784 has two rows, `16002` and `16001`, each with the six steps from
 
 ## Field Names
 
-The names follow the `Enchant_BlackStoneStack` sheet of a private server's
-`DataSheets.bexcel` on client 1784: columns `NeedStackItemkey`,
-`NeedStackItemCount` and `Stack`, 12 rows. Every step of the client 1784
-file matches a sheet row on all three columns (12 of 12: six steps each for
-`16001` and `16002`). The sheet has one row per step; the file groups the
-steps of one item into a row.
+The names follow the `Enchant_BlackStoneStack` sheet of the version 1784
+server datasheets: columns `NeedStackItemkey`, `NeedStackItemCount` and
+`Stack`, 12 rows. Every step of the client 1784 file matches a sheet row on
+all three columns (12 of 12: six steps each for `16001` and `16002`). The
+sheet has one row per step; the file groups the steps of one item into a
+row.
 
 ## Notes
 
 - `padding_0c` is the alignment gap of an in-memory entry (u64 count, u32
   stack, then 4 bytes up to the 16-byte size). The official files hold
   left-over bytes there: `b5 02 00 00` on most steps of client 3483, `00 00
-  00 00`, `ce 00 00 00` and `b4 02 00 00` on the first step of each row,
-  and `84 00 00 00` on client 1784. The same sheet rows compiled by the
-  private server's tools on client 1784 write `00 00 00 00` on every step.
+  00 00`, `ce 00 00 00` and `b4 02 00 00` on the first step of each row, and
+  `84 00 00 00` on client 1784. The same sheet rows compiled by a private
+  server's tools on client 1784 write `00 00 00 00` on every step.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/enchantshop_tables.py`:
   the item with its icon and LOC name, then each step as item count and

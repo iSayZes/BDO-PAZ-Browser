@@ -599,10 +599,10 @@ on every row.
 ## Field Names
 
 No reference source has the table: the file is not in the client 1784
-archive, a private server's `DataSheets.bexcel` on client 1784 has no sheet
-with `Upgrade` and `Pet` in its name, and the 2016 client's debug symbols
-have no pet upgrade type. The names come from the client Lua of client
-3474 and the official Black Desert wiki:
+archive, the version 1784 server datasheets have no sheet with `Upgrade` and
+`Pet` in its name, and the 2016 client's debug symbols have no pet upgrade
+type. The names come from the client Lua of client 3474 and the official
+Black Desert wiki:
 
 - `pet_id` and `result_pet_id`: the Tier 5 Pet Training window
   (`panel_dialog_petleader_all_1.luac`) calls

@@ -606,11 +606,11 @@ I follow the Lua's argument order (goods first, NPC second) in the names.
 
 ## Field Names
 
-The file is two sheets of a private server on client 1784,
-`TradeGroupPriceTable` (the pairs) and `TradeAdvantageTable` (the rows).
-That server's dump (`Instance_dumpFull.exe`) loads both into one manager and
-has no reader for the client file, so the names rest on the struct order of
-its two sheet loaders and on the data.
+The file is two sheets of the version 1784 server datasheets,
+`TradeGroupPriceTable` (the pairs) and `TradeAdvantageTable` (the rows). The
+version 1784 server code loads both into one manager and has no reader for
+the client file, so the names rest on the struct order of its two sheet
+loaders and on the data.
 
 | Field                   | Struct member | Sheet column           |
 | ----------------------- | ------------- | ---------------------- |
@@ -632,9 +632,9 @@ a `DiscountRate` above 1,000,000 with "무역 재고량 제한 비율이 잘못
 `AccumulatedAdvantage` with "무역 재고량 제한 기준이 음수가 될 수는
 없습니다" ("the trade stock quantity limit threshold cannot be negative").
 
-That private server's own `itemtradeetc.bss` holds the 8 sheet pairs and
-the 5 sheet rows with equal values, and it is byte-identical to the client
-3474 file.
+A private server's own `itemtradeetc.bss` holds the 8 sheet pairs and the 5
+sheet rows with equal values, and it is byte-identical to the client 3474
+file.
 
 ## Notes
 

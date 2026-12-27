@@ -597,10 +597,10 @@ differ from Layout 2.
 
 ## Field Names
 
-The names come from the `EffectsChange` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (columns `Index`, `EnchantLevel`,
-`UseMeshFile`, `IsDevelopingContents`). The sheet's `UseMeshFile` keeps its
-capitals; the files store it lowercase.
+The names come from the `EffectsChange` sheet of the version 1784 server
+datasheets (columns `Index`, `EnchantLevel`, `UseMeshFile`,
+`IsDevelopingContents`). The sheet's `UseMeshFile` keeps its capitals; the
+files store it lowercase.
 
 | Field           | Column         | Match                                                                 |
 | --------------- | -------------- | --------------------------------------------------------------------- |
@@ -685,7 +685,6 @@ model folder on all of them.
 
 On client 3482, 125 of the 596 mesh keys are in no `itemenchant.dbss` class
 entry: 122 six-entry groups and three 21-entry groups, 95 with a weapon model
-and 30 with armour, among them 17255 and 336071 to 336075. 103 of them are an `Index` of
-the `Item_Mesh_Table` sheet in the private server's client 1784 workbook
-(Field Names). Which item, if any, uses them is
-open.
+and 30 with armour, among them 17255 and 336071 to 336075. 103 of them are an
+`Index` of the `Item_Mesh_Table` sheet in the version 1784 server workbook
+(Field Names). Which item, if any, uses them is open.

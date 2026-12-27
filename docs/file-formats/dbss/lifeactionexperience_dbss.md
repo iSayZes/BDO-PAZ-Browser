@@ -560,9 +560,9 @@ key: `_itemKey` (a `gc::ItemEnchantKey`), `_type`
 `Type_Count = 9`; the client 3474 Lua's `CppEnums.LifeExperienceType` ends at
 `Type_Count = 15`, the empty slot value on both clients.
 
-The values match the `LifeActionEXP_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 by `ItemKey`. An empty sheet cell in the
-second slot is type `15` with EXP `0`.
+The values match the `LifeActionEXP_Table` sheet of the version 1784 server
+datasheets by `ItemKey`. An empty sheet cell in the second slot is type `15`
+with EXP `0`.
 
 | Field             | Column                                 | Same value (client 1784) | Same value (client 3474) |
 | ----------------- | -------------------------------------- | ------------------------ | ------------------------ |
@@ -585,7 +585,7 @@ Draught.
   `4476` Red Coral, `5006` Spirit's Leaf and `5401` Sunrise Herb. The
   one-slot rows include items no life skill gives, such as `292` Flare of
   the Ancients and `518` HP Potion (Medium).
-- No client Lua file names the table or reads it, and the client 1784 sheet
+- No client Lua file names the table or reads it, and the version 1784 server sheet
   holds `0` in every `Exp` cell too.
 - [bdo-data-extractor](https://github.com/iDevelopThings/bdo-data-extractor)
   lists this file with `actionexp.dbss` as "offset-indexed action award

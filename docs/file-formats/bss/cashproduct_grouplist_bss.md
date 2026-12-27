@@ -542,10 +542,9 @@ The offer groups are unique and in no key order.
 
 ## Field Names
 
-The `CashProduct_Table` sheet of a private server's `DataSheets.bexcel` on
-client 1784 gives each product an `OfferGroup`. Each of the 939 rows of the
-client 1784 file is an `OfferGroup` of the sheet with the products that
-name it:
+The `CashProduct_Table` sheet of the version 1784 server datasheets gives
+each product an `OfferGroup`. Each of the 939 rows of the client 1784 file
+is an `OfferGroup` of the sheet with the products that name it:
 
 | Field       | Sheet                                    | Same value (client 1784) |
 | ----------- | ---------------------------------------- | ------------------------ |

@@ -716,9 +716,9 @@ one past the last:
 
 `fairy_feed_key`, `enchant_level`, `feed_value` and `equip_exp` are the
 columns `FairyFeedKey`, `EnchantValue`, `FeedValue` and `EquipExp` of the
-`FairyFeed_Table` sheet of a private server on client 1784. All 28 rows equal
-the client's `.dbss` in every column. The game code of client 1784 reads the
-entry in that order, with `equip_exp` as 8 bytes.
+`FairyFeed_Table` sheet of the version 1784 server datasheets. All 28 rows
+equal the client's `.dbss` in every column. The game code of client 1784
+reads the entry in that order, with `equip_exp` as 8 bytes.
 
 The sheet's cell comments (an English translation in this copy, dated
 2019-01-08) say that `FairyFeedKey` matches the column of the same name in
@@ -728,7 +728,7 @@ Spirit. `EnchantValue` is the enhancement level, and `FeedValue` is the "potenti
 ("Weapon potential breakthrough +8" up to PEN for key 1, armor from +6 for
 key 2) and is not in the file.
 
-A private server on client 519 has the same sheet without `EquipExp`, as
+The version 519 server emulator has the same sheet without `EquipExp`, as
 Layout 1 has the entry. Its feeding code takes weapons from +8 and armor from
 +6, which are keys 1 and 2, and adds a fail count by level to the player's
 enchant fail count.

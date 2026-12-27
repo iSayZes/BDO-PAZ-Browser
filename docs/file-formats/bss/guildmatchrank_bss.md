@@ -546,8 +546,8 @@ All multi-byte values are little-endian.
 ## Field Names
 
 The Guild League is newer than client 1784 and 2107, which do not ship the
-file, so no sheet of a private server's `DataSheets.bexcel` covers it. The
-names describe what the bytes hold: `rank` counts the rows from `1`, and
+file, so no sheet of the version 1784 server datasheets covers it. The names
+describe what the bytes hold: `rank` counts the rows from `1`, and
 `min_point` and `max_point` bound one range each, the ranges joining from
 `0` up to `99999` (client 3474). The client Lua shows a guild's league
 points with `getRankPoint()` (`panel_window_guildmatch_rank_1.luac`); that

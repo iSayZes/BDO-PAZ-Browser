@@ -559,9 +559,9 @@ None of the lists holds the 766 guild skills (`skill_owner_type`
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 has a
-publicskill or privateskill name, and no client Lua on client 3482 names
-either file. The `binary/` folder of that private server holds both files,
+No sheet of the version 1784 server datasheets has a publicskill or
+privateskill name, and no client Lua on client 3482 names either file. The
+`binary/` folder of a private server on client 1784 holds both files,
 compiled from its sheets with the same layouts, so the client builds them
 from the skill sheets.
 

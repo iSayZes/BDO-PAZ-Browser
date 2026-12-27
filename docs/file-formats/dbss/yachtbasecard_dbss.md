@@ -552,13 +552,14 @@ its key (clients 1784 and 3474).
 
 ## Symbols
 
-The `#참조` sheet of a private server's `datasheet_minigame.xlsm` on client
-1784 names the symbols in its note on the `Symbol` column: `1` sun (`해`),
-`2` moon (`달`), `3` star (`별`), `4` flower (`꽃`). The live match window
-draws the eye on a card texture named after a suit instead,
-`UI_Artwork/Card/Card_<suit>_<eye>.dds` with `Space`, `Diamonds`, `Heart`
-and `Clover` (`_symbolString` in `panel_window_minigame_yachtdice.luac`,
-keyed by the `__eYachtSymbol_*` enum, whose values the Lua does not show).
+The `#참조` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` names the symbols in its note on the `Symbol`
+column: `1` sun (`해`), `2` moon (`달`), `3` star (`별`), `4` flower (`꽃`). The
+live match window draws the eye on a card texture named after a suit
+instead, `UI_Artwork/Card/Card_<suit>_<eye>.dds` with `Space`, `Diamonds`,
+`Heart` and `Clover` (`_symbolString` in
+`panel_window_minigame_yachtdice.luac`, keyed by the `__eYachtSymbol_*`
+enum, whose values the Lua does not show).
 
 On client 3474 cards 1 to 24 hold every symbol with every eye (symbol 1
 on cards 1 to 6, 2 on 7 to 12, 3 on 13 to 18, 4 on 19 to 24). Cards 25 to
@@ -567,11 +568,11 @@ on cards 1 to 6, 2 on 7 to 12, 3 on 13 to 18, 4 on 19 to 24). Cards 25 to
 
 ## Field Names
 
-The `BaseCardList` sheet of a private server's `datasheet_minigame.xlsm` on
-client 1784 has the columns `DicecardIndex` (`card_key`), `Symbol`
-(`symbol`), `Eye` (`eye`) and `Image` (`image_path`). Its 30 rows match the
-30 rows of clients 1784 and 3474 in every column. The file writes the key
-twice: once as the index key, once inside the row.
+The `BaseCardList` sheet of the version 1784 server workbook
+`datasheet_minigame.xlsm` has the columns `DicecardIndex` (`card_key`),
+`Symbol` (`symbol`), `Eye` (`eye`) and `Image` (`image_path`). Its 30 rows
+match the 30 rows of clients 1784 and 3474 in every column. The file writes
+the key twice: once as the index key, once inside the row.
 
 ## Notes
 

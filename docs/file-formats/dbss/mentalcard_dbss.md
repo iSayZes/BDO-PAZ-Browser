@@ -4,7 +4,7 @@
 
 Defines every knowledge entry (card). Each record holds the card ID, its owning knowledge category (theme), the amity conversation parameters and combo effect, the Korean source name, description and acquisition text, the icon path, and a world position. Used to build knowledge trees and place entries within the knowledge UI.
 
-Field names `cardKey`, `themeKey`, `minFavor`, `maxFavor` and `interest` follow the notes of [bdo-data-extractor](https://github.com/iDevelopThings/bdo-data-extractor); the layout below was re-checked against our files. The combo field names follow the client Lua getters (`getBuffType`, `getVariedValue`, `getValidTurn`, `getApplyTurn`). `is_general`, `is_developing_contents`, `knowledge_type`, `knowledge_level` and `contents_group_hashes` follow the `Card_Table` sheet of a private server on client 1784; see [Field Names](#field-names).
+Field names `cardKey`, `themeKey`, `minFavor`, `maxFavor` and `interest` follow the notes of [bdo-data-extractor](https://github.com/iDevelopThings/bdo-data-extractor); the layout below was re-checked against our files. The combo field names follow the client Lua getters (`getBuffType`, `getVariedValue`, `getValidTurn`, `getApplyTurn`). `is_general`, `is_developing_contents`, `knowledge_type`, `knowledge_level` and `contents_group_hashes` follow the `Card_Table` sheet of the version 1784 server datasheets; see [Field Names](#field-names).
 
 ## Versions
 
@@ -627,7 +627,7 @@ cards of client 1784 read this way and tile the file from byte `4` to its end.
 
 ## Field Names
 
-The `Card_Table` sheet of a private server's `DataSheets.bexcel` on client 1784 has the columns `Key`, `Name`, `Desc`, `IsDevelopingContents`, `KnowledgeType`, `KnowledgeLevel`, `Picture`, `MainTheme`, `TranslationNote`, `isGeneral`, `MinDd`, `MaxDd`, `Hit`, `BuffType`, `VariedValue`, `ApplyTurn`, `ValidTurn`, `Keyword`, `position` and `ContentsGroupKey`. All 7,635 cards of the official client 1784 file have a sheet row, and 7,992 of the 12,604 cards of client 3483 do. Each field below matches its column by value on those cards; client 3483 differs where cards were changed since.
+The `Card_Table` sheet of the version 1784 server datasheets has the columns `Key`, `Name`, `Desc`, `IsDevelopingContents`, `KnowledgeType`, `KnowledgeLevel`, `Picture`, `MainTheme`, `TranslationNote`, `isGeneral`, `MinDd`, `MaxDd`, `Hit`, `BuffType`, `VariedValue`, `ApplyTurn`, `ValidTurn`, `Keyword`, `position` and `ContentsGroupKey`. All 7,635 cards of the official client 1784 file have a sheet row, and 7,992 of the 12,604 cards of client 3483 do. Each field below matches its column by value on those cards; client 3483 differs where cards were changed since.
 
 | Field | Sheet column | Client 1784 | Client 3483 |
 | ----- | ------------ | ----------- | ----------- |

@@ -598,12 +598,12 @@ there; it has 255 records.
 
 ## Field Names
 
-The names follow the `ServantInteraction_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784 (`CharacterKey`, `BuffList`,
-`CoolTime`): all 255 records of client 1784 and the 258 client 3474 records
-in the sheet match in every column. The 2016
-`gc::ServantInteractionStaticStatus` holds `_key`, `_buffKeyList` and
-`_coolTime`; the file stores the cooldown before the list.
+The names follow the `ServantInteraction_Table` sheet of the version 1784
+server datasheets (`CharacterKey`, `BuffList`, `CoolTime`): all 255 records
+of client 1784 and the 258 client 3474 records in the sheet match in every
+column. The 2016 `gc::ServantInteractionStaticStatus` holds `_key`,
+`_buffKeyList` and `_coolTime`; the file stores the cooldown before the
+list.
 
 ## Notes
 

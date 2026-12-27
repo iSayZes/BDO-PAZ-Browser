@@ -832,9 +832,9 @@ The file has no lists, not even their counts.
 
 ## Field Names
 
-The names are the columns of four sheets of a private server on client
-1784. The table counts the rows whose every value equals the file of client
-1784.
+The names are the columns of four sheets of the version 1784 server
+datasheets. The table counts the rows whose every value equals the file of
+client 1784.
 
 | List | Sheet | Equal rows |
 | ---- | ----- | ---------- |

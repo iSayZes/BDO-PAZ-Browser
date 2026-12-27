@@ -538,11 +538,11 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The `NationSiegeOption` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has one row per service type and nation. The file equals the rows
-whose `NationSiegeTime` is `0,1,0,5` (start day, start hour, end day, end
-hour) in every field. The first five fields all come from that one cell. The
-other names are the columns `NationSiegeAddHP`, `RewardTaxRate_0`,
+The `NationSiegeOption` sheet of the version 1784 server datasheets has one
+row per service type and nation. The file equals the rows whose
+`NationSiegeTime` is `0,1,0,5` (start day, start hour, end day, end hour) in
+every field. The first five fields all come from that one cell. The other
+names are the columns `NationSiegeAddHP`, `RewardTaxRate_0`,
 `RewardTaxRate_1`, `RevivalPointOnDead`, `RevivalCoolTimeOnStart`,
 `NeedPointForRevival`, `MaxRevivalCount` and `RevivalItemDropKey`. The
 columns `UpgradePerOneMinute` and `UpgradeOffsetByPlayerRatio` are not in the

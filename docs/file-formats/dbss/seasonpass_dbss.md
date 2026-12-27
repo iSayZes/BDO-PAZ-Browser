@@ -616,9 +616,8 @@ Client 2107 (Layout 2) has the 58 rows of range 1; client 2519 adds range
 
 ## Field Names
 
-The `Seasonpass_UI` sheet of a private server's `DataSheets.bexcel` on
-client 1784 matches the file of that client on all 50 of 50 rows and every
-column:
+The `Seasonpass_UI` sheet of the version 1784 server datasheets matches the
+file of that client on all 50 of 50 rows and every column:
 
 | Field                | Column                                                        |
 | -------------------- | ------------------------------------------------------------- |

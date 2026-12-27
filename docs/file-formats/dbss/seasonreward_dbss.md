@@ -581,12 +581,11 @@ season `254` names `LUA_SEASONSERVER_NAME254`.
 
 The `SeasonReward` sheet (`SeasonNo`, `ItemKey`, `EnchantLevel`, one sheet
 row per item) and the `SeasonName` sheet (`SeasonNo`, one key column per
-service, `Desc`) of a private server's `DataSheets.bexcel` on client 1784
-match the file of that client on all 5 seasons: the 6 items with their
-levels, the `NA_REAL` name key (season 1 names `LUA_SEASONSERVER_NAME2`
-there too) and the `Desc` key (`LUA_SEASONSERVER_DESC1` to `DESC5`). The
-getters come from `panel_window_seasonreward_all_1.luac` and `_2.luac` of
-client 3482.
+service, `Desc`) of the version 1784 server datasheets match the file of
+that client on all 5 seasons: the 6 items with their levels, the `NA_REAL`
+name key (season 1 names `LUA_SEASONSERVER_NAME2` there too) and the `Desc`
+key (`LUA_SEASONSERVER_DESC1` to `DESC5`). The getters come from
+`panel_window_seasonreward_all_1.luac` and `_2.luac` of client 3482.
 
 ## Notes
 

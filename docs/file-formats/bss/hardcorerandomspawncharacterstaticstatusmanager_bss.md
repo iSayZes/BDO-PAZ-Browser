@@ -604,9 +604,9 @@ Client 3474, with the notice text of LOC type 37:
 
 ## Field Names
 
-The Hardcore channel is newer than client 1784: no sheet of a private
-server's `DataSheets.bexcel` on that client and no string of its server
-dump has `HardCore` in the name. The world map of client 3474
+The Hardcore channel is newer than client 1784: no sheet of the version 1784
+server datasheets and no string of the version 1784 server code has
+`HardCore` in the name. The world map of client 3474
 (`grand_worldmap_mainpanel.luac`, `PaGlobalFunc_UpdateHardCoreBossListUI`)
 walks the bosses with `ToClient_getHardCoreBossKeyByIndex(index)`, turns
 each random spawn key into a character with
@@ -617,9 +617,8 @@ character's `getName()`, and sets the boss image with
 strings are the `..._Map_BossInfoIcon_Raiten` and `..._Puturum` textures.
 The other refs are named by their strings: a world map icon, a notice
 background (`NakBG`, "big nak" being the client's name for its large
-centre-screen notice) and two `PANEL_BIGNAK_HARDCOREMESSAGE_<n>` keys,
-whose LOC text announces the spawn and, for a boss, the reveal on the world
-map.
+centre-screen notice) and two `PANEL_BIGNAK_HARDCOREMESSAGE_<n>` keys, whose
+LOC text announces the spawn and, for a boss, the reveal on the world map.
 
 ## Notes
 

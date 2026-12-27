@@ -1086,9 +1086,9 @@ for player classes. The same rule shows in the mount table: `hp_regen` and
 
 ## Field Names
 
-The names follow the `Pc_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784, which shares 4,192 (class, level) rows with client 3473, and
-the columns the game code of client 1784 fills the fields from.
+The names follow the `Pc_Table` sheet of the version 1784 server datasheets,
+which shares 4,192 (class, level) rows with client 3473, and the columns the
+game code of client 1784 fills the fields from.
 
 | Field                              | Column |
 | ---------------------------------- | ------ |

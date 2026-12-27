@@ -538,10 +538,9 @@ on. Four types have a limit on every client: type 11 (`6`), 17 (`10`), 18
 
 ## Field Names
 
-The `SiegeObjectTotalLimit` sheet of a private server's `DataSheets.bexcel`
-on client 1784 has the columns `Type` and `Count`. Its nine rows equal the
-client 1784 file at the position of their `Type`. The other types are `0` in
-the file.
+The `SiegeObjectTotalLimit` sheet of the version 1784 server datasheets has
+the columns `Type` and `Count`. Its nine rows equal the client 1784 file at
+the position of their `Type`. The other types are `0` in the file.
 
 ## Notes
 

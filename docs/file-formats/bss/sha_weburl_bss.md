@@ -596,11 +596,11 @@ Client 3482:
 
 ## Field Names
 
-The `SA_Web_URL` sheet of a private server's `DataSheets.bexcel` on
-client 1784 has seven columns, `RecordClient`, `RecordServer`,
-`EventBanner`, `CashShop`, `Policy`, `Replay` and `Payment`, and one row.
-The client 1784 file is the same 438 bytes as the client 3482 file. Every URL
-of the file equals its column in that row:
+The `SA_Web_URL` sheet of the version 1784 server datasheets has seven
+columns, `RecordClient`, `RecordServer`, `EventBanner`, `CashShop`, `Policy`,
+`Replay` and `Payment`, and one row. The client 1784 file is the same 438
+bytes as the client 3482 file. Every URL of the file equals its column in
+that row:
 
 | Field                                                        | Column         |
 | ------------------------------------------------------------ | -------------- |

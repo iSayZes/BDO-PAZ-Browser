@@ -556,14 +556,14 @@ values are the list position from `1`, and each value's skill text (LOC type
 
 ## Field Names
 
-The Rose War is newer than client 1784, so no sheet of a private server's
-`DataSheets.bexcel` on that client covers it; the names come from the client
-Lua and LOC. Both skill numbers resolve to LOC type 10 skill names. The team
-split follows the Bombard row: `15282` summons King Griffon, which LOC places
-in the Ash Forest of Kamasylvia (item `42545`), and `15286` summons Fugitive
-Khalk, and the Khalk attack alongside the Ahib in the Ahib Conflict Zone
-quests (LOC type 18 `7200`, `7211`). Team `0` is Kamasylvia and team `1`
-O'dyllita in [`rosewarteamnostaticstatus.bss`](rosewarteamnostaticstatus_bss.md).
+The Rose War is newer than client 1784, so no sheet of the version 1784 server
+datasheets covers it; the names come from the client Lua and LOC. Both skill
+numbers resolve to LOC type 10 skill names. The team split follows the Bombard
+row: `15282` summons King Griffon, which LOC places in the Ash Forest of
+Kamasylvia (item `42545`), and `15286` summons Fugitive Khalk, and the Khalk
+attack alongside the Ahib in the Ahib Conflict Zone quests (LOC type 18 `7200`,
+`7211`). Team `0` is Kamasylvia and team `1` O'dyllita in
+[`rosewarteamnostaticstatus.bss`](rosewarteamnostaticstatus_bss.md).
 
 ## Notes
 

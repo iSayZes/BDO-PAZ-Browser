@@ -548,17 +548,17 @@ Client 3561 widened `character_key`, a character key, to a u32.
 
 ## Field Names
 
-No sheet of a private server's `DataSheets.bexcel` on client 1784 is
-named after the file. The server dump of that client reads it in
+No sheet of the version 1784 server datasheets is named after the file. The
+version 1784 server code of that client reads it in
 `CharacterStaticStatusManager::readFromBinary()` ("timeattackRanking Open
 Failed."), and every key resolves to a character name (LOC type 6), so
 `character_key` names the meaning.
 
-The keys line up with the `TimeAttackType` column of the
-`Character_Table` sheet on client 1784: all 8 of 8 keys of the client 1784
-file have a time attack type, and the client 1784 file is byte for byte
-the private server's compiled `binary/timeattackranking.bss`. The sheet
-sets a type on 9 more characters that the file leaves out.
+The keys line up with the `TimeAttackType` column of the `Character_Table`
+sheet on client 1784: all 8 of 8 keys of the client 1784 file have a time
+attack type, and the client 1784 file is byte for byte a private server's
+compiled `binary/timeattackranking.bss`. The sheet sets a type on 9 more
+characters that the file leaves out.
 
 | Key (client 1784 and 3474) | Name (LOC type 6, client 3474) | `TimeAttackType` | `TimeAttackLimitMinute` |
 | -------------------------- | ------------------------------ | ---------------- | ----------------------- |

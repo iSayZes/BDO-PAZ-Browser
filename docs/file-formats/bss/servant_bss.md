@@ -648,10 +648,10 @@ index `servantoffset.dbss`.
 
 ## Field Names
 
-The names follow the `ServantSet_Table` sheet of a private server's
-`DataSheets.bexcel` on client 1784, matched value by value against the
-official client 1784 `servant.dbss` (333 records, every one in the sheet)
-and client 3474 (329 of 419 records in the sheet):
+The names follow the `ServantSet_Table` sheet of the version 1784 server
+datasheets, matched value by value against the official client 1784
+`servant.dbss` (333 records, every one in the sheet) and client 3474 (329 of
+419 records in the sheet):
 
 | Column | Field | Equal (client 1784) | Equal (client 3474) |
 | ------ | ----- | ------------------- | ------------------- |
@@ -673,13 +673,13 @@ and client 3474 (329 of 419 records in the sheet):
 | `stallionSkillKey` (comma list) | `stallion_skill_keys` | 333 | 329 |
 | `CanMix` | `can_mix` | 333 | 329 |
 
-The prices are the private server's own; every other column matches all of
+The prices are a private server's own; every other column matches all of
 client 1784. The client 3474 misses are later changes: 15 dream horses
 (Arduanatt, Diné, Doom and their dream and GT versions) have a
-`servant_kind_sub` of 1 to 7 where the sheet has 0, Epheria Carrack:
-Advance (31054) is a main model and Panokseon (31025) tier 3, and 183 of
-the 202 `basic_learn_skill_keys` misses are the sheet's list plus vehicle
-skill 4 (Sprint).
+`servant_kind_sub` of 1 to 7 where the sheet has 0, Epheria Carrack: Advance
+(31054) is a main model and Panokseon (31025) tier 3, and 183 of the 202
+`basic_learn_skill_keys` misses are the sheet's list plus vehicle skill 4
+(Sprint).
 
 The sheet has no column for `can_mating`. The 2016 `gc::ServantStaticStatus`
 ends with `_canMix` and `_canMating`, and the byte after `can_mix` is 1

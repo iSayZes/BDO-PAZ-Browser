@@ -529,6 +529,7 @@ empty, which matches three cells; the Lua does not name `n` a slot.
 
 ## Notes
 
-- The source sheet `FusionSkill` of a private server's
-  `uifusionskilltreelayout.xlsm` on client 1784 holds `0` in A1, C1 and E1
-  (see [`uiguildskilltreelayout.bss` Field Names](uiguildskilltreelayout_bss.md#field-names)).
+- The source sheet `FusionSkill` of the version 1784 server workbook
+  `uifusionskilltreelayout.xlsm` holds `0` in A1, C1 and E1 (see
+  [`uiguildskilltreelayout.bss` Field
+  Names](uiguildskilltreelayout_bss.md#field-names)).

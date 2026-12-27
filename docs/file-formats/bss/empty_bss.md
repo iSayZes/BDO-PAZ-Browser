@@ -726,16 +726,16 @@ on `FromClient_AcceptNormalGroupQuestInformation` for that quest.
 
 On client 1784 the source sheet and the struct name agree with that:
 
-- The `New_Group_Quest` sheet of a private server's
-  `DataSheet_QuestRecommendationTable.xlsm` on client 1784 has the columns
-  `QuestGroupKey`, `GroupName`, `QuestGroup`, `QuestID` and
-  `ContentsGroupKey`, the note columns `#~Title` and `#^E_Merge Index`, and
-  no rows. The same sheet in its `DataSheets.bexcel` holds the five compiled
-  columns and 0 rows, and its compiled `binary/normalgroupquest.bss` is the
-  20 bytes above. The loader's file list names the workbook, which also
-  holds the sheets `NewQuest_Table`, `MainQuest_Table`,
-  `RecommendationQuest_Table` and `RepetitionQuest_Table`.
-- The server dump of that build has four load errors for
+- The `New_Group_Quest` sheet of the version 1784 server workbook
+  `DataSheet_QuestRecommendationTable.xlsm` has the columns `QuestGroupKey`,
+  `GroupName`, `QuestGroup`, `QuestID` and `ContentsGroupKey`, the note
+  columns `#~Title` and `#^E_Merge Index`, and no rows. The same sheet in
+  its `DataSheets.bexcel` holds the five compiled columns and 0 rows, and
+  its compiled `binary/normalgroupquest.bss` is the 20 bytes above. The
+  loader's file list names the workbook, which also holds the sheets
+  `NewQuest_Table`, `MainQuest_Table`, `RecommendationQuest_Table` and
+  `RepetitionQuest_Table`.
+- The version 1784 server code of that build has four load errors for
   `NormalGroupQuestStaticStatus`: quest `(%#, %#)` has no group name, has a
   wrong key, has a wrong `QuestNo(%#, %#)`, and has no data. A row so holds a
   group name and a quest number `(group, quest)`.
@@ -769,12 +769,11 @@ On client 1784 the source sheet and the struct name agree with that:
   They have their own docs,
   [cashproduct_newbieproduct](cashproduct_newbieproduct_bss.md) and
   [petfeedcount](petfeedcount_bss.md).
-- Neither Lightstone file is in the client 1784 archive. The 2016 PDB, a
-  private server's `DataSheets.bexcel`, `.xlsm` sheets, compiled `binary/`
-  folder and server dump on client 1784 hold no table, file, struct or
-  loader with `LightStone` in its name. That `ContentsGroupOption` sheet has
-  no key between `1795` and `2000`, so contents group `1801` (below) is newer
-  than client 1784 too.
+- Neither Lightstone file is in the client 1784 archive. The 2016 PDB, the
+  version 1784 server datasheets, `.xlsm` workbooks, compiled `binary/`
+  folder and code hold no table, file, struct or loader with `LightStone` in
+  its name. That `ContentsGroupOption` sheet has no key between `1795` and
+  `2000`, so contents group `1801` (below) is newer than client 1784 too.
 - The installed `BlackDesert64.exe` (client 3473) holds neither Lightstone
   file name as ASCII or UTF-16 text, so it does not show the loader or its
   struct.
@@ -794,8 +793,8 @@ On client 1784 the source sheet and the struct name agree with that:
   holds any byte other than `0` after its count, raises an error, so a client
   that fills one of these tables shows up as a parse error and in the tests.
 - The two lists of `battleroyalehpbareffect.bss` are the damage and the heal
-  effects of the `HPBarHitEffect_SHA_Table` sheet of a private server on
-  client 1784. Checked in the game code of client 1784, a row of both is a u8
+  effects of the `HPBarHitEffect_SHA_Table` sheet of the version 1784 server
+  datasheets. Checked in the game code of client 1784, a row of both is a u8
   `HPType`, a u32 `HPRate` and two string indexes, `EffectFileName` and
   `EffectFileName2`.
 - Checked in the game code of client 1784, the first list of
@@ -822,8 +821,8 @@ file are unknown. Whether the group names come from LOC type 106 keyed by
 ### productiondatatable.bss Records
 
 Clients 1559 to 1622 have records (146 bytes on client 1559, 476 on client
-1622), clients 1628 to 1897 none. The sheet is `Directing_Upgrade` of a
-private server on client 1784. The records are raw memory with
+1622), clients 1628 to 1897 none. The sheet is `Directing_Upgrade` of the
+version 1784 server datasheets. The records are raw memory with
 uninitialised bytes between the values, and their size changes between those
 clients, so no layout is written down. The handler rejects these files.
 

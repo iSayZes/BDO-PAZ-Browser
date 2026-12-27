@@ -24,6 +24,7 @@ from _bss.boss_spawn.parser import LAYOUTS as BOSS_SPAWN_LAYOUTS
 from _bss.boss_spawnlevel.parser import LAYOUTS as BOSS_SPAWNLEVEL_LAYOUTS
 from _bss.bossinfostaicstatusmanager.parser import LAYOUTS as BOSSINFOSTAICSTATUSMANAGER_LAYOUTS
 from _bss.bossmonsterhpsyncstaticstatus.parser import LAYOUTS as BOSSMONSTERHPSYNCSTATICSTATUS_LAYOUTS
+from _bss.buffitemautousestaticstatus.parser import LAYOUTS as BUFFITEMAUTOUSESTATICSTATUS_LAYOUTS
 from _bss.buffsimply.parser import LAYOUTS as BUFFSIMPLY_LAYOUTS
 from _bss.buildingsource.parser import LAYOUTS as BUILDINGSOURCE_LAYOUTS
 from _bss.carriagechar.parser import LAYOUTS as CARRIAGECHAR_LAYOUTS
@@ -44,6 +45,7 @@ from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
 from _bss.fairyfeedenchantfailcount.parser import LAYOUTS as FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS
 from _bss.fairyupgraderate.parser import LAYOUTS as FAIRYUPGRADERATE_LAYOUTS
+from _bss.fieldinfo.parser import LAYOUTS as FIELDINFO_LAYOUTS
 from _bss.gameoption.layouts import LAYOUTS as GAMEOPTION_LAYOUTS
 from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
 from _bss.hardcorecharacterstatstaticstatus.parser import LAYOUTS as HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS
@@ -53,7 +55,9 @@ from _bss.instancedungeonskillinfo.parser import LAYOUTS as INSTANCEDUNGEONSKILL
 from _bss.instancefieldcommon.parser import LAYOUTS as INSTANCEFIELDCOMMON_LAYOUTS
 from _bss.instancefieldmapinfo.parser import LAYOUTS as INSTANCEFIELDMAPINFO_LAYOUTS
 from _bss.instancefieldrank.layouts import LAYOUTS as INSTANCEFIELDRANK_LAYOUTS
+from _bss.instancespawninfo.parser import LAYOUTS as INSTANCESPAWNINFO_LAYOUTS
 from _bss.intimacyinfo.parser import LAYOUTS as INTIMACYINFO_LAYOUTS
+from _bss.itembuildkit.parser import LAYOUTS as ITEMBUILDKIT_LAYOUTS
 from _bss.itemexchangesource.parser import LAYOUTS as ITEMEXCHANGESOURCE_LAYOUTS
 from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.knowledgelearningcharacterkey.parser import LAYOUTS as KNOWLEDGELEARNINGCHARACTERKEY_LAYOUTS
@@ -80,9 +84,11 @@ from _bss.playercharacterstatic.parser import LAYOUTS as PLAYERCHARACTERSTATIC_L
 from _bss.possiblefusionpet.parser import LAYOUTS as POSSIBLEFUSIONPET_LAYOUTS
 from _bss.privateskill.parser import LAYOUTS as PRIVATESKILL_LAYOUTS
 from _bss.questnpc.parser import LAYOUTS as QUESTNPC_LAYOUTS
+from _bss.regiongroupinfo.parser import LAYOUTS as REGIONGROUPINFO_LAYOUTS
 from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
 from _bss.rewardmarket.parser import LAYOUTS as REWARDMARKET_LAYOUTS
 from _bss.rosewarrevivepositionstaticstatus.parser import LAYOUTS as ROSEWARREVIVEPOSITIONSTATICSTATUS_LAYOUTS
+from _bss.sequencedatatable.parser import LAYOUTS as SEQUENCEDATATABLE_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.servant.parser import LAYOUTS as SERVANT_LAYOUTS
 from _bss.servantexperiencemaxlevel.parser import LAYOUTS as SERVANTEXPERIENCEMAXLEVEL_LAYOUTS
@@ -90,12 +96,14 @@ from _bss.servantmating.parser import LAYOUTS as SERVANTMATING_LAYOUTS
 from _bss.sessionleveloption.parser import LAYOUTS as SESSIONLEVELOPTION_LAYOUTS
 from _bss.shadowarenaskin.parser import LAYOUTS as SHADOWARENASKIN_LAYOUTS
 from _bss.siegeupgradedata.parser import LAYOUTS as SIEGEUPGRADEDATA_LAYOUTS
+from _bss.solareoptionstaticstatusmanager.parser import LAYOUTS as SOLAREOPTIONSTATICSTATUSMANAGER_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
 from _bss.specialenchantitem.parser import LAYOUTS as SPECIALENCHANTITEM_LAYOUTS
 from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.tutorial.parser import LAYOUTS as TUTORIAL_LAYOUTS
 from _bss.ui_skillgroup.parser import LAYOUTS as UI_SKILLGROUP_LAYOUTS
+from _bss.weburl.parser import LAYOUTS as WEBURL_LAYOUTS
 from _bss.workertrade.rows import LAYOUTS as WORKERTRADE_LAYOUTS
 from _bss.workertradeeventnode.parser import LAYOUTS as WORKERTRADEEVENTNODE_LAYOUTS
 from _bss.worldmaphousedecostaticstatusmanager.parser import LAYOUTS as WORLDMAPHOUSEDECOSTATICSTATUSMANAGER_LAYOUTS
@@ -148,6 +156,7 @@ from _dbss.instancefieldreward.parser import LAYOUTS as INSTANCEFIELDREWARD_LAYO
 from _dbss.instancefieldscript.parser import LAYOUTS as INSTANCEFIELDSCRIPT_LAYOUTS
 from _dbss.interiorrelationpoint.parser import LAYOUTS as INTERIORRELATIONPOINT_LAYOUTS
 from _dbss.intimacyrelation.parser import LAYOUTS as INTIMACYRELATION_LAYOUTS
+from _dbss.itemeffectchange.parser import LAYOUTS as ITEMEFFECTCHANGE_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemenchantbackend.layout import LAYOUTS as ITEMENCHANTBACKEND_LAYOUTS
 from _dbss.itemenchantbackendtest.parser import LAYOUTS as ITEMENCHANTBACKENDTEST_LAYOUTS
@@ -184,6 +193,7 @@ from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
 from _dbss.producttool.parser import LAYOUTS as PRODUCTTOOL_LAYOUTS
 from _dbss.quest.layouts import LAYOUTS as QUEST_LAYOUTS
 from _dbss.racecourse.parser import LAYOUTS as RACECOURSE_LAYOUTS
+from _dbss.restrictcontentsregion.parser import LAYOUTS as RESTRICTCONTENTSREGION_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
 from _dbss.servantexperience.parser import LAYOUTS as SERVANTEXPERIENCE_LAYOUTS
 from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS
@@ -239,6 +249,7 @@ _HANDLER_LAYOUTS = {
     "boss_spawnlevel.bss": BOSS_SPAWNLEVEL_LAYOUTS,
     "bossinfostaicstatusmanager.bss": BOSSINFOSTAICSTATUSMANAGER_LAYOUTS,
     "bossmonsterhpsyncstaticstatus.bss": BOSSMONSTERHPSYNCSTATICSTATUS_LAYOUTS,
+    "buffitemautousestaticstatus.bss": BUFFITEMAUTOUSESTATICSTATUS_LAYOUTS,
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
     "buildingsource.bss": BUILDINGSOURCE_LAYOUTS,
     "carriagechar.bss": CARRIAGECHAR_LAYOUTS,
@@ -259,6 +270,7 @@ _HANDLER_LAYOUTS = {
     "exploration.bss": EXPLORATION_LAYOUTS,
     "fairyfeedenchantfailcount.bss": FAIRYFEEDENCHANTFAILCOUNT_LAYOUTS,
     "fairyupgraderate.bss": FAIRYUPGRADERATE_LAYOUTS,
+    "fieldinfo.bss": FIELDINFO_LAYOUTS,
     "gameoption.bss": GAMEOPTION_LAYOUTS,
     "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
     "hardcorecharacterstatstaticstatus.bss": HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS,
@@ -268,7 +280,9 @@ _HANDLER_LAYOUTS = {
     "instancefieldcommon.bss": INSTANCEFIELDCOMMON_LAYOUTS,
     "instancefieldmapinfo.bss": INSTANCEFIELDMAPINFO_LAYOUTS,
     "instancefieldrank.bss": INSTANCEFIELDRANK_LAYOUTS,
+    "instancespawninfo.bss": INSTANCESPAWNINFO_LAYOUTS,
     "intimacyinfo.bss": INTIMACYINFO_LAYOUTS,
+    "itembuildkit.bss": ITEMBUILDKIT_LAYOUTS,
     "itemexchangesource.bss": ITEMEXCHANGESOURCE_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
     "buildingupgrade.dbss": BUILDINGUPGRADE_LAYOUTS,
@@ -306,9 +320,11 @@ _HANDLER_LAYOUTS = {
     "playercharacterstatic.bss": PLAYERCHARACTERSTATIC_LAYOUTS,
     "possiblefusionpet.bss": POSSIBLEFUSIONPET_LAYOUTS,
     "privateskill.bss": PRIVATESKILL_LAYOUTS,
+    "regiongroupinfo.bss": REGIONGROUPINFO_LAYOUTS,
     "regioninfo.bss": REGIONINFO_LAYOUTS,
     "rewardmarket.bss": REWARDMARKET_LAYOUTS,
     "rosewarrevivepositionstaticstatus.bss": ROSEWARREVIVEPOSITIONSTATICSTATUS_LAYOUTS,
+    "sequencedatatable.bss": SEQUENCEDATATABLE_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "servant.bss": SERVANT_LAYOUTS,
     "servantexperiencemaxlevel.bss": SERVANTEXPERIENCEMAXLEVEL_LAYOUTS,
@@ -404,6 +420,8 @@ _HANDLER_LAYOUTS = {
     "servanttransformdata.dbss": SERVANTTRANSFORMDATA_LAYOUTS,
     "servantupgrade.dbss": SERVANTUPGRADE_LAYOUTS,
     "instancedungeonskillstatic.dbss": INSTANCEDUNGEONSKILLSTATIC_LAYOUTS,
+    "itemeffectchange.dbss": ITEMEFFECTCHANGE_LAYOUTS,
+    "restrictcontentsregion.dbss": RESTRICTCONTENTSREGION_LAYOUTS,
     "skill.dbss": SKILL_LAYOUTS,
     "skillawakeningability.dbss": SKILLAWAKENINGABILITY_LAYOUTS,
     "skillsimply.dbss": SKILLSIMPLY_LAYOUTS,
@@ -423,7 +441,9 @@ _HANDLER_LAYOUTS = {
     "yachtnpcdiceinfo.dbss": YACHTNPCDICEINFO_LAYOUTS,
     "*.paac": PAAC_LAYOUTS,
     "shadowarenaskin.bss": SHADOWARENASKIN_LAYOUTS,
+    "solareoptionstaticstatusmanager.bss": SOLAREOPTIONSTATICSTATUSMANAGER_LAYOUTS,
     "stringtable.bss": STRINGTABLE_LAYOUTS,
+    "weburl.bss": WEBURL_LAYOUTS,
     "zodiacsign.dbss": ZODIACSIGN_LAYOUTS,
 }
 

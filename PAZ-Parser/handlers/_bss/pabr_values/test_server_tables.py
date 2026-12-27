@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import struct
 
+import pytest
+
 from tests.fixtures import load_binary_fixture
+from tests.table_builders import counted_file, pabr_file
 
 from .layout import ROW_INDEX_FIELD
 from .parser import parse_value_table
@@ -86,3 +89,26 @@ def test_an_early_bitmap_row_holds_the_colour_copy_and_the_drop_id() -> None:
 def test_a_light_user_reward_cell_lists_only_filled_slots() -> None:
     assert light_user_reward_text([[0, 0], [3600, 65001], [0, 0]]) == "3600: 65001"
     assert light_user_reward_text([[0, 0]] * LIGHT_USER_REWARD_SLOTS) == ""
+
+
+def test_an_older_price_range_has_no_price_point() -> None:
+    """Clients 1064 to 1122 (Layout 1)."""
+    data = pabr_file(counted_file([struct.pack("<4Q", 0, 499, 1, 100), struct.pack("<4Q", 500, 999, 5, 90)]))
+
+    assert parse_value_table(data, _TABLES[_VARIED_PRICE]) == [
+        {"start_range_price": 0, "end_range_price": 499, "unit_price": 1, "pass_bidding_count": 100},
+        {"start_range_price": 500, "end_range_price": 999, "unit_price": 5, "pass_bidding_count": 90},
+    ]
+
+
+@pytest.mark.parametrize("has_value_after_key", [True, False], ids=["layout 1", "layout 2"])
+def test_an_older_light_user_bonus_file_has_no_pabr_frame(has_value_after_key: bool) -> None:
+    rewards = [[720, 446], [120, 441], *[[0, 0]] * (LIGHT_USER_REWARD_SLOTS - 2)]
+    after_key = struct.pack("<H", 1) if has_value_after_key else b""
+    slots = b"".join(struct.pack("<qI", *reward) for reward in rewards)
+    data = counted_file([struct.pack("<H", 1) + after_key + slots + struct.pack("<I", 2)])
+
+    (record,) = parse_value_table(data, _TABLES[_LIGHT_USER_BONUS])
+
+    extra = {"unknown_after_key": 1} if has_value_after_key else {}
+    assert record == {"key": 1, **extra, "rewards": rewards, "valid_reward_count": 2}

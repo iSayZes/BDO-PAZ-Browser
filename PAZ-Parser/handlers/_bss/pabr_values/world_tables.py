@@ -18,10 +18,10 @@ from _common.knowledge import knowledge_name
 from _common.node import node_name
 from _common.town import town_name
 from .fields import CHARACTER_KEY, with_narrow_keys
-from .layout import IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields
+from .layout import IconLookup, NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields, without_fields
 from .names import item_icon_path, packed_quest_text, packed_quest_title
 from .rosewar_names import game_key_text
-from .world_names import item_key_entry_text, reward_entry_text
+from .world_names import item_key_entry_text, reward_entry_text, single_reward_entry
 
 
 # item_enchant_key, 4 alignment bytes, item_count (bloodaltar_bss.md, Reward Entry).
@@ -105,6 +105,74 @@ _REUSE_GROUP = replace(
 
 _FIND_PLAYER_MAX_RADIUS = ValueField("find_player_max_radius", "I", "findPlayerMaxRadius")
 
+_BLOOD_ALTAR = ValueTable(
+    "bloodaltar.bss",
+    (
+        ValueField("stage_key", "I", "stageKey"),
+        ValueField("unknown_str_ref_04", "I", text=TextRef("unknown_str_04_kr")),
+        ValueField("unknown_str_ref_08", "I", text=TextRef("unknown_str_08_kr")),
+        ValueField("boss_texture_ref", "I", text=TextRef("boss_texture", "bossTexture")),
+        ValueField("match_min_offence", "f", "matchMinOffence"),
+        ValueField("match_min_defence", "f", "matchMinDefence"),
+        ValueField("recommended_offence", "f", "recommendedOffence"),
+        ValueField("recommended_defence", "f", "recommendedDefence"),
+        _rewards("first_rewards", "firstRewards"),
+        _rewards("weekly_rewards", "weeklyRewards"),
+    ),
+    RowCount.COUNTED,
+    count_key="stages",
+    # The Options structure before the stage count (bloodaltar_bss.md).
+    head=unknown_fields((0x00, "I"), (0x04, "I"), (0x08, "I"), (0x0C, "H")),
+    clients=(ClientRange(3473),),
+)
+# Layout 1 stores one weekly item key, then one first clear item key, in place of the two lists.
+_BLOOD_ALTAR = replace(
+    _BLOOD_ALTAR,
+    older_layouts=(
+        replace(
+            _BLOOD_ALTAR,
+            fields=(
+                *without_fields(_BLOOD_ALTAR.fields, "first_rewards", "weekly_rewards"),
+                ValueField("weekly_rewards", "I", convert=single_reward_entry),
+                ValueField("first_rewards", "I", convert=single_reward_entry),
+            ),
+            clients=(ClientRange(3283, 3464),),
+        ),
+    ),
+)
+
+_MAGNUS_TELEPORT = ValueTable(
+    "magnuseasyteleport.bss",
+    (
+        ValueField("waypoint_key", "H", "nodeKey", NameLookup("node_name", "node", node_name)),
+        ValueField("x", "f", "x"),
+        ValueField("y", "f", "y"),
+        ValueField("z", "f", "z"),
+        ValueField("name_ref", "I", text=TextRef("name_key", "nameKey", NameLookup("name", "name", game_key_text))),
+        ValueField(
+            "mental_card_key",
+            "I",
+            "knowledgeKey",
+            NameLookup("knowledge_name", "knowledge", knowledge_name),
+        ),
+        ValueField("unknown_16", "Q"),
+        ValueField("region_key", "H", "regionKey", NameLookup("region_name", "region", town_name)),
+    ),
+    RowCount.COUNTED,
+    count_key="teleports",
+    clients=(ClientRange(3144),),
+)
+_MAGNUS_TELEPORT = replace(
+    _MAGNUS_TELEPORT,
+    older_layouts=(
+        replace(
+            _MAGNUS_TELEPORT,
+            fields=without_fields(_MAGNUS_TELEPORT.fields, "mental_card_key"),
+            clients=(ClientRange(2421, 3133),),
+        ),
+    ),
+)
+
 
 WORLD_TABLES: tuple[ValueTable, ...] = (
     with_narrow_keys(
@@ -124,25 +192,7 @@ WORLD_TABLES: tuple[ValueTable, ...] = (
         2000,
     ),
     _BATCH_SUMMON,
-    ValueTable(
-        "bloodaltar.bss",
-        (
-            ValueField("stage_key", "I", "stageKey"),
-            ValueField("unknown_str_ref_04", "I", text=TextRef("unknown_str_04_kr")),
-            ValueField("unknown_str_ref_08", "I", text=TextRef("unknown_str_08_kr")),
-            ValueField("boss_texture_ref", "I", text=TextRef("boss_texture", "bossTexture")),
-            ValueField("match_min_offence", "f", "matchMinOffence"),
-            ValueField("match_min_defence", "f", "matchMinDefence"),
-            ValueField("recommended_offence", "f", "recommendedOffence"),
-            ValueField("recommended_defence", "f", "recommendedDefence"),
-            _rewards("first_rewards", "firstRewards"),
-            _rewards("weekly_rewards", "weeklyRewards"),
-        ),
-        RowCount.COUNTED,
-        count_key="stages",
-        # The Options structure before the stage count (bloodaltar_bss.md).
-        head=unknown_fields((0x00, "I"), (0x04, "I"), (0x08, "I"), (0x0C, "H")),
-    ),
+    _BLOOD_ALTAR,
     ValueTable(
         "treasureinfostaicstatusmanager.bss",
         (
@@ -173,25 +223,6 @@ WORLD_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
         count_key="treasures",
     ),
-    ValueTable(
-        "magnuseasyteleport.bss",
-        (
-            ValueField("waypoint_key", "H", "nodeKey", NameLookup("node_name", "node", node_name)),
-            ValueField("x", "f", "x"),
-            ValueField("y", "f", "y"),
-            ValueField("z", "f", "z"),
-            ValueField("name_ref", "I", text=TextRef("name_key", "nameKey", NameLookup("name", "name", game_key_text))),
-            ValueField(
-                "mental_card_key",
-                "I",
-                "knowledgeKey",
-                NameLookup("knowledge_name", "knowledge", knowledge_name),
-            ),
-            ValueField("unknown_16", "Q"),
-            ValueField("region_key", "H", "regionKey", NameLookup("region_name", "region", town_name)),
-        ),
-        RowCount.COUNTED,
-        count_key="teleports",
-    ),
+    _MAGNUS_TELEPORT,
     _REUSE_GROUP,
 )

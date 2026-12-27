@@ -947,3 +947,16 @@ def test_interaction_layout_1_is_the_rows_without_a_pabr_frame(client: int | Non
         (61, 40414, 23751),
         (61, 40414, 23767),
     ]
+
+
+def test_a_convert_takes_one_value() -> None:
+    assert ValueField("a", "I", convert=str).convert is str
+    with pytest.raises(ValueError, match="convert takes one value"):
+        ValueField("a", "I", convert=str, is_counted_list=True)
+
+
+def test_an_older_solare_option_file_has_three_values() -> None:
+    table = _TABLES[_SOLARE_ETC_OPTION]
+    assert parse_value_table(struct.pack("<3f", 1, 3, 20), table) == [
+        {"unknown_00": 1, "unknown_04": 3, "unknown_08": 20}
+    ]

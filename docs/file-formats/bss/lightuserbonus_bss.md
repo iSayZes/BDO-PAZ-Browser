@@ -564,7 +564,7 @@ Layout 3 rows.
 | Offset  | Type       | Field              | Notes                                |
 | ------- | ---------- | ------------------ | ------------------------------------ |
 | `+0x00` | u16        | key                | Row key; `1`                         |
-| `+0x02` | u16        | unknown_after_key  | `1` on client 521                    |
+| `+0x02` | u16        | unknown_after_key  | `1` on clients 435 to 521                    |
 | `+0x04` | Reward[10] | rewards            | Same as Layout 3                     |
 | `+0x7C` | u32        | valid_reward_count | `0`                                  |
 
@@ -585,17 +585,23 @@ take the sheet's names, `valid_reward_count` the 2016 member's.
 ## Notes
 
 - Every value but the key is `0` on clients 1784 and 3482, so the names
-  rest on the sheet's column order and the 2016 struct, not on values.
+  rest on the sheet's column order and the 2016 struct. The filled slots of
+  client 435 fit them.
 - Layout 1 holds a u16 `1` between the key and the slots; the 2016 struct
   has only alignment there, so `unknown_after_key` stays unnamed.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/server_tables.py`; its
   Rewards cell lists only filled slots as `disconnected_time: bonus`.
+- Clients 435 to 504 fill all ten slots: `disconnected_time` runs from `720`
+  over `312`, `288`, `264` and so on down to `120`, with the item keys `446`
+  to `441`, and `valid_reward_count` is `10`. From client 508 on every slot
+  is empty.
 
 ## Open Questions
 
 ### The Unit of `disconnected_time`
 
-No slot is filled on clients 521, 794, 1784 and 3482, and the client Lua
-does not name the table, so whether `disconnected_time` counts seconds,
-minutes or hours is open.
+The times of clients 435 to 504 are whole multiples of 24, from `120` to
+`312` in steps of 24 and then `720`. Read as hours they are 5 to 13 days and
+30 days. No source states the unit, and the client Lua does not name the
+table.

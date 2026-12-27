@@ -6,6 +6,8 @@ The four files have no PABR magic: a u32 count, then the rows.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from _common.client_versions import ClientRange
 from _common.instance_field import instance_field_name
 from _common.knowledge import knowledge_name
@@ -35,18 +37,32 @@ _COIN = ValueTable(
     ),
 )
 
+_WAREHOUSE = ValueTable(
+    "abyssonewarehouse.bss",
+    (
+        ValueField("region_key", "H", "regionKey", NameLookup("region_name", "region", town_name)),
+        ValueField("knowledge_key", "I", "knowledgeKey", NameLookup("knowledge_name", "knowledge", knowledge_name)),
+    ),
+    RowCount.COUNTED,
+    Framing.BARE,
+    "abyssStorages",
+    clients=(ClientRange(2207),),
+)
+# Layout 1 ends with a list of item IDs, which every record holds without a column.
+_WAREHOUSE = replace(
+    _WAREHOUSE,
+    older_layouts=(
+        replace(
+            _WAREHOUSE,
+            tail=(ValueField("item_ids", "I", is_counted_list=True),),
+            clients=(ClientRange(2011, 2203),),
+        ),
+    ),
+)
+
 
 ABYSS_ONE_TABLES: tuple[ValueTable, ...] = (
-    ValueTable(
-        "abyssonewarehouse.bss",
-        (
-            ValueField("region_key", "H", "regionKey", NameLookup("region_name", "region", town_name)),
-            ValueField("knowledge_key", "I", "knowledgeKey", NameLookup("knowledge_name", "knowledge", knowledge_name)),
-        ),
-        RowCount.COUNTED,
-        Framing.BARE,
-        "abyssStorages",
-    ),
+    _WAREHOUSE,
     _COIN,
     ValueTable(
         "abyssoneequipmentpreset.bss",

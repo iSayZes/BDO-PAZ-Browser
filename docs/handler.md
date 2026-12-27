@@ -2194,7 +2194,9 @@ column. `without_fields` and `fields_through` (`layout.py`) build an older
 layout's fields from a newer one's by field name (`greatseaoption.bss` in
 `greatsea_tables.py`). `ValueField.limit` rejects a value of `limit` or more, for
 a layout whose rows a file of an older layout would also fill
-(`delegateservant.bss`). `test_older_layouts_take_older_client_ranges` in
+(`delegateservant.bss`). `ValueField.convert` turns a value of an older layout
+into the shape the newest one stores (`bloodaltar.bss`, one item key into a
+reward list). `test_older_layouts_take_older_client_ranges` in
 `_bss/pabr_values/test_handler.py` fails when an older layout's range does not
 end before the next newer one starts.
 A value table the live client no longer ships ends the `clients` of its newest

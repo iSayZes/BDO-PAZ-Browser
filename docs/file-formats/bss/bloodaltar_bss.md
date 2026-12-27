@@ -635,9 +635,9 @@ stage text it reads is open (see Open Questions).
 
 ## Notes
 
-- Layout 1 (clients 3283 to 3454) stores one weekly reward item key and
+- Layout 1 (clients 3283 to 3464) stores one weekly reward item key and
   one first clear item key per stage in place of the two reward lists.
-  Layout 2 (client 3474) turns them into lists and adds Combat Secret
+  Layout 2 (client 3473 on) turns them into lists and adds Combat Secret
   Book (M) to every stage's weekly rewards.
 - `padding_04` is the alignment gap of an in-memory entry (u32 key, then a
   u64 count at `+0x08`). `0x00007FF6` is the high half of an x64 image
@@ -645,7 +645,8 @@ stage text it reads is open (see Open Questions).
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/world_tables.py`: the
   stage key, the boss texture, the four AP and DP values and both reward
-  lists.
+  lists. On Layout 1 it shows the two item keys as lists of one item,
+  without a count, which that layout does not store.
 
 ## Open Questions
 
@@ -659,7 +660,8 @@ either string.
 
 ### What the Options Are
 
-`unknown_00` equals the stage count on client 3482. The HUD shows
+`unknown_00` equals the stage count on every client from 3283 to 3482, and
+`unknown_0c` is `5` up to client 3373 and `10` from client 3381 on. The HUD shows
 `ToClient_getBloodAltarPlayableCount()` of
 `ToClient_getMaxBloodaltarPlayableCount()` retries
 (`LUA_BLOODALTAR_HUD_RETRY_LEFT`), but in game a run has 5 retries and no

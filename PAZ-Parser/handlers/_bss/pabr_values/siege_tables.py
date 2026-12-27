@@ -9,7 +9,7 @@ from dataclasses import replace
 
 from _common.client_versions import ClientRange
 from .fields import MAP_COLORS
-from .layout import Framing, RowCount, TextRef, ValueField, ValueTable, unknown_fields
+from .layout import Framing, RowCount, TextRef, ValueField, ValueTable, fields_through, unknown_fields
 from .names import map_color_text
 from .oceansiege_names import siege_days_text
 from .rosewar_names import region_text
@@ -80,7 +80,7 @@ _TERRITORY_OPTION_LAYOUT_2 = ValueTable(
 )
 
 # Layout 3 ends a row with the tier the node war menu looks the row up by;
-# Layout 2 records have no tier, and the cell shows empty.
+# the records of older layouts have no tier, and the cell shows empty.
 _TERRITORY_OPTION = replace(
     _TERRITORY_OPTION_LAYOUT_2,
     fields=(
@@ -88,7 +88,15 @@ _TERRITORY_OPTION = replace(
         ValueField("minor_siege_tier", "B", "minorSiegeTier", display=minor_siege_tier_text),
     ),
     clients=(ClientRange(3537),),
-    older_layouts=(_TERRITORY_OPTION_LAYOUT_2,),
+    older_layouts=(
+        _TERRITORY_OPTION_LAYOUT_2,
+        # A Layout 1 row ends one byte after the start_days list.
+        replace(
+            _TERRITORY_OPTION_LAYOUT_2,
+            fields=fields_through(_TERRITORY_OPTION_FIELDS, "unknown_start_days_00"),
+            clients=(ClientRange(2709, 3293),),
+        ),
+    ),
 )
 
 

@@ -564,7 +564,9 @@ Vein entries, one per area, and `11358` The Magnus.
   does not ship `othertownnotmovableitem.bss`.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/abyssone_tables.py`: the
-  region and the knowledge entry with their names. It reads Layout 2 only.
+  region and the knowledge entry with their names. On Layout 1 every record
+  also holds the `item_ids`, for search and export, and the table has no
+  column for them.
 
 ## Open Questions
 

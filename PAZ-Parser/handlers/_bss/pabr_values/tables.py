@@ -126,6 +126,9 @@ _INTERACTION = replace(
     ),
 )
 
+# The meaning of the values is open, so a layout names them by offset.
+_SOLARE_ETC_FIELDS = unknown_fields((0x00, "f"), (0x04, "f"), (0x08, "f"), (0x0C, "f"), (0x10, "f"))
+
 
 VALUE_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
@@ -234,8 +237,17 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     ),
     ValueTable(
         "solareetcoptionstaticstatus.bss",
-        unknown_fields((0x00, "f"), (0x04, "f"), (0x08, "f"), (0x0C, "f"), (0x10, "f")),
+        _SOLARE_ETC_FIELDS,
         framing=Framing.BARE,
+        clients=(ClientRange(3086),),
+        older_layouts=(
+            ValueTable(
+                "solareetcoptionstaticstatus.bss",
+                _SOLARE_ETC_FIELDS[:3],
+                framing=Framing.BARE,
+                clients=(ClientRange(2900, 3062),),
+            ),
+        ),
     ),
     with_narrow_keys(ValueTable("timeattackranking.bss", (CHARACTER_KEY,), RowCount.COUNTED), 1220),
     ValueTable(

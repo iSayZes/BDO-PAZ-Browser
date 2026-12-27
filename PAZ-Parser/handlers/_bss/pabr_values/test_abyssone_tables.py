@@ -88,3 +88,13 @@ def test_a_preset_shows_its_level_and_price() -> None:
 def test_a_move_shows_both_regions_and_the_cost() -> None:
     text = move_text([5_000_000, 1733, 5])
     assert text.startswith("1733") and " / 5" in text and text.endswith(": 5,000,000")
+
+
+def test_the_older_storage_file_ends_with_a_list_of_item_ids() -> None:
+    """Clients 2011 to 2203 (Layout 1). Every record holds the list."""
+    data = struct.pack("<IHIHII2I", 2, 5, 11358, 52, 11347, 2, 40780, 40779)
+
+    assert parse_value_table(data, _TABLES[_WAREHOUSE]) == [
+        {"region_key": 5, "knowledge_key": 11358, "item_ids": [40780, 40779]},
+        {"region_key": 52, "knowledge_key": 11347, "item_ids": [40780, 40779]},
+    ]

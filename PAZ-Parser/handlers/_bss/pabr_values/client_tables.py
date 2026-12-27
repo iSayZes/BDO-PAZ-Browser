@@ -109,6 +109,35 @@ _BGM_STATE_SA = replace(
     ),
 )
 
+_LED_EFFECTS = (_text("asus", "asus"), _text("razer", "razer"))
+_LED_KEYS = (ValueField("device_type", "H", "deviceType"), ValueField("animation_no", "H", "animationNo"))
+_LED_DEVICE = ValueTable(
+    "leddevice.bss",
+    (*_LED_KEYS, *_LED_EFFECTS, ValueField("real_rgb", "i", "realRgb", display=rgb_text)),
+    RowCount.COUNTED,
+    count_key="ledEffects",
+    first_fields=("animation_no",),
+    clients=(ClientRange(1335),),
+)
+# Layout 3 cuts the colour to its low 16 bits, which give no colour to show, so
+# real_rgb_low has no column. Layout 2 has no colour, Layout 1 no device type either.
+_LED_DEVICE = replace(
+    _LED_DEVICE,
+    older_layouts=(
+        replace(
+            _LED_DEVICE,
+            fields=(*_LED_KEYS, *_LED_EFFECTS, ValueField("real_rgb_low", "h")),
+            clients=(ClientRange(1321, 1333),),
+        ),
+        replace(_LED_DEVICE, fields=(*_LED_KEYS, *_LED_EFFECTS), clients=(ClientRange(1156, 1319),)),
+        replace(
+            _LED_DEVICE,
+            fields=(ValueField("animation_no", "B", "animationNo"), *_LED_EFFECTS),
+            clients=(ClientRange(1137, 1149),),
+        ),
+    ),
+)
+
 
 CLIENT_TABLES: tuple[ValueTable, ...] = (
     with_narrow_keys(
@@ -136,17 +165,5 @@ CLIENT_TABLES: tuple[ValueTable, ...] = (
             ValueTable("sha_weburl.bss", _SHA_WEB_URL_FIELDS[:1], clients=(ClientRange(1355, 1355),)),
         ),
     ),
-    ValueTable(
-        "leddevice.bss",
-        (
-            ValueField("device_type", "H", "deviceType"),
-            ValueField("animation_no", "H", "animationNo"),
-            _text("asus", "asus"),
-            _text("razer", "razer"),
-            ValueField("real_rgb", "i", "realRgb", display=rgb_text),
-        ),
-        RowCount.COUNTED,
-        count_key="ledEffects",
-        first_fields=("animation_no",),
-    ),
+    _LED_DEVICE,
 )

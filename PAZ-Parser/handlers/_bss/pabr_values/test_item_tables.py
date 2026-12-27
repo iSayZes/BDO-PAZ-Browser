@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import struct
+
 from tests.fixtures import load_binary_fixture
+from tests.table_builders import counted_file, pabr_file
 
 from _common.pabr_strings import read_string_table
 from _bss.buffitemautousestaticstatus.parser import parse_buffitemautouse_records
@@ -101,3 +104,13 @@ def test_each_market_search_name_is_stored_once_in_first_use_order() -> None:
     assert len(strings) == len(set(strings))
     first_use = list(dict.fromkeys(record["item_name_ref"] for record in _records(_MARKET_SEARCH)))
     assert first_use == list(range(len(strings)))
+
+
+def test_an_older_market_search_row_ends_after_the_name() -> None:
+    """Clients 979 to 1318 (Layout 1)."""
+    data = pabr_file(counted_file([struct.pack("<II", 5857, 1), struct.pack("<II", 5858, 0)]), ["Wool", "Silk"])
+
+    assert parse_value_table(data, _MARKET_SEARCH) == [
+        {"item_key": 5857, "item_name_ref": 1, "item_name_kr": "Silk"},
+        {"item_key": 5858, "item_name_ref": 0, "item_name_kr": "Wool"},
+    ]

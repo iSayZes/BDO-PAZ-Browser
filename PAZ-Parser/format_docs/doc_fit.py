@@ -43,8 +43,7 @@ def fit_layout(layouts: Sequence[Layout], number: int, files: Mapping[str, bytes
 def _fit_layout(
     number: int, structures: Mapping[str, Structure], files: Mapping[str, bytes], offset_walks: OffsetWalks
 ) -> LayoutFit | LayoutMiss:
-    # Files with a table of their own are offset files; walk them first so their sizes are known.
-    order = sorted(files, key=lambda name: companion_key(name) not in structures)
+    order = _walk_order(structures, files)
     sizes_by_file: dict[str, dict[int, int]] = {}
     fits: dict[str, FileFit] = {}
     for name in order:
@@ -58,6 +57,20 @@ def _fit_layout(
         fits[name] = fit
         sizes_by_file[name] = sizes
     return LayoutFit(number, tuple(fits[name] for name in files))
+
+
+def _walk_order(structures: Mapping[str, Structure], files: Mapping[str, bytes]) -> list[str]:
+    """The files that size structures of others first, then the smallest first.
+
+    A layout fits only when every file does, so a small file that breaks saves
+    the walk of a large one.
+    """
+    sizing = {
+        companion_key(structure.size.external)
+        for structure in structures.values()
+        if structure.size is not None and structure.size.external
+    }
+    return sorted(files, key=lambda name: (companion_key(name) not in sizing, len(files[name])))
 
 
 def _walk_once(

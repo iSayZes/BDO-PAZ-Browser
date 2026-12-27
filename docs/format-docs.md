@@ -357,6 +357,10 @@ walks to its last byte by. Three tables follow:
   docs queues more clients, two checks per worker (`QUEUED_PER_WORKER`): one
   doc over every client runs on all sixteen workers. A worker keeps the last
   3 clients it read open. Each client is still reported in order.
+- A layout fits when every file does, so each layout walks the smallest file
+  first, after any offset file that sizes another file's rows. On client 2290,
+  whose 6 KB cash chart rules out most layouts before the 130 MB shared tables
+  file, `actionchart_paac.md` takes 37 s.
 
 ### Client Files
 

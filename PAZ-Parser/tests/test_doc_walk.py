@@ -739,3 +739,13 @@ def test_a_listed_file_without_its_archive_leaves_the_client_unchecked(tmp_path:
 
     check_doc_file(doc, ROWS_INDEX, Client(3482, lambda name: None, lambda name: False))
     assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(3482, None, False),)
+
+
+def test_a_small_file_that_breaks_saves_the_walk_of_a_large_one() -> None:
+    text = _doc(
+        _table("File Layout", ("+0x00", "u32", "count")),
+        _table("`large.bss`", ("+0x00", "u32", "count")),
+    )
+    misses = _fit(text, {"large.bss": bytes(100), "small.bss": bytes(6)})
+    assert isinstance(misses, tuple)
+    assert [miss.file for miss in misses] == ["small.bss"]

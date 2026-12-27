@@ -154,7 +154,7 @@ class PendingDocs:
         self._client_files = client_files
         self._client_files_path = client_files_path
         self._updates: dict[Path, list[VersionsUpdate]] = {}
-        # Per doc file name the bytes on each client read since the last flush; None where no layout fits any more.
+        # Per doc file name the bytes on each client read since the last flush; None where they are gone.
         self._measured: dict[str, dict[int, DocBytes | None]] = {}
         self._flush_seconds = flush_seconds
         self._last_flush = time.monotonic()
@@ -163,8 +163,8 @@ class PendingDocs:
         for outcome in outcomes:
             if outcome.update is not None:
                 self._updates.setdefault(outcome.doc, []).append(outcome.update)
-            fits_none = outcome.update is not None and outcome.update.check.layout is None
-            if outcome.measured is not None or fits_none:
+            has_no_layout = outcome.update is not None and outcome.update.check.layout is None
+            if outcome.measured is not None or has_no_layout:
                 self._measured.setdefault(outcome.doc.name, {})[client] = outcome.measured
 
     def add_tables(self, source: PazSource) -> None:

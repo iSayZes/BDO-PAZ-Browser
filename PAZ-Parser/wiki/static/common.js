@@ -24,10 +24,12 @@ var PazWiki = (function () {
     return "color-mix(in oklab, var(--color-data) " + (p - 50) * 2 + "%, var(--color-accent))";
   }
 
-  function bar(known, unknown) {
-    var total = known + unknown || 1;
-    return '<div class="covbar" aria-hidden="true"><span class="seg known" style="width:' + known / total * 100 +
-      '%"></span><span class="seg unknown" style="width:' + unknown / total * 100 + '%"></span></div>';
+  // `noLayout` is the bytes of files no layout reads, on top of `unknown`.
+  function bar(known, unknown, noLayout) {
+    var total = known + unknown + (noLayout || 0) || 1;
+    function segment(kind, bytes) { return '<span class="seg ' + kind + '" style="width:' + bytes / total * 100 + '%"></span>'; }
+    return '<div class="covbar" aria-hidden="true">' + segment("known", known) + segment("unknown", unknown) +
+      (noLayout ? segment("nolayout", noLayout) : "") + "</div>";
   }
 
   function countChip(n, kind, glyph, one, many) {

@@ -244,12 +244,16 @@ client at least 95% of the docs are checked against (`MOST_DOCS` in
 
 - Known adds up the bytes [`client-files.json`](#client-files) holds for the
   client. A doc without bytes there counts with those of the newest client
-  its layout fits, and the total reads "About".
+  its layout fits, and the total reads "About". Files no documented layout
+  reads count as unknown with their full size, so a layout that starts to
+  read them can only raise the share. The bar shows them in orange next to
+  the known (green) and unknown (red) bytes, and the text gives their size.
 - Documented counts the client's `.bss` and `.dbss` tables that a doc covers
   against all it ships, both from `client-files.json`.
 - Fully known counts the docs whose layout for the client has no `unknown_*`
   field in any structure its files use, also when the list holding the field
-  is empty.
+  is empty. It is out of every doc whose files the client has, so a doc
+  without a layout for them is not fully known.
 - The open questions and in-game checks are the same for every client.
 
 The descriptions and file lists come from
@@ -364,7 +368,7 @@ has every client's own:
 | --------- | ----- |
 | `clients` | Every client in the file, newest first: the order of the runs below |
 | `tables`  | One line per `.bss` / `.dbss` table: how many clients in a row ship it, then how many do not, and so on in turn. The names come from the client's `.meta`, an NA copy under its plain name. Files named by two numbers are one table: `553_364.bss` is `x_y.bss` |
-| `docs`    | One line per doc: `[count, known, unknown]` for clients in a row with the same bytes, `[count]` for clients without any |
+| `docs`    | One line per doc: `[count, known, unknown]` for clients in a row with the same bytes, `[count]` for clients without any. Files that fit no layout of the doc have `0` known bytes |
 
 A client whose bytes are missing here is read again by the layout its
 Clients row names, also when that row is current. Editing the file by hand

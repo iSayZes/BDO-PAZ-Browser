@@ -254,6 +254,7 @@ code {
 .covbar .seg { height: 100%; }
 .seg.known { background: var(--state-known); }
 .seg.unknown { background: var(--state-unknown); }
+.seg.nolayout { background: var(--color-warning); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
 .dot.known { background: var(--state-known); }
 .dot.unknown { background: var(--state-unknown); }

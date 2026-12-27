@@ -264,3 +264,35 @@ def test_a_client_checked_before_is_walked_again_only_while_its_bytes_are_missin
     assert (kept.status, kept.measured, read) == (Status.CHECKED_BEFORE, None, [])
     missing = check_and_measure(doc, rows, client)
     assert (missing.status, missing.measured, read) == (Status.CHECKED_BEFORE, DocBytes(8, 4), ["test.bss"])
+
+
+def test_a_file_that_fits_no_layout_counts_as_unknown_with_its_full_size(tmp_path: Path) -> None:
+    from format_docs.check_run import check_and_measure, check_doc_file
+    from format_docs.client_files import DocBytes
+
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(DOC, encoding="utf-8")
+    rows = {"test_bss.md": [("test.bss", "Rows")]}
+    too_long = ROW_FILE + b"\1\2\3"
+    client = Client(1784, lambda name: too_long if name == "test.bss" else None)
+
+    # Bytes on file from a layout that read the client before are replaced.
+    first = check_and_measure(doc, rows, client, is_measured=True)
+    assert (first.status, first.measured) == (Status.NO_FIT, DocBytes(0, len(too_long)))
+
+    check_doc_file(doc, rows, client)
+    later = check_and_measure(doc, rows, client)
+    assert (later.status, later.measured) == (Status.CHECKED_BEFORE, DocBytes(0, len(too_long)))
+    assert check_and_measure(doc, rows, client, is_measured=True).measured is None
+
+
+def test_a_client_without_the_file_has_no_bytes(tmp_path: Path) -> None:
+    from format_docs.check_run import check_and_measure
+
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(DOC, encoding="utf-8")
+
+    outcome = check_and_measure(doc, {"test_bss.md": [("test.bss", "Rows")]}, Client(1784, lambda name: None))
+
+    assert outcome.update is not None and not outcome.update.check.has_file
+    assert outcome.measured is None

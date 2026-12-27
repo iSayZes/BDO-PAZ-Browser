@@ -211,26 +211,37 @@ def check_and_measure(path: Path, rows: IndexRows, client: Client, *, recheck: b
 
     A check that walks the files counts the bytes as it goes. One that keeps an earlier result
     walks them here by that result's layout, unless the bytes are on file already (`is_measured`).
+    Files that fit no layout count as unknown from the first byte to the last.
     """
     outcome = check_doc_file(path, rows, client, recheck=recheck, defer_write=True)
     if outcome.update is not None and outcome.update.doc_bytes is not None:
         return replace(outcome, measured=outcome.update.doc_bytes)
-    if is_measured or outcome.status not in (Status.OK, Status.UPDATED, Status.CHECKED_BEFORE):
+    if outcome.status not in (Status.OK, Status.UPDATED, Status.CHECKED_BEFORE, Status.NO_FIT):
+        return outcome
+    # The bytes on file can be those of a layout that no longer fits.
+    is_new_miss = outcome.status is Status.NO_FIT and outcome.update is not None
+    if is_measured and not is_new_miss:
         return outcome
     check = outcome.update.check if outcome.update is not None else next(
         (check for check in read_clients(path.read_text(encoding="utf-8")) if check.client == client.number), None
     )
-    if check is None or check.layout is None:
+    if check is None or not check.has_file:
         return outcome
     return replace(outcome, measured=measure_doc(path, rows, client, check.layout))
 
 
-def measure_doc(path: Path, rows: IndexRows, client: Client, layout: int) -> DocBytes | None:
-    """The known and unknown bytes of `path`'s files on `client`, which fits `layout`; None when they cannot be read by it."""
+def measure_doc(path: Path, rows: IndexRows, client: Client, layout: int | None) -> DocBytes | None:
+    """The known and unknown bytes of `path`'s files on `client`; None when they cannot be read by `layout`.
+
+    With `layout` None the files fit no layout, and all their bytes are unknown.
+    """
     layouts, _ = read_layouts(path.read_text(encoding="utf-8"), path.parent)
     try:
         found = {name: client.read_doc_file(name) for name in doc_files(path.name, layouts, rows)}
-        fit = fit_layout(layouts, layout, {name: data for name, data in found.items() if data is not None})
+        files = {name: data for name, data in found.items() if data is not None}
+        if layout is None:
+            return DocBytes(0, sum(len(data) for data in files.values())) if files else None
+        fit = fit_layout(layouts, layout, files)
     except (UnreadableFile, Unwalkable):
         return None
     if not isinstance(fit, LayoutFit) or not fit.files:

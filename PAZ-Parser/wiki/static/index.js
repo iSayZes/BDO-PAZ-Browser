@@ -6,6 +6,8 @@
 
   // Known, Documented and Fully known count the picked client; the open questions and in-game checks belong to the docs, whatever the client.
   function renderSummary() {
+    // The bytes and docs of files no layout reads; `total.unknown` holds the bytes too.
+    var noLayout = { bytes: 0, docs: 0 };
     var total = { known: 0, unknown: 0 }, full = 0, sized = 0, isEstimate = false, oq = 0, ig = 0, withQ = 0, withIg = 0;
     FORMATS.forEach(function (f) {
       oq += f.oq; ig += f.ig;
@@ -16,6 +18,7 @@
       sized++;
       total.known += found.size.known;
       total.unknown += found.size.unknown;
+      if (found.state === "nolayout") { noLayout.bytes += found.size.unknown; noLayout.docs++; }
       if (!found.size.hasUnknownField) full++;
       if (found.size.client !== PazClients.client()) isEstimate = true;
     });
@@ -23,8 +26,8 @@
     document.getElementById("summary").innerHTML =
       '<div class="sum overall"><span class="sum-label">Known</span>' +
       '<span class="sum-value"' + (hasBytes ? ' style="color:' + W.doneColor(s) + '">' + (s * 100).toFixed(1) + "%" : ">-") + "</span>" +
-      W.bar(total.known, total.unknown) +
-      '<span class="sum-sub">' + (hasBytes ? coveredText(total, isEstimate) : "No game files checked yet") + "</span></div>" +
+      W.bar(total.known, total.unknown - noLayout.bytes, noLayout.bytes) +
+      '<span class="sum-sub">' + (hasBytes ? coveredText(total, noLayout, isEstimate) : "No game files checked yet") + "</span></div>" +
       documentedTile() +
       '<div class="sum"><span class="sum-label">Fully known</span><span class="sum-value">' + full + '<span class="sum-of"> of ' + W.num(sized) + "</span></span>" +
       '<span class="sum-sub">docs without an <code>unknown_*</code> field' + (sized ? " on client " + PazClients.client() : "") + "</span></div>" +
@@ -35,12 +38,13 @@
   }
 
   // An estimate when a doc's bytes were not counted on this client: the layout's bytes on its newest client stand in.
-  function coveredText(total, isEstimate) {
+  function coveredText(total, noLayout, isEstimate) {
     var bytes = isEstimate
       ? "About " + megabytes(total.known) + " of " + megabytes(total.known + total.unknown) + " MB"
       : W.num(total.known) + " of " + W.num(total.known + total.unknown) + " bytes";
     return '<span title="' + (isEstimate ? "Sizes come from the newest client each layout fits" : "Counted in this client's files") + '">' +
-      bytes + " in the files the docs read on client " + PazClients.client() + "</span>" +
+      bytes + " in the files of the docs on client " + PazClients.client() + "</span>" +
+      (noLayout.docs ? ', <span class="sum-warn">' + megabytes(noLayout.bytes) + " MB in " + noLayout.docs + (noLayout.docs === 1 ? " doc" : " docs") + " without a layout</span>" : "") +
       (PazClients.unchecked() ? ', <span class="sum-warn">' + PazClients.unchecked() + " docs not tested (files not downloaded)</span>" : "");
   }
 
@@ -94,7 +98,7 @@
 
   var STATE_CELLS = {
     nofile: '<span class="muted" title="None of the doc\'s files is in this client">not in client</span>',
-    nolayout: '<span class="known-nolayout" title="The files are in this client, no layout of the doc reads them">no layout</span>',
+    nolayout: '<span class="known-nolayout" title="The files are in this client, no layout of the doc reads them. All their bytes count as unknown.">no layout</span>',
     unchecked: '<span class="muted" title="No result for this client: the doc check has not read its files, mostly because their archives are not downloaded">not tested</span>'
   };
 

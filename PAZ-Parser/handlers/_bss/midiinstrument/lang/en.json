@@ -11,7 +11,10 @@
     "instrumentNameType": "Tab Key",
     "isOpened": "Opened",
     "ingActions": "Loop Actions",
-    "isProvided": "Owned by All"
+    "isProvided": "Owned by All",
+    "category": "Category",
+    "mainType": "Main Type",
+    "subType": "Sub Type"
   },
   "advancedTypes": {
     "0": "Novice",

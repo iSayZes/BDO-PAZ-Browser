@@ -691,7 +691,16 @@
     "afterTimePlayState": "Время игры",
     "afterTimeDuelState": "Время поединка",
     "afterTimeWaitState": "Время ожидания",
-    "gameForceStartTime": "Время принуд. старта"
+    "gameForceStartTime": "Время принуд. старта",
+    "mapKey": "Ключ карты",
+    "openNeedCoin": "Монет для открытия",
+    "bgmEvent": "Событие музыки",
+    "gradeType": "Тип ранга",
+    "isNotifyWorld": "Мировое оповещение",
+    "priority": "Приоритет",
+    "targetMonsterMaxRadius": "Макс. радиус монстров",
+    "findPlayerMaxRadius": "Макс. радиус поиска игроков",
+    "weatherIndex": "Индекс погоды"
   },
   "meta": {
     "count": "Записей: {count}",

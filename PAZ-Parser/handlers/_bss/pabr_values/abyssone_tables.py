@@ -6,10 +6,34 @@ The four files have no PABR magic: a u32 count, then the rows.
 
 from __future__ import annotations
 
+from _common.client_versions import ClientRange
+from _common.instance_field import instance_field_name
 from _common.knowledge import knowledge_name
 from _common.town import town_name
 from .abyssone_names import equip_slot_text, move_text, preset_text
-from .layout import Framing, NameLookup, RowCount, ValueField, ValueTable, unknown_fields
+from .layout import Framing, NameLookup, RowCount, ValueField, ValueTable
+
+
+_COIN_MAP_KEY = ValueField(
+    "map_key", "H", "mapKey", NameLookup("instance_field_name", "instanceField", instance_field_name)
+)
+_COIN = ValueTable(
+    "abyssonecoin.bss",
+    (_COIN_MAP_KEY, ValueField("open_need_coin", "Q", "openNeedCoin")),
+    RowCount.COUNTED,
+    Framing.BARE,
+    clients=(ClientRange(2011),),
+    older_layouts=(
+        # Layout 1. The handler shows the columns of the newest layout, so these two get none.
+        ValueTable(
+            "abyssonecoin.bss",
+            (_COIN_MAP_KEY, ValueField("first_clear_coin", "Q"), ValueField("add_clear_coin", "Q")),
+            RowCount.COUNTED,
+            Framing.BARE,
+            clients=(ClientRange(2005, 2005),),
+        ),
+    ),
+)
 
 
 ABYSS_ONE_TABLES: tuple[ValueTable, ...] = (
@@ -23,7 +47,7 @@ ABYSS_ONE_TABLES: tuple[ValueTable, ...] = (
         Framing.BARE,
         "abyssStorages",
     ),
-    ValueTable("abyssonecoin.bss", unknown_fields((0x00, "H"), (0x02, "Q")), RowCount.COUNTED, Framing.BARE),
+    _COIN,
     ValueTable(
         "abyssoneequipmentpreset.bss",
         (

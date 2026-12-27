@@ -34,8 +34,8 @@ CASE = HandlerCase(
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
         SchemaTest(required_keys=[
-            "service_type", "unknown_group_key", "unknown_00", "unknown_02", "unknown_04", "unknown_05",
-            "unknown_06", "service_name",
+            "service_type", "instance_type", "entry_instance_type", "instance_map_key", "entry_service_type",
+            "nation_type", "open_times", "service_name",
         ]),
         TargetTest(col="service_type", value=_KOR_REAL, expected={"service_name": "KOR_REAL"}),
         RangeTest(col="service_type", min_val=min(GAME_SERVICE_TYPES), max_val=max(GAME_SERVICE_TYPES)),
@@ -66,11 +66,11 @@ def test_one_row_per_service_type(limit_result: HandlerResult) -> None:
 def test_entries_repeat_their_keys(limit_result: HandlerResult) -> None:
     """An entry repeats its group's key and its row's service type."""
     for record in limit_result.records:
-        assert record["unknown_00"] == record["unknown_group_key"]
-        assert record["unknown_04"] == record["service_type"]
+        assert record["entry_instance_type"] == record["instance_type"]
+        assert record["entry_service_type"] == record["service_type"]
 
 
 def test_day_values_are_hours(limit_result: HandlerResult) -> None:
     for record in limit_result.records:
-        assert len(record["unknown_06"]) == DAY_COUNT
-        assert all(0 <= value < _HOURS_IN_DAY for pair in record["unknown_06"] for value in pair)
+        assert len(record["open_times"]) == DAY_COUNT
+        assert all(0 <= value < _HOURS_IN_DAY for pair in record["open_times"] for value in pair)

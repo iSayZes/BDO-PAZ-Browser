@@ -103,13 +103,24 @@ _REUSE_GROUP = replace(
 )
 
 
+_FIND_PLAYER_MAX_RADIUS = ValueField("find_player_max_radius", "I", "findPlayerMaxRadius")
+
+
 WORLD_TABLES: tuple[ValueTable, ...] = (
     with_narrow_keys(
-        ValueTable("monstermanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"), (0x06, "I"))), RowCount.COUNTED),
+        ValueTable(
+            "monstermanager.bss",
+            (
+                CHARACTER_KEY,
+                ValueField("target_monster_max_radius", "I", "targetMonsterMaxRadius"),
+                _FIND_PLAYER_MAX_RADIUS,
+            ),
+            RowCount.COUNTED,
+        ),
         1937,
     ),
     with_narrow_keys(
-        ValueTable("monsterselfmanager.bss", (CHARACTER_KEY, *unknown_fields((0x02, "I"))), RowCount.COUNTED),
+        ValueTable("monsterselfmanager.bss", (CHARACTER_KEY, _FIND_PLAYER_MAX_RADIUS), RowCount.COUNTED),
         2000,
     ),
     _BATCH_SUMMON,

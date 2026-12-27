@@ -691,7 +691,16 @@
     "afterTimePlayState": "Tiempo del estado de juego",
     "afterTimeDuelState": "Tiempo del estado de duelo",
     "afterTimeWaitState": "Tiempo del estado de espera",
-    "gameForceStartTime": "Tiempo de inicio forzado"
+    "gameForceStartTime": "Tiempo de inicio forzado",
+    "mapKey": "Clave de mapa",
+    "openNeedCoin": "Monedas para abrir",
+    "bgmEvent": "Evento de música",
+    "gradeType": "Tipo de grado",
+    "isNotifyWorld": "Aviso mundial",
+    "priority": "Prioridad",
+    "targetMonsterMaxRadius": "Radio máx. de monstruos",
+    "findPlayerMaxRadius": "Radio máx. de búsqueda de jugadores",
+    "weatherIndex": "Índice de clima"
   },
   "meta": {
     "count": "{count} entradas",

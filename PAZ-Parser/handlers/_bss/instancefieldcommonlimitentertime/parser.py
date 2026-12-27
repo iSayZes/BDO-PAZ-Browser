@@ -2,9 +2,9 @@
 
     u32 count | count x Row
     Row: u8 service_type | u32 group_count | group_count x Group
-    Group: u32 unknown_group_key | u32 entry_count | entry_count x Entry
-    Entry: u16 unknown_00 | u16 unknown_02 | u8 unknown_04 | u8 unknown_05
-           | u8 unknown_06[7][2]
+    Group: u32 instance_type | u32 entry_count | entry_count x Entry
+    Entry: u16 entry_instance_type | u16 instance_map_key | u8 entry_service_type
+           | u8 nation_type | u8 open_times[7][2]
 
 `service_type` is a `CppEnums.GameServiceType` value. The parser returns one
 record per Entry with its row's and group's keys. Layout 1 in
@@ -22,6 +22,8 @@ from _common.record_reader import RecordReader
 FILE_NAME = "instancefieldcommonlimitentertime.bss"
 
 DAY_COUNT = 7
+# The `instance_map_key` of an entry for every map.
+_NO_MAP_KEY = 0xFFFF
 _COUNT_SIZE = 4
 _ROW_HEAD = struct.Struct("<BI")
 _GROUP_HEAD = struct.Struct("<II")
@@ -41,16 +43,17 @@ GAME_SERVICE_TYPES = {
 }
 
 
-def _read_entry(reader: RecordReader, service_type: int, group_key: int) -> dict:
-    unknown_00, unknown_02, unknown_04, unknown_05, *days = reader.unpack(_ENTRY)
+def _read_entry(reader: RecordReader, service_type: int, instance_type: int) -> dict:
+    entry_instance_type, instance_map_key, entry_service_type, nation_type, *days = reader.unpack(_ENTRY)
     return {
         "service_type": service_type,
-        "unknown_group_key": group_key,
-        "unknown_00": unknown_00,
-        "unknown_02": unknown_02,
-        "unknown_04": unknown_04,
-        "unknown_05": unknown_05,
-        "unknown_06": [days[i:i + 2] for i in range(0, len(days), 2)],
+        "instance_type": instance_type,
+        "entry_instance_type": entry_instance_type,
+        "instance_map_key": None if instance_map_key == _NO_MAP_KEY else instance_map_key,
+        "entry_service_type": entry_service_type,
+        "nation_type": nation_type,
+        # An open and a close hour per weekday.
+        "open_times": [days[i:i + 2] for i in range(0, len(days), 2)],
     }
 
 
@@ -68,8 +71,8 @@ def parse_instancefieldcommonlimitentertime_records(data: bytes) -> list[dict]:
     for _ in range(u32(data, 0)):
         service_type, group_count = reader.unpack(_ROW_HEAD)
         for _ in range(group_count):
-            group_key, entry_count = reader.unpack(_GROUP_HEAD)
-            records.extend(_read_entry(reader, service_type, group_key) for _ in range(entry_count))
+            instance_type, entry_count = reader.unpack(_GROUP_HEAD)
+            records.extend(_read_entry(reader, service_type, instance_type) for _ in range(entry_count))
     if not reader.at_end():
         raise ValueError(f"{FILE_NAME} has {reader.remaining():,} bytes after its last row")
     return records

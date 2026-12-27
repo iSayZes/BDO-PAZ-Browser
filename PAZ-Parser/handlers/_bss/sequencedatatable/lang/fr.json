@@ -5,7 +5,9 @@
     "region": "Région",
     "startCondition": "Condition de départ",
     "startExecute": "Script de départ",
-    "endExecute": "Script de fin"
+    "endExecute": "Script de fin",
+    "skipKey": "Clé de passage",
+    "reservedCutScene": "Réservée"
   },
   "meta": {
     "count": "{count} départs de cinématique"

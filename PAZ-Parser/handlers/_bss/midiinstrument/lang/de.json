@@ -11,7 +11,10 @@
     "instrumentNameType": "Reiterschlüssel",
     "isOpened": "Geöffnet",
     "ingActions": "Schleifenaktionen",
-    "isProvided": "Für alle"
+    "isProvided": "Für alle",
+    "category": "Kategorie",
+    "mainType": "Haupttyp",
+    "subType": "Untertyp"
   },
   "advancedTypes": {
     "0": "Anfänger",

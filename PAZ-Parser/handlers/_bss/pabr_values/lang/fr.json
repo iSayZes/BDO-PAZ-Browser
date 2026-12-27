@@ -691,7 +691,16 @@
     "afterTimePlayState": "Durée de l'état de jeu",
     "afterTimeDuelState": "Durée de l'état de duel",
     "afterTimeWaitState": "Durée de l'état d'attente",
-    "gameForceStartTime": "Délai de départ forcé"
+    "gameForceStartTime": "Délai de départ forcé",
+    "mapKey": "Clé de carte",
+    "openNeedCoin": "Pièces pour ouvrir",
+    "bgmEvent": "Événement musical",
+    "gradeType": "Type de grade",
+    "isNotifyWorld": "Annonce mondiale",
+    "priority": "Priorité",
+    "targetMonsterMaxRadius": "Rayon max. des monstres",
+    "findPlayerMaxRadius": "Rayon max. de recherche de joueurs",
+    "weatherIndex": "Index météo"
   },
   "meta": {
     "count": "{count} entrées",

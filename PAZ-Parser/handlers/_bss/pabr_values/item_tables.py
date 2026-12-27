@@ -25,7 +25,7 @@ from .world_names import item_key_entry_text
 ITEM_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "itemsortprioritytype.bss",
-        unknown_fields((0x00, "B"), (0x01, "B")),
+        (ValueField("item_type", "B", "itemType"), ValueField("priority", "B", "priority")),
         RowCount.COUNTED,
     ),
     ValueTable(

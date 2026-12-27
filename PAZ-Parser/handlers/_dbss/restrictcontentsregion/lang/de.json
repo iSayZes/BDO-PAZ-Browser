@@ -9,7 +9,8 @@
     "camp": "Lager",
     "compass": "Kompass",
     "itemMap": "Gegenstandskarte",
-    "miniMap": "Minikarte"
+    "miniMap": "Minikarte",
+    "gatherUp": "Versammeln"
   },
   "offsetColumns": {
     "regionKey": "Regionsschlüssel",

@@ -691,7 +691,16 @@
     "afterTimePlayState": "게임 상태 시간",
     "afterTimeDuelState": "결투 상태 시간",
     "afterTimeWaitState": "대기 상태 시간",
-    "gameForceStartTime": "강제 시작 시간"
+    "gameForceStartTime": "강제 시작 시간",
+    "mapKey": "맵 키",
+    "openNeedCoin": "개방 필요 주화",
+    "bgmEvent": "음악 이벤트",
+    "gradeType": "등급 유형",
+    "isNotifyWorld": "월드 알림",
+    "priority": "우선순위",
+    "targetMonsterMaxRadius": "몬스터 최대 반경",
+    "findPlayerMaxRadius": "플레이어 탐색 최대 반경",
+    "weatherIndex": "날씨 인덱스"
   },
   "meta": {
     "count": "{count}개 항목",

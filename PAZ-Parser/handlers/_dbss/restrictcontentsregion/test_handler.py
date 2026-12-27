@@ -48,7 +48,7 @@ CASE = HandlerCase(
     loc_fields=["region_name"],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["region_key", "region_key_dup", *BAN_FIELDS, "unknown_0c", "region_name"]),
+        SchemaTest(required_keys=["region_key", "region_key_dup", *BAN_FIELDS, "ban_gather_up", "region_name"]),
         DeclaredCountTest(declared=header_count(offset=0)),
         DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
         TargetTest(col="region_key", value=_ORZES_GARDEN, expected={"region_key_dup": _ORZES_GARDEN}),
@@ -116,7 +116,7 @@ def test_offset_rows_point_at_their_rows() -> None:
 
 
 def test_layout_1_rows_end_after_the_eight_flags() -> None:
-    """Client 1784 rows are 12 bytes: the keys and the eight Ban_* flags, no unknown_0c."""
+    """Client 1784 rows are 12 bytes: the keys and the eight Ban_* flags, no ban_gather_up."""
     flags = (1, 0, 0, 0, 0, 0, 0, 1)
     data = struct.pack("<I", 1) + struct.pack("<HH8B", 1078, 1078, *flags)
     (record,) = parse_restrictcontentsregion_records(data)

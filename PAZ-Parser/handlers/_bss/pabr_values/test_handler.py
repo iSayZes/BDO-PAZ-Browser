@@ -72,9 +72,10 @@ _ROSE_WAR_TEAM_NO = "rosewarteamnostaticstatus.bss"
 _FADED_RELIC = 21811
 _MYSTERIOUS_STATUE = 21699
 _COMMAND_TO_GATHER = 65070
-# Tables that keep keys of characters the client no longer has: vehicletypename.bss
-# (31036 NationElephant and 11 more of its 112 rows on client 3482, in no characterstatic.dbss).
-_RETIRED_KEYS = frozenset({"vehicletypename.bss"})
+# Tables with keys the client has no name for: vehicletypename.bss
+# (31036 NationElephant and 11 more of its 112 rows on client 3482, in no characterstatic.dbss) and
+# abyssonecoin.bss (map 4071 on client 3561, in no fieldinfo.bss).
+_KEYS_WITHOUT_NAME = frozenset({"vehicletypename.bss", "abyssonecoin.bss"})
 
 
 def _values_start(value_table: ValueTable) -> int:
@@ -410,7 +411,7 @@ def _named_values(value_table: ValueTable) -> list[tuple[str, NameLookup]]:
 
 
 @pytest.mark.parametrize(
-    "name", [name for name in CASES if _lookup_fields(name) and name not in _RETIRED_KEYS]
+    "name", [name for name in CASES if _lookup_fields(name) and name not in _KEYS_WITHOUT_NAME]
 )
 def test_every_key_has_a_loc_name(name: str) -> None:
     """Every key but `0` (no character on a gimmick sanctum) has a name."""

@@ -57,9 +57,9 @@ CASE = HandlerCase(
                 "ing_action_count",
                 "ing_action_hashes",
                 "is_provided",
-                "unknown_ing_action_hashes_01",
-                "unknown_ing_action_hashes_02",
-                "unknown_ing_action_hashes_03",
+                "instrument_category",
+                "instrument_main_type",
+                "instrument_sub_type",
                 "bank_name_text",
                 "event_name_text",
                 "ingame_name_text",
@@ -144,7 +144,7 @@ def test_parse_reads_lists_and_string_texts() -> None:
     assert record["ing_action_hashes"] == [0x33, 0x44]
     assert (record["bank_name_text"], record["ingame_name_text"]) == ("Bank", "Name")
     assert record["instrument_name_type_text"] == "AUDIO_MIDI_TAB_ADVANCED"
-    assert (record["is_provided"], record["unknown_ing_action_hashes_02"]) == (1, 7)
+    assert (record["is_provided"], record["instrument_main_type"]) == (1, 7)
     assert hashes == [0x11, 0x33, 0x44]
 
 
@@ -170,7 +170,7 @@ def test_older_layouts_read_their_rows(layout: int, advanced_type: int | None, i
 
     assert record["ing_action_hashes"] == [0x33]
     assert (record["advanced_type"], record["is_opened"], record["is_provided"]) == (advanced_type, is_opened, 1)
-    assert record["unknown_ing_action_hashes_02"] == last_byte
+    assert record["instrument_main_type"] == last_byte
     assert record["instrument_name_type_text"] == ("" if advanced_type is None else "AUDIO_MIDI_TAB_NOVICE")
 
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from pathlib import Path
 
-from _common.html import Column, e
+from _common.html import Column, e, flag_cell
 from _common.row_table import RowTableHandler
 from _common.town import town_name
 from .parser import FILE_NAME, parse_sequencedatatable_records
@@ -31,6 +31,8 @@ class SequenceDataTableBssHandler(RowTableHandler):
             Column(labels["startCondition"], sort_key="start_condition"),
             Column(labels["startExecute"], sort_key="start_execute"),
             Column(labels["endExecute"], sort_key="end_execute"),
+            Column(labels["skipKey"], "num", sort_key="skip_key"),
+            Column(labels["reservedCutScene"], sort_key="is_reserved_cut_scene"),
         ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
@@ -47,4 +49,6 @@ class SequenceDataTableBssHandler(RowTableHandler):
             e(record["start_condition"] or _EMPTY),
             e(record["start_execute"] or _EMPTY),
             e(record["end_execute"] or _EMPTY),
+            e(record["skip_key"]),
+            _EMPTY if record["is_reserved_cut_scene"] is None else flag_cell(bool(record["is_reserved_cut_scene"])),
         ]

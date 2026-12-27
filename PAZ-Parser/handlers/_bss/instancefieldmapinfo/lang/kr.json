@@ -16,7 +16,8 @@
     "entryItem": "입장 아이템",
     "spawns": "시작 지점",
     "seasonOnly": "시즌 전용",
-    "camouflageNames": "위장 중 이름 표시"
+    "camouflageNames": "위장 중 이름 표시",
+    "limitTime": "제한 시간 (초)"
   },
   "meta": {
     "count": "인스턴스 필드 맵 {count}개"

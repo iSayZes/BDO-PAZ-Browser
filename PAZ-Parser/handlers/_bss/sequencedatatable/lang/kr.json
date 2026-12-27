@@ -5,7 +5,9 @@
     "region": "지역",
     "startCondition": "시작 조건",
     "startExecute": "시작 스크립트",
-    "endExecute": "종료 스크립트"
+    "endExecute": "종료 스크립트",
+    "skipKey": "스킵 키",
+    "reservedCutScene": "예약 컷신"
   },
   "meta": {
     "count": "컷신 시작 {count}개"

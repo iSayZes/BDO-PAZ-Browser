@@ -691,7 +691,16 @@
     "afterTimePlayState": "Play State Time",
     "afterTimeDuelState": "Duel State Time",
     "afterTimeWaitState": "Wait State Time",
-    "gameForceStartTime": "Forced Start Time"
+    "gameForceStartTime": "Forced Start Time",
+    "mapKey": "Map Key",
+    "openNeedCoin": "Coins to Open",
+    "bgmEvent": "Music Event",
+    "gradeType": "Grade Type",
+    "isNotifyWorld": "World Notice",
+    "priority": "Priority",
+    "targetMonsterMaxRadius": "Max Monster Radius",
+    "findPlayerMaxRadius": "Max Player Search Radius",
+    "weatherIndex": "Weather Index"
   },
   "meta": {
     "count": "{count} entries",

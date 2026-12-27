@@ -11,7 +11,10 @@
     "instrumentNameType": "Clave de pestaña",
     "isOpened": "Abierto",
     "ingActions": "Acciones en bucle",
-    "isProvided": "De todos"
+    "isProvided": "De todos",
+    "category": "Categoría",
+    "mainType": "Tipo principal",
+    "subType": "Subtipo"
   },
   "advancedTypes": {
     "0": "Principiante",

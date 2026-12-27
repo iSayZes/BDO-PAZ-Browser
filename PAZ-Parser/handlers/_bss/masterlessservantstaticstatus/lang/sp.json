@@ -1,7 +1,9 @@
 {
   "columns": {
     "characterId": "ID del personaje",
-    "name": "Nombre"
+    "name": "Nombre",
+    "actionIndex": "Índice de acción",
+    "probability": "Probabilidad"
   },
   "meta": {
     "count": "{count} filas"

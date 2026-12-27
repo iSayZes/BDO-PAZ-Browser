@@ -9,7 +9,8 @@
     "camp": "Campamento",
     "compass": "Brújula",
     "itemMap": "Mapa de objeto",
-    "miniMap": "Minimapa"
+    "miniMap": "Minimapa",
+    "gatherUp": "Agrupar"
   },
   "offsetColumns": {
     "regionKey": "Clave de región",

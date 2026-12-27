@@ -58,11 +58,12 @@ CASE = HandlerCase(
                 "name",
                 "unknown_12",
                 "family_name_exception",
+                "hide_enchant_level",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
         RangeTest(col="unknown_12", min_val=0, max_val=1),
-        RangeTest(col="family_name_exception", min_val=0, max_val=1),
+        RangeTest(col="hide_enchant_level", min_val=0, max_val=1),
         TargetTest(
             col="item_key",
             value=_DEC << 24 | _SOVEREIGN_LONGSWORD,
@@ -152,17 +153,24 @@ def test_each_layout_reads_its_row(flags: tuple[int, ...], unknown_12: int | Non
     (record,) = parse_specialenchantitem_records(_file(flags))
 
     assert (record["item_id"], record["enchant_level"], record["name_kr"]) == (_SOVEREIGN_LONGSWORD, _DEC, "\uac80")
-    assert (record["family_name_exception"], record["unknown_12"]) == (1, unknown_12)
+    assert (record["hide_enchant_level"], record["unknown_12"]) == (1, unknown_12)
+    assert record["family_name_exception"] is None
 
 
 @pytest.mark.parametrize(
     ("client", "flags"),
-    [(1731, (1, None)), (1784, (1, None)), (1908, (1, None)), (1927, (0, 1)), (None, (0, 1))],
+    [
+        (1731, (1, None, None)),
+        (1784, (1, None, None)),
+        (1908, (1, None, None)),
+        (1927, (None, 0, 1)),
+        (None, (None, 0, 1)),
+    ],
 )
-def test_the_client_picks_the_order_of_the_flags(client: int | None, flags: tuple[int, int | None]) -> None:
+def test_the_client_picks_the_order_of_the_flags(client: int | None, flags: tuple[int | None, ...]) -> None:
     """A last byte of 1 is family_name_exception up to client 1908, unknown_12 on newer or unknown clients."""
     set_handler_client(client)
 
     (record,) = parse_specialenchantitem_records(_file((0, 1)))
 
-    assert (record["family_name_exception"], record["unknown_12"]) == flags
+    assert (record["family_name_exception"], record["hide_enchant_level"], record["unknown_12"]) == flags

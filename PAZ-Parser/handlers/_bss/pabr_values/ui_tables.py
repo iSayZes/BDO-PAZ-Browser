@@ -36,7 +36,7 @@ def _photo_mode_table(
     return ValueTable(
         file_name,
         (
-            ValueField("unknown_00", "I"),
+            ValueField("weather_index", "I", "weatherIndex"),
             ValueField(
                 "weather_name_ref",
                 "I",

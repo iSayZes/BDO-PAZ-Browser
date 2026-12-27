@@ -16,7 +16,8 @@
     "entryItem": "Objeto de entrada",
     "spawns": "Puntos de aparición",
     "seasonOnly": "Solo temporada",
-    "camouflageNames": "Nombres con camuflaje"
+    "camouflageNames": "Nombres con camuflaje",
+    "limitTime": "Límite de tiempo (s)"
   },
   "meta": {
     "count": "{count} mapas de campo de instancia"

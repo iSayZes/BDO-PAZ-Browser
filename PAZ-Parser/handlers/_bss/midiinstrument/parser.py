@@ -7,8 +7,8 @@
          | u32 start_action_hash | u32 end_action_hash | u8 advanced_type
          | u32 instrument_name_type | u8 is_opened | u32 ing_action_count
          | ing_action_count x u32 ing_action_hashes | u8 is_provided
-         | u8 unknown_ing_action_hashes_01 | u8 unknown_ing_action_hashes_02
-         | u8 unknown_ing_action_hashes_03
+         | u8 instrument_category | u8 instrument_main_type
+         | u8 instrument_sub_type
 
 That row is Layout 4 (client 1846 on). Older rows lack fields, which are
 None in their records:
@@ -49,7 +49,7 @@ _TAB = struct.Struct("<BI")
 _U8 = struct.Struct("<B")
 _U32 = struct.Struct("<I")
 _TAIL = struct.Struct("<4B")
-_LAST_BYTES = ("unknown_ing_action_hashes_01", "unknown_ing_action_hashes_02", "unknown_ing_action_hashes_03")
+INSTRUMENT_TYPE_FIELDS = ("instrument_category", "instrument_main_type", "instrument_sub_type")
 
 
 @dataclass(frozen=True)
@@ -61,7 +61,7 @@ class RowLayout:
     has_tab: bool
     # is_opened follows instrument_name_type.
     has_is_opened: bool
-    # Three unknown bytes follow is_provided.
+    # The three instrument type bytes follow is_provided.
     has_last_bytes: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
@@ -93,7 +93,7 @@ def _read_row(reader: RecordReader, layout: RowLayout, strings: list[str]) -> di
         is_provided, *last_bytes = reader.unpack(_TAIL)
     else:
         (is_provided,) = reader.unpack(_U8)
-        last_bytes = [None] * len(_LAST_BYTES)
+        last_bytes = [None] * len(INSTRUMENT_TYPE_FIELDS)
     record = {
         KEY_FIELD: index,
         "bank_name": bank_name,
@@ -109,7 +109,7 @@ def _read_row(reader: RecordReader, layout: RowLayout, strings: list[str]) -> di
         "ing_action_count": ing_count,
         "ing_action_hashes": ing_hashes,
         "is_provided": is_provided,
-        **dict(zip(_LAST_BYTES, last_bytes, strict=True)),
+        **dict(zip(INSTRUMENT_TYPE_FIELDS, last_bytes, strict=True)),
     }
     texts = {
         f"{field}_text": "" if record[field] is None else string_at(strings, record[field])

@@ -9,7 +9,8 @@
     "camp": "Лагерь",
     "compass": "Компас",
     "itemMap": "Карта предмета",
-    "miniMap": "Мини-карта"
+    "miniMap": "Мини-карта",
+    "gatherUp": "Созыв"
   },
   "offsetColumns": {
     "regionKey": "Ключ региона",

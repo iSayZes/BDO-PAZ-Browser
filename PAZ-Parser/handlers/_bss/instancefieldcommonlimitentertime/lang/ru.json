@@ -1,7 +1,11 @@
 {
   "columns": {
     "serviceType": "Тип сервиса",
-    "service": "Сервис"
+    "service": "Сервис",
+    "instanceType": "Тип подземелья",
+    "instanceMapKey": "Ключ карты подземелья",
+    "nationType": "Тип страны",
+    "openTimes": "Часы работы по дням"
   },
   "meta": {
     "count": "Записей: {count}"

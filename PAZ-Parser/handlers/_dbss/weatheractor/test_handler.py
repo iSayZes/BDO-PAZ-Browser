@@ -155,7 +155,7 @@ def test_layout_3_holds_wave_scale_where_layout_4_holds_20_bytes() -> None:
     assert (record["character_key"], record["skill_key"]) == (_SANDSTORM, skill_key(_DEBUFF_SANDSTORM, 1))
     assert (record["wave_scale"], record["weather_color_table"], record["time"]) == (1.5, 29, 13.0)
     assert (record["inter_weather_color_table"], record["inter_time"], record["is_client"]) == (99, 2.0, 1)
-    assert (record["unknown_2a"], record["unknown_2e"], record["unknown_32"]) == (None, None, None)
+    assert (record["effect_spawn_percent"], record["wind_x"], record["unknown_32"]) == (None, None, None)
 
 
 @pytest.mark.parametrize("has_key", [True, False], ids=["layout 2", "layout 1"])

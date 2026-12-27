@@ -5,7 +5,9 @@
     "region": "Region",
     "startCondition": "Start Condition",
     "startExecute": "Start Script",
-    "endExecute": "End Script"
+    "endExecute": "End Script",
+    "skipKey": "Skip Key",
+    "reservedCutScene": "Reserved"
   },
   "meta": {
     "count": "{count} cutscene starts"

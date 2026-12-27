@@ -16,7 +16,8 @@
     "entryItem": "Entry Item",
     "spawns": "Spawns",
     "seasonOnly": "Season Only",
-    "camouflageNames": "Names While Camouflaged"
+    "camouflageNames": "Names While Camouflaged",
+    "limitTime": "Time Limit (s)"
   },
   "meta": {
     "count": "{count} instance field maps"

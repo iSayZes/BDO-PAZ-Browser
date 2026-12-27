@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import struct
+
 from tests.fixtures import load_binary_fixture
 
 from .abyssone_names import equip_slot_text, move_text, preset_text
@@ -35,7 +37,17 @@ def test_every_storage_region_is_listed_once() -> None:
 
 
 def test_every_coin_key_is_listed_once() -> None:
-    assert _unique([record["unknown_00"] for record in _records(_COIN)])
+    assert _unique([record["map_key"] for record in _records(_COIN)])
+
+
+def test_the_first_client_stores_two_clear_rewards() -> None:
+    """Client 2005 has 18-byte rows, the later ones 10-byte rows."""
+    data = struct.pack("<IHQQHQQ", 2, 4001, 100, 10, 4002, 110, 20)
+
+    assert parse_value_table(data, _TABLES[_COIN]) == [
+        {"map_key": 4001, "first_clear_coin": 100, "add_clear_coin": 10},
+        {"map_key": 4002, "first_clear_coin": 110, "add_clear_coin": 20},
+    ]
 
 
 def test_every_equip_slot_is_listed_once() -> None:

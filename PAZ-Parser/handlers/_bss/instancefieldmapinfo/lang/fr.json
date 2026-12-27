@@ -16,7 +16,8 @@
     "entryItem": "Objet d'entrée",
     "spawns": "Points d'apparition",
     "seasonOnly": "Saison uniquement",
-    "camouflageNames": "Noms sous camouflage"
+    "camouflageNames": "Noms sous camouflage",
+    "limitTime": "Limite de temps (s)"
   },
   "meta": {
     "count": "{count} cartes de champ d'instance"

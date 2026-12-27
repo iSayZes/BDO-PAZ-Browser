@@ -37,6 +37,7 @@ _SHA_WEB_URL_FIELDS = (
 # The row key of the two background music tables (bgmstate_bss.md, bgmstatesa_bss.md).
 _BGM_INDEX = ValueField("index", "H", "index")
 _BGM_EVENT_NAME = _text("event_name", "eventName")
+_BGM_EVENT = _text("bgm_event", "bgmEvent")
 _BGM_PROCESSOR_TYPE = ValueField("processor_type", "B", "processorType")
 _BGM_LOBBY_MODE = ValueField("lobby_mode", "B", "lobbyMode")
 _BGM_GAME_CONDITION = _text("game_condition", "gameCondition")
@@ -64,7 +65,7 @@ def _bgm_table(
 _BGM_STATE = replace(
     _bgm_table(
         "bgmstate.bss",
-        (_BGM_EVENT_NAME, ValueField("unknown_04", "I"), _BGM_INDEX, _BGM_PROCESSOR_TYPE, _BGM_LOBBY_MODE),
+        (_BGM_EVENT_NAME, _BGM_EVENT, _BGM_INDEX, _BGM_PROCESSOR_TYPE, _BGM_LOBBY_MODE),
         "bgmStates",
         ClientRange(1886),
     ),
@@ -94,7 +95,7 @@ _BGM_STATE = replace(
 _BGM_STATE_SA = replace(
     _bgm_table(
         "bgmstatesa.bss",
-        (_BGM_EVENT_NAME, ValueField("unknown_04", "I"), _BGM_GAME_CONDITION, _BGM_INDEX),
+        (_BGM_EVENT_NAME, _BGM_EVENT, _BGM_GAME_CONDITION, _BGM_INDEX),
         "gameConditions",
         ClientRange(1886),
     ),

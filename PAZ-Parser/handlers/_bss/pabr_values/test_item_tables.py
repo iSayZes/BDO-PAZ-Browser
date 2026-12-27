@@ -34,9 +34,9 @@ def _records(value_table: ValueTable) -> list[dict]:
 
 def test_the_sort_priority_rows_hold_each_value_once() -> None:
     records = _records(_SORT_PRIORITY)
-    positions = [record["unknown_00"] for record in records]
+    positions = [record["item_type"] for record in records]
     assert positions == list(range(len(records)))
-    assert sorted(record["unknown_01"] for record in records) == positions
+    assert sorted(record["priority"] for record in records) == positions
 
 
 def test_the_move_filter_loc_key_is_the_four_bytes_after_the_index() -> None:

@@ -1,7 +1,11 @@
 {
   "columns": {
     "serviceType": "Tipo de servicio",
-    "service": "Servicio"
+    "service": "Servicio",
+    "instanceType": "Tipo de instancia",
+    "instanceMapKey": "Clave de mapa de instancia",
+    "nationType": "Tipo de nación",
+    "openTimes": "Horas de apertura por día"
   },
   "meta": {
     "count": "{count} entradas"

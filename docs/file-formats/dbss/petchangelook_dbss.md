@@ -675,15 +675,14 @@ skill:
 The `Pet_ChangeLook_Table` sheet of the version 1784 server datasheets has the
 columns `PetChangeLookKey`, `ActionIndex`, `IconPath`, `IconPath1`, `IconPath2`
 and `SkillNo`, and its 560 rows match the file by (`PetChangeLookKey`,
-`ActionIndex`) on all 560 looks and all four value columns, on client 1784 (560
-looks) and on client 3474 (653 looks). Empty cells (`<null>`) are the empty
-strings and the zero `skill_no` of the file. The 2016 client's debug symbols
-have `gc::PetChangeLookStaticStatus` with a u16 `_petChangeLookKey` and a map
-from a u32 to `_PET_LOOK_DATA` (`_iconPath` only), the `action_index` to
-`icon_path` part of the record. `skill_level` and `skill_no` are one
-`gc::SkillKey`, level first, as in
-[`petequipskill.bss`](../bss/petequipskill_bss.md); `skill_level` is `1` exactly
-where `SkillNo` is set.
+`ActionIndex`) on all 560 looks and all four value columns, on client 1784 and
+on client 3474 (653 looks). Empty cells (`<null>`) are the empty strings and the
+zero `skill_no` of the file. The 2016 client's debug symbols have
+`gc::PetChangeLookStaticStatus` with a u16 `_petChangeLookKey` and a map from a
+u32 to `_PET_LOOK_DATA` (`_iconPath` only), the `action_index` to `icon_path`
+part of the record. `skill_level` and `skill_no` are one `gc::SkillKey`, level
+first, as in [`petequipskill.bss`](../bss/petequipskill_bss.md); `skill_level`
+is `1` exactly where `SkillNo` is set.
 
 The client Lua of client 3474 reads the table through
 `ToClient_getPetChangeLookCount(petStaticStatus)`,
@@ -712,7 +711,7 @@ the paths, so it is the skin name; which of the two u8 fields is
   of `pet.dbss` (client 3474).
 - `unknown_skin_name_kr_01` holds the same three bytes on every look, which
   reads as the unset upper bytes of a 4-byte member whose low byte is
-  `unknown_skin_name_kr_00`, as the alignment bytes of
+  `unknown_skin_name_kr_00`, like the alignment bytes of
   [`petfusionnew.dbss`](petfusionnew_dbss.md); no source names it.
 - The fairy info window (`panel_window_fairy_all_2.luac`) shows the
   current skin's `getIconPath2()` as its title image; the fairy skin window

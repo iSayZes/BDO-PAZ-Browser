@@ -559,9 +559,9 @@ The file has no rows, and one more u32 follows them.
 
 ## Cost Indexes
 
-The version 1784 server code adds up 42 stats over a player's equipment, and
-`cost_index` is a place in that array. `39` is the AP of the player's attack
-kind, `ap_display` in
+The decompiled version 1784 server code adds up 42 stats over a player's
+equipment, and `cost_index` is a place in that array. `39` is the AP of the
+player's attack kind, `ap_display` in
 [`enchantstaticstatus.dbss`](../dbss/enchantstaticstatus_dbss.md). `12` is the
 damage reduction of the three attack kinds added together. `base_value` is a
 value of that stat and `cost_value` the cost per point from there on: AP 240

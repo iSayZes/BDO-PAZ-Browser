@@ -514,7 +514,7 @@ All multi-byte values are little-endian.
 
 ## Layout 2
 
-Client 3561 widened `npc_character_key`, a character key, to a u32.
+Client 3561 widened `npc_character_key` to a u32.
 
 ### File Layout
 

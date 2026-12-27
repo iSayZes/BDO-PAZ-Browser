@@ -565,7 +565,7 @@ datasheets (also in its `datasheet_plantdatatable.xlsm`, next to
 `New_Carriage2_Table`, the source of `carriagespec.dbss`). Its columns are
 `CharacterKey` and `ObjectName`; the note column `#^E_Merge Index` and a `<주석>`
 row hold no developer comments. All 3 sheet rows match the file in both columns,
-in order, on clients 1784 and 3474 (3 of 3 keys). The version 1784 server code names the class `CarriageCharacterStaticStatus` in the
+in order, on clients 1784 and 3474 (3 of 3 keys). The decompiled version 1784 server code names the class `CarriageCharacterStaticStatus` in the
 errors `CarriageCharacterStaticStatus::set()` writes for a bad `Characterkey`
 and `_objectName`, and names the loader step
 `GameCommonParameterLoaderFromExcel::loadMain(loadCarriageCharacterInfomation)`.

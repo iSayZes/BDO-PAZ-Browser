@@ -528,8 +528,7 @@ each one.
 
 All inspected records fit one generalized header. The older A/B/C layouts are
 just `key_count` values 1, 2, and 3. The tail after `requirement_text_kr`
-reads the same on all 3,177 records of client 3473; the tail names count from
-the end of `requirement_text_kr`.
+reads the same on all 3,177 records of client 3473; the offsets in the tail field names count from the end of `requirement_text_kr`.
 
 | Offset                     | Type           | Field                     | Notes                                                             |
 | -------------------------- | -------------- | ------------------------- | ----------------------------------------------------------------- |
@@ -717,9 +716,9 @@ tags draw a gradient, one colour per letter pair: `MASTER WARRIOR` goes from
 `0xffffffff` on `MA` down to `0xff424242` on `R`, as in game. The parser keeps
 the tags in `title_text_kr`, and the English LOC name (type 1) carries the same
 tags. Two more LOC names are tagged without a styled payload (`Seasonal
-Sensation!`, `Rise Above the Disorder`); 1348 `Lights, Camera, Action!` has a
-stored payload colour and a different LOC tag colour; the table draws the tag
-colour (unchecked in game).
+Sensation!`, `Rise Above the Disorder`); title 1348 `Lights, Camera, Action!`
+has a stored payload colour and a different LOC tag colour; the table draws the
+tag colour (unchecked in game).
 
 ## Style Field
 

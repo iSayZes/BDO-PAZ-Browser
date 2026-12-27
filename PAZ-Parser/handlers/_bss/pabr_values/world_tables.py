@@ -43,7 +43,7 @@ def _rewards(name: str, column: str) -> ValueField:
     return ValueField(name, _REWARD_ENTRY, column, display=reward_entry_text, is_counted_list=True)
 
 
-# The BatchSummonMonsterStaticStatus members of the version 1784 server code.
+# The BatchSummonMonsterStaticStatus members of the decompiled version 1784 server code.
 _BATCH_SUMMON_FIELDS: tuple[ValueField, ...] = (
     ValueField("summon_key", "I", "summonKey"),
     ValueField(

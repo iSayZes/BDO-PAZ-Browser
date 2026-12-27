@@ -963,7 +963,7 @@ and `0` elsewhere, so the column leaves the level out. "Spirit Arrow II"
 `need_item_count_for_learning` are `0` on every record of client 1784 too.
 
 Client 1784's own file holds 22,209 ranks that the `Skill_Table_New` sheet
-of the version 1784 server datasheets (Field Names) also have.
+of the version 1784 server datasheets (Field Names) also has.
 `is_prompt_for_learning` equals `IsPrompt_ForLearning` on all of them,
 `need_skill_no_1` and `need_skill_no_2` equal their columns on 22,145 and
 22,170. The other differences are sheet edits: "Earth Kick I" (`3343`) needs

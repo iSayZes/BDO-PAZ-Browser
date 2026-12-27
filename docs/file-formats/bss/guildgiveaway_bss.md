@@ -558,7 +558,7 @@ window shows one item when the list holds one entry and a list otherwise.
 
 ## Notes
 
-- Client 1784, 2107, 2519 and 3002 ship the file with 0 rows (20 bytes);
+- Clients 1784, 2107, 2519 and 3002 ship the file with 0 rows (20 bytes);
   client 3251 has one row (key `8`, Choose Your Spotlight Dance Box), client
   3474 three.
 - The giveaway window shows only with the `_ContentsGroup_GuildGiveaway`

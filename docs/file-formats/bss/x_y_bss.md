@@ -726,8 +726,8 @@ square in x, and the same in z. Field `1` starts at (-2,035,200, -1,113,600),
 the corner of sector (-159, -87). On client 3482 every one of the 95,787 field
 `1` spawns lies inside the square it is listed under, and 3,700 is the only
 square size from 3,600.0 to 3,800.0 (in steps of 0.1) that places them all. The
-[instancefield.dbss](../dbss/instancefield_dbss.md) loader of the version 1784
-server code multiplies `field_grid_sector_count` by the same 3,700.
+[instancefield.dbss](../dbss/instancefield_dbss.md) loader of the decompiled
+version 1784 server code multiplies `field_grid_sector_count` by the same 3,700.
 
 A cell file covers 7 x 7 squares, 25,900 units on a side: its name is its
 first square, a multiple of 7 on both axes (the folder `7`), and every

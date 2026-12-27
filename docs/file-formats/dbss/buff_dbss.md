@@ -539,8 +539,7 @@ The records tile the file exactly: sorted by offset, each ends where the next
 begins, and the last ends at EOF.
 
 Observed records: 44,609 in the pre-2026-09-27 test fixture, 44,645 in the
-2026-09-27 client (3458), 44,683 on client 3464. The row counts elsewhere in
-this doc are from the pre-2026-09-27 fixture.
+2026-09-27 client (3458), 44,683 on client 3464. Row counts elsewhere in this doc that name no client are from the pre-2026-09-27 fixture.
 
 ### Record (variable: 174 bytes + text and tail)
 
@@ -1987,11 +1986,11 @@ The nine bytes at stats `+0x7A` are the 2016 `gc::ItemEquipType`. Only `need_equ
 
 `is_use_avatar_mesh` means nothing on the other buffs. Checked in the game code of client 1784: the table writes every byte of type `0` but this one, and the `Buff_Table` loader fills one buffer for all rows, so the byte keeps what the last row with another type left there. Buff 2078 sets it to `1`. On client 3561, 95 buffs hold `0` and all others `1`. In the `Buff_Table` sheet of the version 1784 server datasheets, those 95 buffs are the 95 rows above buff 2078.
 
-The version 1784 server program (see Version 1784 Server Modules) reads every
-field of the record into a 0x178-byte struct, which its `Buff_Table` loader
-fills column by column, so a member names the column of each field. The client
-1784 exe holds the same loader, and its record reader writes the struct that
-loader fills, field by field in file order: the same columns and the same
+The decompiled version 1784 server program (see Version 1784 Server Modules)
+reads every field of the record into a 0x178-byte struct, which its `Buff_Table`
+loader fills column by column, so a member names the column of each field. The
+client 1784 exe holds the same loader, and its record reader writes the struct
+that loader fills, field by field in file order: the same columns and the same
 field-to-column mapping as the server, at other offsets (Client member). The
 version 519 server emulator's table above has none of these columns:
 

@@ -535,7 +535,7 @@ has the columns `CultivationEventType`, `Pruning_Min`, `Pruning_Max`,
 holds those 2 of 2 keys and none of the other columns; the client 1784 file
 is byte for byte a private server's compiled `binary/cultivationevent.bss`.
 
-The width comes from the version 1784 server code: its RTTI names
+The width comes from the decompiled version 1784 server code: its RTTI names
 `gc::CultivationEventStaticStatusManager`, a `StaticStatusManager` keyed by
 `KeyType<short,-1>` (`KeyType@F$0?0@` in the mangled name), so the key is an
 i16 with `-1` for no type. The loader is

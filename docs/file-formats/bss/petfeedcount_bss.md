@@ -548,10 +548,10 @@ Clients 2107 to 3251 hold `11`, `12`, `12` and `10` (clients 2107, 2519,
 
 - Raw bytes on client 3474:
   `50 41 42 52 0A 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00`.
-- The version 1784 server code reads `petFeedCount` in
+- The decompiled version 1784 server code reads `petFeedCount` in
   `ItemEnchantStaticStatusManager::readFromBinary()`, next to `itemMaxLevel`
   and `itemEnchantOffset`, and logs "Can't Find petFeedCount" when the file
-  is missing. The value so belongs to the item tables.
+  is missing. The value therefore belongs to the item tables.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews this
   file with the shared layout table in `_bss/pabr_values/tables.py`.
 

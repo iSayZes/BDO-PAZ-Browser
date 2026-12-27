@@ -568,11 +568,10 @@ gives its exact size, so the index adds nothing to a sequential read.
 ## Field Names
 
 The record is the `InstanceField_Table` sheet of the version 1784 server
-datasheets. The version 1784 server code reads the client record with the
-row reader at VA `0x140b056e0`: the u16 key into `+0x00`, the two 12-byte
-boxes into `+0x04` and `+0x10`, a u32 into `+0x20`, the name into `+0x30`
-and a u16 into `+0x50`. Its sheet loader (VA `0x1409e18f0`) fills the same
-members:
+datasheets. The decompiled version 1784 server code reads the client record with
+its row reader: the u16 key into `+0x00`, the two 12-byte boxes into `+0x04` and
+`+0x10`, a u32 into `+0x20`, the name into `+0x30` and a u16 into `+0x50`. Its
+sheet loader fills the same members:
 
 | Field                     | Struct member | Sheet column                           |
 | ------------------------- | ------------- | -------------------------------------- |
@@ -582,15 +581,14 @@ members:
 | `name`                    | `+0x30`       | `ScriptFileName`                       |
 | `field_no`                | `+0x50`       | `FieldNo`                              |
 
-The check at VA `0x140b05090` compares `FieldGridSectorCount` signed and
-logs "인스턴스 필드의 FieldGridSectorCount는 1 이상의 정수를 입력해야 합니다"
-("an instance field's FieldGridSectorCount must be an integer of 1 or
-more"), so the field is an i32. After loading, the server sets a `FieldNo`
-of `0` or `0xFFFF` to `1` and looks it up among its field infos, logging
-"InstanceFieldMap의 필드번호가 비정상입니다" ("the instance field map's field
-number is invalid") when it is missing. `FieldNo` is the key of the
-`Field_Table` sheet, where `1` is `월드` ("World") and `4001` to `4066` are
-`A1_001` to `A1_066`; the client copy of that table is
+A check compares `FieldGridSectorCount` signed and logs "인스턴스 필드의
+FieldGridSectorCount는 1 이상의 정수를 입력해야 합니다" ("an instance field's
+FieldGridSectorCount must be an integer of 1 or more"), so the field is an i32.
+After loading, the server sets a `FieldNo` of `0` or `0xFFFF` to `1` and looks
+it up among its field infos, logging "InstanceFieldMap의 필드번호가 비정상입니다" ("the
+instance field map's field number is invalid") when it is missing. `FieldNo` is
+the key of the `Field_Table` sheet, where `1` is `월드` ("World") and `4001` to
+`4066` are `A1_001` to `A1_066`; the client copy of that table is
 [fieldinfo.bss](../bss/fieldinfo_bss.md), which holds every `field_no` of client
 3474.
 

@@ -559,9 +559,9 @@ sheet has one row per `PA_GAME_SERVICE_TYPE`; every row with values (JPN, RUS,
 NA, TW, SA, TH, ID, TR, GT and CS) holds `<null>, <null>, <null>, 3, 4, 5, 5`,
 and a `<null>` compiles to `0`. All 7 of 7 columns match the client 1784 file by
 value, and that client's file is byte for byte a private server's compiled
-`binary/siegemercenarylimitcount.bss`. The version 1784 server code has the
-sheet name `SiegeMercenaryLimitCount` and the column format `SiegeStage_%d` as
-UTF-16 strings.
+`binary/siegemercenarylimitcount.bss`. The decompiled version 1784 server code
+has the sheet name `SiegeMercenaryLimitCount` and the column format
+`SiegeStage_%d` as UTF-16 strings.
 
 ## Notes
 

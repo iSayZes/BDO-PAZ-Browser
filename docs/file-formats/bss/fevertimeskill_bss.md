@@ -558,8 +558,8 @@ columns: `Index` (`index`), `SkillNo` (`skill_no`) and `Description`
 the client 3474 file is byte for byte the same as the client 1784 one. The
 sheet has no level column; every row stores `skill_level` `1`, the level the
 version 1784 server's `FeverTime` loader also gives its `ClearBuffSkill` key
-(`SkillNo << 16 | 1`). The version 1784 server code names the record type
-`FeverTimeSkillStaticStatus` and its manager
+(`SkillNo << 16 | 1`). The decompiled version 1784 server code names the record
+type `FeverTimeSkillStaticStatus` and its manager
 `FeverTimeSkillStaticStatusManager`, which reports a missing row as
 `FeverTimeSkillStaticStatusManager SkillKey(%#)`, so it looks rows up by
 skill key. The 2016 PDB has no `Fever` symbol.
@@ -592,9 +592,8 @@ loot or basic resources +{feverDropRate}% by consuming points ...") in
   `MaxPointOfFeverTime` `500000`, `MaxPointLimit`, `MaxPointPerDay`
   `150000`, `MaxPointLimitPerDay`, `SkillNo1` 58988, `SkillNo2` 58989,
   `AcceptConditions` `834,1`, `ClearBuffSkill` 58989, `Description`
-  `500000`) is not in this file. The `Load_FeverTime` sheet of the version
-  1784 server datasheets reads it into one server parameter block. Skill
-  58989 is `Item Drop Quantity Effect (Off)` (buff 58942).
+  `500000`) is not in this file. `Load_FeverTime` in the decompiled version 1784 server code reads
+  it into one server parameter block. Skill 58989 is `Item Drop Quantity Effect (Off)` (buff 58942).
 - The Lua toggles the buff icon through `getIsUseFeverSkill()` and the
   `FromClient_FeverSkillToggle` event (`panel_personalicon_left_remaster.luac`,
   `panel_widget_agrisgauge_2.luac`). No Lua file names this table or reads

@@ -606,15 +606,15 @@ Client 3561 widened `character_key`, a character key, to a u32.
 
 ## Field Names
 
-The names are the `BatchSummonMonsterStaticStatus` members that the version
-1784 server code names in its load checks (`_addedDD`, `_addedPV`,
+The names are the `BatchSummonMonsterStaticStatus` members that the decompiled
+version 1784 server code names in its load checks (`_addedDD`, `_addedPV`,
 `_addedDV`, `_addedHit`, `_addedHp`, `_itemKey`, `_characterKey`,
-`_summonLevel`). The `BatchSpawnMonsterByItem` sheet of that server's
-`DataSheets.bexcel` matches the client 1784 file by value on 6 of 6 rows:
-`TargetItemkey` is `item_key`, `SummonLevel` is `summon_level`, `AddedDD`,
-`AddedPV`, `AddedHit` and `AddedHP` are the fields of the same names, and
-`MonsterKey` is `character_key`. The live file of client 3482 holds the same
-values for those 6 keys.
+`_summonLevel`). The `BatchSpawnMonsterByItem` sheet of the version 1784 server
+datasheets matches the client 1784 file by value on 6 of 6 rows: `TargetItemkey`
+is `item_key`, `SummonLevel` is `summon_level`, `AddedDD`, `AddedPV`, `AddedHit`
+and `AddedHP` are the fields of the same names, and `MonsterKey` is
+`character_key`. The live file of client 3482 holds the same values for those 6
+keys.
 
 `AddedDV` and `AddedCri` are `0` on every sheet row, so the values do not
 place them. `added_dv` is the f32 after `added_pv` by the member order of
@@ -646,4 +646,5 @@ not in the client file.
 
 Layout 2 holds an f32 after `added_hp` that is `0` on every row of client
 1784; it would be the sheet's `AddedCri` column, the one sheet stat with no
-load check in the version 1784 server code. Layout 3 no longer has it.
+load check in the decompiled version 1784 server code. Layout 3 no longer has
+it.

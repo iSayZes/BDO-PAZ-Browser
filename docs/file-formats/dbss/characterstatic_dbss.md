@@ -1217,7 +1217,7 @@ value the file stores the name the live enum gives it; the one renamed value,
 
 ## Field Names
 
-The version 1784 server datasheets (client 1784) has a `Character_Table` sheet
+The version 1784 server datasheets (client 1784) have a `Character_Table` sheet
 of 17,471 rows; 16,396 share a key with the client 1784 file and 16,058 with
 client 3474. Each field below matches its column by value on the shared rows.
 The client 1784 file was compiled from the same data, so it matches on nearly

@@ -20,7 +20,7 @@ conversion with `ToClient_RequestChangeEquipItem(inventoryType, slotNo)`.
 
 ## Versions
 
-Client 1754 ships the script first, on the client where
-`equipitemchanage.bss` first ships. The script of client 3537 still calls
+Client 1754 ships the script first, the same client where `equipitemchanage.bss`
+first ships. The script of client 3537 still calls
 `ToClient_getTubalaItemForNaruItemEnchantKey`, while that client's
 `equipitemchanage.bss` holds no rows.

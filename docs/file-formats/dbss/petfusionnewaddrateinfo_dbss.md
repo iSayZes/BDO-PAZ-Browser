@@ -574,15 +574,15 @@ tier and the column as the other pet's tier. Both tiers are the stored
 - The window sums the add rates of up to four other pets, adds the base
   chance and caps the total at 100%.
 - `gosphy_add_rate` is the add rate of [Wizard
-  Gosphy](https://bdocodex.com/us/item/18423/), the pet
-  `ToClient_getAddFusionRate` gets race `99` for. The Lua passes the other
-  pet's race (`getPetRace()`, `species` in `pet.dbss`) to the add rate
-  lookup, and race `99` is the one race the window treats apart: it cannot
-  be the main pet (`PANEL_RENEWAL_PETLIST_TEMP_9`, "Wizard Gosphy cannot be
-  the main pet.") and goes in only when the main pet has `is_joker_pet_use`
-  set. The only race `99` record in `pet.dbss` is Wizard Gosphy (`55175`,
-  tier `0`). In game on client 3474 my Tier 3 main pet with one Tier 1
-  Wizard Gosphy shows "Tier 4 20%" and "Tier 3 80%", and with four Wizard
-  Gosphys "Tier 4 80%": 0.01% base plus one or four times `200000`, where a
-  normal Tier 1 pet adds `150000` (15%). Garmoth's pets guide says Wizard
-  Gosphy "has increased chances of success for enhancing other pets".
+  Gosphy](https://bdocodex.com/us/item/18423/), the pet for which
+  `ToClient_getAddFusionRate` gets race `99`. The Lua passes the other pet's
+  race (`getPetRace()`, `species` in `pet.dbss`) to the add rate lookup, and
+  race `99` is the one race the window treats apart: it cannot be the main pet
+  (`PANEL_RENEWAL_PETLIST_TEMP_9`, "Wizard Gosphy cannot be the main pet.") and
+  goes in only when the main pet has `is_joker_pet_use` set. The only race `99`
+  record in `pet.dbss` is Wizard Gosphy (`55175`, tier `0`). In game on client
+  3474 my Tier 3 main pet with one Tier 1 Wizard Gosphy shows "Tier 4 20%" and
+  "Tier 3 80%", and with four Wizard Gosphys "Tier 4 80%": 0.01% base plus one
+  or four times `200000`, where a normal Tier 1 pet adds `150000` (15%).
+  Garmoth's pets guide says Wizard Gosphy "has increased chances of success for
+  enhancing other pets".

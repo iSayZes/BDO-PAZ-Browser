@@ -546,12 +546,11 @@ The map key, then the two members of the client's
 ## Field Names
 
 The client 1784 exe reads the file in
-`EquipItemChangeStaticStatusManager::readFromBinary` (VA `0x141489490`, named
+`EquipItemChangeStaticStatusManager::readFromBinary` (named
 by its own log text): the u32 row count, then per row a u32 map key and the
 two u32 members of an 8-byte `gc::EquipItemChangeStaticStatus`, keyed by
-`gc::ItemEnchantKey`. Its writer (VA `0x141489200`) writes the same three
-u32 per row. `ToClient_getTubalaItemForNaruItemEnchantKey(itemEnchantKey)`
-(VA `0x140d09c40`) looks the key up in this manager and returns the member
+`gc::ItemEnchantKey`. Its writer writes the same three
+u32 per row. `ToClient_getTubalaItemForNaruItemEnchantKey(itemEnchantKey)` looks the key up in this manager and returns the member
 at `+4`, so `to_item_key` is the item made. The season equipment window
 shows that item in its result slot
 ([`panel_window_season_equipment_upgrade_all_1.luac`](../lua/panel_window_season_equipment_upgrade_all_1_luac.md)).
@@ -573,7 +572,7 @@ The file stores the rows in the reverse of the sheet order.
   convert PEN (V) Naru gear to PRI (I) Tuvala gear via the button on the left
   side of the Equipment UI", which matches the levels `20` and `16` of every
   row on client 1784.
-- `ToClient_RequestChangeEquipItem` (VA `0x140b7b390`) sends the request only
-  when the item in the slot has a row here, keyed by its item enchant key.
+- `ToClient_RequestChangeEquipItem` sends the request only when the item in the
+  slot has a row here, keyed by its item enchant key.
 - The handler (`_bss/equipitemchanage/`) shows one row per conversion with
   the Naru item's ID and both items with their levels.

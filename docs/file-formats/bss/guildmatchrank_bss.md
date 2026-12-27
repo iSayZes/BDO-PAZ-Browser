@@ -545,7 +545,7 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-The Guild League is newer than client 1784 and 2107, which do not ship the
+The Guild League is newer than clients 1784 and 2107, which do not ship the
 file, so no sheet of the version 1784 server datasheets covers it. The names
 describe what the bytes hold: `rank` counts the rows from `1`, and
 `min_point` and `max_point` bound one range each, the ranges joining from

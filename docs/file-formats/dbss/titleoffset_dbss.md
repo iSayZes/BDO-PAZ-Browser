@@ -520,4 +520,4 @@ To read a title record: seek to `offset` in `title.dbss` and read `size` bytes.
 ## Notes
 
 - Parsed by the shared `parse_offset_table` helper in `_common/binary.py`, also used by other `*offset.dbss` companion files.
-- The file is exactly `4 + count × 12` bytes in both files, and the lowest `offset` is `4`: the first title record follows the `title.dbss` u32 count.
+- The file is exactly `4 + count × 12` bytes, and the lowest `offset` is `4`: the first title record follows the `title.dbss` u32 count.

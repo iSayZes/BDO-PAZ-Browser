@@ -1478,7 +1478,7 @@ hash as one Package Cell; the vehicle array became rows keyed by the vehicle
 type name, and the map one list per equip type.
 
 The `PcActionPackage_Table` workbook of the version 1784 server datasheets
-has the four sheets the version 1784 server code loads
+has the four sheets the decompiled version 1784 server code loads
 with it: `PcActionWeapon_Table` (one row per class type, one column per
 weapon), `PcActionVehicle_Table` (one row per `VehicleTypeName`, one column
 per class type), `PcActionVehicleWithWeapon_Table` (`VehicleTypeName`,

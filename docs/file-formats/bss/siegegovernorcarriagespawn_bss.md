@@ -584,11 +584,11 @@ so the field order comes from the game code of client 1784, which reads
 checked against client 3482: `CharacterKey` (`59670`), `MajorSiegeRegion` (`2`,
 `3`, `4`), `ActionIndex` (`0`, `1`, `2`) and `IndexPosition` (`0,1,2`, `3,4,5`,
 `6,7,8`) match all three rows. The two times differ: the sheet has `StartTime`
-`7200` and `MaxTerm` `3600`, the file `3600` and `1800`. The version 1784
-server code (client 1784) names the members `MajorSiegeTankSpawnStaticStatus
-_territoryKey`, `_characterKey`, `_startTime` and `_spawnPositionList`. The
-server calls the wagon a tank (`MajorSiegeTank`); the client file name calls it
-the governor's carriage.
+`7200` and `MaxTerm` `3600`, the file `3600` and `1800`. The decompiled version
+1784 server code (client 1784) names the members
+`MajorSiegeTankSpawnStaticStatus _territoryKey`, `_characterKey`, `_startTime`
+and `_spawnPositionList`. The server calls the wagon a tank (`MajorSiegeTank`);
+the client file name calls it the governor's carriage.
 
 ## Spawn Time
 

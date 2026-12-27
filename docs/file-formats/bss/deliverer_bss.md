@@ -631,7 +631,7 @@ in either file.
 
 ## Notes
 
-- The waypoint names are named waypoints of the world map route graph; the
+- The waypoint names belong to waypoints of the world map route graph; the
   wagons and ships move between them on the world map.
 
 ## Open Questions

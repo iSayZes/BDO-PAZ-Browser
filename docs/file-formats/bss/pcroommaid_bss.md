@@ -591,7 +591,7 @@ column.
   `ToClient_isShowRegistPcRoomMaidButton()` returns true, and the button
   calls `ToClient_RegistPcRoomMaid()`. With the same content group the maid
   list opens in a premium PC room (`isPremiumPcRoom()`) even when the player
-  has no maids. The version 1784 server code has the request
+  has no maids. The decompiled version 1784 server code has the request
   `eTrRegistPcRoomMaidReq` and `gm::PlayerActor::registPcRoomMaid`. No
   client Lua reads the keys directly.
 

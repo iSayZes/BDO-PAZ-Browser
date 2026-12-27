@@ -660,8 +660,8 @@ in sheet order and with the sheet's values (12 of 12): `SiegeRevivalTime`,
 `SiegeMaxResource`, `SiegeKeepCount1` to `5` and
 `CastellanImpossibleMinorSiege`) are not in this file.
 
-The version 1784 server code (client 1784) has check messages for the struct
-members `SiegeOptionStaticStatus _respawnTimePerMinute`,
+The decompiled version 1784 server code (client 1784) has check messages for the
+struct members `SiegeOptionStaticStatus _respawnTimePerMinute`,
 `_respawnTimePerDeathCount`, `_respawnTimePerHealingTower`,
 `_respawnTimePerHealingTowerMajor`, `_respawnResourcePerCost`,
 `_castellanImpossibleTerritoryList`, `_majorSiegeLiberationFortressPoint`
@@ -691,7 +691,7 @@ client 1784 and have no source; `unknown_51` is a u8 on clients 2313 to
 
 ### Units of the Revival Times
 
-By the dump's member order, `siege_revival_time` and
+By the server code's member order, `siege_revival_time` and
 `siege_death_revival_time` are `_respawnTimePerMinute` and
 `_respawnTimePerDeathCount`: revive time added per minute of war and per
 death. Neither the unit of their `1000` nor how the client combines them

@@ -582,7 +582,7 @@ server datasheets and the same sheet in its `datasheet_formdatatable.xlsm`
 1784 and 3474 (2 of 2). The `ServantTransform_Table` of the version 519
 server emulator holds the same 2 rows.
 
-The version 1784 server code names the static status
+The decompiled version 1784 server code names the static status
 `gc::ServantTransformStaticStatus`, keyed by a `KeyType<unsigned short>`,
 and its loader `LoadServantTransformStaticInformation`. Its check messages
 call the key member `_transformIndex` and the table "Servant 외형변경 정보"
@@ -599,8 +599,8 @@ call the key member `_transformIndex` and the table "Servant 외형변경 정보
   (`31058`) or Epheria Caravel (`31048`), and Epheria Frigate into Improved
   Epheria Frigate (`31059`) or Epheria Galleass (`31049`). No upgrade row
   leads to Epheria Galleon or Panokseon.
-- The version 1784 server code rejects a row whose two character keys are
-  equal, whose keys have no servant, or whose servants differ in
+- The decompiled version 1784 server code rejects a row whose two character keys
+  are equal, whose keys have no servant, or whose servants differ in
   `servantKind` or `servantKindSub`.
 - `CppEnums.ContentsType_ServantTransform` is `67` in
   `global_define_cpp_enum.luac` (client 3474).

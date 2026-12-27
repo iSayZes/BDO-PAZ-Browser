@@ -584,4 +584,4 @@ Pulse II" with `Evasion, <PAColor0xffe9bd23>Stiffness<PAOldColor>`.
 - Nothing in the file names its layout. The parser reads it with the first
   layout, in client order, whose records end at the end of the file.
 - No client from 2243 on fills the table, so the record layout of a filled
-  table there is that of client 2235.
+  table there is assumed to be that of client 2235.

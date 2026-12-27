@@ -554,10 +554,10 @@ Client 3561 widened `character_key`, a character key, to a u32.
 ## Field Names
 
 Every key resolves to a LOC type 6 character name, so `character_key` names
-the meaning. `find_player_max_radius` is the only other column,
-`FindPlayerMaxRadius`, of the `ManagerSelfControl` sheet of a set of server sheets
-from about client 2052. The sheet has the same 39 keys as client 2052, with
-`10000` on each. Client 1784 has no such file.
+the meaning. `find_player_max_radius` is `FindPlayerMaxRadius`, the only other
+column of the `ManagerSelfControl` sheet of a set of server sheets from about
+client 2052. The sheet has the same 39 keys as client 2052, with `10000` on
+each. Client 1784 has no such file.
 
 ## Notes
 

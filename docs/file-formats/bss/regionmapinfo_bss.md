@@ -656,8 +656,8 @@ the key and the rectangle. `map_type` takes its name from
   every file with that name. No row on any client read uses `*`.
 - The 2016 client has a map class for each named type (`RegionMapInfo`,
   `FishingMapInfo`, `WaterMapInfo`, `SiegeMapInfo`, `VillageSiegeMapInfo`,
-  `UndergroundMapInfo`). The version 1784 server code adds `AudioMapInfo`,
-  `GreatSeaMapInfo` and `HorseRaceMapInfo`.
+  `UndergroundMapInfo`). The decompiled version 1784 server code adds
+  `AudioMapInfo`, `GreatSeaMapInfo` and `HorseRaceMapInfo`.
 - Client 2107 also has six `_Morning` maps keyed `10000` plus the key of the
   map they copy (`10000` `RegionMap_Morning.bmp` to `10009`
   `VillageSiegemap_New_Morning.bmp`), each with the `map_type` of that map.

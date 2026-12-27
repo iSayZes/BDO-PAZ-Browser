@@ -5,11 +5,10 @@
 The Fishing God NPCs: NPCs that take the look of a player character. Each row
 names the player character by its character number, places the NPC in the world
 with a position and a facing angle, gives the action it plays
-(`FISHING_GOD_WAIT`) and the class it is drawn as. The version 1784 server code
-of the version 1784 server code loads the table into
-`UserNpcStaticStatusManager` (`loadUserNpcInformation`). The same dump has the
-database call `SqlCharacter::getUserNpcCumtomize`; the file itself holds no
-appearance data.
+(`FISHING_GOD_WAIT`) and the class it is drawn as. The decompiled version 1784
+server code loads the table into `UserNpcStaticStatusManager`
+(`loadUserNpcInformation`). The same server code has the database call
+`SqlCharacter::getUserNpcCumtomize`; the file itself holds no appearance data.
 
 ## Versions
 

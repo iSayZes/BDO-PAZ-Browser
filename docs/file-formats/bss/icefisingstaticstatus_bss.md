@@ -629,12 +629,12 @@ at `+0x3E`, `3000` and `2000` at `+0x4A` and `+0x52`, `19840` at `+0x6A`,
 the others as in the table above.
 
 Four pairs of offsets hold equal sheet values (`10000`, `20000`, `30` and
-`3`), so the values alone do not place them. The version 1784 server code of
-the same build places them: its `IceFishing` loader reads `MiniGameGroup`,
-`MinWaitTime`, `MaxWaitTime`, `GameTotalTime`, `FishHP`, `DecreaseHP`,
-`TimePerTick`, `CriticalPercent`, `CriticalDecreaseHP`, `PossiblePercent`,
-`TotalBlock`, `MinigameTime`, `RandomMinigameTime`, `FishSpeed`,
-`RandomFishSpeed`, `PlayerMoveSpeed`, `EnduranceDecrease` and
+`3`), so the values alone do not place them. The decompiled version 1784 server
+code of the same build places them: its `IceFishing` loader reads
+`MiniGameGroup`, `MinWaitTime`, `MaxWaitTime`, `GameTotalTime`, `FishHP`,
+`DecreaseHP`, `TimePerTick`, `CriticalPercent`, `CriticalDecreaseHP`,
+`PossiblePercent`, `TotalBlock`, `MinigameTime`, `RandomMinigameTime`,
+`FishSpeed`, `RandomFishSpeed`, `PlayerMoveSpeed`, `EnduranceDecrease` and
 `RewardDropGroup` in this order, which is the file's field order, and keeps
 `RewardDropGroup` as a 16-bit value, as Layout 1 stores it. That places
 `CriticalPercent` before `PossiblePercent`, `RandomFishSpeed` before
@@ -661,5 +661,5 @@ client files store `10` where the sheet has `10000` and `3` where it has
 
 On client 3482 both rows store `3` and `100` there, next to a
 `game_total_time` of `30`. Which time of the game they bound, and in which
-unit, is not known; neither the dump's loader nor the client Lua reads
-them.
+unit, is not known; neither the loader in the decompiled version 1784 server code nor the client Lua
+reads them.

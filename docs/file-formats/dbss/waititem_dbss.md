@@ -565,13 +565,12 @@ not in the main file's order (the first one points at main row 4).
 
 The row is the `WorldMarketWaitItem` sheet of the version 1784 server
 datasheets, with the columns `ItemKey`, `EnchantLevel` and `WaitSecond`. The
-version 1784 server code loads the sheet into
-`WorldTradeMarketWaitItemStaticStatus` (loader at VA `0x140a70270`) and
-fills the struct in file order (VA `0x140cf600f` to `0x140cf6020`): the
+decompiled version 1784 server code loads the sheet into
+`WorldTradeMarketWaitItemStaticStatus` and fills the struct in file order: the
 packed key `EnchantLevel << 24 | ItemKey` at `+0`, `ItemKey` at `+4`,
-`EnchantLevel` as a byte at `+8` and `WaitSecond` as a u32 at `+0x0C`. After
-the row's 4-byte `key`, the 13 bytes the index points at are that struct, so
-`+0x0D` is `WaitSecond`.
+`EnchantLevel` as a byte at `+8` and `WaitSecond` as a u32 at `+0x0C`. After the
+row's 4-byte `key`, the 13 bytes the index points at are that struct, so `+0x0D`
+is `WaitSecond`.
 
 The loader rejects a row whose `ItemKey` is `0`, whose `EnchantLevel` is
 21 or more, or whose `WaitSecond` is above 18,000 (5 hours), with

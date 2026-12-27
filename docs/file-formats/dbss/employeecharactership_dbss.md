@@ -526,7 +526,7 @@ All multi-byte values are little-endian.
 
 ## Layout 3
 
-Client 3561 widened `character_key`, a character key, to a u32. The hex in an
+Client 3561 widened `character_key` to a u32. The hex in an
 `unknown_<hex>` name is the offset in Layout 2.
 
 ### File Layout

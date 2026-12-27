@@ -563,7 +563,7 @@ position in the window, with even columns and rows the skill slots (see
 
 ## Notes
 
-- Client 1784 and 2107 have 724 rows, 2519 736, 3002 738, 3251 750 and
+- Clients 1784 and 2107 have 724 rows, 2519 736, 3002 738, 3251 750 and
   3474 766. Seven skill numbers of client 1784 are gone by client 3474.
 - No skill number has two rows (client 3483), so `skill_no` alone keys a
   row.

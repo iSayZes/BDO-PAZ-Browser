@@ -560,7 +560,7 @@ names three members of the matching enum, `__eDynamicBSSType_Character`,
   `0` where client 1784 has `1` at `22` (`SupportPointExperience` on the
   version 1784 server sheet), `51` (`FamilySkill`), `97` and `99` to `103`. Its
   bytes `99` to `108` are all `0`.
-- On client 1784 the zero bytes below index `104` are `0`, `6`, `16`, `17`,
+- On client 1784 the zero bytes below index `104` are at `0`, `6`, `16`, `17`,
   `38`, `41`, `44` and `47`; the sheet notes of `41` (`Stat`), `44`
   (`Training`) and `47` (`Tax`) say the work was rolled back because the
   table is close to the server and small in memory.

@@ -788,8 +788,8 @@ Gauntlet stores `3`.
 
 ## Notes
 
-- The doc check walks every block of client 3483 to its last byte by Layout
-  1. The `itemenchant.dbss` blocks hold these bytes after Message Tail
+- The doc check walks every block of client 3483 to its last byte by
+  Layout 1. The `itemenchant.dbss` blocks hold these bytes after Message Tail
   `+0x2A`, so the fields above are also the `unknown_2b`, `item_access_level`
   and `unknown_after_message_tail` of that doc.
 - Clients 1964 to 3402 store the blocks in an older layout that is not
@@ -818,10 +818,10 @@ Gauntlet stores `3`.
 Each name is the `Item_Table` column of the version 1784 server datasheets
 that the field holds, taken from the client 1784 field at the same place:
 its column in Layout 1 of `itemenchant_dbss.md`, or the row field the
-version 1784 server code's record reader (`0x140b57130`) reads it into. The
-client 3483 value matches the client 1784 value on the share the Block table
-gives, so the names rest on the live file as well as on the server sheet.
-The lists and strings were matched with the sheet directly (Notes).
+decompiled version 1784 server code's record reader reads it into. The client
+3483 value matches the client 1784 value on the share the Block table gives, so
+the names rest on the live file as well as on the server sheet. The lists and
+strings were matched with the sheet directly (Notes).
 
 | Field | `Item_Table` column | Other evidence |
 | ----- | ------------------- | -------------- |
@@ -862,8 +862,7 @@ The 1784 server reads `unknown_d6`, `unknown_b7`, `unknown_b8`,
 sits where it reads `DropMeshKey`, but only one base block sets it, so one
 item is all the match rests on. `unknown_00` equals the sheet's
 `OccupiedEquipNo` on 2,517 of the 2,520 shared items that set it and its
-`NewOccupiedEquipNo` nearly as often, so it stays unnamed until one of the
-two is told apart.
+`NewOccupiedEquipNo` nearly as often, so it stays unnamed until the two can be told apart.
 
 ## Open Questions
 

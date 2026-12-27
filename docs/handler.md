@@ -1459,8 +1459,7 @@ it (`character_id` at `+0xAA` in
 `unknown_5d` byte count on mount and ship gear); characters named by zero
 or several items are left out. The `characterobject.dbss` Item column reads it.
 The `characterstatic.dbss` `source_item_id` holds the same link for 4,874 of
-its 5,108 characters and none it lacks (client 3464), so the index does not
-read it.
+its 5,108 characters and no link the index lacks (client 3464), so the index does not read it.
 
 `KNOWLEDGE_CHARACTERS` maps a knowledge card to every character whose
 `getknowledge(<id>);` action script grants it, in ascending ID order.
@@ -2015,7 +2014,7 @@ lets `icon_overrides.json` correct them like any other kind. Quest and character
 assets far more often than after their ID, so a guess would be wrong more often
 than right; those kinds return an empty path and the cell renders a placeholder.
 
-`BUFF` is low for the same reason: only 15,076 of 44,645 buffs store an icon,
+`BUFF` is low too: only 15,076 of 44,645 buffs store an icon,
 mostly the shown buffs and the runs of hidden effects behind them. Of those,
 14,884 files exist; the other 192 buffs point at 22 paths the client does not
 ship.
@@ -2221,7 +2220,7 @@ one of them claim the same client. When the same bytes mean different things on 
 None: `totalquestcounttype.bss` names its values by `CppEnums.QuestType` on
 clients 1109 to 2492 (`older` in `_bss/totalquestcount/tables.py`) and by the
 live enum otherwise. Ask for the raw number with `effective_client()` only when
-no range fits the question; its tables re-parse on every change of the version.
+no range fits the question; a table that does so re-parses on every change of the version.
 
 A client change drops every handler's `_data_cache` slots. The records cache
 re-parses only the tables whose build asked for the client: after

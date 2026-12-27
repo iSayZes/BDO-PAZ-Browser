@@ -576,16 +576,15 @@ no developer comments). Its columns are `CarriageKey`, `DistancePerMinute`,
 all 11; key `2` differs in `BaseFee`, `TransportMaxWeight` and
 `OverLoadWeight` (table above), a rebalance after client 1784.
 
-The file order is not the sheet order. The version 1784 server code reads
-the sheet in the function at VA `0x140a05260`: `CarriageKey` with
-`ReadCellInt8` into a byte at `+0x00`, then `DistancePerMinute`, `Loadage`,
-`TransportMaxWeight` and `CamasilbAddTransportMaxWeight` with
-`ReadColumnInt` at `+0x04` to `+0x10`, `BaseFee` with `ReadColumnInt`
-widened to 8 bytes at `+0x18`, `OverLoadWeight` with `ReadColumnInt` at
-`+0x20`, `FeePerWeight` with `ReadColumnInt64` at `+0x28` and the three
-trade columns with `ReadColumnBool` at `+0x30` to `+0x32`. Packed with no
-padding, that order and those widths give the 40-byte row of the file, and
-the values of both clients land in the matching fields.
+The file order is not the sheet order. The decompiled version 1784 server code
+reads the sheet in this order: `CarriageKey` with `ReadCellInt8` into a byte at
+`+0x00`, then `DistancePerMinute`, `Loadage`, `TransportMaxWeight` and
+`CamasilbAddTransportMaxWeight` with `ReadColumnInt` at `+0x04` to `+0x10`,
+`BaseFee` with `ReadColumnInt` widened to 8 bytes at `+0x18`, `OverLoadWeight`
+with `ReadColumnInt` at `+0x20`, `FeePerWeight` with `ReadColumnInt64` at
+`+0x28` and the three trade columns with `ReadColumnBool` at `+0x30` to `+0x32`.
+Packed with no padding, that order and those widths give the 40-byte row of the
+file, and the values of both clients land in the matching fields.
 `CamasilbAddTransportMaxWeight` keeps the sheet's spelling as
 `camasilb_add_transport_max_weight`.
 

@@ -573,8 +573,8 @@ count is `1` on client 1784 and `2` on client 3474, one per group above.
 
 - Raw bytes on client 3474:
   `50 41 42 52 98 04 01 00 CC 05 02 00 00 00 00 00 0C 00 00 00 00 00 00 00`.
-- The version 1784 server code has a loader for `IceFishing_Region` that
-  reads `MiniGameRegionGroup` as a number and `MiniGameGroupIndex` through
+- The decompiled version 1784 server code has a loader for `IceFishing_Region`
+  that reads `MiniGameRegionGroup` as a number and `MiniGameGroupIndex` through
   the text reader, and an `IceFishingStaticStatusManager` that names
   `MinigameGroup` in its error messages.
 - The client Lua opens the mini-game through `Panel_MiniGame_IceFishing_All`

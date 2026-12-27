@@ -3859,9 +3859,9 @@ each test client from 805 to 3062 with a readable string table, where every
 open hash names a group, and on no client from 3072 on. It shows one row per
 open group with its key, in file order, and an open hash no group has as hex.
 
-Client 3062 is the one test client with both files, and their open lists
-differ: on client 3062, 1,356 groups are open in both, 27 only in
-`gameoption.bss` and 30 only in `contentsgroupoptionstaticstatusmanager.bss`.
+Client 3062 is the one test client with both files, and their open lists differ: 1,356 groups are
+open in both, 27 only in `gameoption.bss` and 30 only in
+`contentsgroupoptionstaticstatusmanager.bss`.
 
 ## Field Names
 
@@ -3958,8 +3958,8 @@ up with the client 1784 file.
 
 The sheet `SiegeDayOption` has only the start and end hour of a day. The client
 works out the other five, modulo the 168 hours of a week (game code of client
-1784, uses from the version 1784 server code). They are `0` on clients 1980 and
-3561.
+1784, uses from the decompiled version 1784 server code). They are `0` on
+clients 1980 and 3561.
 
 | Field                                        | Use                                                          |
 | -------------------------------------------- | ------------------------------------------------------------ |

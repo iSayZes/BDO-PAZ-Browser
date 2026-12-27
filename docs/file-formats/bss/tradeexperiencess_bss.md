@@ -539,8 +539,8 @@ and is the same for all 31 classes. The sheet value at level `n` matches row
   end), and rows 16, 26, 38, 40, 43, 44 and 45 below them.
 - The other rows from 0 to 48 differ (row 48 is `403929`, the sheet
   403,144.30). These levels were retuned with the client 3473 Trading curve
-  of `lifeexp.dbss`: the Trading EXP of each of them is a whole number of
-  rows (see Rows and Trading Levels).
+  of `lifeexp.dbss`: the Trading EXP needed on each of them is a whole multiple of its row value
+  (see Rows and Trading Levels).
 - Rows 130 to 179 (levels 131 to 180) lie past the sheet's end and hold `3`.
 
 `CalcTradeSellRewards` reads `_tradeExp` from the row of the seller's
@@ -548,9 +548,9 @@ Trading level, and my readings below fit the result.
 
 ## Trading EXP of a Sale
 
-`CalcTradeSellRewards` (VA `0x1412413f0`) in the version 1784 server code
-computes the Trading EXP of a sale. With `d` the trade distance and
-`trade_exp` the row of the seller's Trading level:
+`CalcTradeSellRewards` in the decompiled version 1784 server code computes the
+Trading EXP of a sale. With `d` the trade distance and `trade_exp` the row of
+the seller's Trading level:
 
 ```
 g   = 0.95 * sqrt(d / 1000)          when d <= 500
@@ -561,8 +561,8 @@ EXP = max(1, trunc(GetSellingTradeExpRate / 1000000 * E1)) * item count
 
 | Part | Source |
 | ---- | ------ |
-| `d` | The distance the trade window shows as Distance Bonus: the bonus is `68` millionths per unit of `d` (0.0068%), up to `1500000` (150%). These are `trade_bonus_gold_percent` and `max_distance_bonus` of [`gameoption.bss`](gameoption_bss.md), read by the bonus function at VA `0x140a99cb0`. |
-| `g` | The function cuts `g` to six decimals before the multiplication. `g` is `1.0` at `d = 1000`, a 6.8% bonus. The square root is a call to a redirected CRT function in the dump, so it rests on my readings below. |
+| `d` | The distance the trade window shows as Distance Bonus: the bonus is `68` millionths per unit of `d` (0.0068%), up to `1500000` (150%). These are `trade_bonus_gold_percent` and `max_distance_bonus` of [`gameoption.bss`](gameoption_bss.md), read by the bonus function. |
+| `g` | The function cuts `g` to six decimals before the multiplication. `g` is `1.0` at `d = 1000`, a 6.8% bonus. The square root is a call to a redirected CRT function in that code, so it rests on my readings below. |
 | `GetSellingTradeExpRate` | Per item, in millionths: the server-only `%GetSellingTradeExpRate` column of `SellingToNpc_Table` in the version 1784 server workbook `datasheet_tradedatatable.xlsm` (developer comment 무역경험치습득비율, trade EXP gain rate). 149 of the 199 fish there have `100000` (0.1) and 50 rarer fish `1000000` (1.0). The client file [`itemtradegrouptonpc.dbss`](../dbss/itemtradegrouptonpc_dbss.md) has the member, but it is `0` in every entry on client 1784 and inside the all-zero `unknown_6d` on client 3474. |
 
 The item's price and grade do not enter the formula. At a 0% bonus `g` is

@@ -552,7 +552,7 @@ The entries of `character_ids` are u16.
 ## Notes
 
 - Checked against `knowledgelearning.dbss` on client 3458: the 1,458 cards are exactly the distinct `card_id` values of table 0, the 2,596 character IDs are exactly its `source_id` values, and every card lists its characters in table 0 row order. No character appears twice.
-- Character IDs were u16 here up to client 3537 and u32 in `knowledgelearning.dbss` before that. The largest is `35405` on client 3458.
+- Character IDs were u16 here up to client 3537 while `knowledgelearning.dbss` already stored them as u32. The largest is `35405` on client 3458.
 - `card_id` is unique, but the entries are not sorted by it and do not follow table 0's order. The order looks like a hash map dump and carries no meaning found so far.
 - There is no item counterpart: no `knowledgelearningitemkey` file exists for table 1.
 - The app does not read this file for the `mentalcard.dbss` Learned From column; it builds the same links from `knowledgelearning.dbss` (`KNOWLEDGE_LEARNING_CHARACTERS`), which also holds the item sources.

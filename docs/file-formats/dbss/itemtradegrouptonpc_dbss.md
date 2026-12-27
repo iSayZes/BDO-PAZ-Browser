@@ -698,17 +698,16 @@ bytes after `territory_supply_no` are 15 bytes on client 3473. On client
 
 ## Field Names
 
-The version 1784 server code reads the client file
+The decompiled version 1784 server code reads the client file
 into `ItemTradeGroupStaticStatus` rows of 184 bytes:
-`ItemTradeGroupToNpcStaticStatusManager::readFromBinarybyDynamic()` (from VA
-`0x140b80e30`) calls the group reader at VA `0x140b7ffa0`, which reads each
-entry with the row reader at VA `0x140b7ea70`. The row reader copies the
-fields above in file order into members `+0x00` to `+0xb7`. The 2016 client's
-debug symbols (`BlackDesert64.pdb`) list the same members in the same order
-as `gc::ItemTradeGroupValue` up to `_eventPriceRatePerSell`; that struct also
-holds an item pointer and the parsed condition list. The sheet loader at VA
-`0x1408b66c0` fills the members from the `SellingToNpc_Table` sheet, or from
-`BuyingFromNpc_Table` when its flag argument is set:
+`ItemTradeGroupToNpcStaticStatusManager::readFromBinarybyDynamic()` calls the
+group reader, which reads each entry with the row reader. The row reader copies
+the fields above in file order into members `+0x00` to `+0xb7`. The 2016
+client's debug symbols (`BlackDesert64.pdb`) list the same members in the same
+order as `gc::ItemTradeGroupValue` up to `_eventPriceRatePerSell`; that struct
+also holds an item pointer and the parsed condition list. The sheet loader fills
+the members from the `SellingToNpc_Table` sheet, or from `BuyingFromNpc_Table`
+when its flag argument is set:
 
 | Field                              | Member  | 2016 member                    | Sheet column                 |
 | ---------------------------------- | ------- | ------------------------------ | ---------------------------- |
@@ -747,24 +746,20 @@ holds an item pointer and the parsed condition list. The sheet loader at VA
 The members without a sheet column are set in code:
 
 - For `SellingToNpc_Table` the loader writes `1` to `is_sell_to_npc` after
-  the last column (VA `0x1408b751f`). For both sheets it sets
-  `is_individual` when `BuyableStockAmountPerTick` is above `0` (VA
-  `0x1408b752d`).
+  the last column. For both sheets it sets `is_individual` when
+  `BuyableStockAmountPerTick` is above `0`.
 - The loader reads `BuyableStockAmountPerTick`, `IntimacyVariation`,
-  `TerritoryTrade_No` and `IsForMagnate` only from `BuyingFromNpc_Table`,
-  and `EvnetMaxPriceRate`, `EventPriceRatePerSell`,
-  `EvnetPriceRatePerTick`, `ExplorationPoint`, `GetExpRate`,
-  `MinStockAmount`, `MaxStockAmount`, `TerritorySupply_No`,
-  `GetSellingTradeExpRate` and `TradeGroupType` only from
+  `TerritoryTrade_No` and `IsForMagnate` only from `BuyingFromNpc_Table`, and
+  `EvnetMaxPriceRate`, `EventPriceRatePerSell`, `EvnetPriceRatePerTick`,
+  `ExplorationPoint`, `GetExpRate`, `MinStockAmount`, `MaxStockAmount`,
+  `TerritorySupply_No`, `GetSellingTradeExpRate` and `TradeGroupType` only from
   `SellingToNpc_Table`.
-- After reading the file, the reader calls the function at VA
-  `0x140b7f240`, which sets `min_price` and `max_price` from `MinPriceRate`
-  and `MaxPriceRate` times the item's `OriginalPrice`, and copies three item
-  members into `+0xb5` to `+0xb7`. The `Item_Table` loader writes
-  `TradeType` to the item's `+0x40c` (VA `0x140897c4a`), `PriceType` to
-  `+0x415` (VA `0x140897dd2`) and `CommerceType` to `+0x419` (VA
-  `0x14089848a`). The loader does not read the `commerceType` column of
-  `SellingToNpc_Table`.
+- After reading the file, the reader calls a function that sets `min_price` and
+  `max_price` from `MinPriceRate` and `MaxPriceRate` times the item's
+  `OriginalPrice`, and copies three item members into `+0xb5` to `+0xb7`. The
+  `Item_Table` loader writes `TradeType` to the item's `+0x40c`, `PriceType` to
+  `+0x415` and `CommerceType` to `+0x419`. The loader does not read the
+  `commerceType` column of `SellingToNpc_Table`.
 
 The names that rest on values:
 

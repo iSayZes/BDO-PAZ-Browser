@@ -553,8 +553,8 @@ On client 3482 the five rows are in sheet order: `2008`, `2010`, `2011`,
 The `WorlmapHouse_Table` sheet (sic) of the version 1784 server datasheets
 and the table of the same name of the version 519 server emulator have the
 columns `CharacterKey`, `ObjectChangeLevel` and `WorldMapObjectFile`, in
-that order. All three match on 5 of 5 keys (client 3482), and both values
-equal `CharacterKey`.
+that order. All three match on 5 of 5 keys (client 3482), and both `character_key` and
+`character_key_dup` equal `CharacterKey`.
 
 ## Notes
 

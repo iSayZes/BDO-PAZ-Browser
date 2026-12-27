@@ -576,10 +576,10 @@ LOC type 16 names both `50006` and `50007` "Guild Storage level 7"
 
 ## Field Names
 
-The 2016 PDB has no guild house craft storage struct. The version 1784 server
-code reads the table with `loadHouseForGuildHouseCraftStorageCountInfo` and
-reports a missing row as `GuildHouseCraftSkillStaticStatusManager::getXXX()
-GuildHouseCraftStorage Open Failed.`, so the
+The 2016 PDB has no guild house craft storage struct. The decompiled version
+1784 server code reads the table with
+`loadHouseForGuildHouseCraftStorageCountInfo` and reports a missing row as
+`GuildHouseCraftSkillStaticStatusManager::getXXX() GuildHouseCraftStorage Open Failed.`, so the
 [`guildhousecraftskill.dbss`](guildhousecraftskill_dbss.md) manager holds both
 tables.
 

@@ -550,8 +550,8 @@ columns: `QuestGroup` (`quest_chain_id`, the name the other quest tables
 use), `QuestID` (`quest_id`) and `ConsumptionFeverPoint`
 (`consumption_fever_point`). Its 18 rows match the client 1784 file in all
 18 rows, in order. The client 3474 file keeps the first 11 of them
-(chain 9026) with the same values. The version 1784 server code names the record
-type `FeverQuestStaticStatus` and its manager
+(chain 9026) with the same values. The decompiled version 1784 server code names
+the record type `FeverQuestStaticStatus` and its manager
 `FeverQuestStaticStatusManager`, which links each row to a quest by
 `QuestNo`. The 2016 PDB has no `Fever` symbol.
 

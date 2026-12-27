@@ -735,17 +735,17 @@ On client 1784 the source sheet and the struct name agree with that:
   loader's file list names the workbook, which also holds the sheets
   `NewQuest_Table`, `MainQuest_Table`, `RecommendationQuest_Table` and
   `RepetitionQuest_Table`.
-- The version 1784 server code of that build has four load errors for
+- The decompiled version 1784 server code of that build has four load errors for
   `NormalGroupQuestStaticStatus`: quest `(%#, %#)` has no group name, has a
   wrong key, has a wrong `QuestNo(%#, %#)`, and has no data. A row so holds a
   group name and a quest number `(group, quest)`.
-- The same dump's list of string sheet names puts `NormalGroupQuestName`
-  between `YachtDiceHandRank` and `SeasonPassQuickQuest`, then
-  `SiegeBuildKit` and `YachtGameBoardString`. On client 3474 LOC type 105
+- The list of string sheet names in the same server code puts
+  `NormalGroupQuestName` between `YachtDiceHandRank` and `SeasonPassQuickQuest`,
+  then `SiegeBuildKit` and `YachtGameBoardString`. On client 3474 LOC type 105
   holds the Yar! hand names (`Straight Shot`, `Double Trouble`), 108 the
   Conquest War object descriptions and 109 the Yar! mode descriptions, which
-  puts `NormalGroupQuestName` at type 106. The English LOC on client 3474 has
-  no type 106 entry.
+  puts `NormalGroupQuestName` at type 106. The English LOC on client 3474 has no
+  type 106 entry.
 
 ## Notes
 

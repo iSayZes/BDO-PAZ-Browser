@@ -40,12 +40,12 @@ the same client where `greatseaoption.bss` gains `max_reset_count`,
 
 ### Which `greatseaoption.bss` Fields the Getters Return
 
-The `max_reset_count` and `reset_cool_time` links rest on the client the
-getters and the fields arrive together. The three discount links rest on the
-scale and on which table holds each discount (below): `discount_rate` is
-`100000` on client 3482, which reads as 10% through `CppDefine.e1Percent`. No
-getter has been compared with a field's value yet, and `add_reset_count` has
-no getter in this script.
+The `max_reset_count` and `reset_cool_time` links rest on the getters and the
+fields arriving on the same client. The three discount links rest on the scale
+and on which table holds each discount (below): `discount_rate` is `100000` on
+client 3482, which reads as 10% through `CppDefine.e1Percent`. No getter has
+been compared with a field's value yet, and `add_reset_count` has no getter in
+this script.
 
 The Value Pack lists the same pair: the client 3483 LOC text (string 830182
 and 860401), the Value Pack tooltip in my own game on client 3483 and the

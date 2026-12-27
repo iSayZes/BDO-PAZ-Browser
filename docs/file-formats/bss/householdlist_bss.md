@@ -550,9 +550,8 @@ Client 3561 widened `character_key`, a character key, to a u32.
 ## Field Names
 
 No sheet of the version 1784 server datasheets is named after the file; the
-version 1784 server code of that client holds the string `houseHoldList`.
-Every key resolves to a house name (LOC type 6), so `character_key` names
-the meaning.
+decompiled version 1784 server code of that client holds the string
+`houseHoldList`. Every key resolves to a house name (LOC type 6), so the key is a character key.
 
 ## Notes
 

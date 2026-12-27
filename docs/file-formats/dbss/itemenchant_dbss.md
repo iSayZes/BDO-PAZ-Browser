@@ -1061,9 +1061,9 @@ Layout from bdo-data-extractor; it reads cleanly in all 70,284 base blocks
 
 ### Message Tail (92 bytes)
 
-The fields after the third string of `messages_kr`, up to `life_restrict_type`
-also from bdo-data-extractor. Offsets are relative to the end of the third
-string, the "after the third string" offsets of the Notes and Field Names.
+The fields after the third string of `messages_kr`, up to `life_restrict_type`, are also from
+bdo-data-extractor. Offsets are relative to the end of the third string, the "after the third
+string" offsets of the Notes and Field Names.
 
 | Offset  | Type     | Field                  | Notes |
 | ------- | -------- | ---------------------- | ----- |
@@ -2368,7 +2368,7 @@ the block there because the older layouts differ in one or two of them each.
 | ------- | ----------------------- | ----------------------- | ----- |
 | `+0x00` | u8                      | unknown_old_f6          | `18` in every base block but five; `Item_Table` `JewelEquipType` wherever that column is set |
 | `+0x01` | u8                      | unknown_old_f7          | `6` in every base block but five |
-| `+0x02` | i32                     | unknown_old_f8          | Always 0; `Item_Table` `JewelDemolitionRate` on every base item |
+| `+0x02` | i32                     | unknown_old_f8          | `0` in all but 232 base blocks, else `300000` to `1000000`; `Item_Table` `JewelDemolitionRate` on every base item |
 | `+0x06` | i32                     | unknown_old_fc          | Always 0 |
 | `+0x0A` | u16                     | contents_event_type     | `125` when using the item does nothing (Layout 57: `171`) |
 | `+0x0C` | i32                     | contents_event_param1   | An i32 here, an i64 in Layout 57 |
@@ -3331,12 +3331,13 @@ on that many of them:
 | `for_trade` | `IsForTrade` | 42,548 | 44,710 |
 | `personal_trade` | `IsPersonalTrade` | 42,548 | 44,710 |
 
-The version 1784 server datasheets hold `Item_Table`, the sheet its
-`itemenchant.dbss` was built from. Its 50,116 base items match the Layout 29
-fields column by column; the Notes of Block and Tail name the column of each
-`unknown_old_*` field that equals one. These stay unnamed, since only a
-private server's own file matches them. Tail `season_item_type` is the
-`SeasonItemType` column (After the Icon).
+The Notes of Block and Tail name the `Item_Table` column of each
+`unknown_old_*` field that equals one. I checked 21 of these single-value
+fields on the 42,559 base items that the official client 1784 file shares with
+the sheet. Wherever the sheet cell is set, 19 equal their column on every item.
+`unknown_old_f6` (`JewelEquipType`) differs on item 15653 only, and
+`unknown_old_eb` (`maxRegisterCountForItemMarket`) equals it on 41,349 items.
+Tail `season_item_type` is the `SeasonItemType` column (After the Icon).
 
 ## Class Arrays on Older Clients
 
@@ -3904,11 +3905,11 @@ the items that hold them. Client 3473, base items:
 | 3 | `__eSeasonItemTypeUseHardCoreCharacter` | 879 | Crow gear (Sand Crow, Blood Crow), Pure Black Stone |
 
 The name is the `SeasonItemType` column of the `Item_Table` sheet of the
-version 1784 server datasheets (Class Array Field Matches); the version 1784
-server code reads the column as a number and stores it unchanged. On client
-1784 the Kzarka weapons and Combatant's Tuvala gear store `2`, on client 3473
-`0`; Tuvala gear stores `2` on both (Open Questions, Tuvala Conversion
-Stones).
+version 1784 server datasheets (Class Array Field Matches); the decompiled
+version 1784 server code reads the column as a number and stores it unchanged.
+On client 1784 the Kzarka weapons and Combatant's Tuvala gear store `2`, on
+client 3473 `0`; Tuvala gear stores `2` on both (Open Questions, Tuvala
+Conversion Stones).
 
 It is not the bind type bdo-data-extractor calls it. The bound text on the
 tooltips comes from `vested_type` and `family_bound`, and "Cannot be
@@ -4043,7 +4044,7 @@ The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::ItemEnc
 | is_navigation | third string end `+0x24` | `_isNavigation` | `IsNavigation` | 280 of 285 |
 | item_access_level | third string end `+0x5A` | `_itemAccessLevel` | `ItemAccessLevel` | 15,971 of 16,591 |
 
-The current client Lua reads several of these by name: `_minLevel`, `_maxLevel` and `isMaxLevelRestricted()` (tooltip use limit), `getLifeExperienceType()` and `getLifeMinLevel()`, `getCommerceType()`, `isHideFromNote()`, `getGuildStockLevel()`, `isItemTargetAlive()`, `_repairEnduranceCount`, `isNodeFreeTrade()` and `isApplyDirectly()`; the Block rows say where. The server sets `do_apply_directly` and `is_cash` on fewer items than the client (505 and 793 client-only rows), and `commerce_type` on more (1,556 rows the client stores as `0`); I read those as patches since the server data. `karma_type`, `is_client_use`, `node_free_trade`, `repair_endurance_count` and the flags after the third string other than `is_exchange_item`, `is_navigation` and `item_access_level` are not in the 2016 struct, so their names rest on the server column.
+The current client Lua reads several of these by name: `_minLevel`, `_maxLevel` and `isMaxLevelRestricted()` (tooltip use limit), `getLifeExperienceType()` and `getLifeMinLevel()`, `getCommerceType()`, `isHideFromNote()`, `getGuildStockLevel()`, `isItemTargetAlive()`, `_repairEnduranceCount`, `isNodeFreeTrade()` and `isApplyDirectly()`; the Block rows say where. The server sets `do_apply_directly` and `is_cash` on fewer items than the client (505 and 793 client-only rows), and `commerce_type` on more (1,556 rows the client stores as `0`); I read those as patches made after the server data. `karma_type`, `is_client_use`, `node_free_trade`, `repair_endurance_count` and the flags after the third string other than `is_exchange_item`, `is_navigation` and `item_access_level` are not in the 2016 struct, so their names rest on the server column.
 
 The header fields named before also match their columns: `ItemType`, `GradeType`, `EquipType`, `Weight`, `IsStack`, `ExpirationPeriod`, `VestedType`, `IsUserVested`, `IsForTrade`, `TradeType`, `OriginalPrice`, `SellPriceToNpc`, `IsDyeable`, `Character_Key`, `EnduranceLimit`, `MarketCategory1` and `MarketCategory2`; the class columns `0` to `31` are the `class_mask` bits and `Pet_0` to `Pet_28` the `servant_kinds` bits. `marketable` (icon end `+0x00`) matches `isDisplayWorldMarket`.
 
@@ -4148,13 +4149,12 @@ also unconfirmed whether they have an icon reachable some other way.
 
 ### Second Block String
 
-The optional second string (`second_string` in the parser; it has no fixed
-offset, so it cannot be named `unknown_<offset>`) looks like an effect or sound tag
-(`ITEM_BIC_HIT_1` through `ITEM_BIC_HIT_4` were observed) and appeared in 46 of
-350 sampled blocks, all of them weapons or armour. What consumes it, and whether
-other tag families exist, is unconfirmed. Earlier versions called it
-`effect_tag` and showed it as an Effect Tag column; it stays on the record for
-search and CSV but is no longer shown.
+The optional second string, `acquire_action` (`second_string` in the parser),
+looks like an effect or sound tag (`ITEM_BIC_HIT_1` through `ITEM_BIC_HIT_4`
+were observed) and appeared in 46 of 350 sampled blocks, all of them weapons or
+armour. What consumes it, and whether other tag families exist, is unconfirmed.
+Earlier versions called it `effect_tag` and showed it as an Effect Tag column;
+it stays on the record for search and CSV but is no longer shown.
 
 ### Contents Event Types Past the Enum
 

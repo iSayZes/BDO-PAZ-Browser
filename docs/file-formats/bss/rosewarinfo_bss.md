@@ -560,8 +560,8 @@ every row.
   Field Names). Read as `rrggbb` the rows are `100d10` (near black) and
   `181be8` (blue).
 - The file is newer than client 1784: no sheet of the version 1784 server
-  datasheets and no string of the version 1784 server code has `RoseWar` in
-  the name.
+  datasheets and no string of the decompiled version 1784 server code has
+  `RoseWar` in the name.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews this
   file with the shared layout table in `_bss/pabr_values/rosewar_tables.py`:
   `map_color` as `rrggbb`.

@@ -532,7 +532,7 @@ On client 3458 all 120 groups have a name (type 43 has 170, keys 1 to 171, so so
 
 - Decompressed size is `447,790` bytes on client 3458.
 - No quest appears twice; every group key is unique.
-- Earlier versions of this doc read the later group header as 22 bytes starting one byte later, so each row took its leading flag byte from the byte before it; the row values were the same. Up to client 3464 the flag was still read one row late, see the Notes of [`newquest.bss`](newquest_bss.md). They named the first header's `group_key` `unknown_00` and the later header's `group_key` `unknown_0c`.
+- Earlier versions of this doc read the later group header as 22 bytes starting one byte later, so each row took its leading flag byte from the byte before it; the row values were the same. Up to client 3464 the flag was still read one row late, see the Notes of [`newquest.bss`](newquest_bss.md). Those versions also named the first header's `group_key` `unknown_00` and the later header's `group_key` `unknown_0c`.
 
 ## Open Questions
 

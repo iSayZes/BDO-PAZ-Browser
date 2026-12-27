@@ -605,11 +605,12 @@ it runs with split language files (game code of client 1784).
 ## Money Rate
 
 The server works out the Amity of a gift, the client only checks that the rate is
-1 to 1000. In the version 1784 server code an item gives its market price times
-`money_rate` / 1,000,000, cut to a whole number and at least 1. An item above the
-sheet's `LimitGiftPrice` (50,000,000) gives nothing this way, so `70` gives at
-most 3,500 per item. For an item in the NPC's `npcgift.dbss` list the server takes
-the higher of this and a roll between the lowest and highest Amity there.
+1 to 1000. In the decompiled version 1784 server code an item gives its market
+price times `money_rate` / 1,000,000, cut to a whole number and at least 1. An
+item above the sheet's `LimitGiftPrice` (50,000,000) gives nothing this way, so
+`70` gives at most 3,500 per item. For an item in the NPC's `npcgift.dbss` list
+the server takes the higher of this and a roll between the lowest and highest
+Amity there.
 
 ## Notes
 

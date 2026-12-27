@@ -252,7 +252,7 @@ client at least 95% of the docs are checked against (`MOST_DOCS` in
   against all it ships, both from `client-files.json`.
 - Fully known counts the docs whose layout for the client has no `unknown_*`
   field in any structure its files use, also when the list holding the field
-  is empty. It is out of every doc whose files the client has, so a doc
+  is empty. The total is every doc whose files the client has, so a doc
   without a layout for them is not fully known.
 - The open questions and in-game checks are the same for every client.
 

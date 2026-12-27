@@ -1155,8 +1155,8 @@ The 1784 client's `ge::ActionConditionSet_Client`.
 
 ### Extra Condition (16 bytes)
 
-One condition of a Condition Set's `extra_condition_list`. The client
-reads the fields after `kind` by kind. The field names are those of kind
+One condition of a Condition Set's `extra_condition_list`. The client reads the
+fields after `kind` according to its value. The field names are those of kind
 `0x61`, which compares the value `operand` names with `value` by `operator`
 (checked in the game code of client 1784).
 
@@ -3446,8 +3446,7 @@ Layout 20's 242-byte Element Parameters with two bytes less before `start_frame`
 
 An Element has a u32 before its two strings, an Element Record a u32 after its
 Condition Set, and the parameters are the 337 bytes the 1784 loader reads. The
-1784 client knows no event type after `0xAB`. The charts of clients 1790 to
-1804 have them.
+1784 client knows no event type after `0xAB`. The charts of clients 1790 to 1804 have such types.
 
 A class chart Action has no element of its own: its Element Link names the
 element in `pc_actionchartpackagepcraw.paac`. The named fields of the Action
@@ -3562,7 +3561,7 @@ names another source.
 | `move_direction` | `Foward` 0, `Foward_Direction` 2, `Backward_Direction` 3, `Foward_Direction_Fix` 4, `Backward_Direction_Fix` 5, `Foward_Camera_Direction` 8 (the server's spelling) |
 | `sp_use_type` | `Once` 0, `Continue` 1, `Recover` 2, `Stop` 3, `Reset` 4, `None` 5, the order of the server code's `ESpUseType`. The matched actions use 0, 1 and 3; `Recover` 2 is on 3,247 of 3,247 / 3,698 of 3,726 actions whose entry has no `SpUseType` |
 | `apply_speed_buff_type` | `Move` 0, `Attack` 1, `Cast` 2, `None` 3, the order of the server code's `EApplySpeedBuffType`. The matched actions use 0 and 1; `None` 3 is on all 2,956 / 2,888 actions whose entry has none. On client 3561 the value of an action without one is `5` |
-| `guard_type` | `None` 0, `SuperArmor` 1, `Defence` 2, `DefenceAndRotate` 3, `Avoid` 4, `DamageImmune` 5, `SuperDefence` 6, `DontAggroMonster` 7, the order of the names in the version 1784 server code. The matched actions use 0, 1, 2, 4, 6 and 7. The client's words for three of them are Super Armor (1), Forward Guard (2) and Invincible (4): on client 3561, 16 of 16, 14 of 14 and 7 of 8 skills whose description names one have an action with that type |
+| `guard_type` | `None` 0, `SuperArmor` 1, `Defence` 2, `DefenceAndRotate` 3, `Avoid` 4, `DamageImmune` 5, `SuperDefence` 6, `DontAggroMonster` 7, the order of the names in the decompiled version 1784 server code. The matched actions use 0, 1, 2, 4, 6 and 7. The client's words for three of them are Super Armor (1), Forward Guard (2) and Invincible (4): on client 3561, 16 of 16, 14 of 14 and 7 of 8 skills whose description names one have an action with that type |
 | `sub_resource_type` | `Skill` 0, `Magazine` 1 |
 | `interaction_type` | `Self` 4, `NoInterAction` 5 (the server's spelling), 6 on an action without one |
 | `battle_aimed_action_type` | 0 on an action without one, `Crouch` 1, `Creep` 2 |
@@ -3745,7 +3744,8 @@ are 323 bytes on client 1519 and 330 bytes from client 1524 on.
 
 ### Frame Event (variable: 20 bytes + sets and type fields)
 
-The fields after the sets depend on `type`; see Frame Event Types. A type from `0x9C` on is the type three lower of that table.
+The fields after the sets depend on `type`; see Frame Event Types. A type from `0x9C` on is the type
+three lower in that table.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
@@ -5141,8 +5141,7 @@ in Layout 38. The layouts between took the changes in steps:
 | 3 | The Frame Event base |
 | 2 | UnsafenGrenade, PredGrenadePath |
 
-In Layouts 1 to 15 the types from `0x99` of the table below on have a number
-three higher.
+In Layouts 1 to 15 the types from `0x99` on in the table below have a number three higher.
 
 The Layout 18 fields are the 1784 loader's, and the 1784 PcRaw file and all
 728 class and object charts of that client read to their last byte. The

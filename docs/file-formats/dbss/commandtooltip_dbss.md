@@ -594,7 +594,7 @@ One text per row: `console_command_kr` is not there yet.
 
 ## Layout 1
 
-The rows are a `PABR` file with their texts in a string table. The rows of
+The rows sit in a `PABR` file with their texts in a string table. The rows of
 `commandtooltipoffset.dbss` have `data_size` `0`.
 
 ### File Layout

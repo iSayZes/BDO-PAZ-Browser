@@ -980,16 +980,18 @@ file's value (`120` against `40.0` at 2000).
   squares (Cooking `+0x0C` at 1200 is `78,400` = 280²), above it they rise by
   a fixed step per 50 mastery.
 - The keys `15690`, `15691` and `15692` of the Alchemy rows are main groups of
-  the `ItemMainGroup_Table` sheet that only the server has. The version 1784
-  server code rolls `EventDropRate`, then picks one group by the three rates and
-  adds its items to the result. The sheet's comments call them the low, middle
-  and high reward of a mini game: Black Stones and reagents, gold ingots and Cron
-  Stones, and Caphras Stones with Sharp Black Crystal Shards. The client's
-  `itemmaingroup.bss` holds none of the three (clients 1784 and 3464).
+  the `ItemMainGroup_Table` sheet that only the server has. The decompiled
+  version 1784 server code rolls `EventDropRate`, then picks one group by the
+  three rates and adds its items to the result. The sheet's comments call them
+  the low, middle and high reward of a mini game: Black Stones and reagents,
+  gold ingots and Cron Stones, and Caphras Stones with Sharp Black Crystal
+  Shards. The client's `itemmaingroup.bss` holds none of the three (clients 1784
+  and 3464).
 - A gathering pair is for the sub group at the same place in the gathered
-  object's main group (version 1784 server code). Pairs 0 to 2 are the basic,
-  special and rare resources. The fourth is `ItemSubGroupKey3`, on that server a
-  group of season items and a Pearl box, which the tooltip leaves out.
+  object's main group (decompiled version 1784 server code). Pairs 0 to 2 are
+  the basic, special and rare resources. The fourth is `ItemSubGroupKey3`, on
+  that server a group of season items and a Pearl box, which the tooltip leaves
+  out.
 - bdo-data-extractor (`FORMATS.md`, "Life-skill mastery and level-effect
   tables") lists the eight shapes and the `1,000,000` = 100% scale, and calls
   the gathering pairs dropRate / quantityRate and the processing fields

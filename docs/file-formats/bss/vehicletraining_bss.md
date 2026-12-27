@@ -567,10 +567,10 @@ The names follow the `VehicleTrainingSkill_Item_Table` sheet of the version
 columns `ItemKey`, `SkillKey`, `Experience` and `Desc`, 13 rows. The 9 file
 rows match 9 sheet rows on all four columns by `ItemKey` (clients 1784 and
 3482); the 4 sheet rows the file leaves out are the QA items `50811` to
-`50814` (`Desc` `QA아이템은 명령어로 획득 할 수 있습니다.`, Experience `30000`). The version
-1784 server code of the same build reads `SkillKey` as an int, `Experience`
-through its 32-bit reader and `Desc` as a wide string. The sheet's `#비고`
-note columns are not compiled.
+`50814` (`Desc` `QA아이템은 명령어로 획득 할 수 있습니다.`, Experience `30000`). The decompiled
+version 1784 server code reads `SkillKey` as an int,
+`Experience` through its 32-bit reader and `Desc` as a wide string. The sheet's
+`#비고` note columns are not compiled.
 
 ## Notes
 

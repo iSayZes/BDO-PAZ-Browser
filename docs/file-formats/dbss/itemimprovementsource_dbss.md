@@ -620,10 +620,10 @@ differs from Layout 2.
 ## Field Names
 
 The record is the `Item_ImprovementSource_Table` sheet of the version 1784
-server datasheets. The version 1784 server code reads the client file with
-the row reader at VA `0x140b365e0`: a u64 count and that many u32 values
-into a list, then `category`, `group` and `is_default_display`. Its sheet
-loader fills the same members:
+server datasheets. The decompiled version 1784 server code reads the client file
+with its row reader: a u64 count and that many u32 values into a list, then
+`category`, `group` and `is_default_display`. Its sheet loader fills the same
+members:
 
 | Field                | Sheet column                    |
 | -------------------- | ------------------------------- |
@@ -633,11 +633,10 @@ loader fills the same members:
 | `group`              | `Grade`                         |
 | `is_default_display` | `SourceItemDisplay`             |
 
-The loader formats the column name `result%d` for `0` to `4` (VA
-`0x1408c02f3`), reads each as a u32, skips a value above 1,000,000 (VA
-`0x1408c034d`) and appends the rest, so `value_count` is the number of
-`result` columns at or under 1,000,000. It accepts `equipType` `1` to `3`
-only and a `Grade` above 0.
+The loader formats the column name `result%d` for `0` to `4`, reads each as a
+u32, skips a value above 1,000,000 and appends the rest, so `value_count` is the
+number of `result` columns at or under 1,000,000. It accepts `equipType` `1` to
+`3` only and a `Grade` above 0.
 
 A private server's own file holds 95 of the sheet's 98 stones; on all 95 the
 five `results`, `category`, `group` and `is_default_display` equal the
@@ -663,7 +662,7 @@ client 1784. Client 3474 has `1,000,000` in all 505 slots.
 
 The server caps each value at 1,000,000, the scale of rates elsewhere
 (`buff.dbss` `apply_rate`), and the window text says a higher-grade stone
-gives a higher chance of higher-grade gear, but no code in the version 1784
-server code reads the list after loading it. Whether slot `i` pairs with the
-`i`-th result item of [`itemimprovement.dbss`](itemimprovement_dbss.md) is
-open.
+gives a higher chance of higher-grade gear, but nothing in the decompiled
+version 1784 server code reads the list after loading it. Whether slot `i` pairs
+with the `i`-th result item of [`itemimprovement.dbss`](itemimprovement_dbss.md)
+is open.

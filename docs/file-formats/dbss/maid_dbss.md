@@ -765,19 +765,18 @@ rows) and 3474 (21 of 27 rows; the sheet lacks `18972` to `18977`):
 | `is_maid_chief`         | `IsMaidChief`        | 21 of 21      |
 | `is_maid_chief_market`  | `IsMaidChiefMarket`  | 21 of 21      |
 
-The version 1784 server code has the loader of `Maid_Table` (VA
-`0x140866390`). It reads `CharacterKey` with `ReadCellInt` and keeps the low
-u16, then `MaxActionIndex` (`ReadColumnInt32B`), `CoolTime`
-(`ReadColumnTime`, 8 bytes), the six bools `IsAbleInWareHouse` to
-`PcRoomType`, `Skill_0` and `Skill_1` (a `Skill_%d` loop with
-`ReadColumnInt`, the cell optional), then `IsMaidChief` and
+The decompiled version 1784 server code has the loader of `Maid_Table`. It reads
+`CharacterKey` with `ReadCellInt` and keeps the low u16, then `MaxActionIndex`
+(`ReadColumnInt32B`), `CoolTime` (`ReadColumnTime`, 8 bytes), the six bools
+`IsAbleInWareHouse` to `PcRoomType`, `Skill_0` and `Skill_1` (a `Skill_%d` loop
+with `ReadColumnInt`, the cell optional), then `IsMaidChief` and
 `IsMaidChiefMarket`. The file holds the fields in that order, with the forms
 between the skills and the head maid flags. `max_action_index`,
-`is_able_repair`, `skill_0` and `skill_1` match only as zeros, so their
-names rest on that read order. The four `IsAble*CoolTime` columns are not
-read and have no bytes in the file. The `MaidFormList_Table` loader (VA
-`0x140866ea0`) reads `ActionIndex` with `ReadColumnInt` and `IconImageFile1`
-with `ReadColumnWString`. The 2016 client's debug symbols have no maid type.
+`is_able_repair`, `skill_0` and `skill_1` match only as zeros, so their names
+rest on that read order. The four `IsAble*CoolTime` columns are not read and
+have no bytes in the file. The `MaidFormList_Table` loader reads `ActionIndex`
+with `ReadColumnInt` and `IconImageFile1` with `ReadColumnWString`. The 2016
+client's debug symbols have no maid type.
 
 ## Notes
 

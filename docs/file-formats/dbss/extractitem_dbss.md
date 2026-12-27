@@ -611,7 +611,7 @@ changed (sheet `8135`, `8146` and `8147`, client `8141`, `8148`, `8149`,
 the sheet, holds 1,196 rows; all three item columns match on every one.
 
 `NeedExtractMaterialCount` is `1` on every sheet row, so the values do not
-place it. The version 1784 server code does. Its
+place it. The decompiled version 1784 server code does. Its
 `Item_ImprovementExtract_Table` loader builds four (item key, 8-byte count)
 pairs per row, in row order: `ExtractionItem` with a literal count of `1`,
 `NeedExtractMaterialKey` with `NeedExtractMaterialCount`, then
@@ -642,7 +642,7 @@ server emulator have an extraction type or table.
 - The window refuses gear with Caphras EXP (`LUA_EXTRACTIONSYSTEM_FAIL_DESC_1`)
   or transfused crystals (`LUA_EXTRACTIONSYSTEM_FAIL_DESC_2`); the table has no
   field for either.
-- A row is a [`itemimprovement.dbss`](itemimprovement_dbss.md) reform run
+- A row is an [`itemimprovement.dbss`](itemimprovement_dbss.md) reform run
   backwards. On client 3464, 2,323 of the 2,336 rows have a 5-item reform
   record whose result is `item_id` and whose input is `result_item_id`, and
   `result_material_id` is a stone of that record's group in

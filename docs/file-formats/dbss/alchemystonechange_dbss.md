@@ -619,7 +619,7 @@ Only the Row differs from Layout 4.
 
 ## Layout 2
 
-Both groups are a u16. Only the Row differs from Layout 3.
+Both groups are u16. Only the Row differs from Layout 3.
 
 ### Row (variable: 40 bytes + condition text)
 

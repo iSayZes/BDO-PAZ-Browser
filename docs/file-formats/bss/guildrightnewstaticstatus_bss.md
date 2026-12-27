@@ -560,9 +560,8 @@ The guild authority window of client 3474
 `getRightName()` and `getRightDesc()` per right; the fields take those
 names. The rights it checks by name are `__eGuildRightNew_*` (29 names in
 the Lua, such as `__eGuildRightNew_ChangeMemberRight`), compared with
-`getRightNo()`. The Guild Authority window is newer than client 1784 and
-2519, which do not ship the file, so no sheet of the version 1784 server
-datasheets covers it.
+`getRightNo()`. The Guild Authority window is newer than clients 1784 and 2519, which do not ship
+the file, so no sheet of the version 1784 server datasheets covers it.
 
 ## Notes
 

@@ -14,8 +14,8 @@ client 3482) passes the typed text to `ToClient_searchWorldMarketItem`, lists
 the hits with `ToClient_getSearchWorldMarketItemListSize`,
 `ToClient_getSearchWorldMarketItemName(index)` and
 `ToClient_getSearchWorldMarketItemKey(index)`, and draws each hit with
-`PaGlobalFunc_ItemMarket_CreateControlMarketSearchList`. In the version 1784
-server code the file is read by
+`PaGlobalFunc_ItemMarket_CreateControlMarketSearchList`. In the decompiled
+version 1784 server code the file is read by
 `ItemEnchantStaticStatusManager::readFromBinary`, whose error text names
 `marketSearchList()`.
 
@@ -617,6 +617,6 @@ the list further.
 `unknown_08` is `0` on all 12,842 rows of client 3483 and on all 9,000 rows
 of client 1784. It came with Layout 2: Layout 1 rows end after
 `item_name_ref`. It can be a field that no item fills yet, or
-`item_name_ref` widened to a u64. The loader in the version 1784 server code
-(`ItemEnchantStaticStatusManager::readFromBinary`, error text
+`item_name_ref` widened to a u64. The loader in the decompiled version 1784
+server code (`ItemEnchantStaticStatusManager::readFromBinary`, error text
 `marketSearchList()`) would show which width it reads.

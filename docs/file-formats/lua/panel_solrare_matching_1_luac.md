@@ -24,7 +24,7 @@ Client 2726 ships the script first. Client 3537 adds the footprint mode: `ToClie
 `ToClient_GetSolareFootPrintWinCount`, `_DrawCount`, `_LoseCount` and
 `ToClient_GetSolareFootPrintStaticStatus`, on the client where
 `solareoptionstaticstatusmanager.bss` gains its footprint tiers (Layout
-5). The script of client 3482 reads `ToClient_GetSolareRankTierOption`
+7). The script of client 3482 reads `ToClient_GetSolareRankTierOption`
 and none of the footprint calls.
 
 ## Open Questions

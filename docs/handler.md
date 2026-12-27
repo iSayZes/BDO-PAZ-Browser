@@ -2182,9 +2182,10 @@ The handlers whose try differs loop over `client_order()` themselves:
 `itemenchant.dbss` and `characterstatic.dbss` try a sample of the file (below),
 `minigamefindtool.dbss` checks the block size without a read,
 `buffoffset.dbss` and the PABR value tables (below) report each break without
-its layout number, and the `*.paac` action charts (`_paac/layouts.py`: the
-differences between clients 1784, 2335, 2919, 3258 and 3483 are fields of one
-`ChartLayout`) report the breaks without the file name.
+its layout number, and the `*.paac` action charts (`_paac/layouts.py`: each
+older layout is a `replace()` of the next newer `ChartLayout`, with its frame
+event readers in `event_types.py` and its parameter shapes in
+`element_parameters.py`) report the breaks without the file name.
 A PABR value table (`_bss/pabr_values/`) lists its older layouts in
 `ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
 fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in

@@ -5,8 +5,8 @@ Action names come from the element of an action or, for a class chart, from
 element its Element Link points at, with the element's animation, skill and
 stamina fields. When the shared tables file does not read, its string table
 still names the actions: the action keys are lookup3 hashes of the names. The
-layout is whichever of the doc's five reads the file to its end, the one of
-the effective client first (docs/file-formats/other/actionchart_paac.md).
+layout is whichever of the doc's 27 reads the file to its end, the one of the
+effective client first (docs/file-formats/other/actionchart_paac.md).
 """
 
 from __future__ import annotations

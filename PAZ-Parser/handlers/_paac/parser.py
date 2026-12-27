@@ -2,7 +2,7 @@
 
 `parse_chart()` reads a chart to its trailing version; `parse_shared_tables()`
 reads `pc/pc_actionchartpackagepcraw.paac`. Each tries the layout of the
-effective client first, then the other.
+effective client first, then the others from the newest to the oldest.
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ def _first_fit(
 
 def _read_chart(reader: ChartReader, layout: ChartLayout) -> Chart:
     head = read_head(reader, layout)
-    event_count = skip_events(reader, layout.event_types)
+    event_count = skip_events(reader, layout.event_types, layout.event_base_size)
     packages = [read_package(reader, layout) for _ in range(reader.count())]
     return Chart(layout.number, head, event_count, packages, reader.strings)
 
@@ -76,7 +76,7 @@ def _read_shared_tables(reader: ChartReader, layout: ChartLayout) -> SharedTable
     condition_count = reader.count()
     for _ in range(condition_count):
         skip_condition_record(reader)
-    event_count = skip_events(reader, layout.event_types)
+    event_count = skip_events(reader, layout.event_types, layout.event_base_size)
     groups = []
     for _ in range(reader.count()):
         key = reader.u32()

@@ -17,7 +17,7 @@ from _bss.stringtable.text import ui_hash_text
 from _common.loc import loc_text
 from _common.rate import RATE_PER_PERCENT
 from _common.string_hash import key_hash
-from .parser import GuildHonorSystem
+from .parser import CONSUME_SKILL_REASON, GuildHonorSystem
 
 
 # Record `section` values, one per list of the file.
@@ -27,7 +27,7 @@ DAILY_INCENTIVE_SECTION = "daily_incentive"
 
 # `reason_type` values whose `reason_param` is a boss_spawn.bss key, or a skill key.
 BOSS_REASON_TYPES = frozenset({1005, 1006})
-SKILL_REASON_TYPES = frozenset({1007})
+SKILL_REASON_TYPES = frozenset({CONSUME_SKILL_REASON})
 
 # `benefit_type` values: a guild mission range, or one or two skill keys.
 MISSION_BENEFIT = 0
@@ -59,6 +59,12 @@ def bonus_percent_text(bonus_percent: int) -> str:
     return f"{bonus_percent / RATE_PER_PERCENT:g}"
 
 
+def _description(loc_type: int, key: int | None, description_kr: str | None) -> str:
+    """The English text of a row, else its Korean one, '' for an old row with neither."""
+    english = "" if key is None else loc_text(loc_type, key)
+    return _plain(english or description_kr or "")
+
+
 def _reason_details(record: dict, boss_label: LabelOf, skill_label: LabelOf) -> str:
     param = record["reason_param"]
     if param and record["reason_type"] in BOSS_REASON_TYPES:
@@ -83,7 +89,7 @@ def _change_reason_record(record: dict, boss_label: LabelOf, skill_label: LabelO
     return {
         "section": CHANGE_REASON_SECTION,
         **record,
-        "description": _plain(loc_text(LOC_CHANGE_REASON, record["key"]) or record["description_kr"]),
+        "description": _description(LOC_CHANGE_REASON, record["key"], record["description_kr"]),
         "type_value": record["reason_type"],
         "details_text": _reason_details(record, boss_label, skill_label),
     }
@@ -93,7 +99,7 @@ def _benefit_record(record: dict, skill_label: LabelOf) -> dict:
     return {
         "section": BENEFIT_SECTION,
         **record,
-        "description": _plain(loc_text(LOC_BENEFIT, record["key"]) or record["description_kr"]),
+        "description": _description(LOC_BENEFIT, record["key"], record["description_kr"]),
         "type_value": record["benefit_type"],
         "details_text": _benefit_details(record, skill_label),
     }

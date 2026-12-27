@@ -132,6 +132,21 @@ def test_a_row_reads_its_sets_last_list_and_skills() -> None:
     assert (parsed["skill_key_1"], parsed["skill_key_2"]) == (11, 12)
 
 
+@pytest.mark.parametrize("file_name", ["oceansiegereward.bss", "siege2024rewardstaticstatus.bss"])
+def test_layout_1_reads_one_item_per_list(file_name: str) -> None:
+    """Up to client 3464 a list is one 12-byte item without a count, and item 0 is an empty list."""
+    items = b"".join(struct.pack("<IQ", index, index + 1) for index in range(_LIST_COUNT))
+    row = struct.pack("<H", 1) + items + struct.pack("<II", 11, 12)
+
+    (parsed,) = parse_reward_rows(_pabr(_U32.pack(1) + row), file_name)
+
+    lists = [reward_set[name] for reward_set in parsed["reward_sets"] for name in SET_REWARD_LISTS]
+    assert [*lists, parsed[ROW_REWARD_LIST]] == [
+        [{"item_id": index, "unknown_04": None, "count": index + 1}] if index else [] for index in range(_LIST_COUNT)
+    ]
+    assert (parsed["unknown_00"], parsed["skill_key_1"], parsed["skill_key_2"]) == (1, 11, 12)
+
+
 def test_a_reward_count_past_the_string_table_raises() -> None:
     row = struct.pack("<H", 0) + struct.pack("<Q", 5) + bytes(16)
     with pytest.raises(ValueError, match="runs past the string table"):

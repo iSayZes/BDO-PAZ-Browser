@@ -637,6 +637,8 @@ The rewards of Agris Gold Coin that need an accumulated level are type `3`.
 - Client 1784 has no `exchangecoin.bss`, and the version 1784 server
   datasheets have no coin exchange sheet, so the field names come from the
   Lua.
+- The handler (`_bss/exchangecoin/`) shows one row per reward. The accumulated
+  level is empty on clients without levels (Layouts 1 and 2).
 
 ## Open Questions
 

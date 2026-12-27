@@ -605,7 +605,7 @@ Same structure as the Reward Item of
 | Offset  | Type | Field    | Notes                              |
 | ------- | ---- | -------- | ---------------------------------- |
 | `+0x00` | u32  | item_key |                                    |
-| `+0x04` | u16  | count    | `1` on every entry (client 3251)   |
+| `+0x04` | u16  | count    | `1`, or `0` with item key `0`      |
 
 ## Layout 1
 
@@ -677,5 +677,7 @@ are "Boss Blitz Reward (Rank 1)" `761108` to "(Rank 6)" `761113`.
 - Layout 2 (clients 3002 and 3251) has one item per tier and one base item,
   with a u16 count; Layout 1 (client 2519) has the same records and no
   second table, as the Hwanghae (Party) bosses came later.
-- The Layout 2 `count` is a u16 that holds `1` on every entry; it takes its
-  name from the Layout 3 `count` at the same place after `item_key`.
+- The Layout 2 `count` is a u16 that holds `1` on every tier item. It takes its
+  name from the Layout 3 `count` at the same place after `item_key`. The base
+  reward of every `part2_records` boss is item key `0` with count `0`, where
+  Layout 3 has an empty list, and the handler reads it as one.

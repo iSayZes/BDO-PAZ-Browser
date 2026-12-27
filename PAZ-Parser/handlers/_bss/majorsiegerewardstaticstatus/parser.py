@@ -7,16 +7,21 @@
     Rewards: u64 count | count x Reward (_common/reward_items.py)
     Booty: u16 territory_key | u64 item_count | item_count x u32 item_ids
 
-Full layout in docs/file-formats/bss/majorsiegerewardstaticstatus_bss.md.
+That is Layout 4 (client 3473 on). Layouts 1 to 3 store each Rewards as one
+12-byte item without a count. Layout 2 has no item IDs at the end of a row, and
+Layout 1 also lacks `unknown_plus_item_rewards_00`. A field its layout does not
+have is None. Full layouts in docs/file-formats/bss/majorsiegerewardstaticstatus_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, checked_string_table_start, check_rows_end
 from _common.record_reader import RecordReader
-from _common.reward_items import read_reward_items
+from _common.reward_items import read_reward_items, read_single_reward
 
 
 FILE_NAME = "majorsiegerewardstaticstatus.bss"
@@ -36,20 +41,43 @@ BOOTY_LIST = "booty_items"
 
 _U32 = struct.Struct("<I")
 _ROW_KEY = struct.Struct("<B")
-_ROW_TAIL = struct.Struct("<4I")
+_ROW_TAIL_FIELDS = ("unknown_plus_item_rewards_00", *ROW_ITEM_FIELDS)
 _BOOTY_HEAD = struct.Struct("<HQ")
 
 
-def _read_row(reader: RecordReader) -> dict:
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # The first of `_ROW_TAIL_FIELDS`, as many as the layout has.
+    tail: struct.Struct
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+    # Counted lists, or one item per list.
+    has_reward_counts: bool = False
+
+
+# Newest first.
+LAYOUTS = (
+    RowLayout(4, struct.Struct("<4I"), (ClientRange(3473),), has_reward_counts=True),
+    RowLayout(3, struct.Struct("<4I"), (ClientRange(3235, 3464),)),
+    RowLayout(2, struct.Struct("<I"), (ClientRange(3229, 3229),)),
+    RowLayout(1, struct.Struct("<"), (ClientRange(2900, 3212),)),
+)
+
+
+def _read_rewards(reader: RecordReader, layout: RowLayout) -> list[dict]:
+    return read_reward_items(reader, FILE_NAME) if layout.has_reward_counts else read_single_reward(reader)
+
+
+def _read_row(reader: RecordReader, layout: RowLayout) -> dict:
     (unknown_00,) = reader.unpack(_ROW_KEY)
-    lists = {name: read_reward_items(reader, FILE_NAME) for name in REWARD_LISTS}
-    unknown_tail, *item_ids = reader.unpack(_ROW_TAIL)
-    return {
-        "unknown_00": unknown_00,
-        **lists,
-        "unknown_plus_item_rewards_00": unknown_tail,
-        **dict(zip(ROW_ITEM_FIELDS, item_ids, strict=True)),
-    }
+    lists = {name: _read_rewards(reader, layout) for name in REWARD_LISTS}
+    # Older layouts have fewer tail fields.
+    tail = dict(zip(_ROW_TAIL_FIELDS, reader.unpack(layout.tail), strict=False))
+    return {"unknown_00": unknown_00, **lists, **dict.fromkeys(_ROW_TAIL_FIELDS), **tail}
 
 
 def _read_booty(reader: RecordReader) -> dict:
@@ -62,13 +90,17 @@ def _read_booty(reader: RecordReader) -> dict:
 def parse_major_siege_rewards(data: bytes) -> tuple[list[dict], list[dict]]:
     """The rows and the booty lists, in file order.
 
-    Raises ValueError on a bad magic or trailer, or when the booty lists do
-    not end where the string table starts.
+    Raises ValueError on a bad magic or trailer, or when under no layout the
+    booty lists end where the string table starts.
     """
     end = checked_string_table_start(data, FILE_NAME)
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse_with(data, end, layout))
+
+
+def _parse_with(data: bytes, end: int, layout: RowLayout) -> tuple[list[dict], list[dict]]:
     reader = RecordReader(data, HEADER_SIZE - _U32.size, end, FILE_NAME)
     (row_count,) = reader.unpack(_U32)
-    rows = [_read_row(reader) for _ in range(row_count)]
+    rows = [_read_row(reader, layout) for _ in range(row_count)]
     (booty_count,) = reader.unpack(_U32)
     booty = [_read_booty(reader) for _ in range(booty_count)]
     check_rows_end(data, reader.pos, f"{FILE_NAME} booty lists")
@@ -81,14 +113,18 @@ def _empty_item(item_id: int) -> dict:
 
 
 def _row_records(row: dict) -> list[dict]:
-    """One record per item of a row's reward lists, then its three item IDs, each with the row's u8 and u32."""
+    """One record per item of a row's reward lists, then the item IDs its layout has, each with the row's u8 and u32."""
     row_fields = {
         "unknown_00": row["unknown_00"],
         "unknown_plus_item_rewards_00": row["unknown_plus_item_rewards_00"],
         "territory_key": None,
     }
     records = [{**row_fields, "reward_list": name, **reward} for name in REWARD_LISTS for reward in row[name]]
-    records += [{**row_fields, "reward_list": name, **_empty_item(row[name])} for name in ROW_ITEM_FIELDS]
+    records += [
+        {**row_fields, "reward_list": name, **_empty_item(row[name])}
+        for name in ROW_ITEM_FIELDS
+        if row[name] is not None
+    ]
     return records
 
 

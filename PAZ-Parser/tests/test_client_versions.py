@@ -35,6 +35,7 @@ from _bss.charactervoice.parser import LAYOUTS as CHARACTERVOICE_LAYOUTS
 from _bss.cutscenecharacterdata.parser import LAYOUTS as CUTSCENECHARACTERDATA_LAYOUTS
 from _bss.deliverer.parser import LAYOUTS as DELIVERER_LAYOUTS
 from _bss.dropuihuntinggroundinfo.parser import LAYOUTS as DROPUIHUNTINGGROUNDINFO_LAYOUTS
+from _bss.edaniaetcoptionstaticstatus.parser import LAYOUTS as EDANIAETCOPTIONSTATICSTATUS_LAYOUTS
 from _bss.effectfilename.parser import LAYOUTS as EFFECTFILENAME_LAYOUTS
 from _bss.elementalmonsterreward.parser import LAYOUTS as ELEMENTALMONSTERREWARD_LAYOUTS
 from _bss.elementalmonsterstat.parser import LAYOUTS as ELEMENTALMONSTERSTAT_LAYOUTS
@@ -43,6 +44,7 @@ from _bss.employeejobslotstaticstatus.parser import LAYOUTS as EMPLOYEEJOBSLOTST
 from _bss.employeestaticstatus.parser import LAYOUTS as EMPLOYEESTATICSTATUS_LAYOUTS
 from _bss.encyclopedia.parser import LAYOUTS as ENCYCLOPEDIA_LAYOUTS
 from _bss.eventmanagement.parser import LAYOUTS as EVENTMANAGEMENT_LAYOUTS
+from _bss.exchangecoin.parser import LAYOUTS as EXCHANGECOIN_LAYOUTS
 from _bss.experience.parser import LAYOUTS as EXPERIENCE_LAYOUTS
 from _bss.experiencedata.parser import LAYOUTS as EXPERIENCEDATA_LAYOUTS
 from _bss.exploration.parser import LAYOUTS as EXPLORATION_LAYOUTS
@@ -51,6 +53,7 @@ from _bss.fairyupgraderate.parser import LAYOUTS as FAIRYUPGRADERATE_LAYOUTS
 from _bss.fieldinfo.parser import LAYOUTS as FIELDINFO_LAYOUTS
 from _bss.gameoption.layouts import LAYOUTS as GAMEOPTION_LAYOUTS
 from _bss.groupcameradata.parser import LAYOUTS as GROUPCAMERADATA_LAYOUTS
+from _bss.guildhonorsystem.parser import LAYOUTS as GUILDHONORSYSTEM_LAYOUTS
 from _bss.hardcorecharacterstatstaticstatus.parser import LAYOUTS as HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS
 from _bss.hardcorerandomspawncharacterstaticstatusmanager.parser import LAYOUTS as HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS
 from _bss.houseinfo.parser import LAYOUTS as HOUSEINFO_LAYOUTS
@@ -67,6 +70,7 @@ from _bss.itemmaingroup.parser import LAYOUTS as ITEMMAINGROUP_LAYOUTS
 from _bss.knowledgelearningcharacterkey.parser import LAYOUTS as KNOWLEDGELEARNINGCHARACTERKEY_LAYOUTS
 from _bss.landscapepaintingdropstaticstatus.parser import LAYOUTS as LANDSCAPEPAINTINGDROPSTATICSTATUS_LAYOUTS
 from _bss.limiteditemsubgroup.parser import LAYOUTS as LIMITEDITEMSUBGROUP_LAYOUTS
+from _bss.majorsiegerewardstaticstatus.parser import LAYOUTS as MAJORSIEGEREWARDSTATICSTATUS_LAYOUTS
 from _bss.mansionlandinfo.parser import LAYOUTS as MANSIONLANDINFO_LAYOUTS
 from _bss.mansionpartinfo.parser import LAYOUTS as MANSIONPARTINFO_LAYOUTS
 from _bss.manufacture.parser import LAYOUTS as MANUFACTURE_LAYOUTS
@@ -76,6 +80,7 @@ from _bss.midiinstrument.parser import LAYOUTS as MIDIINSTRUMENT_LAYOUTS
 from _bss.minigamefind.parser import LAYOUTS as MINIGAMEFIND_LAYOUTS
 from _bss.monsterbuffzonegroup.parser import LAYOUTS as MONSTERBUFFZONEGROUP_LAYOUTS
 from _bss.npcsimply.parser import LAYOUTS as NPCSIMPLY_LAYOUTS
+from _bss.oceansiegereward.parser import LAYOUTS as OCEANSIEGEREWARD_LAYOUTS
 from _bss.palacemanagementstaticstatus.parser import LAYOUTS as PALACEMANAGEMENTSTATICSTATUS_LAYOUTS
 from _bss.pcgrowthdefaultcharacterkey.parser import LAYOUTS as PCGROWTHDEFAULTCHARACTERKEY_LAYOUTS
 from _bss.pcroommaid.parser import LAYOUTS as PCROOMMAID_LAYOUTS
@@ -93,6 +98,7 @@ from _bss.regioninfo.layouts import LAYOUTS as REGIONINFO_LAYOUTS
 from _bss.regionmapinfo.parser import LAYOUTS as REGIONMAPINFO_LAYOUTS
 from _bss.rewardmarket.parser import LAYOUTS as REWARDMARKET_LAYOUTS
 from _bss.rosewarrevivepositionstaticstatus.parser import LAYOUTS as ROSEWARREVIVEPOSITIONSTATICSTATUS_LAYOUTS
+from _bss.rosewarrewardstaticstatus.parser import LAYOUTS as ROSEWARREWARDSTATICSTATUS_LAYOUTS
 from _bss.sequencedatatable.parser import LAYOUTS as SEQUENCEDATATABLE_LAYOUTS
 from _bss.sequencetriggerdata.parser import LAYOUTS as SEQUENCETRIGGERDATA_LAYOUTS
 from _bss.servant.parser import LAYOUTS as SERVANT_LAYOUTS
@@ -105,6 +111,7 @@ from _bss.skillawakeningability2.parser import LAYOUTS as SKILLAWAKENINGABILITY2
 from _bss.solareoptionstaticstatusmanager.parser import LAYOUTS as SOLAREOPTIONSTATICSTATUSMANAGER_LAYOUTS
 from _bss.spawnplacementfieldgrid.parser import LAYOUTS as SPAWNPLACEMENTFIELDGRID_LAYOUTS
 from _bss.specialenchantitem.parser import LAYOUTS as SPECIALENCHANTITEM_LAYOUTS
+from _bss.specialpass.parser import LAYOUTS as SPECIALPASS_LAYOUTS
 from _bss.stringtable.parser import LAYOUTS as STRINGTABLE_LAYOUTS
 from _bss.territoryinfo.parser import LAYOUTS as TERRITORYINFO_LAYOUTS
 from _bss.tutorial.parser import LAYOUTS as TUTORIAL_LAYOUTS
@@ -267,6 +274,7 @@ _HANDLER_LAYOUTS = {
     "cutscenecharacterdata.bss": CUTSCENECHARACTERDATA_LAYOUTS,
     "deliverer.bss": DELIVERER_LAYOUTS,
     "dropuihuntinggroundinfo.bss": DROPUIHUNTINGGROUNDINFO_LAYOUTS,
+    "edaniaetcoptionstaticstatus.bss": EDANIAETCOPTIONSTATICSTATUS_LAYOUTS,
     "effectfilename.bss": EFFECTFILENAME_LAYOUTS,
     "elementalmonsterreward.bss": ELEMENTALMONSTERREWARD_LAYOUTS,
     "elementalmonsterstat.bss": ELEMENTALMONSTERSTAT_LAYOUTS,
@@ -275,6 +283,7 @@ _HANDLER_LAYOUTS = {
     "employeestaticstatus.bss": EMPLOYEESTATICSTATUS_LAYOUTS,
     "encyclopedia.bss": ENCYCLOPEDIA_LAYOUTS,
     "eventmanagement.bss": EVENTMANAGEMENT_LAYOUTS,
+    "exchangecoin.bss": EXCHANGECOIN_LAYOUTS,
     "experience.bss": EXPERIENCE_LAYOUTS,
     "experiencedata.bss": EXPERIENCEDATA_LAYOUTS,
     "exploration.bss": EXPLORATION_LAYOUTS,
@@ -283,6 +292,7 @@ _HANDLER_LAYOUTS = {
     "fieldinfo.bss": FIELDINFO_LAYOUTS,
     "gameoption.bss": GAMEOPTION_LAYOUTS,
     "groupcameradata.bss": GROUPCAMERADATA_LAYOUTS,
+    "guildhonorsystem.bss": GUILDHONORSYSTEM_LAYOUTS,
     "hardcorecharacterstatstaticstatus.bss": HARDCORECHARACTERSTATSTATICSTATUS_LAYOUTS,
     "hardcorerandomspawncharacterstaticstatusmanager.bss": HARDCORERANDOMSPAWNCHARACTERSTATICSTATUSMANAGER_LAYOUTS,
     "houseinfo.bss": HOUSEINFO_LAYOUTS,
@@ -312,6 +322,7 @@ _HANDLER_LAYOUTS = {
     "knowledgelearningcharacterkey.bss": KNOWLEDGELEARNINGCHARACTERKEY_LAYOUTS,
     "landscapepaintingdropstaticstatus.bss": LANDSCAPEPAINTINGDROPSTATICSTATUS_LAYOUTS,
     "limiteditemsubgroup.bss": LIMITEDITEMSUBGROUP_LAYOUTS,
+    "majorsiegerewardstaticstatus.bss": MAJORSIEGEREWARDSTATICSTATUS_LAYOUTS,
     "mansionlandinfo.bss": MANSIONLANDINFO_LAYOUTS,
     "mansionpartinfo.bss": MANSIONPARTINFO_LAYOUTS,
     "manufacture.bss": MANUFACTURE_LAYOUTS,
@@ -320,6 +331,7 @@ _HANDLER_LAYOUTS = {
     "minigamefind.bss": MINIGAMEFIND_LAYOUTS,
     "monsterbuffzonegroup.bss": MONSTERBUFFZONEGROUP_LAYOUTS,
     "npcsimply.bss": NPCSIMPLY_LAYOUTS,
+    "oceansiegereward.bss": OCEANSIEGEREWARD_LAYOUTS,
     "palacemanagementstaticstatus.bss": PALACEMANAGEMENTSTATICSTATUS_LAYOUTS,
     "pcgrowthdefaultcharacterkey.bss": PCGROWTHDEFAULTCHARACTERKEY_LAYOUTS,
     "pcroommaid.bss": PCROOMMAID_LAYOUTS,
@@ -336,6 +348,7 @@ _HANDLER_LAYOUTS = {
     "regionmapinfo.bss": REGIONMAPINFO_LAYOUTS,
     "rewardmarket.bss": REWARDMARKET_LAYOUTS,
     "rosewarrevivepositionstaticstatus.bss": ROSEWARREVIVEPOSITIONSTATICSTATUS_LAYOUTS,
+    "rosewarrewardstaticstatus.bss": ROSEWARREWARDSTATICSTATUS_LAYOUTS,
     "sequencedatatable.bss": SEQUENCEDATATABLE_LAYOUTS,
     "sequencetriggerdata.bss": SEQUENCETRIGGERDATA_LAYOUTS,
     "servant.bss": SERVANT_LAYOUTS,
@@ -345,6 +358,7 @@ _HANDLER_LAYOUTS = {
     "siegeupgradedata.bss": SIEGEUPGRADEDATA_LAYOUTS,
     "skillawakeningability2.bss": SKILLAWAKENINGABILITY2_LAYOUTS,
     "specialenchantitem.bss": SPECIALENCHANTITEM_LAYOUTS,
+    "specialpass.bss": SPECIALPASS_LAYOUTS,
     "territoryinfo.bss": TERRITORYINFO_LAYOUTS,
     "tutorial.bss": TUTORIAL_LAYOUTS,
     "ui_skillgroup_combat.bss": UI_SKILLGROUP_LAYOUTS,

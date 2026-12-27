@@ -80,7 +80,7 @@ class ElementalMonsterRewardBssHandler(PreviewHandler):
         self,
         record: dict,
         is_part2: bool,
-        difficulties: dict[int, tuple[int, int]] | None,
+        difficulties: dict[int, tuple[int | None, int]] | None,
     ) -> list[dict]:
         """The rank tiers of one boss, then its base rewards when it has any."""
         key = record["character_key"]
@@ -102,7 +102,7 @@ class ElementalMonsterRewardBssHandler(PreviewHandler):
         self,
         key: int,
         is_part2: bool,
-        difficulties: dict[int, tuple[int, int]] | None,
+        difficulties: dict[int, tuple[int | None, int]] | None,
     ) -> dict:
         difficulty = difficulties.get(key) if difficulties is not None else None
         return {

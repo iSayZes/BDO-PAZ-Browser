@@ -39,13 +39,18 @@ def _time_cell(seconds: int | None) -> str:
     return e(utc_time(seconds)) if seconds is not None else _EMPTY
 
 
+def _points_cell(points: int | None) -> str:
+    """Layout 1 steps count days and have no Pass Points."""
+    return _EMPTY if points is None else e(f"{points:,}")
+
+
 def _text_cell(text: str | None) -> str:
     return e(text) if text else _EMPTY
 
 
 def _texture_texts(texture_keys: list[str] | None) -> list[str]:
     """`MainBg: Ingame_Banner_Event_NewType_21`: each set texture with its
-    `__eSpecialPassTextureIDType_*` name; none for an empty key or a Layout 2 row."""
+    `__eSpecialPassTextureIDType_*` name; none for an empty key or a row before client 3537."""
     if not texture_keys:
         return []
     return [f"{kind}: {key}" for kind, key in zip(TEXTURE_TYPES, texture_keys, strict=True) if key]
@@ -108,7 +113,7 @@ class SpecialPassHandler(RowTableHandler):
             _time_cell(record["end_time"]),
             _time_cell(record["sale_end_time"]),
             e(record["step_no"]),
-            e(f"{record['reward_point']:,}"),
+            _points_cell(record["reward_point"]),
             _reward_cell(record["basic_item_key"], record["basic_item_count"]),
             _reward_cell(record["pass_item_key"], record["pass_item_count"]),
             _textures_cell(record["texture_texts"]),

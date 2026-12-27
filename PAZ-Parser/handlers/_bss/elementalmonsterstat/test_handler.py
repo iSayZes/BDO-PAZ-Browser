@@ -18,8 +18,10 @@ from tests.framework import (
     header_count,
     run_case,
 )
+from tests.table_builders import binary_entry
 
 from _common.character_link import CHARACTERSTATIC_OFFSET_FILE
+from .handler import ElementalMonsterStatBssHandler
 from .parser import FILE_NAME, parse_elementalmonsterstat_records
 from .text import PART_PARTY, PART_SOLO
 
@@ -118,9 +120,9 @@ def test_show_rewards_follow_their_count(stat_result: HandlerResult) -> None:
 
 
 @pytest.mark.parametrize(
-    ("key", "added", "expected"), [("I", b"\x01\x00", 1), ("H", b"", None)], ids=["layout 4", "layout 3"]
+    ("key", "added", "expected"), [("I", b"\x01\x00", 1), ("H", b"", None)], ids=["layout 5", "layout 4"]
 )
-def test_both_layouts_read_the_same_boss(key: str, added: bytes, expected: int | None) -> None:
+def test_both_key_widths_read_the_same_boss(key: str, added: bytes, expected: int | None) -> None:
     head = struct.pack(f"<3{key}IffBBBBBI", _JIGWI, _JIGWI, 0, 0, 0.0, 0.0, 0, 1, 10, 1, PART_PARTY, 1)
     row = head + struct.pack("<I4xq", 761337, 2) + struct.pack("<4f", 1.0, 2.0, 3.0, 395.0) + added
     records = parse_elementalmonsterstat_records(struct.pack("<I", 2) + row + row)
@@ -129,4 +131,32 @@ def test_both_layouts_read_the_same_boss(key: str, added: bytes, expected: int |
         assert (record["character_key"], record["character_key_dup"], record["group"]) == (_JIGWI, _JIGWI, 10)
         assert record["show_rewards"] == [{"item_key": 761337, "count": 2}]
         assert (record["position_x"], record["position_z"], record["min_ap"]) == (1.0, 3.0, 395)
-        assert record["unknown_layout_4_show_rewards_10"] == expected
+        assert record["unknown_layout_5_show_rewards_10"] == expected
+
+
+@pytest.mark.parametrize(
+    ("parts", "tail", "expected"),
+    [
+        ((PART_SOLO,), (1.0, 2.0, 3.0, 395.0), (PART_SOLO, 395, "Donghae (Solo)")),
+        ((PART_SOLO,), (1.0, 2.0, 3.0), (PART_SOLO, None, "Donghae (Solo)")),
+        ((), (1.0, 2.0, 3.0), (None, None, None)),
+    ],
+    ids=["layout 3", "layout 2", "layout 1"],
+)
+def test_the_older_layouts_store_reward_keys_alone(parts: tuple, tail: tuple, expected: tuple) -> None:
+    """Up to client 3464 a reward has no count, and the oldest rows lack `min_ap` and `monster_part`."""
+    head = struct.pack("<3HIffBBBB", _GOLDEN_PIG_KING, _GOLDEN_PIG_KING, 0, 11742, 9.0, 4.0, 2, 6, 7, 1) + bytes(parts)
+    row = head + struct.pack("<II", 1, 761337) + struct.pack(f"<{len(tail)}f", *tail)
+    handler = ElementalMonsterStatBssHandler()
+    handler.lang = "en"
+
+    records = handler.get_records(struct.pack("<I", 2) + row * 2, binary_entry(FILE_NAME), {})
+
+    assert len(records) == 2
+    for record in records:
+        assert (record["monster_part"], record["min_ap"], record["part"]) == expected
+        assert (record["level"], record["group"], record["position_z"]) == (6, 7, 3.0)
+        assert record["show_rewards"] == [{"item_key": 761337, "count": None}]
+        # Before the Hwanghae (Party) bosses every level is a Calamity.
+        assert record["difficulty"] == "Calamity 7"
+    assert "None" not in handler.render_records_page(records, 0, 2)

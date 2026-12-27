@@ -39,17 +39,22 @@ def part_name(monster_part: int) -> str:
     return ui_hash_text(RESOURCE_SHEET, key_hash(key)) if key else ""
 
 
-def difficulty_name(monster_part: int, level: int) -> str:
-    """`Calamity 7` for a Donghae (Solo) level, `Normal` or `Hard` for a Hwanghae (Party) one."""
-    if monster_part == PART_SOLO:
+def difficulty_name(monster_part: int | None, level: int) -> str:
+    """`Calamity 7` for a Donghae (Solo) level, `Normal` or `Hard` for a Hwanghae (Party) one.
+
+    A None part is a file from before the Hwanghae (Party) bosses, so its levels are Calamities.
+    """
+    if monster_part in (PART_SOLO, None):
         return ui_hash_text(GAME_SHEET, key_hash(_SOLO_DIFFICULTY_KEY.format(level=level)))
     if monster_part == PART_PARTY and 0 <= level < len(_PARTY_DIFFICULTY_KEYS):
         return ui_hash_text(RESOURCE_SHEET, key_hash(_PARTY_DIFFICULTY_KEYS[level]))
     return ""
 
 
-def part_label(lang: str, monster_part: int) -> str:
-    """The window's part name, else the handler's label, else the bare value."""
+def part_label(lang: str, monster_part: int | None) -> str | None:
+    """The window's part name, else the handler's label, else the bare value. None for a file without parts."""
+    if monster_part is None:
+        return None
     if name := part_name(monster_part):
         return name
     labels = load_handler_strings(lang, _LANG_DIR)["parts"]
@@ -60,7 +65,7 @@ def part_label(lang: str, monster_part: int) -> str:
     return str(monster_part)
 
 
-def difficulty_label(lang: str, monster_part: int, level: int) -> str:
+def difficulty_label(lang: str, monster_part: int | None, level: int) -> str:
     """The window's difficulty name (`Calamity 7`, `Hard`), else the handler's label."""
     if name := difficulty_name(monster_part, level):
         return name

@@ -106,3 +106,21 @@ def test_both_key_widths_read_the_same_rewards(key: str) -> None:
     assert tables.records[0]["rank_tiers"] == [{"rank": _FIRST_RANK, "reward_count": 1, "rewards": rewards}]
     assert tables.records[0]["base_rewards"] == rewards
     assert tables.part2_records[0]["rank_tiers"] == tables.part2_records[0]["base_rewards"] == []
+
+
+@pytest.mark.parametrize("has_part2", [True, False], ids=["layout 2", "layout 1"])
+def test_the_older_layouts_store_one_item_per_tier(has_part2: bool) -> None:
+    """Up to client 3464 a tier and a base row are one item with a u16 count, and item 0 is no reward."""
+    ranked = struct.pack("<HIIIHIH", _GOLDEN_PIG_KING, 1, _FIRST_RANK, 790001, 2, 790002, 1)
+    party = struct.pack("<HIIIHIH", 24562, 1, 50, 761113, 1, 0, 0)
+    data = struct.pack("<I", 1) + ranked + (struct.pack("<I", 1) + party if has_part2 else b"")
+
+    tables = parse_elementalmonsterreward(data)
+
+    (record,) = tables.records
+    assert record["rank_tiers"] == [
+        {"rank": _FIRST_RANK, "reward_count": 1, "rewards": [{"item_key": 790001, "count": 2}]}
+    ]
+    assert (record["base_reward_count"], record["base_rewards"]) == (1, [{"item_key": 790002, "count": 1}])
+    assert [r["character_key"] for r in tables.part2_records] == ([24562] if has_part2 else [])
+    assert all((r["base_reward_count"], r["base_rewards"]) == (0, []) for r in tables.part2_records)

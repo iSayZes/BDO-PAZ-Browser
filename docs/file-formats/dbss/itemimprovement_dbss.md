@@ -518,8 +518,9 @@ Every client the doc check read, and the layout its files fit.
 
 | File                              | Required | Role                                                     |
 | --------------------------------- | -------- | -------------------------------------------------------- |
-| `itemimprovementoffset.dbss`      | Optional | `key -> (data_offset, data_size)` index, see below; the handler walks the records without it |
+| `itemimprovementoffset.dbss`      | Optional | `key -> (data_offset, data_size)` index, see below. The handler walks the records without it, but Layout 1 has the key only here |
 | `itemimprovementsource.dbss`      | Optional | The reform stones, see [`itemimprovementsource.dbss`](itemimprovementsource_dbss.md) |
+| `itemimprovementsourceoffset.dbss` | Optional | The item IDs of the stones on clients 1280 to 1341, whose records do not store them |
 
 Item names come from LOC type 0 and icons from the `ITEM_ICON` lookup index.
 
@@ -644,7 +645,7 @@ is 1,000,000, which makes the first result certain. The name is mine.
   `item_count` (`5` or `1`, the number of IDs that follow), and its `flag` is
   `group` read as a u32 from one byte early: `0x2100` is group `33`.
 - Client 2503 fits no layout: its records end in one more `0` byte than those
-  of Layout 3.
+  of Layout 4.
 
 ## Open Questions
 

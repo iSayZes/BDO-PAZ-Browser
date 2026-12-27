@@ -4,14 +4,16 @@ Both are a u32 count, then records back to back to the end of the file: a u32
 key, a u64 count, that many u32 values and a tail. The gear records hold the
 result and input item IDs, then u8 `needs_certain_stone` and the u32 reform group.
 Layout 4 (client 2507 on) adds a u64-counted u16 list, Layout 2 (clients 1396
-to 1445) a u8 and Layout 3 (clients 1346 to 2498) nothing. The records of
-Layout 1 (clients 1280 to 1341) have no key. The stone records hold five
-unknown values and a tail of category, group and the default display flag, a
-u16 in Layout 2 (client 2507 on) and a u8 in Layout 1 (clients 1504 to 2503).
+to 1445) a u8 and Layout 3 (clients 1346 to 2498) nothing. The stone records
+hold five unknown values and a tail of category, group and the default display
+flag, a u16 in Layout 4 (client 2507 on) and a u8 in Layout 3 (clients 1504 to
+2503). Layout 2 (clients 1346 to 1500) has no flag. The records of Layout 1 of
+both files (clients 1280 to 1341) have no key.
 Each file is read with the first layout, in client order, whose records end
-where the file does. Each `*offset.dbss` index
-points 4 bytes into a record, past the key, so the walk from the start needs
-no index. Layouts in docs/file-formats/dbss/itemimprovement_dbss.md and
+where the file does. Each `*offset.dbss` index points 4 bytes into a record,
+past the key, so the walk from the start needs no index. A Layout 1 record gets
+its key from the index, which points at its start.
+Layouts in docs/file-formats/dbss/itemimprovement_dbss.md and
 itemimprovementsource_dbss.md.
 """
 
@@ -24,6 +26,7 @@ from typing import NamedTuple
 
 from _common.binary import u32
 from _common.client_versions import ClientRange, parse_with_layouts
+from _common.pabr_offset import parse_bare_u32_offset_rows
 from _common.record_reader import RecordReader
 
 
@@ -64,24 +67,30 @@ GEAR_LAYOUTS = (
     TailLayout(2, struct.Struct("<BIB"), (ClientRange(1396, 1445),)),
     TailLayout(1, struct.Struct("<BI"), (ClientRange(1280, 1341),), has_key=False),
 )
-# Newest first. category, group, is_default_display.
+# Newest first. category, group, and from Layout 3 on is_default_display.
 SOURCE_LAYOUTS = (
-    TailLayout(2, struct.Struct("<IIH"), (ClientRange(2507),)),
-    TailLayout(1, struct.Struct("<IIB"), (ClientRange(1504, 2503),)),
+    TailLayout(4, struct.Struct("<IIH"), (ClientRange(2507),)),
+    TailLayout(3, struct.Struct("<IIB"), (ClientRange(1504, 2503),)),
+    TailLayout(2, struct.Struct("<II"), (ClientRange(1346, 1500),)),
+    TailLayout(1, struct.Struct("<II"), (ClientRange(1280, 1341),), has_key=False),
 )
 
 
 class _KeyedList(NamedTuple):
     start: int
-    # None under a layout that stores none.
+    # None when neither the record nor the index has it.
     key: int | None
     values: tuple[int, ...]
     tail: tuple
     tail_list: tuple[int, ...]
 
 
-def _keyed_lists(data: bytes, file_name: str, layouts: Sequence[TailLayout]) -> list[_KeyedList]:
+def _keyed_lists(
+    data: bytes, file_name: str, layouts: Sequence[TailLayout], index: bytes | None
+) -> list[_KeyedList]:
     """Every record of a keyed-list file in file order, read with the first layout that fits.
+
+    `index` is the file's `*offset.dbss`, the keys of a layout without them.
 
     Raises ValueError when the file cannot hold its count, or when under no
     layout every record stays inside the file and the records end where it does.
@@ -89,17 +98,18 @@ def _keyed_lists(data: bytes, file_name: str, layouts: Sequence[TailLayout]) -> 
     if len(data) < _COUNT.size:
         raise ValueError(f"{file_name} is too short to hold its record count")
 
-    return parse_with_layouts(layouts, file_name, lambda layout: _walk(data, file_name, layout))
+    return parse_with_layouts(layouts, file_name, lambda layout: _walk(data, file_name, layout, index))
 
 
-def _walk(data: bytes, file_name: str, layout: TailLayout) -> list[_KeyedList]:
+def _walk(data: bytes, file_name: str, layout: TailLayout, index: bytes | None) -> list[_KeyedList]:
     """Every record under one layout. Raises ValueError where the walk breaks."""
+    index_keys = {} if layout.has_key else _keys_by_start(index)
     count = u32(data, 0)
     pos = _COUNT.size
     records: list[_KeyedList] = []
     for _ in range(count):
         reader = RecordReader(data, pos, len(data), f"{file_name} record at 0x{pos:X}")
-        key = reader.unpack(_KEY)[0] if layout.has_key else None
+        key = reader.unpack(_KEY)[0] if layout.has_key else index_keys.get(pos)
         values = _counted_values(reader, "I", _VALUE_SIZE)
         tail = reader.unpack(layout.tail)
         tail_list = _counted_values(reader, "H", _TAIL_LIST_VALUE_SIZE) if layout.has_tail_list else ()
@@ -110,6 +120,13 @@ def _walk(data: bytes, file_name: str, layout: TailLayout) -> list[_KeyedList]:
     return records
 
 
+def _keys_by_start(index: bytes | None) -> dict[int, int]:
+    """Key per record start of a layout without keys, empty without the index."""
+    if index is None:
+        return {}
+    return {row.offset: row.entry_id for row in parse_bare_u32_offset_rows(index)}
+
+
 def _counted_values(reader: RecordReader, code: str, size: int) -> tuple[int, ...]:
     """A u64 count, then that many values of the struct `code`. Raises ValueError when more than fit."""
     (count,) = reader.unpack(_LIST_COUNT)
@@ -118,15 +135,18 @@ def _counted_values(reader: RecordReader, code: str, size: int) -> tuple[int, ..
     return reader.unpack(struct.Struct(f"<{count}{code}"))
 
 
-def parse_itemimprovement_records(data: bytes) -> list[dict]:
+def parse_itemimprovement_records(data: bytes, index: bytes | None = None) -> list[dict]:
     """Every gear reform record, in file order.
+
+    `index` is `itemimprovementoffset.dbss`. Only Layout 1 needs it, and `key`
+    is None there without it.
 
     A five-ID record names its result and input, a one-ID record only the
     input gear, and an empty record (clients 1280 to 1324) neither. Raises
     ValueError when no layout fits, on any other count, or on four input slots
     that differ.
     """
-    return [_gear_record(record) for record in _keyed_lists(data, FILE_NAME, GEAR_LAYOUTS)]
+    return [_gear_record(record) for record in _keyed_lists(data, FILE_NAME, GEAR_LAYOUTS, index)]
 
 
 def _gear_record(record: _KeyedList) -> dict:
@@ -154,18 +174,23 @@ def _gear_record(record: _KeyedList) -> dict:
     }
 
 
-def parse_itemimprovementsource_records(data: bytes) -> list[dict]:
-    """Every reform stone record, in file order. Raises ValueError when no layout fits."""
-    return [_source_record(record) for record in _keyed_lists(data, SOURCE_FILE, SOURCE_LAYOUTS)]
+def parse_itemimprovementsource_records(data: bytes, index: bytes | None = None) -> list[dict]:
+    """Every reform stone record, in file order.
+
+    `index` is `itemimprovementsourceoffset.dbss`. Only Layout 1 needs it, and
+    `item_id` is None there without it. `is_default_display` is None on a layout
+    without it. Raises ValueError when no layout fits.
+    """
+    return [_source_record(record) for record in _keyed_lists(data, SOURCE_FILE, SOURCE_LAYOUTS, index)]
 
 
 def _source_record(record: _KeyedList) -> dict:
-    category, group, is_default_display = record.tail
+    category, group, *display_flag = record.tail
     return {
         "item_id": record.key,
         "category": category,
         "group": group,
-        "is_default_display": bool(is_default_display),
+        "is_default_display": bool(display_flag[0]) if display_flag else None,
         "offset": record.start,
         "results": list(record.values),
     }

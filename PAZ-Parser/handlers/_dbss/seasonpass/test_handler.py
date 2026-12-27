@@ -19,7 +19,7 @@ from tests.framework import (
 )
 from tests.offset_rows import offset_row_problems
 
-from .handler import season_pass_offset_handler
+from .handler import SeasonPassHandler, season_pass_offset_handler
 from .parser import FILE_NAME, OFFSET_FILE, parse_seasonpass_file, parse_seasonpassoffset_rows
 
 
@@ -114,10 +114,31 @@ def _row(pass_no: int, title: str = "") -> bytes:
     return struct.pack("<IIIB", pass_no, 1 << 16 | 7, 2 << 16 | 7, 1) + text + struct.pack("<Q", 0) + struct.pack("<II", 0, 0)
 
 
-def test_a_file_without_ranges_reads_as_layout_1() -> None:
+def test_a_file_without_ranges_reads_as_layout_2() -> None:
     parsed = parse_seasonpass_file(struct.pack("<I", 1) + _row(0, "T"))
     assert parsed.unknown_rows_00 is None and parsed.season_ranges == []
     assert parsed.rows[0]["changed_title_kr"] == "T"
+
+
+def test_layout_1_rows_end_after_the_season_type() -> None:
+    rows = b"".join(struct.pack("<IIIB", pass_no, 1 << 16 | 7, 2 << 16 | 7, 1) for pass_no in range(2))
+    data = struct.pack("<I", 2) + rows
+
+    parsed = parse_seasonpass_file(data)
+
+    assert parsed.unknown_rows_00 is None and parsed.season_ranges == []
+    assert parsed.rows[1] == {
+        "pass_no": 1,
+        "base_reward_quest": 1 << 16 | 7,
+        "premium_reward_quest": 2 << 16 | 7,
+        "season_type": 1,
+        "changed_title_kr": None,
+        "changed_desc_kr": None,
+        "condition_quest": None,
+        "unknown_changed_desc_kr_04": None,
+    }
+    handler = SeasonPassHandler()
+    assert handler.cells(handler.read_records(data, {})[1])[-3:] == ["-", "-", "-"]
 
 
 def test_the_ranges_follow_the_rows() -> None:

@@ -21,7 +21,7 @@ from tests.framework import (
 from tests.offset_rows import offset_row_problems
 
 from _common.string_hash import key_hash
-from .parser import FILE_NAME, OFFSET_FILE, parse_cutsceneoffset_rows
+from .parser import FILE_NAME, OFFSET_FILE, parse_cutscene_records, parse_cutsceneoffset_rows
 
 
 _COUNT_SIZE = 4
@@ -108,3 +108,29 @@ def test_offset_rows_point_past_the_key_prefix() -> None:
         load_binary_fixture(FILE_NAME), rows, struct.Struct("<I"), lead=_KEY_PREFIX_SIZE
     )
     assert not problems, problems
+
+
+def _wide(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+@pytest.mark.parametrize(("prefix_size", "tail"), [(4, b"\0" * 4), (0, b"\0" * 4), (0, b"")], ids=["3", "2", "1"])
+def test_each_layout_reads_the_same_rows(prefix_size: int, tail: bytes) -> None:
+    keys = (29, 30)
+    rows = b"".join(
+        struct.pack("<I", key)[:prefix_size] + struct.pack("<I", key) + _wide("CS_A.pas") + _wide("Name") + _wide("") + tail
+        for key in keys
+    )
+
+    records = parse_cutscene_records(struct.pack("<I", len(keys)) + rows)
+
+    assert records == [
+        {
+            "cutscene_key": key,
+            "file_name": "CS_A.pas",
+            "cutscene_name_kr": "Name",
+            "description_kr": "",
+            "unknown_description_00": 0 if tail else None,
+        }
+        for key in keys
+    ]

@@ -19,11 +19,14 @@ from _dbss.itemimprovement.parser import parse_itemimprovement_records, parse_it
 ReformGroupLookup = Callable[[dict], int | None]
 
 
-def reform_group_lookup(reform_data: bytes | None, stone_data: bytes | None) -> ReformGroupLookup:
+def reform_group_lookup(
+    reform_data: bytes | None, stone_data: bytes | None, stone_index: bytes | None = None
+) -> ReformGroupLookup:
     """A function from an extraction row to its reform group.
 
     It returns None when either table is missing, no reform record matches
     the row, or the stone does not narrow the matches to one group.
+    `stone_index` names the stones on clients 1280 to 1341.
     """
     if reform_data is None or stone_data is None:
         return lambda _row: None
@@ -34,7 +37,7 @@ def reform_group_lookup(reform_data: bytes | None, stone_data: bytes | None) -> 
             groups_by_pair[(record["result_id"], record["input_id"])].add(record["group"])
 
     groups_by_stone: dict[int, set[int]] = defaultdict(set)
-    for stone in parse_itemimprovementsource_records(stone_data):
+    for stone in parse_itemimprovementsource_records(stone_data, stone_index):
         groups_by_stone[stone["item_id"]].add(stone["group"])
 
     def lookup(row: dict) -> int | None:

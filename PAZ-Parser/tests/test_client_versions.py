@@ -132,6 +132,8 @@ from _dbss.battletier.parser import LAYOUTS as BATTLETIER_LAYOUTS
 from _dbss.base_dialog.parser import LAYOUTS as BASE_DIALOG_LAYOUTS
 from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.buildingupgrade.parser import LAYOUTS as BUILDINGUPGRADE_LAYOUTS
+from _dbss.cashchoose.parser import LAYOUTS as CASHCHOOSE_LAYOUTS
+from _dbss.cashitemmarketsetting.parser import LAYOUTS as CASHITEMMARKETSETTING_LAYOUTS
 from _dbss.challenge.parser import LAYOUTS as CHALLENGE_LAYOUTS
 from _dbss.characteraudioradius.parser import LAYOUTS as CHARACTERAUDIORADIUS_LAYOUTS
 from _dbss.characterfunction.layout import LAYOUTS as CHARACTERFUNCTION_LAYOUTS
@@ -142,6 +144,7 @@ from _dbss.collect.parser import LAYOUTS as COLLECT_LAYOUTS
 from _dbss.collectresourcename.parser import LAYOUTS as COLLECTRESOURCENAME_LAYOUTS
 from _dbss.commandtooltip.parser import LAYOUTS as COMMANDTOOLTIP_LAYOUTS
 from _dbss.cultivationweather.parser import LAYOUTS as CULTIVATIONWEATHER_LAYOUTS
+from _dbss.cutscene.parser import LAYOUTS as CUTSCENE_LAYOUTS
 from _dbss.detail_dialog.parser import LAYOUTS as DETAIL_DIALOG_LAYOUTS
 from _dbss.displayexchangeitemnpc.parser import LAYOUTS as DISPLAYEXCHANGEITEMNPC_LAYOUTS
 from _dbss.dyeingpalette.parser import LAYOUTS as DYEINGPALETTE_LAYOUTS
@@ -174,7 +177,7 @@ from _dbss.itemeffectchange.parser import LAYOUTS as ITEMEFFECTCHANGE_LAYOUTS
 from _dbss.itemenchant.layouts import LAYOUTS as ITEMENCHANT_LAYOUTS
 from _dbss.itemenchantbackend.layout import LAYOUTS as ITEMENCHANTBACKEND_LAYOUTS
 from _dbss.itemenchantbackendtest.parser import LAYOUTS as ITEMENCHANTBACKENDTEST_LAYOUTS
-from _dbss.itemimprovement.parser import GEAR_LAYOUTS as ITEMIMPROVEMENT_LAYOUTS
+from _dbss.itemimprovement.parser import GEAR_LAYOUTS as ITEMIMPROVEMENT_LAYOUTS, SOURCE_LAYOUTS as ITEMIMPROVEMENTSOURCE_LAYOUTS
 from _dbss.itemmesh.parser import LAYOUTS as ITEMMESH_LAYOUTS
 from _dbss.itemscore.parser import LAYOUTS as ITEMSCORE_LAYOUTS
 from _dbss.itemsubgroup.parser import LAYOUTS as ITEMSUBGROUP_LAYOUTS
@@ -205,9 +208,11 @@ from _dbss.petpcroom.parser import LAYOUTS as PETPCROOM_LAYOUTS
 from _dbss.petskill.parser import LAYOUTS as PETSKILL_LAYOUTS
 from _dbss.plantzone.parser import LAYOUTS as PLANTZONE_LAYOUTS
 from _dbss.producttool.parser import LAYOUTS as PRODUCTTOOL_LAYOUTS
+from _dbss.profiling.parser import LAYOUTS as PROFILING_LAYOUTS
 from _dbss.quest.layouts import LAYOUTS as QUEST_LAYOUTS
 from _dbss.racecourse.parser import LAYOUTS as RACECOURSE_LAYOUTS
 from _dbss.restrictcontentsregion.parser import LAYOUTS as RESTRICTCONTENTSREGION_LAYOUTS
+from _dbss.seasonpass.parser import LAYOUTS as SEASONPASS_LAYOUTS
 from _dbss.servantbuff.parser import LAYOUTS as SERVANTBUFF_LAYOUTS
 from _dbss.servantexperience.parser import LAYOUTS as SERVANTEXPERIENCE_LAYOUTS
 from _dbss.servantinteraction.parser import LAYOUTS as SERVANTINTERACTION_LAYOUTS
@@ -307,10 +312,13 @@ _HANDLER_LAYOUTS = {
     "itemexchangesource.bss": ITEMEXCHANGESOURCE_LAYOUTS,
     "itemmaingroup.bss": ITEMMAINGROUP_LAYOUTS,
     "buildingupgrade.dbss": BUILDINGUPGRADE_LAYOUTS,
+    "cashchoose.dbss": CASHCHOOSE_LAYOUTS,
+    "cashitemmarketsetting.dbss": CASHITEMMARKETSETTING_LAYOUTS,
     "characteraudioradius.dbss": CHARACTERAUDIORADIUS_LAYOUTS,
     "characterobject.dbss": CHARACTEROBJECT_LAYOUTS,
     "collectresourcename.dbss": COLLECTRESOURCENAME_LAYOUTS,
     "commandtooltip.dbss": COMMANDTOOLTIP_LAYOUTS,
+    "cutscene.dbss": CUTSCENE_LAYOUTS,
     "employeeclientspawn.dbss": EMPLOYEECLIENTSPAWN_LAYOUTS,
     "employeespawninfo.dbss": EMPLOYEESPAWNINFO_LAYOUTS,
     "floatfishingpoint.dbss": FLOATFISHINGPOINT_LAYOUTS,
@@ -410,6 +418,7 @@ _HANDLER_LAYOUTS = {
     "itemenchantbackend.dbss": ITEMENCHANTBACKEND_LAYOUTS,
     "itemenchantbackendtest.dbss": ITEMENCHANTBACKENDTEST_LAYOUTS,
     "itemimprovement.dbss": ITEMIMPROVEMENT_LAYOUTS,
+    "itemimprovementsource.dbss": ITEMIMPROVEMENTSOURCE_LAYOUTS,
     "itemmesh.dbss": ITEMMESH_LAYOUTS,
     "itemsubgroup.dbss": ITEMSUBGROUP_LAYOUTS,
     "itemtrade.dbss": ITEMTRADE_LAYOUTS,
@@ -440,8 +449,10 @@ _HANDLER_LAYOUTS = {
     "petskill.dbss": PETSKILL_LAYOUTS,
     "plantzone.dbss": PLANTZONE_LAYOUTS,
     "producttool.dbss": PRODUCTTOOL_LAYOUTS,
+    "profiling.dbss": PROFILING_LAYOUTS,
     "quest.dbss": QUEST_LAYOUTS,
     "racecourse.dbss": RACECOURSE_LAYOUTS,
+    "seasonpass.dbss": SEASONPASS_LAYOUTS,
     "servantbuff.dbss": SERVANTBUFF_LAYOUTS,
     "servantexperience.dbss": SERVANTEXPERIENCE_LAYOUTS,
     "servantinteraction.dbss": SERVANTINTERACTION_LAYOUTS,

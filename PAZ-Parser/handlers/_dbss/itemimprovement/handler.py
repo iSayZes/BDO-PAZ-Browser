@@ -13,7 +13,13 @@ from _common.lang import handler_text, load_handler_strings
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
 from _common.pa_text import pa_cell, pa_fields
 from _common.pabr_offset import parse_bare_u32_offset_rows
-from .parser import SOURCE_FILE, parse_itemimprovement_records, parse_itemimprovementsource_records
+from .parser import (
+    OFFSET_FILE,
+    SOURCE_FILE,
+    SOURCE_OFFSET_FILE,
+    parse_itemimprovement_records,
+    parse_itemimprovementsource_records,
+)
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -41,12 +47,13 @@ def item_improvement_source_offset_handler() -> OffsetTableHandler:
     return _offset_handler("item_id", "itemId")
 
 
-def _stones_by_group(source_data: bytes | None) -> dict[int, list[int]]:
+def _stones_by_group(source_data: bytes | None, source_index: bytes | None) -> dict[int, list[int]]:
     """Stone item IDs per reform group; empty without the stone file."""
     stones: dict[int, list[int]] = defaultdict(list)
     if source_data is not None:
-        for stone in parse_itemimprovementsource_records(source_data):
-            stones[stone["group"]].append(stone["item_id"])
+        for stone in parse_itemimprovementsource_records(source_data, source_index):
+            if stone["item_id"] is not None:
+                stones[stone["group"]].append(stone["item_id"])
     return stones
 
 
@@ -80,7 +87,7 @@ class ItemImprovementHandler(PreviewHandler):
 
     def companions(self, entry: PazEntry) -> list[str]:
         folder = entry.internal_path.rsplit("/", 1)[0]
-        return [f"{folder}/{SOURCE_FILE}"]
+        return [f"{folder}/{name}" for name in (SOURCE_FILE, OFFSET_FILE, SOURCE_OFFSET_FILE)]
 
     def get_records(
         self,
@@ -88,8 +95,9 @@ class ItemImprovementHandler(PreviewHandler):
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> list[dict]:
-        stones = _stones_by_group(companions.get(SOURCE_FILE))
-        return [_gear_record(record, stones) for record in parse_itemimprovement_records(data)]
+        stones = _stones_by_group(companions.get(SOURCE_FILE), companions.get(SOURCE_OFFSET_FILE))
+        records = parse_itemimprovement_records(data, companions.get(OFFSET_FILE))
+        return [_gear_record(record, stones) for record in records]
 
     def render_records_page(
         self,
@@ -112,6 +120,17 @@ class ItemImprovementHandler(PreviewHandler):
         return table(meta, self._columns(), rows)
 
 
+def _stone_fields(item_id: int | None) -> dict[str, str]:
+    """The name and icon of a stone, both '' for a record whose item is not known."""
+    if item_id is None:
+        return {**pa_fields("item_name", ""), "icon_path": ""}
+    return {**pa_fields("item_name", item_name_tagged(item_id)), "icon_path": icon_path(IconKind.ITEM, item_id)}
+
+
+def _item_id_cell(item_id: int | None) -> str:
+    return _EMPTY if item_id is None else e(item_id)
+
+
 class ItemImprovementSourceHandler(PreviewHandler):
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
@@ -127,6 +146,11 @@ class ItemImprovementSourceHandler(PreviewHandler):
     def sortable_fields(self) -> tuple[str, ...]:
         return sort_keys(self._columns())
 
+    def companions(self, entry: PazEntry) -> list[str]:
+        """The index, which names the stones on clients 1280 to 1341."""
+        folder = entry.internal_path.rsplit("/", 1)[0]
+        return [f"{folder}/{SOURCE_OFFSET_FILE}"]
+
     def get_records(
         self,
         data: bytes,
@@ -134,12 +158,8 @@ class ItemImprovementSourceHandler(PreviewHandler):
         companions: dict[str, bytes],
     ) -> list[dict]:
         return [
-            {
-                **record,
-                **pa_fields("item_name", item_name_tagged(record["item_id"])),
-                "icon_path": icon_path(IconKind.ITEM, record["item_id"]),
-            }
-            for record in parse_itemimprovementsource_records(data)
+            {**record, **_stone_fields(record["item_id"])}
+            for record in parse_itemimprovementsource_records(data, companions.get(SOURCE_OFFSET_FILE))
         ]
 
     def render_records_page(
@@ -152,12 +172,12 @@ class ItemImprovementSourceHandler(PreviewHandler):
         meta = handler_text(self.lang, _LANG_DIR, "meta.stones", count=len(records))
         rows = [
             [
-                e(r["item_id"]),
+                _item_id_cell(r["item_id"]),
                 icon_cell(r["icon_path"]),
-                pa_cell(r, "item_name") if r["item_name"] else e(r["item_id"]),
+                pa_cell(r, "item_name") if r["item_name"] else _item_id_cell(r["item_id"]),
                 e(r["category"]),
                 e(r["group"]),
-                flag_cell(r["is_default_display"]),
+                _EMPTY if r["is_default_display"] is None else flag_cell(r["is_default_display"]),
             ]
             for r in records[start : start + page_size]
         ]

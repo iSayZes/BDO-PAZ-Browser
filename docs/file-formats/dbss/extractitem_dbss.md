@@ -508,6 +508,7 @@ Every client the doc check read, and the layout its files fit.
 | `extractitemoffset.dbss`  | Optional | `item_id -> (data_offset, data_size)` index, see below; the rows can be walked without it |
 | [`itemimprovement.dbss`](itemimprovement_dbss.md) | Optional | Reform records; the handler's Reform Group column, see Notes |
 | [`itemimprovementsource.dbss`](itemimprovementsource_dbss.md) | Optional | Reform stone groups; picks one group when a reform pair has several |
+| `itemimprovementsourceoffset.dbss` | Optional | The item IDs of the stones on clients 1280 to 1341 |
 
 Item names come from LOC type 0.
 

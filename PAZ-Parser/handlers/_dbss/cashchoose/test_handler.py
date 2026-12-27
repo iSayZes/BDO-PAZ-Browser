@@ -131,14 +131,15 @@ def test_every_listed_product_is_a_cash_product() -> None:
     assert not missing, missing[:10]
 
 
-def _row(key: int, icon: str, products: list[int]) -> bytes:
+def _row(key: int, icon: str | None, products: list[int], product_code: str = "I") -> bytes:
+    """A row with product IDs of the struct code `product_code`, and no icon path at all for `icon` None."""
     slots = products + [0] * (PRODUCT_SLOTS - len(products))
     stacks = [1 if product_no else 0 for product_no in slots]
     return (
         struct.pack("<HIB", key, 2, 1)
-        + struct.pack(f"<{PRODUCT_SLOTS}I", *slots)
+        + struct.pack(f"<{PRODUCT_SLOTS}{product_code}", *slots)
         + struct.pack(f"<{PRODUCT_SLOTS}Q", *stacks)
-        + struct.pack("<Q", len(icon)) + icon.encode("ascii")
+        + (b"" if icon is None else struct.pack("<Q", len(icon)) + icon.encode("ascii"))
         + struct.pack("<I", len(products))
     )
 
@@ -158,6 +159,19 @@ def test_parse_reads_two_packs() -> None:
     assert first["choose_cash_count"] == 3
     assert second["display_icon_path"] == icon
     assert second["choose_cash_count"] == 2
+
+
+@pytest.mark.parametrize("product_code", ["I", "H"], ids=["layout 2", "layout 1"])
+def test_older_rows_have_no_icon_path(product_code: str) -> None:
+    rows = _row(7, None, [500, 501, 502], product_code) + _row(8, None, [600], product_code)
+
+    first, second = parse_cashchoose_records(struct.pack("<I", 2) + rows)
+
+    assert (first["choose_key"], first["choose_count"], first["is_choose_duplicate"]) == (7, 2, 1)
+    assert first["include_product_no"] == [500, 501, 502] + [0] * (PRODUCT_SLOTS - 3)
+    assert first["stack_count"] == [1, 1, 1] + [0] * (PRODUCT_SLOTS - 3)
+    assert (first["display_icon_path"], first["choose_cash_count"]) == (None, 3)
+    assert (second["choose_key"], second["choose_cash_count"]) == (8, 1)
 
 
 def test_parse_rejects_a_truncated_row() -> None:

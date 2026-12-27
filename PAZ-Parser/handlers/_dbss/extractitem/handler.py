@@ -11,7 +11,11 @@ from _common.item_key import item_key_list_cell, item_key_text
 from _common.lang import handler_text, load_handler_strings
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
 from _common.pabr_offset import parse_bare_u32_offset_rows
-from _dbss.itemimprovement.parser import FILE_NAME as REFORM_FILE, SOURCE_FILE as STONE_FILE
+from _dbss.itemimprovement.parser import (
+    FILE_NAME as REFORM_FILE,
+    SOURCE_FILE as STONE_FILE,
+    SOURCE_OFFSET_FILE as STONE_INDEX_FILE,
+)
 from .parser import parse_extractitem_records
 from .reform_group import ReformGroupLookup, reform_group_lookup
 
@@ -72,7 +76,7 @@ class ExtractItemHandler(PreviewHandler):
 
     def companions(self, entry: PazEntry) -> list[str]:
         folder = entry.internal_path.rsplit("/", 1)[0]
-        return [f"{folder}/{REFORM_FILE}", f"{folder}/{STONE_FILE}"]
+        return [f"{folder}/{name}" for name in (REFORM_FILE, STONE_FILE, STONE_INDEX_FILE)]
 
     def get_records(
         self,
@@ -80,7 +84,9 @@ class ExtractItemHandler(PreviewHandler):
         entry: PazEntry,
         companions: dict[str, bytes],
     ) -> list[dict]:
-        reform_group = reform_group_lookup(companions.get(REFORM_FILE), companions.get(STONE_FILE))
+        reform_group = reform_group_lookup(
+            companions.get(REFORM_FILE), companions.get(STONE_FILE), companions.get(STONE_INDEX_FILE)
+        )
         return [_display_record(record, reform_group) for record in parse_extractitem_records(data)]
 
     def render_records_page(

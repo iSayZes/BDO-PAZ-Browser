@@ -25,8 +25,8 @@ from _common.pabr_strings import string_table_start
 from .parser import (
     FILE_NAME,
     KEY_FIELD,
+    LAYOUTS,
     OFFSET_FILE,
-    ROW_SIZE,
     parse_cashitemmarketsetting_records,
     parse_cashitemmarketsettingoffset_rows,
 )
@@ -36,6 +36,7 @@ from .parser import (
 _COUNT_OFFSET = 4
 _FIRST_ROW = 8
 _KEY = struct.Struct("<I")
+_ROW_SIZE = LAYOUTS[0].row.size
 # Blessing of Kamasylve (15 Days); a row on clients 1784 and 3483 and in the
 # client 1784 CashItemMarketSetting sheet.
 _BLESSING_OF_KAMASYLVE = 17081
@@ -130,9 +131,9 @@ def test_every_copy_equals_its_field(market_setting_result: HandlerResult) -> No
 
 def test_every_offset_row_points_just_past_its_rows_item_id() -> None:
     data = load_binary_fixture(FILE_NAME)
-    # The index stores size 0; each row runs ROW_SIZE bytes from its item_id.
+    # The index stores size 0; each row runs _ROW_SIZE bytes from its item_id.
     rows = [
-        replace(row, size=ROW_SIZE - _KEY.size)
+        replace(row, size=_ROW_SIZE - _KEY.size)
         for row in parse_cashitemmarketsettingoffset_rows(load_binary_fixture(OFFSET_FILE))
     ]
     rows_data = data[: string_table_start(data)]
@@ -145,8 +146,11 @@ def _table(*rows: tuple[int, int, int, int, int]) -> bytes:
         struct.pack("<IQQIIIIHq", item, price, price, maxest, maxest, minest, minest, count, count)
         for item, price, maxest, minest, count in rows
     )
-    rows_end = _FIRST_ROW + len(body)
-    return b"PABR" + struct.pack("<I", len(rows)) + body + struct.pack("<III", 0, rows_end, 0)
+    return _pabr(len(rows), body)
+
+
+def _pabr(count: int, body: bytes) -> bytes:
+    return b"PABR" + struct.pack("<I", count) + body + struct.pack("<III", 0, _FIRST_ROW + len(body), 0)
 
 
 def test_a_small_table_reads_back() -> None:
@@ -162,6 +166,22 @@ def test_a_small_table_reads_back() -> None:
         "max_register_count_for_item_market": 1,
         "max_register_count_for_item_market_dup": 1,
     }
+
+
+def test_layout_1_rows_take_their_item_from_the_index() -> None:
+    row = struct.Struct("<QQIIIIHq")
+    prices = (410500, 820000)
+    data = _pabr(2, b"".join(row.pack(price, price, 150000, 150000, 700000, 700000, 1, 1) for price in prices))
+    # The index lists the rows in another order than the file.
+    index = _pabr(2, struct.pack("<III", 9, _FIRST_ROW + row.size, 0) + struct.pack("<III", 7, _FIRST_ROW, 0))
+
+    records = parse_cashitemmarketsetting_records(data, index)
+
+    assert [(r[KEY_FIELD], r["base_price_for_item_market"]) for r in records] == [(7, 410500), (9, 820000)]
+    assert records[0]["maxest_percent_for_item_market"] == 150000
+    assert records[0]["minest_percent_for_item_market"] == 700000
+    assert records[0]["max_register_count_for_item_market_dup"] == 1
+    assert [r[KEY_FIELD] for r in parse_cashitemmarketsetting_records(data)] == [None, None]
 
 
 def test_a_missing_magic_raises() -> None:

@@ -21,7 +21,7 @@ _QUEST_FIELDS = (
 )
 
 
-def quest_text(packed_quest_id: int) -> str:
+def quest_text(packed_quest_id: int | None) -> str:
     """`50000/1 Title`, the chain and quest without a title, or '' for no quest."""
     if not packed_quest_id:
         return ""
@@ -29,7 +29,7 @@ def quest_text(packed_quest_id: int) -> str:
     return f"{chain}/{quest} {quest_title(chain, quest)}".strip()
 
 
-def _text_cell(text: str) -> str:
+def _text_cell(text: str | None) -> str:
     return e(text) if text else _EMPTY
 
 

@@ -43,8 +43,10 @@ def _product_label(product_no: int, stack: int, names: Mapping[int, str]) -> str
     return f"{label} x{stack:,}" if stack > 1 else label
 
 
-def _icon_path(stored: str) -> str:
-    """PAZ path of the stored pack icon, relative to `ui_texture/icon/`; '' for none."""
+def _icon_path(stored: str | None) -> str:
+    """PAZ path of the stored pack icon, relative to `ui_texture/icon/`, or '' for none."""
+    if stored is None:
+        return ""
     return ui_texture_path(clean_stored_icon_path(stored), UI_TEXTURE_ICON_ROOT)
 
 

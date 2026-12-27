@@ -4,9 +4,12 @@
     "action": "Acción",
     "package": "Paquete",
     "animation": "Animación",
+    "startFrame": "Fotograma inicial",
+    "endFrame": "Fotograma final",
     "skill": "Habilidad",
     "staminaCost": "Coste de aguante",
     "staminaUse": "Uso de aguante",
+    "guard": "Guardia",
     "transitions": "Transiciones"
   },
   "meta": {
@@ -19,6 +22,15 @@
     "3": "Detener",
     "4": "Reinicio",
     "5": "Ninguno"
+  },
+  "guard": {
+    "1": "Inamovible",
+    "2": "Guardia frontal",
+    "3": "Guardia con giro",
+    "4": "Invencible",
+    "5": "Inmune al daño",
+    "6": "Superguardia",
+    "7": "Sin aggro de monstruos"
   },
   "conditions": {
     "questState": "Misión {quest} estado {operator} {value}",

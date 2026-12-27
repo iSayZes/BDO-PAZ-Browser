@@ -4,9 +4,12 @@
     "action": "Action",
     "package": "Paquet",
     "animation": "Animation",
+    "startFrame": "Image de début",
+    "endFrame": "Image de fin",
     "skill": "Compétence",
     "staminaCost": "Coût d'endurance",
     "staminaUse": "Usage de l'endurance",
+    "guard": "Garde",
     "transitions": "Transitions"
   },
   "meta": {
@@ -19,6 +22,15 @@
     "3": "Arrêt",
     "4": "Réinitialisation",
     "5": "Aucun"
+  },
+  "guard": {
+    "1": "Super armure",
+    "2": "Garde Avant",
+    "3": "Garde avec rotation",
+    "4": "Invincible",
+    "5": "Immunisé aux dégâts",
+    "6": "Super garde",
+    "7": "Sans aggro des monstres"
   },
   "conditions": {
     "questState": "Quête {quest} état {operator} {value}",

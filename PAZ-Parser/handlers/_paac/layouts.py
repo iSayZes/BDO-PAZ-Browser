@@ -1,4 +1,4 @@
-"""The 27 action chart layouts of docs/file-formats/other/actionchart_paac.md, newest first.
+"""The 39 action chart layouts of docs/file-formats/other/actionchart_paac.md, newest first.
 
 The differences are data here, so one walk reads them all. Each layout is the
 next newer one with its changes, so an older layout is one more `replace()`.
@@ -9,8 +9,10 @@ parser takes the first layout that reads the file to its end.
 
 from __future__ import annotations
 
+import struct
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
+from enum import Enum
 
 from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange
@@ -18,8 +20,22 @@ from . import element_parameters as parameters
 from . import event_types as types
 from .element_parameters import ParameterTable
 
-# The three item lists of a Layout 24 to 27 Element: float, integer and float items.
-_ITEM_SIZES = (9, 17, 9)
+
+class ItemList(Enum):
+    """One list after an element's records: its field, the field of an item's value and the item's `struct` format.
+
+    An item is a u8 value with the first and last clip frame it holds for.
+    """
+
+    UNKNOWN_FIRST = ("unknown_first_items", "unknown_00", "<Bff")
+    GUARD = ("guard_items", "guard_type", "<Bqq")
+    GUARD_FLOAT = ("guard_items", "guard_type", "<Bff")
+    UNKNOWN_THIRD = ("unknown_third_items", "unknown_00", "<Bff")
+
+    def __init__(self, field: str, value_field: str, item_format: str) -> None:
+        self.field = field
+        self.value_field = value_field
+        self.item = struct.Struct(item_format)
 
 
 @dataclass(frozen=True)
@@ -31,7 +47,7 @@ class ChartLayout:
     # Slot Entry count, and the size of each of a Slot's two byte arrays.
     slot_count: int
     hit_part_size: int
-    # u16, then three u8 (up to Layout 24) or two u8 (Layouts 25 to 27), then a u32.
+    # u16, then three u8 (up to Layout 33) or two u8 (Layouts 34 to 39), then a u32.
     package_header_u8_count: int
     event_types: Mapping[int, str]
     # Between an Element's names and its records: a u32, then up to two strings.
@@ -39,23 +55,26 @@ class ChartLayout:
     element_string_count: int
     # A u32 after the Condition Set of each Element Record.
     record_set_u32: bool
-    # Item sizes of the u32-counted lists after an element's records. None before Layout 24.
-    element_item_sizes: tuple[int, ...]
-    # The Element Parameters shapes of the layout's clients.
+    # The lists after an element's records. None before Layout 27.
+    element_items: tuple[ItemList, ...]
+    # The Element Parameters shapes of the layout's clients, and of the older charts
+    # whose few events also fit it.
     parameters: tuple[ParameterTable, ...]
-    # Element Link: 19 bytes (up to Layout 24) or 18 (Layouts 25 to 27).
+    # Element Link: 19 bytes (up to Layout 33) or 18 (Layouts 34 to 39).
     element_link_size: int
     # Action Row A ends with a u32.
     action_row_a_u32: bool = True
     # A Frame Event's base. The last byte counts its Condition Sets.
     event_base_size: int = 7
-    # Break on Element Parameters of a shape not listed. Up to Layout 22 the size picks the layout.
+    # u32 counts before the item lists. Layout 27 has a u16.
+    has_wide_item_counts: bool = True
+    # Break on Element Parameters of a shape not listed. Only the live layout reads other sizes, as hex.
     is_parameter_shape_fixed: bool = False
     clients: tuple[ClientRange, ...] = ()
 
 
-LAYOUT_27 = ChartLayout(
-    number=27,
+LAYOUT_39 = ChartLayout(
+    number=39,
     group_strings=True,
     animation_event_size=36,
     slot_count=42,
@@ -65,46 +84,100 @@ LAYOUT_27 = ChartLayout(
     element_u32_34=False,
     element_string_count=1,
     record_set_u32=False,
-    element_item_sizes=_ITEM_SIZES,
-    parameters=(parameters.PARAMETERS_LIVE,),
+    element_items=(ItemList.UNKNOWN_FIRST, ItemList.GUARD, ItemList.UNKNOWN_THIRD),
+    parameters=(parameters.PARAMETERS_LIVE, parameters.PARAMETERS_3258, parameters.PARAMETERS_2919),
     element_link_size=18,
     clients=(ClientRange(WIDE_KEY_CLIENT),),
 )
 
 # u16 character keys in the Order events.
+LAYOUT_38 = replace(
+    LAYOUT_39,
+    number=38,
+    is_parameter_shape_fixed=True,
+    event_types=types.TYPES_3537,
+    clients=(ClientRange(3454, LAST_NARROW_KEY_CLIENT),),
+)
+
+# The Attack Catch reader of client 1784.
+LAYOUT_37 = replace(LAYOUT_38, number=37, event_types=types.TYPES_3444, clients=(ClientRange(3387, 3444),))
+
+# The sound event readers of client 1784.
+LAYOUT_36 = replace(LAYOUT_37, number=36, event_types=types.TYPES_3258, clients=(ClientRange(3169, 3381),))
+
+# The Effect and Effect Ground readers of client 1784.
+LAYOUT_35 = replace(LAYOUT_36, number=35, event_types=types.TYPES_3158, clients=(ClientRange(3133, 3158),))
+
+# The StartCasting reader of client 1784.
+LAYOUT_34 = replace(LAYOUT_35, number=34, event_types=types.TYPES_2919, clients=(ClientRange(2932, 3125),))
+
+# Three u8 in the package header and a 19-byte Element Link.
+LAYOUT_33 = replace(
+    LAYOUT_34, number=33, package_header_u8_count=3, element_link_size=19, clients=(ClientRange(2834, 2923),)
+)
+
+# The Attack Bounds reader of client 1784.
+LAYOUT_32 = replace(LAYOUT_33, number=32, event_types=types.TYPES_2825, clients=(ClientRange(2703, 2825),))
+
+# The Model Animation reader of client 1784.
+LAYOUT_31 = replace(LAYOUT_32, number=31, event_types=types.TYPES_2695, clients=(ClientRange(2629, 2695),))
+
+# No group strings.
+LAYOUT_30 = replace(LAYOUT_31, number=30, group_strings=False, clients=(ClientRange(2612, 2619),))
+
+# f32 frames in the guard list.
+LAYOUT_29 = replace(
+    LAYOUT_30,
+    number=29,
+    element_items=(ItemList.UNKNOWN_FIRST, ItemList.GUARD_FLOAT, ItemList.UNKNOWN_THIRD),
+    parameters=(parameters.PARAMETERS_2919, parameters.PARAMETERS_2513),
+    clients=(ClientRange(2513, 2606),),
+)
+
+# The guard type is a parameter byte.
+LAYOUT_28 = replace(
+    LAYOUT_29,
+    number=28,
+    element_items=(ItemList.UNKNOWN_FIRST, ItemList.UNKNOWN_THIRD),
+    parameters=(parameters.PARAMETERS_2510,),
+    clients=(ClientRange(2507, 2510),),
+)
+
+# One item list, with a u16 count.
+LAYOUT_27 = replace(
+    LAYOUT_28,
+    number=27,
+    element_items=(ItemList.UNKNOWN_FIRST,),
+    has_wide_item_counts=False,
+    clients=(ClientRange(2492, 2503),),
+)
+
+# No item list.
 LAYOUT_26 = replace(
-    LAYOUT_27, number=26, event_types=types.TYPES_3537, clients=(ClientRange(3454, LAST_NARROW_KEY_CLIENT),)
+    LAYOUT_27,
+    number=26,
+    element_items=(),
+    parameters=(parameters.PARAMETERS_2372,),
+    clients=(ClientRange(2407, 2487),),
 )
 
-# The Attack Catch and sound event readers of client 1784, and one parameter byte less.
-LAYOUT_25 = replace(
-    LAYOUT_26,
-    number=25,
-    event_types=types.TYPES_3258,
-    parameters=(parameters.PARAMETERS_3258,),
-    clients=(ClientRange(3169, 3381),),
-)
+# A 0xB4 event without fields.
+LAYOUT_25 = replace(LAYOUT_26, number=25, event_types=types.TYPES_2401, clients=(ClientRange(2378, 2401),))
 
-# Three u8 in the package header, a 19-byte Element Link and the 1784 Effect,
-# Effect Ground and StartCasting readers.
+# 32 slots.
 LAYOUT_24 = replace(
     LAYOUT_25,
     number=24,
-    package_header_u8_count=3,
-    event_types=types.TYPES_2919,
-    parameters=(parameters.PARAMETERS_2919,),
-    element_link_size=19,
-    clients=(ClientRange(2834, 2923),),
+    slot_count=32,
+    parameters=(parameters.PARAMETERS_2372, parameters.PARAMETERS_2335),
+    clients=(ClientRange(2372, 2372),),
 )
 
-# No group strings, 32 slots, no element items and the 1784 readers of most events.
+# The Set Battle FX reader of client 1784.
 LAYOUT_23 = replace(
     LAYOUT_24,
     number=23,
-    group_strings=False,
-    slot_count=32,
     event_types=types.TYPES_1985,
-    element_item_sizes=(),
     parameters=(parameters.PARAMETERS_2335,),
     clients=(ClientRange(1991, 2358),),
 )
@@ -115,7 +188,6 @@ LAYOUT_22 = replace(
     number=22,
     animation_event_size=28,
     hit_part_size=25,
-    is_parameter_shape_fixed=True,
     clients=(ClientRange(1985, 1985),),
 )
 
@@ -252,7 +324,9 @@ LAYOUT_1 = replace(LAYOUT_2, number=1, event_types=types.TYPES_1036, clients=(Cl
 
 # Newest first.
 LAYOUTS = (
-    LAYOUT_27, LAYOUT_26, LAYOUT_25, LAYOUT_24, LAYOUT_23, LAYOUT_22, LAYOUT_21, LAYOUT_20, LAYOUT_19,
-    LAYOUT_18, LAYOUT_17, LAYOUT_16, LAYOUT_15, LAYOUT_14, LAYOUT_13, LAYOUT_12, LAYOUT_11,
-    LAYOUT_10, LAYOUT_9, LAYOUT_8, LAYOUT_7, LAYOUT_6, LAYOUT_5, LAYOUT_4, LAYOUT_3, LAYOUT_2, LAYOUT_1,
+    LAYOUT_39, LAYOUT_38, LAYOUT_37, LAYOUT_36, LAYOUT_35, LAYOUT_34, LAYOUT_33, LAYOUT_32, LAYOUT_31,
+    LAYOUT_30, LAYOUT_29, LAYOUT_28, LAYOUT_27, LAYOUT_26, LAYOUT_25, LAYOUT_24, LAYOUT_23, LAYOUT_22,
+    LAYOUT_21, LAYOUT_20, LAYOUT_19, LAYOUT_18, LAYOUT_17, LAYOUT_16, LAYOUT_15, LAYOUT_14, LAYOUT_13,
+    LAYOUT_12, LAYOUT_11, LAYOUT_10, LAYOUT_9, LAYOUT_8, LAYOUT_7, LAYOUT_6, LAYOUT_5, LAYOUT_4,
+    LAYOUT_3, LAYOUT_2, LAYOUT_1,
 )

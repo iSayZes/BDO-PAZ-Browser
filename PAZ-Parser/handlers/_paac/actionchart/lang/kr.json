@@ -4,9 +4,12 @@
     "action": "동작",
     "package": "패키지",
     "animation": "애니메이션",
+    "startFrame": "시작 프레임",
+    "endFrame": "종료 프레임",
     "skill": "기술",
     "staminaCost": "지구력 소모량",
     "staminaUse": "지구력 소모 방식",
+    "guard": "가드",
     "transitions": "전환"
   },
   "meta": {
@@ -19,6 +22,15 @@
     "3": "정지",
     "4": "초기화",
     "5": "없음"
+  },
+  "guard": {
+    "1": "슈퍼아머",
+    "2": "전방 가드",
+    "3": "회전 가드",
+    "4": "무적",
+    "5": "피해 면역",
+    "6": "슈퍼 가드",
+    "7": "몬스터 어그로 없음"
   },
   "conditions": {
     "questState": "의뢰 {quest} 상태 {operator} {value}",

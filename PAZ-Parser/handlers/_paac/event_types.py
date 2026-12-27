@@ -48,7 +48,7 @@ _NEW_TYPES: Mapping[int, str] = {
     0xB7: "base",
 }
 
-# Layout 27 (client 3561 and later): the 1784 kinds with ten changed readers, and
+# Layout 39 (client 3561 and later): the 1784 kinds with ten changed readers, and
 # the types after 0xAB. 0x34 is Sound External.
 TYPES_LIVE: Mapping[int, str] = {
     **TYPES_1784,
@@ -65,34 +65,43 @@ TYPES_LIVE: Mapping[int, str] = {
     **_NEW_TYPES,
 }
 
-# Layout 26 (clients 3454 to 3537): Layout 27's kinds with u16 character keys in the Order readers.
+# Layout 38 (clients 3454 to 3537): u16 character keys in the Order readers.
 TYPES_3537: Mapping[int, str] = {
     **TYPES_LIVE,
     **{kind: "order_narrow" for kind in range(0x14, 0x17)},
 }
 
-# Layout 25 (clients 3169 to 3381): Layout 26's kinds with the 1784 Attack Catch and sound readers.
+# Layout 37 (clients 3387 to 3444): the 1784 Attack Catch reader.
+TYPES_3444: Mapping[int, str] = {**TYPES_3537, 0x04: "attack_catch_1784"}
+
+# Layout 36 (clients 3169 to 3381): the 1784 sound readers.
 TYPES_3258: Mapping[int, str] = {
-    **TYPES_3537,
-    0x04: "attack_catch_1784",
+    **TYPES_3444,
     **{kind: "data" for kind in range(0x31, 0x42) if kind != 0x34},
 }
 
-# Layout 24 (clients 2834 to 2923): Layout 25's kinds with the 1784 Effect, Effect Ground and StartCasting readers.
-TYPES_2919: Mapping[int, str] = {
-    **TYPES_3258,
-    0x06: "effect_1784",
-    0x07: "effect_ground_1784",
-    0x6C: "value",
-}
+# Layout 35 (clients 3133 to 3158): the 1784 Effect and Effect Ground readers.
+TYPES_3158: Mapping[int, str] = {**TYPES_3258, 0x06: "effect_1784", 0x07: "effect_ground_1784"}
+
+# Layouts 33 and 34 (clients 2834 to 3125): the 1784 StartCasting reader.
+TYPES_2919: Mapping[int, str] = {**TYPES_3158, 0x6C: "value"}
+
+# Layout 32 (clients 2703 to 2825): the 1784 Attack Bounds reader.
+TYPES_2825: Mapping[int, str] = {**TYPES_2919, 0x86: "data"}
+
+# Layouts 26 to 31 (clients 2407 to 2695): the 1784 Model Animation reader.
+TYPES_2695: Mapping[int, str] = {**TYPES_2825, 0x8C: "model_animation_1784"}
+
+# Layouts 24 and 25 (clients 2372 to 2401): 0xB4 without fields.
+TYPES_2401: Mapping[int, str] = {**TYPES_2695, 0xB4: "base"}
 
 # Layouts 18 to 20 (clients 1754 to 1933): the 1784 kinds and the types after 0xAB, seen from client 1790 on.
 TYPES_1790: Mapping[int, str] = {**TYPES_1784, **_NEW_TYPES}
 
-# Layout 21 (clients 1937 to 1980): the Order readers of Layout 26.
+# Layout 21 (clients 1937 to 1980): the Order readers of Layout 38.
 TYPES_1937: Mapping[int, str] = {**TYPES_1790, **{kind: "order_narrow" for kind in range(0x14, 0x17)}}
 
-# Layouts 22 and 23 (clients 1985 to 2358): the Sound Kill reader of Layout 26.
+# Layouts 22 and 23 (clients 1985 to 2358): the Sound Kill reader of Layout 38.
 TYPES_1985: Mapping[int, str] = {**TYPES_1937, 0x30: "sound_kill"}
 
 # Layouts 16 and 17 (clients 1565 to 1749): a CallLuaEvent with one u32 less.

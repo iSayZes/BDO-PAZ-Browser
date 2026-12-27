@@ -3,7 +3,7 @@
 Offsets are the doc's Action Data, Element Link and Element Parameters
 (docs/file-formats/other/actionchart_paac.md). The Action Data is the same in
 every layout and the Element Link differs only in its size (19 bytes up to
-Layout 24, 18 in Layouts 25 to 27). `element_parameters.py` has the size and the
+Layout 33, 18 in Layouts 34 to 39). `element_parameters.py` has the size and the
 named fields of the parameters per layout.
 """
 
@@ -20,8 +20,9 @@ ACTION_DATA_SIZE = 16
 _ACTION_DATA = struct.Struct("<fffI")
 # element_index, unknown_04, weapon_type, element_group_key; the bytes after them are unknown.
 _ELEMENT_LINK = struct.Struct("<IIII")
-# Parameters whose 0 means "none".
-_ZERO_IS_NONE = frozenset({"skill_no", "apply_sp"})
+# Parameters with a value that means "none": no skill, no stamina cost, a clip that plays to its end.
+_NONE_VALUES = {"skill_no": 0, "apply_sp": 0, "end_frame": -1}
+_PERCENT = 100
 
 
 def action_data_fields(first_data: bytes) -> dict:
@@ -43,11 +44,13 @@ def element_link_fields(second_data: bytes, link_size: int) -> dict:
 def element_parameter_fields(parameters: bytes, tables: Sequence[ParameterTable]) -> dict:
     """The named Element Parameters of the table that fits the block; empty when none of `tables` does.
 
-    A `skill_no` or `apply_sp` of 0 (no skill, no stamina cost) is None, so
-    those cells sort last.
+    A value that means "none" is None, so its cell sorts last. A percentage is
+    given as its factor.
     """
     table = next((table for table in tables if table.fits(parameters)), None)
     if table is None:
         return {}
     fields = {name: struct.unpack_from(f"<{kind}", parameters, offset)[0] for name, kind, offset in table.fields}
-    return {name: None if name in _ZERO_IS_NONE and not value else value for name, value in fields.items()}
+    factors = {name: fields[name] / _PERCENT for name in table.percent_fields}
+    nones = {name: None for name, none_value in _NONE_VALUES.items() if fields[name] == none_value}
+    return {**fields, **factors, **nones}

@@ -12,12 +12,10 @@ from dataclasses import dataclass
 
 from .element_fields import action_data_fields, element_link_fields, element_parameter_fields
 from .events import skip_condition_set
-from .layouts import ChartLayout
+from .layouts import ChartLayout, ItemList
 from .reader import ChartReader
 
 _STRINGS_AFTER_ANIMATION = 11
-# The item lists of a Layout 24 to 27 Element, in file order; their sizes are the layout's.
-_ITEM_LISTS = ("unknown_first_items", "unknown_items", "unknown_third_items")
 _PACKAGE_TAIL = 60
 _PACKAGE_NAMES = 10
 
@@ -57,9 +55,11 @@ def _element_record(reader: ChartReader, layout: ChartLayout) -> dict:
     return record
 
 
-def _items(reader: ChartReader, size: int) -> list[str]:
-    """A u32 count, then that many items of `size` bytes, as hex."""
-    return [reader.raw(size).hex() for _ in range(reader.short_count())]
+def _items(reader: ChartReader, layout: ChartLayout, items: ItemList) -> list[dict]:
+    """A count, then that many items of the list."""
+    count = reader.short_count() if layout.has_wide_item_counts else reader.u16()
+    rows = [items.item.unpack(reader.raw(items.item.size)) for _ in range(count)]
+    return [{items.value_field: value, "start_frame": start, "end_frame": end} for value, start, end in rows]
 
 
 def _element_values_34(reader: ChartReader, layout: ChartLayout) -> dict:
@@ -82,8 +82,8 @@ def read_element(reader: ChartReader, layout: ChartLayout) -> dict:
     }
     element.update(_element_values_34(reader, layout))
     element["records"] = [_element_record(reader, layout) for _ in range(reader.count())]
-    for name, size in zip(_ITEM_LISTS, layout.element_item_sizes):
-        element[name] = _items(reader, size)
+    for items in layout.element_items:
+        element[items.field] = _items(reader, layout, items)
     start = reader.pos
     parameters = reader.block()
     if layout.is_parameter_shape_fixed and not any(table.fits(parameters) for table in layout.parameters):

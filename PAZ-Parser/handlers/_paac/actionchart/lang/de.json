@@ -4,9 +4,12 @@
     "action": "Aktion",
     "package": "Paket",
     "animation": "Animation",
+    "startFrame": "Startframe",
+    "endFrame": "Endframe",
     "skill": "Talent",
     "staminaCost": "Ausdauerverbrauch",
     "staminaUse": "Ausdauernutzung",
+    "guard": "Schutz",
     "transitions": "Übergänge"
   },
   "meta": {
@@ -19,6 +22,15 @@
     "3": "Stopp",
     "4": "Zurücksetzen",
     "5": "Keine"
+  },
+  "guard": {
+    "1": "Super-Rüstung",
+    "2": "Vorwärtsabwehr",
+    "3": "Abwehr mit Drehung",
+    "4": "Unverwundbar",
+    "5": "Schadensimmun",
+    "6": "Super-Abwehr",
+    "7": "Keine Monster-Aggro"
   },
   "conditions": {
     "questState": "Quest {quest} Status {operator} {value}",

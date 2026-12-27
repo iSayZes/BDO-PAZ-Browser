@@ -66,7 +66,7 @@ FAMILYJOB_CASE = HandlerCase(
     loc_fields=[],
     internal_path="character/binaryactionchart/creature/familyjob/familyjob_pew_normal.paac",
     tests=[
-        SchemaTest(required_keys=[*_REQUIRED, "records", "unknown_items", "unknown_parameters"]),
+        SchemaTest(required_keys=[*_REQUIRED, "records", "guard_items", "unknown_parameters"]),
         TargetTest(col="action_name", value="WALK", expected={"package_path": "creature/familyjob/familyjob_pew_normal"}),
     ],
 )

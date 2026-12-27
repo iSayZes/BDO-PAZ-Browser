@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from _paac.layouts import LAYOUT_18, LAYOUT_27, ChartLayout
+from _paac.layouts import LAYOUT_18, LAYOUT_39, ChartLayout
 from _paac.parser import SHARED_TABLES_NAME, parse_shared_tables
 from _paac.records import shared_element_records
 from tests.framework import HandlerCase, HandlerResult, SchemaTest, case_id, run_case
@@ -45,7 +45,7 @@ def test_every_element_has_an_action_name(result: HandlerResult) -> None:
 _STRINGS = ["", "WAIT", "Ani_Wait"]
 _EMPTY, _WAIT, _ANI_WAIT = range(len(_STRINGS))
 _GROUP_KEY = 0x1234ABCD
-_LAYOUTS = pytest.mark.parametrize("layout", [LAYOUT_27, LAYOUT_18], ids=lambda layout: f"layout{layout.number}")
+_LAYOUTS = pytest.mark.parametrize("layout", [LAYOUT_39, LAYOUT_18], ids=lambda layout: f"layout{layout.number}")
 
 
 def _element(layout: ChartLayout) -> bytes:
@@ -53,7 +53,7 @@ def _element(layout: ChartLayout) -> bytes:
     names = struct.pack("<13I", _WAIT, _ANI_WAIT, *(_EMPTY,) * 11)
     middle = struct.pack("<I", 0) if layout.element_u32_34 else b""
     middle += struct.pack("<I", _EMPTY) * layout.element_string_count
-    middle += struct.pack("<Q", 0) + bytes(4 * len(layout.element_item_sizes))  # no records, every item list empty
+    middle += struct.pack("<Q", 0) + bytes((4 if layout.has_wide_item_counts else 2) * len(layout.element_items))  # no records, every item list empty
     size = layout.parameters[0].size
     return names + middle + struct.pack("<Q", size) + bytes(size)
 

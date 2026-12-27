@@ -348,7 +348,7 @@ EFFECT_LINES: dict[int, tuple[EffectLine, ...]] = {
     # Damage, or healing on siege buildings, in shares of max HP: the Korean
     # names read `피격자 총 HP 3% 피해` ("3% of the target's total HP as
     # damage") for -30000. param_1 is 2 on all, the max HP base in the
-    # client 519 private server's HPAddPercentageEffect.
+    # version 519 server emulator's HPAddPercentageEffect.
     70: (
         EffectLine(
             "HP",
@@ -384,8 +384,8 @@ EFFECT_LINES: dict[int, tuple[EffectLine, ...]] = {
     89: kinds(1, "{kind} EXP", _BREATH_STRENGTH_HEALTH, 2),
     # Garden crop growth, named as the skills that apply it read (`Crop
     # Growth Buff: Temperature 15`). The temperature skills 5, 10 and 15
-    # store 50000, 100000 and 150000, and the client 519 private server caps
-    # a garden's fertilizer at 1000000, so every kind is per million.
+    # store 50000, 100000 and 150000, and the version 519 server emulator
+    # caps a garden's fertilizer at 1000000, so every kind is per million.
     # param_1 is 1000 on all.
     83: kinds(2, "Crop Growth: {kind}", _CROP_GROWTH, 3, PERCENT),
     90: (EffectLine("Death Penalty Resistance", 1, PERCENT),),

@@ -2,8 +2,8 @@
 
 `personalmonsteretc.bss` is one value set; its doc is
 `docs/file-formats/bss/personalmonsteretc_bss.md`. The field names follow the
-`PersonalMonsterOption_Table` sheet of a private server's `DataSheets.bexcel`
-on client 1784. `personalmonster.dbss` and `personalmonsterposition.dbss`
+`PersonalMonsterOption_Table` sheet of the version 1784 server
+datasheets. `personalmonster.dbss` and `personalmonsterposition.dbss`
 have offset files and are not value tables.
 """
 

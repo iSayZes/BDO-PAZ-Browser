@@ -1,7 +1,7 @@
 """Layouts of the server option tables that fit the PABR value tables.
 
 Each file's doc is `docs/file-formats/bss/<stem>_bss.md`. The field names follow
-the sheets of a private server's `DataSheets.bexcel` on client 1784
+the sheets of the version 1784 server datasheets
 (`WorldMarketVariedPrice`, `WorldMarketVariedTradeCount`,
 `DynamicBSSOption_Table`, `LightUserBonus_Table`, `FamilyPointStat`,
 `Water_Table` and `Underground_Table`), and the 2016

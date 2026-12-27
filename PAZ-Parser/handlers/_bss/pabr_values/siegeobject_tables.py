@@ -31,7 +31,7 @@ _POSITION: tuple[ValueField, ...] = (
 )
 
 # The SiegeAngerPoint values stored once after the skill rows, in the order
-# the client 1784 server dump checks them (siegeangerskill_bss.md, Field Names).
+# the version 1784 server code checks them (siegeangerskill_bss.md, Field Names).
 _ANGER_POINT: tuple[ValueField, ...] = (
     ValueField("anger_point_per_death", "I", "angerPointPerDeath"),
     ValueField("max_anger_point", "I", "maxAngerPoint"),

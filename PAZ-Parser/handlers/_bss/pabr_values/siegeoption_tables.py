@@ -3,7 +3,7 @@
 Mercenary costs, siege object limits, territory policy points, the nation
 siege and the guild team battle. Each layout's `clients` ends before the live
 client. The doc of each file is `docs/file-formats/bss/<stem>_bss.md`. The
-field names follow a private server's sheets on client 1784.
+field names follow the version 1784 server datasheets.
 """
 
 from __future__ import annotations

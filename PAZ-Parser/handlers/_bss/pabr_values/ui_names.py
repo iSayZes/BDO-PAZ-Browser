@@ -11,8 +11,8 @@ from _common.string_hash import ascii_key_hash
 # eQuizAnswerType in value order without the prefix
 # (panel_event_quizgm_all.luac, client 3482): None, OX_O, OX_X.
 QUIZ_ANSWER_TYPES: tuple[str, ...] = ("None", "O", "X")
-# The `ActionName` values of the Social_Quiz sheet of a private server on
-# client 1784; on client 3482 every quiz action hash is the hash of one of
+# The `ActionName` values of the Social_Quiz sheet of the version 1784
+# server datasheets; on client 3482 every quiz action hash is the hash of one of
 # them (quizactionstaticstatus_bss.md, Field Names).
 QUIZ_ACTION_NAMES: tuple[str, ...] = (
     "SOCIAL_PutUP_R_Start",

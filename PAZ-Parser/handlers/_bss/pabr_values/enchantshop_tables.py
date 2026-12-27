@@ -4,8 +4,8 @@ Each file's doc is `docs/file-formats/bss/<stem>_bss.md`
 (`cashproductcategorytagorder_dbss.md` for the one `.dbss`). The names of
 `enchant_blackstonestack.bss` and `mansionrentaldiscount.bss` follow the
 `Enchant_BlackStoneStack`, `MantionRental_Percent` and
-`MantionReturn_Percent` sheets of a private server's `DataSheets.bexcel` on
-client 1784, `max_reset` of `pearlusedchallengegroup.bss` its
+`MantionReturn_Percent` sheets of the version 1784 server
+datasheets, `max_reset` of `pearlusedchallengegroup.bss` its
 `PearlPayback_Group` sheet. The other names of that file and those of
 `reforgestonestaticstatusmanager.bss` and `drawitemstaticstatus.bss` follow
 the getters of the client Lua. `cashproductcategorytagorder.dbss` has neither

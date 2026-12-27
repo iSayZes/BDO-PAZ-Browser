@@ -13,7 +13,7 @@ from .fields import CHARACTER_KEY, ITEM_ID, MAP_COLORS, with_narrow_keys
 from .layout import RowCount, ValueField, ValueTable, fields_through, without_fields
 
 
-# The IslandExplore_Option columns of a private server on client 1784
+# The IslandExplore_Option columns of the version 1784 server datasheets
 # (greatseaoption_bss.md, Field Names), in the field order of Layout 5.
 _GREAT_SEA_OPTION_FIELDS: tuple[ValueField, ...] = (
     ValueField("food_consume", "I", "foodConsume"),

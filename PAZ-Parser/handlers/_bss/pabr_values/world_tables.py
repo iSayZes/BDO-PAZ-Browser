@@ -3,8 +3,8 @@
 Each file's doc is `docs/file-formats/bss/<stem>_bss.md`. The field names of
 `bloodaltar.bss`, `treasureinfostaicstatusmanager.bss` and
 `magnuseasyteleport.bss` follow the getters of the client Lua, those of
-`bdobatchsummonmonsterss.bss` and `reusegroup.bss` a private server's
-sheets on client 1784.
+`bdobatchsummonmonsterss.bss` and `reusegroup.bss` the version 1784
+server datasheets.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ def _rewards(name: str, column: str) -> ValueField:
     return ValueField(name, _REWARD_ENTRY, column, display=reward_entry_text, is_counted_list=True)
 
 
-# The BatchSummonMonsterStaticStatus members of a private server on client 1784.
+# The BatchSummonMonsterStaticStatus members of the version 1784 server code.
 _BATCH_SUMMON_FIELDS: tuple[ValueField, ...] = (
     ValueField("summon_key", "I", "summonKey"),
     ValueField(

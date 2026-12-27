@@ -16,7 +16,7 @@ _FLOAT_DIGITS = 6
 # The instance field key of an unset option.
 _NO_FIELD = 0xFFFF
 # The action names of the `BattleLoyaleOption_Table` and `CrewBattleFieldOption`
-# sheets of a private server on client 1784; the hashes the files store are the
+# sheets of the version 1784 server datasheets; the hashes the files store are the
 # hashes of these names (shadowarenagameoption_bss.md, crewmatchoption_bss.md).
 _ACTION_NAMES: tuple[str, ...] = ("WAIT_2", "DIE_JUMP", "SOCIAL_Cheer", "SOCIAL_CRY")
 _ACTIONS = MappingProxyType({ascii_key_hash(name): name for name in _ACTION_NAMES})

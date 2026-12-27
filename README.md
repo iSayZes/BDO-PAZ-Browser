@@ -187,8 +187,9 @@ handlers folder for one process.
 
 Releases: `.github/workflows/release.yml` runs on every push to `main`.
 `.github/scripts/release_plan.py` publishes an exe release when the app core
-changed since the last `v<date>` tag; a change under `PAZ-Parser/handlers`
-alone makes none. `.github/scripts/handler_pack.py` compares the handlers with
+changed since the last `v<date>` tag. A change under `PAZ-Parser/handlers`
+alone makes none, nor does one to the wiki and doc check code
+(`PAZ-Parser/wiki`, `PAZ-Parser/format_docs`). `.github/scripts/handler_pack.py` compares the handlers with
 the `handlers-latest` manifest and, when they differ, uploads a new one there.
 
 ## Usage

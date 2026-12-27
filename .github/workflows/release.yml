@@ -7,7 +7,7 @@ name: Release
 # - handler_pack.py: the handler files differ from the handlers-latest
 #   manifest -> upload the new manifest.json there; exes download the
 #   changed files from raw.githubusercontent.com.
-# Only docs, tests or CI -> nothing.
+# Only docs, the wiki, tests or CI -> nothing.
 on:
   push:
     branches: [main]

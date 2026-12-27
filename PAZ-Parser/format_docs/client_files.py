@@ -26,7 +26,10 @@ _NUMBERED_KEY = "x_y"
 
 @dataclass(frozen=True)
 class DocBytes:
-    """The bytes of a doc's files on one client, every instance of every field counted."""
+    """The bytes of a doc's files on one client, every instance of every field counted.
+
+    Files that fit no layout of the doc have no known bytes.
+    """
 
     known: int
     unknown: int

@@ -54,9 +54,11 @@ var PazClients = (function () {
     var codes = results[f.page];
     if (!codes) return null;
     var code = codes[selected], state = stateOf(code);
-    var size = state === "reads" ? CLIENTS.docs[f.page].sizes[code] : null;
     // The client's own bytes, else those of the newest client the layout fits.
     var own = bytes[f.page][selected];
+    var size = state === "reads" ? CLIENTS.docs[f.page].sizes[code] : null;
+    // Files no layout reads are unknown from the first byte to the last.
+    if (state === "nolayout" && own) size = [own[0], own[1], AXIS[selected], true];
     return {
       state: state,
       layout: state === "reads" ? code : null,

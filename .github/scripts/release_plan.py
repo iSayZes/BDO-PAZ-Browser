@@ -8,7 +8,8 @@ and publishes when `release` is true.
 
 Releases are tags `v<date version>` (`v2026.10.07`, `v2026.10.07.2` for a
 second that day). A change under `PAZ-Parser/handlers` alone makes no exe
-release: it reaches the exe as a handler pack (`handler_pack.py`). The notes
+release: it reaches the exe as a handler pack (`handler_pack.py`). Neither does
+the code of the docs wiki and the doc check. The notes
 list the commit subjects since the last release that touch the app, handlers
 included (merge commits and tests left out), grouped by
 Conventional Commit type; docs, test, ci, chore, style and build commits are
@@ -32,7 +33,8 @@ sys.path.insert(0, str(ROOT / "PAZ-Parser"))
 
 from app_version import parse_version  # noqa: E402
 
-# What ships in the exe; the release notes list commits touching these.
+# What ships in the exe; the release notes list commits touching these. Only
+# build_wiki.py and check_docs.py import wiki/ and format_docs/.
 APP_PATHS = (
     "PAZ-Parser",
     "browser.py",
@@ -41,6 +43,8 @@ APP_PATHS = (
     ":(exclude)PAZ-Parser/tests",
     ":(exclude)PAZ-Parser/bench",
     ":(exclude)PAZ-Parser/conftest.py",
+    ":(exclude)PAZ-Parser/wiki",
+    ":(exclude)PAZ-Parser/format_docs",
     ":(exclude)PAZ-Parser/requirements-dev.txt",
     ":(exclude,glob)PAZ-Parser/**/test_*.py",
 )

@@ -7,7 +7,8 @@ layout's bytes from the newest client it fits, so each layout carries that
 client with its known and unknown bytes. Those bytes can miss an unknown field
 whose list is empty on that client, so each layout also says whether it has one.
 docs/client-files.json adds each client's own bytes and how many of its tables
-have a doc; a client it does not hold falls back to the layout's bytes.
+have a doc; a client it does not hold falls back to the layout's bytes. Files
+that fit no layout have their bytes there only, all of them unknown.
 """
 from __future__ import annotations
 

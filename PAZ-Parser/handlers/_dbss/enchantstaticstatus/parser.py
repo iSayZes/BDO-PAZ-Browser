@@ -31,7 +31,8 @@ _LEVEL_SHIFT = 24
 _ENCHANT_KEY_MASK = 0x00FFFFFF
 
 # +0x00 to +0x42: key, level, material and count, perfect enhancement count,
-# black_count_for_item_market, unknown_21, success rate, the two failure rates,
+# black_count_for_item_market, its total over the levels (always 0, the server
+# fills it in), success rate, the two failure rates,
 # durability, durability lost on failure, recover_max_endurance,
 # do_not_cron_key, durability lost by a perfect enhancement, max HP.
 _HEADER = struct.Struct("<IBIQQQ8xIIIHHHBHf")
@@ -72,7 +73,7 @@ _RESERVATION_RATES = struct.Struct(f"{len(_EMPTY_RESERVATION_RATES)}s")
 _LATE_FIELDS = struct.Struct("<BBfBIqHq3fi4x")
 # varied_cannon_cool_time, _accuracy, _max_length and _max_angle.
 _CANNON = struct.Struct("<4i")
-_UNKNOWN_OLD_30_SIZE = 4
+_DAMAGE_RATE_SIZE = 4
 # The flags at the end of the block, in file order, and how each is stored.
 _FOOTER_CODES = {"is_cronable": "B", "is_guild_rental": "B", "need_perfect_enchant_stack": "I"}
 
@@ -94,8 +95,8 @@ class BlockLayout:
     number: int
     # Bytes from varied_recov_mp to varied_possessable_weight, 0 in every block.
     unknown_4e_size: int
-    # unknown_old_30, the u32 between the defense values and the reservation rates.
-    has_unknown_old_30: bool
+    # damage_rate, the u32 between the defense values and the reservation rates.
+    has_damage_rate: bool
     aid_items: AidItems
     # The last fields of the block, keys of _FOOTER_CODES.
     footer: tuple[str, ...]
@@ -261,8 +262,8 @@ def _read_aids_and_footer(reader: RecordReader, layout: BlockLayout) -> dict:
 
 def _read_late_fields(reader: RecordReader, layout: BlockLayout, label: str) -> dict:
     """Everything from the defense values to the end of the block."""
-    if layout.has_unknown_old_30:
-        reader.skip(_UNKNOWN_OLD_30_SIZE)
+    if layout.has_damage_rate:
+        reader.skip(_DAMAGE_RATE_SIZE)
     if reader.unpack(_RESERVATION_RATES)[0] != _EMPTY_RESERVATION_RATES:
         raise ValueError(f"{label}: the reservation rates are not three -1 values")
     (life_main_type, life_sub_type, life_stat, group_level, new_perfect_item, new_perfect_count,

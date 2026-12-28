@@ -44,7 +44,7 @@ class StatBody:
     def read(self, reader: RecordReader) -> dict:
         """The fields of the body `reader` is at, None for a field this body does not have.
 
-        A field of three values is a list. Raises ValueError when the body runs past the record.
+        A field of several values is a list. Raises ValueError when the body runs past the record.
         """
         values = iter(reader.unpack(self.format))
         record: dict = dict.fromkeys(STAT_FIELDS)
@@ -71,8 +71,8 @@ def _stat_body(
         ("max_hp", "f", 1),
         ("max_mp", "i", 1),
         ("stun_gauge", "h", int(has_stun_gauge)),
-        ("sub_resource_point", "i", 1),
-        (None, "x", 16),
+        # One per sub resource kind.
+        ("sub_resource_point", "i", 5),
         ("hp_regen", "f", 1),
         ("mp_regen", "i", 1),
         ("ap_regen", "i", 1),

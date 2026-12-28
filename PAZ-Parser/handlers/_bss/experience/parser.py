@@ -1,13 +1,14 @@
 """`experience.bss`: character level rules per class type and level.
 
-    PABR | class_group* | zero run | string table | u32 string_table_start | u32 0
+    PABR | class_group* | empty groups | string table | u32 string_table_start | u32 0
     class_group = u32 level_count | level_count x level record
     level record = class_type, level, require_exp, two EXP limits | stat body | attack and defense stats
 
 There is no group count: the groups end at the first `level_count` of 0 or at
-the string table, and the bytes left before the string table are 0. The
+the string table. From client 2243 on, 50 groups with a `level_count` of 0
+(class types 51 to 100) come before the string table. The
 layouts differ in the size of the record head, in the stat body
-(`_common/stat_body.py`), in what follows it and in the zero run. Nothing in
+(`_common/stat_body.py`), in what follows it and in the empty groups. Nothing in
 the file names its layout, so it is read with the first layout, in client
 order, whose records hold their own class and level. The 236-byte records of
 Layouts 10 and 7 are told apart by `max_mp`, which is 1 on every record. Full
@@ -49,7 +50,8 @@ _DAMAGE_RATE_AND_DICE_SIZE = 48
 _PENETRATION_SIZE = 12
 _OLD_TAIL = ATTACK_SIZE + _DAMAGE_RATE_AND_DICE_SIZE
 _LONG_TAIL = _OLD_TAIL + _PENETRATION_SIZE
-_ZERO_RUN = 200
+# The groups of class types 51 to 100, empty from client 2243 on.
+_EMPTY_GROUPS = 50
 # `max_mp` of every level record.
 _MAX_MP = 1
 
@@ -63,8 +65,8 @@ class ExperienceLayout:
     body: StatBody
     # Bytes after the stat body.
     tail_size: int
-    # Zero bytes between the last group and the string table.
-    zero_run: int
+    # Groups with a level count of 0 between the last filled group and the string table.
+    empty_groups: int
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -75,20 +77,24 @@ class ExperienceLayout:
     def record_size(self) -> int:
         return self.head.size + self.body.format.size + self.tail_size
 
+    @property
+    def empty_groups_size(self) -> int:
+        return self.empty_groups * _COUNT.size
+
 
 # Newest first.
 LAYOUTS = (
-    ExperienceLayout(11, _HEAD, STAT_BODY_3561, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3561),)),
+    ExperienceLayout(11, _HEAD, STAT_BODY_3561, ATTACK_SIZE, _EMPTY_GROUPS, (ClientRange(3561),)),
     ExperienceLayout(
-        10, _HEAD, STAT_BODY_3326, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3464, 3537),), shares_record_size=True
+        10, _HEAD, STAT_BODY_3326, ATTACK_SIZE, _EMPTY_GROUPS, (ClientRange(3464, 3537),), shares_record_size=True
     ),
-    ExperienceLayout(9, _MIDDLE_HEAD, STAT_BODY_3326, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3326, 3458),)),
-    ExperienceLayout(8, _MIDDLE_HEAD, STAT_BODY_3030, ATTACK_SIZE, _ZERO_RUN, (ClientRange(3030, 3321),)),
+    ExperienceLayout(9, _MIDDLE_HEAD, STAT_BODY_3326, ATTACK_SIZE, _EMPTY_GROUPS, (ClientRange(3326, 3458),)),
+    ExperienceLayout(8, _MIDDLE_HEAD, STAT_BODY_3030, ATTACK_SIZE, _EMPTY_GROUPS, (ClientRange(3030, 3321),)),
     ExperienceLayout(
-        7, _MIDDLE_HEAD, STAT_BODY_2919, ATTACK_SIZE, _ZERO_RUN, (ClientRange(2919, 3021),), shares_record_size=True
+        7, _MIDDLE_HEAD, STAT_BODY_2919, ATTACK_SIZE, _EMPTY_GROUPS, (ClientRange(2919, 3021),), shares_record_size=True
     ),
-    ExperienceLayout(6, _OLD_HEAD, STAT_BODY_1064, _OLD_TAIL, _ZERO_RUN, (ClientRange(2900, 2907),)),
-    ExperienceLayout(5, _OLD_HEAD, STAT_BODY_1064, _LONG_TAIL, _ZERO_RUN, (ClientRange(2243, 2891),)),
+    ExperienceLayout(6, _OLD_HEAD, STAT_BODY_1064, _OLD_TAIL, _EMPTY_GROUPS, (ClientRange(2900, 2907),)),
+    ExperienceLayout(5, _OLD_HEAD, STAT_BODY_1064, _LONG_TAIL, _EMPTY_GROUPS, (ClientRange(2243, 2891),)),
     ExperienceLayout(4, _OLD_HEAD, STAT_BODY_1064, _LONG_TAIL, 0, (ClientRange(1519, 2235),)),
     ExperienceLayout(3, _OLD_HEAD, STAT_BODY_1064, _OLD_TAIL, 0, (ClientRange(1064, 1509),)),
     ExperienceLayout(2, _OLD_HEAD, STAT_BODY_1036, _OLD_TAIL, 0, (ClientRange(1036, 1058),)),
@@ -153,11 +159,11 @@ def _read_groups(data: bytes, table_start: int, layout: ExperienceLayout) -> tup
 def _parse(data: bytes, layout: ExperienceLayout) -> list[dict]:
     table_start = checked_string_table_start(data, FILE_NAME)
     records, groups_end = _read_groups(data, table_start, layout)
-    zero_run = table_start - groups_end
-    if zero_run != layout.zero_run:
-        raise ValueError(f"{FILE_NAME} groups end {zero_run} bytes before its string table")
+    empty_size = table_start - groups_end
+    if empty_size != layout.empty_groups_size:
+        raise ValueError(f"{FILE_NAME} groups end {empty_size} bytes before its string table")
     if any(data[groups_end:table_start]):
-        raise ValueError(f"{FILE_NAME} has data in the {zero_run} bytes before its string table")
+        raise ValueError(f"{FILE_NAME} has data in the {empty_size} bytes before its string table")
     return records
 
 

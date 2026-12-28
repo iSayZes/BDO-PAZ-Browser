@@ -9,7 +9,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from html import escape
 
-from format_docs.versions import ClientCheck, VersionRow, clients_text, read_rows
+from format_docs.versions import ClientCheck, VersionRow, clients_text
 
 from .timeline_html import timeline
 from .timeline_model import TimelineLayout
@@ -28,9 +28,8 @@ class LayoutVersions:
     rows: tuple[VersionRow, ...]
 
 
-def layout_versions(text: str, newest_layout: int) -> tuple[LayoutVersions, ...]:
+def layout_versions(rows: Sequence[VersionRow], newest_layout: int) -> tuple[LayoutVersions, ...]:
     """Per layout with a Versions row, newest first."""
-    rows = read_rows(text)
     found: list[LayoutVersions] = []
     for layout in sorted({row.layout for row in rows}, reverse=True):
         own = tuple(row for row in rows if row.layout == layout)

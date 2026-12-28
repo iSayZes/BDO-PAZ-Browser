@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from wiki import build_site, render_site
+from wiki import RenderedSite, build_site, render_site
 from wiki.client_index import NO_FILE_CODE, NO_LAYOUT_CODE, NOT_CHECKED_CODE, client_runs, start_client
 from wiki.doc_source import read_doc
 from wiki.layout_view import layout_views
@@ -83,7 +83,10 @@ def docs_dir(tmp_path: Path) -> Path:
 
 
 def _formats(out: Path) -> dict[str, dict]:
-    text = (out / "formats.js").read_text(encoding="utf-8")
+    return _entries((out / "formats.js").read_text(encoding="utf-8"))
+
+
+def _entries(text: str) -> dict[str, dict]:
     entries = json.loads(text.splitlines()[0].removeprefix("var FORMATS = ").rstrip(";"))
     return {entry["page"]: entry for entry in entries}
 
@@ -183,6 +186,19 @@ def test_a_converted_page_shows_structures_and_links_docs_and_repo_files(docs_di
     assert 'href="other_dbss.html"' in test_page
     assert 'href="https://github.com/iSayZes/BDO-PAZ-Browser/blob/main/docs/handler.md#offset-tables"' in other_page
     assert "not in the layout format yet" in other_page
+
+
+def test_a_very_long_field_shows_the_bytes_at_its_ends_and_the_count_between(docs_dir: Path, tmp_path: Path) -> None:
+    doc = docs_dir / "file-formats" / "bss" / "test_bss.md"
+    doc.write_text(CONVERTED_DOC.replace("Row (8 bytes)", "Row (5,004 bytes)").replace("| u32  | unknown_04", "| bytes[5000] | unknown_04"), encoding="utf-8")
+
+    build_site(docs_dir, tmp_path / "site")
+
+    page = (tmp_path / "site" / "test_bss.html").read_text(encoding="utf-8")
+    row_map = page.split('id="l1-row"')[1].split('class="bytemap"')[1].split("</div>")[0]
+    assert '<span class="b var unknown" data-f="1">… 4,936 bytes …</span>' in row_map
+    assert row_map.count('data-f="1"') == 65
+    assert '<span class="b unknown end" data-f="1">138B</span>' in row_map
 
 
 def test_a_doc_that_shares_a_layout_shows_the_linked_docs_structures(docs_dir: Path, tmp_path: Path) -> None:
@@ -377,10 +393,18 @@ def test_a_layout_with_no_checked_client_sits_between_the_layouts_numbered_aroun
     assert (model.bands[1].left, model.bands[1].right) == (model.at[3473], model.at[1784])
 
 
-def test_the_repo_wiki_has_a_page_for_every_doc_and_no_dead_page_links() -> None:
+@pytest.fixture(scope="module")
+def repo_site() -> RenderedSite:
+    """The wiki of the repo's docs, rendered once for the tests of the `repo_wiki` group."""
+    return render_site(REPO_DOCS)
+
+
+# One xdist worker runs the group, so that it renders the site once.
+@pytest.mark.xdist_group("repo_wiki")
+def test_the_repo_wiki_has_a_page_for_every_doc_and_no_dead_page_links(repo_site: RenderedSite) -> None:
     # Rendered in memory: reading ~300 freshly written pages back took 2.3 s,
     # spent in the virus scanner on first open.
-    html_pages = {name: text for name, text in render_site(REPO_DOCS).files.items() if name.endswith(".html")}
+    html_pages = {name: text for name, text in repo_site.files.items() if name.endswith(".html")}
 
     docs = {path.stem for path in format_doc_paths(REPO_DOCS / "file-formats")}
     pages = {Path(name).stem for name in html_pages} - {"index"}
@@ -389,14 +413,13 @@ def test_the_repo_wiki_has_a_page_for_every_doc_and_no_dead_page_links() -> None
         targets = set(re.findall(r'href="([a-z0-9_]+\.html)', text))
         assert targets <= {f"{page}.html" for page in pages | {"index"}}, name
         anchors = set(re.findall(r'href="#([a-z0-9-]+)"', text))
-        assert all(f'id="{anchor}"' in text for anchor in anchors), name
+        assert anchors <= set(re.findall(r'id="([^"]+)"', text)), name
 
 
-def test_the_format_list_groups_read_the_loc_page_and_the_extension(tmp_path: Path) -> None:
+@pytest.mark.xdist_group("repo_wiki")
+def test_the_format_list_groups_read_the_loc_page_and_the_extension(repo_site: RenderedSite) -> None:
     # common.js groups the list as the app's tree view: LOC pages, then .bss / .dbss, then Others, then Lua.
-    build_site(REPO_DOCS, tmp_path / "site")
-
-    formats = _formats(tmp_path / "site")
+    formats = _entries(repo_site.files["formats.js"])
     assert formats["languagedata_loc.html"]["ext"] == "other"
     assert {formats[page]["ext"] for page in ("buff_dbss.html", "buffsimply_bss.html")} == {"dbss", "bss"}
     assert formats["aiscript_ai.html"]["ext"] == "other"

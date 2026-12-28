@@ -21,7 +21,7 @@ from _common.territory import territory_name
 from _dbss.itemenchant.contents_event import contents_event_text
 from .fields import ITEM_KEY
 from .item_names import auto_use_category_name, item_classify_text, item_type_text, move_filter_name
-from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable, unknown_fields, without_fields
+from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable, without_fields
 from .world_names import item_key_entry_text
 
 
@@ -30,7 +30,7 @@ _MARKET_SEARCH = ValueTable(
     (
         ITEM_KEY,
         ValueField("item_name_ref", "I", text=TextRef("item_name_kr")),
-        *unknown_fields((0x08, "I")),
+        ValueField("text_no", "I"),
     ),
     RowCount.COUNTED,
     count_key="marketSearchItems",
@@ -41,7 +41,7 @@ _MARKET_SEARCH = replace(
     older_layouts=(
         replace(
             _MARKET_SEARCH,
-            fields=without_fields(_MARKET_SEARCH.fields, "unknown_08"),
+            fields=without_fields(_MARKET_SEARCH.fields, "text_no"),
             clients=(ClientRange(979, 1318),),
         ),
     ),

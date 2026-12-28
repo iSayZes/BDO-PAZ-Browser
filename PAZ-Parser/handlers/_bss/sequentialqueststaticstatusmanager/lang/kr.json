@@ -1,6 +1,7 @@
 {
   "columns": {
-    "key": "키"
+    "key": "키",
+    "questCount": "의뢰 수"
   },
   "meta": {
     "count": "순차 의뢰 {count}개"

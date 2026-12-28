@@ -1,7 +1,7 @@
 """`itemmeshstaticstatus.bss`: the item mesh table, one row per mesh key.
 
     u32 row_count | row_count x Row
-    Row: str8 mesh_file | str8 effect_file | u64 unknown_effect_file_00
+    Row: str8 mesh_file | str8 effect_file | u64 last_used_tick
     | u32 mesh_key | u8 weapon_material
     | u8 weapon_material_convert_key | u8 armor_material | u8 adult | u8 effects_change_type
 
@@ -27,7 +27,7 @@ FILE_NAME = "itemmeshstaticstatus.bss"
 KEY_FIELD = "mesh_key"
 
 _TAIL_FIELDS = (
-    "unknown_effect_file_00",
+    "last_used_tick",
     KEY_FIELD,
     "weapon_material",
     "weapon_material_convert_key",
@@ -35,7 +35,7 @@ _TAIL_FIELDS = (
     "adult",
     "effects_change_type",
 )
-_OLD_TAIL_FIELDS = ("unknown_effect_file_00", KEY_FIELD, "armor_material", "adult", "effects_change_type")
+_OLD_TAIL_FIELDS = ("last_used_tick", KEY_FIELD, "armor_material", "adult", "effects_change_type")
 
 
 @dataclass(frozen=True)

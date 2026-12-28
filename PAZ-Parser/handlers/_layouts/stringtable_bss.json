@@ -2,11 +2,11 @@
 {"number": 3, "structures": [
 {"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "sheet_count", 0, "`8` on client 3458"], ["+0x08", "Sheet[sheet_count]", "sheets", 0, "Sheets back to back, see Sheet"], ["sheets+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Where the last sheet ends (`0xC6DD8` on client 3458)"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
 {"name": "Sheet", "size": [true, 12, null], "fields": [["+0x00", "u32", "sheet_hash", 0, "Key hash of the sheet name (see Key Hash)"], ["+0x04", "u32", "name_ref", 1, "String table index of the sheet name (`GAME`, `RESOURCE`, ...)"], ["+0x08", "u32", "row_count", 0, "Number of 16-byte rows that follow"], ["+0x0C", "String Row[row_count]", "rows", 0, "See String Row"]]},
-{"name": "String Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "key_hash", 0, "Key hash of the key string (see Key Hash); the LOC type `37` `str_id1`"], ["+0x04", "u32", "key_ref", 1, "String table index of the key, e.g. `NPCSHOP_BUY`"], ["+0x08", "u32", "value_ref", 1, "String table index of the Korean text; never empty, 7 are one space"], ["+0x0C", "u32", "unknown_0c", 0, "Always `0`"]]},
+{"name": "String Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "key_hash", 0, "Key hash of the key string (see Key Hash); the LOC type `37` `str_id1`"], ["+0x04", "u32", "key_ref", 1, "String table index of the key, e.g. `NPCSHOP_BUY`"], ["+0x08", "u32", "value_ref", 1, "String table index of the Korean text; never empty, 7 are one space"], ["+0x0C", "u32", "text_no", 0, "The row of the text in the split language file `Head_LanguageData_*.dbss`, `0` for none. `0` on every row, see Field Names"]]},
 {"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`95,195` strings on client 3458"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries, all UTF-16LE"]]}
 ]},
 {"number": 2, "structures": [
-{"name": "String Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key_hash", 0, "See Layout 3"], ["+0x04", "u32", "key_ref", 0, "See Layout 3"], ["+0x08", "u32", "value_ref", 0, "See Layout 3. The row has no fourth u32 yet"]]}
+{"name": "String Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key_hash", 0, "See Layout 3"], ["+0x04", "u32", "key_ref", 0, "See Layout 3"], ["+0x08", "u32", "value_ref", 0, "See Layout 3. The row has no `text_no` yet"]]}
 ]},
 {"number": 1, "structures": [
 {"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "sheet_count", 0, "`7` on clients 435 to 794"], ["+0x04", "Sheet[sheet_count]", "sheets", 0, "Back to back, to the file's end"]]},

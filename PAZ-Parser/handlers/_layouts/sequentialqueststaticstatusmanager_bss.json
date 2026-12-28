@@ -1,7 +1,7 @@
 {"clients": [[3561, 1]], "layouts": [
 {"number": 1, "structures": [
 {"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "File offset of `string_table`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
-{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u32", "key", 0, "Unique, `1` to `3` on client 3561"], ["+0x04", "u16", "unknown_04", 0, "`4`, `5` and `5` on client 3561. See Open Questions"]]},
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u32", "key", 0, "Unique, `1` to `3` on client 3561"], ["+0x04", "u16", "quest_count", 0, "Quests in the sequence: `4`, `5` and `5` on client 3561. See Field Names"]]},
 {"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Each text is stored once"]]}
 ]}
 ]}

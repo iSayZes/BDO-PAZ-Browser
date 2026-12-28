@@ -2,7 +2,7 @@
 
     u32 record_count | record_count x variable-length subgroup record
 
-    subgroup record: u32 subgroup_key | str16 unknown_text (empty) | u32 unknown_text_00 (0)
+    subgroup record: u32 subgroup_key | str8 item_list_text (empty) | i32 total_percent (0)
                      | u32 entry_count | entry_count x item entry
     item entry: u32 item_key | u32 select_rate | str16 condition (empty) | 119 bytes
 
@@ -41,7 +41,7 @@ _ENTRY_TAIL_LAYOUT_1 = struct.Struct("<17xi9xiI80x")
 _UTF16_SIZE = 2
 # u32 data_offset and u32 size after the key of an index row.
 _INDEX_ROW_TAIL = 8
-# After unknown_text in a record: unknown_text_00, then entry_count.
+# After item_list_text in a record: total_percent, then entry_count.
 _AFTER_TEXT = struct.Struct("<4xI")
 _U32_KEY = struct.Struct("<I")
 _U16_KEY = struct.Struct("<H")
@@ -155,7 +155,7 @@ def _read_subgroup(data: bytes, row: PabrOffsetRow, layout: SubgroupLayout) -> I
     (subgroup_key,) = reader.unpack(layout.key)
     if subgroup_key != row.entry_id:
         raise ValueError(f"{label} at 0x{row.offset:X} has key {subgroup_key}")
-    reader.skip_text(wide=True)
+    reader.skip_text(wide=False)
     (entry_count,) = reader.unpack(_AFTER_TEXT)
     entries = _read_entries(data, reader.pos, row.offset + row.size, entry_count, layout.entry_tail, label)
     return ItemSubgroup(subgroup_key, entries)

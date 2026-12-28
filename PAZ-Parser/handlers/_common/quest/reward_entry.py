@@ -23,8 +23,7 @@ members and left the rest in place:
 
     188 bytes  up to client 2545  every member
     186 bytes  2553 to 2575       no edan_pass_open
-    182 bytes  2583 to 2919       one i32 (unknown_9c) in place of
-                                  family_stat_point and bonus_money_rate
+    182 bytes  2583 to 2919       no family_stat_point
     178 bytes  2923 to 3537       no battle_pass_point
     180 bytes  3561 on            u32 intimacy_character
 
@@ -90,7 +89,7 @@ _STAT_FIELDS = (
 _FEVER_FORMAT = "IIBB"
 _FEVER_FIELDS = ("max_fever_point", "add_fever_point", "has_add_fever_drop_rate", "season_no")
 # Members some entry sizes lack; read_reward_entry returns None for those.
-_OPTIONAL_FIELDS = ("family_stat_point", "bonus_money_rate", "edan_pass_open", "unknown_9c", "battle_pass_point")
+_OPTIONAL_FIELDS = ("family_stat_point", "edan_pass_open", "battle_pass_point")
 _U32 = struct.Struct("<I")
 _I64 = struct.Struct("<q")
 
@@ -117,11 +116,12 @@ def _entry_layout(middle: dict[str, str], has_battle_pass_point: bool) -> Reward
     )
 
 
-_POINT_AND_RATE = {"family_stat_point": "i", "bonus_money_rate": "i"}
+_RATE = {"bonus_money_rate": "i"}
+_POINT_AND_RATE = {"family_stat_point": "i", **_RATE}
 REWARD_ENTRY_LAYOUT_1 = _entry_layout({**_POINT_AND_RATE, "edan_pass_open": "H"}, has_battle_pass_point=True)
 REWARD_ENTRY_186 = _entry_layout(_POINT_AND_RATE, has_battle_pass_point=True)
-REWARD_ENTRY_182 = _entry_layout({"unknown_9c": "i"}, has_battle_pass_point=True)
-REWARD_ENTRY_LAYOUT_2 = _entry_layout({"unknown_9c": "i"}, has_battle_pass_point=False)
+REWARD_ENTRY_182 = _entry_layout(_RATE, has_battle_pass_point=True)
+REWARD_ENTRY_LAYOUT_2 = _entry_layout(_RATE, has_battle_pass_point=False)
 # Client 3561 on.
 REWARD_ENTRY_180 = replace(REWARD_ENTRY_LAYOUT_2, head=_HEAD_U32_CHARACTER)
 
@@ -151,11 +151,8 @@ class RewardEntry(TypedDict):
     family_stat: str
     # Types 13, 15 and 16; None in the entry sizes without the member.
     family_stat_point: int | None
-    bonus_money_rate: int | None
+    bonus_money_rate: int
     edan_pass_open: int | None
-    # The 182 and 178-byte entries keep one of family_stat_point and
-    # bonus_money_rate; which one is open.
-    unknown_9c: int | None
     # Agris Fever points of type 17, and whether it adds the drop rate of the
     # game options.
     max_fever_point: int
@@ -215,7 +212,6 @@ def read_reward_entry(reader: RecordReader, layout: RewardEntryLayout = REWARD_E
         family_stat_point=tail["family_stat_point"],
         bonus_money_rate=tail["bonus_money_rate"],
         edan_pass_open=tail["edan_pass_open"],
-        unknown_9c=tail["unknown_9c"],
         max_fever_point=tail["max_fever_point"],
         add_fever_point=tail["add_fever_point"],
         has_add_fever_drop_rate=tail["has_add_fever_drop_rate"],

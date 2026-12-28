@@ -385,6 +385,29 @@ def test_quest_dbss_records_follow_allquestlist(quest_result: HandlerResult) -> 
     assert [record["packed_quest_id"] for record in quest_result.records] == [row["packed_quest_id"] for row in listed]
 
 
+def test_quest_dbss_remote_quests_are_the_rows_of_remotequestlist(quest_result: HandlerResult) -> None:
+    from _bss.remotequestlist.parser import parse_remotequestlist
+    from tests.fixtures import load_binary_fixture
+
+    listed = {row["packed_quest_id"] for row in parse_remotequestlist(load_binary_fixture("remotequestlist.bss"))}
+    assert {record["packed_quest_id"] for record in quest_result.records if record["is_remote_quest"]} == listed
+
+
+def test_quest_dbss_sequences_count_up_to_their_quest_count(quest_result: HandlerResult) -> None:
+    from _bss.sequentialqueststaticstatusmanager.parser import FILE_NAME, parse_sequentialquests
+    from tests.fixtures import load_binary_fixture
+
+    orders: dict[int, list[int]] = {}
+    for record in quest_result.records:
+        if record["sequential_quest_key"]:
+            orders.setdefault(record["sequential_quest_key"], []).append(record["sequential_quest_order"])
+
+    sequences = parse_sequentialquests(load_binary_fixture(FILE_NAME))
+    assert {key: sorted(order) for key, order in orders.items()} == {
+        sequence["key"]: list(range(1, sequence["quest_count"] + 1)) for sequence in sequences
+    }
+
+
 @pytest.mark.parametrize("dialog", ["accept", "progress", "complete"])
 def test_quest_dbss_every_dialog_variant_has_a_condition(quest_result: HandlerResult, dialog: str) -> None:
     for record in quest_result.records:
@@ -402,7 +425,7 @@ def test_quest_dbss_flags_hold_zero_or_one(quest_result: HandlerResult) -> None:
     # A shifted Quest Head or Record End shows as another value in a flag.
     flags = (
         "guide_force", "guide_auto_erase", "is_main_quest", "is_user_base_quest",
-        "is_escort_quest", "is_hide_quest_count", "reset_limit_time",
+        "is_escort_quest", "is_hide_quest_count", "reset_limit_time", "is_hard_core_quest", "is_remote_quest",
     )
     for record in quest_result.records:
         assert {record[flag] for flag in flags} <= {0, 1}, record["packed_quest_id"]

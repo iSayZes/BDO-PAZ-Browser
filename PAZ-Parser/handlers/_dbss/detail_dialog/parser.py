@@ -67,12 +67,12 @@ class DialogLayout:
     has_line_type: bool = True
     has_text_no: bool = True
     # The quest key of an option and the name that ends the record.
-    has_quest_key_and_last_name: bool = False
+    has_quest_key_and_portrait: bool = False
 
 
 # Newest first.
 LAYOUTS = (
-    DialogLayout(6, (ClientRange(WIDE_KEY_CLIENT),), key=DIALOG_KEY_U32, has_quest_key_and_last_name=True),
+    DialogLayout(6, (ClientRange(WIDE_KEY_CLIENT),), key=DIALOG_KEY_U32, has_quest_key_and_portrait=True),
     DialogLayout(5, (ClientRange(2959, 2978),), text_id=_U32),
     DialogLayout(4, (ClientRange(1784, 2951), ClientRange(2987, LAST_NARROW_KEY_CLIENT))),
     DialogLayout(3, (ClientRange(1346, 1774),), has_line_type=False),
@@ -145,8 +145,8 @@ class DialogRecord:
     default_voice: tuple[int, ...]
     # One leftover value on every record of a file; None in Layout 1.
     text_no: int | None
-    # Layout 6 only.
-    unknown_name_3: str | None
+    # Sprite ID of the NPC in the remote dialog window. Layout 6 only.
+    portrait: str | None
 
     @property
     def character_id(self) -> int:
@@ -174,7 +174,7 @@ def _read_option(reader: RecordReader, layout: DialogLayout) -> DialogOption:
     text = reader.text(wide=True)
     action = reader.text(wide=True)
     (text_id,) = reader.unpack(layout.text_id)
-    quest_key = reader.unpack(_U32)[0] if layout.has_quest_key_and_last_name else None
+    quest_key = reader.unpack(_U32)[0] if layout.has_quest_key_and_portrait else None
     return DialogOption(condition, title, dialog_button_type, text, action, text_id, quest_key)
 
 
@@ -214,7 +214,7 @@ def parse_detail_dialog_record(data: bytes, row: PabrOffsetRow, layout: DialogLa
         raise ValueError(f"{label} declares {voice_count:,} default_voice values past its record")
     default_voice = tuple(reader.unpack(_U16)[0] for _ in range(voice_count))
     text_no = reader.unpack(_U32)[0] if layout.has_text_no else None
-    unknown_name_3 = reader.text(wide=False) if layout.has_quest_key_and_last_name else None
+    portrait = reader.text(wide=False) if layout.has_quest_key_and_portrait else None
     if not reader.at_end():
         raise ValueError(f"{label} ends {reader.remaining()} bytes before its index size")
 
@@ -229,7 +229,7 @@ def parse_detail_dialog_record(data: bytes, row: PabrOffsetRow, layout: DialogLa
         conditionals=conditionals,
         default_voice=default_voice,
         text_no=text_no,
-        unknown_name_3=unknown_name_3,
+        portrait=portrait,
     )
 
 

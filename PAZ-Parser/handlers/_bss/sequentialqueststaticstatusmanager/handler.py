@@ -1,4 +1,4 @@
-"""sequentialqueststaticstatusmanager.bss preview handler: the sequential quest keys."""
+"""sequentialqueststaticstatusmanager.bss preview handler: the sequential quests and their quest counts."""
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -17,10 +17,13 @@ class SequentialQuestHandler(RowTableHandler):
     lang_dir = _LANG_DIR
 
     def columns(self, labels: Mapping[str, str]) -> list[Column]:
-        return [Column(labels["key"], "num", sort_key="key")]
+        return [
+            Column(labels["key"], "num", sort_key="key"),
+            Column(labels["questCount"], "num", sort_key="quest_count"),
+        ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         return parse_sequentialquests(data)
 
     def cells(self, record: dict) -> list[str]:
-        return [e(record["key"])]
+        return [e(record["key"]), e(record["quest_count"])]

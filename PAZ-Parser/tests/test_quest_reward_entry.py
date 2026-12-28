@@ -155,14 +155,13 @@ def test_layout_1_tail_members_sit_at_their_offsets(fmt: str, offset: int, field
 
     assert reader.at_end()
     assert entry[field] == 0x7B
-    assert entry["unknown_9c"] is None
 
 
 @pytest.mark.parametrize(("layout", "size", "missing"), [
-    (REWARD_ENTRY_LAYOUT_1, 188, {"unknown_9c"}),
-    (REWARD_ENTRY_186, 186, {"edan_pass_open", "unknown_9c"}),
-    (REWARD_ENTRY_182, 182, {"family_stat_point", "bonus_money_rate", "edan_pass_open"}),
-    (REWARD_ENTRY_LAYOUT_2, 178, {"family_stat_point", "bonus_money_rate", "edan_pass_open", "battle_pass_point"}),
+    (REWARD_ENTRY_LAYOUT_1, 188, set()),
+    (REWARD_ENTRY_186, 186, {"edan_pass_open"}),
+    (REWARD_ENTRY_182, 182, {"family_stat_point", "edan_pass_open"}),
+    (REWARD_ENTRY_LAYOUT_2, 178, {"family_stat_point", "edan_pass_open", "battle_pass_point"}),
 ])
 def test_members_an_entry_size_lacks_are_none(layout: RewardEntryLayout, size: int, missing: set[str]) -> None:
     entry = read_reward_entry(RecordReader(bytes(size), 0, size, "entry"), layout)

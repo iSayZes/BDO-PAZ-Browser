@@ -102,7 +102,7 @@ _CHARACTER_ID = 0x38
 _REPAIR_ENDURANCE_COUNT = 0x42
 # The i32 after `contents_event_param2` and the byte after `is_cash`, which older clients do not store.
 _EVENT_PARAM3_SIZE = 4
-_UNKNOWN_A5_SIZE = 1
+_IS_ENCHANTABLE_SIZE = 1
 
 # Between the second list and the u64 count of the third, a list of u32.
 _GAP_AFTER_SECOND_LIST = 8
@@ -228,9 +228,9 @@ def array_mesh_keys(data: bytes, class_skills: int | None, shape: ArrayShape) ->
 
 
 def _event_bases(event: int, shape: ArrayShape) -> tuple[int, int]:
-    """What the fields after `contents_event_param3` and after `unknown_a5` count from."""
+    """What the fields after `contents_event_param3` and after `is_enchantable` count from."""
     after_params = event if shape.has_event_param3 else event - _EVENT_PARAM3_SIZE
-    return after_params, after_params if shape.has_unknown_a5 else after_params - _UNKNOWN_A5_SIZE
+    return after_params, after_params if shape.has_is_enchantable else after_params - _IS_ENCHANTABLE_SIZE
 
 
 def _header(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
@@ -372,7 +372,7 @@ def read_block(data: bytes, start: int, end: int, shape: ArrayShape, strings: tu
     reader.skip(
         _EVENT_PART_SIZE
         - (0 if shape.has_event_param3 else _EVENT_PARAM3_SIZE)
-        - (0 if shape.has_unknown_a5 else _UNKNOWN_A5_SIZE)
+        - (0 if shape.has_is_enchantable else _IS_ENCHANTABLE_SIZE)
     )
     _skip_list(reader, _U64, _LIST_ENTRY_SIZE)
     reader.skip(_GAP_AFTER_SECOND_LIST)

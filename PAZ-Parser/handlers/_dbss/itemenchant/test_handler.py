@@ -110,7 +110,7 @@ _LOGGIA_RING = 705503
 _VENIA_KNOT = 860363
 _EVERGREEN_ORB = 933601
 _BLACK_STONE = 16001
-# Servant gear with a non-empty `unknown_5d`, so its later header fields move.
+# Servant gear with a non-empty `sub_types`, so its later header fields move.
 _OQUILLA_SAIL_BALANCE = 607887
 # Ancient Spirit's Crystal - Viper, in jewelgroupstaticstatus.bss group 101.
 _ANCIENT_SPIRIT_VIPER = 15653
@@ -420,7 +420,7 @@ CASE = HandlerCase(
             value=_WEAPON,
             expected={"contents_event_type": None, "contents_event": "", "contents_event_param1_text": ""},
         ),
-        # The fields after `unknown_5d` are read past its entries: a sail
+        # The fields after `sub_types` are read past its entries: a sail
         # places no character and casts no skill.
         TargetTest(
             col="item_id",
@@ -778,7 +778,7 @@ def test_build_character_item_index_links_placed_objects_and_pets() -> None:
     assert index[_EVENT_FENCE_CHARACTER] == _EVENT_FENCE
     # [Pet] Striped Cat (Tier 3) summons character 9425, "Cat".
     assert index[9425] == 860014
-    # Servant gear read without its `unknown_5d` entries once named character 1.
+    # Servant gear read without its `sub_types` entries once named character 1.
     assert 1 not in index
 
 

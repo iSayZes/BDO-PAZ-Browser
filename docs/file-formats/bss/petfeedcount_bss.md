@@ -537,7 +537,7 @@ The `Item_Table` sheet is the one in the version 1784 server datasheets,
 whose compiled `binary/petfeedcount.bss` holds `11` as the client 1784
 archive does. On client 3474 the ten items are `17728`, `18041`, `18408`,
 `18409`, `18963`, `54016`, `54017`, `54018`, `757431` and `830088`
-(`contents_event_type` at `unknown_61+0x25` of
+(`contents_event_type` at `sub_types+0x25` of
 [`itemenchant.dbss`](../dbss/itemenchant_dbss.md)). The enum value comes from
 `global_define_cpp_enum.luac`: `ContentsType_PetFeed = 13`.
 

@@ -9,7 +9,6 @@ from _common.buff import buff_label, buff_list_cell
 from _common.character import character_name
 from _common.character_group import character_group_cell, character_group_text
 from _common.duration import format_duration
-from _common.enum_name import enum_name
 from _common.html import Column, e, flag_cell, icon_cell, record_link, sort_keys, table
 from _common.item_grade import item_grade_tagged
 from _common.lang import handler_text, load_handler_strings
@@ -22,14 +21,13 @@ from _bss.jewelgroupstaticstatus.names import JewelGroup, jewel_groups
 from _bss.jewelgroupstaticstatus.parser import FILE_NAME as JEWEL_GROUP_FILE
 from _bss.lightstoneset.item_sets import item_set_ids, set_label_tagged
 from _dbss.customizeditem.parser import FILE_NAME as CUSTOMIZED_ITEM_FILE, KEY_FIELD as CUSTOMIZED_ITEM_KEY_FIELD
-from .connect_ui import CONNECT_UI_NAMES, NO_CONNECT_UI
+from .back_labels import back_part_fields
 from .contents_event import (
     CONTENTS_EVENT_CUSTOMIZED_ITEM_BOX,
     CONTENTS_EVENT_SOUL_COLLECT,
     NO_CONTENTS_EVENT,
     contents_event_text,
 )
-from .enchant_difficulty import ENCHANT_DIFFICULTY_NAMES, NO_ENCHANT_DIFFICULTY
 from .labels import binding_label, classes_label, crystal_group_label, trade_label
 from .parser import (
     parse_itemenchant_records,
@@ -96,27 +94,6 @@ def _contents_event_fields(record: dict) -> dict:
         "contents_event_param1": param1 or None,
         "contents_event_param2": record["contents_event_param2"] or None,
         "contents_event_param1_text": character_group_text(param1) if is_soul_collector else "",
-    }
-
-
-def _enum_text(names: tuple[str, ...], value: int) -> str:
-    """`4 DyePalette`, or the bare value outside the enum."""
-    name = enum_name(names, value)
-    return name if name == str(value) else f"{value} {name}"
-
-
-def _back_part_fields(record: dict) -> dict:
-    """The enhancement difficulty and the window the item opens, with their client names.
-
-    None for "no difficulty" and "no window" so they sort last and export empty.
-    """
-    difficulty, connect_ui = record["enchant_difficulty"], record["connect_ui"]
-    has_difficulty, has_window = difficulty != NO_ENCHANT_DIFFICULTY, connect_ui != NO_CONNECT_UI
-    return {
-        "enchant_difficulty": difficulty if has_difficulty else None,
-        "enchant_difficulty_text": _enum_text(ENCHANT_DIFFICULTY_NAMES, difficulty) if has_difficulty else "",
-        "connect_ui": connect_ui if has_window else None,
-        "connect_ui_text": _enum_text(CONNECT_UI_NAMES, connect_ui) if has_window else "",
     }
 
 
@@ -325,7 +302,7 @@ class ItemEnchantHandler(PreviewHandler):
         if not self.has_back_part:
             return {}
         return {
-            **_back_part_fields(record),
+            **back_part_fields(record),
             "crystal_group_label": crystal_group_label(record["crystal_group"], groups, values),
         }
 

@@ -5,7 +5,9 @@
     "item": "아이템",
     "maxLevel": "최대 레벨",
     "accessLevel": "접근 레벨",
-    "crystalGroup": "수정 그룹"
+    "enchantDifficulty": "강화 난이도",
+    "crystalGroup": "수정 그룹",
+    "opensWindow": "여는 창"
   },
   "meta": {
     "count": "아이템 {count}개"

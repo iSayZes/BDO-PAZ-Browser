@@ -581,9 +581,9 @@ whole number on client 3464, and `mp` is `0` to `30` in steps of 5.
 
 ## Categories
 
-The file has no names for the categories, and I have not found the field
-that gives an item its category, see Open Questions. The names come from the
-Caphras sheets on [grumpygreen.cricket](https://grumpygreen.cricket/caphras-sheet/)
+The file has no names for the categories. The items of each one fit the names
+here, see Item to Category Link. The names come from the Caphras sheets on
+[grumpygreen.cricket](https://grumpygreen.cricket/caphras-sheet/)
 (PEN totals and stats) and its
 [TRI page](https://grumpygreen.cricket/caphras-sheet-tri/) (per-level costs,
 2021-06-01), and from bdocodex item pages at TRI with Caphras 20/20
@@ -649,30 +649,24 @@ Stats at Caphras level 20 per stat group (client 3464):
 - No category has blue sub-weapon costs or stats of its own; they share a
   category with other gear, but which one is not in this file.
 
-## Open Questions
+## Item to Category Link
 
-### Item to Category Link
+An item stores its category as `cron_key` in
+[`itemenchant.dbss`](../dbss/itemenchant_dbss.md), a u16 after the class lists,
+and `0` when it has no Caphras levels. The tooltip reads it with
+`itemSSW:getCronKey()` (`panel_tooltip_item.luac`) and passes it to
+`ToClient_GetCronEnchantWrapper` with the enhancement level. Base items per
+category on client 3561:
 
-The tooltip reads the category with `itemSSW:getCronKey()`, on the static
-status of the item at its enhancement level (`panel_tooltip_item.luac`),
-and passes it straight to `ToClient_GetCronEnchantWrapper` with that
-level. The static status is what `itemenchant.dbss` holds, but the key is
-not stored there as a plain byte: a byte-level diff of Liverto Longsword (3)
-against Yuria Longsword (4) and of Lemoria Helmet (9) against Grunil Helmet
-(10) at TRI finds no byte that holds the two categories at matching
-positions. A byte scan found no field that holds the
-expected key for Kzarka Longsword (1), Liverto Longsword (3), Yuria Longsword
-(4), Kutum Shield (5), Griffon's Helmet (7), Dim Tree Spirit's Armor (8) and
-Grunil Helmet (10): not at any offset from the block start, the block end or
-the icon string end of their `itemenchant.dbss` blocks (levels 0 and 18), nor
-from the start or end of their `enchantstaticstatus.dbss` blocks (levels 0
-and 17 to 20), nor at a fixed offset in their `itemenchantbackend.dbss`
-blocks. A second scan over all 772 tables in `gamecommondata/binary`
-(client 3464) looked within 512 bytes of each sample's item ID, TRI item key
-and enchant key, as u16 and u32, for a byte that holds the category for
-every sample; none does. The scans also catch the low byte of a u16 or u32,
-so the item side either stores other values that the client maps to these
-keys, or the client works the category out from other item fields. Grade
-plus gear type (main, awakening, sub-weapon, armor) would explain every
-sample except Dim Tree armor, which has a key of its own. Until the link is found, the table cannot list the items
-per category.
+| Category | Base items | Example |
+| -------: | ---------: | ------- |
+| 1 | 320 | Kzarka Longsword |
+| 2 | 249 | Dandelion Greatsword |
+| 3 | 87 | Liverto Longsword |
+| 4 | 1,141 | Yuria Longsword |
+| 5 | 408 | Kutum Shield |
+| 6 | 541 | Kite Shield |
+| 7 | 24 | Griffon's Helmet |
+| 8 | 4 | Dim Tree Spirit's Armor |
+| 9 | 12 | Lemoria Helmet |
+| 10 | 252 | Grunil Helmet |

@@ -21,7 +21,7 @@ from .parser import FILE_NAME, front_block_rows, parse_itemenchantbackendtest_re
 
 
 # Kzarka Gauntlet (levels 0 to 20), an Oquilla sail with a non-empty
-# `unknown_5d`, a crystal, Balacs Lunchbox (a skill key) and Marni's Stone
+# `sub_types`, a crystal, Balacs Lunchbox (a skill key) and Marni's Stone
 # (Bashim), a soul collector: the cases itemenchant_dbss.md documents.
 _KZARKA_GAUNTLET = 11210
 _OQUILLA_SAIL_BALANCE = 607887

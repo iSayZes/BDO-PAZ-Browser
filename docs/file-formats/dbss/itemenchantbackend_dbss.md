@@ -27,488 +27,488 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | 1      | 3412 to 3537   | `itemenchantbackend.dbss`       | 127,378,364 | 170,053 Block, 5,556 Character Entry, 114 Popup Result Item, 1,044 Jewel Need Item | 320 to 4,484, 749 on average |
 | 1      | 3412 to 3537   | `itemenchantbackendoffset.dbss` | 2,040,656   | 170,053 Offset Row                                                                 | 12                           |
 
-| Layout | File                            | Known                | Unknown              |
-| ------ | ------------------------------- | -------------------- | -------------------- |
-| 2      | `itemenchantbackend.dbss`       | 96,919,737 B (75.3%) | 31,877,118 B (24.7%) |
-| 2      | `itemenchantbackendoffset.dbss` | 2,057,168 B (100.0%) | 0 B (0.0%)           |
-| 1      | `itemenchantbackend.dbss`       | 95,942,211 B (75.3%) | 31,436,153 B (24.7%) |
-| 1      | `itemenchantbackendoffset.dbss` | 2,040,656 B (100.0%) | 0 B (0.0%)           |
+| Layout | File                            | Known                 | Unknown            |
+| ------ | ------------------------------- | --------------------- | ------------------ |
+| 2      | `itemenchantbackend.dbss`       | 125,706,957 B (97.6%) | 3,089,898 B (2.4%) |
+| 2      | `itemenchantbackendoffset.dbss` | 2,057,168 B (100.0%)  | 0 B (0.0%)         |
+| 1      | `itemenchantbackend.dbss`       | 124,313,234 B (97.6%) | 3,065,130 B (2.4%) |
+| 1      | `itemenchantbackendoffset.dbss` | 2,040,656 B (100.0%)  | 0 B (0.0%)         |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 2             | `2cdcbc493e8c`  |
-| 3537   | Layout 1             | `2cdcbc493e8c`  |
-| 3483   | Layout 1             | `2cdcbc493e8c`  |
-| 3482   | Layout 1             | `2cdcbc493e8c`  |
-| 3474   | Layout 1             | `2cdcbc493e8c`  |
-| 3473   | Layout 1             | `2cdcbc493e8c`  |
-| 3464   | Layout 1             | `2cdcbc493e8c`  |
-| 3458   | Layout 1             | `2cdcbc493e8c`  |
-| 3454   | Layout 1             | `2cdcbc493e8c`  |
-| 3444   | Layout 1             | `2cdcbc493e8c`  |
-| 3435   | Layout 1             | `2cdcbc493e8c`  |
-| 3426   | Layout 1             | `2cdcbc493e8c`  |
-| 3418   | Layout 1             | `2cdcbc493e8c`  |
-| 3412   | Layout 1             | `2cdcbc493e8c`  |
-| 3402   | No documented layout | `2cdcbc493e8c`  |
-| 3396   | No documented layout | `2cdcbc493e8c`  |
-| 3387   | No documented layout | `2cdcbc493e8c`  |
-| 3381   | No documented layout | `2cdcbc493e8c`  |
-| 3373   | No documented layout | `2cdcbc493e8c`  |
-| 3364   | No documented layout | `2cdcbc493e8c`  |
-| 3356   | No documented layout | `2cdcbc493e8c`  |
-| 3349   | No documented layout | `2cdcbc493e8c`  |
-| 3342   | No documented layout | `2cdcbc493e8c`  |
-| 3335   | No documented layout | `2cdcbc493e8c`  |
-| 3326   | No documented layout | `2cdcbc493e8c`  |
-| 3321   | No documented layout | `2cdcbc493e8c`  |
-| 3314   | No documented layout | `2cdcbc493e8c`  |
-| 3303   | No documented layout | `2cdcbc493e8c`  |
-| 3302   | No documented layout | `2cdcbc493e8c`  |
-| 3293   | No documented layout | `2cdcbc493e8c`  |
-| 3283   | No documented layout | `2cdcbc493e8c`  |
-| 3275   | No documented layout | `2cdcbc493e8c`  |
-| 3267   | No documented layout | `2cdcbc493e8c`  |
-| 3258   | No documented layout | `2cdcbc493e8c`  |
-| 3251   | No documented layout | `2cdcbc493e8c`  |
-| 3242   | No documented layout | `2cdcbc493e8c`  |
-| 3235   | No documented layout | `2cdcbc493e8c`  |
-| 3229   | No documented layout | `2cdcbc493e8c`  |
-| 3212   | No documented layout | `2cdcbc493e8c`  |
-| 3203   | No documented layout | `2cdcbc493e8c`  |
-| 3193   | No documented layout | `2cdcbc493e8c`  |
-| 3186   | No documented layout | `2cdcbc493e8c`  |
-| 3177   | No documented layout | `2cdcbc493e8c`  |
-| 3169   | No documented layout | `2cdcbc493e8c`  |
-| 3158   | No documented layout | `2cdcbc493e8c`  |
-| 3151   | No documented layout | `2cdcbc493e8c`  |
-| 3144   | No documented layout | `2cdcbc493e8c`  |
-| 3133   | No documented layout | `2cdcbc493e8c`  |
-| 3125   | No documented layout | `2cdcbc493e8c`  |
-| 3118   | No documented layout | `2cdcbc493e8c`  |
-| 3111   | No documented layout | `2cdcbc493e8c`  |
-| 3103   | No documented layout | `2cdcbc493e8c`  |
-| 3095   | No documented layout | `2cdcbc493e8c`  |
-| 3086   | No documented layout | `2cdcbc493e8c`  |
-| 3072   | No documented layout | `2cdcbc493e8c`  |
-| 3062   | No documented layout | `2cdcbc493e8c`  |
-| 3052   | No documented layout | `2cdcbc493e8c`  |
-| 3045   | No documented layout | `2cdcbc493e8c`  |
-| 3037   | No documented layout | `2cdcbc493e8c`  |
-| 3030   | No documented layout | `2cdcbc493e8c`  |
-| 3021   | No documented layout | `2cdcbc493e8c`  |
-| 3012   | No documented layout | `2cdcbc493e8c`  |
-| 3002   | No documented layout | `2cdcbc493e8c`  |
-| 2995   | No documented layout | `2cdcbc493e8c`  |
-| 2987   | No documented layout | `2cdcbc493e8c`  |
-| 2978   | No documented layout | `2cdcbc493e8c`  |
-| 2970   | No documented layout | `2cdcbc493e8c`  |
-| 2959   | No documented layout | `2cdcbc493e8c`  |
-| 2951   | No documented layout | `2cdcbc493e8c`  |
-| 2942   | No documented layout | `2cdcbc493e8c`  |
-| 2935   | No documented layout | `2cdcbc493e8c`  |
-| 2932   | No documented layout | `2cdcbc493e8c`  |
-| 2923   | No documented layout | `2cdcbc493e8c`  |
-| 2919   | No documented layout | `2cdcbc493e8c`  |
-| 2907   | No documented layout | `2cdcbc493e8c`  |
-| 2900   | No documented layout | `2cdcbc493e8c`  |
-| 2891   | No documented layout | `2cdcbc493e8c`  |
-| 2882   | No documented layout | `2cdcbc493e8c`  |
-| 2872   | No documented layout | `2cdcbc493e8c`  |
-| 2863   | No documented layout | `2cdcbc493e8c`  |
-| 2855   | No documented layout | `2cdcbc493e8c`  |
-| 2849   | No documented layout | `2cdcbc493e8c`  |
-| 2844   | No documented layout | `2cdcbc493e8c`  |
-| 2834   | No documented layout | `2cdcbc493e8c`  |
-| 2825   | No documented layout | `2cdcbc493e8c`  |
-| 2819   | No documented layout | `2cdcbc493e8c`  |
-| 2811   | No documented layout | `2cdcbc493e8c`  |
-| 2803   | No documented layout | `2cdcbc493e8c`  |
-| 2794   | No documented layout | `2cdcbc493e8c`  |
-| 2783   | No documented layout | `2cdcbc493e8c`  |
-| 2774   | No documented layout | `2cdcbc493e8c`  |
-| 2765   | No documented layout | `2cdcbc493e8c`  |
-| 2756   | No documented layout | `2cdcbc493e8c`  |
-| 2750   | No documented layout | `2cdcbc493e8c`  |
-| 2743   | No documented layout | `2cdcbc493e8c`  |
-| 2736   | No documented layout | `2cdcbc493e8c`  |
-| 2726   | No documented layout | `2cdcbc493e8c`  |
-| 2717   | No documented layout | `2cdcbc493e8c`  |
-| 2709   | No documented layout | `2cdcbc493e8c`  |
-| 2703   | No documented layout | `2cdcbc493e8c`  |
-| 2695   | No documented layout | `2cdcbc493e8c`  |
-| 2684   | No documented layout | `2cdcbc493e8c`  |
-| 2672   | No documented layout | `2cdcbc493e8c`  |
-| 2665   | No documented layout | `2cdcbc493e8c`  |
-| 2657   | No documented layout | `2cdcbc493e8c`  |
-| 2649   | No documented layout | `2cdcbc493e8c`  |
-| 2644   | No documented layout | `2cdcbc493e8c`  |
-| 2637   | No documented layout | `2cdcbc493e8c`  |
-| 2629   | No documented layout | `2cdcbc493e8c`  |
-| 2619   | No documented layout | `2cdcbc493e8c`  |
-| 2612   | No documented layout | `2cdcbc493e8c`  |
-| 2606   | No documented layout | `2cdcbc493e8c`  |
-| 2602   | No documented layout | `2cdcbc493e8c`  |
-| 2601   | No documented layout | `2cdcbc493e8c`  |
-| 2592   | No documented layout | `2cdcbc493e8c`  |
-| 2583   | No documented layout | `2cdcbc493e8c`  |
-| 2575   | No documented layout | `2cdcbc493e8c`  |
-| 2567   | No documented layout | `2cdcbc493e8c`  |
-| 2560   | No documented layout | `2cdcbc493e8c`  |
-| 2553   | No documented layout | `2cdcbc493e8c`  |
-| 2545   | No documented layout | `2cdcbc493e8c`  |
-| 2538   | No documented layout | `2cdcbc493e8c`  |
-| 2529   | No documented layout | `2cdcbc493e8c`  |
-| 2519   | No documented layout | `2cdcbc493e8c`  |
-| 2513   | No documented layout | `2cdcbc493e8c`  |
-| 2510   | No documented layout | `2cdcbc493e8c`  |
-| 2507   | No documented layout | `2cdcbc493e8c`  |
-| 2503   | No documented layout | `2cdcbc493e8c`  |
-| 2498   | No documented layout | `2cdcbc493e8c`  |
-| 2492   | No documented layout | `2cdcbc493e8c`  |
-| 2487   | No documented layout | `2cdcbc493e8c`  |
-| 2480   | No documented layout | `2cdcbc493e8c`  |
-| 2474   | No documented layout | `2cdcbc493e8c`  |
-| 2468   | No documented layout | `2cdcbc493e8c`  |
-| 2460   | No documented layout | `2cdcbc493e8c`  |
-| 2453   | No documented layout | `2cdcbc493e8c`  |
-| 2444   | No documented layout | `2cdcbc493e8c`  |
-| 2438   | No documented layout | `2cdcbc493e8c`  |
-| 2434   | No documented layout | `2cdcbc493e8c`  |
-| 2429   | No documented layout | `2cdcbc493e8c`  |
-| 2421   | No documented layout | `2cdcbc493e8c`  |
-| 2414   | No documented layout | `2cdcbc493e8c`  |
-| 2407   | No documented layout | `2cdcbc493e8c`  |
-| 2401   | No documented layout | `2cdcbc493e8c`  |
-| 2397   | No documented layout | `2cdcbc493e8c`  |
-| 2393   | No documented layout | `2cdcbc493e8c`  |
-| 2384   | No documented layout | `2cdcbc493e8c`  |
-| 2378   | No documented layout | `2cdcbc493e8c`  |
-| 2372   | No documented layout | `2cdcbc493e8c`  |
-| 2358   | No documented layout | `2cdcbc493e8c`  |
-| 2352   | No documented layout | `2cdcbc493e8c`  |
-| 2347   | No documented layout | `2cdcbc493e8c`  |
-| 2343   | No documented layout | `2cdcbc493e8c`  |
-| 2335   | No documented layout | `2cdcbc493e8c`  |
-| 2327   | No documented layout | `2cdcbc493e8c`  |
-| 2324   | No documented layout | `2cdcbc493e8c`  |
-| 2319   | No documented layout | `2cdcbc493e8c`  |
-| 2313   | No documented layout | `2cdcbc493e8c`  |
-| 2308   | No documented layout | `2cdcbc493e8c`  |
-| 2302   | No documented layout | `2cdcbc493e8c`  |
-| 2295   | No documented layout | `2cdcbc493e8c`  |
-| 2290   | No documented layout | `2cdcbc493e8c`  |
-| 2284   | No documented layout | `2cdcbc493e8c`  |
-| 2276   | No documented layout | `2cdcbc493e8c`  |
-| 2269   | No documented layout | `2cdcbc493e8c`  |
-| 2259   | No documented layout | `2cdcbc493e8c`  |
-| 2250   | No documented layout | `2cdcbc493e8c`  |
-| 2243   | No documented layout | `2cdcbc493e8c`  |
-| 2235   | No documented layout | `2cdcbc493e8c`  |
-| 2229   | No documented layout | `2cdcbc493e8c`  |
-| 2224   | No documented layout | `2cdcbc493e8c`  |
-| 2218   | No documented layout | `2cdcbc493e8c`  |
-| 2215   | No documented layout | `2cdcbc493e8c`  |
-| 2207   | No documented layout | `2cdcbc493e8c`  |
-| 2203   | No documented layout | `2cdcbc493e8c`  |
-| 2196   | No documented layout | `2cdcbc493e8c`  |
-| 2192   | No documented layout | `2cdcbc493e8c`  |
-| 2189   | No documented layout | `2cdcbc493e8c`  |
-| 2183   | No documented layout | `2cdcbc493e8c`  |
-| 2179   | No documented layout | `2cdcbc493e8c`  |
-| 2171   | No documented layout | `2cdcbc493e8c`  |
-| 2163   | No documented layout | `2cdcbc493e8c`  |
-| 2156   | No documented layout | `2cdcbc493e8c`  |
-| 2151   | No documented layout | `2cdcbc493e8c`  |
-| 2147   | No documented layout | `2cdcbc493e8c`  |
-| 2142   | No documented layout | `2cdcbc493e8c`  |
-| 2138   | No documented layout | `2cdcbc493e8c`  |
-| 2134   | No documented layout | `2cdcbc493e8c`  |
-| 2130   | No documented layout | `2cdcbc493e8c`  |
-| 2122   | No documented layout | `2cdcbc493e8c`  |
-| 2107   | No documented layout | `2cdcbc493e8c`  |
-| 2098   | No documented layout | `2cdcbc493e8c`  |
-| 2089   | No documented layout | `2cdcbc493e8c`  |
-| 2081   | No documented layout | `2cdcbc493e8c`  |
-| 2073   | No documented layout | `2cdcbc493e8c`  |
-| 2067   | No documented layout | `2cdcbc493e8c`  |
-| 2063   | No documented layout | `2cdcbc493e8c`  |
-| 2059   | No documented layout | `2cdcbc493e8c`  |
-| 2052   | No documented layout | `2cdcbc493e8c`  |
-| 2044   | No documented layout | `2cdcbc493e8c`  |
-| 2039   | No documented layout | `2cdcbc493e8c`  |
-| 2032   | No documented layout | `2cdcbc493e8c`  |
-| 2025   | No documented layout | `2cdcbc493e8c`  |
-| 2011   | No documented layout | `2cdcbc493e8c`  |
-| 2005   | No documented layout | `2cdcbc493e8c`  |
-| 2000   | No documented layout | `2cdcbc493e8c`  |
-| 1996   | No documented layout | `2cdcbc493e8c`  |
-| 1991   | No documented layout | `2cdcbc493e8c`  |
-| 1985   | No documented layout | `2cdcbc493e8c`  |
-| 1980   | No documented layout | `2cdcbc493e8c`  |
-| 1969   | No documented layout | `2cdcbc493e8c`  |
-| 1964   | No documented layout | `2cdcbc493e8c`  |
-| 1958   | No file              | `2cdcbc493e8c`  |
-| 1950   | No file              | `2cdcbc493e8c`  |
-| 1945   | No file              | `2cdcbc493e8c`  |
-| 1937   | No file              | `2cdcbc493e8c`  |
-| 1933   | No file              | `2cdcbc493e8c`  |
-| 1927   | No file              | `2cdcbc493e8c`  |
-| 1921   | No file              | `2cdcbc493e8c`  |
-| 1914   | No file              | `2cdcbc493e8c`  |
-| 1908   | No file              | `2cdcbc493e8c`  |
-| 1897   | No file              | `2cdcbc493e8c`  |
-| 1892   | No file              | `2cdcbc493e8c`  |
-| 1886   | No file              | `2cdcbc493e8c`  |
-| 1881   | No file              | `2cdcbc493e8c`  |
-| 1871   | No file              | `2cdcbc493e8c`  |
-| 1866   | No file              | `2cdcbc493e8c`  |
-| 1862   | No file              | `2cdcbc493e8c`  |
-| 1854   | No file              | `2cdcbc493e8c`  |
-| 1846   | No file              | `2cdcbc493e8c`  |
-| 1838   | No file              | `2cdcbc493e8c`  |
-| 1832   | No file              | `2cdcbc493e8c`  |
-| 1826   | No file              | `2cdcbc493e8c`  |
-| 1822   | No file              | `2cdcbc493e8c`  |
-| 1818   | No file              | `2cdcbc493e8c`  |
-| 1804   | No file              | `2cdcbc493e8c`  |
-| 1794   | No file              | `2cdcbc493e8c`  |
-| 1790   | No file              | `2cdcbc493e8c`  |
-| 1784   | No file              | `2cdcbc493e8c`  |
-| 1774   | No file              | `2cdcbc493e8c`  |
-| 1771   | No file              | `2cdcbc493e8c`  |
-| 1762   | No file              | `2cdcbc493e8c`  |
-| 1759   | No file              | `2cdcbc493e8c`  |
-| 1754   | No file              | `2cdcbc493e8c`  |
-| 1749   | No file              | `2cdcbc493e8c`  |
-| 1743   | No file              | `2cdcbc493e8c`  |
-| 1737   | No file              | `2cdcbc493e8c`  |
-| 1731   | No file              | `2cdcbc493e8c`  |
-| 1725   | No file              | `2cdcbc493e8c`  |
-| 1717   | No file              | `2cdcbc493e8c`  |
-| 1710   | No file              | `2cdcbc493e8c`  |
-| 1704   | No file              | `2cdcbc493e8c`  |
-| 1698   | No file              | `2cdcbc493e8c`  |
-| 1690   | No file              | `2cdcbc493e8c`  |
-| 1685   | No file              | `2cdcbc493e8c`  |
-| 1680   | No file              | `2cdcbc493e8c`  |
-| 1674   | No file              | `2cdcbc493e8c`  |
-| 1668   | No file              | `2cdcbc493e8c`  |
-| 1659   | No file              | `2cdcbc493e8c`  |
-| 1649   | No file              | `2cdcbc493e8c`  |
-| 1642   | No file              | `2cdcbc493e8c`  |
-| 1636   | No file              | `2cdcbc493e8c`  |
-| 1628   | No file              | `2cdcbc493e8c`  |
-| 1622   | No file              | `2cdcbc493e8c`  |
-| 1614   | No file              | `2cdcbc493e8c`  |
-| 1608   | No file              | `2cdcbc493e8c`  |
-| 1602   | No file              | `2cdcbc493e8c`  |
-| 1598   | No file              | `2cdcbc493e8c`  |
-| 1594   | No file              | `2cdcbc493e8c`  |
-| 1590   | No file              | `2cdcbc493e8c`  |
-| 1587   | No file              | `2cdcbc493e8c`  |
-| 1584   | No file              | `2cdcbc493e8c`  |
-| 1579   | No file              | `2cdcbc493e8c`  |
-| 1572   | No file              | `2cdcbc493e8c`  |
-| 1565   | No file              | `2cdcbc493e8c`  |
-| 1559   | No file              | `2cdcbc493e8c`  |
-| 1554   | No file              | `2cdcbc493e8c`  |
-| 1547   | No file              | `2cdcbc493e8c`  |
-| 1537   | No file              | `2cdcbc493e8c`  |
-| 1529   | No file              | `2cdcbc493e8c`  |
-| 1524   | No file              | `2cdcbc493e8c`  |
-| 1519   | No file              | `2cdcbc493e8c`  |
-| 1509   | No file              | `2cdcbc493e8c`  |
-| 1506   | No file              | `2cdcbc493e8c`  |
-| 1504   | No file              | `2cdcbc493e8c`  |
-| 1500   | No file              | `2cdcbc493e8c`  |
-| 1493   | No file              | `2cdcbc493e8c`  |
-| 1489   | No file              | `2cdcbc493e8c`  |
-| 1485   | No file              | `2cdcbc493e8c`  |
-| 1481   | No file              | `2cdcbc493e8c`  |
-| 1474   | No file              | `2cdcbc493e8c`  |
-| 1466   | No file              | `2cdcbc493e8c`  |
-| 1462   | No file              | `2cdcbc493e8c`  |
-| 1459   | No file              | `2cdcbc493e8c`  |
-| 1453   | No file              | `2cdcbc493e8c`  |
-| 1450   | No file              | `2cdcbc493e8c`  |
-| 1445   | No file              | `2cdcbc493e8c`  |
-| 1439   | No file              | `2cdcbc493e8c`  |
-| 1433   | No file              | `2cdcbc493e8c`  |
-| 1430   | No file              | `2cdcbc493e8c`  |
-| 1426   | No file              | `2cdcbc493e8c`  |
-| 1421   | No file              | `2cdcbc493e8c`  |
-| 1417   | No file              | `2cdcbc493e8c`  |
-| 1416   | No file              | `2cdcbc493e8c`  |
-| 1409   | No file              | `2cdcbc493e8c`  |
-| 1405   | No file              | `2cdcbc493e8c`  |
-| 1401   | No file              | `2cdcbc493e8c`  |
-| 1396   | No file              | `2cdcbc493e8c`  |
-| 1391   | No file              | `2cdcbc493e8c`  |
-| 1390   | No file              | `2cdcbc493e8c`  |
-| 1386   | No file              | `2cdcbc493e8c`  |
-| 1381   | No file              | `2cdcbc493e8c`  |
-| 1379   | No file              | `2cdcbc493e8c`  |
-| 1372   | No file              | `2cdcbc493e8c`  |
-| 1366   | No file              | `2cdcbc493e8c`  |
-| 1364   | No file              | `2cdcbc493e8c`  |
-| 1363   | No file              | `2cdcbc493e8c`  |
-| 1360   | No file              | `2cdcbc493e8c`  |
-| 1358   | No file              | `2cdcbc493e8c`  |
-| 1355   | No file              | `2cdcbc493e8c`  |
-| 1351   | No file              | `2cdcbc493e8c`  |
-| 1348   | No file              | `2cdcbc493e8c`  |
-| 1346   | No file              | `2cdcbc493e8c`  |
-| 1341   | No file              | `2cdcbc493e8c`  |
-| 1340   | No file              | `2cdcbc493e8c`  |
-| 1338   | No file              | `2cdcbc493e8c`  |
-| 1335   | No file              | `2cdcbc493e8c`  |
-| 1333   | No file              | `2cdcbc493e8c`  |
-| 1329   | No file              | `2cdcbc493e8c`  |
-| 1327   | No file              | `2cdcbc493e8c`  |
-| 1324   | No file              | `2cdcbc493e8c`  |
-| 1321   | No file              | `2cdcbc493e8c`  |
-| 1319   | No file              | `2cdcbc493e8c`  |
-| 1318   | No file              | `2cdcbc493e8c`  |
-| 1316   | No file              | `2cdcbc493e8c`  |
-| 1313   | No file              | `2cdcbc493e8c`  |
-| 1311   | No file              | `2cdcbc493e8c`  |
-| 1309   | No file              | `2cdcbc493e8c`  |
-| 1304   | No file              | `2cdcbc493e8c`  |
-| 1292   | No file              | `2cdcbc493e8c`  |
-| 1286   | No file              | `2cdcbc493e8c`  |
-| 1280   | No file              | `2cdcbc493e8c`  |
-| 1276   | No file              | `2cdcbc493e8c`  |
-| 1267   | No file              | `2cdcbc493e8c`  |
-| 1261   | No file              | `2cdcbc493e8c`  |
-| 1256   | No file              | `2cdcbc493e8c`  |
-| 1250   | No file              | `2cdcbc493e8c`  |
-| 1246   | No file              | `2cdcbc493e8c`  |
-| 1239   | No file              | `2cdcbc493e8c`  |
-| 1230   | No file              | `2cdcbc493e8c`  |
-| 1226   | No file              | `2cdcbc493e8c`  |
-| 1220   | No file              | `2cdcbc493e8c`  |
-| 1217   | No file              | `2cdcbc493e8c`  |
-| 1211   | No file              | `2cdcbc493e8c`  |
-| 1210   | No file              | `2cdcbc493e8c`  |
-| 1208   | No file              | `2cdcbc493e8c`  |
-| 1203   | No file              | `2cdcbc493e8c`  |
-| 1197   | No file              | `2cdcbc493e8c`  |
-| 1194   | No file              | `2cdcbc493e8c`  |
-| 1192   | No file              | `2cdcbc493e8c`  |
-| 1187   | No file              | `2cdcbc493e8c`  |
-| 1183   | No file              | `2cdcbc493e8c`  |
-| 1177   | No file              | `2cdcbc493e8c`  |
-| 1173   | No file              | `2cdcbc493e8c`  |
-| 1167   | No file              | `2cdcbc493e8c`  |
-| 1164   | No file              | `2cdcbc493e8c`  |
-| 1156   | No file              | `2cdcbc493e8c`  |
-| 1149   | No file              | `2cdcbc493e8c`  |
-| 1144   | No file              | `2cdcbc493e8c`  |
-| 1137   | No file              | `2cdcbc493e8c`  |
-| 1132   | No file              | `2cdcbc493e8c`  |
-| 1127   | No file              | `2cdcbc493e8c`  |
-| 1122   | No file              | `2cdcbc493e8c`  |
-| 1118   | No file              | `2cdcbc493e8c`  |
-| 1114   | No file              | `2cdcbc493e8c`  |
-| 1109   | No file              | `2cdcbc493e8c`  |
-| 1102   | No file              | `2cdcbc493e8c`  |
-| 1096   | No file              | `2cdcbc493e8c`  |
-| 1088   | No file              | `2cdcbc493e8c`  |
-| 1081   | No file              | `2cdcbc493e8c`  |
-| 1076   | No file              | `2cdcbc493e8c`  |
-| 1069   | No file              | `2cdcbc493e8c`  |
-| 1064   | No file              | `2cdcbc493e8c`  |
-| 1058   | No file              | `2cdcbc493e8c`  |
-| 1051   | No file              | `2cdcbc493e8c`  |
-| 1044   | No file              | `2cdcbc493e8c`  |
-| 1036   | No file              | `2cdcbc493e8c`  |
-| 1026   | No file              | `2cdcbc493e8c`  |
-| 1016   | No file              | `2cdcbc493e8c`  |
-| 1009   | No file              | `2cdcbc493e8c`  |
-| 1005   | No file              | `2cdcbc493e8c`  |
-| 1000   | No file              | `2cdcbc493e8c`  |
-| 998    | No file              | `2cdcbc493e8c`  |
-| 990    | No file              | `2cdcbc493e8c`  |
-| 979    | No file              | `2cdcbc493e8c`  |
-| 972    | No file              | `2cdcbc493e8c`  |
-| 963    | No file              | `2cdcbc493e8c`  |
-| 955    | No file              | `2cdcbc493e8c`  |
-| 946    | No file              | `2cdcbc493e8c`  |
-| 938    | No file              | `2cdcbc493e8c`  |
-| 927    | No file              | `2cdcbc493e8c`  |
-| 911    | No file              | `2cdcbc493e8c`  |
-| 904    | No file              | `2cdcbc493e8c`  |
-| 899    | No file              | `2cdcbc493e8c`  |
-| 894    | No file              | `2cdcbc493e8c`  |
-| 885    | No file              | `2cdcbc493e8c`  |
-| 879    | No file              | `2cdcbc493e8c`  |
-| 872    | No file              | `2cdcbc493e8c`  |
-| 864    | No file              | `2cdcbc493e8c`  |
-| 855    | No file              | `2cdcbc493e8c`  |
-| 853    | No file              | `2cdcbc493e8c`  |
-| 845    | No file              | `2cdcbc493e8c`  |
-| 837    | No file              | `2cdcbc493e8c`  |
-| 829    | No file              | `2cdcbc493e8c`  |
-| 822    | No file              | `2cdcbc493e8c`  |
-| 814    | No file              | `2cdcbc493e8c`  |
-| 805    | No file              | `2cdcbc493e8c`  |
-| 794    | No file              | `2cdcbc493e8c`  |
-| 787    | No file              | `2cdcbc493e8c`  |
-| 780    | No file              | `2cdcbc493e8c`  |
-| 771    | No file              | `2cdcbc493e8c`  |
-| 760    | No file              | `2cdcbc493e8c`  |
-| 748    | No file              | `2cdcbc493e8c`  |
-| 741    | No file              | `2cdcbc493e8c`  |
-| 736    | No file              | `2cdcbc493e8c`  |
-| 731    | No file              | `2cdcbc493e8c`  |
-| 723    | No file              | `2cdcbc493e8c`  |
-| 711    | No file              | `2cdcbc493e8c`  |
-| 707    | No file              | `2cdcbc493e8c`  |
-| 697    | No file              | `2cdcbc493e8c`  |
-| 689    | No file              | `2cdcbc493e8c`  |
-| 683    | No file              | `2cdcbc493e8c`  |
-| 678    | No file              | `2cdcbc493e8c`  |
-| 670    | No file              | `2cdcbc493e8c`  |
-| 661    | No file              | `2cdcbc493e8c`  |
-| 656    | No file              | `2cdcbc493e8c`  |
-| 652    | No file              | `2cdcbc493e8c`  |
-| 643    | No file              | `2cdcbc493e8c`  |
-| 637    | No file              | `2cdcbc493e8c`  |
-| 630    | No file              | `2cdcbc493e8c`  |
-| 627    | No file              | `2cdcbc493e8c`  |
-| 621    | No file              | `2cdcbc493e8c`  |
-| 617    | No file              | `2cdcbc493e8c`  |
-| 615    | No file              | `2cdcbc493e8c`  |
-| 606    | No file              | `2cdcbc493e8c`  |
-| 599    | No file              | `2cdcbc493e8c`  |
-| 592    | No file              | `2cdcbc493e8c`  |
-| 586    | No file              | `2cdcbc493e8c`  |
-| 577    | No file              | `2cdcbc493e8c`  |
-| 569    | No file              | `2cdcbc493e8c`  |
-| 561    | No file              | `2cdcbc493e8c`  |
-| 554    | No file              | `2cdcbc493e8c`  |
-| 542    | No file              | `2cdcbc493e8c`  |
-| 532    | No file              | `2cdcbc493e8c`  |
-| 531    | No file              | `2cdcbc493e8c`  |
-| 526    | No file              | `2cdcbc493e8c`  |
-| 521    | No file              | `2cdcbc493e8c`  |
-| 517    | No file              | `2cdcbc493e8c`  |
-| 510    | No file              | `2cdcbc493e8c`  |
-| 508    | No file              | `2cdcbc493e8c`  |
-| 504    | No file              | `2cdcbc493e8c`  |
-| 497    | No file              | `2cdcbc493e8c`  |
-| 491    | No file              | `2cdcbc493e8c`  |
-| 485    | No file              | `2cdcbc493e8c`  |
-| 478    | No file              | `2cdcbc493e8c`  |
-| 472    | No file              | `2cdcbc493e8c`  |
-| 466    | No file              | `2cdcbc493e8c`  |
-| 457    | No file              | `2cdcbc493e8c`  |
-| 452    | No file              | `2cdcbc493e8c`  |
-| 449    | No file              | `2cdcbc493e8c`  |
-| 435    | No file              | `2cdcbc493e8c`  |
+| 3561   | Layout 2             | `8ca9f42fd2b5`  |
+| 3537   | Layout 1             | `8ca9f42fd2b5`  |
+| 3483   | Layout 1             | `8ca9f42fd2b5`  |
+| 3482   | Layout 1             | `8ca9f42fd2b5`  |
+| 3474   | Layout 1             | `8ca9f42fd2b5`  |
+| 3473   | Layout 1             | `8ca9f42fd2b5`  |
+| 3464   | Layout 1             | `8ca9f42fd2b5`  |
+| 3458   | Layout 1             | `8ca9f42fd2b5`  |
+| 3454   | Layout 1             | `8ca9f42fd2b5`  |
+| 3444   | Layout 1             | `8ca9f42fd2b5`  |
+| 3435   | Layout 1             | `8ca9f42fd2b5`  |
+| 3426   | Layout 1             | `8ca9f42fd2b5`  |
+| 3418   | Layout 1             | `8ca9f42fd2b5`  |
+| 3412   | Layout 1             | `8ca9f42fd2b5`  |
+| 3402   | No documented layout | `8ca9f42fd2b5`  |
+| 3396   | No documented layout | `8ca9f42fd2b5`  |
+| 3387   | No documented layout | `8ca9f42fd2b5`  |
+| 3381   | No documented layout | `8ca9f42fd2b5`  |
+| 3373   | No documented layout | `8ca9f42fd2b5`  |
+| 3364   | No documented layout | `8ca9f42fd2b5`  |
+| 3356   | No documented layout | `8ca9f42fd2b5`  |
+| 3349   | No documented layout | `8ca9f42fd2b5`  |
+| 3342   | No documented layout | `8ca9f42fd2b5`  |
+| 3335   | No documented layout | `8ca9f42fd2b5`  |
+| 3326   | No documented layout | `8ca9f42fd2b5`  |
+| 3321   | No documented layout | `8ca9f42fd2b5`  |
+| 3314   | No documented layout | `8ca9f42fd2b5`  |
+| 3303   | No documented layout | `8ca9f42fd2b5`  |
+| 3302   | No documented layout | `8ca9f42fd2b5`  |
+| 3293   | No documented layout | `8ca9f42fd2b5`  |
+| 3283   | No documented layout | `8ca9f42fd2b5`  |
+| 3275   | No documented layout | `8ca9f42fd2b5`  |
+| 3267   | No documented layout | `8ca9f42fd2b5`  |
+| 3258   | No documented layout | `8ca9f42fd2b5`  |
+| 3251   | No documented layout | `8ca9f42fd2b5`  |
+| 3242   | No documented layout | `8ca9f42fd2b5`  |
+| 3235   | No documented layout | `8ca9f42fd2b5`  |
+| 3229   | No documented layout | `8ca9f42fd2b5`  |
+| 3212   | No documented layout | `8ca9f42fd2b5`  |
+| 3203   | No documented layout | `8ca9f42fd2b5`  |
+| 3193   | No documented layout | `8ca9f42fd2b5`  |
+| 3186   | No documented layout | `8ca9f42fd2b5`  |
+| 3177   | No documented layout | `8ca9f42fd2b5`  |
+| 3169   | No documented layout | `8ca9f42fd2b5`  |
+| 3158   | No documented layout | `8ca9f42fd2b5`  |
+| 3151   | No documented layout | `8ca9f42fd2b5`  |
+| 3144   | No documented layout | `8ca9f42fd2b5`  |
+| 3133   | No documented layout | `8ca9f42fd2b5`  |
+| 3125   | No documented layout | `8ca9f42fd2b5`  |
+| 3118   | No documented layout | `8ca9f42fd2b5`  |
+| 3111   | No documented layout | `8ca9f42fd2b5`  |
+| 3103   | No documented layout | `8ca9f42fd2b5`  |
+| 3095   | No documented layout | `8ca9f42fd2b5`  |
+| 3086   | No documented layout | `8ca9f42fd2b5`  |
+| 3072   | No documented layout | `8ca9f42fd2b5`  |
+| 3062   | No documented layout | `8ca9f42fd2b5`  |
+| 3052   | No documented layout | `8ca9f42fd2b5`  |
+| 3045   | No documented layout | `8ca9f42fd2b5`  |
+| 3037   | No documented layout | `8ca9f42fd2b5`  |
+| 3030   | No documented layout | `8ca9f42fd2b5`  |
+| 3021   | No documented layout | `8ca9f42fd2b5`  |
+| 3012   | No documented layout | `8ca9f42fd2b5`  |
+| 3002   | No documented layout | `8ca9f42fd2b5`  |
+| 2995   | No documented layout | `8ca9f42fd2b5`  |
+| 2987   | No documented layout | `8ca9f42fd2b5`  |
+| 2978   | No documented layout | `8ca9f42fd2b5`  |
+| 2970   | No documented layout | `8ca9f42fd2b5`  |
+| 2959   | No documented layout | `8ca9f42fd2b5`  |
+| 2951   | No documented layout | `8ca9f42fd2b5`  |
+| 2942   | No documented layout | `8ca9f42fd2b5`  |
+| 2935   | No documented layout | `8ca9f42fd2b5`  |
+| 2932   | No documented layout | `8ca9f42fd2b5`  |
+| 2923   | No documented layout | `8ca9f42fd2b5`  |
+| 2919   | No documented layout | `8ca9f42fd2b5`  |
+| 2907   | No documented layout | `8ca9f42fd2b5`  |
+| 2900   | No documented layout | `8ca9f42fd2b5`  |
+| 2891   | No documented layout | `8ca9f42fd2b5`  |
+| 2882   | No documented layout | `8ca9f42fd2b5`  |
+| 2872   | No documented layout | `8ca9f42fd2b5`  |
+| 2863   | No documented layout | `8ca9f42fd2b5`  |
+| 2855   | No documented layout | `8ca9f42fd2b5`  |
+| 2849   | No documented layout | `8ca9f42fd2b5`  |
+| 2844   | No documented layout | `8ca9f42fd2b5`  |
+| 2834   | No documented layout | `8ca9f42fd2b5`  |
+| 2825   | No documented layout | `8ca9f42fd2b5`  |
+| 2819   | No documented layout | `8ca9f42fd2b5`  |
+| 2811   | No documented layout | `8ca9f42fd2b5`  |
+| 2803   | No documented layout | `8ca9f42fd2b5`  |
+| 2794   | No documented layout | `8ca9f42fd2b5`  |
+| 2783   | No documented layout | `8ca9f42fd2b5`  |
+| 2774   | No documented layout | `8ca9f42fd2b5`  |
+| 2765   | No documented layout | `8ca9f42fd2b5`  |
+| 2756   | No documented layout | `8ca9f42fd2b5`  |
+| 2750   | No documented layout | `8ca9f42fd2b5`  |
+| 2743   | No documented layout | `8ca9f42fd2b5`  |
+| 2736   | No documented layout | `8ca9f42fd2b5`  |
+| 2726   | No documented layout | `8ca9f42fd2b5`  |
+| 2717   | No documented layout | `8ca9f42fd2b5`  |
+| 2709   | No documented layout | `8ca9f42fd2b5`  |
+| 2703   | No documented layout | `8ca9f42fd2b5`  |
+| 2695   | No documented layout | `8ca9f42fd2b5`  |
+| 2684   | No documented layout | `8ca9f42fd2b5`  |
+| 2672   | No documented layout | `8ca9f42fd2b5`  |
+| 2665   | No documented layout | `8ca9f42fd2b5`  |
+| 2657   | No documented layout | `8ca9f42fd2b5`  |
+| 2649   | No documented layout | `8ca9f42fd2b5`  |
+| 2644   | No documented layout | `8ca9f42fd2b5`  |
+| 2637   | No documented layout | `8ca9f42fd2b5`  |
+| 2629   | No documented layout | `8ca9f42fd2b5`  |
+| 2619   | No documented layout | `8ca9f42fd2b5`  |
+| 2612   | No documented layout | `8ca9f42fd2b5`  |
+| 2606   | No documented layout | `8ca9f42fd2b5`  |
+| 2602   | No documented layout | `8ca9f42fd2b5`  |
+| 2601   | No documented layout | `8ca9f42fd2b5`  |
+| 2592   | No documented layout | `8ca9f42fd2b5`  |
+| 2583   | No documented layout | `8ca9f42fd2b5`  |
+| 2575   | No documented layout | `8ca9f42fd2b5`  |
+| 2567   | No documented layout | `8ca9f42fd2b5`  |
+| 2560   | No documented layout | `8ca9f42fd2b5`  |
+| 2553   | No documented layout | `8ca9f42fd2b5`  |
+| 2545   | No documented layout | `8ca9f42fd2b5`  |
+| 2538   | No documented layout | `8ca9f42fd2b5`  |
+| 2529   | No documented layout | `8ca9f42fd2b5`  |
+| 2519   | No documented layout | `8ca9f42fd2b5`  |
+| 2513   | No documented layout | `8ca9f42fd2b5`  |
+| 2510   | No documented layout | `8ca9f42fd2b5`  |
+| 2507   | No documented layout | `8ca9f42fd2b5`  |
+| 2503   | No documented layout | `8ca9f42fd2b5`  |
+| 2498   | No documented layout | `8ca9f42fd2b5`  |
+| 2492   | No documented layout | `8ca9f42fd2b5`  |
+| 2487   | No documented layout | `8ca9f42fd2b5`  |
+| 2480   | No documented layout | `8ca9f42fd2b5`  |
+| 2474   | No documented layout | `8ca9f42fd2b5`  |
+| 2468   | No documented layout | `8ca9f42fd2b5`  |
+| 2460   | No documented layout | `8ca9f42fd2b5`  |
+| 2453   | No documented layout | `8ca9f42fd2b5`  |
+| 2444   | No documented layout | `8ca9f42fd2b5`  |
+| 2438   | No documented layout | `8ca9f42fd2b5`  |
+| 2434   | No documented layout | `8ca9f42fd2b5`  |
+| 2429   | No documented layout | `8ca9f42fd2b5`  |
+| 2421   | No documented layout | `8ca9f42fd2b5`  |
+| 2414   | No documented layout | `8ca9f42fd2b5`  |
+| 2407   | No documented layout | `8ca9f42fd2b5`  |
+| 2401   | No documented layout | `8ca9f42fd2b5`  |
+| 2397   | No documented layout | `8ca9f42fd2b5`  |
+| 2393   | No documented layout | `8ca9f42fd2b5`  |
+| 2384   | No documented layout | `8ca9f42fd2b5`  |
+| 2378   | No documented layout | `8ca9f42fd2b5`  |
+| 2372   | No documented layout | `8ca9f42fd2b5`  |
+| 2358   | No documented layout | `8ca9f42fd2b5`  |
+| 2352   | No documented layout | `8ca9f42fd2b5`  |
+| 2347   | No documented layout | `8ca9f42fd2b5`  |
+| 2343   | No documented layout | `8ca9f42fd2b5`  |
+| 2335   | No documented layout | `8ca9f42fd2b5`  |
+| 2327   | No documented layout | `8ca9f42fd2b5`  |
+| 2324   | No documented layout | `8ca9f42fd2b5`  |
+| 2319   | No documented layout | `8ca9f42fd2b5`  |
+| 2313   | No documented layout | `8ca9f42fd2b5`  |
+| 2308   | No documented layout | `8ca9f42fd2b5`  |
+| 2302   | No documented layout | `8ca9f42fd2b5`  |
+| 2295   | No documented layout | `8ca9f42fd2b5`  |
+| 2290   | No documented layout | `8ca9f42fd2b5`  |
+| 2284   | No documented layout | `8ca9f42fd2b5`  |
+| 2276   | No documented layout | `8ca9f42fd2b5`  |
+| 2269   | No documented layout | `8ca9f42fd2b5`  |
+| 2259   | No documented layout | `8ca9f42fd2b5`  |
+| 2250   | No documented layout | `8ca9f42fd2b5`  |
+| 2243   | No documented layout | `8ca9f42fd2b5`  |
+| 2235   | No documented layout | `8ca9f42fd2b5`  |
+| 2229   | No documented layout | `8ca9f42fd2b5`  |
+| 2224   | No documented layout | `8ca9f42fd2b5`  |
+| 2218   | No documented layout | `8ca9f42fd2b5`  |
+| 2215   | No documented layout | `8ca9f42fd2b5`  |
+| 2207   | No documented layout | `8ca9f42fd2b5`  |
+| 2203   | No documented layout | `8ca9f42fd2b5`  |
+| 2196   | No documented layout | `8ca9f42fd2b5`  |
+| 2192   | No documented layout | `8ca9f42fd2b5`  |
+| 2189   | No documented layout | `8ca9f42fd2b5`  |
+| 2183   | No documented layout | `8ca9f42fd2b5`  |
+| 2179   | No documented layout | `8ca9f42fd2b5`  |
+| 2171   | No documented layout | `8ca9f42fd2b5`  |
+| 2163   | No documented layout | `8ca9f42fd2b5`  |
+| 2156   | No documented layout | `8ca9f42fd2b5`  |
+| 2151   | No documented layout | `8ca9f42fd2b5`  |
+| 2147   | No documented layout | `8ca9f42fd2b5`  |
+| 2142   | No documented layout | `8ca9f42fd2b5`  |
+| 2138   | No documented layout | `8ca9f42fd2b5`  |
+| 2134   | No documented layout | `8ca9f42fd2b5`  |
+| 2130   | No documented layout | `8ca9f42fd2b5`  |
+| 2122   | No documented layout | `8ca9f42fd2b5`  |
+| 2107   | No documented layout | `8ca9f42fd2b5`  |
+| 2098   | No documented layout | `8ca9f42fd2b5`  |
+| 2089   | No documented layout | `8ca9f42fd2b5`  |
+| 2081   | No documented layout | `8ca9f42fd2b5`  |
+| 2073   | No documented layout | `8ca9f42fd2b5`  |
+| 2067   | No documented layout | `8ca9f42fd2b5`  |
+| 2063   | No documented layout | `8ca9f42fd2b5`  |
+| 2059   | No documented layout | `8ca9f42fd2b5`  |
+| 2052   | No documented layout | `8ca9f42fd2b5`  |
+| 2044   | No documented layout | `8ca9f42fd2b5`  |
+| 2039   | No documented layout | `8ca9f42fd2b5`  |
+| 2032   | No documented layout | `8ca9f42fd2b5`  |
+| 2025   | No documented layout | `8ca9f42fd2b5`  |
+| 2011   | No documented layout | `8ca9f42fd2b5`  |
+| 2005   | No documented layout | `8ca9f42fd2b5`  |
+| 2000   | No documented layout | `8ca9f42fd2b5`  |
+| 1996   | No documented layout | `8ca9f42fd2b5`  |
+| 1991   | No documented layout | `8ca9f42fd2b5`  |
+| 1985   | No documented layout | `8ca9f42fd2b5`  |
+| 1980   | No documented layout | `8ca9f42fd2b5`  |
+| 1969   | No documented layout | `8ca9f42fd2b5`  |
+| 1964   | No documented layout | `8ca9f42fd2b5`  |
+| 1958   | No file              | `8ca9f42fd2b5`  |
+| 1950   | No file              | `8ca9f42fd2b5`  |
+| 1945   | No file              | `8ca9f42fd2b5`  |
+| 1937   | No file              | `8ca9f42fd2b5`  |
+| 1933   | No file              | `8ca9f42fd2b5`  |
+| 1927   | No file              | `8ca9f42fd2b5`  |
+| 1921   | No file              | `8ca9f42fd2b5`  |
+| 1914   | No file              | `8ca9f42fd2b5`  |
+| 1908   | No file              | `8ca9f42fd2b5`  |
+| 1897   | No file              | `8ca9f42fd2b5`  |
+| 1892   | No file              | `8ca9f42fd2b5`  |
+| 1886   | No file              | `8ca9f42fd2b5`  |
+| 1881   | No file              | `8ca9f42fd2b5`  |
+| 1871   | No file              | `8ca9f42fd2b5`  |
+| 1866   | No file              | `8ca9f42fd2b5`  |
+| 1862   | No file              | `8ca9f42fd2b5`  |
+| 1854   | No file              | `8ca9f42fd2b5`  |
+| 1846   | No file              | `8ca9f42fd2b5`  |
+| 1838   | No file              | `8ca9f42fd2b5`  |
+| 1832   | No file              | `8ca9f42fd2b5`  |
+| 1826   | No file              | `8ca9f42fd2b5`  |
+| 1822   | No file              | `8ca9f42fd2b5`  |
+| 1818   | No file              | `8ca9f42fd2b5`  |
+| 1804   | No file              | `8ca9f42fd2b5`  |
+| 1794   | No file              | `8ca9f42fd2b5`  |
+| 1790   | No file              | `8ca9f42fd2b5`  |
+| 1784   | No file              | `8ca9f42fd2b5`  |
+| 1774   | No file              | `8ca9f42fd2b5`  |
+| 1771   | No file              | `8ca9f42fd2b5`  |
+| 1762   | No file              | `8ca9f42fd2b5`  |
+| 1759   | No file              | `8ca9f42fd2b5`  |
+| 1754   | No file              | `8ca9f42fd2b5`  |
+| 1749   | No file              | `8ca9f42fd2b5`  |
+| 1743   | No file              | `8ca9f42fd2b5`  |
+| 1737   | No file              | `8ca9f42fd2b5`  |
+| 1731   | No file              | `8ca9f42fd2b5`  |
+| 1725   | No file              | `8ca9f42fd2b5`  |
+| 1717   | No file              | `8ca9f42fd2b5`  |
+| 1710   | No file              | `8ca9f42fd2b5`  |
+| 1704   | No file              | `8ca9f42fd2b5`  |
+| 1698   | No file              | `8ca9f42fd2b5`  |
+| 1690   | No file              | `8ca9f42fd2b5`  |
+| 1685   | No file              | `8ca9f42fd2b5`  |
+| 1680   | No file              | `8ca9f42fd2b5`  |
+| 1674   | No file              | `8ca9f42fd2b5`  |
+| 1668   | No file              | `8ca9f42fd2b5`  |
+| 1659   | No file              | `8ca9f42fd2b5`  |
+| 1649   | No file              | `8ca9f42fd2b5`  |
+| 1642   | No file              | `8ca9f42fd2b5`  |
+| 1636   | No file              | `8ca9f42fd2b5`  |
+| 1628   | No file              | `8ca9f42fd2b5`  |
+| 1622   | No file              | `8ca9f42fd2b5`  |
+| 1614   | No file              | `8ca9f42fd2b5`  |
+| 1608   | No file              | `8ca9f42fd2b5`  |
+| 1602   | No file              | `8ca9f42fd2b5`  |
+| 1598   | No file              | `8ca9f42fd2b5`  |
+| 1594   | No file              | `8ca9f42fd2b5`  |
+| 1590   | No file              | `8ca9f42fd2b5`  |
+| 1587   | No file              | `8ca9f42fd2b5`  |
+| 1584   | No file              | `8ca9f42fd2b5`  |
+| 1579   | No file              | `8ca9f42fd2b5`  |
+| 1572   | No file              | `8ca9f42fd2b5`  |
+| 1565   | No file              | `8ca9f42fd2b5`  |
+| 1559   | No file              | `8ca9f42fd2b5`  |
+| 1554   | No file              | `8ca9f42fd2b5`  |
+| 1547   | No file              | `8ca9f42fd2b5`  |
+| 1537   | No file              | `8ca9f42fd2b5`  |
+| 1529   | No file              | `8ca9f42fd2b5`  |
+| 1524   | No file              | `8ca9f42fd2b5`  |
+| 1519   | No file              | `8ca9f42fd2b5`  |
+| 1509   | No file              | `8ca9f42fd2b5`  |
+| 1506   | No file              | `8ca9f42fd2b5`  |
+| 1504   | No file              | `8ca9f42fd2b5`  |
+| 1500   | No file              | `8ca9f42fd2b5`  |
+| 1493   | No file              | `8ca9f42fd2b5`  |
+| 1489   | No file              | `8ca9f42fd2b5`  |
+| 1485   | No file              | `8ca9f42fd2b5`  |
+| 1481   | No file              | `8ca9f42fd2b5`  |
+| 1474   | No file              | `8ca9f42fd2b5`  |
+| 1466   | No file              | `8ca9f42fd2b5`  |
+| 1462   | No file              | `8ca9f42fd2b5`  |
+| 1459   | No file              | `8ca9f42fd2b5`  |
+| 1453   | No file              | `8ca9f42fd2b5`  |
+| 1450   | No file              | `8ca9f42fd2b5`  |
+| 1445   | No file              | `8ca9f42fd2b5`  |
+| 1439   | No file              | `8ca9f42fd2b5`  |
+| 1433   | No file              | `8ca9f42fd2b5`  |
+| 1430   | No file              | `8ca9f42fd2b5`  |
+| 1426   | No file              | `8ca9f42fd2b5`  |
+| 1421   | No file              | `8ca9f42fd2b5`  |
+| 1417   | No file              | `8ca9f42fd2b5`  |
+| 1416   | No file              | `8ca9f42fd2b5`  |
+| 1409   | No file              | `8ca9f42fd2b5`  |
+| 1405   | No file              | `8ca9f42fd2b5`  |
+| 1401   | No file              | `8ca9f42fd2b5`  |
+| 1396   | No file              | `8ca9f42fd2b5`  |
+| 1391   | No file              | `8ca9f42fd2b5`  |
+| 1390   | No file              | `8ca9f42fd2b5`  |
+| 1386   | No file              | `8ca9f42fd2b5`  |
+| 1381   | No file              | `8ca9f42fd2b5`  |
+| 1379   | No file              | `8ca9f42fd2b5`  |
+| 1372   | No file              | `8ca9f42fd2b5`  |
+| 1366   | No file              | `8ca9f42fd2b5`  |
+| 1364   | No file              | `8ca9f42fd2b5`  |
+| 1363   | No file              | `8ca9f42fd2b5`  |
+| 1360   | No file              | `8ca9f42fd2b5`  |
+| 1358   | No file              | `8ca9f42fd2b5`  |
+| 1355   | No file              | `8ca9f42fd2b5`  |
+| 1351   | No file              | `8ca9f42fd2b5`  |
+| 1348   | No file              | `8ca9f42fd2b5`  |
+| 1346   | No file              | `8ca9f42fd2b5`  |
+| 1341   | No file              | `8ca9f42fd2b5`  |
+| 1340   | No file              | `8ca9f42fd2b5`  |
+| 1338   | No file              | `8ca9f42fd2b5`  |
+| 1335   | No file              | `8ca9f42fd2b5`  |
+| 1333   | No file              | `8ca9f42fd2b5`  |
+| 1329   | No file              | `8ca9f42fd2b5`  |
+| 1327   | No file              | `8ca9f42fd2b5`  |
+| 1324   | No file              | `8ca9f42fd2b5`  |
+| 1321   | No file              | `8ca9f42fd2b5`  |
+| 1319   | No file              | `8ca9f42fd2b5`  |
+| 1318   | No file              | `8ca9f42fd2b5`  |
+| 1316   | No file              | `8ca9f42fd2b5`  |
+| 1313   | No file              | `8ca9f42fd2b5`  |
+| 1311   | No file              | `8ca9f42fd2b5`  |
+| 1309   | No file              | `8ca9f42fd2b5`  |
+| 1304   | No file              | `8ca9f42fd2b5`  |
+| 1292   | No file              | `8ca9f42fd2b5`  |
+| 1286   | No file              | `8ca9f42fd2b5`  |
+| 1280   | No file              | `8ca9f42fd2b5`  |
+| 1276   | No file              | `8ca9f42fd2b5`  |
+| 1267   | No file              | `8ca9f42fd2b5`  |
+| 1261   | No file              | `8ca9f42fd2b5`  |
+| 1256   | No file              | `8ca9f42fd2b5`  |
+| 1250   | No file              | `8ca9f42fd2b5`  |
+| 1246   | No file              | `8ca9f42fd2b5`  |
+| 1239   | No file              | `8ca9f42fd2b5`  |
+| 1230   | No file              | `8ca9f42fd2b5`  |
+| 1226   | No file              | `8ca9f42fd2b5`  |
+| 1220   | No file              | `8ca9f42fd2b5`  |
+| 1217   | No file              | `8ca9f42fd2b5`  |
+| 1211   | No file              | `8ca9f42fd2b5`  |
+| 1210   | No file              | `8ca9f42fd2b5`  |
+| 1208   | No file              | `8ca9f42fd2b5`  |
+| 1203   | No file              | `8ca9f42fd2b5`  |
+| 1197   | No file              | `8ca9f42fd2b5`  |
+| 1194   | No file              | `8ca9f42fd2b5`  |
+| 1192   | No file              | `8ca9f42fd2b5`  |
+| 1187   | No file              | `8ca9f42fd2b5`  |
+| 1183   | No file              | `8ca9f42fd2b5`  |
+| 1177   | No file              | `8ca9f42fd2b5`  |
+| 1173   | No file              | `8ca9f42fd2b5`  |
+| 1167   | No file              | `8ca9f42fd2b5`  |
+| 1164   | No file              | `8ca9f42fd2b5`  |
+| 1156   | No file              | `8ca9f42fd2b5`  |
+| 1149   | No file              | `8ca9f42fd2b5`  |
+| 1144   | No file              | `8ca9f42fd2b5`  |
+| 1137   | No file              | `8ca9f42fd2b5`  |
+| 1132   | No file              | `8ca9f42fd2b5`  |
+| 1127   | No file              | `8ca9f42fd2b5`  |
+| 1122   | No file              | `8ca9f42fd2b5`  |
+| 1118   | No file              | `8ca9f42fd2b5`  |
+| 1114   | No file              | `8ca9f42fd2b5`  |
+| 1109   | No file              | `8ca9f42fd2b5`  |
+| 1102   | No file              | `8ca9f42fd2b5`  |
+| 1096   | No file              | `8ca9f42fd2b5`  |
+| 1088   | No file              | `8ca9f42fd2b5`  |
+| 1081   | No file              | `8ca9f42fd2b5`  |
+| 1076   | No file              | `8ca9f42fd2b5`  |
+| 1069   | No file              | `8ca9f42fd2b5`  |
+| 1064   | No file              | `8ca9f42fd2b5`  |
+| 1058   | No file              | `8ca9f42fd2b5`  |
+| 1051   | No file              | `8ca9f42fd2b5`  |
+| 1044   | No file              | `8ca9f42fd2b5`  |
+| 1036   | No file              | `8ca9f42fd2b5`  |
+| 1026   | No file              | `8ca9f42fd2b5`  |
+| 1016   | No file              | `8ca9f42fd2b5`  |
+| 1009   | No file              | `8ca9f42fd2b5`  |
+| 1005   | No file              | `8ca9f42fd2b5`  |
+| 1000   | No file              | `8ca9f42fd2b5`  |
+| 998    | No file              | `8ca9f42fd2b5`  |
+| 990    | No file              | `8ca9f42fd2b5`  |
+| 979    | No file              | `8ca9f42fd2b5`  |
+| 972    | No file              | `8ca9f42fd2b5`  |
+| 963    | No file              | `8ca9f42fd2b5`  |
+| 955    | No file              | `8ca9f42fd2b5`  |
+| 946    | No file              | `8ca9f42fd2b5`  |
+| 938    | No file              | `8ca9f42fd2b5`  |
+| 927    | No file              | `8ca9f42fd2b5`  |
+| 911    | No file              | `8ca9f42fd2b5`  |
+| 904    | No file              | `8ca9f42fd2b5`  |
+| 899    | No file              | `8ca9f42fd2b5`  |
+| 894    | No file              | `8ca9f42fd2b5`  |
+| 885    | No file              | `8ca9f42fd2b5`  |
+| 879    | No file              | `8ca9f42fd2b5`  |
+| 872    | No file              | `8ca9f42fd2b5`  |
+| 864    | No file              | `8ca9f42fd2b5`  |
+| 855    | No file              | `8ca9f42fd2b5`  |
+| 853    | No file              | `8ca9f42fd2b5`  |
+| 845    | No file              | `8ca9f42fd2b5`  |
+| 837    | No file              | `8ca9f42fd2b5`  |
+| 829    | No file              | `8ca9f42fd2b5`  |
+| 822    | No file              | `8ca9f42fd2b5`  |
+| 814    | No file              | `8ca9f42fd2b5`  |
+| 805    | No file              | `8ca9f42fd2b5`  |
+| 794    | No file              | `8ca9f42fd2b5`  |
+| 787    | No file              | `8ca9f42fd2b5`  |
+| 780    | No file              | `8ca9f42fd2b5`  |
+| 771    | No file              | `8ca9f42fd2b5`  |
+| 760    | No file              | `8ca9f42fd2b5`  |
+| 748    | No file              | `8ca9f42fd2b5`  |
+| 741    | No file              | `8ca9f42fd2b5`  |
+| 736    | No file              | `8ca9f42fd2b5`  |
+| 731    | No file              | `8ca9f42fd2b5`  |
+| 723    | No file              | `8ca9f42fd2b5`  |
+| 711    | No file              | `8ca9f42fd2b5`  |
+| 707    | No file              | `8ca9f42fd2b5`  |
+| 697    | No file              | `8ca9f42fd2b5`  |
+| 689    | No file              | `8ca9f42fd2b5`  |
+| 683    | No file              | `8ca9f42fd2b5`  |
+| 678    | No file              | `8ca9f42fd2b5`  |
+| 670    | No file              | `8ca9f42fd2b5`  |
+| 661    | No file              | `8ca9f42fd2b5`  |
+| 656    | No file              | `8ca9f42fd2b5`  |
+| 652    | No file              | `8ca9f42fd2b5`  |
+| 643    | No file              | `8ca9f42fd2b5`  |
+| 637    | No file              | `8ca9f42fd2b5`  |
+| 630    | No file              | `8ca9f42fd2b5`  |
+| 627    | No file              | `8ca9f42fd2b5`  |
+| 621    | No file              | `8ca9f42fd2b5`  |
+| 617    | No file              | `8ca9f42fd2b5`  |
+| 615    | No file              | `8ca9f42fd2b5`  |
+| 606    | No file              | `8ca9f42fd2b5`  |
+| 599    | No file              | `8ca9f42fd2b5`  |
+| 592    | No file              | `8ca9f42fd2b5`  |
+| 586    | No file              | `8ca9f42fd2b5`  |
+| 577    | No file              | `8ca9f42fd2b5`  |
+| 569    | No file              | `8ca9f42fd2b5`  |
+| 561    | No file              | `8ca9f42fd2b5`  |
+| 554    | No file              | `8ca9f42fd2b5`  |
+| 542    | No file              | `8ca9f42fd2b5`  |
+| 532    | No file              | `8ca9f42fd2b5`  |
+| 531    | No file              | `8ca9f42fd2b5`  |
+| 526    | No file              | `8ca9f42fd2b5`  |
+| 521    | No file              | `8ca9f42fd2b5`  |
+| 517    | No file              | `8ca9f42fd2b5`  |
+| 510    | No file              | `8ca9f42fd2b5`  |
+| 508    | No file              | `8ca9f42fd2b5`  |
+| 504    | No file              | `8ca9f42fd2b5`  |
+| 497    | No file              | `8ca9f42fd2b5`  |
+| 491    | No file              | `8ca9f42fd2b5`  |
+| 485    | No file              | `8ca9f42fd2b5`  |
+| 478    | No file              | `8ca9f42fd2b5`  |
+| 472    | No file              | `8ca9f42fd2b5`  |
+| 466    | No file              | `8ca9f42fd2b5`  |
+| 457    | No file              | `8ca9f42fd2b5`  |
+| 452    | No file              | `8ca9f42fd2b5`  |
+| 449    | No file              | `8ca9f42fd2b5`  |
+| 435    | No file              | `8ca9f42fd2b5`  |
 
 <!-- versions:end -->
 
@@ -537,54 +537,57 @@ is two u32. The hex in an `unknown_<hex>` name is the offset in Layout 1.
 
 ### Block (variable: 317 bytes + lists and strings, size from `itemenchantbackendoffset.dbss`)
 
-The offsets in `itemenchant.dbss` are Message Tail `+0x2B` for `unknown_00`
-and `+0x5B` for `item_access_level`. Six counted lists move the fields after
+The offsets in `itemenchant.dbss` are Message Tail `+0x2B` for `occupied_equip_types`
+and `+0x5B` for `item_access_level`. Seven counted lists move the fields after
 them; the hex in an `unknown_<hex>` name after a list is the offset in a
 block whose lists are empty. On client 3483 every one of the 169,345 blocks
 walks to its last byte by this table, and the key it ends with is the key of
 its offset row.
 
 The value counts are over the 70,826 base blocks of client 3483. "Client
-1784" is `unknown_old_*` or the named field of Layout 30 in
+1784" is the field of the same name in Layout 30 of
 [`itemenchant_dbss.md`](itemenchant_dbss.md), compared on the 41,408 base
 items both clients have; the `Item_Table` column of each is in Field Names.
 
-| Offset                      | Type                                       | Field                              | Notes |
-| --------------------------- | ------------------------------------------ | ---------------------------------- | ----- |
-| `+0x00`                     | u8[47]                                     | unknown_00                         | A list of up to three numbers, the rest filled with `0x78` (120; `0x77` in Layout 1); set in 3,770 base blocks, such as `11, 12, 13` on chest armour and `24, 25` on outfits. The numbers are not `__eEquipSlotNo` values. Equals client 1784 `unknown_old_30` (32 entries, filled with 92) on 41,262 shared items |
-| `+0x2F`                     | u8                                         | unknown_2e                         | `0` in every base block, as client 1784 `is_dual_wield` |
-| `+0x30`                     | u8                                         | item_access_level                  | 2016 `_itemAccessLevel`, see Field Names in `itemenchant_dbss.md`: `0` (31,713 base items), `1` (21,179), `10` (12,389), `99` (3,204), `20` (2,298), and `15`, `19` and `40` on 41 more. Client 1784 value on 98.2% |
-| `+0x31`                     | i32[3]                                     | original_price_rates               | `1000000` in all six rates of 69,637 base blocks. With `price_rates`, client 1784 `unknown_old_93` on every shared item |
-| `+0x3D`                     | i32[3]                                     | price_rates                        |       |
-| `+0x49`                     | i64                                        | repair_time                        | Set in 9,754 base blocks; client 1784 `repair_time` on every shared item but one |
-| `+0x51`                     | i64[4]                                     | unknown_50                         | Four prices where client 1784 has `unknown_old_bb` (the 2016 `_maxPrice`, `_minPrice`, `_maxestPrice`, `_minestPrice`); the client 1784 value on 86.5% |
-| `+0x71`                     | i32                                        | maxest_percent_for_item_market     | `0` in 55,226 base blocks, `150000` in 9,980; client 1784 value on 98.0% |
-| `+0x75`                     | i32                                        | minest_percent_for_item_market     | Client 1784 value on 98.8% |
-| `+0x79`                     | i64                                        | base_price_for_item_market         | Client 1784 value on 83.2%; prices change between patches |
-| `+0x81`                     | u16                                        | max_register_count_for_item_market | `0` (56,725 base items), `1` (12,353), `500` (1,021); client 1784 value on 99.1% |
-| `+0x83`                     | i64                                        | unknown_82                         | `0` in 57,341 base blocks, `10` in 9,386, `100` in 1,922, `10000` in 695; no client 1784 field |
-| `+0x8B`                     | i64                                        | unknown_8a                         | Set in 1,170 base blocks (`10000` in 723); no client 1784 field |
-| `+0x93`                     | i64                                        | unknown_92                         | Half of `unknown_8a` in most blocks that set it (`5000` with `10000`, `3000` with `6000`) |
-| `+0x9B`                     | u64                                        | jewel_need_item_count              | `1` in 86 base blocks and `2` in 479 |
-| `+0xA3`                     | Jewel Need Item[jewel_need_item_count]     | jewel_need_items                   | Items needed to take the crystal out of its socket, see Jewel Need Item |
-| `jewel_need_items+0x00`     | u8                                         | jewel_equip_type                   | `19` in 70,256 base blocks, `0` to `18` in the other 570. Client 1784 value on all 225 shared items it does not store `18` on; client 1784 stores `18` where client 3483 stores `19` |
-| `jewel_need_items+0x01`     | u8                                         | jewel_color_type                   | `6` in 70,256 base blocks, `0` to `5` in the other 570; client 1784 value on every shared item |
-| `jewel_need_items+0x02`     | i32                                        | jewel_demolition_rate              | Set in 533 base blocks (`1000000`, `900000`, `700000` and lower); client 1784 value on every shared item |
-| `jewel_need_items+0x06`     | u8                                         | collect_tool_type                  | `19` in 70,622 base blocks, `1` to `18` on the others. Client 1784 value on all 169 shared items it does not store `15` on |
-| `jewel_need_items+0x07`     | i64                                        | collect_time                       | Set in 204 base blocks; client 1784 value on every shared item but seven |
-| `jewel_need_items+0x0F`     | i32                                        | unknown_b1                         | `0` in every base block |
-| `jewel_need_items+0x13`     | i16                                        | need_contribute                    | `0` in 70,586 base blocks, `50` in 120, `30` in 79; client 1784 value on every shared item |
-| `jewel_need_items+0x15`     | u8                                         | unknown_b7                         | `1` in 2,493 base blocks; client 1784 `unknown_old_127` on 99.6% |
-| `jewel_need_items+0x16`     | u8                                         | unknown_b8                         | `0` in 151 base blocks, else `1`; client 1784 `unknown_old_12b` on every shared item |
-| `jewel_need_items+0x17`     | u8                                         | target_type                        | `1` in 28 base blocks; client 1784 value on every shared item |
-| `jewel_need_items+0x18`     | u32                                        | unknown_ba                         | `0` in every base block |
-| `jewel_need_items+0x1C`     | i32                                        | unknown_be                         | `0` in every base block |
-| `jewel_need_items+0x20`     | u32                                        | popup_result_item_count            | `1` in 12 base blocks and `3` in 34 |
-| `jewel_need_items+0x24`     | Popup Result Item[popup_result_item_count] | popup_result_items                 | See Popup Result Item |
-| `popup_result_items+0x00`   | bytes[8]                                   | unknown_c6                         | `0` in every base block |
-| `popup_result_items+0x08`   | u64                                        | character_entry_count                         | Entry count of `character_entries`; set in 1,152 base blocks, `1` in 671 and `10` in 329 |
-| `popup_result_items+0x10`   | Character Entry[character_entry_count] | character_entries | See Character Entry. Client 1784 `unknown_old_14d` on 99.9%, read there as one u32 per entry |
-| `character_entries+0x00`   | u16                                        | unknown_d6                         | Set in 515 base blocks, a few items per value; client 1784 `unknown_old_156` and the byte after it, value on every shared item |
+| Offset                     | Type                                       | Field                              | Notes |
+| -------------------------- | ------------------------------------------ | ---------------------------------- | ----- |
+| `+0x00`                    | u8[47]                                     | occupied_equip_types               | The equip types whose slots the item fills besides its own, up to three, the rest filled with `0x78` (`0x77` in Layout 1), the equip type count. `extended_slots` holds the slot of each. See Header Values, `equip_type` |
+| `+0x2F`                    | u8                                         | is_dual_wield                      | `0` on every base block (client 3561) |
+| `+0x30`                    | u8                                         | item_access_level                  | 2016 `_itemAccessLevel`, see Field Names in `itemenchant_dbss.md`: `0` (31,713 base items), `1` (21,179), `10` (12,389), `99` (3,204), `20` (2,298), and `15`, `19` and `40` on 41 more. Client 1784 value on 98.2% |
+| `+0x31`                    | i32[3]                                     | original_price_rates               | `1000000` in all six rates of 69,637 base blocks. Both hold the client 1784 value on every shared item |
+| `+0x3D`                    | i32[3]                                     | price_rates                        | |
+| `+0x49`                    | i64                                        | repair_time                        | Set in 9,754 base blocks; client 1784 `repair_time` on every shared item but one |
+| `+0x51`                    | i64                                        | max_price                          | Central Market price limits: `base_price_for_item_market` plus 5% on 14,142 of the 15,649 base items with a base price (client 3561), see [Market Prices](itemenchant_dbss.md#market-prices) |
+| `+0x59`                    | i64                                        | min_price                          | The base price less 5% |
+| `+0x61`                    | i64                                        | maxest_price                       | The base price plus `maxest_percent_for_item_market` |
+| `+0x69`                    | i64                                        | minest_price                       | The base price less `minest_percent_for_item_market` |
+| `+0x71`                    | i32                                        | maxest_percent_for_item_market     | `0` in 55,226 base blocks, `150000` in 9,980; client 1784 value on 98.0% |
+| `+0x75`                    | i32                                        | minest_percent_for_item_market     | Client 1784 value on 98.8% |
+| `+0x79`                    | i64                                        | base_price_for_item_market         | Client 1784 value on 83.2%; prices change between patches |
+| `+0x81`                    | u16                                        | max_register_count_for_item_market | `0` (56,725 base items), `1` (12,353), `500` (1,021); client 1784 value on 99.1% |
+| `+0x83`                    | i64                                        | sell_count_for_world_market        | `0` in 58,378 base items, `10` in 9,406, `100` in 1,926 (client 3561) |
+| `+0x8B`                    | i64[2]                                     | add_buy_counts_for_world_market    | The sheet writes the pair in one cell (`1000;1000`). Set in 1,172 base items (client 3561), `10000, 5000` on 724 |
+| `+0x9B`                    | u64                                        | jewel_need_item_count              | `1` in 86 base blocks and `2` in 479 |
+| `+0xA3`                    | Jewel Need Item[jewel_need_item_count]     | jewel_need_items                   | Items needed to take the crystal out of its socket, see Jewel Need Item |
+| `jewel_need_items+0x00`    | u8                                         | jewel_equip_type                   | `19` in 70,256 base blocks, `0` to `18` in the other 570. Client 1784 value on all 225 shared items it does not store `18` on; client 1784 stores `18` where client 3483 stores `19` |
+| `jewel_need_items+0x01`    | u8                                         | jewel_color_type                   | `6` in 70,256 base blocks, `0` to `5` in the other 570; client 1784 value on every shared item |
+| `jewel_need_items+0x02`    | i32                                        | jewel_demolition_rate              | Set in 533 base blocks (`1000000`, `900000`, `700000` and lower); client 1784 value on every shared item |
+| `jewel_need_items+0x06`    | u8                                         | collect_tool_type                  | `19` in 70,622 base blocks, `1` to `18` on the others. Client 1784 value on all 169 shared items it does not store `15` on |
+| `jewel_need_items+0x07`    | i64                                        | collect_time                       | Set in 204 base blocks; client 1784 value on every shared item but seven |
+| `jewel_need_items+0x0F`    | i32                                        | drop_rate_by_kill                  | `0` in every base block |
+| `jewel_need_items+0x13`    | i16                                        | need_contribute                    | `0` in 70,586 base blocks, `50` in 120, `30` in 79; client 1784 value on every shared item |
+| `jewel_need_items+0x15`    | u8                                         | is_sell_from_npc                   | `1` in 2,502 base items (client 3561), all of them in a shop list of [itemsubgroup.dbss](itemsubgroup_dbss.md) |
+| `jewel_need_items+0x16`    | u8                                         | avatar_type                        | `0` in 153 base items, else `1` (client 3561): the sheet's `AvatarType` turned around, `0` for its `1` |
+| `jewel_need_items+0x17`    | u8                                         | target_type                        | `1` in 28 base blocks; client 1784 value on every shared item |
+| `jewel_need_items+0x18`    | u32                                        | quest_no                           | `0` in every base block |
+| `jewel_need_items+0x1C`    | i32                                        | destroy_probability                | `0` in every base block |
+| `jewel_need_items+0x20`    | u32                                        | popup_result_item_count            | `1` in 12 base blocks and `3` in 34 |
+| `jewel_need_items+0x24`    | Popup Result Item[popup_result_item_count] | popup_result_items                 | See Popup Result Item |
+| `popup_result_items+0x00`  | u64                                        | popup_result_buff_count            | Entry count of `popup_result_buffs`. `0` in every base block |
+| `popup_result_items+0x08`  | u16[popup_result_buff_count]               | popup_result_buffs                 | |
+| `popup_result_buffs+0x00`  | u64                                        | character_entry_count              | Entry count of `character_entries`. Set in 1,152 base blocks, `1` in 671 and `10` in 329 |
+| `popup_result_buffs+0x08`  | Character Entry[character_entry_count]     | character_entries                  | See Character Entry. Client 1784 value on 99.9% |
+| `character_entries+0x00`   | u16                                        | set_option_key                     | The item set, a [setoption.dbss](setoption_dbss.md) `set_key`, on all 519 base items that set it (client 3561). `0` when none |
 | `character_entries+0x02`   | bytes[7]                                   | unknown_d8                         | `0` in every base block |
 | `character_entries+0x09`   | u8                                         | enchant_difficulty                 | `0` (64,420 base items), `3` (3,633), `2` (2,182), `4` (586), `1` (5). The tooltip's enhancement difficulty line, see Enchant Difficulty. Client 1784 value on every shared item |
 | `character_entries+0x0A`   | u8                                         | expiration_period_type             | `2` in 70,789 base blocks, `0` in 30 and `1` in 7; client 1784 value on every shared item |
@@ -593,26 +596,26 @@ items both clients have; the `Item_Table` column of each is in Field Names.
 | `character_entries+0x17`   | i32                                        | connect_ui                         | The window the item opens when used, an `eConnectUiType` value; `-1` (`eConnectUi_Undefined`) in 68,785 base blocks. See Connect UI. Client 1784 value on every shared item |
 | `character_entries+0x1B`   | u8                                         | market_filter_1                    | `0` in 62,005 base blocks, else `1` to `31`; client 1784 value on 99.6% |
 | `character_entries+0x1C`   | u8                                         | market_filter_2                    | `1` in 604 base blocks, `4` in 19; client 1784 value on every shared item |
-| `character_entries+0x1D`   | i32                                        | unknown_f3                         | `1` in every base block |
+| `character_entries+0x1D`   | i32                                        | attack_type                        | A bit mask of the sheet's `AttackType`, bit `n` for value `n`. `1` in every base block |
 | `character_entries+0x21`   | u8                                         | item_properties                    | Set in 195 base blocks (`153` to `155` in 56 each); client 1784 value on all 139 shared items that set it |
 | `character_entries+0x22`   | u8                                         | unknown_f8                         | `0` in every base block |
-| `character_entries+0x23`   | u32                                        | unknown_f9                         | Entry count of `unknown_f9_entries`: `1` (60,559 base items) to `8` |
-| `character_entries+0x27`   | u32[unknown_f9]                            | unknown_f9_entries                 | 32-bit values with no pattern; `0x6016CFF7` is the first entry in 36,895 base blocks. Client 1784 `unknown_old_43a` on 96.8% |
-| `unknown_f9_entries+0x00`   | u32                                        | unknown_fd                         | `9` in 70,026 base blocks, else `0` to `7`; client 1784 `unknown_old_44d` first u32 on every shared item |
-| `unknown_f9_entries+0x04`   | u32                                        | unknown_101                        | `0` in 70,026 base blocks, `100` in 795, `500` in 5; client 1784 `unknown_old_44d` second u32 on every shared item but five |
-| `unknown_f9_entries+0x08`   | i32                                        | unknown_105                        | `0` in every base block but one |
-| `unknown_f9_entries+0x0C`   | u16                                        | fairy_feed_key                     | `1` in 2,761 base blocks, `2` in 323, `3` to `7` in 6; client 1784 `fairy_feed_key` on 99.8% |
-| `unknown_f9_entries+0x0E`   | str16                                      | use_condition                      | A condition script such as `!checkcompetition()` (970 base items) or `getlevel()>55;`; empty in 42,884. Client 1784 `use_condition` |
-| `use_condition+0x00`        | str8                                       | acquire_action                     | `ITEM_BIC_HIT_1` to `ITEM_BIC_HIT_4` (9,330 base items) and `ITEM_BIC_HIT_6` (1); the `second_string` of the `itemenchant.dbss` parser |
-| `acquire_action+0x00`       | str16                                      | description_kr                     | Korean item description; empty in 7,851 base blocks |
-| `description_kr+0x00`       | u32                                        | unknown_tail_count                 | Entry count of `unknown_tail`, set in 20,531 base blocks |
-| `description_kr+0x04`       | u32[unknown_tail_count]                    | unknown_tail                       | Values such as `112298` and `21040`; client 1784 `unknown_tail_entries`. Black Stone (Weapon) ends its 8 entries with the 2 of client 1784 |
-| `unknown_tail+0x00`         | u8                                         | restore_type                       | `1` in 5,935 base blocks; client 1784 `restore_type` on 97.1% |
-| `unknown_tail+0x01`         | u32                                        | unknown_end_count                  | Entry count of `unknown_end`: `1` in 1,110 base blocks, `2` in 31, `3` in 48 |
-| `unknown_tail+0x05`         | u16[unknown_end_count]                     | unknown_end                        | Client 1784 `unknown_end_entries` on 99.6% |
-| `unknown_end+0x00`          | bytes[10]                                  | unknown_after_unknown_end          | Only the third byte is set: `3` (30,095 base blocks), `100` (9,863), `1`, `50`; no client 1784 field holds it |
-| `unknown_end+0x0A`          | u32                                        | key                                | The packed key of the offset row, `enchant_level << 24 \| item_id`, in every block (client 3483); `key_dup` in `itemenchant.dbss` |
-| `unknown_end+0x0E`          | u16                                        | crystal_group                      | The crystal's [jewelgroupstaticstatus.bss](../bss/jewelgroupstaticstatus_bss.md) group; `0xFFFF` on everything else and on every higher level |
+| `character_entries+0x23`   | u32                                        | contents_group_key_count           | Entry count: `1` (60,559 base items) to `8` |
+| `character_entries+0x27`   | u32[contents_group_key_count]              | contents_group_keys                | Hashes of the sheet's `ContentsGroupKey` numbers. `0x6016CFF7` stands for `0` |
+| `contents_group_keys+0x00` | u32                                        | item_wear_skill_type               | `9` when the item has no such skill (71,096 base items, client 3561), else `0` to `7` |
+| `contents_group_keys+0x04` | u32                                        | item_wear_skill_value              | `0` on the items without one, `100` on the others and `500` on five (client 3561) |
+| `contents_group_keys+0x08` | u32                                        | drop_mesh_key                      | `142` on item 720904, `0` on every other |
+| `contents_group_keys+0x0C` | u16                                        | fairy_feed_key                     | `1` in 2,761 base blocks, `2` in 323, `3` to `7` in 6. Client 1784 `fairy_feed_key` on 99.8% |
+| `contents_group_keys+0x0E` | str16                                      | use_condition                      | A condition script such as `!checkcompetition()` (970 base items) or `getlevel()>55;`. Empty in 42,884. Client 1784 `use_condition` |
+| `use_condition+0x00`       | str8                                       | acquire_action                     | `ITEM_BIC_HIT_1` to `ITEM_BIC_HIT_4` (9,330 base items) and `ITEM_BIC_HIT_6` (1); the `second_string` of the `itemenchant.dbss` parser |
+| `acquire_action+0x00`      | str16                                      | description_kr                     | Korean item description; empty in 7,851 base blocks |
+| `description_kr+0x00`      | u32                                        | cash_product_key_count             | |
+| `description_kr+0x04`      | u32[cash_product_key_count]                | cash_product_keys                  | The Pearl Shop products that hold the item, [cashproduct.dbss](cashproduct_dbss.md) `product_id` values: all 117,899 entries of the base blocks are one (client 3561) |
+| `cash_product_keys+0x00`   | u8                                         | restore_type                       | `1` in 5,935 base blocks. Client 1784 `restore_type` on 97.1% |
+| `cash_product_keys+0x01`   | u32                                        | equip_group_key_count              | Entry count: `1` in 1,110 base blocks, `2` in 31, `3` in 48 |
+| `cash_product_keys+0x05`   | u16[equip_group_key_count]                 | equip_group_keys                   | The [itemequipgroup.bss](../bss/itemequipgroup_bss.md) groups that list the item. The same groups as there on every base item (client 3561) |
+| `equip_group_keys+0x00`    | bytes[10]                                  | unknown_after_equip_group_keys     | Only the third byte is set: `3` (30,095 base blocks), `100` (9,863), `1`, `50`. No client 1784 field holds it |
+| `equip_group_keys+0x0A`    | u32                                        | key                                | The packed key of the offset row, `enchant_level << 24 \| item_id`, in every block (client 3483). `key_dup` in `itemenchant.dbss` |
+| `equip_group_keys+0x0E`    | u16                                        | crystal_group                      | The crystal's [jewelgroupstaticstatus.bss](../bss/jewelgroupstaticstatus_bss.md) group. `0xFFFF` on everything else and on every higher level |
 
 ### Jewel Need Item (16 bytes)
 
@@ -626,10 +629,10 @@ items both clients have; the `Item_Table` column of each is in Field Names.
 
 On client 3561, 5,523 of the 5,541 IDs are `characterstatic.dbss` keys.
 
-| Offset  | Type | Field | Notes |
-| ------- | ---- | ----- | ----- |
+| Offset  | Type | Field        | Notes |
+| ------- | ---- | ------------ | ----- |
 | `+0x00` | u32  | character_id | A `characterstatic.dbss` key |
-| `+0x04` | u32  | unknown_02 | `1` in 5,267 entries of client 3561, else `0` to `104` |
+| `+0x04` | u32  | dialog_index | The dialog of the NPC the item is exchanged in, `getDialogIndexByIdx()`. `1` in 5,267 entries of client 3561, else `0` to `104` |
 
 ### Popup Result Item (12 bytes)
 
@@ -678,77 +681,80 @@ two u16.
 
 ### Block (variable: 316 bytes + lists and strings, size from `itemenchantbackendoffset.dbss`)
 
-| Offset                      | Type                                       | Field                              | Notes |
-| --------------------------- | ------------------------------------------ | ---------------------------------- | ----- |
-| `+0x00`                     | u8[46]                                     | unknown_00 | |
-| `+0x2E`                     | u8                                         | unknown_2e | |
-| `+0x2F`                     | u8                                         | item_access_level | |
-| `+0x30`                     | i32[3]                                     | original_price_rates | |
-| `+0x3C`                     | i32[3]                                     | price_rates | |
-| `+0x48`                     | i64                                        | repair_time | |
-| `+0x50`                     | i64[4]                                     | unknown_50 | |
-| `+0x70`                     | i32                                        | maxest_percent_for_item_market | |
-| `+0x74`                     | i32                                        | minest_percent_for_item_market | |
-| `+0x78`                     | i64                                        | base_price_for_item_market | |
-| `+0x80`                     | u16                                        | max_register_count_for_item_market | |
-| `+0x82`                     | i64                                        | unknown_82 | |
-| `+0x8A`                     | i64                                        | unknown_8a | |
-| `+0x92`                     | i64                                        | unknown_92 | |
-| `+0x9A`                     | u64                                        | jewel_need_item_count | |
-| `+0xA2`                     | Jewel Need Item[jewel_need_item_count]     | jewel_need_items | |
-| `jewel_need_items+0x00`     | u8                                         | jewel_equip_type | |
-| `jewel_need_items+0x01`     | u8                                         | jewel_color_type | |
-| `jewel_need_items+0x02`     | i32                                        | jewel_demolition_rate | |
-| `jewel_need_items+0x06`     | u8                                         | collect_tool_type | |
-| `jewel_need_items+0x07`     | i64                                        | collect_time | |
-| `jewel_need_items+0x0F`     | i32                                        | unknown_b1 | |
-| `jewel_need_items+0x13`     | i16                                        | need_contribute | |
-| `jewel_need_items+0x15`     | u8                                         | unknown_b7 | |
-| `jewel_need_items+0x16`     | u8                                         | unknown_b8 | |
-| `jewel_need_items+0x17`     | u8                                         | target_type | |
-| `jewel_need_items+0x18`     | u32                                        | unknown_ba | |
-| `jewel_need_items+0x1C`     | i32                                        | unknown_be | |
-| `jewel_need_items+0x20`     | u32                                        | popup_result_item_count | |
-| `jewel_need_items+0x24`     | Popup Result Item[popup_result_item_count] | popup_result_items | |
-| `popup_result_items+0x00`   | bytes[8]                                   | unknown_c6 | |
-| `popup_result_items+0x08`   | u64                                        | character_entry_count | |
-| `popup_result_items+0x10`   | Character Entry[character_entry_count] | character_entries | |
-| `character_entries+0x00`   | u16                                        | unknown_d6 | |
-| `character_entries+0x02`   | bytes[7]                                   | unknown_d8 | |
-| `character_entries+0x09`   | u8                                         | enchant_difficulty | |
-| `character_entries+0x0A`   | u8                                         | expiration_period_type | |
-| `character_entries+0x0B`   | i32                                        | expiration_period_param1 | |
-| `character_entries+0x0F`   | i64                                        | expiration_period_param2 | |
-| `character_entries+0x17`   | i32                                        | connect_ui | |
-| `character_entries+0x1B`   | u8                                         | market_filter_1 | |
-| `character_entries+0x1C`   | u8                                         | market_filter_2 | |
-| `character_entries+0x1D`   | i32                                        | unknown_f3 | |
-| `character_entries+0x21`   | u8                                         | item_properties | |
-| `character_entries+0x22`   | u8                                         | unknown_f8 | |
-| `character_entries+0x23`   | u32                                        | unknown_f9 | |
-| `character_entries+0x27`   | u32[unknown_f9]                            | unknown_f9_entries | |
-| `unknown_f9_entries+0x00`   | u32                                        | unknown_fd | |
-| `unknown_f9_entries+0x04`   | u32                                        | unknown_101 | |
-| `unknown_f9_entries+0x08`   | i32                                        | unknown_105 | |
-| `unknown_f9_entries+0x0C`   | u16                                        | fairy_feed_key | |
-| `unknown_f9_entries+0x0E`   | str16                                      | use_condition | |
-| `use_condition+0x00`        | str8                                       | acquire_action | |
-| `acquire_action+0x00`       | str16                                      | description_kr | |
-| `description_kr+0x00`       | u32                                        | unknown_tail_count | |
-| `description_kr+0x04`       | u32[unknown_tail_count]                    | unknown_tail | |
-| `unknown_tail+0x00`         | u8                                         | restore_type | |
-| `unknown_tail+0x01`         | u32                                        | unknown_end_count | |
-| `unknown_tail+0x05`         | u16[unknown_end_count]                     | unknown_end | |
-| `unknown_end+0x00`          | bytes[10]                                  | unknown_after_unknown_end | |
-| `unknown_end+0x0A`          | u32                                        | key | |
-| `unknown_end+0x0E`          | u16                                        | crystal_group | |
+| Offset                     | Type                                       | Field                              | Notes |
+| -------------------------- | ------------------------------------------ | ---------------------------------- | ----- |
+| `+0x00`                    | u8[46]                                     | occupied_equip_types               | |
+| `+0x2E`                    | u8                                         | is_dual_wield                      | |
+| `+0x2F`                    | u8                                         | item_access_level                  | |
+| `+0x30`                    | i32[3]                                     | original_price_rates               | |
+| `+0x3C`                    | i32[3]                                     | price_rates                        | |
+| `+0x48`                    | i64                                        | repair_time                        | |
+| `+0x50`                    | i64                                        | max_price                          | |
+| `+0x58`                    | i64                                        | min_price                          | |
+| `+0x60`                    | i64                                        | maxest_price                       | |
+| `+0x68`                    | i64                                        | minest_price                       | |
+| `+0x70`                    | i32                                        | maxest_percent_for_item_market     | |
+| `+0x74`                    | i32                                        | minest_percent_for_item_market     | |
+| `+0x78`                    | i64                                        | base_price_for_item_market         | |
+| `+0x80`                    | u16                                        | max_register_count_for_item_market | |
+| `+0x82`                    | i64                                        | sell_count_for_world_market        | |
+| `+0x8A`                    | i64[2]                                     | add_buy_counts_for_world_market    | |
+| `+0x9A`                    | u64                                        | jewel_need_item_count              | |
+| `+0xA2`                    | Jewel Need Item[jewel_need_item_count]     | jewel_need_items                   | |
+| `jewel_need_items+0x00`    | u8                                         | jewel_equip_type                   | |
+| `jewel_need_items+0x01`    | u8                                         | jewel_color_type                   | |
+| `jewel_need_items+0x02`    | i32                                        | jewel_demolition_rate              | |
+| `jewel_need_items+0x06`    | u8                                         | collect_tool_type                  | |
+| `jewel_need_items+0x07`    | i64                                        | collect_time                       | |
+| `jewel_need_items+0x0F`    | i32                                        | drop_rate_by_kill                  | |
+| `jewel_need_items+0x13`    | i16                                        | need_contribute                    | |
+| `jewel_need_items+0x15`    | u8                                         | is_sell_from_npc                   | |
+| `jewel_need_items+0x16`    | u8                                         | avatar_type                        | |
+| `jewel_need_items+0x17`    | u8                                         | target_type                        | |
+| `jewel_need_items+0x18`    | u32                                        | quest_no                           | |
+| `jewel_need_items+0x1C`    | i32                                        | destroy_probability                | |
+| `jewel_need_items+0x20`    | u32                                        | popup_result_item_count            | |
+| `jewel_need_items+0x24`    | Popup Result Item[popup_result_item_count] | popup_result_items                 | |
+| `popup_result_items+0x00`  | u64                                        | popup_result_buff_count            | |
+| `popup_result_items+0x08`  | u16[popup_result_buff_count]               | popup_result_buffs                 | |
+| `popup_result_buffs+0x00`  | u64                                        | character_entry_count              | |
+| `popup_result_buffs+0x08`  | Character Entry[character_entry_count]     | character_entries                  | |
+| `character_entries+0x00`   | u16                                        | set_option_key                     | |
+| `character_entries+0x02`   | bytes[7]                                   | unknown_d8                         | |
+| `character_entries+0x09`   | u8                                         | enchant_difficulty                 | |
+| `character_entries+0x0A`   | u8                                         | expiration_period_type             | |
+| `character_entries+0x0B`   | i32                                        | expiration_period_param1           | |
+| `character_entries+0x0F`   | i64                                        | expiration_period_param2           | |
+| `character_entries+0x17`   | i32                                        | connect_ui                         | |
+| `character_entries+0x1B`   | u8                                         | market_filter_1                    | |
+| `character_entries+0x1C`   | u8                                         | market_filter_2                    | |
+| `character_entries+0x1D`   | i32                                        | attack_type                        | |
+| `character_entries+0x21`   | u8                                         | item_properties                    | |
+| `character_entries+0x22`   | u8                                         | unknown_f8                         | |
+| `character_entries+0x23`   | u32                                        | contents_group_key_count           | |
+| `character_entries+0x27`   | u32[contents_group_key_count]              | contents_group_keys                | |
+| `contents_group_keys+0x00` | u32                                        | item_wear_skill_type               | |
+| `contents_group_keys+0x04` | u32                                        | item_wear_skill_value              | |
+| `contents_group_keys+0x08` | u32                                        | drop_mesh_key                      | |
+| `contents_group_keys+0x0C` | u16                                        | fairy_feed_key                     | |
+| `contents_group_keys+0x0E` | str16                                      | use_condition                      | |
+| `use_condition+0x00`       | str8                                       | acquire_action                     | |
+| `acquire_action+0x00`      | str16                                      | description_kr                     | |
+| `description_kr+0x00`      | u32                                        | cash_product_key_count             | |
+| `description_kr+0x04`      | u32[cash_product_key_count]                | cash_product_keys                  | |
+| `cash_product_keys+0x00`   | u8                                         | restore_type                       | |
+| `cash_product_keys+0x01`   | u32                                        | equip_group_key_count              | |
+| `cash_product_keys+0x05`   | u16[equip_group_key_count]                 | equip_group_keys                   | |
+| `equip_group_keys+0x00`    | bytes[10]                                  | unknown_after_equip_group_keys     | |
+| `equip_group_keys+0x0A`    | u32                                        | key                                | |
+| `equip_group_keys+0x0E`    | u16                                        | crystal_group                      | |
 
 ### Character Entry (4 bytes)
 
-| Offset  | Type | Field | Notes |
-| ------- | ---- | ----- | ----- |
+| Offset  | Type | Field        | Notes |
+| ------- | ---- | ------------ | ----- |
 | `+0x00` | u16  | character_id | |
-| `+0x02` | u16  | unknown_02 | |
+| `+0x02` | u16  | dialog_index | |
 
 ## Connect UI
 
@@ -803,8 +809,7 @@ Easy and Normal and "Enhancement Type: Fixed" for the two Hard ones.
 
 - The doc check walks every block of client 3483 to its last byte by
   Layout 1. The `itemenchant.dbss` blocks hold these bytes after Message Tail
-  `+0x2A`, so the fields above are also the `unknown_2b`, `item_access_level`
-  and `unknown_after_message_tail` of that doc.
+  `+0x2A`, so the fields above have the same names in that doc.
 - Clients 1964 to 3402 store the blocks in an older layout that is not
   documented here. On client 3402 the Black Stone (Weapon) block is 19
   bytes longer than on client 3412: 2 more bytes before
@@ -814,8 +819,8 @@ Easy and Normal and "Enhancement Type: Fixed" for the two Hard ones.
   there) from `item_access_level` on, without the fields client 3483 keeps in
   the `itemenchant.dbss` header, Icon Tail or Message Tail, such as the
   prices, `contents_event_type`, the skill keys and the Tail fields. Client
-  1784 has no field for `unknown_82`, `unknown_8a`, `unknown_92` and
-  `unknown_after_unknown_end`.
+  1784 has no field for `sell_count_for_world_market`,
+  `add_buy_counts_for_world_market` and `unknown_after_equip_group_keys`.
 - The lists that hold item IDs match their `Item_Table` columns of the
   version 1784 server datasheets: `jewel_need_items` lists the items of
   `JewelSubtractionNeedItem` with the count of
@@ -868,30 +873,49 @@ strings were matched with the sheet directly (Notes).
 | description_kr | `Description` | Korean text |
 | restore_type | `RestoreType` | |
 
-The 1784 server reads `unknown_d6`, `unknown_b7`, `unknown_b8`,
-`unknown_f3`, `unknown_fd` and `unknown_101` into row fields no
-`Item_Table` column fills, and `character_entries`, `unknown_f9_entries`,
-`unknown_tail` and `unknown_end` into lists no column fills. `unknown_105`
-sits where it reads `DropMeshKey`, but only one base block sets it, so one
-item is all the match rests on. `unknown_00` equals the sheet's
-`OccupiedEquipNo` on 2,517 of the 2,520 shared items that set it and its
-`NewOccupiedEquipNo` nearly as often, so it stays unnamed until the two can be told apart.
+The other fields have their evidence in
+[`itemenchant_dbss.md`](itemenchant_dbss.md#fields-named-from-the-1784-sheet) and
+the sections after it:
+
+| Field | Source |
+| ----- | ------ |
+| occupied_equip_types | `Item_Table` `OccupiedEquipNo` |
+| is_dual_wield | `Item_Table` `IsDualWield` |
+| max_price, min_price, maxest_price, minest_price | 2016 `_maxPrice`, `_minPrice`, `_maxestPrice` and `_minestPrice`, see [Market Prices](itemenchant_dbss.md#market-prices) |
+| sell_count_for_world_market | `Item_Table` `sellCountForWorldMarket` of about client 2052 |
+| add_buy_counts_for_world_market | `Item_Table` `addBuyCountForWorldMarket` of about client 2052 |
+| drop_rate_by_kill | `Item_Table` `DropRateByKill` |
+| is_sell_from_npc | 2016 `_isSellFromNpc`, and the shop lists of `itemsubgroup.dbss` |
+| avatar_type | `Item_Table` `AvatarType`, turned around |
+| quest_no | 2016 `_questNo` |
+| destroy_probability | `Item_Table` `DestroyProbability` |
+| popup_result_buffs | `Item_Table` `PopupResultBuff` |
+| character_entries | `Item_Table` `ExchangePosition` |
+| set_option_key | `_setOptionKey` in the client's Lua, and the keys of `setoption.dbss` |
+| attack_type | `Item_Table` `AttackType` |
+| contents_group_keys | `Item_Table` `ContentsGroupKey` |
+| item_wear_skill_type, item_wear_skill_value | `Item_Table` `ItemWearSkill` |
+| drop_mesh_key | `Item_Table` `DropMeshKey` |
+| cash_product_keys | `getCashProductNoAt()`, and the keys of `cashproduct.dbss` |
+| equip_group_keys | The groups of `itemequipgroup.bss` |
 
 ## Open Questions
 
-### The Three Market Values Past the Register Count
+### Alchemy and Manufacture Flags
 
-`unknown_82`, `unknown_8a` and `unknown_92` have no client 1784 field, and
-`unknown_92` is half of `unknown_8a` where both are set. Their place after
-the item market fields and the `Item_Table` columns that client 1784 does
-not store in this file (`basePriceForWorldMarket`,
-`minestPercentForWorldMarket`, `maxestPercentForWorldMarket`,
-`TradeCountToUpdate`) suggest the world market, but no column holds their
-values.
+`unknown_d8` is seven zero bytes where the `itemenchant.dbss` blocks of clients up
+to 3402 have nine: `is_alchemy_key_item`, `alchemy_material_no`,
+`alchemy_material_quality`, `is_manufacture_item` and three bytes without a name.
+Which two bytes client 3412 dropped or moved is open. `unknown_f8` is zero too, and is either
+`limit_damage_siege_object` or the upper half of a u16 `item_properties`.
 
-### The Slot List at the Block Start
+### The Number After the Equip Groups
 
-`unknown_00` holds runs like `11, 12, 13` and `24, 25`, numbers the
-`__eEquipSlotNo` enum gives other slots, and the fill grew from 92 on client
-1784 to 119. Which slot numbering it uses (the `NewEquipSlot` sheet of the
-version 1784 server datasheets is a candidate) is open.
+`unknown_after_equip_group_keys` holds one number in its third byte: `3`, `100`,
+`1`, `50` or `0`. Client 2052 stores `10`, `500`, `1` and `200` there. No
+`Item_Table` column of about client 2052 holds it.
+
+### Buy Counts
+
+`add_buy_counts_for_world_market` is a pair, and its second number is half of the
+first on most items (client 3561). What sets the two apart is open.

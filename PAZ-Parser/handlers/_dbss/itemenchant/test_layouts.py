@@ -165,7 +165,7 @@ def _array_event_part(shape: ArrayShape, event: int) -> bytes:
         (0x36, "B", _back("target_type")),
         (0x38, "H", (_CHARACTER,)),
     )
-    if not shape.has_unknown_a5:
+    if not shape.has_is_enchantable:
         part = part[:0x2E] + part[0x2F:]
     return part if shape.has_event_param3 else part[:0x14] + part[0x18:]
 
@@ -260,7 +260,7 @@ def _class_skills(shape: BlockShape) -> bytes:
 
 
 def _shaped_header(key: int, shape: BlockShape, equip_slot: int, character: int, *, has_class_skills: bool) -> bytes:
-    """Everything up to the Class Skill Block, with two `unknown_5d` bytes where the client counts them."""
+    """Everything up to the Class Skill Block, with two `sub_types` bytes where the client counts them."""
     front = _packed(0x10, (0x00, "I", (key,)), (0x0E, "B", (equip_slot,)))
     masks = _packed(
         0x1F,  # from +0x3E

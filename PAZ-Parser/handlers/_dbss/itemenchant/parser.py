@@ -82,7 +82,7 @@ _CLASS_MASK = 0x4D
 # (`servant_slots.py`).
 _SERVANT_KINDS = 0x55
 
-# The fields below follow `unknown_5d` (`class_list_block.py`): these offsets hold when
+# The fields below follow `sub_types` (`class_list_block.py`): these offsets hold when
 # it is empty, and servant gear moves them.
 
 # Character level needed to use the item (i32, 2016 `_minLevel`); 0 or 1 when

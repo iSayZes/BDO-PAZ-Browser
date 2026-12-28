@@ -1484,7 +1484,7 @@ IDs (`LookupValue`).
 `CHARACTER_ITEM` maps a character to the one base item that places or summons
 it (`character_id` at `+0xAA` in
 [itemenchant.dbss](file-formats/dbss/itemenchant_dbss.md), moved back by the
-`unknown_5d` byte count on mount and ship gear); characters named by zero
+`sub_type_count` on mount and ship gear). Characters named by zero
 or several items are left out. The `characterobject.dbss` Item column reads it.
 The `characterstatic.dbss` `source_item_id` holds the same link for 4,874 of
 its 5,108 characters and no link the index lacks (client 3464), so the index does not read it.

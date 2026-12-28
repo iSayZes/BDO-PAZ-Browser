@@ -5,7 +5,9 @@
     "item": "Gegenstand",
     "maxLevel": "Höchststufe",
     "accessLevel": "Zugriffsstufe",
-    "crystalGroup": "Kristall-Gruppe"
+    "enchantDifficulty": "Verstärkungsschwierigkeit",
+    "crystalGroup": "Kristall-Gruppe",
+    "opensWindow": "Öffnet Fenster"
   },
   "meta": {
     "count": "{count} Gegenstände"

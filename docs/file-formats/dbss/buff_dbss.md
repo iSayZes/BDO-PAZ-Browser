@@ -552,7 +552,7 @@ count characters, ASCII lengths count bytes.
 | `+0x00`            | u32         | buff_id     | Always equals the offset row's `buff_id`; a u16 before client 3464, see Notes |
 | `+0x04`            | str16       | name        | Internal Korean label; no LOC counterpart                |
 | `name+0x00`        | Stats Block | stats       | See Stats Block                                          |
-| `name+0x85`        | str16       | effect_name | Short digit text, `"0"` in 39,455 rows; 186 distinct. The server's `BuffEffect`, see Field Names |
+| `name+0x85`        | str16       | effect_name | Short digit text, `"0"` in 39,455 rows; 186 distinct. A row number, see Buff Effect Rows |
 | `effect_name+0x00` | str8        | icon_path   | Relative to `ui_texture/icon/`; see Notes                |
 | `icon_path+0x00`   | u8          | is_shown    | See Notes; `1` in 12,746 rows                            |
 | `icon_path+0x01`   | u32         | apply_rate  | `1000000` (100%) in 44,427 rows; per-million scale       |
@@ -1955,6 +1955,34 @@ A zero duration already shows a dash.
   component buff carries the tick; the rest are drift such as 65209 ("every
   3 sec", `2000`) and 18056 ("every 1 sec", `3000`).
 
+### Buff Effect Rows
+
+`effect_name` is a row number in the action chart of the character that has
+the buff: a [Buff Effect Row](../other/actionchart_paac.md#buff-effect-row-20-bytes)
+of its `.paac` file, which holds up to five effect keys of that chart. In the
+game code of client 1784 the client parses the text as a decimal number,
+switches those effects on when the buff is added and off when it is removed. A
+number past the last row does nothing. Row `0` is empty, so `"0"` shows no
+effect.
+
+The highest `effect_name` and the rows of
+`pc/3_pew/elfaction_noweapon.paac`:
+
+| Client | Highest | Rows |
+| ------ | ------- | ---- |
+| 3561   | 245     | 246  |
+| 3483   | 239     | 240  |
+| 3111   | 233     | 234  |
+| 2726   | 228     | 229  |
+| 2107   | 210     | 211  |
+| 1862   | 200     | 201  |
+| 1784   | 194     | 195  |
+| 1319   | 153     | 154  |
+
+On these clients every text is a number or empty. The other class charts have
+the same row count, except `kunoichiaction_noweapon.paac` on clients 1319,
+1784 and 1862: it stays at 128 rows, so higher numbers show nothing on it.
+
 ## Field Names
 
 The 2016 client (build of 2016-01-11) ships with debug symbols. Its `gc::BuffStaticStatus` holds `_key`, `_name`, `_level`, `_group`, `_conditionKey`, `_moduleType`, `_isModuleParamSetted[10]`, `_moduleParam[10]`, `_stringModuleParam`, `_isDebuff`, `_isPartyBuff`, `_isGuildBuff`, `_isOverlapped`, `_validityTime`, `_repeatTime`, `_repeatBoomerangTime`, `_maxConditionApplyingCount`, `_needEquipType` (a `gc::ItemEquipType`: `_value`, `_isWeapon`, `_isSubWeapon`, `_isExtractable`, `_isUseAvatarMesh`, `_rangeType`, `_isTwoHanded`, `_equipSlotNo`, `_enchantFailType`), `_doRemoveOnDead`, `_onlyApplyToCharacter`, `_effectName`, `_iconName`, `_isDisPlayBuff`, `_applyRate` and `_description`. The stats block stores the scalars from `_level` to `_onlyApplyToCharacter` in that order, and the record stores `_effectName` to `_description` in that order after it. The server-side `Buff_Table` of the version 519 server emulator shares 33,172 buff IDs with client 3464:
@@ -2049,13 +2077,6 @@ file stores no empty slots after the last buff (skill 40011's sheet row ends
 in two `0` slots, its `buff_ids` do not).
 
 ## Open Questions
-
-### What does `effect_name` index?
-
-A short UTF-16 string of digits (`"0"`, `"90"`, `"158"`), and occasionally
-`*`. The 2016 client calls it `_effectName` and the server `BuffEffect` (see
-Field Names), so it names an effect, but which table its numbers key is
-open.
 
 ### What do the ten parameters mean per effect type?
 

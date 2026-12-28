@@ -541,7 +541,7 @@ All multi-byte values are little-endian.
 | ------- | ---- | ------------- | --------------------------------------------------------------------- |
 | `+0x00` | u32  | item_key      | Item ID; no key above `0xFFFFFF`, so no enhancement level is packed in |
 | `+0x04` | u32  | item_name_ref | String table index of the item's Korean name                          |
-| `+0x08` | u32  | unknown_08    | `0` on every row (clients 1784 and 3483)                              |
+| `+0x08` | u32  | unknown_08    | `0` on every row of the 8 clients in Row Order; see Open Questions    |
 
 ### String Table (variable: 4 bytes + strings)
 
@@ -575,8 +575,41 @@ Every key appears once. The string table holds each distinct name once:
 items with the same Korean name (the class variants of one costume piece,
 for example) point at the same string. The strings are in the order of
 their first use, so the first row that uses a name holds the next index.
-Every string has `is_wide` `1` on both clients. The rows are not in key
-order.
+Every string has `is_wide` `1` on both clients.
+
+### Row Order
+
+The rows are sorted by `item_key ^ 0xDEADBEEF`, compared as unsigned
+numbers. This holds for every row on clients 1319, 1784, 1862, 2107, 2726,
+3111, 3483 and 3561.
+
+### Which Items Are Listed
+
+The decompiled version 1784 server code builds the list from the item table.
+An item is listed when all of these hold (columns of `Item_Table`):
+
+| Column                         | Condition                                            |
+| ------------------------------ | ---------------------------------------------------- |
+| `isDisplayWorldMarket`         | Not `0`                                              |
+| `maxRegisterCountForWorldMarket` | Not `0`                                            |
+| `maxRegisterCountForItemMarket` | Above `0`                                           |
+| `DoApplyDirectly`              | `0`                                                  |
+| `ExpirationPeriod`             | `0`                                                  |
+| `VestedType`                   | `0` or `2`                                           |
+| `IsCash`                       | Not `1`, checked on two of the server's service types only |
+
+I tested the rule on client 1784, with the two World Market columns from the
+version 1784 server datasheets and the others from the client's
+`itemenchant.dbss`. 8,993 items pass and all of them are in the file. The
+other 7 of its 9,000 items (600090, 601214 to 601218 and 604489) fail only
+because their sheet has `maxRegisterCountForWorldMarket` `0`. The 847 items
+of the client that have the display flag and are not listed all have
+`maxRegisterCountForItemMarket` `0`. 5,304 listed items are cash items.
+
+The search does not filter the list further: in the game code of client 1784
+`ToClient_searchWorldMarketItem` with mode `0` keeps every row whose name
+contains the text. Modes `1` and `2` search two other item lists and keep the
+hits that are in this file.
 
 ## Field Names
 
@@ -589,11 +622,6 @@ client 3483) confirms it without the sheet.
 
 ## Notes
 
-- Every key of the official client 1784 file has `isDisplayWorldMarket` `1`
-  in the `Item_Table` of the version 1784 server datasheets (9,000 of
-  9,000). The flag does not decide the list alone: 1,491 items of that sheet
-  with the flag are missing from the file, 922 of them `ItemClassify` `9`
-  (Pearl Shop goods). See Open Questions.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
   this file with the layout in `_bss/pabr_values/item_tables.py`: the item
   ID, its icon and its name. The Korean name of the row stays on the record
@@ -601,22 +629,12 @@ client 3483) confirms it without the sheet.
 
 ## Open Questions
 
-### Which Items the List Holds
-
-Every item of the official client 1784 file has `isDisplayWorldMarket` `1`
-in the client 1784 `Item_Table`, but 1,491 items with the flag are not in
-the file. The sheet was edited later than the official 1784 client, so part
-of the gap can be items the official build did not have yet; the rest (922
-Pearl Shop goods, `ItemClassify` `9`) needs a second condition. The tool
-that builds the file is not in any source I have; the live client's
-`ToClient_searchWorldMarketItem` code could show whether the client filters
-the list further.
-
 ### What `unknown_08` Holds
 
-`unknown_08` is `0` on all 12,842 rows of client 3483 and on all 9,000 rows
-of client 1784. It came with Layout 2: Layout 1 rows end after
-`item_name_ref`. It can be a field that no item fills yet, or
-`item_name_ref` widened to a u64. The loader in the decompiled version 1784
-server code (`ItemEnchantStaticStatusManager::readFromBinary`, error text
-`marketSearchList()`) would show which width it reads.
+`unknown_08` came with Layout 2: Layout 1 rows end after `item_name_ref`. The
+decompiled version 1784 server code and the game code of client 1784 both
+read it as a u32 of its own, so `item_name_ref` is not a u64. The server
+copies it from a member of the item that has no known `Item_Table` column,
+and the name search does not read it. Lead: in the item record that member is
+read just before the servant supply type, which would make it `unknown_12` of
+the `itemenchant.dbss` Message Tail. This is not checked on the bytes.

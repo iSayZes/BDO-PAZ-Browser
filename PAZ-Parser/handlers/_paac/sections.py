@@ -16,7 +16,7 @@ from .reader import ChartReader
 _SKELETON_ROW_SIZE = 54
 _ATTACHMENT_SIZE = 56
 _KEYED_DATA_SIZE = 22
-_UNKNOWN_ROW_SIZE = 20
+_BUFF_EFFECT_ROW_SIZE = 20
 _SLOT_HEAD_SIZE = 32 + 4
 _SLOT_ARRAYS = 2
 _NO_KEY = -1
@@ -96,7 +96,7 @@ def read_head(reader: ChartReader, layout: ChartLayout) -> ChartHead:
         skip_effect_data(reader)
     for _ in range(reader.count()):
         _skip_keyed_entry(reader)
-    reader.raw(_UNKNOWN_ROW_SIZE * reader.count())
+    reader.raw(_BUFF_EFFECT_ROW_SIZE * reader.count())
     reader.raw(8)
     reader.raw(4 * reader.u8())
     reader.raw(4)

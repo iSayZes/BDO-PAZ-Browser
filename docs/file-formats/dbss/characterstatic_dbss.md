@@ -23,492 +23,492 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | 1      | 1685 to 2011   | `characterstatic.dbss`       | 10,038,543 | 17,178 Character Fields, 17,178 Payload, 17,178 Stream Entry | 298       |
 | 1      | 1685 to 2011   | `characterstaticoffset.dbss` | 171,800    | 17,178 Index Row                                             | 10        |
 
-| Layout | File                         | Known                | Unknown             |
-| ------ | ---------------------------- | -------------------- | ------------------- |
-| 4      | `characterstatic.dbss`       | 12,184,388 B (86.9%) | 1,838,700 B (13.1%) |
-| 4      | `characterstaticoffset.dbss` | 294,212 B (100.0%)   | 0 B (0.0%)          |
-| 3      | `characterstatic.dbss`       | 12,097,553 B (89.3%) | 1,448,037 B (10.7%) |
-| 3      | `characterstaticoffset.dbss` | 245,450 B (100.0%)   | 0 B (0.0%)          |
-| 2      | `characterstatic.dbss`       | 12,111,694 B (90.8%) | 1,227,550 B (9.2%)  |
-| 2      | `characterstaticoffset.dbss` | 245,530 B (100.0%)   | 0 B (0.0%)          |
-| 1      | `characterstatic.dbss`       | 8,767,371 B (87.3%)  | 1,271,172 B (12.7%) |
-| 1      | `characterstaticoffset.dbss` | 171,800 B (100.0%)   | 0 B (0.0%)          |
+| Layout | File                         | Known                | Unknown          |
+| ------ | ---------------------------- | -------------------- | ---------------- |
+| 4      | `characterstatic.dbss`       | 13,042,448 B (93.0%) | 980,640 B (7.0%) |
+| 4      | `characterstaticoffset.dbss` | 294,212 B (100.0%)   | 0 B (0.0%)       |
+| 3      | `characterstatic.dbss`       | 12,956,558 B (95.7%) | 589,032 B (4.3%) |
+| 3      | `characterstaticoffset.dbss` | 245,450 B (100.0%)   | 0 B (0.0%)       |
+| 2      | `characterstatic.dbss`       | 12,774,571 B (95.8%) | 564,673 B (4.2%) |
+| 2      | `characterstaticoffset.dbss` | 245,530 B (100.0%)   | 0 B (0.0%)       |
+| 1      | `characterstatic.dbss`       | 9,763,695 B (97.3%)  | 274,848 B (2.7%) |
+| 1      | `characterstaticoffset.dbss` | 171,800 B (100.0%)   | 0 B (0.0%)       |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 4             | `7382d78c78d5`  |
-| 3537   | Layout 3             | `7382d78c78d5`  |
-| 3483   | Layout 3             | `7382d78c78d5`  |
-| 3482   | Layout 3             | `7382d78c78d5`  |
-| 3474   | Layout 3             | `7382d78c78d5`  |
-| 3473   | Layout 3             | `7382d78c78d5`  |
-| 3464   | Layout 3             | `7382d78c78d5`  |
-| 3458   | Layout 2             | `7382d78c78d5`  |
-| 3454   | Layout 2             | `7382d78c78d5`  |
-| 3444   | Layout 2             | `7382d78c78d5`  |
-| 3435   | Layout 2             | `7382d78c78d5`  |
-| 3426   | Layout 2             | `7382d78c78d5`  |
-| 3418   | Layout 2             | `7382d78c78d5`  |
-| 3412   | Layout 2             | `7382d78c78d5`  |
-| 3402   | Layout 2             | `7382d78c78d5`  |
-| 3396   | Layout 2             | `7382d78c78d5`  |
-| 3387   | Layout 2             | `7382d78c78d5`  |
-| 3381   | Layout 2             | `7382d78c78d5`  |
-| 3373   | Layout 2             | `7382d78c78d5`  |
-| 3364   | Layout 2             | `7382d78c78d5`  |
-| 3356   | Layout 2             | `7382d78c78d5`  |
-| 3349   | Layout 2             | `7382d78c78d5`  |
-| 3342   | Layout 2             | `7382d78c78d5`  |
-| 3335   | Layout 2             | `7382d78c78d5`  |
-| 3326   | No documented layout | `7382d78c78d5`  |
-| 3321   | No documented layout | `7382d78c78d5`  |
-| 3314   | No documented layout | `7382d78c78d5`  |
-| 3303   | No documented layout | `7382d78c78d5`  |
-| 3302   | No documented layout | `7382d78c78d5`  |
-| 3293   | No documented layout | `7382d78c78d5`  |
-| 3283   | No documented layout | `7382d78c78d5`  |
-| 3275   | No documented layout | `7382d78c78d5`  |
-| 3267   | No documented layout | `7382d78c78d5`  |
-| 3258   | No documented layout | `7382d78c78d5`  |
-| 3251   | No documented layout | `7382d78c78d5`  |
-| 3242   | No documented layout | `7382d78c78d5`  |
-| 3235   | No documented layout | `7382d78c78d5`  |
-| 3229   | No documented layout | `7382d78c78d5`  |
-| 3212   | No documented layout | `7382d78c78d5`  |
-| 3203   | No documented layout | `7382d78c78d5`  |
-| 3193   | No documented layout | `7382d78c78d5`  |
-| 3186   | No documented layout | `7382d78c78d5`  |
-| 3177   | No documented layout | `7382d78c78d5`  |
-| 3169   | No documented layout | `7382d78c78d5`  |
-| 3158   | No documented layout | `7382d78c78d5`  |
-| 3151   | No documented layout | `7382d78c78d5`  |
-| 3144   | No documented layout | `7382d78c78d5`  |
-| 3133   | No documented layout | `7382d78c78d5`  |
-| 3125   | No documented layout | `7382d78c78d5`  |
-| 3118   | No documented layout | `7382d78c78d5`  |
-| 3111   | No documented layout | `7382d78c78d5`  |
-| 3103   | No documented layout | `7382d78c78d5`  |
-| 3095   | No documented layout | `7382d78c78d5`  |
-| 3086   | No documented layout | `7382d78c78d5`  |
-| 3072   | No documented layout | `7382d78c78d5`  |
-| 3062   | No documented layout | `7382d78c78d5`  |
-| 3052   | No documented layout | `7382d78c78d5`  |
-| 3045   | No documented layout | `7382d78c78d5`  |
-| 3037   | No documented layout | `7382d78c78d5`  |
-| 3030   | No documented layout | `7382d78c78d5`  |
-| 3021   | No documented layout | `7382d78c78d5`  |
-| 3012   | No documented layout | `7382d78c78d5`  |
-| 3002   | No documented layout | `7382d78c78d5`  |
-| 2995   | No documented layout | `7382d78c78d5`  |
-| 2987   | No documented layout | `7382d78c78d5`  |
-| 2978   | No documented layout | `7382d78c78d5`  |
-| 2970   | No documented layout | `7382d78c78d5`  |
-| 2959   | No documented layout | `7382d78c78d5`  |
-| 2951   | No documented layout | `7382d78c78d5`  |
-| 2942   | No documented layout | `7382d78c78d5`  |
-| 2935   | No documented layout | `7382d78c78d5`  |
-| 2932   | No documented layout | `7382d78c78d5`  |
-| 2923   | No documented layout | `7382d78c78d5`  |
-| 2919   | No documented layout | `7382d78c78d5`  |
-| 2907   | No documented layout | `7382d78c78d5`  |
-| 2900   | No documented layout | `7382d78c78d5`  |
-| 2891   | No documented layout | `7382d78c78d5`  |
-| 2882   | No documented layout | `7382d78c78d5`  |
-| 2872   | No documented layout | `7382d78c78d5`  |
-| 2863   | No documented layout | `7382d78c78d5`  |
-| 2855   | No documented layout | `7382d78c78d5`  |
-| 2849   | No documented layout | `7382d78c78d5`  |
-| 2844   | No documented layout | `7382d78c78d5`  |
-| 2834   | No documented layout | `7382d78c78d5`  |
-| 2825   | No documented layout | `7382d78c78d5`  |
-| 2819   | No documented layout | `7382d78c78d5`  |
-| 2811   | No documented layout | `7382d78c78d5`  |
-| 2803   | No documented layout | `7382d78c78d5`  |
-| 2794   | No documented layout | `7382d78c78d5`  |
-| 2783   | No documented layout | `7382d78c78d5`  |
-| 2774   | No documented layout | `7382d78c78d5`  |
-| 2765   | No documented layout | `7382d78c78d5`  |
-| 2756   | No documented layout | `7382d78c78d5`  |
-| 2750   | No documented layout | `7382d78c78d5`  |
-| 2743   | No documented layout | `7382d78c78d5`  |
-| 2736   | No documented layout | `7382d78c78d5`  |
-| 2726   | No documented layout | `7382d78c78d5`  |
-| 2717   | No documented layout | `7382d78c78d5`  |
-| 2709   | No documented layout | `7382d78c78d5`  |
-| 2703   | No documented layout | `7382d78c78d5`  |
-| 2695   | No documented layout | `7382d78c78d5`  |
-| 2684   | No documented layout | `7382d78c78d5`  |
-| 2672   | No documented layout | `7382d78c78d5`  |
-| 2665   | No documented layout | `7382d78c78d5`  |
-| 2657   | No documented layout | `7382d78c78d5`  |
-| 2649   | No documented layout | `7382d78c78d5`  |
-| 2644   | No documented layout | `7382d78c78d5`  |
-| 2637   | No documented layout | `7382d78c78d5`  |
-| 2629   | No documented layout | `7382d78c78d5`  |
-| 2619   | No documented layout | `7382d78c78d5`  |
-| 2612   | No documented layout | `7382d78c78d5`  |
-| 2606   | No documented layout | `7382d78c78d5`  |
-| 2602   | No documented layout | `7382d78c78d5`  |
-| 2601   | No documented layout | `7382d78c78d5`  |
-| 2592   | No documented layout | `7382d78c78d5`  |
-| 2583   | No documented layout | `7382d78c78d5`  |
-| 2575   | No documented layout | `7382d78c78d5`  |
-| 2567   | No documented layout | `7382d78c78d5`  |
-| 2560   | No documented layout | `7382d78c78d5`  |
-| 2553   | No documented layout | `7382d78c78d5`  |
-| 2545   | No documented layout | `7382d78c78d5`  |
-| 2538   | No documented layout | `7382d78c78d5`  |
-| 2529   | No documented layout | `7382d78c78d5`  |
-| 2519   | No documented layout | `7382d78c78d5`  |
-| 2513   | No documented layout | `7382d78c78d5`  |
-| 2510   | No documented layout | `7382d78c78d5`  |
-| 2507   | No documented layout | `7382d78c78d5`  |
-| 2503   | No documented layout | `7382d78c78d5`  |
-| 2498   | No documented layout | `7382d78c78d5`  |
-| 2492   | No documented layout | `7382d78c78d5`  |
-| 2487   | No documented layout | `7382d78c78d5`  |
-| 2480   | No documented layout | `7382d78c78d5`  |
-| 2474   | No documented layout | `7382d78c78d5`  |
-| 2468   | No documented layout | `7382d78c78d5`  |
-| 2460   | No documented layout | `7382d78c78d5`  |
-| 2453   | No documented layout | `7382d78c78d5`  |
-| 2444   | No documented layout | `7382d78c78d5`  |
-| 2438   | No documented layout | `7382d78c78d5`  |
-| 2434   | No documented layout | `7382d78c78d5`  |
-| 2429   | No documented layout | `7382d78c78d5`  |
-| 2421   | No documented layout | `7382d78c78d5`  |
-| 2414   | No documented layout | `7382d78c78d5`  |
-| 2407   | No documented layout | `7382d78c78d5`  |
-| 2401   | No documented layout | `7382d78c78d5`  |
-| 2397   | No documented layout | `7382d78c78d5`  |
-| 2393   | No documented layout | `7382d78c78d5`  |
-| 2384   | No documented layout | `7382d78c78d5`  |
-| 2378   | No documented layout | `7382d78c78d5`  |
-| 2372   | No documented layout | `7382d78c78d5`  |
-| 2358   | No documented layout | `7382d78c78d5`  |
-| 2352   | No documented layout | `7382d78c78d5`  |
-| 2347   | No documented layout | `7382d78c78d5`  |
-| 2343   | No documented layout | `7382d78c78d5`  |
-| 2335   | No documented layout | `7382d78c78d5`  |
-| 2327   | No documented layout | `7382d78c78d5`  |
-| 2324   | No documented layout | `7382d78c78d5`  |
-| 2319   | No documented layout | `7382d78c78d5`  |
-| 2313   | No documented layout | `7382d78c78d5`  |
-| 2308   | No documented layout | `7382d78c78d5`  |
-| 2302   | No documented layout | `7382d78c78d5`  |
-| 2295   | No documented layout | `7382d78c78d5`  |
-| 2290   | No documented layout | `7382d78c78d5`  |
-| 2284   | No documented layout | `7382d78c78d5`  |
-| 2276   | No documented layout | `7382d78c78d5`  |
-| 2269   | No documented layout | `7382d78c78d5`  |
-| 2259   | No documented layout | `7382d78c78d5`  |
-| 2250   | No documented layout | `7382d78c78d5`  |
-| 2243   | No documented layout | `7382d78c78d5`  |
-| 2235   | No documented layout | `7382d78c78d5`  |
-| 2229   | No documented layout | `7382d78c78d5`  |
-| 2224   | No documented layout | `7382d78c78d5`  |
-| 2218   | No documented layout | `7382d78c78d5`  |
-| 2215   | No documented layout | `7382d78c78d5`  |
-| 2207   | No documented layout | `7382d78c78d5`  |
-| 2203   | No documented layout | `7382d78c78d5`  |
-| 2196   | No documented layout | `7382d78c78d5`  |
-| 2192   | No documented layout | `7382d78c78d5`  |
-| 2189   | No documented layout | `7382d78c78d5`  |
-| 2183   | No documented layout | `7382d78c78d5`  |
-| 2179   | No documented layout | `7382d78c78d5`  |
-| 2171   | No documented layout | `7382d78c78d5`  |
-| 2163   | No documented layout | `7382d78c78d5`  |
-| 2156   | No documented layout | `7382d78c78d5`  |
-| 2151   | No documented layout | `7382d78c78d5`  |
-| 2147   | No documented layout | `7382d78c78d5`  |
-| 2142   | No documented layout | `7382d78c78d5`  |
-| 2138   | No documented layout | `7382d78c78d5`  |
-| 2134   | No documented layout | `7382d78c78d5`  |
-| 2130   | No documented layout | `7382d78c78d5`  |
-| 2122   | No documented layout | `7382d78c78d5`  |
-| 2107   | No documented layout | `7382d78c78d5`  |
-| 2098   | No documented layout | `7382d78c78d5`  |
-| 2089   | No documented layout | `7382d78c78d5`  |
-| 2081   | No documented layout | `7382d78c78d5`  |
-| 2073   | No documented layout | `7382d78c78d5`  |
-| 2067   | No documented layout | `7382d78c78d5`  |
-| 2063   | No documented layout | `7382d78c78d5`  |
-| 2059   | No documented layout | `7382d78c78d5`  |
-| 2052   | No documented layout | `7382d78c78d5`  |
-| 2044   | No documented layout | `7382d78c78d5`  |
-| 2039   | No documented layout | `7382d78c78d5`  |
-| 2032   | No documented layout | `7382d78c78d5`  |
-| 2025   | No documented layout | `7382d78c78d5`  |
-| 2011   | Layout 1             | `7382d78c78d5`  |
-| 2005   | Layout 1             | `7382d78c78d5`  |
-| 2000   | Layout 1             | `7382d78c78d5`  |
-| 1996   | Layout 1             | `7382d78c78d5`  |
-| 1991   | Layout 1             | `7382d78c78d5`  |
-| 1985   | Layout 1             | `7382d78c78d5`  |
-| 1980   | Layout 1             | `7382d78c78d5`  |
-| 1969   | Layout 1             | `7382d78c78d5`  |
-| 1964   | Layout 1             | `7382d78c78d5`  |
-| 1958   | Layout 1             | `7382d78c78d5`  |
-| 1950   | Layout 1             | `7382d78c78d5`  |
-| 1945   | Layout 1             | `7382d78c78d5`  |
-| 1937   | Layout 1             | `7382d78c78d5`  |
-| 1933   | Layout 1             | `7382d78c78d5`  |
-| 1927   | Layout 1             | `7382d78c78d5`  |
-| 1921   | Layout 1             | `7382d78c78d5`  |
-| 1914   | Layout 1             | `7382d78c78d5`  |
-| 1908   | No documented layout | `7382d78c78d5`  |
-| 1897   | Layout 1             | `7382d78c78d5`  |
-| 1892   | Layout 1             | `7382d78c78d5`  |
-| 1886   | Layout 1             | `7382d78c78d5`  |
-| 1881   | Layout 1             | `7382d78c78d5`  |
-| 1871   | Layout 1             | `7382d78c78d5`  |
-| 1866   | Layout 1             | `7382d78c78d5`  |
-| 1862   | Layout 1             | `7382d78c78d5`  |
-| 1854   | Layout 1             | `7382d78c78d5`  |
-| 1846   | Layout 1             | `7382d78c78d5`  |
-| 1838   | Layout 1             | `7382d78c78d5`  |
-| 1832   | Layout 1             | `7382d78c78d5`  |
-| 1826   | Layout 1             | `7382d78c78d5`  |
-| 1822   | Layout 1             | `7382d78c78d5`  |
-| 1818   | Layout 1             | `7382d78c78d5`  |
-| 1804   | Layout 1             | `7382d78c78d5`  |
-| 1794   | Layout 1             | `7382d78c78d5`  |
-| 1790   | Layout 1             | `7382d78c78d5`  |
-| 1784   | Layout 1             | `7382d78c78d5`  |
-| 1774   | Layout 1             | `7382d78c78d5`  |
-| 1771   | Layout 1             | `7382d78c78d5`  |
-| 1762   | Layout 1             | `7382d78c78d5`  |
-| 1759   | Layout 1             | `7382d78c78d5`  |
-| 1754   | Layout 1             | `7382d78c78d5`  |
-| 1749   | Layout 1             | `7382d78c78d5`  |
-| 1743   | Layout 1             | `7382d78c78d5`  |
-| 1737   | Layout 1             | `7382d78c78d5`  |
-| 1731   | Layout 1             | `7382d78c78d5`  |
-| 1725   | Layout 1             | `7382d78c78d5`  |
-| 1717   | Layout 1             | `7382d78c78d5`  |
-| 1710   | Layout 1             | `7382d78c78d5`  |
-| 1704   | Layout 1             | `7382d78c78d5`  |
-| 1698   | Layout 1             | `7382d78c78d5`  |
-| 1690   | Layout 1             | `7382d78c78d5`  |
-| 1685   | Layout 1             | `7382d78c78d5`  |
-| 1680   | No documented layout | `7382d78c78d5`  |
-| 1674   | No documented layout | `7382d78c78d5`  |
-| 1668   | No documented layout | `7382d78c78d5`  |
-| 1659   | No documented layout | `7382d78c78d5`  |
-| 1649   | No documented layout | `7382d78c78d5`  |
-| 1642   | No documented layout | `7382d78c78d5`  |
-| 1636   | No documented layout | `7382d78c78d5`  |
-| 1628   | No documented layout | `7382d78c78d5`  |
-| 1622   | No documented layout | `7382d78c78d5`  |
-| 1614   | No documented layout | `7382d78c78d5`  |
-| 1608   | No documented layout | `7382d78c78d5`  |
-| 1602   | No documented layout | `7382d78c78d5`  |
-| 1598   | No documented layout | `7382d78c78d5`  |
-| 1594   | No documented layout | `7382d78c78d5`  |
-| 1590   | No documented layout | `7382d78c78d5`  |
-| 1587   | No documented layout | `7382d78c78d5`  |
-| 1584   | No documented layout | `7382d78c78d5`  |
-| 1579   | No documented layout | `7382d78c78d5`  |
-| 1572   | No documented layout | `7382d78c78d5`  |
-| 1565   | No documented layout | `7382d78c78d5`  |
-| 1559   | No documented layout | `7382d78c78d5`  |
-| 1554   | No documented layout | `7382d78c78d5`  |
-| 1547   | No documented layout | `7382d78c78d5`  |
-| 1537   | No documented layout | `7382d78c78d5`  |
-| 1529   | No documented layout | `7382d78c78d5`  |
-| 1524   | No documented layout | `7382d78c78d5`  |
-| 1519   | No documented layout | `7382d78c78d5`  |
-| 1509   | No documented layout | `7382d78c78d5`  |
-| 1506   | No documented layout | `7382d78c78d5`  |
-| 1504   | No documented layout | `7382d78c78d5`  |
-| 1500   | No documented layout | `7382d78c78d5`  |
-| 1493   | No documented layout | `7382d78c78d5`  |
-| 1489   | No documented layout | `7382d78c78d5`  |
-| 1485   | No documented layout | `7382d78c78d5`  |
-| 1481   | No documented layout | `7382d78c78d5`  |
-| 1474   | No documented layout | `7382d78c78d5`  |
-| 1466   | No documented layout | `7382d78c78d5`  |
-| 1462   | No documented layout | `7382d78c78d5`  |
-| 1459   | No documented layout | `7382d78c78d5`  |
-| 1453   | No documented layout | `7382d78c78d5`  |
-| 1450   | No documented layout | `7382d78c78d5`  |
-| 1445   | No documented layout | `7382d78c78d5`  |
-| 1439   | No documented layout | `7382d78c78d5`  |
-| 1433   | No documented layout | `7382d78c78d5`  |
-| 1430   | No documented layout | `7382d78c78d5`  |
-| 1426   | No documented layout | `7382d78c78d5`  |
-| 1421   | No documented layout | `7382d78c78d5`  |
-| 1417   | No documented layout | `7382d78c78d5`  |
-| 1416   | No documented layout | `7382d78c78d5`  |
-| 1409   | No documented layout | `7382d78c78d5`  |
-| 1405   | No documented layout | `7382d78c78d5`  |
-| 1401   | No documented layout | `7382d78c78d5`  |
-| 1396   | No documented layout | `7382d78c78d5`  |
-| 1391   | No documented layout | `7382d78c78d5`  |
-| 1390   | No documented layout | `7382d78c78d5`  |
-| 1386   | No documented layout | `7382d78c78d5`  |
-| 1381   | No documented layout | `7382d78c78d5`  |
-| 1379   | No documented layout | `7382d78c78d5`  |
-| 1372   | No documented layout | `7382d78c78d5`  |
-| 1366   | No documented layout | `7382d78c78d5`  |
-| 1364   | No documented layout | `7382d78c78d5`  |
-| 1363   | No documented layout | `7382d78c78d5`  |
-| 1360   | No documented layout | `7382d78c78d5`  |
-| 1358   | No documented layout | `7382d78c78d5`  |
-| 1355   | No documented layout | `7382d78c78d5`  |
-| 1351   | No documented layout | `7382d78c78d5`  |
-| 1348   | No documented layout | `7382d78c78d5`  |
-| 1346   | No documented layout | `7382d78c78d5`  |
-| 1341   | No documented layout | `7382d78c78d5`  |
-| 1340   | No documented layout | `7382d78c78d5`  |
-| 1338   | No documented layout | `7382d78c78d5`  |
-| 1335   | No documented layout | `7382d78c78d5`  |
-| 1333   | No documented layout | `7382d78c78d5`  |
-| 1329   | No documented layout | `7382d78c78d5`  |
-| 1327   | No documented layout | `7382d78c78d5`  |
-| 1324   | No documented layout | `7382d78c78d5`  |
-| 1321   | No documented layout | `7382d78c78d5`  |
-| 1319   | No documented layout | `7382d78c78d5`  |
-| 1318   | No documented layout | `7382d78c78d5`  |
-| 1316   | No documented layout | `7382d78c78d5`  |
-| 1313   | No documented layout | `7382d78c78d5`  |
-| 1311   | No documented layout | `7382d78c78d5`  |
-| 1309   | No documented layout | `7382d78c78d5`  |
-| 1304   | No documented layout | `7382d78c78d5`  |
-| 1292   | No documented layout | `7382d78c78d5`  |
-| 1286   | No documented layout | `7382d78c78d5`  |
-| 1280   | No documented layout | `7382d78c78d5`  |
-| 1276   | No documented layout | `7382d78c78d5`  |
-| 1267   | No documented layout | `7382d78c78d5`  |
-| 1261   | No documented layout | `7382d78c78d5`  |
-| 1256   | No documented layout | `7382d78c78d5`  |
-| 1250   | No documented layout | `7382d78c78d5`  |
-| 1246   | No documented layout | `7382d78c78d5`  |
-| 1239   | No documented layout | `7382d78c78d5`  |
-| 1230   | No documented layout | `7382d78c78d5`  |
-| 1226   | No documented layout | `7382d78c78d5`  |
-| 1220   | No documented layout | `7382d78c78d5`  |
-| 1217   | No documented layout | `7382d78c78d5`  |
-| 1211   | No documented layout | `7382d78c78d5`  |
-| 1210   | No documented layout | `7382d78c78d5`  |
-| 1208   | No documented layout | `7382d78c78d5`  |
-| 1203   | No file              | `7382d78c78d5`  |
-| 1197   | No file              | `7382d78c78d5`  |
-| 1194   | No file              | `7382d78c78d5`  |
-| 1192   | No file              | `7382d78c78d5`  |
-| 1187   | No file              | `7382d78c78d5`  |
-| 1183   | No file              | `7382d78c78d5`  |
-| 1177   | No file              | `7382d78c78d5`  |
-| 1173   | No file              | `7382d78c78d5`  |
-| 1167   | No file              | `7382d78c78d5`  |
-| 1164   | No file              | `7382d78c78d5`  |
-| 1156   | No file              | `7382d78c78d5`  |
-| 1149   | No file              | `7382d78c78d5`  |
-| 1144   | No file              | `7382d78c78d5`  |
-| 1137   | No file              | `7382d78c78d5`  |
-| 1132   | No file              | `7382d78c78d5`  |
-| 1127   | No file              | `7382d78c78d5`  |
-| 1122   | No file              | `7382d78c78d5`  |
-| 1118   | No file              | `7382d78c78d5`  |
-| 1114   | No file              | `7382d78c78d5`  |
-| 1109   | No file              | `7382d78c78d5`  |
-| 1102   | No file              | `7382d78c78d5`  |
-| 1096   | No file              | `7382d78c78d5`  |
-| 1088   | No file              | `7382d78c78d5`  |
-| 1081   | No file              | `7382d78c78d5`  |
-| 1076   | No file              | `7382d78c78d5`  |
-| 1069   | No file              | `7382d78c78d5`  |
-| 1064   | No file              | `7382d78c78d5`  |
-| 1058   | No file              | `7382d78c78d5`  |
-| 1051   | No file              | `7382d78c78d5`  |
-| 1044   | No file              | `7382d78c78d5`  |
-| 1036   | No file              | `7382d78c78d5`  |
-| 1026   | No file              | `7382d78c78d5`  |
-| 1016   | No file              | `7382d78c78d5`  |
-| 1009   | No file              | `7382d78c78d5`  |
-| 1005   | No file              | `7382d78c78d5`  |
-| 1000   | No file              | `7382d78c78d5`  |
-| 998    | No file              | `7382d78c78d5`  |
-| 990    | No file              | `7382d78c78d5`  |
-| 979    | No file              | `7382d78c78d5`  |
-| 972    | No file              | `7382d78c78d5`  |
-| 963    | No file              | `7382d78c78d5`  |
-| 955    | No file              | `7382d78c78d5`  |
-| 946    | No file              | `7382d78c78d5`  |
-| 938    | No file              | `7382d78c78d5`  |
-| 927    | No file              | `7382d78c78d5`  |
-| 911    | No file              | `7382d78c78d5`  |
-| 904    | No file              | `7382d78c78d5`  |
-| 899    | No file              | `7382d78c78d5`  |
-| 894    | No file              | `7382d78c78d5`  |
-| 885    | No file              | `7382d78c78d5`  |
-| 879    | No file              | `7382d78c78d5`  |
-| 872    | No file              | `7382d78c78d5`  |
-| 864    | No file              | `7382d78c78d5`  |
-| 855    | No file              | `7382d78c78d5`  |
-| 853    | No file              | `7382d78c78d5`  |
-| 845    | No file              | `7382d78c78d5`  |
-| 837    | No file              | `7382d78c78d5`  |
-| 829    | No file              | `7382d78c78d5`  |
-| 822    | No file              | `7382d78c78d5`  |
-| 814    | No file              | `7382d78c78d5`  |
-| 805    | No file              | `7382d78c78d5`  |
-| 794    | No file              | `7382d78c78d5`  |
-| 787    | No file              | `7382d78c78d5`  |
-| 780    | No file              | `7382d78c78d5`  |
-| 771    | No file              | `7382d78c78d5`  |
-| 760    | No file              | `7382d78c78d5`  |
-| 748    | No file              | `7382d78c78d5`  |
-| 741    | No file              | `7382d78c78d5`  |
-| 736    | No file              | `7382d78c78d5`  |
-| 731    | No file              | `7382d78c78d5`  |
-| 723    | No file              | `7382d78c78d5`  |
-| 711    | No file              | `7382d78c78d5`  |
-| 707    | No file              | `7382d78c78d5`  |
-| 697    | No file              | `7382d78c78d5`  |
-| 689    | No file              | `7382d78c78d5`  |
-| 683    | No file              | `7382d78c78d5`  |
-| 678    | No file              | `7382d78c78d5`  |
-| 670    | No file              | `7382d78c78d5`  |
-| 661    | No file              | `7382d78c78d5`  |
-| 656    | No file              | `7382d78c78d5`  |
-| 652    | No file              | `7382d78c78d5`  |
-| 643    | No file              | `7382d78c78d5`  |
-| 637    | No file              | `7382d78c78d5`  |
-| 630    | No file              | `7382d78c78d5`  |
-| 627    | No file              | `7382d78c78d5`  |
-| 621    | No file              | `7382d78c78d5`  |
-| 617    | No file              | `7382d78c78d5`  |
-| 615    | No file              | `7382d78c78d5`  |
-| 606    | No file              | `7382d78c78d5`  |
-| 599    | No file              | `7382d78c78d5`  |
-| 592    | No file              | `7382d78c78d5`  |
-| 586    | No file              | `7382d78c78d5`  |
-| 577    | No file              | `7382d78c78d5`  |
-| 569    | No file              | `7382d78c78d5`  |
-| 561    | No file              | `7382d78c78d5`  |
-| 554    | No file              | `7382d78c78d5`  |
-| 542    | No file              | `7382d78c78d5`  |
-| 532    | No file              | `7382d78c78d5`  |
-| 531    | No file              | `7382d78c78d5`  |
-| 526    | No file              | `7382d78c78d5`  |
-| 521    | No file              | `7382d78c78d5`  |
-| 517    | No file              | `7382d78c78d5`  |
-| 510    | No file              | `7382d78c78d5`  |
-| 508    | No file              | `7382d78c78d5`  |
-| 504    | No file              | `7382d78c78d5`  |
-| 497    | No file              | `7382d78c78d5`  |
-| 491    | No file              | `7382d78c78d5`  |
-| 485    | No file              | `7382d78c78d5`  |
-| 478    | No file              | `7382d78c78d5`  |
-| 472    | No file              | `7382d78c78d5`  |
-| 466    | No file              | `7382d78c78d5`  |
-| 457    | No file              | `7382d78c78d5`  |
-| 452    | No file              | `7382d78c78d5`  |
-| 449    | No file              | `7382d78c78d5`  |
-| 435    | No file              | `7382d78c78d5`  |
+| 3561   | Layout 4             | `5343a9dfb652`  |
+| 3537   | Layout 3             | `5343a9dfb652`  |
+| 3483   | Layout 3             | `5343a9dfb652`  |
+| 3482   | Layout 3             | `5343a9dfb652`  |
+| 3474   | Layout 3             | `5343a9dfb652`  |
+| 3473   | Layout 3             | `5343a9dfb652`  |
+| 3464   | Layout 3             | `5343a9dfb652`  |
+| 3458   | Layout 2             | `5343a9dfb652`  |
+| 3454   | Layout 2             | `5343a9dfb652`  |
+| 3444   | Layout 2             | `5343a9dfb652`  |
+| 3435   | Layout 2             | `5343a9dfb652`  |
+| 3426   | Layout 2             | `5343a9dfb652`  |
+| 3418   | Layout 2             | `5343a9dfb652`  |
+| 3412   | Layout 2             | `5343a9dfb652`  |
+| 3402   | Layout 2             | `5343a9dfb652`  |
+| 3396   | Layout 2             | `5343a9dfb652`  |
+| 3387   | Layout 2             | `5343a9dfb652`  |
+| 3381   | Layout 2             | `5343a9dfb652`  |
+| 3373   | Layout 2             | `5343a9dfb652`  |
+| 3364   | Layout 2             | `5343a9dfb652`  |
+| 3356   | Layout 2             | `5343a9dfb652`  |
+| 3349   | Layout 2             | `5343a9dfb652`  |
+| 3342   | Layout 2             | `5343a9dfb652`  |
+| 3335   | Layout 2             | `5343a9dfb652`  |
+| 3326   | No documented layout | `5343a9dfb652`  |
+| 3321   | No documented layout | `5343a9dfb652`  |
+| 3314   | No documented layout | `5343a9dfb652`  |
+| 3303   | No documented layout | `5343a9dfb652`  |
+| 3302   | No documented layout | `5343a9dfb652`  |
+| 3293   | No documented layout | `5343a9dfb652`  |
+| 3283   | No documented layout | `5343a9dfb652`  |
+| 3275   | No documented layout | `5343a9dfb652`  |
+| 3267   | No documented layout | `5343a9dfb652`  |
+| 3258   | No documented layout | `5343a9dfb652`  |
+| 3251   | No documented layout | `5343a9dfb652`  |
+| 3242   | No documented layout | `5343a9dfb652`  |
+| 3235   | No documented layout | `5343a9dfb652`  |
+| 3229   | No documented layout | `5343a9dfb652`  |
+| 3212   | No documented layout | `5343a9dfb652`  |
+| 3203   | No documented layout | `5343a9dfb652`  |
+| 3193   | No documented layout | `5343a9dfb652`  |
+| 3186   | No documented layout | `5343a9dfb652`  |
+| 3177   | No documented layout | `5343a9dfb652`  |
+| 3169   | No documented layout | `5343a9dfb652`  |
+| 3158   | No documented layout | `5343a9dfb652`  |
+| 3151   | No documented layout | `5343a9dfb652`  |
+| 3144   | No documented layout | `5343a9dfb652`  |
+| 3133   | No documented layout | `5343a9dfb652`  |
+| 3125   | No documented layout | `5343a9dfb652`  |
+| 3118   | No documented layout | `5343a9dfb652`  |
+| 3111   | No documented layout | `5343a9dfb652`  |
+| 3103   | No documented layout | `5343a9dfb652`  |
+| 3095   | No documented layout | `5343a9dfb652`  |
+| 3086   | No documented layout | `5343a9dfb652`  |
+| 3072   | No documented layout | `5343a9dfb652`  |
+| 3062   | No documented layout | `5343a9dfb652`  |
+| 3052   | No documented layout | `5343a9dfb652`  |
+| 3045   | No documented layout | `5343a9dfb652`  |
+| 3037   | No documented layout | `5343a9dfb652`  |
+| 3030   | No documented layout | `5343a9dfb652`  |
+| 3021   | No documented layout | `5343a9dfb652`  |
+| 3012   | No documented layout | `5343a9dfb652`  |
+| 3002   | No documented layout | `5343a9dfb652`  |
+| 2995   | No documented layout | `5343a9dfb652`  |
+| 2987   | No documented layout | `5343a9dfb652`  |
+| 2978   | No documented layout | `5343a9dfb652`  |
+| 2970   | No documented layout | `5343a9dfb652`  |
+| 2959   | No documented layout | `5343a9dfb652`  |
+| 2951   | No documented layout | `5343a9dfb652`  |
+| 2942   | No documented layout | `5343a9dfb652`  |
+| 2935   | No documented layout | `5343a9dfb652`  |
+| 2932   | No documented layout | `5343a9dfb652`  |
+| 2923   | No documented layout | `5343a9dfb652`  |
+| 2919   | No documented layout | `5343a9dfb652`  |
+| 2907   | No documented layout | `5343a9dfb652`  |
+| 2900   | No documented layout | `5343a9dfb652`  |
+| 2891   | No documented layout | `5343a9dfb652`  |
+| 2882   | No documented layout | `5343a9dfb652`  |
+| 2872   | No documented layout | `5343a9dfb652`  |
+| 2863   | No documented layout | `5343a9dfb652`  |
+| 2855   | No documented layout | `5343a9dfb652`  |
+| 2849   | No documented layout | `5343a9dfb652`  |
+| 2844   | No documented layout | `5343a9dfb652`  |
+| 2834   | No documented layout | `5343a9dfb652`  |
+| 2825   | No documented layout | `5343a9dfb652`  |
+| 2819   | No documented layout | `5343a9dfb652`  |
+| 2811   | No documented layout | `5343a9dfb652`  |
+| 2803   | No documented layout | `5343a9dfb652`  |
+| 2794   | No documented layout | `5343a9dfb652`  |
+| 2783   | No documented layout | `5343a9dfb652`  |
+| 2774   | No documented layout | `5343a9dfb652`  |
+| 2765   | No documented layout | `5343a9dfb652`  |
+| 2756   | No documented layout | `5343a9dfb652`  |
+| 2750   | No documented layout | `5343a9dfb652`  |
+| 2743   | No documented layout | `5343a9dfb652`  |
+| 2736   | No documented layout | `5343a9dfb652`  |
+| 2726   | No documented layout | `5343a9dfb652`  |
+| 2717   | No documented layout | `5343a9dfb652`  |
+| 2709   | No documented layout | `5343a9dfb652`  |
+| 2703   | No documented layout | `5343a9dfb652`  |
+| 2695   | No documented layout | `5343a9dfb652`  |
+| 2684   | No documented layout | `5343a9dfb652`  |
+| 2672   | No documented layout | `5343a9dfb652`  |
+| 2665   | No documented layout | `5343a9dfb652`  |
+| 2657   | No documented layout | `5343a9dfb652`  |
+| 2649   | No documented layout | `5343a9dfb652`  |
+| 2644   | No documented layout | `5343a9dfb652`  |
+| 2637   | No documented layout | `5343a9dfb652`  |
+| 2629   | No documented layout | `5343a9dfb652`  |
+| 2619   | No documented layout | `5343a9dfb652`  |
+| 2612   | No documented layout | `5343a9dfb652`  |
+| 2606   | No documented layout | `5343a9dfb652`  |
+| 2602   | No documented layout | `5343a9dfb652`  |
+| 2601   | No documented layout | `5343a9dfb652`  |
+| 2592   | No documented layout | `5343a9dfb652`  |
+| 2583   | No documented layout | `5343a9dfb652`  |
+| 2575   | No documented layout | `5343a9dfb652`  |
+| 2567   | No documented layout | `5343a9dfb652`  |
+| 2560   | No documented layout | `5343a9dfb652`  |
+| 2553   | No documented layout | `5343a9dfb652`  |
+| 2545   | No documented layout | `5343a9dfb652`  |
+| 2538   | No documented layout | `5343a9dfb652`  |
+| 2529   | No documented layout | `5343a9dfb652`  |
+| 2519   | No documented layout | `5343a9dfb652`  |
+| 2513   | No documented layout | `5343a9dfb652`  |
+| 2510   | No documented layout | `5343a9dfb652`  |
+| 2507   | No documented layout | `5343a9dfb652`  |
+| 2503   | No documented layout | `5343a9dfb652`  |
+| 2498   | No documented layout | `5343a9dfb652`  |
+| 2492   | No documented layout | `5343a9dfb652`  |
+| 2487   | No documented layout | `5343a9dfb652`  |
+| 2480   | No documented layout | `5343a9dfb652`  |
+| 2474   | No documented layout | `5343a9dfb652`  |
+| 2468   | No documented layout | `5343a9dfb652`  |
+| 2460   | No documented layout | `5343a9dfb652`  |
+| 2453   | No documented layout | `5343a9dfb652`  |
+| 2444   | No documented layout | `5343a9dfb652`  |
+| 2438   | No documented layout | `5343a9dfb652`  |
+| 2434   | No documented layout | `5343a9dfb652`  |
+| 2429   | No documented layout | `5343a9dfb652`  |
+| 2421   | No documented layout | `5343a9dfb652`  |
+| 2414   | No documented layout | `5343a9dfb652`  |
+| 2407   | No documented layout | `5343a9dfb652`  |
+| 2401   | No documented layout | `5343a9dfb652`  |
+| 2397   | No documented layout | `5343a9dfb652`  |
+| 2393   | No documented layout | `5343a9dfb652`  |
+| 2384   | No documented layout | `5343a9dfb652`  |
+| 2378   | No documented layout | `5343a9dfb652`  |
+| 2372   | No documented layout | `5343a9dfb652`  |
+| 2358   | No documented layout | `5343a9dfb652`  |
+| 2352   | No documented layout | `5343a9dfb652`  |
+| 2347   | No documented layout | `5343a9dfb652`  |
+| 2343   | No documented layout | `5343a9dfb652`  |
+| 2335   | No documented layout | `5343a9dfb652`  |
+| 2327   | No documented layout | `5343a9dfb652`  |
+| 2324   | No documented layout | `5343a9dfb652`  |
+| 2319   | No documented layout | `5343a9dfb652`  |
+| 2313   | No documented layout | `5343a9dfb652`  |
+| 2308   | No documented layout | `5343a9dfb652`  |
+| 2302   | No documented layout | `5343a9dfb652`  |
+| 2295   | No documented layout | `5343a9dfb652`  |
+| 2290   | No documented layout | `5343a9dfb652`  |
+| 2284   | No documented layout | `5343a9dfb652`  |
+| 2276   | No documented layout | `5343a9dfb652`  |
+| 2269   | No documented layout | `5343a9dfb652`  |
+| 2259   | No documented layout | `5343a9dfb652`  |
+| 2250   | No documented layout | `5343a9dfb652`  |
+| 2243   | No documented layout | `5343a9dfb652`  |
+| 2235   | No documented layout | `5343a9dfb652`  |
+| 2229   | No documented layout | `5343a9dfb652`  |
+| 2224   | No documented layout | `5343a9dfb652`  |
+| 2218   | No documented layout | `5343a9dfb652`  |
+| 2215   | No documented layout | `5343a9dfb652`  |
+| 2207   | No documented layout | `5343a9dfb652`  |
+| 2203   | No documented layout | `5343a9dfb652`  |
+| 2196   | No documented layout | `5343a9dfb652`  |
+| 2192   | No documented layout | `5343a9dfb652`  |
+| 2189   | No documented layout | `5343a9dfb652`  |
+| 2183   | No documented layout | `5343a9dfb652`  |
+| 2179   | No documented layout | `5343a9dfb652`  |
+| 2171   | No documented layout | `5343a9dfb652`  |
+| 2163   | No documented layout | `5343a9dfb652`  |
+| 2156   | No documented layout | `5343a9dfb652`  |
+| 2151   | No documented layout | `5343a9dfb652`  |
+| 2147   | No documented layout | `5343a9dfb652`  |
+| 2142   | No documented layout | `5343a9dfb652`  |
+| 2138   | No documented layout | `5343a9dfb652`  |
+| 2134   | No documented layout | `5343a9dfb652`  |
+| 2130   | No documented layout | `5343a9dfb652`  |
+| 2122   | No documented layout | `5343a9dfb652`  |
+| 2107   | No documented layout | `5343a9dfb652`  |
+| 2098   | No documented layout | `5343a9dfb652`  |
+| 2089   | No documented layout | `5343a9dfb652`  |
+| 2081   | No documented layout | `5343a9dfb652`  |
+| 2073   | No documented layout | `5343a9dfb652`  |
+| 2067   | No documented layout | `5343a9dfb652`  |
+| 2063   | No documented layout | `5343a9dfb652`  |
+| 2059   | No documented layout | `5343a9dfb652`  |
+| 2052   | No documented layout | `5343a9dfb652`  |
+| 2044   | No documented layout | `5343a9dfb652`  |
+| 2039   | No documented layout | `5343a9dfb652`  |
+| 2032   | No documented layout | `5343a9dfb652`  |
+| 2025   | No documented layout | `5343a9dfb652`  |
+| 2011   | Layout 1             | `5343a9dfb652`  |
+| 2005   | Layout 1             | `5343a9dfb652`  |
+| 2000   | Layout 1             | `5343a9dfb652`  |
+| 1996   | Layout 1             | `5343a9dfb652`  |
+| 1991   | Layout 1             | `5343a9dfb652`  |
+| 1985   | Layout 1             | `5343a9dfb652`  |
+| 1980   | Layout 1             | `5343a9dfb652`  |
+| 1969   | Layout 1             | `5343a9dfb652`  |
+| 1964   | Layout 1             | `5343a9dfb652`  |
+| 1958   | Layout 1             | `5343a9dfb652`  |
+| 1950   | Layout 1             | `5343a9dfb652`  |
+| 1945   | Layout 1             | `5343a9dfb652`  |
+| 1937   | Layout 1             | `5343a9dfb652`  |
+| 1933   | Layout 1             | `5343a9dfb652`  |
+| 1927   | Layout 1             | `5343a9dfb652`  |
+| 1921   | Layout 1             | `5343a9dfb652`  |
+| 1914   | Layout 1             | `5343a9dfb652`  |
+| 1908   | No documented layout | `5343a9dfb652`  |
+| 1897   | Layout 1             | `5343a9dfb652`  |
+| 1892   | Layout 1             | `5343a9dfb652`  |
+| 1886   | Layout 1             | `5343a9dfb652`  |
+| 1881   | Layout 1             | `5343a9dfb652`  |
+| 1871   | Layout 1             | `5343a9dfb652`  |
+| 1866   | Layout 1             | `5343a9dfb652`  |
+| 1862   | Layout 1             | `5343a9dfb652`  |
+| 1854   | Layout 1             | `5343a9dfb652`  |
+| 1846   | Layout 1             | `5343a9dfb652`  |
+| 1838   | Layout 1             | `5343a9dfb652`  |
+| 1832   | Layout 1             | `5343a9dfb652`  |
+| 1826   | Layout 1             | `5343a9dfb652`  |
+| 1822   | Layout 1             | `5343a9dfb652`  |
+| 1818   | Layout 1             | `5343a9dfb652`  |
+| 1804   | Layout 1             | `5343a9dfb652`  |
+| 1794   | Layout 1             | `5343a9dfb652`  |
+| 1790   | Layout 1             | `5343a9dfb652`  |
+| 1784   | Layout 1             | `5343a9dfb652`  |
+| 1774   | Layout 1             | `5343a9dfb652`  |
+| 1771   | Layout 1             | `5343a9dfb652`  |
+| 1762   | Layout 1             | `5343a9dfb652`  |
+| 1759   | Layout 1             | `5343a9dfb652`  |
+| 1754   | Layout 1             | `5343a9dfb652`  |
+| 1749   | Layout 1             | `5343a9dfb652`  |
+| 1743   | Layout 1             | `5343a9dfb652`  |
+| 1737   | Layout 1             | `5343a9dfb652`  |
+| 1731   | Layout 1             | `5343a9dfb652`  |
+| 1725   | Layout 1             | `5343a9dfb652`  |
+| 1717   | Layout 1             | `5343a9dfb652`  |
+| 1710   | Layout 1             | `5343a9dfb652`  |
+| 1704   | Layout 1             | `5343a9dfb652`  |
+| 1698   | Layout 1             | `5343a9dfb652`  |
+| 1690   | Layout 1             | `5343a9dfb652`  |
+| 1685   | Layout 1             | `5343a9dfb652`  |
+| 1680   | No documented layout | `5343a9dfb652`  |
+| 1674   | No documented layout | `5343a9dfb652`  |
+| 1668   | No documented layout | `5343a9dfb652`  |
+| 1659   | No documented layout | `5343a9dfb652`  |
+| 1649   | No documented layout | `5343a9dfb652`  |
+| 1642   | No documented layout | `5343a9dfb652`  |
+| 1636   | No documented layout | `5343a9dfb652`  |
+| 1628   | No documented layout | `5343a9dfb652`  |
+| 1622   | No documented layout | `5343a9dfb652`  |
+| 1614   | No documented layout | `5343a9dfb652`  |
+| 1608   | No documented layout | `5343a9dfb652`  |
+| 1602   | No documented layout | `5343a9dfb652`  |
+| 1598   | No documented layout | `5343a9dfb652`  |
+| 1594   | No documented layout | `5343a9dfb652`  |
+| 1590   | No documented layout | `5343a9dfb652`  |
+| 1587   | No documented layout | `5343a9dfb652`  |
+| 1584   | No documented layout | `5343a9dfb652`  |
+| 1579   | No documented layout | `5343a9dfb652`  |
+| 1572   | No documented layout | `5343a9dfb652`  |
+| 1565   | No documented layout | `5343a9dfb652`  |
+| 1559   | No documented layout | `5343a9dfb652`  |
+| 1554   | No documented layout | `5343a9dfb652`  |
+| 1547   | No documented layout | `5343a9dfb652`  |
+| 1537   | No documented layout | `5343a9dfb652`  |
+| 1529   | No documented layout | `5343a9dfb652`  |
+| 1524   | No documented layout | `5343a9dfb652`  |
+| 1519   | No documented layout | `5343a9dfb652`  |
+| 1509   | No documented layout | `5343a9dfb652`  |
+| 1506   | No documented layout | `5343a9dfb652`  |
+| 1504   | No documented layout | `5343a9dfb652`  |
+| 1500   | No documented layout | `5343a9dfb652`  |
+| 1493   | No documented layout | `5343a9dfb652`  |
+| 1489   | No documented layout | `5343a9dfb652`  |
+| 1485   | No documented layout | `5343a9dfb652`  |
+| 1481   | No documented layout | `5343a9dfb652`  |
+| 1474   | No documented layout | `5343a9dfb652`  |
+| 1466   | No documented layout | `5343a9dfb652`  |
+| 1462   | No documented layout | `5343a9dfb652`  |
+| 1459   | No documented layout | `5343a9dfb652`  |
+| 1453   | No documented layout | `5343a9dfb652`  |
+| 1450   | No documented layout | `5343a9dfb652`  |
+| 1445   | No documented layout | `5343a9dfb652`  |
+| 1439   | No documented layout | `5343a9dfb652`  |
+| 1433   | No documented layout | `5343a9dfb652`  |
+| 1430   | No documented layout | `5343a9dfb652`  |
+| 1426   | No documented layout | `5343a9dfb652`  |
+| 1421   | No documented layout | `5343a9dfb652`  |
+| 1417   | No documented layout | `5343a9dfb652`  |
+| 1416   | No documented layout | `5343a9dfb652`  |
+| 1409   | No documented layout | `5343a9dfb652`  |
+| 1405   | No documented layout | `5343a9dfb652`  |
+| 1401   | No documented layout | `5343a9dfb652`  |
+| 1396   | No documented layout | `5343a9dfb652`  |
+| 1391   | No documented layout | `5343a9dfb652`  |
+| 1390   | No documented layout | `5343a9dfb652`  |
+| 1386   | No documented layout | `5343a9dfb652`  |
+| 1381   | No documented layout | `5343a9dfb652`  |
+| 1379   | No documented layout | `5343a9dfb652`  |
+| 1372   | No documented layout | `5343a9dfb652`  |
+| 1366   | No documented layout | `5343a9dfb652`  |
+| 1364   | No documented layout | `5343a9dfb652`  |
+| 1363   | No documented layout | `5343a9dfb652`  |
+| 1360   | No documented layout | `5343a9dfb652`  |
+| 1358   | No documented layout | `5343a9dfb652`  |
+| 1355   | No documented layout | `5343a9dfb652`  |
+| 1351   | No documented layout | `5343a9dfb652`  |
+| 1348   | No documented layout | `5343a9dfb652`  |
+| 1346   | No documented layout | `5343a9dfb652`  |
+| 1341   | No documented layout | `5343a9dfb652`  |
+| 1340   | No documented layout | `5343a9dfb652`  |
+| 1338   | No documented layout | `5343a9dfb652`  |
+| 1335   | No documented layout | `5343a9dfb652`  |
+| 1333   | No documented layout | `5343a9dfb652`  |
+| 1329   | No documented layout | `5343a9dfb652`  |
+| 1327   | No documented layout | `5343a9dfb652`  |
+| 1324   | No documented layout | `5343a9dfb652`  |
+| 1321   | No documented layout | `5343a9dfb652`  |
+| 1319   | No documented layout | `5343a9dfb652`  |
+| 1318   | No documented layout | `5343a9dfb652`  |
+| 1316   | No documented layout | `5343a9dfb652`  |
+| 1313   | No documented layout | `5343a9dfb652`  |
+| 1311   | No documented layout | `5343a9dfb652`  |
+| 1309   | No documented layout | `5343a9dfb652`  |
+| 1304   | No documented layout | `5343a9dfb652`  |
+| 1292   | No documented layout | `5343a9dfb652`  |
+| 1286   | No documented layout | `5343a9dfb652`  |
+| 1280   | No documented layout | `5343a9dfb652`  |
+| 1276   | No documented layout | `5343a9dfb652`  |
+| 1267   | No documented layout | `5343a9dfb652`  |
+| 1261   | No documented layout | `5343a9dfb652`  |
+| 1256   | No documented layout | `5343a9dfb652`  |
+| 1250   | No documented layout | `5343a9dfb652`  |
+| 1246   | No documented layout | `5343a9dfb652`  |
+| 1239   | No documented layout | `5343a9dfb652`  |
+| 1230   | No documented layout | `5343a9dfb652`  |
+| 1226   | No documented layout | `5343a9dfb652`  |
+| 1220   | No documented layout | `5343a9dfb652`  |
+| 1217   | No documented layout | `5343a9dfb652`  |
+| 1211   | No documented layout | `5343a9dfb652`  |
+| 1210   | No documented layout | `5343a9dfb652`  |
+| 1208   | No documented layout | `5343a9dfb652`  |
+| 1203   | No file              | `5343a9dfb652`  |
+| 1197   | No file              | `5343a9dfb652`  |
+| 1194   | No file              | `5343a9dfb652`  |
+| 1192   | No file              | `5343a9dfb652`  |
+| 1187   | No file              | `5343a9dfb652`  |
+| 1183   | No file              | `5343a9dfb652`  |
+| 1177   | No file              | `5343a9dfb652`  |
+| 1173   | No file              | `5343a9dfb652`  |
+| 1167   | No file              | `5343a9dfb652`  |
+| 1164   | No file              | `5343a9dfb652`  |
+| 1156   | No file              | `5343a9dfb652`  |
+| 1149   | No file              | `5343a9dfb652`  |
+| 1144   | No file              | `5343a9dfb652`  |
+| 1137   | No file              | `5343a9dfb652`  |
+| 1132   | No file              | `5343a9dfb652`  |
+| 1127   | No file              | `5343a9dfb652`  |
+| 1122   | No file              | `5343a9dfb652`  |
+| 1118   | No file              | `5343a9dfb652`  |
+| 1114   | No file              | `5343a9dfb652`  |
+| 1109   | No file              | `5343a9dfb652`  |
+| 1102   | No file              | `5343a9dfb652`  |
+| 1096   | No file              | `5343a9dfb652`  |
+| 1088   | No file              | `5343a9dfb652`  |
+| 1081   | No file              | `5343a9dfb652`  |
+| 1076   | No file              | `5343a9dfb652`  |
+| 1069   | No file              | `5343a9dfb652`  |
+| 1064   | No file              | `5343a9dfb652`  |
+| 1058   | No file              | `5343a9dfb652`  |
+| 1051   | No file              | `5343a9dfb652`  |
+| 1044   | No file              | `5343a9dfb652`  |
+| 1036   | No file              | `5343a9dfb652`  |
+| 1026   | No file              | `5343a9dfb652`  |
+| 1016   | No file              | `5343a9dfb652`  |
+| 1009   | No file              | `5343a9dfb652`  |
+| 1005   | No file              | `5343a9dfb652`  |
+| 1000   | No file              | `5343a9dfb652`  |
+| 998    | No file              | `5343a9dfb652`  |
+| 990    | No file              | `5343a9dfb652`  |
+| 979    | No file              | `5343a9dfb652`  |
+| 972    | No file              | `5343a9dfb652`  |
+| 963    | No file              | `5343a9dfb652`  |
+| 955    | No file              | `5343a9dfb652`  |
+| 946    | No file              | `5343a9dfb652`  |
+| 938    | No file              | `5343a9dfb652`  |
+| 927    | No file              | `5343a9dfb652`  |
+| 911    | No file              | `5343a9dfb652`  |
+| 904    | No file              | `5343a9dfb652`  |
+| 899    | No file              | `5343a9dfb652`  |
+| 894    | No file              | `5343a9dfb652`  |
+| 885    | No file              | `5343a9dfb652`  |
+| 879    | No file              | `5343a9dfb652`  |
+| 872    | No file              | `5343a9dfb652`  |
+| 864    | No file              | `5343a9dfb652`  |
+| 855    | No file              | `5343a9dfb652`  |
+| 853    | No file              | `5343a9dfb652`  |
+| 845    | No file              | `5343a9dfb652`  |
+| 837    | No file              | `5343a9dfb652`  |
+| 829    | No file              | `5343a9dfb652`  |
+| 822    | No file              | `5343a9dfb652`  |
+| 814    | No file              | `5343a9dfb652`  |
+| 805    | No file              | `5343a9dfb652`  |
+| 794    | No file              | `5343a9dfb652`  |
+| 787    | No file              | `5343a9dfb652`  |
+| 780    | No file              | `5343a9dfb652`  |
+| 771    | No file              | `5343a9dfb652`  |
+| 760    | No file              | `5343a9dfb652`  |
+| 748    | No file              | `5343a9dfb652`  |
+| 741    | No file              | `5343a9dfb652`  |
+| 736    | No file              | `5343a9dfb652`  |
+| 731    | No file              | `5343a9dfb652`  |
+| 723    | No file              | `5343a9dfb652`  |
+| 711    | No file              | `5343a9dfb652`  |
+| 707    | No file              | `5343a9dfb652`  |
+| 697    | No file              | `5343a9dfb652`  |
+| 689    | No file              | `5343a9dfb652`  |
+| 683    | No file              | `5343a9dfb652`  |
+| 678    | No file              | `5343a9dfb652`  |
+| 670    | No file              | `5343a9dfb652`  |
+| 661    | No file              | `5343a9dfb652`  |
+| 656    | No file              | `5343a9dfb652`  |
+| 652    | No file              | `5343a9dfb652`  |
+| 643    | No file              | `5343a9dfb652`  |
+| 637    | No file              | `5343a9dfb652`  |
+| 630    | No file              | `5343a9dfb652`  |
+| 627    | No file              | `5343a9dfb652`  |
+| 621    | No file              | `5343a9dfb652`  |
+| 617    | No file              | `5343a9dfb652`  |
+| 615    | No file              | `5343a9dfb652`  |
+| 606    | No file              | `5343a9dfb652`  |
+| 599    | No file              | `5343a9dfb652`  |
+| 592    | No file              | `5343a9dfb652`  |
+| 586    | No file              | `5343a9dfb652`  |
+| 577    | No file              | `5343a9dfb652`  |
+| 569    | No file              | `5343a9dfb652`  |
+| 561    | No file              | `5343a9dfb652`  |
+| 554    | No file              | `5343a9dfb652`  |
+| 542    | No file              | `5343a9dfb652`  |
+| 532    | No file              | `5343a9dfb652`  |
+| 531    | No file              | `5343a9dfb652`  |
+| 526    | No file              | `5343a9dfb652`  |
+| 521    | No file              | `5343a9dfb652`  |
+| 517    | No file              | `5343a9dfb652`  |
+| 510    | No file              | `5343a9dfb652`  |
+| 508    | No file              | `5343a9dfb652`  |
+| 504    | No file              | `5343a9dfb652`  |
+| 497    | No file              | `5343a9dfb652`  |
+| 491    | No file              | `5343a9dfb652`  |
+| 485    | No file              | `5343a9dfb652`  |
+| 478    | No file              | `5343a9dfb652`  |
+| 472    | No file              | `5343a9dfb652`  |
+| 466    | No file              | `5343a9dfb652`  |
+| 457    | No file              | `5343a9dfb652`  |
+| 452    | No file              | `5343a9dfb652`  |
+| 449    | No file              | `5343a9dfb652`  |
+| 435    | No file              | `5343a9dfb652`  |
 
 <!-- versions:end -->
 
@@ -532,9 +532,10 @@ All multi-byte integer values observed in the DBSS payload are little-endian.
 ## Layout 4
 
 Client 3561 widened `character_id` to a u32 and put 8 bytes before and 8 after
-`max_varied_speed`, `0` on every row. `vehicle_type` is `66` on a character that
-is no vehicle, `65` before, and `unknown_c2` went from `10` to `11` on those
-rows. The hex in an `unknown_<hex>` name is the offset in Layout 3.
+`max_varied_speed`, `0` on every row. `vehicle_type` is `66` on a character
+that is no vehicle, `65` before, and `use_item_target_condition_type` went from
+`10` to `11` on those rows. The hex in an `unknown_<hex>` name is the offset in
+Layout 3.
 
 ### File Layout
 
@@ -569,7 +570,7 @@ Offsets are relative to `data_offset`. Every string is a u64 count and then its 
 | `+0x05`                       | u8                              | is_render_shadow                  | `1` on 22,103 rows |
 | `+0x06`                       | u8                              | use_default_audio                 | `1` on 12,462 rows |
 | `+0x07`                       | u8                              | absolute_interaction              | `1` on 692 rows |
-| `+0x08`                       | u8                              | unknown_08                        | `0x15` on every row; the parser checks it |
+| `+0x08`                       | u8                              | mini_game_type                    | `21` on every row, an empty `MiniGameType` cell. The parser checks it. See [Read By The Game Code](#read-by-the-game-code) |
 | `+0x09`                       | str16                           | action_script                     | UTF-16LE; empty on 18,733 rows, `getknowledge(<id>);` on 5,684 (client 3464). See [Script Values](#script-values) |
 | `action_script+0x00`          | str16                           | condition_script                  | UTF-16LE; non-empty on 403 rows (client 3464) |
 | `condition_script+0x00`       | Character Fields                | character_fields                  | See Character Fields |
@@ -580,9 +581,9 @@ Offsets are relative to `data_offset`. Every string is a u64 count and then its 
 | `label_kr+0x00`               | str16                           | title_kr                          | Korean title, empty on most rows |
 | `title_kr+0x00`               | str8                            | voice_bank                        | Voice bank name (`NPC_VCE_47343`); non-empty on 10,145 rows |
 | `voice_bank+0x00` | u8 | carriage_type | Non-zero on 30 rows (`1` to `5`) |
-| `voice_bank+0x01` | u32 | unknown_voice_bank_01 | Always `0`; the client reads `carriage_type` as a u8 and then this u32 |
+| `voice_bank+0x01`             | u32                             | max_aggro_count                   | Always `0`. See [Read By The Game Code](#read-by-the-game-code) |
 | `voice_bank+0x05`             | i16                             | team_no                           | `-1` on 567 rows, `1` to `7` on 306, else `0` |
-| `voice_bank+0x07`             | u8                              | unknown_voice_bank_07             | A vehicle group, `6` on 21,559 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `voice_bank+0x07`             | u8                              | servant_type                      | `CppEnums.ServantType`, `6` on the 21,559 rows that are no servant. See [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
 | `voice_bank+0x08`             | i16                             | time_attack_type                  | `-1` on 24,536 rows, `1` to `3` on 17 |
 | `voice_bank+0x0A`             | u32                             | time_attack_limit_minute          | Non-zero on the 17 rows with a `time_attack_type` (`30`, `7`, `1`) |
 | `voice_bank+0x0E`             | u32                             | holdable_item_count               | Non-zero on 78 rows |
@@ -599,7 +600,7 @@ Offsets are relative to `data_offset`. Every string is a u64 count and then its 
 | `contents_group_hashes+0x09`  | u32                             | source_item_id                    | Item that places or summons the character; `0` on most rows. See [Source Item](#source-item) |
 | `contents_group_hashes+0x0D`  | u32                             | text_no                           | Row of the character's name and title in the translated text (LOC type 6), `0` = no row. `0` on every row |
 | `contents_group_hashes+0x11`  | u8                              | unknown_contents_group_hashes_11  | `1` on 759 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `contents_group_hashes+0x12`  | u8                              | unknown_contents_group_hashes_12  | Always `0` |
+| `contents_group_hashes+0x12`  | u8                              | has_respawn_time_console          | Always `0`. `1` where the `RespawnTimeConsole` cell is not `0` |
 | `contents_group_hashes+0x13`  | f32                             | reset_distance                    | `5000.0` on 23,971 rows, `15000.0` on 339, `3000.0` on 157, `1000.0` on 70, `10000.0` on 16 |
 | `contents_group_hashes+0x17`  | u8                              | unknown_contents_group_hashes_17  | New in client 3464; `1` on 2,418 rows, 2,388 of them `npc_kind` `1`; else `0` |
 
@@ -647,8 +648,8 @@ The fixed block between `condition_script` and `ai_script`. Earlier versions of 
 | `+0xAB`  | bytes[4]  | unknown_99                      | Always `0` |
 | `+0xAF`  | u8        | is_fixed                        | `1` on 4,534 rows |
 | `+0xB0`  | u8        | is_catchedable                  | `1` on 813 rows |
-| `+0xB1`  | u8        | unknown_9f                      | `1` on 24,344 rows, `0` on 209; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xB2`  | u8        | unknown_a0                      | `1` on 21,916 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xB1`  | u8        | can_passenger_be_attacked       | `1` on 24,344 rows, `0` on 209. `_canPassengerBeAttacked` of the 2016 client, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xB2`  | u8        | can_vehicle_be_attacked         | `1` on 21,916 rows. `_canVehicleBeAttacked` of the 2016 client, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
 | `+0xB3` | u8 | is_canon | `1` on 59 rows, all `npc_kind` `3`; the client's `isCanon()`. Follows from `vehicle_type`, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
 | `+0xB4`  | u8        | is_cannon                       | `1` on 77 rows, the client's `isCannon()`. See [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
 | `+0xB5`  | u8        | is_guild_vehicle                | `1` on 85 rows |
@@ -656,7 +657,7 @@ The fixed block between `condition_script` and `ai_script`. Earlier versions of 
 | `+0xB7`  | u8        | unknown_a5                      | `1` on the 8 rows of `vehicle_type` `34` |
 | `+0xB8`  | u8        | vehicle_type                    | `CppEnums.VehicleType`; `65` when the character is not a vehicle. See [Vehicle Type](#vehicle-type) |
 | `+0xB9`  | u8        | vehicle_sub_type                | Non-zero on 100 rows (`1` to `4`) |
-| `+0xBA` | u64 | unknown_a8 | Non-zero on 153 rows (`1`, `2`, `8`, `12`), so a bit mask; the client 1784 game code reads the sheet's `VehicleAttributeType` into it, see [Read By The Game Code](#read-by-the-game-code) |
+| `+0xBA`  | u64       | vehicle_attribute_type_mask     | One bit per value of the `VehicleAttributeType` cell. Non-zero on 153 rows, see [Vehicle Attribute Types](#vehicle-attribute-types) |
 | `+0xC2`  | u8        | vehicle_seat_count              | `1` on 3,034 rows, up to `15` |
 | `+0xC3`  | u8        | vehicle_driver_ridable          | `1` on 3,303 rows |
 | `+0xC4` | u8 | character_siege_using_type | `2` for an empty sheet cell (24,419 rows), `0` on 132, `1` on 2; the client's `isSummonedCharacterBySiegeObject()` is true exactly where it is `1` (client 1784) |
@@ -664,20 +665,20 @@ The fixed block between `condition_script` and `ai_script`. Earlier versions of 
 | `+0xC6`  | u8        | inventory_max                   | Non-zero on 507 rows |
 | `+0xC7`  | u8        | is_talkable                     | `1` where the sheet's `TalkAble` is not `0`: 5,725 rows, 5,549 of them `npc_kind` `2` |
 | `+0xC8` | u8 | is_important_npc | `1` where the sheet's `TalkAble` is `1`: 2,313 rows, 2,312 of them `npc_kind` `2`; the client's `isImportantNpc()` |
-| `+0xC9`  | u8        | unknown_b7                      | `1` where the sheet's `TalkAble` is `3`: 133 rows |
+| `+0xC9`  | u8        | is_talk_to_die                  | `1` where the sheet's `TalkAble` is `3`: 133 rows. `_isTalkToDie` of the 2016 client |
 | `+0xCA`  | u8        | unknown_b8                      | `1` on 1 row |
 | `+0xCB`  | u8        | unknown_b9                      | Always `0` |
 | `+0xCC`  | u8        | is_pushable                     | `1` on 1,705 rows |
 | `+0xCD`  | u8        | is_carrier                      | `1` on 368 rows |
 | `+0xCE` | u8 | is_taming | `1` on 334 rows; the client's `isTaming()`. See [Field Names](#field-names) |
-| `+0xCF`  | u8        | unknown_bd                      | `1` on 401 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xD0`  | u8        | is_player                       | `1` on exactly the 61 rows of `npc_kind` `0` (Player) |
-| `+0xD1`  | u8        | unknown_bf                      | `1` on 353 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xD2`  | u8        | unknown_c0                      | `1` on 24,493 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xCF`  | u8        | is_call_ai_handler              | `1` on 401 rows. `_isCallAiHandler` of the 2016 client, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD0`  | u8        | do_revive                       | `1` on exactly the 61 rows of `npc_kind` `0` (Player). `_doRevive` of the 2016 client |
+| `+0xD1`  | u8        | is_alive                        | `1` on 353 rows. `_isAlive` of the 2016 client, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD2`  | u8        | is_recovery_mp                  | `1` on 24,493 rows. `_isRecoveryMp` of the 2016 client, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
 | `+0xD3`  | u8        | unknown_c1                      | `1` on 37 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xD4`  | u8        | unknown_c2                      | A vehicle group, `10` on 24,112 rows; see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xD4`  | u8        | use_item_target_condition_type  | Which use-on-target items work on the character, `10` (none) on 24,112 rows. See [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
 | `+0xD5`  | u32       | level                           | `1` on 9,628 rows, `99` on 5,531, `60` on Garmoth (`29929`); see [Level](#level) |
-| `+0xD9`  | bytes[8]  | unknown_c7                      | New in client 3464; non-zero on 3,630 rows: bytes `+0xC7` and `+0xC8` vary, `+0xC9` is `1` to `5` on 210 rows, the rest `0` |
+| `+0xD9`  | i64       | exp                             | New in client 3464, non-zero on 3,630 rows. The EXP a kill gives, see [EXP](#exp) |
 | `+0xE1`  | u32       | is_live_collect                 | `-1` on 4 rows, `1` on 3, else `0`; see [Field Names](#field-names) |
 | `+0xE5`  | i64       | vanish_time                     | `30000` on Garmoth |
 | `+0xED`  | f32       | body_size                       | |
@@ -696,10 +697,8 @@ The fixed block between `condition_script` and `ai_script`. Earlier versions of 
 | `+0x11A` | u8        | is_attacked_pvp_mode_only       | `1` on 1,290 rows |
 | `+0x11B` | u32 | is_opti_monster | `1` on 54 rows, `2` on 13; one u32 in the client's reader, so a small enum and not a flag |
 | `+0x11F` | u8        | is_check_dps                    | `1` on 36 rows |
-| `+0x120` | u16       | character_properties            | Non-zero on 1,703 rows |
-| `+0x122` | u16       | unknown_110                     | `1` to `3` on 42 rows |
-| `+0x124` | u16       | unknown_112                     | `1` to `3` on 42 rows |
-| `+0x126` | u8        | unknown_114                     | Always `0` |
+| `+0x120` | u16[3]    | character_properties            | Value 0 is non-zero on 1,703 rows, values 1 and 2 on the same 42 player rows. See [Character Properties](#character-properties) |
+| `+0x126` | u8        | affect_mp_buff_module           | Always `0`. See [Read By The Game Code](#read-by-the-game-code) |
 | `+0x127` | u8        | carrier_fishing_level           | `36` on 7 rows |
 | `+0x128` | u8        | is_client_ai                    | `1` on 3,582 rows |
 | `+0x129` | u32       | model_path_hash                 | Hash of `model_path`; see [Model Path](#model-path) |
@@ -758,7 +757,7 @@ vehicle.
 | `+0x05`                       | u8                              | is_render_shadow | |
 | `+0x06`                       | u8                              | use_default_audio | |
 | `+0x07`                       | u8                              | absolute_interaction | |
-| `+0x08`                       | u8                              | unknown_08 | |
+| `+0x08`                       | u8                              | mini_game_type                    | |
 | `+0x09`                       | str16                           | action_script | |
 | `action_script+0x00`          | str16                           | condition_script | |
 | `condition_script+0x00`       | Character Fields                | character_fields | |
@@ -769,13 +768,13 @@ vehicle.
 | `label_kr+0x00`               | str16                           | title_kr | |
 | `title_kr+0x00`               | str8                            | voice_bank | |
 | `voice_bank+0x00` | u8 | carriage_type | |
-| `voice_bank+0x01` | u32 | unknown_voice_bank_01 | |
+| `voice_bank+0x01`             | u32                             | max_aggro_count                   | |
 | `voice_bank+0x05`             | i16                             | team_no | |
-| `voice_bank+0x07`             | u8                              | unknown_voice_bank_07 | |
-| `voice_bank+0x08`             | i16                             | time_attack_type | |
-| `voice_bank+0x0A`             | u32                             | time_attack_limit_minute | |
-| `voice_bank+0x0E`             | u32                             | holdable_item_count | |
-| `voice_bank+0x12`             | u32[holdable_item_count]        | holdable_item_keys | |
+| `voice_bank+0x07`             | u8                              | servant_type                      | |
+| `voice_bank+0x08`             | i16                             | time_attack_type                  | |
+| `voice_bank+0x0A`             | u32                             | time_attack_limit_minute          | |
+| `voice_bank+0x0E`             | u32                             | holdable_item_count               | |
+| `voice_bank+0x12`             | u32[holdable_item_count]        | holdable_item_keys                | |
 | `holdable_item_keys+0x00` | u64 | unknown_holdable_item_keys_00 | |
 | `holdable_item_keys+0x08`     | u32                             | unknown_holdable_item_keys_08 | |
 | `holdable_item_keys+0x0C`     | u64                             | attribute_type_mask | |
@@ -788,7 +787,7 @@ vehicle.
 | `contents_group_hashes+0x09`  | u32                             | source_item_id | |
 | `contents_group_hashes+0x0D`  | u32                             | text_no                          | |
 | `contents_group_hashes+0x11`  | u8                              | unknown_contents_group_hashes_11 | |
-| `contents_group_hashes+0x12`  | u8                              | unknown_contents_group_hashes_12 | |
+| `contents_group_hashes+0x12`  | u8                              | has_respawn_time_console          | |
 | `contents_group_hashes+0x13`  | f32                             | reset_distance | |
 | `contents_group_hashes+0x17`  | u8                              | unknown_contents_group_hashes_17 | |
 
@@ -830,8 +829,8 @@ vehicle.
 | `+0x99`  | bytes[4]  | unknown_99                      |  |
 | `+0x9D`  | u8        | is_fixed | |
 | `+0x9E`  | u8        | is_catchedable | |
-| `+0x9F`  | u8        | unknown_9f | |
-| `+0xA0`  | u8        | unknown_a0 | |
+| `+0x9F`  | u8        | can_passenger_be_attacked       | |
+| `+0xA0`  | u8        | can_vehicle_be_attacked         | |
 | `+0xA1` | u8 | is_canon | |
 | `+0xA2`  | u8        | is_cannon  | |
 | `+0xA3`  | u8        | is_guild_vehicle | |
@@ -839,7 +838,7 @@ vehicle.
 | `+0xA5`  | u8        | unknown_a5 | |
 | `+0xA6`  | u8        | vehicle_type | |
 | `+0xA7`  | u8        | vehicle_sub_type | |
-| `+0xA8` | u64 | unknown_a8 | |
+| `+0xA8`  | u64       | vehicle_attribute_type_mask     | |
 | `+0xB0`  | u8        | vehicle_seat_count | |
 | `+0xB1`  | u8        | vehicle_driver_ridable | |
 | `+0xB2` | u8 | character_siege_using_type | |
@@ -847,20 +846,20 @@ vehicle.
 | `+0xB4`  | u8        | inventory_max | |
 | `+0xB5`  | u8        | is_talkable | |
 | `+0xB6` | u8 | is_important_npc | |
-| `+0xB7`  | u8        | unknown_b7 | |
+| `+0xB7`  | u8        | is_talk_to_die                  | |
 | `+0xB8`  | u8        | unknown_b8 | |
 | `+0xB9`  | u8        | unknown_b9 | |
 | `+0xBA`  | u8        | is_pushable | |
 | `+0xBB`  | u8        | is_carrier | |
 | `+0xBC` | u8 | is_taming | |
-| `+0xBD`  | u8        | unknown_bd | |
-| `+0xBE`  | u8        | is_player | |
-| `+0xBF`  | u8        | unknown_bf | |
-| `+0xC0`  | u8        | unknown_c0 | |
+| `+0xBD`  | u8        | is_call_ai_handler              | |
+| `+0xBE`  | u8        | do_revive                       | |
+| `+0xBF`  | u8        | is_alive                        | |
+| `+0xC0`  | u8        | is_recovery_mp                  | |
 | `+0xC1`  | u8        | unknown_c1 | |
-| `+0xC2`  | u8        | unknown_c2 | |
+| `+0xC2`  | u8        | use_item_target_condition_type  | |
 | `+0xC3`  | u32       | level | |
-| `+0xC7`  | bytes[8]  | unknown_c7 | |
+| `+0xC7`  | i64       | exp                             | |
 | `+0xCF`  | u32       | is_live_collect | |
 | `+0xD3`  | i64       | vanish_time | |
 | `+0xDB`  | f32       | body_size | |
@@ -879,10 +878,8 @@ vehicle.
 | `+0x108` | u8        | is_attacked_pvp_mode_only | |
 | `+0x109` | u32 | is_opti_monster | |
 | `+0x10D` | u8        | is_check_dps | |
-| `+0x10E` | u16       | character_properties | |
-| `+0x110` | u16       | unknown_110 | |
-| `+0x112` | u16       | unknown_112 | |
-| `+0x114` | u8        | unknown_114 | |
+| `+0x10E` | u16[3]    | character_properties            | |
+| `+0x114` | u8        | affect_mp_buff_module           | |
 | `+0x115` | u8        | carrier_fishing_level | |
 | `+0x116` | u8        | is_client_ai | |
 | `+0x117` | u32       | model_path_hash | |
@@ -898,7 +895,7 @@ vehicle.
 
 ## Layout 2
 
-Before client 3464 the 8 bytes of `unknown_c7` and the last byte,
+Before client 3464 the 8 bytes of `exp` and the last byte,
 `unknown_contents_group_hashes_17`, did not exist. Character Fields was 279
 bytes, so `ai_script` started at `condition_script+0x117` and the model path
 sat most often at `condition_script+291` (decimal) instead of `+299`. The 8
@@ -923,7 +920,7 @@ trying the layout whose Versions clients cover the loaded client first
 | `+0x05`                       | u8                        | is_render_shadow                  |       |
 | `+0x06`                       | u8                        | use_default_audio                 |       |
 | `+0x07`                       | u8                        | absolute_interaction              |       |
-| `+0x08`                       | u8                        | unknown_08                        |       |
+| `+0x08`                       | u8                        | mini_game_type                    |       |
 | `+0x09`                       | str16                     | action_script                     |       |
 | `action_script+0x00`          | str16                     | condition_script                  |       |
 | `condition_script+0x00`       | Character Fields          | character_fields                  |       |
@@ -934,9 +931,9 @@ trying the layout whose Versions clients cover the loaded client first
 | `label_kr+0x00`               | str16                     | title_kr                          |       |
 | `title_kr+0x00`               | str8                      | voice_bank                        |       |
 | `voice_bank+0x00` | u8 | carriage_type |  |
-| `voice_bank+0x01` | u32 | unknown_voice_bank_01 |  |
+| `voice_bank+0x01`             | u32                       | max_aggro_count                   |  |
 | `voice_bank+0x05`             | i16                       | team_no                           |       |
-| `voice_bank+0x07`             | u8                        | unknown_voice_bank_07             |       |
+| `voice_bank+0x07`             | u8                        | servant_type                      |       |
 | `voice_bank+0x08`             | i16                       | time_attack_type                  |       |
 | `voice_bank+0x0A`             | u32                       | time_attack_limit_minute          |       |
 | `voice_bank+0x0E`             | u32                       | holdable_item_count               |       |
@@ -953,7 +950,7 @@ trying the layout whose Versions clients cover the loaded client first
 | `contents_group_hashes+0x09`  | u32                       | source_item_id                    |       |
 | `contents_group_hashes+0x0D`  | u32                       | text_no                           | |
 | `contents_group_hashes+0x11`  | u8                        | unknown_contents_group_hashes_11  |       |
-| `contents_group_hashes+0x12`  | u8                        | unknown_contents_group_hashes_12  |       |
+| `contents_group_hashes+0x12`  | u8                        | has_respawn_time_console          |       |
 | `contents_group_hashes+0x13`  | f32                       | reset_distance                    |       |
 
 ### Character Fields (279 bytes)
@@ -994,8 +991,8 @@ trying the layout whose Versions clients cover the loaded client first
 | `+0x99`  | bytes[4]  | unknown_99                      |  |
 | `+0x9D`  | u8        | is_fixed                        |       |
 | `+0x9E`  | u8        | is_catchedable                  |       |
-| `+0x9F`  | u8        | unknown_9f                      |       |
-| `+0xA0`  | u8        | unknown_a0                      |       |
+| `+0x9F`  | u8        | can_passenger_be_attacked       |       |
+| `+0xA0`  | u8        | can_vehicle_be_attacked         |       |
 | `+0xA1` | u8 | is_canon |  |
 | `+0xA2`  | u8        | is_cannon                       |       |
 | `+0xA3`  | u8        | is_guild_vehicle                |       |
@@ -1003,7 +1000,7 @@ trying the layout whose Versions clients cover the loaded client first
 | `+0xA5`  | u8        | unknown_a5                      |       |
 | `+0xA6`  | u8        | vehicle_type                    |       |
 | `+0xA7`  | u8        | vehicle_sub_type                |       |
-| `+0xA8` | u64 | unknown_a8 |  |
+| `+0xA8`  | u64       | vehicle_attribute_type_mask     |  |
 | `+0xB0`  | u8        | vehicle_seat_count              |       |
 | `+0xB1`  | u8        | vehicle_driver_ridable          |       |
 | `+0xB2`  | u8        | character_siege_using_type      |       |
@@ -1011,18 +1008,18 @@ trying the layout whose Versions clients cover the loaded client first
 | `+0xB4`  | u8        | inventory_max                   |       |
 | `+0xB5`  | u8        | is_talkable                     |       |
 | `+0xB6` | u8 | is_important_npc |  |
-| `+0xB7`  | u8        | unknown_b7                      |       |
+| `+0xB7`  | u8        | is_talk_to_die                  |       |
 | `+0xB8`  | u8        | unknown_b8                      |       |
 | `+0xB9`  | u8        | unknown_b9                      |       |
 | `+0xBA`  | u8        | is_pushable                     |       |
 | `+0xBB`  | u8        | is_carrier                      |       |
 | `+0xBC` | u8 | is_taming |  |
-| `+0xBD`  | u8        | unknown_bd                      |       |
-| `+0xBE`  | u8        | is_player                       |       |
-| `+0xBF`  | u8        | unknown_bf                      |       |
-| `+0xC0`  | u8        | unknown_c0                      |       |
+| `+0xBD`  | u8        | is_call_ai_handler              |       |
+| `+0xBE`  | u8        | do_revive                       |       |
+| `+0xBF`  | u8        | is_alive                        |       |
+| `+0xC0`  | u8        | is_recovery_mp                  |       |
 | `+0xC1`  | u8        | unknown_c1                      |       |
-| `+0xC2`  | u8        | unknown_c2                      |       |
+| `+0xC2`  | u8        | use_item_target_condition_type  |       |
 | `+0xC3`  | u32       | level                           |       |
 | `+0xC7`  | u32       | is_live_collect                 |       |
 | `+0xCB`  | i64       | vanish_time                     |       |
@@ -1042,10 +1039,8 @@ trying the layout whose Versions clients cover the loaded client first
 | `+0x100` | u8        | is_attacked_pvp_mode_only       |       |
 | `+0x101` | u32 | is_opti_monster |  |
 | `+0x105` | u8        | is_check_dps                    |       |
-| `+0x106` | u16       | character_properties            |       |
-| `+0x108` | u16       | unknown_110                     |       |
-| `+0x10A` | u16       | unknown_112                     |       |
-| `+0x10C` | u8        | unknown_114                     |       |
+| `+0x106` | u16[3]    | character_properties            |       |
+| `+0x10C` | u8        | affect_mp_buff_module           |       |
 | `+0x10D` | u8        | carrier_fishing_level           |       |
 | `+0x10E` | u8        | is_client_ai                    |       |
 | `+0x10F` | u32       | model_path_hash                 |       |
@@ -1055,7 +1050,7 @@ trying the layout whose Versions clients cover the loaded client first
 
 The client 1784 file (15,704 records). Character Fields is 298 bytes: it has a
 `stun_gauge`, `damage_resistance` before `varied_speed_rate` and four other zero
-runs, and lacks `unknown_c7` and `unknown_99`. The tail has 16 more zero bytes
+runs, and lacks `exp` and `unknown_99`. The tail has 16 more zero bytes
 before `time_attack_type`, a constant `1000.0` and a constant `1` around
 `attribute_type_mask`, and ends before `reset_distance`. Only Payload and
 Character Fields differ from Layout 2. Values on client 1784 match the
@@ -1080,7 +1075,7 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `+0x05`                       | u8                        | is_render_shadow                  | |
 | `+0x06`                       | u8                        | use_default_audio                 | |
 | `+0x07`                       | u8                        | absolute_interaction              | |
-| `+0x08`                       | u8                        | unknown_08                        | `0x15` on every row |
+| `+0x08`                       | u8                        | mini_game_type                    | `21` on every row |
 | `+0x09`                       | str16                     | action_script                     | |
 | `action_script+0x00`          | str16                     | condition_script                  | |
 | `condition_script+0x00`       | Character Fields          | character_fields                  | |
@@ -1091,20 +1086,21 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `label_kr+0x00`               | str16                     | title_kr                          | |
 | `title_kr+0x00`               | str8                      | voice_bank                        | |
 | `voice_bank+0x00` | u8 | carriage_type |  |
-| `voice_bank+0x01` | u32 | unknown_voice_bank_01 | Always `0` |
+| `voice_bank+0x01`             | u32                       | max_aggro_count                   | Always `0` |
 | `voice_bank+0x05`             | i16                       | team_no                           | |
-| `voice_bank+0x07`             | u8                        | unknown_voice_bank_07             | `5` when the character is not a vehicle, `6` in Layouts 2 and 3 |
-| `voice_bank+0x08` | bytes[16] | unknown_old_voice_bank_08 | Two str8 in the client's reader, both empty (`i64` count `0`) on every row; the offsets below hold only while they are empty |
-| `voice_bank+0x18`             | i16                       | time_attack_type                  | |
-| `voice_bank+0x1A`             | u32                       | time_attack_limit_minute          | |
-| `voice_bank+0x1E`             | u32                       | holdable_item_count               | |
-| `voice_bank+0x22`             | u32[holdable_item_count]  | holdable_item_keys                | |
+| `voice_bank+0x07`             | u8                        | servant_type                      | `5` when the character is no servant, `6` in Layouts 2 to 4 |
+| `voice_bank+0x08` | str8 | ai_script_for_player | Empty on every row |
+| `ai_script_for_player+0x00` | str8 | action_script_for_ai_player | Empty on every row |
+| `action_script_for_ai_player+0x00` | i16                       | time_attack_type                  | |
+| `action_script_for_ai_player+0x02` | u32                       | time_attack_limit_minute          | |
+| `action_script_for_ai_player+0x06` | u32                       | holdable_item_count               | |
+| `action_script_for_ai_player+0x0A` | u32[holdable_item_count]  | holdable_item_keys                | |
 | `holdable_item_keys+0x00` | u32 | unknown_old_holdable_item_keys_00 | Count of a second u32 list in the client's reader; `0` on every row, so the list is empty |
 | `holdable_item_keys+0x04`     | f32                       | unknown_old_holdable_item_keys_04 | Always `1000.0` |
-| `holdable_item_keys+0x08` | u64 | unknown_holdable_item_keys_00 | Always `0` |
+| `holdable_item_keys+0x08` | f32[2] | limited_ap | Always `0, 0` |
 | `holdable_item_keys+0x10`     | u32                       | unknown_holdable_item_keys_08     | Always `1000000` |
-| `holdable_item_keys+0x14` | u64 | unknown_old_holdable_item_keys_14 | Always `0` |
-| `holdable_item_keys+0x1C`     | u16                       | unknown_old_holdable_item_keys_1c | Always `1` |
+| `holdable_item_keys+0x14` | u32[2] | lap_apply_percent | Always `0, 0` |
+| `holdable_item_keys+0x1C`     | u16                       | drop_count                        | Always `1`, the value of an empty cell |
 | `holdable_item_keys+0x1E`     | u64                       | attribute_type_mask               | |
 | `holdable_item_keys+0x26`     | u16                       | steal_drop_id                     | |
 | `holdable_item_keys+0x28`     | u32                       | contents_group_count              | |
@@ -1114,14 +1110,14 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `contents_group_hashes+0x09`  | u32                       | source_item_id                    | |
 | `contents_group_hashes+0x0D`  | u32                       | text_no                           | |
 | `contents_group_hashes+0x11`  | u8                        | unknown_contents_group_hashes_11  | |
-| `contents_group_hashes+0x12`  | u8                        | unknown_contents_group_hashes_12  | |
+| `contents_group_hashes+0x12`  | u8                        | has_respawn_time_console          | |
 
 ### Character Fields (298 bytes)
 
 | Offset   | Type      | Field                           | Notes |
 | -------- | --------- | ------------------------------- | ----- |
 | `+0x00`  | u8        | is_developing_contents          | |
-| `+0x01`  | u8        | unknown_old_01                  | Always `0` |
+| `+0x01`  | u8        | is_reboot_character             | Always `0` |
 | `+0x02`  | u16       | character_id                    | |
 | `+0x04`  | i16       | character_group                 | |
 | `+0x06`  | u8        | npc_kind                        | |
@@ -1156,8 +1152,8 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `+0xA4`  | f32       | dp_bonus                        | `LVPV`, always `0` |
 | `+0xA8`  | u8        | is_fixed                        | |
 | `+0xA9`  | u8        | is_catchedable                  | |
-| `+0xAA`  | u8        | unknown_9f                      | Fewer vehicle types than Layout 3, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
-| `+0xAB`  | u8        | unknown_a0                      | |
+| `+0xAA`  | u8        | can_passenger_be_attacked       | Fewer vehicle types than Layout 3, see [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) |
+| `+0xAB`  | u8        | can_vehicle_be_attacked         | |
 | `+0xAC` | u8 | is_canon |  |
 | `+0xAD`  | u8        | is_cannon                       | |
 | `+0xAE` | u64 | instance_attribute_type_mask | One bit per value of the sheet's `InstanceAttributeType`: `16` on the one row whose cell is `4`, else `0`; no counterpart on client 3474 |
@@ -1166,7 +1162,7 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `+0xB8`  | u8        | unknown_a5                      | |
 | `+0xB9`  | u8        | vehicle_type                    | `63` when the character is not a vehicle |
 | `+0xBA`  | u8        | vehicle_sub_type                | |
-| `+0xBB` | u64 | unknown_a8 | Always `0` |
+| `+0xBB`  | u64       | vehicle_attribute_type_mask     | Always `0` |
 | `+0xC3`  | u8        | vehicle_seat_count              | |
 | `+0xC4`  | u8        | vehicle_driver_ridable          | |
 | `+0xC5` | u8 | character_siege_using_type | `2` on 15,584 rows, `0` on 119, `1` on 1; the client's `isSummonedCharacterBySiegeObject()` is true exactly where it is `1` |
@@ -1174,17 +1170,17 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `+0xC7`  | u8        | inventory_max                   | |
 | `+0xC8`  | u8        | is_talkable                     | |
 | `+0xC9` | u8 | is_important_npc |  |
-| `+0xCA`  | u8        | unknown_b7                      | |
+| `+0xCA`  | u8        | is_talk_to_die                  | |
 | `+0xCB`  | u8        | unknown_b8                      | Always `0` |
 | `+0xCC`  | u8        | is_pushable                     | |
 | `+0xCD`  | u8        | is_carrier                      | |
 | `+0xCE` | u8 | is_taming |  |
-| `+0xCF`  | u8        | unknown_bd                      | |
-| `+0xD0`  | u8        | is_player                       | |
-| `+0xD1`  | u8        | unknown_bf                      | |
-| `+0xD2`  | u8        | unknown_c0                      | |
+| `+0xCF`  | u8        | is_call_ai_handler              | |
+| `+0xD0`  | u8        | do_revive                       | |
+| `+0xD1`  | u8        | is_alive                        | |
+| `+0xD2`  | u8        | is_recovery_mp                  | |
 | `+0xD3`  | u8        | unknown_c1                      | |
-| `+0xD4`  | u8        | unknown_c2                      | |
+| `+0xD4`  | u8        | use_item_target_condition_type  | |
 | `+0xD5`  | u32       | level                           | |
 | `+0xD9`  | u32       | is_live_collect                 | |
 | `+0xDD`  | i64       | vanish_time                     | |
@@ -1205,7 +1201,7 @@ value the file stores the name the live enum gives it; the one renamed value,
 | `+0x113` | u32 | is_opti_monster | `1` on 26 rows, `2` on 16, else `0` |
 | `+0x117` | u8        | is_check_dps                    | |
 | `+0x118` | u32       | character_properties            | |
-| `+0x11C` | u8        | unknown_old_11c                 | Always `0` |
+| `+0x11C` | u8        | affect_mp_buff_module           | Always `0`. See [Read By The Game Code](#read-by-the-game-code) |
 | `+0x11D` | u32       | carrier_fishing_level           | |
 | `+0x121` | u8        | is_client_ai                    | |
 | `+0x122` | u32       | model_path_hash                 | |
@@ -1359,7 +1355,7 @@ The Layout 1 field widths follow the client 1784 record reader, which reads
 one value per field in file order. Where it reads one value across bytes the
 doc had split, the doc follows it: `carriage_type` is a u8 followed by a u32
 that is `0` on every row, `repair_resources` is a u64, `is_opti_monster` is a
-u32 holding `0`, `1` or `2`, and `unknown_a8` and two zero runs are u64. These
+u32 holding `0`, `1` or `2`, and `vehicle_attribute_type_mask` is a u64. These
 fields have the same bytes in Layouts 2 and 3 and hold the same values on
 client 3483, so all layouts read them this way.
 
@@ -1372,20 +1368,44 @@ offset at all.
 
 The client 1784 game code computes these bytes when it loads the sheet, so no
 column holds them. Each depends on `vehicle_type` alone, and I checked the
-lists on every record of clients 1784, 2005, 3458, 3464 and 3537. The code
-names only `is_canon` and `is_cannon`, through the Lua getters `isCanon()` and
+lists on every record of clients 1784, 2005, 3458, 3464 and 3537. `is_canon`
+and `is_cannon` have their names from the Lua getters `isCanon()` and
 `isCannon()`.
+
+The 2016 client works out the same bytes from `VehicleType` in the same way,
+and its debug symbols name the members of `gc::CharacterStaticStatus` they go
+to: `_canPassengerBeAttacked`, `_canVehicleBeAttacked`, `_isCallAiHandler`,
+`_isAlive`, `_isRecoveryMp`, `_useItemTargetConditionType` and `_servantType`.
+I compared its result with the bytes here for every vehicle type it knows (`0`
+to `36`) on clients 1784, 3474 and 3561. `is_call_ai_handler` and `is_alive`
+agree on all of them. The types that moved since 2016:
+
+| Field | Types whose value changed since 2016 |
+| ----- | ------------------------------------ |
+| `can_passenger_be_attacked` | 22 and 35, then 34 after client 1784 |
+| `can_vehicle_be_attacked` | 22 |
+| `is_recovery_mp` | 4, 34 |
+| `use_item_target_condition_type` | 4, 34, each to a new value |
+| `servant_type` | 22 |
+
+`is_recovery_mp` decides which MP the client shows for a mount or ship: the
+maximum where it is `1`, else the stored MP (read in the 2016 client and in the
+decompiled version 1784 game code).
+
+`do_revive` does not follow `vehicle_type`. The 2016 client sets `_doRevive`
+between `_isCallAiHandler` and `_isAlive` to `1` for the kind Player, and the
+byte sits between the same two here.
 
 | Field | Value | Vehicle types | Added after client 1784 |
 | ----- | ----- | ------------- | ----------------------- |
-| `unknown_9f` | `0` | 1, 4, 9, 22, 28, 35, 36, 38, 42, 43, 48, 58, 59, 60 | 34, 44, 46, 56, 57 (from client 2005), 63 |
-| `unknown_a0` | `0` | 6, 7, 10, 11, 13 to 17, 19, 21, 23 to 27, 30, 31, 32, 47, 49, 51 | |
+| `can_passenger_be_attacked` | `0` | 1, 4, 9, 22, 28, 35, 36, 38, 42, 43, 48, 58, 59, 60 | 34, 44, 46, 56, 57 (from client 2005), 63 |
+| `can_vehicle_be_attacked` | `0` | 6, 7, 10, 11, 13 to 17, 19, 21, 23 to 27, 30, 31, 32, 47, 49, 51 | |
 | `is_canon` | `1` | 1, 21, 22, 23, 34, 35, 38, 44, 46, 52, 56, 57, 60 | |
 | `is_cannon` | `1` | 37, 39, 41, 42, 43, and 45 by the code (on no record) | |
 | `unknown_a5` | `1` | 34 | |
-| `unknown_bd` | `1` | 0, 2, 3, 4, 9, 28, 32, 36, 40, 48, 53 | 63 |
-| `unknown_bf` | `1` | 0, 2, 3, 4, 32, 36, 40, 53 | 63 |
-| `unknown_c0` | `0` | 9, 18, 28, 29, 33, 52, 55 | |
+| `is_call_ai_handler` | `1` | 0, 2, 3, 4, 9, 28, 32, 36, 40, 48, 53 | 63 |
+| `is_alive` | `1` | 0, 2, 3, 4, 32, 36, 40, 53 | 63 |
+| `is_recovery_mp` | `0` | 9, 18, 28, 29, 33, 52, 55 | |
 | `unknown_c1` | `1` | 4, 34, 44, 46, 48, 56, 57, 60 | 63 |
 | `unknown_contents_group_hashes_11` | `1` | 0 to 4, 8, 9, 18, 22, 28, 29, 33, 34, 37 to 41, 44, 46, 48, 52, 53, 55, 56, 57, 60 | 63 |
 
@@ -1397,53 +1417,115 @@ means "not a vehicle" on clients 1784 to 2553).
 [`characterobject.dbss`](characterobject_dbss.md) `object_kind` is `3` or `10`
 to `35`.
 
-`unknown_c2` and `unknown_voice_bank_07` put the vehicle types in groups:
+`use_item_target_condition_type` and `servant_type` put the vehicle types in
+groups. The names of the values `0` to `6` of `use_item_target_condition_type`
+are the members of the 2016 `gc::UseItemTargetConditionType`. Its last member
+is the count, which the client stores for "none": `7` in 2016, `10` on clients
+1784 to 3537 and `11` on client 3561. No source names `7` to `9`.
 
-| `unknown_c2` | Vehicle types |
-| ------------ | ------------- |
-| `1` | 9, 28, 48 |
-| `2` | 18, 29, 33, 52, 55 |
-| `3` | 0, 3, 40, 53 |
-| `4` | 2 |
-| `5` | 32 |
-| `6` | 36 |
-| `7` | 4 |
-| `8` | 44, 46, 56, 57, 60 |
-| `9` | 34 |
-| `10` | Every other type, and characters that are not vehicles |
+| `use_item_target_condition_type` | Name | Vehicle types |
+| ------------ | ---- | ------------- |
+| `1` | RepairToCarriage | 9, 28, 48 |
+| `2` | RepairToShip | 18, 29, 33, 52, 55 |
+| `3` | Fodder0 | 0, 3, 40, 53 |
+| `4` | Fodder1 | 2 |
+| `5` | Fodder2 | 32 |
+| `6` | Fodder3 | 36 |
+| `7` | - | 4 |
+| `8` | - | 44, 46, 56, 57, 60 |
+| `9` | - | 34 |
+| `10` (`11` in Layout 4) | None | Every other type, and characters that are not vehicles |
 
-| `unknown_voice_bank_07` | Vehicle types |
-| ----------------------- | ------------- |
-| `0` | 0 to 4, 9, 22, 28, 32, 35 to 40, 42, 43, 48, 49, 51, 53, and 63 from client 3458 on |
-| `1` | 18, 29, 33, 34, 44, 46, 52, 55, 56, 57, 60 |
-| `2` | 30, 31 |
-| `3` | 47 |
-| `6` (`5` in Layout 1) | Every other type, and characters that are not vehicles |
+`servant_type` holds a `CppEnums.ServantType` value
+([`global_define_cpp_enum.luac`](../lua/global_define_cpp_enum_luac.md), client
+1784). `4` is OceanTent, which no record holds.
+
+| `servant_type` | Name | Vehicle types |
+| ----------------------- | ---- | ------------- |
+| `0` | Vehicle | 0 to 4, 9, 22, 28, 32, 35 to 40, 42, 43, 48, 49, 51, 53, and 63 from client 3458 on |
+| `1` | Ship | 18, 29, 33, 34, 44, 46, 52, 55, 56, 57, 60 |
+| `2` | Pet | 30, 31 |
+| `3` | CampingTent | 47 |
+| `6` (`5` in Layout 1) | None, the count of the enum | Every other type, and characters that are not vehicles |
 
 ### Read By The Game Code
 
 The client 1784 game code reads these `Character_Table` columns into fields
-that hold one value on every client 1784 record. `dark_spirit_step` and the two
-masks take their names from the code, and they hold `0`, `1` and `1` on every
-record of the eight clients from 1685 to 3561 I read. The other fields keep
-their unknown names, as the values cannot confirm them:
+that hold one value on every client 1784 record. The read order and the width
+give each column its place in the record. `dark_spirit_step` and the two masks
+hold `0`, `1` and `1` on every record of the eight clients from 1685 to 3561 I
+read:
 
 | Field | Column | Client 1784 file |
 | ----- | ------ | ---------------- |
-| `unknown_08` | `MiniGameType` | `21`, the value of an empty cell |
-| `unknown_old_01` | `isRebootCharacter` | `0` |
-| `unknown_a8` | `VehicleAttributeType`, one bit per value | `0`; used on client 3474 |
+| `mini_game_type` | `MiniGameType` | `21`, the value of an empty cell |
+| `is_reboot_character` | `isRebootCharacter` | `0` |
+| `vehicle_attribute_type_mask` | `VehicleAttributeType`, one bit per value | `0` |
 | `unknown_b8` | `DarkNightPowerUp` | `0` |
 | `dark_spirit_step` | `DarkSpiritStep` | `0` |
 | `attack_type_mask` | `AttackType` | `1` |
 | `attackee_type_mask` | `AttackeeType` | `1` |
-| `unknown_old_11c` | `AffectMpBuffModule` | `0` |
-| `unknown_voice_bank_01` | `MaxAggroCount` | `0` |
-| `unknown_old_voice_bank_08` | `AiScriptForPlayer`, `ActionScriptForAiPlayer` | Two empty strings |
-| `unknown_holdable_item_keys_00` | `LimitedAP`, two u32 | `0` |
-| `unknown_old_holdable_item_keys_14` | `LAPApplyPercent`, two u32 | `0` |
-| `unknown_old_holdable_item_keys_1c` | `DropCount` | `1` |
-| `unknown_contents_group_hashes_12` | `RespawnTimeConsole` is not `0` | `0` |
+| `affect_mp_buff_module` | `AffectMpBuffModule` | `0` |
+| `max_aggro_count` | `MaxAggroCount` | `0` |
+| `ai_script_for_player`, `action_script_for_ai_player` | `AiScriptForPlayer`, `ActionScriptForAiPlayer` | Two empty strings |
+| `limited_ap` | `LimitedAP`, two f32 | `0, 0` |
+| `lap_apply_percent` | `LAPApplyPercent`, two u32 | `0, 0` |
+| `drop_count` | `DropCount` | `1`, the value of an empty cell |
+| `has_respawn_time_console` | `RespawnTimeConsole` is not `0` | `0` |
+
+`21` is the number of members in `CppEnums.MiniGameType` (`MiniGameType_0` to
+`MiniGameType_20`), the way `vehicle_type` stores the count for "none".
+
+`DarkNightPowerUp` is one byte on client 1784. From client 2025 on there are
+two bytes, `unknown_b8` and `unknown_b9`, and nothing tells which one is new, so
+both keep their unknown names in every layout.
+
+The two constants around `limited_ap` in Layout 1 (`1000.0` and `1000000`)
+come from no column. The code uses them like `limited_ap` and
+`lap_apply_percent`: an AP limit, and the share of the AP above it that counts,
+on a scale of 1,000,000. Client 3186 and later keep 12 bytes of that block. I
+cannot tell which fields they are, so `unknown_holdable_item_keys_00` and
+`unknown_holdable_item_keys_08` stay unknown in Layouts 2 to 4.
+
+### EXP
+
+`exp` came with client 3464, the client whose Lua first tests
+`_ContentsGroup_CombatLevelRenew`. It sits right after `level`, where the
+sheet has `Exp` after `Level`. On client 3561 it is non-zero on 3,567
+characters, all of `npc_kind` `1` (3,502) or `2` (65), and rises with the
+level:
+
+| Character | `level` | `exp` (client 3561) |
+| --------- | ------- | ------------------- |
+| `20298` | 5 | 6 |
+| `20283` | 50 | 304 |
+| `21097` | 63 | 59,374 |
+| `28758` | 72 | 545,103 |
+
+bdocodex lists the same number as "XP" on the 12 characters I compared, and no
+XP on two characters that hold `0` (`21833`, `26244`). The `Exp` cells of the
+version 1784 server datasheets are `0`, so the sheet confirms the place and not
+the values.
+
+### Character Properties
+
+`character_properties` is one u32 in Layout 1. By client 2900 it had become
+three u16: players held the old value three times, and every other character
+held `65535` in values 1 and 2. On client 3561 only 42 player characters use values
+1 and 2. Each holds `1` to `3` in all three, and value 1 repeats value 0
+(`1, 1, 2` on the Warrior, `3, 3, 2` on the Ranger).
+Only value 0 matches the `CharacterProperties` column.
+
+### Vehicle Attribute Types
+
+`vehicle_attribute_type_mask` on client 3561:
+
+| Value | Characters |
+| ----- | ---------- |
+| `1` | 125: flame towers, hwachas, fences and gates |
+| `2` | 20 cannons |
+| `8` | 5 ancient tanks |
+| `12` | 3 dragon and griffon mounts |
 
 ### Stat Block Slots
 
@@ -1780,18 +1862,34 @@ Every member has a `characterstatic.dbss` record with `class_type` other than `1
   Bashim, `107` Protty Cave, `185` the Everfrost animals of Rumbling Marni's
   Stone (Square)). None is a [`monstergroup.dbss`](monstergroup_dbss.md) key
   (`1` to `36`).
-- Earlier names: `unknown_00` is the eight flags at `+0x00`, `tag` is `unknown_08`, `unknown_p` is `is_developing_contents`, `unknown_p3` is `character_group`, `unknown_p15` and `unknown_p167` are Character Fields `+0x0F` to `+0x11E` and the strings, `unknown_t23` is `repair_resources`, `unknown_t7` is `unknown_contents_group_hashes_11`, `unknown_tail_f32` is `reset_distance` and `unknown_t1` is `unknown_contents_group_hashes_17`. Later, `fusion_group_key` was `unknown_1b`, `is_canon` `unknown_a1`, `is_important_npc` `unknown_b6`, `is_taming` `unknown_bc`, and `unknown_voice_bank_01` was `unknown_voice_bank_04` (a u8 at `+0x04`). `unknown_contents_group_hashes_02`, `unknown_a9`, `unknown_10a`, `unknown_old_af` and `unknown_2d` are now part of the field before them. `unknown_41` is now `mp_regen` and `ap_regen` in every layout, and Layout 1 `unknown_75` and `unknown_old_84` are `damage_resistance` and `varied_speed_rate`. `simple_model_path_hash` was `unknown_11b`, `is_talkable` `unknown_b5`, `character_siege_using_type` `unknown_b2`, `is_player` `unknown_be` and `instance_attribute_type_mask` `unknown_old_ae`. Later still, `hp_regen` was `unknown_3d`, `ap_regen` `unknown_45`, `critical_rate` `unknown_51`, `production_hit` `unknown_6d`, `varied_speed_rate` `unknown_75` in Layouts 2 to 4, `injury_hp_regen` `unknown_8d`, `ap_bonus`, `dp_bonus` and `unknown_99` `unknown_91`, `is_cannon` `unknown_a2`, `dark_spirit_step` `unknown_f3`, `attack_type_mask` `unknown_f7`, `attackee_type_mask` `unknown_fb` and `text_no` `unknown_contents_group_hashes_0d`.
+- Earlier names: `unknown_00` is the eight flags at `+0x00`, `tag` is `mini_game_type`, `unknown_p` is `is_developing_contents`, `unknown_p3` is `character_group`, `unknown_p15` and `unknown_p167` are Character Fields `+0x0F` to `+0x11E` and the strings, `unknown_t23` is `repair_resources`, `unknown_t7` is `unknown_contents_group_hashes_11`, `unknown_tail_f32` is `reset_distance` and `unknown_t1` is `unknown_contents_group_hashes_17`. Later, `fusion_group_key` was `unknown_1b`, `is_canon` `unknown_a1`, `is_important_npc` `unknown_b6`, `is_taming` `unknown_bc`, and `max_aggro_count` was `unknown_voice_bank_04` (a u8 at `+0x04`). `unknown_contents_group_hashes_02`, `unknown_a9`, `unknown_10a`, `unknown_old_af` and `unknown_2d` are now part of the field before them. `unknown_41` is now `mp_regen` and `ap_regen` in every layout, and Layout 1 `unknown_75` and `unknown_old_84` are `damage_resistance` and `varied_speed_rate`. `simple_model_path_hash` was `unknown_11b`, `is_talkable` `unknown_b5`, `character_siege_using_type` `unknown_b2`, `do_revive` `unknown_be`, then `is_player`, and `instance_attribute_type_mask` `unknown_old_ae`. Later still, `hp_regen` was `unknown_3d`, `ap_regen` `unknown_45`, `critical_rate` `unknown_51`, `production_hit` `unknown_6d`, `varied_speed_rate` `unknown_75` in Layouts 2 to 4, `injury_hp_regen` `unknown_8d`, `ap_bonus`, `dp_bonus` and `unknown_99` `unknown_91`, `is_cannon` `unknown_a2`, `dark_spirit_step` `unknown_f3`, `attack_type_mask` `unknown_f7`, `attackee_type_mask` `unknown_fb` and `text_no` `unknown_contents_group_hashes_0d`. Then `exp` was `unknown_c7`, `vehicle_attribute_type_mask` `unknown_a8`, `max_aggro_count` `unknown_voice_bank_01`, `servant_type` `unknown_voice_bank_07`, `mini_game_type` `unknown_08`, `can_passenger_be_attacked` `unknown_9f`, `can_vehicle_be_attacked` `unknown_a0`, `is_talk_to_die` `unknown_b7`, `is_call_ai_handler` `unknown_bd`, `is_alive` `unknown_bf`, `is_recovery_mp` `unknown_c0`, `use_item_target_condition_type` `unknown_c2`, `affect_mp_buff_module` `unknown_114`, `has_respawn_time_console` `unknown_contents_group_hashes_12`, `is_reboot_character` `unknown_old_01`, `lap_apply_percent` `unknown_old_holdable_item_keys_14`, `drop_count` `unknown_old_holdable_item_keys_1c`, `ai_script_for_player` and `action_script_for_ai_player` `unknown_old_voice_bank_08`, and `limited_ap` `unknown_holdable_item_keys_00` in Layout 1. `unknown_110` and `unknown_112` are now part of `character_properties`.
 
 ## Open Questions
 
 ### What are the derived bytes for?
 
-The rules in [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) give the value of every one, but not what the client does with it. `unknown_b7` (`TalkAble` is `3`) and `unknown_contents_group_hashes_17` (new in client 3464) have no name either.
+The rules in [Bytes Derived From `vehicle_type`](#bytes-derived-from-vehicle_type) give the value of `unknown_a5`, `unknown_c1` and `unknown_contents_group_hashes_11`, but no source names them.
 
-### What is `unknown_c7`?
+### Which of `unknown_b8` and `unknown_b9` is DarkNightPowerUp?
 
-The 8 bytes client 3464 added after `level`. The first two vary on 2,630 rows and the third holds `1` to `5` on 210; no sheet of client 1784 can name a field that did not exist yet.
+The client Lua reads `_isPowerUpInNight` of the character's record and puts an effect on the enemy type icon at 22, 0 and 1 o'clock ([`panel_widget_enemygauge_new.luac`](../lua/panel_widget_enemygauge_new_luac.md)). `unknown_b8` is `1` on character `49681` alone and `unknown_b9` on none.
 
 ### Related BSS Files
 
 `hardcorerandomspawncharacterstaticstatusmanager.bss` and `fuelinsertcharacterstaticstatus.bss` are related by name, but they are not required to parse `characterstatic.dbss`. Their layouts should be documented separately if needed.
+
+## In-Game Checks
+
+### unknown_contents_group_hashes_17 as the Level Tag
+
+Needs NPC (all):
+
+- [Catfishman Light-Armored Warrior](https://bdocodex.com/us/npc/20283/)
+- [Wolf](https://bdocodex.com/us/npc/20859/)
+
+Client 3464 added the byte together with the Lua call
+`targetActor:isShowLevel()`, which puts `[Lv.N]` before the name in the target
+bar. Both monsters are level 50 and have an `exp`, and only `20283` has the
+byte set. Hit each one and read its name in the bar at the top. `[Lv.50]` on
+the first and no level on the second means the byte is `is_show_level`. A level
+on both or on neither means it is something else.

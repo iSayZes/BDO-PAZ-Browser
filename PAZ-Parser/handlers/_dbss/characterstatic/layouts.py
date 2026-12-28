@@ -73,7 +73,7 @@ LAYOUT_3 = RecordLayout(
     no_vehicle_type=NO_VEHICLE_TYPE_65,
     clients=(ClientRange(3464, 3537),),
 )
-# Layout 3 without unknown_c7 after level and without the last tail byte.
+# Layout 3 without exp after level and without the last tail byte.
 LAYOUT_2 = RecordLayout(
     2,
     character_fields_size=0x117,

@@ -70,10 +70,10 @@ _LAYOUT_2_FIELDS: tuple[tuple[str | None, str], ...] = (
     ("level", "I"),
     ("character_group", "h"),
     ("fusion_group_key", "I"),
-    ("unknown_59", "B"),
+    ("is_talk_to_die", "B"),
     ("character_siege_using_type", "B"),
     ("is_cannon", "B"),
-    ("unknown_5c", "B"),
+    ("mini_game_type", "B"),
     ("action_script_ref", "I"),
     ("steal_drop_id", "H"),
     # unknown_63
@@ -86,7 +86,7 @@ _LAYOUT_2_FIELDS: tuple[tuple[str | None, str], ...] = (
     ("condition_script_ref", "I"),
     ("vehicle_sub_type", "B"),
     ("is_guild_vehicle", "B"),
-    ("unknown_70", "B"),
+    ("use_item_target_condition_type", "B"),
     ("carriage_type", "B"),
     # text_no
     (None, "4x"),

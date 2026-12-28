@@ -1,7 +1,9 @@
 """What walking a game file by a doc's layout gives: a fit, or the place it broke."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cached_property
 
 
 class WalkError(Exception):
@@ -71,8 +73,16 @@ class LayoutFit:
 
 @dataclass(frozen=True)
 class LayoutMiss:
-    """Why one layout does not fit: the first file and place that broke."""
+    """Why one layout does not fit: the first file and place that broke.
+
+    `find_error` gives the place. After a Rust walk it walks the file again in
+    Python, so it runs only when `error` is read.
+    """
 
     layout: int
     file: str
-    error: WalkError
+    find_error: Callable[[], WalkError]
+
+    @cached_property
+    def error(self) -> WalkError:
+        return self.find_error()

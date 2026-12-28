@@ -8,10 +8,10 @@ from typing import Any
 
 import pytest
 
-from _common.layout import fit as doc_fit
+from format_docs import fit as doc_fit
 from format_docs import check_doc, check_run, read_layouts
 from format_docs.check_run import Client, Status, UnreadableFile, check_doc_file
-from _common.layout.fit import fit_layouts
+from format_docs.fit import fit_layouts
 from format_docs.doc_index import doc_files, index_rows
 from _common.layout.model import Layout
 from format_docs.versions import (
@@ -26,12 +26,22 @@ from format_docs.versions import (
     write_rows,
 )
 from _common.layout.walk_model import FileFit, LayoutFit, LayoutMiss, Unwalkable
+from paz import native_backend
 
 VERSIONS = (
     "## Versions\n\n"
     "<!-- versions:begin - written by the doc check from the PAZ folder; edits between the markers are overwritten -->\n\n"
     "<!-- versions:end -->\n"
 )
+
+
+@pytest.fixture(autouse=True, params=["python", "native"])
+def _each_walk(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Runs every test on both walks: `walker.py`, and `_bdo_native.walk_layout` where it is built."""
+    if request.param == "python":
+        monkeypatch.setattr(native_backend, "WALK_LAYOUT", None)
+    elif native_backend.WALK_LAYOUT is None:
+        pytest.skip("_bdo_native.walk_layout is not built")
 
 
 def _table(heading: str, *rows: tuple[str, str, str]) -> str:

@@ -78,12 +78,12 @@ pip install pillow        # optional
 
 ### Native Decoders (Optional)
 
-`PAZ-Parser/native/` is the BDO decompressor and the ICE rounds in Rust,
-built into the `_bdo_native` module with [PyO3](https://pyo3.rs/) and
-[maturin](https://www.maturin.rs/). `paz/bdo_decompress.py` and
-`paz/bdo_ice.py` use it when it is installed (`paz/native_backend.py`) and
-their Python and numpy versions otherwise, so a checkout without Rust still
-runs. On client 3464 (CPU 2, Python 3.14):
+`PAZ-Parser/native/` is the BDO decompressor, the ICE rounds and the layout
+walk of `check_docs.py` in Rust, built into the `_bdo_native` module with
+[PyO3](https://pyo3.rs/) and [maturin](https://www.maturin.rs/).
+`paz/bdo_decompress.py`, `paz/bdo_ice.py` and `format_docs/native_walk.py` use
+it when it is installed (`paz/native_backend.py`) and their Python and numpy
+versions otherwise, so a checkout without Rust still runs. On client 3464 (CPU 2, Python 3.14):
 
 | Stage | Python and numpy | `_bdo_native` |
 |---|---|---|
@@ -92,6 +92,10 @@ runs. On client 3464 (CPU 2, Python 3.14):
 | Read it (disk, decrypt, decompress) | 0.892 s | 0.038 s |
 | Extract all of `pad05889.paz` | 1.984 s | 0.368 s |
 | Map tile build, all zooms, 8 processes | 16.2 s | 11.0 s |
+
+On client 3537 the walk finds the layout of the action charts
+(`actionchart_paac.md`) in 0.33 s instead of 38.9 s, and that of
+`itemenchant.dbss` in 0.13 s instead of 12.5 s.
 
 It needs a Rust toolchain ([rustup](https://rustup.rs/), MSVC on Windows):
 
@@ -104,6 +108,9 @@ reference: `PAZ-Parser/tests/test_decompress.py` runs both decompressors on
 encoded streams, client payloads and truncated or corrupted copies, and
 `PAZ-Parser/tests/test_payload_decode.py` both ICE versions on random data;
 each fails when the bytes or errors differ.
+`PAZ-Parser/tests/test_native_walk.py` walks random bytes by every kind of
+layout row with both walks, and `PAZ-Parser/tests/test_doc_walk.py` runs each
+of its tests on both.
 
 ## Testing
 

@@ -359,8 +359,15 @@ walks to its last byte by. Three tables follow:
   3 clients it read open. Each client is still reported in order.
 - A layout fits when every file does, so each layout walks the smallest file
   first, after any offset file that sizes another file's rows. On client 2290,
-  whose 6 KB cash chart rules out most layouts before the 130 MB shared tables
-  file, `actionchart_paac.md` takes 37 s.
+  the 6 KB cash chart rules out most layouts of `actionchart_paac.md` before
+  the 130 MB shared tables file is walked.
+- The walk runs in Rust when `_bdo_native` is installed
+  (`python -m pip install ./PAZ-Parser/native`), else in Python
+  (`PAZ-Parser/handlers/_common/layout/walker.py`, called from
+  `PAZ-Parser/format_docs/native_walk.py`). The Python walk is the
+  reference and writes the reason a layout breaks, so it walks a file again
+  only when no layout fits. A new rule goes into both, `walker.py` and
+  `PAZ-Parser/native/src/layout_walk.rs`.
 
 ### Client Files
 

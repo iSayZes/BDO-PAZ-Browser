@@ -1,0 +1,15 @@
+{"clients": [[1081, 2], [1286, 1], [3229, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "count", 0, "Number of records; 400 on client 3474"], ["+0x08", "Record[count]", "records", 0, "Variable-length records, back to back"], ["records+0x00", "String Table", "string_table", 0, "The PABR string table, here with no strings"], ["string_table+0x00", "u32", "end_of_records", 0, "Byte offset just past the last record"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Record", "size": [true, 12, null], "fields": [["+0x00", "u32", "group_count", 0, "7 on every record (client 3474)"], ["+0x04", "Group[group_count]", "groups", 0, "One per `fairy_feed_key`"], ["groups+0x00", "u64", "stack", 0, "`Stack`; the record key, after the groups; 0 to 399 on client 3474"]]},
+{"name": "Group", "size": [true, 6, null], "fields": [["+0x00", "u16", "fairy_feed_key", 0, "`FairyFeedKey`; 1 to 7 in that order (client 3474)"], ["+0x02", "u32", "entry_count", 0, "2 under keys 1 and 2, 1 under keys 3 to 7 (client 3474)"], ["+0x06", "Entry[entry_count]", "entries", 0, ""]]},
+{"name": "Entry", "size": [false, 5, null], "fields": [["+0x00", "u8", "enchant_level", 0, "`EnchantValue`; 19 (TET) and 20 (PEN) under keys 1 and 2, 0 under keys 3 to 7"], ["+0x01", "u32", "unknown_01", 0, "0 to 75 on client 3474; non-zero only inside the entry's stack range"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always zero"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 1, "structures": [
+{"name": "`enchantfailcountexpstaticstatus.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "251 on client 1784"], ["+0x04", "Row[count]", "rows", 0, "`count` rows of 16 bytes, ending at EOF"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u64", "stack", 0, "`Stack`; 0 to 250 in order (client 1784)"], ["+0x08", "u64", "stack_exp", 0, "`StackExp`; 1 at stack 0, 99 at stack 1, 691,830 from stack 240 (client 1784)"]]},
+{"name": "`enchantfailcountexpstaticstatusoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `enchantfailcountexpstaticstatus.dbss` count"], ["+0x04", "Offset Row[count]", "entries", 0, "`count` entries of 16 bytes"]]},
+{"name": "Offset Row", "size": [false, 16, null], "fields": [["+0x00", "u64", "stack", 0, "The row's `stack`"], ["+0x08", "u32", "data_offset", 0, "Where the row starts: `4 + 16 × index`"], ["+0x0C", "u32", "data_size", 0, "16 on every entry"]]}
+]}
+]}

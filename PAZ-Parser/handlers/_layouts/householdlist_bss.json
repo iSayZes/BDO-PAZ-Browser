@@ -1,0 +1,9 @@
+{"clients": [[1096, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "character_count", 0, "Number of house keys; 865 on client 3482"], ["+0x08", "u32[character_count]", "character_key", 0, "A house, a `characterstatic.dbss` key; each key once"], ["character_key+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `character_key` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, ""], ["+0x04", "u32", "character_count", 0, ""], ["+0x08", "u16[character_count]", "character_key", 0, ""], ["character_key+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "table_start", 0, ""], ["string_table+0x04", "u32", "zero", 0, ""]]}
+]}
+]}

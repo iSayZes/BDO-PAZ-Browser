@@ -1,0 +1,8 @@
+{"clients": [[1286, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows: `10` on client 1784"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "level", 0, "`LEVEL`: `1` to `10`"], ["+0x04", "i64", "need_exp", 0, "`NeedEXP`: `100`, `200`, `400`, `600`, `800`, `1200`, `1600`, `2000`, `3000` and `4000`"]]},
+{"name": "`autochessexperienceoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `autochessexperience.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "level", 0, "Level of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Offset of the row, at `level`"], ["+0x08", "u32", "data_size", 0, "`12`, the row size"]]}
+]}
+]}

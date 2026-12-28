@@ -21,8 +21,9 @@ import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field, replace
 
+from _common.layout.walk_model import FileFit, LayoutFit
+
 from .markdown import numbered_lines, tables
-from .walk_model import FileFit, LayoutFit
 
 VERSIONS_BEGIN = "<!-- versions:begin"
 VERSIONS_END = "<!-- versions:end -->"

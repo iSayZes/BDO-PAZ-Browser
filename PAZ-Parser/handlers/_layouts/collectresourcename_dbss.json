@@ -1,0 +1,11 @@
+{"clients": [[1346, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `1,112` on client 3473"], ["+0x04", "Record[count]", "records", 0, "Back to back to the end of the file; see Record"]]},
+{"name": "Record", "size": [true, 20, null], "fields": [["+0x00", "u32", "name_hash", 0, "lookup3 `hashlittle` of the `resource_file_name` bytes with seed `0xC5EDE`; unique per record, the index key"], ["+0x04", "u32", "name_hash_dup", 0, "Equal to `name_hash` in every record; the index's `data_offset` points here"], ["+0x08", "str8", "resource_file_name", 0, "Model name, lower case, no file extension; unique per record"], ["resource_file_name+0x00", "u32", "character_key", 0, "Gathering character, a `characterstatic.dbss` `character_id`"]]},
+{"name": "`collectresourcenameoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `collectresourcename.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "No magic, no trailer; see Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "name_hash", 0, "Record key"], ["+0x04", "u32", "data_offset", 0, "Record start + 4, at `name_hash_dup`"], ["+0x08", "u32", "data_size", 0, "Record size - 4: `16` + the name length"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [true, 18, null], "fields": [["+0x00", "u32", "name_hash", 0, ""], ["+0x04", "u32", "name_hash_dup", 0, ""], ["+0x08", "str8", "resource_file_name", 0, ""], ["resource_file_name+0x00", "u16", "character_key", 0, ""]]}
+]}
+]}

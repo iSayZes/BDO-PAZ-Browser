@@ -1,0 +1,11 @@
+{"clients": [[1346, 1], [2726, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `3` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [false, 13, null], "fields": [["+0x00", "u16", "minigame_key", 0, "Minigame; unique per row, the index key"], ["+0x02", "u16", "minigame_key_dup", 0, "Equal to `minigame_key` in every row; the index's `data_offset` points here"], ["+0x04", "i16", "success_wp", 0, "Energy (WP) on a success; see Open Questions"], ["+0x06", "i16", "fail_wp", 0, "Energy (WP) on a failure"], ["+0x08", "u32", "drop_group", 0, "`itemmaingroup.bss` group a success gives"], ["+0x0C", "u8", "check_vehicle_type", 0, "`CppEnums.VehicleType` the player must be on: `24`, `25` or `26` (client 3474)"]]},
+{"name": "`minigamerewardoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `minigamereward.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "minigame_key", 0, "Row key"], ["+0x02", "u32", "data_offset", 0, "Row start + 2, at `minigame_key_dup`"], ["+0x06", "u32", "data_size", 0, "Row size - 2: `11` on client 3474"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 11, null], "fields": [["+0x00", "u16", "minigame_key", 0, "Minigame"], ["+0x02", "u16", "minigame_key_dup", 0, "Equal to `minigame_key` in every row"], ["+0x04", "i16", "success_wp", 0, "Energy (WP) on a success"], ["+0x06", "i16", "fail_wp", 0, "Energy (WP) on a failure"], ["+0x08", "u16", "drop_group", 0, "`itemmaingroup.bss` group a success gives"], ["+0x0A", "u8", "check_vehicle_type", 0, "`CppEnums.VehicleType` the player must be on"]]}
+]}
+]}

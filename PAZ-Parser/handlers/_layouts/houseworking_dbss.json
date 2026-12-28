@@ -1,0 +1,16 @@
+{"clients": [[1267, 1], [2726, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "work_count", 0, "Number of `works`; `1` on every row (clients 1784 and 3482)"], ["+0x04", "Work[work_count]", "works", 0, "See Work"], ["works+0x00", "u32", "install_object_key", 0, "Row key: the tool installation, a `characterstatic.dbss` character"]]},
+{"name": "Work", "size": [false, 8, null], "fields": [["+0x00", "u32", "exchange_key", 0, "An [`itemexchangesource.bss`](../bss/itemexchangesource_bss.md) key; `5001` (Veid Longsword) on every row"], ["+0x04", "u32", "unit_production", 0, "`3` on every row"]]},
+{"name": "`houseworkingoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `houseworking.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "install_object_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row in `houseworking.dbss`, at `work_count`"], ["+0x08", "u32", "data_size", 0, "The whole row: `16` on every row of client 3561"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 6, null], "fields": [["+0x00", "u32", "work_count", 0, ""], ["+0x04", "Work[work_count]", "works", 0, ""], ["works+0x00", "u16", "install_object_key", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "install_object_key", 0, ""], ["+0x02", "u32", "data_offset", 0, ""], ["+0x06", "u32", "data_size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Work", "size": [false, 6, null], "fields": [["+0x00", "u16", "exchange_key", 0, "`5001` on every row (client 1784)"], ["+0x02", "u32", "unit_production", 0, "`3` on every row (client 1784)"]]}
+]}
+]}

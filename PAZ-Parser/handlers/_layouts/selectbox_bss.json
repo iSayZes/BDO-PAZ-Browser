@@ -1,0 +1,9 @@
+{"clients": [[1594, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "box_count", 0, "Number of boxes"], ["+0x08", "Box[box_count]", "boxes", 0, "See Box; in no key order"], ["boxes+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `boxes` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Box", "size": [true, 0, null], "fields": [["+0x00", "Type List[5]", "type_lists", 0, "Type `0` to `4` in order (`__eSelectBoxTypeCount`); see Type List"]]},
+{"name": "Type List", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "Number of `entries`; `0` for a type the box does not use"], ["+0x04", "Entry[entry_count]", "entries", 0, "See Entry; the index the Lua passes is the place in this list"]]},
+{"name": "Entry", "size": [false, 21, null], "fields": [["+0x00", "u32", "key", 0, "Box key, the same in every entry of a box; the `contents_event_param1` of the box item"], ["+0x04", "u8", "type", 0, "The type list the entry is in, `0` to `4`"], ["+0x05", "u32", "item_key", 0, "Item the entry gives, a packed item key (`enchant_level << 24 \\| item_id`); levels up to `20` on client 3482"], ["+0x09", "u64", "item_count", 0, "How many of the item"], ["+0x11", "u32", "texture_name", 1, "Index into `strings`: the tab texture (`Combine_Tab_Icon_Daily`)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; 10 on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "The tab texture names, UTF-8, each once (`Combine_Tab_Icon_Dark`, `Combine_Tab_Icon_Hunt`)"]]}
+]}
+]}

@@ -1,0 +1,11 @@
+{"clients": [[1261, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; observed `4`"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 176, null], "fields": [["+0x00", "u16", "key_prefix", 0, "Equals `acquire_type_id`"], ["+0x02", "u16", "acquire_type_id", 0, "Record key, where the offset row points"], ["+0x04", "u32[43]", "weights", 0, "Roll weight per `equip_skill_id`, in parts-per-million"]]},
+{"name": "`fairyequipskillaquireoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Must equal `fairyequipskillaquire.dbss` count (`4`)"], ["+0x04", "Offset Record[count]", "rows", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [false, 10, null], "fields": [["+0x00", "u16", "key", 0, "`acquire_type_id`; observed `504`, `503`, `502`, `501`"], ["+0x02", "u32", "data_offset", 0, "Absolute byte offset in the main file past the 2-byte prefix"], ["+0x06", "u32", "data_size", 0, "Always `174` (`176 - 2-byte key prefix`)"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [false, 174, null], "fields": [["+0x00", "u16", "acquire_type_id", 0, "Record key, where the offset row points"], ["+0x02", "u32[43]", "weights", 0, ""]]}
+]}
+]}

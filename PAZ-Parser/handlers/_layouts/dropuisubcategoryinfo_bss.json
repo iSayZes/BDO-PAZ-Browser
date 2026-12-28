@@ -1,0 +1,7 @@
+{"clients": [[1914, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; 8 on client 3464"], ["+0x08", "Category Row[count]", "rows", 0, "See Category Row"], ["rows+0x00", "String Table", "string_table", 0, "15 wide strings"], ["string_table+0x00", "u32", "string_table_start", 0, "Where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Category Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Category, 1 to 8; LOC type 115 `str_id1`"], ["+0x04", "u32", "name_ref", 1, "String table index of the Korean name"], ["+0x08", "u32", "icon_ref", 1, "String table index of the button icon; 6 and 7 share one"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries"]]}
+]}
+]}

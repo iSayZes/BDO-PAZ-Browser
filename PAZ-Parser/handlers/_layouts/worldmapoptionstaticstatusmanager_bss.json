@@ -1,0 +1,7 @@
+{"clients": [[3435, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u16", "unknown_00", 0, "The row's position, `0` to `13` on client 3482"], ["+0x02", "u16", "unknown_02", 0, "Equal to `unknown_00` on every row (client 3482)"], ["+0x04", "f32[3]", "unknown_04", 0, "World `x, y, z`; see Positions"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

@@ -1,0 +1,8 @@
+{"clients": [[1276, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows; 1,001 (levels 0 to 1000) on client 3464"], ["+0x04", "Level Row[row_count]", "rows", 0, "See Level Row; not in level order"]]},
+{"name": "Level Row", "size": [false, 13, null], "fields": [["+0x00", "u16", "level", 0, "Guild point level; equals the offset row's key"], ["+0x02", "u16", "acquired_point", 0, "`0` on every row (client 3474)"], ["+0x04", "u32", "exp", 0, "EXP to go from `level` to `level + 1`, as in [skillexperience](skillexperience_dbss.md)"], ["+0x08", "u32", "require_exp_limit", 0, "`0` on every row (client 3474)"], ["+0x0C", "u8", "is_exp_defined", 0, "`1` on every row (client 3474); see Field Names"]]},
+{"name": "`guildskillexperienceoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equals the main file's `row_count`"], ["+0x04", "Offset Row[row_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "level", 0, "Level of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Absolute byte offset of the row's `level` in `guildskillexperience.dbss`"], ["+0x06", "u32", "data_size", 0, "Always 13"]]}
+]}
+]}

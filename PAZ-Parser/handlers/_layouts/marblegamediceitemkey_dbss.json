@@ -1,0 +1,8 @@
+{"clients": [[1396, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of keys"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 4, null], "fields": [["+0x00", "u32", "dice_item_key", 0, "Row key; each key once. See Keys"]]},
+{"name": "`marblegamediceitemkeyoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `marblegamediceitemkey.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "dice_item_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Row start, at `dice_item_key`"], ["+0x08", "u32", "data_size", 0, "`4` on every row"]]}
+]}
+]}

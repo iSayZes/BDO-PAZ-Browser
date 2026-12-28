@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from html import escape
 
-from format_docs.type_grammar import NUMBER_SIZES, Clause, Count, TypeSpec, parse_type
+from _common.layout.type_grammar import NUMBER_SIZES, Clause, Count, TypeSpec, parse_type
 
 _LITERAL = re.compile(r"^(?:0x[0-9A-Fa-f]+|-?\d+)$")
 Token = tuple[str | None, str]

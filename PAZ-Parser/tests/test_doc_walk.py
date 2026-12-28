@@ -8,11 +8,12 @@ from typing import Any
 
 import pytest
 
-from format_docs import check_doc, check_run, doc_fit, read_layouts
+from _common.layout import fit as doc_fit
+from format_docs import check_doc, check_run, read_layouts
 from format_docs.check_run import Client, Status, UnreadableFile, check_doc_file
-from format_docs.doc_fit import fit_layouts
+from _common.layout.fit import fit_layouts
 from format_docs.doc_index import doc_files, index_rows
-from format_docs.model import Layout
+from _common.layout.model import Layout
 from format_docs.versions import (
     ClientCheck,
     VersionRow,
@@ -24,7 +25,7 @@ from format_docs.versions import (
     render_rows,
     write_rows,
 )
-from format_docs.walk_model import FileFit, LayoutFit, LayoutMiss, Unwalkable
+from _common.layout.walk_model import FileFit, LayoutFit, LayoutMiss, Unwalkable
 
 VERSIONS = (
     "## Versions\n\n"

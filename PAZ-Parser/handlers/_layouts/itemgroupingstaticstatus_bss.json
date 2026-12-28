@@ -1,0 +1,6 @@
+{"clients": [[3169, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Number of groups; no PABR magic, no string table"], ["+0x04", "Group[group_count]", "groups", 0, "See Group; from the highest type down"]]},
+{"name": "Group", "size": [true, 5, null], "fields": [["+0x00", "u8", "item_group_type", 0, "Group type, `0` to `11` on client 3482; see Group Types"], ["+0x01", "u32", "item_count", 0, "Number of `item_ids`"], ["+0x05", "u32[item_count]", "item_ids", 0, "Item IDs (enhancement level `0` in the high byte on every entry of client 3482)"]]}
+]}
+]}

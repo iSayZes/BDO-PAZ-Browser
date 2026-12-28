@@ -1,0 +1,12 @@
+{"clients": [[1261, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "pet_id", 0, "Row key; the `pet_id` of a [`pet.dbss`](pet_dbss.md) record"], ["+0x04", "u32", "equip_skill_id_0", 0, "Section 1 `equip_skill_id` of [`petequipskill.bss`](../bss/petequipskill_bss.md)"], ["+0x08", "u32", "equip_skill_id_1", 0, "Section 1 `equip_skill_id` of `petequipskill.bss`"], ["+0x0C", "u32", "equip_skill_id_2", 0, "Section 1 `equip_skill_id` of `petequipskill.bss`"]]},
+{"name": "`petpcroomoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `petpcroom.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "pet_id", 0, "Key of the row it points at"], ["+0x04", "u32", "offset", 0, "Absolute byte offset of the row in `petpcroom.dbss`, at its `pet_id`"], ["+0x08", "u32", "size", 0, "The whole row: always `16`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 14, null], "fields": [["+0x00", "u16", "pet_id", 0, ""], ["+0x02", "u32", "equip_skill_id_0", 0, ""], ["+0x06", "u32", "equip_skill_id_1", 0, ""], ["+0x0A", "u32", "equip_skill_id_2", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "pet_id", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]}
+]}

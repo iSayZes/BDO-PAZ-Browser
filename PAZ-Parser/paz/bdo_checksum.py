@@ -2,12 +2,16 @@
 
 Bob Jenkins' lookup3 `hashlittle` with its own start value and final mix. A
 row's path hash is the checksum of the file's path; an archive's checksum is
-the checksum of the archive file from byte 4 on.
+the checksum of the archive file from byte 4 on. `_bdo_native.pa_checksum`
+(Rust) computes it when it is installed, else `pa_checksum_python`, the
+reference.
 """
 
 from __future__ import annotations
 
 import struct
+
+from . import native_backend
 
 _MASK = 0xFFFFFFFF
 _START = 0x2145E233
@@ -24,6 +28,12 @@ def _ror(x: int, k: int) -> int:
 
 def pa_checksum(data: bytes | bytearray | memoryview) -> int:
     """The checksum of `data`; 0 for empty input."""
+    if native_backend.PA_CHECKSUM is not None:
+        return native_backend.PA_CHECKSUM(bytes(data))
+    return pa_checksum_python(data)
+
+
+def pa_checksum_python(data: bytes | bytearray | memoryview) -> int:
     length = len(data)
     if length == 0:
         return 0

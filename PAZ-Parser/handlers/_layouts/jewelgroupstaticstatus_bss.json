@@ -1,0 +1,7 @@
+{"clients": [[2098, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; 42 on client 3473"], ["+0x08", "Group Row[count]", "rows", 0, "See Group Row"], ["rows+0x00", "String Table", "string_table", 0, "One Korean name per row"], ["string_table+0x00", "u32", "string_table_start", 0, "Where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Group Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "name_ref", 1, "String table index of the Korean name; equal to the row index on client 3473"], ["+0x04", "u16", "group", 0, "Crystal group number; LOC type 121 `str_id1`"], ["+0x06", "u16", "max_count", 0, "Most crystals of this group one preset holds; LOC type 121 `str_id2`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries"]]}
+]}
+]}

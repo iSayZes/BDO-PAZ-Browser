@@ -1,0 +1,9 @@
+{"clients": [[1239, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "group_count", 0, "Number of groups; `4` on client 3464"], ["+0x08", "Group[group_count]", "groups", 0, "`group_count` groups, one per from group"], ["groups+0x00", "u32", "row_count", 0, "Number of 12-byte rows; `5` on client 3464"], ["groups+0x04", "Row[row_count]", "rows", 0, "`row_count` rows"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of `string_count`; `0xAC` on client 3464"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`: the string table holds no strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]},
+{"name": "Group", "size": [true, 5, null], "fields": [["+0x00", "u8", "from_group", 0, "Trade group type of the goods"], ["+0x01", "u32", "pair_count", 0, "Number of pairs"], ["+0x05", "Pair[pair_count]", "pairs", 0, "`pair_count` pairs of 10 bytes"]]},
+{"name": "Pair", "size": [false, 10, null], "fields": [["+0x00", "u8", "from_group", 0, "Repeats the group's `from_group`"], ["+0x01", "u8", "to_group", 0, "Trade group type of the buying trade NPC"], ["+0x02", "f32", "distance", 0, "Distance the goods must travel; `700,000.0` on every pair on client 3464"], ["+0x06", "u32", "add_rate", 0, "Desert buff rate; `1,000,000` or `500,000` on client 3464"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "i64", "accumulated_advantage", 0, "Trade stock limit threshold; rises from `0`"], ["+0x08", "u32", "discount_rate", 0, "Trade stock limit rate; falls from `1,000,000`"]]}
+]}
+]}

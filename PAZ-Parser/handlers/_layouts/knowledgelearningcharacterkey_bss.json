@@ -1,0 +1,9 @@
+{"clients": [[1239, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of cards; `1458` on client 3458"], ["+0x04", "Card Entry[count]", "entries", 0, "See Card Entry"]]},
+{"name": "Card Entry", "size": [true, 8, null], "fields": [["+0x00", "u32", "character_count", 0, "Characters that teach this card; `1` to `31` observed"], ["+0x04", "u32", "card_id", 0, "Knowledge card; LOC `str_type=34`, key of `mentalcard.dbss`"], ["+0x08", "u32[character_count]", "character_ids", 0, "Character IDs; LOC `str_type=6`, keys of `characterstatic.dbss`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Card Entry", "size": [true, 8, null], "fields": [["+0x00", "u32", "character_count", 0, ""], ["+0x04", "u32", "card_id", 0, ""], ["+0x08", "u16[character_count]", "character_ids", 0, ""]]}
+]}
+]}

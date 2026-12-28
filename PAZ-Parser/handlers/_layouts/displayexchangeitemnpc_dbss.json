@@ -1,0 +1,12 @@
+{"clients": [[1346, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `124` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [true, 22, null], "fields": [["+0x00", "u32", "npc_character_key", 0, "NPC, a `characterstatic.dbss` key"], ["+0x04", "u32", "dialog_index", 0, "The NPC's dialog; with `npc_character_key` the `detail_dialog.dbss` key `dialog_index << 16 \\| npc_character_key`, unique per row"], ["+0x08", "u64", "item_exchange_count", 0, "Number of `item_exchange_keys`; `1` to `22`, never `0` (client 3474)"], ["+0x10", "u16[item_exchange_count]", "item_exchange_keys", 0, "`itemexchangebynpc.dbss` keys in window order, not sorted"], ["item_exchange_keys+0x00", "u32", "npc_character_key_dup", 0, "Equal to `npc_character_key` in every row"], ["item_exchange_keys+0x04", "u16", "dialog_index_dup", 0, "Equal to `dialog_index` in every row"]]},
+{"name": "`displayexchangeitemnpcoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `displayexchangeitemnpc.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "npc_character_key", 0, "`npc_character_key` of the row"], ["+0x04", "u32", "dialog_index", 0, "`dialog_index` of the row"], ["+0x08", "u32", "data_offset", 0, "Row start + 8, at `item_exchange_count`"], ["+0x0C", "u32", "data_size", 0, "Row size - 8: `14 + 2 * item_exchange_count`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 16, null], "fields": [["+0x00", "u16", "npc_character_key", 0, ""], ["+0x02", "u16", "dialog_index", 0, ""], ["+0x04", "u64", "item_exchange_count", 0, ""], ["+0x0C", "u16[item_exchange_count]", "item_exchange_keys", 0, ""], ["item_exchange_keys+0x00", "u16", "npc_character_key_dup", 0, ""], ["item_exchange_keys+0x02", "u16", "dialog_index_dup", 0, ""]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "dialog_key", 0, ""], ["+0x04", "u32", "data_offset", 0, ""], ["+0x08", "u32", "data_size", 0, ""]]}
+]}
+]}

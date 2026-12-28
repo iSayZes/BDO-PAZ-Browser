@@ -1,0 +1,7 @@
+{"clients": [[1519, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Row[..table_start]", "rows", 0, "One per siege object type, from type `0`"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 1, null], "fields": [["+0x00", "u8", "max_count", 0, "Most objects of the type over all forts of a guild. `0` has no limit here"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

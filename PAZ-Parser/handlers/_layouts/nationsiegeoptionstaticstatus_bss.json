@@ -1,0 +1,6 @@
+{"clients": [[1246, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "i32", "start_hour", 0, "Start hour plus 24 per start day, `1`"], ["+0x08", "i32", "end_hour", 0, "End hour plus 24 per end day, `5`"], ["+0x0C", "i32", "start_hour_minus_1", 0, "`start_hour` - 1, `0`"], ["+0x10", "i32", "start_hour_minus_2", 0, "`start_hour` - 2, `-1`"], ["+0x14", "u16", "start_day", 0, "`0`"], ["+0x16", "f32", "nation_siege_add_hp", 0, "`10000`"], ["+0x1A", "u32", "reward_tax_rate_0", 0, "`700000`, 70%"], ["+0x1E", "u32", "reward_tax_rate_1", 0, "`300000`, 30%"], ["+0x22", "u32", "revival_point_on_dead", 0, "`1`"], ["+0x26", "i64", "revival_cool_time_on_start", 0, "`1`"], ["+0x2E", "u32", "need_point_for_revival", 0, "`10`"], ["+0x32", "u32", "max_revival_count", 0, "`20`"], ["+0x36", "u16", "revival_item_drop_key", 0, "`10891`"], ["+0x38", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

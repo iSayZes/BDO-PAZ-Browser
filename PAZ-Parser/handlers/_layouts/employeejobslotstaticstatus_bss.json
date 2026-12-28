@@ -1,0 +1,11 @@
+{"clients": [[2825, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "record_count", 0, "Number of ships"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "Entry[41]", "entries", 0, "No count in the file, 41 on client 3561; see Entry"], ["EOF-0x0C", "u32", "string_count", 0, "Always `0`; the empty PABR string table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of `string_count`, where the entries end"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 20, null], "fields": [["+0x00", "u32", "character_key", 0, "Ship character key (`31001` Epheria Sailboat, `31045` Epheria Carrack); unique"], ["+0x04", "u16[8]", "job_slot_counts", 0, "Slots per preset job; see [Job Slots](#job-slots-client-3482)"]]},
+{"name": "Entry", "size": [false, 3, null], "fields": [["+0x00", "u16", "unknown_00", 0, "`0` to `40`, one entry each, in this order"], ["+0x02", "u8", "unknown_02", 0, "`1` to `8`, never falling from one entry to the next"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, ""], ["+0x04", "u32", "record_count", 0, ""], ["+0x08", "Row[record_count]", "records", 0, ""], ["records+0x00", "Entry[..table_start]", "entries", 0, ""], ["EOF-0x0C", "u32", "string_count", 0, ""], ["EOF-0x08", "u32", "table_start", 0, ""], ["EOF-0x04", "u32", "zero", 0, ""]]},
+{"name": "Row", "size": [false, 18, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u16[8]", "job_slot_counts", 0, ""]]}
+]}
+]}

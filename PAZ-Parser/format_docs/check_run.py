@@ -13,12 +13,14 @@ from pathlib import Path
 
 from paz.na_copy import find_or_na_copy
 
+from _common.layout.fit import fit_layout, fit_layouts
+from _common.layout.model import Layout
+from _common.layout.walk_model import LayoutFit, LayoutMiss, Unwalkable
+
 from .doc_checks import check_doc, is_converted, read_layouts
 from .client_files import DocBytes
-from .doc_fit import fit_layout, fit_layouts
 from .doc_index import IndexRows, doc_files
 from .fingerprint import layouts_fingerprint
-from .model import Layout
 from .new_layout import is_only_newest_untried, reads_a_change
 from .versions import (
     ClientCheck,
@@ -31,7 +33,6 @@ from .versions import (
     rows_from_fit,
     write_rows,
 )
-from .walk_model import LayoutFit, LayoutMiss, Unwalkable
 
 FileReader = Callable[[str], "bytes | None"]
 # Another program (a virus scanner, an editor) can hold a doc for a moment; wait for it this long at most.

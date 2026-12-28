@@ -1,0 +1,7 @@
+{"clients": [[1324, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows"], ["+0x08", "u16", "max_index", 0, "Highest `index` of the rows, `5` on client 3561, see Notes"], ["+0x0A", "Fever Skill Row[count]", "rows", 0, "10-byte rows repeated `count` times"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`, where the rows end (`10 + 10 * count`)"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Fever Skill Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "index", 0, "Step, `1` to `5` on client 3474; unique"], ["+0x02", "u16", "skill_level", 0, "Skill level of the `gc::SkillKey`; always `1`"], ["+0x04", "u16", "skill_no", 0, "Skill number (`SkillNo`); keys the LOC type 10 name; `skill_no << 16 \\| skill_level` is the `skill_key` of a `skill.dbss` record"], ["+0x06", "u32", "description", 0, "Item drop amount bonus of the skill; 1,000,000 = 100%"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No row reads a string"]]}
+]}
+]}

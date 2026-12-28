@@ -1,0 +1,7 @@
+{"clients": [[1379, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `12` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 5, null], "fields": [["+0x00", "u8", "class_type", 0, "`ClassType`, LOC type 21 names it, unique"], ["+0x01", "u32", "combo_count", 0, "`3` to `5`"], ["+0x05", "u32[combo_count]", "combo_refs", 0, "`Combo1` to `Combo10` without the empty ones: indexes into the string table"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "One byte per character: `F`, `3`, `M1`, `1,M0`, `M1,M0`"]]}
+]}
+]}

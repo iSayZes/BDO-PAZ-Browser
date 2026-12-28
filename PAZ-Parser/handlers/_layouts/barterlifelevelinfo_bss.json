@@ -1,0 +1,7 @@
+{"clients": [[1261, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "level_count", 0, "Number of rows; `180` on client 3474"], ["+0x08", "Level Row[level_count]", "levels", 0, "See Level Row"], ["levels+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 8 × level_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Level Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "level", 0, "Barter level, `1` to `level_count` in order"], ["+0x04", "u32", "discount_point", 0, "Parley discount in units of 0.0001%: `27329` is 2.73%"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

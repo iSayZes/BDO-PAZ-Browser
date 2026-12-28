@@ -1,0 +1,10 @@
+{"clients": [[1690, 1], [1698, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows, `1` on every client"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 41, null], "fields": [["+0x00", "f32", "position_x", 0, "World position"], ["+0x04", "f32", "position_y", 0, "World position, height"], ["+0x08", "f32", "position_z", 0, "World position"], ["+0x0C", "u32", "index", 0, "Row key"], ["+0x10", "f32", "radius", 0, "`200` on client 1784"], ["+0x14", "u8", "param_type", 0, "`1` on every client"], ["+0x15", "u32", "param_0_ref", 1, "String table index of the parameter"], ["+0x19", "i64", "cool_time", 0, "Seconds, `3` on client 1784"], ["+0x21", "i64", "unknown_21", 0, "`0` on every client"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 or UTF-16 text"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 25, null], "fields": [["+0x00", "f32", "position_x", 0, ""], ["+0x04", "f32", "position_y", 0, ""], ["+0x08", "f32", "position_z", 0, ""], ["+0x0C", "u32", "index", 0, ""], ["+0x10", "f32", "radius", 0, ""], ["+0x14", "u8", "param_type", 0, ""], ["+0x15", "u32", "param_0_ref", 0, ""]]}
+]}
+]}

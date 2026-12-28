@@ -1,0 +1,7 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Cell[..table_start]", "cells", 0, "Cells back to back until `table_start`; see Cell"], ["cells+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `cells` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Cell", "size": [false, 4, null], "fields": [["+0x00", "u16", "cell_x", 0, "First grid square column of the cell, a multiple of 7; the `x` of `<x>_<z>.bss`"], ["+0x02", "u16", "cell_z", 0, "First grid square row of the cell, a multiple of 7; the `z`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` in every file"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

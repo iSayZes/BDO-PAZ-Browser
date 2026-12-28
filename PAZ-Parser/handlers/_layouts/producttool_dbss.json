@@ -1,0 +1,11 @@
+{"clients": [[1267, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `22` on client 3474"], ["+0x04", "Record[count]", "records", 0, "See Record; not in item or level order"]]},
+{"name": "Record", "size": [false, 28, null], "fields": [["+0x00", "u32", "item_key", 0, "`enchant_level << 24 \\| item_id`, as in `itemenchant.dbss`; equals the index row key"], ["+0x04", "u32", "item_key_dup", 0, "Repeats `item_key` on every record; the index row's `data_offset` points here"], ["+0x08", "u32", "param_0", 0, "Sheet column `Param_0`, `0` on every record"], ["+0x0C", "u32", "param_1", 0, "Sheet column `Param_1`, `0` on every record"], ["+0x10", "u32", "param_2", 0, "Sheet column `Param_2`, `0` on every record"], ["+0x14", "u32", "param_3", 0, "Sheet column `Param_3`, `0` on every record"], ["+0x18", "u32", "autofishing_time_percents", 0, "Sheet column `AutofishingTimePercents`; `500,000` or `1,000,000` (client 3474)"]]},
+{"name": "`producttooloffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `producttool.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "The record's `item_key`"], ["+0x04", "u32", "data_offset", 0, "Start of the record in the main file plus 4: points at `item_key_dup`"], ["+0x08", "u32", "data_size", 0, "Record length minus the 4-byte `item_key`: `24`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [false, 24, null], "fields": [["+0x00", "u32", "item_key", 0, ""], ["+0x04", "u32", "param_0", 0, ""], ["+0x08", "u32", "param_1", 0, ""], ["+0x0C", "u32", "param_2", 0, ""], ["+0x10", "u32", "param_3", 0, ""], ["+0x14", "u32", "autofishing_time_percents", 0, ""]]}
+]}
+]}

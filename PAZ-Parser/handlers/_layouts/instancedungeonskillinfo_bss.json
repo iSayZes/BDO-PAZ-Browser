@@ -1,0 +1,27 @@
+{"clients": [[1173, 1], [1250, 2], [1598, 3], [2250, 4], [3381, 5]], "layouts": [
+{"number": 5, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "Slot Table[2]", "slot_tables", 0, "See Slot Table"], ["slot_tables+0x00", "u32", "skill_entry_count", 0, "Number of `skill_entries`, `0` on client 3482"], ["slot_tables+0x04", "Skill Entry[skill_entry_count]", "skill_entries", 0, "See Skill Entry"], ["skill_entries+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Slot Table", "size": [true, 0, null], "fields": [["+0x00", "Class Row[97]", "rows", 0, "Which class type a row is, is not checked, as every list is empty. See Class Row"]]},
+{"name": "Class Row", "size": [true, 0, null], "fields": [["+0x00", "Skill List[10]", "skill_lists", 0, "One per quick slot, `0` is the first one. See Skill List"]]},
+{"name": "Skill List", "size": [true, 8, null], "fields": [["+0x00", "u64", "skill_key_count", 0, "Number of keys; `0` for an empty list"], ["+0x08", "u32[skill_key_count]", "skill_keys", 0, "Skill keys `skill_no << 16 \\| level`, level `1` on client 1784"]]},
+{"name": "Skill Entry", "size": [true, 8, null], "fields": [["+0x00", "u16", "skill_no", 0, "A skill of the lists, LOC type `10`"], ["+0x02", "u16", "skill_level", 0, "Skill level, the low half of the skill key. `1` on every entry of client 1784"], ["+0x04", "u32", "quick_view_icon_count", 0, "Number of `quick_view_icons`, `1` or `2`"], ["+0x08", "u8[quick_view_icon_count]", "quick_view_icons", 0, "`2` (127 entries) or `3` (38) on client 1784, one entry holds `1, 2`. See Quick View Icons"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "Slot Table[2]", "slot_tables", 0, "See Slot Table"], ["slot_tables+0x00", "u32", "skill_entry_count", 0, "Number of `skill_entries`"], ["slot_tables+0x04", "Skill Entry[skill_entry_count]", "skill_entries", 0, "See Skill Entry"], ["skill_entries+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Slot Table", "size": [true, 0, null], "fields": [["+0x00", "Class Row[87]", "rows", 0, "Which class type a row is, is not checked, as every list is empty"]]}
+]},
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "Slot Table[2]", "slot_tables", 0, "See Slot Table"], ["slot_tables+0x00", "u32", "skill_entry_count", 0, "`166` on client 1784"], ["slot_tables+0x04", "Skill Entry[skill_entry_count]", "skill_entries", 0, "See Skill Entry"], ["skill_entries+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Slot Table", "size": [true, 0, null], "fields": [["+0x00", "Class Row[82]", "rows", 0, "Rows 0 to 31 are the class types 0 to 31, rows 32 to 81 the class types 51 to 100"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "Slot Table[1]", "slot_tables", 0, "See Slot Table"], ["slot_tables+0x00", "u32", "skill_entry_count", 0, "`166` on client 1594"], ["slot_tables+0x04", "Skill Entry[skill_entry_count]", "skill_entries", 0, "See Skill Entry"], ["skill_entries+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Slot Table", "size": [true, 0, null], "fields": [["+0x00", "Class Row[82]", "rows", 0, "The class types of Layout 3"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "Slot Table[1]", "slot_tables", 0, "See Slot Table"], ["slot_tables+0x00", "u32", "skill_entry_count", 0, "Number of `skill_entries`"], ["slot_tables+0x04", "Skill Entry[skill_entry_count]", "skill_entries", 0, "See Skill Entry"], ["skill_entries+0x00", "u32", "description_count", 0, "`157` on client 1230"], ["skill_entries+0x04", "Description[description_count]", "descriptions", 0, "See Description"], ["descriptions+0x00", "String Table", "string_table", 0, "The Korean descriptions"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Slot Table", "size": [true, 0, null], "fields": [["+0x00", "Class Row[82]", "rows", 0, "The class types of Layout 3"]]},
+{"name": "Description", "size": [false, 8, null], "fields": [["+0x00", "u16", "skill_no", 0, "A skill of the lists, LOC type `10`"], ["+0x02", "u16", "skill_level", 0, "`1` on every row"], ["+0x04", "u32", "description_kr_ref", 1, "String table index of the text"]]}
+]}
+]}

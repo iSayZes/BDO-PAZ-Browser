@@ -1,0 +1,8 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Number of entries; `76` on client 3473"], ["+0x08", "Entry[count]", "entries", 0, "See Entry"], ["entries+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "data_end", 0, "`8 + count × 58`, the offset of the trailer"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Entry", "size": [false, 58, null], "fields": [["+0x00", "u16", "group", 0, "Map key: level group, see Level Groups"], ["+0x02", "i16", "level", 0, "Map key: level, from 1"], ["+0x04", "u16", "key_group", 0, "Equals `group` in every entry"], ["+0x06", "i16", "key_level", 0, "Equals `level` in every entry"], ["+0x08", "i32", "need_time", 0, "`600` in every entry; the unit is not confirmed"], ["+0x0C", "Need Item[3]", "need_items", 0, "Three slots of a u32 item ID and an i64 count, see Need Item"], ["+0x30", "i16", "need_point", 0, "Contribution points: `10` in group 1, `5` in group 2, `50` in groups 3 and 4"], ["+0x32", "i64", "need_money", 0, "`0` in every entry"]]},
+{"name": "Need Item", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_id", 0, "`0` in every slot on client 3473"], ["+0x04", "i64", "count", 0, "`0` in every slot on client 3473"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

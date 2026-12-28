@@ -95,6 +95,7 @@ export const treeMethods = {
     li.dataset.id = item.id;
     li.dataset.icon = item.icon;
     li.classList.toggle("supported", item.supported === true);
+    li.classList.toggle("edited", item.edited === true);
     // A rebuilt tree (settings saved, folder expanded again) keeps the selection marked.
     if (item.id === this._selectedPath) li.classList.add("selected");
 
@@ -185,6 +186,8 @@ export const treeMethods = {
     this._parsedHtml = null;
     this._hexHtml = null;
     this._setTextTab(null);
+    this._setEditTab(false);
+    this._isPreviewStale = false;
     this._activeTab = "hex";
     this._hexPage = 0;
     this._hexTotalPages = 1;
@@ -227,6 +230,7 @@ export const treeMethods = {
       this._parsedHtml = result.has_parsed ? (result.html || "") : null;
       this._hexHtml = result.hex_html || "";
       this._setTextTab(result.text_html);
+      this._setEditTab(result.can_edit);
       this._activeTab = "hex";
       this._hexTotalPages = result.hex_total_pages ?? 1;
       this._parsedTotalPages = result.parsed_total_pages ?? 1;
@@ -305,6 +309,14 @@ export const treeMethods = {
     }
   },
 
+  // Reads the open file again after a write and shows `tab`.
+  async _reloadPreview(tab) {
+    const node = document.querySelector(`.tree-node[data-id="${CSS.escape(this._selectedPath)}"]`);
+    const path = this._selectedPath;
+    await this._selectFile(path, path.slice(path.lastIndexOf("/") + 1), node?.dataset.icon ?? "parsed");
+    if (this._selectedPath === path) this._openSavedTab(tab);
+  },
+
   // The tab last picked for this file's type (saved per extension in
   // paz_config.json, bdo_config.preview_tab_setting), when the file has it:
   // a .dbss without a handler has no Parsed tab. Else the first tab stays.
@@ -320,6 +332,11 @@ export const treeMethods = {
   switchTab(tab, { isSaved = true } = {}) {
     if (this._hexHtml === null) return;
     if (isSaved) window.pywebview.api.save_preview_tab(this._selectedPath, tab);
+    if (this._isPreviewStale && tab !== "edit") {
+      this._reloadPreview(tab);
+      return;
+    }
+    if (this._activeTab === "edit" || tab === "edit") this.showTabSearchBar(tab !== "edit");
     this._activeTab = tab;
     this._syncSearchBarToTab(tab);
     this._resetTabSearch();
@@ -342,6 +359,10 @@ export const treeMethods = {
       this._initPreviewView(content);
       this._setPageBar(null);
       this._syncViewSearchBar();
+    } else if (tab === "edit") {
+      this._setPageBar(null);
+      this._setParsedBusy(false);
+      this._openEditTab(content);
     } else if (this._isPlainView) {
       content.innerHTML = this._parsedHtml || "";
       this._initPreviewView(content);

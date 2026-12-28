@@ -5,12 +5,21 @@ import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
+from _common.layout.model import (
+    FILE_LAYOUT,
+    OFFSET_FIELD,
+    SIZE_FIELD,
+    Layout,
+    Structure,
+    companion_key,
+    resolved_structures,
+)
+from _common.layout.type_grammar import parse_type, structure_type
+
 from .markdown import numbered_lines, sections
-from .model import Layout, Problem, Section, Structure
-from .names import OFFSET_FIELD, SIZE_FIELD
-from .reader import FILE_LAYOUT, companion_key, layout_number, read_layout
+from .model import Problem, Section
+from .reader import layout_number, read_layout
 from .structure_checks import StructureSizes, check_structure
-from .type_grammar import parse_type, structure_type
 from .versions import marker_span
 
 _DROPPED_SECTIONS = ("Suggested UI Layout",)
@@ -168,14 +177,6 @@ def structure_types(structure: Structure) -> tuple[str, ...]:
     """The structure names the Type cells of `structure` use."""
     names = (structure_type(field.type_text) for field in structure.fields)
     return tuple(name for name in names if name is not None)
-
-
-def resolved_structures(layouts: Sequence[Layout], index: int) -> dict[str, Structure]:
-    """Every structure layout `index` uses: its own, the rest from the newer layouts above it."""
-    structures: dict[str, Structure] = {}
-    for layout in layouts[: index + 1]:
-        structures.update((structure.name, structure) for structure in layout.structures)
-    return structures
 
 
 def structure_sizes(layouts: Sequence[Layout], index: int) -> StructureSizes:

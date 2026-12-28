@@ -1,0 +1,15 @@
+{"clients": [[1256, 1], [1280, 2], [1346, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of cutscenes; `68` on client 3482"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [true, 4, null], "fields": [["+0x00", "u32", "key_prefix", 0, "Equals `cutscene_key`"], ["+0x04", "Row", "row", 0, "The offset row points at this field"]]},
+{"name": "Row", "size": [true, 32, null], "fields": [["+0x00", "u32", "cutscene_key", 0, "`key_hash()` of `file_name` (lookup3 over the UTF-16LE text, seed `0xC5EDE`) on 68 of 68 rows"], ["+0x04", "str16", "file_name", 0, "Cutscene file name (`CS_Serendia_01_Diary_0001.pas`); every name starts with `CS_`"], ["file_name+0x00", "str16", "cutscene_name_kr", 0, "Korean cutscene name"], ["cutscene_name_kr+0x00", "str16", "description_kr", 0, "Korean place name; `올비아` on 18 rows"], ["description_kr+0x00", "u32", "unknown_description_00", 0, "`0` on every row of clients 1784 and 3482"]]},
+{"name": "`cutsceneoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `cutscene.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "cutscene_key", 0, "Key of the record it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset in `cutscene.dbss` of the row, past the key prefix"], ["+0x08", "u32", "data_size", 0, "Row size in bytes, without the key prefix"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of cutscenes; `68` on client 1341"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 28, null], "fields": [["+0x00", "u32", "cutscene_key", 0, ""], ["+0x04", "str16", "file_name", 0, ""], ["file_name+0x00", "str16", "cutscene_name_kr", 0, ""], ["cutscene_name_kr+0x00", "str16", "description_kr", 0, ""]]}
+]}
+]}

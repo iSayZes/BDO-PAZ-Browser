@@ -1,0 +1,12 @@
+{"clients": [[1346, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_key", 0, "Training dummy character; unique, and every key has a `characterstatic.dbss` row (client 3474)"], ["+0x04", "u32", "character_key_dup", 0, "Equal to `character_key` in every row; the offset file points here"], ["+0x08", "i32", "grade", 0, "`1` for Scarecrow and Sandbag, `2` for Advanced Scarecrow (clients 1784 and 3474)"]]},
+{"name": "`trainingvehicleoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `trainingvehicle.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_key", 0, "Key of the row it points at"], ["+0x04", "u32", "offset", 0, "Row start + 4, at `character_key_dup`"], ["+0x08", "u32", "size", 0, "The row without its leading `character_key`: always `8`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u16", "character_key_dup", 0, ""], ["+0x04", "i32", "grade", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]}
+]}

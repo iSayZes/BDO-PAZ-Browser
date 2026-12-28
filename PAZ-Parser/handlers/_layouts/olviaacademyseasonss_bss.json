@@ -1,0 +1,5 @@
+{"clients": [[3186, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "season_no", 0, "Class number; `3` on client 3474, `1` on client 3251"], ["+0x04", "u64", "start_time", 0, "Unix seconds; enrollment opens, `2026-07-30 09:00 UTC` on client 3474"], ["+0x0c", "u64", "graduation_time", 0, "Unix seconds; graduation opens, `2026-11-05 09:00 UTC` on client 3474"], ["+0x14", "u64", "close_time", 0, "Unix seconds; enrollment closes, `2026-08-20 09:00 UTC` on client 3474"], ["+0x1c", "u64", "end_time", 0, "Unix seconds; graduation and the class end, `2026-11-12 09:00 UTC` on client 3474"], ["+0x24", "u32", "enter_quest", 0, "Packed quest ID `(quest_id << 16) \\| quest_chain_id`; `2308/1` \"[Olvia Academy] Your First Steps In\""], ["+0x28", "u32", "graduation_quest", 0, "Packed quest ID; `2309/1` \"[Olvia Academy] Graduation with Honor\""], ["+0x2c", "u32", "title_id", 0, "Class title, LOC type 1; `3687` \"Olvia Academy Class 3\" on client 3474"]]}
+]}
+]}

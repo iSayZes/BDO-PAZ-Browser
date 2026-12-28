@@ -1,0 +1,15 @@
+{"clients": [[1286, 1], [1346, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of dialogue records (observed: 24)"], ["+0x04", "Dialogue Record[count]", "records", 0, "See Dialogue Record"]]},
+{"name": "Dialogue Record", "size": [true, 20, null], "fields": [["+0x00", "u32", "npc_id", 0, "NPC key"], ["+0x04", "u32", "money_rate", 0, "`MoneyRate` of the `NpcGift_NpcData` sheet, Amity per Silver of an item's market price in millionths: `70` on 23 records, `35` on NPC 43408 (Luwensley)"], ["+0x08", "str16", "text", 0, "Korean confession reply; the count is the number of visible UTF-16 code units"], ["text+0x00", "u32", "text_no", 0, "Row of the text in the language file, text type 54. `0` on every record of clients 1396, 1784, 2959, 3537 and 3561, leftover bytes on some others such as 1980 and 2142"]]},
+{"name": "`npcgiftdataoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of dialogue records (observed: 24)"], ["+0x04", "Offset Record[count]", "records", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "npc_id", 0, "NPC key; matches the record's leading `npc_id`"], ["+0x04", "u32", "data_offset", 0, "Byte offset into `npcgiftdata.dbss`; points 4 bytes past the record start"], ["+0x08", "u32", "data_size", 0, "Byte count after the leading `npc_id`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Dialogue Record", "size": [true, 18, null], "fields": [["+0x00", "u16", "npc_id", 0, ""], ["+0x02", "u32", "money_rate", 0, ""], ["+0x06", "str16", "text", 0, ""], ["text+0x00", "u32", "text_no", 0, ""]]},
+{"name": "Offset Record", "size": [false, 10, null], "fields": [["+0x00", "u16", "npc_id", 0, ""], ["+0x02", "u32", "data_offset", 0, ""], ["+0x06", "u32", "data_size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Dialogue Record", "size": [true, 16, null], "fields": [["+0x00", "u32", "money_rate", 0, ""], ["+0x04", "str16", "text", 0, ""], ["text+0x00", "u32", "text_no", 0, ""]]}
+]}
+]}

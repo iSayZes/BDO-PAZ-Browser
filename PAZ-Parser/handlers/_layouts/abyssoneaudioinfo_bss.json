@@ -1,0 +1,7 @@
+{"clients": [[2000, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of fields"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 22, null], "fields": [["+0x00", "u16", "field_no", 0, "A `fieldinfo.bss` field (`4001` `A1_001`); each key once, in no order"], ["+0x02", "u32[4]", "bgm_states", 0, "Indexes into `strings`: four Wwise `BGM` states; the four are one string on every row of client 3482"], ["+0x12", "u32", "bank_no_environment", 0, "Ambience: the Wwise `ENV_INDEX_<n>` state (`201` to `208`, `12`, `13`, `43`, `0`)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "State names, UTF-8 (`W11_AbyssOne_Quest_Idx062`, `W02_Ocean_Empty`); a string several rows use is stored once"]]}
+]}
+]}

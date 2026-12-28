@@ -1,0 +1,10 @@
+{"clients": [[1991, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "record_count", 0, "5 on client 3474"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "String Table", "string_table", 0, "Present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "probability_sum", 0, "Running sum of `probability`: 50,000, 150,000, 300,000, 500,000, 1,000,000 (client 3474)"], ["+0x04", "u32", "action_index", 0, "`ActionIndex`, 45 on every row (client 3474)"], ["+0x08", "u32", "probability", 0, "`Probability` in millionths: 50,000, 100,000, 150,000, 200,000, 500,000 (client 3474)"], ["+0x0C", "u32", "character_id", 0, "31560 (Traveler's Horse) on every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 14, null], "fields": [["+0x00", "u32", "probability_sum", 0, ""], ["+0x04", "u32", "action_index", 0, ""], ["+0x08", "u32", "probability", 0, ""], ["+0x0C", "u16", "character_id", 0, ""]]}
+]}
+]}

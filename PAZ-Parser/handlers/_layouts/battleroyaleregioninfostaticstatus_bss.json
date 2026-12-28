@@ -1,0 +1,19 @@
+{"clients": [[1292, 1], [1329, 2], [1340, 3], [1421, 4], [1524, 5]], "layouts": [
+{"number": 5, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `10` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 45, null], "fields": [["+0x00", "u16", "instance_field_map_key", 0, "`InstanceFieldMapKey`: `1` to `8`, `98` and `99`, unique"], ["+0x02", "f32[3]", "wait_pos", 0, "`WaitPos`: x, y and z of the waiting area"], ["+0x0E", "u16", "min_user", 0, "`MinUser`: `40` on every row"], ["+0x10", "u16", "max_user", 0, "`MaxUser`: `50` on every row"], ["+0x12", "f32", "wait_range", 0, "`WaitRange`: `5000` on every row"], ["+0x16", "u32", "proficiency_min_level", 0, "`ProficiencyMinLevel`: `30` on every row"], ["+0x1A", "u16", "display_max_user", 0, "`DisplayMaxUser`: `50` on every row"], ["+0x1C", "f32", "move_restrict_range", 0, "`MoveRestrictRange`: `5000` on every row"], ["+0x20", "i64", "last_phase_time", 0, "`LastPhaseTime`: `0` on every row"], ["+0x28", "i32", "start_shop_point", 0, "`StartShopPoint`: `0` on every row"], ["+0x2C", "u8", "is_camp", 0, "`IsCamp`: `0` on every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 4, "structures": [
+{"name": "Row", "size": [false, 32, null], "fields": [["+0x00", "u16", "instance_field_map_key", 0, ""], ["+0x02", "f32[3]", "wait_pos", 0, ""], ["+0x0E", "u16", "min_user", 0, ""], ["+0x10", "u16", "max_user", 0, ""], ["+0x12", "f32", "wait_range", 0, ""], ["+0x16", "u32", "proficiency_min_level", 0, ""], ["+0x1A", "u16", "display_max_user", 0, ""], ["+0x1C", "f32", "move_restrict_range", 0, ""]]}
+]},
+{"number": 3, "structures": [
+{"name": "Row", "size": [false, 28, null], "fields": [["+0x00", "u16", "instance_field_map_key", 0, ""], ["+0x02", "f32[3]", "wait_pos", 0, ""], ["+0x0E", "u16", "min_user", 0, ""], ["+0x10", "u16", "max_user", 0, ""], ["+0x12", "f32", "wait_range", 0, ""], ["+0x16", "u32", "proficiency_min_level", 0, ""], ["+0x1A", "u16", "display_max_user", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 26, null], "fields": [["+0x00", "u16", "instance_field_map_key", 0, ""], ["+0x02", "f32[3]", "wait_pos", 0, ""], ["+0x0E", "u16", "min_user", 0, ""], ["+0x10", "u16", "max_user", 0, ""], ["+0x12", "f32", "wait_range", 0, ""], ["+0x16", "u32", "proficiency_min_level", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 24, null], "fields": [["+0x00", "u16", "instance_field_map_key", 0, ""], ["+0x02", "f32[3]", "wait_pos", 0, ""], ["+0x0E", "u16", "min_user", 0, ""], ["+0x10", "u16", "max_user", 0, ""], ["+0x12", "f32", "wait_range", 0, ""], ["+0x16", "u16", "proficiency_min_level", 0, ""]]}
+]}
+]}

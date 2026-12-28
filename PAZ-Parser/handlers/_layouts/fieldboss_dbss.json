@@ -1,0 +1,22 @@
+{"clients": [[1276, 1], [1346, 2], [1636, 3], [2726, 4], [3561, 5]], "layouts": [
+{"number": 5, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "`694` on client 3464"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 29, null], "fields": [["+0x00", "u32", "key", 0, "Row key; equals `character_id` on every row"], ["+0x04", "u8", "is_linked", 0, "`1` on every row. See Field Names"], ["+0x05", "u32", "character_id", 0, "`characterstatic.dbss` character ID, LOC type 6"], ["+0x09", "i64", "type_3_rank", 0, "`Rank` of the character's sheet row with `Type` 3. `0` on every row of every client"], ["+0x11", "u32", "type_1_count", 0, "Sheet rows with `Type` 1. `0` on every row"], ["+0x15", "Drop Group[type_1_count]", "type_1_drop_groups", 0, "See Drop Group"], ["type_1_drop_groups+0x00", "u32", "type_0_count", 0, "Sheet rows with `Type` 0. `1` on every row"], ["type_1_drop_groups+0x04", "Drop Group[type_0_count]", "type_0_drop_groups", 0, ""], ["type_0_drop_groups+0x00", "u32", "type_2_count", 0, "Sheet rows with `Type` 2. `0` on every row"], ["type_0_drop_groups+0x04", "Drop Group[type_2_count]", "type_2_drop_groups", 0, ""]]},
+{"name": "Drop Group", "size": [false, 8, null], "fields": [["+0x00", "u32", "rank", 0, "`0` on every row"], ["+0x04", "u32", "drop_group_key", 0, "`0` on every row"]]},
+{"name": "`fieldbossoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equals the main file's `row_count`"], ["+0x04", "Index Row[row_count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_id", 0, "Row key, the main row's `key`"], ["+0x04", "u32", "offset", 0, "Start of the row in `fieldboss.dbss` plus 4, at `is_linked`"], ["+0x08", "u32", "size", 0, "`33`, the row size minus the 4-byte `key`"]]}
+]},
+{"number": 4, "structures": [
+{"name": "Row", "size": [true, 25, null], "fields": [["+0x00", "u16", "key", 0, ""], ["+0x02", "u8", "is_linked", 0, ""], ["+0x03", "u16", "character_id", 0, ""], ["+0x05", "i64", "type_3_rank", 0, ""], ["+0x0D", "u32", "type_1_count", 0, ""], ["+0x11", "Drop Group[type_1_count]", "type_1_drop_groups", 0, ""], ["type_1_drop_groups+0x00", "u32", "type_0_count", 0, ""], ["type_1_drop_groups+0x04", "Drop Group[type_0_count]", "type_0_drop_groups", 0, ""], ["type_0_drop_groups+0x00", "u32", "type_2_count", 0, ""], ["type_0_drop_groups+0x04", "Drop Group[type_2_count]", "type_2_drop_groups", 0, ""]]},
+{"name": "Index Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]},
+{"number": 3, "structures": [
+{"name": "Drop Group", "size": [false, 6, null], "fields": [["+0x00", "u32", "rank", 0, ""], ["+0x04", "u16", "drop_group_key", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 17, null], "fields": [["+0x00", "u16", "key", 0, ""], ["+0x02", "u8", "is_linked", 0, ""], ["+0x03", "u16", "character_id", 0, ""], ["+0x05", "u32", "type_1_count", 0, ""], ["+0x09", "Drop Group[type_1_count]", "type_1_drop_groups", 0, ""], ["type_1_drop_groups+0x00", "u32", "type_0_count", 0, ""], ["type_1_drop_groups+0x04", "Drop Group[type_0_count]", "type_0_drop_groups", 0, ""], ["type_0_drop_groups+0x00", "u32", "type_2_count", 0, ""], ["type_0_drop_groups+0x04", "Drop Group[type_2_count]", "type_2_drop_groups", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 15, null], "fields": [["+0x00", "u8", "is_linked", 0, ""], ["+0x01", "u16", "character_id", 0, ""], ["+0x03", "u32", "type_1_count", 0, ""], ["+0x07", "Drop Group[type_1_count]", "type_1_drop_groups", 0, ""], ["type_1_drop_groups+0x00", "u32", "type_0_count", 0, ""], ["type_1_drop_groups+0x04", "Drop Group[type_0_count]", "type_0_drop_groups", 0, ""], ["type_0_drop_groups+0x00", "u32", "type_2_count", 0, ""], ["type_0_drop_groups+0x04", "Drop Group[type_2_count]", "type_2_drop_groups", 0, ""]]}
+]}
+]}

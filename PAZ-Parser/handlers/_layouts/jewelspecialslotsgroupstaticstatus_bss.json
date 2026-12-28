@@ -1,0 +1,7 @@
+{"clients": [[2089, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; 7 on client 3473"], ["+0x08", "Special Slot Row[count]", "rows", 0, "See Special Slot Row"], ["rows+0x00", "String Table", "string_table", 0, "No strings on client 3473"], ["string_table+0x00", "u32", "string_table_start", 0, "Where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Special Slot Row", "size": [true, 5, null], "fields": [["+0x00", "u8", "slot", 0, "Special preset slot, see Special Slots"], ["+0x01", "u32", "group_count", 0, "Number of `groups`; 1 on every row (client 3473)"], ["+0x05", "u16[group_count]", "groups", 0, "Accepted crystal groups, `jewelgroupstaticstatus.bss` `group`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries"]]}
+]}
+]}

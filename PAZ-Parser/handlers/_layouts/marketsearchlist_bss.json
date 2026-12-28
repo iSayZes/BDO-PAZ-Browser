@@ -1,0 +1,10 @@
+{"clients": [[979, 1], [1319, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of items"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "Item ID; no key above `0xFFFFFF`, so no enhancement level is packed in"], ["+0x04", "u32", "item_name_ref", 1, "String table index of the item's Korean name"], ["+0x08", "u32", "unknown_08", 0, "`0` on every row (clients 1784 and 3483)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-16LE Korean item names, each distinct name once"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "item_key", 0, "Item ID"], ["+0x04", "u32", "item_name_ref", 1, "String table index of the item's Korean name"]]}
+]}
+]}

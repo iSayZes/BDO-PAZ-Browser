@@ -1,0 +1,11 @@
+{"clients": [[435, 1], [805, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of events"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 52, null], "fields": [["+0x00", "u32", "event_key", 0, "`1` to `85` with gaps (client 1784)"], ["+0x04", "u32", "event_type", 0, "`1` to `7`, see Event Types"], ["+0x08", "u32", "event_rate", 0, "Chance of the event, `1,000,000` = 100%"], ["+0x0C", "i64", "event_value_1", 0, "Depends on `event_type`"], ["+0x14", "i64", "event_value_2", 0, "Set for types `1` and `7` only"], ["+0x1C", "i64", "event_value_3", 0, "`0` on every row (client 1784)"], ["+0x24", "i64", "event_value_4", 0, "`0` on every row (client 1784)"], ["+0x2C", "u32", "description_ref", 1, "String table index of the Korean text"], ["+0x30", "u32", "event_key_dup", 0, "Equals `event_key`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "The descriptions"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 56, null], "fields": [["+0x00", "u32", "event_key", 0, ""], ["+0x04", "u32", "event_type", 0, ""], ["+0x08", "u32", "event_rate", 0, ""], ["+0x0C", "i64", "event_value_1", 0, ""], ["+0x14", "i64", "event_value_2", 0, ""], ["+0x1C", "i64", "event_value_3", 0, ""], ["+0x24", "i64", "event_value_4", 0, ""], ["+0x2C", "str16", "description_kr", 0, "Korean text"], ["description_kr+0x00", "u32", "event_key_dup", 0, ""]]}
+]}
+]}

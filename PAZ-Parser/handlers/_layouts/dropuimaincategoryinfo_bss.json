@@ -1,0 +1,7 @@
+{"clients": [[1914, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; 13 on client 3464"], ["+0x08", "Tab Row[count]", "rows", 0, "See Tab Row"], ["rows+0x00", "String Table", "string_table", 0, "13 wide strings, one icon per row"], ["string_table+0x00", "u32", "string_table_start", 0, "Where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Tab Row", "size": [false, 10, null], "fields": [["+0x00", "u32", "key", 0, "Region tab, 1 to 13; `main_category_key` in the hunting grounds"], ["+0x04", "u16", "territory_key", 0, "LOC type 12 `str_id1`; `str_id4` 1 is the tab name"], ["+0x06", "u32", "icon_ref", 1, "String table index of the tab icon's texture key"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries"]]}
+]}
+]}

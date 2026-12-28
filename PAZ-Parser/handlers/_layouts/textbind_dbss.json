@@ -1,0 +1,8 @@
+{"clients": [[1584, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "`1,166` on client 3464"], ["+0x04", "Record[count]", "records", 0, "Back to back, no padding; see Record"]]},
+{"name": "Record", "size": [true, 40, null], "fields": [["+0x00", "u32", "key", 0, "`key_hash()` of the TextBind name: lookup3 `hashlittle` over the UTF-16LE name, seed `0xC5EDE`, the `stringtable.bss` key hash. LOC type 59 `str_id1`"], ["+0x04", "str16", "variant_0", 0, "PC text, see Variants"], ["variant_0+0x00", "str16", "variant_1", 0, "PlayStation text, see Variants"], ["variant_1+0x00", "str16", "variant_2", 0, "Console text, see Variants"], ["variant_2+0x00", "u32", "unknown_pre_variant_3", 0, "`0` on all 1,166 records (client 3464)"], ["variant_2+0x04", "str16", "variant_3", 0, "See Variants"]]},
+{"name": "`textbindoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Same count as `textbind.dbss`"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Record key, repeated per row"], ["+0x04", "u32", "offset", 0, "Byte offset of the record in `textbind.dbss`"], ["+0x08", "u32", "size", 0, "Byte size of the record"]]}
+]}
+]}

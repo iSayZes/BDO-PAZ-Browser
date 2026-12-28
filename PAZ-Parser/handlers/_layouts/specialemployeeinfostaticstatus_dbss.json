@@ -1,0 +1,19 @@
+{"clients": [[1267, 1], [1280, 2], [1346, 3], [3561, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Group[..end]", "groups", 0, "Back to back to the end of the file; see Group"]]},
+{"name": "Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Number of rows in the group"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 43, null], "fields": [["+0x00", "u8", "category", 0, "The number of the group, `0` on every row of every client"], ["+0x01", "u16", "type", 0, "Row key, `21` to `23` on client 3474"], ["+0x03", "u32", "character_key", 0, "The sailor character"], ["+0x07", "u32", "need_item_key", 0, "Item the hire takes (LOC type `0`)"], ["+0x0B", "u64", "need_item_count", 0, "`1` on every row of client 3474"], ["+0x13", "u32", "employ_success_rate", 0, "Out of 1,000,000; `1000000` (100%) on every row of client 3474"], ["+0x17", "str16", "employ_success_word_kr", 0, "Korean line when the sailor is hired; real line breaks (`0x0A`)"], ["employ_success_word_kr+0x00", "str16", "employ_fail_word_kr", 0, "Korean line when the hire fails"], ["employ_fail_word_kr+0x00", "u32", "text_no", 0, "Row number of the two lines in the client's language files (`Head_LanguageData_*.dbss`), LOC type 73. `0` means no row, and it is `0` on every row of every client"]]},
+{"name": "`specialemployeeinfostaticstatusoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Number of groups; `2` on client 3474, `1` on client 1784"], ["+0x04", "Offset Group[group_count]", "groups", 0, "See Offset Group"]]},
+{"name": "Offset Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Equals the `count` of the same group in the main file"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "type", 0, "Key of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Absolute offset of the row in the main file, at `category`"], ["+0x06", "u32", "data_size", 0, "Row size in bytes, `category` to `text_no`"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Row", "size": [true, 41, null], "fields": [["+0x00", "u8", "category", 0, ""], ["+0x01", "u16", "type", 0, ""], ["+0x03", "u16", "character_key", 0, ""], ["+0x05", "u32", "need_item_key", 0, ""], ["+0x09", "u64", "need_item_count", 0, ""], ["+0x11", "u32", "employ_success_rate", 0, ""], ["+0x15", "str16", "employ_success_word_kr", 0, ""], ["employ_success_word_kr+0x00", "str16", "employ_fail_word_kr", 0, ""], ["employ_fail_word_kr+0x00", "u32", "text_no", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "`1` on every client"], ["+0x04", "Group[group_count]", "groups", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 37, null], "fields": [["+0x00", "u8", "category", 0, ""], ["+0x01", "u16", "type", 0, ""], ["+0x03", "u16", "character_key", 0, ""], ["+0x05", "u32", "need_item_key", 0, ""], ["+0x09", "u64", "need_item_count", 0, ""], ["+0x11", "u32", "employ_success_rate", 0, ""], ["+0x15", "str16", "employ_success_word_kr", 0, ""], ["employ_success_word_kr+0x00", "str16", "employ_fail_word_kr", 0, ""]]}
+]}
+]}

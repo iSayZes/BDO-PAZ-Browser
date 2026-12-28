@@ -1,0 +1,10 @@
+{"clients": [[1421, 1], [1459, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "record_count", 0, "Number of rows"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "u32", "camo_disable_count", 0, "Number of instance types, `1`"], ["records+0x04", "u16[camo_disable_count]", "camo_disable_instance_types", 0, "Instance types that turn camouflage off, `4` on every client"], ["camo_disable_instance_types+0x00", "String Table", "string_table", 0, "The limit messages"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u16", "instance_mode", 0, "`0`; together with `instance_type` the row key"], ["+0x02", "u16", "instance_type", 0, "`4`"], ["+0x04", "u32", "limited_character_level", 0, "Lowest character level, `56`"], ["+0x08", "u16", "limited_quest_group", 0, "Quest chain of the required quest, `804`"], ["+0x0A", "u16", "limited_quest_id", 0, "Quest number in that chain, `1`"], ["+0x0C", "u32", "limited_quest_string", 1, "Index into `strings`: the message for a character that lacks the quest or the level"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`1` on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "Korean text, wide (`is_wide` 1); a `\\n` is stored as the two characters `\\` and `n`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "record_count", 0, "Number of rows"], ["+0x08", "Row[record_count]", "records", 0, "Row of Layout 2"], ["records+0x00", "String Table", "string_table", 0, "String Table of Layout 2"], ["string_table+0x00", "u32", "string_table_start", 0, ""], ["string_table+0x04", "u32", "zero", 0, "`0`"]]}
+]}
+]}

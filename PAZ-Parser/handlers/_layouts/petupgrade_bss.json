@@ -1,0 +1,6 @@
+{"clients": [[1927, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of entries; `1` on client 3474"], ["+0x04", "Entry[count]", "entries", 0, "See Entry"]]},
+{"name": "Entry", "size": [false, 22, null], "fields": [["+0x00", "u8", "pet_tier", 0, "Map key: the tier the pet trains from, as `tier` of [`pet.dbss`](../dbss/pet_dbss.md) stores it, from 0; `3` is Tier 4"], ["+0x01", "u32", "item_id", 0, "Training item; `59376` Royal Plume on client 3474"], ["+0x05", "u64", "item_count", 0, "Items one training uses; `1` on client 3474"], ["+0x0d", "u32", "success_rate", 0, "Training success rate; `1000000` (100%) on the only entry"], ["+0x11", "u32", "unknown_11", 0, "`1000000` on the only entry, see Open Questions"], ["+0x15", "u8", "pet_tier_dup", 0, "Equals `pet_tier` on the only entry"]]}
+]}
+]}

@@ -1,0 +1,8 @@
+{"clients": [[3412, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of stones"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 4, null], "fields": [["+0x00", "u32", "level_count", 0, "Number of `levels`; `2` on every row of client 3483"], ["+0x04", "Level[level_count]", "levels", 0, "See Level; level 0 first"]]},
+{"name": "Level", "size": [false, 24, null], "fields": [["+0x00", "u32", "item_enchant_key", 0, "The stone at this level: `enchant_level << 24 \\| item_id`, level `0` on every row"], ["+0x04", "u32", "unknown_04", 0, "`0` on every level of client 3483"], ["+0x08", "u32", "material_item_enchant_key", 0, "The item an upgrade to this level consumes; `0` on level 0"], ["+0x0C", "bytes[4]", "padding_0c", 0, "Alignment of `material_item_count` to 8 bytes; see Notes"], ["+0x10", "u64", "material_item_count", 0, "Count of the material; left-over bytes on level 0, see Notes"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

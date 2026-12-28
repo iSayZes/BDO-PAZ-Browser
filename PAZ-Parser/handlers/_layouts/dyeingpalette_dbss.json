@@ -1,0 +1,12 @@
+{"clients": [[1276, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `9` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [true, 10, null], "fields": [["+0x00", "u8", "palette_type", 0, "Row key, the `palette_type` of `itempalette.dbss`"], ["+0x01", "u8", "type", 0, "The struct's own `_type`, never set: `0` on every row of every client. The offset index points here"], ["+0x02", "u64", "color_count", 0, "Number of colours"], ["+0x0A", "Color[color_count]", "colors", 0, "See Color; a colour's position is its `palette_index`"]]},
+{"name": "Color", "size": [false, 12, null], "fields": [["+0x00", "u8", "color_b", 0, "Blue"], ["+0x01", "u8", "color_g", 0, "Green"], ["+0x02", "u8", "color_r", 0, "Red"], ["+0x03", "u8", "color_a", 0, "Alpha of the `pa::Color`; `0` on every colour (clients 1784 and 3474)"], ["+0x04", "f32", "environment", 0, "One value per palette type, see Palette Types"], ["+0x08", "f32", "specular", 0, "One value per palette type, see Palette Types"]]},
+{"name": "`dyeingpaletteoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `dyeingpalette.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "palette_type", 0, "Key of the row it points at"], ["+0x01", "u32", "data_offset", 0, "Row start + 1, at `type`"], ["+0x05", "u32", "data_size", 0, "The row size - 1: `9 + 12 x color_count`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 9, null], "fields": [["+0x00", "u8", "type", 0, ""], ["+0x01", "u64", "color_count", 0, ""], ["+0x09", "Color[color_count]", "colors", 0, ""]]}
+]}
+]}

@@ -1,0 +1,8 @@
+{"clients": [[1309, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 40, null], "fields": [["+0x00", "u8", "carriage_key", 0, "Carriage type; the offset file points here"], ["+0x01", "i32", "distance_per_minute", 0, "`6500` on both rows (client 3474)"], ["+0x05", "i32", "loadage", 0, "`20` on both rows (client 3474)"], ["+0x09", "i32", "transport_max_weight", 0, "See Values per Carriage"], ["+0x0D", "i32", "camasilb_add_transport_max_weight", 0, "`15000000` on both rows (client 3474)"], ["+0x11", "i64", "base_fee", 0, "See Values per Carriage"], ["+0x19", "i32", "overload_weight", 0, "Equal to `transport_max_weight` on both rows (client 3474)"], ["+0x1D", "i64", "fee_per_weight", 0, "`1` on both rows (client 3474)"], ["+0x25", "u8", "non_stack_trade", 0, "Bool"], ["+0x26", "u8", "stack_trade", 0, "Bool"], ["+0x27", "u8", "expiration_period_trade", 0, "Bool; `0` on both rows (client 3474)"]]},
+{"name": "`carriagespecoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `carriagespec.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "carriage_key", 0, "Key of the row it points at"], ["+0x01", "u32", "offset", 0, "Row start, at its `carriage_key`"], ["+0x05", "u32", "size", 0, "The whole row: always `40`"]]}
+]}
+]}

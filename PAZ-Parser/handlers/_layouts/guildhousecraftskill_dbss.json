@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `19` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [false, 20, null], "fields": [["+0x00", "i32", "receipe_key", 0, "House use, a `houseinforeceipe.dbss` key; unique per row"], ["+0x04", "i32", "receipe_key_dup", 0, "Equal to `receipe_key` in every row; the offset file points here"], ["+0x08", "u16", "unknown_08", 0, "`0` on every row (clients 1784 and 3474); see Open Questions"], ["+0x0A", "u16[5]", "skill_nos", 0, "Skill numbers in slot order, `0` in an unused slot; see Skill Slots"]]},
+{"name": "`guildhousecraftskilloffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `guildhousecraftskill.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "receipe_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Row start + 4, at `receipe_key_dup`"], ["+0x08", "u32", "data_size", 0, "`16`: the row without its leading `receipe_key`"]]}
+]}
+]}

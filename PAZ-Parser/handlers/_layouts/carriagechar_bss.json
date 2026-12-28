@@ -1,0 +1,10 @@
+{"clients": [[1194, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "unknown_04", 0, "`2` on every client, one less than the rows; see Open Questions"], ["+0x08", "Row[..table_start]", "rows", 0, "Rows back to back until `table_start`; see Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "character_key", 0, "`characterstatic.dbss` key; unique"], ["+0x04", "u32", "object_name_index", 1, "String table index of the world map model path (`object_name`); `0`, `1`, `2` in row order"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Equals the number of rows"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 model paths relative to `object/`, one per row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "object_name_index", 0, ""]]}
+]}
+]}

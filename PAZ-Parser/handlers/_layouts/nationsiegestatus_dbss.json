@@ -1,0 +1,12 @@
+{"clients": [[1286, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows: `2` up to client 1771, `0` from client 1774"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 36, null], "fields": [["+0x00", "u16", "territory_key", 0, "`TerritoryKey`: `2` (Calpheon) and `4` (Valencia), LOC type 12 names it"], ["+0x02", "u16", "territory_key_dup", 0, "Equals `territory_key`"], ["+0x04", "u16", "spawn_character_key", 0, "`SpawnCharacterKey`: `28181` (Fridri Dofricson) and `28182` (Barhan Nesser)"], ["+0x06", "f32[3]", "spawn_position", 0, "`SpawnPosition`: x, y and z"], ["+0x12", "u32", "sub_spawn_count", 0, "`2` on both rows"], ["+0x16", "Sub Spawn[sub_spawn_count]", "sub_spawns", 0, "See Sub Spawn"], ["sub_spawns+0x00", "u16", "carrier_spawn_character_key", 0, "`CarrierSpawnCharacterKey`: `28196` and `28197`"], ["sub_spawns+0x02", "f32[3]", "carrier_spawn_position", 0, "`CarrierSpawnPosition`: x, y and z"]]},
+{"name": "Sub Spawn", "size": [false, 14, null], "fields": [["+0x00", "u16", "character_key", 0, "`SubSpawnCharacterKey_0` and `SubSpawnCharacterKey_1`"], ["+0x02", "f32[3]", "position", 0, "`SubSpawnPosition_0` and `SubSpawnPosition_1`: x, y and z"]]},
+{"name": "`nationsiegestatusoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `nationsiegestatus.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "territory_key", 0, "Key of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Absolute offset of `territory_key_dup`"], ["+0x06", "u32", "data_size", 0, "`62` on both rows: the row without the first key"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 34, null], "fields": [["+0x00", "u16", "territory_key", 0, ""], ["+0x02", "u16", "spawn_character_key", 0, ""], ["+0x04", "f32[3]", "spawn_position", 0, ""], ["+0x10", "u32", "sub_spawn_count", 0, ""], ["+0x14", "Sub Spawn[sub_spawn_count]", "sub_spawns", 0, ""], ["sub_spawns+0x00", "u16", "carrier_spawn_character_key", 0, ""], ["sub_spawns+0x02", "f32[3]", "carrier_spawn_position", 0, ""]]}
+]}
+]}

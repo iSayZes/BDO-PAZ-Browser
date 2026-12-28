@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `10` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [false, 10, null], "fields": [["+0x00", "i32", "receipe_key", 0, "House use, a `houseinforeceipe.dbss` key; unique per row"], ["+0x04", "i32", "receipe_key_dup", 0, "Equal to `receipe_key` in every row; the offset file points here"], ["+0x08", "u16", "storage_count", 0, "See Storage Counts"]]},
+{"name": "`guildhousecraftstorageoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `guildhousecraftstorage.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "receipe_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Row start + 4, at `receipe_key_dup`"], ["+0x08", "u32", "data_size", 0, "`6`: the row without its leading `receipe_key`"]]}
+]}
+]}

@@ -1,0 +1,10 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; matches the offset file"], ["+0x04", "Record[count]", "records", 0, "Each record is preceded by a repeated copy of its `u32` key; see Record"]]},
+{"name": "Record", "size": [true, 4, null], "fields": [["+0x00", "u32", "key_prefix", 0, "Repeated copy of the record's `key`"], ["+0x04", "Pool Record", "pool", 0, "`size` bytes; the index row's `offset` points at this field"]]},
+{"name": "Pool Record", "size": [true, 20, null], "fields": [["+0x00", "u32", "key", 0, "Same as the index key"], ["+0x04", "str16", "name", 0, "Pool name, unique; e.g. `PEDU_47759_1`, `Morning_47295`, `SnowyMountain_50953`"], ["name+0x00", "u32", "line_count", 0, "`3` on 527 of 1,043 pools, `2` on 222, `4` on 170, up to `30`"], ["name+0x04", "Line[line_count]", "lines", 0, "See Line"], ["lines+0x00", "u32", "unknown_end", 0, "Always `0`; the record ends exactly here"]]},
+{"name": "Line", "size": [true, 10, null], "fields": [["+0x00", "u16", "text_id", 0, "LOC text ID of the line: LOC type `36`, `str_id1 = key`, `str_id2 = text_id`; counts up by one inside a pool, from `1` in 260 pools and from a larger number elsewhere (`379` in `Morning_47295`)"], ["+0x02", "str16", "text", 0, "Korean, usually with a leading `{AudioVoice(...)}` tag; line breaks are the two characters `\\n`, not a newline"]]},
+{"name": "`dialogtextoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of index rows; `1043` in client 3458"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Pool key"], ["+0x04", "u32", "offset", 0, "Byte offset of the record in `dialogtext.dbss`"], ["+0x08", "u32", "size", 0, "Record size in bytes"]]}
+]}
+]}

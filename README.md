@@ -37,6 +37,7 @@ To run from source or write handlers, see [Requirements](#requirements).
 - View 3D models with their textures, skeleton and animations.
 - Read NPC and monster AI scripts as a table of states, HP gates and transitions, and class combo lists as steps with their keys.
 - Preview images, text, XML and hex dumps.
+- Edit game tables and the names and texts the game shows in a form, or unpack files, change them with any tool and repack them. The originals are kept and can be put back (see [Changing the PAZ Archives](docs/features.md#changing-the-paz-archives)).
 - Explore the world map with its nodes and links, and let other programs place pins on it through the [Map API](docs/map-api.md).
 - Track your knowledge: tick off cards, see the energy per theme and find the missing ones on the map.
 - Show game text in the languages your client ships. The app itself comes in six languages.
@@ -323,6 +324,14 @@ python browser.py --coverage "quest*" --json > quest_coverage.json
 python browser.py --map-tiles --dir ./out
 python browser.py --map-tiles --dir ./out --zoom 7
 python browser.py --map-image --dir ./out --zoom 4
+
+# Unpack files to change them, write the changed ones back, and undo that.
+# Never play on the live servers with an edited PAZ folder: it can get the account banned
+python browser.py --paz-folder "D:/Old Client/Paz" --unpack "*buff*.dbss" --dir ./work
+python browser.py --paz-folder "D:/Old Client/Paz" --repack ./work --dry-run
+python browser.py --paz-folder "D:/Old Client/Paz" --repack ./work
+python browser.py --paz-folder "D:/Old Client/Paz" --restore "buff.dbss"
+python browser.py --paz-folder "D:/Old Client/Paz" --restore all
 ```
 
 If `--paz-folder` is omitted, the CLI reuses the last folder opened in the GUI.
@@ -362,6 +371,12 @@ file: `file`, `handler`, `ok`, `records`, `error`, `seconds`); `--csv` writes
 the same rows. `region` is `TYPE` in the `service.ini` next to the PAZ folder
 (`NA`, `RU`), `null` without that file. Run on an older client, the failures are the tables whose layout
 changed, and the reports of two clients can be diffed.
+
+`--repack` writes the files that changed since `--unpack`, and new files in the
+subfolders. `--delete-missing` also deletes the files that are gone from the
+folder. `--dry-run` builds and checks the archives without changing the client.
+A client as new as the live one is refused without `--allow-live`. `--restore`
+takes a pattern, or `all` for the whole PAZ folder.
 
 The CLI always shows game text tags, whatever the GUI setting: `--render`
 draws them next to the colours, and `--records` lists the tagged text in the
@@ -410,6 +425,7 @@ PAZ-Parser/
 │   ├── render.py           # --render
 │   ├── index.py            # --index
 │   ├── coverage.py         # --coverage
+│   ├── mods.py             # --unpack, --repack, --restore
 │   ├── coverage_progress.py # progress lines of --coverage
 │   ├── client_region.py    # region of an install, from service.ini
 │   └── update.py           # --check-app-update, --update-app, --update-handlers
@@ -421,6 +437,15 @@ PAZ-Parser/
 │   ├── handler_sets.py     # The pack files each loaded handler reads
 │   ├── handler_versions.py # The running version of a handler (footer, CLI)
 │   └── handler_packs.py    # The pack a start runs, installing a newer one, cleanup
+│
+├── table_edit/             # The Edit tab's drafts, over the layouts in handlers/_common/layout
+│   ├── session.py          # Every open draft of the loaded client, and the files they become
+│   ├── draft.py            # One table with its unsaved changes
+│   ├── row_match.py        # Rows of an edited table matched to the original's
+│   ├── row_form.py         # A row as the fields of the form, and the old and new values for Review
+│   ├── row_list.py         # The row list: key, name, search
+│   ├── text_draft.py       # Unsaved LOC texts, and the rows of the LOC file's own tab
+│   └── usage.py            # Where is it used: other tables that hold a key
 │
 ├── bench/                  # benchmark.py commands (see Benchmarking)
 │   ├── cli.py              # run, compare, profile
@@ -453,10 +478,15 @@ PAZ-Parser/
 │   ├── bdo_api_log.py      # Page errors into the log, Show in folder (LogMixin)
 │   ├── bdo_api_map_pins.py # Map pins for the page and the popup's Remove (MapPinsMixin)
 │   ├── bdo_api_knowledge.py# Knowledge view: tree, learned cards, card details, bdocodex links (KnowledgeMixin)
+│   ├── bdo_api_writer.py   # Writes to the client, Modified Files, restores (WriterMixin)
+│   ├── bdo_api_edit.py     # Edit tab (EditMixin)
+│   ├── bdo_api_edit_text.py # Edit tab: LOC texts (TextEditMixin)
+│   ├── bdo_api_repack.py   # Unpack / Repack dialog (RepackMixin)
 │   ├── bdo_api_model_textures.py# Model view textures by file name (ModelTexturesMixin)
 │   └── config_migrations.py# paz_config.json versions and the steps between them
 │
-├── paz/                    # PAZ archive reading and caching
+├── paz/                    # PAZ archive reading, writing and caching
+│   ├── writer/             # Changed files into the archives, the .meta and the LOC file, originals, restore, unpack / repack
 │   ├── bdo_cache.py        # PAZ index cache
 │   ├── bdo_checksum.py     # Pearl Abyss checksum of archives and paths (pad00000_meta.md)
 │   ├── bdo_content_key.py  # Meta version + archive row digest: thumbnail and map cache key
@@ -475,6 +505,7 @@ PAZ-Parser/
 │
 ├── native/                 # _bdo_native, the decoders in Rust (see Native Decoders)
 │   ├── src/decoder.rs      # Port of the Python decompressor, range checked, never panics
+│   ├── src/archive.rs      # Archive checksum, and a new archive spliced from the old one
 │   ├── src/ice.rs          # ICE rounds; the key schedule and S-boxes come from bdo_ice.py
 │   ├── src/lib.rs          # PyO3 module: unpack(), ice_crypt(), both without holding the GIL
 │   └── _bdo_native.pyi     # Type stub, shipped in the wheel and read by pyright
@@ -518,7 +549,9 @@ PAZ-Parser/
     │   ├── npcgift/
     │   ├── quest/
     │   └── questgroup/
+    ├── _layouts/           # The format docs' layouts as JSON for the Edit tab, written by check_docs.py
     └── _common/            # Helpers shared across formats
+        ├── layout/         # Reads and writes a table by its layout: doc check and Edit tab
         └── loc.py
 
 docs/
@@ -528,7 +561,7 @@ docs/
 ├── format-docs.md          # How a format doc is written; format_docs/ checks it
 ├── style-guide.md          # UI color palette and component reference
 ├── benchmarking.md         # benchmark.py workloads, stages and comparable runs
-└── file-formats/           # Format docs in bss/, dbss/ and other/ (other/pad00000_meta.md: the PAZ index)
+└── file-formats/           # Format docs in bss/, dbss/ and other/ (other/pad00000_meta.md and other/paz_archive.md: the PAZ index and archives)
 
 browser.py                  # Starts the app: GUI, or a CLI command
 benchmark.py                # Decode benchmarks (see docs/benchmarking.md)

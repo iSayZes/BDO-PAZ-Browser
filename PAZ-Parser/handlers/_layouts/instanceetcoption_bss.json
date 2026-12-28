@@ -1,0 +1,6 @@
+{"clients": [[2421, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "unknown_04", 0, "`1` on client 2519, `5000000` on clients 3002 to 3474"], ["+0x08", "u32", "unknown_08", 0, "`0` on every client checked"], ["+0x0C", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table; `0x0C` on every client checked"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

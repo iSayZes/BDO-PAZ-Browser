@@ -1,0 +1,9 @@
+{"clients": [[1704, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of keys; `122` on client 3474"], ["+0x08", "u32[count]", "character_keys", 0, "`characterstatic.dbss` keys; unique"], ["character_keys+0x00", "String Table", "string_table", 0, "Empty string table"], ["string_table+0x00", "u32", "string_table_start", 0, "End of the keys (`8 + 4 * count`)"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, ""], ["+0x04", "u32", "count", 0, ""], ["+0x08", "u16[count]", "character_keys", 0, ""], ["character_keys+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, ""], ["string_table+0x04", "u32", "zero", 0, ""]]}
+]}
+]}

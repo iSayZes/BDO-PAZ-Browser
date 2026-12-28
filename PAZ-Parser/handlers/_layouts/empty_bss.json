@@ -1,0 +1,10 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of records; `0` in every file"], ["+0x08", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table; `0x08` in every file"], ["string_table+0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` in every file"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]},
+{"name": "`shadowarenaaccountreward.bss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count_04", 0, "`0` in every file"], ["+0x08", "u32", "count_08", 0, "`0` in every file"], ["EOF-0x0C", "u32", "string_count", 0, "`0`, a string table with no strings"], ["EOF-0x08", "u32", "table_start", 0, "Offset of `string_count`"], ["EOF-0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "`shadowarenatutorialquestno.bss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u64", "count", 0, "`0` in every file"], ["EOF-0x0C", "u32", "string_count", 0, "`0`, a string table with no strings"], ["EOF-0x08", "u32", "table_start", 0, "Offset of `string_count`"], ["EOF-0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "`battleroyalehpbareffect.bss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "List Count[..table_start]", "list_counts", 0, "See List Count"], ["EOF-0x0C", "u32", "string_count", 0, "`0`, a string table with no strings"], ["EOF-0x08", "u32", "table_start", 0, "Offset of `string_count`"], ["EOF-0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "List Count", "size": [false, 4, null], "fields": [["+0x00", "u32", "count", 0, "`0` in every file"]]}
+]}
+]}

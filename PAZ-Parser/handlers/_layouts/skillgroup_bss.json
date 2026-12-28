@@ -1,0 +1,6 @@
+{"clients": [[1338, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "`3514` on client 3458"], ["+0x04", "Skill Group[group_count]", "groups", 0, "Variable-size groups, see Skill Group"]]},
+{"name": "Skill Group", "size": [true, 6, null], "fields": [["+0x00", "u16", "group_no", 0, "Unique; `142` to `15162`, not sorted"], ["+0x02", "u32", "rank_count", 0, "Number of keys that follow, including the unlearned entry; up to `21`"], ["+0x06", "u32[rank_count]", "skill_keys", 0, "Rank 0 is always `0` (not learned); the rest are `skill.dbss` keys in rank order"]]}
+]}
+]}

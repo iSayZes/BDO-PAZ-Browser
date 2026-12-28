@@ -1,0 +1,8 @@
+{"clients": [[1286, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows: `3` on client 1784"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 30, null], "fields": [["+0x00", "u32", "index", 0, "Row key: `0` to `2`"], ["+0x04", "str16", "effect_name_kr", 0, "`EffectName`: `전사 삼총사`, `노랑이` and `우리는 한살터울`"], ["effect_name_kr+0x00", "str16", "description_kr", 0, "`Desc`, a Korean sentence"], ["description_kr+0x00", "str16", "condition", 0, "`Condition`, a script: `BattleCheckClass(1,3);`, `BattleCheckGrade(3,3);` or `BattleCheckLevel(1,1);BattleCheckLevel(2,1);BattleCheckLevel(3,1);`"], ["condition+0x00", "u16", "skill_no", 0, "`SkillNo`, a `skill.dbss` skill: `41150` to `41152`"]]},
+{"name": "`autochessbuffoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `autochessbuff.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "index", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Offset of the row, at `index`"], ["+0x08", "u32", "data_size", 0, "The whole row: `132`, `126` and `208` on client 1784"]]}
+]}
+]}

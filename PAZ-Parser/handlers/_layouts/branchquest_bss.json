@@ -1,0 +1,8 @@
+{"clients": [[1044, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "group_count", 0, "Number of branch groups"], ["+0x08", "Group[group_count]", "groups", 0, "See Group"], ["groups+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "File offset of the string table's `string_count`, where the groups end"], ["string_table+0x04", "u32", "zero", 0, "Observed `0`"]]},
+{"name": "Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "Number of following rows; `3` to `5` on client 3474"], ["+0x04", "Branch Row[row_count]", "rows", 0, "See Branch Row"]]},
+{"name": "Branch Row", "size": [false, 9, null], "fields": [["+0x00", "u32", "group_key", 0, "The branch group's key; the same in every row of a group, unique per group"], ["+0x04", "u16", "quest_chain_id", 0, "LOC type 18 `str_id1`; combines with `quest_id` to form the quest key"], ["+0x06", "u16", "quest_id", 0, "LOC type 18 `str_id2`"], ["+0x08", "u8", "is_root_quest", 0, "The quest's place in the branch, `0`, `1` or `2`; see Branch Roles"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Observed `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

@@ -1,0 +1,8 @@
+{"clients": [[1379, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `11` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "spectate_user_count", 0, "`SpectateUserCount`: `1` to `50`, unique"], ["+0x04", "u32", "effect_switch_count", 0, "`1` in every row"], ["+0x08", "Effect Switch[effect_switch_count]", "effect_switches", 0, "`EffectSwitchName`, see Effect Switch"]]},
+{"name": "Effect Switch", "size": [false, 8, null], "fields": [["+0x00", "u32", "switch_name_hash", 0, "`ascii_key_hash` of the string: `0xD2746DB5` for `BattleRoyal_Armor_2`"], ["+0x04", "u32", "switch_name_ref", 1, "Index into the string table"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "One byte per character"]]}
+]}
+]}

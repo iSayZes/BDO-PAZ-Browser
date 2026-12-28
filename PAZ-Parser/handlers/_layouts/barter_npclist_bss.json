@@ -1,0 +1,10 @@
+{"clients": [[1239, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "record_count", 0, "`91` on client 3464"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 6 × count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u16", "barter_region_key", 0, "`regioninfo.bss` region key; unique"], ["+0x02", "u32", "character_id", 0, "The barter NPC; unique, and its `characterfunction.dbss` record has a Maritime Trade button"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 4, null], "fields": [["+0x00", "u16", "barter_region_key", 0, ""], ["+0x02", "u16", "character_id", 0, ""]]}
+]}
+]}

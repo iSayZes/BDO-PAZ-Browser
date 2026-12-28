@@ -1,0 +1,13 @@
+{"clients": [[1261, 1], [2583, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Grade Block[..end]", "blocks", 0, "One block per item grade; see Grade Block"]]},
+{"name": "Grade Block", "size": [false, 190, null], "fields": [["+0x00", "u8", "unknown_00", 0, "`1` in every block (client 3482); see Open Questions"], ["+0x01", "Level Row[21]", "rows", 0, "Enhancement levels 0 to 20, in order; see Level Row"]]},
+{"name": "Level Row", "size": [false, 9, null], "fields": [["+0x00", "u32", "r_click_count", 0, "Right clicks the hoe allows: `10` to `28` on client 3482"], ["+0x04", "u8", "open_slot_count", 0, "`1` to `9` on client 3482"], ["+0x05", "u32", "decrease_damage_rate", 0, "`20000` to `1000000` on client 3482"]]},
+{"name": "`minigamefindtooloffset.dbss`", "size": null, "fields": [["+0x00", "Index Group[..end]", "groups", 0, "Group `i` holds item grade `i`; see Index Group"]]},
+{"name": "Index Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "`21` in every group (client 3482)"], ["+0x04", "Index Row[row_count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "enchant_level", 0, "Row key together with the group index: `0` to `20`"], ["+0x01", "u32", "data_offset", 0, "Start of the Level Row in `minigamefindtool.dbss`"], ["+0x05", "u32", "data_size", 0, "`9` on every row, the Level Row size"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Grade Block", "size": [false, 189, null], "fields": [["+0x00", "Level Row[21]", "rows", 0, "Enhancement levels 0 to 20, in order"]]}
+]}
+]}

@@ -1,0 +1,9 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `879` on client 3482"], ["+0x04", "Record[count]", "records", 0, "Back to back to the end of the file; see Record"]]},
+{"name": "Record", "size": [true, 8, null], "fields": [["+0x00", "u16", "customized_item_key", 0, "The record key, the `contents_event_param1` of the box items that open it"], ["+0x02", "u32", "item_count", 0, "Number of `items`; the index's `data_offset` points here"], ["+0x06", "Item[item_count]", "items", 0, "Condition and item pairs in sheet column order; see Item"], ["items+0x00", "u16", "customized_item_key_dup", 0, "Equal to `customized_item_key` in every record (clients 1784 and 3482)"]]},
+{"name": "Item", "size": [true, 12, null], "fields": [["+0x00", "str16", "condition", 0, "Condition script, see Conditions"], ["condition+0x00", "u32", "item_key", 0, "Packed item key, `enchant_level << 24 \\| item_id`: the item and enhancement level given"]]},
+{"name": "`customizeditemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `customizeditem.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "No magic, no trailer; see Index Row"]]},
+{"name": "Index Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "customized_item_key", 0, "Record key"], ["+0x02", "u32", "data_offset", 0, "Record start + 2, at `item_count`"], ["+0x06", "u32", "data_size", 0, "Record size - 2, through `customized_item_key_dup`"]]}
+]}
+]}

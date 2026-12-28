@@ -1,0 +1,18 @@
+{"clients": [[1346, 1], [2474, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "366 on client 3474"], ["+0x04", "Record[count]", "records", 0, "Back to back, variable size, up to EOF"]]},
+{"name": "Record", "size": [true, 16, null], "fields": [["+0x00", "u32", "character_id", 0, "Servant character, as in `servant.bss`"], ["+0x04", "u32", "character_id_dup", 0, "Equals `character_id` on every record"], ["+0x08", "u32", "cant_learnable_rate", 0, "Weight of \"Does not learn\" ([Learn Chance](#learn-chance)); 0 on 218 records, up to 1,000,000 on 148 (client 3474)"], ["+0x0C", "u32", "skill_count", 0, "0 to 37 on client 3474"], ["+0x10", "Skill[skill_count]", "skills", 0, "In `skill_key` order"]]},
+{"name": "Skill", "size": [false, 16, null], "fields": [["+0x00", "u32", "skill_key", 0, "`vehicleskill.dbss` key, 1 to 106 on client 3474"], ["+0x04", "u32", "able", 0, "1,000,000 on 996 of 5,620 entries (client 3474)"], ["+0x08", "u32", "add_exp", 0, ""], ["+0x0C", "u8", "is_learn", 0, "0 on 153 entries (client 3474)"], ["+0x0D", "u8", "unknown_0d", 0, "1 on every entry of client 3561, 2 on clients 3474 and 3537"], ["+0x0E", "u16", "unknown_0e", 0, "`0` on every entry (clients 1784 and 3474)"]]},
+{"name": "`vehicleskillowneroffset.dbss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Equals the main file's `count`"], ["+0x08", "Offset Row[count]", "entries", 0, "Not in file order"], ["entries+0x00", "String Table", "string_table", 0, "Present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_id", 0, "The record's `character_id`"], ["+0x04", "u32", "offset", 0, "Where the record's `character_id_dup` starts, 4 bytes into the record"], ["+0x08", "u32", "size", 0, "Record size minus 4"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Record", "size": [true, 12, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u16", "character_id_dup", 0, ""], ["+0x04", "u32", "cant_learnable_rate", 0, ""], ["+0x08", "u32", "skill_count", 0, ""], ["+0x0C", "Skill[skill_count]", "skills", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [true, 8, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u16", "character_id_dup", 0, ""], ["+0x04", "u32", "skill_count", 0, "0 to 27"], ["+0x08", "Skill[skill_count]", "skills", 0, "In `skill_key` order on 286 of 288 records"]]},
+{"name": "Skill", "size": [false, 13, null], "fields": [["+0x00", "u8", "skill_key", 0, ""], ["+0x01", "u32", "able", 0, ""], ["+0x05", "u32", "add_exp", 0, ""], ["+0x09", "u8", "is_learn", 0, ""], ["+0x0A", "u8", "unknown_0d", 0, "`0` on every entry"], ["+0x0B", "u16", "unknown_0e", 0, "`0` on every entry"]]}
+]}
+]}

@@ -1,0 +1,6 @@
+{"clients": [[3062, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "open_count", 0, "Number of open groups; `1492` on client 3474"], ["+0x04", "u32[open_count]", "open_key_hashes", 0, "`key_hash` of each open group, ascending, unique"], ["open_key_hashes+0x00", "u32", "group_count", 0, "Number of groups; `2463` on client 3474"], ["open_key_hashes+0x04", "Group[group_count]", "groups", 0, "See Group; the last one ends at the end of the file"]]},
+{"name": "Group", "size": [true, 12, null], "fields": [["+0x00", "u32", "key_hash", 0, "Hash of `contents_group_key`, see [Key Hash](#key-hash)"], ["+0x04", "str16", "contents_group_key", 0, "Decimal group key (`\"49\"`, `\"2295\"`); the string `ToClient_IsContentsGroupOpen` takes"]]}
+]}
+]}

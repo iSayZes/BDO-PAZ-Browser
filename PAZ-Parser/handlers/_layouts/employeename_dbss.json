@@ -1,0 +1,8 @@
+{"clients": [[1280, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of name records; observed `60` in the pre-2026-09-27 fixture and in the 2026-09-27 client"], ["+0x04", "Name Record[count]", "records", 0, "Variable-length name rows"]]},
+{"name": "Name Record", "size": [true, 16, null], "fields": [["+0x00", "u32", "employee_name_id", 0, "Matches ID in `employeenameoffset.dbss`"], ["+0x04", "str16", "name", 0, "Inline Korean source name; the parser reads the u64 count as u32 `char_count` and u32 `unknown_08`, always `0` in observed data"], ["name+0x00", "u32", "unknown_after_name", 0, "Always `0` after the name text in observed data"]]},
+{"name": "`employeenameoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of offset rows; observed `60`, matching main file"], ["+0x04", "Offset Record[count]", "rows", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "employee_name_id", 0, "Key for a name record"], ["+0x04", "u32", "offset", 0, "Byte offset into `employeename.dbss`"], ["+0x08", "u32", "size", 0, "Record byte count"]]}
+]}
+]}

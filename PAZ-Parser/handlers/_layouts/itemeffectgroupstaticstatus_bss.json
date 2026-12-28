@@ -1,0 +1,16 @@
+{"clients": [[2503, 1], [3169, 2], [3186, 3], [3302, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Number of groups; no PABR magic, no string table"], ["+0x04", "Group[group_count]", "groups", 0, "See Group; from the highest type down"]]},
+{"name": "Group", "size": [true, 8, null], "fields": [["+0x00", "u32", "item_group_type", 0, "An `itemgroupingstaticstatus.bss` group type: `8` to `11` on client 3482"], ["+0x04", "u32", "effect_count", 0, "Number of `effects`; `5` in every group of client 3482"], ["+0x08", "Effect[effect_count]", "effects", 0, "See Effect"]]},
+{"name": "Effect", "size": [true, 24, null], "fields": [["+0x00", "u32", "effect_index", 0, "`0` to `4` in order; the `effectIndex` the Lua passes"], ["+0x04", "u8", "unknown_04", 0, "`1` on every effect of client 3482"], ["+0x05", "str8", "color", 0, "Colour as `RRGGBB` hex text (`1D3F48` for Turquoise); empty on 5 of the 20 effects"], ["color+0x00", "bytes[3]", "color_rgb", 0, "Colour as red, green and blue bytes; `00 00 00` after a colour text (see Notes)"], ["color+0x03", "u32", "name", 0, "String hash of the effect name in the `RESOURCE` sheet (LOC type 37, `str_id2` 2)"], ["color+0x07", "u32", "dye_item_id", 0, "The pigment item that applies the effect; `0` for effect `0` (`Default`)"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Effect", "size": [true, 20, null], "fields": [["+0x00", "u32", "effect_index", 0, ""], ["+0x04", "u8", "unknown_04", 0, ""], ["+0x05", "str8", "color", 0, ""], ["color+0x00", "bytes[3]", "color_rgb", 0, ""], ["color+0x03", "u32", "name", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Effect", "size": [false, 12, null], "fields": [["+0x00", "u32", "effect_index", 0, ""], ["+0x04", "u8", "unknown_04", 0, ""], ["+0x05", "bytes[3]", "color_rgb", 0, ""], ["+0x08", "u32", "name", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Effect", "size": [false, 19, null], "fields": [["+0x00", "u32", "effect_index", 0, "`0` to `10` on client 2519"], ["+0x04", "u64", "unknown_old_04", 0, "`0` on effect `0`, `750` on every other effect of client 2519"], ["+0x0C", "bytes[3]", "color_rgb", 0, "The only colour of the effect (`00 00 ff` for `Blue`)"], ["+0x0F", "u32", "name", 0, ""]]}
+]}
+]}

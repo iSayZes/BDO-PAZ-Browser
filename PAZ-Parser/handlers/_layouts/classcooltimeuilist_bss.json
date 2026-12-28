@@ -1,0 +1,8 @@
+{"clients": [[1519, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Class List[..table_start]", "class_lists", 0, "No count: list `n` is class type `n`; 101 lists on clients 1784 and 3482"], ["class_lists+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `class_lists` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Class List", "size": [true, 4, null], "fields": [["+0x00", "u32", "skill_count", 0, "`ToClient_getSkillCoolTimeUIListCount()`; `0` on 48 of the 101 lists (client 3482)"], ["+0x04", "Skill[skill_count]", "skills", 0, "`idx` from `0`"]]},
+{"name": "Skill", "size": [false, 4, null], "fields": [["+0x00", "u16", "show_type", 0, "`ToClient_getSkillCoolTimeUIShowType(idx)`; `1` on every skill (clients 1784 and 3482)"], ["+0x02", "u16", "skill_no", 0, "`ToClient_getSkillCoolTimeUISkillNo(idx)`; LOC type 10 names it"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

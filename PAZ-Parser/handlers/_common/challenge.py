@@ -8,7 +8,7 @@ challenge_dbss.md, Notes).
 
 from __future__ import annotations
 
-from _common.loc import loc_lookup, strip_pa_tags
+from _common.loc import LocKey, loc_lookup, loc_stored, strip_pa_tags
 
 
 LOC_CHALLENGE = 48
@@ -24,6 +24,12 @@ def challenge_tagged(challenge_key: int, slot: int) -> str:
         if text:
             return text
     return ""
+
+
+def challenge_loc_key(challenge_key: int, slot: int) -> LocKey:
+    """The LOC key `challenge_tagged` reads its text from."""
+    keys = [(LOC_CHALLENGE, challenge_key, 0, str_id3, slot) for str_id3 in _STR_ID3]
+    return next((key for key in keys if (loc_stored(key) or "").strip()), keys[0])
 
 
 def challenge_name(challenge_key: int) -> str:

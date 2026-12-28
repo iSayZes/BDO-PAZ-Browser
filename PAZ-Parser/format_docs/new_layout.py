@@ -9,10 +9,11 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 
-from .doc_checks import resolved_structures, structure_types
+from _common.layout.model import Layout, Structure, resolved_structures
+from _common.layout.walk_model import LayoutFit
+
+from .doc_checks import structure_types
 from .fingerprint import layouts_fingerprint
-from .model import Layout, Structure
-from .walk_model import LayoutFit
 
 
 def is_only_newest_untried(layouts: Sequence[Layout], files: Sequence[str], fingerprint: str) -> bool:

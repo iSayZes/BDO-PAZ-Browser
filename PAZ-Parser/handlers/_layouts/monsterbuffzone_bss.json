@@ -1,0 +1,6 @@
+{"clients": [[2269, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 22, null], "fields": [["+0x00", "u32", "key", 0, "Row key: second byte `0` or `1`, first byte `0` to `4` (client 3474)"], ["+0x04", "u32", "unknown_04", 0, "`2000` on every row of client 3474"], ["+0x08", "u32", "unknown_08", 0, "`1` on every row"], ["+0x0C", "u32", "unknown_0c", 0, "`1` on every row"], ["+0x10", "u32", "unknown_10", 0, "`1` on every row"], ["+0x14", "u8", "unknown_14", 0, "The key's second byte"], ["+0x15", "u8", "unknown_15", 0, "The key's first byte"]]}
+]}
+]}

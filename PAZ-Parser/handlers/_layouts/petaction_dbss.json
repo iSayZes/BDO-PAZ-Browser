@@ -1,0 +1,14 @@
+{"clients": [[1261, 1], [1286, 2], [1346, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Record[..end]", "records", 0, "Variable-size record stream; observed 10 rows"]]},
+{"name": "Record", "size": [true, 44, null], "fields": [["+0x00", "u32", "action_id", 0, "Primary key, matches the offset-table key"], ["+0x04", "str8", "action", 0, "Action name, empty on every record"], ["action+0x00", "u32", "action_hash", 0, "Hash of `action`: `0xDEBA1DCD`, the hash of an empty text, see Notes"], ["action+0x04", "str16", "name_kr", 0, "Korean action name"], ["name_kr+0x00", "str16", "icon_path", 0, "Icon path; no null terminator"], ["icon_path+0x00", "str16", "desc_kr", 0, "Description, empty on every record"], ["desc_kr+0x00", "u32", "unknown_desc_kr_00", 0, "`0` on every record, no column of the sheet and no use found"]]},
+{"name": "`petactionoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of action records (10)"], ["+0x04", "Offset Record[count]", "records", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "action_id", 0, "Key for the action/icon record"], ["+0x04", "u32", "record_offset", 0, "Absolute byte offset in `petaction.dbss`"], ["+0x08", "u32", "record_size", 0, "Size of the record in bytes"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, ""], ["+0x04", "Record[count]", "records", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [true, 40, null], "fields": [["+0x00", "u32", "action_id", 0, ""], ["+0x04", "str8", "action", 0, ""], ["action+0x00", "u32", "action_hash", 0, ""], ["action+0x04", "str16", "name_kr", 0, ""], ["name_kr+0x00", "str16", "icon_path", 0, ""], ["icon_path+0x00", "str16", "desc_kr", 0, ""]]}
+]}
+]}

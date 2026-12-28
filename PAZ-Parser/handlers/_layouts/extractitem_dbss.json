@@ -1,0 +1,8 @@
+{"clients": [[1280, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `2,336` on client 3464"], ["+0x04", "Row[count]", "rows", 0, "`count` 48-byte rows, back to back to the end of the file"]]},
+{"name": "Row", "size": [false, 48, null], "fields": [["+0x00", "u32", "item_id", 0, "Reformed gear the window takes; unique per row, the index key"], ["+0x04", "u64", "item_count", 0, "Fixed `1`, see Field Names"], ["+0x0C", "u32", "need_item_id", 0, "Item the extraction uses up, see below"], ["+0x10", "u64", "need_item_count", 0, "How many `need_item_id` the extraction uses up"], ["+0x18", "u32", "result_item_id", 0, "Gear returned; never equal to `item_id`"], ["+0x1C", "u64", "result_item_count", 0, "Fixed `1`, see Field Names"], ["+0x24", "u32", "result_material_id", 0, "Reform stone (or other material) returned"], ["+0x28", "u64", "result_material_count", 0, "Fixed `1`, see Field Names"]]},
+{"name": "`extractitemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `extractitem.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "`count` 12-byte rows; no magic, no trailer"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_id", 0, "Row key, the `item_id` at `data_offset`"], ["+0x04", "u32", "data_offset", 0, "Row start, the `item_id` itself (not past it)"], ["+0x08", "u32", "data_size", 0, "`48`, the whole row"]]}
+]}
+]}

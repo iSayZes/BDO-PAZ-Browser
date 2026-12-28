@@ -1,0 +1,13 @@
+{"clients": [[805, 1], [1276, 2], [2978, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 14, null], "fields": [["+0x00", "u32", "map_color", 0, "Region map colour as `0x00rrggbb`, unique per row. See Map Colours"], ["+0x04", "u32", "map_color_dup", 0, "Equals `map_color` on every row. See Field Names"], ["+0x08", "u32", "region_key_count", 0, "Number of `region_keys`; `0` or `1` on client 3482"], ["+0x0C", "u16[region_key_count]", "region_keys", 0, "`regioninfo.bss` region keys, LOC type 17 names. See Map Colours"], ["region_keys+0x00", "u16", "area_number", 0, "Cell value of `worldmapsiegeregionforconquest.bss` for this area; `0` to `40` on client 3482, unique per row. See Area Number"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on client 3482, `27` on client 1784"], ["+0x04", "pstr[string_count]", "strings", 0, "Read by `area_name_index` in Layouts 1 and 2 only"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 22, null], "fields": [["+0x00", "u32", "map_color", 0, ""], ["+0x04", "u32", "map_color_dup", 0, ""], ["+0x08", "u32", "region_key_count", 0, ""], ["+0x0C", "u16[region_key_count]", "region_keys", 0, ""], ["region_keys+0x00", "u32", "area_name_index", 1, "Index into the string table, Korean: 27 town names on client 1784. See Area Name"], ["region_keys+0x04", "u16", "area_number", 0, "`0` to `81` on client 1784, unique per row"], ["region_keys+0x06", "u32", "text_no", 0, "Row number of the area name in `Head_LanguageData` (LOC type 11), `0` for none. `0` on every row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 18, null], "fields": [["+0x00", "u32", "map_color", 0, ""], ["+0x04", "u32", "map_color_dup", 0, ""], ["+0x08", "u32", "region_key_count", 0, ""], ["+0x0C", "u16[region_key_count]", "region_keys", 0, ""], ["region_keys+0x00", "u32", "area_name_index", 0, ""], ["region_keys+0x04", "u16", "area_number", 0, ""]]}
+]}
+]}

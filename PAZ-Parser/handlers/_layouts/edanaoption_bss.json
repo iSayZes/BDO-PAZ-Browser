@@ -1,0 +1,9 @@
+{"clients": [[1144, 1], [1164, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "max_point_per_day", 0, "`MaxPointPerDay`: `3000`"], ["+0x08", "u32", "max_point_of_contract", 0, "`MaxPointOfContract`: `10000`"], ["+0x0C", "i64", "number_of_monster", 0, "`NumberOfMonster`: `10`. Most monsters summoned at once"], ["+0x14", "f32", "summon_monster_distance", 0, "`SummonMonsterDistance`: `150`. Space between two summoned monsters"], ["+0x18", "u32", "monster_attack_increase_rate", 0, "`MonsterAttackIncreaseRate`: `1250000`. `10,000` = 1%"], ["+0x1C", "u32", "summon_condition", 0, "`SummonCondition`: `56`. Character level the summon needs"], ["+0x20", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the values end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "max_point_per_day", 0, ""], ["+0x08", "u32", "max_point_of_contract", 0, ""], ["+0x0C", "i64", "unknown_0c", 0, "`1` on clients 1144 to 1156, see Open Questions"], ["+0x14", "i64", "number_of_monster", 0, ""], ["+0x1C", "f32", "summon_monster_distance", 0, ""], ["+0x20", "u32", "monster_attack_increase_rate", 0, ""], ["+0x24", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the values end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]}
+]}

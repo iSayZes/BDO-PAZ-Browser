@@ -1,0 +1,6 @@
+{"clients": [[1246, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "Fixed ASCII file signature"], ["+0x04", "u16", "use_gift_wp", 0, "Energy spent on one gift (`UseGiftWp`)"], ["+0x06", "u16", "use_propose_wp", 0, "Energy spent on one confession (`UseProposeWp`)"], ["+0x08", "u32", "min_propose_intimacy", 0, "Lowest amity for a confession (`MinProposeIntimacy`)"], ["+0x0C", "u64", "limit_gift_price", 0, "Highest item price a gift may have (`LimitGiftPrice`)"], ["+0x14", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table (`0x14`)"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

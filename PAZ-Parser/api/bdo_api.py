@@ -38,6 +38,8 @@ from .bdo_api_preview import PreviewMixin
 from .bdo_api_search import SearchMixin
 from .bdo_api_knowledge import KnowledgeMixin
 from .bdo_api_log import LogMixin
+from .bdo_api_edit import EditMixin
+from .bdo_api_repack import RepackMixin
 from .bdo_api_map_pins import MapPinsMixin
 from .bdo_api_model_rigs import ModelRigsMixin
 from .bdo_api_model_textures import ModelTexturesMixin
@@ -102,7 +104,7 @@ def _data_folder(text: str) -> str | None:
 _MAX_LOGGED_EXTRACT_FAILURES = 20
 
 
-class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, KnowledgeMixin, ModelTexturesMixin, ModelRigsMixin, LogMixin):
+class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, KnowledgeMixin, ModelTexturesMixin, ModelRigsMixin, LogMixin, EditMixin, RepackMixin):
     """Backend the UI calls through pywebview; the CLI loads folders through it too."""
 
     @property
@@ -333,6 +335,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         with self._folder_load_lock:
             self._folder_text_ready.clear()
             try:
+                self._recover_writes(self._paz_root)
                 msg, loc_raw = self._load_folder_entries(self._paz_root, self._parse_with_ticker, read_loc=True)
                 self._push_status({"key": "status.loadingText"})
                 self._push_js("app.onFolderLoaded()")
@@ -377,10 +380,13 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         parse: Callable[[Path], list[PazEntry]],
         *,
         read_loc: bool,
+        keep_indexes: bool = False,
     ) -> tuple[dict, bytes | None]:
         """Everything the tree needs, plus the LOC file's bytes when `read_loc`.
 
-        Returns the status message and the LOC bytes, or None.
+        `keep_indexes`: the archives changed, but none of the tables the
+        cached lookup indexes were built from. Returns the status message and
+        the LOC bytes, or None.
         """
         self._close_records_cache()
         self._paz_root = paz_root
@@ -412,7 +418,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
             entries = cached.entries
             msg = {"key": "status.loadedFromCache", "args": {"count": f"{len(entries):,}", "version": current_version}}
         else:
-            if cached and cached.version == current_version:
+            if cached and cached.version == current_version and not keep_indexes:
                 # Archives were added, deleted or repacked: the indexes were built
                 # from the old tables, and their version still matches.
                 drop_index_cache(self._cache_dir)
@@ -438,6 +444,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         self._file_search = None
         self._disk_companions = {}
         self._clear_world_map()
+        self._start_edit_session()
         loc_raw = self._read_loc(load_config().get("language", "en")) if read_loc else None
         return msg, loc_raw
 
@@ -652,6 +659,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
                     "type": "file",
                     **file_row_fields(name),
                     "disk": True,
+                    "edited": self._edited_status(name) is not None,
                 })
 
         for name, child_node in dirs:
@@ -670,7 +678,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
     def _file_row(self, path: str) -> dict:
         """The tree row of the file at normalised `path`, named as `_shown_path()` shows it."""
         name = self._shown_path(path).rsplit("/", 1)[-1]
-        return {"id": path, "name": name, "type": "file", **file_row_fields(name)}
+        return {"id": path, "name": name, "type": "file", **file_row_fields(name), "edited": self._edited_status(path) is not None}
 
     # ── Extraction ────────────────────────────────────────────────────────────
 

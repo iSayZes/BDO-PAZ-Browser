@@ -547,6 +547,14 @@ The file's path is the folder path followed by the name:
 | `+0x14` | u32  | compressed_size | Stored size of the payload                                            |
 | `+0x18` | u32  | original_size   | Size after decompression                                              |
 
+The archive rows are sorted by archive number. Client 3483 has 11,256
+archives numbered 1 to 11,398: 142 numbers in 11 ranges are missing, so a
+number is not a position in the table. Clients 435 and 1784 have no gaps.
+
+The file rows are sorted by `path_hash`. Two paths can have the same hash (24
+pairs on client 435, 39 on 1784 and 91 on 3483), so a lookup has to compare the
+path as well.
+
 ## Decrypted Blocks
 
 Both blocks decrypt with ICE (see Notes). Their contents are not walked by
@@ -599,6 +607,8 @@ Desert); `calculatePackCRC` in kukdh1/PAZ-Unpacker starts from the same
 `length - 0x2145E233`.
 
 ## Notes
+
+The archives themselves are described in [`PAD*.PAZ`](paz_archive.md).
 
 Both blocks are encrypted with ICE and the same key as the path block of a
 `PAD*.PAZ` header (`BDO_ICE_KEY` in `PAZ-Parser/paz/bdo_ice.py`). ICE has no

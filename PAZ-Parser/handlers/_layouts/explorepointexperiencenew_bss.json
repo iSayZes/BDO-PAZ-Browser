@@ -1,0 +1,6 @@
+{"clients": [[2583, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows; 24 on client 3464"], ["+0x04", "Row[row_count]", "rows", 0, "`row_count` rows of 10 bytes, ascending `contribution_points`"]]},
+{"name": "Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "contribution_points", 0, "Acquired contribution points the row starts at"], ["+0x02", "u64", "exp", 0, "Contribution EXP for each next point from `contribution_points` up to the next row's key (Notes)"]]}
+]}
+]}

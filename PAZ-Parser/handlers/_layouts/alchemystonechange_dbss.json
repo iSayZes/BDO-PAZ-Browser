@@ -1,0 +1,17 @@
+{"clients": [[1256, 1], [1346, 2], [2726, 3], [3045, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "`133` on client 3464"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 56, null], "fields": [["+0x00", "u32", "key", 0, "Row key; equals `item_id` on every row"], ["+0x04", "u32", "item_id", 0, "The item that grows; unique per row"], ["+0x08", "u32", "main_group", 0, "`itemmaingroup.bss` group. `0` on every row from client 3177 on"], ["+0x0C", "u32", "material_item_id", 0, "Growth material"], ["+0x10", "i64", "material_count", 0, "Material units one Growth attempt takes"], ["+0x18", "u32", "break_rate", 0, "`0` on every row, see Field Names"], ["+0x1C", "u32", "down_rate", 0, "`0` on every row, see Field Names"], ["+0x20", "u32", "down_group", 0, "`itemmaingroup.bss` group. `0` on every row from client 3177 on"], ["+0x24", "str16", "condition", 0, "Client condition script, see Conditions"], ["condition+0x00", "u32", "result_item_id", 0, "The item a successful Growth gives; `0` on Totem rows"], ["condition+0x04", "u32", "unknown_tail_04", 0, "Falls with the stone tier; see Open Questions"], ["condition+0x08", "u32", "unknown_tail_08", 0, "`0` on every row from client 3177 on, see Open Questions"]]},
+{"name": "`alchemystonechangeoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equals the main file's `row_count`"], ["+0x04", "Index Row[row_count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_id", 0, "Row key, the main row's `key`"], ["+0x04", "u32", "offset", 0, "Start of the row in `alchemystonechange.dbss` plus 4, at its `item_id`"], ["+0x08", "u32", "size", 0, "Row length minus the 4-byte `key`; `90` on every row (client 3464)"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Row", "size": [true, 44, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "u32", "item_id", 0, ""], ["+0x08", "u32", "main_group", 0, "`0` on every Totem row"], ["+0x0C", "u32", "material_item_id", 0, "`16001` Black Stone on every row"], ["+0x10", "i64", "material_count", 0, "`1` on every row"], ["+0x18", "u32", "break_rate", 0, "See Layout 2"], ["+0x1C", "u32", "down_rate", 0, "See Layout 2"], ["+0x20", "u32", "down_group", 0, ""], ["+0x24", "str16", "condition", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 40, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "u32", "item_id", 0, ""], ["+0x08", "u16", "main_group", 0, "`0` on every Totem row (client 1784)"], ["+0x0A", "u32", "material_item_id", 0, "`16001` Black Stone on every row (client 1784)"], ["+0x0E", "i64", "material_count", 0, "`1` on every row (client 1784)"], ["+0x16", "u32", "break_rate", 0, "`980000` on 16 Totem rows, else `0` (client 1784)"], ["+0x1A", "u32", "down_rate", 0, "`700000` or `850000` on 32 Totem rows, else `0` (client 1784)"], ["+0x1E", "u16", "down_group", 0, "`0` except on 24 alchemy stone rows (client 1784)"], ["+0x20", "str16", "condition", 0, "See Conditions"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 36, null], "fields": [["+0x00", "u32", "item_id", 0, ""], ["+0x04", "u16", "main_group", 0, ""], ["+0x06", "u32", "material_item_id", 0, ""], ["+0x0A", "i64", "material_count", 0, ""], ["+0x12", "u32", "break_rate", 0, ""], ["+0x16", "u32", "down_rate", 0, ""], ["+0x1A", "u16", "down_group", 0, ""], ["+0x1C", "str16", "condition", 0, ""]]}
+]}
+]}

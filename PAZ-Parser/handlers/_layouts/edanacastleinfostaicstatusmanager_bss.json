@@ -1,0 +1,7 @@
+{"clients": [[3002, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Row[..table_start]", "rows", 0, "See Row; no row count"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "mark_texture_ref", 1, "String-table index of the mark texture name; equals the row number on every client checked"], ["+0x04", "f32", "x", 0, "World X of the mark"], ["+0x08", "f32", "z", 0, "World Z of the mark"], ["+0x0C", "u32", "node_key", 0, "The castle's node; `2002` Aetherion Castle to `2112` Event Horizon"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; one per row"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-16 texture names, `territorymark_Jordine_large` to `territorymark_Hadum_large`"]]}
+]}
+]}

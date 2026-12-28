@@ -1,0 +1,8 @@
+{"clients": [[1267, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of spawn positions (observed: 15)"], ["+0x04", "Spawn Position Row[count]", "rows", 0, "See Spawn Position Row"]]},
+{"name": "Spawn Position Row", "size": [false, 34, null], "fields": [["+0x00", "u32", "spawn_position_key", 0, "Row key; `1` to `5` in Velia, `41` to `45` in Port Epheria, `46` to `50` in Iliya Island"], ["+0x04", "f32", "pos_x", 0, "World X"], ["+0x08", "f32", "pos_y", 0, "World Y (height)"], ["+0x0C", "f32", "pos_z", 0, "World Z"], ["+0x10", "f32", "dir_x", 0, "Facing direction, X part"], ["+0x14", "f32", "dir_y", 0, "Facing direction, Y part; always `0`"], ["+0x18", "f32", "dir_z", 0, "Facing direction, Z part"], ["+0x1C", "f32", "spawn_distance", 0, "`5000.0` on every row of every client from 1267 to 3561"], ["+0x20", "u16", "region_key", 0, "Region the spot lies in, LOC type 17: `5` Velia, `120` Port Epheria, `182` Iliya Island"]]},
+{"name": "`employeespawnpositionoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of offset rows; equals the main file count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "spawn_position_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute byte offset in `employeespawnposition.dbss`"], ["+0x08", "u32", "data_size", 0, "Always 34"]]}
+]}
+]}

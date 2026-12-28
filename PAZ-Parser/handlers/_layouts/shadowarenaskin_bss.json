@@ -1,0 +1,26 @@
+{"clients": [[1346, 1], [1355, 2], [1364, 3], [1366, 4], [1386, 5], [1409, 6], [1426, 7]], "layouts": [
+{"number": 7, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `1` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 38, null], "fields": [["+0x00", "u16", "skin_index", 0, "`SkinIndex`: `1`"], ["+0x02", "u16", "skin_index_dup", 0, "Equals `skin_index`"], ["+0x04", "u32", "unknown_04", 0, "`0`"], ["+0x08", "u32", "skin_name_kr_ref", 0, "`SkinName`"], ["+0x0C", "u32", "skin_story_kr_ref", 0, "`SkinStory`: `<No Use>`"], ["+0x10", "u32", "skin_image_path_1_ref", 0, "`SkinImagePath1`"], ["+0x14", "u32", "skin_image_path_2_ref", 0, "`SkinImagePath2`, the same string"], ["+0x18", "u32", "skin_image_path_3_ref", 0, "`SkinImagePath3`, the same string"], ["+0x1C", "u8", "class_type", 0, "`ClassKey`: `52` (Jordine), LOC type 21 names it"], ["+0x1D", "u8", "skin_type", 0, "`SkinType`: `0`"], ["+0x1E", "u32", "mesh_count", 0, "`2`"], ["+0x22", "Mesh[mesh_count]", "meshes", 0, "See Mesh"], ["meshes+0x00", "u32", "unknown_after_meshes", 0, "`0`"]]},
+{"name": "Mesh", "size": [true, 6, null], "fields": [["+0x00", "u16", "mesh_key", 0, "`MeshKey1` to `MeshKey10`: `46766` and `46765`"], ["+0x02", "u32", "equip_slot_count", 0, "`3` and `1`"], ["+0x06", "u8[equip_slot_count]", "equip_slots", 0, "`14`, `15`, `16` and `17`. The sheet's `EquipType` columns hold `22`, `24`, `25` and `26` for them"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "The Korean name is UTF-16LE, the rest one byte per character"]]}
+]},
+{"number": 6, "structures": [
+{"name": "Row", "size": [true, 37, null], "fields": [["+0x00", "u16", "skin_index", 0, ""], ["+0x02", "u16", "skin_index_dup", 0, ""], ["+0x04", "u32", "unknown_04", 0, ""], ["+0x08", "u32", "skin_name_kr_ref", 0, ""], ["+0x0C", "u32", "skin_story_kr_ref", 0, ""], ["+0x10", "u32", "skin_image_path_1_ref", 0, ""], ["+0x14", "u32", "skin_image_path_2_ref", 0, ""], ["+0x18", "u32", "skin_image_path_3_ref", 0, ""], ["+0x1C", "u8", "class_type", 0, ""], ["+0x1D", "u32", "mesh_count", 0, ""], ["+0x21", "Mesh[mesh_count]", "meshes", 0, ""], ["meshes+0x00", "u32", "unknown_after_meshes", 0, ""]]}
+]},
+{"number": 5, "structures": [
+{"name": "Row", "size": [true, 33, null], "fields": [["+0x00", "u16", "skin_index", 0, ""], ["+0x02", "u16", "skin_index_dup", 0, ""], ["+0x04", "u32", "unknown_04", 0, ""], ["+0x08", "u32", "skin_name_kr_ref", 0, ""], ["+0x0C", "u32", "skin_image_path_1_ref", 0, ""], ["+0x10", "u32", "skin_image_path_2_ref", 0, ""], ["+0x14", "u32", "skin_image_path_3_ref", 0, ""], ["+0x18", "u8", "class_type", 0, ""], ["+0x19", "u32", "mesh_count", 0, ""], ["+0x1D", "Mesh[mesh_count]", "meshes", 0, ""], ["meshes+0x00", "u32", "unknown_after_meshes", 0, ""]]}
+]},
+{"number": 4, "structures": [
+{"name": "Row", "size": [true, 29, null], "fields": [["+0x00", "u16", "skin_index", 0, ""], ["+0x02", "u16", "skin_index_dup", 0, ""], ["+0x04", "u32", "unknown_04", 0, ""], ["+0x08", "u32", "skin_name_kr_ref", 0, ""], ["+0x0C", "u32", "skin_image_path_1_ref", 0, ""], ["+0x10", "u32", "skin_image_path_2_ref", 0, ""], ["+0x14", "u8", "class_type", 0, ""], ["+0x15", "u32", "mesh_count", 0, ""], ["+0x19", "Mesh[mesh_count]", "meshes", 0, ""], ["meshes+0x00", "u32", "unknown_after_meshes", 0, ""]]}
+]},
+{"number": 3, "structures": [
+{"name": "Row", "size": [true, 25, null], "fields": [["+0x00", "u16", "skin_index", 0, ""], ["+0x02", "u16", "skin_index_dup", 0, ""], ["+0x04", "u32", "unknown_04", 0, ""], ["+0x08", "u32", "skin_name_kr_ref", 0, ""], ["+0x0C", "u32", "skin_image_path_1_ref", 0, ""], ["+0x10", "u32", "skin_image_path_2_ref", 0, ""], ["+0x14", "u8", "class_type", 0, ""], ["+0x15", "u32", "mesh_count", 0, ""], ["+0x19", "Mesh[mesh_count]", "meshes", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 21, null], "fields": [["+0x00", "u16", "skin_index", 0, ""], ["+0x02", "u16", "skin_index_dup", 0, ""], ["+0x04", "u32", "unknown_04", 0, ""], ["+0x08", "u32", "skin_image_path_1_ref", 0, ""], ["+0x0C", "u32", "skin_image_path_2_ref", 0, ""], ["+0x10", "u8", "class_type", 0, ""], ["+0x11", "u32", "mesh_count", 0, ""], ["+0x15", "Mesh[mesh_count]", "meshes", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 9, null], "fields": [["+0x00", "u16", "skin_index", 0, ""], ["+0x02", "u16", "skin_index_dup", 0, ""], ["+0x04", "u8", "class_type", 0, ""], ["+0x05", "u32", "mesh_count", 0, ""], ["+0x09", "Mesh[mesh_count]", "meshes", 0, ""]]}
+]}
+]}

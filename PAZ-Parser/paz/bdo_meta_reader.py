@@ -54,7 +54,7 @@ def read_meta_entries(meta_path: Path) -> list[PazEntry]:
     so a client's file list is known from the `.meta` alone. Names are decoded
     as the archive headers are (UTF-8, invalid bytes replaced).
     """
-    rows, folder_block, name_block = _file_table(meta_path.read_bytes(), meta_path)
+    rows, folder_block, name_block = meta_tables(meta_path.read_bytes(), meta_path)
     folders = _folder_paths(folder_block)
     names = [name.decode("utf-8", errors="replace") for name in name_block.split(b"\x00")]
     try:
@@ -80,11 +80,11 @@ def read_meta_file_names(meta_path: Path) -> frozenset[str]:
 
     A quarter of the time of `read_meta_entries`, for asking only whether a client has a file.
     """
-    _rows, _folder_block, name_block = _file_table(meta_path.read_bytes(), meta_path)
+    _rows, _folder_block, name_block = meta_tables(meta_path.read_bytes(), meta_path)
     return frozenset(name_block.decode("utf-8", errors="replace").lower().split("\x00")) - {""}
 
 
-def _file_table(data: bytes, meta_path: Path) -> tuple[bytes, bytes, bytes]:
+def meta_tables(data: bytes, meta_path: Path) -> tuple[bytes, bytes, bytes]:
     """The file rows, the folder block and the name block of a `.meta`."""
     _version, paz_count = _unpack(_HEADER, data, 0, meta_path)
     rows_start = _HEADER.size + paz_count * _PAZ_ROW.size + _COUNT.size

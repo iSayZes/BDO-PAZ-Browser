@@ -403,6 +403,11 @@ def build_indexes(
     return _with_borrowed_character_icons(indexes, exists)
 
 
+def index_sources() -> frozenset[str]:
+    """The PAZ path of every table an index is built from."""
+    return frozenset(path for spec in INDEX_SPECS for path in (*spec.sources, *spec.older_sources))
+
+
 def skipped_tables(specs: list[IndexSpec]) -> str:
     """The file names of the skipped specs' sources, sorted and comma-separated, for the status line."""
     return ", ".join(sorted({path.rsplit("/", 1)[-1] for spec in specs for path in spec.sources}))

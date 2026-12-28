@@ -1,0 +1,6 @@
+{"clients": [[3275, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8", "prepare_sequence", 0, "Scene file shared by every class (`CharacterSwapBase_Unpack/SwapPrepare_Base.XML`)"], ["prepare_sequence+0x00", "u32", "row_count", 0, "Number of classes, `32` on client 3561"], ["prepare_sequence+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 17, null], "fields": [["+0x00", "u8", "class_type", 0, "Class ID, unique"], ["+0x01", "str8", "from_sequence", 0, "Scene file with `_From_` in its name"], ["from_sequence+0x00", "str8", "to_sequence", 0, "Scene file with `_To_` in its name"]]}
+]}
+]}

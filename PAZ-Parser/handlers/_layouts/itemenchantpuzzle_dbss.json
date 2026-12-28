@@ -1,0 +1,6 @@
+{"clients": [[2189, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "record_count", 0, "Number of records; no offset index, no PABR magic"], ["+0x04", "Record[record_count]", "records", 0, "See Record; in no item order"]]},
+{"name": "Record", "size": [true, 12, null], "fields": [["+0x00", "u32", "start_puzzle_item_key", 0, "The first piece, a packed item key; level `0` and unique on client 3482"], ["+0x04", "u64", "puzzle_key_count", 0, "Number of `puzzle_keys`; `1` to `14` on client 3482"], ["+0x0C", "u16[puzzle_key_count]", "puzzle_keys", 0, "`itempuzzle.dbss` `puzzle_key`s; not sorted within a record"]]}
+]}
+]}

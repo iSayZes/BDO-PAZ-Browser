@@ -1,0 +1,8 @@
+{"clients": [[1327, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Block count; see below"], ["+0x04", "Block[count]", "blocks", 0, "Variable-length blocks, contiguous"]]},
+{"name": "Block", "size": [true, 12, "cashproductoffset.dbss"], "fields": [["+0x00", "u32", "product_id", 0, "Matches the companion key in every sample"], ["+0x04", "str16", "name", 0, "UTF-16LE Korean product name. The u64 count is the u32 `name_length`, the character count of the name that follows, and a u32 that is always 0"], ["name+0x00", "bytes[rest]", "unknown_after_name", 0, "Further strings and undecoded numeric data. The parser finds the icon path by scanning for the `(length, 0, text)` shape of an ASCII string, and reads `item_id` as a u32 16 bytes after the end of the icon text, see Icon Path and Linked Item"]]},
+{"name": "`cashproductoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; equals the `cashproduct.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "`count` × 12-byte rows"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "product_id", 0, "Cash product ID; repeated at the block start"], ["+0x04", "u32", "data_offset", 0, "Byte offset of the block in `cashproduct.dbss`"], ["+0x08", "u32", "data_size", 0, "Block length in bytes"]]}
+]}
+]}

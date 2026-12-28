@@ -1,0 +1,22 @@
+{"clients": [[1261, 1], [1346, 2], [1433, 3], [3418, 4], [3458, 5]], "layouts": [
+{"number": 5, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [true, 2, null], "fields": [["+0x00", "u16", "key_prefix", 0, "Equals `change_look_key`"], ["+0x02", "Payload", "payload", 0, "`size` bytes; the offset row points at this field"]]},
+{"name": "Payload", "size": [true, 6, "petchangelookoffset.dbss"], "fields": [["+0x00", "u16", "change_look_key", 0, "The `change_look_key` of [`pet.dbss`](pet_dbss.md); equals the key prefix"], ["+0x02", "u32", "look_count", 0, "Number of looks; 1 to 16 on client 3474"], ["+0x06", "Look[look_count]", "looks", 0, "See Look"]]},
+{"name": "Look", "size": [true, 45, null], "fields": [["+0x00", "u32", "action_index", 0, "The look's index, unique within its record"], ["+0x04", "str8", "icon_path", 0, "Pet window icon (`New_UI_Common_forLua\\Window\\Stable\\Pet\\...`)"], ["icon_path+0x00", "str8", "icon_path_1", 0, "Fairy skin slot icon; empty except on look key `25001` (fairy skins)"], ["icon_path_1+0x00", "str8", "icon_path_2", 0, "Fairy window title image; empty except on look key `25001`"], ["icon_path_2+0x00", "u16", "skill_level", 0, "Level of the look's `gc::SkillKey`; `1` with a skill, else `0`"], ["icon_path_2+0x02", "u16", "skill_no", 0, "Skill number of the look's skill (LOC type 10 names it); `0` for none"], ["icon_path_2+0x04", "u8", "unknown_icon_path_2_04", 0, "`1` on the six looks with a skill, `0` on the rest (client 3474)"], ["icon_path_2+0x05", "str16", "skin_name_kr", 0, "Korean skin name; empty except on ten looks of key `25001`"], ["skin_name_kr+0x00", "u8", "unknown_skin_name_kr_00", 0, "`0` on every look (client 3474)"], ["skin_name_kr+0x01", "bytes[3]", "unknown_skin_name_kr_01", 0, "`63 4F 37` on every look (client 3474)"]]},
+{"name": "`petchangelookoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `petchangelook.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "change_look_key", 0, "Key of the record it points at"], ["+0x02", "u32", "offset", 0, "Absolute byte offset in `petchangelook.dbss` of the payload, past the key prefix"], ["+0x06", "u32", "size", 0, "Payload size in bytes, without the key prefix"]]}
+]},
+{"number": 4, "structures": [
+{"name": "Look", "size": [true, 33, null], "fields": [["+0x00", "u32", "action_index", 0, ""], ["+0x04", "str8", "icon_path", 0, ""], ["icon_path+0x00", "str8", "icon_path_1", 0, ""], ["icon_path_1+0x00", "str8", "icon_path_2", 0, ""], ["icon_path_2+0x00", "u16", "skill_level", 0, ""], ["icon_path_2+0x02", "u16", "skill_no", 0, ""], ["icon_path_2+0x04", "u8", "unknown_icon_path_2_04", 0, "`1` on the four looks with a skill, `0` on the rest (client 3454)"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Look", "size": [true, 32, null], "fields": [["+0x00", "u32", "action_index", 0, ""], ["+0x04", "str8", "icon_path", 0, ""], ["icon_path+0x00", "str8", "icon_path_1", 0, ""], ["icon_path_1+0x00", "str8", "icon_path_2", 0, ""], ["icon_path_2+0x00", "u16", "skill_level", 0, "`1` on the one look with a skill (client 1784)"], ["icon_path_2+0x02", "u16", "skill_no", 0, "`49166` on look key `25001`, action index `6`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Look", "size": [true, 28, null], "fields": [["+0x00", "u32", "action_index", 0, ""], ["+0x04", "str8", "icon_path", 0, ""], ["icon_path+0x00", "str8", "icon_path_1", 0, ""], ["icon_path_1+0x00", "str8", "icon_path_2", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, ""], ["+0x04", "Payload[count]", "records", 0, ""]]}
+]}
+]}

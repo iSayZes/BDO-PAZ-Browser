@@ -26,6 +26,22 @@ The Export menu next to the entry details saves the open file as raw binary, or 
 
 Game text is in the language you pick, with the colours of its `<PAColor>` tags as in game. **Show game text tags** shows the tags too. A client ships only its region's LOC files, so for a missing one the tables show their Korean text and a corner warning says so.
 
+### Edit Tab
+
+A `.bss` or `.dbss` table whose format doc has a layout gets an Edit tab. It shows the fields stored in the file under their doc names, one row at a time: the row list on the left, its form on the right. The search finds a row by key, name or text.
+
+- Every value is checked against the width of its field. Counts, offsets and the companion file follow the edit.
+- Rows can be duplicated and removed, and lists grow and shrink, where the layout says how the file is put together. Tables with an offset file or a trailer the layout does not explain keep their row sizes, and the tab says so.
+- A field that holds the ID of an item, character, skill, buff, knowledge card, node, region, title, challenge or exchange shows its name, with a picker and a jump to that row. An ID that does not exist gives a warning. **Where is it used** lists the rows of other tables that hold the open row's ID.
+- `unknown_*` fields show with **Show unknown fields** and can be changed after **Edit unknown fields**.
+- A changed row and field is marked and shows the original value, and both can be restored.
+
+Changes collect across tables until **Apply** writes them all. **Review** lists each old and new value, and **Discard** drops what is not applied. A list of IDs or a set of options without rows opens as one row, up to 256 KB.
+
+Names and descriptions come from the LOC file of the language picked in the settings. The row of an item, character, skill, buff, knowledge card, knowledge theme, node, region, title, challenge or item exchange shows its texts first, and they are edited like its other fields. All enchant levels of an item share one name. The LOC file at the top of the tree has an Edit tab of its own, which lists every text by type and finds it by ID or content, quests and dialogue included.
+
+The Edit tab changes the client only. Prices, drops and other values the server decides stay as they are in game.
+
 ### Text and Images
 
 Text files show numbered lines, their encoding (UTF-8 or CP949) and line ending, with a Wrap lines toggle. XML files (`.xml`, `.ai`, `.cl`, `.mxml`, `.weathercolortablexml`, `.xmp`, `.svg`) colour tags, attributes, values and comments.
@@ -53,6 +69,16 @@ Chips filter the rows by behavior, and state names jump to their row. A Text tab
 ### Combo Lists
 
 Class combo lists (`.cl`) get a Combo List tab with one row per combo: its weapon type, the skills it checks as learned and off cooldown (named from LOC), and its steps with skill names, pad keys and the keyboard and mouse input of each action. A Text tab keeps the XML. See [combolist](https://isayzes.github.io/BDO-PAZ-Browser/combolist_cl.html).
+
+## Changing the PAZ Archives
+
+Never play on the live servers with an edited PAZ folder. It can get the account banned. The app shows this once before the first edit, and it asks again before every write to a client as new as the live one.
+
+**Unpack / Repack** in the bottom bar unpacks the checked files and folders into a folder of your choice. Edit them with any tool, then **Check the folder** lists what changed and **Repack** writes it into the client. Files that are gone from the folder are only deleted from the client when you tick that box. A file is never unpacked over one that is already in the folder.
+
+The first write copies each archive it changes, and `pad00000.meta`, to `_paz_mod/original` in the PAZ folder, and keeps every edited file in `_paz_mod/files`. An edited LOC file is kept in `_paz_mod/original_text`, with the list of changed texts in `_paz_mod/text`. Later writes start from those originals. The new archives are built and read back before any of them is moved into place. If the app or the PC stops in the middle, the next start puts the old state back.
+
+**Modified Files** lists every changed file. **Restore file** puts one original back, together with its offset file. **Restore all** puts the whole client back and can keep a backup of the edits, which **Apply again** writes back later. After a game update the kept originals no longer fit the client, and the app writes nothing until **Restore all** has dropped them. The updated client stays as it is. A backup applied after that replaces whole files with the edited ones from before the update.
 
 ## Map View
 

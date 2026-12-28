@@ -1,0 +1,6 @@
+{"clients": [[1194, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "product_count", 0, "Number of `product_keys`, `0` on every client from 1194 to 3561"], ["+0x08", "u32[product_count]", "product_keys", 0, "Skill keys of `kind` `3`, `skill_no << 16 \\| level`. Empty"], ["product_keys+0x00", "u32", "skill_count", 0, "Number of skill keys, `14405` on client 3482, `11327` on client 1784"], ["product_keys+0x04", "u32[skill_count]", "skill_keys", 0, "Skill keys of `kind` `0`, see [Skill Keys](#skill-keys)"], ["skill_keys+0x00", "String Table", "string_table", 0, "Empty: `string_count` is `0`"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `skill_keys` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

@@ -1,0 +1,8 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "class_count", 0, "Number of class grids; `8`"], ["+0x08", "Class Grid[class_count]", "grids", 0, "See Class Grid"], ["grids+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `grids` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Class Grid", "size": [true, 9, null], "fields": [["+0x00", "u8", "class_type", 0, "Class, LOC type `21`: `0`, `4`, `8`, `12`, `13`, `16`, `20`, `24`"], ["+0x01", "u32", "width", 0, "Sheet columns; `23` on every grid"], ["+0x05", "u32", "height", 0, "Sheet rows; `51` on every grid"], ["+0x09", "Cell[width][height]", "cells", 0, "`width * height` cells; see Cell"]]},
+{"name": "Cell", "size": [false, 4, null], "fields": [["+0x00", "u8", "cell_type", 0, "See Cell Types; `1` (Blank) on every cell"], ["+0x01", "u8", "arrow_type", 0, "See Arrow Types; `0` on every cell"], ["+0x02", "u16", "skill_no", 0, "Skill number when `cell_type` is `2`; `0` on every cell"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

@@ -88,6 +88,22 @@ def handled_only_setting(cfg: dict) -> bool:
     return cfg.get("handled_only") is True
 
 
+EDIT_ACCEPTED_KEY = "edit_warning_accepted"
+
+
+def edit_accepted_setting(cfg: dict) -> bool:
+    """True once the editor's warning about the live servers was accepted."""
+    return cfg.get(EDIT_ACCEPTED_KEY) is True
+
+
+EDIT_UNKNOWN_FIELDS_KEY = "edit_unknown_fields"
+
+
+def edit_unknown_fields_setting(cfg: dict) -> bool:
+    """The Edit tab's "Edit unknown fields" choice; off unless saved as true."""
+    return cfg.get(EDIT_UNKNOWN_FIELDS_KEY) is True
+
+
 SHOW_UNKNOWN_FIELDS_KEY = "show_unknown_fields"
 
 
@@ -217,7 +233,7 @@ def _back_up(path: Path) -> None:
 # The preview tab last picked per file type: {".dbss": "parsed", ".xml": "hex"}.
 # A file of that type opens on it when it has that tab (tree.js).
 PREVIEW_TABS_KEY = "preview_tabs"
-PREVIEW_TAB_NAMES = frozenset({"hex", "parsed", "text"})
+PREVIEW_TAB_NAMES = frozenset({"hex", "parsed", "text", "edit"})
 # Extensions that share one remembered tab: .bss and .dbss are both tables,
 # .dds1 and .dds11 are DDS images.
 _PREVIEW_TAB_TYPES = {".bss": ".dbss", ".dds1": ".dds", ".dds11": ".dds"}

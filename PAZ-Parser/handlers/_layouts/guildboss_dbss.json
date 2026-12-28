@@ -1,0 +1,15 @@
+{"clients": [[1276, 1], [1346, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 21, null], "fields": [["+0x00", "u32", "character_key", 0, "Boss character; has a `characterstatic.dbss` row (client 3474)"], ["+0x04", "u8", "is_linked", 0, "`1`. The offset file points here. See Field Names"], ["+0x05", "u32", "character_key_dup", 0, "Equal to `character_key`"], ["+0x09", "i32", "skill_point_exp", 0, "`100000` (client 3474)"], ["+0x0D", "i64", "guild_money", 0, "`100000000` (client 3474)"]]},
+{"name": "`guildbossoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `guildboss.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_key", 0, "Key of the row it points at"], ["+0x04", "u32", "offset", 0, "Row start + 4, at `is_linked`"], ["+0x08", "u32", "size", 0, "The row without its leading `character_key`: always `17`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 17, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u8", "is_linked", 0, ""], ["+0x03", "u16", "character_key_dup", 0, ""], ["+0x05", "i32", "skill_point_exp", 0, ""], ["+0x09", "i64", "guild_money", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 15, null], "fields": [["+0x00", "u8", "is_linked", 0, ""], ["+0x01", "u16", "character_key", 0, ""], ["+0x03", "i32", "skill_point_exp", 0, ""], ["+0x07", "i64", "guild_money", 0, ""]]}
+]}
+]}

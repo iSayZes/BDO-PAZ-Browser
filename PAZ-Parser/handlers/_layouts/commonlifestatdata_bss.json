@@ -1,0 +1,6 @@
+{"clients": [[814, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Level Value[..table_start]", "mastery", 0, "One value per level from level 1, up to `table_start`; 180 on client 3464"], ["EOF-0x0C", "u32", "string_count", 0, "Always `0`; the empty PABR string table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of `string_count`, where the values end"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Level Value", "size": [false, 4, null], "fields": [["+0x00", "f32", "mastery", 0, "Mastery at level `index + 1`, a whole number"]]}
+]}
+]}

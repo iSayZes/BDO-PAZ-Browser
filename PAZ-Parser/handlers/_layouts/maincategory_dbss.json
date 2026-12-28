@@ -1,0 +1,11 @@
+{"clients": [[1286, 1], [2151, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of category records"], ["+0x04", "Category Record[count]", "records", 0, "See Category Record"]]},
+{"name": "Category Record", "size": [true, 27, null], "fields": [["+0x00", "u16", "category_id", 0, "Primary key; matches offset-table key"], ["+0x02", "u32", "display_order", 0, "Tab position; the shop sorts the tabs by it, ascending"], ["+0x06", "u32", "tab_image_no", 0, "Tab button style: the shop copies the `RadioButton_CategoryTab_<tab_image_no>` control"], ["+0x0A", "u32", "category_type", 0, "`CppEnums.CashProductCategory` value, see Category Type; `0` for a category without a type"], ["+0x0E", "str8", "icon_path", 0, "ASCII DDS path under `ui_texture/`; u64 byte length, no null terminator"], ["icon_path+0x00", "u32", "event_category", 0, "Event cart key the shop checks with `IngameCashShop_CheckOpenEventCart`; `0` for none"], ["icon_path+0x04", "u8", "is_display", 0, "`0` hides the category's tab; the name rests on width and the Lua getter, see Field Names"]]},
+{"name": "`maincategoryoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of category records"], ["+0x04", "Offset Record[count]", "rows", 0, "See Offset Record; no trailer"]]},
+{"name": "Offset Record", "size": [false, 10, null], "fields": [["+0x00", "u16", "category_id", 0, "Key for the category record"], ["+0x02", "u32", "record_offset", 0, "Absolute byte offset in `maincategory.dbss`"], ["+0x06", "u16", "record_size", 0, "Size of the record in bytes"], ["+0x08", "u16", "unknown_08", 0, "Always 0"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Category Record", "size": [true, 26, null], "fields": [["+0x00", "u16", "category_id", 0, "Primary key; matches offset-table key"], ["+0x02", "u32", "display_order", 0, ""], ["+0x06", "u32", "tab_image_no", 0, ""], ["+0x0A", "u32", "category_type", 0, ""], ["+0x0E", "str8", "icon_path", 0, "ASCII DDS path"], ["icon_path+0x00", "u32", "event_category", 0, "0, 3 or 4 on client 1784"]]}
+]}
+]}

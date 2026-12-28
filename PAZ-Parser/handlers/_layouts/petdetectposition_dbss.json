@@ -1,0 +1,8 @@
+{"clients": [[1261, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 15, null], "fields": [["+0x00", "u16", "pet_detect_position_key", 0, "Row key; `1` to `4` (client 3474)"], ["+0x02", "f32", "pos_x", 0, "World X; `0` on every row, see Field Names"], ["+0x06", "f32", "pos_y", 0, "World Y (height); `0` on every row"], ["+0x0A", "f32", "pos_z", 0, "World Z; `0` on every row"], ["+0x0E", "u8", "pet_detect_position_type", 0, "`gc::PetDetectPositionType`; `0` (`None`) on every row"]]},
+{"name": "`petdetectpositionoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `petdetectposition.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "pet_detect_position_key", 0, "Key of the row it points at"], ["+0x02", "u32", "offset", 0, "Absolute byte offset of the row in `petdetectposition.dbss`, at its `pet_detect_position_key`"], ["+0x06", "u32", "size", 0, "The whole row: always `15`"]]}
+]}
+]}

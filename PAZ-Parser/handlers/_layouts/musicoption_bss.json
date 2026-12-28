@@ -1,0 +1,9 @@
+{"clients": [[1348, 1], [2378, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "f32", "playable_distance", 0, "`1500.0` on every client checked; see Field Names"], ["+0x08", "bytes[8]", "unknown_08", 0, "`01 00 00 00 00 00 00 00` on clients 2519 to 3474"], ["+0x10", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table; `0x10`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "f32", "playable_distance", 0, "`1500.0`"], ["+0x08", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table; `0x08`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]}
+]}

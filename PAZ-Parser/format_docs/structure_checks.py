@@ -3,10 +3,12 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from .model import Field, Problem, Structure
-from .names import UNKNOWN_PREFIX, name_problems
-from .offsets import Offset, parse_offset
-from .type_grammar import TypeSpec, fixed_part, fixed_size, parse_type, referenced_fields
+from _common.layout.model import UNKNOWN_PREFIX, Field, Structure
+from _common.layout.offsets import Offset, parse_offset
+from _common.layout.type_grammar import TypeSpec, fixed_part, fixed_size, parse_type, referenced_fields
+
+from .model import Problem
+from .names import name_problems
 
 StructureSizes = Mapping[str, int | None]
 

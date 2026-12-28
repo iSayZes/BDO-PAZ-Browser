@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "life_level", 0, "Training level, the row key; `1` to `count` in order"], ["+0x04", "u32", "horse_market_tax_percent", 0, "Silver bonus in units of 0.0001%: `10000` is 1%; see Notes"]]},
+{"name": "`servnatmarkettaxoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `servnatmarkettax.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "life_level", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row in `servnatmarkettax.dbss`, at `life_level`"], ["+0x08", "u32", "data_size", 0, "`8` on every row: the whole row"]]}
+]}
+]}

@@ -1,0 +1,16 @@
+{"clients": [[1309, 1], [1358, 2], [3537, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Url[..table_start]", "urls", 0, "The URLs from position `0`, up to the string table"], ["urls+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `urls` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Url", "size": [true, 12, null], "fields": [["+0x00", "u32", "url_ref", 1, "String table index of the URL text; the empty string for an unused position"], ["+0x04", "u64", "insert_count", 0, "Number of insert points; `0` for the empty URL"], ["+0x0C", "Insert[insert_count]", "inserts", 0, "See Insert, in rising `insert_offset` order"]]},
+{"name": "Insert", "size": [false, 8, null], "fields": [["+0x00", "u32", "insert_offset", 0, "Character offset in the URL text where the value goes in"], ["+0x04", "u32", "insert_type", 0, "Which value goes in, `0` to `7` without `1` on client 3537; see Insert Types"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `16` on client 3537"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 URL texts in first-use order, one empty string"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Url", "first_url", 0, "The URL at position `0`; see Url"], ["first_url+0x00", "Url[while url_ref != 0]", "urls", 0, "The URLs at positions `1` and up, up to `extra_set_count`"], ["urls+0x00", "u32", "extra_set_count", 0, "Number of extra URL sets. `0` on clients 1358 to 3483, see Extra URL Sets"], ["urls+0x04", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, 4 bytes after the last URL"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Url", "size": [true, 8, null], "fields": [["+0x00", "u32", "url_ref", 1, "String table index of the URL text; the empty string for an unused position"], ["+0x04", "u32", "insert_count", 0, "Number of insert points; `0` for the empty URL"], ["+0x08", "Insert[insert_count]", "inserts", 0, "See Insert, in rising `insert_offset` order"]]},
+{"name": "Insert", "size": [false, 5, null], "fields": [["+0x00", "u32", "insert_offset", 0, "Character offset in the URL text where the value goes in"], ["+0x04", "u8", "insert_type", 0, "Which value goes in, `0` to `7` without `1` on client 3482; see Insert Types"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Url[..table_start]", "urls", 0, "The URLs from position `0`, up to the string table"], ["urls+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `urls` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]}
+]}
+]}

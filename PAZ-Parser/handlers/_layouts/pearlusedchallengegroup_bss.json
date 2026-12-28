@@ -1,0 +1,7 @@
+{"clients": [[1659, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows, one per grouped challenge"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 10, null], "fields": [["+0x00", "u16", "main_challenge_key", 0, "The group's challenge with the highest Pearl goal; one of `challenge_keys`"], ["+0x02", "u32", "max_reset", 0, "How often the group's challenges can be reset: `2` on the event groups, `1` on the other two (client 3483)"], ["+0x06", "u32", "challenge_count", 0, "Number of `challenge_keys`"], ["+0x0A", "u16[challenge_count]", "challenge_keys", 0, "The group's challenges in key order (LOC type 48)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

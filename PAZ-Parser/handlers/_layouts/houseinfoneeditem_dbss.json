@@ -1,0 +1,10 @@
+{"clients": [[1292, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "`11` on client 3474"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 2, null], "fields": [["+0x00", "u16", "need_item_key", 0, "Unique row key; `houseinforeceipe.dbss` `need_item_key`"], ["+0x02", "Level[6]", "levels", 0, "Slots 0 to 5, see Level"]]},
+{"name": "Level", "size": [true, 12, null], "fields": [["+0x00", "i32", "level", 0, "The slot number, `0` to `5`"], ["+0x04", "i32", "transfer_time", 0, "Seconds, see Transfer Time"], ["+0x08", "u32", "item_count", 0, "Number of need items"], ["+0x0C", "Need Item[item_count]", "items", 0, "See Need Item"]]},
+{"name": "Need Item", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "Item enchant key, see Notes; `1` (Silver, LOC type 0) on every item (client 3474)"], ["+0x04", "i64", "count", 0, "Number of that item"]]},
+{"name": "`houseinfoneeditemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equals the main file's `row_count`; `11` on client 3474"], ["+0x04", "Index Row[row_count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "need_item_key", 0, "The main row's `need_item_key`"], ["+0x02", "u32", "offset", 0, "Start of the row in `houseinfoneeditem.dbss`, at its `need_item_key`"], ["+0x06", "u32", "size", 0, "Full row length, key included"]]}
+]}
+]}

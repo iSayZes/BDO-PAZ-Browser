@@ -1,0 +1,10 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Number of groups"], ["+0x04", "Group[group_count]", "groups", 0, "See Group; in group key order"]]},
+{"name": "Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "event_count", 0, "Number of events"], ["+0x04", "Event[event_count]", "events", 0, "See Event"]]},
+{"name": "Event", "size": [true, 23, null], "fields": [["+0x00", "u16", "group_key", 0, "The group's key, the same on every event of a group; `1` to `5` on client 3474"], ["+0x02", "u8", "select_index", 0, "`0` to `event_count - 1` within the group"], ["+0x03", "str16", "result_string_kr", 0, "Korean result text; no LOC row holds it"], ["result_string_kr+0x00", "str16", "image_path", 0, "Icon path such as `Icon/New_Icon/11_Employee/Explore_0004.dds`"], ["image_path+0x00", "u32", "unknown_image_path_00", 0, "`0` on every event of clients 1784 and 3474"]]},
+{"name": "`greatseaeventoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Equals the `greatseaevent.dbss` group count"], ["+0x04", "Offset Group[group_count]", "groups", 0, "See Offset Group"]]},
+{"name": "Offset Group", "size": [true, 6, null], "fields": [["+0x00", "u16", "group_key", 0, "The group's key"], ["+0x02", "u32", "count", 0, "Equals the group's `event_count`"], ["+0x06", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "select_index", 0, "The event's `select_index`"], ["+0x04", "u32", "data_offset", 0, "Event start, at its `group_key`"], ["+0x08", "u32", "data_size", 0, "The whole event"]]}
+]}
+]}

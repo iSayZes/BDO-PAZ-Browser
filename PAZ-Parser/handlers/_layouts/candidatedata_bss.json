@@ -1,0 +1,9 @@
+{"clients": [[711, 1], [805, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "i32", "player_level", 0, "`PlayerLevel`: lowest character level"], ["+0x08", "i64", "money_condition", 0, "`MoneyCondition`: Silver the registration needs"], ["+0x10", "f32", "weapon_condition", 0, "`WeaponCondition`: AP plus DP with the main weapon"], ["+0x14", "f32", "awake_weapon_condition", 0, "`AwakeWeaponCondition`: AP plus DP with the awakening weapon"], ["+0x18", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the values end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "i32", "player_level", 0, ""], ["+0x04", "i64", "money_condition", 0, ""], ["+0x0C", "f32", "weapon_condition", 0, ""], ["+0x10", "f32", "awake_weapon_condition", 0, ""]]}
+]}
+]}

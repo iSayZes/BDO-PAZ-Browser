@@ -1,0 +1,7 @@
+{"clients": [[1450, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "link_count", 0, "Number of rows; `3705` on client 3474"], ["+0x08", "Link[link_count]", "links", 0, "See Link"], ["links+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 8 x link_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Link", "size": [false, 8, null], "fields": [["+0x00", "u32", "price_follow_item_key", 0, "The item whose price follows; unique per row on clients 1784 and 3474"], ["+0x04", "u32", "price_target_item_key", 0, "The item whose price it follows"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

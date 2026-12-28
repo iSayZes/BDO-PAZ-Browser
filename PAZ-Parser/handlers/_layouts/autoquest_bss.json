@@ -1,0 +1,13 @@
+{"clients": [[472, 1], [485, 2], [805, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "The PABR string table, here with no strings"], ["string_table+0x00", "u32", "string_table_start", 0, "File offset of `string_table`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 21, null], "fields": [["+0x00", "u16", "quest_chain_id", 0, "Main quest ID, `QuestGroup` in the sheet"], ["+0x02", "u16", "quest_id", 0, "Sub quest ID, `QuestID` in the sheet"], ["+0x04", "u8", "type", 0, "`Type` in the sheet, `0` to `2` (see Types)"], ["+0x05", "bytes[16]", "unknown_05", 0, "`0` on every row of every client"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 5, null], "fields": [["+0x00", "u16", "quest_chain_id", 0, ""], ["+0x02", "u16", "quest_id", 0, ""], ["+0x04", "u8", "type", 0, ""]]}
+]}
+]}

@@ -1,0 +1,11 @@
+{"clients": [[1579, 1], [1584, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows, `0` on every client"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "u32", "unknown_row_count", 0, "Number of `unknown_rows`, `0` on every client"], ["rows+0x04", "Unknown Row[unknown_row_count]", "unknown_rows", 0, "See Unknown Row"], ["unknown_rows+0x00", "u32", "reduce_tax_rate", 0, "`ReduceTaxRate`: tax the ruling guild gives up, in millionths. `0` on every client"], ["unknown_rows+0x04", "i64", "policy_possible_time", 0, "`PolicyPossibleTime`: seconds after the start of the Conquest War in which policies can be set, `0`"], ["unknown_rows+0x0C", "i64", "vote_possible_time_start", 0, "First number of `VotePossibleTime`: seconds after that start until voting opens, `0`"], ["unknown_rows+0x14", "i64", "vote_possible_time_end", 0, "Second number of `VotePossibleTime`: seconds before the next war when voting closes, `0`"], ["unknown_rows+0x1C", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u16", "territory_key", 0, "[`territoryinfo.bss`](territoryinfo_bss.md) key"], ["+0x02", "u32", "siege_territory_policy_point", 0, "Silver given up per policy point"]]},
+{"name": "Unknown Row", "size": [false, 20, null], "fields": [["+0x00", "u32", "unknown_00", 0, "Never seen with a value"], ["+0x04", "i64", "unknown_04", 0, "Never seen with a value"], ["+0x0C", "i64", "unknown_0c", 0, "Never seen with a value"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "`0` on every client"], ["+0x08", "Row[count]", "rows", 0, ""], ["rows+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "table_start", 0, ""], ["string_table+0x04", "u32", "zero", 0, ""]]}
+]}
+]}

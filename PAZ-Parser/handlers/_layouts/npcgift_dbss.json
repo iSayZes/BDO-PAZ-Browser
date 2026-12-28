@@ -1,0 +1,16 @@
+{"clients": [[1286, 1], [1346, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of NPC gift records (observed: 24)"], ["+0x04", "Gift Record[count]", "records", 0, "See Gift Record"]]},
+{"name": "Gift Record", "size": [true, 8, null], "fields": [["+0x00", "u32", "npc_id", 0, "NPC key"], ["+0x04", "u32", "gift_count", 0, "Number of gift rows"], ["+0x08", "Gift Row[gift_count]", "gifts", 0, "`gift_count` rows, 12 bytes each"]]},
+{"name": "Gift Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_id", 0, "Gift item ID; matches item LOC type 0 names"], ["+0x04", "u32", "intimacy_min", 0, "Lowest Amity gained by giving this item"], ["+0x08", "u32", "intimacy_max", 0, "Highest Amity gained. Equal to `intimacy_min` on every row, so each gift gives a fixed amount"]]},
+{"name": "`npcgiftoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of NPC gift records (observed: 24)"], ["+0x04", "Offset Record[count]", "records", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "npc_id", 0, "NPC key; matches the record's leading `npc_id`"], ["+0x04", "u32", "data_offset", 0, "Byte offset into `npcgift.dbss`; points 4 bytes past the record start"], ["+0x08", "u32", "data_size", 0, "Byte count after the leading `npc_id`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Gift Record", "size": [true, 6, null], "fields": [["+0x00", "u16", "npc_id", 0, ""], ["+0x02", "u32", "gift_count", 0, ""], ["+0x06", "Gift Row[gift_count]", "gifts", 0, ""]]},
+{"name": "Offset Record", "size": [false, 10, null], "fields": [["+0x00", "u16", "npc_id", 0, ""], ["+0x02", "u32", "data_offset", 0, ""], ["+0x06", "u32", "data_size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Gift Record", "size": [true, 4, null], "fields": [["+0x00", "u32", "gift_count", 0, ""], ["+0x04", "Gift Row[gift_count]", "gifts", 0, ""]]}
+]}
+]}

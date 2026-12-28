@@ -1,0 +1,14 @@
+{"clients": [[1346, 1], [1996, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 31, null], "fields": [["+0x00", "u16", "index", 0, "Row key: the form"], ["+0x02", "u16", "index_dup", 0, "Equal to `index` on every row; the offset index points here"], ["+0x04", "u8", "type", 0, "`gc::FormType`: `0` horse, `1` the enum count, where the sheet leaves it blank; see Form Types"], ["+0x05", "u32", "action_index", 0, "Action chart index of the look; `0` on 48 rows (client 3482)"], ["+0x09", "u16", "tier", 0, "Horse tier `1` to `9`; `0` on 72 rows (client 3482)"], ["+0x0B", "str16", "icon_1", 0, "Stable icon under `ui_texture/` (`New_UI_Common_forLua\\Window\\Stable\\Horse_01.dds`); empty on form `9`"], ["icon_1+0x00", "str16", "icon_2", 0, "Second icon: `UI_Main_Mercenary_Icon_Horse.dds` on 295 rows, the goat icon on form `33`, empty on form `9` (client 3482)"], ["icon_2+0x00", "u32", "character_key_count", 0, "Number of `character_keys`; `0` on 295 of 297 rows (client 3482)"], ["icon_2+0x04", "u32[character_key_count]", "character_keys", 0, "`characterstatic.dbss` characters that can take this form"]]},
+{"name": "`formoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `form.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "index", 0, "Key of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Row start + 2, at `index_dup`"], ["+0x06", "u32", "data_size", 0, "The row less its leading `index`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 31, null], "fields": [["+0x00", "u16", "index", 0, ""], ["+0x02", "u16", "index_dup", 0, ""], ["+0x04", "u8", "type", 0, ""], ["+0x05", "u32", "action_index", 0, ""], ["+0x09", "u16", "tier", 0, ""], ["+0x0B", "str16", "icon_1", 0, ""], ["icon_1+0x00", "str16", "icon_2", 0, ""], ["icon_2+0x00", "u32", "character_key_count", 0, ""], ["icon_2+0x04", "u16[character_key_count]", "character_keys", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 27, null], "fields": [["+0x00", "u16", "index", 0, "Row key: the form"], ["+0x02", "u16", "index_dup", 0, "Equal to `index` on every row"], ["+0x04", "u8", "type", 0, "`0` horse, `1` the enum count"], ["+0x05", "u32", "action_index", 0, "Action chart index of the look"], ["+0x09", "u16", "tier", 0, "Horse tier"], ["+0x0B", "str16", "icon_1", 0, "Stable icon"], ["icon_1+0x00", "str16", "icon_2", 0, "Second icon"]]}
+]}
+]}

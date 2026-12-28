@@ -1,0 +1,11 @@
+{"clients": [[435, 1], [805, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 17, null], "fields": [["+0x00", "u32", "once_condition", 1, "Index into `strings`: the event the row waits for (`WhenShow(2);AcceptQuest(1021,1)`); never empty"], ["+0x04", "u32", "constant_condition", 1, "Index into `strings`: a condition that must also hold (`getLevel()>99;`); empty on 1,297 rows of client 3482"], ["+0x08", "u32", "execute", 1, "Index into `strings`: the script run when both hold (`AppearBlackSprit(8000,56)`); never empty"], ["+0x0C", "u8", "repeat", 0, "`0` or `1`"], ["+0x0D", "u32", "delete_condition", 1, "Index into `strings`: the condition that retires the row (`ClearQuest(8000,55);`)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 scripts; one empty string serves every empty `constant_condition`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 33, null], "fields": [["+0x00", "str16", "once_condition", 0, "As in Layout 2, as text"], ["once_condition+0x00", "str16", "constant_condition", 0, "As in Layout 2, as text; count `0` when empty"], ["constant_condition+0x00", "str16", "execute", 0, "As in Layout 2, as text"], ["execute+0x00", "u8", "repeat", 0, "As in Layout 2"], ["execute+0x01", "str16", "delete_condition", 0, "As in Layout 2, as text"]]}
+]}
+]}

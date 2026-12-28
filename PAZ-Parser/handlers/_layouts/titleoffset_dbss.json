@@ -1,0 +1,6 @@
+{"clients": [[1230, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of offset records; `3,048` in the pre-2026-09-27 fixture, `3,172` in the 2026-09-27 client"], ["+0x04", "Offset Record[count]", "records", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "title_id", 0, "Unique title identifier"], ["+0x04", "u32", "offset", 0, "Byte offset into `title.dbss`"], ["+0x08", "u32", "size", 0, "Byte count of the record block in `title.dbss`"]]}
+]}
+]}

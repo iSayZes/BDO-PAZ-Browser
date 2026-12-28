@@ -1,0 +1,7 @@
+{"clients": [[1506, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "record_count", 0, "Number of rows"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "String Table", "string_table", 0, "Empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [true, 6, null], "fields": [["+0x00", "u16", "instance_field_type", 0, "Row key, `0` up, one row per type in key order"], ["+0x02", "u32", "ranking_count", 0, "Number of rankings"], ["+0x06", "u32[ranking_count]", "ranking_idxs", 0, "`ranking_idx` keys of `instancefieldrankingmanage.bss`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

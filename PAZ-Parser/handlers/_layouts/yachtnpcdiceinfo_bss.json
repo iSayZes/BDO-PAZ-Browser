@@ -1,0 +1,10 @@
+{"clients": [[1790, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows"], ["+0x08", "Row[count]", "rows", 0, "Variable-size rows, back to back; see Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 26, null], "fields": [["+0x00", "u32", "npc_dice_info_key", 0, "Unique row key"], ["+0x04", "u32", "npc_key", 0, "Character key of the NPC, LOC type 6 `str_id1`"], ["+0x08", "u32", "dice_preset_key", 0, "A key of `yachtdicepreset.dbss` (keys 1 to 31 on client 3474)"], ["+0x0C", "u64", "hand_rank_count", 0, "Number of hand ranks"], ["+0x14", "u32[hand_rank_count]", "hand_rank_keys", 0, "Keys of `yachthandrank.bss` (15 hand ranks on client 3474); ascending on every row (client 3474)"], ["hand_rank_keys+0x00", "u32", "knowledge_key", 0, "The NPC's knowledge entry, LOC type 34 `str_id1`"], ["hand_rank_keys+0x04", "u8", "deck_limit", 0, "`150` on every row (client 3474)"], ["hand_rank_keys+0x05", "u8", "roll_count_max", 0, "Rolls per turn; `3` or `4` (client 3474)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on client 3474"], ["+0x04", "pstr[string_count]", "strings", 0, "No row reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 24, null], "fields": [["+0x00", "u32", "npc_dice_info_key", 0, ""], ["+0x04", "u16", "npc_key", 0, ""], ["+0x06", "u32", "dice_preset_key", 0, ""], ["+0x0A", "u64", "hand_rank_count", 0, ""], ["+0x12", "u32[hand_rank_count]", "hand_rank_keys", 0, ""], ["hand_rank_keys+0x00", "u32", "knowledge_key", 0, ""], ["hand_rank_keys+0x04", "u8", "deck_limit", 0, ""], ["hand_rank_keys+0x05", "u8", "roll_count_max", 0, ""]]}
+]}
+]}

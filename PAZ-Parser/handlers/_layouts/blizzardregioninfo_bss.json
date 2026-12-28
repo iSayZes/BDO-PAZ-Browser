@@ -1,0 +1,7 @@
+{"clients": [[1862, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "record_count", 0, "Observed `21`"], ["+0x08", "Row[record_count]", "records", 0, "See Row; byte-packed"], ["records+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 26 × count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 26, null], "fields": [["+0x00", "u32", "key", 0, "Unique, ascending, with gaps (`1`, `2`, `6` to `24`)"], ["+0x04", "u16", "region_key", 0, "`regioninfo.bss` region key; LOC type 17 names it. Every row resolves"], ["+0x06", "u32", "effect_spawn_percent_min", 0, "Lowest chance that the blizzard effect spawns, 1,000,000 = 100%; `50000` to `500000`"], ["+0x0A", "u32", "effect_spawn_percent_max", 0, "Highest chance, same scale; `120000` to `800000`, always above the minimum"], ["+0x0E", "f32", "wind_x", 0, "Wind vector, X; `1.0`, `2.0` or `3.0`"], ["+0x12", "f32", "wind_y", 0, "Wind vector, Y; `0.0` on every row"], ["+0x16", "f32", "wind_z", 0, "Wind vector, Z; `0.0` on every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

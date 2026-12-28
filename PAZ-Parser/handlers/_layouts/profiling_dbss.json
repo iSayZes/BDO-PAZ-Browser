@@ -1,0 +1,12 @@
+{"clients": [[1267, 1], [1280, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of keys; `27` on client 3482"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 10, null], "fields": [["+0x00", "u16", "profiling_key", 0, "Row key: `1` to `23`, `51`, `52`, `101`, `102`, `151`, `152` and `300` on client 3482"], ["+0x02", "u32", "info_count", 0, "`1` to `6`"], ["+0x06", "Info[info_count]", "infos", 0, "See Info"], ["infos+0x00", "u32", "unknown_infos_00", 0, "`0` on every row of clients 1784 and 3482"]]},
+{"name": "Info", "size": [true, 16, null], "fields": [["+0x00", "str16", "profile_message_kr", 0, "Korean message with `\\n` line breaks"], ["profile_message_kr+0x00", "str16", "execute", 0, "Reward script (`pushitem(34023,0,1);`, `PushItem(36014,0,1);`); empty on 72 of 75 infos"]]},
+{"name": "`profilingoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `profiling.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "profiling_key", 0, "Key of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Absolute offset of the row in `profiling.dbss`"], ["+0x06", "u32", "data_size", 0, "Row size in bytes, `unknown_infos_00` included"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 6, null], "fields": [["+0x00", "u16", "profiling_key", 0, ""], ["+0x02", "u32", "info_count", 0, ""], ["+0x06", "Info[info_count]", "infos", 0, ""]]}
+]}
+]}

@@ -1,0 +1,11 @@
+{"clients": [[1346, 1], [3464, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 24, null], "fields": [["+0x00", "u32", "ability_index", 0, "The row key, from `1`; LOC type 33 `str_id1`"], ["+0x04", "u32", "ability_index_dup", 0, "Equal to `ability_index` on every row; the offset index points here"], ["+0x08", "u32", "buff_id", 0, "The `buff.dbss` buff the effect applies"], ["+0x0C", "str16", "description_kr", 0, "Korean effect text with `<PAColor>` tags"], ["description_kr+0x00", "u32", "unknown_description_kr_00", 0, "`0` on every row of clients 1784 and 3482; see Open Questions"]]},
+{"name": "`skillawakeningabilityoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the main file's `count`"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "ability_index", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Row start + 4, at `ability_index_dup`"], ["+0x08", "u32", "data_size", 0, "The row less its leading `ability_index`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 22, null], "fields": [["+0x00", "u32", "ability_index", 0, "The row key"], ["+0x04", "u32", "ability_index_dup", 0, "Equal to `ability_index` on every row"], ["+0x08", "u16", "buff_id", 0, "The `buff.dbss` buff the effect applies"], ["+0x0A", "str16", "description_kr", 0, "Korean effect text"], ["description_kr+0x00", "u32", "unknown_description_kr_00", 0, "`0` on every row of client 1784"]]}
+]}
+]}

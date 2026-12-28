@@ -1,0 +1,7 @@
+{"clients": [[2863, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "u32", "unknown_rows_00", 0, "`1` on clients 3002 and 3474"], ["rows+0x04", "u32", "unknown_rows_04", 0, "`1` on clients 3002 and 3474"], ["rows+0x08", "u32", "unknown_rows_08", 0, "`1` on clients 3002 and 3474"], ["rows+0x0C", "u32[6]", "rank_tiers", 0, "Last rank of each reward tier: `1`, `2`, `3`, `30`, `100`, `300` on clients 3002 and 3474"], ["rows+0x24", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 33, null], "fields": [["+0x00", "u32", "fish_item_key", 0, "The fish (`8330` Tilefish, `821017` Mantis Shrimp); unique"], ["+0x04", "u8", "grade", 0, "Grade of the fish: `2`, `3` or `4`; equals the fish item's grade on 173 of 173 rows (client 3474)"], ["+0x05", "u32[6]", "rank_reward_item_keys", 0, "Reward item per rank tier, in `rank_tiers` order"], ["+0x1D", "u32", "title_item_key", 0, "The `[Title] The Biggest <fish>` item; unique per row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 3002 and 3474"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

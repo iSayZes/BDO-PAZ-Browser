@@ -1,0 +1,6 @@
+{"clients": [[2171, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 13, null], "fields": [["+0x00", "u32", "item_key", 0, "Item enchant key, `enchant_level << 24 \\| item_id`; unique"], ["+0x04", "u32", "skill_key", 0, "Skill granted, `skill_no << 16 \\| level` as in [`skill.dbss`](../dbss/skill_dbss.md); level `1` on every row of client 3474"], ["+0x08", "u32", "item_key_dup", 0, "Equals `item_key` on every row of clients 2519 and 3474"], ["+0x0C", "u8", "unknown_0c", 0, "`0` on every row of clients 2519 and 3474"]]}
+]}
+]}

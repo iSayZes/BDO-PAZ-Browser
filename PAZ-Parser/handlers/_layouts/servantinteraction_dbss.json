@@ -1,0 +1,15 @@
+{"clients": [[1346, 1], [3464, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "311 on client 3474"], ["+0x04", "Record[count]", "records", 0, "Back to back, variable size, up to EOF"]]},
+{"name": "Record", "size": [true, 24, null], "fields": [["+0x00", "u32", "character_id", 0, "Servant character, as in `servant.bss`"], ["+0x04", "u32", "character_id_dup", 0, "Equals `character_id` on every record"], ["+0x08", "u64", "cool_time", 0, "Milliseconds ([Notes](#notes)); 1,200,000 (20 minutes) on every record (client 3474)"], ["+0x10", "u64", "buff_count", 0, "3 on every record (client 3474)"], ["+0x18", "u32[buff_count]", "buff_keys", 0, "`servantbuff.dbss` keys; 1, 2, 3 on every record (client 3474)"]]},
+{"name": "`servantinteractionoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the main file's count"], ["+0x04", "Offset Row[count]", "entries", 0, "`count` entries of 12 bytes; not in file order"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_id", 0, "The record's `character_id`"], ["+0x04", "u32", "offset", 0, "Where the record's `character_id_dup` starts, 4 bytes into the record"], ["+0x08", "u32", "size", 0, "Record size minus 4"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Record", "size": [true, 20, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u16", "character_id_dup", 0, ""], ["+0x04", "u64", "cool_time", 0, ""], ["+0x0C", "u64", "buff_count", 0, ""], ["+0x14", "u32[buff_count]", "buff_keys", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [true, 20, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u16", "character_id_dup", 0, ""], ["+0x04", "u64", "cool_time", 0, ""], ["+0x0C", "u64", "buff_count", 0, ""], ["+0x14", "u16[buff_count]", "buff_keys", 0, ""]]}
+]}
+]}

@@ -1,0 +1,6 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "row_count", 0, "21 on client 3464"], ["+0x08", "Level Row[row_count]", "rows", 0, "`row_count` rows of 15 bytes, level 0 first"], ["EOF-0x0C", "u32", "string_count", 0, "`0`: the empty PABR string table"], ["EOF-0x08", "u32", "end_of_data", 0, "Byte offset right after the last row (`0x143` on client 3464)"], ["EOF-0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Level Row", "size": [false, 15, null], "fields": [["+0x00", "u8", "is_integrity", 0, "`0` on the level 0 row, `1` on every other row; see Field Names"], ["+0x01", "u32", "node_exp_type", 0, "`0` on every row (client 3474); see Field Names"], ["+0x05", "i16", "level", 0, "Node level; equals the row index"], ["+0x07", "i64", "exp", 0, "EXP to go from `level` to `level + 1` (Notes)"]]}
+]}
+]}

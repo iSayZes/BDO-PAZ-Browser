@@ -1,0 +1,6 @@
+{"clients": [[1261, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Row[4]", "rows", 0, "See Row; the row index is the main pet's tier, from 0"], ["+0x40", "u32[4]", "gosphy_add_rate", 0, "Added by a Wizard Gosphy as the other pet, one rate per main pet tier, from 0"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "add_rate_tier_0", 0, "Added by an other pet of tier `0` (Tier 1)"], ["+0x04", "u32", "add_rate_tier_1", 0, "Added by an other pet of tier `1` (Tier 2)"], ["+0x08", "u32", "add_rate_tier_2", 0, "Added by an other pet of tier `2` (Tier 3)"], ["+0x0C", "u32", "add_rate_tier_3", 0, "Added by an other pet of tier `3` (Tier 4)"]]}
+]}
+]}

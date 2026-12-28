@@ -1,0 +1,27 @@
+{"clients": [[1036, 1], [1081, 3], [1261, 2], [1276, 3], [1286, 2], [1346, 3], [1980, 4], [3212, 5], [3229, 6]], "layouts": [
+{"number": 6, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "count", 0, "Number of records, 7 on client 3474"], ["+0x08", "Record[count]", "records", 0, "One per feed key"], ["records+0x00", "String Table", "string_table", 0, "The PABR string table, here with no strings"], ["string_table+0x00", "u32", "end_of_records", 0, "File offset of `string_table`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Record", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "2 under keys 1 and 2, 1 under keys 3 to 7 (client 3474)"], ["+0x04", "Entry[entry_count]", "entries", 0, "See Entry"]]},
+{"name": "Entry", "size": [false, 11, null], "fields": [["+0x00", "u16", "fairy_feed_key", 0, "`FairyFeedKey`, the same for every entry of a record"], ["+0x02", "u8", "enchant_level", 0, "`EnchantValue`, enhancement level of the fed item (19 TET, 20 PEN). `0` under keys 3 to 7"], ["+0x03", "u32", "start_stack", 0, "First fail stack the entry applies at, see Stack Range"], ["+0x07", "u32", "end_stack", 0, "One past the last fail stack, see Stack Range"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 5, "structures": [
+{"name": "`fairyfeedenchantfailcount.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records"], ["+0x04", "Record[count]", "records", 0, "One per feed key"]]},
+{"name": "Entry", "size": [false, 23, null], "fields": [["+0x00", "u16", "fairy_feed_key", 0, ""], ["+0x02", "u8", "enchant_level", 0, ""], ["+0x03", "u32", "feed_value", 0, "`FeedValue`: the fail stacks an item of that level gives"], ["+0x07", "i64", "equip_exp", 0, "`EquipExp`"], ["+0x0F", "u32", "start_stack", 0, "First fail stack the entry applies at, see Stack Range"], ["+0x13", "u32", "end_stack", 0, "One past the last fail stack, see Stack Range"]]},
+{"name": "`fairyfeedenchantfailcountoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "key_count", 0, "Number of feed keys"], ["+0x04", "Offset Record[key_count]", "records", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [true, 6, null], "fields": [["+0x00", "u16", "fairy_feed_key", 0, ""], ["+0x02", "u32", "row_count", 0, "Number of entries of the key"], ["+0x06", "Offset Row[row_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "enchant_level", 0, ""], ["+0x01", "u32", "offset", 0, "Where the entry starts"], ["+0x05", "u32", "size", 0, "Size of the entry"]]}
+]},
+{"number": 4, "structures": [
+{"name": "Entry", "size": [false, 19, null], "fields": [["+0x00", "u16", "fairy_feed_key", 0, ""], ["+0x02", "u8", "enchant_level", 0, ""], ["+0x03", "u32", "feed_value", 0, "`FeedValue`: the fail stacks an item of that level gives"], ["+0x07", "i64", "equip_exp", 0, "`EquipExp`"], ["+0x0F", "u32", "start_stack", 0, "First fail stack the entry applies at, see Stack Range"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Entry", "size": [false, 15, null], "fields": [["+0x00", "u16", "fairy_feed_key", 0, ""], ["+0x02", "u8", "enchant_level", 0, ""], ["+0x03", "u32", "feed_value", 0, "`FeedValue`: the fail stacks an item of that level gives"], ["+0x07", "i64", "equip_exp", 0, "`EquipExp`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "`fairyfeedenchantfailcount.dbss`", "size": null, "fields": [["+0x00", "Entry[..end]", "entries", 0, "See Entry"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Entry", "size": [false, 7, null], "fields": [["+0x00", "u16", "fairy_feed_key", 0, ""], ["+0x02", "u8", "enchant_level", 0, ""], ["+0x03", "u32", "feed_value", 0, "`FeedValue`: the fail stacks an item of that level gives"]]}
+]}
+]}

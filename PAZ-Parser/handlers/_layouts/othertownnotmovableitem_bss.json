@@ -1,0 +1,6 @@
+{"clients": [[2207, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of entries"], ["+0x04", "Entry[count]", "entries", 0, "`count` entries of 4 bytes, ending at EOF"]]},
+{"name": "Entry", "size": [false, 4, null], "fields": [["+0x00", "u32", "item_id", 0, "Item, as in `itemenchant.dbss`; LOC type 0"]]}
+]}
+]}

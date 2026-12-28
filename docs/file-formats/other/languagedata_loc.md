@@ -675,6 +675,14 @@ Group `26` (`"Dim Magic"`) has rows at both `2` and `6`.
 
   For another language, replace the ru as well.
 
+- No key appears twice in the English file of client 1784 (889,118 records), and
+  its records follow no order.
+- The game reads a repacked file. In the English file of client 1784 I renamed
+  item 502 and character 20044 and added a type 0 name for item 590063, which
+  had none, as the last record. The running game returned all three names.
+- The app writes the stream with zlib level 3. That file is 23.8 MB, the
+  official one 27.6 MB.
+
 ## Open Questions
 
 ### Type 26 key

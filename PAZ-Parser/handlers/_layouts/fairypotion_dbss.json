@@ -1,0 +1,8 @@
+{"clients": [[1261, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of lists"], ["+0x04", "Potion List[count]", "lists", 0, "See Potion List"]]},
+{"name": "Potion List", "size": [true, 5, null], "fields": [["+0x00", "u32", "item_count", 0, "Number of item IDs that follow"], ["+0x04", "u32[item_count]", "item_ids", 0, "Items the fairy may use for this type"], ["item_ids+0x00", "u8", "potion_type", 0, "List key, see Potion Types"]]},
+{"name": "`fairypotionoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `fairypotion.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "potion_type", 0, "List key"], ["+0x02", "u32", "data_offset", 0, "Absolute offset of the list's `item_count`"], ["+0x06", "u32", "data_size", 0, "Whole list, trailing `potion_type` byte included"]]}
+]}
+]}

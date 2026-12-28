@@ -1,0 +1,13 @@
+{"clients": [[1256, 1], [1276, 2], [1426, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "row_count", 0, "`6` on client 3464"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "The string table is empty"], ["string_table+0x00", "u32", "table_start", 0, "Where the rows end"], ["string_table+0x04", "u32", "zero", 0, ""]]},
+{"name": "Row", "size": [true, 32, null], "fields": [["+0x00", "u32", "key", 0, "`BossSpawnKey`; `8, 5, 4, 3, 2, 1` in file order on client 3464"], ["+0x04", "u32", "boss_spawn_cost", 0, "Summon scroll pieces: the window prints it after `getCurrentCost()` as `LUA_GUILD_BOSSSUMON_QUESTCOMPLETECOUNT`"], ["+0x08", "u32", "boss_spawn_kill_count", 0, "`1`, on some clients `2` (every key on clients 2122 and 2513, key 4 on 1430)"], ["+0x0C", "f32[3]", "position", 0, "World position; the second value is the height"], ["+0x18", "u32", "range", 0, "`ToClient_bossSpawnRange`. `500` (keys 5, 8) or `2000` on client 3464"], ["+0x1C", "u32", "boss_spawn_authority_count", 0, "Number of flags, one per guild member grade: `8` on clients 1426 to 2107, `9` on 2122 and 2130, `11` from 2134 on"], ["+0x20", "u8[boss_spawn_authority_count]", "boss_spawn_authority", 0, "`1` when member grade `N` (the flag's position) may summon the boss. See Grades"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 29, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "u32", "boss_spawn_cost", 0, ""], ["+0x08", "u32", "boss_spawn_kill_count", 0, ""], ["+0x0C", "u8", "boss_max_spawn_count", 0, "`3` on keys 1 to 3 and `1` on key 4 (client 1276). See Field Names"], ["+0x0D", "f32[3]", "position", 0, ""], ["+0x19", "u32", "range", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 13, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "u32", "boss_spawn_cost", 0, ""], ["+0x08", "u32", "boss_spawn_kill_count", 0, ""], ["+0x0C", "u8", "boss_max_spawn_count", 0, "`0`"]]}
+]}
+]}

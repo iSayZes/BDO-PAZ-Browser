@@ -1,0 +1,7 @@
+{"clients": [[1210, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of entries; observed 12"], ["+0x08", "Entry[count]", "entries", 0, "See Entry"], ["entries+0x00", "String Table", "string_table", 0, "The PABR string table, here with no strings"], ["string_table+0x00", "u32", "end_of_entries", 0, "Byte offset immediately after entries; observed `0x14`"], ["string_table+0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "Entry", "size": [false, 1, null], "fields": [["+0x00", "u8", "zodiac_id", 0, "The 1-based ID into `zodiacsign.dbss`; observed 1-12"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always 0"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

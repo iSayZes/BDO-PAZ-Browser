@@ -1,0 +1,8 @@
+{"clients": [[1267, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "loyalism_type", 0, "`0` restores condition points, `1` cures a sick sailor; see Loyalism Type"], ["+0x01", "u32", "item_id", 0, "The item used; row key"], ["+0x05", "u32", "recovery_value", 0, "Type `0`: condition points. Type `1`: rate on the 1,000,000 = 100% scale"]]},
+{"name": "`employeeloyalismitemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of offset rows; equals the main file count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_id", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute byte offset in `employeeloyalismitem.dbss` of the row's first byte (`loyalism_type`)"], ["+0x08", "u32", "data_size", 0, "Always 9"]]}
+]}
+]}

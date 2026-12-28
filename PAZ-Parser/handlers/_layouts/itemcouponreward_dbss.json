@@ -1,0 +1,12 @@
+{"clients": [[1256, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Reward Block[4]", "blocks", 0, "One per `coupon_type`, in the order of its values"]]},
+{"name": "Reward Block", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "`0` in every block of each client"], ["+0x04", "Reward Row[row_count]", "rows", 0, "See Reward Row"]]},
+{"name": "Reward Row", "size": [false, 11, null], "fields": [["+0x00", "u32", "key", 0, "Item key of the sold item"], ["+0x04", "u16", "coupon_drop_item_key", 0, "[`itemmaingroup.bss`](../bss/itemmaingroup_bss.md) group"], ["+0x06", "u8", "coupon_type", 0, "See Field Names"], ["+0x07", "u32", "reward_rate", 0, "In parts per million, `1,000,000` at most"]]},
+{"name": "`itemcouponrewardoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "block_count", 0, "`4`"], ["+0x04", "Index Block[block_count]", "blocks", 0, "One per `coupon_type`"]]},
+{"name": "Index Block", "size": [false, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "`0` in every block"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "block_count", 0, "`4`"], ["+0x04", "Reward Block[block_count]", "blocks", 0, "One per `coupon_type`"]]}
+]}
+]}

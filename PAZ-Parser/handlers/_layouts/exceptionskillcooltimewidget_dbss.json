@@ -1,0 +1,8 @@
+{"clients": [[1292, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Number of rows"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "u32", "string_count", 0, "`0`: the empty PABR string table"], ["rows+0x04", "u32", "table_start", 0, "End of the rows (`8 + 20 * count`)"], ["rows+0x08", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 20, null], "fields": [["+0x00", "u32", "skill_key_from", 0, "`SkillNoFrom << 16 \\| 1`: the skill whose slot is replaced; unique"], ["+0x04", "u64", "class_mask", 0, "Bit `n` set for class type `n` of the `ClassType` list"], ["+0x0C", "u32", "skill_key_to", 0, "`SkillNoTo << 16 \\| 1`: the skill shown in the slot"], ["+0x10", "u32", "skill_learn_check_key", 0, "`SkillLearnCheckNo << 16 \\| 1`"]]},
+{"name": "`exceptionskillcooltimewidgetoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the main file's `count`"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "skill_key_from", 0, "Key of the row it points at"], ["+0x04", "u32", "offset", 0, "Start of that row in the main file, at its `skill_key_from`"], ["+0x08", "u32", "size", 0, "`20`, the whole row"]]}
+]}
+]}

@@ -1,0 +1,6 @@
+{"clients": [[3444, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 21, null], "fields": [["+0x00", "u8", "content_type", 0, "Row key, `0` to `3` in file order (client 3482)"], ["+0x01", "str8", "title", 0, "`RESOURCE` sheet key (`PANEL_MORNINGLAND_PART1`, `PANEL_ROSEWAR_TITLE`)"], ["title+0x00", "str8", "icon_texture", 0, "Texture key (`Combine_TitleIcon_RoseWar`)"], ["icon_texture+0x00", "u32", "contents_group_count", 0, "Number of contents groups, `1` on every row"], ["icon_texture+0x04", "u32[contents_group_count]", "contents_group_hashes", 0, "Contents group keys as the client's string hash of their decimal text, as in `characterstatic.dbss`"]]}
+]}
+]}

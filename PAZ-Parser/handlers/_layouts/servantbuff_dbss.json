@@ -1,0 +1,12 @@
+{"clients": [[1346, 1], [3464, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "4 on client 3474"], ["+0x04", "Record[count]", "records", 0, "Back to back, variable size, up to EOF"]]},
+{"name": "Record", "size": [true, 42, null], "fields": [["+0x00", "u32", "key", 0, "4 down to 1 on client 3474"], ["+0x04", "u32", "key_dup", 0, "Equals `key` on every record"], ["+0x08", "str16", "condition", 0, "Empty except `checkClass(16)` (Tamer) on key 4"], ["condition+0x00", "str8", "action_name", 0, "`VEHICLE_INTERACTION_HORSE_1` to `_4`"], ["action_name+0x00", "u32", "action_hash", 0, "Hash of `action_name` ([Action Hashes](#action-hashes))"], ["action_name+0x04", "str8", "servant_action_name", 0, "`HORSE_INTERACTION_1` to `_3`; key 4 uses `_3`"], ["servant_action_name+0x00", "u32", "servant_action_hash", 0, "Hash of `servant_action_name`; equal on keys 3 and 4"], ["servant_action_name+0x04", "u16", "skill_no", 0, "`skill.dbss` skill number: 220, 221, 222, 15526"]]},
+{"name": "`servantbuffoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the main file's count"], ["+0x04", "Offset Row[count]", "entries", 0, "`count` entries of 12 bytes"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "The record's `key`"], ["+0x04", "u32", "offset", 0, "Where the record's `key_dup` starts, 4 bytes into the record"], ["+0x08", "u32", "size", 0, "Record size minus 4"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [true, 38, null], "fields": [["+0x00", "u16", "key", 0, ""], ["+0x02", "u16", "key_dup", 0, ""], ["+0x04", "str16", "condition", 0, "Empty on every record"], ["condition+0x00", "str8", "action_name", 0, ""], ["action_name+0x00", "u32", "action_hash", 0, ""], ["action_name+0x04", "str8", "servant_action_name", 0, ""], ["servant_action_name+0x00", "u32", "servant_action_hash", 0, ""], ["servant_action_name+0x04", "u16", "skill_no", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "key", 0, ""], ["+0x02", "u32", "offset", 0, "Where the record's `key_dup` starts, 2 bytes into the record"], ["+0x06", "u32", "size", 0, "Record size minus 2"]]}
+]}
+]}

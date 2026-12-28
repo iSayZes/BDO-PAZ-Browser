@@ -298,6 +298,8 @@ class PreviewMixin(ApiState):
             "parsed_label": parsed_label,
             # A parsed text format's source (`.ai`): a Text tab after Parsed.
             "text_html": text_html,
+            # A table whose layout is known: an Edit tab at the end.
+            "can_edit": self._can_edit(internal_path),
             # For the page bar: "Rows 1-500 of N", and the byte range of a hex page.
             "record_count": record_count,
             "byte_count": len(data),

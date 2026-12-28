@@ -1,0 +1,6 @@
+{"clients": [[2224, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 14, null], "fields": [["+0x00", "u8", "element_type", 0, "Row key, see [Element Types](#element-types)"], ["+0x01", "u32", "ap_per_orb", 0, "AP per activated Light Orb; `50` on every row (client 3474)"], ["+0x05", "u32", "dp_per_orb", 0, "DP per activated Light Orb; `100` on every row (client 3474)"], ["+0x09", "u32", "stat_points_per_orb", 0, "Additional Stats per activated Light Orb; `3` on every row (client 3474)"], ["+0x0d", "u8", "element_type_dup", 0, "Equals `element_type` on every row"]]}
+]}
+]}

@@ -1,0 +1,7 @@
+{"clients": [[1333, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of items"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 9, null], "fields": [["+0x00", "u32", "item_key", 0, "The furniture item (LOC type 0 name); unique per row"], ["+0x04", "u32", "item_key_dup", 0, "Equal to `item_key` on every row (clients 1784 and 3482)"], ["+0x08", "u8", "installation_type", 0, "`CppEnums.InstallationType` of the placed object; see Installation Types"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

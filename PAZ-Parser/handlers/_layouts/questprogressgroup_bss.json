@@ -1,0 +1,8 @@
+{"clients": [[2107, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of groups"], ["+0x08", "Group[count]", "groups", 0, "Variable-size groups, back to back; see Group"], ["groups+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`, where the groups end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Group", "size": [true, 8, null], "fields": [["+0x00", "u32", "group_key", 0, "Unique"], ["+0x04", "u32", "quest_count", 0, "Number of entries"], ["+0x08", "Entry[quest_count]", "entries", 0, "One quest chain each; see Entry"]]},
+{"name": "Entry", "size": [false, 10, null], "fields": [["+0x00", "u32", "group_key", 0, "Equal to the enclosing Group's `group_key` in every entry"], ["+0x04", "u16", "quest_chain_id", 0, "LOC type 18 `str_id1`; no chain is in two entries"], ["+0x06", "u16", "quest_id", 0, "LOC type 18 `str_id2`; `1` except for chain 5901 (`101`)"], ["+0x08", "u16", "final_quest_id", 0, "A quest of the same chain, the one that finishes it; see Final Quests"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on client 3474"], ["+0x04", "pstr[string_count]", "strings", 0, "No entry reads a string"]]}
+]}
+]}

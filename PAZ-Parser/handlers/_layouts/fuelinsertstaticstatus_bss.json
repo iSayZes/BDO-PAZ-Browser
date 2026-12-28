@@ -1,0 +1,8 @@
+{"clients": [[1565, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `0` up to client 1804, `1` from client 1818"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 6, null], "fields": [["+0x00", "u32", "fuel_count", 0, "`1`"], ["+0x04", "Fuel[fuel_count]", "fuels", 0, "See Fuel"], ["fuels+0x00", "u16", "character_key", 0, "`CharacterKey`: `31089` ([Guild] Blackstone Drill), LOC type 6 names it"]]},
+{"name": "Fuel", "size": [false, 12, null], "fields": [["+0x00", "u32", "fuel_key", 0, "`FuelKey`, the fuel item: `8165`"], ["+0x04", "i64", "vary_count", 0, "`VaryCount`: `20`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

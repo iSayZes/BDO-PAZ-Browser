@@ -1,0 +1,11 @@
+{"clients": [[1927, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "result_count", 0, "Number of Result rows"], ["+0x04", "Result[result_count]", "results", 0, "See Result"], ["results+0x00", "u32", "leader_skill_count", 0, "Number of Leader Skill rows; equals `result_count` on client 3474"], ["results+0x04", "Leader Skill[leader_skill_count]", "leader_skills", 0, "See Leader Skill"]]},
+{"name": "Result", "size": [false, 16, null], "fields": [["+0x00", "u32", "pet_id", 0, "Map key: the Tier 4 pet (`tier` `3` in [`pet.dbss`](../dbss/pet_dbss.md))"], ["+0x04", "u32", "pet_id_dup", 0, "Equals `pet_id` on every row"], ["+0x08", "u32", "result_pet_id", 0, "The Tier 5 pet the training gives (`tier` `4` in `pet.dbss`)"], ["+0x0C", "u32", "leader_base_skill_id", 0, "Talent of the trained pet as the alpha: a Section 2 `equip_skill_id` of [`petequipskill.bss`](petequipskill_bss.md)"]]},
+{"name": "Leader Skill", "size": [false, 8, null], "fields": [["+0x00", "u32", "pet_id", 0, "Map key: a Tier 5 pet, the `result_pet_id` of one Result row"], ["+0x04", "u32", "leader_base_skill_id", 0, "Equals `leader_base_skill_id` of that Result row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Result", "size": [false, 10, null], "fields": [["+0x00", "u16", "pet_id", 0, ""], ["+0x02", "u16", "pet_id_dup", 0, ""], ["+0x04", "u16", "result_pet_id", 0, ""], ["+0x06", "u32", "leader_base_skill_id", 0, ""]]},
+{"name": "Leader Skill", "size": [false, 6, null], "fields": [["+0x00", "u16", "pet_id", 0, ""], ["+0x02", "u32", "leader_base_skill_id", 0, ""]]}
+]}
+]}

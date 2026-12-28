@@ -2289,7 +2289,7 @@ below), so handler code may import only what every exe bundles.
 |------|-------|
 | `CORE_MODULES` | `bdo_models`, `bdo_preview`, `record_fields`, `table_sort`, `ui_text` |
 | `STDLIB_MODULES` | the standard library modules handlers use today (`struct`, `dataclasses`, `re`, ...) |
-| `CORE_CALLED_COMMON` | the `_common` modules the core imports: `data_deps`, `html`, `loc`, `lookup_builders`, `lookup_index`, `pa_text`, `table_view` |
+| `CORE_CALLED_COMMON` | the `_common` modules the core imports: `data_deps`, `html`, `layout`, `loc`, `lookup_builders`, `lookup_index`, `pa_text`, `table_view` |
 
 `tests/test_handler_imports.py` fails when handler code (anything under
 `handlers/` but `test_*.py`) imports a module outside the first two lists, or
@@ -2324,6 +2324,18 @@ to it alone leaves the version as it was.
 `browser.py --handler-version <file or key>` and the `handler_version` field of
 `browser.py --records --json`, next to `client_version`. From source it is the last commit that changed
 that file set, with a `+` for uncommitted edits.
+
+### Compiled Layouts
+
+`handlers/_layouts/` holds the layouts of the `.bss` and `.dbss` format docs
+as JSON, one file per doc, so the Edit tab of an installed app gets a changed
+layout with the next handler pack. The files are written from the docs (see
+[Compiled Layouts](format-docs.md#compiled-layouts)), never by hand, and a
+handler does not need them. `_common/layout/` reads and writes a table by such
+a layout. The doc check walks the files with the same code.
+
+`_layouts/links.json` says which fields hold the ID of another table's row.
+`_common/layout/links.py` lists the tables they can point to.
 
 ## Required `__init__.py`
 

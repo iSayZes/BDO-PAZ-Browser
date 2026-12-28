@@ -1,0 +1,7 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "record_count", 0, "Observed `1594`, the same as `regioninfo.bss`"], ["+0x08", "Region Link Record[record_count]", "records", 0, "Variable records packed back-to-back with no alignment"], ["records+0x00", "String Table", "string_table", 0, "Shared `pabr_strings` layout; always empty here (`u32 count = 0`)"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute file offset of `string_table.count`; the record walk ends exactly there"], ["string_table+0x04", "u32", "zero", 0, "Observed `0`"]]},
+{"name": "Region Link Record", "size": [true, 10, null], "fields": [["+0x00", "u16", "region_key", 0, "`regioninfo.bss` region key; unique, and the key set equals that file's"], ["+0x02", "u32", "link_count", 0, "Number of keys that follow; `0` on 1536 records"], ["+0x06", "u32", "unknown_06", 0, "`0` in every record"], ["+0x0A", "u16[link_count]", "pc_delivery_region_keys", 0, "Region keys, in the same order as `regioninfo.bss` `pc_delivery_region_keys` for this region"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`; the table is always empty"], ["+0x04", "pstr[string_count]", "strings", 0, "None"]]}
+]}
+]}

@@ -5,12 +5,12 @@
 Each row holds a packed item key, the level the client shows, and string-table
 indices for the icon path and the Korean name of that level. It copies the
 per-level icons of `itemenchant.dbss` for these items. Layout 2 rows (client
-1731 on) are 19 bytes and end in `hide_enchant_level` and `unknown_12`.
+1731 on) are 19 bytes and end in `hide_enchant_level` and `is_godr_ayed`.
 Clients 1731 to 1908 have rows of the same size that end in
 `family_name_exception` alone. The file does not show which of the two it holds,
 so the client picks the order, and without a known client it is the newer one.
 Layout 1 rows (clients 1348 to 1725 and 1921) are 18 bytes, without
-`unknown_12`. Up to client 1725 the row has no flag, and the byte read as it is
+`is_godr_ayed`. Up to client 1725 the row has no flag, and the byte read as it is
 0. Layouts in
 docs/file-formats/bss/specialenchantitem_bss.md.
 """
@@ -34,7 +34,7 @@ _FIELDS_LAYOUT_1 = struct.Struct("<IBII4xB")
 _FIELDS_LAYOUT_2 = struct.Struct("<IBII4xBB")
 _FIELDS_LAYOUT_2_FLAG_LAST = struct.Struct("<IBII5xB")
 # Every flag of any layout, so each record has the same keys.
-_FLAG_FIELDS = ("family_name_exception", "hide_enchant_level", "unknown_12")
+_FLAG_FIELDS = ("family_name_exception", "hide_enchant_level", "is_godr_ayed")
 
 
 @dataclass(frozen=True)
@@ -52,7 +52,7 @@ class RowLayout:
 # Newest first.
 LAYOUTS = (
     # Layout 2 twice: rows of one size, with the flags in the newer and the older order.
-    RowLayout(2, _FIELDS_LAYOUT_2, ("hide_enchant_level", "unknown_12"), (ClientRange(1927),)),
+    RowLayout(2, _FIELDS_LAYOUT_2, ("hide_enchant_level", "is_godr_ayed"), (ClientRange(1927),)),
     RowLayout(2, _FIELDS_LAYOUT_2_FLAG_LAST, ("family_name_exception",), (ClientRange(1731, 1908),)),
     RowLayout(1, _FIELDS_LAYOUT_1, ("hide_enchant_level",), (ClientRange(1348, 1725), ClientRange(1921, 1921))),
 )

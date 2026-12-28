@@ -79,8 +79,6 @@ CASE = HandlerCase(
                 "able",
                 "add_exp",
                 "is_learn",
-                "unknown_0d",
-                "unknown_0e",
             ]
         ),
         DeclaredCountTest(declared=_table_rows),
@@ -167,7 +165,7 @@ def test_repeated_character_id_must_match() -> None:
 
 @pytest.mark.parametrize("key", ["I", "H"], ids=["layout 3", "layout 2"])
 def test_both_key_widths_read_the_same_record(key: str) -> None:
-    record = struct.pack(f"<2{key}II", 9001, 9001, 500, 1) + struct.pack("<IIIBBH", 20, 200_000, 2_500, 1, 1, 0)
+    record = struct.pack(f"<2{key}II", 9001, 9001, 500, 1) + struct.pack("<IIIB3x", 20, 200_000, 2_500, 1)
 
     (servant,) = parse_vehicleskillowner_records(struct.pack("<I", 1) + record)
     assert (servant["character_id"], servant["cant_learnable_rate"]) == (9001, 500)
@@ -175,14 +173,14 @@ def test_both_key_widths_read_the_same_record(key: str) -> None:
 
 
 def test_layout_1_reads_u8_skill_keys_without_a_cant_learnable_rate() -> None:
-    record = struct.pack("<HHI", 9001, 9001, 1) + struct.pack("<BIIBBH", 20, 200_000, 2_500, 1, 0, 0)
+    record = struct.pack("<HHI", 9001, 9001, 1) + struct.pack("<BIIB3x", 20, 200_000, 2_500, 1)
 
     assert parse_vehicleskillowner_records(struct.pack("<I", 1) + record) == [
         {
             "character_id": 9001,
             "cant_learnable_rate": None,
             "skills": [
-                {"skill_key": 20, "able": 200_000, "add_exp": 2_500, "is_learn": 1, "unknown_0d": 0, "unknown_0e": 0}
+                {"skill_key": 20, "able": 200_000, "add_exp": 2_500, "is_learn": 1}
             ],
         }
     ]

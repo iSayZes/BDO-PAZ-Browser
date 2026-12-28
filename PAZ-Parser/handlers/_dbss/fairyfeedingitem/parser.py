@@ -38,7 +38,7 @@ def parse_fairyfeedingitem_records(data: bytes) -> list[dict]:
             "item_id": u32(data, pos + 0x04),
             "padding_08": data[pos + 0x08 : pos + 0x08 + _PADDING_08_SIZE].hex(),
             "exp": u64(data, pos + 0x0C),
-            "unknown_14": u64(data, pos + 0x14),
+            "load_tick_count": u64(data, pos + 0x14),
         })
 
     return records

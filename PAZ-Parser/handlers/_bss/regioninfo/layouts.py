@@ -33,6 +33,7 @@ class UnknownFields(NamedTuple):
     u8: tuple[int, ...] = ()
     u16: tuple[int, ...] = ()
     u32: tuple[int, ...] = ()
+    i64: tuple[int, ...] = ()
     f32: tuple[int, ...] = ()
     f32_arrays: dict[int, int] = {}
     u32_arrays: dict[int, int] = {}

@@ -26,7 +26,7 @@ _EMPTY = "-"
 _VEHICLE_SKILL_PATH = f"gamecommondata/binary/{VEHICLE_SKILL_FILE}"
 _LINK_CLASS = "record-link"
 # The fields of one skill entry; a servant without skills gets one row with these empty.
-_SKILL_FIELDS = ("skill_key", "skill_name", "able", "add_exp", "is_learn", "unknown_0d", "unknown_0e")
+_SKILL_FIELDS = ("skill_key", "skill_name", "able", "add_exp", "is_learn")
 
 
 def vehicle_skill_owner_offset_handler() -> OffsetTableHandler:

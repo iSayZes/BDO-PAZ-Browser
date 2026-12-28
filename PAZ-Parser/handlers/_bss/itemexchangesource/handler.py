@@ -130,7 +130,7 @@ def _record_fields(exchange: ItemExchange, groups: DropGroups) -> dict:
         "contents_group_hashes": list(exchange.contents_group_hashes),
         "contents_groups": [contents_group_key(group_hash) for group_hash in exchange.contents_group_hashes],
         "contents_groups_text": contents_groups_text(exchange.contents_group_hashes),
-        "unknown_08": exchange.unknown_08,
+        "is_blocked_npc_work": exchange.is_blocked_npc_work,
         "using_endurance": exchange.using_endurance,
         "dynamic_enchant_level_index": exchange.dynamic_enchant_level_index,
         "text_no": exchange.text_no,

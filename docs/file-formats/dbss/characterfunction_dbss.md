@@ -10,555 +10,555 @@ The dialog functions of every NPC: one record per character, holding the buttons
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                           | Bytes     | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Row bytes                |
-| ------ | -------------- | ------------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 17     | 3561 and later | `characterfunction.dbss`       | 1,809,786 | 2,147 Shop Slot, 2,147 Shop Sell Slot, 2,147 Guild Shop Slot, 2,147 Guild Shop Sell Slot, 2,147 Trade Slot, 2,147 Auction Slot, 2,147 Mating Slot, 2,147 Inn Slot, 2,147 Text Slot, 27,911 Button Slot, 2,147 Stable Slot, 2,147 Conversation Slot, 2,147 Node Management Slot, 2,147 Minor Lord Menu Slot, 4,294 Territory Slot, 2,147 Unknown 1aa Slot, 2,147 Crafting Delivery Slot, 2,147 Skill Addon Slot, 6,441 Condition First Slot, 2,147 Maritime Trade Slot, 2,147 Hire Sailor Slot, 2,147 Season Gift Slot, 2,147 Yar Slot, 2,147 Pet Training Slot, 2,147 Lightstone Slot, 2,147 Function Record, 2,147 Record                                                 | 17 to 637, 17 on average |
-| 17     | 3561 and later | `characterfunctionoffset.dbss` | 25,784    | 2,147 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 12                       |
-| 16     | 2834 to 3537   | `characterfunction.dbss`       | 1,804,742 | 2,146 Shop Slot, 2,146 Shop Sell Slot, 2,146 Guild Shop Slot, 2,146 Guild Shop Sell Slot, 2,146 Trade Slot, 2,146 Auction Slot, 2,146 Mating Slot, 2,146 Inn Slot, 2,146 Text Slot, 27,898 Button Slot, 2,146 Stable Slot, 2,146 Conversation Slot, 2,146 Node Management Slot, 2,146 Minor Lord Menu Slot, 4,292 Territory Slot, 2,146 Unknown 1aa Slot, 2,146 Crafting Delivery Slot, 2,146 Skill Addon Slot, 6,438 Condition First Slot, 2,146 Maritime Trade Slot, 2,146 Hire Sailor Slot, 2,146 Season Gift Slot, 2,146 Yar Slot, 2,146 Pet Training Slot, 2,146 Lightstone Slot, 2,146 Function Record, 2,146 Record                                                 | 17 to 637, 17 on average |
-| 16     | 2834 to 3537   | `characterfunctionoffset.dbss` | 21,480    | 2,146 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 15     | 2726 to 2825   | `characterfunction.dbss`       | 1,651,018 | 1,951 Shop Slot, 1,951 Shop Sell Slot, 1,951 Guild Shop Slot, 1,951 Guild Shop Sell Slot, 1,951 Trade Slot, 1,951 Auction Slot, 1,951 Mating Slot, 1,951 Inn Slot, 1,951 Text Slot, 25,363 Button Slot, 1,951 Stable Slot, 1,951 Conversation Slot, 1,951 Node Management Slot, 1,951 Minor Lord Menu Slot, 3,902 Territory Slot, 1,951 Unknown 1aa Slot, 1,951 Crafting Delivery Slot, 1,951 Skill Addon Slot, 5,853 Condition First Slot, 1,951 Maritime Trade Slot, 1,951 Hire Sailor Slot, 1,951 Season Gift Slot, 1,951 Yar Slot, 1,951 Pet Training Slot, 1,951 Lightstone Slot, 1,951 Function Record, 1,951 Record                                                 | 17 to 637, 17 on average |
-| 15     | 2726 to 2825   | `characterfunctionoffset.dbss` | 19,530    | 1,951 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 14     | 2575 to 2717   | `characterfunction.dbss`       | 1,628,608 | 1,947 Shop Slot, 1,947 Shop Sell Slot, 1,947 Guild Shop Slot, 1,947 Guild Shop Sell Slot, 1,947 Trade Slot, 1,947 Auction Slot, 1,947 Mating Slot, 1,947 Inn Slot, 1,947 Text Slot, 25,311 Button Slot, 1,947 Stable Slot, 1,947 Conversation Slot, 1,947 Node Management Slot, 1,947 Minor Lord Menu Slot, 3,894 Territory Slot, 1,947 Unknown 1aa Slot, 1,947 Crafting Delivery Slot, 1,947 Skill Addon Slot, 5,841 Condition First Slot, 1,947 Maritime Trade Slot, 1,947 Hire Sailor Slot, 1,947 Season Gift Slot, 1,947 Yar Slot, 1,947 Pet Training Slot, 1,947 Lightstone Slot, 1,947 Function Record, 1,947 Record                                                 | 17 to 637, 17 on average |
-| 14     | 2575 to 2717   | `characterfunctionoffset.dbss` | 19,490    | 1,947 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 13     | 2553 to 2567   | `characterfunction.dbss`       | 1,590,507 | 1,856 Shop Slot, 1,856 Shop Sell Slot, 1,856 Guild Shop Slot, 1,856 Guild Shop Sell Slot, 1,856 Trade Slot, 1,856 Auction Slot, 1,856 Mating Slot, 1,856 Inn Slot, 1,856 Text Slot, 24,128 Button Slot, 1,856 Stable Slot, 1,856 Conversation Slot, 1,856 Node Management Slot, 1,856 Minor Lord Menu Slot, 1,856 Unknown 18e Slot, 3,712 Territory Slot, 1,856 Unknown 1aa Slot, 1,856 Crafting Delivery Slot, 1,856 Skill Addon Slot, 5,568 Condition First Slot, 1,856 Maritime Trade Slot, 1,856 Hire Sailor Slot, 1,856 Season Gift Slot, 1,856 Yar Slot, 1,856 Pet Training Slot, 1,856 Lightstone Slot, 1,856 Function Record, 1,856 Record                         | 17 to 637, 17 on average |
-| 13     | 2553 to 2567   | `characterfunctionoffset.dbss` | 18,580    | 1,856 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 12     | 2498 to 2545   | `characterfunction.dbss`       | 1,668,735 | 1,856 Shop Slot, 1,856 Shop Sell Slot, 1,856 Guild Shop Slot, 1,856 Guild Shop Sell Slot, 1,856 Trade Slot, 1,856 Auction Slot, 1,856 Mating Slot, 1,856 Inn Slot, 1,856 Text Slot, 24,128 Button Slot, 1,856 Stable Slot, 1,856 Conversation Slot, 1,856 Node Management Slot, 1,856 Minor Lord Menu Slot, 1,856 Unknown 18e Slot, 3,712 Territory Slot, 1,856 Unknown 1aa Slot, 1,856 Crafting Delivery Slot, 1,856 Skill Addon Slot, 5,568 Condition First Slot, 1,856 Maritime Trade Slot, 1,856 Hire Sailor Slot, 1,856 Unknown 287 Slot, 1,856 Season Gift Slot, 1,856 Yar Slot, 1,856 Pet Training Slot, 1,856 Lightstone Slot, 1,856 Function Record, 1,856 Record | 17 to 637, 17 on average |
-| 12     | 2498 to 2545   | `characterfunctionoffset.dbss` | 18,580    | 1,856 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 11     | 2179 to 2492   | `characterfunction.dbss`       | 1,699,468 | 1,855 Shop Slot, 1,855 Shop Sell Slot, 1,855 Guild Shop Slot, 1,855 Guild Shop Sell Slot, 1,855 Trade Slot, 1,855 Auction Slot, 1,855 Mating Slot, 1,855 Inn Slot, 1,855 Text Slot, 25,970 Button Slot, 1,855 Stable Slot, 1,855 Conversation Slot, 1,855 Node Management Slot, 1,855 Minor Lord Menu Slot, 1,855 Unknown 18e Slot, 3,710 Territory Slot, 1,855 Unknown 1aa Slot, 1,855 Crafting Delivery Slot, 1,855 Skill Addon Slot, 5,565 Condition First Slot, 1,855 Maritime Trade Slot, 1,855 Hire Sailor Slot, 1,855 Unknown 287 Slot, 1,855 Season Gift Slot, 1,855 Yar Slot, 1,855 Pet Training Slot, 1,855 Lightstone Slot, 1,855 Function Record, 1,855 Record | 17 to 637, 17 on average |
-| 11     | 2179 to 2492   | `characterfunctionoffset.dbss` | 18,570    | 1,855 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 10     | 2052 to 2171   | `characterfunction.dbss`       | 1,471,724 | 1,590 Shop Slot, 1,590 Shop Sell Slot, 1,590 Guild Shop Slot, 1,590 Guild Shop Sell Slot, 1,590 Trade Slot, 1,590 Auction Slot, 1,590 Mating Slot, 1,590 Inn Slot, 1,590 Text Slot, 22,260 Button Slot, 1,590 Stable Slot, 1,590 Conversation Slot, 1,590 Node Management Slot, 1,590 Minor Lord Menu Slot, 1,590 Unknown 18e Slot, 3,180 Territory Slot, 1,590 Unknown 1aa Slot, 1,590 Crafting Delivery Slot, 1,590 Skill Addon Slot, 4,770 Condition First Slot, 1,590 Maritime Trade Slot, 1,590 Hire Sailor Slot, 1,590 Unknown 287 Slot, 1,590 Season Gift Slot, 1,590 Yar Slot, 1,590 Pet Training Slot, 1,590 Lightstone Slot, 1,590 Function Record, 1,590 Record | 17 to 637, 17 on average |
-| 10     | 2052 to 2171   | `characterfunctionoffset.dbss` | 15,920    | 1,590 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 9      | 1991 to 2044   | `characterfunction.dbss`       | 1,452,757 | 1,584 Shop Slot, 1,584 Shop Sell Slot, 1,584 Guild Shop Slot, 1,584 Guild Shop Sell Slot, 1,584 Trade Slot, 1,584 Auction Slot, 1,584 Mating Slot, 1,584 Inn Slot, 1,584 Text Slot, 22,176 Button Slot, 1,584 Stable Slot, 1,584 Conversation Slot, 1,584 Node Management Slot, 1,584 Minor Lord Menu Slot, 1,584 Unknown 18e Slot, 3,168 Territory Slot, 1,584 Unknown 1aa Slot, 1,584 Crafting Delivery Slot, 1,584 Skill Addon Slot, 4,752 Condition First Slot, 1,584 Maritime Trade Slot, 1,584 Hire Sailor Slot, 1,584 Unknown 287 Slot, 1,584 Season Gift Slot, 1,584 Yar Slot, 1,584 Pet Training Slot, 1,584 Function Record, 1,584 Record                        | 17 to 637, 17 on average |
-| 9      | 1991 to 2044   | `characterfunctionoffset.dbss` | 15,860    | 1,584 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 8      | 1914 to 1985   | `characterfunction.dbss`       | 1,450,475 | 1,584 Shop Slot, 1,584 Shop Sell Slot, 1,584 Guild Shop Slot, 1,584 Guild Shop Sell Slot, 1,584 Trade Slot, 1,584 Auction Slot, 1,584 Mating Slot, 1,584 Inn Slot, 1,584 Text Slot, 22,176 Button Slot, 1,584 Stable Slot, 1,584 Conversation Slot, 1,584 Node Management Slot, 1,584 Minor Lord Menu Slot, 1,584 Unknown 18e Slot, 3,168 Territory Slot, 1,584 Unknown 1aa Slot, 1,584 Crafting Delivery Slot, 1,584 Skill Addon Slot, 4,752 Condition First Slot, 1,584 Maritime Trade Slot, 1,584 Hire Sailor Slot, 1,584 Unknown 287 Slot, 1,584 Season Gift Slot, 1,584 Yar Slot, 1,584 Pet Training Slot, 1,584 Function Record, 1,584 Record                        | 17 to 637, 17 on average |
-| 8      | 1914 to 1985   | `characterfunctionoffset.dbss` | 15,860    | 1,584 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 7      | 1790 to 1908   | `characterfunction.dbss`       | 1,413,457 | 1,572 Shop Slot, 1,572 Shop Sell Slot, 1,572 Guild Shop Slot, 1,572 Guild Shop Sell Slot, 1,572 Trade Slot, 1,572 Auction Slot, 1,572 Mating Slot, 1,572 Inn Slot, 1,572 Text Slot, 22,008 Button Slot, 1,572 Stable Slot, 1,572 Conversation Slot, 1,572 Node Management Slot, 1,572 Minor Lord Menu Slot, 1,572 Unknown 18e Slot, 3,144 Territory Slot, 1,572 Unknown 1aa Slot, 1,572 Crafting Delivery Slot, 1,572 Skill Addon Slot, 4,716 Condition First Slot, 1,572 Maritime Trade Slot, 1,572 Hire Sailor Slot, 1,572 Unknown 287 Slot, 1,572 Season Gift Slot, 1,572 Yar Slot, 1,572 Function Record, 1,572 Record                                                 | 17 to 637, 17 on average |
-| 7      | 1790 to 1908   | `characterfunctionoffset.dbss` | 15,740    | 1,572 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 6      | 1680 to 1784   | `characterfunction.dbss`       | 1,276,360 | 1,458 Shop Slot, 1,458 Shop Sell Slot, 1,458 Guild Shop Slot, 1,458 Guild Shop Sell Slot, 1,458 Trade Slot, 1,458 Auction Slot, 1,458 Mating Slot, 1,458 Inn Slot, 1,458 Text Slot, 18,954 Button Slot, 1,458 Stable Slot, 1,458 Conversation Slot, 1,458 Node Management Slot, 1,458 Minor Lord Menu Slot, 1,458 Unknown 18e Slot, 2,916 Territory Slot, 1,458 Unknown 1aa Slot, 1,458 Crafting Delivery Slot, 1,458 Skill Addon Slot, 4,374 Condition First Slot, 1,458 Maritime Trade Slot, 1,458 Hire Sailor Slot, 1,458 Unknown 287 Slot, 1,458 Season Gift Slot, 1,458 Yar Slot, 1,458 Function Record, 1,458 Record                                                 | 17 to 289, 17 on average |
-| 6      | 1680 to 1784   | `characterfunctionoffset.dbss` | 14,600    | 1,458 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 5      | 1614 to 1674   | `characterfunction.dbss`       | 1,242,632 | 1,448 Shop Slot, 1,448 Shop Sell Slot, 1,448 Guild Shop Slot, 1,448 Guild Shop Sell Slot, 1,448 Trade Slot, 1,448 Auction Slot, 1,448 Mating Slot, 1,448 Inn Slot, 1,448 Text Slot, 18,824 Button Slot, 1,448 Stable Slot, 1,448 Conversation Slot, 1,448 Node Management Slot, 1,448 Minor Lord Menu Slot, 1,448 Unknown 18e Slot, 2,896 Territory Slot, 1,448 Unknown 1aa Slot, 1,448 Crafting Delivery Slot, 1,448 Skill Addon Slot, 4,344 Condition First Slot, 1,448 Maritime Trade Slot, 1,448 Hire Sailor Slot, 1,448 Unknown 287 Slot, 1,448 Season Gift Slot, 1,448 Function Record, 1,448 Record                                                                 | 17 to 289, 17 on average |
-| 5      | 1614 to 1674   | `characterfunctionoffset.dbss` | 14,500    | 1,448 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 4      | 1594 to 1608   | `characterfunction.dbss`       | 1,205,124 | 1,441 Shop Slot, 1,441 Shop Sell Slot, 1,441 Guild Shop Slot, 1,441 Guild Shop Sell Slot, 1,441 Trade Slot, 1,441 Auction Slot, 1,441 Mating Slot, 1,441 Inn Slot, 1,441 Text Slot, 17,292 Button Slot, 1,441 Stable Slot, 1,441 Conversation Slot, 1,441 Node Management Slot, 1,441 Minor Lord Menu Slot, 1,441 Unknown 18e Slot, 2,882 Territory Slot, 1,441 Unknown 1aa Slot, 1,441 Crafting Delivery Slot, 1,441 Skill Addon Slot, 4,323 Condition First Slot, 1,441 Maritime Trade Slot, 1,441 Hire Sailor Slot, 1,441 Unknown 287 Slot, 1,441 Season Gift Slot, 1,441 Function Record, 1,441 Record                                                                 | 17 to 289, 17 on average |
-| 4      | 1594 to 1608   | `characterfunctionoffset.dbss` | 14,430    | 1,441 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 3      | 1386 to 1590   | `characterfunction.dbss`       | 1,180,101 | 1,441 Shop Slot, 1,441 Shop Sell Slot, 1,441 Guild Shop Slot, 1,441 Guild Shop Sell Slot, 1,441 Trade Slot, 1,441 Auction Slot, 1,441 Mating Slot, 1,441 Inn Slot, 1,441 Text Slot, 15,851 Button Slot, 1,441 Stable Slot, 1,441 Conversation Slot, 1,441 Node Management Slot, 1,441 Minor Lord Menu Slot, 1,441 Unknown 18e Slot, 2,882 Territory Slot, 1,441 Unknown 1aa Slot, 1,441 Crafting Delivery Slot, 1,441 Skill Addon Slot, 4,323 Condition First Slot, 1,441 Maritime Trade Slot, 1,441 Hire Sailor Slot, 1,441 Unknown 287 Slot, 1,441 Season Gift Slot, 1,441 Function Record, 1,441 Record                                                                 | 17 to 289, 17 on average |
-| 3      | 1386 to 1590   | `characterfunctionoffset.dbss` | 14,430    | 1,441 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 2      | 1351 to 1381   | `characterfunction.dbss`       | 1,039,674 | 1,311 Shop Slot, 1,311 Shop Sell Slot, 1,311 Guild Shop Slot, 1,311 Guild Shop Sell Slot, 1,311 Trade Slot, 1,311 Auction Slot, 1,311 Mating Slot, 1,311 Inn Slot, 1,311 Text Slot, 14,421 Button Slot, 1,311 Stable Slot, 1,311 Conversation Slot, 1,311 Node Management Slot, 1,311 Minor Lord Menu Slot, 1,311 Unknown 18e Slot, 2,622 Territory Slot, 1,311 Unknown 1aa Slot, 1,311 Crafting Delivery Slot, 1,311 Skill Addon Slot, 3,933 Condition First Slot, 1,311 Maritime Trade Slot, 1,311 Hire Sailor Slot, 1,311 Unknown 287 Slot, 1,311 Function Record, 1,311 Record                                                                                         | 17 to 81, 17 on average  |
-| 2      | 1351 to 1381   | `characterfunctionoffset.dbss` | 13,130    | 1,311 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
-| 1      | 1346 to 1348   | `characterfunction.dbss`       | 938,669   | 1,253 Shop Slot, 1,253 Shop Sell Slot, 1,253 Guild Shop Slot, 1,253 Guild Shop Sell Slot, 1,253 Trade Slot, 1,253 Auction Slot, 1,253 Mating Slot, 1,253 Inn Slot, 1,253 Text Slot, 13,783 Button Slot, 1,253 Stable Slot, 1,253 Conversation Slot, 1,253 Node Management Slot, 1,253 Minor Lord Menu Slot, 1,253 Unknown 18e Slot, 2,506 Territory Slot, 1,253 Unknown 1aa Slot, 1,253 Crafting Delivery Slot, 1,253 Skill Addon Slot, 3,759 Condition First Slot, 1,253 Maritime Trade Slot, 1,253 Hire Sailor Slot, 1,253 Function Record, 1,253 Record                                                                                                                 | 17 to 81, 17 on average  |
-| 1      | 1346 to 1348   | `characterfunctionoffset.dbss` | 12,550    | 1,253 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 10                       |
+| Layout | Clients        | File                           | Bytes     | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Row bytes                |
+| ------ | -------------- | ------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 17     | 3561 and later | `characterfunction.dbss`       | 1,809,786 | 2,147 Shop Slot, 2,147 Shop Sell Slot, 2,147 Guild Shop Slot, 2,147 Guild Shop Sell Slot, 2,147 Trade Slot, 2,147 Auction Slot, 2,147 Mating Slot, 2,147 Inn Slot, 2,147 Text Slot, 27,911 Button Slot, 2,147 Stable Slot, 2,147 Conversation Slot, 2,147 Node Management Slot, 2,147 Minor Lord Menu Slot, 6,441 Territory Slot, 2,147 Crafting Delivery Slot, 2,147 Skill Addon Slot, 6,441 Condition First Slot, 2,147 Maritime Trade Slot, 2,147 Hire Sailor Slot, 2,147 Season Gift Slot, 2,147 Yar Slot, 2,147 Pet Training Slot, 2,147 Lightstone Slot, 2,147 Function Record, 2,147 Record                  | 17 to 637, 17 on average |
+| 17     | 3561 and later | `characterfunctionoffset.dbss` | 25,784    | 2,147 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 12                       |
+| 16     | 2834 to 3537   | `characterfunction.dbss`       | 1,804,742 | 2,146 Shop Slot, 2,146 Shop Sell Slot, 2,146 Guild Shop Slot, 2,146 Guild Shop Sell Slot, 2,146 Trade Slot, 2,146 Auction Slot, 2,146 Mating Slot, 2,146 Inn Slot, 2,146 Text Slot, 27,898 Button Slot, 2,146 Stable Slot, 2,146 Conversation Slot, 2,146 Node Management Slot, 2,146 Minor Lord Menu Slot, 6,438 Territory Slot, 2,146 Crafting Delivery Slot, 2,146 Skill Addon Slot, 6,438 Condition First Slot, 2,146 Maritime Trade Slot, 2,146 Hire Sailor Slot, 2,146 Season Gift Slot, 2,146 Yar Slot, 2,146 Pet Training Slot, 2,146 Lightstone Slot, 2,146 Function Record, 2,146 Record                  | 17 to 637, 17 on average |
+| 16     | 2834 to 3537   | `characterfunctionoffset.dbss` | 21,480    | 2,146 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 15     | 2726 to 2825   | `characterfunction.dbss`       | 1,651,018 | 1,951 Shop Slot, 1,951 Shop Sell Slot, 1,951 Guild Shop Slot, 1,951 Guild Shop Sell Slot, 1,951 Trade Slot, 1,951 Auction Slot, 1,951 Mating Slot, 1,951 Inn Slot, 1,951 Text Slot, 25,363 Button Slot, 1,951 Stable Slot, 1,951 Conversation Slot, 1,951 Node Management Slot, 1,951 Minor Lord Menu Slot, 5,853 Territory Slot, 1,951 Crafting Delivery Slot, 1,951 Skill Addon Slot, 5,853 Condition First Slot, 1,951 Maritime Trade Slot, 1,951 Hire Sailor Slot, 1,951 Season Gift Slot, 1,951 Yar Slot, 1,951 Pet Training Slot, 1,951 Lightstone Slot, 1,951 Function Record, 1,951 Record                  | 17 to 637, 17 on average |
+| 15     | 2726 to 2825   | `characterfunctionoffset.dbss` | 19,530    | 1,951 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 14     | 2575 to 2717   | `characterfunction.dbss`       | 1,628,608 | 1,947 Shop Slot, 1,947 Shop Sell Slot, 1,947 Guild Shop Slot, 1,947 Guild Shop Sell Slot, 1,947 Trade Slot, 1,947 Auction Slot, 1,947 Mating Slot, 1,947 Inn Slot, 1,947 Text Slot, 25,311 Button Slot, 1,947 Stable Slot, 1,947 Conversation Slot, 1,947 Node Management Slot, 1,947 Minor Lord Menu Slot, 5,841 Territory Slot, 1,947 Crafting Delivery Slot, 1,947 Skill Addon Slot, 5,841 Condition First Slot, 1,947 Maritime Trade Slot, 1,947 Hire Sailor Slot, 1,947 Season Gift Slot, 1,947 Yar Slot, 1,947 Pet Training Slot, 1,947 Lightstone Slot, 1,947 Function Record, 1,947 Record                  | 17 to 637, 17 on average |
+| 14     | 2575 to 2717   | `characterfunctionoffset.dbss` | 19,490    | 1,947 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 13     | 2553 to 2567   | `characterfunction.dbss`       | 1,590,507 | 1,856 Shop Slot, 1,856 Shop Sell Slot, 1,856 Guild Shop Slot, 1,856 Guild Shop Sell Slot, 1,856 Trade Slot, 1,856 Auction Slot, 1,856 Mating Slot, 1,856 Inn Slot, 1,856 Text Slot, 24,128 Button Slot, 1,856 Stable Slot, 1,856 Conversation Slot, 1,856 Node Management Slot, 1,856 Minor Lord Menu Slot, 7,424 Territory Slot, 1,856 Crafting Delivery Slot, 1,856 Skill Addon Slot, 5,568 Condition First Slot, 1,856 Maritime Trade Slot, 1,856 Hire Sailor Slot, 1,856 Season Gift Slot, 1,856 Yar Slot, 1,856 Pet Training Slot, 1,856 Lightstone Slot, 1,856 Function Record, 1,856 Record                  | 17 to 637, 17 on average |
+| 13     | 2553 to 2567   | `characterfunctionoffset.dbss` | 18,580    | 1,856 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 12     | 2498 to 2545   | `characterfunction.dbss`       | 1,668,735 | 1,856 Shop Slot, 1,856 Shop Sell Slot, 1,856 Guild Shop Slot, 1,856 Guild Shop Sell Slot, 1,856 Trade Slot, 1,856 Auction Slot, 1,856 Mating Slot, 1,856 Inn Slot, 1,856 Text Slot, 24,128 Button Slot, 1,856 Stable Slot, 1,856 Conversation Slot, 1,856 Node Management Slot, 1,856 Minor Lord Menu Slot, 7,424 Territory Slot, 1,856 Crafting Delivery Slot, 1,856 Skill Addon Slot, 5,568 Condition First Slot, 1,856 Maritime Trade Slot, 1,856 Hire Sailor Slot, 1,856 Edan Slot, 1,856 Season Gift Slot, 1,856 Yar Slot, 1,856 Pet Training Slot, 1,856 Lightstone Slot, 1,856 Function Record, 1,856 Record | 17 to 637, 17 on average |
+| 12     | 2498 to 2545   | `characterfunctionoffset.dbss` | 18,580    | 1,856 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 11     | 2179 to 2492   | `characterfunction.dbss`       | 1,699,468 | 1,855 Shop Slot, 1,855 Shop Sell Slot, 1,855 Guild Shop Slot, 1,855 Guild Shop Sell Slot, 1,855 Trade Slot, 1,855 Auction Slot, 1,855 Mating Slot, 1,855 Inn Slot, 1,855 Text Slot, 25,970 Button Slot, 1,855 Stable Slot, 1,855 Conversation Slot, 1,855 Node Management Slot, 1,855 Minor Lord Menu Slot, 7,420 Territory Slot, 1,855 Crafting Delivery Slot, 1,855 Skill Addon Slot, 5,565 Condition First Slot, 1,855 Maritime Trade Slot, 1,855 Hire Sailor Slot, 1,855 Edan Slot, 1,855 Season Gift Slot, 1,855 Yar Slot, 1,855 Pet Training Slot, 1,855 Lightstone Slot, 1,855 Function Record, 1,855 Record | 17 to 637, 17 on average |
+| 11     | 2179 to 2492   | `characterfunctionoffset.dbss` | 18,570    | 1,855 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 10     | 2052 to 2171   | `characterfunction.dbss`       | 1,471,724 | 1,590 Shop Slot, 1,590 Shop Sell Slot, 1,590 Guild Shop Slot, 1,590 Guild Shop Sell Slot, 1,590 Trade Slot, 1,590 Auction Slot, 1,590 Mating Slot, 1,590 Inn Slot, 1,590 Text Slot, 22,260 Button Slot, 1,590 Stable Slot, 1,590 Conversation Slot, 1,590 Node Management Slot, 1,590 Minor Lord Menu Slot, 6,360 Territory Slot, 1,590 Crafting Delivery Slot, 1,590 Skill Addon Slot, 4,770 Condition First Slot, 1,590 Maritime Trade Slot, 1,590 Hire Sailor Slot, 1,590 Edan Slot, 1,590 Season Gift Slot, 1,590 Yar Slot, 1,590 Pet Training Slot, 1,590 Lightstone Slot, 1,590 Function Record, 1,590 Record | 17 to 637, 17 on average |
+| 10     | 2052 to 2171   | `characterfunctionoffset.dbss` | 15,920    | 1,590 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 9      | 1991 to 2044   | `characterfunction.dbss`       | 1,452,757 | 1,584 Shop Slot, 1,584 Shop Sell Slot, 1,584 Guild Shop Slot, 1,584 Guild Shop Sell Slot, 1,584 Trade Slot, 1,584 Auction Slot, 1,584 Mating Slot, 1,584 Inn Slot, 1,584 Text Slot, 22,176 Button Slot, 1,584 Stable Slot, 1,584 Conversation Slot, 1,584 Node Management Slot, 1,584 Minor Lord Menu Slot, 6,336 Territory Slot, 1,584 Crafting Delivery Slot, 1,584 Skill Addon Slot, 4,752 Condition First Slot, 1,584 Maritime Trade Slot, 1,584 Hire Sailor Slot, 1,584 Edan Slot, 1,584 Season Gift Slot, 1,584 Yar Slot, 1,584 Pet Training Slot, 1,584 Function Record, 1,584 Record                        | 17 to 637, 17 on average |
+| 9      | 1991 to 2044   | `characterfunctionoffset.dbss` | 15,860    | 1,584 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 8      | 1914 to 1985   | `characterfunction.dbss`       | 1,450,475 | 1,584 Shop Slot, 1,584 Shop Sell Slot, 1,584 Guild Shop Slot, 1,584 Guild Shop Sell Slot, 1,584 Trade Slot, 1,584 Auction Slot, 1,584 Mating Slot, 1,584 Inn Slot, 1,584 Text Slot, 22,176 Button Slot, 1,584 Stable Slot, 1,584 Conversation Slot, 1,584 Node Management Slot, 1,584 Minor Lord Menu Slot, 6,336 Territory Slot, 1,584 Crafting Delivery Slot, 1,584 Skill Addon Slot, 4,752 Condition First Slot, 1,584 Maritime Trade Slot, 1,584 Hire Sailor Slot, 1,584 Edan Slot, 1,584 Season Gift Slot, 1,584 Yar Slot, 1,584 Pet Training Slot, 1,584 Function Record, 1,584 Record                        | 17 to 637, 17 on average |
+| 8      | 1914 to 1985   | `characterfunctionoffset.dbss` | 15,860    | 1,584 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 7      | 1790 to 1908   | `characterfunction.dbss`       | 1,413,457 | 1,572 Shop Slot, 1,572 Shop Sell Slot, 1,572 Guild Shop Slot, 1,572 Guild Shop Sell Slot, 1,572 Trade Slot, 1,572 Auction Slot, 1,572 Mating Slot, 1,572 Inn Slot, 1,572 Text Slot, 22,008 Button Slot, 1,572 Stable Slot, 1,572 Conversation Slot, 1,572 Node Management Slot, 1,572 Minor Lord Menu Slot, 6,288 Territory Slot, 1,572 Crafting Delivery Slot, 1,572 Skill Addon Slot, 4,716 Condition First Slot, 1,572 Maritime Trade Slot, 1,572 Hire Sailor Slot, 1,572 Edan Slot, 1,572 Season Gift Slot, 1,572 Yar Slot, 1,572 Function Record, 1,572 Record                                                 | 17 to 637, 17 on average |
+| 7      | 1790 to 1908   | `characterfunctionoffset.dbss` | 15,740    | 1,572 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 6      | 1680 to 1784   | `characterfunction.dbss`       | 1,276,360 | 1,458 Shop Slot, 1,458 Shop Sell Slot, 1,458 Guild Shop Slot, 1,458 Guild Shop Sell Slot, 1,458 Trade Slot, 1,458 Auction Slot, 1,458 Mating Slot, 1,458 Inn Slot, 1,458 Text Slot, 18,954 Button Slot, 1,458 Stable Slot, 1,458 Conversation Slot, 1,458 Node Management Slot, 1,458 Minor Lord Menu Slot, 5,832 Territory Slot, 1,458 Crafting Delivery Slot, 1,458 Skill Addon Slot, 4,374 Condition First Slot, 1,458 Maritime Trade Slot, 1,458 Hire Sailor Slot, 1,458 Edan Slot, 1,458 Season Gift Slot, 1,458 Yar Slot, 1,458 Function Record, 1,458 Record                                                 | 17 to 289, 17 on average |
+| 6      | 1680 to 1784   | `characterfunctionoffset.dbss` | 14,600    | 1,458 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 5      | 1614 to 1674   | `characterfunction.dbss`       | 1,242,632 | 1,448 Shop Slot, 1,448 Shop Sell Slot, 1,448 Guild Shop Slot, 1,448 Guild Shop Sell Slot, 1,448 Trade Slot, 1,448 Auction Slot, 1,448 Mating Slot, 1,448 Inn Slot, 1,448 Text Slot, 18,824 Button Slot, 1,448 Stable Slot, 1,448 Conversation Slot, 1,448 Node Management Slot, 1,448 Minor Lord Menu Slot, 5,792 Territory Slot, 1,448 Crafting Delivery Slot, 1,448 Skill Addon Slot, 4,344 Condition First Slot, 1,448 Maritime Trade Slot, 1,448 Hire Sailor Slot, 1,448 Edan Slot, 1,448 Season Gift Slot, 1,448 Function Record, 1,448 Record                                                                 | 17 to 289, 17 on average |
+| 5      | 1614 to 1674   | `characterfunctionoffset.dbss` | 14,500    | 1,448 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 4      | 1594 to 1608   | `characterfunction.dbss`       | 1,205,124 | 1,441 Shop Slot, 1,441 Shop Sell Slot, 1,441 Guild Shop Slot, 1,441 Guild Shop Sell Slot, 1,441 Trade Slot, 1,441 Auction Slot, 1,441 Mating Slot, 1,441 Inn Slot, 1,441 Text Slot, 17,292 Button Slot, 1,441 Stable Slot, 1,441 Conversation Slot, 1,441 Node Management Slot, 1,441 Minor Lord Menu Slot, 5,764 Territory Slot, 1,441 Crafting Delivery Slot, 1,441 Skill Addon Slot, 4,323 Condition First Slot, 1,441 Maritime Trade Slot, 1,441 Hire Sailor Slot, 1,441 Edan Slot, 1,441 Season Gift Slot, 1,441 Function Record, 1,441 Record                                                                 | 17 to 289, 17 on average |
+| 4      | 1594 to 1608   | `characterfunctionoffset.dbss` | 14,430    | 1,441 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 3      | 1386 to 1590   | `characterfunction.dbss`       | 1,180,101 | 1,441 Shop Slot, 1,441 Shop Sell Slot, 1,441 Guild Shop Slot, 1,441 Guild Shop Sell Slot, 1,441 Trade Slot, 1,441 Auction Slot, 1,441 Mating Slot, 1,441 Inn Slot, 1,441 Text Slot, 15,851 Button Slot, 1,441 Stable Slot, 1,441 Conversation Slot, 1,441 Node Management Slot, 1,441 Minor Lord Menu Slot, 5,764 Territory Slot, 1,441 Crafting Delivery Slot, 1,441 Skill Addon Slot, 4,323 Condition First Slot, 1,441 Maritime Trade Slot, 1,441 Hire Sailor Slot, 1,441 Edan Slot, 1,441 Season Gift Slot, 1,441 Function Record, 1,441 Record                                                                 | 17 to 289, 17 on average |
+| 3      | 1386 to 1590   | `characterfunctionoffset.dbss` | 14,430    | 1,441 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 2      | 1351 to 1381   | `characterfunction.dbss`       | 1,039,674 | 1,311 Shop Slot, 1,311 Shop Sell Slot, 1,311 Guild Shop Slot, 1,311 Guild Shop Sell Slot, 1,311 Trade Slot, 1,311 Auction Slot, 1,311 Mating Slot, 1,311 Inn Slot, 1,311 Text Slot, 14,421 Button Slot, 1,311 Stable Slot, 1,311 Conversation Slot, 1,311 Node Management Slot, 1,311 Minor Lord Menu Slot, 5,244 Territory Slot, 1,311 Crafting Delivery Slot, 1,311 Skill Addon Slot, 3,933 Condition First Slot, 1,311 Maritime Trade Slot, 1,311 Hire Sailor Slot, 1,311 Edan Slot, 1,311 Function Record, 1,311 Record                                                                                         | 17 to 81, 17 on average  |
+| 2      | 1351 to 1381   | `characterfunctionoffset.dbss` | 13,130    | 1,311 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
+| 1      | 1346 to 1348   | `characterfunction.dbss`       | 938,669   | 1,253 Shop Slot, 1,253 Shop Sell Slot, 1,253 Guild Shop Slot, 1,253 Guild Shop Sell Slot, 1,253 Trade Slot, 1,253 Auction Slot, 1,253 Mating Slot, 1,253 Inn Slot, 1,253 Text Slot, 13,783 Button Slot, 1,253 Stable Slot, 1,253 Conversation Slot, 1,253 Node Management Slot, 1,253 Minor Lord Menu Slot, 5,012 Territory Slot, 1,253 Crafting Delivery Slot, 1,253 Skill Addon Slot, 3,759 Condition First Slot, 1,253 Maritime Trade Slot, 1,253 Hire Sailor Slot, 1,253 Function Record, 1,253 Record                                                                                                          | 17 to 81, 17 on average  |
+| 1      | 1346 to 1348   | `characterfunctionoffset.dbss` | 12,550    | 1,253 Index Row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 10                       |
 
-| Layout | File                           | Known               | Unknown         |
-| ------ | ------------------------------ | ------------------- | --------------- |
-| 17     | `characterfunction.dbss`       | 1,794,757 B (99.2%) | 15,029 B (0.8%) |
-| 17     | `characterfunctionoffset.dbss` | 25,784 B (100.0%)   | 0 B (0.0%)      |
-| 16     | `characterfunction.dbss`       | 1,789,720 B (99.2%) | 15,022 B (0.8%) |
-| 16     | `characterfunctionoffset.dbss` | 21,480 B (100.0%)   | 0 B (0.0%)      |
-| 15     | `characterfunction.dbss`       | 1,639,312 B (99.3%) | 11,706 B (0.7%) |
-| 15     | `characterfunctionoffset.dbss` | 19,530 B (100.0%)   | 0 B (0.0%)      |
-| 14     | `characterfunction.dbss`       | 1,616,926 B (99.3%) | 11,682 B (0.7%) |
-| 14     | `characterfunctionoffset.dbss` | 19,490 B (100.0%)   | 0 B (0.0%)      |
-| 13     | `characterfunction.dbss`       | 1,575,659 B (99.1%) | 14,848 B (0.9%) |
-| 13     | `characterfunctionoffset.dbss` | 18,580 B (100.0%)   | 0 B (0.0%)      |
-| 12     | `characterfunction.dbss`       | 1,646,463 B (98.7%) | 22,272 B (1.3%) |
-| 12     | `characterfunctionoffset.dbss` | 18,580 B (100.0%)   | 0 B (0.0%)      |
-| 11     | `characterfunction.dbss`       | 1,677,208 B (98.7%) | 22,260 B (1.3%) |
-| 11     | `characterfunctionoffset.dbss` | 18,570 B (100.0%)   | 0 B (0.0%)      |
-| 10     | `characterfunction.dbss`       | 1,454,234 B (98.8%) | 17,490 B (1.2%) |
-| 10     | `characterfunctionoffset.dbss` | 15,920 B (100.0%)   | 0 B (0.0%)      |
-| 9      | `characterfunction.dbss`       | 1,436,917 B (98.9%) | 15,840 B (1.1%) |
-| 9      | `characterfunctionoffset.dbss` | 15,860 B (100.0%)   | 0 B (0.0%)      |
-| 8      | `characterfunction.dbss`       | 1,436,219 B (99.0%) | 14,256 B (1.0%) |
-| 8      | `characterfunctionoffset.dbss` | 15,860 B (100.0%)   | 0 B (0.0%)      |
-| 7      | `characterfunction.dbss`       | 1,399,309 B (99.0%) | 14,148 B (1.0%) |
-| 7      | `characterfunctionoffset.dbss` | 15,740 B (100.0%)   | 0 B (0.0%)      |
-| 6      | `characterfunction.dbss`       | 1,263,238 B (99.0%) | 13,122 B (1.0%) |
-| 6      | `characterfunctionoffset.dbss` | 14,600 B (100.0%)   | 0 B (0.0%)      |
-| 5      | `characterfunction.dbss`       | 1,229,600 B (99.0%) | 13,032 B (1.0%) |
-| 5      | `characterfunctionoffset.dbss` | 14,500 B (100.0%)   | 0 B (0.0%)      |
-| 4      | `characterfunction.dbss`       | 1,192,155 B (98.9%) | 12,969 B (1.1%) |
-| 4      | `characterfunctionoffset.dbss` | 14,430 B (100.0%)   | 0 B (0.0%)      |
-| 3      | `characterfunction.dbss`       | 1,167,132 B (98.9%) | 12,969 B (1.1%) |
-| 3      | `characterfunctionoffset.dbss` | 14,430 B (100.0%)   | 0 B (0.0%)      |
-| 2      | `characterfunction.dbss`       | 1,027,875 B (98.9%) | 11,799 B (1.1%) |
-| 2      | `characterfunctionoffset.dbss` | 13,130 B (100.0%)   | 0 B (0.0%)      |
-| 1      | `characterfunction.dbss`       | 932,404 B (99.3%)   | 6,265 B (0.7%)  |
-| 1      | `characterfunctionoffset.dbss` | 12,550 B (100.0%)   | 0 B (0.0%)      |
+| Layout | File                           | Known                | Unknown        |
+| ------ | ------------------------------ | -------------------- | -------------- |
+| 17     | `characterfunction.dbss`       | 1,803,345 B (99.6%)  | 6,441 B (0.4%) |
+| 17     | `characterfunctionoffset.dbss` | 25,784 B (100.0%)    | 0 B (0.0%)     |
+| 16     | `characterfunction.dbss`       | 1,798,304 B (99.6%)  | 6,438 B (0.4%) |
+| 16     | `characterfunctionoffset.dbss` | 21,480 B (100.0%)    | 0 B (0.0%)     |
+| 15     | `characterfunction.dbss`       | 1,647,116 B (99.8%)  | 3,902 B (0.2%) |
+| 15     | `characterfunctionoffset.dbss` | 19,530 B (100.0%)    | 0 B (0.0%)     |
+| 14     | `characterfunction.dbss`       | 1,624,714 B (99.8%)  | 3,894 B (0.2%) |
+| 14     | `characterfunctionoffset.dbss` | 19,490 B (100.0%)    | 0 B (0.0%)     |
+| 13     | `characterfunction.dbss`       | 1,586,795 B (99.8%)  | 3,712 B (0.2%) |
+| 13     | `characterfunctionoffset.dbss` | 18,580 B (100.0%)    | 0 B (0.0%)     |
+| 12     | `characterfunction.dbss`       | 1,665,023 B (99.8%)  | 3,712 B (0.2%) |
+| 12     | `characterfunctionoffset.dbss` | 18,580 B (100.0%)    | 0 B (0.0%)     |
+| 11     | `characterfunction.dbss`       | 1,695,758 B (99.8%)  | 3,710 B (0.2%) |
+| 11     | `characterfunctionoffset.dbss` | 18,570 B (100.0%)    | 0 B (0.0%)     |
+| 10     | `characterfunction.dbss`       | 1,470,134 B (99.9%)  | 1,590 B (0.1%) |
+| 10     | `characterfunctionoffset.dbss` | 15,920 B (100.0%)    | 0 B (0.0%)     |
+| 9      | `characterfunction.dbss`       | 1,452,757 B (100.0%) | 0 B (0.0%)     |
+| 9      | `characterfunctionoffset.dbss` | 15,860 B (100.0%)    | 0 B (0.0%)     |
+| 8      | `characterfunction.dbss`       | 1,450,475 B (100.0%) | 0 B (0.0%)     |
+| 8      | `characterfunctionoffset.dbss` | 15,860 B (100.0%)    | 0 B (0.0%)     |
+| 7      | `characterfunction.dbss`       | 1,413,457 B (100.0%) | 0 B (0.0%)     |
+| 7      | `characterfunctionoffset.dbss` | 15,740 B (100.0%)    | 0 B (0.0%)     |
+| 6      | `characterfunction.dbss`       | 1,276,360 B (100.0%) | 0 B (0.0%)     |
+| 6      | `characterfunctionoffset.dbss` | 14,600 B (100.0%)    | 0 B (0.0%)     |
+| 5      | `characterfunction.dbss`       | 1,242,632 B (100.0%) | 0 B (0.0%)     |
+| 5      | `characterfunctionoffset.dbss` | 14,500 B (100.0%)    | 0 B (0.0%)     |
+| 4      | `characterfunction.dbss`       | 1,205,124 B (100.0%) | 0 B (0.0%)     |
+| 4      | `characterfunctionoffset.dbss` | 14,430 B (100.0%)    | 0 B (0.0%)     |
+| 3      | `characterfunction.dbss`       | 1,180,101 B (100.0%) | 0 B (0.0%)     |
+| 3      | `characterfunctionoffset.dbss` | 14,430 B (100.0%)    | 0 B (0.0%)     |
+| 2      | `characterfunction.dbss`       | 1,039,674 B (100.0%) | 0 B (0.0%)     |
+| 2      | `characterfunctionoffset.dbss` | 13,130 B (100.0%)    | 0 B (0.0%)     |
+| 1      | `characterfunction.dbss`       | 938,669 B (100.0%)   | 0 B (0.0%)     |
+| 1      | `characterfunctionoffset.dbss` | 12,550 B (100.0%)    | 0 B (0.0%)     |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 17            | `c3b9edaaa30e`  |
-| 3537   | Layout 16            | `c3b9edaaa30e`  |
-| 3483   | Layout 16            | `c3b9edaaa30e`  |
-| 3482   | Layout 16            | `c3b9edaaa30e`  |
-| 3474   | Layout 16            | `c3b9edaaa30e`  |
-| 3473   | Layout 16            | `c3b9edaaa30e`  |
-| 3464   | Layout 16            | `c3b9edaaa30e`  |
-| 3458   | Layout 16            | `c3b9edaaa30e`  |
-| 3454   | Layout 16            | `c3b9edaaa30e`  |
-| 3444   | Layout 16            | `c3b9edaaa30e`  |
-| 3435   | Layout 16            | `c3b9edaaa30e`  |
-| 3426   | Layout 16            | `c3b9edaaa30e`  |
-| 3418   | Layout 16            | `c3b9edaaa30e`  |
-| 3412   | Layout 16            | `c3b9edaaa30e`  |
-| 3402   | Layout 16            | `c3b9edaaa30e`  |
-| 3396   | Layout 16            | `c3b9edaaa30e`  |
-| 3387   | Layout 16            | `c3b9edaaa30e`  |
-| 3381   | Layout 16            | `c3b9edaaa30e`  |
-| 3373   | Layout 16            | `c3b9edaaa30e`  |
-| 3364   | Layout 16            | `c3b9edaaa30e`  |
-| 3356   | Layout 16            | `c3b9edaaa30e`  |
-| 3349   | Layout 16            | `c3b9edaaa30e`  |
-| 3342   | Layout 16            | `c3b9edaaa30e`  |
-| 3335   | Layout 16            | `c3b9edaaa30e`  |
-| 3326   | Layout 16            | `c3b9edaaa30e`  |
-| 3321   | Layout 16            | `c3b9edaaa30e`  |
-| 3314   | Layout 16            | `c3b9edaaa30e`  |
-| 3303   | Layout 16            | `c3b9edaaa30e`  |
-| 3302   | Layout 16            | `c3b9edaaa30e`  |
-| 3293   | Layout 16            | `c3b9edaaa30e`  |
-| 3283   | Layout 16            | `c3b9edaaa30e`  |
-| 3275   | Layout 16            | `c3b9edaaa30e`  |
-| 3267   | Layout 16            | `c3b9edaaa30e`  |
-| 3258   | Layout 16            | `c3b9edaaa30e`  |
-| 3251   | Layout 16            | `c3b9edaaa30e`  |
-| 3242   | Layout 16            | `c3b9edaaa30e`  |
-| 3235   | Layout 16            | `c3b9edaaa30e`  |
-| 3229   | Layout 16            | `c3b9edaaa30e`  |
-| 3212   | Layout 16            | `c3b9edaaa30e`  |
-| 3203   | Layout 16            | `c3b9edaaa30e`  |
-| 3193   | Layout 16            | `c3b9edaaa30e`  |
-| 3186   | Layout 16            | `c3b9edaaa30e`  |
-| 3177   | Layout 16            | `c3b9edaaa30e`  |
-| 3169   | Layout 16            | `c3b9edaaa30e`  |
-| 3158   | Layout 16            | `c3b9edaaa30e`  |
-| 3151   | Layout 16            | `c3b9edaaa30e`  |
-| 3144   | Layout 16            | `c3b9edaaa30e`  |
-| 3133   | Layout 16            | `c3b9edaaa30e`  |
-| 3125   | Layout 16            | `c3b9edaaa30e`  |
-| 3118   | Layout 16            | `c3b9edaaa30e`  |
-| 3111   | Layout 16            | `c3b9edaaa30e`  |
-| 3103   | Layout 16            | `c3b9edaaa30e`  |
-| 3095   | Layout 16            | `c3b9edaaa30e`  |
-| 3086   | Layout 16            | `c3b9edaaa30e`  |
-| 3072   | Layout 16            | `c3b9edaaa30e`  |
-| 3062   | Layout 16            | `c3b9edaaa30e`  |
-| 3052   | Layout 16            | `c3b9edaaa30e`  |
-| 3045   | Layout 16            | `c3b9edaaa30e`  |
-| 3037   | Layout 16            | `c3b9edaaa30e`  |
-| 3030   | Layout 16            | `c3b9edaaa30e`  |
-| 3021   | Layout 16            | `c3b9edaaa30e`  |
-| 3012   | Layout 16            | `c3b9edaaa30e`  |
-| 3002   | Layout 16            | `c3b9edaaa30e`  |
-| 2995   | Layout 16            | `c3b9edaaa30e`  |
-| 2987   | Layout 16            | `c3b9edaaa30e`  |
-| 2978   | Layout 16            | `c3b9edaaa30e`  |
-| 2970   | Layout 16            | `c3b9edaaa30e`  |
-| 2959   | Layout 16            | `c3b9edaaa30e`  |
-| 2951   | Layout 16            | `c3b9edaaa30e`  |
-| 2942   | Layout 16            | `c3b9edaaa30e`  |
-| 2935   | Layout 16            | `c3b9edaaa30e`  |
-| 2932   | Layout 16            | `c3b9edaaa30e`  |
-| 2923   | Layout 16            | `c3b9edaaa30e`  |
-| 2919   | Layout 16            | `c3b9edaaa30e`  |
-| 2907   | Layout 16            | `c3b9edaaa30e`  |
-| 2900   | Layout 16            | `c3b9edaaa30e`  |
-| 2891   | Layout 16            | `c3b9edaaa30e`  |
-| 2882   | Layout 16            | `c3b9edaaa30e`  |
-| 2872   | Layout 16            | `c3b9edaaa30e`  |
-| 2863   | Layout 16            | `c3b9edaaa30e`  |
-| 2855   | Layout 16            | `c3b9edaaa30e`  |
-| 2849   | Layout 16            | `c3b9edaaa30e`  |
-| 2844   | Layout 16            | `c3b9edaaa30e`  |
-| 2834   | Layout 16            | `c3b9edaaa30e`  |
-| 2825   | Layout 15            | `c3b9edaaa30e`  |
-| 2819   | Layout 15            | `c3b9edaaa30e`  |
-| 2811   | Layout 15            | `c3b9edaaa30e`  |
-| 2803   | Layout 15            | `c3b9edaaa30e`  |
-| 2794   | Layout 15            | `c3b9edaaa30e`  |
-| 2783   | Layout 15            | `c3b9edaaa30e`  |
-| 2774   | Layout 15            | `c3b9edaaa30e`  |
-| 2765   | Layout 15            | `c3b9edaaa30e`  |
-| 2756   | Layout 15            | `c3b9edaaa30e`  |
-| 2750   | Layout 15            | `c3b9edaaa30e`  |
-| 2743   | Layout 15            | `c3b9edaaa30e`  |
-| 2736   | Layout 15            | `c3b9edaaa30e`  |
-| 2726   | Layout 15            | `c3b9edaaa30e`  |
-| 2717   | Layout 14            | `c3b9edaaa30e`  |
-| 2709   | Layout 14            | `c3b9edaaa30e`  |
-| 2703   | Layout 14            | `c3b9edaaa30e`  |
-| 2695   | Layout 14            | `c3b9edaaa30e`  |
-| 2684   | Layout 14            | `c3b9edaaa30e`  |
-| 2672   | Layout 14            | `c3b9edaaa30e`  |
-| 2665   | Layout 14            | `c3b9edaaa30e`  |
-| 2657   | Layout 14            | `c3b9edaaa30e`  |
-| 2649   | Layout 14            | `c3b9edaaa30e`  |
-| 2644   | Layout 14            | `c3b9edaaa30e`  |
-| 2637   | Layout 14            | `c3b9edaaa30e`  |
-| 2629   | Layout 14            | `c3b9edaaa30e`  |
-| 2619   | Layout 14            | `c3b9edaaa30e`  |
-| 2612   | Layout 14            | `c3b9edaaa30e`  |
-| 2606   | Layout 14            | `c3b9edaaa30e`  |
-| 2602   | Layout 14            | `c3b9edaaa30e`  |
-| 2601   | Layout 14            | `c3b9edaaa30e`  |
-| 2592   | Layout 14            | `c3b9edaaa30e`  |
-| 2583   | Layout 14            | `c3b9edaaa30e`  |
-| 2575   | Layout 14            | `c3b9edaaa30e`  |
-| 2567   | Layout 13            | `c3b9edaaa30e`  |
-| 2560   | Layout 13            | `c3b9edaaa30e`  |
-| 2553   | Layout 13            | `c3b9edaaa30e`  |
-| 2545   | Layout 12            | `c3b9edaaa30e`  |
-| 2538   | Layout 12            | `c3b9edaaa30e`  |
-| 2529   | Layout 12            | `c3b9edaaa30e`  |
-| 2519   | Layout 12            | `c3b9edaaa30e`  |
-| 2513   | Layout 12            | `c3b9edaaa30e`  |
-| 2510   | Layout 12            | `c3b9edaaa30e`  |
-| 2507   | Layout 12            | `c3b9edaaa30e`  |
-| 2503   | Layout 12            | `c3b9edaaa30e`  |
-| 2498   | Layout 12            | `c3b9edaaa30e`  |
-| 2492   | Layout 11            | `c3b9edaaa30e`  |
-| 2487   | Layout 11            | `c3b9edaaa30e`  |
-| 2480   | Layout 11            | `c3b9edaaa30e`  |
-| 2474   | Layout 11            | `c3b9edaaa30e`  |
-| 2468   | Layout 11            | `c3b9edaaa30e`  |
-| 2460   | Layout 11            | `c3b9edaaa30e`  |
-| 2453   | Layout 11            | `c3b9edaaa30e`  |
-| 2444   | Layout 11            | `c3b9edaaa30e`  |
-| 2438   | Layout 11            | `c3b9edaaa30e`  |
-| 2434   | Layout 11            | `c3b9edaaa30e`  |
-| 2429   | Layout 11            | `c3b9edaaa30e`  |
-| 2421   | Layout 11            | `c3b9edaaa30e`  |
-| 2414   | Layout 11            | `c3b9edaaa30e`  |
-| 2407   | Layout 11            | `c3b9edaaa30e`  |
-| 2401   | Layout 11            | `c3b9edaaa30e`  |
-| 2397   | Layout 11            | `c3b9edaaa30e`  |
-| 2393   | Layout 11            | `c3b9edaaa30e`  |
-| 2384   | Layout 11            | `c3b9edaaa30e`  |
-| 2378   | Layout 11            | `c3b9edaaa30e`  |
-| 2372   | Layout 11            | `c3b9edaaa30e`  |
-| 2358   | Layout 11            | `c3b9edaaa30e`  |
-| 2352   | Layout 11            | `c3b9edaaa30e`  |
-| 2347   | Layout 11            | `c3b9edaaa30e`  |
-| 2343   | Layout 11            | `c3b9edaaa30e`  |
-| 2335   | Layout 11            | `c3b9edaaa30e`  |
-| 2327   | Layout 11            | `c3b9edaaa30e`  |
-| 2324   | Layout 11            | `c3b9edaaa30e`  |
-| 2319   | Layout 11            | `c3b9edaaa30e`  |
-| 2313   | Layout 11            | `c3b9edaaa30e`  |
-| 2308   | Layout 11            | `c3b9edaaa30e`  |
-| 2302   | Layout 11            | `c3b9edaaa30e`  |
-| 2295   | Layout 11            | `c3b9edaaa30e`  |
-| 2290   | Layout 11            | `c3b9edaaa30e`  |
-| 2284   | Layout 11            | `c3b9edaaa30e`  |
-| 2276   | Layout 11            | `c3b9edaaa30e`  |
-| 2269   | Layout 11            | `c3b9edaaa30e`  |
-| 2259   | Layout 11            | `c3b9edaaa30e`  |
-| 2250   | Layout 11            | `c3b9edaaa30e`  |
-| 2243   | Layout 11            | `c3b9edaaa30e`  |
-| 2235   | Layout 11            | `c3b9edaaa30e`  |
-| 2229   | Layout 11            | `c3b9edaaa30e`  |
-| 2224   | Layout 11            | `c3b9edaaa30e`  |
-| 2218   | Layout 11            | `c3b9edaaa30e`  |
-| 2215   | Layout 11            | `c3b9edaaa30e`  |
-| 2207   | Layout 11            | `c3b9edaaa30e`  |
-| 2203   | Layout 11            | `c3b9edaaa30e`  |
-| 2196   | Layout 11            | `c3b9edaaa30e`  |
-| 2192   | Layout 11            | `c3b9edaaa30e`  |
-| 2189   | Layout 11            | `c3b9edaaa30e`  |
-| 2183   | Layout 11            | `c3b9edaaa30e`  |
-| 2179   | Layout 11            | `c3b9edaaa30e`  |
-| 2171   | Layout 10            | `c3b9edaaa30e`  |
-| 2163   | Layout 10            | `c3b9edaaa30e`  |
-| 2156   | Layout 10            | `c3b9edaaa30e`  |
-| 2151   | Layout 10            | `c3b9edaaa30e`  |
-| 2147   | Layout 10            | `c3b9edaaa30e`  |
-| 2142   | Layout 10            | `c3b9edaaa30e`  |
-| 2138   | Layout 10            | `c3b9edaaa30e`  |
-| 2134   | Layout 10            | `c3b9edaaa30e`  |
-| 2130   | Layout 10            | `c3b9edaaa30e`  |
-| 2122   | Layout 10            | `c3b9edaaa30e`  |
-| 2107   | Layout 10            | `c3b9edaaa30e`  |
-| 2098   | Layout 10            | `c3b9edaaa30e`  |
-| 2089   | Layout 10            | `c3b9edaaa30e`  |
-| 2081   | Layout 10            | `c3b9edaaa30e`  |
-| 2073   | Layout 10            | `c3b9edaaa30e`  |
-| 2067   | Layout 10            | `c3b9edaaa30e`  |
-| 2063   | Layout 10            | `c3b9edaaa30e`  |
-| 2059   | Layout 10            | `c3b9edaaa30e`  |
-| 2052   | Layout 10            | `c3b9edaaa30e`  |
-| 2044   | Layout 9             | `c3b9edaaa30e`  |
-| 2039   | Layout 9             | `c3b9edaaa30e`  |
-| 2032   | Layout 9             | `c3b9edaaa30e`  |
-| 2025   | Layout 9             | `c3b9edaaa30e`  |
-| 2011   | Layout 9             | `c3b9edaaa30e`  |
-| 2005   | Layout 9             | `c3b9edaaa30e`  |
-| 2000   | Layout 9             | `c3b9edaaa30e`  |
-| 1996   | Layout 9             | `c3b9edaaa30e`  |
-| 1991   | Layout 9             | `c3b9edaaa30e`  |
-| 1985   | Layout 8             | `c3b9edaaa30e`  |
-| 1980   | Layout 8             | `c3b9edaaa30e`  |
-| 1969   | Layout 8             | `c3b9edaaa30e`  |
-| 1964   | Layout 8             | `c3b9edaaa30e`  |
-| 1958   | Layout 8             | `c3b9edaaa30e`  |
-| 1950   | Layout 8             | `c3b9edaaa30e`  |
-| 1945   | Layout 8             | `c3b9edaaa30e`  |
-| 1937   | Layout 8             | `c3b9edaaa30e`  |
-| 1933   | Layout 8             | `c3b9edaaa30e`  |
-| 1927   | Layout 8             | `c3b9edaaa30e`  |
-| 1921   | Layout 8             | `c3b9edaaa30e`  |
-| 1914   | Layout 8             | `c3b9edaaa30e`  |
-| 1908   | Layout 7             | `c3b9edaaa30e`  |
-| 1897   | Layout 7             | `c3b9edaaa30e`  |
-| 1892   | Layout 7             | `c3b9edaaa30e`  |
-| 1886   | Layout 7             | `c3b9edaaa30e`  |
-| 1881   | Layout 7             | `c3b9edaaa30e`  |
-| 1871   | Layout 7             | `c3b9edaaa30e`  |
-| 1866   | Layout 7             | `c3b9edaaa30e`  |
-| 1862   | Layout 7             | `c3b9edaaa30e`  |
-| 1854   | Layout 7             | `c3b9edaaa30e`  |
-| 1846   | Layout 7             | `c3b9edaaa30e`  |
-| 1838   | Layout 7             | `c3b9edaaa30e`  |
-| 1832   | Layout 7             | `c3b9edaaa30e`  |
-| 1826   | Layout 7             | `c3b9edaaa30e`  |
-| 1822   | Layout 7             | `c3b9edaaa30e`  |
-| 1818   | Layout 7             | `c3b9edaaa30e`  |
-| 1804   | Layout 7             | `c3b9edaaa30e`  |
-| 1794   | Layout 7             | `c3b9edaaa30e`  |
-| 1790   | Layout 7             | `c3b9edaaa30e`  |
-| 1784   | Layout 6             | `c3b9edaaa30e`  |
-| 1774   | Layout 6             | `c3b9edaaa30e`  |
-| 1771   | Layout 6             | `c3b9edaaa30e`  |
-| 1762   | Layout 6             | `c3b9edaaa30e`  |
-| 1759   | Layout 6             | `c3b9edaaa30e`  |
-| 1754   | Layout 6             | `c3b9edaaa30e`  |
-| 1749   | Layout 6             | `c3b9edaaa30e`  |
-| 1743   | Layout 6             | `c3b9edaaa30e`  |
-| 1737   | Layout 6             | `c3b9edaaa30e`  |
-| 1731   | Layout 6             | `c3b9edaaa30e`  |
-| 1725   | Layout 6             | `c3b9edaaa30e`  |
-| 1717   | Layout 6             | `c3b9edaaa30e`  |
-| 1710   | Layout 6             | `c3b9edaaa30e`  |
-| 1704   | Layout 6             | `c3b9edaaa30e`  |
-| 1698   | Layout 6             | `c3b9edaaa30e`  |
-| 1690   | Layout 6             | `c3b9edaaa30e`  |
-| 1685   | Layout 6             | `c3b9edaaa30e`  |
-| 1680   | Layout 6             | `c3b9edaaa30e`  |
-| 1674   | Layout 5             | `c3b9edaaa30e`  |
-| 1668   | Layout 5             | `c3b9edaaa30e`  |
-| 1659   | Layout 5             | `c3b9edaaa30e`  |
-| 1649   | Layout 5             | `c3b9edaaa30e`  |
-| 1642   | Layout 5             | `c3b9edaaa30e`  |
-| 1636   | Layout 5             | `c3b9edaaa30e`  |
-| 1628   | Layout 5             | `c3b9edaaa30e`  |
-| 1622   | Layout 5             | `c3b9edaaa30e`  |
-| 1614   | Layout 5             | `c3b9edaaa30e`  |
-| 1608   | Layout 4             | `c3b9edaaa30e`  |
-| 1602   | Layout 4             | `c3b9edaaa30e`  |
-| 1598   | Layout 4             | `c3b9edaaa30e`  |
-| 1594   | Layout 4             | `c3b9edaaa30e`  |
-| 1590   | Layout 3             | `c3b9edaaa30e`  |
-| 1587   | Layout 3             | `c3b9edaaa30e`  |
-| 1584   | Layout 3             | `c3b9edaaa30e`  |
-| 1579   | Layout 3             | `c3b9edaaa30e`  |
-| 1572   | Layout 3             | `c3b9edaaa30e`  |
-| 1565   | Layout 3             | `c3b9edaaa30e`  |
-| 1559   | Layout 3             | `c3b9edaaa30e`  |
-| 1554   | Layout 3             | `c3b9edaaa30e`  |
-| 1547   | Layout 3             | `c3b9edaaa30e`  |
-| 1537   | Layout 3             | `c3b9edaaa30e`  |
-| 1529   | Layout 3             | `c3b9edaaa30e`  |
-| 1524   | Layout 3             | `c3b9edaaa30e`  |
-| 1519   | Layout 3             | `c3b9edaaa30e`  |
-| 1509   | Layout 3             | `c3b9edaaa30e`  |
-| 1506   | Layout 3             | `c3b9edaaa30e`  |
-| 1504   | Layout 3             | `c3b9edaaa30e`  |
-| 1500   | Layout 3             | `c3b9edaaa30e`  |
-| 1493   | Layout 3             | `c3b9edaaa30e`  |
-| 1489   | Layout 3             | `c3b9edaaa30e`  |
-| 1485   | Layout 3             | `c3b9edaaa30e`  |
-| 1481   | Layout 3             | `c3b9edaaa30e`  |
-| 1474   | Layout 3             | `c3b9edaaa30e`  |
-| 1466   | Layout 3             | `c3b9edaaa30e`  |
-| 1462   | Layout 3             | `c3b9edaaa30e`  |
-| 1459   | Layout 3             | `c3b9edaaa30e`  |
-| 1453   | Layout 3             | `c3b9edaaa30e`  |
-| 1450   | Layout 3             | `c3b9edaaa30e`  |
-| 1445   | Layout 3             | `c3b9edaaa30e`  |
-| 1439   | Layout 3             | `c3b9edaaa30e`  |
-| 1433   | Layout 3             | `c3b9edaaa30e`  |
-| 1430   | Layout 3             | `c3b9edaaa30e`  |
-| 1426   | Layout 3             | `c3b9edaaa30e`  |
-| 1421   | Layout 3             | `c3b9edaaa30e`  |
-| 1417   | Layout 3             | `c3b9edaaa30e`  |
-| 1416   | Layout 3             | `c3b9edaaa30e`  |
-| 1409   | Layout 3             | `c3b9edaaa30e`  |
-| 1405   | Layout 3             | `c3b9edaaa30e`  |
-| 1401   | Layout 3             | `c3b9edaaa30e`  |
-| 1396   | Layout 3             | `c3b9edaaa30e`  |
-| 1391   | Layout 3             | `c3b9edaaa30e`  |
-| 1390   | Layout 3             | `c3b9edaaa30e`  |
-| 1386   | Layout 3             | `c3b9edaaa30e`  |
-| 1381   | Layout 2             | `c3b9edaaa30e`  |
-| 1379   | Layout 2             | `c3b9edaaa30e`  |
-| 1372   | Layout 2             | `c3b9edaaa30e`  |
-| 1366   | Layout 2             | `c3b9edaaa30e`  |
-| 1364   | Layout 2             | `c3b9edaaa30e`  |
-| 1363   | Layout 2             | `c3b9edaaa30e`  |
-| 1360   | Layout 2             | `c3b9edaaa30e`  |
-| 1358   | Layout 2             | `c3b9edaaa30e`  |
-| 1355   | Layout 2             | `c3b9edaaa30e`  |
-| 1351   | Layout 2             | `c3b9edaaa30e`  |
-| 1348   | Layout 1             | `c3b9edaaa30e`  |
-| 1346   | Layout 1             | `c3b9edaaa30e`  |
-| 1341   | No documented layout | `c3b9edaaa30e`  |
-| 1340   | No documented layout | `c3b9edaaa30e`  |
-| 1338   | No documented layout | `c3b9edaaa30e`  |
-| 1335   | No documented layout | `c3b9edaaa30e`  |
-| 1333   | No documented layout | `c3b9edaaa30e`  |
-| 1329   | No documented layout | `c3b9edaaa30e`  |
-| 1327   | No documented layout | `c3b9edaaa30e`  |
-| 1324   | No documented layout | `c3b9edaaa30e`  |
-| 1321   | No documented layout | `c3b9edaaa30e`  |
-| 1319   | No documented layout | `c3b9edaaa30e`  |
-| 1318   | No documented layout | `c3b9edaaa30e`  |
-| 1316   | No documented layout | `c3b9edaaa30e`  |
-| 1313   | No documented layout | `c3b9edaaa30e`  |
-| 1311   | No documented layout | `c3b9edaaa30e`  |
-| 1309   | No documented layout | `c3b9edaaa30e`  |
-| 1304   | No documented layout | `c3b9edaaa30e`  |
-| 1292   | No documented layout | `c3b9edaaa30e`  |
-| 1286   | No documented layout | `c3b9edaaa30e`  |
-| 1280   | No documented layout | `c3b9edaaa30e`  |
-| 1276   | No documented layout | `c3b9edaaa30e`  |
-| 1267   | No documented layout | `c3b9edaaa30e`  |
-| 1261   | No documented layout | `c3b9edaaa30e`  |
-| 1256   | No documented layout | `c3b9edaaa30e`  |
-| 1250   | No documented layout | `c3b9edaaa30e`  |
-| 1246   | No documented layout | `c3b9edaaa30e`  |
-| 1239   | No documented layout | `c3b9edaaa30e`  |
-| 1230   | No documented layout | `c3b9edaaa30e`  |
-| 1226   | No documented layout | `c3b9edaaa30e`  |
-| 1220   | No documented layout | `c3b9edaaa30e`  |
-| 1217   | No documented layout | `c3b9edaaa30e`  |
-| 1211   | No documented layout | `c3b9edaaa30e`  |
-| 1210   | No documented layout | `c3b9edaaa30e`  |
-| 1208   | No documented layout | `c3b9edaaa30e`  |
-| 1203   | No file              | `c3b9edaaa30e`  |
-| 1197   | No file              | `c3b9edaaa30e`  |
-| 1194   | No file              | `c3b9edaaa30e`  |
-| 1192   | No file              | `c3b9edaaa30e`  |
-| 1187   | No file              | `c3b9edaaa30e`  |
-| 1183   | No file              | `c3b9edaaa30e`  |
-| 1177   | No file              | `c3b9edaaa30e`  |
-| 1173   | No file              | `c3b9edaaa30e`  |
-| 1167   | No file              | `c3b9edaaa30e`  |
-| 1164   | No file              | `c3b9edaaa30e`  |
-| 1156   | No file              | `c3b9edaaa30e`  |
-| 1149   | No file              | `c3b9edaaa30e`  |
-| 1144   | No file              | `c3b9edaaa30e`  |
-| 1137   | No file              | `c3b9edaaa30e`  |
-| 1132   | No file              | `c3b9edaaa30e`  |
-| 1127   | No file              | `c3b9edaaa30e`  |
-| 1122   | No file              | `c3b9edaaa30e`  |
-| 1118   | No file              | `c3b9edaaa30e`  |
-| 1114   | No file              | `c3b9edaaa30e`  |
-| 1109   | No file              | `c3b9edaaa30e`  |
-| 1102   | No file              | `c3b9edaaa30e`  |
-| 1096   | No file              | `c3b9edaaa30e`  |
-| 1088   | No file              | `c3b9edaaa30e`  |
-| 1081   | No file              | `c3b9edaaa30e`  |
-| 1076   | No file              | `c3b9edaaa30e`  |
-| 1069   | No file              | `c3b9edaaa30e`  |
-| 1064   | No file              | `c3b9edaaa30e`  |
-| 1058   | No file              | `c3b9edaaa30e`  |
-| 1051   | No file              | `c3b9edaaa30e`  |
-| 1044   | No file              | `c3b9edaaa30e`  |
-| 1036   | No file              | `c3b9edaaa30e`  |
-| 1026   | No file              | `c3b9edaaa30e`  |
-| 1016   | No file              | `c3b9edaaa30e`  |
-| 1009   | No file              | `c3b9edaaa30e`  |
-| 1005   | No file              | `c3b9edaaa30e`  |
-| 1000   | No file              | `c3b9edaaa30e`  |
-| 998    | No file              | `c3b9edaaa30e`  |
-| 990    | No file              | `c3b9edaaa30e`  |
-| 979    | No file              | `c3b9edaaa30e`  |
-| 972    | No file              | `c3b9edaaa30e`  |
-| 963    | No file              | `c3b9edaaa30e`  |
-| 955    | No file              | `c3b9edaaa30e`  |
-| 946    | No file              | `c3b9edaaa30e`  |
-| 938    | No file              | `c3b9edaaa30e`  |
-| 927    | No file              | `c3b9edaaa30e`  |
-| 911    | No file              | `c3b9edaaa30e`  |
-| 904    | No file              | `c3b9edaaa30e`  |
-| 899    | No file              | `c3b9edaaa30e`  |
-| 894    | No file              | `c3b9edaaa30e`  |
-| 885    | No file              | `c3b9edaaa30e`  |
-| 879    | No file              | `c3b9edaaa30e`  |
-| 872    | No file              | `c3b9edaaa30e`  |
-| 864    | No file              | `c3b9edaaa30e`  |
-| 855    | No file              | `c3b9edaaa30e`  |
-| 853    | No file              | `c3b9edaaa30e`  |
-| 845    | No file              | `c3b9edaaa30e`  |
-| 837    | No file              | `c3b9edaaa30e`  |
-| 829    | No file              | `c3b9edaaa30e`  |
-| 822    | No file              | `c3b9edaaa30e`  |
-| 814    | No file              | `c3b9edaaa30e`  |
-| 805    | No file              | `c3b9edaaa30e`  |
-| 794    | No file              | `c3b9edaaa30e`  |
-| 787    | No file              | `c3b9edaaa30e`  |
-| 780    | No file              | `c3b9edaaa30e`  |
-| 771    | No file              | `c3b9edaaa30e`  |
-| 760    | No file              | `c3b9edaaa30e`  |
-| 748    | No file              | `c3b9edaaa30e`  |
-| 741    | No file              | `c3b9edaaa30e`  |
-| 736    | No file              | `c3b9edaaa30e`  |
-| 731    | No file              | `c3b9edaaa30e`  |
-| 723    | No file              | `c3b9edaaa30e`  |
-| 711    | No file              | `c3b9edaaa30e`  |
-| 707    | No file              | `c3b9edaaa30e`  |
-| 697    | No file              | `c3b9edaaa30e`  |
-| 689    | No file              | `c3b9edaaa30e`  |
-| 683    | No file              | `c3b9edaaa30e`  |
-| 678    | No file              | `c3b9edaaa30e`  |
-| 670    | No file              | `c3b9edaaa30e`  |
-| 661    | No file              | `c3b9edaaa30e`  |
-| 656    | No file              | `c3b9edaaa30e`  |
-| 652    | No file              | `c3b9edaaa30e`  |
-| 643    | No file              | `c3b9edaaa30e`  |
-| 637    | No file              | `c3b9edaaa30e`  |
-| 630    | No file              | `c3b9edaaa30e`  |
-| 627    | No file              | `c3b9edaaa30e`  |
-| 621    | No file              | `c3b9edaaa30e`  |
-| 617    | No file              | `c3b9edaaa30e`  |
-| 615    | No file              | `c3b9edaaa30e`  |
-| 606    | No file              | `c3b9edaaa30e`  |
-| 599    | No file              | `c3b9edaaa30e`  |
-| 592    | No file              | `c3b9edaaa30e`  |
-| 586    | No file              | `c3b9edaaa30e`  |
-| 577    | No file              | `c3b9edaaa30e`  |
-| 569    | No file              | `c3b9edaaa30e`  |
-| 561    | No file              | `c3b9edaaa30e`  |
-| 554    | No file              | `c3b9edaaa30e`  |
-| 542    | No file              | `c3b9edaaa30e`  |
-| 532    | No file              | `c3b9edaaa30e`  |
-| 531    | No file              | `c3b9edaaa30e`  |
-| 526    | No file              | `c3b9edaaa30e`  |
-| 521    | No file              | `c3b9edaaa30e`  |
-| 517    | No file              | `c3b9edaaa30e`  |
-| 510    | No file              | `c3b9edaaa30e`  |
-| 508    | No file              | `c3b9edaaa30e`  |
-| 504    | No file              | `c3b9edaaa30e`  |
-| 497    | No file              | `c3b9edaaa30e`  |
-| 491    | No file              | `c3b9edaaa30e`  |
-| 485    | No file              | `c3b9edaaa30e`  |
-| 478    | No file              | `c3b9edaaa30e`  |
-| 472    | No file              | `c3b9edaaa30e`  |
-| 466    | No file              | `c3b9edaaa30e`  |
-| 457    | No file              | `c3b9edaaa30e`  |
-| 452    | No file              | `c3b9edaaa30e`  |
-| 449    | No file              | `c3b9edaaa30e`  |
-| 435    | No file              | `c3b9edaaa30e`  |
+| 3561   | Layout 17            | `397f41588296`  |
+| 3537   | Layout 16            | `397f41588296`  |
+| 3483   | Layout 16            | `397f41588296`  |
+| 3482   | Layout 16            | `397f41588296`  |
+| 3474   | Layout 16            | `397f41588296`  |
+| 3473   | Layout 16            | `397f41588296`  |
+| 3464   | Layout 16            | `397f41588296`  |
+| 3458   | Layout 16            | `397f41588296`  |
+| 3454   | Layout 16            | `397f41588296`  |
+| 3444   | Layout 16            | `397f41588296`  |
+| 3435   | Layout 16            | `397f41588296`  |
+| 3426   | Layout 16            | `397f41588296`  |
+| 3418   | Layout 16            | `397f41588296`  |
+| 3412   | Layout 16            | `397f41588296`  |
+| 3402   | Layout 16            | `397f41588296`  |
+| 3396   | Layout 16            | `397f41588296`  |
+| 3387   | Layout 16            | `397f41588296`  |
+| 3381   | Layout 16            | `397f41588296`  |
+| 3373   | Layout 16            | `397f41588296`  |
+| 3364   | Layout 16            | `397f41588296`  |
+| 3356   | Layout 16            | `397f41588296`  |
+| 3349   | Layout 16            | `397f41588296`  |
+| 3342   | Layout 16            | `397f41588296`  |
+| 3335   | Layout 16            | `397f41588296`  |
+| 3326   | Layout 16            | `397f41588296`  |
+| 3321   | Layout 16            | `397f41588296`  |
+| 3314   | Layout 16            | `397f41588296`  |
+| 3303   | Layout 16            | `397f41588296`  |
+| 3302   | Layout 16            | `397f41588296`  |
+| 3293   | Layout 16            | `397f41588296`  |
+| 3283   | Layout 16            | `397f41588296`  |
+| 3275   | Layout 16            | `397f41588296`  |
+| 3267   | Layout 16            | `397f41588296`  |
+| 3258   | Layout 16            | `397f41588296`  |
+| 3251   | Layout 16            | `397f41588296`  |
+| 3242   | Layout 16            | `397f41588296`  |
+| 3235   | Layout 16            | `397f41588296`  |
+| 3229   | Layout 16            | `397f41588296`  |
+| 3212   | Layout 16            | `397f41588296`  |
+| 3203   | Layout 16            | `397f41588296`  |
+| 3193   | Layout 16            | `397f41588296`  |
+| 3186   | Layout 16            | `397f41588296`  |
+| 3177   | Layout 16            | `397f41588296`  |
+| 3169   | Layout 16            | `397f41588296`  |
+| 3158   | Layout 16            | `397f41588296`  |
+| 3151   | Layout 16            | `397f41588296`  |
+| 3144   | Layout 16            | `397f41588296`  |
+| 3133   | Layout 16            | `397f41588296`  |
+| 3125   | Layout 16            | `397f41588296`  |
+| 3118   | Layout 16            | `397f41588296`  |
+| 3111   | Layout 16            | `397f41588296`  |
+| 3103   | Layout 16            | `397f41588296`  |
+| 3095   | Layout 16            | `397f41588296`  |
+| 3086   | Layout 16            | `397f41588296`  |
+| 3072   | Layout 16            | `397f41588296`  |
+| 3062   | Layout 16            | `397f41588296`  |
+| 3052   | Layout 16            | `397f41588296`  |
+| 3045   | Layout 16            | `397f41588296`  |
+| 3037   | Layout 16            | `397f41588296`  |
+| 3030   | Layout 16            | `397f41588296`  |
+| 3021   | Layout 16            | `397f41588296`  |
+| 3012   | Layout 16            | `397f41588296`  |
+| 3002   | Layout 16            | `397f41588296`  |
+| 2995   | Layout 16            | `397f41588296`  |
+| 2987   | Layout 16            | `397f41588296`  |
+| 2978   | Layout 16            | `397f41588296`  |
+| 2970   | Layout 16            | `397f41588296`  |
+| 2959   | Layout 16            | `397f41588296`  |
+| 2951   | Layout 16            | `397f41588296`  |
+| 2942   | Layout 16            | `397f41588296`  |
+| 2935   | Layout 16            | `397f41588296`  |
+| 2932   | Layout 16            | `397f41588296`  |
+| 2923   | Layout 16            | `397f41588296`  |
+| 2919   | Layout 16            | `397f41588296`  |
+| 2907   | Layout 16            | `397f41588296`  |
+| 2900   | Layout 16            | `397f41588296`  |
+| 2891   | Layout 16            | `397f41588296`  |
+| 2882   | Layout 16            | `397f41588296`  |
+| 2872   | Layout 16            | `397f41588296`  |
+| 2863   | Layout 16            | `397f41588296`  |
+| 2855   | Layout 16            | `397f41588296`  |
+| 2849   | Layout 16            | `397f41588296`  |
+| 2844   | Layout 16            | `397f41588296`  |
+| 2834   | Layout 16            | `397f41588296`  |
+| 2825   | Layout 15            | `397f41588296`  |
+| 2819   | Layout 15            | `397f41588296`  |
+| 2811   | Layout 15            | `397f41588296`  |
+| 2803   | Layout 15            | `397f41588296`  |
+| 2794   | Layout 15            | `397f41588296`  |
+| 2783   | Layout 15            | `397f41588296`  |
+| 2774   | Layout 15            | `397f41588296`  |
+| 2765   | Layout 15            | `397f41588296`  |
+| 2756   | Layout 15            | `397f41588296`  |
+| 2750   | Layout 15            | `397f41588296`  |
+| 2743   | Layout 15            | `397f41588296`  |
+| 2736   | Layout 15            | `397f41588296`  |
+| 2726   | Layout 15            | `397f41588296`  |
+| 2717   | Layout 14            | `397f41588296`  |
+| 2709   | Layout 14            | `397f41588296`  |
+| 2703   | Layout 14            | `397f41588296`  |
+| 2695   | Layout 14            | `397f41588296`  |
+| 2684   | Layout 14            | `397f41588296`  |
+| 2672   | Layout 14            | `397f41588296`  |
+| 2665   | Layout 14            | `397f41588296`  |
+| 2657   | Layout 14            | `397f41588296`  |
+| 2649   | Layout 14            | `397f41588296`  |
+| 2644   | Layout 14            | `397f41588296`  |
+| 2637   | Layout 14            | `397f41588296`  |
+| 2629   | Layout 14            | `397f41588296`  |
+| 2619   | Layout 14            | `397f41588296`  |
+| 2612   | Layout 14            | `397f41588296`  |
+| 2606   | Layout 14            | `397f41588296`  |
+| 2602   | Layout 14            | `397f41588296`  |
+| 2601   | Layout 14            | `397f41588296`  |
+| 2592   | Layout 14            | `397f41588296`  |
+| 2583   | Layout 14            | `397f41588296`  |
+| 2575   | Layout 14            | `397f41588296`  |
+| 2567   | Layout 13            | `397f41588296`  |
+| 2560   | Layout 13            | `397f41588296`  |
+| 2553   | Layout 13            | `397f41588296`  |
+| 2545   | Layout 12            | `397f41588296`  |
+| 2538   | Layout 12            | `397f41588296`  |
+| 2529   | Layout 12            | `397f41588296`  |
+| 2519   | Layout 12            | `397f41588296`  |
+| 2513   | Layout 12            | `397f41588296`  |
+| 2510   | Layout 12            | `397f41588296`  |
+| 2507   | Layout 12            | `397f41588296`  |
+| 2503   | Layout 12            | `397f41588296`  |
+| 2498   | Layout 12            | `397f41588296`  |
+| 2492   | Layout 11            | `397f41588296`  |
+| 2487   | Layout 11            | `397f41588296`  |
+| 2480   | Layout 11            | `397f41588296`  |
+| 2474   | Layout 11            | `397f41588296`  |
+| 2468   | Layout 11            | `397f41588296`  |
+| 2460   | Layout 11            | `397f41588296`  |
+| 2453   | Layout 11            | `397f41588296`  |
+| 2444   | Layout 11            | `397f41588296`  |
+| 2438   | Layout 11            | `397f41588296`  |
+| 2434   | Layout 11            | `397f41588296`  |
+| 2429   | Layout 11            | `397f41588296`  |
+| 2421   | Layout 11            | `397f41588296`  |
+| 2414   | Layout 11            | `397f41588296`  |
+| 2407   | Layout 11            | `397f41588296`  |
+| 2401   | Layout 11            | `397f41588296`  |
+| 2397   | Layout 11            | `397f41588296`  |
+| 2393   | Layout 11            | `397f41588296`  |
+| 2384   | Layout 11            | `397f41588296`  |
+| 2378   | Layout 11            | `397f41588296`  |
+| 2372   | Layout 11            | `397f41588296`  |
+| 2358   | Layout 11            | `397f41588296`  |
+| 2352   | Layout 11            | `397f41588296`  |
+| 2347   | Layout 11            | `397f41588296`  |
+| 2343   | Layout 11            | `397f41588296`  |
+| 2335   | Layout 11            | `397f41588296`  |
+| 2327   | Layout 11            | `397f41588296`  |
+| 2324   | Layout 11            | `397f41588296`  |
+| 2319   | Layout 11            | `397f41588296`  |
+| 2313   | Layout 11            | `397f41588296`  |
+| 2308   | Layout 11            | `397f41588296`  |
+| 2302   | Layout 11            | `397f41588296`  |
+| 2295   | Layout 11            | `397f41588296`  |
+| 2290   | Layout 11            | `397f41588296`  |
+| 2284   | Layout 11            | `397f41588296`  |
+| 2276   | Layout 11            | `397f41588296`  |
+| 2269   | Layout 11            | `397f41588296`  |
+| 2259   | Layout 11            | `397f41588296`  |
+| 2250   | Layout 11            | `397f41588296`  |
+| 2243   | Layout 11            | `397f41588296`  |
+| 2235   | Layout 11            | `397f41588296`  |
+| 2229   | Layout 11            | `397f41588296`  |
+| 2224   | Layout 11            | `397f41588296`  |
+| 2218   | Layout 11            | `397f41588296`  |
+| 2215   | Layout 11            | `397f41588296`  |
+| 2207   | Layout 11            | `397f41588296`  |
+| 2203   | Layout 11            | `397f41588296`  |
+| 2196   | Layout 11            | `397f41588296`  |
+| 2192   | Layout 11            | `397f41588296`  |
+| 2189   | Layout 11            | `397f41588296`  |
+| 2183   | Layout 11            | `397f41588296`  |
+| 2179   | Layout 11            | `397f41588296`  |
+| 2171   | Layout 10            | `397f41588296`  |
+| 2163   | Layout 10            | `397f41588296`  |
+| 2156   | Layout 10            | `397f41588296`  |
+| 2151   | Layout 10            | `397f41588296`  |
+| 2147   | Layout 10            | `397f41588296`  |
+| 2142   | Layout 10            | `397f41588296`  |
+| 2138   | Layout 10            | `397f41588296`  |
+| 2134   | Layout 10            | `397f41588296`  |
+| 2130   | Layout 10            | `397f41588296`  |
+| 2122   | Layout 10            | `397f41588296`  |
+| 2107   | Layout 10            | `397f41588296`  |
+| 2098   | Layout 10            | `397f41588296`  |
+| 2089   | Layout 10            | `397f41588296`  |
+| 2081   | Layout 10            | `397f41588296`  |
+| 2073   | Layout 10            | `397f41588296`  |
+| 2067   | Layout 10            | `397f41588296`  |
+| 2063   | Layout 10            | `397f41588296`  |
+| 2059   | Layout 10            | `397f41588296`  |
+| 2052   | Layout 10            | `397f41588296`  |
+| 2044   | Layout 9             | `397f41588296`  |
+| 2039   | Layout 9             | `397f41588296`  |
+| 2032   | Layout 9             | `397f41588296`  |
+| 2025   | Layout 9             | `397f41588296`  |
+| 2011   | Layout 9             | `397f41588296`  |
+| 2005   | Layout 9             | `397f41588296`  |
+| 2000   | Layout 9             | `397f41588296`  |
+| 1996   | Layout 9             | `397f41588296`  |
+| 1991   | Layout 9             | `397f41588296`  |
+| 1985   | Layout 8             | `397f41588296`  |
+| 1980   | Layout 8             | `397f41588296`  |
+| 1969   | Layout 8             | `397f41588296`  |
+| 1964   | Layout 8             | `397f41588296`  |
+| 1958   | Layout 8             | `397f41588296`  |
+| 1950   | Layout 8             | `397f41588296`  |
+| 1945   | Layout 8             | `397f41588296`  |
+| 1937   | Layout 8             | `397f41588296`  |
+| 1933   | Layout 8             | `397f41588296`  |
+| 1927   | Layout 8             | `397f41588296`  |
+| 1921   | Layout 8             | `397f41588296`  |
+| 1914   | Layout 8             | `397f41588296`  |
+| 1908   | Layout 7             | `397f41588296`  |
+| 1897   | Layout 7             | `397f41588296`  |
+| 1892   | Layout 7             | `397f41588296`  |
+| 1886   | Layout 7             | `397f41588296`  |
+| 1881   | Layout 7             | `397f41588296`  |
+| 1871   | Layout 7             | `397f41588296`  |
+| 1866   | Layout 7             | `397f41588296`  |
+| 1862   | Layout 7             | `397f41588296`  |
+| 1854   | Layout 7             | `397f41588296`  |
+| 1846   | Layout 7             | `397f41588296`  |
+| 1838   | Layout 7             | `397f41588296`  |
+| 1832   | Layout 7             | `397f41588296`  |
+| 1826   | Layout 7             | `397f41588296`  |
+| 1822   | Layout 7             | `397f41588296`  |
+| 1818   | Layout 7             | `397f41588296`  |
+| 1804   | Layout 7             | `397f41588296`  |
+| 1794   | Layout 7             | `397f41588296`  |
+| 1790   | Layout 7             | `397f41588296`  |
+| 1784   | Layout 6             | `397f41588296`  |
+| 1774   | Layout 6             | `397f41588296`  |
+| 1771   | Layout 6             | `397f41588296`  |
+| 1762   | Layout 6             | `397f41588296`  |
+| 1759   | Layout 6             | `397f41588296`  |
+| 1754   | Layout 6             | `397f41588296`  |
+| 1749   | Layout 6             | `397f41588296`  |
+| 1743   | Layout 6             | `397f41588296`  |
+| 1737   | Layout 6             | `397f41588296`  |
+| 1731   | Layout 6             | `397f41588296`  |
+| 1725   | Layout 6             | `397f41588296`  |
+| 1717   | Layout 6             | `397f41588296`  |
+| 1710   | Layout 6             | `397f41588296`  |
+| 1704   | Layout 6             | `397f41588296`  |
+| 1698   | Layout 6             | `397f41588296`  |
+| 1690   | Layout 6             | `397f41588296`  |
+| 1685   | Layout 6             | `397f41588296`  |
+| 1680   | Layout 6             | `397f41588296`  |
+| 1674   | Layout 5             | `397f41588296`  |
+| 1668   | Layout 5             | `397f41588296`  |
+| 1659   | Layout 5             | `397f41588296`  |
+| 1649   | Layout 5             | `397f41588296`  |
+| 1642   | Layout 5             | `397f41588296`  |
+| 1636   | Layout 5             | `397f41588296`  |
+| 1628   | Layout 5             | `397f41588296`  |
+| 1622   | Layout 5             | `397f41588296`  |
+| 1614   | Layout 5             | `397f41588296`  |
+| 1608   | Layout 4             | `397f41588296`  |
+| 1602   | Layout 4             | `397f41588296`  |
+| 1598   | Layout 4             | `397f41588296`  |
+| 1594   | Layout 4             | `397f41588296`  |
+| 1590   | Layout 3             | `397f41588296`  |
+| 1587   | Layout 3             | `397f41588296`  |
+| 1584   | Layout 3             | `397f41588296`  |
+| 1579   | Layout 3             | `397f41588296`  |
+| 1572   | Layout 3             | `397f41588296`  |
+| 1565   | Layout 3             | `397f41588296`  |
+| 1559   | Layout 3             | `397f41588296`  |
+| 1554   | Layout 3             | `397f41588296`  |
+| 1547   | Layout 3             | `397f41588296`  |
+| 1537   | Layout 3             | `397f41588296`  |
+| 1529   | Layout 3             | `397f41588296`  |
+| 1524   | Layout 3             | `397f41588296`  |
+| 1519   | Layout 3             | `397f41588296`  |
+| 1509   | Layout 3             | `397f41588296`  |
+| 1506   | Layout 3             | `397f41588296`  |
+| 1504   | Layout 3             | `397f41588296`  |
+| 1500   | Layout 3             | `397f41588296`  |
+| 1493   | Layout 3             | `397f41588296`  |
+| 1489   | Layout 3             | `397f41588296`  |
+| 1485   | Layout 3             | `397f41588296`  |
+| 1481   | Layout 3             | `397f41588296`  |
+| 1474   | Layout 3             | `397f41588296`  |
+| 1466   | Layout 3             | `397f41588296`  |
+| 1462   | Layout 3             | `397f41588296`  |
+| 1459   | Layout 3             | `397f41588296`  |
+| 1453   | Layout 3             | `397f41588296`  |
+| 1450   | Layout 3             | `397f41588296`  |
+| 1445   | Layout 3             | `397f41588296`  |
+| 1439   | Layout 3             | `397f41588296`  |
+| 1433   | Layout 3             | `397f41588296`  |
+| 1430   | Layout 3             | `397f41588296`  |
+| 1426   | Layout 3             | `397f41588296`  |
+| 1421   | Layout 3             | `397f41588296`  |
+| 1417   | Layout 3             | `397f41588296`  |
+| 1416   | Layout 3             | `397f41588296`  |
+| 1409   | Layout 3             | `397f41588296`  |
+| 1405   | Layout 3             | `397f41588296`  |
+| 1401   | Layout 3             | `397f41588296`  |
+| 1396   | Layout 3             | `397f41588296`  |
+| 1391   | Layout 3             | `397f41588296`  |
+| 1390   | Layout 3             | `397f41588296`  |
+| 1386   | Layout 3             | `397f41588296`  |
+| 1381   | Layout 2             | `397f41588296`  |
+| 1379   | Layout 2             | `397f41588296`  |
+| 1372   | Layout 2             | `397f41588296`  |
+| 1366   | Layout 2             | `397f41588296`  |
+| 1364   | Layout 2             | `397f41588296`  |
+| 1363   | Layout 2             | `397f41588296`  |
+| 1360   | Layout 2             | `397f41588296`  |
+| 1358   | Layout 2             | `397f41588296`  |
+| 1355   | Layout 2             | `397f41588296`  |
+| 1351   | Layout 2             | `397f41588296`  |
+| 1348   | Layout 1             | `397f41588296`  |
+| 1346   | Layout 1             | `397f41588296`  |
+| 1341   | No documented layout | `397f41588296`  |
+| 1340   | No documented layout | `397f41588296`  |
+| 1338   | No documented layout | `397f41588296`  |
+| 1335   | No documented layout | `397f41588296`  |
+| 1333   | No documented layout | `397f41588296`  |
+| 1329   | No documented layout | `397f41588296`  |
+| 1327   | No documented layout | `397f41588296`  |
+| 1324   | No documented layout | `397f41588296`  |
+| 1321   | No documented layout | `397f41588296`  |
+| 1319   | No documented layout | `397f41588296`  |
+| 1318   | No documented layout | `397f41588296`  |
+| 1316   | No documented layout | `397f41588296`  |
+| 1313   | No documented layout | `397f41588296`  |
+| 1311   | No documented layout | `397f41588296`  |
+| 1309   | No documented layout | `397f41588296`  |
+| 1304   | No documented layout | `397f41588296`  |
+| 1292   | No documented layout | `397f41588296`  |
+| 1286   | No documented layout | `397f41588296`  |
+| 1280   | No documented layout | `397f41588296`  |
+| 1276   | No documented layout | `397f41588296`  |
+| 1267   | No documented layout | `397f41588296`  |
+| 1261   | No documented layout | `397f41588296`  |
+| 1256   | No documented layout | `397f41588296`  |
+| 1250   | No documented layout | `397f41588296`  |
+| 1246   | No documented layout | `397f41588296`  |
+| 1239   | No documented layout | `397f41588296`  |
+| 1230   | No documented layout | `397f41588296`  |
+| 1226   | No documented layout | `397f41588296`  |
+| 1220   | No documented layout | `397f41588296`  |
+| 1217   | No documented layout | `397f41588296`  |
+| 1211   | No documented layout | `397f41588296`  |
+| 1210   | No documented layout | `397f41588296`  |
+| 1208   | No documented layout | `397f41588296`  |
+| 1203   | No file              | `397f41588296`  |
+| 1197   | No file              | `397f41588296`  |
+| 1194   | No file              | `397f41588296`  |
+| 1192   | No file              | `397f41588296`  |
+| 1187   | No file              | `397f41588296`  |
+| 1183   | No file              | `397f41588296`  |
+| 1177   | No file              | `397f41588296`  |
+| 1173   | No file              | `397f41588296`  |
+| 1167   | No file              | `397f41588296`  |
+| 1164   | No file              | `397f41588296`  |
+| 1156   | No file              | `397f41588296`  |
+| 1149   | No file              | `397f41588296`  |
+| 1144   | No file              | `397f41588296`  |
+| 1137   | No file              | `397f41588296`  |
+| 1132   | No file              | `397f41588296`  |
+| 1127   | No file              | `397f41588296`  |
+| 1122   | No file              | `397f41588296`  |
+| 1118   | No file              | `397f41588296`  |
+| 1114   | No file              | `397f41588296`  |
+| 1109   | No file              | `397f41588296`  |
+| 1102   | No file              | `397f41588296`  |
+| 1096   | No file              | `397f41588296`  |
+| 1088   | No file              | `397f41588296`  |
+| 1081   | No file              | `397f41588296`  |
+| 1076   | No file              | `397f41588296`  |
+| 1069   | No file              | `397f41588296`  |
+| 1064   | No file              | `397f41588296`  |
+| 1058   | No file              | `397f41588296`  |
+| 1051   | No file              | `397f41588296`  |
+| 1044   | No file              | `397f41588296`  |
+| 1036   | No file              | `397f41588296`  |
+| 1026   | No file              | `397f41588296`  |
+| 1016   | No file              | `397f41588296`  |
+| 1009   | No file              | `397f41588296`  |
+| 1005   | No file              | `397f41588296`  |
+| 1000   | No file              | `397f41588296`  |
+| 998    | No file              | `397f41588296`  |
+| 990    | No file              | `397f41588296`  |
+| 979    | No file              | `397f41588296`  |
+| 972    | No file              | `397f41588296`  |
+| 963    | No file              | `397f41588296`  |
+| 955    | No file              | `397f41588296`  |
+| 946    | No file              | `397f41588296`  |
+| 938    | No file              | `397f41588296`  |
+| 927    | No file              | `397f41588296`  |
+| 911    | No file              | `397f41588296`  |
+| 904    | No file              | `397f41588296`  |
+| 899    | No file              | `397f41588296`  |
+| 894    | No file              | `397f41588296`  |
+| 885    | No file              | `397f41588296`  |
+| 879    | No file              | `397f41588296`  |
+| 872    | No file              | `397f41588296`  |
+| 864    | No file              | `397f41588296`  |
+| 855    | No file              | `397f41588296`  |
+| 853    | No file              | `397f41588296`  |
+| 845    | No file              | `397f41588296`  |
+| 837    | No file              | `397f41588296`  |
+| 829    | No file              | `397f41588296`  |
+| 822    | No file              | `397f41588296`  |
+| 814    | No file              | `397f41588296`  |
+| 805    | No file              | `397f41588296`  |
+| 794    | No file              | `397f41588296`  |
+| 787    | No file              | `397f41588296`  |
+| 780    | No file              | `397f41588296`  |
+| 771    | No file              | `397f41588296`  |
+| 760    | No file              | `397f41588296`  |
+| 748    | No file              | `397f41588296`  |
+| 741    | No file              | `397f41588296`  |
+| 736    | No file              | `397f41588296`  |
+| 731    | No file              | `397f41588296`  |
+| 723    | No file              | `397f41588296`  |
+| 711    | No file              | `397f41588296`  |
+| 707    | No file              | `397f41588296`  |
+| 697    | No file              | `397f41588296`  |
+| 689    | No file              | `397f41588296`  |
+| 683    | No file              | `397f41588296`  |
+| 678    | No file              | `397f41588296`  |
+| 670    | No file              | `397f41588296`  |
+| 661    | No file              | `397f41588296`  |
+| 656    | No file              | `397f41588296`  |
+| 652    | No file              | `397f41588296`  |
+| 643    | No file              | `397f41588296`  |
+| 637    | No file              | `397f41588296`  |
+| 630    | No file              | `397f41588296`  |
+| 627    | No file              | `397f41588296`  |
+| 621    | No file              | `397f41588296`  |
+| 617    | No file              | `397f41588296`  |
+| 615    | No file              | `397f41588296`  |
+| 606    | No file              | `397f41588296`  |
+| 599    | No file              | `397f41588296`  |
+| 592    | No file              | `397f41588296`  |
+| 586    | No file              | `397f41588296`  |
+| 577    | No file              | `397f41588296`  |
+| 569    | No file              | `397f41588296`  |
+| 561    | No file              | `397f41588296`  |
+| 554    | No file              | `397f41588296`  |
+| 542    | No file              | `397f41588296`  |
+| 532    | No file              | `397f41588296`  |
+| 531    | No file              | `397f41588296`  |
+| 526    | No file              | `397f41588296`  |
+| 521    | No file              | `397f41588296`  |
+| 517    | No file              | `397f41588296`  |
+| 510    | No file              | `397f41588296`  |
+| 508    | No file              | `397f41588296`  |
+| 504    | No file              | `397f41588296`  |
+| 497    | No file              | `397f41588296`  |
+| 491    | No file              | `397f41588296`  |
+| 485    | No file              | `397f41588296`  |
+| 478    | No file              | `397f41588296`  |
+| 472    | No file              | `397f41588296`  |
+| 466    | No file              | `397f41588296`  |
+| 457    | No file              | `397f41588296`  |
+| 452    | No file              | `397f41588296`  |
+| 449    | No file              | `397f41588296`  |
+| 435    | No file              | `397f41588296`  |
 
 <!-- versions:end -->
 
@@ -627,8 +627,8 @@ Walking head, slots and tail ends exactly at `data_size` in all 2,146 records.
 | `lord_information+0x00`       | Minor Lord Menu Slot       | minor_lord_menu            | See Minor Lord Menu Slot |
 | `minor_lord_menu+0x00`        | Button Slot                | extraction                 | See Button Slot |
 | `extraction+0x00`             | Territory Slot             | imperial_delivery          | See Territory Slot |
-| `imperial_delivery+0x00`      | Unknown 1aa Slot           | unknown_1aa                | See Unknown 1aa Slot |
-| `unknown_1aa+0x00`            | Button Slot                | knowledge_management       | See Button Slot |
+| `imperial_delivery+0x00`      | Territory Slot             | item_market                | See Territory Slot |
+| `item_market+0x00`            | Button Slot                | knowledge_management       | See Button Slot |
 | `knowledge_management+0x00`   | Crafting Delivery Slot     | imperial_crafting_delivery | See Crafting Delivery Slot |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | See Button Slot |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | See Button Slot |
@@ -676,7 +676,7 @@ Walking head, slots and tail ends exactly at `data_size` in all 2,146 records.
 | 21 | `+0x175` | `minor_lord_menu` | - | 0 | | | u16 `minor_lord_region_key` |
 | 22 | `+0x187` | `extraction` | 21 | 53 | 추출 | Extract, Extraction | u8 `has_button` |
 | 23 | `+0x198` | `imperial_delivery` | 23 | 7 | 황실 납품 | Imperial Delivery | u16 `territory_key` |
-| 24 | `+0x1AA` | `unknown_1aa` | - | 0 | | | u16 `unknown_1ba` |
+| 24 | `+0x1AA` | `item_market` | - | 0 | | | u16 `territory_key` |
 | 25 | `+0x1BC` | `knowledge_management` | 24 | 9 | 지식관리 | Knowledge Management | u8 `has_button` |
 | 26 | `+0x1CD` | `imperial_crafting_delivery` | 25 | 13 | 황실제작 납품 | Imperial Crafting Delivery | u8 `has_button`, u8 `supply_shop_key` |
 | 27 | `+0x1DF` | `imperial_fishing_delivery` | 26 | 13 | 황실낚시 납품 | Imperial Fishing Delivery | u8 `has_button` |
@@ -687,11 +687,11 @@ Walking head, slots and tail ends exactly at `data_size` in all 2,146 records.
 | 32 | `+0x235` | `black_spirit_adventure` | - | 1 | 흑정령의 모험 | | u8 `has_button` |
 | 33 | `+0x246` | `central_market` | 31 | 22 | 통합 거래소 | Central Market | u16 `territory_key` |
 | 34 | `+0x258` | `maritime_trade` | - | 91 | 해상 교역 | | u16 `barter_region_key` |
-| 35 | `+0x26A` | `hire_sailor` | 32 | 23 | 선원 고용 | Hire Sailor | u8 `employee_job`, u8 `has_button`, u8 `unknown_27c`, u16 `employee_key` |
+| 35 | `+0x26A` | `hire_sailor` | 32 | 23 | 선원 고용 | Hire Sailor | u8 `employee_job`, u16 `employee_level`, u16 `employee_key` |
 | 36 | `+0x27F` | `season_special_gift` | 34 | 1 | 시즌 특별 선물 | Season Special Gift | u8 `is_season_reward` |
 | 37 | `+0x290` | `hall_of_honor` | 35 | 1 | 영광의 전장 | Hall of Honor | u8 `has_button` |
 | 38 | `+0x2A1` | `yar` | 36 | 8 | 야르 | Yar, Yar! | u8 `is_yar` |
-| 39 | `+0x2B2` | `pet_training` | 38 | 6 | 반려동물 5세대 훈련 | Tier 5 Pet Training | u8 `has_button`, u8 `unknown_2c3` |
+| 39 | `+0x2B2` | `pet_training` | 38 | 6 | 반려동물 5세대 훈련 | Tier 5 Pet Training | u8 `has_button`, u8 `ui_horse_owner` |
 | 40 | `+0x2C4` | `lightstone` | 39 | 1 | 광명석 교환/정화 | Lightstone | u8 `unknown_2d4` |
 
 A list is a u32 count followed by that many items. The slot keys are the parser's names, after the button text; `shop_sell` and `guild_shop_sell` are named after their item group (see Item Groups). They and the slots `mating`, `inn`, `reward_explore`, `transport_person`, `minor_lord_menu`, `unknown_1aa` and `guild_supply_shop` never have button text.
@@ -835,23 +835,13 @@ The `give_gift`, `cleanse_gear` and `black_spirit_adventure` slots, which store 
 
 ### Territory Slot (variable: 18 bytes + text)
 
-The `imperial_delivery` and `central_market` slots.
+The `imperial_delivery`, `item_market` and `central_market` slots, and `territory_trade` of Layouts 1 to 13.
 
 | Offset           | Type  | Field         | Notes |
 | ---------------- | ----- | ------------- | ----- |
 | `+0x00`          | str16 | name          | Korean button text |
 | `name+0x00`      | str16 | condition     | Script that must pass for the button to show |
-| `condition+0x00` | u16   | territory_key | Territory key: `0` to `7` on the seven Imperial Delivery NPCs (one value each), `0` to `6` on Central Market NPCs (`0` on 16), else `0xFFFF` (none) |
-
-### Unknown 1aa Slot (variable: 18 bytes + text)
-
-The `unknown_1aa` slot: its own `name` and `condition`; no record has button text in it.
-
-| Offset           | Type  | Field       | Notes |
-| ---------------- | ----- | ----------- | ----- |
-| `+0x00`          | str16 | name        | Never set |
-| `name+0x00`      | str16 | condition   | Script that must pass for the button to show |
-| `condition+0x00` | u16   | unknown_1ba | Always `0xFFFF` |
+| `condition+0x00` | u16   | territory_key | Territory key: `0` to `7` on the seven Imperial Delivery NPCs (one value each), `0` to `6` on Central Market NPCs (`0` on 16), else `0xFFFF` (none). `0xFFFF` on every record in `item_market`, and in `territory_trade` on client 1784 |
 
 ### Crafting Delivery Slot (variable: 18 bytes + text)
 
@@ -883,14 +873,13 @@ The `imperial_crafting_delivery` slot.
 
 ### Hire Sailor Slot (variable: 21 bytes + text)
 
-| Offset           | Type  | Field        | Notes |
-| ---------------- | ----- | ------------ | ----- |
-| `+0x00`          | str16 | name         | Korean button text |
-| `name+0x00`      | str16 | condition    | Script that must pass for the button to show |
-| `condition+0x00` | u8    | employee_job | `employeestaticstatus.bss` `category`: `0` (Sailor) on the 23 Hire Sailor records, `2` on all others |
-| `condition+0x01` | u8    | has_button   | `1` exactly when `name` is not empty |
-| `condition+0x02` | u8    | unknown_27c  | Always `0` |
-| `condition+0x03` | u16   | employee_key | `1` to `23`, a different one per Hire Sailor record. With `employee_job` and `has_button` (`1`, the level) it names the `employeestaticstatus.bss` row of the sailor for hire: all 23 records resolve (client 3464) |
+| Offset           | Type  | Field          | Notes |
+| ---------------- | ----- | -------------- | ----- |
+| `+0x00`          | str16 | name           | Korean button text |
+| `name+0x00`      | str16 | condition      | Script that must pass for the button to show |
+| `condition+0x00` | u8    | employee_job   | `employeestaticstatus.bss` `category`: `0` (Sailor) on the 23 Hire Sailor records, `2` on all others |
+| `condition+0x01` | u16   | employee_level | `1` on the 23 Hire Sailor records, else `0` |
+| `condition+0x03` | u16   | employee_key   | `1` to `23`, a different one per Hire Sailor record. With `employee_job` and `employee_level` it names the `employeestaticstatus.bss` row of the sailor for hire: all 23 records resolve (client 3464) |
 
 ### Season Gift Slot (variable: 17 bytes + text)
 
@@ -914,12 +903,12 @@ The `<Null>` text is a placeholder: `season_special_gift` stores it as `name` in
 
 ### Pet Training Slot (variable: 18 bytes + text)
 
-| Offset           | Type  | Field       | Notes |
-| ---------------- | ----- | ----------- | ----- |
-| `+0x00`          | str16 | name        | Korean button text |
-| `name+0x00`      | str16 | condition   | Script that must pass for the button to show |
-| `condition+0x00` | u8    | has_button  | `1` exactly when `name` is not empty |
-| `condition+0x01` | u8    | unknown_2c3 | `1` on 23 records, all with Shop, Repair and Stable buttons |
+| Offset           | Type  | Field          | Notes |
+| ---------------- | ----- | -------------- | ----- |
+| `+0x00`          | str16 | name           | Korean button text |
+| `name+0x00`      | str16 | condition      | Script that must pass for the button to show |
+| `condition+0x00` | u8    | has_button     | `1` exactly when `name` is not empty |
+| `condition+0x01` | u8    | ui_horse_owner | `1` on 23 records, all with Shop, Repair and Stable buttons |
 
 ### Lightstone Slot (variable: 17 bytes + text)
 
@@ -1013,8 +1002,8 @@ The tail has no `unknown_2d6`. An all-empty record is 731 bytes.
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
 | `extraction+0x00`                 | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1069,8 +1058,8 @@ The five item group fields are u16. An all-empty record is 721 bytes.
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
 | `extraction+0x00`                 | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1164,10 +1153,10 @@ A slot with a u16 `0xFFFF` sits before `imperial_delivery`. Its fields are named
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1186,14 +1175,6 @@ A slot with a u16 `0xFFFF` sits before `imperial_delivery`. Its fields are named
 | `lightstone+0x00`                 | u8                     | unknown_2d5                | |
 | `lightstone+0x01`                 | u32                    | text_no                    | |
 | `lightstone+0x05`                 | u8                     | has_function               | |
-
-### Unknown 18e Slot (variable: 18 bytes + text)
-
-| Offset           | Type  | Field       | Notes |
-| ---------------- | ----- | ----------- | ----- |
-| `+0x00`          | str16 | name        | Never set on client 1784 |
-| `name+0x00`      | str16 | condition   | Never set on client 1784 |
-| `condition+0x00` | u16   | unknown_19e | `0xFFFF` in all 1,458 records of client 1784 |
 
 ## Layout 12
 
@@ -1229,10 +1210,10 @@ A slot with the `checkEdanPass()` condition sits after `hire_sailor`, named like
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1243,8 +1224,8 @@ A slot with the `checkEdanPass()` condition sits after `hire_sailor`, named like
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | Pet Training Slot      | pet_training               | |
@@ -1253,14 +1234,14 @@ A slot with the `checkEdanPass()` condition sits after `hire_sailor`, named like
 | `lightstone+0x01`                 | u32                    | text_no                    | |
 | `lightstone+0x05`                 | u8                     | has_function               | |
 
-### Unknown 287 Slot (variable: 21 bytes + text)
+### Edan Slot (variable: 21 bytes + text)
 
-| Offset           | Type  | Field       | Notes |
-| ---------------- | ----- | ----------- | ----- |
-| `+0x00`          | str16 | name        | `임시` on 404 records of client 1784, empty on the rest |
-| `name+0x00`      | str16 | condition   | `checkEdanPass();isContentsGroupOpen(0,643);` on the same 404 records |
-| `condition+0x00` | u8    | has_button  | `1` exactly when `name` is not empty |
-| `condition+0x01` | u32   | unknown_298 | `0`, or a different value from `1` to `1,691` on 21 records with button text (client 1784) |
+| Offset           | Type  | Field             | Notes |
+| ---------------- | ----- | ----------------- | ----- |
+| `+0x00`          | str16 | name              | `임시` on 404 records of client 1784, empty on the rest |
+| `name+0x00`      | str16 | condition         | `checkEdanPass();isContentsGroupOpen(0,643);` on the same 404 records |
+| `condition+0x00` | u8    | has_button        | `1` exactly when `name` is not empty |
+| `condition+0x01` | u32   | edan_waypoint_key | `0`, or a different value from `1` to `1,691` on 21 records with button text (client 1784) |
 
 ## Layout 11
 
@@ -1296,10 +1277,10 @@ A slot sits between `yar` and `pet_training`. It never has button text, and it i
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1310,8 +1291,8 @@ A slot sits between `yar` and `pet_training`. It never has button text, and it i
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | Button Slot            | unknown_2cf                | |
@@ -1355,10 +1336,10 @@ The tail is `text_no` and `has_function` only. An all-empty record is 776 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1369,8 +1350,8 @@ The tail is `text_no` and `has_function` only. An all-empty record is 776 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | Button Slot            | unknown_2cf                | |
@@ -1413,10 +1394,10 @@ The `lightstone` slot does not exist. An all-empty record is 759 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1427,8 +1408,8 @@ The `lightstone` slot does not exist. An all-empty record is 759 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | Button Slot            | unknown_2cf                | |
@@ -1438,7 +1419,7 @@ The `lightstone` slot does not exist. An all-empty record is 759 bytes.
 
 ## Layout 8
 
-The `pet_training` slot has no `unknown_2c3`. An all-empty record is 758 bytes.
+The `pet_training` slot has no `ui_horse_owner`. An all-empty record is 758 bytes.
 
 ### Function Record (variable: 9 bytes + slots)
 
@@ -1470,10 +1451,10 @@ The `pet_training` slot has no `unknown_2c3`. An all-empty record is 758 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1484,8 +1465,8 @@ The `pet_training` slot has no `unknown_2c3`. An all-empty record is 758 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | Button Slot            | unknown_2cf                | |
@@ -1535,10 +1516,10 @@ The `pet_training` slot does not exist. An all-empty record is 741 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1549,8 +1530,8 @@ The `pet_training` slot does not exist. An all-empty record is 741 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | Button Slot            | unknown_2cf                | |
@@ -1591,10 +1572,10 @@ The `unknown_2cf` slot does not exist. Client 1784 has 1,458 records. An all-emp
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1605,8 +1586,8 @@ The `unknown_2cf` slot does not exist. Client 1784 has 1,458 records. An all-emp
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | Yar Slot               | yar                        | |
 | `yar+0x00`                        | u32                    | text_no                    | |
@@ -1656,10 +1637,10 @@ The `yar` slot does not exist. An all-empty record is 707 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1670,8 +1651,8 @@ The `yar` slot does not exist. An all-empty record is 707 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | Button Slot            | hall_of_honor              | |
 | `hall_of_honor+0x00`              | u32                    | text_no                    | |
 | `hall_of_honor+0x04`              | u8                     | has_function               | |
@@ -1710,10 +1691,10 @@ The `hall_of_honor` slot does not exist. An all-empty record is 690 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1724,8 +1705,8 @@ The `hall_of_honor` slot does not exist. An all-empty record is 690 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | u32                    | text_no                    | |
 | `season_special_gift+0x04`        | u8                     | has_function               | |
 
@@ -1762,10 +1743,10 @@ The `traces_of_blood` slot does not exist. An all-empty record is 673 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1776,8 +1757,8 @@ The `traces_of_blood` slot does not exist. An all-empty record is 673 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | Season Gift Slot       | season_special_gift        | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | Season Gift Slot       | season_special_gift        | |
 | `season_special_gift+0x00`        | u32                    | text_no                    | |
 | `season_special_gift+0x04`        | u8                     | has_function               | |
 
@@ -1814,10 +1795,10 @@ The `season_special_gift` slot does not exist. An all-empty record is 656 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1828,13 +1809,13 @@ The `season_special_gift` slot does not exist. An all-empty record is 656 bytes.
 | `black_spirit_adventure+0x00`     | Territory Slot         | central_market             | |
 | `central_market+0x00`             | Maritime Trade Slot    | maritime_trade             | |
 | `maritime_trade+0x00`             | Hire Sailor Slot       | hire_sailor                | |
-| `hire_sailor+0x00`                | Unknown 287 Slot       | unknown_287                | |
-| `unknown_287+0x00`                | u32                    | text_no                    | |
-| `unknown_287+0x04`                | u8                     | has_function               | |
+| `hire_sailor+0x00`                | Edan Slot              | edan                       | |
+| `edan+0x00`                       | u32                    | text_no                    | |
+| `edan+0x04`                       | u8                     | has_function               | |
 
 ## Layout 1
 
-The `unknown_287` slot does not exist. An all-empty record is 635 bytes.
+The `edan` slot does not exist. An all-empty record is 635 bytes.
 
 ### Function Record (variable: 9 bytes + slots)
 
@@ -1865,10 +1846,10 @@ The `unknown_287` slot does not exist. An all-empty record is 635 bytes.
 | `node_management+0x00`            | Button Slot            | lord_information           | |
 | `lord_information+0x00`           | Minor Lord Menu Slot   | minor_lord_menu            | |
 | `minor_lord_menu+0x00`            | Button Slot            | extraction                 | |
-| `extraction+0x00`                 | Unknown 18e Slot       | unknown_18e                | |
-| `unknown_18e+0x00`                | Territory Slot         | imperial_delivery          | |
-| `imperial_delivery+0x00`          | Unknown 1aa Slot       | unknown_1aa                | |
-| `unknown_1aa+0x00`                | Button Slot            | knowledge_management       | |
+| `extraction+0x00`                 | Territory Slot         | territory_trade            | |
+| `territory_trade+0x00`            | Territory Slot         | imperial_delivery          | |
+| `imperial_delivery+0x00`          | Territory Slot         | item_market                | |
+| `item_market+0x00`                | Button Slot            | knowledge_management       | |
 | `knowledge_management+0x00`       | Crafting Delivery Slot | imperial_crafting_delivery | |
 | `imperial_crafting_delivery+0x00` | Button Slot            | imperial_fishing_delivery  | |
 | `imperial_fishing_delivery+0x00`  | Button Slot            | guild_supply_shop          | |
@@ -1971,17 +1952,15 @@ The `territory_key` fields hold `0xFFFF` where the server column is empty, and `
 The `CharacterFunction_Table` sheet of the version 1784 server datasheets has
 the 2016 functions plus Gift, WeakenEnchant, DiceGame, NewItemMarket, Barter,
 Employee, Edan, SeasonReward, Wanted, IsCrew and Yarr. Its server reads them in
-Layout 6's slot order, Wanted after Repair. The `unknown_*` fields below keep
-their names: their columns match on all 1,458 records of client 1784 (or are
-empty there), but have no values to match on the live client, or match it on
-fewer than all shared records.
+Layout 6's slot order, Wanted after Repair. The columns below match on all 1,458
+records of client 1784, or are empty there.
 
 | Field                                    | Slot          | `CharacterFunction_Table` column (client 1784)                     | Client 3537 (1,557 shared characters) |
 | ---------------------------------------- | ------------- | ------------------------------------------------------------------ | ------------------------------------- |
 | minor_lord_region_key                    | `minor_lord_menu` | `isMinorLordMenu`, the 2016 client's u16 `_minorLordRegionKey` | Always `0` |
-| name, condition, unknown_19e             | `unknown_18e` | `TerritoryTradeName`, `ConditionTerritoryTrade`, `TerritoryKeyForTerritoryTrade` | Slot does not exist |
-| name, condition, unknown_1ba             | `unknown_1aa` | `ItemMarketName`, `ConditionForItemMarket`, `TerritoryKeyForItemMarket` | Columns empty, nothing to match |
-| name, condition, has_button, unknown_298 | `unknown_287` | `EdanName`, `ConditionEdan`, `isEdanability`, `EdanWaypointkey`   | Slot does not exist |
+| name, condition, territory_key           | `territory_trade` | `TerritoryTradeName`, `ConditionTerritoryTrade`, `TerritoryKeyForTerritoryTrade` | Slot does not exist |
+| name, condition, territory_key           | `item_market` | `ItemMarketName`, `ConditionForItemMarket`, `TerritoryKeyForItemMarket` | Columns empty, nothing to match |
+| name, condition, has_button, edan_waypoint_key | `edan` | `EdanName`, `ConditionEdan`, `isEdanability`, `EdanWaypointkey`   | Slot does not exist |
 | is_yar                                   | `yar`         | `IsYarr`                                                           | 1,555 |
 
 The five item group keys match these columns on client 1784, counted over the
@@ -1996,9 +1975,13 @@ records where the file or the sheet has a value:
 | trade_group           | `ItemMainGroupKeyForTrading`                | 121 of 121 |
 
 The `TerritoryTrade` and `ItemMarket` columns are empty on every row, so
-`unknown_18e` and `unknown_1aa` rest on read order alone: the server reads
-TerritoryTrade, TerritorySupply and ItemMarket in that order, the same order
-as the 2016 client's members. `traces_of_blood` is the `Wanted` columns and
+`territory_trade` and `item_market` rest on read order alone. The 2016 client and
+the decompiled version 1784 server code both read TerritoryTrade,
+TerritorySupply, ItemMarket and Knowledge in a row, and the slots on both sides,
+`imperial_delivery` and `knowledge_management`, match their columns. Layout 14 is
+the first without TerritoryTrade.
+
+`traces_of_blood` is the `Wanted` columns and
 `hall_of_honor` the `IsCrew` columns (`IsCrewBattle` is its `has_button`).
 `is_season_reward` matches `IsSeasonReward` on all 1,458 records of client
 1784 and all 1,557 shared characters of client 3537. `text_no` and
@@ -2010,10 +1993,20 @@ button of character 59276 is `central_market`, so it holds `0` on client 1784. A
 sell list (37142) or `is_greet` (41038) counts without a button. On clients 2492
 and later I read, `has_function` is `1` on every record.
 
+`employee_level` is the middle of the sailor for hire: the decompiled version 1784
+server code packs the employee's type and level into one key, and
+[`employeestaticstatus.bss`](../bss/employeestaticstatus_bss.md) stores a u16
+level in front of a u16 `employee_key`. Up to now I read its low byte as
+`has_button`, since both are `1` on the same records.
+
+`ui_horse_owner` is the column `UI_HorseOwner` of a set of server sheets from about
+client 2052. It is `1` on 12 characters there. All 12 hold `1` in client 3561, and
+no other character that both list does.
+
 ## Notes
 
 - 97 records have no button text in any slot.
-- LOC type `32` names buttons for 2,049 of the 2,146 characters. It also holds 69 characters this file has no record for, and an index `33` (`temp` or `[PH]`) on 436 records, 414 of them Node Management NPCs. It fits the `unknown_287` slot of Layouts 2 to 12, whose Korean name `임시` means "temporary".
+- LOC type `32` names buttons for 2,049 of the 2,146 characters. It also holds 69 characters this file has no record for, and an index `33` (`temp` or `[PH]`) on 436 records, 414 of them Node Management NPCs. It fits the `edan` slot of Layouts 2 to 12, whose Korean name `임시` means "temporary".
 - The slot order is close to, but not the same as, the client's `CppEnums.ContentsType` (`Contents_Shop`, `Contents_Skill`, `Contents_Repair`, `Contents_Auction`, `Contents_Warehouse`, `Contents_IntimacyGame`, `Contents_Stable`, ... in `global_define_cpp_enum.luac`), and the LOC indexes do not follow the slot order either (Trade is LOC `2` but the fifth slot): they follow the column order of `CharacterFunction_Table`, see Field Names.
 - `itemtradegrouptonpc.dbss` is keyed by character ID too (47747 is a trade NPC), so `trade_group` is not its key.
 - `barter_region_key` values are region keys, not `exploration.bss` node keys: the barter windows key their lists by region (`ToClient_barterWrapper(RegionKey(regionKey))` in `panel_window_barterinfosearch_2.luac`).
@@ -2029,8 +2022,6 @@ and later I read, `has_function` is `1` on every record.
 `unknown_2d5` is `1` exactly on the 125 trade NPCs and `2` elsewhere. Neither the 2016 member list nor the server table has a field for it.
 
 ### Slots Without Button Text
-
-`unknown_1aa` (`unknown_1ba` always `0xFFFF`) has no column match. Layouts 1 to 13 have a slot on each side of `imperial_delivery`, where the 2016 client and the server on client 1784 have TerritoryTrade before TerritorySupply and ItemMarket after it (see Field Names). That makes `unknown_1aa` the ItemMarket slot and Layout 14 the first without TerritoryTrade, but both columns are empty, so the order is the only evidence.
 
 `unknown_2cf` (Layouts 7 to 11) never has button text. LOC type 32 index `37` is the only index between `yar` and `pet_training`, and no other slot uses it, but it has no text either.
 

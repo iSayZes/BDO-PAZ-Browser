@@ -43,6 +43,7 @@ _HEADER_SIZE = 8
 _KEY_SIZE = 2
 _U32_SIZE = 4
 _I32 = struct.Struct("<i")
+_I64 = struct.Struct("<q")
 _VECTOR_SIZE = 12
 
 # Head field offsets.
@@ -199,6 +200,11 @@ _SIEGE_OCCUPY_GUILD_WAR = 0x0C
 _SIEGE_GUILD_TOTAL_COST = 0x0D
 # From Layout 2 on.
 _GUILD_WHARF_MANAGER = 0xA9
+# The taxes in silver the holder of the region collects, 0 without a siege.
+_SIEGE_TAX_RANGE = {
+    "min_siege_tax": 0x99,
+    "max_siege_tax": 0xA1,
+}
 
 
 # Unconfirmed fields, kept on the record for search and CSV export. Head
@@ -207,8 +213,8 @@ _GUILD_WHARF_MANAGER = 0xA9
 # record are not kept.
 _HEAD_UNKNOWNS = UnknownFields(u8=(0x16,))
 _TAIL_UNKNOWNS = UnknownFields(
-    u8=(0x46, 0x86, 0x88, 0x89, 0x91),
-    u32=(0x9A, 0xA2),
+    u8=(0x46, 0x86, 0x88),
+    i64=(0x89, 0x91),
 )
 
 # CppEnums.RegionType from global_define_cpp_enum.luac, without the
@@ -267,6 +273,10 @@ def _floats(data: bytes, offset: int, count: int) -> list[float]:
 
 def _u32s(data: bytes, offset: int, count: int) -> list[int]:
     return list(struct.unpack_from(f"<{count}I", data, offset))
+
+
+def _i64(data: bytes, offset: int) -> int:
+    return _I64.unpack_from(data, offset)[0]
 
 
 _NO_LIMITS: dict = {
@@ -345,11 +355,18 @@ def _named_tail_fields(data: bytes, tail: _Block) -> dict:
     }
 
 
+def _siege_tax_range(data: bytes, tail: _Block) -> dict:
+    """The lowest and highest siege tax of the region, None on a layout without them."""
+    positions = {name: tail.find(offset) for name, offset in _SIEGE_TAX_RANGE.items()}
+    return {name: None if pos is None else _i64(data, pos) for name, pos in positions.items()}
+
+
 def _unknown_reads(layout: UnknownFields) -> Iterator[tuple[int, _Read]]:
     """Each unconfirmed field's offset and reader, grouped by type."""
     yield from ((o, u8) for o in layout.u8)
     yield from ((o, u16) for o in layout.u16)
     yield from ((o, u32) for o in layout.u32)
+    yield from ((o, _i64) for o in layout.i64)
     yield from ((o, f32) for o in layout.f32)
     yield from ((o, partial(_floats, count=n)) for o, n in layout.f32_arrays.items())
     yield from ((o, partial(_u32s, count=n)) for o, n in layout.u32_arrays.items())
@@ -448,6 +465,7 @@ def _parse_record(
         "return_position_name": string_at(strings, u32(data, head.at(_RETURN_POSITION_NAME_INDEX))),
         **_named_head_fields(data, head, npc_key),
         **_named_tail_fields(data, tail),
+        **_siege_tax_range(data, tail),
         **_unknown_fields(data, head, _HEAD_UNKNOWNS, "unknown_"),
         "pc_delivery_region_keys": list(struct.unpack_from(f"<{key_count}H", data, head_end + _U32_SIZE)),
         "unknown_d2_vectors": [

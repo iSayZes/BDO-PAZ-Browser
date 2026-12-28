@@ -90,6 +90,8 @@ CASE = HandlerCase(
                 "siege_accuracy_rate_limit",
                 "siege_evasion_rate_limit",
                 "siege_volunteer_limit",
+                "min_siege_tax",
+                "max_siege_tax",
                 "village_tax_level",
                 "temperature",
                 "territory_center",
@@ -184,6 +186,16 @@ def test_node_war_limits_are_real_values(regioninfo_result: HandlerResult) -> No
             continue
         assert record["siege_ap_limit"] < 3.0e38, record["region_key"]
         assert record["siege_dr_rate_limit"] != 0x7FFFFFFF, record["region_key"]
+
+
+def test_the_siege_regions_have_a_tax_range(regioninfo_result: HandlerResult) -> None:
+    """The min is below the max on every region with a participant cap, and both are 0 elsewhere."""
+    for record in regioninfo_result.records:
+        tax_range = (record["min_siege_tax"], record["max_siege_tax"])
+        if record["max_participants"]:
+            assert 0 < tax_range[0] < tax_range[1], record["region_key"]
+        else:
+            assert tax_range == (0, 0), record["region_key"]
 
 
 def test_an_instance_region_brings_the_dead_back_to_a_town(regioninfo_result: HandlerResult) -> None:

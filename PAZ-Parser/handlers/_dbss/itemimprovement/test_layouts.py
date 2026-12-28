@@ -67,7 +67,7 @@ def test_each_gear_layout_reads_the_same_records(layout: int) -> None:
         (None if layout == _KEYLESS_LAYOUT else key, result, gear, _GROUP)
         for key, result, gear in ((7, 20, 10), (8, None, 30), (9, None, None))
     ]
-    assert records[0]["unknown_list"] == ([19, 1300] if layout == max(_GEAR_TAILS) else [])
+    assert records[0]["contents_group_keys"] == ([19, 1300] if layout == max(_GEAR_TAILS) else [])
 
 
 @pytest.mark.parametrize("layout", sorted(_SOURCE_TAILS))

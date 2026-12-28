@@ -58,3 +58,4 @@ def test_layout_1_fields_keep_their_layout_2_names() -> None:
     assert (record["town_point"], record["instance_map_key"]) == ([7, 8, 9], 151)
     assert record["guild_wharf_manager_key"] is None
     assert "unknown_16" not in record and "unknown_tail_86" not in record
+    assert (record["min_siege_tax"], record["max_siege_tax"]) == (None, None)

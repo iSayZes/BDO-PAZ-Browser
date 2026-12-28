@@ -4,9 +4,8 @@ A record is a 4-byte head, the function slots, then a short tail. A slot is
 two u64-prefixed UTF-16LE strings, the button text (`name`) and its
 `condition` script, followed by the slot's own fields. Three slots store the
 condition first. The `unknown_<hex>` names are offsets in an all-empty record
-of Layout 16 (732 bytes). `unknown_18e`, `unknown_287` and their fields are
-named by their offset in the all-empty record of Layout 6 (client 1784, 724
-bytes), `unknown_2cf` by the one of Layout 11.
+of Layout 16 (732 bytes). `unknown_2cf` is
+named by its offset in the all-empty record of Layout 11.
 
 From Layout 1 (client 1346) on, slots were added near the end and others removed.
 Layout 15 (client 2726) stores the five item groups as u32 where the older ones
@@ -139,7 +138,7 @@ _SERVICE_SLOTS: tuple[SlotSpec, ...] = (
 _IMPERIAL_DELIVERY = SlotSpec("imperial_delivery", 23, (_u16("territory_key"),))
 
 _MARKET_SLOTS: tuple[SlotSpec, ...] = (
-    SlotSpec("unknown_1aa", None, (_u16("unknown_1ba"),)),
+    SlotSpec("item_market", None, (_u16("territory_key"),)),
     SlotSpec("knowledge_management", 24, (_HAS_BUTTON,)),
     SlotSpec("imperial_crafting_delivery", 25, (_HAS_BUTTON, _u8("supply_shop_key"))),
     SlotSpec("imperial_fishing_delivery", 26, (_HAS_BUTTON,)),
@@ -150,22 +149,18 @@ _MARKET_SLOTS: tuple[SlotSpec, ...] = (
     SlotSpec("black_spirit_adventure", None, (_HAS_BUTTON,), condition_first=True),
     SlotSpec("central_market", 31, (_u16("territory_key"),)),
     SlotSpec("maritime_trade", None, (_u16("barter_region_key"),)),
-    SlotSpec(
-        "hire_sailor",
-        32,
-        (_u8("employee_job"), _HAS_BUTTON, _u8("unknown_27c"), _u16("employee_key")),
-    ),
+    SlotSpec("hire_sailor", 32, (_u8("employee_job"), _u16("employee_level"), _u16("employee_key"))),
 )
 
 _TRACES_OF_BLOOD = "traces_of_blood"
-_TERRITORY_TRADE = SlotSpec("unknown_18e", None, (_u16("unknown_19e"),))
-_EDAN = SlotSpec("unknown_287", None, (_HAS_BUTTON, _u32("unknown_298")))
+_TERRITORY_TRADE = SlotSpec("territory_trade", None, (_u16("territory_key"),))
+_EDAN = SlotSpec("edan", None, (_HAS_BUTTON, _u32("edan_waypoint_key")))
 _SEASON_SPECIAL_GIFT = SlotSpec("season_special_gift", 34, (_u8("is_season_reward"),))
 _HALL_OF_HONOR = SlotSpec("hall_of_honor", 35, (_HAS_BUTTON,))
 _YAR = SlotSpec("yar", 36, (_u8("is_yar"),))
 _UNKNOWN_2CF = SlotSpec("unknown_2cf", None, (_HAS_BUTTON,))
 _OLD_PET_TRAINING = SlotSpec("pet_training", 38, (_HAS_BUTTON,))
-_PET_TRAINING = SlotSpec("pet_training", 38, (_HAS_BUTTON, _u8("unknown_2c3")))
+_PET_TRAINING = SlotSpec("pet_training", 38, (_HAS_BUTTON, _u8("ui_horse_owner")))
 _LIGHTSTONE = SlotSpec("lightstone", 39, (_u8("unknown_2d4"),))
 
 # The last fields of every record. `text_no` is a row of the client's language file, 0 for none.
@@ -183,7 +178,7 @@ def _layout(
     item_group_kind: FieldKind = "u16",
     tail_start: tuple[FieldSpec, ...] = (),
 ) -> FunctionLayout:
-    """A layout that ends in `last_slots`, the slots after `hire_sailor` and `unknown_287`."""
+    """A layout that ends in `last_slots`, the slots after `hire_sailor` and `edan`."""
     return FunctionLayout(
         number,
         (

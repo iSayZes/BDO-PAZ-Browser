@@ -287,6 +287,17 @@
     "matchMany": "{count} coincidencias",
     "position": "{index} de {count}"
   },
+  "columns": {
+    "button": "Columnas",
+    "filter": "Filtrar columnas…",
+    "table": "Columnas de la tabla",
+    "more": "Más campos",
+    "showUnknown": "Mostrar campos desconocidos",
+    "showUnknownHint": "Campos cuyo significado aún no se conoce, en todas las tablas",
+    "reset": "Restablecer columnas",
+    "pin": "Fijar columna",
+    "unpin": "Dejar de fijar columna"
+  },
   "pageBar": {
     "prev": "Anterior",
     "next": "Siguiente",

@@ -27,6 +27,7 @@ from .bdo_config import (
     records_cache_setting,
     save_config,
     show_pa_tags_setting,
+    show_unknown_fields_setting,
     update_handlers_setting,
     keep_map_updated_setting,
 )
@@ -176,6 +177,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
             "language": cfg.get("language", "en"),
             "table_row_height": _table_row_height(cfg.get("table_row_height")),
             "show_pa_tags": show_pa_tags_setting(cfg),
+            "show_unknown_fields": show_unknown_fields_setting(cfg),
             "handled_only": handled_only_setting(cfg),
             "records_cache": records_cache_setting(cfg),
             "data_folder": str(picked or ""),

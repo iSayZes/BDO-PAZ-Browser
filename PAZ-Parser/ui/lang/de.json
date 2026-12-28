@@ -287,6 +287,17 @@
     "matchMany": "{count} Treffer",
     "position": "{index} von {count}"
   },
+  "columns": {
+    "button": "Spalten",
+    "filter": "Spalten filtern…",
+    "table": "Tabellenspalten",
+    "more": "Weitere Felder",
+    "showUnknown": "Unbekannte Felder anzeigen",
+    "showUnknownHint": "Felder, deren Bedeutung noch nicht bekannt ist, in jeder Tabelle",
+    "reset": "Spalten zurücksetzen",
+    "pin": "Spalte anheften",
+    "unpin": "Spalte lösen"
+  },
   "pageBar": {
     "prev": "Zurück",
     "next": "Weiter",

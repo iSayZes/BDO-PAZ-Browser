@@ -29,7 +29,7 @@
   position: sticky;
   /* Flush with the scroll edge of #preview-content, over its top padding. */
   top: calc(-1 * var(--preview-content-pad-top, 0px));
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Unscoped so any parsed table (.data-table, .loc-table) gets sortable headers. */
@@ -152,6 +152,32 @@ th.sort-pending::after {
 }
 .data-table tbody tr.selected-row {
   outline: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+/* Pinned columns stay at their `left` (table-pins.js) while the table scrolls
+   sideways: over the other cells, under the header row. Their background is
+   opaque, with the row's colour on top, so nothing shines through. */
+.data-table th.pinned {
+  z-index: 3;
+}
+.data-table td.pinned {
+  position: sticky;
+  z-index: 1;
+  background: var(--color-surface);
+}
+.data-table tbody tr.selected-row td.pinned {
+  background: linear-gradient(var(--color-accent-soft), var(--color-accent-soft)), var(--color-surface);
+}
+/* The top of the row's outline, which the pinned cells of the row above cover.
+   A box-shadow would not show: cells with collapsed borders draw none. */
+.data-table tbody tr.selected-row td.pinned::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-accent) 60%, transparent);
 }
 
 /* Worker names colored by grade (plantworker.bss, plantworkerselect.bss) */

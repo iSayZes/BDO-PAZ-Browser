@@ -287,6 +287,17 @@
     "matchMany": "{count}개 일치",
     "position": "{index} / {count}"
   },
+  "columns": {
+    "button": "열",
+    "filter": "열 필터…",
+    "table": "표 열",
+    "more": "추가 필드",
+    "showUnknown": "알 수 없는 필드 표시",
+    "showUnknownHint": "아직 의미를 알 수 없는 필드, 모든 표에 적용",
+    "reset": "열 초기화",
+    "pin": "열 고정",
+    "unpin": "열 고정 해제"
+  },
   "pageBar": {
     "prev": "이전",
     "next": "다음",

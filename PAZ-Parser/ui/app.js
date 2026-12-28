@@ -10,6 +10,8 @@ import { extractionMethods } from "./js/features/extraction.js";
 import { previewPagingMethods } from "./js/features/preview-paging.js";
 import { statusMethods } from "./js/features/status.js";
 import { tableMethods } from "./js/features/table.js";
+import { tableColumnMethods } from "./js/features/table-columns.js";
+import { tablePinMethods } from "./js/features/table-pins.js";
 import { dividerMethods } from "./js/features/dividers.js";
 import { setupMethods } from "./js/features/setup.js";
 import { helperMethods } from "./js/core/helpers.js";
@@ -47,6 +49,8 @@ Object.assign(
   previewPagingMethods,
   statusMethods,
   tableMethods,
+  tableColumnMethods,
+  tablePinMethods,
   dividerMethods,
   setupMethods,
   helperMethods,

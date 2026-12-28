@@ -18,6 +18,8 @@ export const initMethods = {
     this._setupDividers();
     this._setupOutputPathSave();
     this._setupPreviewTableSelection();
+    this._setupTableColumns();
+    this._setupTablePins();
     this._setupIconPreview();
     this._setupEscapeClear();
     this._setupImageZoom();

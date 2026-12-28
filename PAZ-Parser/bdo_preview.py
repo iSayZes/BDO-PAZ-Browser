@@ -22,7 +22,7 @@ from par_animation import parse_animation
 from par_skeleton import parse_skeleton
 from preview_model import RIG_CLIP, RIG_MESH, RIG_SKELETON, RigView, clip_meta, model_meta, model_view_html, skeleton_meta
 from preview_views import image_meta, image_view_html, text_view_html
-from record_fields import record_matches
+from record_fields import is_display_field, record_matches
 from table_sort import SORT_DESC, TableSort, sort_order
 from ui_text import set_ui_language, ui_text
 from xml_highlight import highlight_xml_lines, is_xml_path
@@ -142,7 +142,7 @@ class PreviewHandler(ABC):
         page_size: int,
     ) -> str:
         """Render a parsed page from cached records. Override for true streaming/lazy parsing."""
-        return self.render_records_page(self.all_records(data, entry, companions), page, page_size)
+        return self._render_page_of(self.all_records(data, entry, companions), page, page_size)
 
     def sortable_fields(self) -> tuple[str, ...]:
         """Record fields the parsed table can be sorted by, in column order.
@@ -152,6 +152,30 @@ class PreviewHandler(ABC):
         returning ``sort_keys(columns)`` here.
         """
         return ()
+
+    def can_sort_by(self, name: str, data: bytes, entry: PazEntry, companions: dict[str, bytes]) -> bool:
+        """True when this file can be sorted by record field `name`.
+
+        `sortable_fields()`, plus any field of the records, which the Columns
+        menu can add. A handler that pages or sorts from its own index takes
+        only the fields it declares, so this never parses its whole file.
+        """
+        if name in self.sortable_fields():
+            return True
+        if is_display_field(name) or not self.sorts_records_only():
+            return False
+        if type(self).get_record_count is not PreviewHandler.get_record_count:
+            return False
+        return any(name in record for record in self.all_records(data, entry, companions))
+
+    def _render_page_of(self, records: list[dict], page: int, page_size: int) -> str:
+        """`render_records_page()`, with the page's records offered as extra columns."""
+        # Imported here: a handler reload replaces the `_common` modules.
+        from _common.table_view import page_records  # noqa: PLC0415
+
+        start = page * page_size
+        with page_records(records[start : start + page_size]):
+            return self.render_records_page(records, page, page_size)
 
     def default_sort(self) -> TableSort | None:
         """Sort a table opens with when the file has no saved sort.
@@ -183,7 +207,7 @@ class PreviewHandler(ABC):
             all_records = self.all_records(data, entry, companions)
             records = [all_records[index] for index in self.sorted_order(data, entry, companions, sort)]
             views[sort] = records
-        return self.render_records_page(records, page, page_size)
+        return self._render_page_of(records, page, page_size)
 
     def sorted_order(
         self,

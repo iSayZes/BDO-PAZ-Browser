@@ -287,6 +287,17 @@
     "matchMany": "{count} résultats",
     "position": "{index} sur {count}"
   },
+  "columns": {
+    "button": "Colonnes",
+    "filter": "Filtrer les colonnes…",
+    "table": "Colonnes du tableau",
+    "more": "Autres champs",
+    "showUnknown": "Afficher les champs inconnus",
+    "showUnknownHint": "Champs dont la signification n'est pas encore connue, dans tous les tableaux",
+    "reset": "Réinitialiser les colonnes",
+    "pin": "Épingler la colonne",
+    "unpin": "Détacher la colonne"
+  },
   "pageBar": {
     "prev": "Préc.",
     "next": "Suiv.",

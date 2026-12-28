@@ -197,3 +197,34 @@ def test_find_record_reports_its_position_in_the_sorted_view(config_file: Path) 
 def test_find_record_needs_the_file_open(config_file: Path) -> None:
     api = _api_with_cached_file(bytes([1]))
     assert "error" in api.find_record("gamecommondata/binary/other.dbss", "v", "1")
+
+
+class _TwoFieldHandler(_NumberHandler):
+    def get_records(self, data: bytes, entry: PazEntry, companions: dict[str, bytes]) -> list[dict]:
+        return [{"v": b, "negative": -b, "_shown": b} for b in data]
+
+
+class _IndexedHandler(_TwoFieldHandler):
+    """Counts from its own index, so its records are never all parsed."""
+
+    def get_record_count(self, data: bytes, entry: PazEntry, companions: dict[str, bytes]) -> int:
+        return len(data)
+
+
+def test_a_field_without_a_declared_column_sorts_and_is_saved(config_file: Path) -> None:
+    api = _api_with_cached_file(bytes([3, 1, 2]))
+    api._cached_handler = _TwoFieldHandler()
+
+    assert api.get_parsed_page(_PATH, 0, "negative", "asc")["html"] == "3,2,1"
+    assert _open(bytes([3, 1, 2]), _TwoFieldHandler())["sort"] == {"field": "negative", "dir": "asc"}
+    assert "error" in api.get_parsed_page(_PATH, 0, "missing", "asc")
+
+
+def test_only_record_fields_of_a_records_handler_sort_beyond_the_declared_ones() -> None:
+    data = bytes([1])
+    args = (data, _entry(data), {})
+
+    assert _TwoFieldHandler().can_sort_by("negative", *args)
+    assert not _TwoFieldHandler().can_sort_by("_shown", *args)
+    assert _IndexedHandler().can_sort_by("v", *args)
+    assert not _IndexedHandler().can_sort_by("negative", *args)

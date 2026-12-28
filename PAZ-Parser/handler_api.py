@@ -66,4 +66,5 @@ CORE_CALLED_COMMON = frozenset({
     "_common.lookup_builders",
     "_common.lookup_index",
     "_common.pa_text",
+    "_common.table_view",
 })

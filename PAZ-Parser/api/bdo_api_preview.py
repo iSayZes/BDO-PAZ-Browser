@@ -18,11 +18,20 @@ from .bdo_icon_images import (
     thumbnail_data_url,
 )
 from .bdo_config import (
+    SHOW_UNKNOWN_FIELDS_KEY,
+    TABLE_COLUMNS_KEY,
+    TABLE_PINS_KEY,
+    column_picks,
+    forget_column_picks,
     load_config,
     load_table_sort,
     preview_tab_setting,
+    save_column_pick,
+    save_config,
     save_preview_tab_setting,
     save_table_sort,
+    saved_sort_field,
+    show_unknown_fields_setting,
     table_sort_file_key,
 )
 from app_log import logged_error
@@ -35,6 +44,7 @@ from bdo_preview import (
     HEX_ROWS_PER_PAGE,
     HexHandler,
     PARSED_RECORDS_PER_PAGE,
+    PreviewHandler,
     StreamPreviewHandler,
     get_handler,
     has_parsed_view,
@@ -254,9 +264,7 @@ class PreviewMixin(ApiState):
                 record_count = handler.get_record_count(data, entry, companions)
                 self._te(profile, "backend.lazy_count_ms", start)
                 parsed_total_pages = max(1, (record_count + PARSED_RECORDS_PER_PAGE - 1) // PARSED_RECORDS_PER_PAGE)
-                saved_sort = load_table_sort(
-                    table_sort_file_key(internal_path), handler.sortable_fields()
-                )
+                saved_sort = self._saved_sort(handler, data, entry, companions)
                 self._cached_sort = saved_sort or handler.default_sort()
                 start = self._ts()
                 html = self._render_parsed_page(0)
@@ -529,10 +537,54 @@ class PreviewMixin(ApiState):
         if handler is None or self._cached_data is None or self._cached_entry is None:
             raise RuntimeError("No parsed data cached")
 
+        # Imported here: a handler reload replaces the `_common` modules.
+        from _common.table_view import TableView, table_view  # noqa: PLC0415
+
+        cfg = load_config()
+        file_key = table_sort_file_key(self._cached_entry.internal_path)
+        view = TableView(
+            column_picks(cfg, TABLE_COLUMNS_KEY, file_key),
+            show_unknown_fields_setting(cfg),
+            column_picks(cfg, TABLE_PINS_KEY, file_key),
+        )
         args = (self._cached_data, self._cached_entry, self._cached_companions)
-        if self._cached_sort is None:
-            return handler.render_data_page(*args, page, PARSED_RECORDS_PER_PAGE)
-        return handler.render_sorted_page(*args, page, PARSED_RECORDS_PER_PAGE, self._cached_sort)
+        with table_view(view):
+            if self._cached_sort is None:
+                return handler.render_data_page(*args, page, PARSED_RECORDS_PER_PAGE)
+            return handler.render_sorted_page(*args, page, PARSED_RECORDS_PER_PAGE, self._cached_sort)
+
+    @staticmethod
+    def _saved_sort(
+        handler: PreviewHandler, data: bytes, entry: PazEntry, companions: dict[str, bytes],
+    ) -> TableSort | None:
+        """The sort saved for this file; one it can no longer be sorted by is dropped."""
+        file_key = table_sort_file_key(entry.internal_path)
+        name = saved_sort_field(file_key)
+        if name is None or not handler.can_sort_by(name, data, entry, companions):
+            return load_table_sort(file_key, ())
+        return load_table_sort(file_key, (name,))
+
+    def set_table_column(self, path: str, column: str, shown: bool) -> None:
+        """Show or hide one column of the table at `path`, from its next page render on."""
+        if isinstance(column, str) and column and isinstance(shown, bool):
+            save_column_pick(TABLE_COLUMNS_KEY, table_sort_file_key(path), column, shown)
+
+    def set_table_pin(self, path: str, column: str, pinned: bool) -> None:
+        """Pin or unpin one column of the table at `path`; pinning a hidden column shows it."""
+        if not (isinstance(column, str) and column and isinstance(pinned, bool)):
+            return
+        file_key = table_sort_file_key(path)
+        save_column_pick(TABLE_PINS_KEY, file_key, column, pinned)
+        if pinned:
+            save_column_pick(TABLE_COLUMNS_KEY, file_key, column, True)
+
+    def reset_table_columns(self, path: str) -> None:
+        """Bring back the default columns and pins of the table at `path`."""
+        forget_column_picks(table_sort_file_key(path))
+
+    def set_show_unknown_fields(self, show: bool) -> None:
+        """Offer and show the `unknown_*` and `padding_*` fields in every table, or not."""
+        save_config({SHOW_UNKNOWN_FIELDS_KEY: show is True})
 
     def get_parsed_page(self, path: str, page: int, sort_field: str = "", sort_dir: str = "") -> dict:
         """Render a parsed page. An empty `sort_field` shows file order.
@@ -551,7 +603,8 @@ class PreviewMixin(ApiState):
         sort: TableSort | None = None
         if sort_field:
             sort = TableSort.parse(sort_field, sort_dir)
-            if sort is None or sort.field not in self._cached_handler.sortable_fields():
+            args = (self._cached_data, self._cached_entry, self._cached_companions)
+            if sort is None or not self._cached_handler.can_sort_by(sort.field, *args):
                 return {"error": ui_text("errors.cannotSort", field=sort_field, direction=sort_dir)}
             save_table_sort(table_sort_file_key(norm), sort)
         self._cached_sort = sort

@@ -254,7 +254,8 @@ A handler opts in with two pieces:
    `get_records()`) the column sorts by. Use the raw value, not the rendered
    text: `duration_ms`, not the `1h 30m` string; `offset`, not `0x0000ABCD`.
 2. Return `sort_keys(columns)` from `sortable_fields()`. It keeps column
-   order, and the API rejects any field not in it.
+   order. The API sorts by these fields and, for a handler that pages and sorts
+   from `get_records()`, by any other field of the records.
 
 The column labels come from the handler's `lang/*.json`, so build the list in a
 `_columns()` method and use it in both places. Index the table directly
@@ -276,6 +277,33 @@ def sortable_fields(self) -> tuple[str, ...]:
 Columns without a `sort_key`, and plain `(label, css_class, extra_attrs)`
 tuples, render as normal headers you cannot click. A handler that declares no
 fields shows no sortable headers at all.
+
+#### Extra Columns
+
+In the app every record field can be a column. The Columns menu lists the
+handler's columns, which show by default, and the other fields of the page's
+records, which do not. `table()` adds a picked field after the handler's
+columns, labelled with the field name and sortable. A handler does nothing
+for this; the state is in `_common/table_view.py`.
+
+- Not offered: display-only fields (`_` keys) and where the parser found the
+  record (`row`, `offset`, `data_size`, `_PARSER_FIELDS` in `table_view.py`).
+- `unknown_*` and `padding_*` fields need **Show unknown fields** in the menu.
+- An extra column shows the raw value: `-` when empty, a check mark or cross
+  for a bool, the first 3 entries of a list. Give a field a column of its own
+  when it needs a formatter, an icon or a link.
+- A table whose row count differs from the page's records (grouped rows)
+  offers only its own columns.
+- A handler that overrides `render_data_page()` wraps its table in
+  `page_records(records, is_sortable=False)`, as `quest.dbss` does.
+- `browser.py --render` shows the handler's columns only.
+
+The menu also pins columns: pinned ones come first and stay in place while the
+table scrolls sideways, the first column by default. `table()` moves the cells,
+and `ui/js/features/table-pins.js` measures the widths.
+
+The menu saves a column's choice and pin under its `sort_key`, or its label without
+one, so renaming a `sort_key` brings that column back to its default.
 
 #### Default Sort
 
@@ -2261,7 +2289,7 @@ below), so handler code may import only what every exe bundles.
 |------|-------|
 | `CORE_MODULES` | `bdo_models`, `bdo_preview`, `record_fields`, `table_sort`, `ui_text` |
 | `STDLIB_MODULES` | the standard library modules handlers use today (`struct`, `dataclasses`, `re`, ...) |
-| `CORE_CALLED_COMMON` | the `_common` modules the core imports: `data_deps`, `html`, `loc`, `lookup_builders`, `lookup_index`, `pa_text` |
+| `CORE_CALLED_COMMON` | the `_common` modules the core imports: `data_deps`, `html`, `loc`, `lookup_builders`, `lookup_index`, `pa_text`, `table_view` |
 
 `tests/test_handler_imports.py` fails when handler code (anything under
 `handlers/` but `test_*.py`) imports a module outside the first two lists, or

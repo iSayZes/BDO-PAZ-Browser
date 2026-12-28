@@ -20,6 +20,8 @@ Ctrl+F searches inside the open tab: a string or hex pattern in the hex tab, rec
 
 Tables and hex dumps are paged, so a large file opens without loading every row. A table sorts on any column across all pages. It opens sorted by its first column, highest first, and remembers another sort per file.
 
+The Columns button over a table shows and hides its columns and adds any other field of the records under its raw field name. The picks are saved per file in `paz_config.json`, and **Reset columns** brings the default ones back. The pin next to a column moves it to the left, where it stays in place while the table scrolls sideways. The first column is pinned from the start. Pinned columns past half the preview's width scroll with the rest. **Show unknown fields** adds the `unknown_*` and `padding_*` fields to every table.
+
 The Export menu next to the entry details saves the open file as raw binary, or its parsed table as CSV. The CSV file name holds the client and handler versions, `buffsimply_3464_2026.10.12.csv`.
 
 Game text is in the language you pick, with the colours of its `<PAColor>` tags as in game. **Show game text tags** shows the tags too. A client ships only its region's LOC files, so for a missing one the tables show their Korean text and a corner warning says so.

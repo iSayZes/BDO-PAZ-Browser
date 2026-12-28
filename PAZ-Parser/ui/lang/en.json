@@ -287,6 +287,17 @@
     "matchMany": "{count} matches",
     "position": "{index} of {count}"
   },
+  "columns": {
+    "button": "Columns",
+    "filter": "Filter columns…",
+    "table": "Table columns",
+    "more": "More fields",
+    "showUnknown": "Show unknown fields",
+    "showUnknownHint": "Fields whose meaning is not known yet, in every table",
+    "reset": "Reset columns",
+    "pin": "Pin column",
+    "unpin": "Unpin column"
+  },
   "pageBar": {
     "prev": "Prev",
     "next": "Next",

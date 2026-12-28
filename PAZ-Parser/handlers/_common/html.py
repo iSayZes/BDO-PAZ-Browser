@@ -1,16 +1,31 @@
 from __future__ import annotations
 
 import html as _html
+import json
 import re
 from collections.abc import Sequence
 from typing import NamedTuple, TypeVar
 
+from record_fields import data_fields
+from table_sort import is_empty
 from ui_text import ui_text
+
+from _common.table_view import (
+    TableView,
+    are_records_sortable,
+    current_records,
+    current_view,
+    is_known_field,
+)
 
 T = TypeVar("T")
 
 # Hidden entries the `... (+N)` of a cut list names on hover; past this it counts.
 MORE_TOOLTIP_ITEMS = 40
+
+# How much of a list or a long text a cell without a formatter shows.
+_PLAIN_LIST_ITEMS = 3
+_PLAIN_TEXT_CHARS = 120
 
 
 class Column(NamedTuple):
@@ -295,29 +310,154 @@ def header_cell(column: Column) -> str:
     )
 
 
+def _is_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _plain_class(name: str, records: Sequence[dict]) -> str:
+    """`num` when every value of field `name` that is not empty is a number."""
+    values = [value for record in records if not is_empty(value := record.get(name))]
+    return "num" if values and all(_is_number(value) for value in values) else ""
+
+
+def plain_cell(value: object) -> str:
+    """A record value without a formatter: a dash when empty, long lists and texts cut."""
+    if is_empty(value):
+        return "-"
+    if isinstance(value, bool):
+        return flag_cell(value)
+    if isinstance(value, (list, tuple)) and not any(isinstance(item, (list, tuple, dict)) for item in value):
+        return text_list_cell(value, _PLAIN_LIST_ITEMS)
+    return e(truncate(str(value), _PLAIN_TEXT_CHARS))
+
+
+def _column_keys(columns: Sequence[Column]) -> list[str]:
+    """A key per column to save its choice under: the sort key, else the label.
+
+    A second column with the same sort key gets its label too. A label
+    changes with the language, and the column is then back at its default.
+    """
+    keys: list[str] = []
+    for column in columns:
+        key = column.sort_key or f"#{column.label}"
+        keys.append(f"{key}#{column.label}" if key in keys else key)
+    return keys
+
+
+class _ViewedTable(NamedTuple):
+    """What `_apply_view()` leaves of a table: the first `pinned` columns are pinned."""
+
+    columns: list[Column]
+    rows: list[list]
+    pinned: int
+    menu_attr: str
+
+
+def _apply_view(view: TableView, columns: list[Column], rows: list[list]) -> _ViewedTable:
+    """The columns and cells `view` shows, pinned ones first, and the `data-columns` attribute.
+
+    The attribute lists every column the user can pick, for the Columns menu
+    (ui/js/features/table-columns.js). The first column always shows: it is
+    the record's ID, and a table needs one column.
+    """
+    own_keys = _column_keys(columns)
+    kept = [index for index, key in enumerate(own_keys) if index == 0 or view.shows(key, True)]
+
+    # A table whose rows are not the page's records (grouped or nested rows)
+    # has no value to put in a field's cell.
+    records = current_records() if len(current_records()) == len(rows) else ()
+    names = [
+        name
+        for name in dict.fromkeys(key for record in records for key in data_fields(record))
+        if name not in own_keys and view.offers(name)
+    ]
+    added = [name for name in names if view.shows(name, not is_known_field(name))]
+
+    keys = [*(own_keys[index] for index in kept), *added]
+    pinned = {key for key in keys if view.is_pinned(key, key == own_keys[0])}
+    # Stable, so pinned columns and the others each keep the table's order.
+    order = sorted(range(len(keys)), key=lambda index: keys[index] not in pinned)
+
+    shown_columns = [columns[index] for index in kept] + [
+        Column(e(name), _plain_class(name, records), sort_key=name if are_records_sortable() else None)
+        for name in added
+    ]
+    shown_rows = [[row[index] if index < len(row) else "" for index in kept] for row in rows]
+    if added:
+        shown_rows = [
+            [*row, *(plain_cell(record.get(name)) for name in added)]
+            for row, record in zip(shown_rows, records)
+        ]
+
+    offered = [
+        *((key, _html.unescape(column.label), False) for key, column in zip(own_keys, columns)),
+        *((name, name, True) for name in names),
+    ]
+    menu = [
+        {"key": key, "label": label, "shown": key in keys, "pinned": key in pinned,
+         "field": is_field, "locked": key == own_keys[0]}
+        for key, label, is_field in offered
+    ]
+    return _ViewedTable(
+        [shown_columns[index] for index in order],
+        [[row[index] for index in order] for row in shown_rows],
+        len(pinned),
+        f' data-columns="{e(json.dumps(menu))}"',
+    )
+
+
+def _pin_column(column: Column, index: int) -> Column:
+    """`column` as the pinned column at `index`.
+
+    The page measures the columns and sets `--pin-<index>`, the distance from
+    the left edge its cells stay at (ui/js/features/table-pins.js).
+    """
+    return column._replace(
+        css_class=f"{column.css_class} pinned".strip(),
+        extra_attrs=f'{column.extra_attrs} style="{_pin_style(index)}"'.strip(),
+    )
+
+
+def _pin_style(index: int) -> str:
+    return f"left:var(--pin-{index},auto)"
+
+
 def table(
     meta: str,
     headers: Sequence[Column | tuple[str, str, str]],
     rows: list[list],
 ) -> str:
     """Render a parsed table. Plain ``(label, css_class, extra_attrs)`` tuples
-    are accepted as unsortable columns."""
+    are accepted as unsortable columns.
+
+    In the app the user picks which columns show and which stay in place
+    while scrolling sideways, and record fields without a column can be added
+    (`table_view.py`).
+    """
     columns = [header if isinstance(header, Column) else Column(*header) for header in headers]
+    view = current_view()
+    menu_attr = ""
+    pinned = 0
+    if view is not None and columns:
+        columns, rows, pinned, menu_attr = _apply_view(view, columns, rows)
+        columns = [
+            _pin_column(column, index) if index < pinned else column
+            for index, column in enumerate(columns)
+        ]
     head = "".join(header_cell(column) for column in columns)
+    cell_tags = [
+        f'<td class="{column.css_class}"' + (f' style="{_pin_style(index)}">' if index < pinned else ">")
+        for index, column in enumerate(columns)
+    ]
 
     body = "".join(
-        "<tr>"
-        + "".join(
-            f'<td class="{columns[index].css_class}">{cell}</td>'
-            for index, cell in enumerate(row)
-        )
-        + "</tr>"
+        "<tr>" + "".join(f"{cell_tags[index]}{cell}</td>" for index, cell in enumerate(row)) + "</tr>"
         for row in rows
     )
 
     return (
         f'<div class="table-meta">{e(meta)}</div>'
-        f'<div class="table-wrap">'
+        f'<div class="table-wrap"{menu_attr}>'
         f'<table class="data-table">'
         f'<thead><tr>{head}</tr></thead>'
         f'<tbody>{body}</tbody>'

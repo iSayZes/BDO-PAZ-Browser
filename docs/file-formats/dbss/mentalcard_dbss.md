@@ -692,7 +692,7 @@ The S, A+, A, B and C grade of a monster's knowledge is not in this file. It is 
 
 ## Conversation Rules
 
-How the amity conversation game uses a card, from the decompiled version 1784 server code. The server rolls and scores every turn and the client shows the result. I have not checked these rules on the live game. The NPC's Interest Level and Favor come from [`npcpersonality.dbss`](npcpersonality_dbss.md#conversation-values).
+How the amity conversation game uses a card, from the decompiled version 1784 server code. The server rolls and scores every turn and the client shows the result. A round I played on client 3561 fits the scoring and the third combo case, see [A Round on the Live Game](#a-round-on-the-live-game). The goals and the amity score are unchecked there. The NPC's Interest Level and Favor come from [`npcpersonality.dbss`](npcpersonality_dbss.md#conversation-values).
 
 Each turn plays the card in the next slot of the sign's order. An empty slot is skipped without counting as a fail, but it still counts as a turn for the combos.
 
@@ -732,6 +732,23 @@ A combo starts only when its card succeeds, and several add up. For a card in tu
 | `valid_turn < apply_turn` | None | `varied_value` is subtracted from turn `p + valid_turn + 1` to the end of the round |
 
 In the third case the server takes the bonus away at its end turn without having added it. On client 3561 that is 1,071 of the 2,872 cards with a combo, against 1,100 of the first case and 701 of the second. The client's tooltip and bonus display use `p + apply_turn + 1` to `p + apply_turn + valid_turn` for every card.
+
+### A Round on the Live Game
+
+I played one round with Amerigo (`41013`) on client 3561 on 2026-12-28. His Interest Level was `21` and his Favor `25`. The cards were Constante (`188`), Siuta (`148`), Melissa Brady (`111`) and Karin (`1074`), and his sign plays slots 2 and 3 again in turns 5 and 6. The window calls the total "Accumulated Favor" and the streak favor "Minimum Favor".
+
+| Turn | Card | Total | Streak favor | Gain | Gain by the rules above | Gain without the combo |
+| ---: | --- | ---: | ---: | ---: | --- | --- |
+| 1 | Constante | 1 | 1 | 1 | 1 | 1 |
+| 2 | Siuta | 17 | 16 | 15 | 15 | 15 |
+| 3 | Melissa Brady | 47 | 30 | 14 | 13 to 16 | 13 to 16 |
+| 4 | Karin | 89 | 42 | 12 | 11 to 16 | 19 to 24 |
+| 5 | Siuta | 138 | 49 | 7 | 7 | 15 |
+| 6 | Melissa Brady | 195 | 57 | 8 | 5 to 8 | 13 to 16 |
+
+- Constante's combo is Favor `8` with `valid_turn` `2` and `apply_turn` `3`, the third case. It takes 8 off every gain from turn 4 to the end, where the tooltip promises 8 more in turns 5 and 6.
+- Karin has interest `1`. On her own she succeeds in 1 of 21 tries, with the streak's average of `27.25` always. One success does not rule out luck.
+- The gains fit the client's own `min_favor` and `max_favor` of all four cards, so the live server used the same numbers here.
 
 ## Redrawn Values
 
@@ -798,22 +815,3 @@ card, so the data shows neither what the new u8 is nor whether it sits before or
 ### Position Meaning
 
 The position is a world point, but which one is not settled. Town and NPC cards sit on their node or NPC (see Notes). The Iliya Island card (`3030`, `159209, -7831, 292072`) sits about 22 m from the Iliya Island node (`1002`, `157320, 290939`), so it marks the island, the exploration source in its acquisition text, and not Igor Bartali in Velia, its amity source. The Velia card (`3001`, `152611, -7849, 290383`) is the odd one: it also sits on Iliya Island, about 47 m from that node, instead of on the Velia node. Among its sources, only Diega (Amity) is on Iliya Island, but Diega's own card (`387`) sits about 72 m from it. On client 1784 the same card stores `10069.5, -6413.13, 74166.3`, its `Card_Table` `position` cell, about 89 m from the Velia node, so the Iliya Island point came with a later client.
-
-## In-Game Checks
-
-### Streak Average and Combo End
-
-Needs NPC: [Cleia](https://bdocodex.com/us/npc/41056/)
-
-This checks two rules of the version 1784 server on the live game: that the chance uses the average of the streak, and that a combo with `valid_turn` below `apply_turn` lowers the favor. It uses the values of client 3561, so look the cards up again after a patch.
-
-1. Record the screen, since the server plays one turn per second.
-2. Start a conversation with Cleia and note her Favor. It is called `F` below.
-3. Place the cards in this order: Constante (`188`), Siuta (`148`), Melissa Brady (`111`), Karin (`1074`), Olivia (`123`).
-4. Start the round and note the accumulated interest after every turn.
-
-The rise of the accumulated interest in a turn is the streak favor. The gain of a card is how much bigger that rise is than the one in the turn before.
-
-Expected for Karin, in the fourth turn: she succeeds, although her tooltip shows about 4%. A fail means the live game uses the card's own interest.
-
-Expected for Olivia, in the fifth turn: a gain of `37 - F`. A gain of `53 - F` means the combo works as the tooltip says, and `45 - F` means it did nothing.

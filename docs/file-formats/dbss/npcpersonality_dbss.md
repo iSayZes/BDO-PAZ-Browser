@@ -725,6 +725,8 @@ The live game fits a node level of 1 in all three readings I took from topic too
 | Cleia (41056) | 21 / 26 | 22-25 / 25-28 | 21-23 / 24-26 |
 | Oliviero (41091) | 30-31 / 31 | 31-33 / 32-33 | 30-31 / 31 |
 
+On client 3561, where Amerigo's stored ranges are 22-23 and 26-28, he showed `21` and `25` on 2026-12-28. Both are below the stored minimum, so the live game does lower the values, and node level 1 gives 21 and 25 to 26.
+
 I did not write down the node levels, see [In-Game Checks](#in-game-checks).
 
 The conversation has as many topic slots as the sign has stars, and they are played in the order of [`zodiacsignorder.dbss`](zodiacsignorder_dbss.md). A player of the same sign as the NPC gets a tenth more amity.

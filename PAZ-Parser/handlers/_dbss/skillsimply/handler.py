@@ -58,6 +58,7 @@ def _record_dict(record: SkillSimplyRecord, strings: dict) -> dict:
         "equip_slot": record.equip_slot,
         "weapon": _weapon(record, strings["weapon"]),
         "skill_owner_type": record.skill_owner_type,
+        "has_awakening_abilities": record.has_awakening_abilities,
         "is_fusion": record.is_fusion,
         "can_quick_slot": record.can_quick_slot,
         "condition": record.condition,

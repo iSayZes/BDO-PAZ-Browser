@@ -4,7 +4,8 @@
 (Layout 5 shown):
 
     u32 skill_key | utf16 name | utf16 group_name | u32 kind | u16
-    | u32 n + n x u32 next_rank_keys | u64 class_mask | u64 | u8[9] equip type
+    | u32 n + n x u32 next_rank_keys | u64 class_mask | u64 servant_kinds
+    | u8[9] equip type
     | u16 max_level | u32 skill_owner_type | u32 first_rank_key
     | ascii icon_path | utf16 control | utf16 description | u8 | u16 skill_flags
     | u8 is_toggle | u8 can_quick_slot | u64 n + n x u32 usable_weapon_types
@@ -49,7 +50,7 @@ _ASCII_UNIT = 1
 _ICON_SUFFIX = ".dds"
 # previous_rank_no.
 _AFTER_KIND_SIZE = 2
-# class_mask, unknown_next_rank_keys_08, the nine equip type bytes, max_level,
+# class_mask, servant_kinds, the nine equip type bytes, max_level,
 # skill_owner_type and first_rank_key.
 _AFTER_NEXT_RANKS_SIZE = 35
 # A zero byte (piece_count_of_partial_skill), skill_flags, is_toggle and

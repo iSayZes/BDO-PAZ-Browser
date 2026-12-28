@@ -38,20 +38,23 @@ _LEARNING_BLOCK = struct.Struct("<BHIQIQHHHH")
 class _Shape:
     """One layout as skill_dbss.md writes it."""
 
-    # need_item_key to cooldown_ms: 21 bytes with unknown_n4c, 19 without.
+    # need_item_key to cooldown_ms: 21 bytes with a u32 reuse_group, 19 with a u16.
     use_rules_size: int
     buff_id_format: str
     has_special_weapon_hit_effects: bool
-    # target_search_angle, is_except_cool_time and unknown_end.
-    end_size: int
+    # What follows target_search_angle and is_except_cool_time.
+    end: bytes
+    is_active_item_skill: bool | None
 
 
+# is_active_item_skill, unknown_end.
+_ACTIVE_ITEM_END = bytes([1, 0])
 _SHAPES = {
-    5: _Shape(21, "I", False, 7),
-    4: _Shape(21, "H", False, 7),
-    3: _Shape(19, "H", False, 7),
-    2: _Shape(19, "H", True, 7),
-    1: _Shape(19, "H", True, 5),
+    5: _Shape(21, "I", False, _ACTIVE_ITEM_END, True),
+    4: _Shape(21, "H", False, _ACTIVE_ITEM_END, True),
+    3: _Shape(19, "H", False, _ACTIVE_ITEM_END, True),
+    2: _Shape(19, "H", True, _ACTIVE_ITEM_END, True),
+    1: _Shape(19, "H", True, b"", None),
 }
 
 
@@ -90,7 +93,8 @@ def _record(shape: _Shape, key: int = _KEY, *, has_text_and_links: bool = True) 
         + struct.pack("<I", 0)
         + _key_list(*related_keys)
         + (_key_list() if shape.has_special_weapon_hit_effects else b"")
-        + bytes(shape.end_size)
+        + bytes(5)  # target_search_angle, is_except_cool_time
+        + shape.end
     )
 
 
@@ -116,6 +120,7 @@ def test_each_layout_reads_the_same_record(layout: int) -> None:
     assert (record.next_skill_keys, record.related_cool_time_skill_keys) == ((_NEXT_KEY,), (_RELATED_KEY,))
     assert record.learning == _LEARNING
     assert record.has_party_buff
+    assert record.is_active_item_skill is _SHAPES[layout].is_active_item_skill
 
 
 def test_need_skills_pairs_each_set_skill_with_its_level() -> None:

@@ -58,7 +58,7 @@ def _payload(shape: _Shape, *, icon: str = _ICON) -> bytes:
         + _str16(_NAME)
         + struct.pack("<IH", _ACTIVE, 0)  # kind, previous_rank_no
         + struct.pack("<II", 1, _KEY + 1)  # next_rank_keys
-        + struct.pack("<QQ", 1 << 29, 0)  # class_mask, unknown_next_rank_keys_08
+        + struct.pack("<QQ", 1 << 29, 0)  # class_mask, servant_kinds
         + bytes(9)  # equip type
         + struct.pack("<HII", 1, 0, _KEY)  # max_level, skill_owner_type, first_rank_key
         + _str8(icon)

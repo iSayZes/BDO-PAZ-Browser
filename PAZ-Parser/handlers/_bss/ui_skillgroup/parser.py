@@ -6,7 +6,7 @@
 
     grid: u8 class_type | u32 width | u32 height | width*height x cell,
           column by column (cell index = column * height + row)
-    cell: u32 type_count | type_count x u8 type | u16 group_no | u8 | u8 subgroup
+    cell: u32 type_count | type_count x u8 type | u16 group_no | u8 is_succession | u8 subgroup
     tabs: u8 class_type | u64 tab_count | tab_count x (u32 string_index | u8 subgroup)
 
 Cell type 2 holds a `skillgroup.bss` group; the others draw the tree lines.
@@ -33,7 +33,7 @@ _MAGIC = b"PABR"
 _U32 = struct.Struct("<I")
 _GRID_HEADER = struct.Struct("<BII")
 _CELL_TAIL = struct.Struct("<HBB")
-# type, group_no, u8, subgroup, u8
+# type, group_no, is_succession, subgroup, u8
 _LAYOUT_2_CELL = struct.Struct("<BHBBB")
 # type, group_no
 _LAYOUT_1_CELL = struct.Struct("<BH")
@@ -126,7 +126,7 @@ def _parse_cell(data: bytes, pos: int, limit: int, cell: struct.Struct | None, w
     _check(types_start, limit, what)
     types_end = types_start + _U32.unpack_from(data, pos)[0]
     _check(types_end + _CELL_TAIL.size, limit, what)
-    group_no, _unknown_after_group_no, subgroup = _CELL_TAIL.unpack_from(data, types_end)
+    group_no, _is_succession, subgroup = _CELL_TAIL.unpack_from(data, types_end)
     return data[types_start:types_end], group_no, subgroup, types_end + _CELL_TAIL.size
 
 

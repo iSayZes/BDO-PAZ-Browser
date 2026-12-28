@@ -725,9 +725,9 @@ The live game fits a node level of 1 in all three readings I took from topic too
 | Cleia (41056) | 21 / 26 | 22-25 / 25-28 | 21-23 / 24-26 |
 | Oliviero (41091) | 30-31 / 31 | 31-33 / 32-33 | 30-31 / 31 |
 
-On client 3561, where Amerigo's stored ranges are 22-23 and 26-28, he showed `21` and `25` in two conversations on 2026-12-28 and `21` and `26` in another. `21` and `25` are below the stored minimum, so the live game does lower the values, and node level 1 gives exactly 21 and 25 to 26.
+On client 3561, where Amerigo's stored ranges are 22-23 and 26-28, he showed `21` and `25` in two conversations on 2026-12-28 and `21` and `26` in another. My level of his node, Heidel, was 1, and the rule gives exactly 21 and 25 to 26 for it. `21` and `25` are below the stored minimum, so the live game does lower the values. If the maximum could come up, three conversations without an Interest Level of 22 or a Favor of 27 would happen once in 27 times.
 
-I did not write down the node levels, see [In-Game Checks](#in-game-checks).
+I did not write down the node levels for the readings of 2026-09-27, and I have no reading at another known level.
 
 The conversation has as many topic slots as the sign has stars, and they are played in the order of [`zodiacsignorder.dbss`](zodiacsignorder_dbss.md). A player of the same sign as the NPC gets a tenth more amity.
 
@@ -768,17 +768,3 @@ A reading from another patch, such as Lorenzo's 32 / 15 in the Foundry guide, ca
 ### What are groups B and C for?
 
 The decompiled version 1784 server code always picks group A (see Interest Groups). The formula reads as if the group was meant to change with the time. The 1784 client takes the group's index from the NPC, and I have not found what sets it, so a later client could use all three. Every topic list I have from the live game is of group A.
-
-## In-Game Checks
-
-### Amerigo's Values and His Node Level
-
-Needs NPC: [Amerigo](https://bdocodex.com/us/npc/41013/)
-
-This checks that the node level lowers an NPC's values and that the stored maximum is never rolled. It uses the ranges of client 3561, `22` to `23` interest and `26` to `28` favor, so look the ranges up again after a patch.
-
-1. Open the world map and note your level of the node Amerigo stands in.
-2. Start a conversation with Amerigo and note his Interest Level and Favor.
-3. Leave and start a new conversation. Do this five times.
-
-Expected: the Interest Level is `22` minus the node level every time, and the Favor is `26` or `27` minus the node level. An Interest Level that switches between two numbers means the maximum is rolled too. Values that do not move with the node level mean the live game does not subtract it.

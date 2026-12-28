@@ -35,7 +35,6 @@ CASE = HandlerCase(
                 "link_count",
                 "pc_delivery_region_keys",
                 "linked_regions",
-                "unknown_06",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),

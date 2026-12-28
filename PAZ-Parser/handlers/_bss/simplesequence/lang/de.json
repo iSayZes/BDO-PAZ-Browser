@@ -1,6 +1,8 @@
 {
   "columns": {
-    "key": "Schlüssel"
+    "key": "Schlüssel",
+    "group": "Gruppe",
+    "row": "Zeile"
   },
   "meta": {
     "count": "{count} Zeilen"

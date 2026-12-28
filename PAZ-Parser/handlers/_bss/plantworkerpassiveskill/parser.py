@@ -2,7 +2,7 @@
 
     PABR | u32 count | count x row | string table | u32 table_start | u32 0
     row: u16 skill_id | u16 duplicate_skill_id | u32 name_index | u32 icon_index
-         | u32 description_index | u32 acquisition_weight | u32 unknown_14
+         | u32 description_index | i64 skill_price
          | u32 effect_type | u32 second_effect_type | u32 third_effect_type
          | one effect for each of the three types that is not 7
          | u32 unknown_third_effect_00
@@ -34,7 +34,7 @@ NO_EFFECT_TYPE = 7
 
 _IDS = struct.Struct("<HH")
 _STRING_REFS = struct.Struct("<III")
-_WEIGHT = struct.Struct("<II")
+_PRICE = struct.Struct("<q")
 _EFFECT_TYPES = struct.Struct("<III")
 _EFFECT = struct.Struct("<IIII")
 _EFFECT_FIELDS = ("effect_type", "effect_target", "effect_value_a", "effect_value_b")
@@ -116,15 +116,14 @@ def _read_row(reader: RecordReader, layout: SkillLayout, read_texts: Callable[[R
     """One skill. Fields the layout does not store are None."""
     skill_id, duplicate_skill_id = reader.unpack(_IDS)
     texts = read_texts(reader)
-    acquisition_weight, unknown_14 = reader.unpack(_WEIGHT)
+    (skill_price,) = reader.unpack(_PRICE)
     types = reader.unpack(_EFFECT_TYPES) if layout.has_effects else ()
     effect_type, second_effect_type, third_effect_type = types or (None, None, None)
     return {
         "skill_id": skill_id,
         "duplicate_skill_id": duplicate_skill_id,
         **texts,
-        "acquisition_weight": acquisition_weight,
-        "unknown_14": unknown_14,
+        "skill_price": skill_price,
         "effect_type": effect_type,
         "second_effect_type": second_effect_type,
         "third_effect_type": third_effect_type,

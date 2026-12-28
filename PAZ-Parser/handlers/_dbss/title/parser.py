@@ -1,18 +1,19 @@
 """`title.dbss` records, located through `titleoffset.dbss`.
 
-Each offset row points at a record's `key_count`; the record reads straight
-from its counts:
+Each offset row points at a record's `contents_group_count`, and the record
+reads straight from its counts:
 
-    u32 key_count | u32[key_count] key_values | u32 title_id
-    | str16 title_text_kr | str16 requirement_text_kr
-    | u32 | u32 category_id | 20 bytes | i64 acquired_expiration_date
+    u32 contents_group_count | u32[contents_group_count] contents_group_hashes
+    | u32 title_id | str16 title_text_kr | str16 requirement_text_kr
+    | u32 title_type | u32 category_id | u32 parameter_1 | u32 parameter_2
+    | u32 parameter_3 | u32 need_key | u32 need_count | i64 acquired_expiration_date
     | i64 apply_expiration_date | str8 effect_name | str8 color_argb
-    | u32 color_value | 12 bytes
+    | u32 color_value | u32 unknown_after_color_value | u64 authority_pointer
 
 `str16` / `str8` are a u64 count, then UTF-16LE / ASCII text. The count of
-`title_text_kr` is the title's length; earlier readings took it for a style
-value. Layout 1 (clients 1230 to 1690) ends in 4 bytes after `color_value`,
-not 12. Layouts in docs/file-formats/dbss/title_dbss.md.
+`title_text_kr` is the title's length. Earlier readings took it for a style
+value. Layout 1 (clients 1230 to 1690) has no `authority_pointer`. Layouts in
+docs/file-formats/dbss/title_dbss.md.
 """
 
 from __future__ import annotations
@@ -26,10 +27,11 @@ from _common.prefixed_string import read_prefixed_at
 from .model import TitleRecord
 
 FILE_NAME = "title.dbss"
-_KEY_VALUES = 4
+_GROUP_HASHES = 4
 _U32_SIZE = 4
-# From the end of requirement_text_kr.
-_CATEGORY = 0x04
+# From the end of requirement_text_kr: title_type, category_id, parameter_1 to
+# parameter_3, need_key, need_count.
+_CONDITION = struct.Struct("<7I")
 _EXPIRATION_DATES = 0x1C
 # acquired_expiration_date, apply_expiration_date
 _EXPIRATION_DATE_PAIR = struct.Struct("<qq")
@@ -43,7 +45,7 @@ class TitleLayout:
     """One documented record. `number` is its Layout N in the doc."""
 
     number: int
-    # Zero bytes after `color_value`, which end the record.
+    # Bytes after `color_value`, which end the record.
     end_size: int
     # The doc's Versions table. The ranges only order the tries.
     clients: tuple[ClientRange, ...]
@@ -71,8 +73,8 @@ def parse_title_record(block: bytes, title_id: int, layout: TitleLayout) -> Titl
     fields do not end exactly at the end of the block.
     """
     end = len(block)
-    key_count = u32(block, 0)
-    title_id_at = _KEY_VALUES + key_count * _U32_SIZE
+    contents_group_count = u32(block, 0)
+    title_id_at = _GROUP_HASHES + contents_group_count * _U32_SIZE
     if title_id_at + _U32_SIZE > end or u32(block, title_id_at) != title_id:
         raise ValueError(f"title {title_id} record does not repeat its own ID")
 
@@ -87,15 +89,24 @@ def parse_title_record(block: bytes, title_id: int, layout: TitleLayout) -> Titl
         raise ValueError(f"title {title_id} record is {end} bytes, its fields end at {fields_end}")
 
     acquired_expiration_date, apply_expiration_date = _EXPIRATION_DATE_PAIR.unpack_from(block, tail + _EXPIRATION_DATES)
+    title_type, category_id, parameter_1, parameter_2, parameter_3, need_key, need_count = _CONDITION.unpack_from(
+        block, tail
+    )
     title_color_argb, title_color_css = _color_fields(color_argb)
     return TitleRecord(
-        key_count=key_count,
-        key_values=[u32(block, _KEY_VALUES + index * _U32_SIZE) for index in range(key_count)],
+        contents_group_count=contents_group_count,
+        contents_group_hashes=[u32(block, _GROUP_HASHES + index * _U32_SIZE) for index in range(contents_group_count)],
         title_id=title_id,
         title_text_kr=title_text_kr,
         requirement_text_kr=requirement_text_kr,
         is_styled_title=title_text_kr.startswith(_PA_TAG),
-        category_id=u32(block, tail + _CATEGORY),
+        title_type=title_type,
+        category_id=category_id,
+        parameter_1=parameter_1,
+        parameter_2=parameter_2,
+        parameter_3=parameter_3,
+        need_key=need_key,
+        need_count=need_count,
         acquired_expiration_date=acquired_expiration_date,
         apply_expiration_date=apply_expiration_date,
         title_color_argb=title_color_argb,

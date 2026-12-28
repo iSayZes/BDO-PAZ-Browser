@@ -1,6 +1,6 @@
 """`regioninfo_linkandcheckvalid2.bss`: the region link lists.
 
-    PABR | u32 count | count x (u16 region_key | u32 link_count | u32 unknown_06
+    PABR | u32 count | count x (u16 region_key | u64 link_count
     | u16[link_count] pc_delivery_region_keys) | empty string table
     | u32 string_table_start | u32 0
 
@@ -21,8 +21,8 @@ from _common.record_reader import RecordReader
 _HEADER_SIZE = 8
 _FILE = "regioninfo_linkandcheckvalid2.bss"
 
-# u16 region_key | u32 link_count | u32 unknown_06
-_HEAD = struct.Struct("<HII")
+# u16 region_key | u64 link_count
+_HEAD = struct.Struct("<HQ")
 
 
 def _records_end(data: bytes) -> int:
@@ -31,12 +31,11 @@ def _records_end(data: bytes) -> int:
 
 
 def _read_record(reader: RecordReader) -> dict:
-    region_key, link_count, unknown_06 = reader.unpack(_HEAD)
+    region_key, link_count = reader.unpack(_HEAD)
     keys = reader.unpack(struct.Struct(f"<{link_count}H"))
     return {
         "region_key": region_key,
         "pc_delivery_region_keys": list(keys),
-        "unknown_06": unknown_06,
     }
 
 

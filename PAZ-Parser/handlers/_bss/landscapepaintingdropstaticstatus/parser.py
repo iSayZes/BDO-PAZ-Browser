@@ -4,12 +4,11 @@
     | u32 table_start | u32 0
     row: u8 landscape_painting_type | u32 unknown_01 | u32 name_index
     | u32 character_count | character_count x character | u32 drop_item_key
-    character: character_key | u8 unknown_02 | u8 unknown_03
+    character: character_key | u8 unknown_02 | padding
 
 `name_index` points into the string table (the Korean name). In Layout 3
-(client 3561 on) `character_key` is a u32 and two bytes that are always 0 end
-the character, 8 bytes in all. In Layout 2 it is a u16 and the character is 4
-bytes. Layout 1 (clients 3012 to 3381) is Layout 2 without `drop_item_key`,
+(client 3561 on) `character_key` is a u32 and 3 bytes of padding fill the
+character up to 8. In Layout 2 it is a u16 and 1 byte fills it up to 4. Layout 1 (clients 3012 to 3381) is Layout 2 without `drop_item_key`,
 which is None there. Layouts in docs/file-formats/bss/landscapepaintingdropstaticstatus_bss.md.
 """
 
@@ -36,7 +35,7 @@ KEY_FIELD = "landscape_painting_type"
 _U32 = struct.Struct("<I")
 _HEAD = struct.Struct("<BII")
 _HEAD_FIELDS = (KEY_FIELD, "unknown_01", "name_index")
-_CHARACTER_FIELDS = ("character_key", "unknown_02", "unknown_03")
+_CHARACTER_FIELDS = ("character_key", "unknown_02")
 
 
 @dataclass(frozen=True)
@@ -44,7 +43,7 @@ class PaintingLayout:
     """One documented Row and Character shape. `number` is its Layout N in the doc."""
 
     number: int
-    # character_key, unknown_02, unknown_03
+    # character_key, unknown_02, padding
     character: struct.Struct
     has_drop_item: bool
     # Test clients this layout reads (the doc's Versions table, written by
@@ -52,11 +51,11 @@ class PaintingLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 3561 widened character_key and added two zero bytes.
+# Newest first. Client 3561 widened character_key.
 LAYOUTS = (
-    PaintingLayout(3, struct.Struct("<IBB2x"), True, (ClientRange(3561),)),
-    PaintingLayout(2, struct.Struct("<HBB"), True, (ClientRange(3387, 3537),)),
-    PaintingLayout(1, struct.Struct("<HBB"), False, (ClientRange(3012, 3381),)),
+    PaintingLayout(3, struct.Struct("<IB3x"), True, (ClientRange(3561),)),
+    PaintingLayout(2, struct.Struct("<HBx"), True, (ClientRange(3387, 3537),)),
+    PaintingLayout(1, struct.Struct("<HBx"), False, (ClientRange(3012, 3381),)),
 )
 
 

@@ -9,6 +9,7 @@ from _common.character import character_name
 from _common.html import Column, e, icon_cell, sort_keys, table
 from _common.item_exchange import exchange_cell
 from _common.lang import handler_text, load_handler_strings
+from _common.loc import loc_lookup, strip_pa_tags
 from _common.worker import (
     LUCK_SCALE,
     MOVE_SPEED_SCALE,
@@ -23,6 +24,15 @@ from .parser import parse_plantworker_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+# Worker skill names (`plantworkerpassiveskill.bss`).
+_SKILL_LOC_TYPE = 22
+
+
+def _default_skill_text(skill_key: int) -> str | None:
+    """The skill's name, its key without a loaded LOC, None for a worker without a default skill."""
+    if not skill_key:
+        return None
+    return strip_pa_tags(loc_lookup(_SKILL_LOC_TYPE, skill_key)).strip() or str(skill_key)
 
 
 class PlantWorkerBssHandler(PreviewHandler):
@@ -38,6 +48,7 @@ class PlantWorkerBssHandler(PreviewHandler):
             Column(cols["stamina"], "num", sort_key="stamina"),
             Column(cols["luck"], "num", sort_key="luck"),
             Column(cols["baseWorkSpeed"], "num", sort_key="base_work_speed"),
+            Column(cols["defaultSkill"], sort_key="default_skill"),
             Column(cols["lopExchange"], "num", sort_key="lop_exchange_key"),
             Column(cols["pestControlExchange"], "num", sort_key="pest_control_exchange_key"),
         ]
@@ -63,6 +74,7 @@ class PlantWorkerBssHandler(PreviewHandler):
             row["worker_species_text"] = worker_species_text(self.lang, () if species is None else (species,))
             # 0 means the last tier. None renders a dash and sorts last.
             row["next_worker_id"] = record["next_worker_id"] or None
+            row["default_skill"] = _default_skill_text(record["default_skill_key"])
             records.append(row)
         return records
 
@@ -90,6 +102,7 @@ class PlantWorkerBssHandler(PreviewHandler):
                 e(record["stamina"]),
                 e(format_stat(record["luck"], LUCK_SCALE)),
                 e(format_stat(record["base_work_speed"], WORK_SPEED_SCALE)),
+                e(record["default_skill"] or "-"),
                 exchange_cell(record["lop_exchange_key"]),
                 exchange_cell(record["pest_control_exchange_key"]),
             ]

@@ -4,7 +4,7 @@
     "icon": "Значок",
     "name": "Название",
     "description": "Описание",
-    "weight": "Вес",
+    "price": "Цена",
     "effectType": "Тип эффекта",
     "target": "Цель",
     "effectA": "Эффект A",

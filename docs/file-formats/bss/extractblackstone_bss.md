@@ -586,6 +586,10 @@ to `Armor15`, all `%` server-only). Read with the first entry list as
 weapons, `unknown_0d` equals the smallest count of that column on 52 of the
 54 entries for levels the sheet has (34 of 36 outside Easy, where every row
 holds the level), and `unknown_05` is at most its largest count on all 54.
+Outside Easy it equals the largest count on 20 of 36, and is 1 to 7 lower on the
+other 16. The official wiki page on enhancement says that gear above safe
+enhancement gives "the level plus a certain number within a range". Both fit the two
+counts as the limits of a random range, which the check below would confirm.
 Read with the lists swapped, 30 of 54 match. The first list is the weapon
 list.
 

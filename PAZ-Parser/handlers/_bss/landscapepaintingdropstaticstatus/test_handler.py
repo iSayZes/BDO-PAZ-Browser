@@ -88,16 +88,16 @@ def test_every_painting_has_a_korean_name(landscape_result: HandlerResult) -> No
 
 # Per layout: the character key, a 3 and a second byte, then the drop item key.
 _LAYOUTS = [
-    pytest.param("<IBB2x", 44273, id="layout 3"),
-    pytest.param("<HBB", 44273, id="layout 2"),
-    pytest.param("<HBB", None, id="layout 1"),
+    pytest.param("<IB3x", 44273, id="layout 3"),
+    pytest.param("<HBx", 44273, id="layout 2"),
+    pytest.param("<HBx", None, id="layout 1"),
 ]
 
 
 def _row(painting_type: int, name_index: int, keys: list[int], drop_item_key: int | None, character_format: str) -> bytes:
     return (
         struct.pack("<BII", painting_type, 30009 + painting_type, name_index)
-        + _U32.pack(len(keys)) + b"".join(struct.pack(character_format, key, 3, 1) for key in keys)
+        + _U32.pack(len(keys)) + b"".join(struct.pack(character_format, key, 3) for key in keys)
         + (b"" if drop_item_key is None else _U32.pack(drop_item_key))
     )
 
@@ -120,8 +120,8 @@ def test_a_row_reads_its_characters_and_drop_item(character_format: str, drop_it
             "name_kr": "루드 유황 광산",
             "character_count": 2,
             "characters": [
-                {"character_key": 21011, "unknown_02": 3, "unknown_03": 1},
-                {"character_key": 21012, "unknown_02": 3, "unknown_03": 1},
+                {"character_key": 21011, "unknown_02": 3},
+                {"character_key": 21012, "unknown_02": 3},
             ],
             "drop_item_key": drop_item_key,
         }

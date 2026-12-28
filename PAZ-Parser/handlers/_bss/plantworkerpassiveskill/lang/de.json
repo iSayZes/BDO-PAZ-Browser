@@ -4,7 +4,7 @@
     "icon": "Symbol",
     "name": "Name",
     "description": "Beschreibung",
-    "weight": "Gewichtung",
+    "price": "Preis",
     "effectType": "Effekttyp",
     "target": "Ziel",
     "effectA": "Effekt A",

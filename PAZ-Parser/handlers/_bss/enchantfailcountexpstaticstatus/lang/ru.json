@@ -2,7 +2,8 @@
   "columns": {
     "stack": "Стек",
     "fairyFeedKey": "Ключ кормления",
-    "enchantLevel": "Уровень усиления"
+    "enchantLevel": "Уровень усиления",
+    "feedValue": "Значение кормления"
   },
   "meta": {
     "count": "Значений: {count} · стеков: {stack_count}"

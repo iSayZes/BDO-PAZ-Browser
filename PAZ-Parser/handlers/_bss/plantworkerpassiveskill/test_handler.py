@@ -46,7 +46,7 @@ CASE = HandlerCase(
                 "icon_path",
                 "inline_description",
                 "display_description",
-                "acquisition_weight",
+                "skill_price",
                 "effect_type",
                 "second_effect_type",
                 "third_effect_type",
@@ -56,7 +56,6 @@ CASE = HandlerCase(
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
         # Zero in every record; a stride slip lands data on them.
-        RangeTest(col="unknown_14", min_val=0, max_val=0),
         RangeTest(col="unknown_third_effect_00", min_val=0, max_val=0),
         TargetTest(
             col="skill_id",
@@ -209,7 +208,7 @@ def test_every_layout_reads_the_same_skill(layout: SkillLayout) -> None:
 
     (skill,) = parse_plantworkerpassiveskill_records(_skill_file(layout, (0, 0, _NO_EFFECT), effects))
 
-    assert (skill["skill_id"], skill["acquisition_weight"]) == (1012, 30)
+    assert (skill["skill_id"], skill["skill_price"]) == (1012, 30)
     assert (skill["inline_name"], skill["icon_path"], skill["inline_description"]) == _TEXTS
     expected = effects if layout.has_effects else []
     assert [tuple(effect.values()) for effect in skill["effects"]] == expected

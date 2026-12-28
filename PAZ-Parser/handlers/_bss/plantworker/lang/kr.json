@@ -7,6 +7,7 @@
     "stamina": "행동력",
     "luck": "행운",
     "baseWorkSpeed": "작업 속도",
+    "defaultSkill": "기본 기술",
     "icon": "아이콘",
     "lopExchange": "가지치기",
     "pestControlExchange": "벌레 잡기"

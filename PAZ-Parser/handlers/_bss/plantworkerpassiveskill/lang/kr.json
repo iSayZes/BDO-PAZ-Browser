@@ -4,7 +4,7 @@
     "icon": "아이콘",
     "name": "이름",
     "description": "설명",
-    "weight": "가중치",
+    "price": "가격",
     "effectType": "효과 유형",
     "target": "대상",
     "effectA": "효과 A",

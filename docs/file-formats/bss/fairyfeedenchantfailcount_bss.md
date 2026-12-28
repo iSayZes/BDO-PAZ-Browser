@@ -707,7 +707,9 @@ one past the last:
 - `enchantfailcountexpstaticstatus.bss` holds a non-zero value for a key and
   level exactly at the stacks from `start_stack` up to below `end_stack`: 0
   misses over 3,200 values on client 3229 and 3,600 on client 3537. Client
-  3242 has one miss, a `1` for key 7 at stack 350.
+  3242 has one miss, a `1` for key 7 at stack 350. That value is the stacks an
+  item adds, worked out from the last `equip_exp` this table held (see Stacks
+  per Item there).
 - The client Lua titles the groups of the enchant stack list with
   `ToClient_GetStartStackByIndex` and `ToClient_GetEndStackByIndex`, which I
   took the names from. The developer sheet of client 1784 has neither column.

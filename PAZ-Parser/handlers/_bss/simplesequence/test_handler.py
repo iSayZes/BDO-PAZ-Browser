@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from collections import defaultdict
 from dataclasses import replace
 from typing import Any
@@ -23,9 +24,9 @@ from .parser import FILE_NAME
 
 _COUNT_SIZE = 4
 _ROW_SIZE = 13
-_HALF_BITS = 16
-_HALF_MASK = 0xFFFF
-# Key 0x00010001: high half 1, low half 1.
+# The copies follow the two u16 of the key.
+_COPIES_AT = 4
+# Group 1, row 1.
 _FIRST_KEY = 0x00010001
 
 CASE = HandlerCase(
@@ -37,10 +38,10 @@ CASE = HandlerCase(
     loc_fields=[],
     internal_path=f"gamecommondata/binary/{FILE_NAME}",
     tests=[
-        SchemaTest(required_keys=["key", "unknown_04", "unknown_06", "unknown_08", "unknown_0a", "unknown_0c"]),
+        SchemaTest(required_keys=["key", "group_key", "row_number", "unknown_0c"]),
         DeclaredCountTest(declared=header_count(offset=0)),
         DeclaredCountTest(declared=fixed_rows(_ROW_SIZE, header_size=_COUNT_SIZE)),
-        TargetTest(col="key", value=_FIRST_KEY, expected={"unknown_04": 1, "unknown_06": 1}),
+        TargetTest(col="key", value=_FIRST_KEY, expected={"group_key": 1, "row_number": 1}),
     ],
 )
 
@@ -59,17 +60,18 @@ def test_simplesequence_bss(spec: Any, sequence_result: HandlerResult) -> None:
     sequence_result.check(spec)
 
 
-def test_halves_repeat_the_key(sequence_result: HandlerResult) -> None:
-    for record in sequence_result.records:
-        low, high = record["key"] & _HALF_MASK, record["key"] >> _HALF_BITS
-        assert (record["unknown_04"], record["unknown_06"]) == (low, high)
-        assert (record["unknown_08"], record["unknown_0a"]) == (high, low)
+def test_the_halves_repeat_in_both_orders(sequence_result: HandlerResult) -> None:
+    """The parser skips the four copies, so they are read from the file."""
+    data = sequence_result.source.file(None)
+    for index, record in enumerate(sequence_result.records):
+        row, group = record["row_number"], record["group_key"]
+        copies = struct.unpack_from("<4H", data, _COUNT_SIZE + index * _ROW_SIZE + _COPIES_AT)
+        assert copies == (row, group, group, row), index
 
 
-def test_low_halves_count_from_one(sequence_result: HandlerResult) -> None:
-    """The keys of one high half have the low halves 1 to N with no gap."""
-    lows: dict[int, list[int]] = defaultdict(list)
+def test_a_group_numbers_its_rows_from_one(sequence_result: HandlerResult) -> None:
+    rows: dict[int, list[int]] = defaultdict(list)
     for record in sequence_result.records:
-        lows[record["key"] >> _HALF_BITS].append(record["key"] & _HALF_MASK)
-    gaps = {high: sorted(values) for high, values in lows.items() if sorted(values) != list(range(1, len(values) + 1))}
+        rows[record["group_key"]].append(record["row_number"])
+    gaps = {group: sorted(found) for group, found in rows.items() if sorted(found) != list(range(1, len(found) + 1))}
     assert not gaps, gaps

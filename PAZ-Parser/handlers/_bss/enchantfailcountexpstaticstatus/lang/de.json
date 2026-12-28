@@ -2,7 +2,8 @@
   "columns": {
     "stack": "Verstärkungsstapel",
     "fairyFeedKey": "Fütterungsschlüssel",
-    "enchantLevel": "Verstärkungsstufe"
+    "enchantLevel": "Verstärkungsstufe",
+    "feedValue": "Fütterungswert"
   },
   "meta": {
     "count": "{count} Einträge in {stack_count} Verstärkungsstapeln"

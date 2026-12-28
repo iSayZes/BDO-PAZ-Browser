@@ -1,8 +1,8 @@
-"""`enchantfailcountexpstaticstatus.bss`: values per fail stack and feed entry.
+"""`enchantfailcountexpstaticstatus.bss`: the fail stacks a fed item adds, per current stack.
 
     PABR | u32 count | count x (u32 group_count
     | group_count x (u16 fairy_feed_key | u32 entry_count
-    | entry_count x (u8 enchant_level | u32 unknown_01)) | u64 stack)
+    | entry_count x (u8 enchant_level | u32 feed_value)) | u64 stack)
     | empty string table | u32 end_of_records | u32 0
 
 `stack` closes each record, after its groups. Full layout in
@@ -23,7 +23,7 @@ _FILE = "enchantfailcountexpstaticstatus.bss"
 _COUNT = struct.Struct("<I")
 # u16 fairy_feed_key | u32 entry_count
 _GROUP_HEAD = struct.Struct("<HI")
-# u8 enchant_level | u32 unknown_01, unaligned
+# u8 enchant_level | u32 feed_value, unaligned
 _ENTRY = struct.Struct("<BI")
 _STACK = struct.Struct("<Q")
 
@@ -35,17 +35,17 @@ def _read_record(reader: RecordReader) -> list[dict]:
     for _ in range(group_count):
         fairy_feed_key, entry_count = reader.unpack(_GROUP_HEAD)
         for _ in range(entry_count):
-            enchant_level, unknown_01 = reader.unpack(_ENTRY)
-            entries.append((fairy_feed_key, enchant_level, unknown_01))
+            enchant_level, feed_value = reader.unpack(_ENTRY)
+            entries.append((fairy_feed_key, enchant_level, feed_value))
     (stack,) = reader.unpack(_STACK)
     return [
         {
             "stack": stack,
             "fairy_feed_key": fairy_feed_key,
             "enchant_level": enchant_level,
-            "unknown_01": unknown_01,
+            "feed_value": feed_value,
         }
-        for fairy_feed_key, enchant_level, unknown_01 in entries
+        for fairy_feed_key, enchant_level, feed_value in entries
     ]
 
 

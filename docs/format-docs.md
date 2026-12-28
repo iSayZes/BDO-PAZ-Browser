@@ -192,7 +192,7 @@ site into `_site/` for a local preview. The generator is
 
 | File                | Content                                                                 |
 | ------------------- | ----------------------------------------------------------------------- |
-| `index.html`        | Every doc with its description, known share, open questions and in-game checks, searchable and sortable; grouped as the app's tree view: the LOC docs, the `.bss` / `.dbss` docs, then Others (the doc-page sidebar too) |
+| `index.html`        | Every doc with its description, known share, open questions and in-game checks, searchable and sortable (by known share, docs without one come last in both directions, the ones not in the client at the end); grouped as the app's tree view: the LOC docs, the `.bss` / `.dbss` docs, then Others (the doc-page sidebar too) |
 | `<doc>.html`        | One page per doc, e.g. `buffsimply_bss.html`; a converted doc shows the layout picked on its Versions timeline, each structure with a byte map and its field table |
 | `formats.js`        | The doc list both page kinds read                                       |
 | `clients.js`        | Each doc's result and bytes per client and how many of a client's tables have a doc, for the index's client picker |

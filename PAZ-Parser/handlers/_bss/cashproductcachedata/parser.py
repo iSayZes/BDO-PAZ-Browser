@@ -40,8 +40,6 @@ from _common.pabr_strings import HEADER_SIZE, check_pabr, check_rows_end, fixed_
 FILE_NAME = "cashproductcachedata.bss"
 KEY_FIELD = "product_no"
 COUPON_CATEGORY_FIELDS = ("coupon_category", "coupon_category_sub1", "coupon_category_sub2")
-# A category path field with no key.
-NO_CATEGORY = -1
 
 _COUNT_AT = 4
 _COUPON_CATEGORY = struct.Struct("<hhhhBB")

@@ -629,7 +629,9 @@ same row on clients 1784 and 3482.
 
 The `ChooseProduct` column of the `CashProduct_Table` sheet on client 1784
 holds a choose key on 848 of 11,836 products; they point at 491 of the 497
-keys of the client 1784 file.
+keys of the client 1784 file. The [`cashproduct.dbss`](cashproduct_dbss.md)
+block holds it as `choose_product`: 2,028 products of client 3561 have one, and
+each is a key of this file.
 
 ## Notes
 
@@ -645,13 +647,3 @@ keys of the client 1784 file.
   3482 are under `New_Icon/09_Cash/`; one (key 993) is under `New_Icon/03_ETC/`.
 - The client 1784 file has no icon paths; the column is empty in the sheet
   too.
-
-## Open Questions
-
-### Where cashproduct.dbss Holds the Choose Key
-
-The Lua reads a pack through the cash product that sells it, and the
-`CashProduct_Table` sheet stores that link in `ChooseProduct`. The
-`cashproduct.dbss` block keeps it in its undecoded bytes, so the Parsed view
-cannot list which products sell a pack yet. Decoding that field in
-`cashproduct.dbss` would give the join.

@@ -143,6 +143,7 @@ from _dbss.buff.parser import LAYOUTS as BUFF_LAYOUTS
 from _dbss.buildingupgrade.parser import LAYOUTS as BUILDINGUPGRADE_LAYOUTS
 from _dbss.cashchoose.parser import LAYOUTS as CASHCHOOSE_LAYOUTS
 from _dbss.cashitemmarketsetting.parser import LAYOUTS as CASHITEMMARKETSETTING_LAYOUTS
+from _dbss.cashproduct.parser import LAYOUTS as CASHPRODUCT_LAYOUTS
 from _dbss.challenge.parser import LAYOUTS as CHALLENGE_LAYOUTS
 from _dbss.characteraudioradius.parser import LAYOUTS as CHARACTERAUDIORADIUS_LAYOUTS
 from _dbss.characterfunction.layout import LAYOUTS as CHARACTERFUNCTION_LAYOUTS
@@ -281,6 +282,7 @@ _HANDLER_LAYOUTS = {
     "buffsimply.bss": BUFFSIMPLY_LAYOUTS,
     "buildingsource.bss": BUILDINGSOURCE_LAYOUTS,
     "carriagechar.bss": CARRIAGECHAR_LAYOUTS,
+    "cashproduct.dbss": CASHPRODUCT_LAYOUTS,
     "cashproductcachedata.bss": CASHPRODUCTCACHEDATA_LAYOUTS,
     "charactersimply.bss": CHARACTERSIMPLY_LAYOUTS,
     "charactertrigger.bss": CHARACTERTRIGGER_LAYOUTS,

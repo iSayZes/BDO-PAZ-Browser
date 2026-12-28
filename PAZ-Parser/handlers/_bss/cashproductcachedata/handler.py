@@ -12,8 +12,8 @@ from _common.lang import load_handler_strings
 from _common.pa_text import strip_pa_tags
 from _common.row_table import RowTableHandler
 from _dbss.cashproduct.text import product_texts
-from _dbss.cashproductcategory.text import PRICE_TYPE_NAMES, category_path_text
-from .parser import FILE_NAME, KEY_FIELD, NO_CATEGORY, parse_cashproductcachedata_records
+from _dbss.cashproductcategory.text import PRICE_TYPE_NAMES, product_category_text
+from .parser import FILE_NAME, KEY_FIELD, parse_cashproductcachedata_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -21,15 +21,6 @@ _EMPTY = "-"
 _LINK_CLASS = "record-link"
 CASH_PRODUCT_PATH = "gamecommondata/binary/cashproduct.dbss"
 _PRODUCT_FIELD = "product_id"
-
-
-def _category_text(category: dict) -> str:
-    """The category path's LOC names, `Costumes(Outfits)`; '' for no path or a missing name."""
-    if category["main"] == NO_CATEGORY:
-        return ""
-    middle = None if category["middle"] == NO_CATEGORY else category["middle"]
-    small = None if middle is None or category["small"] == NO_CATEGORY else category["small"]
-    return category_path_text(category["main"], middle, small)
 
 
 def _item_text(item_key: int) -> str:
@@ -68,7 +59,7 @@ class CashProductCacheDataHandler(RowTableHandler):
             {
                 **record,
                 "name": names.get(record[KEY_FIELD], ""),
-                "category_text": _category_text(record["coupon_category"]),
+                "category_text": product_category_text(record["coupon_category"]),
                 "price_type_name": enum_name(PRICE_TYPE_NAMES, record["price_type"]),
                 "item_text": _item_text(record["product_item_key0"]),
                 "classes_text": classes_label(record["class_mask"], all_classes) if record["class_mask"] else "",

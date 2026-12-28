@@ -19,6 +19,8 @@ LOC_CASH_CATEGORY = 51
 ALL_CATEGORIES_KEY = 99
 # `price_type`: the `PriceType` text of the client 1784 sheet per value.
 PRICE_TYPE_NAMES = ("Silver", "Cash", "Pearl", "Mileage")
+# A key a product's category path does not use.
+NO_CATEGORY = -1
 
 
 def category_name_tagged(main_key: int, middle_key: int | None = None, small_key: int | None = None) -> str:
@@ -54,3 +56,12 @@ def category_path_text(main_key: int, middle_key: int | None, small_key: int | N
     for name in reversed(plain[:-1]):
         text = f"{name}({text})"
     return text
+
+
+def product_category_text(category: dict) -> str:
+    """The LOC names of a product's category path, `Costumes(Outfits)`, or '' for no path or a missing name."""
+    if category["main"] == NO_CATEGORY:
+        return ""
+    middle = None if category["middle"] == NO_CATEGORY else category["middle"]
+    small = None if middle is None or category["small"] == NO_CATEGORY else category["small"]
+    return category_path_text(category["main"], middle, small)

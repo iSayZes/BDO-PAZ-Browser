@@ -3,9 +3,31 @@
     "productId": "상품 ID",
     "icon": "아이콘",
     "product": "상품",
+    "category": "카테고리",
+    "priceType": "가격 유형",
+    "price": "가격",
+    "discount": "할인",
     "itemId": "아이템 ID",
     "item": "아이템",
+    "contents": "구성품",
+    "classes": "클래스",
+    "purchaseLimit": "구매 가능 수량",
+    "limitPer": "제한 대상",
+    "reset": "제한 초기화",
+    "displayed": "표시 여부",
+    "offerGroup": "상품 그룹",
+    "buyCondition": "구매 조건",
     "description": "설명"
+  },
+  "allClasses": "전체",
+  "limitTypes": {
+    "atCharacter": "캐릭터",
+    "atAccount": "가문"
+  },
+  "resetTypes": {
+    "day": "일간",
+    "week": "주간",
+    "month": "월간"
   },
   "offsetColumns": {
     "productId": "상품 ID",

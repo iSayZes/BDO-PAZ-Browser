@@ -52,6 +52,11 @@ _TICK_MS = 0x6C
 _IS_DEBUFF = 0x63
 # 1 when the buff goes to the whole party (`ApplyToGroup` 1).
 _IS_PARTY_BUFF = 0x64
+# 1 on a Shadow Arena party buff (`ApplyToGroup` 4) and on a guild buff (2).
+_IS_SHADOW_ARENA_PARTY_BUFF = 0x65
+_IS_GUILD_BUFF = 0x66
+# How often condition_type can trigger the buff before it ends, 0 for no limit.
+_LIMIT_COUNT = 0x78
 # 1 when dying ends the buff (2016 `_doRemoveOnDead`).
 _REMOVE_ON_DEAD = 0x83
 # The equipment the buff needs, from its `_needEquipType` copy of an
@@ -60,9 +65,16 @@ _REMOVE_ON_DEAD = 0x83
 _NEED_EQUIP_TYPE = 0x7A
 _EQUIP_SLOT = 0x81
 
-# In the tail head: 0 buff, 1 debuff, 2 character buff (`DisplayOrder`).
+# In the tail head. 1 when talking to an NPC ends the buff (`IsToggle`).
+_IS_TOGGLE = 0x00
+# 1 when a skill applies one such buff per hit, the next level of its group
+# (`ApplyToGroup` 3).
+_IS_STAGED = 0x01
+# 0 buff, 1 debuff, 2 character buff (`DisplayOrder`).
 _DISPLAY_ORDER = 0x02
-# The tail head (unknown_00 to unknown_0b) runs up to ui_effect.
+# Row of the description in the split language file, 0 for none.
+_TEXT_NO = 0x0B
+# The tail head runs up to ui_effect.
 _UI_EFFECT = 0x0F
 # From the end of ui_effect: 1 on the buffs whose name, icon and description
 # the sheet build replaced with `UNKNOWN`.
@@ -170,7 +182,13 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: BuffLayout) -> dict:
         "tick_ms": u32(data, stats + _TICK_MS),
         "is_debuff": bool(data[stats + _IS_DEBUFF]),
         "is_party_buff": bool(data[stats + _IS_PARTY_BUFF]),
+        "is_shadow_arena_party_buff": bool(data[stats + _IS_SHADOW_ARENA_PARTY_BUFF]),
+        "is_guild_buff": bool(data[stats + _IS_GUILD_BUFF]),
+        "limit_count": u16(data, stats + _LIMIT_COUNT),
+        "is_toggle": bool(data[tail + _IS_TOGGLE]),
+        "is_staged": bool(data[tail + _IS_STAGED]),
         "display_order": u32(data, tail + _DISPLAY_ORDER),
+        "text_no": u32(data, tail + _TEXT_NO),
         "remove_on_dead": bool(data[stats + _REMOVE_ON_DEAD]),
         "need_equip_type": data[stats + _NEED_EQUIP_TYPE],
         "equip_slot": data[stats + _EQUIP_SLOT],

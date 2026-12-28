@@ -19,6 +19,8 @@ _DESCRIPTION = "공격력 +1"
 _STACKING_CATEGORY = 21
 # Above a u16, to show buff_level is a u32.
 _LEVEL = 70000
+_LIMIT_COUNT = 100
+_TEXT_NO = 7
 
 
 @dataclass(frozen=True)
@@ -50,7 +52,12 @@ def _record(shape: _Shape, ui_effect: str = "") -> bytes:
     stats = bytearray(133)
     struct.pack_into("<I", stats, 0x00, _LEVEL)
     stats[0x08] = _EFFECT_TYPE
+    stats[0x66] = 1  # is_guild_buff
     struct.pack_into("<I", stats, 0x68, _DURATION_MS)
+    struct.pack_into("<H", stats, 0x78, _LIMIT_COUNT)
+    tail_head = bytearray(15)
+    tail_head[1] = 1  # is_staged
+    struct.pack_into("<I", tail_head, 0x0B, _TEXT_NO)
     tail_end = bytearray(shape.tail_end_size)
     tail_end[0] = 1  # is_developing_contents
     if shape.tail_end_size > 1:
@@ -64,7 +71,7 @@ def _record(shape: _Shape, ui_effect: str = "") -> bytes:
         + _str8("")  # icon_path
         + struct.pack("<BI", 1, 1000000)  # is_shown, apply_rate
         + _str16(_DESCRIPTION)
-        + bytes(15)  # unknown_00 to unknown_0b
+        + bytes(tail_head)
         + _str8(ui_effect)
         + bytes(tail_end)
     )
@@ -85,6 +92,9 @@ def test_each_layout_reads_the_same_record(layout: int) -> None:
     assert (record["buff_id"], record["name"], record["effect_type"]) == (_BUFF_ID, _NAME, _EFFECT_TYPE)
     assert (record["duration_ms"], record["description_kr"]) == (_DURATION_MS, _DESCRIPTION)
     assert (record["level"], record["is_developing_contents"]) == (_LEVEL, True)
+    assert (record["is_guild_buff"], record["is_shadow_arena_party_buff"]) == (True, False)
+    assert (record["is_staged"], record["is_toggle"]) == (True, False)
+    assert (record["limit_count"], record["text_no"]) == (_LIMIT_COUNT, _TEXT_NO)
 
 
 @pytest.mark.parametrize("layout", sorted(_SHAPES))

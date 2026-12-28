@@ -101,6 +101,12 @@ BUFF_CASE = HandlerCase(
                 "need_equip_type",
                 "equip_slot",
                 "is_party_buff",
+                "is_shadow_arena_party_buff",
+                "is_guild_buff",
+                "limit_count",
+                "is_toggle",
+                "is_staged",
+                "text_no",
                 "display_order",
             ]
         ),

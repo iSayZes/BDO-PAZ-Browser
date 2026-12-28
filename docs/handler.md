@@ -674,10 +674,9 @@ python -m pytest --clean -n 12 --dist loadgroup
 
 `--dist loadgroup` keeps each handler's `test_handler.py` on one worker, so its
 case is parsed once; the sweep in `tests/test_handler_sort.py` spreads one case
-per test. On a 32-thread machine that takes about 25 s instead of 72 s. Workers
-skip the up-front handler runs and the per-handler blocks, and their test IDs
-keep the module path. A test that passes alone but fails here depends on state
-another test left behind, such as a loaded LOC.
+per test. Workers skip the up-front handler runs and the per-handler blocks, and
+their test IDs keep the module path. A test that passes alone but fails here
+depends on state another test left behind, such as a loaded LOC.
 
 ## Checking a Handler from the Command Line
 

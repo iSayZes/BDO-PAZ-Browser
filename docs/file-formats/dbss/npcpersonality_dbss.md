@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines NPC personality entries used to parameterise AI behaviour. Each record maps a personality ID to three knowledge group references (each with a need count beside it) and four floating-point amity threshold parameters. Used to drive the in-game amity mini-game.
+The NPC side of the amity conversation game: which knowledge an NPC talks about, how much of it the player needs, the ranges its Interest Level and Favor are rolled from, and its zodiac sign. The topics are the cards of [`mentalcard.dbss`](mentalcard_dbss.md), whose [Conversation Rules](mentalcard_dbss.md#conversation-rules) say how a turn is scored.
 
 ## Versions
 
@@ -530,24 +530,28 @@ Client 3561 widened `personality_id` and its copy, a character key, to u32.
 | Offset  | Type | Field              | Notes                                                         |
 | ------- | ---- | ------------------ | ------------------------------------------------------------- |
 | `+0x00` | u32  | personality_id     | Unique personality identifier (the NPC's character key)       |
-| `+0x04` | u16  | group_a_id         | First amity interest group (knowledge group ID)               |
+| `+0x04` | u16  | group_a_id         | Theme the NPC talks about, see [Interest Groups](#interest-groups)               |
 | `+0x06` | u16  | group_a_need_count | Need count for group A; see below                             |
 | `+0x08` | u16  | group_b_id         | Second amity interest group                                   |
 | `+0x0A` | u16  | group_b_need_count | Need count for group B                                        |
 | `+0x0C` | u16  | group_c_id         | Third amity interest group                                    |
 | `+0x0E` | u16  | group_c_need_count | Need count for group C                                        |
 | `+0x10` | u32  | personality_id_dup | The row's own key member; always equal to `personality_id` at `+0x00` |
-| `+0x14` | f32  | interest_min       | Inclusive lower bound for amity interest (range: 11–37)       |
-| `+0x18` | f32  | interest_max       | Upper bound for amity interest (range: 23–70); inclusive or exclusive is open |
-| `+0x1C` | f32  | favor_min          | Inclusive lower bound for amity favor (range: 10–35)          |
-| `+0x20` | f32  | favor_max          | Upper bound for amity favor (range: 14–68; 15–70 in the 2026-09-27 client); inclusive or exclusive is open |
+| `+0x14` | f32  | interest_min       | Lowest Interest Level the NPC rolls (range: 11–37)       |
+| `+0x18` | f32  | interest_max       | Upper bound of that roll, itself not rolled (range: 23–70), see [Conversation Values](#conversation-values) |
+| `+0x1C` | f32  | favor_min          | Lowest Favor the NPC rolls (range: 10–35)          |
+| `+0x20` | f32  | favor_max          | Upper bound of that roll, itself not rolled (range: 14–68; 15–70 in the 2026-09-27 client) |
 | `+0x24` | u16  | personality_type   | Personality category code (see enum below)                    |
 
 #### Interest Groups
 
 Each group is a u16 knowledge group ID (matches `node_id` in `mentalcard.dbss`) followed by its u16 need count (`group_a_need_count`, `group_b_need_count`, `group_c_need_count`; source names under Field Names). Earlier versions of this doc read each pair as one packed u32 and called the high half `item_count`.
 
-The same numbers appear on the BDO wiki next to each NPC's interest groups, but the game does not show them: the conversation window lists only the topics you can use, with no per-group count or maximum (I checked in game, 2026-09-27). It is not the number of topics offered either: with Oliviero (`6` for Serendia Adventure Log II) the topic list showed 7 cards of that group. What the current game does with the need count is open. On client 3474 the values are 0, 1, 2, 4, 5, 6, 7, 8 and 10, and all three fields of a record share one value in 1,121 of 1,182 records.
+The conversation uses group A. In the decompiled version 1784 server code the NPC offers every card the player owns whose theme is `group_a_id`, without the cards of parent or child themes, and refuses to start when the player owns fewer than `group_a_need_count` of them. The code picks one of the three groups with a formula on the time, `(time / 60 * 60) % 3` in whole numbers, which is always `0`. Groups B and C are never used there.
+
+The live game fits that. The topic lists I wrote down for five NPCs hold 82 topics, and 81 of them are cards of group A (client 3561): Amerigo and Cleia both offer all 20 cards of Vendors of Serendia (`113`). It also explains why Oliviero offers cards of Serendia Adventure Log II (`20201`) and Amerigo does not: it is group A for Oliviero and group B for Amerigo.
+
+The BDO wiki shows the need counts next to each interest group, but the conversation window does not. On client 3474 the values are 0, 1, 2, 4, 5, 6, 7, 8 and 10, and all three fields of a record share one value in 1,121 of 1,182 records.
 
 ### `npcpersonalityoffset.dbss`
 
@@ -655,7 +659,7 @@ and a `gc::MentalThemeStaticStatus*`), `KeyType<unsigned short> _key`, `float _m
 `float _maxDv`, `float _minPv`, `float _maxPv` and
 `KeyType<unsigned short> _zodiacSignOrderKey`.
 
-Checked in the game code of client 1784: it reads the 32 bytes past the leading
+I checked this in the decompiled version 1784 game code: it reads the 32 bytes past the leading
 key in file order into the 2016 member offsets, and fills the same members from
 the `Personality_Table` sheet of the version 1784 server datasheets, one column
 per member. The offsets in the File column are the ones in Layout 2.
@@ -701,47 +705,78 @@ client data. The source sheet puts a reference column `#테마안에 있는 지�
 knowledge in the theme") before each `NeedCount`; in its first row the three themes hold 14,
 13 and 17 knowledge against a need count of 7 each.
 
+## Conversation Values
+
+In the decompiled version 1784 server code the NPC's values are rolled once when a conversation starts and kept for its three rounds:
+
+```
+roll(min, max) = min + random % (max - min)      min itself when min >= max
+Interest Level = max(1, roll(interest_min, interest_max) - node_level)
+Favor          = max(1, roll(favor_min, favor_max) - node_level)
+```
+
+`node_level` is the player's level of the node the NPC stands in. The rolls are whole numbers, so the stored maximum never comes up.
+
+The live game fits a node level of 1 in all three readings I took from topic tooltips on 2026-09-27, with the ranges of client 3458:
+
+| NPC | Seen (interest / favor) | Stored ranges | Possible at node level 1 |
+| --- | --- | --- | --- |
+| Amerigo (41013) | 22 / 28 | 22-24 / 26-30 | 21-22 / 25-28 |
+| Cleia (41056) | 21 / 26 | 22-25 / 25-28 | 21-23 / 24-26 |
+| Oliviero (41091) | 30-31 / 31 | 31-33 / 32-33 | 30-31 / 31 |
+
+I did not write down the node levels, see [In-Game Checks](#in-game-checks).
+
+The conversation has as many topic slots as the sign has stars, and they are played in the order of [`zodiacsignorder.dbss`](zodiacsignorder_dbss.md). A player of the same sign as the NPC gets a tenth more amity.
+
+## Redrawn Ranges
+
+The four ranges change with most client updates, while the rest of the record stays. I compared 341 clients from 1286 to 3561, each with the one before it:
+
+| Field | Steps with a change (of 340) |
+| --- | ---: |
+| `interest_min`, `interest_max`, `favor_min`, `favor_max` | 283, nearly every NPC each time |
+| `group_a_id`, `group_b_id`, `group_c_id` | 5, the last in client 1914 |
+| need counts | 3, the last in client 1321 |
+| `personality_type` | 2, the last in client 1321 |
+
+The amity values in `mentalcard.dbss` change in the same 283 steps. The numbers are random: in the `Personality_Table` sheet of the version 1784 server datasheets the four cells are `RANDBETWEEN` formulas, and the bounds depend on the NPC's grade (`NPC등급`), which is not in the client file. The loaders only copy the numbers. Excel draws such cells again whenever it recalculates the sheet.
+
+Each value stays inside the bounds of its grade. Over the 341 clients:
+
+| NPC | interest_min | interest_max | favor_min | favor_max |
+| --- | --- | --- | --- | --- |
+| Amerigo (41013), Cleia (41056), Ornella (41002) | 20-22 | 23-25 | 25-27 | 28-30 |
+| Lorenzo Murray (40015) | 30-32 | 33-35 | 15-17 | 18-20 |
+| Oliviero (41091) | 30-32 | 33-35 | 30-32 | 33-35 |
+
+A reading from another patch, such as Lorenzo's 32 / 15 in the Foundry guide, can only be compared with these bounds.
+
 ## Notes
 
 - All 1182 `personality_id` values are unique; it is a true record key.
 - `personality_id_dup` at `+0x0E` is always identical to `personality_id` at `+0x00`: the leading u16 is the dbss row key, and `+0x0E` is the static status's own `_key` member (see Field Names).
 - The `variant` in `personality_type` (1 or 2) picks one of the two star orders in `zodiacsignorder.dbss`; any other in-game meaning is unknown. Distribution is roughly even (584 variant-1, 598 variant-2).
 - The groups and need counts match the BDO wiki for Amerigo (41013): Vendors of Serendia, Serendia Adventure Log II and Plants (Serendia), `4` each.
-- The NPC rolls its Interest Level and Favor at the start of each conversation, and keeps them when the conversation is continued ([Black Desert Foundry, Story Exchange guide](https://www.blackdesertfoundry.com/story-exchange-guide/)). Readings do not always fall inside the stored ranges, though: see the table below.
-- The groups and need counts match the wiki for Oliviero (41091) too: Serendia Adventure Log II, Officers of Serendia and Plants (Serendia), `6` each. Each group holds more cards than its need count (18, 13 and 11 here). Sharing a group does not mean sharing topics: Amerigo, who also has Serendia Adventure Log II, did not offer the Log II cards Oliviero did. Which cards an NPC offers is open.
-- The stored ranges change between client versions while the group IDs stay, and the ranges seen outside the file fit neither client consistently. Interest / favor, stored minimum to maximum:
-
-  | NPC | Seen | Source of the seen range | Pre-2026-09-27 fixture | Client 3458 (2026-09-27) |
-  | --- | --- | --- | --- | --- |
-  | Lorenzo Murray (40015) | 32 / 15 | Foundry guide | 31-35 / 16-20 | 30-35 / 17-18 |
-  | Ornella (41002) | 22-23 / 27-28 | In game | 22-23 / 25-28 | 22-23 / 26-29 |
-  | Amerigo (41013) | 20-24 / 27-29 | Amity tracker dataset | 20-25 / 27-30 | 22-24 / 26-30 |
-  | Amerigo (41013) | 22 / 28 | Topic tooltips, 2026-09-27 | 20-25 / 27-30 | 22-24 / 26-30 |
-  | Cleia (41056) | 20-23 / 25-29 | Amity tracker dataset | 22-23 / 26-28 | 22-25 / 25-28 |
-  | Cleia (41056) | 21 / 26 | Topic tooltips, 2026-09-27 | 22-23 / 26-28 | 22-25 / 25-28 |
-  | Oliviero (41091) | 30 / 31 | Topic tooltips, 2026-09-27 | 32-35 / 32-33 | 31-33 / 32-33 |
-  | George Fusto (41118) | 22-25 / 26-30 | Amity tracker dataset | 20-23 / 25-29 | 20-24 / 27-29 |
-
-  Ornella and the 2026-09-27 Amerigo reading fit, but Oliviero's and Cleia's current readings sit one or two below the current minimums, and Lorenzo's favor 15 is below both files. The tracker dataset comes from a wiki and may predate both files. An earlier version of this table listed a "Stored" column that matched neither fixture; it was replaced with values read from both files (2026-09-28).
+- The [Black Desert Foundry, Story Exchange guide](https://www.blackdesertfoundry.com/story-exchange-guide/) also says the NPC rolls its Interest Level and Favor at the start of each conversation and keeps them when it is continued.
+- The groups and need counts match the wiki for Oliviero (41091) too: Serendia Adventure Log II, Officers of Serendia and Plants (Serendia), `6` each. Each group holds more cards than its need count (18, 13 and 11 here).
 
 ## Open Questions
 
-### What does the need count control in the current game?
+### What are groups B and C for?
 
-The 2016 member is `_needCount` and the sheet column `NeedCount1` to `3` (see Field Names), and the BDO wiki lists the same numbers next to each interest group. The game shows no per-group count, though, and Oliviero's topic list held 7 cards of a group whose need count is `6`. It may be a knowledge count the player needs for the group, cap how many of the group's topics the NPC accepts, or be unused since the conversation game changed. `0` occurs as well.
-
-### Why do the official floats differ from the sheet?
-
-A private server on client 1784 compiled its `npcpersonality.dbss` with every float equal to its `Personality_Table` sheet, but the official client 1784 file matches that sheet exactly on only 230 to 310 of 1,055 records per float, while groups, need counts and `ZodiacSignIndexKey` match on all of them. Whether the official build rolls the ranges when it compiles the sheet, or a private server edited three quarters of the float cells, is open. A roll at compile time would also explain why the stored ranges move between client versions while the groups stay (see Notes).
-
-### Are the upper bounds inclusive?
-
-An earlier version of this doc called `interest_max` and `favor_max` exclusive (usable maximum one less than stored) without recorded evidence. Ornella's in-game favor reached `28`, her stored maximum in the pre-2026-09-27 fixture (`29` in client 3458), which argues against that, but other readings fall below the stored minimums (see Notes), so the stored range may not bound what the game rolls. How the displayed range is derived from the stored one is open; the check for Ornella's current maximum is under In-Game Checks.
+The decompiled version 1784 server code always picks group A (see Interest Groups). The formula reads as if the group was meant to change with the time. The 1784 client takes the group's index from the NPC, and I have not found what sets it, so a later client could use all three. Every topic list I have from the live game is of group A.
 
 ## In-Game Checks
 
-### Ornella's Favor Maximum
+### Amerigo's Values and His Node Level
 
-Needs NPC: [Ornella](https://bdocodex.com/us/npc/41002/)
+Needs NPC: [Amerigo](https://bdocodex.com/us/npc/41013/)
 
-Ornella's stored favor range is `26` to `29` in client 3458. The NPC rolls Favor at the start of each conversation (see Notes), so start about 20 new conversations with her and write down each Favor. A `29` means `favor_max` is inclusive; `26` to `28` only, with `28` seen, means the usable maximum is one less than stored. Readings below `26` mean the stored range does not bound the roll, as for Oliviero and Cleia.
+This checks that the node level lowers an NPC's values and that the stored maximum is never rolled. It uses the ranges of client 3561, `22` to `23` interest and `26` to `28` favor, so look the ranges up again after a patch.
+
+1. Open the world map and note your level of the node Amerigo stands in.
+2. Start a conversation with Amerigo and note his Interest Level and Favor.
+3. Leave and start a new conversation. Do this five times.
+
+Expected: the Interest Level is `22` minus the node level every time, and the Favor is `26` or `27` minus the node level. An Interest Level that switches between two numbers means the maximum is rolled too. Values that do not move with the node level mean the live game does not subtract it.

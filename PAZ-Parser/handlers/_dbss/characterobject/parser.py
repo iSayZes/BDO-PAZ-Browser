@@ -1,12 +1,12 @@
 """`characterobject.dbss` records, located through `characterobjectoffset.dbss`.
 
-Each record opens with a fixed prefix, then a body chosen by `object_kind`:
+Every object kind has the same record, which opens with
 
-    character_id | u8 object_kind | u8 x3 | model_path | kind-specific body
+    character_id | u8 object_kind | u8 x3 | model_path
 
 `character_id` is a u32 in Layout 4 (client 3561 on) and a u16 before it.
-Only the prefix is parsed here. The icon path sits at no fixed offset in the
-body, so the icon index scans for it instead of walking the body: the scan
+Only this prefix is parsed here. The icon path follows strings and hulls of
+variable size, so the icon index scans for it instead of walking the record: the scan
 also drops the stray `?` three stored paths end with. Full layout in
 docs/file-formats/dbss/characterobject_dbss.md; test_record_walk.py walks it.
 
@@ -36,10 +36,17 @@ _NEW_ICON_PREFIX = "new_icon/"
 _ICON_RE = re.compile(rb"(?i)(?:new_)?icon/[ -~]{3,120}?\.(?:dds|png)")
 
 # gc::ObjectKind member names of the 2016 client (ObjectKind_ prefix dropped).
-# The file also stores kinds 10 to 37, which came later and have no name.
+# Kinds 10 and up came later: names from the client's Lua getters (isHealingTower),
+# 30 to 33 and 35 from the server sheet columns SiegeObjectType_*. Kind 37 has no name.
 OBJECT_KIND_NAMES: tuple[str, ...] = (
     "PersonalTent", "FixedHouse", "Installation", "Barricade", "KingTent",
     "InnRoom", "LordTent", "Trap", "VillageTent", "Villa",
+    "HealingTower", "Observatory", "ElephantBarn", "RepairingTower", "MineFactory",
+    "BombFactory", "TankFactory", "CatapultFactory", "FlameFactory", "Distributor",
+    "BarricadeGate", "WoodenFenceBase", "DefenceTower", "SiegeTower", "LargeSiegeTower",
+    "AdvancedBase", "AdvancedBaseTower", "SavageDefenceObject", "SavageDefenceObject", "BallistaFactory",
+    "ResourceFactory", "PlayerUpgradeBuilding", "SiegeSkillBuilding", "OgreBuilding", "WoodenFenceBaseShy",
+    "AutoFlameBuilding", "MansionLand",
 )
 
 FILE_NAME = "characterobject.dbss"

@@ -61,11 +61,11 @@ CASE = HandlerCase(
                 "is_collision",
                 "is_siege_tent",
                 "unknown_8b",
+                "floor_count",
                 "layer_count",
-                "unknown_90",
                 "hull_count",
                 "face_count",
-                "unknown_layers_00",
+                "maid_key",
                 *PLACE_FLAG_FIELDS,
                 "icon_path",
                 "name",
@@ -90,7 +90,7 @@ CASE = HandlerCase(
         TargetTest(
             col=KEY_FIELD,
             value=_OASIS_ETHAN,
-            expected={"installation_type": _INSTALLATION_TYPE_MAID, "installation_type_name": "Maid"},
+            expected={"installation_type": _INSTALLATION_TYPE_MAID, "installation_type_name": "Maid", "maid_key": _OASIS_ETHAN},
         ),
     ],
 )
@@ -117,8 +117,8 @@ def test_keys_are_the_characterobject_keys(baseobject_result: HandlerResult) -> 
     assert set(keys) == object_keys
 
 
-def test_both_layer_counts_agree(baseobject_result: HandlerResult) -> None:
-    wrong = [record[KEY_FIELD] for record in baseobject_result.records if record["layer_count"] != record["unknown_90"]]
+def test_floor_and_layer_counts_agree(baseobject_result: HandlerResult) -> None:
+    wrong = [record[KEY_FIELD] for record in baseobject_result.records if record["floor_count"] != record["layer_count"]]
     assert not wrong, wrong[:5]
 
 
@@ -161,7 +161,7 @@ def _row(character_id: int, layers: list[list[int]], place_flags: tuple[int, ...
     """One row; `layers` lists the face count of each hull per layer."""
     values = {
         "household_index": 7, "is_collision": 1, "is_siege_tent": 0, "unknown_8b": 0,
-        "layer_count": len(layers), "unknown_90": len(layers), "unknown_layers_00": 0,
+        "floor_count": len(layers), "layer_count": len(layers), "maid_key": 0,
         **dict(zip(PLACE_FLAG_FIELDS, place_flags, strict=True)),
     }
     head_end = [values[field] for field in layout.head_end_fields]
@@ -183,7 +183,7 @@ def test_a_small_table_reads_back(layout: RowLayout) -> None:
     assert vase[KEY_FIELD] == 16111
 
     has_layers = _has_layers(layout)
-    layer_values = [house[field] for field in ("layer_count", "unknown_90", "hull_count", "face_count")]
+    layer_values = [house[field] for field in ("floor_count", "layer_count", "hull_count", "face_count")]
     assert layer_values == ([2, 2, 3, 28] if has_layers else [None] * 4)
     assert (vase["layer_count"], vase["face_count"]) == ((0, 0) if has_layers else (None, None))
 

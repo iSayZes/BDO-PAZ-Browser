@@ -393,6 +393,12 @@ The Edit tab of the app reads and writes a table by the layouts of its doc.
 run, and `PAZ-Parser/tests/test_compiled_layouts.py` fails when they are behind
 the docs:
 
+A run compiles only the docs whose text, shared layout, index rows or compiled
+file changed since the last one. `PAZ-Parser/format_docs/compile_cache.py` keeps
+their hashes in the untracked
+`PAZ-Parser/format_docs/__pycache__/compiled_layouts.json`. Without that file,
+or after a change to the compiling code, every doc is compiled.
+
 | File           | Holds |
 | -------------- | ----- |
 | `<doc>.json`   | Every layout of the doc: structures with their sizes, fields with offset, type, name and notes, and the first client of each layout |

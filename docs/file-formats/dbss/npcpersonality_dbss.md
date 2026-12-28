@@ -725,9 +725,14 @@ The live game fits a node level of 1 in all three readings I took from topic too
 | Cleia (41056) | 21 / 26 | 22-25 / 25-28 | 21-23 / 24-26 |
 | Oliviero (41091) | 30-31 / 31 | 31-33 / 32-33 | 30-31 / 31 |
 
-On client 3561, where Amerigo's stored ranges are 22-23 and 26-28, he showed `21` and `25` in two conversations on 2026-12-28 and `21` and `26` in another. My level of his node, Heidel, was 1, and the rule gives exactly 21 and 25 to 26 for it. `21` and `25` are below the stored minimum, so the live game does lower the values. If the maximum could come up, three conversations without an Interest Level of 22 or a Favor of 27 would happen once in 27 times.
+I did not write down the node levels for those readings. On client 3561 I took eight more from Amerigo on 2026-12-28, before and after raising his node, Heidel, from level 1 to 2. His stored ranges there are 22-23 and 26-28:
 
-I did not write down the node levels for the readings of 2026-09-27, and I have no reading at another known level.
+| Heidel level | Conversations | Interest Level seen | Favor seen | Possible by the rule (interest / favor) |
+| ---: | ---: | --- | --- | --- |
+| 1 | 3 | 21 | 25, 26 | 21 / 25-26 |
+| 2 | 5 | 20 | 24, 25 | 20 / 24-25 |
+
+The extra level lowered both values by one. The stored maximum never came up: if it could, eight such conversations in a row would happen once in 6,561 times.
 
 The conversation has as many topic slots as the sign has stars, and they are played in the order of [`zodiacsignorder.dbss`](zodiacsignorder_dbss.md). A player of the same sign as the NPC gets a tenth more amity.
 

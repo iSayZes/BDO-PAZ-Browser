@@ -605,11 +605,32 @@ list.
 
 ### Which Count the Extraction Window Shows
 
-Needs item: any weapon at +15 whose tooltip reads Enhancement Difficulty:
-Hard
+This checks which of the two counts the client shows for one weapon.
 
-Open the Black Spirit's Extraction window, pick Black Stone extraction and
-place the weapon (do not confirm). The window shows the Black Stone count
-it gives. `43` means it shows `unknown_05` (the larger count); `36` means
-it shows `unknown_0d`; a number in between means neither is the shown
-count and the two are the limits of a random range.
+Needs item: one of these main or secondary weapons at +15. All of them have
+difficulty `3` (Hard) and `is_extractable` `1` at +15 in
+[`itemenchant.dbss`](../dbss/itemenchant_dbss.md) on client 3561.
+
+| Family  | Slot             | Examples                                                       |
+| ------- | ---------------- | -------------------------------------------------------------- |
+| Kzarka  | Main weapon      | Kzarka Longbow `10210`, Gauntlet `11210`, Blade `13310`        |
+| Liverto | Main weapon      | Liverto Longsword `10009`, Axe `10609`, Shortsword `13209`     |
+| Kutum   | Secondary weapon | Kutum Vitclari `719040`                                        |
+| Nouver  | Secondary weapon | Nouver Shield `10138`                                          |
+
+The game never shows the word Hard. The tooltip of such a weapon says
+"Enhancement Type: Fixed". Blackstar weapons say the same, but have difficulty
+`4` (NotExtractHard) and the window does not list them. Weapons that say
+"Enhancement Type: Flexible", such as Rosar, Krea and Yuria, are Normal and give
+other counts (`34` and `28` at +15).
+
+1. Put the weapon in the inventory and unlock it.
+2. Open the Black Spirit's Extraction window and pick Black Stone extraction.
+3. Select the weapon, but do not confirm.
+4. Note the number on the Black Stone it gives.
+
+| Number shown     | Meaning                                                             |
+| ---------------- | ------------------------------------------------------------------- |
+| `43`             | The window shows `unknown_05`, the larger count                     |
+| `36`             | The window shows `unknown_0d`, the smaller count                    |
+| Between the two  | Neither is shown, and the two are the limits of a random range      |

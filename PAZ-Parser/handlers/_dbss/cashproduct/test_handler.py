@@ -144,7 +144,7 @@ def _text(value: str, encoding: str = "utf-16-le") -> bytes:
     return struct.pack("<Q", len(value)) + value.encode(encoding)
 
 
-def _block(product_id: int, *, character_key: str, web_page: bool) -> bytes:
+def _block(product_id: int, *, character_key: str, gallery: bool, web_page: bool) -> bytes:
     """A block with an icon, two items and a price. Every other value is zero, empty or -1."""
     slots = struct.pack("<10I10Q", 40, 41, *[0] * 8, 3, 1, *[0] * 8)
     parts = [
@@ -155,9 +155,16 @@ def _block(product_id: int, *, character_key: str, web_page: bool) -> bytes:
         struct.pack("<10h", 3, 1, *[-1] * 8), bytes(12 + 28 + 12), _text("getlevel()>55;"),
         struct.pack("<BQIIB", 2, 900, 0, 0, 1),
     ]
+    if gallery:
+        parts.append(b"\x01")
     if web_page:
-        parts += [b"\x01", _text("styling"), _text("P1")]
+        parts += [_text("styling"), _text("P1")]
     return b"".join(parts)
+
+
+def _unreadable_block(product_id: int) -> bytes:
+    """A block no full layout ends in: one byte short of the smallest one."""
+    return _block(product_id, character_key="H", gallery=False, web_page=False)[:-1]
 
 
 def _files(product_id: int, block: bytes) -> tuple[bytes, bytes]:
@@ -165,12 +172,13 @@ def _files(product_id: int, block: bytes) -> tuple[bytes, bytes]:
 
 
 @pytest.mark.parametrize(
-    ("character_key", "web_page", "web_keyword"),
-    [("I", True, "styling"), ("H", False, None)],
-    ids=["layout 3", "layout 2"],
+    ("character_key", "gallery", "web_page"),
+    [("I", True, True), ("H", True, True), ("H", True, False), ("H", False, False)],
+    ids=["layout 5", "layout 4", "layout 3", "layout 2"],
 )
-def test_full_layouts_read_a_block(character_key: str, web_page: bool, web_keyword: str | None) -> None:
-    (record,) = parse_cashproduct_records(*_files(7, _block(7, character_key=character_key, web_page=web_page)))
+def test_full_layouts_read_a_block(character_key: str, gallery: bool, web_page: bool) -> None:
+    block = _block(7, character_key=character_key, gallery=gallery, web_page=web_page)
+    (record,) = parse_cashproduct_records(*_files(7, block))
     assert record["name_kr"] == "이름"
     assert record["show_window_character_key"] == 1234
     assert record["product_item_key"][:3] == [40, 41, 0]
@@ -178,12 +186,12 @@ def test_full_layouts_read_a_block(character_key: str, web_page: bool, web_keywo
     assert record["coupon_category"] == {"main": 3, "middle": 1, "small": -1, "tiny": -1}
     assert (record["price_type"], record["price"]) == (2, 900)
     assert record["buy_condition"] == "getlevel()>55;"
-    assert record["web_keyword"] == web_keyword
+    assert record["is_gallery"] == (1 if gallery else None)
+    assert (record["web_keyword"], record["web_hash_id"]) == (("styling", "P1") if web_page else (None, None))
 
 
 def test_other_clients_read_the_name_the_icon_and_the_first_item() -> None:
-    """A block neither full layout ends in: the web texts without the wide character key."""
-    (record,) = parse_cashproduct_records(*_files(7, _block(7, character_key="H", web_page=True)))
+    (record,) = parse_cashproduct_records(*_files(7, _unreadable_block(7)))
     assert record["name_kr"] == "이름"
     assert record["package_icon"] == "Icon/a.dds"
     assert record["product_item_key"] == [40]
@@ -191,7 +199,7 @@ def test_other_clients_read_the_name_the_icon_and_the_first_item() -> None:
 
 
 def test_other_clients_render_with_dashes() -> None:
-    data, offsets = _files(7, _block(7, character_key="H", web_page=True))
+    data, offsets = _files(7, _unreadable_block(7))
     handler = CashProductHandler()
     entry = PazEntry("", CASE.internal_path, 0, 0, 0, 0, 0)
     records = handler.get_records(data, entry, {"cashproductoffset.dbss": offsets})

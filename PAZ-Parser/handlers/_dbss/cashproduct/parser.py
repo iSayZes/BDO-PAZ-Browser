@@ -4,15 +4,17 @@
     Block: u32 product_id | str16 x 4 (name, display name, sub name, description)
          | sale fields | str16 x 4 (sale and discount periods) | weekday flags
          | str8 x 3 (icons) | goods fields | str16 buy_condition | price fields
-         | str16 web_keyword | str16 web_hash_id
+         | u8 is_gallery | str16 web_keyword | str16 web_hash_id
 
 A str8 or str16 is a u64 character count, then the text. `cashproductoffset.dbss`
 (u32 count, then product ID, offset and size per row) sizes the blocks.
 
-Layout 3 (client 3561 on) is the full block. Layout 2 (clients 1649 to 1945) has
-a u16 `show_window_character_key` and ends at `policy_able`. The clients those
-two do not fit are read by Layout 1, which knows the product ID, the name, the
-shop tile and the first item only. Every other field reads as None there.
+Layout 5 (client 3561 on) is the full block. The older ones store
+`show_window_character_key` as a u16. Layout 4 (clients 2794 to 3537) differs in
+nothing else, Layout 3 (clients 1950 to 2783) has no web texts and Layout 2
+(clients 1649 to 1945) has no `is_gallery` either. The clients those four do not
+fit are read by Layout 1, which knows the product ID, the name, the shop tile and
+the first item only. Every other field reads as None there.
 Nothing in the file names its layout, so it is read with the first layout, in
 client order, whose blocks all end at their last byte. Layouts in
 docs/file-formats/dbss/cashproduct_dbss.md.
@@ -26,7 +28,7 @@ from dataclasses import dataclass
 from functools import cached_property
 
 from _common.binary import u32
-from _common.character_key import WIDE_KEY_CLIENT
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_offset import PabrOffsetRow, parse_bare_u32_offset_rows
 from _common.prefixed_string import find_prefixed_ascii
@@ -91,7 +93,9 @@ class BlockLayout:
     clients: tuple[ClientRange, ...] = ()
     # `struct` code of show_window_character_key.
     character_key: str = "I"
-    # Whether is_gallery and the two web strings follow policy_able.
+    # Whether is_gallery follows policy_able.
+    has_gallery: bool = True
+    # Whether the two web strings end the block.
     has_web_page: bool = True
     # Whether every field is known, or only the ones Layout 1 finds.
     is_full: bool = True
@@ -129,8 +133,9 @@ class BlockLayout:
         record.update(zip(_FLAG_FIELDS, reader.unpack(_FLAGS)))
         record["buy_condition"] = reader.text(wide=True)
         record.update(zip(_PRICE_FIELDS, reader.unpack(_PRICE)))
-        if self.has_web_page:
+        if self.has_gallery:
             (record["is_gallery"],) = reader.unpack(_GALLERY)
+        if self.has_web_page:
             record.update((name, reader.text(wide=True)) for name in _WEB_FIELDS)
         if not reader.at_end():
             raise ValueError(f"product {product_id} leaves {reader.remaining()} bytes of its block")
@@ -139,9 +144,11 @@ class BlockLayout:
 
 # Newest first. Layout 1 comes last: it reads the start of every block.
 LAYOUTS = (
-    BlockLayout(3, (ClientRange(WIDE_KEY_CLIENT),)),
-    BlockLayout(2, (ClientRange(1649, 1945),), character_key="H", has_web_page=False),
-    BlockLayout(1, (ClientRange(1950, 3537), ClientRange(1327, 1642)), is_full=False),
+    BlockLayout(5, (ClientRange(WIDE_KEY_CLIENT),)),
+    BlockLayout(4, (ClientRange(2794, LAST_NARROW_KEY_CLIENT),), character_key="H"),
+    BlockLayout(3, (ClientRange(1950, 2783),), character_key="H", has_web_page=False),
+    BlockLayout(2, (ClientRange(1649, 1945),), character_key="H", has_gallery=False, has_web_page=False),
+    BlockLayout(1, (ClientRange(1327, 1642),), is_full=False),
 )
 
 

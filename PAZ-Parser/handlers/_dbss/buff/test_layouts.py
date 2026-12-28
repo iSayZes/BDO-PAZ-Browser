@@ -1,4 +1,4 @@
-"""The three documented Record layouts read back from a small built file and its offset file."""
+"""The four documented Record layouts read back from a small built file and its offset file."""
 
 from __future__ import annotations
 
@@ -28,14 +28,16 @@ class _Shape:
     """One layout as buff_dbss.md writes it."""
 
     id_format: str
-    # From the end of ui_effect: is_developing_contents, then in Layouts 2
-    # and 3 stacking_category, is_exclusive and unknown_1a.
+    # From the end of ui_effect: is_developing_contents, then from
+    # Layout 2 on stacking_category and is_exclusive, and from Layout 3 on
+    # unknown_1a.
     tail_end_size: int
 
 
 _SHAPES = {
-    3: _Shape("I", 4),
-    2: _Shape("H", 4),
+    4: _Shape("I", 4),
+    3: _Shape("H", 4),
+    2: _Shape("H", 3),
     1: _Shape("H", 1),
 }
 
@@ -126,17 +128,17 @@ def test_the_offset_view_reads_both_row_widths(layout: int) -> None:
 
 
 def test_a_record_with_a_byte_too_many_names_where_each_layout_broke() -> None:
-    shape = _SHAPES[2]
+    shape = _SHAPES[3]
     data, offset_data = _files(shape, _record(shape) + b"\x00")
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 2: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 4: .*; Layout 3: .*; Layout 2: .*; Layout 1: "):
         parse_buff_records(data, offset_data)
 
 
 def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
-    shape = _SHAPES[3]
+    shape = _SHAPES[4]
     data, offset_data = _files(shape, bytes(16))
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 4: .*; Layout 3: .*; Layout 2: "):
         parse_buff_records(data, offset_data)

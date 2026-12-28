@@ -2239,7 +2239,7 @@ same way. `characterstatic.dbss` does the same with its first eight records
 (`_dbss/characterstatic/layouts.py`). `skill.dbss` and `buff.dbss` read the whole
 file per layout instead: a `skill.dbss` Layout 1 record with no text and no linked
 skills also walks as Layout 2, and on client 1784 the first 66 do. `buff.dbss`
-Layouts 1 and 2 store u16 IDs in `buffoffset.dbss`; its view picks the row
+Layouts 1 to 3 store u16 IDs in `buffoffset.dbss`. Its view picks the row
 width whose rows end at the trailer's `rows_end`. Both character tables store None for the
 layout's "not a vehicle" value (`63` on clients 1784 and 2553, `65` later;
 `_common/vehicle_type.py`). `tests/test_client_versions.py` fails when two layouts of

@@ -605,6 +605,10 @@ cover the loaded client first.
 - Checked against `buff.dbss` on client 3464: all 44,683 IDs have a record
   there, and `effect_name_ref`, `icon_ref`, `is_shown` and every field with a
   Source match the record in all 44,683 rows.
+- On clients 1945, 2052, 2250, 2510, 2756 and 2923 both files hold the same
+  IDs in the same order, and `effect_name_ref`, `icon_ref`, `ui_effect_ref`,
+  `is_shown`, `is_debuff`, `remove_on_dead`, `need_equip_type`, `equip_slot`
+  and `display_order` match the `buff.dbss` record in every row.
 - The app builds its buff icon lookup index (`IndexKind.BUFF_ICON`, read
   through `IconKind.BUFF`) from this file: it gives the same paths as
   `buff.dbss` from a 1.4 MB fixed-row file, without walking the 12 MB of

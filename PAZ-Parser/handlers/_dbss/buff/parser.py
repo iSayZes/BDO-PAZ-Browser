@@ -1,16 +1,17 @@
 """`buff.dbss` records, located through `buffoffset.dbss`.
 
-Each record chains fixed blocks and length-prefixed strings (Layout 3 shown):
+Each record chains fixed blocks and length-prefixed strings (Layout 4 shown):
 
     u32 buff_id | name | 133-byte stats block | effect_name | icon_path
     | u8 is_shown | u32 apply_rate | description | 15-byte tail head
     | ascii ui_effect | u8 is_developing_contents | u8 stacking_category
     | u8 is_exclusive | u8
 
-Layout 2 (clients 2932 to 3458) stores `buff_id` as a u16, in the record and
-in the 10-byte `buffoffset.dbss` rows. Layout 1 (clients 1774 to 1937) also
-ends the record after `is_developing_contents`, with no `stacking_category`,
-`is_exclusive` or `unknown_1a`; its records hold None for the first two.
+Layout 3 (clients 2932 to 3458) stores `buff_id` as a u16, in the record and
+in the 10-byte `buffoffset.dbss` rows. Layout 2 (clients 1945 to 2923) also
+ends the record after `is_exclusive`, with no `unknown_1a`. Layout 1 (clients
+1774 to 1937) ends it after `is_developing_contents`, and its records hold None
+for `stacking_category` and `is_exclusive`.
 Nothing in the files names their layout, so they are read with the first
 layout, in client order, under which every record parses.
 
@@ -114,8 +115,9 @@ class BuffLayout:
 
 # Newest first.
 LAYOUTS = (
-    BuffLayout(3, id_size=4, tail_end_size=4, has_stacking=True, clients=(ClientRange(3464),)),
-    BuffLayout(2, id_size=2, tail_end_size=4, has_stacking=True, clients=(ClientRange(2932, 3458),)),
+    BuffLayout(4, id_size=4, tail_end_size=4, has_stacking=True, clients=(ClientRange(3464),)),
+    BuffLayout(3, id_size=2, tail_end_size=4, has_stacking=True, clients=(ClientRange(2932, 3458),)),
+    BuffLayout(2, id_size=2, tail_end_size=3, has_stacking=True, clients=(ClientRange(1945, 2923),)),
     BuffLayout(1, id_size=2, tail_end_size=1, has_stacking=False, clients=(ClientRange(1774, 1937),)),
 )
 

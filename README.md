@@ -33,7 +33,7 @@ To run from source or write handlers, see [Requirements](#requirements).
 | A manticore `.pac` mesh with its textures, skeleton and animation clips. | Kzarka's `.ai` script: the HP gates, variables and states behind its attacks. |
 
 - Browse every file in the PAZ archives in a tree, search by name or content, and extract files or whole folders.
-- Read game tables with names, icons and links filled in, sort them by any column and export them as CSV (see [Supported Formats](#supported-formats)).
+- Read game tables with names, icons and links filled in, sort them by any column and export them as CSV (see [Documented Formats](#documented-formats)).
 - View 3D models with their textures, skeleton and animations.
 - Read NPC and monster AI scripts as a table of states, HP gates and transitions, and class combo lists as steps with their keys.
 - Preview images, text, XML and hex dumps.
@@ -58,14 +58,10 @@ Ask questions in [Discussions](../../discussions) and report bugs as an [issue](
 
 It lists every documented file with its known
 share, open questions and in-game checks, and has one page per doc with its
-layouts, byte maps and the clients each layout fits. The Wiki workflow
+layouts, byte maps and the clients each layout fits. The files differ per
+client version, so its index has a client picker that shows how many of a
+client's tables have a doc. The Wiki workflow
 rebuilds it from `docs/file-formats/` whenever a release changes the docs.
-
-## Supported Formats
-
-- `.bss`: 487 of 487 files with a handler.
-- `.dbss`: 502 of 502 files with a handler.
-- Other formats: 39 with a handler.
 
 ## Requirements
 

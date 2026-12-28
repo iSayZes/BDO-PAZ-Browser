@@ -692,7 +692,7 @@ The S, A+, A, B and C grade of a monster's knowledge is not in this file. It is 
 
 ## Conversation Rules
 
-How the amity conversation game uses a card, from the decompiled version 1784 server code. The server rolls and scores every turn and the client shows the result. A round I played on client 3561 fits the scoring and the third combo case, see [A Round on the Live Game](#a-round-on-the-live-game). The goals and the amity score are unchecked there. The NPC's Interest Level and Favor come from [`npcpersonality.dbss`](npcpersonality_dbss.md#conversation-values).
+How the amity conversation game uses a card, from the decompiled version 1784 server code. The server rolls and scores every turn and the client shows the result. Two rounds I played on client 3561 fit the scoring, the streak average and the last two combo cases, see [Two Rounds on the Live Game](#two-rounds-on-the-live-game). The goals and the amity score are unchecked there. The NPC's Interest Level and Favor come from [`npcpersonality.dbss`](npcpersonality_dbss.md#conversation-values).
 
 Each turn plays the card in the next slot of the sign's order. An empty slot is skipped without counting as a fail, but it still counts as a turn for the combos.
 
@@ -733,9 +733,9 @@ A combo starts only when its card succeeds, and several add up. For a card in tu
 
 In the third case the server takes the bonus away at its end turn without having added it. On client 3561 that is 1,071 of the 2,872 cards with a combo, against 1,100 of the first case and 701 of the second. The client's tooltip and bonus display use `p + apply_turn + 1` to `p + apply_turn + valid_turn` for every card.
 
-### A Round on the Live Game
+### Two Rounds on the Live Game
 
-I played one round with Amerigo (`41013`) on client 3561 on 2026-12-28. His Interest Level was `21` and his Favor `25`. The cards were Constante (`188`), Siuta (`148`), Melissa Brady (`111`) and Karin (`1074`), and his sign plays slots 2 and 3 again in turns 5 and 6. The window calls the total "Accumulated Favor" and the streak favor "Minimum Favor".
+I played both rounds with Amerigo (`41013`) on client 3561 on 2026-12-28. In the first his Interest Level was `21` and his Favor `25`. The cards were Constante (`188`), Siuta (`148`), Melissa Brady (`111`) and Karin (`1074`), and his sign plays slots 2 and 3 again in turns 5 and 6. The window calls the total "Accumulated Favor" and the streak favor "Minimum Favor".
 
 | Turn | Card | Total | Streak favor | Gain | Gain by the rules above | Gain without the combo |
 | ---: | --- | ---: | ---: | ---: | --- | --- |
@@ -747,8 +747,17 @@ I played one round with Amerigo (`41013`) on client 3561 on 2026-12-28. His Inte
 | 6 | Melissa Brady | 195 | 57 | 8 | 5 to 8 | 13 to 16 |
 
 - Constante's combo is Favor `8` with `valid_turn` `2` and `apply_turn` `3`, the third case. It takes 8 off every gain from turn 4 to the end, where the tooltip promises 8 more in turns 5 and 6.
-- Karin has interest `1`. On her own she succeeds in 1 of 21 tries, with the streak's average of `27.25` always. One success does not rule out luck.
 - The gains fit the client's own `min_favor` and `max_favor` of all four cards, so the live server used the same numbers here.
+
+In the second round he had `21` and `26`, and Vangelas (`106`) took Constante's place. This card's combo is Favor `6` with `valid_turn` and `apply_turn` both `2`, the second case. All six turns succeeded and the round ended at a total of `260` and a streak favor of `84`. I tried every roll the cards allow at Favor `26`:
+
+| Vangelas's combo | Rolls that end at `260` and `84` |
+| --- | --- |
+| Favor `6` in turn 4, the rule above | One, with the gains 1, 14, 15, 28, 14 and 12 |
+| Favor `6` in turns 4 and 5, the tooltip | None |
+| No effect | None |
+
+Karin has interest `1`, so on her own she succeeds in 1 of 21 tries, and with the streak's average always. She succeeded in both rounds, which luck alone gives once in 441 times.
 
 ## Redrawn Values
 

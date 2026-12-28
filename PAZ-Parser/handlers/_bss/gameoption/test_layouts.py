@@ -50,7 +50,8 @@ _LONG_IDS = [name for name, layout in zip(_LAYOUT_IDS, LAYOUTS) if layout.client
 
 def _field_bytes(field: RunField, values: dict[str, int | float]) -> bytes:
     """One field: its value from `values` (one entry of a counted array), zeros or an empty array without one."""
-    element = struct.calcsize("<" + field.fmt) + (_U32.size if field.list_fmt else 0)
+    list_count_size = struct.calcsize("<" + field.list_count_fmt) if field.list_fmt else 0
+    element = struct.calcsize("<" + field.fmt) + list_count_size
     if field.count.isdigit():
         return b"\0" * element * int(field.count)
     if field.count and field.name not in values:

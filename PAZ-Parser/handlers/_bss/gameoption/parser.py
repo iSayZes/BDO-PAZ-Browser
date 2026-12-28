@@ -5,12 +5,12 @@
 
 The head is the first columns of the `BattleOption` sheet. The runs after it
 hold the columns of the other option sheets and are read as far as the layout
-describes them: to the string table on clients 1685 to 1980. The rest of the
-record stays one byte run, except for the contents group lists of clients up
-to 3062 (`contents_groups.py`). The fields differ between clients
-(`layouts.py`) and nothing in the file names its layout, so it is read with
-the first layout, in client order, whose values pass `checks.py` and whose
-runs, when the layout covers the whole record, end at the string table.
+describes them: to the string table on clients 1685 to 1980 and from 3464 on.
+The rest of the record stays one byte run, except for the contents group lists
+of clients up to 3062 (`contents_groups.py`). The fields differ between clients
+(`layouts.py`) and nothing in the file names its layout, so it is read with the
+first layout, in client order, whose values pass `checks.py` and whose runs,
+when the layout covers the whole record, end at the string table.
 Layouts in docs/file-formats/bss/gameoption_bss.md.
 """
 

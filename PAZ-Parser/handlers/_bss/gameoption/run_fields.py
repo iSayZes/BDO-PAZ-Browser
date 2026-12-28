@@ -7,12 +7,9 @@ evidence for each name are in docs/file-formats/bss/gameoption_bss.md.
 
 from __future__ import annotations
 
-from .balance_fields import LOCAL_MARKET_PRICE, TRANSLATE_STAT
+from .balance_fields import LOCAL_MARKET_PRICE, REBOOT_BONUSES, TRANSLATE_STAT
 from .run_edits import without
 from .runs import Run, RunField, counted
-
-# Six arrays of 2000 four-byte values between the head and the first run.
-UNKNOWN_ARRAYS = Run("", (RunField("unknown_c5", "48000s"),))
 
 # Three counted lists and two i32 before the ServantOption run; new in client 3464.
 UNKNOWN_LISTS = Run(
@@ -193,7 +190,7 @@ ETC_OPTION = Run(
         RunField("camp_bottom_scale", "f"),
         RunField("camp_slope_limit", "f"),
         RunField("camp_area_scale", "f"),
-        RunField("unknown_working_trash_exchange_keys_8e", "f"),
+        RunField("tent_slope_limit", "f"),
         RunField("day_random_shop_consume_wp", "H"),
         RunField("free_revival_level", "i"),
         RunField("fishing_add_rate", "f"),
@@ -288,7 +285,7 @@ ITEM_MARKET = Run(
 
 # The record past the head up to the end of the ItemMarket run, in file order.
 BODY_RUNS: tuple[Run, ...] = (
-    UNKNOWN_ARRAYS,
+    REBOOT_BONUSES,
     UNKNOWN_LISTS,
     SERVANT_OPTION,
     MOVEMENT_VERIFY_OPTION,

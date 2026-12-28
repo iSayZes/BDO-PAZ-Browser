@@ -75,7 +75,7 @@ TAIL_RUNS: tuple[Run, ...] = (
             RunField("special_character_support_silver", "q"),
             RunField("limit_fusion_skill_level", "i"),
             RunField("notify_packet_optimize", "B"),
-            *counted("auto_skill_point_ups", "qq", count_fmt="Q", sheet="AutoSkillPointUp"),
+            *counted("auto_skill_point_ups", "i4xq", count_fmt="Q", sheet="AutoSkillPointUp"),
             RunField("check_member_count", "i"),
         ),
     ),

@@ -1,0 +1,11 @@
+{"clients": [[1187, 1], [3242, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of groups"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 5, null], "fields": [["+0x00", "u32", "reuse_group", 0, "Group key, the `ReuseGroup` of the skills in the group; unique"], ["+0x04", "u8", "is_expired_in_offline", 0, "`1` when a skill of the group has `isExpiredInOffline` set"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of groups"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "u16", "max_reuse_group", 0, "Highest `reuse_group`, `144` on client 1784, see Notes"], ["rows+0x02", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `max_reuse_group` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 3, null], "fields": [["+0x00", "u16", "reuse_group", 0, "Group key"], ["+0x02", "u8", "is_expired_in_offline", 0, "Same as Layout 2"]]}
+]}
+]}

@@ -130,15 +130,28 @@ def _pabr(values: bytes) -> bytes:
 _SETTINGS = struct.pack("<BB5I", 7, 3, 5, 10, 1_000_000, 60, 0)
 
 
+_HEAD = struct.pack("<I4fBIBIIB3sI3fQIB", 0, 1, 2, 1, 2, 4, 13, 4, 13, 4000, 0, b"\x71\x0b\x00", 0x12394, 0, 0, 0, 5, 890056, 0)
+
+
 def test_a_row_reads_its_items_and_the_settings() -> None:
-    head = struct.pack("<I4fBIBIIB3sI3fQIB", 0, 1, 2, 1, 2, 4, 13, 4, 13, 4000, 0, b"\x71\x0b\x00", 0x12394, 0, 0, 0, 5, 890056, 0)
-    (record,) = parse_etc_option_records(_pabr(head + _U32.pack(1) + _U32.pack(15282) + _SETTINGS))
+    (record,) = parse_etc_option_records(_pabr(_HEAD + _U32.pack(1) + _U32.pack(15282) + _SETTINGS))
     assert record["edania_region"] == 0
     assert record["throne_quest"] == 0x12394
     assert record["unknown_23"] == "71 0b 00"
     assert record["unknown_item_ids"] == [15282]
     assert record["tax_rate"] == 4000
     assert record["drop_buff_rate"] == 1_000_000
+
+
+@pytest.mark.parametrize("castles", [10, 5], ids=["layout 2", "layout 1"])
+def test_the_older_layouts_end_a_row_before_the_item_count(castles: int) -> None:
+    records = parse_etc_option_records(_pabr(_HEAD * castles + _SETTINGS))
+
+    assert [record["edania_region"] for record in records] == list(range(castles))
+    for record in records:
+        assert record["unknown_item_ids"] is None
+        assert (record["min_ap_1"], record["throne_quest"], record["boss_clear_item_key"]) == (1, 0x12394, 890056)
+        assert record["drop_buff_rate"] == 1_000_000
 
 
 def test_a_row_that_runs_into_the_settings_raises() -> None:

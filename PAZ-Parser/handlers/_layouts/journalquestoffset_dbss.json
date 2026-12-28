@@ -1,0 +1,7 @@
+{"clients": [[1286, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Number of journal groups; observed `12`"], ["+0x04", "Group Block[group_count]", "groups", 0, "See Group Block"]]},
+{"name": "Group Block", "size": [true, 8, null], "fields": [["+0x00", "u32", "journal_key", 0, "Journal group key (1 to 12; not in numeric order in file)"], ["+0x04", "u32", "book_count", 0, "Number of books; equals the `book_count` word in the data file"], ["+0x08", "Book Index Entry[book_count]", "books", 0, "See Book Index Entry"]]},
+{"name": "Book Index Entry", "size": [false, 12, null], "fields": [["+0x00", "u32", "book_key", 0, "Book key within the group; usually 1-based and contiguous, but journal 6 uses 1, 2, 10, 7, 8, 11, 12"], ["+0x04", "u32", "byte_offset", 0, "Absolute byte offset of the record in `journalquest.dbss`"], ["+0x08", "u32", "byte_size", 0, "Exact byte size of the record"]]}
+]}
+]}

@@ -9,6 +9,7 @@ import pytest
 
 from bdo_preview import set_handler_client
 from tests.fixtures import load_binary_fixture
+from tests.table_builders import counted_file, file_html, pabr_file
 
 from .client_names import NO_RGB, rgb_text
 from .client_tables import CLIENT_TABLES
@@ -103,3 +104,23 @@ def test_a_colour_shows_as_hex_and_no_colour_as_the_empty_mark() -> None:
     assert rgb_text(0xFF9B29) == "#FF9B29"
     assert rgb_text(0x0000FF) == "#0000FF"
     assert rgb_text(NO_RGB) == "-"
+
+
+@pytest.mark.parametrize(
+    ("row", "fields"),
+    [
+        (struct.pack("<HHIIh", 1, 13, 0, 1, -25815), {"device_type": 1, "real_rgb_low": -25815}),
+        (struct.pack("<HHII", 1, 13, 0, 1), {"device_type": 1}),
+        (struct.pack("<BII", 13, 0, 1), {}),
+    ],
+    ids=["layout 3", "layout 2", "layout 1"],
+)
+def test_an_older_led_row_has_fewer_fields(row: bytes, fields: dict[str, int]) -> None:
+    data = pabr_file(counted_file([row, row]), ["GoldenBell1", "GoldenBell"])
+    effect = {"animation_no": 13, "asus_ref": 0, "asus": "GoldenBell1", "razer_ref": 1, "razer": "GoldenBell"}
+
+    records = parse_value_table(data, _TABLES[_LED_DEVICE])
+
+    assert records == [{**effect, **fields}] * 2
+    # Only the newest layout stores the whole colour.
+    assert ">-</td>" in file_html(_LED_DEVICE, records)

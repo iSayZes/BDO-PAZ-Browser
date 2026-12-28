@@ -1,0 +1,10 @@
+{"clients": [[1194, 1], [1267, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "active_count", 0, "Number of active skills; `10044` on client 3482"], ["+0x08", "Row[active_count]", "active_skills", 0, "See Row; every key's `kind` is `1`"], ["active_skills+0x00", "u32", "passive_count", 0, "Number of passive skills; `5250` on client 3482"], ["active_skills+0x04", "Row[passive_count]", "passive_skills", 0, "See Row; every key's `kind` is `2`"], ["passive_skills+0x00", "String Table", "string_table", 0, "Empty: `string_count` is `0`"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `passive_skills` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "skill_key", 0, "`skill_no << 16 \\| level`; level `1` on every row"], ["+0x04", "u64", "class_mask", 0, "Bit `n` set: class type `n` (LOC type `21`) can learn the skill; see [`class_mask`](#class_mask)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 36, null], "fields": [["+0x00", "u32", "skill_key", 0, "`skill_no << 16 \\| level`; level `1` on every row"], ["+0x04", "u8[32]", "class_mask", 0, "Byte `n` is `1` when class type `n` can learn the skill, else `0`"]]}
+]}
+]}

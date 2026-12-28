@@ -1,0 +1,10 @@
+{"clients": [[1118, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 5, null], "fields": [["+0x00", "u8", "object_kind", 0, "Siege object kind; unique per row, see Object Kinds"], ["+0x01", "u32", "character_key", 0, "`characterstatic.dbss` key of a building of that kind"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 3, null], "fields": [["+0x00", "u8", "object_kind", 0, ""], ["+0x01", "u16", "character_key", 0, ""]]}
+]}
+]}

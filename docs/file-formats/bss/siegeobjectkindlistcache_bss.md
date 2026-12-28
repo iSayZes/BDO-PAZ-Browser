@@ -578,7 +578,7 @@ The `SiegeObjectType_Name` sheet of the version 1784 server datasheets has
 the columns `ObjectKind` and `RepCharacterIndex` (the representative
 character) and two rows, `3, 12605` and `21, 2046`; both are rows of the
 client 1784 file (2 of 2). The other 12 rows are not in any sheet: the
-version 1784 server code (client 1784) has the error text
+decompiled version 1784 server code (client 1784) has the error text
 `CharacterStaticStatusManager::readFromBinary() siegeObjectKindListCache
 Open Failed.`, so the file is read with the character table, as a cache of
 one character per object kind.
@@ -605,7 +605,7 @@ the row's character; the window skips characters with
 
 ### Object Kind Names
 
-The version 1784 server code holds 24 `SiegeObjectType_*` names
+The decompiled version 1784 server code holds 24 `SiegeObjectType_*` names
 (`SiegeObjectType_Baricade`, `SiegeObjectType_BaricadeDoor`, ...,
 `SiegeObjectType_PlayerUpgradeBuilding`) but not their values, the 2016 PDB
 has no `SiegeObjectType` enum, and the client Lua of client 3482 has no

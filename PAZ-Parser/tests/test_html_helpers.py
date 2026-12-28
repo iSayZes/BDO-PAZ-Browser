@@ -12,6 +12,7 @@ from _common.html import (
     icon_label_cell,
     icon_list_cell,
     more_marker,
+    plain_cell,
     sprite_icon_cell,
     text_list_cell,
 )
@@ -115,3 +116,11 @@ def test_more_marker_names_the_first_hidden_entries_and_counts_the_rest() -> Non
     assert lines[:-1] == names[:MORE_TOOLTIP_ITEMS]
     # The cut-off line counts the rest; its wording follows the language.
     assert "5" in lines[-1]
+
+
+def test_plain_cell_escapes_and_shows_empty_values_as_a_dash() -> None:
+    assert [plain_cell(value) for value in (None, "", [])] == ["-", "-", "-"]
+    assert plain_cell(0) == "0"
+    assert plain_cell("<b>") == "&lt;b&gt;"
+    assert plain_cell(True) == flag_cell(True)
+    assert plain_cell([1, 2, 3, 4]) == text_list_cell([1, 2, 3, 4], 3)

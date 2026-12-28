@@ -555,7 +555,10 @@ All multi-byte values are little-endian.
 ## Layout 2
 
 The row has no `folder`. The six rows of client 3482 hold the same values
-on client 3537 in every other field.
+on client 3537 in every other field. Clients 3458 to 3474 store the folder in
+front of `video_name` (`Edania2/PEDU2_C6A`), and `video_name_hash` is the hash
+of that text. Clients 3482 and 3483 store the name alone. The handler shows the
+folder of clients 3454 to 3474 in its Folder column.
 
 ### Row (45 bytes)
 
@@ -581,7 +584,7 @@ The row has no `unknown_30`.
 | Offset  | Type   | Field               | Notes                                                        |
 | ------- | ------ | ------------------- | ------------------------------------------------------------ |
 | `+0x00` | u32    | video_name_hash     | As in Layout 2                                               |
-| `+0x04` | u32    | video_name          | As in Layout 2, with the folder in front (`Intro/Intro`)     |
+| `+0x04` | u32    | video_name          | As in Layout 2 on client 3458, with the folder in front (`Intro/Intro`) |
 | `+0x08` | u32    | start_condition     | As in Layout 2                                               |
 | `+0x0C` | u32    | start_execute       | As in Layout 2                                               |
 | `+0x10` | u32    | end_execute         | As in Layout 2                                               |
@@ -613,8 +616,8 @@ name hash before the radius. The values agree: the 157 `PEDU2` sequences of
 3482). `folder` takes the name of the `sequencetriggerdata.bss` field that
 holds a sequence's folder: on client 3537 it is `Intro` for the `Intro`
 video and `Edania2` for the five `PEDU2` videos, the folders of their `.bk2`
-files under `ui_movie/pc/`, and Layout 1 wrote the same folder in front of
-the name (`Intro/Intro`).
+files under `ui_movie/pc/`, and clients 3454 to 3474 wrote the same folder in
+front of the name (`Intro/Intro`).
 
 ## Notes
 

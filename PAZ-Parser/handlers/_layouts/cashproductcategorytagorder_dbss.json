@@ -1,0 +1,7 @@
+{"clients": [[1286, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of product tags"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; row `n` is product tag `n`"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 4, null], "fields": [["+0x00", "i32", "tag_order", 0, "Sort rank of the tag; `-1` for no rank"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

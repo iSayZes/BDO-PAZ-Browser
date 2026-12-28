@@ -1,0 +1,12 @@
+{"clients": [[1346, 1], [2726, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 36, null], "fields": [["+0x00", "u16", "instance_dungeon_no", 0, "Row key"], ["+0x02", "u16", "instance_dungeon_no_dup", 0, "Equal to `instance_dungeon_no`; the offset file points here"], ["+0x04", "u32", "learn_skill", 0, "Skill key `skill_no << 16 \\| level`, level `1`; `0` (no skill) on both rows of clients 1784 and 3474"], ["+0x08", "u32[5]", "item_groups", 0, "`itemmaingroup.bss` keys, the sheet's `Grade1` to `Grade5`"], ["+0x1C", "u32", "push_item_count", 0, "`3` on both rows"], ["+0x20", "Push Item[push_item_count]", "push_items", 0, "See Push Item"], ["push_items+0x00", "u32", "related_region_count", 0, "Number of regions"], ["push_items+0x04", "u16[related_region_count]", "related_regions", 0, "`regioninfo.bss` region keys, the sheet's `RegionNo`"]]},
+{"name": "Push Item", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "`enchant << 24 \\| item_id`; `0` in every slot of clients 1784 and 3474"], ["+0x04", "i64", "item_count", 0, "`0` in every slot of clients 1784 and 3474"]]},
+{"name": "`instancefieldrewardoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `instancefieldreward.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "instance_dungeon_no", 0, "Key of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Row start + 2, at `instance_dungeon_no_dup`"], ["+0x06", "u32", "data_size", 0, "The row without its leading `instance_dungeon_no`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 26, null], "fields": [["+0x00", "u16", "instance_dungeon_no", 0, ""], ["+0x02", "u16", "instance_dungeon_no_dup", 0, ""], ["+0x04", "u32", "learn_skill", 0, ""], ["+0x08", "u16[5]", "item_groups", 0, ""], ["+0x12", "u32", "push_item_count", 0, ""], ["+0x16", "Push Item[push_item_count]", "push_items", 0, ""], ["push_items+0x00", "u32", "related_region_count", 0, ""], ["push_items+0x04", "u16[related_region_count]", "related_regions", 0, ""]]}
+]}
+]}

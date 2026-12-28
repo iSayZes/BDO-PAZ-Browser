@@ -577,23 +577,23 @@ client 3482 adds the four type `4` skills `62845` to `62848`.
 The `SiegeAngerSkill` sheet of the version 1784 server datasheets has the
 columns `SkillNo`, `ResourcePoint`, `SkillType` and `ResourceType`, and its
 11 rows match the 11 rows of the client 1784 file in order and value (11 of
-11). The version 1784 server code (client 1784) names the members
+11). The decompiled version 1784 server code (client 1784) names the members
 `SiegeAngerSkillStaticStatus _skillNo`, `_resourcePoint`,
 `_siegeAngerSkillType` and `_siegeSkillResourceType`; the field names are
 these members.
 
 The eight u32 after the rows are the `SiegeAngerPoint` sheet (client 1784,
-one row). The dump checks its columns in the order
+one row). The server code checks its columns in the order
 `AngerPointPerDeath`, `MaxAngerPoint`, `AngerPointPerKill`,
 `IncreasePoint`, `DecreaseSurvivalPercent`, `DecreasesurvivalPoint`,
 `IncreaseSurvivalPercent`, `IncreaseSurvivalPoint`, then the four
 distance columns. In that order the sheet's values are the client 1784
 file's eight u32 (8 of 8); in the sheet's own column order
 (`MaxAngerPoint` first) only five of eight match. `anger_point_per_kill`
-and `increase_point` are both `100` on every client checked, so their
-order rests on the dump alone. The four distance columns
-(`AngerPointDeathDistance` to `AngerPointEffectiveCastleDistance`, `6500`
-each in the sheet) are not in this file.
+and `increase_point` are both `100` on every client checked, so their order
+rests on the server code alone. The four distance columns
+(`AngerPointDeathDistance` to `AngerPointEffectiveCastleDistance`, `6500` each
+in the sheet) are not in this file.
 
 The client Lua of client 3482 reads `ToClient_GetMaxAngerPoint()` and
 `ToClient_GetCostPointSiegeAngerSkill(skillNo)` and shows a skill's cost

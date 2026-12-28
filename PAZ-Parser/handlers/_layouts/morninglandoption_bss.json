@@ -1,0 +1,5 @@
+{"clients": [[2224, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u64", "stat_reset_cost", 0, "Silver to reset one aura's Additional Stats; `500000` on clients 2519 to 3474"], ["+0x08", "u64", "light_orb_reset_cost", 0, "Silver to reset the Light Orbs; `2000000` on clients 2519 to 3474"], ["+0x10", "u8", "weekly_clear_limit", 0, "Black Shrine clears per family per week; `5` on clients 2519 to 3474"]]}
+]}
+]}

@@ -152,7 +152,7 @@ _PART_BYTES = {
     RecordPart.EXCHANGE_ITEM: struct.pack("<IQ", 66012, 1),
     RecordPart.UNKNOWN_A0: bytes(8),
     RecordPart.ENTRY_ITEM: struct.pack("<IQ", 65992, 1),
-    RecordPart.UNKNOWN_B4: struct.pack("<II", 3600, 0),
+    RecordPart.LIMIT_TIME: struct.pack("<II", 3600, 0),
     RecordPart.HASHES: struct.pack("<II", 1, 0xABCD),
     RecordPart.SPAWNS: struct.pack("<I3ffI", 1, 1, 2, 3, 200, 10),
 }

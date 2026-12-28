@@ -1,0 +1,7 @@
+{"clients": [[911, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Entry[..table_start]", "entries", 0, "See Entry; entry N is static status type N"], ["entries+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `entries` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Entry", "size": [false, 1, null], "fields": [["+0x00", "u8", "real", 0, "`1` when the type at this index uses dynamic BSS, `0` when not"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

@@ -1,0 +1,14 @@
+{"clients": [[1318, 1], [1321, 2], [1346, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows: `27` on client 1784"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 77, null], "fields": [["+0x00", "u32", "key", 0, "Equals `tier` on every row"], ["+0x04", "u8", "tier", 0, "`Tier`: `0` to `26`"], ["+0x05", "i64", "rank_minus_point", 0, "`RankMinusPoint`: `0` on tier 0, `5000` on tier 26"], ["+0x0D", "i64", "rank_upgrade_default_point", 0, "`RankUpgradeDefaultPoint`: `8000` on tier 3, `162000` on tier 26"], ["+0x15", "str16", "rank_upgrade_condition", 0, "`RankUpgradeCondition`, a script: `checkranking(1);` on tier 26, empty on tier 0"], ["rank_upgrade_condition+0x00", "str8", "tier_icon_path", 0, "`TierIconPath`: `shadowarena/Icon/Tier/SA_Icon_Tier_07.dds` on tier 0"], ["tier_icon_path+0x00", "str8", "tier_bg_path", 0, "`TierBGPath`: `shadowarena/icon/tier/sa_icon_tier_07_bg.dds` on tier 0"], ["tier_bg_path+0x00", "str8", "tier_effect_path", 0, "`TierEffectPath`: `fui_shadowArena_Lobby_Tier6` on tier 0, an effect name"], ["tier_effect_path+0x00", "str8", "tier_effect_bg_path", 0, "`TierEffectBGPath`: `UI_SA_Lobby_Tier_01A` on every row"], ["tier_effect_bg_path+0x00", "str8", "upgrade_tier_effect_path", 0, "`UpgradeTierEffectPath`: The `tier_effect_path` with `_A` at its end"], ["upgrade_tier_effect_path+0x00", "str8", "upgrade_tier_effect_bg_path", 0, "`UpgradeTierEffectBGPath`: `UI_SA_Lobby_Tier_01B` on every row"]]},
+{"name": "`tieroffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `battletier.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Tier of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Offset of `tier`, past the 4-byte `key`"], ["+0x08", "u32", "data_size", 0, "The row without its `key`: `254` on tier 0"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 25, null], "fields": [["+0x00", "u8", "tier", 0, "`0` to `26`"], ["+0x01", "i64", "rank_minus_point", 0, ""], ["+0x09", "i64", "rank_upgrade_default_point", 0, ""], ["+0x11", "str16", "rank_upgrade_condition", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 28, null], "fields": [["+0x00", "u32", "tier", 0, "`0` to `26`"], ["+0x04", "i64", "rank_minus_point", 0, ""], ["+0x0C", "str16", "rank_upgrade_condition", 0, ""], ["rank_upgrade_condition+0x00", "u32", "rank_ratio_min", 0, "`RankRatioMin`: `950000` on tier 2, `0` on tier 26, `1,000,000` = 100%. `0xFFFFFFFF` on tiers 0 and 1, which have none"], ["rank_upgrade_condition+0x04", "u32", "rank_ratio_max", 0, "`RankRatioMax`: `1000000` on tier 2, `10000` on tier 26, `0xFFFFFFFF` on tiers 0 and 1"]]}
+]}
+]}

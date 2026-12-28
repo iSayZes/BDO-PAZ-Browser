@@ -11,8 +11,11 @@
 
 `character_id` and `unknown_layers_00` are u32 from client 3561 on (Layout 6) and
 u16 before it. A face is 68 bytes with three points from client 3537 on (Layouts
-6 and 5) and 140 bytes with nine points on clients 1762 to 3483 (Layout 4). A
-file is read with the first layout, in client order, whose rows end where the
+6 and 5) and 140 bytes with nine points before it. Layout 3 (clients 1333 to
+1759) is Layout 4 (clients 1762 to 3483) without `unknown_8b`, Layout 2 (clients
+1316 to 1329) also has no place flags, and Layout 1 (clients 1267 to 1313) also
+no hull layers and no `unknown_layers_00`. A field its layout does not have is
+None. A file is read with the first layout, in client order, whose rows end where the
 string table starts. The faces (3.9 MB of the 4.7 MB on client 3483) are skipped
 by their counts; a record keeps the hull and face totals. Full layouts in
 docs/file-formats/bss/baseobject_bss.md.
@@ -39,6 +42,17 @@ PLACE_FLAG_FIELDS = (
 )
 
 _COUNT_OFFSET = 4
+# The fields after the transforms, with their struct codes.
+_HEAD_END_CODES = {
+    "household_index": "i",
+    "is_collision": "B",
+    "is_siege_tent": "B",
+    "unknown_8b": "B",
+    "layer_count": "I",
+    "unknown_90": "I",
+}
+_LAYER_FIELDS = ("layer_count", "unknown_90", "unknown_layers_00")
+_TAIL_FIELDS = ("unknown_layers_00", *PLACE_FLAG_FIELDS)
 _MATRIX_SIZE = 16
 _MATRIX_ROWS = 4
 _U32 = struct.Struct("<I")
@@ -46,23 +60,37 @@ _U32 = struct.Struct("<I")
 
 @dataclass(frozen=True)
 class RowLayout:
-    """One documented key width and Face size. `number` is its Layout N in the doc."""
+    """One documented Row and Face size. `number` is its Layout N in the doc."""
 
     number: int
-    # character_id to unknown_90
+    # character_id to unknown_90, and the fields of it after the transforms
     head: struct.Struct
+    head_end_fields: tuple[str, ...]
     # unknown_layers_00 and the place flags
     tail: struct.Struct
+    tail_fields: tuple[str, ...]
     face_size: int
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
-def _row_layout(number: int, key: str, face_size: int, clients: ClientRange) -> RowLayout:
-    """A layout whose two character keys are of the struct code `key`."""
+def _row_layout(
+    number: int, key: str, face_size: int, clients: ClientRange, missing: tuple[str, ...] = ()
+) -> RowLayout:
+    """A layout whose two character keys are of the struct code `key`, without the `missing` fields."""
+    head_end_fields = tuple(field for field in _HEAD_END_CODES if field not in missing)
+    tail_fields = tuple(field for field in _TAIL_FIELDS if field not in missing)
+    head_end = "".join(_HEAD_END_CODES[field] for field in head_end_fields)
+    tail = "".join("B" if field in PLACE_FLAG_FIELDS else key for field in tail_fields)
     return RowLayout(
-        number, struct.Struct(f"<{key}BBB16f16fiBBBII"), struct.Struct(f"<{key}6B"), face_size, (clients,)
+        number,
+        struct.Struct(f"<{key}BBB16f16f{head_end}"),
+        head_end_fields,
+        struct.Struct(f"<{tail}"),
+        tail_fields,
+        face_size,
+        (clients,),
     )
 
 
@@ -72,6 +100,9 @@ LAYOUTS = (
     _row_layout(6, "I", 68, ClientRange(3561)),
     _row_layout(5, "H", 68, ClientRange(3537, 3537)),
     _row_layout(4, "H", 140, ClientRange(1762, 3483)),
+    _row_layout(3, "H", 140, ClientRange(1333, 1759), missing=("unknown_8b",)),
+    _row_layout(2, "H", 140, ClientRange(1316, 1329), missing=("unknown_8b", *PLACE_FLAG_FIELDS)),
+    _row_layout(1, "H", 140, ClientRange(1267, 1313), missing=("unknown_8b", *PLACE_FLAG_FIELDS, *_LAYER_FIELDS)),
 )
 
 
@@ -96,8 +127,12 @@ class _Cursor:
         self.pos += size
 
 
-def _skip_layers(cursor: _Cursor, layer_count: int, face_size: int, label: str) -> tuple[int, int]:
-    """Walk the hull layers; returns (hull total, face total)."""
+def _skip_layers(
+    cursor: _Cursor, layer_count: int | None, face_size: int, label: str
+) -> tuple[int | None, int | None]:
+    """Walk the hull layers and return (hull total, face total), both None for a row without a layer count."""
+    if layer_count is None:
+        return None, None
     hulls = faces = 0
     for _ in range(layer_count):
         (hull_count,) = cursor.take(_U32, label)
@@ -114,9 +149,9 @@ def _read_row(cursor: _Cursor, index: int, layout: RowLayout) -> dict:
     head = cursor.take(layout.head, label)
     character_id, armor_material, object_kind, installation_type = head[:4]
     matrices = head[4 : 4 + 2 * _MATRIX_SIZE]
-    household_index, is_collision, is_siege_tent, unknown_8b, layer_count, unknown_90 = head[4 + 2 * _MATRIX_SIZE :]
-    hull_count, face_count = _skip_layers(cursor, layer_count, layout.face_size, label)
-    unknown_layers_00, *place_flags = cursor.take(layout.tail, label)
+    head_end = dict(zip(layout.head_end_fields, head[4 + 2 * _MATRIX_SIZE :], strict=True))
+    hull_count, face_count = _skip_layers(cursor, head_end.get("layer_count"), layout.face_size, label)
+    tail = dict(zip(layout.tail_fields, cursor.take(layout.tail, label), strict=True))
     return {
         KEY_FIELD: character_id,
         "armor_material": armor_material,
@@ -124,16 +159,12 @@ def _read_row(cursor: _Cursor, index: int, layout: RowLayout) -> dict:
         "installation_type": installation_type,
         "parent_world_tm": _matrix(matrices[:_MATRIX_SIZE]),
         "child_world_tm": _matrix(matrices[_MATRIX_SIZE:]),
-        "household_index": household_index,
-        "is_collision": is_collision,
-        "is_siege_tent": is_siege_tent,
-        "unknown_8b": unknown_8b,
-        "layer_count": layer_count,
-        "unknown_90": unknown_90,
+        **dict.fromkeys(_HEAD_END_CODES),
+        **head_end,
         "hull_count": hull_count,
         "face_count": face_count,
-        "unknown_layers_00": unknown_layers_00,
-        **dict(zip(PLACE_FLAG_FIELDS, place_flags, strict=True)),
+        **dict.fromkeys(_TAIL_FIELDS),
+        **tail,
     }
 
 

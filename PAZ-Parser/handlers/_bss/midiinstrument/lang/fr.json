@@ -11,7 +11,10 @@
     "instrumentNameType": "Clé d'onglet",
     "isOpened": "Ouvert",
     "ingActions": "Actions en boucle",
-    "isProvided": "Possédé par tous"
+    "isProvided": "Possédé par tous",
+    "category": "Catégorie",
+    "mainType": "Type principal",
+    "subType": "Sous-type"
   },
   "advancedTypes": {
     "0": "Débutant",

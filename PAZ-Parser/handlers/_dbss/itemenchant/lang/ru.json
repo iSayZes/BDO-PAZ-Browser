@@ -7,6 +7,7 @@
     "maxLevel": "Макс. ур.",
     "enchantKey": "Ключ усиления",
     "enhancementType": "Тип усиления",
+    "enchantDifficulty": "Сложность усиления",
     "slot": "Слот",
     "weaponType": "Тип оружия",
     "crystalGroup": "Категория",
@@ -21,6 +22,7 @@
     "timeLimit": "Таймер",
     "buyPrice": "Цена покупки",
     "sellPrice": "Цена продажи",
+    "repairPrice": "Цена ремонта",
     "marketable": "Продажа на аукционе",
     "familyInventory": "Инвентарь аккаунта",
     "trade": "Торговля",
@@ -30,6 +32,7 @@
     "contentsEvent": "Событие использования",
     "eventParam1": "Параметр события 1",
     "eventParam2": "Параметр события 2",
+    "opensWindow": "Открывает окно",
     "buffs": "Эффекты",
     "lightstoneSets": "Комбинации светящихся камней"
   },

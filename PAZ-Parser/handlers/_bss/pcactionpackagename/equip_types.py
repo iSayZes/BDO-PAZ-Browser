@@ -2,8 +2,8 @@
 
 `0` to `62` are the `gc::ItemEquipType::Type` enum of the 2016 client's debug
 symbols (`BlackDesert64.pdb`), which ends with `TypeCount = 63`. `63` to `89`
-are the `PcActionWeapon_Table` columns of a private server's
-`DataSheets.bexcel` on client 1784 whose cells match that position in the
+are the `PcActionWeapon_Table` columns of the version 1784 server
+datasheets whose cells match that position in the
 client 1784 file (docs/file-formats/bss/pcactionpackagename_bss.md, Equip Types).
 Types the sheet has no column for, `93` and up among them, have no name.
 """

@@ -229,3 +229,14 @@ def test_bytes_after_the_last_row_raise() -> None:
     data = struct.pack("<I", 1) + _row(731222, 320060, 694273, 9787)
     with pytest.raises(ValueError):
         parse_extractitem_records(data + b"\x00")
+
+
+def test_stones_without_an_item_id_take_it_from_the_index() -> None:
+    """The stone records of clients 1280 to 1341 hold no item ID, only the index does."""
+    stone = 9771
+    stones = struct.pack("<IQ5III", 1, 5, *[1_000_000] * 5, 1, 2)
+    index = struct.pack("<IIII", 1, stone, 4, len(stones) - 4)
+    row = {"item_id": 20, "result_item_id": 10, "result_material_id": stone}
+
+    assert reform_group_lookup(_reform_file((1, 20, 10, 2)), stones, index)(row) == 2
+    assert reform_group_lookup(_reform_file((1, 20, 10, 2)), stones)(row) is None

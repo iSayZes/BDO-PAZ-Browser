@@ -1,0 +1,7 @@
+{"clients": [[1405, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 6 × count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u16", "quest_chain_id", 0, "LOC type 18 `str_id1`; unique per row"], ["+0x02", "u16", "min_quest_id", 0, "First quest of the range, LOC type 18 `str_id2`"], ["+0x04", "u16", "max_quest_id", 0, "Last quest of the range, LOC type 18 `str_id2`; never below `min_quest_id`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No row reads a string"]]}
+]}
+]}

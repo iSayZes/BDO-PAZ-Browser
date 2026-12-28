@@ -1,0 +1,9 @@
+{"clients": [[3002, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Row[3]", "rows", 0, "See Row; no row count"], ["rows+0x00", "u8", "unknown_rows_00", 0, "`1` on clients 3002, 3474 and 3482, `0` on client 3251"], ["rows+0x01", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `unknown_rows_00` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "Number of `entries`; `2` on every client checked"], ["+0x04", "Entry[entry_count]", "entries", 0, "See Entry"]]},
+{"name": "Entry", "size": [false, 25, null], "fields": [["+0x00", "u8", "unknown_00", 0, "`0` on the first entry, `1` on the second"], ["+0x01", "Time[2]", "times", 0, "See Time and Schedule"]]},
+{"name": "Time", "size": [false, 12, null], "fields": [["+0x00", "u32", "day_of_week", 0, "`0` Sunday to `6` Saturday"], ["+0x04", "u32", "hour", 0, "`0` to `23`"], ["+0x08", "u32", "minute", 0, "`0` to `59`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

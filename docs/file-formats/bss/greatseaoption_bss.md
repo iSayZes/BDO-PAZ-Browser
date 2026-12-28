@@ -681,9 +681,9 @@ sheet column with that value.
 Three pairs share one value, so the sheet's column order decides: `FoodConsume`
 and `DiscountRate` (`100000`), `MaxExchangeCount` and `OverMaxCount`
 (`1000000`), and `BarterRange` and `SpecialBarterInvokationCost` (`5000`), where
-the f32 type, the same as `ShipManagementRange`, picks the range. The version
-1784 server code holds the sheet's column names as UTF-16 strings in this order:
-`FoodConsume`, `ExploreCoolTime`, `ShipManagementRange`,
+the f32 type, the same as `ShipManagementRange`, picks the range. The decompiled
+version 1784 server code holds the sheet's column names as UTF-16 strings in
+this order: `FoodConsume`, `ExploreCoolTime`, `ShipManagementRange`,
 `VoyageExploreCoolTime`, `SpecialBarterInvokationCost`, `BarterRange`,
 `MaxExchangeCount`, `ResetCoolTime`, `MaxResetCount`, `OverMaxCount`,
 `AddResetCount`, `BarterResetTime`, `TimeDiscount`, `ResetNeedCount`,

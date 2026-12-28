@@ -530,10 +530,9 @@ All multi-byte values are little-endian. [base_dialog.dbss](base_dialog_dbss.md)
 ## Layout 6
 
 A dialog key is a u32 character ID and a u32 dialog index in the offset file and
-before a record, and a u32 and a u16 inside it. Every option has a quest key,
-and a record ends with one more name. The parser packs the two into
-`dialog_index << 16 | character_id`, which LOC type 39 of client 3561 still
-uses.
+before a record, and a u32 and a u16 inside it. Every option has a quest key, and a record ends with
+one more name. The parser packs the character ID and the dialog index into
+`dialog_index << 16 | character_id`, which LOC type 39 of client 3561 still uses.
 
 All 60,028 records of client 3561 end exactly at their index size.
 
@@ -855,7 +854,10 @@ The last string of a Layout 6 record is empty on all but two records of client 3
 which hold `Combine_Etc_DialogueNpc_01_06` and `Combine_Etc_DialogueNpc_01_07`. The
 version 1784 server sheet has no such column.
 
-### What Do the Two Numbers of `default_voice` Pick?
+### Which Sound Each `default_voice` Is
 
-`2, 0` on almost every record. The column name says a voice, but nothing shows what the
-first and the second number select.
+The client plays this voice when the dialog opens (game code of client 1784). The
+first number is the switch `Character_VoiceCallType_<n>` (`0` to `3`) and the
+second `Audio_Index_<n>` (`0` to `199`) of the sound engine. It plays nothing for
+an NPC without a voice event or more than 5,000 units away. The name of call type `2` and the sound
+of each index are open.

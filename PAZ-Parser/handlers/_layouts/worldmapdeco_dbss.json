@@ -1,0 +1,14 @@
+{"clients": [[1256, 1], [1346, 2], [2138, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 34, null], "fields": [["+0x00", "u16", "deco_index", 0, "Row key, each key once"], ["+0x02", "u16", "deco_index_dup", 0, "Equals `deco_index` on every row. The index file points here"], ["+0x04", "str8", "world_map_object_file", 0, "Model file name (`WorldMap_Valencia_VolcanoCave_02.pam`)"], ["world_map_object_file+0x00", "f32", "location_x", 0, "World position"], ["world_map_object_file+0x04", "f32", "location_y", 0, "World position, height"], ["world_map_object_file+0x08", "f32", "location_z", 0, "World position"], ["world_map_object_file+0x0C", "f32", "scale", 0, "Percent"], ["world_map_object_file+0x10", "f32", "rotation", 0, "Degrees"], ["world_map_object_file+0x14", "u16", "unknown_world_map_object_file_14", 0, "`1` on every row of every client checked"]]},
+{"name": "`worldmapdecooffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `worldmapdeco.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer, see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "key", 0, "`deco_index` of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Row start + 2, at `deco_index_dup`"], ["+0x06", "u32", "data_size", 0, "The row without its leading key"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 32, null], "fields": [["+0x00", "u16", "deco_index", 0, ""], ["+0x02", "u16", "deco_index_dup", 0, ""], ["+0x04", "str8", "world_map_object_file", 0, ""], ["world_map_object_file+0x00", "f32", "location_x", 0, ""], ["world_map_object_file+0x04", "f32", "location_y", 0, ""], ["world_map_object_file+0x08", "f32", "location_z", 0, ""], ["world_map_object_file+0x0C", "f32", "scale", 0, ""], ["world_map_object_file+0x10", "f32", "rotation", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 30, null], "fields": [["+0x00", "u16", "deco_index", 0, ""], ["+0x02", "str8", "world_map_object_file", 0, ""], ["world_map_object_file+0x00", "f32", "location_x", 0, ""], ["world_map_object_file+0x04", "f32", "location_y", 0, ""], ["world_map_object_file+0x08", "f32", "location_z", 0, ""], ["world_map_object_file+0x0C", "f32", "scale", 0, ""], ["world_map_object_file+0x10", "f32", "rotation", 0, ""]]}
+]}
+]}

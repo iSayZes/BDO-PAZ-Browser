@@ -1,0 +1,7 @@
+{"clients": [[2011, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 5, null], "fields": [["+0x00", "u8", "equip_slot", 0, "`__eEquipSlotNo*` value, the `equip_slot` of `itemenchant.dbss`; unique per row"], ["+0x01", "u32", "preset_count", 0, "Number of `presets`"], ["+0x05", "Preset[preset_count]", "presets", 0, "See Preset"]]},
+{"name": "Preset", "size": [false, 19, null], "fields": [["+0x00", "u8", "class_type", 0, "Class type (`0` Warrior, LOC type 21), or `101` on the presets for every class"], ["+0x01", "u8", "unknown_01", 0, "Equals the row's `equip_slot` on every preset; see Open Questions"], ["+0x02", "u8", "unknown_02", 0, "`0` on every client checked"], ["+0x03", "u32", "item_key", 0, "Item key: `enchant_level << 24 \\| item_id`; level `0` on every preset"], ["+0x07", "i32", "unknown_07", 0, "`-1` on every client checked"], ["+0x0B", "u64", "abyss_coin", 0, "Coin price of the preset; `0` on every client checked"]]}
+]}
+]}

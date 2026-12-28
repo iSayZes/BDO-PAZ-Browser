@@ -1,0 +1,11 @@
+{"clients": [[435, 1], [805, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "record_count", 0, "Number of rows; `13` on client 3482"], ["+0x08", "Row[record_count]", "records", 0, "See Row; not sorted by `map_index`"], ["records+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 25 x count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 25, null], "fields": [["+0x00", "u16", "map_index", 0, "Unique; the value of the `fieldinfo.bss` `*_map_index` fields"], ["+0x02", "u8", "map_type", 0, "See [Map Types](#map-types)"], ["+0x03", "u16", "map_index_dup", 0, "Equals `map_index` on every row of every client read (435 to 3561); the parser rejects a row where it differs"], ["+0x05", "i32", "sector_start_x", 0, "Left edge of the image, in 12,800-unit sectors; `-160` on every row"], ["+0x09", "i32", "sector_end_y", 0, "Top edge; `160` on every row"], ["+0x0D", "i32", "sector_end_x", 0, "Right edge; `112` on every row"], ["+0x11", "i32", "sector_start_y", 0, "Bottom edge; `-88` on every row"], ["+0x15", "u32", "image_path_ref", 1, "String-table index of `image_path`, the map image file name (`RegionMap_New.bmp`)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Equals `record_count` on every client read"], ["+0x04", "pstr[string_count]", "strings", 0, "Counted entries, indexed from `0`; one image name per row, in row order"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "record_count", 0, "`4` on client 794"], ["+0x04", "Row[record_count]", "records", 0, "See Row"]]},
+{"name": "Row", "size": [true, 29, null], "fields": [["+0x00", "u16", "map_index", 0, ""], ["+0x02", "u8", "map_type", 0, "`0`, `3`, `4` and `6` on client 794"], ["+0x03", "u16", "map_index_dup", 0, ""], ["+0x05", "i32", "sector_start_x", 0, ""], ["+0x09", "i32", "sector_end_y", 0, ""], ["+0x0D", "i32", "sector_end_x", 0, ""], ["+0x11", "i32", "sector_start_y", 0, ""], ["+0x15", "str16", "image_path", 0, "`AudioMap.bmp`, `VillageSiegemap.bmp`, `Siegemap.bmp`, `RegionMap_New.bmp`"]]}
+]}
+]}

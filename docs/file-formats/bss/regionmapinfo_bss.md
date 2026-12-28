@@ -536,7 +536,7 @@ The parser rejects a file whose rows do not end at `string_table_start`.
 | ------- | ---- | -------------- | ----- |
 | `+0x00` | u16  | map_index      | Unique; the value of the `fieldinfo.bss` `*_map_index` fields |
 | `+0x02` | u8   | map_type       | See [Map Types](#map-types) |
-| `+0x03` | u16  | map_index_dup  | Equals `map_index` on every row of every client read (794 to 3482); the parser rejects a row where it differs |
+| `+0x03` | u16  | map_index_dup  | Equals `map_index` on every row of every client read (435 to 3561); the parser rejects a row where it differs |
 | `+0x05` | i32  | sector_start_x | Left edge of the image, in 12,800-unit sectors; `-160` on every row |
 | `+0x09` | i32  | sector_end_y   | Top edge; `160` on every row |
 | `+0x0D` | i32  | sector_end_x   | Right edge; `112` on every row |
@@ -561,6 +561,10 @@ parser stores `image_path_ref` as the string under `image_path`.
 The client 794 file (in `gamecommondata/binary/en/`) has no PABR header
 and no string table: a u32 row count, then rows that hold the image name
 inline as a `str16`. The row fields before it are those of Layout 2.
+
+Clients 435 to 478 hold the two Y edges in the other order, `-88` at `+0x09`
+and `160` at `+0x11`. The parser reads the lower value as `sector_start_y`
+and the higher one as `sector_end_y` on every client.
 
 ### File Layout
 
@@ -611,8 +615,8 @@ The village siege maps share one value, and it moved between clients:
 
 | Clients      | `map_type` of the village siege maps | Village siege maps (key)   |
 | ------------ | ------------------------------------ | -------------------------- |
-| 794 to 1485  | `4` (`BitmapMapInfoType_VillageSiege`) | 5                        |
-| 1636         | `4`                                  | 5, 10                      |
+| 435 to 1485  | `4` (`BitmapMapInfoType_VillageSiege`) | 5                        |
+| 1489 to 1636 | `4`                                  | 5, 10                      |
 | 1784, 2107   | `9`                                  | 5, 10                      |
 | 2519 to 3482 | `11`                                 | 5, 10, 12                  |
 
@@ -652,16 +656,17 @@ the key and the rectangle. `map_type` takes its name from
   every file with that name. No row on any client read uses `*`.
 - The 2016 client has a map class for each named type (`RegionMapInfo`,
   `FishingMapInfo`, `WaterMapInfo`, `SiegeMapInfo`, `VillageSiegeMapInfo`,
-  `UndergroundMapInfo`). The version 1784 server code adds `AudioMapInfo`,
-  `GreatSeaMapInfo` and `HorseRaceMapInfo`.
+  `UndergroundMapInfo`). The decompiled version 1784 server code adds
+  `AudioMapInfo`, `GreatSeaMapInfo` and `HorseRaceMapInfo`.
 - Client 2107 also has six `_Morning` maps keyed `10000` plus the key of the
   map they copy (`10000` `RegionMap_Morning.bmp` to `10009`
   `VillageSiegemap_New_Morning.bmp`), each with the `map_type` of that map.
   Client 2519 and later have no `_Morning` rows, though the client 3482
   folder still has `regionmap_morning.bmp.bkd` and the other `_morning`
   images.
-- Keys `2`, `3` and `6` (fishing, water and underground maps) are in no
-  client read; `fieldinfo.bss` still stores them in `fishing_map_index`,
+- Only clients 435 to 504 have rows for keys `2` `FishingMap.bmp`, `3`
+  `WaterMap.bmp` and `6` `Undergroundmap.bmp`, with map types `1`, `2` and
+  `5`. `fieldinfo.bss` still stores them in `fishing_map_index`,
   `water_info_map_index` and `underground_map_index`.
 - Clients 837 to 1102 ship the table as `#na#regionmapinfo.bss`, which the
   doc check reads under the plain name: four Layout 2 rows on client 1058

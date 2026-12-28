@@ -1,0 +1,9 @@
+{"clients": [[1737, 1], [1743, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u8", "reset_day", 0, "`4`, Thursday. Counts from `0` Sunday to `6` Saturday"], ["+0x05", "u16", "reset_hour", 0, "`0`"], ["+0x07", "u16", "reset_minute", 0, "`0`"], ["+0x09", "u32[15]", "rotation", 0, "The content of each week, `1`, `2`, then `0` in the 13 unused slots. Starts over after the last one in use"], ["+0x45", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u8", "reset_day", 0, "`4`"], ["+0x05", "u16", "reset_hour", 0, "`0`"], ["+0x07", "u16", "reset_minute", 0, "`0`"], ["+0x09", "bytes[122]", "unknown_09", 0, "See [unknown_09](#unknown_09)"], ["+0x83", "String Table", "string_table", 0, "Empty"], ["string_table+0x00", "u32", "table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]}
+]}
+]}

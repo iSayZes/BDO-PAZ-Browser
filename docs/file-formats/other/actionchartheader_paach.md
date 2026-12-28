@@ -542,13 +542,12 @@ All multi-byte values are little-endian.
 
 ## Flag Bytes
 
-The 1784 client reads the bytes in `0x1418eec80`: it looks up the chart's
-key, takes byte `[index]` (byte `0` when the index is past the end of the
-list) and falls back to byte `+0x185` of the loaded chart object when the
-header has no entry. It then splits the byte: bit 0 and bit 6 each go into a
-flag of their own, and a third flag is set when bit 0 is clear, bits 6 and 7
-are not both set and bits 4 and 5 are not both set. What the flags do is not
-known.
+The 1784 client looks up the chart's key, takes byte `[index]` (byte `0` when
+the index is past the end of the list) and falls back to byte `+0x185` of the
+loaded chart object when the header has no entry. It then splits the byte: bit 0
+and bit 6 each go into a flag of their own, and a third flag is set when bit 0
+is clear, bits 6 and 7 are not both set and bits 4 and 5 are not both set. What
+the flags do is not known.
 
 Byte values on client 3483, over every entry: `16` (174,784 bytes), `255`
 (149,504), `1` (7,481), `17` (4,729), `144` (1,967), `208` (1,130), `64`

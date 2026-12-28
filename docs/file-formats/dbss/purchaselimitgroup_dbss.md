@@ -582,7 +582,7 @@ server datasheets (`GroupNo`, `PurchaseType`, `PurchaseCount`), a sheet of its
 (`2`, `2`, `1`) match the file on 2 of 2 keys on clients 1784 and 3474. The 1784
 and 3474 files are byte for byte the same.
 
-The version 1784 server code checks the sheet with the messages
+The decompiled version 1784 server code checks the sheet with the messages
 `PurchaseGroup_Table GroupNo(%#) : limitType` and `PurchaseGroup_Table
 GroupNo(%#) : limitCount`, so `PurchaseType` is a limit type and
 `PurchaseCount` a limit count. A product stores the same pair: the 2016

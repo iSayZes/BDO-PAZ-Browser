@@ -566,7 +566,7 @@ uses the last one, `HardcoreServer_Tier09`). Client 3474:
 ## Field Names
 
 The Hardcore channel is newer than client 1784: no sheet of the version 1784
-server datasheets and no string of the version 1784 server code has
+server datasheets and no string of the decompiled version 1784 server code has
 `HardCore` in the name. The names follow the client Lua of client 3474
 (`panel_widget_ranking_hardcore_1.luac`):
 

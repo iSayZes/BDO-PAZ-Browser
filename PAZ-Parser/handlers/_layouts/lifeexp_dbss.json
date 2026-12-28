@@ -1,0 +1,10 @@
+{"clients": [[1280, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "skill_count", 0, "Number of life skill blocks; 15 on client 3464, the client's `Type_Count`"], ["+0x04", "Block[skill_count]", "blocks", 0, "One per life skill in ID order; see Block"]]},
+{"name": "Block", "size": [true, 4, null], "fields": [["+0x00", "u32", "level_count", 0, "Rows in this block; 181 (levels 0 to 180) on client 3464"], ["+0x04", "Level Row[level_count]", "rows", 0, "See Level Row"]]},
+{"name": "Level Row", "size": [false, 13, null], "fields": [["+0x00", "u8", "life_skill", 0, "Life skill ID, see Life Skills; equals the block index"], ["+0x01", "u32", "level", 0, "`0` to the max level, ascending inside a block"], ["+0x05", "u64", "exp", 0, "EXP to go from `level` to `level + 1`, the demand the client's EXP bar divides by (Notes)"]]},
+{"name": "`lifeexpoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "skill_count", 0, "Equals the `lifeexp.dbss` skill count"], ["+0x04", "Offset Block[skill_count]", "blocks", 0, "See Offset Block"]]},
+{"name": "Offset Block", "size": [true, 4, null], "fields": [["+0x00", "u32", "level_count", 0, "Rows in this block (181 on client 3464)"], ["+0x04", "Offset Row[level_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "level", 0, "Level of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute byte offset of the 13-byte row in `lifeexp.dbss`"], ["+0x08", "u32", "data_size", 0, "Always 13"]]}
+]}
+]}

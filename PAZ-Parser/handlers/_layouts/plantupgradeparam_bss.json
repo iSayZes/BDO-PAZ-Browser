@@ -1,0 +1,7 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Number of entries; `4` on client 3473"], ["+0x08", "Entry[count]", "entries", 0, "See Entry"], ["entries+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "data_end", 0, "`8 + count × 6`, the offset of the trailer"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Entry", "size": [false, 6, null], "fields": [["+0x00", "u16", "key", 0, "Map key"], ["+0x02", "u16", "param_key", 0, "Equals `key` in every entry"], ["+0x04", "i16", "max_level", 0, "Highest upgrade level"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

@@ -1,0 +1,19 @@
+{"clients": [[2224, 1], [2619, 2], [3473, 3], [3561, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of `records`"], ["+0x04", "Record[count]", "records", 0, "The rewards the window reads with the Part 2 flag off"], ["records+0x00", "u32", "part2_count", 0, "Number of `part2_records`"], ["records+0x04", "Record[part2_count]", "part2_records", 0, "The rewards the window reads with the Part 2 flag on"]]},
+{"name": "Record", "size": [true, 16, null], "fields": [["+0x00", "u32", "character_key", 0, "The boss, the `character_key` of `elementalmonsterstat.bss`"], ["+0x04", "u32", "rank_tier_count", 0, "Number of `rank_tiers`; `ToClient_getElementalMonsterRankRewardListCount`"], ["+0x08", "Rank Tier[rank_tier_count]", "rank_tiers", 0, "See Rank Tier"], ["rank_tiers+0x00", "u64", "base_reward_count", 0, "Number of `base_rewards`; `ToClient_getElementalMonsterBaseRewardSize`"], ["rank_tiers+0x08", "Reward Item[base_reward_count]", "base_rewards", 0, "The \"Bonus Rewards\" row, for players outside the ranks"]]},
+{"name": "Rank Tier", "size": [true, 12, null], "fields": [["+0x00", "u32", "rank", 0, "Lowest rank of the tier; `ToClient_getElementalMonsterRankByIndex`"], ["+0x04", "u64", "reward_count", 0, "Number of `rewards`; `ToClient_getElementalMonsterRankRewardSizeByIndex`"], ["+0x0c", "Reward Item[reward_count]", "rewards", 0, "See Reward Item"]]},
+{"name": "Reward Item", "size": [false, 16, null], "fields": [["+0x00", "u32", "item_key", 0, "Item key, `enchant_level << 24 \\| item_id`; `...RewardItemKeyByIndex`"], ["+0x04", "bytes[4]", "padding_04", 0, "Alignment of `count`; `fc 7f 00 00` or `f7 7f 00 00` (client 3474), see Notes"], ["+0x08", "i64", "count", 0, "Number of the item; `...RewardItemCountByIndex`, `1` on every entry (client 3474)"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Record", "size": [true, 14, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "rank_tier_count", 0, ""], ["+0x06", "Rank Tier[rank_tier_count]", "rank_tiers", 0, ""], ["rank_tiers+0x00", "u64", "base_reward_count", 0, ""], ["rank_tiers+0x08", "Reward Item[base_reward_count]", "base_rewards", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Record", "size": [true, 12, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "rank_tier_count", 0, ""], ["+0x06", "Rank Tier[rank_tier_count]", "rank_tiers", 0, ""], ["rank_tiers+0x00", "Reward Item", "base_rewards", 0, "Exactly one item, no count before it"]]},
+{"name": "Rank Tier", "size": [false, 10, null], "fields": [["+0x00", "u32", "rank", 0, ""], ["+0x04", "Reward Item", "rewards", 0, "Exactly one item, no count before it"]]},
+{"name": "Reward Item", "size": [false, 6, null], "fields": [["+0x00", "u32", "item_key", 0, ""], ["+0x04", "u16", "count", 0, "`1`, or `0` with item key `0`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of `records`"], ["+0x04", "Record[count]", "records", 0, "The only table; see Notes"]]}
+]}
+]}

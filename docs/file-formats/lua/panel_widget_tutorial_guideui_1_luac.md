@@ -38,13 +38,12 @@ the start event type (client 1710); `__eTutorialInitEventType_FindControlEffect`
 
 ## Versions
 
-Client 1704 ships the script first, on the client `tutorial.bss` first
-appears. It reads init event keys and `getDesc(0)`. Client 1710 reads one
-start event per step (`getStartEventType`, `getParamValue`) and the black
-frame getters, and adds `getTitle`, `getImagePath` and `isUseSkip`.
-Client 1717 reads `getStartEventCount` and `getStartEventKey` in their
-place, the client `tutorial_startevent.bss` first appears. Client 3483
-reads the same step getters as client 1717.
+Client 1704 ships the script first, the same client where `tutorial.bss` first
+appears. It reads init event keys and `getDesc(0)`. Client 1710 reads one start
+event per step (`getStartEventType`, `getParamValue`) and the black frame
+getters, and adds `getTitle`, `getImagePath` and `isUseSkip`. Client 1717 reads
+`getStartEventCount` and `getStartEventKey` in their place, on the same client where
+`tutorial_startevent.bss` first appears. Client 3483 reads the same step getters as client 1717.
 
 ## Open Questions
 

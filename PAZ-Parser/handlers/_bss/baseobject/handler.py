@@ -36,7 +36,7 @@ def _number_and_name(number: int, name: str) -> str:
 
 
 def _placement(record: dict, labels: Mapping[str, str]) -> str | None:
-    """The place flags that are set, as `labels`; None when none is (sorts last)."""
+    """The place flags that are set, as `labels`. None, which sorts last, when none is or the file has no flags."""
     names = [labels[key] for key, field in zip(_PLACE_LABEL_KEYS, PLACE_FLAG_FIELDS, strict=True) if record[field]]
     return ", ".join(names) or None
 
@@ -85,7 +85,7 @@ class BaseObjectBssHandler(RowTableHandler):
             e(_number_and_name(record["installation_type"], record["installation_type_name"])),
             e(record["is_collision"]),
             e(record["is_siege_tent"]),
-            e(record["layer_count"]),
-            e(record["face_count"]),
+            e(_EMPTY if record["layer_count"] is None else record["layer_count"]),
+            e(_EMPTY if record["face_count"] is None else record["face_count"]),
             e(record["placement"] or _EMPTY),
         ]

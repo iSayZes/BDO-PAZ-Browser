@@ -1,0 +1,6 @@
+{"clients": [[1698, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Number of items; `4` on client 3474"], ["+0x08", "u32[count]", "item_ids", 0, "`count` item IDs (LOC type 0)"], ["item_ids+0x00", "String Table", "string_table", 0, "Empty string table"], ["string_table+0x00", "u32", "table_start", 0, "End of the rows (`8 + 4 * count`)"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

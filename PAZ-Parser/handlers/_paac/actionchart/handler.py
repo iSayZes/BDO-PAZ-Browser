@@ -5,8 +5,8 @@ Action names come from the element of an action or, for a class chart, from
 element its Element Link points at, with the element's animation, skill and
 stamina fields. When the shared tables file does not read, its string table
 still names the actions: the action keys are lookup3 hashes of the names. The
-layout is whichever of the doc's five reads the file to its end, the one of
-the effective client first (docs/file-formats/other/actionchart_paac.md).
+layout is whichever of the doc's 39 reads the file to its end, the one of the
+effective client first (docs/file-formats/other/actionchart_paac.md).
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ from _common.pabr_strings import read_string_table
 from _common.row_table import RowTableHandler
 from ..parser import SHARED_TABLES_NAME, parse_chart, parse_shared_tables
 from ..records import chart_records, hash_cell, text_cell
+from .guard import guard_texts
 from .transitions import transition_text
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -49,6 +50,12 @@ def _count_cell(record: dict, field: str) -> str:
     return e(str(value)) if value else _EMPTY
 
 
+def _frame_cell(record: dict, field: str) -> str:
+    """A clip frame, a float in the older layouts. An action without an end frame plays its clip to the end."""
+    value = record.get(field)
+    return _EMPTY if value is None else e(f"{value:g}")
+
+
 class ActionChartHandler(RowTableHandler):
     file_name = "action chart"
     lang_dir = _LANG_DIR
@@ -59,9 +66,12 @@ class ActionChartHandler(RowTableHandler):
             Column(labels["action"], sort_key="action_name"),
             Column(labels["package"], sort_key="package_path"),
             Column(labels["animation"], sort_key="animation"),
+            Column(labels["startFrame"], "num", sort_key="start_frame"),
+            Column(labels["endFrame"], "num", sort_key="end_frame"),
             Column(labels["skill"], "num", sort_key="skill_no"),
             Column(labels["staminaCost"], "num", sort_key="apply_sp"),
             Column(labels["staminaUse"], sort_key="sp_use_type"),
+            Column(labels["guard"]),
             Column(labels["transitions"]),
         ]
 
@@ -84,6 +94,10 @@ class ActionChartHandler(RowTableHandler):
         uses: Mapping[str, str] = load_handler_strings(self.lang, self.lang_dir).get("staminaUse", {})
         return e(uses.get(str(value), str(value)))
 
+    def _guard_cell(self, record: dict) -> str:
+        names: Mapping[str, str] = load_handler_strings(self.lang, self.lang_dir)["guard"]
+        return html_list_cell(guard_texts(record, names), separator="<br>") or _EMPTY
+
     def _transitions_cell(self, record: dict) -> str:
         strings: Mapping[str, str] = load_handler_strings(self.lang, self.lang_dir)["conditions"]
         lines = [transition_text(transition, strings) for transition in record["transitions"]]
@@ -95,8 +109,11 @@ class ActionChartHandler(RowTableHandler):
             text_cell(record["action_name"]),
             text_cell(record["package_path"]),
             text_cell(record["animation"]),
+            _frame_cell(record, "start_frame"),
+            _frame_cell(record, "end_frame"),
             _count_cell(record, "skill_no"),
             _count_cell(record, "apply_sp"),
             self._stamina_use_cell(record),
+            self._guard_cell(record),
             self._transitions_cell(record),
         ]

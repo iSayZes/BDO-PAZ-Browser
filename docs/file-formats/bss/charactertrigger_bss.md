@@ -577,13 +577,12 @@ it (Field Names). No row of client 1784 holds `2`.
 ## Field Names
 
 The client 1784 exe reads the file in
-`gc::CharacterStaticStatusManager::readFromBinary` (VA `0x14102ae60`, named
-by its own log text "characterTrigger Open Failed"): the u32 row count,
-then per row a u16 character key, which finds or creates a 0x38-byte
-trigger record in a map keyed by it (VA `0x141028650`), a u8 into the
-record's `+0x00`, a string into `+0x08` (`BinaryStreamReadString`: a u32
-index into the PABR string table) and a u8 into `+0x28`. The record's
-constructor (VA `0x141703d60`) sets `+0x00` to `2` and `+0x28` to `0`.
+`gc::CharacterStaticStatusManager::readFromBinary` (named by its own log text
+"characterTrigger Open Failed"): the u32 row count, then per row a u16 character
+key, which finds or creates a 0x38-byte trigger record in a map keyed by it, a
+u8 into the record's `+0x00`, a string into `+0x08` (`BinaryStreamReadString`: a
+u32 index into the PABR string table) and a u8 into `+0x28`. The record's
+constructor sets `+0x00` to `2` and `+0x28` to `0`.
 
 The `TriggerObject_Table` sheet of the version 1784 server datasheets has
 the columns `Index`, `TriggerType`, `TriggerScriptClassName` and

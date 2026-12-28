@@ -589,7 +589,7 @@ rows, and the `ActionVerification_Table` sheet (`CharacterKey`,
 Its character keys `65002` and up are the same heroes in LOC type 6
 (`65002` Jordine, `65003` Peony).
 
-The version 1784 server code names the type
+The decompiled version 1784 server code names the type
 `gc::ActionVerificationIndexStaticStatus` and keeps the records in a
 `StaticStatusManager` keyed by `gc::ClassType` (RTTI). Its loader reads the
 `ClassType` column of `VerificationClassType` as text, opens the sheet of

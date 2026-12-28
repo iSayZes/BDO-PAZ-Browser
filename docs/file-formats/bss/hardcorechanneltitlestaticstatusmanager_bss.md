@@ -566,7 +566,7 @@ group 100, 1,000, 3,000, 5,000 and 10,000.
 ## Field Names
 
 The Hardcore channel is newer than client 1784: no sheet of the version 1784
-server datasheets and no string of the version 1784 server code has
+server datasheets and no string of the decompiled version 1784 server code has
 `HardCore` in the name. The names follow the Hardcore character window of
 client 3474 (`panel_characterinfo_hardcore_basic_all_1.luac` and `_2.luac`):
 it lists the titles with `ToClient_getHardCoreTitleCount()` and

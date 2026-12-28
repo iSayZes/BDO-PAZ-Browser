@@ -11,7 +11,7 @@ from tests.table_builders import pabr_file
 from .handler import PabrValuesBssHandler
 from .layout import ROW_INDEX_FIELD
 from .parser import parse_value_table
-from .siegeoption_names import cost_step_text, number_text, vector_text
+from .siegeoption_names import cost_step_text, number_text, siege_object_type_text, vector_text
 from .siegeoption_tables import SIEGE_OPTION_TABLES
 
 
@@ -35,7 +35,7 @@ _FILES = {
     (_MERCENARY_COST, 2): pabr_file(struct.pack("<IIIIfIf", 1, 39, 2, 1, 2.0, 240, 2.5)),
     (_MERCENARY_COST, 1): pabr_file(_COUNT_0 + bytes(4)),
     (_MAX_COUNT, 1): pabr_file(bytes([0, 0, 6])),
-    (_TERRITORY_POINT, 2): pabr_file(struct.pack("<IHI", 1, 2, 500) + _COUNT_0 + bytes(28)),
+    (_TERRITORY_POINT, 2): pabr_file(struct.pack("<IHI", 1, 2, 500) + _COUNT_0 + struct.pack("<I3q", 300000, 18000, 18000, 7180)),
     (_TERRITORY_POINT, 1): pabr_file(_COUNT_0),
     (_NATION_SIEGE, 1): pabr_file(
         struct.pack("<4iHfIIIqIIH", 1, 5, 0, -1, 0, 10000.0, 700000, 300000, 1, 1, 10, 20, 10891)
@@ -69,7 +69,7 @@ def test_a_policy_point_row_reads_with_the_file_tail() -> None:
     (record,) = _records(_TERRITORY_POINT, 2)
 
     assert (record["territory_key"], record["siege_territory_policy_point"]) == (2, 500)
-    assert (record["unknown_rows"], record["unknown_tail_00"], record["unknown_tail_14"]) == ([], 0, 0)
+    assert (record["unknown_rows"], record["reduce_tax_rate"], record["vote_possible_time_end"]) == ([], 300000, 7180)
 
 
 @pytest.mark.parametrize("name", (_MERCENARY_COST, _TERRITORY_POINT))
@@ -111,6 +111,7 @@ def test_the_cell_texts() -> None:
     assert number_text(-1130305.5) == "-1,130,305.5"
     assert vector_text([100.0, 0.25]) == "100, 0.25"
     assert cost_step_text([240, 2.0]) == "240: 2"
+    assert (siege_object_type_text(11), siege_object_type_text(36)) == ("11 Cannon", "36")
 
 
 @pytest.mark.parametrize(("name", "layout"), _FILES)

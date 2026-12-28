@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; observed `50`"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Record key, the fairy level; equals `level`"], ["+0x04", "u32", "level", 0, "Fairy level, `1`–`50`"], ["+0x08", "u32", "orb_cost", 0, "Theiah's Orbs required to reroll skills, `1`–`5`"]]},
+{"name": "`fairyskillchangeoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Must equal `fairyskillchange.dbss` count (`50`)"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "level", 0, "Fairy level key, `1`–`50`"], ["+0x04", "u32", "data_offset", 0, "Absolute offset in the main file, past the 4-byte key"], ["+0x08", "u32", "data_size", 0, "Always `8` (`12 - 4-byte key prefix`)"]]}
+]}
+]}

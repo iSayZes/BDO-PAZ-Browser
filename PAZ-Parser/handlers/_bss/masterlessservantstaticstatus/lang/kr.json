@@ -1,7 +1,9 @@
 {
   "columns": {
     "characterId": "캐릭터 ID",
-    "name": "이름"
+    "name": "이름",
+    "actionIndex": "액션 인덱스",
+    "probability": "확률"
   },
   "meta": {
     "count": "{count}개 행"

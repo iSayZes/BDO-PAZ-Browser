@@ -1,0 +1,86 @@
+/* ── Columns menu of a parsed table ───────────────────────────────────────── */
+
+.preview-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.columns-wrap {
+  position: relative;
+}
+
+.columns-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 280px;
+  max-height: 60vh;
+  padding: 10px;
+  background: var(--color-raised);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-card);
+}
+.columns-menu[hidden] {
+  display: none;
+}
+
+.columns-menu > .input-box {
+  flex-shrink: 0;
+  min-height: 30px;
+}
+
+.columns-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.columns-heading {
+  padding: 6px 4px 2px;
+  color: var(--color-text-3);
+  font-size: 11px;
+}
+
+.columns-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  color: var(--color-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.columns-row > label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+.columns-row:hover {
+  background: var(--color-hover);
+}
+
+/* Gray when off, the accent colour on a pinned column. */
+.columns-pin {
+  display: inline-flex;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: var(--color-text-3);
+}
+.columns-pin:hover {
+  background: none;
+  color: var(--color-text);
+}
+.columns-pin[aria-pressed="true"] {
+  color: var(--color-accent);
+}

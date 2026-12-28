@@ -1,0 +1,9 @@
+{"clients": [[3537, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "condition_count", 0, "Number of conditions, `12` on client 3561"], ["+0x08", "Condition[condition_count]", "conditions", 0, "See Condition"], ["conditions+0x00", "u32", "group_count", 0, "Number of groups, `2` on client 3561"], ["conditions+0x04", "Group[group_count]", "groups", 0, "See Group"], ["groups+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "File offset of `string_table`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Condition", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Condition key: `0` to `9`, `20` and `100` on client 3561"], ["+0x04", "u32", "unknown_04", 0, "The same on keys `0` to `9`, another value on `20` and on `100`. See Open Questions"], ["+0x08", "u32", "script_ref", 1, "Index into `strings`: the condition script"]]},
+{"name": "Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "level_count", 0, "`11` in both groups of client 3561"], ["+0x04", "Level[level_count]", "levels", 0, "See Level"]]},
+{"name": "Level", "size": [true, 13, null], "fields": [["+0x00", "i32", "level", 0, "`-1` to `9`"], ["+0x04", "u8", "group", 0, "Index of the group the level is in"], ["+0x05", "u32", "unknown_05", 0, "`12` on every level of client 3561, also the number of conditions"], ["+0x09", "u32", "condition_key_count", 0, "`2` in group `0`, `3` in group `1`"], ["+0x0D", "u32[condition_key_count]", "condition_keys", 0, "`key` of each condition the level asks for"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Each text is stored once"]]}
+]}
+]}

@@ -1,0 +1,6 @@
+{"clients": [[2358, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 13, null], "fields": [["+0x00", "u32", "key", 0, "Unique; high u16 the group, low u16 the row in the group"], ["+0x04", "u16", "unknown_04", 0, "The key's low half"], ["+0x06", "u16", "unknown_06", 0, "The key's high half"], ["+0x08", "u16", "unknown_08", 0, "The key's high half"], ["+0x0A", "u16", "unknown_0a", 0, "The key's low half"], ["+0x0C", "u8", "unknown_0c", 0, "`0` or `1`; the same on every row of a group (client 3474)"]]}
+]}
+]}

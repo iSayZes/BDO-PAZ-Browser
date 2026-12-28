@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import struct
+
 from tests.fixtures import load_binary_fixture
+from tests.table_builders import counted_file, file_html, file_records, pabr_file
 
 from .abyssone_tables import ABYSS_ONE_TABLES
 from .parser import parse_value_table
@@ -91,3 +94,30 @@ def test_a_reward_entry_shows_its_count() -> None:
 
 def test_an_unnamed_core_material_shows_its_key_once() -> None:
     assert item_key_entry_text(_UNNAMED_ITEM) == str(_UNNAMED_ITEM)
+
+
+def test_an_older_blood_altar_stage_shows_its_two_items_as_reward_lists() -> None:
+    """Clients 3283 to 3464 (Layout 1) store the weekly item key first, and no counts."""
+    options = struct.pack("<IIIH", 1, 3, 56, 5)
+    stage = struct.pack("<4I4f2I", 1, 0, 1, 2, 300, 390, 1070, 420, _UNNAMED_ITEM, _UNNAMED_ITEM - 1)
+    data = pabr_file(options + counted_file([stage]), ["a", "b", "boss"])
+
+    (record,) = parse_value_table(data, _TABLES[_BLOOD_ALTAR])
+
+    assert set(record) == {name for row in _records(_BLOOD_ALTAR) for name in row}
+    assert (record["stage_key"], record["boss_texture"], record["recommended_defence"]) == (1, "boss", 420)
+    assert record["weekly_rewards"] == [[_UNNAMED_ITEM, None, None]]
+    assert record["first_rewards"] == [[_UNNAMED_ITEM - 1, None, None]]
+    assert reward_entry_text(record["weekly_rewards"][0]) == str(_UNNAMED_ITEM)
+    assert str(_UNNAMED_ITEM - 1) in file_html(_BLOOD_ALTAR, [record])
+
+
+def test_an_older_teleport_row_has_no_knowledge_key() -> None:
+    """Clients 2421 to 3133 (Layout 1)."""
+    data = pabr_file(counted_file([struct.pack("<H3fIQH", 1, 10, 20, 30, 0, 1, 16)]), ["KEY"])
+
+    (record,) = file_records(_MAGNUS_TELEPORT, data)
+
+    assert "mental_card_key" not in record
+    assert (record["waypoint_key"], record["x"], record["name_key"], record["region_key"]) == (1, 10, "KEY", 16)
+    assert ">-</td>" in file_html(_MAGNUS_TELEPORT, [record])

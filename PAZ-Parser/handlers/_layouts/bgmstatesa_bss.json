@@ -1,0 +1,10 @@
+{"clients": [[1267, 1], [1886, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of game conditions"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 14, null], "fields": [["+0x00", "u32", "event_name_ref", 1, "String table index of the audio event name, `Set_State_SA_States_<condition>`"], ["+0x04", "u32", "bgm_event_ref", 1, "String table index of the music event, `BGM_SA_1` to `BGM_SA_10` or `BGM_SA_Mute` on client 3482"], ["+0x08", "u32", "game_condition_ref", 1, "String table index of the game condition, `Login` to `Trio_Ascention`"], ["+0x0C", "u16", "index", 0, "Row key, `1` to `17` on client 3482 (no `15`)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `42` on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 event, state and condition names in first-use order"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 18, null], "fields": [["+0x00", "u16", "index", 0, "Row key"], ["+0x02", "u32", "bank_name_ref", 1, "String table index of the sound bank name, `BGM_0_0` on every row"], ["+0x06", "u32", "event_name_ref", 1, "String table index of the audio event name"], ["+0x0A", "u32", "music_index", 0, "`0`, `1` or `6` on client 1784"], ["+0x0E", "u32", "game_condition_ref", 1, "String table index of the game condition"]]}
+]}
+]}

@@ -1,0 +1,8 @@
+{"clients": [[1230, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of blocks, 18 on client 3458"], ["+0x04", "Block[count]", "blocks", 0, "See Block"]]},
+{"name": "Block", "size": [true, 32, null], "fields": [["+0x00", "u32", "internal_id", 0, "Zero-based buff/effect row ID, same as the offset file entry_id"], ["+0x04", "u32", "required_titles", 0, "Title count to unlock this tier"], ["+0x08", "u16", "skill_level", 0, "Level of the tier's skill, `1` on every tier"], ["+0x0A", "u16", "skill_no", 0, "Skill number of the tier, `58501 + internal_id` on every client. With `skill_level` it is one skill key"], ["+0x0C", "str16", "label_kr", 0, "Korean tier label, `칭호 50개 습득 : ` (\"50 titles acquired: \"); the u64 counts UTF-16 code units"], ["label_kr+0x00", "str16", "effect_kr", 0, "Korean effects with PAColor markup, `행운 잠재력 <PAColor0xFF00BAFF>+1단계<PAOldColor>`"], ["effect_kr+0x00", "u32", "unknown_end", 0, "`0` on all 18 tiers; the block ends here"]]},
+{"name": "`titlebufflistoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Entry count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "entry_id", 0, "Zero-based buff/effect row ID"], ["+0x04", "u32", "offset", 0, "Byte offset into `titlebufflist.dbss`"], ["+0x08", "u32", "size", 0, "Block size in bytes"]]}
+]}
+]}

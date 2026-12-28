@@ -29,7 +29,7 @@ _DATA = _file([(60, 1), (61, 5)])
 
 def test_the_file_holds_the_cap_the_lists_and_the_skill_lines() -> None:
     parsed = parse_familyskillcommon_file(_DATA)
-    assert (parsed.max_skill_point, parsed.description_kr, parsed.unknown_0c) == (200, _TEXT, 4)
+    assert (parsed.max_skill_point, parsed.description_kr, parsed.max_skill_level) == (200, _TEXT, 4)
     assert parsed.level_grades == [{"level": 60, "grade_point": 1}, {"level": 61, "grade_point": 5}]
     assert parsed.experiences[1] == {"total_point": 1, "require_experience": 12_500}
     assert parsed.skill_lines == [list(line) for line in _LINES]

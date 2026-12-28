@@ -1,0 +1,13 @@
+{"clients": [[1276, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows, `32`"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 69, null], "fields": [["+0x00", "u8", "class_type", 0, "Row key, `0` to `31`"], ["+0x01", "u32", "hp", 0, "`0` on every row (client 1784)"], ["+0x05", "u32", "mp", 0, "`0` on every row (client 1784)"], ["+0x09", "u32", "hp_regen", 0, "`0` on every row (client 1784)"], ["+0x0D", "u32", "mp_regen", 0, "`0` on every row (client 1784)"], ["+0x11", "Attack[3]", "attacks", 0, "Melee, ranged, magic. See Attack"], ["attacks+0x00", "Defense[3]", "defenses", 0, "Melee, ranged, magic. See Defense"], ["attacks+0x30", "u32", "damage_rate", 0, "`1000000` on every row (client 1784): the rate of the damage dice in millionths"]]},
+{"name": "Attack", "size": [true, 12, null], "fields": [["+0x00", "str16", "dice", 0, "Damage dice, `2D10+30` or `1D1-1` for an attack type the class lacks"], ["dice+0x00", "f32", "accuracy", 0, ""]]},
+{"name": "Defense", "size": [false, 16, null], "fields": [["+0x00", "f32", "evasion", 0, ""], ["+0x04", "f32", "hidden_evasion", 0, ""], ["+0x08", "f32", "damage_reduction", 0, ""], ["+0x0C", "f32", "hidden_damage_reduction", 0, ""]]},
+{"name": "`instancedungeonpcoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `instancedungeonpc.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "class_type", 0, ""], ["+0x01", "u32", "data_offset", 0, "Absolute offset of the row's `hp`, past its `class_type`"], ["+0x05", "u32", "data_size", 0, "From `hp` to the end of the row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 68, null], "fields": [["+0x00", "u32", "hp", 0, ""], ["+0x04", "u32", "mp", 0, ""], ["+0x08", "u32", "hp_regen", 0, ""], ["+0x0C", "u32", "mp_regen", 0, ""], ["+0x10", "Attack[3]", "attacks", 0, ""], ["attacks+0x00", "Defense[3]", "defenses", 0, ""], ["attacks+0x30", "u32", "damage_rate", 0, ""]]}
+]}
+]}

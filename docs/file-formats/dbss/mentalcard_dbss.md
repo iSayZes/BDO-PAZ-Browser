@@ -741,7 +741,8 @@ Stored as no combo and shown as "None": `4024` Lost Lamb, `6066` Heidel Church B
 
 A Layout 2 card ends one byte later than a Layout 1 card. All five end bytes are zero on every
 card, so the data shows neither what the new u8 is nor whether it sits before or behind
-`text_no`.
+`text_no`. The Lua of the knowledge windows calls the same card getters on clients
+2089 and 2098, so none came with the byte.
 
 ### Position Meaning
 

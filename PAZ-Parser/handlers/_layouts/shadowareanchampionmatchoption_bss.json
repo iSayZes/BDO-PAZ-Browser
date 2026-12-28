@@ -1,0 +1,6 @@
+{"clients": [[1474, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u8", "tier_enter_limit", 0, "`TierEnterLimit`: `22`. Players at this tier or below cannot enter"], ["+0x05", "u32", "tier_point_bonus_rate", 0, "`TierPointBonusRate`: `1000000`. `10,000` = 1%"], ["+0x09", "u32", "spectate_silver_bonus_rate", 0, "`SpectateSilverBonusRate`: `9000000`. `10,000` = 1%"], ["+0x0D", "u32", "champion_match_kill_point", 0, "`ChampionMatChKillPoint`: `10`. Champion points per kill"], ["+0x11", "u32", "notify_ready_user_count", 0, "`NotifyReadyUserCount`: `7`"], ["+0x15", "u16", "instance_field_map_key", 0, "`InstanceFieldMapKey`: `1`. An `instancefield.dbss` key, `0xFFFF` for none"], ["+0x17", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the values end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

@@ -913,9 +913,9 @@ missing files (for example
 
 The value the client Lua reads with `getSkillAwakeningType()`; the client's
 `CppEnums.SkillAwakeningType` names `0` `eSkillAwakeningType_Normal` and `1`
-`eSkillAwakeningType_AwakeningWeapon`. Read from a running client 1784
-through that call on 2026-11-13, Greatbow of Light (3458), Greatbow Training I (3905) and
-Black Spirit: Luthraghon's Call I (3949) return `1` and Spirit Arrow I
+`eSkillAwakeningType_AwakeningWeapon`. In a running client 1784, read through
+that call on 2026-11-13, Greatbow of Light (3458), Greatbow Training I (3905)
+and Black Spirit: Luthraghon's Call I (3949) return `1` and Spirit Arrow I
 (3328), Evasion (3347), Emergency Escape (92), Earth Kick I (3343), Winged
 Strike I (3423) and Agile Strike I (3401) return `0`, as their records hold.
 
@@ -993,9 +993,8 @@ puts the keyboard text into `control` and the console text into
 - The record layout of the first four fields and the `kind` meaning come from
   bdo-data-extractor; the counts and the `group_name` reading were checked
   against client 3458.
-- LOC type `10` covers 28,343 of its 29,398 IDs with a skill number from this
-  table or `skill.dbss`; 2,009 skill numbers have no type `10` row and 1,055
-  type `10` IDs have no skill.
+- 28,343 of the 29,398 LOC type `10` IDs are skill numbers in this table or `skill.dbss`; 2,009
+  skill numbers have no type `10` row and 1,055 type `10` IDs have no skill.
 - Nothing in the file names its layout. The parser reads it with the first
   layout, in client order, under which every record ends at its size.
 

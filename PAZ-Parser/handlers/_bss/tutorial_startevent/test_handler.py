@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -19,7 +20,7 @@ from tests.framework import (
 
 from _bss.tutorial.links import TUTORIAL_FILE
 from _bss.tutorial.parser import parse_tutorial_records
-from .parser import FILE_NAME, SELECTED_CONTROL_COUNT
+from .parser import FILE_NAME, SELECTED_CONTROL_COUNT, parse_tutorial_startevent_records
 
 
 _PABR_COUNT_OFFSET = 4
@@ -90,3 +91,27 @@ def test_every_step_start_event_is_a_row(start_event_result: HandlerResult) -> N
         for key in step["start_event_keys"]:
             assert key in rows, (step_name, key)
             assert step_name in rows[key]["steps"], (step_name, key)
+
+
+@pytest.mark.parametrize("has_selected", [True, False], ids=["layout 2", "layout 1"])
+def test_a_small_table_reads_back(has_selected: bool) -> None:
+    row = b"".join((
+        struct.pack("<IBI", 1, 28, _PET_ITEM),
+        struct.pack("<BIII2f", 1, 11, 12, 2, 55.0, 55.0),
+        struct.pack("<BIII2f", 0, 0, 0, 0, 0.0, 0.0),
+        b"\x01",
+        struct.pack("<I10I", 21, 22, 3, *[0] * 8) if has_selected else b"",
+        struct.pack("<BI", 1, 1),
+    ))
+    body = b"PABR" + struct.pack("<I", 2) + row * 2
+    strings = struct.pack("<IBIBI", 2, 0, 0, 0, 7) + b"Close()"
+    first, second = parse_tutorial_startevent_records(body + strings + struct.pack("<II", len(body), 0))
+
+    assert first == second
+    assert (first["key"], first["item_key"], first["white_ignore"], first["snapping_effect_on"]) == (1, _PET_ITEM, 1, 1)
+    assert (first["black_bg"]["child_control_index"], first["do_lua"]) == (2, "Close()")
+    if has_selected:
+        assert first["selected_panel_hash"] == 21
+        assert first["selected_controls"][0] == {"child_control_hash": 22, "child_control_index": 3}
+    else:
+        assert (first["selected_panel_hash"], first["selected_controls"]) == (None, None)

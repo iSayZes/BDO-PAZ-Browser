@@ -549,7 +549,7 @@ keys to `getItemEnchantStaticStatus()`.
 
 ## Notes
 
-- The version 1784 server code names `DuelCharacterExpValue` with
+- The decompiled version 1784 server code names `DuelCharacterExpValue` with
   `_mainCharacterExpRate`, `_subCharacterExpRate` and
   `_mainCharacterSkillExpRate` under `LocalizingOption`, not under this
   table.

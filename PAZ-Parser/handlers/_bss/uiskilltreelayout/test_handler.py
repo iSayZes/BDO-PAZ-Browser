@@ -18,7 +18,7 @@ from tests.framework import (
 )
 from tests.case_input import CaseInput
 
-from .parser import SKILL_TREE_FILES, TERRITORY_POLICY_FILES
+from .parser import SKILL_TREE_FILES, TERRITORY_POLICY_FILES, SkillCell, parse_skill_tree
 
 
 _GUILD_FILE = "uiguildskilltreelayout.bss"
@@ -114,3 +114,14 @@ def test_every_skill_cell_names_a_skill(name: str) -> None:
 
 def test_every_file_has_a_case() -> None:
     assert sorted(CASES) == sorted(SKILL_TREE_FILES)
+
+
+@pytest.mark.parametrize("is_pabr", [True, False], ids=["layout 2", "layout 1"])
+def test_grid_reads_column_by_column(is_pabr: bool) -> None:
+    grid = _GRID_SIZE.pack(2, 2) + struct.pack("<BBHBBHBBHBBH", 1, 0, 0, 1, 0, 0, 1, 0, 0, _CELL_TYPE_SKILL, 3, 700)
+    data = b"PABR" + grid + struct.pack("<III", 0, 4 + len(grid), 0) if is_pabr else grid
+
+    tree = parse_skill_tree(data, _GUILD_FILE)
+
+    assert (tree.width, tree.height) == (2, 2)
+    assert tree.skill_cells == (SkillCell(column=1, row=1, arrow_type=3, skill_no=700),)

@@ -814,8 +814,9 @@ name. The names come from the Lua of client 3482 and the node tooltips:
   this file with the shared layout table in
   `_bss/pabr_values/siege_tables.py`: the three territory keys with their
   names, the named limits, the six day limits, the battle days by name,
-  the icon positions and the node war tier by its enum name. It reads
-  Layout 2 files of clients up to 3483 too, with an empty tier cell.
+  the icon positions and the node war tier by its enum name. The
+  tier is empty on Layout 2, and on Layout 1 so are the icon positions and
+  the HP recovery and stamina limits.
 
 ## Open Questions
 

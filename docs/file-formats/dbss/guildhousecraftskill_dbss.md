@@ -575,8 +575,8 @@ slots with 44 distinct skills:
 
 ## Field Names
 
-The 2016 PDB has no guild house craft skill struct. The version 1784 server
-code names the class `gc::GuildHouseCraftSkillStaticStatus`, keyed by
+The 2016 PDB has no guild house craft skill struct. The decompiled version 1784
+server code names the class `gc::GuildHouseCraftSkillStaticStatus`, keyed by
 `gc::KeyType<int,-1>` (an i32), loaded by
 `loadHouseForGuildHouseCraftSkillInfo`.
 

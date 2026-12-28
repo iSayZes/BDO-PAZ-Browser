@@ -11,11 +11,11 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
 from format_docs import read_layouts, shared_layout_path, structure_sizes
-from format_docs.doc_fit import top_structure
+from _common.layout.fit import top_structure
 from format_docs.markdown import numbered_lines, sections
-from format_docs.model import Field, Layout, Structure
-from format_docs.names import UNKNOWN_PREFIX
-from format_docs.type_grammar import fixed_size, parse_type
+from _common.layout.model import Field, Layout, Structure
+from _common.layout.model import UNKNOWN_PREFIX
+from _common.layout.type_grammar import fixed_size, parse_type
 
 from .doc_source import DocSource, read_doc
 

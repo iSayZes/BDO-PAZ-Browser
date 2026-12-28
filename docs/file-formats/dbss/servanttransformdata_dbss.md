@@ -582,7 +582,7 @@ server datasheets and the same sheet in its `datasheet_formdatatable.xlsm`
 1784 and 3474 (2 of 2). The `ServantTransform_Table` of the version 519
 server emulator holds the same 2 rows.
 
-The version 1784 server code names the static status
+The decompiled version 1784 server code names the static status
 `gc::ServantTransformStaticStatus`, keyed by a `KeyType<unsigned short>`,
 and its loader `LoadServantTransformStaticInformation`. Its check messages
 call the key member `_transformIndex` and the table "Servant 외형변경 정보"
@@ -599,24 +599,26 @@ call the key member `_transformIndex` and the table "Servant 외형변경 정보
   (`31058`) or Epheria Caravel (`31048`), and Epheria Frigate into Improved
   Epheria Frigate (`31059`) or Epheria Galleass (`31049`). No upgrade row
   leads to Epheria Galleon or Panokseon.
-- The version 1784 server code rejects a row whose two character keys are
-  equal, whose keys have no servant, or whose servants differ in
-  `servantKind` or `servantKindSub`.
+- The decompiled version 1784 server code rejects a row whose two character keys
+  are equal, whose keys have no servant, or whose servants differ in
+  `servantKind` or `servantKindSub`. The game code of client 1784 has the same
+  check. It compares the stored `servant_kind` and `servant_kind_sub` bytes of
+  the two [`servant.bss`](../bss/servant_bss.md) rows, with no mapping.
+- Both rows fail that check on client 1784. Epheria Sailboat is kind `15`
+  (`PersonalTradeShip`) and Epheria Galleon `21` (`CashPersonalTradeShip`).
+  Epheria Frigate is `17` (`PersonalBattleShip`) and Panokseon has no servant
+  row there. On client 3561 Panokseon has a row, of kind `22`
+  (`CashPersonalBattleShip`).
 - `CppEnums.ContentsType_ServantTransform` is `67` in
   `global_define_cpp_enum.luac` (client 3474).
 
 ## Open Questions
 
-### Servant Kinds of the Two Ships
+### Whether Newer Clients Dropped the Kind Check
 
-The 1784 server check wants the same `servantKind` on both sides of a row,
-but [`servant.bss`](../bss/servant_bss.md) on client 3474 gives Epheria Sailboat
-kind `15` (`PersonalTradeShip`) and Epheria Galleon kind `21`
-(`CashPersonalTradeShip`), Epheria Frigate `17` and Panokseon `22`. The
-`RaceType` column of the client 1784 `ServantSet_Table` sheet, which matches
-`servant_kind` on all 333 client 1784 records, has the same four kinds, so
-they did not change after client 1784. Which kind the check compares is
-open.
+On client 3561 the two servants of each row still differ in `servant_kind`, so
+the check of client 1784 would reject both changes. Whether the live client
+still has it is open.
 
 ### Whether a Change Can Be Undone
 

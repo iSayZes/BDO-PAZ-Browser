@@ -1,0 +1,28 @@
+{"clients": [[435, 1], [741, 2], [805, 3], [1250, 4], [1276, 5], [1346, 6]], "layouts": [
+{"number": 6, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "record_count", 0, "Number of records"], ["+0x04", "Record[record_count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [true, 116, null], "fields": [["+0x00", "u16", "territory_key", 0, "`TerritoryKey` in the sheet"], ["+0x02", "u16", "territory_key_dup", 0, "Equal to `territory_key` on every record"], ["+0x04", "str16", "territory_name", 0, "Korean, or English or Chinese in the NA files of older clients"], ["territory_name+0x00", "Level[10]", "levels", 0, "See Level"], ["territory_name+0x64", "u32", "unknown_end", 0, "`0` on every record"]]},
+{"name": "Level", "size": [false, 10, null], "fields": [["+0x00", "u16", "support_points", 0, "`_supportPoint` in the 2016 client PDB"], ["+0x02", "i64", "exp", 0, "EXP for the next point, `_requireExp` in the 2016 client PDB"]]},
+{"name": "`supportpointexperienceoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equal to the `record_count`"], ["+0x04", "Offset Row[row_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "territory_key", 0, ""], ["+0x02", "u32", "offset", 0, "Where the record's last copy of the key is"], ["+0x06", "u32", "size", 0, "Size from there to the end of the record"]]}
+]},
+{"number": 5, "structures": [
+{"name": "Record", "size": [true, 114, null], "fields": [["+0x00", "u16", "territory_key", 0, ""], ["+0x02", "str16", "territory_name", 0, ""], ["territory_name+0x00", "Level[10]", "levels", 0, ""], ["territory_name+0x64", "u32", "unknown_end", 0, ""]]}
+]},
+{"number": 4, "structures": [
+{"name": "Record", "size": [true, 110, null], "fields": [["+0x00", "u16", "territory_key", 0, ""], ["+0x02", "str16", "territory_name", 0, ""], ["territory_name+0x00", "Level[10]", "levels", 0, ""]]}
+]},
+{"number": 3, "structures": [
+{"name": "`supportpointexperience.bss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "record_count", 0, "Number of records"], ["+0x08", "Record[record_count]", "records", 0, "See Record"], ["records+0x00", "String Table", "string_table", 0, "The territory names"], ["string_table+0x00", "u32", "string_table_start", 0, "File offset of `string_table`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Record", "size": [false, 108, null], "fields": [["+0x00", "u16", "territory_key", 0, ""], ["+0x02", "u16", "territory_key_dup", 0, ""], ["+0x04", "u32", "string_index", 1, "String table index of the territory name"], ["+0x08", "Level[10]", "levels", 0, ""]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of names"], ["+0x04", "pstr[string_count]", "strings", 0, "Territory names"]]}
+]},
+{"number": 2, "structures": [
+{"name": "`supportpointexperience.bss`", "size": null, "fields": [["+0x00", "u32", "record_count", 0, "Number of records"], ["+0x04", "Record[record_count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [true, 112, null], "fields": [["+0x00", "u16", "territory_key", 0, ""], ["+0x02", "u16", "territory_key_dup", 0, ""], ["+0x04", "str16", "territory_name", 0, ""], ["territory_name+0x00", "Level[10]", "levels", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Level", "size": [false, 14, null], "fields": [["+0x00", "u16", "support_points", 0, ""], ["+0x02", "i64", "exp", 0, ""], ["+0x0A", "u32", "item_key", 0, "`_itemKey` in the 2016 client PDB. On client 435 `0` on level 1, `31`, `32` and `33` on levels 2 to 4 and `34` from level 5. `0` on every level from client 508 on"]]},
+{"name": "Record", "size": [true, 152, null], "fields": [["+0x00", "u16", "territory_key", 0, ""], ["+0x02", "u16", "territory_key_dup", 0, ""], ["+0x04", "str16", "territory_name", 0, ""], ["territory_name+0x00", "Level[10]", "levels", 0, ""]]}
+]}
+]}

@@ -7,9 +7,9 @@ import pytest
 from format_docs import check_doc, converted_docs, format_doc_paths, is_converted, read_layouts
 from format_docs.script_docs import is_script_doc, script_doc_problems
 from format_docs.markdown import split_row
-from format_docs.model import Field
+from _common.layout.model import Field
 from format_docs.names import name_problems
-from format_docs.type_grammar import fixed_part, fixed_size, parse_type
+from _common.layout.type_grammar import fixed_part, fixed_size, parse_type
 
 DOCS_DIR = Path(__file__).resolve().parents[2] / "docs" / "file-formats"
 VERSIONS = (
@@ -49,8 +49,9 @@ def test_a_doc_in_the_layout_format_has_no_problems() -> None:
     assert _messages(_doc(FILE_LAYOUT, ROW)) == []
 
 
-# Docs not in the layout format yet; their layout form is still open (todo.md, Tier 2).
-NOT_IN_LAYOUT_FORM = frozenset({"aiscript_ai.md", "combolist_cl.md", "languagedata_loc.md"})
+# Docs not in the layout format yet; their layout form is still open (todo.md, Tier 2). `paz_archive.md` stays here:
+# the check reads files out of the archives, never an archive.
+NOT_IN_LAYOUT_FORM = frozenset({"aiscript_ai.md", "combolist_cl.md", "languagedata_loc.md", "paz_archive.md"})
 
 
 def test_every_doc_but_the_script_docs_is_in_the_layout_format() -> None:

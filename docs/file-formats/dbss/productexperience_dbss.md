@@ -544,7 +544,7 @@ The layout of `skillexperienceoffset.dbss` (see [skillexperience](skillexperienc
 
 ## Field Names
 
-The row is the `ProductExp_Table` sheet of the version 1784 server datasheets, read the way the version 1784 server code reads it. The dump fills one static status from the client's `productexperience.dbss` (row reader at VA `0x140bf39a0`) and from the sheet (column reads at VA `0x1408dbeaf` to `0x1408dbf10`):
+The row is the `ProductExp_Table` sheet of the version 1784 server datasheets, read the way the decompiled version 1784 server code reads it. That code fills one static status from the client's `productexperience.dbss` and from the sheet:
 
 | Field            | Member  | Read from the file | Sheet column        |
 | ---------------- | ------- | ------------------ | ------------------- |

@@ -1,0 +1,8 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows, one per territory"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 100, null], "fields": [["+0x00", "i16", "territory_key", 0, "`territoryinfo.bss` key, LOC type 12 name; the key the table is read by"], ["+0x02", "i16", "territory_key_dup", 0, "Equals `territory_key` on every row; the 2016 struct's `_key`"], ["+0x04", "Tax[8]", "taxes", 0, "One per tax type, in `TaxType` order; see Tax Types"]]},
+{"name": "Tax", "size": [false, 12, null], "fields": [["+0x00", "i32", "min_percent_or_price", 0, "`0` on every row of client 3482"], ["+0x04", "i32", "max_percent_or_price", 0, "`100000`, or `500` for tax type 4"], ["+0x08", "i32", "system_percent", 0, "`0`, `200`, `250000` or `300000` by tax type"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

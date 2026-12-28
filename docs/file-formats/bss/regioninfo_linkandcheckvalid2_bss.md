@@ -540,18 +540,17 @@ The records are not sorted by key. The file starts with regions 513, 1025, 1 (al
 ## Field Names
 
 The 2016 client with debug symbols holds the list in `gc::RegionInfo` at
-`+0x278` as `pa_vector<KeyType<u16>> _pcDeliveryRegionKeyList`. The version
-1784 server code builds the same member in its `RegionInfo` link-and-check
-step (VA `0x140c3a530`), which opens `regionInfo_linkAndCheckValid2`: for
-every pair of regions with a flag set (region byte `+0x2d`, not yet tied to
-a sheet column) it searches a path over the waypoints, rejects a path
-through flagged waypoints, and pushes the other region's key into this
-region's list, the region itself included. The only reader of the list in
-that dump is the PC delivery request (`gm::TrReservePcDeliveryReqTroc`, VA
-`0x141a27af9`), which looks up the destination region in the current
-region's list and refuses a request whose destination is missing; on success
-it calls the function that holds `gm::PlayerActor::reservePcDelivery`. So
-the list is the set of regions a character can be sent to from this region.
+`+0x278` as `pa_vector<KeyType<u16>> _pcDeliveryRegionKeyList`. The decompiled
+version 1784 server code builds the same member in its `RegionInfo`
+link-and-check step, which opens `regionInfo_linkAndCheckValid2`: for every pair
+of regions with a flag set (region byte `+0x2d`, not yet tied to a sheet column)
+it searches a path over the waypoints, rejects a path through flagged waypoints,
+and pushes the other region's key into this region's list, the region itself
+included. The only reader of the list in that code is the PC delivery request
+(`gm::TrReservePcDeliveryReqTroc`), which looks up the destination region in the
+current region's list and refuses a request whose destination is missing; on
+success it calls the function that holds `gm::PlayerActor::reservePcDelivery`.
+So the list is the set of regions a character can be sent to from this region.
 No sheet column feeds it.
 
 On client 1784 the 42 lists all hold their own region but are not all

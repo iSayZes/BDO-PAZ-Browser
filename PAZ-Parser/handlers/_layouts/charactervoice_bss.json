@@ -1,0 +1,15 @@
+{"clients": [[435, 1], [805, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "record_count", 0, "Number of rows"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "String Table", "string_table", 0, "The voice names"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [true, 12, null], "fields": [["+0x00", "u32", "character_key", 0, "Row key: a `characterstatic.dbss` character; each key once"], ["+0x04", "Voice List[2]", "voices", 0, "Appearance type 0, then appearance type 1; see Voice List"], ["voices+0x00", "u32[2]", "voice_count", 0, "Voice count of appearance type 0, then 1; see Notes"]]},
+{"name": "Voice List", "size": [true, 4, null], "fields": [["+0x00", "u32", "voice_type_count", 0, "Number of `voice_types`; `0` for an unused appearance type"], ["+0x04", "u32[voice_type_count]", "voice_types", 1, "Index into `strings`, in the sheet's `VoiceType1` to `VoiceType20` order"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "64 on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "Voice names, UTF-8 (`is_wide` `0`); every string has an index pointing at it (clients 1784 and 3482)"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 10, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "Voice List[2]", "voices", 0, ""], ["voices+0x00", "u32[2]", "voice_count", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "record_count", 0, "Number of rows"], ["+0x04", "Row[record_count]", "records", 0, "See Row"]]},
+{"name": "Voice List", "size": [true, 4, null], "fields": [["+0x00", "u32", "voice_type_count", 0, "Number of `voice_types`"], ["+0x04", "str8[voice_type_count]", "voice_types", 0, "Voice names inline (`PC_VCE_1Warrior_1`)"]]}
+]}
+]}

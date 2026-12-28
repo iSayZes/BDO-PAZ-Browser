@@ -9,7 +9,7 @@ import pytest
 from tests.fixtures import load_binary_fixture
 from tests.framework import HandlerCase, HandlerResult, RangeTest, SchemaTest, UserLanguageTest, case_id, run_case
 
-from .handler import EXCHANGE_TYPE_NAMES, INFO_CATEGORY_NAMES
+from .handler import EXCHANGE_TYPE_NAMES, INFO_CATEGORY_NAMES, ExchangeCoinHandler
 from .parser import FILE_NAME, NO_LEVEL, parse_exchangecoin, parse_exchangecoin_records
 
 
@@ -89,3 +89,22 @@ def test_parse_reads_levels_rewards_and_the_key_list() -> None:
     assert record["item_key"] == 289200
     assert record["accumulated_need_level"] == 2
     assert record["coin_item_key"] == 890085
+
+
+@pytest.mark.parametrize(("head", "expected"), [(b"\x01", 1), (b"", None)], ids=["layout 2", "layout 1"])
+def test_the_older_layouts_have_no_levels(head: bytes, expected: int | None) -> None:
+    """Up to client 3402 a coin has no accumulated levels, up to 3103 also no `unknown_00`."""
+    coin = head + struct.pack("<IBqI", 44186, 2, -1, 2)
+    rewards = struct.pack("<IqIqBBq", 216, 600, 4998, 15, 1, 1, -1) + struct.pack("<IqIqBBq", 217, 5, 4999, 1, 0, 0, -1)
+    data = struct.pack("<I", 1) + coin + rewards + struct.pack("<II", 1, 44186)
+    handler = ExchangeCoinHandler()
+
+    records = handler.read_records(data, {})
+
+    assert [(r["exchange_no"], r["need_coin_count"], r["item_key"], r["item_count"]) for r in records] == [
+        (216, 600, 4998, 15), (217, 5, 4999, 1),
+    ]
+    for record in records:
+        assert (record["unknown_00"], record["coin_item_key"], record["info_category"]) == (expected, 44186, 2)
+        assert record["accumulated_need_counts"] is None and record["accumulated_need_level"] is None
+        assert handler.cells(record)[-1] == "-"

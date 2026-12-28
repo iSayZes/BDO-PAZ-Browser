@@ -32,6 +32,7 @@ from tests.offset_rows import offset_row_problems
 
 from _common.pabr_offset import PabrOffsetRow
 from _common.client_versions import parse_with_layouts
+from _dbss.itemenchant.back_fields import BACK_FIELD_NAMES
 from _dbss.itemenchant.parser import parse_itemenchant_records
 from .layout import LAYOUTS, BackendLayout, read_block
 from .parser import FILE_NAME, KEY_FROM_END, OFFSET_FILE, parse_itemenchantbackend_records
@@ -111,12 +112,13 @@ def test_blocks_tile_the_file_and_end_with_their_key(files: SplitFiles) -> None:
     assert offset_row_problems(files.back, files.back_rows, _KEY, key_from_end=KEY_FROM_END) == []
 
 
-def test_records_hold_the_itemenchant_crystal_group(files: SplitFiles) -> None:
+def test_records_hold_the_itemenchant_values(files: SplitFiles) -> None:
     whole = parse_itemenchant_records(files.item_enchant, files.item_enchant_offset)
     back = parse_itemenchantbackend_records(files.back, files.back_offset)
 
-    assert [(record["item_id"], record["crystal_group"]) for record in back] == [
-        (record["item_id"], record["crystal_group"]) for record in whole
+    shared = ("item_id", *BACK_FIELD_NAMES, "crystal_group")
+    assert [{field: record[field] for field in shared} for record in back] == [
+        {field: record[field] for field in shared} for record in whole
     ]
     by_item = {record["item_id"]: record for record in back}
     assert by_item[_ANCIENT_SPIRIT_VIPER]["crystal_group"] == _ANCIENT_SPIRIT_GROUP

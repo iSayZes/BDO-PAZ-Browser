@@ -1,7 +1,9 @@
-//! `_bdo_native`, the compiled BDO payload decoders. `paz/native_backend.py`
-//! imports it when it is installed; `paz/bdo_decompress.py` and
-//! `paz/bdo_ice.py` fall back to Python otherwise.
+//! `_bdo_native`, the compiled BDO payload decoders and archive writer.
+//! `paz/native_backend.py` imports it when it is installed;
+//! `paz/bdo_decompress.py`, `paz/bdo_ice.py`, `paz/bdo_checksum.py` and
+//! `paz/writer/splice.py` fall back to Python otherwise.
 
+mod archive;
 mod decoder;
 mod ice;
 
@@ -9,6 +11,7 @@ use pyo3::exceptions::{PyMemoryError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
+use archive::Part;
 use decoder::UnpackError;
 use ice::{CryptError, Subkey};
 
@@ -51,6 +54,26 @@ fn ice_crypt<'py>(
     }
 }
 
+/// The Pearl Abyss checksum of `data`; 0 for empty input.
+#[pyfunction]
+fn pa_checksum(py: Python<'_>, data: &[u8]) -> u32 {
+    py.detach(|| archive::checksum(data))
+}
+
+/// Writes an archive to `target`: checksum, `head`, then `parts`, each new
+/// bytes or an (offset, length) run copied from `source`. Returns
+/// (checksum, size). Raises OSError when a file cannot be read or written.
+#[pyfunction]
+fn splice_archive(
+    py: Python<'_>,
+    source: &str,
+    target: &str,
+    head: &[u8],
+    parts: Vec<Part>,
+) -> PyResult<(u32, u64)> {
+    Ok(py.detach(|| archive::splice(source, target, head, &parts))?)
+}
+
 fn out_of_memory(size: usize) -> PyErr {
     PyMemoryError::new_err(format!(
         "cannot allocate {size} bytes for a decoded payload"
@@ -60,5 +83,7 @@ fn out_of_memory(size: usize) -> PyErr {
 #[pymodule]
 fn _bdo_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(unpack, module)?)?;
-    module.add_function(wrap_pyfunction!(ice_crypt, module)?)
+    module.add_function(wrap_pyfunction!(ice_crypt, module)?)?;
+    module.add_function(wrap_pyfunction!(pa_checksum, module)?)?;
+    module.add_function(wrap_pyfunction!(splice_archive, module)?)
 }

@@ -1,0 +1,10 @@
+{"clients": [[435, 1], [805, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u16", "key", 0, "Row key; unique, the rows are in no key order"], ["+0x02", "u16", "key_dup", 0, "Equals `key` on every row of clients 1784 and 3482"], ["+0x04", "u32", "from_item_key", 0, "Item the conversion takes, a packed item key (`enchant_level << 24 \\| item_id`)"], ["+0x08", "u32", "to_item_key", 0, "Item it makes, a packed item key; enhancement level `0` on every row of clients 1784 and 3482"], ["+0x0C", "i32", "type", 0, "`0` on every row of clients 1784 and 3482"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]}
+]}
+]}

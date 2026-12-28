@@ -10,6 +10,8 @@ import { extractionMethods } from "./js/features/extraction.js";
 import { previewPagingMethods } from "./js/features/preview-paging.js";
 import { statusMethods } from "./js/features/status.js";
 import { tableMethods } from "./js/features/table.js";
+import { tableColumnMethods } from "./js/features/table-columns.js";
+import { tablePinMethods } from "./js/features/table-pins.js";
 import { dividerMethods } from "./js/features/dividers.js";
 import { setupMethods } from "./js/features/setup.js";
 import { helperMethods } from "./js/core/helpers.js";
@@ -32,6 +34,11 @@ import { knowledgeViewMethods } from "./js/features/knowledge-view.js";
 import { knowledgeTreeMethods } from "./js/features/knowledge-tree.js";
 import { knowledgeDetailMethods } from "./js/features/knowledge-detail.js";
 import { mapKnowledgeMethods } from "./js/features/map-knowledge.js";
+import { editTabMethods } from "./js/features/edit-tab.js";
+import { editRowMethods } from "./js/features/edit-rows.js";
+import { editFormMethods } from "./js/features/edit-form.js";
+import { editDialogMethods } from "./js/features/edit-dialogs.js";
+import { repackMethods } from "./js/features/repack.js";
 import { installPageErrorLog } from "./js/core/page-errors.js";
 import { installProfiler } from "./js/core/profiler.js";
 import { installIconSprite } from "./js/core/icons.js";
@@ -47,6 +54,8 @@ Object.assign(
   previewPagingMethods,
   statusMethods,
   tableMethods,
+  tableColumnMethods,
+  tablePinMethods,
   dividerMethods,
   setupMethods,
   helperMethods,
@@ -69,6 +78,11 @@ Object.assign(
   knowledgeViewMethods,
   knowledgeTreeMethods,
   knowledgeDetailMethods,
+  editTabMethods,
+  editRowMethods,
+  editFormMethods,
+  editDialogMethods,
+  repackMethods,
 );
 
 installPageErrorLog();

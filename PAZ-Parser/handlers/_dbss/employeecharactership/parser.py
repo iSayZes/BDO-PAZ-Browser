@@ -30,7 +30,7 @@ OFFSET_FILE = "employeecharactershipoffset.dbss"
 
 _COUNT_SIZE = 4
 # The 66 fixed bytes from employee_max to manual_cannon_fire_decrease_cool_time.
-_SETTINGS_FORMAT = "IIIIfffIIBBBfBBffffIB"
+_SETTINGS_FORMAT = "IIIIfffffBBBfBBffffIB"
 _FIXED_FIELDS = (
     "character_key",
     "employee_max",
@@ -40,8 +40,8 @@ _FIXED_FIELDS = (
     "ship_food_recovery",
     "ship_cannon_recovery",
     "damage_diagram_restoration_cost",
-    "unknown_1e",
-    "unknown_22",
+    "ocean_ship_angle",
+    "ocean_ship_wind",
     "is_summon_full",
     "new_cannon_ship_ui",
     "new_cannon_count",

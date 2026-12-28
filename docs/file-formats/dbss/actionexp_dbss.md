@@ -2,7 +2,7 @@
 
 ## Purpose
 
-One row per class type and level with EXP amounts for action kinds: quests, gathering, processing, alchemy, fishing, horse taming, study, trade and farming on client 1784, where the client 3473 row has 8 bytes more. Every EXP byte is `0` on client 3473 and on client 1784, so the table holds the grid of class types and levels and nothing else. The 2016 client loads it into `gc::ActionExpStaticStatus` from the `ActionEXP_Table` sheet; no client Lua file names it. Companion `actionexpoffset.dbss` lists where every row sits.
+One row per class type and level with EXP amounts for action kinds: quests, gathering, processing, alchemy, fishing, horse taming, study, trade and farming on client 1784. The client 3473 row has 8 bytes more. Every EXP byte is `0` on client 3473 and on client 1784, so the table holds the grid of class types and levels and nothing else. The 2016 client loads it into `gc::ActionExpStaticStatus` from the `ActionEXP_Table` sheet; no client Lua file names it. Companion `actionexpoffset.dbss` lists where every row sits.
 
 ## Versions
 
@@ -571,7 +571,7 @@ The first row of class type 0 sits at `0x08`, after its block's `level_count` an
 
 ## Layout 1
 
-The Level Row holds nine i64 EXP fields (72 bytes) where Layout 2 has 80 bytes, so `data_size` is `77`. The blocks keep their shape. On client 1784 the main file has 102 blocks and `actionexpoffset.dbss` 101, 25 of them with 130 rows (class types 0 to 5, 8 to 12, 16, 17, 19 to 29 and 31): 25 x (4 + 130 x 81) + 77 x 4 = 263,658 bytes and 3,250 rows. The version 1784 server code reads the row in this order, a u8, a u32 and nine 8-byte values (`ReadRecord_ActionExp`, VA `0x1405bc820`).
+The Level Row holds nine i64 EXP fields (72 bytes) where Layout 2 has 80 bytes, so `data_size` is `77`. The blocks keep their shape. On client 1784 the main file has 102 blocks and `actionexpoffset.dbss` 101, 25 of them with 130 rows (class types 0 to 5, 8 to 12, 16, 17, 19 to 29 and 31): 25 x (4 + 130 x 81) + 77 x 4 = 263,658 bytes and 3,250 rows. The decompiled version 1784 server code reads the row in this order, a u8, a u32 and nine 8-byte values (`ReadRecord_ActionExp`).
 
 ### Level Entry (81 bytes)
 

@@ -1,0 +1,12 @@
+{"clients": [[1276, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of keys; `126` on client 3464"], ["+0x04", "Row[count]", "keys", 0, "Character keys, unique, not sorted; see Row"]]},
+{"name": "Row", "size": [false, 4, null], "fields": [["+0x00", "u32", "character_id", 0, "Character key, LOC type `6`"]]},
+{"name": "`itemtradeoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `itemtrade.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "No trailer; see Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_id", 0, "Row key"], ["+0x04", "u32", "offset", 0, "Start of the key in `itemtrade.dbss` (`4 + 4 * row`)"], ["+0x08", "u32", "size", 0, "Always `4`, the key itself"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 2, null], "fields": [["+0x00", "u16", "character_id", 0, ""]]},
+{"name": "Index Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]}
+]}

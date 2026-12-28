@@ -8,11 +8,12 @@ from typing import Any
 
 import pytest
 
-from format_docs import check_doc, check_run, doc_fit, read_layouts
+from _common.layout import fit as doc_fit
+from format_docs import check_doc, check_run, read_layouts
 from format_docs.check_run import Client, Status, UnreadableFile, check_doc_file
-from format_docs.doc_fit import fit_layouts
+from _common.layout.fit import fit_layouts
 from format_docs.doc_index import doc_files, index_rows
-from format_docs.model import Layout
+from _common.layout.model import Layout
 from format_docs.versions import (
     ClientCheck,
     VersionRow,
@@ -24,7 +25,7 @@ from format_docs.versions import (
     render_rows,
     write_rows,
 )
-from format_docs.walk_model import FileFit, LayoutFit, LayoutMiss, Unwalkable
+from _common.layout.walk_model import FileFit, LayoutFit, LayoutMiss, Unwalkable
 
 VERSIONS = (
     "## Versions\n\n"
@@ -739,3 +740,13 @@ def test_a_listed_file_without_its_archive_leaves_the_client_unchecked(tmp_path:
 
     check_doc_file(doc, ROWS_INDEX, Client(3482, lambda name: None, lambda name: False))
     assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(3482, None, False),)
+
+
+def test_a_small_file_that_breaks_saves_the_walk_of_a_large_one() -> None:
+    text = _doc(
+        _table("File Layout", ("+0x00", "u32", "count")),
+        _table("`large.bss`", ("+0x00", "u32", "count")),
+    )
+    misses = _fit(text, {"large.bss": bytes(100), "small.bss": bytes(6)})
+    assert isinstance(misses, tuple)
+    assert [miss.file for miss in misses] == ["small.bss"]

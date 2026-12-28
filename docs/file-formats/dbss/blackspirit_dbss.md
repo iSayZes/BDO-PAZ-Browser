@@ -565,8 +565,8 @@ the columns `Index` and `Condition`, 10 rows.
 The four conditions that differ (forms `2`, `3`, `4` and `7`) end with one
 more `<or>clearquest(40022,N);` alternative in the client file, which the
 version 1784 server sheet leaves out. The 2016 client's debug symbols have
-no struct for the table; the version 1784 server code names its loader
-`BlackSpiritStaticStatusManager`.
+no struct for the table; the decompiled version 1784 server code names its
+loader `BlackSpiritStaticStatusManager`.
 
 ## Notes
 

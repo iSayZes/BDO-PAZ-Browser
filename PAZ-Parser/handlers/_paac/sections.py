@@ -16,7 +16,7 @@ from .reader import ChartReader
 _SKELETON_ROW_SIZE = 54
 _ATTACHMENT_SIZE = 56
 _KEYED_DATA_SIZE = 22
-_UNKNOWN_ROW_SIZE = 20
+_BUFF_EFFECT_ROW_SIZE = 20
 _SLOT_HEAD_SIZE = 32 + 4
 _SLOT_ARRAYS = 2
 _NO_KEY = -1
@@ -32,7 +32,7 @@ class ChartHead:
 
 
 def _skip_animation(reader: ChartReader, layout: ChartLayout) -> None:
-    # name_hash, the group string (Layouts 3 to 6), name_ref, clip_ref
+    # name_hash, the group string (Layouts 31 to 39), name_ref, clip_ref
     reader.raw(12 + (4 if layout.group_strings else 0))
     if reader.u16():
         reader.raw(24)
@@ -96,7 +96,7 @@ def read_head(reader: ChartReader, layout: ChartLayout) -> ChartHead:
         skip_effect_data(reader)
     for _ in range(reader.count()):
         _skip_keyed_entry(reader)
-    reader.raw(_UNKNOWN_ROW_SIZE * reader.count())
+    reader.raw(_BUFF_EFFECT_ROW_SIZE * reader.count())
     reader.raw(8)
     reader.raw(4 * reader.u8())
     reader.raw(4)

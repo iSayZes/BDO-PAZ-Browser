@@ -1,0 +1,6 @@
+{"clients": [[1381, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u8", "begin_tier", 0, "`1`"], ["+0x05", "u8", "max_tier", 0, "`26`, the highest `tier` of `instancefieldrank.bss`"], ["+0x06", "u32", "max_tier_point", 0, "`100`"], ["+0x0A", "u32", "failed_tier_point", 0, "`80`"], ["+0x0E", "u32", "change_tier_point", 0, "`50`"], ["+0x12", "u8", "placement_test", 0, "`5`"], ["+0x13", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

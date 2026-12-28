@@ -613,8 +613,8 @@ tile it from `0x08` to `table_start` with no gap.
 
 ## Layout 1
 
-`character_key` and `target_character_key` are u16, and the index `size` is `16
-+ 12 x item_count`.
+`character_key` and `target_character_key` are u16, and the index `size`
+is `16 + 12 x item_count`.
 
 ### Row (variable: 16 bytes + items)
 
@@ -651,19 +651,18 @@ The 17th sheet row, `2085` with item `720767`, is not in any client file.
 The 14 client 3474 rows whose items differ from the sheet take Iron Ingot
 x10 and Melted Copper Shard x10 instead.
 
-The version 1784 server code of the version 1784 server code loads the sheet
-in `Load_BuildingUpgrade_Table` (VA `0x140934ae0`). It reads `Index` as an
-int, keeps the low u16 and rejects a key the character table does not hold,
-does the same for `TargetCharacterKey`, then reads `SourceItemKey%02d` and
-`ItemCount%02d` for 0 to 4 as ints, stopping at the first empty
-`SourceItemKey`, and rejects an item key of `0` or one the item table does
-not hold. Each item goes into a vector of 16-byte (item key, int64 count)
-pairs. `UpgradeTime` and `UpgradeLevel` are read as ints into one 8-byte
-block, time first. The 2016 `gc::BuildingUpgradeStaticStatus` has `_key`
-(u16), `_isBlockedUpgrade` (bool), `_sourceItemKey`
-(`pa_vector<std::pair<gc::ItemEnchantKey,__int64>>`), `_upgradeTime`
-(unsigned int) and `_targetCharacterKey` (u16); it has no upgrade level, and
-the file stores no `_isBlockedUpgrade`.
+The decompiled version 1784 server code loads the sheet in
+`Load_BuildingUpgrade_Table`. It reads `Index` as an int, keeps the low u16 and
+rejects a key the character table does not hold, does the same for
+`TargetCharacterKey`, then reads `SourceItemKey%02d` and `ItemCount%02d` for 0
+to 4 as ints, stopping at the first empty `SourceItemKey`, and rejects an item
+key of `0` or one the item table does not hold. Each item goes into a vector of
+16-byte (item key, int64 count) pairs. `UpgradeTime` and `UpgradeLevel` are read
+as ints into one 8-byte block, time first. The 2016
+`gc::BuildingUpgradeStaticStatus` has `_key` (u16), `_isBlockedUpgrade` (bool),
+`_sourceItemKey` (`pa_vector<std::pair<gc::ItemEnchantKey,__int64>>`),
+`_upgradeTime` (unsigned int) and `_targetCharacterKey` (u16); it has no upgrade
+level, and the file stores no `_isBlockedUpgrade`.
 
 ## Notes
 

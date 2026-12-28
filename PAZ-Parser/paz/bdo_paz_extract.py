@@ -4,6 +4,7 @@ import argparse
 import logging
 import struct
 import sys
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO
@@ -87,6 +88,24 @@ def parse_meta_file(meta_path: Path) -> list[PazEntry]:
     paz_root: Path = meta_path.parent
     meta: MetaFile = read_bdo_meta(meta_path)
     return parse_paz_files([paz_root / f"pad{table.paz_file_id:05d}.paz" for table in meta.paz_files])
+
+
+def reparse_archives(meta_path: Path, entries: Sequence[PazEntry], changed: Collection[str]) -> list[PazEntry]:
+    """`parse_meta_file()` after a write: only the archives in `changed` are read, `entries` has the rest.
+
+    `changed` holds archive file names in lower case.
+    """
+    known: dict[str, list[PazEntry]] = {}
+    for entry in entries:
+        known.setdefault(entry.archive_name.lower(), []).append(entry)
+    result: list[PazEntry] = []
+    for table in read_bdo_meta(meta_path).paz_files:
+        name = f"pad{table.paz_file_id:05d}.paz"
+        if name in changed or name not in known:
+            result.extend(parse_paz_files([meta_path.parent / name]))
+        else:
+            result.extend(known[name])
+    return result
 
 
 def trim_payload_padding(payload: bytes, entry: PazEntry) -> bytes:

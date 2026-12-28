@@ -7,6 +7,7 @@
     "maxLevel": "Niveau max.",
     "enchantKey": "Clé d'optimisation",
     "enhancementType": "Type d'optimisation",
+    "enchantDifficulty": "Difficulté d'optimisation",
     "slot": "Emplacement",
     "weaponType": "Type d'arme",
     "crystalGroup": "Groupe de cristaux",
@@ -21,6 +22,7 @@
     "timeLimit": "Limite de temps",
     "buyPrice": "Prix d'achat",
     "sellPrice": "Prix de vente",
+    "repairPrice": "Prix de réparation",
     "marketable": "Vendable au marché",
     "familyInventory": "Inventaire de famille",
     "trade": "Commerce",
@@ -30,6 +32,7 @@
     "contentsEvent": "Événement d'utilisation",
     "eventParam1": "Paramètre d'événement 1",
     "eventParam2": "Paramètre d'événement 2",
+    "opensWindow": "Fenêtre ouverte",
     "buffs": "Bonus",
     "lightstoneSets": "Sets de Pierres de lumière"
   },

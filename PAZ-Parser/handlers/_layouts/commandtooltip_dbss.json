@@ -1,0 +1,16 @@
+{"clients": [[1230, 1], [1239, 2], [1529, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `7663` on client 3483"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 24, null], "fields": [["+0x00", "u32", "key_hash", 0, "`key_hash()` of the row's string key (lookup3 over its UTF-16LE text, seed `0xC5EDE`, `_common/string_hash.py`); unique per row"], ["+0x04", "str16", "pc_command_kr", 0, "Korean text for keyboard and mouse; LOC type 55 `(key_hash, 0)`. Line breaks are the two characters `\\n`"], ["pc_command_kr+0x00", "str16", "console_command_kr", 0, "Korean text for the console pad; LOC type 55 `(key_hash, 1)`. Equals `pc_command_kr` on 6,817 of 7,663 rows (client 3483)"], ["console_command_kr+0x00", "u32", "text_no", 0, "Always `0`. The row of the texts (LOC type `55`) in the split language file `Head_LanguageData_*.dbss`, `0` for none"]]},
+{"name": "`commandtooltipoffset.dbss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Equals the `commandtooltip.dbss` count"], ["+0x08", "Offset Row[count]", "rows", 0, "See Offset Row"], ["rows+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 12 x count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key_hash", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row in `commandtooltip.dbss`, at its `key_hash`"], ["+0x08", "u32", "data_size", 0, "The whole row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 16, null], "fields": [["+0x00", "u32", "key_hash", 0, ""], ["+0x04", "str16", "pc_command_kr", 0, ""], ["pc_command_kr+0x00", "u32", "text_no", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows, `4082` on client 1230"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "The Korean texts, `997` on client 1230"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key_hash", 0, ""], ["+0x04", "u32", "pc_command_kr_ref", 1, "String table index of the text"], ["+0x08", "u32", "text_no", 0, "Always `0`"]]}
+]}
+]}

@@ -1,0 +1,7 @@
+{"clients": [[1506, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "record_count", 0, "Number of rows"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "String Table", "string_table", 0, "The season name keys"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 26, null], "fields": [["+0x00", "u32", "ranking_idx", 0, "Row key, `1` up in file order"], ["+0x04", "u16", "instance_type", 0, "`11` on every row (client 3482)"], ["+0x06", "u64", "start_date_rank", 0, "Start, seconds since 1970-01-01; see [Times](#times)"], ["+0x0E", "u64", "end_date_rank", 0, "End, in the same unit"], ["+0x16", "u32", "ranking_name", 1, "Index into `strings`: a `GAME` sheet key (`LUA_INSTANCE_SEASONRANK_NAME_1`, \"Season 1\")"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`2` on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "`LUA_INSTANCE_SEASONRANK_NAME_1` and `_2`, UTF-8 (`is_wide` 0)"]]}
+]}
+]}

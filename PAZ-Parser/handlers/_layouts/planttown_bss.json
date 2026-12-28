@@ -1,0 +1,7 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "count", 0, "Number of rows; observed `45` in the pre-2026-09-27 fixture, `46` in the 2026-09-27 client"], ["+0x08", "Plant Town Row[count]", "rows", 0, "See Plant Town Row"], ["rows+0x00", "String Table", "string_table", 0, "The 12-byte trailer starts here; see String Table"], ["string_table+0x00", "u32", "end_of_rows", 0, "Byte offset immediately after rows; `8 + count * 12`; observed `548`"], ["string_table+0x04", "u32", "zero", 0, "Observed zero"]]},
+{"name": "Plant Town Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "node_id", 0, "LOC type `29`, `str_id1=node_id`, `str_id4=0`"], ["+0x04", "u16", "warehouse_upgrade_group_index", 0, "Key into [plantupgradeparam.bss](plantupgradeparam_bss.md); `1` in every row"], ["+0x06", "u16", "worker_capacity_upgrade_group_index", 0, "Key into [plantupgradeparam.bss](plantupgradeparam_bss.md); `2` in every row"], ["+0x08", "i16", "max_level", 0, "Highest upgrade level; `10` in every row"], ["+0x0A", "u16", "upgrade_resource_key", 0, "Level group in [plantupgraderesource.bss](plantupgraderesource_bss.md); `1` in every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Observed zero"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

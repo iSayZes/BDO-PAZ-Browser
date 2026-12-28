@@ -1,0 +1,16 @@
+{"clients": [[1261, 1], [1346, 2], [1964, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of EXP table records (observed: 9)"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 408, null], "fields": [["+0x00", "u16", "key_prefix", 0, "Equals `exp_table_id` in the following data payload"], ["+0x02", "Data Payload", "data_bytes", 0, "406-byte payload; see Data Payload"]]},
+{"name": "Data Payload", "size": [false, 406, null], "fields": [["+0x00", "u16", "exp_table_id", 0, "Matches the 2-byte key prefix and the companion offset key"], ["+0x02", "u32", "max_level", 0, "Number of valid EXP thresholds in `level_exp` (observed: 10, 20, 30, 50)"], ["+0x06", "u64[50]", "level_exp", 0, "Fixed-capacity threshold array; only first `max_level` values are populated"]]},
+{"name": "`petexpoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Must equal `petexp.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "exp_table_id", 0, "Matches `key_prefix` and data payload `exp_table_id`"], ["+0x02", "u32", "data_offset", 0, "Absolute byte offset in `petexp.dbss` to the data payload, after the 2-byte prefix"], ["+0x06", "u32", "data_size", 0, "Size of data payload in bytes (observed: 406 for every record)"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Record", "size": [false, 328, null], "fields": [["+0x00", "u16", "key_prefix", 0, "Equals `exp_table_id` in the following data payload"], ["+0x02", "Data Payload", "data_bytes", 0, "326-byte payload; see Data Payload"]]},
+{"name": "Data Payload", "size": [false, 326, null], "fields": [["+0x00", "u16", "exp_table_id", 0, "Matches the 2-byte key prefix and the companion offset key"], ["+0x02", "u32", "max_level", 0, "10 to 40 on client 1784"], ["+0x06", "u64[40]", "level_exp", 0, "Only the first `max_level` values are populated"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, ""], ["+0x04", "Data Payload[count]", "records", 0, ""]]}
+]}
+]}

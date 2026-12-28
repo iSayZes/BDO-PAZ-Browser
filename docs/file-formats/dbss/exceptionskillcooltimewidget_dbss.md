@@ -591,12 +591,11 @@ The names are the columns of the `SetCoolTimeWidget` sheet of the version
 `SkillLearnCheckNo` and `ContentsOption`. Its 7 rows match the 7 rows of the
 official client 1784 file in every stored column, and client 3474 shares 3
 of them (`5831`, `1209`, `94`) unchanged; its other 3 rows are new. The
-version 1784 server code holds the RTTI names
+decompiled version 1784 server code holds the RTTI names
 `ExceptionSkillCoolTimeWidgetStaticStatus` and
 `ExceptionSkillCoolTimeWidgetStaticStatusManager`.
 
-Its loader, `Load_SetCoolTimeWidget` (VA `0x140a21df0`), fixes the widths
-and the order:
+Its loader, `Load_SetCoolTimeWidget`, fixes the widths and the order:
 
 - `SkillNoFrom`, `SkillNoTo` and `SkillLearnCheckNo` are read as int64 and
   each stored as the u16 skill number above a u16 level `1`, the skill key.

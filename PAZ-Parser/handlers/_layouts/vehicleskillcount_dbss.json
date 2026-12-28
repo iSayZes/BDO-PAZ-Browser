@@ -1,0 +1,5 @@
+{"clients": [[1261, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u8", "count", 0, "Highest `vehicleskill.dbss` `key` + 1; `107` on client 3474"]]}
+]}
+]}

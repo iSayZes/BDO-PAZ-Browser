@@ -1,0 +1,8 @@
+{"clients": [[1659, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "rental_percent_count", 0, "Number of `rental_percents`"], ["+0x08", "Rental Percent[rental_percent_count]", "rental_percents", 0, "See Rental Percent; rising `day` order"], ["rental_percents+0x00", "u32", "return_percent_count", 0, "Number of `return_percents`"], ["rental_percents+0x04", "Return Percent[return_percent_count]", "return_percents", 0, "See Return Percent; rising `day` order"], ["return_percents+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the lists end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Rental Percent", "size": [false, 6, null], "fields": [["+0x00", "u16", "day", 0, "Rental length in days the step starts at"], ["+0x02", "u32", "discount_percent", 0, "Discount, 1,000,000 = 100%"]]},
+{"name": "Return Percent", "size": [false, 6, null], "fields": [["+0x00", "u16", "day", 0, "Rental length in days the step starts at"], ["+0x02", "u32", "return_percent", 0, "Return rate, 1,000,000 = 100%"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

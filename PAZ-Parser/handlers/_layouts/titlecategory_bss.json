@@ -1,0 +1,7 @@
+{"clients": [[1230, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "category_count", 0, "Number of category lists; observed `4`"], ["+0x08", "Category List[category_count]", "lists", 0, "See Category List"], ["lists+0x00", "String Table", "string_table", 0, "The 12-byte trailer starts here; see String Table"], ["string_table+0x00", "u32", "end_of_entries", 0, "Byte offset right after the last list; `file_size - 12`"], ["string_table+0x04", "u32", "zero", 0, "Observed `0`"]]},
+{"name": "Category List", "size": [true, 4, null], "fields": [["+0x00", "u32", "title_count", 0, "Number of title IDs in this category"], ["+0x04", "u32[title_count]", "title_ids", 0, "`title.dbss` title IDs"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Observed `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

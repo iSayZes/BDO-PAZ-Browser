@@ -624,7 +624,7 @@ values directly.
 
 ## Field Names
 
-The server code of the version 1784 server code loads this table into
+The decompiled version 1784 server code loads this table into
 `EnchantFailCountExpStaticStatusManager` and logs "Insert Fail Stack(%#) ,
 NeedExp(%#)". The `FairyFeed_Range` sheet of the same server's
 `DataSheets.bexcel` has the columns `Stack` and `StackExp`: the client 1784

@@ -1,0 +1,13 @@
+{"clients": [[435, 1], [485, 2], [805, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of nodes"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 20, null], "fields": [["+0x00", "u32", "waypoint_key", 0, "Node key"], ["+0x04", "u64", "event_count", 0, "`6` on every row (client 1784)"], ["+0x0C", "u32[event_count]", "event_keys", 0, "[`workertradeevent.bss`](workertradeevent_bss.md) keys"], ["event_keys+0x00", "u32", "unknown_event_keys_00", 0, "`0` on every row (client 1784)"], ["event_keys+0x04", "u32", "waypoint_key_dup", 0, "Equals `waypoint_key`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 16, null], "fields": [["+0x00", "u32", "waypoint_key", 0, ""], ["+0x04", "u32", "event_count", 0, "`6` on every row (client 478)"], ["+0x08", "u32[event_count]", "event_keys", 0, ""], ["event_keys+0x00", "u32", "unknown_event_keys_00", 0, "`0` on every row (client 478)"], ["event_keys+0x04", "u32", "waypoint_key_dup", 0, ""]]}
+]}
+]}

@@ -1,0 +1,10 @@
+{"clients": [[2421, 1], [3144, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of destinations; `ToClient_GetMagnusEasyTeleportInfoCount()`"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 32, null], "fields": [["+0x00", "u16", "waypoint_key", 0, "Node key (LOC type 29 name) near the destination"], ["+0x02", "f32", "x", 0, "World X of the destination"], ["+0x06", "f32", "y", 0, "World Y (height)"], ["+0x0A", "f32", "z", 0, "World Z"], ["+0x0E", "u32", "name_ref", 1, "String-table index of the GAME sheet key of the button text; `getName()`"], ["+0x12", "u32", "mental_card_key", 0, "`getMentalCardKeyRaw()`, the knowledge (LOC type 34) whose card shows the button"], ["+0x16", "u64", "unknown_16", 0, "`1` on every row of client 3482"], ["+0x1E", "u16", "region_key", 0, "`regioninfo.bss` region key (LOC type 17); see Field Names"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; one per row"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 GAME sheet keys (`LUA_WORLDMAP_TERRITORYSTRING_0`), in row order"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 28, null], "fields": [["+0x00", "u16", "waypoint_key", 0, "Node key near the destination"], ["+0x02", "f32", "x", 0, "World X of the destination"], ["+0x06", "f32", "y", 0, "World Y (height)"], ["+0x0A", "f32", "z", 0, "World Z"], ["+0x0E", "u32", "name_ref", 1, "String-table index of the GAME sheet key of the button text"], ["+0x12", "u64", "unknown_16", 0, "`1` on every row; no `mental_card_key` before it"], ["+0x1A", "u16", "region_key", 0, "`regioninfo.bss` region key"]]}
+]}
+]}

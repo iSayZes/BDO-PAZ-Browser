@@ -22,7 +22,7 @@ _F32 = struct.Struct("<f")
 
 FORMAT_VERSION = 1
 _VERSION_SIZE = 4
-# A sized block larger than this means the layout is wrong; the largest in client
+# A sized block larger than this means the layout is wrong. The largest in client
 # 1784 and 3483 files is an element's 0x158-byte parameter block.
 _MAX_BLOCK = 0x10000
 

@@ -12,12 +12,10 @@ from dataclasses import dataclass
 
 from .element_fields import action_data_fields, element_link_fields, element_parameter_fields
 from .events import skip_condition_set
-from .layouts import ChartLayout
+from .layouts import ChartLayout, ItemList
 from .reader import ChartReader
 
 _STRINGS_AFTER_ANIMATION = 11
-# The item lists of a Layout 3 to 6 Element, in file order; their sizes are the layout's.
-_ITEM_LISTS = ("unknown_first_items", "unknown_items", "unknown_third_items")
 _PACKAGE_TAIL = 60
 _PACKAGE_NAMES = 10
 
@@ -35,6 +33,13 @@ def _rows(reader: ChartReader, fmt: str) -> list[list[int]]:
     return [[readers[kind]() for kind in fmt] for _ in range(reader.count())]
 
 
+def _rows_a(reader: ChartReader, layout: ChartLayout) -> list[list[int | None]]:
+    """The Action Rows A. Their u32 is None on the layouts without one."""
+    if layout.action_row_a_u32:
+        return [[*row] for row in _rows(reader, "HHI")]
+    return [[*row, None] for row in _rows(reader, "HH")]
+
+
 def _values(reader: ChartReader, kind: str) -> list[int]:
     """A u64 count, then that many values of one `struct` kind (`H`, `I` or `i`)."""
     count = reader.count()
@@ -50,9 +55,23 @@ def _element_record(reader: ChartReader, layout: ChartLayout) -> dict:
     return record
 
 
-def _items(reader: ChartReader, size: int) -> list[str]:
-    """A u32 count, then that many items of `size` bytes, as hex."""
-    return [reader.raw(size).hex() for _ in range(reader.short_count())]
+def _items(reader: ChartReader, layout: ChartLayout, items: ItemList) -> list[dict]:
+    """A count, then that many items of the list."""
+    count = reader.short_count() if layout.has_wide_item_counts else reader.u16()
+    rows = [items.item.unpack(reader.raw(items.item.size)) for _ in range(count)]
+    return [{items.value_field: value, "start_frame": start, "end_frame": end} for value, start, end in rows]
+
+
+def _element_values_34(reader: ChartReader, layout: ChartLayout) -> dict:
+    """The u32 and the strings between an Element's names and its records.
+
+    A layout with one string has it at `0x34`, one with two has them at `0x38`.
+    """
+    value = reader.u32() if layout.element_u32_34 else None
+    strings = [reader.string() for _ in range(layout.element_string_count)]
+    if len(strings) == 1:
+        return {"unknown_34": strings[0]}
+    return {"unknown_34": value, "unknown_str_refs_38": strings or None}
 
 
 def read_element(reader: ChartReader, layout: ChartLayout) -> dict:
@@ -61,15 +80,14 @@ def read_element(reader: ChartReader, layout: ChartLayout) -> dict:
         "animation": reader.string(),
         "unknown_str_refs_08": [reader.string() for _ in range(_STRINGS_AFTER_ANIMATION)],
     }
-    if layout.element_strings_38:
-        element["unknown_34"] = reader.u32()
-        element["unknown_str_refs_38"] = [reader.string(), reader.string()]
-    else:
-        element["unknown_34"] = reader.string()
+    element.update(_element_values_34(reader, layout))
     element["records"] = [_element_record(reader, layout) for _ in range(reader.count())]
-    for name, size in zip(_ITEM_LISTS, layout.element_item_sizes):
-        element[name] = _items(reader, size)
+    for items in layout.element_items:
+        element[items.field] = _items(reader, layout, items)
+    start = reader.pos
     parameters = reader.block()
+    if layout.is_parameter_shape_fixed and not any(table.fits(parameters) for table in layout.parameters):
+        raise ValueError(f"{len(parameters)}-byte element parameters at 0x{start:X} have no shape of the layout")
     element["unknown_parameters"] = parameters.hex()
     element.update(element_parameter_fields(parameters, layout.parameters))
     return element
@@ -80,7 +98,7 @@ def _read_action(reader: ChartReader, layout: ChartLayout) -> dict:
     action["transition_indexes"] = _values(reader, "i")
     action["unknown_second_values"] = _values(reader, "I")
     action["unknown_third_values"] = _values(reader, "H")
-    action["unknown_fourth_rows"] = _rows(reader, "HHI")
+    action["unknown_fourth_rows"] = _rows_a(reader, layout)
     action["unknown_fifth_rows"] = _rows(reader, "HH")
     action["unknown_sixth_rows"] = _rows(reader, "iHHIIHHH")
     action["unknown_sixth_rows_00"] = reader.u32()

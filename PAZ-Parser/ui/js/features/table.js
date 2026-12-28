@@ -4,10 +4,11 @@ import { t } from "../core/i18n.js";
 
 export const tableMethods = {
   // What a parsed page needs once it is in the preview: sortable headers,
-  // icons, and the .ai behavior filter (preview-views.js).
+  // icons, pinned columns (table-pins.js), and the .ai behavior filter (preview-views.js).
   _initParsedTable(container) {
     this._initTableSort(container);
     this._initTableIcons(container);
+    this._initTablePins(container);
     this._applyAiFilter(container);
   },
 

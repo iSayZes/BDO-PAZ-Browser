@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `3,052` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [false, 26, null], "fields": [["+0x00", "u32", "item_key", 0, "Item, packed as `enchant_level << 24 \\| item_id`; unique per row, the index key"], ["+0x04", "u32", "item_key_dup", 0, "Equal to `item_key` in every row; the index's `data_offset` points here"], ["+0x08", "u8[2]", "life_action_types", 0, "Life skill per slot, see [Life Skills](lifeexp_dbss.md#life-skills); `15` (`Type_Count`) is an empty slot"], ["+0x0A", "i64[2]", "experiences", 0, "EXP per slot; `0` in every slot (clients 1784 and 3474)"]]},
+{"name": "`lifeactionexperienceoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `lifeactionexperience.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "Row key"], ["+0x04", "u32", "data_offset", 0, "Row start + 4, at `item_key_dup`"], ["+0x08", "u32", "data_size", 0, "Row size - 4: `22`"]]}
+]}
+]}

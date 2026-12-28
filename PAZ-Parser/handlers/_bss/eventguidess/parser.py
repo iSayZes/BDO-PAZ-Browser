@@ -8,14 +8,18 @@
          | u32 reward_count | u32[reward_count] rewards
 
 No PABR magic and no string table. `start_time` and `end_time` are UTC Unix
-seconds; `rewards` are item keys. Layout 1 in
+seconds; `rewards` are item keys. Layout 1 (client 3002) has no
+`function_desc_kr`, which is None there. Layouts in
 docs/file-formats/bss/eventguidess_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
+from functools import partial
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.counted_rows import read_counted_records
 from _common.record_reader import RecordReader
 
@@ -28,7 +32,25 @@ _TAIL = struct.Struct("<BII")
 _REWARD_SIZE = 4
 
 
-def _read_row(reader: RecordReader) -> dict:
+@dataclass(frozen=True)
+class EventLayout:
+    """One documented row. `number` is its Layout N in the doc."""
+
+    number: int
+    has_function_desc: bool
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...]
+
+
+# Newest first.
+LAYOUTS = (
+    EventLayout(2, True, (ClientRange(3012),)),
+    EventLayout(1, False, (ClientRange(3002, 3002),)),
+)
+
+
+def _read_row(reader: RecordReader, layout: EventLayout) -> dict:
     main_title_kr = reader.text(wide=True)
     main_desc_kr = reader.text(wide=True)
     sub_desc_kr = reader.text(wide=True)
@@ -39,7 +61,7 @@ def _read_row(reader: RecordReader) -> dict:
     web_keyword = reader.text(wide=False)
     web_hash_id = reader.text(wide=False)
     function = reader.text(wide=False)
-    function_desc_kr = reader.text(wide=True)
+    function_desc_kr = reader.text(wide=True) if layout.has_function_desc else None
     tag, event_key, reward_count = reader.unpack(_TAIL)
     if reward_count * _REWARD_SIZE > reader.remaining():
         raise ValueError(f"{FILE_NAME} event {event_key} reward count {reward_count:,} runs past the file")
@@ -64,5 +86,10 @@ def _read_row(reader: RecordReader) -> dict:
 
 
 def parse_eventguidess_records(data: bytes) -> list[dict]:
-    """Every event in file order. Raises ValueError when a row runs past the file or the rows end early."""
-    return read_counted_records(data, _read_row, FILE_NAME)
+    """Every event in file order, read with the first layout, in client order, that fits.
+
+    Raises ValueError when under every layout a row runs past the file or the rows end early.
+    """
+    return parse_with_layouts(
+        LAYOUTS, FILE_NAME, lambda layout: read_counted_records(data, partial(_read_row, layout=layout), FILE_NAME)
+    )

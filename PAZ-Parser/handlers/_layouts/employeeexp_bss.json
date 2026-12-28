@@ -1,0 +1,14 @@
+{"clients": [[1239, 1], [1340, 2], [2743, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; 230 on client 3458 (23 sailors x 10 levels)"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "u32", "unknown_after_rows", 0, "Always `0`; read as an empty counted table, like the `exploration.bss` footer"], ["rows+0x04", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of the string table; equals the end of `unknown_after_rows`"], ["string_table+0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "Row", "size": [false, 89, null], "fields": [["+0x00", "u8", "category", 0, "`0` (Sailor) on every row of every client, as in `employeestaticstatus.bss`"], ["+0x01", "u16", "level", 0, "1 to 10"], ["+0x03", "u16", "employee_key", 0, "Sailor key, 1 to 23; together with `level` unique per row"], ["+0x05", "i64", "exp_to_next_level", 0, "EXP from this level to the next; `1000` on level 10, see Notes. The highest value is `631800` on every client"], ["+0x0D", "u32[19]", "growth_ref", 1, "String table index per employee ability (slot = ability index 0 to 18); `0` is the empty string, the ability does not grow"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "41 on client 3458"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "230 on client 1784"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of the string table; equals the end of `rows`"], ["string_table+0x04", "u32", "zero", 0, ""]]},
+{"name": "Row", "size": [false, 81, null], "fields": [["+0x00", "u8", "category", 0, ""], ["+0x01", "u16", "level", 0, ""], ["+0x03", "u16", "employee_key", 0, ""], ["+0x05", "i64", "exp_to_next_level", 0, ""], ["+0x0D", "u32[17]", "growth_ref", 0, "Slots 0 to 16"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 73, null], "fields": [["+0x00", "u8", "category", 0, ""], ["+0x01", "u16", "level", 0, ""], ["+0x03", "u16", "employee_key", 0, ""], ["+0x05", "i64", "exp_to_next_level", 0, ""], ["+0x0D", "u32[15]", "growth_ref", 0, "Slots 0 to 14"]]}
+]}
+]}

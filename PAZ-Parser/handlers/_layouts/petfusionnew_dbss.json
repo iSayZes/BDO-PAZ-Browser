@@ -1,0 +1,11 @@
+{"clients": [[1261, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Row[..end]", "rows", 0, "See Row; no count, the rows fill the file"]]},
+{"name": "Row", "size": [false, 17, null], "fields": [["+0x00", "u8", "tier", 0, "Row key: the main pet's tier, from 0"], ["+0x01", "u8", "select_tier_0", 0, "Tier of the new pet on a success, from 0"], ["+0x02", "bytes[3]", "padding_02", 0, "Alignment bytes of the `select_tier_0` entry, see Notes"], ["+0x05", "u32", "select_rate_0", 0, "Base chance of `select_tier_0`: `100` (0.01%) for main tiers 0 to 2, `1000000` for tier 3 (client 3474)"], ["+0x09", "u8", "select_tier_1", 0, "Tier of the new pet otherwise, from 0; `0` with `select_rate_1` `0` on tier 3"], ["+0x0A", "bytes[3]", "padding_0a", 0, "Alignment bytes of the `select_tier_1` entry, see Notes"], ["+0x0D", "u32", "select_rate_1", 0, "`1000000` on main tiers 0 to 2, `0` on tier 3 (client 3474)"]]},
+{"name": "`petfusionnewoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows in `petfusionnew.dbss`"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "tier", 0, "Key of the row it points at"], ["+0x01", "u32", "offset", 0, "Absolute byte offset of the row in `petfusionnew.dbss`, at its `tier`"], ["+0x05", "u32", "size", 0, "The whole row: always `17`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, ""]]}
+]}
+]}

@@ -89,8 +89,12 @@ _MUSIC_OPTION = replace(
 )
 
 
-# plundergamestaticstatus_bss.md: one u64, 0 on every client, in a bare file up to client 794.
-_PLUNDER_GAME = ValueTable("plundergamestaticstatus.bss", unknown_fields((0x04, "Q")), clients=(ClientRange(805, 2468),))
+# plundergamestaticstatus_bss.md: the silver price of taking a dislike vote back, 0 on every client, in a bare file up to client 794.
+_PLUNDER_GAME = ValueTable(
+    "plundergamestaticstatus.bss",
+    (ValueField("decreased_dislike_price", "q", "decreasedDislikePrice"),),
+    clients=(ClientRange(805, 2468),),
+)
 
 
 # interaction_bss.md: Layout 1 is Layout 2 without the PABR frame.
@@ -121,6 +125,9 @@ _INTERACTION = replace(
         replace(_INTERACTION_PABR.older_layouts[0], framing=Framing.BARE, clients=(ClientRange(517, 794),)),
     ),
 )
+
+# The meaning of the values is open, so a layout names them by offset.
+_SOLARE_ETC_FIELDS = unknown_fields((0x00, "f"), (0x04, "f"), (0x08, "f"), (0x0C, "f"), (0x10, "f"))
 
 
 VALUE_TABLES: tuple[ValueTable, ...] = (
@@ -230,8 +237,17 @@ VALUE_TABLES: tuple[ValueTable, ...] = (
     ),
     ValueTable(
         "solareetcoptionstaticstatus.bss",
-        unknown_fields((0x00, "f"), (0x04, "f"), (0x08, "f"), (0x0C, "f"), (0x10, "f")),
+        _SOLARE_ETC_FIELDS,
         framing=Framing.BARE,
+        clients=(ClientRange(3086),),
+        older_layouts=(
+            ValueTable(
+                "solareetcoptionstaticstatus.bss",
+                _SOLARE_ETC_FIELDS[:3],
+                framing=Framing.BARE,
+                clients=(ClientRange(2900, 3062),),
+            ),
+        ),
     ),
     with_narrow_keys(ValueTable("timeattackranking.bss", (CHARACTER_KEY,), RowCount.COUNTED), 1220),
     ValueTable(

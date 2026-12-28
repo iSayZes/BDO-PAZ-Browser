@@ -136,7 +136,7 @@ def _contents_record(
         ROW_REF_FIELD: row_ref(CONTENTS_SECTION, key),
         "key": key,
         "name": row["function"],
-        "details": _PARAM_SEPARATOR.join(row[field] for field in _PARAM_FIELDS),
+        "details": _PARAM_SEPARATOR.join(row[field] for field in _PARAM_FIELDS if row[field] is not None),
         "period_start": None,
         "period_end": None,
         "character_keys": character_keys,

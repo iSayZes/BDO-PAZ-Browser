@@ -9,7 +9,7 @@ tables with their times and a few fields whose meaning is open.
 
 - Layout 4 (1790 to 3537): u16 keys, a 75-byte row.
 - Layout 3 (1529 to 1784): the f32 `wave_scale` where Layout 4 holds
-  `unknown_2a`, `unknown_2e` and `unknown_32`, a 59-byte row.
+  `effect_spawn_percent`, `wind_x` and `unknown_32`, a 59-byte row.
 - Layout 2 (1346 to 1524): no `inter_weather_color_table` and `inter_time`,
   a 53-byte row.
 - Layout 1 (1261 to 1341): no leading `key` either, a 51-byte row.
@@ -72,7 +72,7 @@ class RowLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-_FIELDS_FROM_1790 = (*_HEAD_FIELDS, "unknown_2a", "unknown_2e", "unknown_32", *_TAIL_FIELDS)
+_FIELDS_FROM_1790 = (*_HEAD_FIELDS, "effect_spawn_percent", "wind_x", "unknown_32", *_TAIL_FIELDS)
 
 # Newest first.
 LAYOUTS = (
@@ -99,7 +99,7 @@ LAYOUTS = (
 )
 assert [layout.row.size for layout in LAYOUTS] == [79, 75, 59, 53, 51]
 # Every field of any layout, so each record has the same keys.
-_FIELDS = (*_HEAD_FIELDS, "wave_scale", "unknown_2a", "unknown_2e", "unknown_32", *_TAIL_FIELDS)
+_FIELDS = (*_HEAD_FIELDS, "wave_scale", "effect_spawn_percent", "wind_x", "unknown_32", *_TAIL_FIELDS)
 
 
 def parse_weatheractor_records(data: bytes) -> list[dict]:

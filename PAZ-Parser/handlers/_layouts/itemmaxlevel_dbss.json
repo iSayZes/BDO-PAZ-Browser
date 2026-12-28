@@ -1,0 +1,8 @@
+{"clients": [[1096, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; `30,201` on client 3464"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "u32", "string_count", 0, "`0`: the empty PABR string table"], ["rows+0x04", "u32", "table_start", 0, "End of the rows (`8 + 5 * count`)"], ["rows+0x08", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 5, null], "fields": [["+0x00", "u32", "item_id", 0, "Unique; the rows are not in ID order"], ["+0x04", "u8", "max_enchant_level", 0, "Highest enhancement level; `0` to `25`"]]},
+{"name": "`itemmaxleveloffset.dbss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Equals the `itemmaxlevel.dbss` count"], ["+0x08", "Index Row[count]", "rows", 0, "See Index Row"], ["rows+0x00", "u32", "string_count", 0, "`0`: the empty PABR string table"], ["rows+0x04", "u32", "table_start", 0, "End of the rows (`8 + 12 * count`)"], ["rows+0x08", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_id", 0, "Row key"], ["+0x04", "u32", "offset", 0, "Start of the item's row in `itemmaxlevel.dbss`, at its `item_id`"], ["+0x08", "u32", "size", 0, "Always `0`"]]}
+]}
+]}

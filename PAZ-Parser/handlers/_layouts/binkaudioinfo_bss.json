@@ -1,0 +1,7 @@
+{"clients": [[2073, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of movies"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 15, null], "fields": [["+0x00", "u32", "movie_name", 1, "Index into `strings`: the movie (`Goyen` for `ui_movie/pc/cutscene/abyssstory/goyen/goyen.bk2`)"], ["+0x04", "u32", "audio_name", 1, "Index into `strings`: the Wwise event and bank name (`Bink_Goyen`)"], ["+0x08", "u32", "audio_name_dup", 0, "Equals `audio_name` on every row"], ["+0x0C", "u8", "unknown_0c", 0, "`1` on every row of clients 2107 and 3482"], ["+0x0D", "u8", "unknown_0d", 0, "`1` on every row of clients 2107 and 3482"], ["+0x0E", "u8", "unknown_0e", 0, "`1` on every row of clients 2107 and 3482"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Movie and audio names, UTF-8, in row order: movie, then audio name"]]}
+]}
+]}

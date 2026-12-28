@@ -1,0 +1,8 @@
+{"clients": [[1914, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "Empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "file_name_hash", 0, "ASCII key hash (lookup3, seed `0xC5EDE`) of the sequence or cutscene file name without `.pas`; see File Names"], ["+0x04", "u32", "class_count", 0, "Number of `classes`"], ["+0x08", "Class Skills[class_count]", "classes", 0, "See Class Skills"]]},
+{"name": "Class Skills", "size": [true, 9, null], "fields": [["+0x00", "u8", "class_type", 0, "Class type (`0` Warrior, LOC type 21); once per row"], ["+0x01", "u64", "skill_count", 0, "Number of `skill_nos`"], ["+0x09", "u16[skill_count]", "skill_nos", 0, "Skill numbers (LOC type 10, `skill.dbss` `skill_no`), in no order"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

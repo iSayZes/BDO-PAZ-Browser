@@ -1,0 +1,11 @@
+{"clients": [[1261, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records (observed: 203 before 2026-09-27, 282 after)"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "`species * 0x100 + variant`"], ["+0x04", "u32", "key_dup", 0, "Copy of `key`. The offset row points here"], ["+0x08", "u32", "grade", 0, "Pet grade for this (species, variant): 1 Classic, 2 Rare, 3 Premium, 4 Event, 5 Special, see In-Game Checks"]]},
+{"name": "`petgradeoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Must equal `petgrade.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "`species * 0x100 + variant`"], ["+0x04", "u32", "data_offset", 0, "Absolute byte offset in `petgrade.dbss` past the 4-byte key prefix"], ["+0x08", "u32", "data_size", 0, "Always 8 (= record size minus the 4-byte key prefix)"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [false, 8, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "u32", "grade", 0, ""]]}
+]}
+]}

@@ -1,0 +1,19 @@
+{"clients": [[1304, 1], [1311, 2], [1318, 3], [1333, 4], [1348, 5]], "layouts": [
+{"number": 5, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "solo_count", 0, "Number of `solo_levels`: `3`"], ["+0x08", "Level[solo_count]", "solo_levels", 0, "See Level"], ["solo_levels+0x00", "u32", "duo_count", 0, "Number of `duo_levels`: `3`"], ["solo_levels+0x04", "Level[duo_count]", "duo_levels", 0, "The `AddRankPointRateDuo`, `EnterRatioDuo` and `MinUserCountDuo` columns"], ["duo_levels+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `duo_levels` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Level", "size": [false, 13, null], "fields": [["+0x00", "u8", "session_level", 0, "`SessionLevel`: `1` to `3`"], ["+0x01", "u32", "add_rank_point_rate", 0, "`AddRankPointRate`: `0`, `100000` and `200000`, `1,000,000` = 100%"], ["+0x05", "u32", "enter_ratio", 0, "`EnterRatio`: `4`, `4` and `2`"], ["+0x09", "u32", "min_user_count", 0, "`MinUserCount`: `0`, `300` and `500`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "solo_count", 0, "Number of `solo_levels`: `3`"], ["+0x08", "Level[solo_count]", "solo_levels", 0, "See Level"], ["solo_levels+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `solo_levels` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Level", "size": [false, 12, null], "fields": [["+0x00", "u32", "session_level", 0, "`1` to `3`"], ["+0x04", "u32", "add_rank_point_rate", 0, "`0`, `100000` and `200000`"], ["+0x08", "u32", "enter_rate", 0, "`EnterRate`: `400000`, `300000` and `300000`, `1,000,000` = 100%"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Level", "size": [true, 12, null], "fields": [["+0x00", "u32", "session_level", 0, "`1` to `3`"], ["+0x04", "u32", "add_rank_point_rate", 0, "`0`, `100000` and `200000`"], ["+0x08", "u32", "rate_count", 0, "`7` on every row"], ["+0x0C", "u32[rate_count]", "unknown_rates", 0, "See Open Questions"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Level", "size": [false, 8, null], "fields": [["+0x00", "u32", "session_level", 0, "`1` to `3`"], ["+0x04", "u32", "add_rank_point_rate", 0, "`0`, `100000` and `200000`"]]}
+]}
+]}

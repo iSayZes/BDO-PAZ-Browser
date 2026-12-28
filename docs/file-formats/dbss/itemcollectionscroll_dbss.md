@@ -572,7 +572,7 @@ match the file on 2 of 2 keys on clients 1784 and 3474, and the values place
 each column: only `CoutRate` holds `500000` and only `CostPercent` holds
 `2000000`. The 1784 and 3474 files are byte for byte the same.
 
-The version 1784 server code loads the sheet in
+The decompiled version 1784 server code loads the sheet in
 `GameCommonParameterLoaderFromExcel::loadMain(loadItemCollectionScroll)` into
 `ItemCollectionScrollBuffManager`. The loader reads `Index`, `CoutRate`,
 `DropRate` and `CostPercent` as ints, stores them as `Index`, `DropRate`,

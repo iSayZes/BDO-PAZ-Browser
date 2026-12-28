@@ -1,0 +1,5 @@
+{"clients": [[1239, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32[..end_of_data]", "max_level", 0, "One per fitness type; value N is the max level of type N; runs up to `end_of_data`"], ["EOF-0x0C", "u32", "string_count", 0, "`0`: the empty PABR string table"], ["EOF-0x08", "u32", "end_of_data", 0, "`16`; byte offset right after the last `max_level`"], ["EOF-0x04", "u32", "zero", 0, "`0`"]]}
+]}
+]}

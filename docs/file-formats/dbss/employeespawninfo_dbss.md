@@ -636,7 +636,9 @@ the time until a sailor spawns again is not in the client. By its name, the
 `3600` is the time after which a spawned sailor disappears. Earlier versions of
 this doc called it `respawn_time_s`.
 
-`text_no` has no column. The name comes from
+`text_no` has no column. It is the row of the two lines in the language file,
+text type 70 (game code of client 1784). The client shows the accept or the
+refuse line by whether the hire worked. The name comes from
 [`specialemployeeinfostaticstatus.dbss`](specialemployeeinfostaticstatus_dbss.md),
 whose rows end with the same two lines and the same u32, a row number in the
 language files there. Both files got the u32 with client 1280.

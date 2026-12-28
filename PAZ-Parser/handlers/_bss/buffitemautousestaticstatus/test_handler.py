@@ -24,6 +24,8 @@ from .parser import FILE_NAME, KEY_FIELD, parse_buffitemautouse_records
 
 _U32 = struct.Struct("<I")
 _ROW = struct.Struct("<IIB")
+_ROW_LAYOUT_2 = struct.Struct("<II")
+_ROW_LAYOUT_1 = struct.Struct("<IB")
 # autousebuffitemcategoryinfo.bss rows are (u32 category key, u32 name index).
 _CATEGORY_FILE = "autousebuffitemcategoryinfo.bss"
 _CATEGORY_ROW_SIZE = 8
@@ -75,9 +77,15 @@ def _pabr(rows: bytes, count: int) -> bytes:
     return b"PABR" + body + _U32.pack(0) + _U32.pack(table_start) + _U32.pack(0)
 
 
-def test_a_row_reads_category_item_and_byte() -> None:
-    records = parse_buffitemautouse_records(_pabr(_ROW.pack(2, 1399, 15), 1))
-    assert records == [{"category_key": 2, KEY_FIELD: 1399, "unknown_08": 15}]
+@pytest.mark.parametrize(
+    ("row", "unknown_08"),
+    [(_ROW.pack(2, 1399, 15), 15), (_ROW_LAYOUT_2.pack(2, 1399), None), (_ROW_LAYOUT_1.pack(1399, 1), None)],
+    ids=["layout 3", "layout 2", "layout 1"],
+)
+def test_each_layout_reads_its_rows(row: bytes, unknown_08: int | None) -> None:
+    """Up to client 2575 rows have no `unknown_08`, and client 1945 counts the categories from 0."""
+    records = parse_buffitemautouse_records(_pabr(row * 2, 2))
+    assert records == [{"category_key": 2, KEY_FIELD: 1399, "unknown_08": unknown_08}] * 2
 
 
 def test_rows_that_stop_short_of_the_string_table_raise() -> None:

@@ -29,6 +29,8 @@ _NODE_WAR_GRID = "worldmapsiegeregionforconquest.bss"
 _WEEK_DAYS = ("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
 # CppEnums.VillageSiegeType: Sunday 0 to Saturday 6, then _Count.
 _DAY_COUNT = 7
+# Where a territory option row's start_days values begin, one u32 each.
+_DAYS_AT, _DAY_SIZE = 0x82, 4
 # territoryinfo.bss keys past the LOC names, for the cell text checks.
 _UNNAMED_TERRITORY = 9999
 # A client of territory option Layout 2, whose layout the parser tries first.
@@ -223,3 +225,16 @@ def test_the_territory_option_shows_the_named_limits() -> None:
     html = handler.render_records_page([record], 0, 1)
     assert "AP Limit" in html and "Stamina Limit" in html and "Territory 1 Icon X" in html
     assert "Node War Tier" in html and MINOR_SIEGE_TIER_NAMES[record["minor_siege_tier"]] in html
+
+
+def test_a_layout_1_territory_option_row_ends_after_the_days() -> None:
+    """The live rows cut one byte after start_days (clients 2709 to 3293)."""
+    rows = parse_value_rows(load_binary_fixture(_TERRITORY_OPTION), _TABLES[_TERRITORY_OPTION])
+    cut_rows = [bytes.fromhex(raw)[: _DAYS_AT + _DAY_SIZE * len(record["start_days"]) + 1] for record, raw in rows]
+    data = _pabr(struct.pack("<I", len(rows)) + b"".join(cut_rows))
+
+    records = parse_value_table(data, _TABLES[_TERRITORY_OPTION])
+
+    names = list(rows[0][0])
+    kept = names[: names.index("unknown_start_days_00") + 1]
+    assert records == [{name: record[name] for name in kept} for record, _ in rows]

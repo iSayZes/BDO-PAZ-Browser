@@ -16,7 +16,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import BOOTY_LIST, REWARD_LISTS, ROW_ITEM_FIELDS, parse_major_siege_rewards
+from .parser import BOOTY_LIST, REWARD_LISTS, ROW_ITEM_FIELDS, parse_major_siege_rewards, parse_reward_records
 
 
 _U32 = struct.Struct("<I")
@@ -143,6 +143,32 @@ def test_a_row_reads_its_lists_and_item_ids() -> None:
     assert row["unknown_plus_item_rewards_00"] == 7
     assert [row[name] for name in ROW_ITEM_FIELDS] == [11, 12, 13]
     assert parsed_booty == [{"territory_key": 0, "item_ids": [21, 22]}]
+
+
+@pytest.mark.parametrize(
+    ("tail", "expected"),
+    [((7, 11, 12, 13), (7, 11, 12, 13)), ((7,), (7, None, None, None)), ((), (None, None, None, None))],
+    ids=["layout 3", "layout 2", "layout 1"],
+)
+def test_the_older_layouts_read_one_item_per_list(tail: tuple[int, ...], expected: tuple) -> None:
+    """Up to client 3464 a list is one 12-byte item, and the oldest rows end earlier."""
+    items = b"".join(struct.pack("<IQ", 100 + index, index + 1) for index in range(len(REWARD_LISTS)))
+    row = struct.pack("<B", 5) + items + struct.pack(f"<{len(tail)}I", *tail)
+    booty = _U32.pack(1) + _BOOTY_HEAD.pack(0, 1) + _U32.pack(21)
+    data = _pabr(_U32.pack(2) + row * 2 + booty)
+
+    rows, parsed_booty = parse_major_siege_rewards(data)
+
+    assert len(rows) == 2
+    for parsed in rows:
+        assert [parsed[name] for name in REWARD_LISTS] == [
+            [{"item_id": 100 + index, "unknown_04": None, "count": index + 1}] for index in range(len(REWARD_LISTS))
+        ]
+        assert tuple(parsed[name] for name in ("unknown_plus_item_rewards_00", *ROW_ITEM_FIELDS)) == expected
+    assert parsed_booty == [{"territory_key": 0, "item_ids": [21]}]
+    # A layout without the three item IDs gives no records for them.
+    lists = {record["reward_list"] for record in parse_reward_records(data)}
+    assert lists == {*REWARD_LISTS, BOOTY_LIST, *(ROW_ITEM_FIELDS if len(tail) > 1 else ())}
 
 
 def test_a_booty_count_past_the_string_table_raises() -> None:

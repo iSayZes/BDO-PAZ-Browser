@@ -1,0 +1,6 @@
+{"clients": [[2444, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; 329 on client 3464"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 7, null], "fields": [["+0x00", "u32", "enhancement_type", 0, "`enhancement_type` of the item in `itemenchant.dbss`"], ["+0x04", "u8", "enchant_level", 0, "The item's current level; the attempt goes to the next level"], ["+0x05", "u16", "agris_count", 0, "Agris Essences needed for a guaranteed success; `0` means no gauge at that level"]]}
+]}
+]}

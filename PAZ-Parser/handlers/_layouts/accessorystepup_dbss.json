@@ -1,0 +1,8 @@
+{"clients": [[2434, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 306, null], "fields": [["+0x00", "u32", "item_key", 0, "The accessory, an item enchant key at level `0`"], ["+0x04", "u8", "group_no", 0, "Group of the choice, `1` or `2` on client 3474"], ["+0x05", "u8", "accessory_index", 0, "Choice number from `1`, the `accessoryIndex` of the getters; unique"], ["+0x06", "Step[5]", "steps", 0, "Step N (from 0) enhances the accessory to level N + 1, see Step"]]},
+{"name": "Step", "size": [false, 60, null], "fields": [["+0x00", "Material[5]", "materials", 0, "The materials of the step, see Material"]]},
+{"name": "Material", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "Material item, an item enchant key (`enchant_level << 24 \\| item_id`)"], ["+0x04", "u64", "need_count", 0, "How many the step needs"]]}
+]}
+]}

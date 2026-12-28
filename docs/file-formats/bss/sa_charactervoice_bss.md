@@ -540,7 +540,8 @@ All multi-byte values are little-endian.
 `class_type` is `ClassType` of the `SHA_CharacterVoice_Table` sheet of the
 version 1784 server datasheets, a sheet with no rows. Its other columns are
 `VoiceType1` to `VoiceType7`. The game code of client 1784 reads seven u32
-after the class type, a row of 29 bytes that no client ships.
+after the class type, a row of 29 bytes that no client ships. Each u32 is two
+u16.
 
 ## Notes
 
@@ -551,7 +552,9 @@ after the class type, a row of 29 bytes that no client ships.
 
 ### The Four Numbers
 
-The rows have 9 bytes and seven voice columns do not divide the 8 bytes after
-the class type, so the sheet does not name them. Read as u16 they are `30,
-30`, then a number that goes up with the class type and the same number minus
-`20`. Which voices they are is unknown.
+In the game code of client 1784 each voice column is a pair of u16 audio
+indexes, so the four numbers read as two of the seven voices (`30, 30` and `47,
+27`). No code of clients 1355 to 1358 confirms it. By the getters of client
+1784 the seven voices are for a kill, a finished mission, a win, the character
+selection, the start of a duel tournament round, a won round and, without a
+getter, the ascension of the trio mode.

@@ -1,0 +1,14 @@
+{"clients": [[1276, 1], [1280, 2], [1346, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records, `157` on client 1784, `0` on client 3561"], ["+0x04", "Skill Static Record[count]", "records", 0, "See Skill Static Record"]]},
+{"name": "Skill Static Record", "size": [true, 16, null], "fields": [["+0x00", "u32", "skill_key", 0, "`skill_no << 16 \\| skill_level`, level `1` on every record"], ["+0x04", "str16", "description_kr", 0, "Korean description with `<PAColor0x...>` tags"], ["description_kr+0x00", "u32", "text_no", 0, "Always `0`. The row of the texts (LOC type `65`) in the split language file `Head_LanguageData_*.dbss`, `0` for none"]]},
+{"name": "`instancedungeonskillstaticoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `instancedungeonskillstatic.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "skill_key", 0, "The record's `skill_key`"], ["+0x04", "u32", "offset", 0, "Start of the record's `description_kr` in the main file"], ["+0x08", "u32", "size", 0, "Length of the record from there"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Skill Static Record", "size": [true, 12, null], "fields": [["+0x00", "str16", "description_kr", 0, ""], ["description_kr+0x00", "u32", "text_no", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Skill Static Record", "size": [true, 8, null], "fields": [["+0x00", "str16", "description_kr", 0, ""]]}
+]}
+]}

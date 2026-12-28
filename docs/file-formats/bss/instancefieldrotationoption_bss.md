@@ -510,16 +510,16 @@ All multi-byte values are little-endian.
 
 ### File Layout
 
-| Offset | Type | Field | Notes |
-| ------ | ---- | ----- | ----- |
-| `+0x00` | char[4] | magic | `PABR` |
-| `+0x04` | u8 | reset_day | `4`, see [reset_day](#reset_day) |
-| `+0x05` | u16 | reset_hour | `0` |
-| `+0x07` | u16 | reset_minute | `0` |
-| `+0x09` | u32[15] | rotation | `1`, `2`, then `0` in the 13 unused slots |
-| `+0x45` | String Table | string_table | See String Table |
-| `string_table+0x00` | u32 | table_start | Offset of `string_count` |
-| `string_table+0x04` | u32 | zero | `0` |
+| Offset              | Type         | Field        | Notes                                                        |
+| ------------------- | ------------ | ------------ | ------------------------------------------------------------ |
+| `+0x00`             | char[4]      | magic        | `PABR`                                                       |
+| `+0x04`             | u8           | reset_day    | `4`, Thursday. Counts from `0` Sunday to `6` Saturday        |
+| `+0x05`             | u16          | reset_hour   | `0`                                                          |
+| `+0x07`             | u16          | reset_minute | `0`                                                          |
+| `+0x09`             | u32[15]      | rotation     | The content of each week, `1`, `2`, then `0` in the 13 unused slots. Starts over after the last one in use |
+| `+0x45`             | String Table | string_table | See String Table                                             |
+| `string_table+0x00` | u32          | table_start  | Offset of `string_count`                                     |
+| `string_table+0x04` | u32          | zero         | `0`                                                          |
 
 The values are those of clients 1743 to 2553, whose files are byte for byte
 the same.
@@ -553,7 +553,8 @@ Only client 1737 has it: 122 bytes follow the reset time.
 The names are columns of the `ContentRotationLocalizingOption` sheet of the
 version 1784 server datasheets, which has one row per service type and
 nation and names the rotation columns `1` to `15`. The file of client 1784
-equals ten of its 12 rows, the ones whose rotation is `1, 2`.
+equals ten of its 12 rows, the ones whose rotation is `1, 2`. The developer
+comments give the weekday numbers and say that the columns are weeks.
 
 ## Notes
 
@@ -565,14 +566,6 @@ equals ten of its 12 rows, the ones whose rotation is `1, 2`.
   this file with the layouts in `instancefield_tables.py`.
 
 ## Open Questions
-
-### reset_day
-
-Which weekday `4` is. `node_war_day` of [`regioninfo.bss`](regioninfo_bss.md)
-and `day_of_week` of
-[`edaniapvpdayoptionstaticstatus.bss`](edaniapvpdayoptionstaticstatus_bss.md)
-count from Sunday as `0`, which would make it Thursday 00:00. No source ties
-that count to this file.
 
 ### unknown_09
 

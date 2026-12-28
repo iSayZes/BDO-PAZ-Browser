@@ -1,0 +1,6 @@
+{"clients": [[2308, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 22, null], "fields": [["+0x00", "u8", "calamity_level", 0, "Row key, the stored Black Shrine level; `6` to `9` (Calamity 7 to 10)"], ["+0x01", "u8", "calamity_level_dup", 0, "Equals `calamity_level` on every row"], ["+0x02", "f32", "sun_blessing_ap", 0, "AP of the Blessing of the Sun; `1.0` on every row (client 3474)"], ["+0x06", "f32", "moon_blessing_dp", 0, "DP of the Blessing of the Moon; `1.0` on every row (client 3474)"], ["+0x0a", "u32", "earth_blessing_drop_rate", 0, "Item Drop Rate of the Blessing of the Earth; 1,000,000 = 100%, `200000` (+20%) on every row (client 3474)"], ["+0x0e", "u32", "buff_duration", 0, "Seconds the blessing lasts; `10800` (180 minutes) on every row (client 3474)"], ["+0x12", "u32", "unknown_12", 0, "`0` on every row (client 3474)"]]}
+]}
+]}

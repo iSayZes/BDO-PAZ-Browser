@@ -617,7 +617,7 @@ the drop-down index plus 1 for the first five entries and maps a pick past
 `__eBarterCategory_Ocean` to `__eBarterCategory_Count` when the old list of
 eight shows, so Ocean is `8`. The client 3474 masks confirm `5`, `6`, `7` and
 `10` by their items: bit 5 entries trade `[Level 4]` items for `[Level 5]`
-items, bit 6 entries trade trade items for other items (Tidal Black Stone,
+items, bit 6 entries exchange trade items for other items (Tidal Black Stone,
 Oquilla's Flower), bit 7 entries give Crow Coins (`10`), and bit 10 entries
 trade `[Level 6]` items for `[Level 7]` items. On client 1784 the same
 entries hold `5`, `6` and `7` as plain numbers.

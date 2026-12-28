@@ -539,11 +539,12 @@ All multi-byte values are little-endian.
 - The file is not in the archives of clients 1784, 2107 and 2519.
 - Layout 1 gives its three fields the names of the first three Layout 2
   fields by offset. Whether they hold the same options is not shown by the
-  data: all three changed from `200` between clients 3002 and 3251.
+  data: they are `1`, `3` and `20` on client 2900, `200` each on 3002 and
+  `60`, `115` and `400` on 3251.
 - The other `*etcoptionstaticstatus.bss` files (`edania`,
   `hardcorechannel`) start with the PABR magic; this file does not.
-- The handler for the option tables (`_bss/pabr_values/`) previews Layout 2
-  with the shared layout table in `_bss/pabr_values/tables.py`, framed
+- The handler for the option tables (`_bss/pabr_values/`) previews both
+  layouts with the shared layout table in `_bss/pabr_values/tables.py`, framed
   `Framing.BARE`, and raises on a file of any other size. With no confirmed
   field, the preview shows the raw value bytes.
 

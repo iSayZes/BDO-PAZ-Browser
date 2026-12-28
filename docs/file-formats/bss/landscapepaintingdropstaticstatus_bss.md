@@ -517,7 +517,7 @@ All multi-byte values are little-endian.
 
 ## Layout 3
 
-Client 3561 widened `character_key`, a character key, to a u32. Two zero bytes
+Client 3561 widened `character_key` to a u32. Two zero bytes
 now end the entry. The hex in an `unknown_<hex>` name is the offset in Layout 2.
 
 ### File Layout
@@ -636,8 +636,11 @@ An earlier version of this doc read each entry as one u32 and gave the keys as
 ### What `unknown_02` and `unknown_03` of a Character Hold
 
 `unknown_02` is `3` on every entry of clients 3251, 3537 and 3561.
-`unknown_03` went from `0` on client 3537 to `1` on client 3561, on every entry
-again. A value that never differs between entries names nothing.
+`unknown_03` is also the same on every entry of a file, but it changes with the
+client: `251` on client 3012, `0` on 3251 to 3381, `136` on 3387, `53` on 3396,
+`0` on 3402 to 3537 and `1` on 3561 (checked on 3012, 3251, 3373, 3381, 3387,
+3396, 3402, 3412, 3458, 3483, 3537 and 3561). That fits a padding byte the export
+does not set, but nothing in the file proves it.
 
 ### What `unknown_01` Is
 

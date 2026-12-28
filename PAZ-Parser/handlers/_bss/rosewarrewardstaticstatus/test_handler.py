@@ -110,6 +110,21 @@ def test_rows_read_four_lists_and_the_guild_flag() -> None:
     assert parsed["is_guild"] == 1
 
 
+def test_layout_1_reads_one_item_per_list() -> None:
+    """Up to client 3464 a row holds four item IDs, then their counts, and item 0 is an empty list."""
+    row = struct.pack("<4I4QB", 7, 8, 9, 0, 1, 2, 3, 0, 0)
+
+    (parsed,) = parse_reward_rows(_pabr(_U32.pack(1) + row))
+
+    assert [parsed[name] for name in REWARD_LISTS] == [
+        [{"item_id": 7, "unknown_04": None, "count": 1}],
+        [{"item_id": 8, "unknown_04": None, "count": 2}],
+        [{"item_id": 9, "unknown_04": None, "count": 3}],
+        [],
+    ]
+    assert parsed["is_guild"] == 0
+
+
 def test_a_reward_count_past_the_string_table_raises() -> None:
     row = struct.pack("<Q", 5) + bytes(16)
     with pytest.raises(ValueError, match="runs past the string table"):

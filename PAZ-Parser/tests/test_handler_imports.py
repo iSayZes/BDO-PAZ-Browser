@@ -78,4 +78,8 @@ def test_core_calls_only_the_listed_common_modules() -> None:
 def test_allowlists_name_real_modules() -> None:
     assert STDLIB_MODULES <= set(sys.stdlib_module_names)
     assert all((_PAZ_PARSER_DIR / f"{name}.py").is_file() for name in CORE_MODULES)
-    assert all((_HANDLERS_DIR / f"{name.replace('.', '/')}.py").is_file() for name in CORE_CALLED_COMMON)
+    assert all(_is_module(_HANDLERS_DIR / name.replace(".", "/")) for name in CORE_CALLED_COMMON)
+
+
+def _is_module(path: Path) -> bool:
+    return path.with_suffix(".py").is_file() or (path / "__init__.py").is_file()

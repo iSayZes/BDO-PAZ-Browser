@@ -1,0 +1,14 @@
+{"clients": [[435, 1], [805, 2], [2726, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; `403` on the 2026-09-27 client"], ["+0x08", "Production Group Row[count]", "rows", 0, "94-byte rows repeated `count` times"], ["rows+0x00", "String Table", "string_table", 0, "Counted string table, see [`npcsimply.bss` String Table](npcsimply_bss.md#string-table-variable-4-bytes--strings)"], ["string_table+0x00", "u32", "string_table_start", 0, "Equals `8 + count * 94` (`37,890`)"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Production Group Row", "size": [false, 94, null], "fields": [["+0x00", "u16", "production_key", 0, "Join from `plantzone.dbss` `production_key`; unique, observed `1`-`2044`"], ["+0x02", "u16", "production_key_dup", 0, "Equals `production_key` on all 403 rows"], ["+0x04", "u16", "last_exchange_slot", 0, "Index of the last filled `exchange_keys` slot, `0` on every row"], ["+0x06", "u32[21]", "exchange_keys", 0, "Item exchange keys, `itemexchangesource.bss` rows. Only the first slot is filled, the exchange key below, observed `40001`-`45019`, see Field Names"], ["+0x5A", "u32", "name_ref", 1, "String table index of the Korean group label; unaligned"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries, Korean labels"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Production Group Row", "size": [false, 52, null], "fields": [["+0x00", "u16", "production_key", 0, ""], ["+0x02", "u16", "production_key_dup", 0, ""], ["+0x04", "u16", "last_exchange_slot", 0, ""], ["+0x06", "u16[21]", "exchange_keys", 0, ""], ["+0x30", "u32", "name_ref", 1, "String table index of the Korean group label"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Production Group Row[count]", "rows", 0, "See Production Group Row"]]},
+{"name": "Production Group Row", "size": [true, 56, null], "fields": [["+0x00", "u16", "production_key", 0, ""], ["+0x02", "u16", "production_key_dup", 0, ""], ["+0x04", "u16", "last_exchange_slot", 0, ""], ["+0x06", "u16[21]", "exchange_keys", 0, ""], ["+0x30", "str16", "name", 0, "Korean group label"]]}
+]}
+]}

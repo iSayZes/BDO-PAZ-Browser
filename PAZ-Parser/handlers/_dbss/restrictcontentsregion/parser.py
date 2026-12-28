@@ -2,8 +2,8 @@
 
     u32 count | count x (u16 region_key | u16 region_key_dup | u8 x 9)
 
-The first eight bytes are the `Ban_*` flags of the `Ban_Function` sheet, the
-ninth (`unknown_0c`, Layout 2, client 1794 on) is unknown. Layout 1 rows
+The bytes are the `Ban_*` flags of the `Ban_Function` sheet. The ninth,
+`ban_gather_up`, came with client 1794 (Layout 2). Layout 1 rows
 (clients 1602 to 1790) end after the eight flags. A file is read with the
 first layout, in client order, whose rows fill it.
 `restrictcontentsregionoffset.dbss` (u32 count, then u16 region key, offset
@@ -36,6 +36,7 @@ BAN_FIELDS = (
     "ban_item_map",
     "ban_mini_map",
 )
+GATHER_UP_FIELD = "ban_gather_up"
 
 _KEY_FIELDS = (KEY_FIELD, "region_key_dup")
 
@@ -52,9 +53,9 @@ class RowLayout:
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 1794 added unknown_0c.
+# Newest first. Client 1794 added ban_gather_up.
 LAYOUTS = (
-    RowLayout(2, struct.Struct("<HH9B"), (*_KEY_FIELDS, *BAN_FIELDS, "unknown_0c"), (ClientRange(1794),)),
+    RowLayout(2, struct.Struct("<HH9B"), (*_KEY_FIELDS, *BAN_FIELDS, GATHER_UP_FIELD), (ClientRange(1794),)),
     RowLayout(1, struct.Struct("<HH8B"), (*_KEY_FIELDS, *BAN_FIELDS), (ClientRange(1602, 1790),)),
 )
 
@@ -62,7 +63,7 @@ LAYOUTS = (
 def parse_restrictcontentsregion_records(data: bytes) -> list[dict]:
     """Every row in file order, read with the first layout (in client order) whose rows fill the file.
 
-    Layout 1 rows have no `unknown_0c`. Raises ValueError when no layout's rows fill the file.
+    Layout 1 rows have no `ban_gather_up`. Raises ValueError when no layout's rows fill the file.
     """
     return parse_with_layouts(
         LAYOUTS,

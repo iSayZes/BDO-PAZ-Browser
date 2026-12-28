@@ -28,6 +28,11 @@ def ice_decrypt_bytes(data: bytes, key: bytes = BDO_ICE_KEY) -> bytes:
     return cipher.decrypt(padded)[: len(data)]
 
 
+def ice_encrypt_bytes(data: bytes) -> bytes:
+    """`data` zero-padded to 8 bytes and encrypted with the client's key."""
+    return _CIPHER.encrypt(_pad8(data))
+
+
 def ice_decrypt_many(inputs: Sequence[bytes]) -> list[bytes]:
     """Each input decrypted as `ice_decrypt_bytes` would, in one cipher call.
 
@@ -62,7 +67,12 @@ def read_raw_payload(archive_path: Path, entry: PazEntry) -> bytes:
 
 def is_encrypted(entry: PazEntry) -> bool:
     """False for .dbss files, which are stored without ICE encryption."""
-    return not entry.internal_path.endswith(".dbss")
+    return is_encrypted_path(entry.internal_path)
+
+
+def is_encrypted_path(internal_path: str) -> bool:
+    """`is_encrypted` of the file at `internal_path`."""
+    return not internal_path.endswith(".dbss")
 
 
 def needs_decompress(entry: PazEntry, decrypted: bytes) -> bool:

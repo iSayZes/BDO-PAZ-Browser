@@ -1,0 +1,10 @@
+{"clients": [[485, 1], [805, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "width", 0, "Sheet columns, `capacityX()` in the Lua; `17`"], ["+0x08", "u32", "height", 0, "Sheet rows, `capacityY()` in the Lua; `46` on client 3482"], ["+0x0C", "Cell[width][height]", "cells", 0, "`width * height` cells, column by column: cell `column * height + row`"], ["cells+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `cells` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Cell", "size": [false, 4, null], "fields": [["+0x00", "u8", "cell_type", 0, "See Cell Types; `_cellType` in the Lua"], ["+0x01", "u8", "arrow_type", 0, "See Arrow Types; `0` on every cell of clients 1784 and 3482"], ["+0x02", "u16", "skill_no", 0, "`_skillNo` in the Lua: the skill when `cell_type` is `2`, else `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` in all eight files"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "width", 0, "Sheet columns"], ["+0x04", "u32", "height", 0, "Sheet rows"], ["+0x08", "Cell[width][height]", "cells", 0, "`width * height` cells; the file ends after the last cell"]]}
+]}
+]}

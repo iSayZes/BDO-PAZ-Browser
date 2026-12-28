@@ -1,0 +1,8 @@
+{"clients": [[1286, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 15, null], "fields": [["+0x00", "u8", "type", 0, "Gear type, see Gear Types; unique"], ["+0x01", "u8", "min_level", 0, "Lowest enhancement level of the range; `0` on every row of clients 1784 and 3474"], ["+0x02", "u8", "max_level", 0, "Highest enhancement level of the range"], ["+0x03", "u32", "stack", 0, "Failstack from which enhancing in the range is blocked"], ["+0x07", "u32", "caution_stack", 0, "Failstack from which a caution can show"], ["+0x0B", "u32", "caution_rate", 0, "Success chance above which the caution shows, 1,000,000 = 100%"]]},
+{"name": "`itemenchantsafetyoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `itemenchantsafety.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "type", 0, "`type` of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row in `itemenchantsafety.dbss`, at its `type`"], ["+0x08", "u32", "data_size", 0, "`15` on every row: the whole row"]]}
+]}
+]}

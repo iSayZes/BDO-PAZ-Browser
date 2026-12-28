@@ -1,0 +1,10 @@
+{"clients": [[1737, 1], [1743, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `5` on clients 1743 to 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 28, null], "fields": [["+0x00", "i32", "index", 0, "`Index`: `1` to `5`, unique. The numbers of `rotation` in [`instancefieldrotationoption.bss`](instancefieldrotationoption_bss.md)"], ["+0x04", "i16", "instance_field_mode", 0, "`InstanceFieldMode`: `0`, `-1` for none"], ["+0x06", "i16", "instance_field_type", 0, "`InstanceFieldType`: `3`, `11`, `-1` for none"], ["+0x08", "i16", "instance_field_map_key", 0, "`InstanceFieldMapKey`: `999`, `103`, `104`, `-1` for none"], ["+0x0A", "u32", "add_reward_item_key", 0, "Item of `AddRewardKey`: `16080`, `721003` for the first index"], ["+0x0E", "i64", "add_reward_count", 0, "Count of `AddRewardKey`: `10` on every row"], ["+0x16", "u32", "ui_texture_path_ref", 1, "`UI_Texture_Path`, an index into the string table. The one string is empty"], ["+0x1A", "u8", "savage_field", 0, "`SavageField`: `1` for index `4`"], ["+0x1B", "u8", "patrigio_island", 0, "`PatrigioIsland`: `1` for index `5`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "One empty string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 18, null], "fields": [["+0x00", "i16", "instance_field_type", 0, ""], ["+0x02", "u32", "add_reward_item_key", 0, ""], ["+0x06", "i64", "add_reward_count", 0, ""], ["+0x0E", "u32", "ui_texture_path_ref", 0, ""]]}
+]}
+]}

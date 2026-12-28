@@ -1,0 +1,9 @@
+{"clients": [[1230, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "418 on client 3464"], ["+0x04", "Row[count]", "rows", 0, "`count` rows of 6 bytes, ending at EOF"]]},
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u32", "character_id", 0, "Servant character, as in `characterstatic.dbss`"], ["+0x04", "u16", "max_level", 0, "Highest level"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 4, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u16", "max_level", 0, ""]]}
+]}
+]}

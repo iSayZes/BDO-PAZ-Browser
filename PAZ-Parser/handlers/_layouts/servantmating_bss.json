@@ -1,0 +1,16 @@
+{"clients": [[435, 1], [2468, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "34 on client 3474"], ["+0x04", "Row[count]", "rows", 0, "`count` rows of 22 bytes, ending at EOF"]]},
+{"name": "Row", "size": [false, 22, null], "fields": [["+0x00", "u32", "key", 0, "Band index; not in key order (36 to 32, 15 to 1, 31 to 16 on client 3474)"], ["+0x04", "u32", "key_dup", 0, "Equals `key` on every row"], ["+0x08", "u16", "average_grade", 0, "Lower end of the band: 0 to 1,150 in steps of 50 for keys 1 to 24, then 1,160 to 1,250 in steps of 10 (client 3474)"], ["+0x0A", "u16", "result_max_grade", 0, "520 to 660 on client 3474"], ["+0x0C", "u16", "result_min_grade", 0, "460 to 615 on client 3474"], ["+0x0E", "u32", "imperial_steed_character_id", 0, "31594 on every row (client 3474), the Imperial Steed in `servant.bss`"], ["+0x12", "u32", "imperial_steed_rate", 0, "Millionths: 1,600 (0.16%) to 70,000 (7%), rising with `average_grade` (client 3474)"]]}
+]},
+{"number": 2, "structures": [
+{"name": "`servantmating.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "24 on client 2468"], ["+0x04", "Row[count]", "rows", 0, "`count` rows of 20 bytes, ending at EOF"]]},
+{"name": "Row", "size": [false, 20, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "u32", "key_dup", 0, ""], ["+0x08", "u16", "average_grade", 0, ""], ["+0x0A", "u16", "result_max_grade", 0, ""], ["+0x0C", "u16", "result_min_grade", 0, ""], ["+0x0E", "u16", "imperial_steed_character_id", 0, "31565 on client 2468, 31594 on client 2783"], ["+0x10", "u32", "imperial_steed_rate", 0, ""]]},
+{"name": "`servantmatingoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `servantmating.dbss` count"], ["+0x04", "Offset Row[count]", "entries", 0, "`count` entries of 12 bytes"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "The row's `key`"], ["+0x04", "u32", "data_offset", 0, "Where the row's `key_dup` starts, 4 bytes into the row"], ["+0x08", "u32", "data_size", 0, "The row from `key_dup` on: 16 bytes, or 10 on Layout 1"]]}
+]},
+{"number": 1, "structures": [
+{"name": "`servantmating.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "24 on client 1784"], ["+0x04", "Row[count]", "rows", 0, "`count` rows of 14 bytes, ending at EOF"]]},
+{"name": "Row", "size": [false, 14, null], "fields": [["+0x00", "u32", "key", 0, "15 down to 1, then 24 down to 16"], ["+0x04", "u32", "key_dup", 0, "Equals `key` on every row"], ["+0x08", "u16", "average_grade", 0, ""], ["+0x0A", "u16", "result_max_grade", 0, ""], ["+0x0C", "u16", "result_min_grade", 0, ""]]}
+]}
+]}

@@ -521,7 +521,7 @@ On client 3482 the file is 8 + 2 x 70 = 148 bytes.
 The `Option_Table` sheet of `DataSheet_BlackSpirit.xlsx` in the version 1784
 server datasheets has one column, `ChangeCondition`, and one row:
 `clearquest(5007,4);getlevel()>55;`, the same text as the client 1784 file.
-The version 1784 server code of that client names the loader
+The decompiled version 1784 server code names the loader
 `loadBlackSpiritChangeFormConditionInfo`.
 
 ## Notes

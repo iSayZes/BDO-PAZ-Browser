@@ -166,6 +166,18 @@ def loc_lookup(
     return _filled(_LOC_INDEX.get((str_type, str_id1, str_id2, str_id3, str_id4), ""))
 
 
+def loc_stored(key: LocKey) -> str | None:
+    """The text of a key as the file holds it, TextBinds not filled, or None on a miss or without LOC."""
+    note_read(LOC)
+    return _LOC_INDEX.get(key) if _LOC_INDEX is not None else None
+
+
+def loc_texts() -> Mapping[LocKey, str]:
+    """Every text of the loaded file as it holds them, read-only; empty when not loaded."""
+    note_read(LOC)
+    return MappingProxyType(_LOC_INDEX if _LOC_INDEX is not None else {})
+
+
 def text_bind_tagged(name: str) -> str:
     """Text of one TextBind name with its PA tags: LOC type 59, else the Korean
     `textbind.dbss` text, else ''. Placeholders inside it are filled too."""

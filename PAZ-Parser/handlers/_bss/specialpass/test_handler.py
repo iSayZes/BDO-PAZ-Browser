@@ -38,6 +38,7 @@ CASE = HandlerCase(
                 "texture_keys",
                 "content_type",
                 "unknown_4a",
+                "unknown_26",
                 "title_kr",
                 "period_kr",
                 "description_kr",
@@ -131,6 +132,25 @@ def test_a_step_takes_its_row_texts_and_the_values_after_the_tracks(layout: str)
         assert record["texture_keys"] == [""] * 7 + ["Frm_Slot"]
     else:
         assert record["texture_indices"] is None and record["texture_keys"] is None
+
+
+def test_layout_1_has_no_content_type_and_no_pass_points() -> None:
+    """Clients 2059 to 2834 end a row in one u32, and a step before `reward_point`."""
+    row = _ROW_HEAD + _U32.pack(3)
+    step = struct.pack("<HIQIQ", 7, 16080, 5, 45820, 1)
+    body = _U32.pack(1) + row + _U32.pack(1) + _U32.pack(2) + step * 2
+    handler = SpecialPassHandler()
+    handler.lang = "en"
+
+    records = handler.read_records(_pabr(body, ["T", "P", "D"]), {})
+
+    assert [record["step_no"] for record in records] == [1, 2]
+    for record in records:
+        assert (record["title_kr"], record["sale_end_time"], record["unknown_26"]) == ("T", 200, 3)
+        assert (record["basic_item_key"], record["basic_item_count"], record["pass_item_key"]) == (16080, 5, 45820)
+        for field in ("content_type", "content_type_name", "unknown_4a", "texture_indices", "reward_point"):
+            assert record[field] is None, field
+        assert "None" not in "".join(handler.cells(record))
 
 
 def test_texture_texts_name_their_lua_type(specialpass_result: HandlerResult) -> None:

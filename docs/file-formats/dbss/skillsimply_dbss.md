@@ -833,8 +833,8 @@ The skill window and skill tooltip Lua (`panel_window_skill_global.luac`,
 `BlackDesert64` on client 1784 that method reads no stored byte: it looks the
 rank up in the `skill.dbss` records and returns `1` when `need_level` is above
 `0`, `need_skill_point` is `0` and both `is_fusion` and
-`is_developing_contents` are `0`. The version 1784 server's `LearnSkill` on
-client 1784 makes the same test on its rank record.
+`is_developing_contents` are `0`. The version 1784 server's `LearnSkill` makes the same test on its
+rank record.
 
 This byte is that rule, stored: it equals the rule computed from
 `skill.dbss` on all 22,932 shared ranks of client 1784 and all 30,547 of

@@ -1,0 +1,7 @@
+{"clients": [[1547, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `3` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "i64", "alert_over_point", 0, "`AlertOverPoint`: `1000`, `3000` and `5000`"], ["+0x08", "u32", "effect_file_name_ref", 1, "`EffectFileName`, an index into the string table: `Watch_01` on every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "One byte per character"]]}
+]}
+]}

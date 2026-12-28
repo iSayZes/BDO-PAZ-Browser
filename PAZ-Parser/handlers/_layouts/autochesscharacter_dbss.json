@@ -1,0 +1,10 @@
+{"clients": [[1286, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Number of characters: `10` on client 1784"], ["+0x04", "Character[group_count]", "characters", 0, "See Character"]]},
+{"name": "Character", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "`4`, one row per grade"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 46, null], "fields": [["+0x00", "u16", "character_index", 0, "`CharacterIndex`, a `characterstatic.dbss` key: `28601` to `28610`"], ["+0x02", "u32", "grade", 0, "`Grade`: `0` to `3`"], ["+0x06", "u32", "class_type", 0, "`ClassType`: `0` to `4`. The auto chess class, not a player class"], ["+0x0A", "f32", "add_hp", 0, "`AddHP`, max HP: `10` to `25` on character 28601"], ["+0x0E", "f32", "lvup_add_min_hp", 0, "`LVupAddMinHP`, HP gained per level"], ["+0x12", "f32", "lvup_add_max_hp", 0, "`LVupAddMaxHP`"], ["+0x16", "u32", "add_dd", 0, "`AddDD`, AP: `5` to `8` on character 28601"], ["+0x1A", "u32", "lvup_add_min_dd", 0, "`LVupAddMinDD`, AP gained per level"], ["+0x1E", "u32", "lvup_add_max_dd", 0, "`LVupAddMaxDD`"], ["+0x22", "u32", "add_pv", 0, "`AddPV`, DP: `5` to `8` on character 28601"], ["+0x26", "u32", "lvup_add_min_pv", 0, "`LVupAddMinPV`, DP gained per level"], ["+0x2A", "u32", "lvup_add_max_pv", 0, "`LVupAddMaxPV`"]]},
+{"name": "`autochesscharacteroffset.dbss`", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Equals the `autochesscharacter.dbss` count"], ["+0x04", "Offset Character[group_count]", "characters", 0, "See Offset Character"]]},
+{"name": "Offset Character", "size": [true, 6, null], "fields": [["+0x00", "u16", "character_index", 0, "Character of the rows"], ["+0x02", "u32", "row_count", 0, "`4`"], ["+0x06", "Offset Row[row_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "grade", 0, "Grade of the row it points at"], ["+0x04", "u32", "offset", 0, "Offset of the row, at `character_index`"], ["+0x08", "u32", "size", 0, "`46`, the row size"]]}
+]}
+]}

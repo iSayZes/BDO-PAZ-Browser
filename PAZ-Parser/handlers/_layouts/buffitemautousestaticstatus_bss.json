@@ -1,0 +1,13 @@
+{"clients": [[1945, 1], [1969, 2], [2583, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of items"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed, in no key order"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 9, null], "fields": [["+0x00", "u32", "category_key", 0, "The `autousebuffitemcategoryinfo.bss` category; see Categories"], ["+0x04", "u32", "item_key", 0, "The item (LOC type 0 name); unique per row, top byte `0` on every row"], ["+0x08", "u8", "unknown_08", 0, "`1` on 892 of 912 rows (client 3482); see Open Questions"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "category_key", 0, ""], ["+0x04", "u32", "item_key", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 5, null], "fields": [["+0x00", "u32", "item_key", 0, ""], ["+0x04", "u8", "category_index", 0, "`0` to `3`: the later `category_key` minus 1"]]}
+]}
+]}

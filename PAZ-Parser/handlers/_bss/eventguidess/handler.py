@@ -67,7 +67,7 @@ class EventGuideHandler(RowTableHandler):
             pa_line_cell(record, "sub_desc"),
             e(record["start_text"]),
             e(record["end_text"]),
-            e(record["function_desc_kr"]) or _EMPTY,
+            e(record["function_desc_kr"] or _EMPTY),
             e(record["function"]) or _EMPTY,
             e(record["tag"]),
             item_key_list_cell(record["rewards"], _MAX_REWARDS) or _EMPTY,

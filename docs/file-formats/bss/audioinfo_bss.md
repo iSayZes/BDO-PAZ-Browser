@@ -877,8 +877,12 @@ contents group or a priority.
 `unknown_tail` (17 rising values up to `60`) follows the radio entries and
 matches no key in the file.
 
-### What unknown_98 Switches
+### What Fills the Third Music Source
 
-In the game code of client 1784 the row's constructor sets the byte to `1` and
-the sheet loader has no column for it, so it is `1` on every row. What the
-client does with it is not known.
+In the game code of client 1784 the row's constructor sets `unknown_98` to `1`
+and the sheet loader has no column for it, so it is `1` on every row. The code
+that changes the music takes the bank and music numbers from the row of this
+file, from the region row, or from an array of the same blocks for boxes in the
+world. It reads the byte for the third source only, where `0` keeps the music
+and still changes the environment sound. So the byte has no effect in this
+file. Which file fills the array is open.

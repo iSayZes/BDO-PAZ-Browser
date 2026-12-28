@@ -610,10 +610,11 @@ which takes a waypoint key; whether it returns `waypoint_key` or
 
 ## Notes
 
-- Layout 1 (clients 2438 to 3103) has no `mental_card_key`; client 3103
+- Layout 1 (clients 2421 to 3133) has no `mental_card_key`. Client 3103
   lists 14 destinations.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/world_tables.py`.
+  this file with the layout in `_bss/pabr_values/world_tables.py`. The
+  knowledge is empty on Layout 1.
 
 ## Open Questions
 

@@ -2,7 +2,7 @@
 
 None of them is in the live client any more, so each layout's `clients` ends
 before it. The doc of each file is `docs/file-formats/bss/<stem>_bss.md`. The
-field names follow a private server's sheets on client 1784.
+field names follow the version 1784 server datasheets.
 """
 
 from __future__ import annotations

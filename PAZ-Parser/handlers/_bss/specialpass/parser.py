@@ -15,8 +15,9 @@ The indices point into the string table. Client 3537 adds the eight texture
 indices (Layout 3); clients 2844 to 3483 have a 43-byte row without them
 (Layout 2). A file is read with the first layout, in client order, whose
 counts end where the string table starts. Clients 2059 to 2834 have a
-42-byte row without `content_type` and a 26-byte step without
-`reward_point` (Layout 1), which this parser does not read. Full layouts in
+42-byte row, which ends in `u32 unknown_26` in place of `content_type` and
+`unknown_4a`, and a 26-byte step without `reward_point` (Layout 1). A field its
+layout does not have is None. Full layouts in
 docs/file-formats/bss/specialpass_bss.md.
 """
 
@@ -51,10 +52,13 @@ _COUNT = struct.Struct("<I")
 _TEXTURE_FIELDS = tuple(f"texture_index_{number}" for number in range(len(TEXTURE_TYPES)))
 _HEAD_FIELDS = (KEY_FIELD, "start_time", "end_time", "sale_end_time", "title_index", "period_index", "description_index")
 _TAIL_FIELDS = ("content_type", "unknown_4a")
+# Layout 1 ends its row with this in place of `_TAIL_FIELDS`.
+_OLD_TAIL_FIELD = "unknown_26"
 _STEP = struct.Struct("<HIQIQQ")
+_OLD_STEP = struct.Struct("<HIQIQ")
 _STEP_FIELDS = (KEY_FIELD, "basic_item_key", "basic_item_count", "pass_item_key", "pass_item_count", "reward_point")
 _TEXT_FIELDS = ("title_kr", "period_kr", "description_kr")
-_ROW_FIELDS = (*_HEAD_FIELDS, "texture_indices", *_TAIL_FIELDS)
+_ROW_FIELDS = (*_HEAD_FIELDS, "texture_indices", *_TAIL_FIELDS, _OLD_TAIL_FIELD)
 # The row fields of a step whose pass_key has no row.
 _NO_ROW: dict = {**dict.fromkeys(_ROW_FIELDS), **dict.fromkeys(_TEXT_FIELDS, ""), "texture_keys": None}
 
@@ -69,6 +73,8 @@ class RowLayout:
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
+    # Whether a step ends in `reward_point`.
+    has_reward_point: bool = True
 
 
 # Newest first. Client 3537 adds the texture indices after description_index.
@@ -80,8 +86,15 @@ LAYOUTS = (
         (ClientRange(3537),),
     ),
     RowLayout(2, struct.Struct("<HQQQIIIIB"), (*_HEAD_FIELDS, *_TAIL_FIELDS), (ClientRange(2844, 3483),)),
+    RowLayout(
+        1,
+        struct.Struct("<HQQQIIII"),
+        (*_HEAD_FIELDS, _OLD_TAIL_FIELD),
+        (ClientRange(2059, 2834),),
+        has_reward_point=False,
+    ),
 )
-assert [layout.row.size for layout in LAYOUTS] == [75, 43]
+assert [layout.row.size for layout in LAYOUTS] == [75, 43, 42]
 
 
 class SpecialPassFile(NamedTuple):
@@ -93,13 +106,20 @@ class SpecialPassFile(NamedTuple):
 
 
 def _row(values: dict) -> dict:
-    """A row with the texture indices as one list; None in Layout 2, which has none."""
+    """A row with the texture indices as one list. A field its layout does not have is None."""
     textures = [values[field] for field in _TEXTURE_FIELDS if field in values]
     return {
         **{field: values[field] for field in _HEAD_FIELDS},
         "texture_indices": textures or None,
-        **{field: values[field] for field in _TAIL_FIELDS},
+        **{field: values.get(field) for field in (*_TAIL_FIELDS, _OLD_TAIL_FIELD)},
     }
+
+
+def _read_steps(reader: RecordReader, layout: RowLayout) -> list[dict]:
+    if layout.has_reward_point:
+        return read_counted_structs(reader, _STEP, _STEP_FIELDS, f"{FILE_NAME} step")
+    steps = read_counted_structs(reader, _OLD_STEP, _STEP_FIELDS[:-1], f"{FILE_NAME} step")
+    return [{**step, _STEP_FIELDS[-1]: None} for step in steps]
 
 
 def _parse_with(data: bytes, end: int, layout: RowLayout) -> SpecialPassFile:
@@ -110,7 +130,7 @@ def _parse_with(data: bytes, end: int, layout: RowLayout) -> SpecialPassFile:
     # the rows (an older file under Layout 3) lands on another count here.
     if track_count != len(rows):
         raise ValueError(f"{FILE_NAME} has {track_count:,} reward tracks for {len(rows):,} rows")
-    tracks =[read_counted_structs(reader, _STEP, _STEP_FIELDS, f"{FILE_NAME} step") for _ in range(track_count)]
+    tracks = [_read_steps(reader, layout) for _ in range(track_count)]
     if reader.remaining() % U32_SIZE:
         raise ValueError(f"{FILE_NAME} has {reader.remaining()} bytes after the tracks, not whole u32 values")
     unknown = list(reader.unpack(struct.Struct(f"<{reader.remaining() // U32_SIZE}I")))

@@ -1,0 +1,5 @@
+{"clients": [[1239, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str16", "change_condition", 0, "Condition script, `<or>` between alternatives; ends the file"]]}
+]}
+]}

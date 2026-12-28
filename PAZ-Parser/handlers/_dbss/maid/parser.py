@@ -9,17 +9,20 @@
 
 `maidoffset.dbss` points at each row's `character_key`, after the key
 prefix, so the walk from the start needs no index. The two keys are u32 in
-Layout 3 (client 3561 on) and u16 in Layout 2. Layouts in
+Layout 5 (client 3561 on) and u16 in the older ones. Layout 3 has no
+`is_maid_chief_market`, Layout 2 neither head maid flag, and Layout 1 also no
+key prefix. A flag its layout does not have is None. Layouts in
 docs/file-formats/dbss/maid_dbss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
 from _common.binary import u32
-from _common.character_key import KeyLayout, character_key_layouts
-from _common.client_versions import parse_with_layouts
+from _common.character_key import LAST_NARROW_KEY_CLIENT, WIDE_KEY_CLIENT
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.record_reader import RecordReader
 
 
@@ -37,11 +40,33 @@ FLAG_FIELDS = (
 )
 CHIEF_FIELDS = ("is_maid_chief", "is_maid_chief_market")
 
-LAYOUTS = character_key_layouts(3, first_client=1636)
+
+@dataclass(frozen=True)
+class MaidLayout:
+    """One documented record shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # Test clients this layout reads (the doc's Versions table, written by
+    # check_docs). They only order the tries (`client_versions.py`).
+    clients: tuple[ClientRange, ...] = ()
+    # The `struct` code of character_key and its prefix.
+    code: str = "H"
+    has_key_prefix: bool = True
+    # The first of CHIEF_FIELDS, as many as the layout has.
+    chief_flags: struct.Struct = struct.Struct("<2B")
+
+
+# Newest first.
+LAYOUTS = (
+    MaidLayout(5, (ClientRange(WIDE_KEY_CLIENT),), code="I"),
+    MaidLayout(4, (ClientRange(1636, LAST_NARROW_KEY_CLIENT),)),
+    MaidLayout(3, (ClientRange(1594, 1628),), chief_flags=struct.Struct("<B")),
+    MaidLayout(2, (ClientRange(1346, 1590),), chief_flags=struct.Struct("<")),
+    MaidLayout(1, (ClientRange(1267, 1341),), has_key_prefix=False, chief_flags=struct.Struct("<")),
+)
 
 _COUNT_SIZE = 4
 _ACTION_INDEX = struct.Struct("<i")
-_CHIEF_FLAGS = struct.Struct("<2B")
 
 
 def _read_form(reader: RecordReader) -> dict:
@@ -49,11 +74,11 @@ def _read_form(reader: RecordReader) -> dict:
     return {"action_index": action_index, "icon_path": reader.text(wide=True)}
 
 
-def _read_row(reader: RecordReader, row_head: struct.Struct) -> dict:
+def _read_row(reader: RecordReader, row_head: struct.Struct, chief_flags: struct.Struct) -> dict:
     key, max_action_index, cool_time, *rest = reader.unpack(row_head)
     flags, (skill_0, skill_1, form_count) = rest[: len(FLAG_FIELDS)], rest[len(FLAG_FIELDS) :]
     forms = [_read_form(reader) for _ in range(form_count)]
-    chiefs = reader.unpack(_CHIEF_FLAGS)
+    chiefs = reader.unpack(chief_flags)
     return {
         "character_key": key,
         "max_action_index": max_action_index,
@@ -62,7 +87,8 @@ def _read_row(reader: RecordReader, row_head: struct.Struct) -> dict:
         "skill_0": skill_0,
         "skill_1": skill_1,
         "forms": forms,
-        **dict(zip(CHIEF_FIELDS, chiefs)),
+        **dict.fromkeys(CHIEF_FIELDS),
+        **dict(zip(CHIEF_FIELDS, chiefs, strict=False)),
     }
 
 
@@ -78,7 +104,7 @@ def parse_maid_records(data: bytes) -> list[dict]:
     return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_rows(data, layout))
 
 
-def _read_rows(data: bytes, layout: KeyLayout) -> list[dict]:
+def _read_rows(data: bytes, layout: MaidLayout) -> list[dict]:
     key_prefix_struct = struct.Struct(f"<{layout.code}")
     # character_key, max_action_index, cool_time, the six flags, skill_0, skill_1, form_count
     row_head = struct.Struct(f"<{layout.code}Iq6BIII")
@@ -86,9 +112,9 @@ def _read_rows(data: bytes, layout: KeyLayout) -> list[dict]:
     reader = RecordReader(data, _COUNT_SIZE, len(data), FILE_NAME)
     records = []
     for index in range(count):
-        (key_prefix,) = reader.unpack(key_prefix_struct)
-        record = _read_row(reader, row_head)
-        if record["character_key"] != key_prefix:
+        key_prefix = reader.unpack(key_prefix_struct)[0] if layout.has_key_prefix else None
+        record = _read_row(reader, row_head, layout.chief_flags)
+        if key_prefix is not None and record["character_key"] != key_prefix:
             raise ValueError(f"row {index} has key prefix {key_prefix} and character_key {record['character_key']}")
         records.append(record)
 

@@ -1,0 +1,7 @@
+{"clients": [[2142, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; 80 on client 3458"], ["+0x08", "Journal Video Row[count]", "rows", 0, "13-byte rows repeated `count` times"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "Journal Video Row", "size": [false, 13, null], "fields": [["+0x00", "u16", "quest_chain_id", 0, "Quest chain (main ID), 8542 to 8554 and 8700 to 8714 on client 3458"], ["+0x02", "u16", "quest_id", 0, "Quest within the chain (sub ID); `quest_id << 16 \\| quest_chain_id` is the packed quest ID of `allquestlist.bss`"], ["+0x04", "u32", "video_ref", 1, "String table index of the video name, relative to `ui_movie/pc/`, no extension"], ["+0x08", "u32", "artwork_ref", 1, "String table index of the artwork path, relative to `ui_texture/`"], ["+0x0C", "u8", "unknown_0c", 0, "Always `1`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "158 on client 3458"], ["+0x04", "pstr[string_count]", "strings", 0, "u8 is_wide, u32 byte length, then payload"]]}
+]}
+]}

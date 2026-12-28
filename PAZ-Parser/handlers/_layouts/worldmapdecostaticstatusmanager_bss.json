@@ -1,0 +1,6 @@
+{"clients": [[2987, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 32, null], "fields": [["+0x00", "u16", "deco_index", 0, "Row key; each key once"], ["+0x02", "str8", "world_map_object_file", 0, "Model file name (`WofldMap_Velia_House_01.pam`, sic)"], ["world_map_object_file+0x00", "f32", "location_x", 0, "World position"], ["world_map_object_file+0x04", "f32", "location_y", 0, "World position, height"], ["world_map_object_file+0x08", "f32", "location_z", 0, "World position"], ["world_map_object_file+0x0C", "f32", "scale", 0, "Percent: `100` on 600 of 657 rows (client 3482), also `50`, `70`, `80`, `150`"], ["world_map_object_file+0x10", "f32", "rotation", 0, "Degrees (`96.27`, `-93`, `180`); `0` on 419 of 657 rows (client 3482)"], ["world_map_object_file+0x14", "u16", "unknown_world_map_object_file_14", 0, "`1` on every row of clients 3002 and 3482"]]}
+]}
+]}

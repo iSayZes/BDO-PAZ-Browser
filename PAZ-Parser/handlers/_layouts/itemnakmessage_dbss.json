@@ -1,0 +1,9 @@
+{"clients": [[1430, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `11` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [true, 20, null], "fields": [["+0x00", "u32", "item_key", 0, "The item, an item enchant key (`enchant_level << 24 \\| item_id`); level `0` on every row of clients 1784 and 3474"], ["+0x04", "str16", "main_message_key", 0, "`GAME` sheet key of the main line, `NAKMESSAGE_LUXURYFIND_MAIN` on every row of client 3474"], ["main_message_key+0x00", "str16", "sub_message_key", 0, "`GAME` sheet key of the sub line, `NAKMESSAGE_LUXURYFIND_SUB_01` to `_09` on client 3474"]]},
+{"name": "`itemnakmessageoffset.dbss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Equals the `itemnakmessage.dbss` count"], ["+0x08", "Offset Row[count]", "rows", 0, "See Offset Row"], ["rows+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 12 x count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row in `itemnakmessage.dbss`, at its `item_key`"], ["+0x08", "u32", "data_size", 0, "The whole row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

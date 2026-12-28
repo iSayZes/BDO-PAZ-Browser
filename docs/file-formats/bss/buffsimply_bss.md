@@ -549,7 +549,7 @@ the same value in every row, when one does.
 | `+0x0A` | u8   | is_two_handed      | stats `is_two_handed`     | Always `0`                                                   |
 | `+0x0B` | u8   | equip_slot         | stats `equip_slot`        | The slot count for none (`46`, `47` from client 3561 on) in every row but buff 2078 (`6`) |
 | `+0x0C` | u8   | enchant_fail_type  | stats `enchant_fail_type` | `2` in every row but buff 2078 (`1`)                         |
-| `+0x0D` | u32  | effect_name_ref    | `effect_name`             | String table index; 187 distinct, `0` (`"0"`) in 39,527 rows, `1` (`""`) in 52 |
+| `+0x0D` | u32  | effect_name_ref    | `effect_name`             | String table index; 187 distinct, `0` (`"0"`) in 39,527 rows, `1` (`""`) in 52. The text is a [Buff Effect Row](../dbss/buff_dbss.md#buff-effect-rows) number |
 | `+0x11` | u8   | is_debuff          | stats `is_debuff`         | `1` in 14,432 rows                                           |
 | `+0x12` | u32  | unknown_12_ref     |                           | String table index; `1` (`""`) in every row, see Open Questions |
 | `+0x16` | u8   | remove_on_dead     | stats `remove_on_dead`    | `1` in 33,944 rows                                           |

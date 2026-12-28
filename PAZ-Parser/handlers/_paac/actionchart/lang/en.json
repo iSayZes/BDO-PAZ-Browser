@@ -4,9 +4,12 @@
     "action": "Action",
     "package": "Package",
     "animation": "Animation",
+    "startFrame": "Start Frame",
+    "endFrame": "End Frame",
     "skill": "Skill",
     "staminaCost": "Stamina Cost",
     "staminaUse": "Stamina Use",
+    "guard": "Guard",
     "transitions": "Transitions"
   },
   "meta": {
@@ -19,6 +22,15 @@
     "3": "Stop",
     "4": "Reset",
     "5": "None"
+  },
+  "guard": {
+    "1": "Super Armor",
+    "2": "Forward Guard",
+    "3": "Turning Guard",
+    "4": "Invincible",
+    "5": "Damage Immune",
+    "6": "Super Guard",
+    "7": "No Monster Aggro"
   },
   "conditions": {
     "questState": "Quest {quest} state {operator} {value}",

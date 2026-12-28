@@ -557,8 +557,8 @@ links at `+0x06`.
 
 ## Field Names
 
-No sheet of the version 1784 server datasheets and no string in the version
-1784 server code names this file or holds `ReverseLink`. `skill_no` and
+No sheet of the version 1784 server datasheets and no string in the decompiled
+version 1784 server code names this file or holds `ReverseLink`. `skill_no` and
 `receipe_key` take their names from
 [`guildhousecraftskill.dbss`](../dbss/guildhousecraftskill_dbss.md), whose key
 type `gc::KeyType<int,-1>` makes `receipe_key` an i32 here too.

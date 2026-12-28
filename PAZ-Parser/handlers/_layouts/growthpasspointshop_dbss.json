@@ -1,0 +1,12 @@
+{"clients": [[1717, 1], [3418, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `0` on client 3473"]]},
+{"name": "`growthpasspointshopoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `growthpasspointshop.dbss` count"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "`15` on client 1784"], ["+0x04", "Point Shop Record[count]", "records", 0, "See Point Shop Record"]]},
+{"name": "Point Shop Record", "size": [false, 28, null], "fields": [["+0x00", "u32", "key", 0, "Record key, `15` down to `1`; equals the index row key"], ["+0x04", "u32", "key_dup", 0, "Repeats `key` on every record"], ["+0x08", "u32", "item_key", 0, "The item (LOC type 0). `750367` on every record (client 1784)"], ["+0x0C", "u32", "item_count", 0, "`2` on every record (client 1784)"], ["+0x10", "u32", "unknown_10", 0, "`0` on every record of clients 1717 to 3412, see Open Questions"], ["+0x14", "u32", "item_price", 0, "`1` to `100`. `10` on 10 of the 15 records (client 1784)"], ["+0x18", "u32", "family_purchase_count_limit", 0, "Purchases per family: `1`, `2`, `5` or `10` (client 1784)"]]},
+{"name": "`growthpasspointshopoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `growthpasspointshop.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "The record's `key`"], ["+0x04", "u32", "offset", 0, "Start of the record in the main file plus 4, after `key`"], ["+0x08", "u32", "size", 0, "Record length minus the 4-byte `key`"]]}
+]}
+]}

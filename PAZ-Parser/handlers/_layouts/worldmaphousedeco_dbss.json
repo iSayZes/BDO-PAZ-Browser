@@ -1,0 +1,11 @@
+{"clients": [[1256, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 16, null], "fields": [["+0x00", "u16", "character_key", 0, "Building character, each key once"], ["+0x02", "u16", "character_key_dup", 0, "Equals `character_key` on every row. The index file points here"], ["+0x04", "str8", "world_map_object_file", 0, "World map model name without extension (`Worldmap_Guild_Citadel_C`)"], ["world_map_object_file+0x00", "u32", "object_change_level", 0, "`1` on every row"]]},
+{"name": "`worldmaphousedecooffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `worldmaphousedeco.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer, see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "key", 0, "`character_key` of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Row start + 2, at `character_key_dup`"], ["+0x06", "u32", "data_size", 0, "The row without its leading key"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 14, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "str8", "world_map_object_file", 0, ""], ["world_map_object_file+0x00", "u32", "object_change_level", 0, ""]]}
+]}
+]}

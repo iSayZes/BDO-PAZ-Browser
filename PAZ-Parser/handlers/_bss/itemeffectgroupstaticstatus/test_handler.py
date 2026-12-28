@@ -128,11 +128,11 @@ def test_an_effect_reads_its_colour_text() -> None:
     )
     assert parse_itemeffectgroup_effects(data) == [
         {
-            "item_group_type": 11, "effect_index": 0, "unknown_04": 1, "color": "",
+            "item_group_type": 11, "effect_index": 0, "unknown_04": 1, "unknown_old_04": None, "color": "",
             "color_rgb": "FF0000", "name": 1512542482, "dye_item_id": 0,
         },
         {
-            "item_group_type": 11, "effect_index": 1, "unknown_04": 1, "color": "1D3F48",
+            "item_group_type": 11, "effect_index": 1, "unknown_04": 1, "unknown_old_04": None, "color": "1D3F48",
             "color_rgb": "000000", "name": 54624731, "dye_item_id": 767342,
         },
     ]
@@ -142,3 +142,29 @@ def test_an_effect_past_the_end_raises() -> None:
     data = _U32.pack(1) + _GROUP_HEAD.pack(11, 1) + _effect(0, "1D3F48", bytes(3), 1, 2)[:-1]
     with pytest.raises(ValueError):
         parse_itemeffectgroup_effects(data)
+
+
+# Red with its name hash, in the Effect of each older layout: the bytes, then the values that differ by layout.
+_RED = b"\xff\x00\x00" + _U32.pack(1535993126)
+_OLDER_EFFECTS = [
+    pytest.param(
+        struct.pack("<IB", 1, 1) + _U64.pack(_HEX_COLOR) + b"651414" + _RED,
+        {"unknown_04": 1, "unknown_old_04": None, "color": "651414"},
+        id="layout 3",
+    ),
+    pytest.param(
+        struct.pack("<IB", 1, 1) + _RED, {"unknown_04": 1, "unknown_old_04": None, "color": None}, id="layout 2"
+    ),
+    pytest.param(
+        struct.pack("<IQ", 1, 750) + _RED, {"unknown_04": None, "unknown_old_04": 750, "color": None}, id="layout 1"
+    ),
+]
+
+
+@pytest.mark.parametrize(("effect", "values"), _OLDER_EFFECTS)
+def test_an_older_effect_reads_back(effect: bytes, values: dict) -> None:
+    data = _U32.pack(1) + _GROUP_HEAD.pack(9, 2) + effect * 2
+    expected = {
+        "item_group_type": 9, "effect_index": 1, "color_rgb": "FF0000", "name": 1535993126, "dye_item_id": None, **values,
+    }
+    assert parse_itemeffectgroup_effects(data) == [expected, expected]

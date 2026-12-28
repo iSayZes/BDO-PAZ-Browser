@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 28, null], "fields": [["+0x00", "u32", "key", 0, "Record key; equals `item_id` in every record"], ["+0x04", "u32", "item_id", 0, "Item fed to the fairy"], ["+0x08", "bytes[4]", "padding_08", 0, "Aligns `exp` to 8 bytes, never written; see Notes"], ["+0x0C", "u64", "exp", 0, "Fairy EXP granted per item"], ["+0x14", "u64", "unknown_14", 0, "`0` in every record (clients 1784 and 3474)"]]},
+{"name": "`fairyfeedingitemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `fairyfeedingitem.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_id", 0, "Record key"], ["+0x04", "u32", "data_offset", 0, "Absolute offset in the main file, past the 4-byte key"], ["+0x08", "u32", "data_size", 0, "Always `24` (`28 - 4-byte key prefix`)"]]}
+]}
+]}

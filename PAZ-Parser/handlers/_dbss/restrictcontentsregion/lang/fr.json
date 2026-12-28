@@ -9,7 +9,8 @@
     "camp": "Camp",
     "compass": "Boussole",
     "itemMap": "Carte d'objet",
-    "miniMap": "Mini-carte"
+    "miniMap": "Mini-carte",
+    "gatherUp": "Regroupement"
   },
   "offsetColumns": {
     "regionKey": "Clé de région",

@@ -1,0 +1,14 @@
+{"clients": [[1102, 3], [1261, 2], [1304, 1], [1690, 2], [2863, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of `rows`; `105` on client 3474"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 70 × row_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 70, null], "fields": [["+0x00", "u16", "barter_region_key", 0, "`0` on every row (clients 1784 and 3474)"], ["+0x02", "u32", "select_rate", 0, "`0` on every row (clients 1784 and 3474)"], ["+0x06", "Exchange", "exchange", 0, "See Exchange"], ["+0x3e", "u32", "barter_sub_group", 0, "`0` on every row (clients 1784 and 3474)"], ["+0x42", "u32", "barter_category", 0, "Bit mask as in `bartersubgroup.bss`; `0` on every row (client 3474)"]]},
+{"name": "Exchange", "size": [false, 56, null], "fields": [["+0x00", "u32", "from_item_key", 0, "The item the player hands over, `enchant_level << 24 \\| item_id`; level `0` on every row (client 3474)"], ["+0x04", "u64", "from_min_count", 0, "`1` to `10` (client 3474)"], ["+0x0c", "u64", "from_max_count", 0, "`1` to `10` (client 3474)"], ["+0x14", "u32", "to_item_key", 0, "The item the player gets; 20 rows give an enhanced item (client 3474)"], ["+0x18", "u64", "to_min_count", 0, "`1` to `10000` (client 3474)"], ["+0x20", "u64", "to_max_count", 0, "`1` to `10000` (client 3474)"], ["+0x28", "u32", "barter_need_point", 0, "`0` on every row (clients 1784 and 3474)"], ["+0x2c", "u32", "exchange_max_count", 0, "`1` on every row (clients 1784 and 3474)"], ["+0x30", "u32", "exchange_min", 0, "`1` on every row (client 3474), `15000` (client 1784)"], ["+0x34", "u32", "exchange_max", 0, "`1000000` on every row (client 3474)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 67, null], "fields": [["+0x00", "u16", "barter_region_key", 0, ""], ["+0x02", "u32", "select_rate", 0, ""], ["+0x06", "Exchange", "exchange", 0, ""], ["+0x3e", "u32", "barter_sub_group", 0, ""], ["+0x42", "u8", "barter_category", 0, "The category number; `8` on every row (client 1784), as on the material entries of `bartersubgroup.bss`, whose sheet has no category column either"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 66, null], "fields": [["+0x00", "u16", "barter_region_key", 0, ""], ["+0x02", "u32", "select_rate", 0, ""], ["+0x06", "Exchange", "exchange", 0, ""], ["+0x3e", "u32", "barter_sub_group", 0, ""]]}
+]}
+]}

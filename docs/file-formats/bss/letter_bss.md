@@ -578,3 +578,5 @@ and `_NEW_2` where the sheet has `PANEL_LETTER_SEASON_FINISH_DESC4` and
 - The letter text is LOC type 37 under `key_hash()` of the key and the
   `RESOURCE` sheet's `str_id2`, as for the other `RESOURCE` keys of
   [`stringtable.bss`](stringtable_bss.md).
+- Clients 1504 to 1519 hold the file without rows, which both layouts read. That
+  is why the client range of Layout 2 starts there.

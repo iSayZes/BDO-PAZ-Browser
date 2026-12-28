@@ -1,0 +1,8 @@
+{"clients": [[1276, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `4` on client 3474"], ["+0x04", "Dungeon Entry Row[count]", "rows", 0, "See Dungeon Entry Row"]]},
+{"name": "Dungeon Entry Row", "size": [false, 22, null], "fields": [["+0x00", "u32", "key", 0, "Record key, `0` to `3` on client 3474; equals the index row key"], ["+0x04", "u16", "field_no", 0, "Field the dungeon runs in, a `Field_Table` key: `1238`, `1239`, `700`, `701` on client 3474"], ["+0x06", "f32", "enter_x", 0, "Entry position, world X"], ["+0x0A", "f32", "enter_y", 0, "Entry position, world Y (height)"], ["+0x0E", "f32", "enter_z", 0, "Entry position, world Z"], ["+0x12", "f32", "enter_rotation", 0, "Facing direction at entry in radians; the sheet column holds degrees"]]},
+{"name": "`instancedungeoninfooffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of index rows; equals the main file count"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "The record's `key`"], ["+0x04", "u32", "offset", 0, "Absolute byte offset of the record in the main file"], ["+0x08", "u32", "size", 0, "Record length including `key`; `22` on every row"]]}
+]}
+]}

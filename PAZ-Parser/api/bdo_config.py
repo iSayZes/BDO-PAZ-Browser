@@ -88,6 +88,30 @@ def handled_only_setting(cfg: dict) -> bool:
     return cfg.get("handled_only") is True
 
 
+EDIT_ACCEPTED_KEY = "edit_warning_accepted"
+
+
+def edit_accepted_setting(cfg: dict) -> bool:
+    """True once the editor's warning about the live servers was accepted."""
+    return cfg.get(EDIT_ACCEPTED_KEY) is True
+
+
+EDIT_UNKNOWN_FIELDS_KEY = "edit_unknown_fields"
+
+
+def edit_unknown_fields_setting(cfg: dict) -> bool:
+    """The Edit tab's "Edit unknown fields" choice; off unless saved as true."""
+    return cfg.get(EDIT_UNKNOWN_FIELDS_KEY) is True
+
+
+SHOW_UNKNOWN_FIELDS_KEY = "show_unknown_fields"
+
+
+def show_unknown_fields_setting(cfg: dict) -> bool:
+    """The "Show unknown fields" choice of the Columns menu, for every table; off unless saved as true."""
+    return cfg.get(SHOW_UNKNOWN_FIELDS_KEY) is True
+
+
 def check_app_updates_setting(cfg: dict) -> bool:
     """The exe's "Check for updates on start" setting; on unless saved as false."""
     return cfg.get("check_app_updates") is not False
@@ -209,7 +233,7 @@ def _back_up(path: Path) -> None:
 # The preview tab last picked per file type: {".dbss": "parsed", ".xml": "hex"}.
 # A file of that type opens on it when it has that tab (tree.js).
 PREVIEW_TABS_KEY = "preview_tabs"
-PREVIEW_TAB_NAMES = frozenset({"hex", "parsed", "text"})
+PREVIEW_TAB_NAMES = frozenset({"hex", "parsed", "text", "edit"})
 # Extensions that share one remembered tab: .bss and .dbss are both tables,
 # .dds1 and .dds11 are DDS images.
 _PREVIEW_TAB_TYPES = {".bss": ".dbss", ".dds1": ".dds", ".dds11": ".dds"}
@@ -270,6 +294,13 @@ def _saved_table_sorts(cfg: dict) -> dict:
     return sorts if isinstance(sorts, dict) else {}
 
 
+def saved_sort_field(file_key: str) -> str | None:
+    """The record field of a file's saved sort, which may no longer be sortable."""
+    saved = _saved_table_sorts(load_config()).get(file_key)
+    name = saved.get("field") if isinstance(saved, dict) else None
+    return name if isinstance(name, str) else None
+
+
 def load_table_sort(file_key: str, sortable_fields: Collection[str]) -> TableSort | None:
     """The saved sort for a file, if its field is still sortable.
 
@@ -298,6 +329,55 @@ def save_table_sort(file_key: str, sort: TableSort) -> None:
     def change(cfg: dict) -> dict | None:
         sorts = _saved_table_sorts(cfg)
         return None if sorts.get(file_key) == sort.to_dict() else {_TABLE_SORT_KEY: {**sorts, file_key: sort.to_dict()}}
+
+    _update_config(change)
+
+
+# The Columns menu's picks per file, column key -> shown and -> pinned:
+# {"buff.dbss": {"group": true, "duration_ms": false}, ...}
+TABLE_COLUMNS_KEY = "table_columns"
+TABLE_PINS_KEY = "table_pins"
+# More columns than any table has; bigger saved data is cut.
+_TABLE_COLUMNS_MAX_ITEMS = 1000
+
+
+def _saved_column_picks(cfg: dict, setting: str) -> dict:
+    saved = cfg.get(setting)
+    return saved if isinstance(saved, dict) else {}
+
+
+def column_picks(cfg: dict, setting: str, file_key: str) -> dict[str, bool]:
+    """What was picked for a file's columns in `setting`, one of the two keys above; {} for the defaults."""
+    saved = _saved_column_picks(cfg, setting).get(file_key)
+    if not isinstance(saved, dict):
+        return {}
+    items = list(saved.items())[:_TABLE_COLUMNS_MAX_ITEMS]
+    return {key: value for key, value in items if isinstance(key, str) and isinstance(value, bool)}
+
+
+def save_column_pick(setting: str, file_key: str, column: str, value: bool) -> None:
+    """Remember a pick for one column of a file. Writes only when it changed."""
+
+    def change(cfg: dict) -> dict | None:
+        picks = column_picks(cfg, setting, file_key)
+        if picks.get(column) is value:
+            return None
+        return {setting: {**_saved_column_picks(cfg, setting), file_key: {**picks, column: value}}}
+
+    _update_config(change)
+
+
+def forget_column_picks(file_key: str) -> None:
+    """Bring back a file's default columns and pins. Writes only when some were picked."""
+
+    def change(cfg: dict) -> dict | None:
+        saved = {setting: _saved_column_picks(cfg, setting) for setting in (TABLE_COLUMNS_KEY, TABLE_PINS_KEY)}
+        updates = {
+            setting: {key: value for key, value in files.items() if key != file_key}
+            for setting, files in saved.items()
+            if file_key in files
+        }
+        return updates or None
 
     _update_config(change)
 

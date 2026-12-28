@@ -5,7 +5,7 @@
     layout: u32 category_key | u32 col_count | u32 row_count
             | row_count x col_count x 6-byte cell, row by row
 
-    cell:   u16 quest_chain_id | u16 quest_id | u8 cell_type | u8 unknown_05
+    cell:   u16 quest_chain_id | u16 quest_id | u8 cell_type | u8 has_short_line
 
     trailer: u32 0 | u32 trailer offset | u32 0
 
@@ -36,7 +36,7 @@ class LayoutCell:
     quest_chain_id: int
     quest_id: int
     cell_type: int
-    unknown_05: int
+    has_short_line: int
 
 
 @dataclass(frozen=True)
@@ -76,8 +76,8 @@ def _read_layout(data: bytes, pos: int) -> tuple[GrowthPassLayout, int]:
         raise ValueError(f"category {category_key}: {col_count} x {row_count} grid runs past the file")
 
     cells = tuple(
-        LayoutCell(category_key, index // col_count, index % col_count, chain, quest, cell_type, unknown_05)
-        for index, (chain, quest, cell_type, unknown_05) in enumerate(
+        LayoutCell(category_key, index // col_count, index % col_count, chain, quest, cell_type, has_short_line)
+        for index, (chain, quest, cell_type, has_short_line) in enumerate(
             _CELL.iter_unpack(data[cells_start:cells_end])
         )
     )

@@ -100,7 +100,9 @@ class ValueField:
     `list_display` draws the whole list as one text. `text` reads the value
     as a string-table index: on a list the last value of each entry, and it
     takes no `lookup` there. A value of `limit` or more raises, for a layout
-    whose rows a file of an older layout would also fill.
+    whose rows a file of an older layout would also fill. `convert` turns the
+    value of an older layout into the shape the newest layout stores, so the
+    column shows both.
     """
 
     name: str
@@ -115,6 +117,7 @@ class ValueField:
     list_display: Callable[[list[Any]], str] | None = None
     fixed_count: int | None = None
     limit: int | None = None
+    convert: Callable[[Any], Any] | None = None
 
     def __post_init__(self) -> None:
         if self.is_counted_list and self.fixed_count is not None:
@@ -125,6 +128,8 @@ class ValueField:
             raise ValueError(f"{self.name}: a counted list takes no name or icon lookup")
         if self.is_list and self.text is not None and self.text.lookup is not None:
             raise ValueError(f"{self.name}: the strings of a counted list take no name lookup")
+        if self.convert is not None and (self.is_list or self.text is not None):
+            raise ValueError(f"{self.name}: convert takes one value, not a list or a string-table index")
         if self.list_display is not None and (not self.is_list or self.display is not None):
             raise ValueError(f"{self.name}: list_display needs a counted list without display")
 

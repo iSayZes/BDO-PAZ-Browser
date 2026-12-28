@@ -597,5 +597,4 @@ Draught.
 ### What The Life Skill Slots Select
 
 Every row holds `0` EXP, so the file awards nothing on clients 1784 and
-3474. Why 141 items carry a second Gathering slot, and what the item list
-selects when the EXP is zero, has no reader in the client Lua to show.
+3474. No reader in the client Lua shows why 141 items carry a second Gathering slot or what the item list selects when the EXP is zero.

@@ -1,0 +1,10 @@
+{"clients": [[435, 1], [805, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of skills, `909` on client 3482"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 12, null], "fields": [["+0x00", "u16", "skill_no", 0, "Map key: the skill number, LOC type `10`; all 909 have a `skill.dbss` row (client 3482)"], ["+0x02", "u16", "skill_no_dup", 0, "Equal to `skill_no` on every row"], ["+0x04", "u64", "ability_count", 0, "Number of `ability_indexes`; `20` on every row of client 3482, `24` on client 1784"], ["+0x0c", "u32[ability_count]", "ability_indexes", 0, "`skillawakeningability.dbss` ability indexes, in the order the window lists them"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of skills, `390` on client 794"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]}
+]}
+]}

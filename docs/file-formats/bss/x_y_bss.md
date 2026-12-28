@@ -554,60 +554,60 @@ offset the trailer holds.
 
 ### Spawn (variable: 135 bytes + optional keys, lists and condition)
 
-| Offset                 | Type                                 | Field                     | Notes                                                                                    |
-| ---------------------- | ------------------------------------ | ------------------------- | ---------------------------------------------------------------------------------------- |
-| `+0x00`                | u8                                   | is_spawnable              | `1` or `0`                                                                               |
-| `+0x01`                | u16                                  | key_index                 | Spawn number within its sector and type; with the next four fields the XML `Key`         |
-| `+0x03`                | i16                                  | key_sector_z              | Sector (12,800 units) row of the spawn's source file                                     |
-| `+0x05`                | i16                                  | key_sector_x              | Sector column of the spawn's source file                                                 |
-| `+0x07`                | u8                                   | key_type                  | Source file kind: `2` `_Monster.xml`, `3` `_Npc.xml`; `11` on 9 field 700 and 701 spawns |
-| `+0x08`                | u8                                   | key_top_byte              | Top byte of the XML `Key`. `0` on every spawn                                            |
-| `+0x09`                | f32                                  | position_x                | World position                                                                           |
-| `+0x0D`                | f32                                  | position_y                | Height                                                                                   |
-| `+0x11`                | f32                                  | position_z                |                                                                                          |
-| `+0x15`                | u16                                  | spawn_range               | `0` on 95,587 spawns                                                                     |
-| `+0x17`                | f32                                  | direction                 | Facing in radians                                                                        |
-| `+0x1B`                | u8                                   | spawn_type                | `0` Normal, `1` Stable, `2` Hadum. `0` on every spawn                                    |
-| `+0x1C`                | u8                                   | has_spawn_group           | `1` when `spawn_group_key` follows. `0` on every spawn                                   |
-| `+0x1D`                | u16 if has_spawn_group = 1           | spawn_group_key           | XML `SpawnGroupKey`. No spawn has it                                                     |
-| `spawn_group_key+0x00` | u8                                   | has_character             | `1` when `character_key` follows; see Notes                                              |
-| `spawn_group_key+0x01` | u32 if has_character = 1             | character_key             | `characterstatic.dbss` key                                                               |
-| `character_key+0x00`   | i32                                  | scene_sector_x            | Sector of a linked scene object; `0` with `scene_type` `0`                               |
-| `character_key+0x04`   | i32                                  | scene_sector_y            |                                                                                          |
-| `character_key+0x08`   | i32                                  | scene_sector_z            |                                                                                          |
-| `character_key+0x0C`   | u16                                  | scene_type                | `2` on 720 spawns, else `0`                                                              |
-| `character_key+0x0E`   | u16                                  | scene_index               | Object number in that sector                                                             |
-| `character_key+0x10`   | u8                                   | spawn_quantity            | `1` on every spawn                                                                       |
-| `character_key+0x11`   | u16                                  | stable_key                | `0` on every spawn                                                                       |
-| `character_key+0x13`   | u16                                  | stable_out_key            | `0` on every spawn                                                                       |
-| `character_key+0x15`   | u32                                  | boot_time                 | `0` on every spawn                                                                       |
-| `character_key+0x19`   | u32                                  | boot_variable_time        | `0` on every spawn                                                                       |
-| `character_key+0x1D`   | u32                                  | spawn_delay_time          | Milliseconds; `120000` or `60000`                                                        |
-| `character_key+0x21`   | u32                                  | spawn_delay_variable_time | Milliseconds; a quarter of `spawn_delay_time` on every spawn                             |
-| `character_key+0x25`   | u8                                   | is_spawn_on_boot          | `1` on every spawn                                                                       |
-| `character_key+0x26`   | u8                                   | is_spawn_on_real_time     | `0` on every spawn                                                                       |
-| `character_key+0x27`   | u8                                   | is_main_channel_sync      | `0` on every spawn                                                                       |
-| `character_key+0x28`   | u8                                   | is_command_spawn          | `0` on every spawn                                                                       |
-| `character_key+0x29`   | u8                                   | respawn_number            | `0` on all but 4 spawns                                                                  |
-| `character_key+0x2A`   | u32                                  | spawn_squad_key           | `0` on every spawn                                                                       |
-| `character_key+0x2E`   | u32                                  | event_object_key          | `157` on one spawn, else `0`                                                             |
-| `character_key+0x32`   | u32                                  | interaction_event_key     | `0` on every spawn                                                                       |
-| `character_key+0x36`   | u32                                  | live_world_event_key      | `4`, `7`, `98` and `207` on one spawn each, else `0`                                     |
-| `character_key+0x3A`   | i16                                  | territory                 | `-1` for none; `0`, `1` or `2` on 758 spawns                                             |
-| `character_key+0x3C`   | u32                                  | action_index              | NPC action                                                                               |
-| `character_key+0x40`   | u16                                  | dialog_index              | NPC dialog                                                                               |
-| `character_key+0x42`   | u64                                  | dialog_update_time        | Milliseconds; `0` on 94,727 spawns                                                       |
-| `character_key+0x4A`   | i64                                  | team_no                   | `-1` on 3,135 spawns, `0` on most                                                        |
-| `character_key+0x52`   | f32                                  | house_x                   | NPC home position; `0, 0, 0` on all but 1,035 spawns                                     |
-| `character_key+0x56`   | f32                                  | house_y                   |                                                                                          |
-| `character_key+0x5A`   | f32                                  | house_z                   |                                                                                          |
-| `character_key+0x5E`   | u32                                  | waypoint_count            | Number of `waypoints`: `5` or `0`                                                        |
-| `character_key+0x62`   | Waypoint[waypoint_count]             | waypoints                 | See Waypoint                                                                             |
-| `waypoints+0x00`       | u16                                  | go_home_type              | `0`, `1` or `2`                                                                          |
-| `waypoints+0x02`       | u32                                  | index_position_count      | Number of `index_positions`, `0` or `1`                                                  |
-| `waypoints+0x06`       | Index Position[index_position_count] | index_positions           | See Index Position                                                                       |
-| `index_positions+0x00` | u8                                   | has_condition             | `1` when `condition` follows, else `0`                                                   |
-| `index_positions+0x01` | Spawn Condition if has_condition = 1 | condition                 | See Spawn Condition                                                                      |
+| Offset                 | Type                                 | Field                     | Notes                                                        |
+| ---------------------- | ------------------------------------ | ------------------------- | ------------------------------------------------------------ |
+| `+0x00`                | u8                                   | is_spawnable              | `1` or `0`                                                   |
+| `+0x01`                | u16                                  | key_index                 | Spawn number within its sector and type; with the next four fields the XML `Key` |
+| `+0x03`                | i16                                  | key_sector_z              | Sector (12,800 units) row of the spawn's source file         |
+| `+0x05`                | i16                                  | key_sector_x              | Sector column of the spawn's source file                     |
+| `+0x07`                | u8                                   | key_type                  | Source file kind: `2` `_Monster.xml`, `3` `_Npc.xml`, `11` `_Trigger.xml` (9 field 700 spawns) |
+| `+0x08`                | u8                                   | key_top_byte              | Top byte of the XML `Key`. `0` on every spawn                |
+| `+0x09`                | f32                                  | position_x                | World position                                               |
+| `+0x0D`                | f32                                  | position_y                | Height                                                       |
+| `+0x11`                | f32                                  | position_z                |                                                              |
+| `+0x15`                | u16                                  | spawn_range               | `0` on 95,587 spawns                                         |
+| `+0x17`                | f32                                  | direction                 | Facing in radians                                            |
+| `+0x1B`                | u8                                   | spawn_type                | `0` Normal, `1` Stable, `2` Hadum. `0` on every spawn        |
+| `+0x1C`                | u8                                   | has_spawn_group           | `1` when `spawn_group_key` follows. `0` on every spawn       |
+| `+0x1D`                | u16 if has_spawn_group = 1           | spawn_group_key           | XML `SpawnGroupKey`. No spawn has it                         |
+| `spawn_group_key+0x00` | u8                                   | has_character             | `1` when `character_key` follows; see Notes                  |
+| `spawn_group_key+0x01` | u32 if has_character = 1             | character_key             | `characterstatic.dbss` key                                   |
+| `character_key+0x00`   | i32                                  | scene_sector_x            | Sector of a linked scene object; `0` with `scene_type` `0`   |
+| `character_key+0x04`   | i32                                  | scene_sector_y            |                                                              |
+| `character_key+0x08`   | i32                                  | scene_sector_z            |                                                              |
+| `character_key+0x0C`   | u16                                  | scene_type                | `2` on 720 spawns, else `0`                                  |
+| `character_key+0x0E`   | u16                                  | scene_index               | Object number in that sector                                 |
+| `character_key+0x10`   | u8                                   | spawn_quantity            | `1` on every spawn                                           |
+| `character_key+0x11`   | u16                                  | stable_key                | `0` on every spawn                                           |
+| `character_key+0x13`   | u16                                  | stable_out_key            | `0` on every spawn                                           |
+| `character_key+0x15`   | u32                                  | boot_time                 | `0` on every spawn                                           |
+| `character_key+0x19`   | u32                                  | boot_variable_time        | `0` on every spawn                                           |
+| `character_key+0x1D`   | u32                                  | spawn_delay_time          | Milliseconds; `120000` or `60000`                            |
+| `character_key+0x21`   | u32                                  | spawn_delay_variable_time | Milliseconds; a quarter of `spawn_delay_time` on every spawn |
+| `character_key+0x25`   | u8                                   | is_spawn_on_boot          | `1` on every spawn                                           |
+| `character_key+0x26`   | u8                                   | is_spawn_on_real_time     | `0` on every spawn                                           |
+| `character_key+0x27`   | u8                                   | is_main_channel_sync      | `0` on every spawn                                           |
+| `character_key+0x28`   | u8                                   | is_command_spawn          | `0` on every spawn                                           |
+| `character_key+0x29`   | u8                                   | respawn_number            | `0` on all but 4 spawns                                      |
+| `character_key+0x2A`   | u32                                  | spawn_squad_key           | `0` on every spawn                                           |
+| `character_key+0x2E`   | u32                                  | event_object_key          | `157` on one spawn, else `0`                                 |
+| `character_key+0x32`   | u32                                  | interaction_event_key     | `0` on every spawn                                           |
+| `character_key+0x36`   | u32                                  | live_world_event_key      | `4`, `7`, `98` and `207` on one spawn each, else `0`         |
+| `character_key+0x3A`   | i16                                  | territory                 | `-1` for none; `0`, `1` or `2` on 758 spawns                 |
+| `character_key+0x3C`   | u32                                  | action_index              | NPC action                                                   |
+| `character_key+0x40`   | u16                                  | dialog_index              | NPC dialog                                                   |
+| `character_key+0x42`   | u64                                  | dialog_update_time        | Milliseconds; `0` on 94,727 spawns                           |
+| `character_key+0x4A`   | i64                                  | team_no                   | `-1` on 3,135 spawns, `0` on most                            |
+| `character_key+0x52`   | f32                                  | house_x                   | NPC home position; `0, 0, 0` on all but 1,035 spawns         |
+| `character_key+0x56`   | f32                                  | house_y                   |                                                              |
+| `character_key+0x5A`   | f32                                  | house_z                   |                                                              |
+| `character_key+0x5E`   | u32                                  | waypoint_count            | Number of `waypoints`: `5` or `0`                            |
+| `character_key+0x62`   | Waypoint[waypoint_count]             | waypoints                 | See Waypoint                                                 |
+| `waypoints+0x00`       | u16                                  | go_home_type              | `0`, `1` or `2`                                              |
+| `waypoints+0x02`       | u32                                  | index_position_count      | Number of `index_positions`, `0` or `1`                      |
+| `waypoints+0x06`       | Index Position[index_position_count] | index_positions           | See Index Position                                           |
+| `index_positions+0x00` | u8                                   | has_condition             | `1` when `condition` follows, else `0`                       |
+| `index_positions+0x01` | Spawn Condition if has_condition = 1 | condition                 | See Spawn Condition                                          |
 
 ### Waypoint (5 bytes)
 
@@ -726,8 +726,8 @@ square in x, and the same in z. Field `1` starts at (-2,035,200, -1,113,600),
 the corner of sector (-159, -87). On client 3482 every one of the 95,787 field
 `1` spawns lies inside the square it is listed under, and 3,700 is the only
 square size from 3,600.0 to 3,800.0 (in steps of 0.1) that places them all. The
-[instancefield.dbss](../dbss/instancefield_dbss.md) loader of the version 1784
-server code multiplies `field_grid_sector_count` by the same 3,700.
+[instancefield.dbss](../dbss/instancefield_dbss.md) loader of the decompiled
+version 1784 server code multiplies `field_grid_sector_count` by the same 3,700.
 
 A cell file covers 7 x 7 squares, 25,900 units on a side: its name is its
 first square, a multiple of 7 on both axes (the folder `7`), and every
@@ -801,6 +801,10 @@ which stores each field at the place the XML attribute has:
 
 ## Notes
 
+- `key_type` `11` is the source file `_Trigger.xml`. The version 1784 server has
+  one, with the 9 spawns of `700/7/427_238.bss`: the summon and cutscene triggers
+  of the Kzarka instance, characters `57504` to `57508`. They have a character on
+  client 1784 and none on client 2468, whose `characterstatic.dbss` lacks the five.
 - `has_character` is `0` on 47 spawns of client 3482 (38 in field `1`, the 9
   `key_type` `11` spawns of fields 700 and 701), and those spawns have no
   `character_key` bytes. In field `1` their XML entries name characters
@@ -819,13 +823,6 @@ which stores each field at the place the XML attribute has:
   exactly the cell files.
 
 ## Open Questions
-
-### What `key_type` 11 Is
-
-Fields 700 and 701 hold 9 spawns with `key_type` `11` and no character
-(`3377553690460161` and up in `700/7/427_238.bss`). The 1784 XML of those
-fields is not in the version 1784 server files, so the source file kind of
-type `11` is open.
 
 ### What `territory` Keys
 

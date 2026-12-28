@@ -1,0 +1,8 @@
+{"clients": [[1759, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "index_count", 0, "Number of indexes"], ["+0x08", "Index Row[index_count]", "rows", 0, "See Index Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Index Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "index", 0, "Row key, `1` up"], ["+0x04", "u32", "class_count", 0, "Number of class entries; `2` on every row (clients 1784 and 3482)"], ["+0x08", "Class Entry[class_count]", "classes", 0, "See Class Entry"]]},
+{"name": "Class Entry", "size": [true, 9, null], "fields": [["+0x00", "u8", "class_no", 0, "`0` or `1` on clients 1784 and 3482"], ["+0x01", "u64", "command_count", 0, "Number of action inputs"], ["+0x09", "u32[command_count]", "commands", 0, "`CppEnums.ActionInputType` values in sheet order; see Commands"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

@@ -35,7 +35,7 @@ CASE = HandlerCase(
     internal_path="gamecommondata/binary/masterlessservantstaticstatus.bss",
     tests=[
         SchemaTest(
-            required_keys=["character_id", "name", "unknown_00", "unknown_04", "unknown_08", "has_character_row"]
+            required_keys=["character_id", "name", "probability_sum", "action_index", "probability", "has_character_row"]
         ),
         DeclaredCountTest(declared=header_count(offset=_COUNT_OFFSET)),
     ],

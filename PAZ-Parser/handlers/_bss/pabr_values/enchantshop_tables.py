@@ -4,8 +4,8 @@ Each file's doc is `docs/file-formats/bss/<stem>_bss.md`
 (`cashproductcategorytagorder_dbss.md` for the one `.dbss`). The names of
 `enchant_blackstonestack.bss` and `mansionrentaldiscount.bss` follow the
 `Enchant_BlackStoneStack`, `MantionRental_Percent` and
-`MantionReturn_Percent` sheets of a private server's `DataSheets.bexcel` on
-client 1784, `max_reset` of `pearlusedchallengegroup.bss` its
+`MantionReturn_Percent` sheets of the version 1784 server
+datasheets, `max_reset` of `pearlusedchallengegroup.bss` its
 `PearlPayback_Group` sheet. The other names of that file and those of
 `reforgestonestaticstatusmanager.bss` and `drawitemstaticstatus.bss` follow
 the getters of the client Lua. `cashproductcategorytagorder.dbss` has neither
@@ -56,7 +56,9 @@ ENCHANT_SHOP_TABLES: tuple[ValueTable, ...] = (
             *unknown_fields((0x0C, "I")),
             ValueField("index", "H", "index"),
             ValueField("item_count", "H", "itemCount"),
-            *unknown_fields((0x14, "H"), (0x16, "H"), (0x18, "B"), (0x19, "B")),
+            *unknown_fields((0x14, "H"), (0x16, "H")),
+            ValueField("grade_type", "B", "gradeType"),
+            ValueField("is_notify_world", "B", "isNotifyWorld"),
         ),
         RowCount.COUNTED,
         count_key="drawItems",

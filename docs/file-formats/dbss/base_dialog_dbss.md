@@ -625,14 +625,8 @@ value is `0`.
 
 ## Notes
 
+- `is_chatting_text` lets a line into the chat window (game code of client 1784). The client makes a chat line of chat type 8 from the text over the NPC's head, and a chat panel drops it when the flag is `0`. The flag is `0` on every record from client 1504 on, so no NPC line reaches the chat window.
 - The name and lines are localized in LOC type `38`: `str_id1 = character_id`, `str_id2 = dialog_index`, `str_id3 = 0`, and `str_id4` `0` for the name and `1`, `2`, ... for the lines in order. In client 3458 all 10,165 lines and 59,686 of the 59,776 names have a row; Martina Finto's first line reads "Oh David... Maybe I should open up a restaurant here at the farm...".
 - `name_kr` is the dialog's own name: copies of a generic NPC such as `순례자` (pilgrim) share it, and it may differ from the LOC type `6` name of the character ID.
 - The lines are the speech bubbles over the NPC's head, checked in game 2026-09-29: Martina Finto showed "Oh David... Maybe I should open up a restaurant here at the farm..." in a bubble, and a villager beside her "The commander said I was the best!" (character `506`, dialog `210`, line `2`). The bubble is `UI_Data/Actor/UI_Actor_BubbleBox.XML` (`OverheadUIType_BubbleBox`, a `bubble.dds` frame around a 120 px auto-wrapping text box), which is why the lines carry hand-placed `\n` breaks. The Lua only creates the bubble panel pool (`ToClient_InitializeBubbleBoxPanelPool`); the client code picks and sets the text.
 - The lines never show in the dialog window: that opens with the `detail_dialog.dbss` greeting (Martina: "It's so lonely here, all by myself... David doesn't seem to know.").
-
-## Open Questions
-
-### What `is_chatting_text` Changes
-
-`0` on every record of every client from 1504 on. The column name suggests a switch
-for lines shown in the chat window, but no record sets it, so the data shows no use.

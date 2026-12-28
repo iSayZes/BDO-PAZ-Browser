@@ -708,11 +708,11 @@ bosses, which reads like a boss order or difficulty step; nothing names it.
 
 ### What names the `unknown_kind` values?
 
-The five values line up with the marker groups in Notes, and `0` is at least
-the hunting zones: every marker with a drop window hunting ground is `0`. No
-Lua enum or string names the values, and the world map code that reads the
-file is engine side. Garmoth's grind spot list only covers hunting zones, so
-it names none of the others.
+The five values line up with the marker groups in Notes, and `0` covers at least
+the hunting zones: every marker with a drop window hunting ground is `0`. No Lua
+enum or string names the values, and the world map code that reads the file is
+engine side. Garmoth's grind spot list only covers hunting zones, so it names
+none of the others.
 
 ### Where the Layout 3 tail splits
 

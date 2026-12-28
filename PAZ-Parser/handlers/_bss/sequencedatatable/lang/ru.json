@@ -5,7 +5,9 @@
     "region": "Регион",
     "startCondition": "Условие запуска",
     "startExecute": "Скрипт запуска",
-    "endExecute": "Скрипт завершения"
+    "endExecute": "Скрипт завершения",
+    "skipKey": "Ключ пропуска",
+    "reservedCutScene": "Отложенная"
   },
   "meta": {
     "count": "Запусков кат-сцен: {count}"

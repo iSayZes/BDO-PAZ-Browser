@@ -605,7 +605,7 @@ Client 3474, with the notice text of LOC type 37:
 ## Field Names
 
 The Hardcore channel is newer than client 1784: no sheet of the version 1784
-server datasheets and no string of the version 1784 server code has
+server datasheets and no string of the decompiled version 1784 server code has
 `HardCore` in the name. The world map of client 3474
 (`grand_worldmap_mainpanel.luac`, `PaGlobalFunc_UpdateHardCoreBossListUI`)
 walks the bosses with `ToClient_getHardCoreBossKeyByIndex(index)`, turns

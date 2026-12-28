@@ -1,0 +1,11 @@
+{"clients": [[1261, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows: `11` up to client 1771, `0` from client 1774"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 25, null], "fields": [["+0x00", "u32", "item_key", 0, "`ItemKey`, unique: `723160` (Elixir of Swiftness)"], ["+0x04", "u32", "item_key_dup", 0, "Equals `item_key`"], ["+0x08", "u32", "price", 0, "`Price`: `1` to `4`"], ["+0x0C", "u8", "item_type", 0, "`ItemType`: `0`, `1` and `2`"], ["+0x0D", "i64", "default_set", 0, "`DefaultSet`: `10` for item `724501`, else `0`"], ["+0x15", "i32", "slot_no", 0, "`SlotNo`: `0` for item `724501`, else `-1`"]]},
+{"name": "`battleroyaleitemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `battleroyaleitem.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of `item_key_dup`"], ["+0x08", "u32", "data_size", 0, "`21` on every row: the row without the first key"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 21, null], "fields": [["+0x00", "u32", "item_key", 0, ""], ["+0x04", "u32", "price", 0, ""], ["+0x08", "u8", "item_type", 0, ""], ["+0x09", "i64", "default_set", 0, ""], ["+0x11", "i32", "slot_no", 0, ""]]}
+]}
+]}

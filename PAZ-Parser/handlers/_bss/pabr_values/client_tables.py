@@ -1,7 +1,7 @@
 """Layouts of the client, sound and web option tables that fit the PABR value tables.
 
 Each file's doc is `docs/file-formats/bss/<stem>_bss.md`. The field names follow
-the sheets of a private server's `DataSheets.bexcel` on client 1784
+the sheets of the version 1784 server datasheets
 (`CharacterLobby_Table`, `BgmState_Table`, `BgmStateSA_Table`, `SA_Web_URL`
 and `Leddevice`). `weburl.bss` has rows of its own size and its own handler
 (`_bss/weburl/`).
@@ -37,6 +37,7 @@ _SHA_WEB_URL_FIELDS = (
 # The row key of the two background music tables (bgmstate_bss.md, bgmstatesa_bss.md).
 _BGM_INDEX = ValueField("index", "H", "index")
 _BGM_EVENT_NAME = _text("event_name", "eventName")
+_BGM_EVENT = _text("bgm_event", "bgmEvent")
 _BGM_PROCESSOR_TYPE = ValueField("processor_type", "B", "processorType")
 _BGM_LOBBY_MODE = ValueField("lobby_mode", "B", "lobbyMode")
 _BGM_GAME_CONDITION = _text("game_condition", "gameCondition")
@@ -64,7 +65,7 @@ def _bgm_table(
 _BGM_STATE = replace(
     _bgm_table(
         "bgmstate.bss",
-        (_BGM_EVENT_NAME, ValueField("unknown_04", "I"), _BGM_INDEX, _BGM_PROCESSOR_TYPE, _BGM_LOBBY_MODE),
+        (_BGM_EVENT_NAME, _BGM_EVENT, _BGM_INDEX, _BGM_PROCESSOR_TYPE, _BGM_LOBBY_MODE),
         "bgmStates",
         ClientRange(1886),
     ),
@@ -94,7 +95,7 @@ _BGM_STATE = replace(
 _BGM_STATE_SA = replace(
     _bgm_table(
         "bgmstatesa.bss",
-        (_BGM_EVENT_NAME, ValueField("unknown_04", "I"), _BGM_GAME_CONDITION, _BGM_INDEX),
+        (_BGM_EVENT_NAME, _BGM_EVENT, _BGM_GAME_CONDITION, _BGM_INDEX),
         "gameConditions",
         ClientRange(1886),
     ),
@@ -104,6 +105,35 @@ _BGM_STATE_SA = replace(
             (_BGM_INDEX, _BGM_BANK_NAME, _BGM_EVENT_NAME, _BGM_MUSIC_INDEX, _BGM_GAME_CONDITION),
             "gameConditions",
             ClientRange(1267, 1881),
+        ),
+    ),
+)
+
+_LED_EFFECTS = (_text("asus", "asus"), _text("razer", "razer"))
+_LED_KEYS = (ValueField("device_type", "H", "deviceType"), ValueField("animation_no", "H", "animationNo"))
+_LED_DEVICE = ValueTable(
+    "leddevice.bss",
+    (*_LED_KEYS, *_LED_EFFECTS, ValueField("real_rgb", "i", "realRgb", display=rgb_text)),
+    RowCount.COUNTED,
+    count_key="ledEffects",
+    first_fields=("animation_no",),
+    clients=(ClientRange(1335),),
+)
+# Layout 3 cuts the colour to its low 16 bits, which give no colour to show, so
+# real_rgb_low has no column. Layout 2 has no colour, Layout 1 no device type either.
+_LED_DEVICE = replace(
+    _LED_DEVICE,
+    older_layouts=(
+        replace(
+            _LED_DEVICE,
+            fields=(*_LED_KEYS, *_LED_EFFECTS, ValueField("real_rgb_low", "h")),
+            clients=(ClientRange(1321, 1333),),
+        ),
+        replace(_LED_DEVICE, fields=(*_LED_KEYS, *_LED_EFFECTS), clients=(ClientRange(1156, 1319),)),
+        replace(
+            _LED_DEVICE,
+            fields=(ValueField("animation_no", "B", "animationNo"), *_LED_EFFECTS),
+            clients=(ClientRange(1137, 1149),),
         ),
     ),
 )
@@ -135,17 +165,5 @@ CLIENT_TABLES: tuple[ValueTable, ...] = (
             ValueTable("sha_weburl.bss", _SHA_WEB_URL_FIELDS[:1], clients=(ClientRange(1355, 1355),)),
         ),
     ),
-    ValueTable(
-        "leddevice.bss",
-        (
-            ValueField("device_type", "H", "deviceType"),
-            ValueField("animation_no", "H", "animationNo"),
-            _text("asus", "asus"),
-            _text("razer", "razer"),
-            ValueField("real_rgb", "i", "realRgb", display=rgb_text),
-        ),
-        RowCount.COUNTED,
-        count_key="ledEffects",
-        first_fields=("animation_no",),
-    ),
+    _LED_DEVICE,
 )

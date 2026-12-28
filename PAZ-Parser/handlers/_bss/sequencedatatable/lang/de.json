@@ -5,7 +5,9 @@
     "region": "Region",
     "startCondition": "Startbedingung",
     "startExecute": "Startskript",
-    "endExecute": "Endskript"
+    "endExecute": "Endskript",
+    "skipKey": "Überspringschlüssel",
+    "reservedCutScene": "Vorgemerkt"
   },
   "meta": {
     "count": "{count} Zwischensequenz-Starts"

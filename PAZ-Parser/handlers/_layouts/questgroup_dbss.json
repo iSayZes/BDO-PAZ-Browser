@@ -1,0 +1,9 @@
+{"clients": [[1220, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of quest group records; `110` in the pre-2026-09-27 fixture and in the 2026-09-27 client"], ["+0x04", "Quest Group Record[count]", "records", 0, "See Quest Group Record"]]},
+{"name": "Quest Group Record", "size": [true, 18, null], "fields": [["+0x00", "u16", "group_id", 0, "Quest group identifier; also appears in child quest IDs"], ["+0x02", "str16", "name_kr", 0, "Korean quest group title, not NUL-terminated; see Field Names"], ["name_kr+0x00", "u32", "quest_count", 0, "Number of child quest IDs"], ["name_kr+0x04", "Quest Link[quest_count]", "quests", 0, "`quest_count` child quest references"], ["quests+0x00", "u32", "text_no", 0, "The row of the texts (LOC type `25`) in the split language file `Head_LanguageData_*.dbss`, `0` for none. `0` on every row of every client, see Field Names"]]},
+{"name": "Quest Link", "size": [false, 4, null], "fields": [["+0x00", "u16", "group_id", 0, "Child quest group ID; normally matches parent"], ["+0x02", "u16", "quest_no", 0, "1-based quest number within the group"]]},
+{"name": "`questgroupoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `questgroup.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "group_id", 0, "Key of the record it points at"], ["+0x02", "u32", "data_offset", 0, "Absolute offset of the record in `questgroup.dbss`, at its `group_id`"], ["+0x06", "u32", "data_size", 0, "The whole record"]]}
+]}
+]}

@@ -1,0 +1,11 @@
+{"clients": [[1622, 1], [3381, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `200` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [false, 197, null], "fields": [["+0x00", "i32", "key", 0, "Group key; unique per row"], ["+0x04", "i32", "key_dup", 0, "Equal to `key` in every row; the offset file points here"], ["+0x08", "u32[47]", "item_keys", 0, "Item key (`enchant_level << 24 \\| item_id`) per class type, index = class type; `0` for a class without an item"], ["+0xC4", "u8", "exchange_type", 0, "See Exchange Types"]]},
+{"name": "`itemexchangetoclassoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `itemexchangetoclass.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Row start + 4, at `key_dup`"], ["+0x08", "u32", "data_size", 0, "The row without its leading `key`: `193` on client 3474"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 137, null], "fields": [["+0x00", "i32", "key", 0, "Group key; unique per row"], ["+0x04", "i32", "key_dup", 0, "Equal to `key` in every row"], ["+0x08", "u32[32]", "item_keys", 0, "Item key per class type, index = class type"], ["+0x88", "u8", "exchange_type", 0, "See Exchange Types"]]}
+]}
+]}

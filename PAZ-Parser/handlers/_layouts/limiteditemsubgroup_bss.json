@@ -1,0 +1,14 @@
+{"clients": [[1321, 3], [1327, 1], [1594, 2], [3537, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of subgroups"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; in no key order"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "Number of `entries`; `1` to `44` on client 3482"], ["+0x04", "Entry[entry_count]", "entries", 0, "See Entry; one per limited shop item"]]},
+{"name": "Entry", "size": [false, 18, null], "fields": [["+0x00", "u32", "subgroup_key", 0, "The `itemsubgroup.dbss` key; the same on every entry of one row"], ["+0x04", "u32", "item_key", 0, "The item, a packed item key as in `itemsubgroup.dbss` (LOC type 0 name)"], ["+0x08", "u8", "purchase_subject", 0, "`2` on 704 of 705 entries, `1` on one (client 3482); see Open Questions"], ["+0x09", "u32", "purchase_count_limit", 0, "How many the character or family can buy before the reset"], ["+0x0D", "u8", "reset_type", 0, "When the count resets; see Reset Types"], ["+0x0E", "f32", "ad_summary", 0, "`0.0` on every entry"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Entry", "size": [false, 16, null], "fields": [["+0x00", "u16", "subgroup_key", 0, ""], ["+0x02", "u32", "item_key", 0, ""], ["+0x06", "u8", "purchase_subject", 0, ""], ["+0x07", "u32", "purchase_count_limit", 0, ""], ["+0x0B", "u8", "reset_type", 0, ""], ["+0x0C", "f32", "ad_summary", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Entry", "size": [false, 12, null], "fields": [["+0x00", "u16", "subgroup_key", 0, ""], ["+0x02", "u32", "item_key", 0, ""], ["+0x06", "u8", "purchase_subject", 0, ""], ["+0x07", "u32", "purchase_count_limit", 0, ""], ["+0x0B", "u8", "reset_type", 0, ""]]}
+]}
+]}

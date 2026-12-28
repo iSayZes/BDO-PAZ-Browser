@@ -34,7 +34,7 @@ one of the eight `texture_indices`.
 
 ## Versions
 
-Client 2052 ships the script first, the client `specialpass.bss` first
-appears in. Client 3537 adds `ToClient_GetSpecialPassTextureID`, on the client where
-`specialpass.bss` gains `texture_indices` (its Layout 3); the script of
-client 3482 reads the other calls of the table.
+Client 2052 ships the script first, and `specialpass.bss` first appears in it
+too. Client 3537 adds `ToClient_GetSpecialPassTextureID`, the same client where `specialpass.bss`
+gains `texture_indices` (its Layout 3); the script of client 3482 reads the other calls of the
+table.

@@ -1,0 +1,7 @@
+{"clients": [[3002, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "record_count", 0, "Observed `11`"], ["+0x08", "Row[record_count]", "records", 0, "See Row; byte-packed"], ["records+0x00", "String Table", "string_table", 0, "The PABR string table, present but empty"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`; equals `8 + 9 × count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 9, null], "fields": [["+0x00", "u32", "map_color", 0, "Region map colour as `0x00rrggbb`, like the `regioninfo.bss` `color`. See Notes"], ["+0x04", "u32", "map_color_dup", 0, "Equals `map_color` on every row. See Field Names"], ["+0x08", "u8", "edania_region", 0, "`__eEdaniaRegion` value, unique; `0` to `9` for the regions, `10` for `__eEdaniaRegion_Count`. Rows are not in key order"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

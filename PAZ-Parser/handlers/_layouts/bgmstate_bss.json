@@ -1,0 +1,13 @@
+{"clients": [[1250, 1], [1267, 2], [1886, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "event_name_ref", 1, "String table index of the audio event name, `BGM_STATE_HOME` to `BGM_STATE_DEFAULT`"], ["+0x04", "u32", "bgm_event_ref", 1, "String table index of the music event: empty, `BGM_STATE_UI_Loading` or `BGM_STATE_UI_Default` on client 3482"], ["+0x08", "u16", "index", 0, "Row key, `1` to `12` in file order on client 3482"], ["+0x0A", "u8", "processor_type", 0, "Client screen (processor) the row is for, `1` to `8` on client 3482"], ["+0x0B", "u8", "lobby_mode", 0, "Lobby mode of a `processor_type` `6` row, `0` to `4`; `0` on every other row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `9` on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 event and state names in first-use order, one empty string"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u16", "index", 0, "Row key"], ["+0x02", "u8", "processor_type", 0, "Client screen (processor) the row is for"], ["+0x03", "u8", "lobby_mode", 0, "Lobby mode of a `processor_type` `6` row"], ["+0x04", "u32", "bank_name_ref", 1, "String table index of the sound bank name, `BGM_0_0` on every row"], ["+0x08", "u32", "event_name_ref", 1, "String table index of the audio event name"], ["+0x0C", "u32", "music_index", 0, "`0`, `4` or `5` on client 1784"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 13, null], "fields": [["+0x00", "u16", "index", 0, "Row key"], ["+0x02", "u8", "client_type", 0, "`0` on rows `1` to `12`, `1` on rows `13` to `24`"], ["+0x03", "u8", "processor_type", 0, "Client screen (processor) the row is for"], ["+0x04", "u8", "lobby_mode", 0, "Lobby mode of a `processor_type` `6` row"], ["+0x05", "u32", "bank_name_ref", 1, "String table index of the sound bank name, `BGM_0_0` on every row"], ["+0x09", "u32", "event_name_ref", 1, "String table index of the audio event name"]]}
+]}
+]}

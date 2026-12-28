@@ -580,7 +580,7 @@ and `size` is `6`.
 ## Field Names
 
 The names follow the `TrainingVehicle_Table` sheet of the version 1784 server
-datasheets and the same sheet in its `datasheet_characterdatatable.xlsm`,
+datasheets and the same sheet in `datasheet_characterdatatable.xlsm`,
 columns `^Index`, `Grade`, `%ExpRate` and `ContentsGroupKey`. The sheet has 5
 rows; the 3 with `ContentsGroupKey` `0` match the file by key and `grade` on
 clients 1784 and 3474 (3 of 3). The other 2, Cart (`31551`) and Rowboat
@@ -588,7 +588,7 @@ clients 1784 and 3474 (3 of 3). The other 2, Cart (`31551`) and Rowboat
 clients and have no `characterstatic.dbss` row on client 3474. `%ExpRate` is
 a server-only column and `ContentsGroupKey` is not in the file either.
 
-The version 1784 server code names the static status
+The decompiled version 1784 server code names the static status
 `gc::TrainingVehicleStaticStatus`, keyed by a `KeyType<unsigned short>`, with
 the members `_key`, `_grade` and `_expRate` (from its check messages). Its
 sheet loader reads `Grade` with `ReadCellInt` into a 4-byte member at `+0x04`,
@@ -616,4 +616,5 @@ table: none of the 3,073 `.luac` files of client 3474 holds the text
 use a grade. Whether the grade scales the training EXP on the server, picks
 which Books of Training work, or something else, is open. In the version 1784 server
 sheet the server-only `%ExpRate` is `1.5` on the grade `2` row and `1` on the
-others, but those values come from a private server and are not evidence.
+others, the same as in a set of server sheets from September 2021. That points
+to the training EXP, but I have not found the code that uses the rate.

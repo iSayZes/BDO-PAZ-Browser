@@ -1,0 +1,9 @@
+{"clients": [[1396, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of groups"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "dice_drop_group_key", 0, "Row key; each key once"], ["+0x04", "u32", "entry_count", 0, "Number of `entries`; `1` on every group but `8` (7) and `9` (6), clients 1784 and 3482"], ["+0x08", "Entry[entry_count]", "entries", 0, "See Entry"]]},
+{"name": "Entry", "size": [false, 8, null], "fields": [["+0x00", "u32", "dice_item_key", 0, "A `marblegamediceitemkey.dbss` key"], ["+0x04", "u32", "rate", 0, "`0` on every entry of clients 1784 and 3482, see Field Names"]]},
+{"name": "`marblegamediceitemgroupoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `marblegamediceitemgroup.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "dice_drop_group_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Row start, at `dice_drop_group_key`"], ["+0x08", "u32", "data_size", 0, "The whole row: `8 + 8 * entry_count`"]]}
+]}
+]}

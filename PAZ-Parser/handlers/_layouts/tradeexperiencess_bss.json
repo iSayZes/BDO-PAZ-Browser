@@ -1,0 +1,6 @@
+{"clients": [[3473, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u64", "trade_exp", 0, "Base Trading EXP of one sold item at Trading level row + 1; `1` to `100308581` (client 3483)"]]}
+]}
+]}

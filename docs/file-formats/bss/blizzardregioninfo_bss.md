@@ -562,7 +562,7 @@ The names are the columns of the `Blizzard_Region_Table` sheet of the version 17
 
 The region keys of both rows and every column of key 2 match. `Wind_Y` and `Wind_Z` are `0` on every row of the sheet and of the client file.
 
-The version 1784 server code holds the loader messages for `BlizzardRegionInfoStaticStatus` (sheet `Blizzard_Region_Table`, loader `loadBlizzardRegionInfo`). They reject an `EffectSpawnPercentMin` or `EffectSpawnPercentMax` outside "1~100%", a minimum above the maximum, and a `RegionIndex` with no region info. The sheet's largest value is `1000000` (key 5, both columns), so the chances are on the 1,000,000 = 100% scale.
+The decompiled version 1784 server code holds the loader messages for `BlizzardRegionInfoStaticStatus` (sheet `Blizzard_Region_Table`, loader `loadBlizzardRegionInfo`). They reject an `EffectSpawnPercentMin` or `EffectSpawnPercentMax` outside "1~100%", a minimum above the maximum, and a `RegionIndex` with no region info. The sheet's largest value is `1000000` (key 5, both columns), so the chances are on the 1,000,000 = 100% scale.
 
 Neither the 2016 client with debug symbols nor the tables of the version 519 server emulator have a blizzard type or table. The client Lua has no blizzard text.
 

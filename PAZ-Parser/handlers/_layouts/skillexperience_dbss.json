@@ -1,0 +1,8 @@
+{"clients": [[1276, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows; 2,001 (levels 0 to 2000) on client 3464"], ["+0x04", "Level Row[row_count]", "rows", 0, "`row_count` rows of 16 bytes, not in level order"]]},
+{"name": "Level Row", "size": [false, 16, null], "fields": [["+0x00", "u16", "level", 0, "Skill point level; equals the offset row's key"], ["+0x02", "u16", "acquired_point", 0, "Skill points for leaving `level`. `0` on every row (client 3474), see Server-Only Fields"], ["+0x04", "u32", "exp", 0, "EXP to go from `level` to `level + 1` (Notes)"], ["+0x08", "u32", "require_exp_limit", 0, "Most Skill EXP one kill gives at `level`. `0` on every row (client 3474)"], ["+0x0C", "u32", "quest_require_exp_limit", 0, "Most Skill EXP one quest reward gives at `level`. `0` on every row (client 3474)"]]},
+{"name": "`skillexperienceoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equals the `skillexperience.dbss` row count"], ["+0x04", "Offset Row[row_count]", "rows", 0, "`row_count` rows of 10 bytes"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "level", 0, "Level of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Absolute byte offset of the row's `level` in `skillexperience.dbss`"], ["+0x06", "u32", "data_size", 0, "Always 16"]]}
+]}
+]}

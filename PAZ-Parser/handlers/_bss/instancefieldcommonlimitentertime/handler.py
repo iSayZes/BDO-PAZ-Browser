@@ -10,6 +10,13 @@ from .parser import FILE_NAME, GAME_SERVICE_TYPES, parse_instancefieldcommonlimi
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+_EMPTY = "-"
+# What an empty cell of the source sheet compiles to.
+_NO_HOURS = [0, 0]
+
+
+def _hours_text(hours: list[int]) -> str:
+    return _EMPTY if hours == _NO_HOURS else f"{hours[0]}-{hours[1]}"
 
 
 class InstanceFieldCommonLimitEnterTimeHandler(RowTableHandler):
@@ -20,6 +27,10 @@ class InstanceFieldCommonLimitEnterTimeHandler(RowTableHandler):
         return [
             Column(labels["serviceType"], "num", sort_key="service_type"),
             Column(labels["service"], sort_key="service_name"),
+            Column(labels["instanceType"], "num", sort_key="instance_type"),
+            Column(labels["instanceMapKey"], "num", sort_key="instance_map_key"),
+            Column(labels["nationType"], "num", sort_key="nation_type"),
+            Column(labels["openTimes"], sort_key="open_times"),
         ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
@@ -29,4 +40,12 @@ class InstanceFieldCommonLimitEnterTimeHandler(RowTableHandler):
         ]
 
     def cells(self, record: dict) -> list[str]:
-        return [e(record["service_type"]), e(record["service_name"] or "-")]
+        map_key = record["instance_map_key"]
+        return [
+            e(record["service_type"]),
+            e(record["service_name"] or _EMPTY),
+            e(record["instance_type"]),
+            _EMPTY if map_key is None else e(map_key),
+            e(record["nation_type"]),
+            e(", ".join(_hours_text(hours) for hours in record["open_times"])),
+        ]

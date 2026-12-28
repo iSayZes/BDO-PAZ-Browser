@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -19,7 +20,7 @@ from tests.framework import (
 )
 
 from _bss.sequence_scripts.reader import CUTSCENE_FILE_SUFFIX, SCRIPT_FIELDS, cutscene_file_hash
-from .parser import FILE_NAME
+from .parser import FILE_NAME, parse_sequencedatatable_records
 
 
 _PABR_COUNT_OFFSET = 4
@@ -38,11 +39,11 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(required_keys=[
             "region_key", "file_name_hash", "cutscene_file_name", *SCRIPT_FIELDS,
-            "unknown_16", "unknown_1a", "region_name",
+            "skip_key", "is_reserved_cut_scene", "region_name",
         ]),
         DeclaredCountTest(declared=header_count(offset=_PABR_COUNT_OFFSET)),
         TargetTest(col="cutscene_file_name", value=_FIRST_TUTORIAL, expected={"region_key": _DUVENCRUNE_MOUNTAIN}),
-        RangeTest(col="unknown_1a", min_val=0, max_val=1),
+        RangeTest(col="is_reserved_cut_scene", min_val=0, max_val=1),
         UserLanguageTest(fields=["region_name"]),
     ],
 )
@@ -69,7 +70,22 @@ def test_file_name_hash_is_the_name_hash(sequence_data_result: HandlerResult) ->
         assert r["file_name_hash"] == cutscene_file_hash(r["cutscene_file_name"]), r["cutscene_file_name"]
 
 
-def test_file_names_and_unknown_16_are_unique(sequence_data_result: HandlerResult) -> None:
-    for field in ("cutscene_file_name", "unknown_16"):
+def test_file_names_and_skip_keys_are_unique(sequence_data_result: HandlerResult) -> None:
+    for field in ("cutscene_file_name", "skip_key"):
         values = [r[field] for r in sequence_data_result.records]
         assert len(values) == len(set(values)), field
+
+
+@pytest.mark.parametrize(("tail", "reserved"), [(b"\x01", 1), (b"", None)], ids=["layout 2", "layout 1"])
+def test_each_layout_reads_its_rows(tail: bytes, reserved: int | None) -> None:
+    """Clients 1927 to 2005 have rows without `is_reserved_cut_scene`."""
+    row = struct.pack("<HI4II", _DUVENCRUNE_MOUNTAIN, 0x11, 0, 1, 1, 1, 43) + tail
+    body = b"PABR" + struct.pack("<I", 2) + row * 2
+    strings = b"".join(struct.pack("<BI", 0, len(text)) + text for text in (b"CS_A.pas", b""))
+    data = body + struct.pack("<I", 2) + strings + struct.pack("<II", len(body), 0)
+
+    records = parse_sequencedatatable_records(data)
+
+    assert [(r["cutscene_file_name"], r["skip_key"], r["is_reserved_cut_scene"]) for r in records] == [
+        ("CS_A.pas", 43, reserved),
+    ] * 2

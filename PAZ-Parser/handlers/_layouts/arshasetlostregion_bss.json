@@ -1,0 +1,7 @@
+{"clients": [[1554, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of stages"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 30, null], "fields": [["+0x00", "u32", "index", 0, "Stage, `1` to `3`. See Field Names"], ["+0x04", "u32", "set_time", 0, "`170`, `120`, `60` by stage, see Open Questions"], ["+0x08", "f32[3]", "position", 0, "Centre of the zone as x, y, z in world units, `183634`, `-5063`, `404400` on every row"], ["+0x14", "f32", "min_radius", 0, "`4600`, `2100`, `1100` by stage, the next stage's `max_radius`"], ["+0x18", "f32", "max_radius", 0, "`9000`, `4600`, `2100` by stage"], ["+0x1C", "u16", "debuff_skill_no", 0, "`skilltype.dbss` skill number, `41292` on every row. The handler shows its Korean name"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

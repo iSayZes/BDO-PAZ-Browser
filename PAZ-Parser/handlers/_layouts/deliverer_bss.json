@@ -1,0 +1,13 @@
+{"clients": [[805, 1], [2429, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of carriers"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 110, null], "fields": [["+0x00", "u32", "character_key", 0, "Carrier character (LOC type 6 name, `522` Velia Freight Wagon); the rows are in no key order"], ["+0x04", "u32", "character_key_dup", 0, "Equals `character_key` on every row"], ["+0x08", "u32", "delivery_route", 0, "Route number, `1` to `34` on client 3482; the Altinova (`791`) and O'dyllita (`809`) Freight Wagons share `25`"], ["+0x0C", "u32", "load_age", 0, "`30` on every row of clients 1784 and 3482"], ["+0x10", "i64", "fee", 0, "`10` on every row of clients 1784 and 3482"], ["+0x18", "u32", "object_file_index", 1, "Index into `strings`: the world map model (`WorldMap/WorldMap_Cart.pam`)"], ["+0x1C", "u32[20]", "waypoint_name_indexes", 0, "Indexes into `strings`: waypoint names along the route (`loopline_1`); an unused slot points at an empty string"], ["+0x6C", "u8", "deliverer_type", 0, "`CppEnums.DelivererType`; see Deliverer Type"], ["+0x6D", "u8", "unknown_69", 0, "`0` on every row of client 3482"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Model paths and waypoint names, UTF-16LE; a string several rows use is stored once"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 106, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u16", "character_key_dup", 0, ""], ["+0x04", "u32", "delivery_route", 0, ""], ["+0x08", "u32", "load_age", 0, ""], ["+0x0C", "i64", "fee", 0, ""], ["+0x14", "u32", "object_file_index", 0, ""], ["+0x18", "u32[20]", "waypoint_name_indexes", 0, ""], ["+0x68", "u8", "deliverer_type", 0, ""], ["+0x69", "u8", "unknown_69", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 104, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u16", "character_key_dup", 0, ""], ["+0x04", "u32", "delivery_route", 0, ""], ["+0x08", "u32", "load_age", 0, ""], ["+0x0C", "i64", "fee", 0, ""], ["+0x14", "u32", "object_file_index", 0, ""], ["+0x18", "u32[20]", "waypoint_name_indexes", 0, ""]]}
+]}
+]}

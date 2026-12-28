@@ -1,0 +1,14 @@
+{"clients": [[435, 1], [526, 2], [805, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of bonus rows; `1` on clients 1784 and 3482"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 126, null], "fields": [["+0x00", "u16", "key", 0, "Row key; `1`"], ["+0x02", "Reward[10]", "rewards", 0, "See Reward; slot N is `DisConnectedTimeN` and `BonusN`"], ["+0x7A", "u32", "valid_reward_count", 0, "Number of filled slots; `0`"]]},
+{"name": "Reward", "size": [false, 12, null], "fields": [["+0x00", "i64", "disconnected_time", 0, "Time offline that earns the slot; `0` (empty)"], ["+0x08", "u32", "bonus", 0, "Item enchant key of the bonus item; `0` (empty)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of bonus rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 128, null], "fields": [["+0x00", "u16", "key", 0, "Row key; `1`"], ["+0x02", "u16", "unknown_after_key", 0, "`1` on clients 435 to 521"], ["+0x04", "Reward[10]", "rewards", 0, "Same as Layout 3"], ["+0x7C", "u32", "valid_reward_count", 0, "`0`"]]}
+]}
+]}

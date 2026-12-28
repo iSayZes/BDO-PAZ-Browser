@@ -9,7 +9,8 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Sequence
 
-from .model import Layout
+from _common.layout.model import Layout
+
 
 # Raise when the walk or the coverage count changes, so every doc reads every client again.
 CHECK_VERSION = 1

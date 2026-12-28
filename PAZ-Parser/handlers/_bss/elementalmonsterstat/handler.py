@@ -15,7 +15,7 @@ from _common.character_link import (
     has_character_row,
 )
 from _common.html import Column, e, error, flag_cell, sort_keys, table
-from _common.item_key import item_count_list_cell, item_count_text
+from _common.item_key import item_count_list_cell, item_count_text, item_key_list_cell, item_key_text
 from _common.knowledge import knowledge_name
 from _common.lang import handler_text, load_handler_strings
 from .parser import FILE_NAME, parse_elementalmonsterstat_records
@@ -27,8 +27,19 @@ _EMPTY = "-"
 _LIST_SEPARATOR = ", "
 
 
-def _reward_items(record: dict) -> list[tuple[int, int]]:
-    return [(item["item_key"], item["count"]) for item in record["show_rewards"]]
+def _reward_text(item: dict) -> str:
+    """`Steel x5`, or the name alone up to client 3464, which stores no count."""
+    if item["count"] is None:
+        return item_key_text(item["item_key"])
+    return item_count_text(item["item_key"], item["count"])
+
+
+def _rewards_cell(items: list[dict]) -> str:
+    if not items:
+        return _EMPTY
+    if any(item["count"] is None for item in items):
+        return item_key_list_cell([item["item_key"] for item in items], len(items))
+    return item_count_list_cell([(item["item_key"], item["count"]) for item in items])
 
 
 def _unlock_boss_name(key: int | None, difficulties: dict[int, str]) -> str | None:
@@ -99,9 +110,7 @@ class ElementalMonsterStatBssHandler(PreviewHandler):
             "weak_aura": aura_name(record["element_type"]),
             "part": part_label(self.lang, part),
             "difficulty": difficulty_label(self.lang, part, record["level"]),
-            "show_rewards_text": _LIST_SEPARATOR.join(
-                item_count_text(key, count) for key, count in _reward_items(record)
-            ),
+            "show_rewards_text": _LIST_SEPARATOR.join(_reward_text(item) for item in record["show_rewards"]),
         }
 
     def render_records_page(
@@ -138,8 +147,8 @@ class ElementalMonsterStatBssHandler(PreviewHandler):
             e(r["difficulty"]),
             e(r["group"]),
             flag_cell(r["is_boss"]),
-            e(r["part"]),
-            item_count_list_cell(_reward_items(r)) if r["show_rewards"] else _EMPTY,
+            e(r["part"] or _EMPTY),
+            _rewards_cell(r["show_rewards"]),
             e(f"{r['position_x']:,.0f}, {r['position_y']:,.0f}, {r['position_z']:,.0f}") if has_position else _EMPTY,
             e(r["min_ap"] if r["min_ap"] is not None else _EMPTY),
         ]

@@ -1,0 +1,18 @@
+{"clients": [[1164, 1], [1267, 2], [1280, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 16, null], "fields": [["+0x00", "u32", "category_key", 0, "`MainCategoryGroupKey` or `SubCategoryGroupKey` in the sheet, from `1` up"], ["+0x04", "str16", "category_name_kr", 0, "`MainCategoryGroupName` or `SubCategoryGroupName` in the sheet"], ["category_name_kr+0x00", "u32", "unknown_category_name_kr_00", 0, "`0` on every row of both files"]]},
+{"name": "`findpartymaincategoryoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equal to the `row_count` of `findpartymaincategory.dbss`"], ["+0x04", "Offset Row[row_count]", "rows", 0, "See Offset Row"]]},
+{"name": "`findpartysubcategoryoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equal to the `row_count` of `findpartysubcategory.dbss`"], ["+0x04", "Offset Row[row_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "category_key", 0, ""], ["+0x04", "u32", "offset", 0, "Where the row starts"], ["+0x08", "u32", "size", 0, "Size of the row"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 12, null], "fields": [["+0x00", "u32", "category_key", 0, ""], ["+0x04", "str16", "category_name_kr", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "`findpartymaincategory.bss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "The category names"], ["string_table+0x00", "u32", "string_table_start", 0, "File offset of `string_table`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "`findpartysubcategory.bss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "The category names"], ["string_table+0x00", "u32", "string_table_start", 0, "File offset of `string_table`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "category_key", 0, ""], ["+0x04", "u32", "string_index", 1, "String table index of the category name"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of names"], ["+0x04", "pstr[string_count]", "strings", 0, "Category names"]]}
+]}
+]}

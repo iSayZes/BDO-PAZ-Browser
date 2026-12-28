@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import struct
+
 from tests.fixtures import load_binary_fixture
 
 from .abyssone_names import equip_slot_text, move_text, preset_text
@@ -35,7 +37,17 @@ def test_every_storage_region_is_listed_once() -> None:
 
 
 def test_every_coin_key_is_listed_once() -> None:
-    assert _unique([record["unknown_00"] for record in _records(_COIN)])
+    assert _unique([record["map_key"] for record in _records(_COIN)])
+
+
+def test_the_first_client_stores_two_clear_rewards() -> None:
+    """Client 2005 has 18-byte rows, the later ones 10-byte rows."""
+    data = struct.pack("<IHQQHQQ", 2, 4001, 100, 10, 4002, 110, 20)
+
+    assert parse_value_table(data, _TABLES[_COIN]) == [
+        {"map_key": 4001, "first_clear_coin": 100, "add_clear_coin": 10},
+        {"map_key": 4002, "first_clear_coin": 110, "add_clear_coin": 20},
+    ]
 
 
 def test_every_equip_slot_is_listed_once() -> None:
@@ -76,3 +88,13 @@ def test_a_preset_shows_its_level_and_price() -> None:
 def test_a_move_shows_both_regions_and_the_cost() -> None:
     text = move_text([5_000_000, 1733, 5])
     assert text.startswith("1733") and " / 5" in text and text.endswith(": 5,000,000")
+
+
+def test_the_older_storage_file_ends_with_a_list_of_item_ids() -> None:
+    """Clients 2011 to 2203 (Layout 1). Every record holds the list."""
+    data = struct.pack("<IHIHII2I", 2, 5, 11358, 52, 11347, 2, 40780, 40779)
+
+    assert parse_value_table(data, _TABLES[_WAREHOUSE]) == [
+        {"region_key": 5, "knowledge_key": 11358, "item_ids": [40780, 40779]},
+        {"region_key": 52, "knowledge_key": 11347, "item_ids": [40780, 40779]},
+    ]

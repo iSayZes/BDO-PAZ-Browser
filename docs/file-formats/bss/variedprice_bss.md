@@ -569,7 +569,8 @@ of the version 519 server emulator has the first four columns and the same
 - `unit_price` is a power of ten or five times a power of ten in every
   range: `1`, `5`, `10`, `50`, ... `100,000,000,000`.
 - The handler for the PABR option tables (`_bss/pabr_values/`) previews
-  this file with the layout in `_bss/pabr_values/server_tables.py`.
+  this file with the layout in `_bss/pabr_values/server_tables.py`. The
+  world market price point is empty on Layout 1.
 
 ## Open Questions
 

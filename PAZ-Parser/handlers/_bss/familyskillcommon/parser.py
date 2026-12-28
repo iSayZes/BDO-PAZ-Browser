@@ -1,6 +1,6 @@
 """`familyskillcommon.bss`: the point cap, the experience steps and the skill lines of the family skills.
 
-    PABR | u32 max_skill_point | u32 description_ref | u32 unknown_0c
+    PABR | u32 max_skill_point | u32 description_ref | u32 max_skill_level
     | u32 count | count x (u32 level, u32 grade_point)
     | u32 count | count x (u32 total_point, i64 require_experience)
     | 4 x skill line (u32 count | count x u32 family_skill_key)
@@ -31,7 +31,7 @@ _EXPERIENCE = struct.Struct("<Iq")
 class FamilySkillCommonFile(NamedTuple):
     max_skill_point: int
     description_kr: str
-    unknown_0c: int
+    max_skill_level: int
     # {level, grade_point}: the points a character level adds to the cap.
     level_grades: list[dict]
     # {total_point, require_experience}: the EXP from this many points to the next.
@@ -48,11 +48,11 @@ def parse_familyskillcommon_file(data: bytes) -> FamilySkillCommonFile:
     """
     end = checked_string_table_start(data, FILE_NAME)
     reader = RecordReader(data, _VALUES_START, end, FILE_NAME)
-    max_skill_point, description_ref, unknown_0c = reader.unpack(_HEAD)
+    max_skill_point, description_ref, max_skill_level = reader.unpack(_HEAD)
     parsed = FamilySkillCommonFile(
         max_skill_point=max_skill_point,
         description_kr=string_at(read_string_table(data), description_ref),
-        unknown_0c=unknown_0c,
+        max_skill_level=max_skill_level,
         level_grades=read_counted_structs(reader, _LEVEL_GRADE, ("level", "grade_point"), f"{FILE_NAME} level"),
         experiences=read_counted_structs(
             reader, _EXPERIENCE, ("total_point", "require_experience"), f"{FILE_NAME} experience"

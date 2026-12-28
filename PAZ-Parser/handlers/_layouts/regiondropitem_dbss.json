@@ -1,0 +1,8 @@
+{"clients": [[1246, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 26, null], "fields": [["+0x00", "u32", "index", 0, "Display order, each index once. The index file points here"], ["+0x04", "u16", "region_key", 0, "Row key, equal to the first entry of `region_keys`"], ["+0x06", "u64", "region_count", 0, "`1` or `2` on every client checked"], ["+0x0E", "u16[region_count]", "region_keys", 0, "[`regioninfo.bss`](../bss/regioninfo_bss.md) keys"], ["region_keys+0x00", "u64", "item_count", 0, "Number of items"], ["region_keys+0x08", "u32[item_count]", "item_keys", 0, "`itemenchant.dbss` item IDs"], ["item_keys+0x00", "u32", "need_attack_point", 0, "AP the hunting ground asks for"]]},
+{"name": "`regiondropitemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `regiondropitem.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer, see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "key", 0, "`region_key` of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Row start, at `index`"], ["+0x06", "u32", "data_size", 0, "The whole row"]]}
+]}
+]}

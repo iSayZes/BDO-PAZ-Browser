@@ -1,7 +1,7 @@
 """`solareoptionstaticstatusmanager.bss`: the Arena of Solare rank tiers and equipment presets.
 
     PABR | 4 x Mode | common values | u64 count | u32[count] unknown_item_keys
-    | bytes[3] | 48 x Preset | f32[8] | u32 n | n x Footprint Tier (Layout 5 only)
+    | bytes[3] | 48 x Preset | f32[8] | u32 n | n x Footprint Tier (Layout 7 only)
     | String Table | u32 table_start | u32 0
     Mode:   79-byte head (u8 game_mode first) | 8 x Group
     Group:  41-byte head (u8 rank_group first) | u64 tier_count | tier_count x Tier
@@ -11,12 +11,19 @@
     Preset Item: u32 item_key | i32 | u8 equip_slot_no | u8 index
     Footprint Tier: u32 emblem_texture | u32 name (string indices) | u32 | u32
 
-Every array but the counted ones has a fixed length. Layout 5 (client 3537
-on) adds the Footprint Tiers after the eight f32; Layout 4 (clients 3473 to
-3483) ends at them. A file is read with the first layout, in client order,
-whose values end where the string table starts. Full layouts in
-docs/file-formats/bss/solareoptionstaticstatusmanager_bss.md; older clients
-store fixed item blocks per tier, which this parser does not read.
+Every array but the counted ones has a fixed length. Layout 7 (client 3537
+on) adds the Footprint Tiers after the eight f32, and Layout 6 (clients 3473 to
+3483) ends at them. Layouts 1 to 5 (clients 3302 to 3464) store one item per
+list, as three Item Blocks per tier in place of the nine Item Lists:
+
+    Item Block: 3 x u32 item_key | 3 x u64 count
+
+Layout 4 has no `unknown_modes_65`. Layout 3 also lacks `unknown_modes_5d`,
+`unknown_modes_61` and the eight f32. Layout 2 also has 38 presets, and Layout 1
+also lacks the 3 bytes after the item keys. A value its layout does not have is None. A file is
+read with the first layout, in client order, whose values end where the string
+table starts. Full layouts in
+docs/file-formats/bss/solareoptionstaticstatusmanager_bss.md.
 """
 
 from __future__ import annotations
@@ -36,6 +43,8 @@ FILE_NAME = "solareoptionstaticstatusmanager.bss"
 MODE_COUNT = 4
 GROUP_COUNT = 8
 PRESET_COUNT = 48
+# Layouts 1 and 2: the shared preset is at index 37.
+OLD_PRESET_COUNT = 38
 ITEM_LIST_COUNT = 9
 
 _U64 = struct.Struct("<Q")
@@ -59,7 +68,14 @@ _TIER_STRINGS = (
 _LIST_ITEM = struct.Struct("<IIQ")
 _LIST_ITEM_FIELDS = ("item_key", "unknown_04", "count")
 
-_COMMON = struct.Struct("<fBf9Q6IQ")
+# One item per list, for three lists: the keys, then the counts.
+_ITEM_BLOCK = struct.Struct("<3I3Q")
+_ITEM_BLOCK_COUNT = 3
+_ITEM_BLOCK_LISTS = 3
+
+# The fixed values after the modes, up to the string refs.
+_COMMON = struct.Struct("<fBf9Q3I")
+_COMMON_TAIL_FIELDS = ("unknown_modes_5d", "unknown_modes_61", "unknown_modes_65")
 _ITEM_KEYS_TAIL = struct.Struct("<3s")
 # class_type, unknown_01, unknown_05; the u64 equip_count follows.
 _PRESET_HEAD = struct.Struct("<Bff")
@@ -76,16 +92,44 @@ class SolareLayout:
     """One documented layout. `number` is its Layout N in the doc."""
 
     number: int
-    has_footprint_tiers: bool
+    has_footprint_tiers: bool = False
+    # Nine counted lists per tier, or three blocks of three single items.
+    has_item_lists: bool = True
+    # How many of `_COMMON_TAIL_FIELDS` the file has.
+    common_tail_count: int = len(_COMMON_TAIL_FIELDS)
+    has_item_keys_tail: bool = True
+    preset_count: int = PRESET_COUNT
+    # The eight f32 after the presets.
+    has_tail: bool = True
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
 
 
-# Newest first. Client 3537 adds the Footprint Tiers.
+# Newest first.
 LAYOUTS = (
-    SolareLayout(5, has_footprint_tiers=True, clients=(ClientRange(3537),)),
-    SolareLayout(4, has_footprint_tiers=False, clients=(ClientRange(3473, 3483),)),
+    SolareLayout(7, has_footprint_tiers=True, clients=(ClientRange(3537),)),
+    SolareLayout(6, clients=(ClientRange(3473, 3483),)),
+    SolareLayout(5, has_item_lists=False, clients=(ClientRange(3464, 3464),)),
+    SolareLayout(4, has_item_lists=False, common_tail_count=2, clients=(ClientRange(3412, 3458),)),
+    SolareLayout(3, has_item_lists=False, common_tail_count=0, has_tail=False, clients=(ClientRange(3381, 3402),)),
+    SolareLayout(
+        2,
+        has_item_lists=False,
+        common_tail_count=0,
+        preset_count=OLD_PRESET_COUNT,
+        has_tail=False,
+        clients=(ClientRange(3364, 3373),),
+    ),
+    SolareLayout(
+        1,
+        has_item_lists=False,
+        common_tail_count=0,
+        has_item_keys_tail=False,
+        preset_count=OLD_PRESET_COUNT,
+        has_tail=False,
+        clients=(ClientRange(3302, 3356),),
+    ),
 )
 
 
@@ -94,9 +138,9 @@ class SolareOptionFile(NamedTuple):
     # The values between the modes and the presets, by their doc names.
     common: dict
     equip_presets: list[dict]
-    # The eight f32 after the presets.
+    # The eight f32 after the presets; empty in Layouts 1 to 3.
     tail: list[float]
-    # The Solare footprint tiers; empty in Layout 4.
+    # The Solare footprint tiers; empty before Layout 7.
     footprint_tiers: list[dict]
 
 
@@ -108,19 +152,33 @@ def _counted(reader: RecordReader, item: struct.Struct, fields: Sequence[str], w
     return [dict(zip(fields, reader.unpack(item), strict=True)) for _ in range(count)]
 
 
-def _read_tier(reader: RecordReader, strings: list[str]) -> dict:
+def _read_item_block(reader: RecordReader) -> list[list[dict]]:
+    """The three lists of an Item Block, in the shape of an Item List: one item, or none for item key 0."""
+    values = reader.unpack(_ITEM_BLOCK)
+    keys, counts = values[:_ITEM_BLOCK_LISTS], values[_ITEM_BLOCK_LISTS:]
+    return [
+        [{"item_key": key, "unknown_04": None, "count": count}] if key else []
+        for key, count in zip(keys, counts, strict=True)
+    ]
+
+
+def _read_item_lists(reader: RecordReader, layout: SolareLayout) -> list[list[dict]]:
+    if layout.has_item_lists:
+        return [_counted(reader, _LIST_ITEM, _LIST_ITEM_FIELDS, "item list") for _ in range(ITEM_LIST_COUNT)]
+    return [items for _ in range(_ITEM_BLOCK_COUNT) for items in _read_item_block(reader)]
+
+
+def _read_tier(reader: RecordReader, strings: list[str], layout: SolareLayout) -> dict:
     min_rating, max_ranking, rank_tier_key, *refs = reader.unpack(_TIER_HEAD)
     tier = {"min_rating": min_rating, "max_ranking": max_ranking, "rank_tier_key": rank_tier_key}
     for field, index in zip(_TIER_STRINGS, refs, strict=True):
         tier[field] = index
         tier[f"{field}_key"] = string_at(strings, index)
-    tier["item_lists"] = [
-        _counted(reader, _LIST_ITEM, _LIST_ITEM_FIELDS, "item list") for _ in range(ITEM_LIST_COUNT)
-    ]
+    tier["item_lists"] = _read_item_lists(reader, layout)
     return tier
 
 
-def _read_group(reader: RecordReader, strings: list[str]) -> dict:
+def _read_group(reader: RecordReader, strings: list[str], layout: SolareLayout) -> dict:
     values = reader.unpack(_GROUP_HEAD)
     group = {
         "rank_group": values[0],
@@ -135,18 +193,20 @@ def _read_group(reader: RecordReader, strings: list[str]) -> dict:
         "unknown_1d": list(values[11:14]),
         "tier_count": values[14],
     }
-    group["tiers"] = [_read_tier(reader, strings) for _ in range(group["tier_count"])]
+    group["tiers"] = [_read_tier(reader, strings, layout) for _ in range(group["tier_count"])]
     return group
 
 
-def _read_mode(reader: RecordReader, strings: list[str]) -> dict:
+def _read_mode(reader: RecordReader, strings: list[str], layout: SolareLayout) -> dict:
     mode: dict[str, Any] = dict(zip(_MODE_FIELDS, reader.unpack(_MODE_HEAD), strict=True))
-    mode["groups"] = [_read_group(reader, strings) for _ in range(GROUP_COUNT)]
+    mode["groups"] = [_read_group(reader, strings, layout) for _ in range(GROUP_COUNT)]
     return mode
 
 
-def _read_common(reader: RecordReader, strings: list[str]) -> dict:
+def _read_common(reader: RecordReader, strings: list[str], layout: SolareLayout) -> dict:
     values = reader.unpack(_COMMON)
+    common_tail = reader.unpack(struct.Struct(f"<{layout.common_tail_count}I"))
+    (item_count,) = reader.unpack(_U64)
     common = {
         "unknown_modes_00": values[0],
         "unknown_modes_04": values[1],
@@ -155,18 +215,17 @@ def _read_common(reader: RecordReader, strings: list[str]) -> dict:
         "unknown_win_str_ref": values[12],
         "unknown_draw_str_ref": values[13],
         "unknown_lose_str_ref": values[14],
-        "unknown_modes_5d": values[15],
-        "unknown_modes_61": values[16],
-        "unknown_modes_65": values[17],
-        "unknown_item_count": values[18],
+        **dict.fromkeys(_COMMON_TAIL_FIELDS),
+        # Older layouts have fewer of these.
+        **dict(zip(_COMMON_TAIL_FIELDS, common_tail, strict=False)),
+        "unknown_item_count": item_count,
     }
     for field in ("unknown_win_str_ref", "unknown_draw_str_ref", "unknown_lose_str_ref"):
         common[f"{field}_text"] = string_at(strings, common[field])
-    count = common["unknown_item_count"]
-    if count * U32_SIZE > reader.remaining():
-        raise ValueError(f"{FILE_NAME} item key count {count:,} runs past the end")
-    common["unknown_item_keys"] = list(reader.unpack(struct.Struct(f"<{count}I")))
-    common["unknown_item_keys_00"] = reader.unpack(_ITEM_KEYS_TAIL)[0].hex(" ")
+    if item_count * U32_SIZE > reader.remaining():
+        raise ValueError(f"{FILE_NAME} item key count {item_count:,} runs past the end")
+    common["unknown_item_keys"] = list(reader.unpack(struct.Struct(f"<{item_count}I")))
+    common["unknown_item_keys_00"] = reader.unpack(_ITEM_KEYS_TAIL)[0].hex(" ") if layout.has_item_keys_tail else None
     return common
 
 
@@ -196,10 +255,10 @@ def _read_footprint_tiers(reader: RecordReader, strings: list[str]) -> list[dict
 
 def _parse_with(data: bytes, end: int, strings: list[str], layout: SolareLayout) -> SolareOptionFile:
     reader = RecordReader(data, HEADER_SIZE - U32_SIZE, end, FILE_NAME)
-    modes = [_read_mode(reader, strings) for _ in range(MODE_COUNT)]
-    common = _read_common(reader, strings)
-    presets = [_read_preset(reader) for _ in range(PRESET_COUNT)]
-    tail = list(reader.unpack(_TAIL))
+    modes = [_read_mode(reader, strings, layout) for _ in range(MODE_COUNT)]
+    common = _read_common(reader, strings, layout)
+    presets = [_read_preset(reader) for _ in range(layout.preset_count)]
+    tail = list(reader.unpack(_TAIL)) if layout.has_tail else []
     footprint_tiers = _read_footprint_tiers(reader, strings) if layout.has_footprint_tiers else []
     check_rows_end(data, reader.pos, f"{FILE_NAME} values")
     return SolareOptionFile(modes, common, presets, tail, footprint_tiers)

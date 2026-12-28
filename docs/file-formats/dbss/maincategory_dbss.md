@@ -607,7 +607,7 @@ The record is one row of the `MainCategory_Table` sheet of the version 1784 serv
 | `event_category` | `EventCategory` | `getEventKey()`     | 12 of 12           | 10 of 12           |
 | `is_display`     |                 | `isDisplay()`       |                    |                    |
 
-On client 3474, categories 1 and 10 swap display orders 3 and 4 against the sheet, and `event_category` is `0` on every record. The version 519 server emulator has the same `MainCategory_Table` columns in its `bdo.sqlite3`, with all 12 rows equal to the 1784 sheet except `EventCategory`, which is empty there. The 2016 client's debug symbols have no main category static status, and the version 1784 server code names the manager `MainCategoryStaticStatusManager`; I did not trace its row reader, since every Layout 1 field matches a column by value.
+On client 3474, categories 1 and 10 swap display orders 3 and 4 against the sheet, and `event_category` is `0` on every record. The version 519 server emulator has the same `MainCategory_Table` columns in its `bdo.sqlite3`, with all 12 rows equal to the 1784 sheet except `EventCategory`, which is empty there. The 2016 client's debug symbols have no main category static status, and the decompiled version 1784 server code names the manager `MainCategoryStaticStatusManager`; I did not trace its row reader, since every Layout 1 field matches a column by value.
 
 The Lua getters come from `panel_ingamecashshop.luac`, which reads, per category from `ToClient_GetMainCategoryStaticStatusWrapperByKeyRaw`, `getDisplayOrder()`, `getNoRaw()`, `getTabImageNo()`, `getIconPath()`, `getCategoryType()`, `getEventKey()`, `getEventSlotKey()` and `isDisplay()`. It passes both event keys to `IngameCashShop_CheckOpenEventCart`.
 

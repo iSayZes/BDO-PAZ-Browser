@@ -1,0 +1,7 @@
+{"clients": [[1614, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of filters"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "index", 0, "The filter key `ToClient_getItemMoveKeyByIndex(index):get()` returns; unique per file"], ["+0x01", "u16", "contents_event_type", 0, "`CppEnums.ContentsEventType` of the items the filter leaves out"], ["+0x03", "u8", "item_classify", 0, "`CppEnums.ItemClassifyType` of those items"], ["+0x04", "u8", "item_type", 0, "`CppEnums.ItemType` of those items"], ["+0x05", "u32", "exception_filter_name_tag_ref", 1, "String table index of the filter's Korean name"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-16LE filter names, one per row, in row order"]]}
+]}
+]}

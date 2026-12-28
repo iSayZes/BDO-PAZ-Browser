@@ -1,0 +1,7 @@
+{"clients": [[1506, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; `2` on client 3474"], ["+0x08", "User NPC Row[count]", "rows", 0, "See User NPC Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "User NPC Row", "size": [false, 29, null], "fields": [["+0x00", "u64", "player_character_no", 0, "Character number of the player whose look the NPC takes"], ["+0x08", "f32", "pos_x", 0, "World X"], ["+0x0C", "f32", "pos_y", 0, "World Y (height)"], ["+0x10", "f32", "pos_z", 0, "World Z"], ["+0x14", "f32", "direction", 0, "Facing angle in radians"], ["+0x18", "u32", "action_ref", 1, "String table index of the action the NPC plays"], ["+0x1C", "u8", "class_type", 0, "Class the NPC is drawn as; LOC type 21 names it"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries"]]}
+]}
+]}

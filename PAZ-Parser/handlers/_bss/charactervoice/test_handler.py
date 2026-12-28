@@ -112,6 +112,20 @@ def test_parse_reads_both_appearance_lists(key: str) -> None:
     assert records[1]["voice_count"] == [8, 8]
 
 
+def test_layout_1_reads_the_names_in_the_lists() -> None:
+    def names(*texts: str) -> bytes:
+        return struct.pack("<I", len(texts)) + b"".join(struct.pack("<Q", len(t)) + t.encode() for t in texts)
+
+    row = struct.pack("<H", 29) + names("PC_VCE_A", "PC_VCE_B") + names("PC_VCE_C") + struct.pack("<II", 2, 1)
+
+    assert parse_charactervoice_records(struct.pack("<I", 1) + row) == [{
+        "character_key": 29,
+        "voice_types": None,
+        "voice_names": [["PC_VCE_A", "PC_VCE_B"], ["PC_VCE_C"]],
+        "voice_count": [2, 1],
+    }]
+
+
 def test_parse_rejects_rows_that_stop_before_the_string_table() -> None:
     data = bytearray(_file([(1, [0], [], 1, 0), (2, [0], [], 1, 0)], ["PC_VCE_A"]))
     struct.pack_into("<I", data, _COUNT_OFFSET, 1)

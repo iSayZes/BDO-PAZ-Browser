@@ -17,6 +17,8 @@ export const app = {
   // A parsed text format's source view (.ai), shown on the Text tab.
   _textHtml: null,
   _activeTab: "hex",
+  // A write changed the client, so the open file's other tabs are read again when shown.
+  _isPreviewStale: false,
   _inGlobalSearch: false,
   _hexPage: 0,
   _hexTotalPages: 1,

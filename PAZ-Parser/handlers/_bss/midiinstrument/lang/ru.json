@@ -11,7 +11,10 @@
     "instrumentNameType": "Ключ вкладки",
     "isOpened": "Открыт",
     "ingActions": "Циклические действия",
-    "isProvided": "Есть у всех"
+    "isProvided": "Есть у всех",
+    "category": "Категория",
+    "mainType": "Основной тип",
+    "subType": "Подтип"
   },
   "advancedTypes": {
     "0": "Новичок",

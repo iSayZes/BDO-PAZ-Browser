@@ -1,0 +1,16 @@
+{"clients": [[1292, 1], [1346, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 16, null], "fields": [["+0x00", "u16", "affiliated_town", 0, "Town the house belongs to, a `regioninfo.bss` region key (LOC type 17: `5` Velia, `229` Valencia City)"], ["+0x02", "u32", "parent_node_key", 0, "Worldmap node of the house (LOC type 29); `getParentNodeKey()`"], ["+0x06", "u32", "craft_count", 0, "Number of `crafts`; `getReceipeCount()`"], ["+0x0A", "Craft[craft_count]", "crafts", 0, "The uses the house can be set to; see Craft"], ["crafts+0x00", "u32", "character_key", 0, "Row key: the house's `characterstatic.dbss` character"], ["crafts+0x04", "u16", "unknown_crafts_02", 0, "`0xFFFF` on every row of every checked client, see Open Questions"]]},
+{"name": "Craft", "size": [false, 8, null], "fields": [["+0x00", "u32", "receipe_key", 0, "[`houseinforeceipe.dbss`](houseinforeceipe_dbss.md) receipe key; `getHouseCraftWrapperByIndex(i):getReceipeKeyRaw()`"], ["+0x04", "u32", "level", 0, "Highest level of the use in this house; `getMaxLevel(receipeKey)`"]]},
+{"name": "`guildhouseinfooffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `guildhouseinfo.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row in `guildhouseinfo.dbss`, at `affiliated_town`"], ["+0x08", "u32", "data_size", 0, "The whole row: `48` or `40` bytes"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 14, null], "fields": [["+0x00", "u16", "affiliated_town", 0, ""], ["+0x02", "u32", "parent_node_key", 0, ""], ["+0x06", "u32", "craft_count", 0, ""], ["+0x0A", "Craft[craft_count]", "crafts", 0, ""], ["crafts+0x00", "u16", "character_key", 0, ""], ["crafts+0x02", "u16", "unknown_crafts_02", 0, ""]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "data_offset", 0, ""], ["+0x06", "u32", "data_size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u64", "count", 0, "Number of rows"], ["+0x08", "Row[count]", "rows", 0, "See Row"]]}
+]}
+]}

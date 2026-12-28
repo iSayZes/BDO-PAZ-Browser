@@ -21,6 +21,7 @@ import struct
 from typing import NamedTuple
 
 from _common.record_reader import RecordReader
+from .back_fields import BACK_FIELD_NAMES
 from .class_array_shapes import ArrayShape
 from .life_slots import NO_LIFE_EQUIP_TYPE, NO_LIFE_RESTRICT_TYPE
 from .slot_labels import NO_SLOT
@@ -37,6 +38,7 @@ _U8 = struct.Struct("<B")
 _U16 = struct.Struct("<H")
 _U32 = struct.Struct("<I")
 _U64 = struct.Struct("<Q")
+_I16 = struct.Struct("<h")
 _I32 = struct.Struct("<i")
 _I64 = struct.Struct("<q")
 
@@ -68,6 +70,11 @@ _MAX_LEVEL = 0x04
 _IS_REMOVABLE = 0x0D
 _BUY_PRICE = 0x0F
 _SELL_PRICE = 0x17
+_ITEM_ACCESS_LEVEL = 0x0E
+_REPAIR_PRICE = 0x37
+_REPAIR_TIME = 0x3F
+_ITEM_MARKET = 0x67
+_ITEM_MARKET_STRUCT = struct.Struct("<iiqH")
 # The two lists of one byte per slot before `awaken_equip_type`, and their size on client 1784.
 _SLOT_LIST_COUNT = 2
 _SLOT_COUNT = 32
@@ -78,12 +85,19 @@ _LIST_ENTRY_SIZE = 16
 # After the first list, up to the second list count: the contents event and
 # the placed character.
 _EVENT_PART_SIZE = 0x47
+_JEWEL = 0x00
+_JEWEL_STRUCT = struct.Struct("<BBi")
 _CONTENTS_EVENT_TYPE = 0x0A
 _CONTENTS_EVENT_PARAM1 = 0x0C
 _CONTENTS_EVENT_PARAM2 = 0x10
+# `collect_tool_type` and `collect_time`.
+_COLLECT = 0x19
+_COLLECT_STRUCT = struct.Struct("<Bq")
+_NEED_CONTRIBUTE = 0x29
 _IS_CASH = 0x2D
 _GUILD_STOCK_LEVEL = 0x32
 _DYEABLE = 0x33
+_TARGET_TYPE = 0x36
 _CHARACTER_ID = 0x38
 _REPAIR_ENDURANCE_COUNT = 0x42
 # The i32 after `contents_event_param2` and the byte after `is_cash`, which older clients do not store.
@@ -97,10 +111,17 @@ _VALUE_SIZE = 4
 # After the third list, up to has_class_skills: durability and the Central
 # Market category.
 _MARKET_PART_SIZE = 0x46
+_ENCHANT_DIFFICULTY = 0x10
 _PERSONAL_TRADE = 0x22
+_EXPIRATION_PERIOD = 0x24
+_EXPIRATION_PERIOD_STRUCT = struct.Struct("<Biq")
 _MAX_DURABILITY = 0x31
+_CONNECT_UI = 0x34
 _MARKET_CATEGORY = 0x38
 _MARKET_SUB_CATEGORY = 0x39
+_MARKET_FILTER_1 = 0x3A
+_MARKET_FILTER_2 = 0x3B
+_ITEM_PROPERTIES = 0x40
 # On clients up to 1109 a flag of its own comes first, and the item's enchant
 # record when it is set: this many bytes, a u32-counted list of u32 and the rest.
 _ENCHANT_SIZE = 0x15B
@@ -119,6 +140,7 @@ _SIXTH_ENTRY_SIZE = 2
 # After the sixth list, up to the Korean name.
 _KEY_PART_SIZE = 0x1B
 _ENCHANT_KEY = 0x09
+_FAIRY_FEED_KEY = 0x19
 
 # The eight texts, inline or as u32 indexes into the string table of the file.
 _TEXT_COUNT = 8
@@ -146,6 +168,8 @@ class ArrayBlock(NamedTuple):
     # the newer blocks (`parser._header_fields`, `parser._after_icon_fields`).
     header: dict
     after_icon: dict
+    # The fields the newer blocks store after their Message Tail (`back_fields.py`).
+    back: dict
 
 
 class _Parts(NamedTuple):
@@ -203,11 +227,16 @@ def array_mesh_keys(data: bytes, class_skills: int | None, shape: ArrayShape) ->
     return frozenset(key for key in keys if key)
 
 
+def _event_bases(event: int, shape: ArrayShape) -> tuple[int, int]:
+    """What the fields after `contents_event_param3` and after `unknown_a5` count from."""
+    after_params = event if shape.has_event_param3 else event - _EVENT_PARAM3_SIZE
+    return after_params, after_params if shape.has_unknown_a5 else after_params - _UNKNOWN_A5_SIZE
+
+
 def _header(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
     """The header fields, from the positions where the walk found each part."""
     start, header, limits, event, market = parts.start, parts.header, parts.limits, parts.event, parts.market
-    after_params = event if shape.has_event_param3 else event - _EVENT_PARAM3_SIZE
-    after_a5 = after_params if shape.has_unknown_a5 else after_params - _UNKNOWN_A5_SIZE
+    after_params, after_a5 = _event_bases(event, shape)
     equip_slot = data[start + _EQUIP_SLOT]
     class_mask, servant_kinds = _masks(data, parts.masks, shape)
     return {
@@ -225,6 +254,7 @@ def _header(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
         "weight": _I32.unpack_from(data, header + _WEIGHT)[0],
         "buy_price": _I64.unpack_from(data, limits + _BUY_PRICE)[0],
         "sell_price": _I64.unpack_from(data, limits + _SELL_PRICE)[0],
+        "repair_price": _I64.unpack_from(data, limits + _REPAIR_PRICE)[0],
         "is_cash": bool(data[after_params + _IS_CASH]),
         "guild_stock_level": data[after_a5 + _GUILD_STOCK_LEVEL],
         "class_mask": class_mask,
@@ -262,6 +292,34 @@ def _after_icon(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
         "life_equip_type": NO_LIFE_EQUIP_TYPE,
         "life_restrict_type": NO_LIFE_RESTRICT_TYPE,
     }
+
+
+def _restore_type(data: bytes, tail: int, shape: ArrayShape) -> int | None:
+    """The byte after `family_inventory`. None on clients that store neither."""
+    return None if shape.family_inventory_at is None else data[tail + shape.family_inventory_at + 1]
+
+
+def _back(data: bytes, parts: _Parts, shape: ArrayShape) -> dict:
+    """The fields the newer blocks store after their Message Tail, in their order."""
+    limits, event, market = parts.limits, parts.event, parts.market
+    after_params, after_a5 = _event_bases(event, shape)
+    return dict(zip(BACK_FIELD_NAMES, (
+        data[limits + _ITEM_ACCESS_LEVEL],
+        *_I64.unpack_from(data, limits + _REPAIR_TIME),
+        *_ITEM_MARKET_STRUCT.unpack_from(data, limits + _ITEM_MARKET),
+        *_JEWEL_STRUCT.unpack_from(data, event + _JEWEL),
+        *_COLLECT_STRUCT.unpack_from(data, after_params + _COLLECT),
+        *_I16.unpack_from(data, after_params + _NEED_CONTRIBUTE),
+        data[after_a5 + _TARGET_TYPE],
+        data[market + _ENCHANT_DIFFICULTY],
+        *_EXPIRATION_PERIOD_STRUCT.unpack_from(data, market + _EXPIRATION_PERIOD),
+        *_I32.unpack_from(data, market + _CONNECT_UI),
+        data[market + _MARKET_FILTER_1],
+        data[market + _MARKET_FILTER_2],
+        data[market + _ITEM_PROPERTIES],
+        *_U16.unpack_from(data, parts.key_part + _FAIRY_FEED_KEY),
+        _restore_type(data, parts.tail, shape),
+    ), strict=True))
 
 
 def _class_part(reader: RecordReader, shape: ArrayShape) -> int | None:
@@ -354,4 +412,5 @@ def read_block(data: bytes, start: int, end: int, shape: ArrayShape, strings: tu
         mesh_keys=array_mesh_keys(data, class_skills, shape),
         header=_header(data, parts, shape),
         after_icon=_after_icon(data, parts, shape),
+        back=_back(data, parts, shape),
     )

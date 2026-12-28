@@ -1,7 +1,11 @@
 {
   "columns": {
     "serviceType": "Diensttyp",
-    "service": "Dienst"
+    "service": "Dienst",
+    "instanceType": "Instanztyp",
+    "instanceMapKey": "Instanzkartenschlüssel",
+    "nationType": "Nationstyp",
+    "openTimes": "Öffnungszeiten je Wochentag"
   },
   "meta": {
     "count": "{count} Einträge"

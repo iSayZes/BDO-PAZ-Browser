@@ -1,7 +1,7 @@
 """solareoptionstaticstatusmanager.bss preview handler: the Arena of Solare rank and legacy tiers.
 
 The view lists the rank tiers of every game mode, then the Solare Legacy
-(footprint) tiers of Layout 5 with their emblem and name; the equipment
+(footprint) tiers of Layout 7 with their emblem and name; the equipment
 presets, the other values and the two unnamed footprint thresholds stay in
 the parser's result.
 """

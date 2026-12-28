@@ -566,7 +566,7 @@ file. Its region lists are the file's lists with region 877 (Garmoth's Nest)
 added to each, except Garmoth's own row, which lists 877 alone in both; a
 private server's compiled file has the same extra 877, so the sheet was
 edited after the client file was built. The file does not store
-`ContentsGroupKey`. The version 1784 server code logs
+`ContentsGroupKey`. The decompiled version 1784 server code logs
 `WorldBossNonPkRegionStaticStatus::set() _key, key(%#)`, which names `key`.
 
 ## Notes

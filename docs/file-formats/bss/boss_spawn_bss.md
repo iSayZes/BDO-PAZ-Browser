@@ -611,6 +611,9 @@ it has that name. Later Layout 2 clients hold `2` on keys 1 to 3.
 
 ## Notes
 
+- `ToClient_bossSpawnMaxCount` returns `boss_spawn_kill_count`,
+  `ToClient_bossSpawnMaxCost` the cost, `ToClient_bossSpawnPosition` the
+  position and `ToClient_bossSpawnRange` the range (game code of client 1784).
 - The number of levels the window steps through (`ToClient_bossSpawnMaxLevel`)
   is the entry count in `boss_spawnlevel.bss`: key 4 of client 1784 has a cost
   of `5` and four levels.
@@ -620,11 +623,3 @@ it has that name. Later Layout 2 clients hold `2` on keys 1 to 3.
   position in [`bossinfostaicstatusmanager.bss`](bossinfostaicstatusmanager_bss.md),
   and key 1's lies 14,870 units from the Dark Rift Ferrid (client 3464). The
   file holds no character ID. The names come only through `boss_spawnlevel.bss`.
-
-## Open Questions
-
-### What the Max Count Reads
-
-The window shows a summon count against `ToClient_bossSpawnMaxCount(bossKey)`.
-Layout 3 has no `boss_max_spawn_count`, and `boss_spawn_kill_count` is the
-only count left in the row. Whether the call returns it is not checked.

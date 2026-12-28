@@ -5,7 +5,7 @@ Counted lists and texts move everything after them (itemenchant_dbss.md, Block).
 gear stores a few more bytes in the middle of the header. `read_block_strings`
 goes on through the Class Skill Block, two skill keys and the mesh key lists or
 the arrays that older clients store in their place, to the name and the icon.
-`acquire_action` reads the texts and lists after the icon.
+`back_parts` reads the texts and lists after the icon.
 
 `itemenchantbackendtest.dbss` stores each block up to the end of the Message Tail
 (`front_end`), and `itemenchantbackend.dbss` the rest of it.
@@ -89,6 +89,21 @@ class BlockStrings(NamedTuple):
     icon: str
     # Where the icon text ends; the fields after the icon count from here.
     icon_end: int
+
+
+class BackParts(NamedTuple):
+    """Where the walk after the Message Tail found the parts with named fields (`back_fields.py`)."""
+
+    # `item_access_level`, after the slot list.
+    price: int
+    # After the entries of each list: the jewel items, the characters and the u32 list.
+    jewel: int
+    window: int
+    fairy: int
+    # After the first list behind the texts.
+    restore: int
+    # The one ASCII text.
+    acquire_action: str
 
 
 def header_bases(data: bytes, start: int, shape: BlockShape) -> HeaderBases:
@@ -177,8 +192,8 @@ def front_end(data: bytes, start: int, end: int, shape: BlockShape) -> int:
     return front
 
 
-def acquire_action(data: bytes, icon_end: int, end: int, shape: BlockShape) -> str:
-    """The ASCII text of the block, from a walk of everything after its icon to its last byte.
+def back_parts(data: bytes, icon_end: int, end: int, shape: BlockShape) -> BackParts:
+    """Walk everything after the icon of a block to its last byte.
 
     Raises ValueError when a list or text runs past `end`, or the walk does not
     end there: the block then has another layout.
@@ -186,27 +201,29 @@ def acquire_action(data: bytes, icon_end: int, end: int, shape: BlockShape) -> s
     action = ""
     try:
         pos = messages_end(data, icon_end, end, shape) + shape.message_tail
-        pos += shape.slot_count + shape.slot_gap + shape.price_part
-        pos = _skip_list64(data, pos, _JEWEL_NEED_ITEM_SIZE) + shape.jewel_part
+        price = pos + shape.slot_count + shape.slot_gap
+        jewel = _skip_list64(data, price + shape.price_part, _JEWEL_NEED_ITEM_SIZE)
+        pos = jewel + shape.jewel_part
         if shape.has_wide_popup_items:
             pos = _skip_list64(data, pos, _WIDE_POPUP_ITEM_SIZE)
         else:
             pos = _skip_list(data, pos, _POPUP_ITEM_SIZE)
         pos += _POPUP_PART_SIZE
-        pos = _skip_list64(data, pos, shape.character_entry) + shape.window_part
-        pos = _skip_list(data, pos, _VALUE_SIZE) + shape.fairy_part
+        window = _skip_list64(data, pos, shape.character_entry)
+        fairy = _skip_list(data, window + shape.window_part, _VALUE_SIZE)
+        pos = fairy + shape.fairy_part
         for is_wide in shape.texts.late:
             text, pos = read_prefixed_at(data, pos, end, wide=is_wide)
             action = action if is_wide else text
-        pos = _skip_list(data, pos, _VALUE_SIZE) + shape.restore_part
-        pos = _skip_list(data, pos, _SHORT_VALUE_SIZE) + shape.end_part
+        restore = _skip_list(data, pos, _VALUE_SIZE)
+        pos = _skip_list(data, restore + shape.restore_part, _SHORT_VALUE_SIZE) + shape.end_part
     except _PAST_THE_FILE as error:
         raise ValueError(f"block that ends at 0x{end:X}: the lists after the icon run past the file") from error
     if pos != end:
         raise ValueError(f"the walk ends at 0x{pos:X}, and the block at 0x{end:X}")
-    return action
+    return BackParts(price, jewel, window, fairy, restore, action)
 
 
 def check_block(data: bytes, start: int, end: int, shape: BlockShape) -> None:
     """Walk the block `[start, end)` to its last byte. Raises ValueError when it has another layout."""
-    acquire_action(data, read_block_strings(data, start, end, shape).icon_end, end, shape)
+    back_parts(data, read_block_strings(data, start, end, shape).icon_end, end, shape)

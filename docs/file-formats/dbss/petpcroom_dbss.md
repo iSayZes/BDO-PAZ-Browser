@@ -610,11 +610,11 @@ Section 1 of `petequipskill.bss` holds at that `equip_skill_id` (`전투 경험�
 +5%`, combat EXP +5%, for `4`; `행운 1단계`, luck level 1, for `9`).
 `CharacterKey` is the `pet.dbss` key, named `pet_id` there.
 
-The version 1784 server code names the type `gc::PetPcRoomStaticStatus`,
-held in a `BinaryUnorderedMap` keyed by `KeyType<unsigned short>`, with the
-manager `PetPcRoomStaticStatusManager`. Its sheet loader (VA `0x14086f440`)
-reads `CharacterKey` with `ReadCellInt` and keeps the low u16 at `+0x00`,
-then formats `Skillindex_%#` for indexes 0 to 2 and reads each with
+The decompiled version 1784 server code names the type
+`gc::PetPcRoomStaticStatus`, held in a `BinaryUnorderedMap` keyed by
+`KeyType<unsigned short>`, with the manager `PetPcRoomStaticStatusManager`. Its
+sheet loader reads `CharacterKey` with `ReadCellInt` and keeps the low u16 at
+`+0x00`, then formats `Skillindex_%#` for indexes 0 to 2 and reads each with
 `ReadCellInt` into a 4-byte slot at `+0x04`, `+0x08` and `+0x0C`. Each slot
 starts at `43` (`0x2B`) before the read, one past the last Section 1
 `equip_skill_id`. The 2016 client's debug symbols and the version 519 server

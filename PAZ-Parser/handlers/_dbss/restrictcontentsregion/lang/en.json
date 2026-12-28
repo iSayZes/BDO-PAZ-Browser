@@ -9,7 +9,8 @@
     "camp": "Camp",
     "compass": "Compass",
     "itemMap": "Item Map",
-    "miniMap": "Minimap"
+    "miniMap": "Minimap",
+    "gatherUp": "Gather Up"
   },
   "offsetColumns": {
     "regionKey": "Region Key",

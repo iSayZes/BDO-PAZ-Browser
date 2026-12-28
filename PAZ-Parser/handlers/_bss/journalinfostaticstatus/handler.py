@@ -22,8 +22,8 @@ _MAX_BOOK_QUESTS = 2
 _STORY_PREVIEW_CHARS = 120
 
 
-def _key_text(hashes: KeyHashes, key: str) -> str:
-    """LOC text of a `GAME` sheet key, the key itself without one, '' for no key."""
+def _key_text(hashes: KeyHashes, key: str | None) -> str:
+    """LOC text of a `GAME` sheet key, the key itself without one, '' for no key (None on client 2995)."""
     if not key:
         return ""
     return ui_key_text(hashes, GAME_SHEET, key) or key
@@ -70,7 +70,7 @@ class JournalInfoHandler(RowTableHandler):
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         journals, _ = parse_journalinfostaticstatus(data)
         hashes = ui_key_hashes(companions.get(STRINGTABLE_FILE), [GAME_SHEET])
-        textures = parse_texture_regions(companions.get(TEXTURE_STRING_COMBINE), (j["texture_normal"] for j in journals))
+        textures = parse_texture_regions(companions.get(TEXTURE_STRING_COMBINE), (j["texture_normal"] or "" for j in journals))
         records = []
         for journal in journals:
             book_quests = [_book_quest_text(book_quest) for book_quest in journal["book_quests"]]
@@ -82,14 +82,14 @@ class JournalInfoHandler(RowTableHandler):
                     "scenario_text": " ".join(_key_text(hashes, journal["scenario_desc"]).split()),
                     "book_quest_texts": book_quests,
                     "book_quests_text": ", ".join(book_quests),
-                    **icon_fields(textures, journal["texture_normal"]),
+                    **icon_fields(textures, journal["texture_normal"] or ""),
                 }
             )
         return sorted(records, key=_card_order)
 
     def cells(self, record: dict) -> list[str]:
         texture = (
-            sprite_icon_cell(record["icon_path"], record["icon_region"]) if record["icon_path"] else e(record["texture_normal"])
+            sprite_icon_cell(record["icon_path"], record["icon_region"]) if record["icon_path"] else e(record["texture_normal"] or "")
         )
         return [
             e(record["journal_list_index"]),

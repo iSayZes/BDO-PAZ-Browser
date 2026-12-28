@@ -608,9 +608,9 @@ I follow the Lua's argument order (goods first, NPC second) in the names.
 
 The file is two sheets of the version 1784 server datasheets,
 `TradeGroupPriceTable` (the pairs) and `TradeAdvantageTable` (the rows). The
-version 1784 server code loads both into one manager and has no reader for
-the client file, so the names rest on the struct order of its two sheet
-loaders and on the data.
+decompiled version 1784 server code loads both into one manager and has no
+reader for the client file, so the names rest on the struct order of its two
+sheet loaders and on the data.
 
 | Field                   | Struct member | Sheet column           |
 | ----------------------- | ------------- | ---------------------- |
@@ -621,16 +621,14 @@ loaders and on the data.
 | `accumulated_advantage` | i64 `+0`      | `AccumulatedAdvantage` |
 | `discount_rate`         | u32 `+8`      | `DiscountRate`         |
 
-The pair loader (from VA `0x1408b80d6`) reads `MinDistance` as an integer
-and converts it to f32, and keys the pairs by `FromTradeGroup`, which is why
-the file groups them by `from_group`. It logs "무역 그룹 인덱스틑 1부터
-사용해야합니다" ("trade group indices must start from 1") for a group of `0`.
-The row loader (from VA `0x1408b8b66`) reads `AccumulatedAdvantage` as a
-signed value into an 8-byte member, and its check (VA `0x140b82bd0`) rejects
-a `DiscountRate` above 1,000,000 with "무역 재고량 제한 비율이 잘못
-되었습니다" ("the trade stock quantity limit rate is wrong") and a negative
-`AccumulatedAdvantage` with "무역 재고량 제한 기준이 음수가 될 수는
-없습니다" ("the trade stock quantity limit threshold cannot be negative").
+The pair loader reads `MinDistance` as an integer and converts it to f32, and
+keys the pairs by `FromTradeGroup`, which is why the file groups them by
+`from_group`. It logs "무역 그룹 인덱스틑 1부터 사용해야합니다" ("trade group indices must start
+from 1") for a group of `0`. The row loader reads `AccumulatedAdvantage` as a
+signed value into an 8-byte member, and its check rejects a `DiscountRate` above
+1,000,000 with "무역 재고량 제한 비율이 잘못 되었습니다" ("the trade stock quantity limit rate is
+wrong") and a negative `AccumulatedAdvantage` with "무역 재고량 제한 기준이 음수가 될 수는 없습니다"
+("the trade stock quantity limit threshold cannot be negative").
 
 A private server's own `itemtradeetc.bss` holds the 8 sheet pairs and the 5
 sheet rows with equal values, and it is byte-identical to the client 3474

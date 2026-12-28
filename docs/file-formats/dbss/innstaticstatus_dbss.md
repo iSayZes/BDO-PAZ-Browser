@@ -591,8 +591,8 @@ of the list resolves to a house name (LOC type 6).
   holds the same keys in another order.
 - The house Lua asks `isInnRoom()` of a house's object static status
   (`panel_housing.luac`, `panel_window_installationmode_house_renew.luac`
-  and 12 more), next to `isFixedHouse()` and `isMansionLand()`. The version
-  1784 server code has the transactions `TrRentInnRoomReq` and
+  and 12 more), next to `isFixedHouse()` and `isMansionLand()`. The decompiled
+  version 1784 server code has the transactions `TrRentInnRoomReq` and
   `TrUpdateExpiredInnRoomReq`. The view shows one row per room, with a link
   to the room's `houseinfo.bss` or `guildhouseinfo.dbss` row.
 

@@ -697,7 +697,8 @@ the frames of pass 26 under their own background and title.
   the pass key, type, title, the three times, the step number, Pass
   Points, both reward items with their counts, the set textures as
   `MainBg: Ingame_Banner_Event_NewType_21` (Lua type and key; `-` for a
-  pass without textures or a Layout 2 file) and the description.
+  pass without textures or a file older than Layout 3) and the description.
+  Layout 1 steps show `-` for the type and the Pass Points.
 
 ## Open Questions
 

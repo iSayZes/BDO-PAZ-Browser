@@ -20,7 +20,7 @@ from tests.framework import (
 )
 
 
-# `__eGrowthPass_CellType_*` has 15 members.
+# The highest `__eGrowthPass_CellType_*` a file holds. 15 is `InvalidValue`, which the client sets itself.
 _MAX_CELL_TYPE = 14
 _QUEST = 2
 _CATEGORY_FILE = "growthpasscategory.dbss"

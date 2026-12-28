@@ -1,0 +1,10 @@
+{"clients": [[2783, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Number of selection groups; observed `30` in the pre-2026-09-27 fixture, `31` in the 2026-09-27 client"], ["+0x04", "Selection Group[group_count]", "group_stream", 0, "`group_count` groups packed in row"]]},
+{"name": "Selection Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "Number of entries in this group: 8, 12, or 13"], ["+0x04", "Selection Entry[entry_count]", "entries", 0, "`entry_count` 18-byte selection entries"]]},
+{"name": "Selection Entry", "size": [false, 18, null], "fields": [["+0x00", "u16", "selection_id", 0, "Town region key (`regioninfo.bss`), LOC type `17`; same value within group"], ["+0x02", "u32", "worker_id", 0, "Worker ID; matches `plantworker.bss` and LOC type `6`"], ["+0x06", "u32", "unknown_04", 0, "Always observed as `0`"], ["+0x0A", "u32", "hire_cost", 0, "Hire price in silver; observed `1500`, `3500`, `10000`, `30000`, `90000`"], ["+0x0E", "u32", "unknown_0c", 0, "Always observed as `0`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Selection Entry", "size": [false, 16, null], "fields": [["+0x00", "u16", "selection_id", 0, ""], ["+0x02", "u16", "worker_id", 0, ""], ["+0x04", "u32", "unknown_04", 0, ""], ["+0x08", "u32", "hire_cost", 0, ""], ["+0x0C", "u32", "unknown_0c", 0, ""]]}
+]}
+]}

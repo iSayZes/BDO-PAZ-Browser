@@ -1,0 +1,7 @@
+{"clients": [[3229, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of groups, one per difficulty"], ["+0x04", "Group[count]", "groups", 0, "See Group"]]},
+{"name": "Group", "size": [true, 12, null], "fields": [["+0x00", "u32", "difficulty", 0, "Enhancement difficulty, see Difficulties; unique"], ["+0x04", "u32", "weapon_count", 0, "Number of `weapon_entries`; `18` in every group of client 3474"], ["+0x08", "u32", "armor_count", 0, "Number of `armor_entries`; `18` in every group of client 3474"], ["+0x0C", "Entry[weapon_count]", "weapon_entries", 0, "What weapons give, see Entry"], ["weapon_entries+0x00", "Entry[armor_count]", "armor_entries", 0, "What armor gives, see Entry"]]},
+{"name": "Entry", "size": [false, 21, null], "fields": [["+0x00", "u8", "enchant_level", 0, "Enhancement level of the extracted gear; `1` to `18` in file order on client 3474"], ["+0x01", "u32", "result_item_key", 0, "Item handed out, an item enchant key (`enchant_level << 24 \\| item_id`), level `0` on every entry"], ["+0x05", "u64", "unknown_05", 0, "A count; at least `unknown_0d` on every entry"], ["+0x0D", "u64", "unknown_0d", 0, "A count"]]}
+]}
+]}

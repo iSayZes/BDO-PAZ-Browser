@@ -1,0 +1,8 @@
+{"clients": [[1969, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 5, null], "fields": [["+0x00", "u8", "service_type", 0, "`CppEnums.GameServiceType`; one row per value"], ["+0x01", "u32", "group_count", 0, "Number of groups: `5`, or `1` on `CS_ALPHA` and `CS_REAL` (client 3474)"], ["+0x05", "Group[group_count]", "groups", 0, "See Group"]]},
+{"name": "Group", "size": [true, 8, null], "fields": [["+0x00", "u32", "instance_type", 0, "`11`, `16`, `0`, `8` or `22`, in this order"], ["+0x04", "u32", "entry_count", 0, "Number of entries"], ["+0x08", "Entry[entry_count]", "entries", 0, "See Entry"]]},
+{"name": "Entry", "size": [false, 20, null], "fields": [["+0x00", "u16", "entry_instance_type", 0, "Equal to the group's `instance_type`"], ["+0x02", "u16", "instance_map_key", 0, "`instancefield.dbss` key: `27` (`Yonggung`) in group `16`, `30` (`PAPUCRIO_ARENA`) in group `0`, else `65535` for none"], ["+0x04", "u8", "entry_service_type", 0, "Equal to the row's `service_type`"], ["+0x05", "u8", "nation_type", 0, "`3`, or `0` to `2` on the rows with more entries, see Rows"], ["+0x06", "u8[7][2]", "open_times", 0, "An open and a close hour per weekday, see Open Hours"]]}
+]}
+]}

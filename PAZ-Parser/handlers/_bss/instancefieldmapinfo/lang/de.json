@@ -16,7 +16,8 @@
     "entryItem": "Eintrittsgegenstand",
     "spawns": "Startpunkte",
     "seasonOnly": "Nur Saison",
-    "camouflageNames": "Namen bei Tarnung"
+    "camouflageNames": "Namen bei Tarnung",
+    "limitTime": "Zeitlimit (s)"
   },
   "meta": {
     "count": "{count} Instanzfeld-Karten"

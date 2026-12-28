@@ -1,11 +1,18 @@
 {
   "columns": {
     "class": "Class",
-    "list": "List",
+    "slot": "Quick Slot",
     "skillNo": "Skill No.",
-    "skill": "Skill"
+    "skill": "Skill",
+    "effect": "Effect"
   },
   "meta": {
     "count": "{count} skills"
+  },
+  "quickViewIcons": {
+    "0": "None",
+    "1": "Defense",
+    "2": "Crowd Control",
+    "3": "Grab"
   }
 }

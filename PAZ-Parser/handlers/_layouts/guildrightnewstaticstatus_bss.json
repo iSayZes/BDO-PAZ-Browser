@@ -1,0 +1,8 @@
+{"clients": [[2538, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "group_count", 0, "Number of groups"], ["+0x08", "Group[group_count]", "groups", 0, "See Group; byte-packed"], ["groups+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `groups` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Group", "size": [true, 10, null], "fields": [["+0x00", "u8", "group_no", 0, "Group number, `1` to `group_count` in file order; `getGroupNo()`"], ["+0x01", "u8", "unknown_01", 0, "Equal to `group_no` on every group (clients 3002 to 3474)"], ["+0x02", "u32", "group_name_ref", 1, "String-table index of the Korean group name; `getGroupName()`"], ["+0x06", "u32", "right_count", 0, "Number of rights; `getRightCount()`"], ["+0x0A", "Right[right_count]", "rights", 0, "See Right"]]},
+{"name": "Right", "size": [false, 12, null], "fields": [["+0x00", "u32", "right_no", 0, "`__eGuildRightNew_*` value; `getRightNo()`; unique over the file"], ["+0x04", "u32", "name_ref", 1, "String-table index of the Korean right name; `getRightName()`"], ["+0x08", "u32", "description_ref", 1, "String-table index of the Korean description; `getRightDesc()`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, one per group name and two per right; 82 on client 3474"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-16LE Korean text in file order: each group's name, then each right's name and description"]]}
+]}
+]}

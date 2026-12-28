@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `14` on client 3474"], ["+0x04", "Record[count]", "records", 0, "Back to back to the end of the file; see Record"]]},
+{"name": "Record", "size": [true, 32, null], "fields": [["+0x00", "u32", "action_hash", 0, "lookup3 `hashlittle` of the `action_name` bytes with seed `0xC5EDE`; the index key"], ["+0x04", "str8", "action_name", 0, "The processing window's `actionName`; the index's `data_offset` points here"], ["action_name+0x00", "u32", "action_hash_dup", 0, "Equal to `action_hash` in every record"], ["action_name+0x04", "str16", "check_visible_condition", 0, "Script that decides whether the action's tab shows; empty on 2 records (client 3474)"], ["check_visible_condition+0x00", "str16", "check_enable_condition", 0, "Script that decides whether the tab can be used; empty on 11 records (client 3474)"]]},
+{"name": "`manufactureconditionoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `manufacturecondition.dbss` count"], ["+0x04", "Index Row[count]", "rows", 0, "No magic, no trailer; see Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "action_hash", 0, "Record key"], ["+0x04", "u32", "data_offset", 0, "Record start + 4, at `action_name`"], ["+0x08", "u32", "data_size", 0, "Record size - 4"]]}
+]}
+]}

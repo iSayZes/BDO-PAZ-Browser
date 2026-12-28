@@ -1,0 +1,14 @@
+{"clients": [[805, 1], [2726, 2], [3537, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of groups; `16,501` on client 3464"], ["+0x08", "Group[count]", "groups", 0, "Variable-size groups, back to back; see Group"], ["groups+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`, where the groups end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Group", "size": [true, 29, null], "fields": [["+0x00", "u32", "group_id", 0, "Unique; not in key order; `1,309` to `65,535` on client 3482, four groups above that on client 3537 (see Notes)"], ["+0x04", "u8", "do_select_only_one", 0, "`1` when the group hands out one of its subgroups; `0` on 11,926 groups, `1` on 4,575 (client 3464)"], ["+0x05", "i64", "plant_craft_result_count", 0, "`0` on every group, see Field Names"], ["+0x0D", "i32", "refresh_start_hour", 0, "`-1`, or `0` on group 50452 only (client 3464)"], ["+0x11", "i64", "refresh_interval", 0, "`0` on every group, see Field Names"], ["+0x19", "u32", "entry_count", 0, "`1` to `4`; never `0` on client 3464"], ["+0x1D", "Entry[entry_count]", "entries", 0, "See Entry"]]},
+{"name": "Entry", "size": [false, 12, null], "fields": [["+0x00", "u32", "select_rate", 0, "`0` on every entry, see Field Names"], ["+0x04", "u32", "condition_ref", 1, "Index into the string table; string `0` is empty (no condition)"], ["+0x08", "u32", "subgroup_key", 0, "`itemsubgroup.dbss` subgroup key; every key is in its offset index"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `197` on client 3464"], ["+0x04", "pstr[string_count]", "strings", 0, "Every string here is wide (UTF-16LE)"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Entry", "size": [false, 10, null], "fields": [["+0x00", "u32", "select_rate", 0, ""], ["+0x04", "u32", "condition_ref", 0, ""], ["+0x08", "u16", "subgroup_key", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Group", "size": [true, 27, null], "fields": [["+0x00", "u16", "group_id", 0, "`1,309` to `65,535` on client 1784"], ["+0x02", "u8", "do_select_only_one", 0, "`1` on 1,712 of the 9,323 groups, `0` on 7,611 (client 1784)"], ["+0x03", "i64", "plant_craft_result_count", 0, "`0` in all 9,323 groups (client 1784)"], ["+0x0B", "i32", "refresh_start_hour", 0, "`-1`, or `0` on group 50452 only (client 1784)"], ["+0x0F", "i64", "refresh_interval", 0, "`0` in all 9,323 groups (client 1784)"], ["+0x17", "u32", "entry_count", 0, "`1` to `4` (client 1784)"], ["+0x1B", "Entry[entry_count]", "entries", 0, "See the Layout 2 Entry"]]}
+]}
+]}

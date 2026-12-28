@@ -1,0 +1,8 @@
+{"clients": [[1614, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `40` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [false, 10, null], "fields": [["+0x00", "u32", "card_key", 0, "Card key; unique per row"], ["+0x04", "u32", "card_key_dup", 0, "Equal to `card_key` in every row; the offset file points here"], ["+0x08", "u8", "symbol", 0, "Card symbol, `1` to `4`, as in `yachtbasecard.dbss`"], ["+0x09", "u8", "eye", 0, "Eye value, `1` to `10`"]]},
+{"name": "`yachtdicecardoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `yachtdicecard.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Row start + 4, at `card_key_dup`"], ["+0x08", "u32", "data_size", 0, "The row without its leading key: `6`"]]}
+]}
+]}

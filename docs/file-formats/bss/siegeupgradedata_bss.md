@@ -3,7 +3,7 @@
 ## Purpose
 
 The upgrades of siege objects and the siege rewards. Each upgrade has three
-steps with a success rate, a resource cost and a time. After them come the
+steps with a stat increase, a resource cost and a time. After them come the
 medals and reward items per siege tier and for the Conquest War, in the two
 blocks that later clients ship on their own as
 [`siegerewarddata.bss`](siegerewarddata_bss.md). Client 2560 is the first
@@ -542,13 +542,13 @@ blocks is its own layout.
 
 ### Upgrade (62 bytes)
 
-| Offset  | Type   | Field                | Notes                                             |
-| ------- | ------ | -------------------- | ------------------------------------------------- |
-| `+0x00` | u8     | siege_upgrade_target | `0` to `2`                                        |
-| `+0x01` | u8     | siege_upgrade_type   | `0` or `1`                                        |
-| `+0x02` | u32[3] | upgrade_rates        | One per step, `200000` (20%) on every client      |
-| `+0x0E` | i64[3] | require_resources    | One per step, `100` on every client               |
-| `+0x26` | i64[3] | require_times        | One per step, `300` on every client               |
+| Offset  | Type   | Field                | Notes                                                        |
+| ------- | ------ | -------------------- | ------------------------------------------------------------ |
+| `+0x00` | u8     | siege_upgrade_target | `0` player, `1` elephant, `2` cannon                         |
+| `+0x01` | u8     | siege_upgrade_type   | `0` attack, `1` defense                                      |
+| `+0x02` | u32[3] | upgrade_rates        | One per step, the stats it adds to a base of 50%: `200000` (20%) on every client |
+| `+0x0E` | i64[3] | require_resources    | One per step, `100` on every client                          |
+| `+0x26` | i64[3] | require_times        | One per step in seconds, `300` on every client               |
 
 ### Grid Block (variable: 70 bytes + tier grids)
 
@@ -810,6 +810,10 @@ The names come from three sheets of the version 1784 server datasheets.
 | `MedalTable`   | Grid Block    | `MedalItemKey`, `WinMedal_N`, `LoseMedal_N`, `ReleaseMedal_N`, `PlusMedal_N`, `PlusItem_N` and the `_Major` columns. Every value equals the client 1784 file |
 | `SiegeReward`  | Tier Block    | The counts, the plus items and the medal equal the client 2553 file. The reward items differ, the sheet is older                                          |
 
+The developer comments of `SiegeUpgrade` name the targets and types and give
+the units: one upgrade of `200000` brings an object from 50% to 70% of its
+normal stats.
+
 The game code of client 1784 writes all five arrays of a Tier Grid inside its
 loop over the tiers, which is why the grid repeats.
 
@@ -818,9 +822,3 @@ loop over the tiers, which is why the grid repeats.
 - The handler (`_bss/siegeupgradedata/`) shows one row per upgrade step, then
   one per reward slot with the columns of `siegerewarddata.bss`. It shows the
   Tier Grid once.
-
-## Open Questions
-
-### Upgrade Targets and Types
-
-No sheet and no string names the three targets and the two types.

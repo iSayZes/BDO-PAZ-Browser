@@ -639,10 +639,12 @@ quest types) come from `panel_window_blackspiritpass_1.luac` of client
   `seasonpassquestlistfornormal.bss` and the premium quests the set of
   `seasonpassquestlistforcash.bss` ([`seasonpassquestlist.bss`](../bss/seasonpassquestlist_bss.md)).
   Each row pairs quest `n` (free) and `n + 1` (premium) of one chain.
+- Clients 1329 to 1358, 1396, 1459 to 1466 and 1554 to 1614 ship an empty file
+  (a count of `0`), which fits Layout 1 as well as Layout 2. The first client
+  with Layout 2 rows is 1628.
 - Client 1485 (Layout 1) has 50 rows of 13 bytes, without the changed
   texts and the condition quest; clients 1636 to 2313 (Layout 2) add them,
-  and client 2519 (Layout 3) the season ranges. Client 1348 ships an empty
-  file (a count of `0`).
+  and client 2519 (Layout 3) the season ranges.
 - One row of client 3482 (`pass_no` 6, chain 50006) has a changed title
   (스스로 성장하는 즐거움) and condition quest `40022/1`; client 1784 has two
   such rows with the same condition.

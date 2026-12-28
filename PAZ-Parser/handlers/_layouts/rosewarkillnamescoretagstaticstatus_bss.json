@@ -1,0 +1,7 @@
+{"clients": [[2545, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "score", 0, "`0`, `10`, `30` and `100` on client 3474, rising with the title"], ["+0x04", "u32", "title_key_ref", 1, "String table index of a GAME sheet key, `LUA_ROSEWAR_CHARTITLE_RANK_<n>`"], ["+0x08", "u32", "color", 0, "ARGB colour, alpha `0xFF` on every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `4` on client 3474"], ["+0x04", "pstr[string_count]", "strings", 0, "Wide strings, the title keys in row order"]]}
+]}
+]}

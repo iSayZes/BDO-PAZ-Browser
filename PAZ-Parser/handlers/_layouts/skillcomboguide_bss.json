@@ -1,0 +1,9 @@
+{"clients": [[1421, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "class_count", 0, "Number of class lists"], ["+0x08", "Class Combos[class_count]", "classes", 0, "One per class, in no class order; see Class Combos"], ["classes+0x00", "String Table", "string_table", 0, "The command texts"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `classes` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Class Combos", "size": [true, 4, null], "fields": [["+0x00", "u32", "combo_count", 0, "Number of combos of the class"], ["+0x04", "Combo[combo_count]", "combos", 0, "Every combo holds the same `class_type`; see Combo"]]},
+{"name": "Combo", "size": [true, 9, null], "fields": [["+0x00", "u8", "class_type", 0, "Class, LOC type `21` (`1` Hashashin)"], ["+0x01", "u32", "combo_skill_count", 0, "Number of skills in the combo; equal to `step_count` on every combo"], ["+0x05", "u32", "step_count", 0, "Number of `steps`; `2` to `7` on client 3482"], ["+0x09", "Step[step_count]", "steps", 0, "The skills in order; see Step"]]},
+{"name": "Step", "size": [false, 6, null], "fields": [["+0x00", "u16", "skill_no", 0, "Skill number, LOC type `10`"], ["+0x02", "u32", "command_index", 1, "String table index of the step's key binding text; see Commands"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; 83 on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries, each text stored once"]]}
+]}
+]}

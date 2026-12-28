@@ -4,9 +4,9 @@
 
 The speed zones of the horse race course: per colour of the course map
 `ui_texture/minimap/area/horseracecoursemap.bmp` the share of the horse's
-speed that applies where the map has that colour. The version 1784 server
-code names the row `HorseRaceMapStaticStatus` and logs it as `RGB(%#,%#,%#)
-_horseSpeedApplyRate(%#)`.
+speed that applies where the map has that colour. The decompiled version 1784
+server code names the row `HorseRaceMapStaticStatus` and logs it as
+`RGB(%#,%#,%#) _horseSpeedApplyRate(%#)`.
 
 ## Versions
 

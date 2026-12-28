@@ -43,8 +43,8 @@ TAIL_RUNS: tuple[Run, ...] = (
         (
             *counted("target_kill_counts", "i", count_fmt="Q"),
             *counted("bettings", "i", count_fmt="Q"),
-            RunField("unknown_bettings_00", "i"),
-            RunField("unknown_bettings_04", "i"),
+            RunField("min_target_kill_count", "i"),
+            RunField("max_betting", "i"),
         ),
     ),
     # A character key and spawn counts; no client the layout covers has a row.

@@ -1,0 +1,11 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Learning Table[2]", "tables", 0, "Table 0 (characters), then table 1 (items); the offset file's `table_count` is `2`"]]},
+{"name": "Learning Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Matches the index table's `count`"], ["+0x04", "Learning Entry[count]", "entries", 0, "See Learning Entry"]]},
+{"name": "Learning Entry", "size": [false, 17, null], "fields": [["+0x00", "u32", "key_prefix", 0, "Lead `source_id`, equal to the record's `source_id`"], ["+0x04", "Learning Record", "record", 0, "See Learning Record; the index `data_offset` points here"]]},
+{"name": "Learning Record", "size": [false, 13, null], "fields": [["+0x00", "u32", "source_id", 0, "Character ID (table 0, LOC `str_type=6`) or item ID (table 1, LOC `str_type=0`)"], ["+0x04", "u32", "source_type", 0, "`0` in table 0, `1` in table 1"], ["+0x08", "u8", "unknown_08", 0, "Always `0`"], ["+0x09", "u32", "card_id", 0, "Knowledge card taught; LOC `str_type=34`, key of `mentalcard.dbss`"]]},
+{"name": "`knowledgelearningoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "table_count", 0, "Observed `2`"], ["+0x04", "Index Table[table_count]", "tables", 0, "See Index Table"]]},
+{"name": "Index Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Rows in this table: `2596` and `2088` in the 2026-09-27 client, `2533` and `2070` in the pre-2026-09-27 fixture"], ["+0x04", "Index Row[count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "source_id", 0, "Equals `source_id` at the start of the record"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the record in `knowledgelearning.dbss`"], ["+0x08", "u32", "size", 0, "Record size in bytes; always `13`"]]}
+]}
+]}

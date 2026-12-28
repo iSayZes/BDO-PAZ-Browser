@@ -534,8 +534,8 @@ All multi-byte values are little-endian.
 
 ## Field Names
 
-No sheet of the version 1784 server datasheets holds these rows. The version
-1784 server code (client 1784) names the loader
+No sheet of the version 1784 server datasheets holds these rows. The decompiled
+version 1784 server code (client 1784) names the loader
 `GameCommonParameterLoaderFromExcel::loadMain(loadSiegeOccupyColor)`, the
 table `SiegeOccupyColorStaticStatusManager` and the two members
 `SiegeOccupyColorStaticStatus _index` and `SiegeOccupyColorStaticStatus

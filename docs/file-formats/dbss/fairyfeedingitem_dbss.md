@@ -587,12 +587,12 @@ tooltip above give `13,300`.
 ## Field Names
 
 The record is the `Fairy_FeedingItem_Table` sheet of the version 1784 server
-datasheets, with the columns `ItemKey` and `Exp`. The version 1784 server
-code reads the client file by copying the 24 bytes after the key into a
-`FairyItemInfo` in one block (VA `0x140bd35b3`), so the payload is that
-struct's memory image. Its sheet loader builds the same struct in `set()`
-(VA `0x140bd3810`): a u32 `ItemKey` at `+0`, an 8-byte `Exp` at `+8` and a
-literal 8-byte `0` at `+0x10`. Nothing writes `+4` to `+7`.
+datasheets, with the columns `ItemKey` and `Exp`. The decompiled version 1784
+server code reads the client file by copying the 24 bytes after the key into a
+`FairyItemInfo` in one block, so the payload is that struct's memory image. Its
+sheet loader builds the same struct in `set()`: a u32 `ItemKey` at `+0`, an
+8-byte `Exp` at `+8` and a literal 8-byte `0` at `+0x10`. Nothing writes `+4` to
+`+7`.
 
 | Field        | Struct member | Sheet column |
 | ------------ | ------------- | ------------ |
@@ -606,7 +606,7 @@ bytes are what the builder's stack held: `576` (`0x240`) on all but one
 record of client 3464, `0x200` or `0x201` on client 3474 and `2` on client
 1784, with the Agerian Helmet (item 10809), the sheet's first row, as the
 odd one out on all three. `unknown_14` has no sheet column, `set()` writes
-`0`, and no code in the dump names it.
+`0`, and nothing in the decompiled version 1784 server code names it.
 
 The sheet and a private server's own file hold the same 1,864 items. On all
 of them `item_id` equals `ItemKey` and `exp` equals `Exp` with its fraction
@@ -617,10 +617,10 @@ every record, so every EXP reads as before.
 
 ## Notes
 
-- `padding_08` is alignment filler: in the version 1784 server code the
-  record is a `FairyItemInfo` with a u32 item key at `+0` and an 8-byte
+- `padding_08` is alignment filler: in the decompiled version 1784 server code
+  the record is a `FairyItemInfo` with a u32 item key at `+0` and an 8-byte
   `exp` at `+8`, so `+4` to `+7` align `exp` to 8 bytes, and the struct's
-  builder `set()` (VA `0x140bd3810`) never writes them (Field Names).
+  builder `set()` never writes them (Field Names).
 - The Growth window (`panel_window_fairy_all_3.luac`,
   `PaGlobal_FairyGrowth_All`) lists inventory items for which
   `itemWrapper:isFairyFeedItem()` is true, skips item 54030, and shows Sweet

@@ -1,0 +1,134 @@
+{"clients": [[435, 1], [472, 2], [485, 3], [504, 4], [508, 5], [531, 6], [592, 7], [637, 8], [643, 9], [707, 10], [771, 11], [805, 12], [814, 13], [822, 14], [1064, 15], [1167, 16], [1358, 17], [1500, 18], [1565, 19], [1608, 20], [1743, 21], [1774, 22], [1790, 23], [1794, 24], [1991, 25], [2059, 26], [2107, 27], [2207, 28], [2250, 29], [2302, 30], [2393, 31], [2429, 32], [2601, 33], [2644, 34], [2794, 35], [2825, 36], [3012, 37], [3177, 38], [3381, 39], [3561, 40]], "layouts": [
+{"number": 40, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`; no row count follows"], ["+0x04", "Class Block[97]", "classes", 0, "One block per class type, `0` to `96`; see Class Block"], ["classes+0x00", "u32", "unknown_class_package_count", 0, "`3` on client 3483"], ["classes+0x04", "Class Package Row[unknown_class_package_count]", "unknown_class_packages", 0, "See Class Package Row and [Open Questions](#open-questions)"], ["unknown_class_packages+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`, where `unknown_class_packages` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Class Block", "size": [true, 972, null], "fields": [["+0x00", "Package Cell[120]", "weapon_packages", 0, "One cell per equip type; see [Equip Types](#equip-types)"], ["+0x3C0", "u32", "vehicle_count", 0, "`0`, `66`, `137`, `140` or `141` (client 3483)"], ["+0x3C4", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, "One row per vehicle type name"], ["vehicle_packages+0x00", "Equip Vehicle List[120]", "vehicle_weapon_packages", 0, "One list per equip type: the package on a vehicle with that weapon"], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, "The class's cutscene package, such as `pc/cutscene/fighteraction_cutscene`"]]},
+{"name": "Package Cell", "size": [false, 8, null], "fields": [["+0x00", "u32", "package_index", 1, "Index into the string table; an empty cell points at the empty string"], ["+0x04", "u32", "package_hash", 0, "Hash of the package path, see [Package Hash](#package-hash); `0` when empty"]]},
+{"name": "Vehicle Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "vehicle_name_index", 1, "Index into the string table of a vehicle type name, such as `Horse`"], ["+0x04", "u32", "package_index", 1, "Index into the string table"], ["+0x08", "u32", "package_hash", 0, "Hash of the package path; never `0`"]]},
+{"name": "Equip Vehicle List", "size": [true, 4, null], "fields": [["+0x00", "u32", "vehicle_count", 0, "`0` or `1` on client 3483"], ["+0x04", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, "Same row as the vehicle packages of the block"]]},
+{"name": "Class Package Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "class_type", 0, "The class type of the block whose packages the path follows"], ["+0x01", "u32", "package_index", 1, "Index into the string table; unaligned"], ["+0x05", "u32", "package_hash", 0, "Hash of the package path; unaligned"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `4,739` on client 3483"], ["+0x04", "pstr[string_count]", "strings", 0, "`u8 is_wide`, `u32 byte_length`, then the text"]]}
+]},
+{"number": 39, "structures": [
+{"name": "Class Block", "size": [true, 964, null], "fields": [["+0x00", "Package Cell[119]", "weapon_packages", 0, "One cell per equip type, `0` to `118`"], ["+0x3B8", "u32", "vehicle_count", 0, ""], ["+0x3BC", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[119]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 38, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Class Block[87]", "classes", 0, "One block per class type, `0` to `86`"], ["classes+0x00", "u32", "unknown_class_package_count", 0, ""], ["classes+0x04", "Class Package Row[unknown_class_package_count]", "unknown_class_packages", 0, ""], ["unknown_class_packages+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 37, "structures": [
+{"name": "Class Block", "size": [true, 956, null], "fields": [["+0x00", "Package Cell[118]", "weapon_packages", 0, "One cell per equip type, `0` to `117`"], ["+0x3B0", "u32", "vehicle_count", 0, ""], ["+0x3B4", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[118]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 36, "structures": [
+{"name": "Class Block", "size": [true, 940, null], "fields": [["+0x00", "Package Cell[116]", "weapon_packages", 0, "One cell per equip type, `0` to `115`"], ["+0x3A0", "u32", "vehicle_count", 0, ""], ["+0x3A4", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[116]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 35, "structures": [
+{"name": "Class Block", "size": [true, 932, null], "fields": [["+0x00", "Package Cell[115]", "weapon_packages", 0, "One cell per equip type, `0` to `114`"], ["+0x398", "u32", "vehicle_count", 0, ""], ["+0x39C", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[115]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 34, "structures": [
+{"name": "Class Block", "size": [true, 924, null], "fields": [["+0x00", "Package Cell[114]", "weapon_packages", 0, "One cell per equip type, `0` to `113`"], ["+0x390", "u32", "vehicle_count", 0, ""], ["+0x394", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[114]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 33, "structures": [
+{"name": "Class Block", "size": [true, 908, null], "fields": [["+0x00", "Package Cell[112]", "weapon_packages", 0, "One cell per equip type, `0` to `111`"], ["+0x380", "u32", "vehicle_count", 0, ""], ["+0x384", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[112]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 32, "structures": [
+{"name": "Class Block", "size": [true, 900, null], "fields": [["+0x00", "Package Cell[111]", "weapon_packages", 0, "One cell per equip type, `0` to `110`"], ["+0x378", "u32", "vehicle_count", 0, ""], ["+0x37C", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[111]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 31, "structures": [
+{"name": "Class Block", "size": [true, 884, null], "fields": [["+0x00", "Package Cell[109]", "weapon_packages", 0, "One cell per equip type, `0` to `108`"], ["+0x368", "u32", "vehicle_count", 0, ""], ["+0x36C", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[109]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 30, "structures": [
+{"name": "Class Block", "size": [true, 876, null], "fields": [["+0x00", "Package Cell[108]", "weapon_packages", 0, "One cell per equip type, `0` to `107`"], ["+0x360", "u32", "vehicle_count", 0, ""], ["+0x364", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[108]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 29, "structures": [
+{"name": "Class Block", "size": [true, 828, null], "fields": [["+0x00", "Package Cell[102]", "weapon_packages", 0, "One cell per equip type, `0` to `101`"], ["+0x330", "u32", "vehicle_count", 0, ""], ["+0x334", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[102]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 28, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Class Block[82]", "classes", 0, "One block per class type, `0` to `81`"], ["classes+0x00", "u32", "unknown_class_package_count", 0, ""], ["classes+0x04", "Class Package Row[unknown_class_package_count]", "unknown_class_packages", 0, ""], ["unknown_class_packages+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Class Block", "size": [true, 820, null], "fields": [["+0x00", "Package Cell[101]", "weapon_packages", 0, "One cell per equip type, `0` to `100`"], ["+0x328", "u32", "vehicle_count", 0, ""], ["+0x32C", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[101]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 27, "structures": [
+{"name": "Class Block", "size": [true, 812, null], "fields": [["+0x00", "Package Cell[100]", "weapon_packages", 0, "One cell per equip type, `0` to `99`"], ["+0x320", "u32", "vehicle_count", 0, ""], ["+0x324", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[100]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 26, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Class Block[82]", "classes", 0, "One block per class type, `0` to `81`"], ["classes+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 25, "structures": [
+{"name": "Class Block", "size": [true, 796, null], "fields": [["+0x00", "Package Cell[98]", "weapon_packages", 0, "One cell per equip type, `0` to `97`"], ["+0x310", "u32", "vehicle_count", 0, ""], ["+0x314", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[98]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 24, "structures": [
+{"name": "Class Block", "size": [true, 772, null], "fields": [["+0x00", "Package Cell[95]", "weapon_packages", 0, "One cell per equip type, `0` to `94`"], ["+0x2F8", "u32", "vehicle_count", 0, ""], ["+0x2FC", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[95]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 23, "structures": [
+{"name": "Class Block", "size": [true, 756, null], "fields": [["+0x00", "Package Cell[93]", "weapon_packages", 0, "One cell per equip type, `0` to `92`"], ["+0x2E8", "u32", "vehicle_count", 0, ""], ["+0x2EC", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[93]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 22, "structures": [
+{"name": "Class Block", "size": [true, 748, null], "fields": [["+0x00", "Package Cell[92]", "weapon_packages", 0, "One cell per equip type, `0` to `91`"], ["+0x2E0", "u32", "vehicle_count", 0, ""], ["+0x2E4", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[92]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 21, "structures": [
+{"name": "Class Block", "size": [true, 740, null], "fields": [["+0x00", "Package Cell[91]", "weapon_packages", 0, "One cell per equip type, `0` to `90`"], ["+0x2D8", "u32", "vehicle_count", 0, ""], ["+0x2DC", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[91]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "Package Cell", "cutscene_package", 0, ""]]}
+]},
+{"number": 20, "structures": [
+{"name": "Class Block", "size": [true, 732, null], "fields": [["+0x00", "Package Cell[91]", "weapon_packages", 0, "One cell per equip type, `0` to `90`"], ["+0x2D8", "u32", "vehicle_count", 0, ""], ["+0x2DC", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[91]", "vehicle_weapon_packages", 0, "No `cutscene_package` follows"]]}
+]},
+{"number": 19, "structures": [
+{"name": "Class Block", "size": [true, 724, null], "fields": [["+0x00", "Package Cell[90]", "weapon_packages", 0, "One cell per equip type, `0` to `89`"], ["+0x2D0", "u32", "vehicle_count", 0, ""], ["+0x2D4", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[90]", "vehicle_weapon_packages", 0, "No `cutscene_package` follows"]]}
+]},
+{"number": 18, "structures": [
+{"name": "Class Block", "size": [true, 716, null], "fields": [["+0x00", "Package Cell[89]", "weapon_packages", 0, "One cell per equip type, `0` to `88`"], ["+0x2C8", "u32", "vehicle_count", 0, ""], ["+0x2CC", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[89]", "vehicle_weapon_packages", 0, "No `cutscene_package` follows"]]}
+]},
+{"number": 17, "structures": [
+{"name": "Class Block", "size": [true, 708, null], "fields": [["+0x00", "Package Cell[88]", "weapon_packages", 0, "One cell per equip type, `0` to `87`"], ["+0x2C0", "u32", "vehicle_count", 0, ""], ["+0x2C4", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[88]", "vehicle_weapon_packages", 0, "No `cutscene_package` follows"]]}
+]},
+{"number": 16, "structures": [
+{"name": "Class Block", "size": [true, 676, null], "fields": [["+0x00", "Package Cell[84]", "weapon_packages", 0, "One cell per equip type, `0` to `83`"], ["+0x2A0", "u32", "vehicle_count", 0, ""], ["+0x2A4", "Vehicle Row[vehicle_count]", "vehicle_packages", 0, ""], ["vehicle_packages+0x00", "Equip Vehicle List[84]", "vehicle_weapon_packages", 0, "No `cutscene_package` follows"]]}
+]},
+{"number": 15, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "Class Block[32]", "classes", 0, "One block per class type, `0` to `31`"], ["classes+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 14, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32[32][77]", "weapon_package_indices", 1, "One row per class type, one string index per equip type"], ["+0x2684", "u32[32][56]", "vehicle_package_indices", 1, "One row per class type, one string index per vehicle type"], ["+0x4284", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, "One map per class type"], ["vehicle_weapon_packages+0x00", "u32[32][77]", "weapon_package_hashes", 0, "Hash of each weapon package, same order; `0` when empty"], ["vehicle_weapon_packages+0x2680", "u32[32][56]", "vehicle_package_hashes", 0, "Hash of each vehicle package, same order"], ["vehicle_weapon_packages+0x4280", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, "One map per class type, the hashes of `vehicle_weapon_packages`"], ["vehicle_weapon_package_hashes+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Vehicle Weapon Map", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "`0` or `1`; `2` on client 643 only"], ["+0x04", "Vehicle Weapon Row[row_count]", "rows", 0, ""]]},
+{"name": "Vehicle Weapon Row", "size": [false, 6, null], "fields": [["+0x00", "u8", "vehicle_type", 0, "`CppEnums.VehicleType`, such as `0` Horse"], ["+0x01", "u8", "equip_type", 0, "Such as `53` HuntRifle"], ["+0x02", "u32", "package_index", 1, "Index into the string table; unaligned"]]},
+{"name": "Vehicle Weapon Hash Map", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "Same as the map of the class"], ["+0x04", "Vehicle Weapon Hash Row[row_count]", "rows", 0, ""]]},
+{"name": "Vehicle Weapon Hash Row", "size": [false, 6, null], "fields": [["+0x00", "u8", "vehicle_type", 0, "Same as the map row"], ["+0x01", "u8", "equip_type", 0, "Same as the map row"], ["+0x02", "u32", "package_hash", 0, "Hash of the map row's package; unaligned"]]}
+]},
+{"number": 13, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, ""], ["+0x04", "u32[32][77]", "weapon_package_indices", 0, ""], ["+0x2684", "u32[32][55]", "vehicle_package_indices", 0, ""], ["+0x4204", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][77]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2680", "u32[32][55]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x4200", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""], ["vehicle_weapon_package_hashes+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, ""], ["string_table+0x04", "u32", "zero", 0, ""]]}
+]},
+{"number": 12, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, ""], ["+0x04", "u32[32][76]", "weapon_package_indices", 0, ""], ["+0x2604", "u32[32][55]", "vehicle_package_indices", 0, ""], ["+0x4184", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][76]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2600", "u32[32][55]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x4180", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""], ["vehicle_weapon_package_hashes+0x00", "String Table", "string_table", 0, ""], ["string_table+0x00", "u32", "string_table_start", 0, ""], ["string_table+0x04", "u32", "zero", 0, ""]]}
+]},
+{"number": 11, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2432]", "weapon_packages", 0, "No magic; 32 rows of 76: one row per class type, one path per equip type"], ["weapon_packages+0x00", "str8[1760]", "vehicle_packages", 0, "32 rows of 55: one row per class type, one path per vehicle type"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, "One map per class type"], ["vehicle_weapon_packages+0x00", "u32[32][76]", "weapon_package_hashes", 0, "Hash of each weapon package, same order; `0` when empty"], ["vehicle_weapon_packages+0x2600", "u32[32][55]", "vehicle_package_hashes", 0, "Hash of each vehicle package, same order"], ["vehicle_weapon_packages+0x4180", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, "One map per class type, the hashes of `vehicle_weapon_packages`"]]},
+{"name": "Vehicle Weapon Row", "size": [true, 10, null], "fields": [["+0x00", "u8", "vehicle_type", 0, ""], ["+0x01", "u8", "equip_type", 0, ""], ["+0x02", "str8", "package", 0, "The path"]]}
+]},
+{"number": 10, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2432]", "weapon_packages", 0, "No magic; 32 rows of 76"], ["weapon_packages+0x00", "str8[1728]", "vehicle_packages", 0, "32 rows of 54"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][76]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2600", "u32[32][54]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x4100", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 9, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2400]", "weapon_packages", 0, "No magic; 32 rows of 75"], ["weapon_packages+0x00", "str8[1728]", "vehicle_packages", 0, "32 rows of 54"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][75]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2580", "u32[32][54]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x4080", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 8, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2400]", "weapon_packages", 0, "No magic; 32 rows of 75"], ["weapon_packages+0x00", "str8[1696]", "vehicle_packages", 0, "32 rows of 53"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][75]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2580", "u32[32][53]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x4000", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 7, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2336]", "weapon_packages", 0, "No magic; 32 rows of 73"], ["weapon_packages+0x00", "str8[1696]", "vehicle_packages", 0, "32 rows of 53"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][73]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2480", "u32[32][53]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x3F00", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 6, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2304]", "weapon_packages", 0, "No magic; 32 rows of 72"], ["weapon_packages+0x00", "str8[1696]", "vehicle_packages", 0, "32 rows of 53"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][72]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2400", "u32[32][53]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x3E80", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 5, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2304]", "weapon_packages", 0, "No magic; 32 rows of 72"], ["weapon_packages+0x00", "str8[1664]", "vehicle_packages", 0, "32 rows of 52"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][72]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2400", "u32[32][52]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x3E00", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2304]", "weapon_packages", 0, "No magic; 32 rows of 72"], ["weapon_packages+0x00", "str8[1632]", "vehicle_packages", 0, "32 rows of 51"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][72]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2400", "u32[32][51]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x3D80", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2304]", "weapon_packages", 0, "No magic; 32 rows of 72"], ["weapon_packages+0x00", "str8[1568]", "vehicle_packages", 0, "32 rows of 49"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][72]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2400", "u32[32][49]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x3C80", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2304]", "weapon_packages", 0, "No magic; 32 rows of 72"], ["weapon_packages+0x00", "str8[1536]", "vehicle_packages", 0, "32 rows of 48"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][72]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2400", "u32[32][48]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x3C00", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "str8[2176]", "weapon_packages", 0, "No magic; 32 rows of 68"], ["weapon_packages+0x00", "str8[1536]", "vehicle_packages", 0, "32 rows of 48"], ["vehicle_packages+0x00", "Vehicle Weapon Map[32]", "vehicle_weapon_packages", 0, ""], ["vehicle_weapon_packages+0x00", "u32[32][68]", "weapon_package_hashes", 0, ""], ["vehicle_weapon_packages+0x2200", "u32[32][48]", "vehicle_package_hashes", 0, ""], ["vehicle_weapon_packages+0x3A00", "Vehicle Weapon Hash Map[32]", "vehicle_weapon_package_hashes", 0, ""]]}
+]}
+]}

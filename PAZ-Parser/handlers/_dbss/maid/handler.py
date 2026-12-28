@@ -53,6 +53,11 @@ def _form_action_indexes(forms: list[dict]) -> str:
     return ", ".join(e(form["action_index"]) for form in forms) or _EMPTY
 
 
+def _chief_cell(value: int | None) -> str:
+    """A head maid flag, or a dash on a client whose rows do not have it."""
+    return _EMPTY if value is None else flag_cell(bool(value))
+
+
 class MaidHandler(PreviewHandler):
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
@@ -115,7 +120,7 @@ class MaidHandler(PreviewHandler):
                 *(e(r[field]) for field, _ in _SKILL_FIELDS),
                 _form_action_indexes(r["forms"]),
                 _form_icons(r["forms"]),
-                *(flag_cell(r[field] != 0) for field in CHIEF_FIELDS),
+                *(_chief_cell(r[field]) for field in CHIEF_FIELDS),
             ]
             for r in records[start : start + page_size]
         ]

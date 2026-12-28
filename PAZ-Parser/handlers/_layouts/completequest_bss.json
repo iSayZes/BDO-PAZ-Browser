@@ -1,0 +1,10 @@
+{"clients": [[972, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; `19,267` on client 3464, the count of `allquestlist.bss`"], ["+0x08", "Complete Quest Row[count]", "rows", 0, "See Complete Quest Row"], ["rows+0x00", "String Table", "string_table", 0, "The PABR string table of `exploration.bss`, here with no strings"], ["string_table+0x00", "u32", "rows_end", 0, "`8 + count * 10`, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Complete Quest Row", "size": [false, 10, null], "fields": [["+0x00", "u32", "npc_id", 0, "Character key (`characterstatic.dbss`) of the NPC who takes the quest; `0` when the quest names none"], ["+0x04", "u16", "quest_chain_id", 0, "LOC type 18 `str_id1`"], ["+0x06", "u16", "quest_id", 0, "LOC type 18 `str_id2`"], ["+0x08", "u16", "dialog_index", 0, "The NPC's dialog: `dialog_index << 16 \\| npc_id` is a `detail_dialog.dbss` and `base_dialog.dbss` key. `0` (the Black Spirit) or `1` when `npc_id` is `0`, except one row with `12`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Complete Quest Row", "size": [false, 8, null], "fields": [["+0x00", "u16", "npc_id", 0, ""], ["+0x02", "u16", "quest_chain_id", 0, ""], ["+0x04", "u16", "quest_id", 0, ""], ["+0x06", "u16", "dialog_index", 0, ""]]}
+]}
+]}

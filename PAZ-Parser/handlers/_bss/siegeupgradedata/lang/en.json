@@ -3,11 +3,20 @@
     "target": "Upgrade Target",
     "type": "Upgrade Type",
     "step": "Step",
-    "upgradeRate": "Success Rate",
+    "upgradeRate": "Stat Increase",
     "resources": "Resources",
     "time": "Time"
   },
   "meta": {
     "count": "{steps} upgrade steps, {slots} reward slots"
+  },
+  "targets": {
+    "0": "Player",
+    "1": "Elephant",
+    "2": "Cannon"
+  },
+  "types": {
+    "0": "Attack",
+    "1": "Defense"
   }
 }

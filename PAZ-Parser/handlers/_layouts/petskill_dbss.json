@@ -1,0 +1,16 @@
+{"clients": [[1261, 1], [1346, 2], [1881, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; 49 on client 3473"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [true, 2, null], "fields": [["+0x00", "u16", "key_prefix", 0, "Equals `pet_skill_id`"], ["+0x02", "Payload", "payload", 0, "`data_size` bytes; the offset row points at this field"]]},
+{"name": "Payload", "size": [true, 19, "petskilloffset.dbss"], "fields": [["+0x00", "u16", "pet_skill_id", 0, "Equals the key prefix and the offset-table key"], ["+0x02", "u8", "skill_type", 0, "1 to 11 on client 3473, see Skill Types"], ["+0x03", "i32", "first_level", 0, "Level of the first entry, `1` on every record"], ["+0x07", "u32", "level_count_dup", 0, "Number of entries as the client counts them, `10` on every record"], ["+0x0B", "u32", "level_count", 0, "`10` on every record"], ["+0x0F", "Level Entry[level_count = level_count_dup]", "levels", 0, "Level 1 first"], ["levels+0x00", "u32", "unknown_list_count", 0, "`0` or `1`"], ["levels+0x04", "u8[unknown_list_count]", "unknown_list", 0, "`9` or `10` when present"]]},
+{"name": "Level Entry", "size": [false, 17, null], "fields": [["+0x00", "i32", "level_dup", 0, "Equals `level`; the key of the 2016 `_skillList` map"], ["+0x04", "u8", "skill_type", 0, "Equals the payload's `skill_type`"], ["+0x05", "i32", "level", 0, "1 to 10"], ["+0x09", "i32", "param_0", 0, "The sheet's `Param0` (Notes); 2,000 to 500,000 on client 3473"], ["+0x0D", "i32", "param_1", 0, "The sheet's `Param1`; 0 to 300,000 on client 3473, 0 on 200 of the 490 entries"]]},
+{"name": "`petskilloffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `petskill.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "pet_skill_id", 0, "Matches `pet_skill_id` in the main record"], ["+0x02", "u32", "data_offset", 0, "Absolute byte offset in `petskill.dbss` to the payload, after the key prefix"], ["+0x06", "u32", "data_size", 0, "189 or 190 bytes on client 3473"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Payload", "size": [true, 15, "petskilloffset.dbss"], "fields": [["+0x00", "u16", "pet_skill_id", 0, "Equals the key prefix and the offset-table key"], ["+0x02", "u8", "skill_type", 0, ""], ["+0x03", "i32", "first_level", 0, "Always `1`"], ["+0x07", "u32", "level_count_dup", 0, "Always `10`"], ["+0x0B", "u32", "level_count", 0, "`10` on every record"], ["+0x0F", "Level Entry[level_count = level_count_dup]", "levels", 0, "Level 1 first"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, ""], ["+0x04", "Payload[count]", "records", 0, ""]]}
+]}
+]}

@@ -1,0 +1,8 @@
+{"clients": [[1102, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "Class Row[..table_start]", "rows", 0, "No row count: row `n` is class type `n`; 97 rows on client 3482, 82 on client 1784"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["EOF-0x08", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["EOF-0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Class Row", "size": [false, 80, null], "fields": [["+0x00", "Slot[20]", "slots", 0, "Quick slots 0 to 19 in order; see Slot"]]},
+{"name": "Slot", "size": [false, 4, null], "fields": [["+0x00", "u16", "skill_no", 0, "Skill number, LOC type `10`, `0` in an empty slot"], ["+0x02", "u16", "skill_level", 0, "Skill level, `1` in every filled slot, `0` in an empty one"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

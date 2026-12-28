@@ -1,0 +1,8 @@
+{"clients": [[1659, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records"], ["+0x04", "Record[count]", "records", 0, "See Record; not sorted by key"]]},
+{"name": "Record", "size": [true, 40, null], "fields": [["+0x00", "u16", "key", 0, "Unique; `0` to `9876`"], ["+0x02", "i32", "min_x", 0, "Sector box, lower corner; one sector is 12,800 world units (128 m), see Notes"], ["+0x06", "i32", "min_y", 0, "Height"], ["+0x0A", "i32", "min_z", 0, ""], ["+0x0E", "i32", "max_x", 0, "Sector box, upper corner; never below the matching `min_*`"], ["+0x12", "i32", "max_y", 0, ""], ["+0x16", "i32", "max_z", 0, ""], ["+0x1A", "i32", "field_grid_sector_count", 0, "`1`, `2` or `3`; see Field Names"], ["+0x1E", "str8", "name", 0, "ASCII, not null-terminated"], ["name+0x00", "u16", "field_no", 0, "Key of the field the instance runs in: `1` (the world) or the record's own key on the `A1_` fields; see Field Names"]]},
+{"name": "`instancefieldoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the main file's `count`"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "key", 0, "Record key"], ["+0x02", "u32", "offset", 0, "`instancefield.dbss` offset of the record with this key"], ["+0x06", "u32", "size", 0, "Byte size of that record, 40 plus the length of `name`"]]}
+]}
+]}

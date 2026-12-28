@@ -1984,6 +1984,17 @@ fewer than all shared records.
 | name, condition, has_button, unknown_298 | `unknown_287` | `EdanName`, `ConditionEdan`, `isEdanability`, `EdanWaypointkey`   | Slot does not exist |
 | is_yar                                   | `yar`         | `IsYarr`                                                           | 1,555 |
 
+The five item group keys match these columns on client 1784, counted over the
+records where the file or the sheet has a value:
+
+| Field                 | Column                                      | Matching   |
+| --------------------- | ------------------------------------------- | ---------- |
+| shop_buy_group        | `ItemMainGroupKeyForBuyingFromNpc`          | 559 of 561 |
+| shop_sell_group       | `ItemMainGroupKeyForSellingToNpc`           | 437 of 442 |
+| guild_shop_buy_group  | `ItemMainGroupKeyForBuyingFromGuildShopNpc` | 35 of 35   |
+| guild_shop_sell_group | `ItemMainGroupKeyForSellingToGuildShopNpc`  | 33 of 33   |
+| trade_group           | `ItemMainGroupKeyForTrading`                | 121 of 121 |
+
 The `TerritoryTrade` and `ItemMarket` columns are empty on every row, so
 `unknown_18e` and `unknown_1aa` rest on read order alone: the server reads
 TerritoryTrade, TerritorySupply and ItemMarket in that order, the same order

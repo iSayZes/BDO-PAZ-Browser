@@ -509,7 +509,7 @@ Every client the doc check read, and the layout its files fit.
 ## Companion Files
 
 None. `itemtradegroupfromnpcoffset.dbss` is the offset file of this table;
-the PAZ Browser reads both with the Layout 1 groups and the
+the PAZ Browser reads the two files with the Layout 1 groups and the
 `itemtradegrouptonpc.dbss` columns, so client 3473 shows an empty table and
 client 1784 its 451 item entries.
 
@@ -615,10 +615,10 @@ members up to `trade_group_type` `unknown_condition_00`, `is_sell_to_npc`
 
 ## Field Names
 
-The version 1784 server code reads this file and `itemtradegrouptonpc.dbss` into
-the same `ItemTradeGroupStaticStatus` rows with the same row reader; the member
-list, the 2016 names and the sheet columns are in the
-[`itemtradegrouptonpc.dbss` Field
+The decompiled version 1784 server code reads this file and
+`itemtradegrouptonpc.dbss` into the same `ItemTradeGroupStaticStatus` rows with
+the same row reader; the member list, the 2016 names and the sheet columns are
+in the [`itemtradegrouptonpc.dbss` Field
 Names](itemtradegrouptonpc_dbss.md#field-names). Its sheet loader fills them for
 this file from `BuyingFromNpc_Table`, the only sheet it reads
 `BuyableStockAmountPerTick`, `IntimacyVariation`, `TerritoryTrade_No` and

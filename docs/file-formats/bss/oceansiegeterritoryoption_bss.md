@@ -651,7 +651,8 @@ row (`100000000`, `9999`, FLT_MAX, `1000000`), field for field.
 
 - Client 3251 uses Layout 1: one territory key and no second or console
   key (192 bytes); every other value is the one client 3482 has. Client
-  3474 adds the second and console keys. The file is not in the archives
+  3342 adds the second and console keys, which are empty in the preview of
+  an older client. The file is not in the archives
   of client 1784.
 - `unknown_78`, `unknown_7c` and `unknown_80` read as a BDO world position
   (y the height): `(13534, -7676, 94091)`, near the first revive position

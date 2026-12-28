@@ -1,0 +1,8 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records (= 24)"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [true, 13, null], "fields": [["+0x00", "u16", "personality_type", 0, "`major × 100 + variant`; range 101 to 1202"], ["+0x02", "u32", "trigger_count", 0, "Number of `trigger_order` values"], ["+0x06", "u32", "unknown_06", 0, "Always 0"], ["+0x0A", "u16[trigger_count]", "trigger_order", 0, "0-indexed star slots, in lighting order"], ["trigger_order+0x00", "u8", "zodiac_id", 0, "Which zodiac sign (1 to 12)"], ["trigger_order+0x01", "u16", "personality_type_dup", 0, "Duplicate of `personality_type` at `+0x00`"]]},
+{"name": "`zodiacsignorderoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows (= 24)"], ["+0x04", "Offset Record[count]", "rows", 0, "See Offset Record"]]},
+{"name": "Offset Record", "size": [false, 10, null], "fields": [["+0x00", "u16", "personality_type", 0, "Matches `personality_type` in the main record"], ["+0x02", "u32", "data_offset", 0, "Byte offset into `zodiacsignorder.dbss`; 2 bytes past record start"], ["+0x06", "u16", "data_size", 0, "Size of record data (excluding leading `personality_type` u16)"], ["+0x08", "u16", "unknown_08", 0, "Always 0"]]}
+]}
+]}

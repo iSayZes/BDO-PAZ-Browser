@@ -1,0 +1,7 @@
+{"clients": [[1239, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `0` in every file"]]},
+{"name": "`shadowarenatutorialflow.dbss`", "size": null, "fields": [["+0x00", "List Count[..end]", "list_counts", 0, "See List Count"]]},
+{"name": "List Count", "size": [false, 4, null], "fields": [["+0x00", "u32", "count", 0, "`0` in every file"]]}
+]}
+]}

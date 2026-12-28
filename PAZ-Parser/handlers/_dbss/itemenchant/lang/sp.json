@@ -7,6 +7,7 @@
     "maxLevel": "Nivel máx.",
     "enchantKey": "Clave de refuerzo",
     "enhancementType": "Tipo de refuerzo",
+    "enchantDifficulty": "Dificultad de refuerzo",
     "slot": "Casilla",
     "weaponType": "Tipo de arma",
     "crystalGroup": "Grupo",
@@ -21,6 +22,7 @@
     "timeLimit": "Límite de tiempo",
     "buyPrice": "Precio de compra",
     "sellPrice": "Precio de venta",
+    "repairPrice": "Precio de reparación",
     "marketable": "Vendible en el mercado",
     "familyInventory": "Inventario (familia)",
     "trade": "Comercio",
@@ -30,6 +32,7 @@
     "contentsEvent": "Evento de uso",
     "eventParam1": "Parámetro de evento 1",
     "eventParam2": "Parámetro de evento 2",
+    "opensWindow": "Abre ventana",
     "buffs": "Bonificadores",
     "lightstoneSets": "Combinaciones de piedras de luz"
   },

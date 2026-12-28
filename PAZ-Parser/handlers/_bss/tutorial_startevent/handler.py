@@ -47,10 +47,10 @@ def _highlight_text(names: dict[int, str], highlight: dict) -> str:
 
 
 def _selected_text(names: dict[int, str], record: dict) -> str:
-    """`Panel_Window_PetList_All: Static_FeedingBg, Button_FeedOne`, or '' with no panel."""
-    panel = ui_name(names, record["selected_panel_hash"])
-    if not panel:
+    """`Panel_Window_PetList_All: Static_FeedingBg, Button_FeedOne`, or '' with no panel (every row of Layout 1)."""
+    if not record["selected_panel_hash"]:
         return ""
+    panel = ui_name(names, record["selected_panel_hash"])
     controls = [
         _control_text(names, control["child_control_hash"], control["child_control_index"])
         for control in record["selected_controls"]

@@ -3,11 +3,20 @@
     "target": "업그레이드 대상",
     "type": "업그레이드 타입",
     "step": "단계",
-    "upgradeRate": "성공 확률",
+    "upgradeRate": "능력치 증가",
     "resources": "자원",
     "time": "시간"
   },
   "meta": {
     "count": "업그레이드 단계 {steps}개, 보상 칸 {slots}개"
+  },
+  "targets": {
+    "0": "플레이어",
+    "1": "코끼리",
+    "2": "대포"
+  },
+  "types": {
+    "0": "공격",
+    "1": "방어"
   }
 }

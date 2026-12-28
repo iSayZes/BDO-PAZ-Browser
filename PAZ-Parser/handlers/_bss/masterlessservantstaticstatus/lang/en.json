@@ -1,7 +1,9 @@
 {
   "columns": {
     "characterId": "Character ID",
-    "name": "Name"
+    "name": "Name",
+    "actionIndex": "Action Index",
+    "probability": "Probability"
   },
   "meta": {
     "count": "{count} rows"

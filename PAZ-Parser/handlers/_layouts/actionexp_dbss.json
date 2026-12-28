@@ -1,0 +1,15 @@
+{"clients": [[1346, 1], [2171, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Class Block[..end]", "blocks", 0, "One block per class type, from class type 0 up; see Class Block"]]},
+{"name": "Class Block", "size": [true, 4, null], "fields": [["+0x00", "u32", "level_count", 0, "Rows in this block; `180` or `0` on client 3473"], ["+0x04", "Level Entry[level_count]", "entries", 0, "See Level Entry"]]},
+{"name": "Level Entry", "size": [false, 89, null], "fields": [["+0x00", "u32", "key_prefix", 0, "Equals `level` of the row after it"], ["+0x04", "Level Row", "row", 0, "See Level Row; the offset file points here"]]},
+{"name": "Level Row", "size": [false, 85, null], "fields": [["+0x00", "u8", "class_type", 0, "Class type, the number `getClassType()` returns; equals the block index"], ["+0x01", "u32", "level", 0, "`1` to `level_count`, ascending inside a block"], ["+0x05", "bytes[80]", "unknown_05", 0, "Every byte `0` on client 3473; see Open Questions"]]},
+{"name": "`actionexpoffset.dbss`", "size": null, "fields": [["+0x00", "Offset Block[..end]", "blocks", 0, "Blocks repeated until the end of the file"]]},
+{"name": "Offset Block", "size": [true, 4, null], "fields": [["+0x00", "u32", "level_count", 0, "Equals the main file block's `level_count`"], ["+0x04", "Offset Row[level_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "level", 0, "Level of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute byte offset of the Level Row in `actionexp.dbss`, just past its `key_prefix`"], ["+0x08", "u32", "data_size", 0, "Always the Level Row size, `85` on client 3473"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Level Entry", "size": [false, 81, null], "fields": [["+0x00", "u32", "key_prefix", 0, "Equals `level` of the row after it"], ["+0x04", "Level Row", "row", 0, "See Level Row; the offset file points here"]]},
+{"name": "Level Row", "size": [false, 77, null], "fields": [["+0x00", "u8", "class_type", 0, "Equals the block index"], ["+0x01", "u32", "level", 0, "`1` to `130`"], ["+0x05", "i64", "quest_exp", 0, "`0` on every row (client 1784)"], ["+0x0D", "i64", "collect_exp", 0, "`0` on every row (client 1784)"], ["+0x15", "i64", "manufacture_exp", 0, "`0` on every row (client 1784)"], ["+0x1D", "i64", "alchemy_exp", 0, "`0` on every row (client 1784)"], ["+0x25", "i64", "fishing_exp", 0, "`0` on every row (client 1784)"], ["+0x2D", "i64", "horse_taming_exp", 0, "`0` on every row (client 1784)"], ["+0x35", "i64", "study_exp", 0, "`0` on every row (client 1784)"], ["+0x3D", "i64", "trade_exp", 0, "`0` on every row (client 1784)"], ["+0x45", "i64", "farming_exp", 0, "`0` on every row (client 1784)"]]}
+]}
+]}

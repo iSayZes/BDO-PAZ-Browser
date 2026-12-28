@@ -1,0 +1,12 @@
+{"clients": [[2545, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "team_point_count", 0, "Number of team points"], ["+0x08", "Team Point[team_point_count]", "team_points", 0, "See Team Point"], ["team_points+0x00", "u32", "sanctum_point_count", 0, "Number of sanctum points"], ["team_points+0x04", "Sanctum Point[sanctum_point_count]", "sanctum_points", 0, "See Sanctum Point"], ["sanctum_points+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `sanctum_points` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Team Point", "size": [true, 9, null], "fields": [["+0x00", "u8", "respawn_position_type", 0, "`1` to `6` on client 3474; see Revive Point Types"], ["+0x01", "u32", "position_count", 0, "Number of positions, `1` or `3`"], ["+0x05", "Position[position_count]", "positions", 0, "See Position"], ["positions+0x00", "f32", "unknown_positions_00", 0, "`500` on every team point"]]},
+{"name": "Sanctum Point", "size": [true, 12, null], "fields": [["+0x00", "u32", "fierce_battle_key", 0, "Sanctum key of the monster table"], ["+0x04", "u32", "position_count", 0, "Number of positions, `2` on client 3474"], ["+0x08", "Position[position_count]", "positions", 0, "See Position"], ["positions+0x00", "f32", "unknown_positions_00", 0, "`500`, `400` on sanctums `12` and `14` (client 3474)"]]},
+{"name": "Position", "size": [false, 12, null], "fields": [["+0x00", "f32", "x", 0, "World x"], ["+0x04", "f32", "y", 0, "Height"], ["+0x08", "f32", "z", 0, "World z"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Sanctum Point", "size": [true, 10, null], "fields": [["+0x00", "u16", "fierce_battle_key", 0, ""], ["+0x02", "u32", "position_count", 0, ""], ["+0x06", "Position[position_count]", "positions", 0, ""], ["positions+0x00", "f32", "unknown_positions_00", 0, ""]]}
+]}
+]}

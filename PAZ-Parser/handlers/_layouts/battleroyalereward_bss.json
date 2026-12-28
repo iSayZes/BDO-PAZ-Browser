@@ -1,0 +1,7 @@
+{"clients": [[1016, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `20` on clients 1016 and 1026, `40` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "ranking", 0, "`Ranking`: `1` to `40`, unique"], ["+0x04", "u32", "normal_reward_item_key", 0, "`Normal_Reward`: `720255` (Resplendent Black Rock) for rank `1`"], ["+0x08", "u32", "boost_reward_item_key", 0, "`Boost_Reward`: `720260` (Kamasylve Chest) for rank `1`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

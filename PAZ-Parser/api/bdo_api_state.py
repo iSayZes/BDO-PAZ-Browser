@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import threading
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -15,6 +15,8 @@ from bdo_preview import PreviewHandler
 from paz.bdo_cache import MetaStamp
 from paz.bdo_thumbnail_cache import ThumbnailCache
 from paz.na_copy import find_or_na_copy, shown_name
+from paz.writer.originals import OriginalFiles
+from table_edit.session import EditSession
 from table_sort import TableSort
 
 from updates.releases import Release
@@ -131,6 +133,12 @@ class ApiState:
         self._map_pins.subscribe(self._push_map_pins)
         # The cards marked learned in the Knowledge view (`KnowledgeMixin`).
         self._knowledge_progress = KnowledgeProgress(knowledge_progress_file)
+        # The writer (`WriterMixin`): files edited in the loaded client by path,
+        # their originals, and the Edit tab's drafts (`EditMixin`).
+        self._edit_lock = threading.RLock()
+        self._edit_session: EditSession | None = None
+        self._edited: dict[str, str] = {}
+        self._originals: OriginalFiles | None = None
 
     def _wait_for_folder_text(self) -> None:
         """Block until the loaded folder's LOC and lookup indexes are in.
@@ -206,6 +214,23 @@ class ApiState:
         def stream_url(self, internal_path: str) -> str: ...
 
         def _visible_entries(self) -> list[PazEntry]: ...
+
+        def _selected_entries(self, paths: list[str]) -> list[PazEntry]: ...
+
+        def _load_folder_entries(
+            self, paz_root: Path, parse: Callable[[Path], list[PazEntry]], *, read_loc: bool, keep_indexes: bool = False
+        ) -> tuple[dict, bytes | None]: ...
+
+        def _load_folder_text(
+            self, msg: dict, loc_raw: bytes | None, *, load_loc: bool, load_indexes: bool, cache_records: bool
+        ) -> None: ...
+
+        def _loc_file_name(self) -> str | None: ...
+
+        def _read_loc(self, language: str) -> bytes | None: ...
+
+        # Implemented on EditMixin; the preview shows the Edit tab by it.
+        def _can_edit(self, path: str) -> bool: ...
 
         # Implemented on WorldMapMixin; the cache code stops the map before deleting it.
         def _stop_map_build(self) -> None: ...

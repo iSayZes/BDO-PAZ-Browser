@@ -1,0 +1,10 @@
+{"clients": [[1933, 1], [3537, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of weather presets"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; row `n` is `weatherPresetIndex` `n`"], ["rows+0x00", "u32", "unknown_region_count", 0, "Number of region keys; `29` on client 3537"], ["rows+0x04", "u16[unknown_region_count]", "unknown_region_keys", 0, "`regioninfo.bss` region keys; see Region Keys"], ["unknown_region_keys+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `unknown_region_keys` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "weather_index", 0, "`0` to `31`, a different value on each row (client 3482)"], ["+0x04", "u32", "weather_name_ref", 1, "String table index of the preset's GAME sheet name key"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; one per row on client 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 GAME sheet keys in row order; see Presets"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of weather presets"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; row `n` is `weatherPresetIndex` `n`"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]}
+]}

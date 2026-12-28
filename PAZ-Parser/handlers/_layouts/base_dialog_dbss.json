@@ -1,0 +1,16 @@
+{"clients": [[1230, 1], [1504, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; matches the offset file"], ["+0x04", "Base Record[count]", "records", 0, "Back to back; the first starts at `4`"]]},
+{"name": "Base Record", "size": [true, 25, null], "fields": [["+0x00", "u32", "character_id", 0, "Same as in the index row"], ["+0x04", "u32", "dialog_index", 0, "Same as in the index row"], ["+0x08", "str16", "name_kr", 0, "Korean display name, e.g. `마티나 핀토`, `순례자` (pilgrim)"], ["name_kr+0x00", "u32", "line_count", 0, "`0` on 55,850 of 59,776 records, up to `10`"], ["name_kr+0x04", "str16[line_count]", "lines", 0, "Short Korean lines"], ["lines+0x00", "u32", "text_no", 0, "Row of the record's texts in the client's split translation file `Head_LanguageData_*.dbss` (LOC type 38), `0` = no row. Always `0`"], ["lines+0x04", "u8", "is_chatting_text", 0, "`IsChattingText` of the `Dialog_Table` sheet. Always `0`. See Open Questions"]]},
+{"name": "`base_dialogoffset.dbss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "count", 0, "Number of index rows"], ["+0x08", "Index Row[count]", "rows", 0, "See Index Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "rows_end", 0, "End offset of the rows (`8 + 16 * count`)"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Index Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "character_id", 0, "Character ID, a `characterstatic.dbss` key"], ["+0x04", "u32", "dialog_index", 0, "The dialog of that character"], ["+0x08", "u32", "offset", 0, "Byte offset of the record in `base_dialog.dbss`"], ["+0x0C", "u32", "size", 0, "Record size in bytes"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Base Record", "size": [true, 21, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "str16", "name_kr", 0, ""], ["name_kr+0x00", "u32", "line_count", 0, ""], ["name_kr+0x04", "str16[line_count]", "lines", 0, ""], ["lines+0x00", "u32", "text_no", 0, ""], ["lines+0x04", "u8", "is_chatting_text", 0, ""]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "u32", "offset", 0, ""], ["+0x08", "u32", "size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Base Record", "size": [true, 20, null], "fields": [["+0x00", "u32", "key", 0, ""], ["+0x04", "str16", "name_kr", 0, ""], ["name_kr+0x00", "u32", "line_count", 0, ""], ["name_kr+0x04", "str16[line_count]", "lines", 0, ""], ["lines+0x00", "u32", "text_no", 0, ""]]}
+]}
+]}

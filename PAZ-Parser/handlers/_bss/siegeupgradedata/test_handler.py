@@ -88,6 +88,7 @@ def test_the_handler_shows_steps_then_slots(layout: int) -> None:
     assert [record["step"] for record in records[:UPGRADE_STEPS]] == [1, 2, 3]
     assert len({frozenset(record) for record in records if record["step"] is None}) <= 1
     html = handler.render_records_page(records, 0, len(records))
+    assert "Cannon" in html and "Defense" in html
     assert html.count("<tr") == UPGRADE_STEPS + _SLOTS[layout] + 1
 
 

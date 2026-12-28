@@ -1,7 +1,7 @@
 """Layouts of the server option tables that fit the PABR value tables.
 
 Each file's doc is `docs/file-formats/bss/<stem>_bss.md`. The field names follow
-the sheets of a private server's `DataSheets.bexcel` on client 1784
+the sheets of the version 1784 server datasheets
 (`WorldMarketVariedPrice`, `WorldMarketVariedTradeCount`,
 `DynamicBSSOption_Table`, `LightUserBonus_Table`, `FamilyPointStat`,
 `Water_Table` and `Underground_Table`), and the 2016
@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from _common.client_versions import ClientRange
-from .layout import Framing, RowCount, ValueField, ValueTable
+from .layout import Framing, RowCount, ValueField, ValueTable, without_fields
 from .names import rgb_text
 from .server_names import light_user_reward_text
 
@@ -60,19 +60,65 @@ def _bitmap_drop_table(file_name: str) -> ValueTable:
     )
 
 
-SERVER_TABLES: tuple[ValueTable, ...] = (
-    ValueTable(
-        "variedprice.bss",
-        (
-            ValueField("start_range_price", "Q", "startRangePrice"),
-            ValueField("end_range_price", "Q", "endRangePrice"),
-            ValueField("unit_price", "Q", "unitPrice"),
-            ValueField("pass_bidding_count", "Q", "passBiddingCount"),
-            ValueField("world_market_price_point", "Q", "worldMarketPricePoint"),
-        ),
-        RowCount.COUNTED,
-        count_key="priceRanges",
+_VARIED_PRICE = ValueTable(
+    "variedprice.bss",
+    (
+        ValueField("start_range_price", "Q", "startRangePrice"),
+        ValueField("end_range_price", "Q", "endRangePrice"),
+        ValueField("unit_price", "Q", "unitPrice"),
+        ValueField("pass_bidding_count", "Q", "passBiddingCount"),
+        ValueField("world_market_price_point", "Q", "worldMarketPricePoint"),
     ),
+    RowCount.COUNTED,
+    count_key="priceRanges",
+    clients=(ClientRange(1127),),
+)
+_VARIED_PRICE = replace(
+    _VARIED_PRICE,
+    older_layouts=(
+        replace(
+            _VARIED_PRICE,
+            fields=without_fields(_VARIED_PRICE.fields, "world_market_price_point"),
+            clients=(ClientRange(1064, 1122),),
+        ),
+    ),
+)
+
+_LIGHT_USER_KEY = ValueField("key", "H", "key")
+_LIGHT_USER_REWARD_FIELDS = (
+    ValueField(
+        "rewards",
+        _LIGHT_USER_REWARD,
+        "rewards",
+        fixed_count=LIGHT_USER_REWARD_SLOTS,
+        list_display=light_user_reward_text,
+    ),
+    ValueField("valid_reward_count", "I", "validRewardCount"),
+)
+_LIGHT_USER_BONUS = ValueTable(
+    "lightuserbonus.bss",
+    (_LIGHT_USER_KEY, *_LIGHT_USER_REWARD_FIELDS),
+    RowCount.COUNTED,
+    clients=(ClientRange(805),),
+)
+# Layout 2 is the same rows without the PABR magic, string table and trailer.
+# Layout 1 also has a u16 after the key.
+_LIGHT_USER_BONUS = replace(
+    _LIGHT_USER_BONUS,
+    older_layouts=(
+        replace(_LIGHT_USER_BONUS, framing=Framing.BARE, clients=(ClientRange(526, 794),)),
+        replace(
+            _LIGHT_USER_BONUS,
+            fields=(_LIGHT_USER_KEY, ValueField("unknown_after_key", "H"), *_LIGHT_USER_REWARD_FIELDS),
+            framing=Framing.BARE,
+            clients=(ClientRange(435, 521),),
+        ),
+    ),
+)
+
+
+SERVER_TABLES: tuple[ValueTable, ...] = (
+    _VARIED_PRICE,
     ValueTable(
         "variedtradecount.bss",
         (
@@ -91,21 +137,7 @@ SERVER_TABLES: tuple[ValueTable, ...] = (
         count_key="staticStatusTypes",
         index_column="index",
     ),
-    ValueTable(
-        "lightuserbonus.bss",
-        (
-            ValueField("key", "H", "key"),
-            ValueField(
-                "rewards",
-                _LIGHT_USER_REWARD,
-                "rewards",
-                fixed_count=LIGHT_USER_REWARD_SLOTS,
-                list_display=light_user_reward_text,
-            ),
-            ValueField("valid_reward_count", "I", "validRewardCount"),
-        ),
-        RowCount.COUNTED,
-    ),
+    _LIGHT_USER_BONUS,
     ValueTable(
         "familypointstat.bss",
         (

@@ -1,0 +1,11 @@
+{"clients": [[1280, 1], [2134, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 22, null], "fields": [["+0x00", "u32", "position_index", 0, "Row key; `1` to `48` on client 3474, in that order"], ["+0x04", "f32", "x", 0, "World position"], ["+0x08", "f32", "y", 0, "Height"], ["+0x0C", "f32", "z", 0, ""], ["+0x10", "f32", "spawn_distance", 0, "How far from the point the boss spawns; `5000` on every row of clients 1784 and 3474"], ["+0x14", "u16", "unknown_14", 0, "`1` on every row of client 3474; not in client 1784"]]},
+{"name": "`personalmonsterpositionoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `personalmonsterposition.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "position_index", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row in `personalmonsterposition.dbss`, at its `position_index`"], ["+0x08", "u32", "data_size", 0, "The whole row: `22` on client 3474, `20` on client 1784"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 20, null], "fields": [["+0x00", "u32", "position_index", 0, ""], ["+0x04", "f32", "x", 0, ""], ["+0x08", "f32", "y", 0, ""], ["+0x0C", "f32", "z", 0, ""], ["+0x10", "f32", "spawn_distance", 0, ""]]}
+]}
+]}

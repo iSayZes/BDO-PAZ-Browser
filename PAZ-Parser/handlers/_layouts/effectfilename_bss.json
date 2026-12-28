@@ -1,0 +1,31 @@
+{"clients": [[485, 1], [531, 2], [805, 3], [1069, 4], [1462, 5], [1481, 6]], "layouts": [
+{"number": 6, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`; no row count follows"], ["+0x04", "Attack Table[10]", "attack_tables", 0, "See Attack Table; table N is the `AttackEffect_Table_N` sheet"], ["+0x61A84", "Special Table[10]", "special_attack_tables", 0, "See Special Table; table N is the `Special_AttackEffect_Table_N` sheet"], ["+0x24AEA4", "Ground Row[30]", "ground_rows", 0, "See Ground Row; row N is ground type N"], ["+0x24B0FC", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, `0x24B0FC`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Attack Table", "size": [false, 40000, null], "fields": [["+0x00", "Weapon Row[100]", "weapon_rows", 0, "Row N is weapon type N, see Weapon Types"]]},
+{"name": "Special Table", "size": [false, 200400, null], "fields": [["+0x00", "Weapon Row[501]", "weapon_rows", 0, "Row N is the sheet's column N; only rows `0` to `2` are filled (client 3483)"]]},
+{"name": "Weapon Row", "size": [false, 400, null], "fields": [["+0x00", "u32[100]", "effect_refs", 1, "String table index of the effect list per armor type, see Armor Types; `0` to `50` are filled, `51` to `99` point at the empty string (client 3483)"]]},
+{"name": "Ground Row", "size": [false, 20, null], "fields": [["+0x00", "u32[5]", "effect_refs", 1, "String table index of the effect list per column, see Ground Columns"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `926` on client 3483"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 effect lists in first-use order, every one referenced, one empty string"]]}
+]},
+{"number": 5, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`; no row count follows"], ["+0x04", "Attack Table[10]", "attack_tables", 0, "See Attack Table"], ["+0x61A84", "Special Table[10]", "special_attack_tables", 0, "See Special Table"], ["+0xC3504", "Ground Row[30]", "ground_rows", 0, "See Ground Row"], ["+0xC375C", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, `0xC375C`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Special Table", "size": [false, 40000, null], "fields": [["+0x00", "Weapon Row[100]", "weapon_rows", 0, "Row N is the sheet's column N, rows `0` to `2` filled"]]}
+]},
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`; no row count follows"], ["+0x04", "Attack Table[10]", "attack_tables", 0, "See Attack Table"], ["+0x61A84", "Ground Row[30]", "ground_rows", 0, "See Ground Row"], ["+0x61CDC", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, `0x61CDC`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`; no row count follows"], ["+0x04", "Attack Table[1]", "attack_tables", 0, "One table, see Attack Table"], ["+0x9C44", "Ground Row[30]", "ground_rows", 0, "See Ground Row"], ["+0x9E9C", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, `0x9E9C`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "Attack Table[1]", "attack_tables", 0, "One table of inline texts; no PABR magic"], ["attack_tables+0x00", "Ground Row[30]", "ground_rows", 0, "See Ground Row; the file ends after the last row"]]},
+{"name": "Attack Table", "size": [true, 0, null], "fields": [["+0x00", "Weapon Row[100]", "weapon_rows", 0, "Row N is weapon type N, see Weapon Types"]]},
+{"name": "Weapon Row", "size": [true, 0, null], "fields": [["+0x00", "Effect Text[100]", "effects", 0, "One effect list per armor type"]]},
+{"name": "Ground Row", "size": [true, 0, null], "fields": [["+0x00", "Effect Text[5]", "effects", 0, "One effect list per column"]]},
+{"name": "Effect Text", "size": [true, 8, null], "fields": [["+0x00", "str8", "effect", 0, "The effect list; a count of `0` is empty"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Attack Table", "size": [true, 0, null], "fields": [["+0x00", "Weapon Row[35]", "weapon_rows", 0, "Row N is weapon type N, see Weapon Types"]]},
+{"name": "Weapon Row", "size": [true, 0, null], "fields": [["+0x00", "Effect Text[35]", "effects", 0, "One effect list per armor type"]]}
+]}
+]}

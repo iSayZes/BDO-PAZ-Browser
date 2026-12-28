@@ -37,11 +37,14 @@ def step_link(step: str) -> str:
 
 
 def steps_by_start_event(steps: Iterable[dict]) -> dict[int, list[str]]:
-    """Start event key -> the `step` texts of the `tutorial.bss` rows that list it, in step order."""
+    """Start event key -> the `step` texts of the `tutorial.bss` rows that list it, in step order.
+
+    A step of clients 1704 and 1710 has no list (None).
+    """
     found: dict[int, list[str]] = {}
     ordered = sorted(steps, key=lambda row: (row["tutorial_type"], row["tutorial_index"]))
     for row in ordered:
         step = step_text(row["tutorial_type"], row["tutorial_index"])
-        for key in row["start_event_keys"]:
+        for key in row["start_event_keys"] or ():
             found.setdefault(key, []).append(step)
     return found

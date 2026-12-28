@@ -1,0 +1,17 @@
+{"clients": [[1256, 1], [1280, 2], [3412, 3], [3561, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "group_count", 0, "`6` on client 3464, one group per boss"], ["+0x08", "Group[group_count]", "groups", 0, "Variable size; the last ends where the string table starts"], ["groups+0x00", "String Table", "string_table", 0, "Counted string table (`_common/pabr_strings.py`), UTF-16 image paths"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table"], ["string_table+0x04", "u32", "zero", 0, ""]]},
+{"name": "Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "`4` on every group"], ["+0x04", "Entry[entry_count]", "entries", 0, "See Entry"]]},
+{"name": "Entry", "size": [false, 25, null], "fields": [["+0x00", "u32", "boss_key", 0, "`boss_spawn.bss` key; the same on every entry of a group"], ["+0x04", "u8", "level", 0, "`0` to `3`, the second argument of `ToClient_bossSpawnOptionWrapper`"], ["+0x05", "u32", "skill_key", 0, "The summon skill, `skill_no << 16 \\| level`: 65308 to 65305 for Ferrid, level `1` on every entry"], ["+0x09", "u32", "reward_item_id", 0, "`getItemEnchantKey()`: the boss's Small, Medium, Large and Extra Large Reward"], ["+0x0D", "u32", "image", 1, "String index: `getImagePath()`, relative to `ui_texture/`"], ["+0x11", "u32", "spawn_character_id", 0, "The character the summon spawns. Equals `character_id` except on Khan and Gumiho & Duoksini"], ["+0x15", "u32", "character_id", 0, "The boss character, LOC type 6"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Image paths; `image` indexes this list"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Entry", "size": [false, 21, null], "fields": [["+0x00", "u32", "boss_key", 0, ""], ["+0x04", "u8", "level", 0, ""], ["+0x05", "u32", "skill_key", 0, ""], ["+0x09", "u32", "reward_item_id", 0, ""], ["+0x0D", "u32", "image", 0, ""], ["+0x11", "u16", "spawn_character_id", 0, ""], ["+0x13", "u16", "character_id", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Entry", "size": [false, 19, null], "fields": [["+0x00", "u32", "boss_key", 0, ""], ["+0x04", "u8", "level", 0, ""], ["+0x05", "u32", "skill_key", 0, ""], ["+0x09", "u32", "reward_item_id", 0, ""], ["+0x0D", "u32", "image", 0, ""], ["+0x11", "u16", "spawn_character_id", 0, "Key 4 holds 27198, 27197, 27196 and 27186, the Khan values of client 3473"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Entry", "size": [false, 17, null], "fields": [["+0x00", "u32", "boss_key", 0, ""], ["+0x04", "u8", "level", 0, ""], ["+0x05", "u32", "skill_key", 0, ""], ["+0x09", "u32", "reward_item_id", 0, ""], ["+0x0D", "u32", "image", 0, ""]]}
+]}
+]}

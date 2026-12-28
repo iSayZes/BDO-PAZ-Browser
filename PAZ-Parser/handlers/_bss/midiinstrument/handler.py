@@ -7,7 +7,7 @@ from pathlib import Path
 from _common.html import Column, e, flag_cell
 from _common.lang import load_handler_strings
 from _common.row_table import RowTableHandler
-from .parser import FILE_NAME, KEY_FIELD, parse_midiinstrument_records
+from .parser import FILE_NAME, INSTRUMENT_TYPE_FIELDS, KEY_FIELD, parse_midiinstrument_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
@@ -49,6 +49,9 @@ class MidiInstrumentBssHandler(RowTableHandler):
             Column(labels["isOpened"], sort_key="is_opened"),
             Column(labels["ingActions"], sort_key="ing_actions_text"),
             Column(labels["isProvided"], sort_key="is_provided"),
+            Column(labels["category"], "num", sort_key="instrument_category"),
+            Column(labels["mainType"], "num", sort_key="instrument_main_type"),
+            Column(labels["subType"], "num", sort_key="instrument_sub_type"),
         ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
@@ -77,4 +80,5 @@ class MidiInstrumentBssHandler(RowTableHandler):
             _optional_flag_cell(record["is_opened"]),
             e(record["ing_actions_text"] or _EMPTY),
             flag_cell(bool(record["is_provided"])),
+            *(_EMPTY if record[field] is None else e(record[field]) for field in INSTRUMENT_TYPE_FIELDS),
         ]

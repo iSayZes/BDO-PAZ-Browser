@@ -555,11 +555,11 @@ NationSiegeMiddleTower, `31042` NationGalleyShip, `31047` GaliotShip,
 The names follow the `VehicleTypeName_Table` sheet of the version 1784
 server datasheets, also in that server's `datasheet_actiondatatable.xlsm`:
 columns `CharacterKey` and `VehicleTypeName`, 120 rows. All 87 rows of the
-client 1784 file match a sheet row on both columns, and all 94 rows of the
+client 1784 file match a sheet row on both columns, and so do all 94 rows of the
 client 3482 file whose key the sheet has (the sheet has none of the other 18
 keys). The 33 sheet rows the client 1784 file leaves out are mostly the
-`Monster_T_*` and `MonsterRideAtoraxion*` rows. The `VehicleTypeName_Table`
-of the version 519 server emulator has the same columns and 4 rows (`31036`
+`Monster_T_*` and `MonsterRideAtoraxion*` rows. The `VehicleTypeName_Table` of
+the version 519 server emulator has the same columns and 4 rows (`31036`
 NationElephant to `31039` NationSiegeMiddleTower), all 4 in the client 3482
 file. The xlsm's `#VehicleTypeName` column (the servant kind, such as
 `Elephant`) and `#이름` column (the Korean name) are not compiled.

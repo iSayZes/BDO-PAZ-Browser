@@ -512,7 +512,7 @@ Every client the doc check read, and the layout its files fit.
 
 | File                               | Required | Role                                                                           |
 | ---------------------------------- | -------- | ------------------------------------------------------------------------------ |
-| `cashitemmarketsettingoffset.dbss` | Optional | `item_id -> data_offset` of every row; the parser reads the rows in file order without it |
+| `cashitemmarketsettingoffset.dbss` | Optional | `item_id -> data_offset` of every row; the parser reads the rows in file order without it, but Layout 1 has the item ID only here |
 | `languagedata_en.loc`              | Optional | Item names (LOC type 0)                                                        |
 
 Item icons come from the `ITEM_ICON` lookup index.

@@ -79,15 +79,24 @@
     return f.converted ? f : null;
   }
 
-  // Docs without a share sort below every other one.
+  // Sorted by known, docs without a share stay below the others in both directions, the ones not in the client last.
+  function knownRank(f) {
+    var found = PazClients.at(f);
+    if (found && found.state === "nofile") return 2;
+    return shownShare(f) ? 0 : 1;
+  }
   function knownKey(f) {
     var shown = shownShare(f);
-    return shown ? W.share(shown) : -1;
+    return shown ? W.share(shown) : 0;
   }
 
   function compare(a, b) {
     var x, y;
-    if (state.sort === "known") { x = knownKey(a); y = knownKey(b); }
+    if (state.sort === "known") {
+      var rank = knownRank(a) - knownRank(b);
+      if (rank) return rank;
+      x = knownKey(a); y = knownKey(b);
+    }
     else if (state.sort === "oq") { x = a.oq; y = b.oq; }
     else if (state.sort === "ig") { x = a.ig; y = b.ig; }
     else return state.dir * W.sortName(a).localeCompare(W.sortName(b));

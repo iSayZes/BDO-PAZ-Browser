@@ -5,7 +5,7 @@ import logging
 import subprocess
 import sys
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -27,6 +27,7 @@ from cli.coverage import run_coverage
 from cli.files import run_extract, run_list
 from cli.formats import run_formats, run_handler_version, run_handlers
 from cli.index import run_index
+from cli.mods import RESTORE_ALL, run_repack, run_restore, run_unpack
 from cli.records import run_records
 from cli.render import run_render
 from cli.update import run_check_app_update, run_update_app, update_handlers
@@ -41,9 +42,7 @@ _FORMAT_OPTIONS = ("json", "csv")
 
 
 def main() -> None:
-    parser = _build_parser()
-    args = parser.parse_args()
-    _check_options(parser, args)
+    args = parse_args()
     command = _command(args)
     is_gui = command is None and not args.update_handlers
     if is_gui and not claim_single_instance(is_restart=args.after_update):
@@ -69,6 +68,14 @@ def main() -> None:
         code = 0
     close_stdout_quietly()
     sys.exit(code)
+
+
+def parse_args(arguments: Sequence[str] | None = None) -> argparse.Namespace:
+    """The options of `arguments`, or of the command line; exits when they don't go together."""
+    parser = _build_parser()
+    args = parser.parse_args(arguments)
+    _check_options(parser, args)
+    return args
 
 
 def _load_handlers() -> None:
@@ -105,6 +112,12 @@ def _build_parser() -> argparse.ArgumentParser:
     commands = parser.add_mutually_exclusive_group()
     commands.add_argument("--file", metavar="PATTERN", help="File name or glob pattern to extract, e.g. title.dbss or *title*.dbss")
     commands.add_argument("--list", metavar="PATTERN", help="List matching file paths without extracting, e.g. title*.dbss")
+    commands.add_argument("--unpack", metavar="PATTERN", help="Unpack matching files to --dir, for editing and --repack")
+    commands.add_argument("--repack", metavar="FOLDER", help="Write what changed in an unpacked folder into the PAZ archives")
+    commands.add_argument(
+        "--restore", metavar="PATTERN",
+        help="Put the original of matching edited files back; 'all' restores the whole PAZ folder",
+    )
     commands.add_argument("--formats", action="store_true", help="Show supported file formats and exit")
     commands.add_argument("--handlers", action="store_true", help="List every registered handler key; needs no PAZ folder")
     commands.add_argument(
@@ -141,7 +154,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     parser.add_argument("--output", metavar="DIR", help="Output directory for --file (default: current working directory)")
-    parser.add_argument("--dir", metavar="DIR", help="--map-tiles / --map-image: output directory (required)")
+    parser.add_argument("--dir", metavar="DIR", help="--map-tiles / --map-image / --unpack: output directory (required)")
+    parser.add_argument("--dry-run", action="store_true", help="--repack / --restore: build and check the archives, write nothing")
+    parser.add_argument("--delete-missing", action="store_true", help="--repack: delete files that are gone from the folder")
+    parser.add_argument(
+        "--allow-live", action="store_true",
+        help="--repack / --restore: write to a live client too; playing on the live servers with edited files can get the account banned",
+    )
     parser.add_argument(
         "--zoom", metavar="N", type=_map_zoom,
         help=f"--map-tiles / --map-image: zoom level {MIN_ZOOM} to {MAX_ZOOM}, {MAX_ZOOM} is the radar images' full size",
@@ -188,6 +207,12 @@ def _command(args: argparse.Namespace) -> Callable[[argparse.Namespace], int] | 
         return run_extract
     if args.list:
         return run_list
+    if args.unpack:
+        return run_unpack
+    if args.repack:
+        return run_repack
+    if args.restore:
+        return run_restore
     if args.formats:
         return run_formats
     if args.handlers:
@@ -238,11 +263,19 @@ def _check_options(parser: argparse.ArgumentParser, args: argparse.Namespace) ->
     if args.output and not args.file:
         parser.error("--output needs --file")
     is_map = args.map_tiles or args.map_image
-    if is_map and not args.dir:
-        parser.error("--map-tiles and --map-image need --dir")
-    for name in ("dir", "zoom"):
-        if getattr(args, name) is not None and not is_map:
-            parser.error(f"--{name} needs --map-tiles or --map-image")
+    if (is_map or args.unpack) and not args.dir:
+        parser.error("--map-tiles, --map-image and --unpack need --dir")
+    if args.dir is not None and not (is_map or args.unpack):
+        parser.error("--dir needs --map-tiles, --map-image or --unpack")
+    if args.zoom is not None and not is_map:
+        parser.error("--zoom needs --map-tiles or --map-image")
+    if args.delete_missing and not args.repack:
+        parser.error("--delete-missing needs --repack")
+    if args.allow_live and not (args.repack or args.restore):
+        parser.error("--allow-live needs --repack or --restore")
+    if args.dry_run and not (args.repack or (args.restore and args.restore != RESTORE_ALL)):
+        parser.error("--dry-run needs --repack, or --restore with a pattern other than 'all'")
+
 
 def _set_app_user_model_id() -> None:
     import ctypes

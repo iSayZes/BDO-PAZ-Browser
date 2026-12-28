@@ -595,20 +595,19 @@ role of `first_item_key`.
 The `Manufacture_Table` sheet of the version 1784 server datasheets has one
 column per member: `MaterialItem1` to `5` with `MaterialItemCount` and
 `EnchantLevel`, `ResultDropGroup`, `CheckTime`, `SuccessPercent`,
-`ActionName`, `UsingInstallationType` and `ContentsGroupKey`. The version
-1784 server code loads the sheet (loader at VA `0x1409ac090`) into members
-in the 2016 order:
+`ActionName`, `UsingInstallationType` and `ContentsGroupKey`. The decompiled
+version 1784 server code loads the sheet into members in the 2016 order:
 
-| Field               | Sheet column            | Member (2016)         | Column read in the dump                                          |
+| Field               | Sheet column            | Member (2016)         | How the server reads it                                          |
 | ------------------- | ----------------------- | --------------------- | ---------------------------------------------------------------- |
-| `check_time`        | `CheckTime`             | `_checkTime`          | VA `0x1409ac9f6`, widened to 64 bits                             |
-| `success_percent`   | `SuccessPercent`        | `_successPercent`     | VA `0x1409aca34`, 32 bits                                        |
-| `action_index`      | `ActionName`            | `_strActionName`      | VA `0x1409aca7b`, a string                                       |
-| `installation_type` | `UsingInstallationType` | `_installationType`   | VA `0x1409acad0`, one byte; an empty cell keeps the default `39` |
-| `result_group`      | `ResultDropGroup`       | `_resultItemGroupKey` | VA `0x1409ac7ec`, stored as 16 bits                              |
+| `check_time`        | `CheckTime`             | `_checkTime`          | widened to 64 bits                                               |
+| `success_percent`   | `SuccessPercent`        | `_successPercent`     | 32 bits                                                          |
+| `action_index`      | `ActionName`            | `_strActionName`      | a string                                                         |
+| `installation_type` | `UsingInstallationType` | `_installationType`   | one byte; an empty cell keeps the default `39`                   |
+| `result_group`      | `ResultDropGroup`       | `_resultItemGroupKey` | stored as 16 bits                                                |
 
-No reader for the client file turned up in the dump, so the names rest on
-the values:
+No reader for the client file turned up in the decompiled version 1784 server code, so the names
+rest on the values:
 
 - A private server's own `manufacture.bss`, compiled from that sheet,
   matches it: 8,648 of its 8,651 rows join exactly one sheet row on action

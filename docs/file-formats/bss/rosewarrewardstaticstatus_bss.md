@@ -613,9 +613,10 @@ whose last byte is `1` is the guild row.
   [`instancefieldmapinfo.bss`](instancefieldmapinfo_bss.md): the item ID
   sits in an 8-byte slot whose upper half the tool that wrote the file did
   not clear.
-- The handler (`_bss/rosewarrewardstaticstatus/`) reads Layout 2 and shows
-  one row per reward item, with the item name, the count, the result of its
-  list and the guild flag.
+- The handler (`_bss/rosewarrewardstaticstatus/`) shows one row per
+  reward item, with the item name, the count, the result of its list and
+  the guild flag. An item of Layout 1 shows like a list with that one
+  item, and item ID `0` like an empty list.
 
 ## Open Questions
 

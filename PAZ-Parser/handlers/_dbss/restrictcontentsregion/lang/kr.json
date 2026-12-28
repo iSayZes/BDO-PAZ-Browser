@@ -9,7 +9,8 @@
     "camp": "캠프",
     "compass": "나침반",
     "itemMap": "아이템 지도",
-    "miniMap": "미니맵"
+    "miniMap": "미니맵",
+    "gatherUp": "모이기"
   },
   "offsetColumns": {
     "regionKey": "지역 키",

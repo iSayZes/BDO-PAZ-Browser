@@ -578,14 +578,13 @@ handler tests checks this against the installed client.
 
 The record is the `PointSkill_Table` sheet of the version 1784 server
 datasheets (`SkillNo`, `SkillProperty`, `Point`, `SkillLevel`, `GroupNo`,
-`GroupTitle`, `Title`, `Description`). The version 1784 server code reads
-the client record from `+0x02` (row reader at VA `0x140c85c00`) as a u16
-into `SkillPieceStaticStatus` `+0x00`, a u16 into `+0x02`, the tier count
-and tiers, then a u32 into `+0x28`. The sheet loader writes `SkillNo` to
-`+0x00` and `SkillProperty` to `+0x02` (VA `0x140c866f6` and `0x140c866fa`),
-so `skill_no` is a u16 and the next u16 is `skill_property`. Each tier's
-`Point` and `SkillLevel` are `point` and `level`, and its three texts are
-`GroupTitle`, `Title` and `Description`.
+`GroupTitle`, `Title`, `Description`). The decompiled version 1784 server code
+reads the client record from `+0x02` as a u16 into `SkillPieceStaticStatus`
+`+0x00`, a u16 into `+0x02`, the tier count and tiers, then a u32 into `+0x28`.
+The sheet loader writes `SkillNo` to `+0x00` and `SkillProperty` to `+0x02`, so
+`skill_no` is a u16 and the next u16 is `skill_property`. Each tier's `Point`
+and `SkillLevel` are `point` and `level`, and its three texts are `GroupTitle`,
+`Title` and `Description`.
 
 A private server's own file holds 269 of the sheet's 270 set skills; a sheet
 `SkillNo` above 65,535 (79223 to 79403) is stored as its low 16 bits (13687
@@ -637,8 +636,8 @@ record getter reads it. It is `0` on every record of both clients.
 ### `unknown_end`
 
 The u32 after the tiers is `0` in all 100 records (client 3474) and in all
-269 of client 1784. No sheet column fills it and no code in the version 1784
-server code reads it (Field Names). No field elsewhere points at it.
+269 of client 1784. No sheet column fills it and nothing in the decompiled version 1784 server code
+reads it (Field Names). No field elsewhere points at it.
 
 ### Black Eye set points
 

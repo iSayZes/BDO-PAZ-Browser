@@ -577,7 +577,7 @@ order, and `MonsterIconImage` as string 0. The sheet's developer notes call
 the difficulty and level regions of the world map boss icon. The 2016
 client's debug symbols have no personal monster type.
 
-The server loader for the sheet in the version 1784 server code reads
+The server loader for the sheet in the decompiled version 1784 server code reads
 `MonsterIconImage` first, as a narrow string, then `DetectRange`,
 `LevelUpCycle`, `MaxLevel`, `APDecreaseRate`, `DPDecreaseRate` and
 `IconSize`, and `TotalAcceptCondition` last, as a wide string, into the last

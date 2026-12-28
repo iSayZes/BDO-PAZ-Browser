@@ -18,13 +18,24 @@ _AXES = ("x", "y", "z")
 
 
 def _display_fields(record: dict) -> dict:
+    # Older layouts lack the entry fields, then the name and the AP, then the centre and radius.
     item_key = record["enter_item_key"] or None
+    offense_point = record["offense_point"]
+    radius = record["radius"]
     return {
-        "offense": whole_float(record["offense_point"]),
+        "offense": None if offense_point is None else whole_float(offense_point),
         "enter_item_key": item_key,
         "enter_item": item_key_text(item_key) if item_key else None,
-        "radius_m": record["radius"] / _CM_PER_M,
+        "radius_m": None if radius is None else radius / _CM_PER_M,
     }
+
+
+def _optional_cell(value: object) -> str:
+    return _EMPTY if value is None else e(value)
+
+
+def _whole_number_cell(value: float | None) -> str:
+    return _EMPTY if value is None else e(f"{value:,.0f}")
 
 
 class InstanceSpawnInfoHandler(RowTableHandler):
@@ -49,10 +60,10 @@ class InstanceSpawnInfoHandler(RowTableHandler):
         item_key = record["enter_item_key"]
         return [
             e(record["key"]),
-            e(record["area_name_kr"]),
-            e(record["offense"]),
+            _optional_cell(record["area_name_kr"]),
+            _optional_cell(record["offense"]),
             item_key_list_cell([item_key], 1) if item_key else _EMPTY,
-            e(record["enter_type"]),
-            *(e(f"{record[axis]:,.0f}") for axis in _AXES),
-            e(f"{record['radius_m']:,.0f}"),
+            _optional_cell(record["enter_type"]),
+            *(_whole_number_cell(record[axis]) for axis in _AXES),
+            _whole_number_cell(record["radius_m"]),
         ]

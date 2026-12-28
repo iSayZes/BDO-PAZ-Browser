@@ -23,6 +23,7 @@ from _common.quest.kill_monster_group import (
 )
 from _common.quest.quest import quest_text_tagged
 from _common.quest.reward_text import reward_texts, rewards_cell
+from _common.table_view import page_records
 from _common.utc_time import utc_text
 from _bss.stringtable.parser import GAME_SHEET
 from _bss.stringtable.text import STRINGTABLE_FILE, KeyHashes, ui_key_hashes
@@ -213,7 +214,9 @@ class QuestDbssHandler(PreviewHandler):
         total = len(self._get_index(data))
         start_row = page * page_size
         rows = range(start_row, min(total, start_row + page_size))
-        return self._render_table(self._records_at(data, companions, rows), total)
+        records = self._records_at(data, companions, rows)
+        with page_records(records, is_sortable=False):
+            return self._render_table(records, total)
 
     def _sort_columns(self, data: bytes, companions: dict[str, bytes]) -> dict[str, tuple]:
         """Every sortable field's value per row, built in one pass on the first sort.
@@ -262,7 +265,9 @@ class QuestDbssHandler(PreviewHandler):
         order = self.sorted_order(data, entry, companions, sort)
         start = page * page_size
         rows = order[start : start + page_size]
-        return self._render_table(self._records_at(data, companions, rows), len(order))
+        records = self._records_at(data, companions, rows)
+        with page_records(records, is_sortable=False):
+            return self._render_table(records, len(order))
 
     def search_records(
         self,

@@ -24,8 +24,10 @@ from .parser import (
     GROUP_COUNT,
     ITEM_LIST_COUNT,
     MODE_COUNT,
+    OLD_PRESET_COUNT,
     PRESET_COUNT,
     parse_solareoption_file,
+    tier_records,
 )
 
 
@@ -35,6 +37,11 @@ _TRAILER_SIZE = 8
 _U32_SIZE = 4
 _FOOTPRINT_TIER_SIZE = 16
 _GROUP_SHIFT = 8
+# Sizes in solareoptionstaticstatusmanager_bss.md: a mode up to its groups, a group up to
+# `tier_count`, and the values after the modes up to the string refs.
+_MODE_HEAD_SIZE = 79
+_GROUP_HEAD_SIZE = 41
+_COMMON_FIXED_SIZE = 0x5D
 _TIER_MASK = 0xFF
 # __eClassType_Count: the class type of the shared preset (solareoptionstaticstatusmanager_bss.md).
 _SHARED_PRESET_CLASS = 47
@@ -151,9 +158,9 @@ def test_footprint_tiers_name_an_emblem_and_a_tier_list_entry(solare_file: Any) 
         assert tier["name_key"].startswith("PANEL_SOLARE_FOOTPRINT_TIERLIST_"), tier
 
 
-def test_a_file_without_footprint_tiers_reads_as_layout_4(solare_file: Any) -> None:
+def test_a_file_without_footprint_tiers_reads_as_layout_6(solare_file: Any) -> None:
     # Cut the u32 count and the 16-byte tiers out of the live file and move the
-    # string table start back by as many bytes: the Layout 4 shape.
+    # string table start back by as many bytes: the Layout 6 shape.
     data = load_binary_fixture(FILE_NAME)
     (table_start,) = struct.unpack_from("<I", data, len(data) - _TRAILER_SIZE)
     cut = _U32_SIZE + _FOOTPRINT_TIER_SIZE * len(solare_file.footprint_tiers)
@@ -166,7 +173,7 @@ def test_a_file_without_footprint_tiers_reads_as_layout_4(solare_file: Any) -> N
 def test_legacy_tiers_follow_the_rank_tiers_with_their_emblem(
     solare_result: HandlerResult, solare_file: Any
 ) -> None:
-    # Live file (Layout 5): one record per footprint tier after the rank tiers, in file order.
+    # Live file (Layout 7): one record per footprint tier after the rank tiers, in file order.
     legacy = [record for record in solare_result.records if record["kind"] == FOOTPRINT_KIND]
     assert [record["emblem_texture_key"] for record in legacy] == [
         tier["emblem_texture_key"] for tier in solare_file.footprint_tiers
@@ -176,6 +183,63 @@ def test_legacy_tiers_follow_the_rank_tiers_with_their_emblem(
         assert record["icon_texture_key"] == record["emblem_texture_key"], record
         assert record["name"] and record["name"] != record["name_key"], record
         assert record["game_mode"] is None and record["item_list_texts"] == [], record
+
+
+def _old_file(common_tail: tuple[int, ...], keys_tail: bytes, preset_count: int, tail: tuple[float, ...]) -> bytes:
+    """A file of Layouts 1 to 5: one tier in the first group, its items in three blocks of three."""
+    item_blocks = b"".join(
+        struct.pack("<3I3Q", *keys, *counts)
+        for keys, counts in [((11, 12, 13), (1, 2, 3)), ((14, 0, 16), (4, 0, 6)), ((0, 0, 0), (0, 0, 0))]
+    )
+    tier = struct.pack("<IIH6I", 2401, 1, 0x0001, *[0] * 6) + item_blocks
+    modes = b""
+    for mode in range(MODE_COUNT):
+        modes += bytes([mode]) + bytes(_MODE_HEAD_SIZE - 1)
+        for group in range(GROUP_COUNT):
+            has_tier = mode == group == 0
+            modes += bytes([group]) + bytes(_GROUP_HEAD_SIZE - 1) + struct.pack("<Q", has_tier) + tier * has_tier
+    common = bytes(_COMMON_FIXED_SIZE) + struct.pack(f"<{len(common_tail)}I", *common_tail)
+    item_keys = struct.pack("<QI", 1, 45220) + keys_tail
+    presets = struct.pack("<BffQQ", _SHARED_PRESET_CLASS, 1, 1, 0, 0) * preset_count
+    values = b"PABR" + modes + common + item_keys + presets + struct.pack(f"<{len(tail)}f", *tail)
+    strings = struct.pack("<IBI", 1, 0, 1) + b"A"
+    return values + strings + struct.pack("<II", len(values), 0)
+
+
+_KEYS_TAIL = b"\x01\x01\x01"
+_KEYS_TAIL_HEX = "01 01 01"
+_TAIL_VALUES = (1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0)
+
+
+@pytest.mark.parametrize(
+    ("data", "common_tail", "keys_tail", "preset_count", "tail"),
+    [
+        (_old_file((14, 7, 5), _KEYS_TAIL, PRESET_COUNT, _TAIL_VALUES),
+         (14, 7, 5), _KEYS_TAIL_HEX, PRESET_COUNT, _TAIL_VALUES),
+        (_old_file((14, 7), _KEYS_TAIL, PRESET_COUNT, _TAIL_VALUES),
+         (14, 7, None), _KEYS_TAIL_HEX, PRESET_COUNT, _TAIL_VALUES),
+        (_old_file((), _KEYS_TAIL, PRESET_COUNT, ()), (None,) * 3, _KEYS_TAIL_HEX, PRESET_COUNT, ()),
+        (_old_file((), _KEYS_TAIL, OLD_PRESET_COUNT, ()), (None,) * 3, _KEYS_TAIL_HEX, OLD_PRESET_COUNT, ()),
+        (_old_file((), b"", OLD_PRESET_COUNT, ()), (None,) * 3, None, OLD_PRESET_COUNT, ()),
+    ],
+    ids=[f"layout {number}" for number in (5, 4, 3, 2, 1)],
+)
+def test_each_older_layout_reads_its_values(
+    data: bytes, common_tail: tuple, keys_tail: str | None, preset_count: int, tail: tuple
+) -> None:
+    """Up to client 3464 a tier holds one item per list, and item key 0 is an empty list."""
+    parsed = parse_solareoption_file(data)
+
+    (tier,) = tier_records(parsed)
+    items = [[(item["item_key"], item["count"]) for item in items] for items in tier["item_lists"]]
+    assert items == [[(11, 1)], [(12, 2)], [(13, 3)], [(14, 4)], [], [(16, 6)], [], [], []]
+    common = parsed.common
+    assert (common["unknown_modes_5d"], common["unknown_modes_61"], common["unknown_modes_65"]) == common_tail
+    assert common["unknown_item_keys"] == [45220]
+    assert common["unknown_item_keys_00"] == keys_tail
+    assert len(parsed.equip_presets) == preset_count
+    assert tuple(parsed.tail) == tail
+    assert parsed.footprint_tiers == []
 
 
 def test_bad_magic_raises() -> None:

@@ -1,0 +1,7 @@
+{"clients": [[1327, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of offer groups, `3007` on client 3482"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "product_count", 0, "Number of `product_nos`, `1` to `30` on client 3482"], ["+0x04", "u32", "offer_group", 0, "The group the products share; a product number of the group on 2,832 of 3,007 rows (client 3482)"], ["+0x08", "u32[product_count]", "product_nos", 0, "`cashproduct.dbss` product IDs; all 16,407 of client 3482 have a row there"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "None"]]}
+]}
+]}

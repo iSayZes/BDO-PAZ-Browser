@@ -7,6 +7,7 @@
     "maxLevel": "최대 레벨",
     "enchantKey": "강화 키",
     "enhancementType": "강화 유형",
+    "enchantDifficulty": "강화 난이도",
     "slot": "장착 부위",
     "weaponType": "무기 종류",
     "crystalGroup": "수정 그룹",
@@ -21,6 +22,7 @@
     "timeLimit": "제한 시간",
     "buyPrice": "구매 가격",
     "sellPrice": "판매 가격",
+    "repairPrice": "수리 가격",
     "marketable": "거래소 등록",
     "familyInventory": "가문 가방",
     "trade": "거래",
@@ -30,6 +32,7 @@
     "contentsEvent": "사용 이벤트",
     "eventParam1": "이벤트 인자 1",
     "eventParam2": "이벤트 인자 2",
+    "opensWindow": "여는 창",
     "buffs": "버프",
     "lightstoneSets": "광명석 조합"
   },

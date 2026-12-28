@@ -8,17 +8,22 @@
     Rewards: u64 count | count x Reward
     Reward (16 bytes): u32 item_id | bytes[4] unknown_04 | u64 count
 
+That is Layout 2 (client 3473 on). Layout 1 stores each Rewards as one 12-byte
+item without a count (`_common/reward_items.py`).
+
 `siege2024rewardstaticstatus.bss` has the same rows; the parse functions take
-its name. Full layout in docs/file-formats/bss/oceansiegereward_bss.md.
+its name. Full layouts in docs/file-formats/bss/oceansiegereward_bss.md.
 """
 
 from __future__ import annotations
 
 import struct
+from dataclasses import dataclass
 
+from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import HEADER_SIZE, checked_string_table_start, check_rows_end
 from _common.record_reader import RecordReader
-from _common.reward_items import read_reward_items
+from _common.reward_items import read_reward_items, read_single_reward
 
 
 FILE_NAME = "oceansiegereward.bss"
@@ -33,12 +38,37 @@ _ROW_KEY = struct.Struct("<H")
 _SKILL_KEYS = struct.Struct("<II")
 
 
-def _read_row(reader: RecordReader, file_name: str) -> dict:
+@dataclass(frozen=True)
+class RowLayout:
+    """One documented Row shape. `number` is its Layout N in the doc."""
+
+    number: int
+    # Counted lists, or one item per list.
+    has_reward_counts: bool
+    # Test clients this layout reads (the Versions tables of both docs,
+    # written by check_docs). They only order the tries (`client_versions.py`).
+    # `siege2024rewardstaticstatus.bss` is the older file and has Layout 1 from client 2538 on.
+    clients: tuple[ClientRange, ...]
+
+
+# Newest first.
+LAYOUTS = (
+    RowLayout(2, True, (ClientRange(3473),)),
+    RowLayout(1, False, (ClientRange(2538, 3464),)),
+)
+
+
+def _read_rewards(reader: RecordReader, layout: RowLayout, file_name: str) -> list[dict]:
+    return read_reward_items(reader, file_name) if layout.has_reward_counts else read_single_reward(reader)
+
+
+def _read_row(reader: RecordReader, layout: RowLayout, file_name: str) -> dict:
     (unknown_00,) = reader.unpack(_ROW_KEY)
     reward_sets = [
-        {name: read_reward_items(reader, file_name) for name in SET_REWARD_LISTS} for _ in range(REWARD_SET_COUNT)
+        {name: _read_rewards(reader, layout, file_name) for name in SET_REWARD_LISTS}
+        for _ in range(REWARD_SET_COUNT)
     ]
-    unknown_rewards = read_reward_items(reader, file_name)
+    unknown_rewards = _read_rewards(reader, layout, file_name)
     skill_key_1, skill_key_2 = reader.unpack(_SKILL_KEYS)
     return {
         "unknown_00": unknown_00,
@@ -53,12 +83,17 @@ def parse_reward_rows(data: bytes, file_name: str = FILE_NAME) -> list[dict]:
     """Every row in file order: `unknown_00`, the five reward sets, the last list and the two skill keys.
 
     `file_name` names the file in error messages. Raises ValueError on a bad
-    magic or trailer, or when the rows do not end where the string table starts.
+    magic or trailer, or when under no layout the rows end where the string
+    table starts.
     """
     end = checked_string_table_start(data, file_name)
+    return parse_with_layouts(LAYOUTS, file_name, lambda layout: _parse_with(data, end, layout, file_name))
+
+
+def _parse_with(data: bytes, end: int, layout: RowLayout, file_name: str) -> list[dict]:
     reader = RecordReader(data, HEADER_SIZE - _ROW_COUNT.size, end, file_name)
     (row_count,) = reader.unpack(_ROW_COUNT)
-    rows = [_read_row(reader, file_name) for _ in range(row_count)]
+    rows = [_read_row(reader, layout, file_name) for _ in range(row_count)]
     check_rows_end(data, reader.pos, f"{file_name} rows")
     return rows
 

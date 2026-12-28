@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -96,3 +97,73 @@ def test_every_game_key_has_english_text(journal_result: HandlerResult) -> None:
         if key and text == key
     ]
     assert not unresolved, unresolved
+
+
+_STRINGS = ("", "TITLE", "Normal", "Over", "clearquest(1,2);", "Slot0", "Slot3")
+
+
+def _pabr(body: bytes) -> bytes:
+    """A one-list PABR file around `body`, with `_STRINGS` as its string table."""
+    rows = b"PABR" + struct.pack("<I", 1) + body
+    strings = b"".join(struct.pack("<BI", 0, len(text)) + text.encode("ascii") for text in _STRINGS)
+    return rows + struct.pack("<I", len(_STRINGS)) + strings + struct.pack("<II", len(rows), 0)
+
+
+def _journal(unknown_36: bytes) -> bytes:
+    """A journal count of 1 and a journal of Layouts 4, 3 and 2 with one book quest and one ed texture."""
+    return b"".join((
+        struct.pack("<I", 1),
+        struct.pack("<6H3IH", 1, 0, 2, 3, 8503, 27, 0, 0, 1, 0),
+        struct.pack("<7I", 2, 3, 0, 0, 0, 0, 0),
+        unknown_36,
+        struct.pack("<IIHHH", 1, 4, 8700, 1, 30),
+        struct.pack("<IIIH", 1, 2, 3, 23),
+    ))
+
+
+_SLOTS_21 = struct.pack("<22I", 1, 5, 0, 0, 6, *([0] * 17))
+_SLOTS_3_AND_4 = struct.pack("<4I", 1, 5, 0, 0) + struct.pack("<5I", 1, 6, 0, 0, 0)
+
+
+@pytest.mark.parametrize(
+    ("unknown_36", "slots", "slot_count"),
+    [(b"\x31\x01", _SLOTS_21, 21), (b"", _SLOTS_21, 21), (b"", _SLOTS_3_AND_4, 7)],
+    ids=["layout 4", "layout 3", "layout 2"],
+)
+def test_a_small_table_reads_back(unknown_36: bytes, slots: bytes, slot_count: int) -> None:
+    (journal,), (texture_info,) = parse_journalinfostaticstatus(_pabr(_journal(unknown_36) + slots))
+
+    assert (journal["ui_type_index"], journal["journal_index"], journal["quest_group_no"]) == (2, 3, 8503)
+    assert (journal["title_string"], journal["texture_normal"], journal["texture_over"]) == ("TITLE", "Normal", "Over")
+    assert journal["unknown_36"] == (305 if unknown_36 else None)
+    (book_quest,), (ed_texture,) = journal["book_quests"], journal["ed_textures"]
+    assert (book_quest["condition"], book_quest["book_quest_group"], book_quest["book_quest_id"]) == (
+        "clearquest(1,2);", 8700, 1,
+    )
+    assert (ed_texture["texture_normal"], ed_texture["texture_over"], ed_texture["unknown_08"]) == ("Normal", "Over", 23)
+    assert (texture_info[0], texture_info[3]) == ("Slot0", "Slot3")
+    assert [slot is not None for slot in texture_info] == [n < slot_count for n in range(TEXTURE_INFO_SLOTS)]
+
+
+def test_layout_1_reads_its_journal_in_the_newer_shape() -> None:
+    body = b"".join((
+        struct.pack("<I", 1),
+        struct.pack("<6HIHH2I", 1, 0, 2, 3, 8503, 30, 1, 0, 0xCCC7, 3610, 3611),
+        struct.pack("<I28s6H", 1, bytes(28), 30, 51, 8700, 1, 389, 0),
+        struct.pack("<IHHII", 1, 23, 60304, 3612, 3613),
+        struct.pack("<II", 1, 5),
+    ))
+    (journal,), (texture_info,) = parse_journalinfostaticstatus(_pabr(body))
+
+    assert (journal["ui_type_index"], journal["quest_group_no"], journal["title_string"]) == (2, 8503, "TITLE")
+    assert (journal["unknown_12"], journal["unknown_14"]) == (0xCCC7, [3610, 3611])
+    missing = ("chapter_string", "scenario_desc", "texture_normal", "texture_over", "detail_btn_string", "unknown_36")
+    assert [journal[field] for field in missing] == [None] * len(missing)
+    assert journal["book_quests"] == [{
+        "condition": None, "book_quest_group": 8700, "book_quest_id": 1, "unknown_08": 30,
+        "unknown_00": "00" * 28, "unknown_1e": 51, "unknown_24": 389, "unknown_26": 0,
+    }]
+    assert journal["ed_textures"] == [{
+        "texture_normal": None, "texture_over": None, "unknown_08": 23, "unknown_02": 60304, "unknown_04": [3612, 3613],
+    }]
+    assert texture_info == ["Slot0", *[None] * (TEXTURE_INFO_SLOTS - 1)]

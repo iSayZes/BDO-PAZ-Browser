@@ -1,0 +1,6 @@
+{"clients": [[1239, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 2, null], "fields": [["+0x00", "u16", "region_key", 0, "`region_key` of the `regiondropitem.dbss` row with the next higher `index`"]]}
+]}
+]}

@@ -1,6 +1,7 @@
 """skillawakeningability2.bss preview handler: the Skill Add-on options of each skill."""
 from __future__ import annotations
 
+import logging
 from collections.abc import Mapping
 from pathlib import Path
 
@@ -21,6 +22,18 @@ _LANG_DIR = Path(__file__).parent / "lang"
 ADD_ONS_FIELD = "add_ons"
 # Options shown in the cell before the rest collapse into a hoverable count.
 _MAX_ADD_ONS = 3
+
+
+def _korean_texts(companions: Mapping[str, bytes]) -> Mapping[int, str]:
+    """The Korean text of each ability index, empty when the optional companion is missing or unreadable."""
+    ability_raw = companions.get(ABILITY_FILE)
+    if not ability_raw:
+        return {}
+    try:
+        return korean_descriptions(ability_raw)
+    except ValueError:
+        logging.warning("Could not read the Korean texts of %s for %s", ABILITY_FILE, FILE_NAME, exc_info=True)
+        return {}
 
 
 def _add_on_texts(ability_indexes: list[int], korean: Mapping[int, str]) -> list[str]:
@@ -48,9 +61,7 @@ class SkillAwakeningAbility2Handler(RowTableHandler):
         return [f"{folder}/{ABILITY_FILE}"]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
-        # Optional: without it the options keep their LOC text only.
-        ability_raw = companions.get(ABILITY_FILE)
-        korean = korean_descriptions(ability_raw) if ability_raw else {}
+        korean = _korean_texts(companions)
         return [
             {
                 **record,

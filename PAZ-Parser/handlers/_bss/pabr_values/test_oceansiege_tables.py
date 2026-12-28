@@ -5,11 +5,12 @@ from __future__ import annotations
 from _bss.worldmapgrid.kinds import NONE_VALUE
 from _bss.worldmapgrid.parser import read_cells
 from tests.fixtures import load_binary_fixture
+from tests.table_builders import counted_file, file_html, pabr_file
 
 from .handler import PabrValuesBssHandler
 from .oceansiege_names import siege_day_name, siege_days_text
 from .oceansiege_tables import OCEAN_SIEGE_TABLES
-from .parser import parse_value_table
+from .parser import parse_value_rows, parse_value_table
 
 
 _TABLES = {value_table.file_name: value_table for value_table in OCEAN_SIEGE_TABLES}
@@ -19,6 +20,8 @@ _TERRITORY_OPTION = "oceansiegeterritoryoption.bss"
 _OCEAN_GRID = "worldmapoceansiegeregionforconquest.bss"
 # CppEnums.VillageSiegeType: Sunday 0 to Saturday 6, then _Count.
 _DAY_COUNT = 7
+# A u16 territory key.
+_KEY_SIZE = 2
 
 
 def _records(name: str) -> list[dict]:
@@ -76,3 +79,16 @@ def test_the_territory_option_cells_show_names_and_days() -> None:
     record = {**_records(_TERRITORY_OPTION)[0], **names}
     html = handler.render_records_page([record], 0, 1)
     assert "Sunday" in html and "Max Participants (Friday)" in html
+
+
+def test_an_older_territory_option_row_has_one_territory_key() -> None:
+    """The live rows without the second and the console key (clients 3125 to 3335, Layout 1)."""
+    rows = parse_value_rows(load_binary_fixture(_TERRITORY_OPTION), _TABLES[_TERRITORY_OPTION])
+    keys = ("territory_key_2", "console_territory_key")
+    raws = [bytes.fromhex(raw) for _, raw in rows]
+    data = pabr_file(counted_file([raw[:_KEY_SIZE] + raw[_KEY_SIZE * 3 :] for raw in raws]))
+
+    records = parse_value_table(data, _TABLES[_TERRITORY_OPTION])
+
+    assert records == [{name: value for name, value in record.items() if name not in keys} for record, _ in rows]
+    assert ">-</td>" in file_html(_TERRITORY_OPTION, records)

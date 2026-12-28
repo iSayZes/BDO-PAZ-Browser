@@ -1,0 +1,10 @@
+{"clients": [[1759, 1], [1790, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows, `0` on clients 1790 to 1854"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 26, null], "fields": [["+0x00", "u16", "region_key", 0, "[`regioninfo.bss`](regioninfo_bss.md) key"], ["+0x02", "u32", "cutscene_file_name_hash", 0, "Row key, the hash of the file name (see Key Hash)"], ["+0x06", "u32", "cutscene_file_name_ref", 1, "String table index of the file name (`CS_Tutorial_00_Illezra_0001.pas`)"], ["+0x0A", "u32", "start_condition_ref", 1, "String table index, a condition such as `checkposition(992150, 16764, 109137, 250);`"], ["+0x0E", "u32", "start_execute_ref", 1, "String table index, an action such as `acceptquest(12030, 1);`"], ["+0x12", "u32", "end_execute_ref", 1, "String table index, an action such as `completequest(12030, 1);`"], ["+0x16", "u32", "unknown_16", 0, "`1` to `101`, another value on every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 or UTF-16 text"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 22, null], "fields": [["+0x00", "u16", "region_key", 0, ""], ["+0x02", "u32", "cutscene_file_name_hash", 0, ""], ["+0x06", "u32", "cutscene_file_name_ref", 0, ""], ["+0x0A", "u32", "start_condition_ref", 0, ""], ["+0x0E", "u32", "start_execute_ref", 0, ""], ["+0x12", "u32", "end_execute_ref", 0, ""]]}
+]}
+]}

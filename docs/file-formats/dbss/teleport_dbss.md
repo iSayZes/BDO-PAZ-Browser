@@ -534,7 +534,7 @@ It walks exactly to its last byte on client 3458 (11,206 bytes).
 
 | Offset  | Type | Field       | Notes |
 | ------- | ---- | ----------- | ----- |
-| `+0x00` | u32  | key         | Unique within its section, not across sections; not sorted in section 0 and 5 (section 0 runs 0 to 1034 over 426 records) |
+| `+0x00` | u32  | key         | Unique within its section, not across sections; not sorted in sections 0 and 5 (section 0 runs 0 to 1034 over 426 records) |
 | `+0x04` | u8   | section     | Always the index of the section the record sits in |
 | `+0x05` | f32  | x           | World position, the frame of `exploration.bss` and `mapdata_realexplore2.bwp` (centimetres) |
 | `+0x09` | f32  | y           | Height |
@@ -593,32 +593,31 @@ elsewhere. 22 of the 621 records are used by no buff.
 
 The record is the `Teleport_Table` sheet of the version 1784 server
 datasheets, with the columns `Type`, `Index`, `PositionX`, `PositionY`,
-`PositionZ` and `Destination`. The version 1784 server code loads the sheet
-into an 18-byte struct in record order (VA `0x1409b8f83` to `0x1409b912e`):
-`Type` as a u8 at `+4` (the `section` byte), the three positions as f32 at
-`+8` to `+0x10` and `Destination` as a u8 at `+0x14`, which packs to `+0x11`
-in the file. On the 167 sheet rows, matched on section and position in the
-section, a private server's own `teleport.dbss` has the same position and
-the same `destination` on all 167; the four non-zero values (keys 1, 2, 23
-and 24 store `1`, `2`, `1`, `2`) match client 3474 too.
+`PositionZ` and `Destination`. The decompiled version 1784 server code loads the
+sheet into an 18-byte struct in record order: `Type` as a u8 at `+4` (the
+`section` byte), the three positions as f32 at `+8` to `+0x10` and `Destination`
+as a u8 at `+0x14`, which packs to `+0x11` in the file. On the 167 sheet rows,
+matched on section and position in the section, a private server's own
+`teleport.dbss` has the same position and the same `destination` on all 167; the
+four non-zero values (keys 1, 2, 23 and 24 store `1`, `2`, `1`, `2`) match
+client 3474 too.
 
-The teleport buff effect of that server (VA `0x140dbcf20`) reads
-`destination` only for section 0. On `1` it stores the point's position as
-the player's saved position and sets a flag; on `2` it clears the flag and
-the position. Any other value is a plain move. The keys that set `1` are
-buffs to the Ancient Stone Chamber, the ones that set `2` lead back to
-Valencia and the Gyfin Rhasia Temple.
+The teleport buff effect in the decompiled version 1784 server code reads
+`destination` only for section 0. On `1` it stores the point's position as the
+player's saved position and sets a flag; on `2` it clears the flag and the
+position. Any other value is a plain move. The keys that set `1` are buffs to
+the Ancient Stone Chamber, the ones that set `2` lead back to Valencia and the
+Gyfin Rhasia Temple.
 
-On client 1784 the server writes `0xFFFFFFFF` for `key` and drops the
-sheet's `Index`: all 170 records of that build store `0xFFFFFFFF`, so a
-1784 record is found by its position in the section. The client 1784 test
-client's `teleport.dbss` stores `0xFFFFFFFF` on all 149 of its records too,
-and each record's position in its section equals the `Index` of the sheet
-row with the same `Type` and position on all 149. The parser stores that
-position as `key` for a record whose `key` is `0xFFFFFFFF`, so the buff
-lookup and the Key column work on client 1784. On client 3474 `key`
-equals the sheet's `Index` on the 148 shared rows whose position did not
-move.
+On client 1784 the server writes `0xFFFFFFFF` for `key` and drops the sheet's
+`Index`: all 170 records of a private server's own file store `0xFFFFFFFF`, so a
+1784 record is found by its position in the section. The `teleport.dbss` of the
+1784 test client stores `0xFFFFFFFF` on all 149 of its records too, and each
+record's position in its section equals the `Index` of the sheet row with the
+same `Type` and position on all 149. The parser stores that position as `key`
+for a record whose `key` is `0xFFFFFFFF`, so the buff lookup and the Key column
+work on client 1784. On client 3474 `key` equals the sheet's `Index` on the 148
+shared rows whose position did not move.
 
 ## Notes
 

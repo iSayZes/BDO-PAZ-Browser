@@ -4,8 +4,9 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping, Sequence
 
+from _common.layout.model import Layout
+
 from .markdown import numbered_lines, tables
-from .model import Layout
 from .reader import COMPANION_HEADING
 
 # What `index_rows` returns, as the readers of it take it.

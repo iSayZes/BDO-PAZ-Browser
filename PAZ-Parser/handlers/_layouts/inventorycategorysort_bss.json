@@ -1,0 +1,6 @@
+{"clients": [[2259, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of categories; `20` on client 3482"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 11, null], "fields": [["+0x00", "u8", "category_key", 0, "Row key, `0` to `19`, each once; rows run from `15` down to `0`, then `19` down to `16`"], ["+0x01", "str16", "name_kr", 0, "Korean name (`의뢰`, `가구`)"], ["name_kr+0x00", "u8", "unknown_name_kr_00", 0, "`0` to `19`, each once; see Open Questions"], ["name_kr+0x01", "u8", "category_key_dup", 0, "Equal to `category_key` on every row (client 3482)"]]}
+]}
+]}

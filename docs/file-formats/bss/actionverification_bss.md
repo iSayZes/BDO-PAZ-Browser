@@ -624,8 +624,8 @@ server datasheets, columns `CharacterKey`, `ActionName` and `AbleCallTime`.
 All 150 sheet rows are in the client 1784 and 3474 files: the
 `ascii_key_hash` of each `ActionName` is an `action_hash` of the row's
 `CharacterKey`, and its `AbleCallTime`, cut to a whole number, is the stored
-`able_call_time` (150 of 150 rows, client 3474). The version 1784 server
-code reads the sheet in the function at `0x1408f0b10`.
+`able_call_time` (150 of 150 rows, client 3474). The decompiled version 1784
+server code reads this sheet.
 
 The 2016 PDB has no action verification type and the version 519 server
 emulator's tables have no such table.

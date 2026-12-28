@@ -1,11 +1,18 @@
 {
   "columns": {
     "class": "직업",
-    "list": "목록",
+    "slot": "퀵슬롯",
     "skillNo": "기술 번호",
-    "skill": "기술"
+    "skill": "기술",
+    "effect": "효과"
   },
   "meta": {
     "count": "기술 {count}개"
+  },
+  "quickViewIcons": {
+    "0": "없음",
+    "1": "방어",
+    "2": "군중 제어",
+    "3": "잡기"
   }
 }

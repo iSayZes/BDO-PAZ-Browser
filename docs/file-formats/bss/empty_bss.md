@@ -735,17 +735,17 @@ On client 1784 the source sheet and the struct name agree with that:
   loader's file list names the workbook, which also holds the sheets
   `NewQuest_Table`, `MainQuest_Table`, `RecommendationQuest_Table` and
   `RepetitionQuest_Table`.
-- The version 1784 server code of that build has four load errors for
+- The decompiled version 1784 server code of that build has four load errors for
   `NormalGroupQuestStaticStatus`: quest `(%#, %#)` has no group name, has a
   wrong key, has a wrong `QuestNo(%#, %#)`, and has no data. A row so holds a
   group name and a quest number `(group, quest)`.
-- The same dump's list of string sheet names puts `NormalGroupQuestName`
-  between `YachtDiceHandRank` and `SeasonPassQuickQuest`, then
-  `SiegeBuildKit` and `YachtGameBoardString`. On client 3474 LOC type 105
+- The list of string sheet names in the same server code puts
+  `NormalGroupQuestName` between `YachtDiceHandRank` and `SeasonPassQuickQuest`,
+  then `SiegeBuildKit` and `YachtGameBoardString`. On client 3474 LOC type 105
   holds the Yar! hand names (`Straight Shot`, `Double Trouble`), 108 the
   Conquest War object descriptions and 109 the Yar! mode descriptions, which
-  puts `NormalGroupQuestName` at type 106. The English LOC on client 3474 has
-  no type 106 entry.
+  puts `NormalGroupQuestName` at type 106. The English LOC on client 3474 has no
+  type 106 entry.
 
 ## Notes
 
@@ -809,7 +809,8 @@ On client 1784 the source sheet and the struct name agree with that:
 
 `naktype.bss`, `productiondatatable.bss` and `preloadpcactioncharacter.bss`
 (112 bytes on client 1118) have records on an older client, the other files on
-none checked. No row layout is known. When a client ships `count > 0`, the
+none checked. Only the rows of `productiondatatable.bss` are known, see
+[below](#productiondatatablebss-records). When a client ships `count > 0`, the
 file moves to its own doc and handler, with rows starting at `+0x08` and
 ending at `table_start`. For `normalgroupquest.bss` the five compiled
 `New_Group_Quest` columns are the lead (`QuestGroupKey`, `GroupName`,
@@ -822,9 +823,45 @@ file are unknown. Whether the group names come from LOC type 106 keyed by
 
 Clients 1559 to 1622 have records (146 bytes on client 1559, 476 on client
 1622), clients 1628 to 1897 none. The sheet is `Directing_Upgrade` of the
-version 1784 server datasheets. The records are raw memory with
-uninitialised bytes between the values, and their size changes between those
-clients, so no layout is written down. The handler rejects these files.
+version 1784 server datasheets. The handler rejects these files.
+
+Every row starts with the name, `0x66` bytes of UTF-16. The bytes after the end
+of the name are uninitialised. After it:
+
+- Clients 1602 to 1622 have u16 `ProductionNo`, u16 `ProductionGroupNo`, f32[3]
+  `EnterPos`, f32 `Radius`, u8 `CheckOnce`, u8 `PlayType` and f32[3]
+  `EndMovePosition`, then zeros. A row has 140 bytes on client 1602, 148 on 1608
+  and 152 on 1614 and 1622.
+- Clients 1559 to 1594 have u32 `ProductionGroupNo`, a u32 `0`, f32[3] `EnterPos`
+  and f32 `Radius`, and from client 1565 on one more u8 `1`. A row has 126 bytes
+  on client 1559 and 127 from 1565 on.
+
+The values equal the rows `Kzarka`, `CalpheonStart` and `CalpheonEnd` of the
+cutscene workbook in the version 1784 server datasheets. Which columns the zeros
+at the end of the longer rows are is open.
+
+Client 1784 has no row, but its game code reads this order:
+
+| Type      | Column                                                       | Notes                                                 |
+| --------- | ------------------------------------------------------------ | ----------------------------------------------------- |
+| u8[0x66]  | `ProductionName`                                             | UTF-16                                                |
+| u16, u16  | `ProductionNo`, `ProductionGroupNo`                          |                                                       |
+| f32[3]    | `EnterPos`                                                   |                                                       |
+| f32       | `Radius`                                                     |                                                       |
+| u8        | `CheckOnce`                                                  |                                                       |
+| u8        | `ProductionType`                                             |                                                       |
+| u8        | `PlayType`                                                   | `0` single, group: `1` enter, `2` progress, `3` leave |
+| f32[3]    | `EndMovePosition`                                            |                                                       |
+| f32       | `EndRotate`                                                  | Radians, degrees in the sheet                         |
+| u8        | -                                                            | `1` when `EndRotate` is given                         |
+| u32       | `EndGroupCamera`                                             |                                                       |
+| u32       | `Skipkey`                                                    |                                                       |
+| u32       | `ScriptKey`                                                  |                                                       |
+| u16, u16  | `QuestGroupNo`, `QuestID`                                    |                                                       |
+| str       | `MovieUrl`                                                   |                                                       |
+| u32       | `SetAction`                                                  | Hash of the text                                      |
+| u16       | `RegionKey`                                                  |                                                       |
+| 5 strings | `StartCondition`, `ReadyExecute`, `StartExecute`, `PlayingExecute`, `EndExecute` | UTF-16                                                |
 
 ### Contents Group 1801
 

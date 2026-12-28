@@ -766,9 +766,9 @@ Client 1261 has `0` on species 4, 21, 39 and 40 only, client 1286 also on
 
 ## Notes
 
-- Total file size = 4 + Σ(2 + `data_size`) over all records: 332,420 bytes for the 1,782 records before the 2026-09-27 client update, 376,078 bytes for 2,009 records after it.
+- Total file size = 4 + Σ(key size + `data_size`) over all records, with a 4-byte key in Layout 4 and a 2-byte key before. In Layout 3 that is 332,420 bytes for the 1,782 records before the 2026-09-27 client update, 376,078 bytes for 2,009 records after it.
 - Record size varies because `icon_path_len` differs per pet (observed: 55–68 bytes). The 32-byte header and 94-byte footer are fixed; only the path varies.
-- `pet_id` appears three times per record: as the 2-byte key prefix in the file, as field `+0x00` in the data header, and as the `pet_id` field in the `petoffset.dbss` index.
+- `pet_id` appears three times per record: as the key prefix in the file (4 bytes in Layout 4, 2 bytes before), as field `+0x00` in the data header, and as the `pet_id` field in the `petoffset.dbss` index.
 - English pet display names resolve from `languagedata_en.loc` with `str_type = 6` and `str_id1 = pet_id`.
 - The fairy records are species 25 (Laila, 20 records, `exp_key` 6 to 9 by grade) and one "Fairy's Energy" record of species 100. They are the 21 records with `pet_type` 1 and the 21 with `acquire_type_id` 501 to 504, which have no row in `petequipskillaquire.dbss`.
 - `acquire_type_id` values 301–304 appear for regular pets and correspond to tiers 0–4 (tier 0 → 301, tier 4 → 304); lower values (1, 2, 3, 4) and mid-range values (101–104, 201–204, 401–404) appear for specific sub-groups.

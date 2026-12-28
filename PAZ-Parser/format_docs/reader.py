@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import re
 
+from _common.layout.model import FILE_LAYOUT, Field, Layout, SizeSpec, Structure
+
 from .markdown import sections, tables
-from .model import Field, Layout, Problem, Section, SizeSpec, Structure, Table
+from .model import Problem, Section, Table
 
 LAYOUT_COLUMNS = ("Offset", "Type", "Field")
 NOTES_COLUMN = "Notes"
-FILE_LAYOUT = "File Layout"
 _LAYOUT_HEADING = re.compile(r"^Layout (\d+)$")
 # The ``### `file` `` heading of a table a companion or offset file starts with.
 COMPANION_HEADING = re.compile(r"^`(?P<file>[a-z0-9_.]+)`$")
@@ -17,11 +18,6 @@ _FIXED_SIZE = re.compile(r"^(?P<bytes>\d[\d,]*) bytes?$")
 _VARIABLE_SIZE = re.compile(
     r"^variable: (?P<bytes>\d[\d,]*) bytes?(?: \+ (?:(?!, size from ).)+)?(?:, size from `?(?P<file>[a-z0-9_.]+)`?)?$"
 )
-
-
-def companion_key(file: str) -> str:
-    """The structure name of the ``### `file` `` table, as `COMPANION_HEADING` matches it."""
-    return f"`{file}`"
 
 
 def layout_number(section: Section) -> int | None:

@@ -584,7 +584,7 @@ reference) name each row by its character.
   meaning found so far.
 - On client 3474, `62070` and `62071` have no `characterstatic.dbss` row
   and no LOC type 6 name; every other key has both.
-- The version 1784 server code holds the error text
+- The decompiled version 1784 server code holds the error text
   `CutSceneCharacterStaticStatusManager - linkAndCheckValid` (UTF-16), so
   the server builds a manager over these keys and checks them against the
   character table.

@@ -49,11 +49,11 @@ def mesh_columns(labels: Mapping[str, str]) -> list[Column]:
 
 
 def mesh_cells(record: dict) -> list[str]:
-    """The cells of `mesh_columns()`."""
+    """The cells of `mesh_columns()`. A number the file's layout does not have is None and shows `-`."""
     return [
         e(record["mesh_file"]),
         e(record["effect_file"] or _EMPTY),
-        *(e(record[field]) for field in _NUMBER_FIELDS),
+        *(e(_EMPTY if record[field] is None else record[field]) for field in _NUMBER_FIELDS),
     ]
 
 

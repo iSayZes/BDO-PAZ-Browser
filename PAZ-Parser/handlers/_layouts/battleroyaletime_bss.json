@@ -1,0 +1,14 @@
+{"clients": [[1102, 1], [1149, 2], [1346, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `2` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [true, 5, null], "fields": [["+0x00", "u8", "nation_type", 0, "`PA_GAME_NATION_TYPE`: `0` and `1`"], ["+0x01", "u32", "day_time_count", 0, "`7` in every row"], ["+0x05", "Day Time[day_time_count]", "day_times", 0, "One per weekday, see Day Time"]]},
+{"name": "Day Time", "size": [false, 9, null], "fields": [["+0x00", "u8", "day", 0, "The position of the weekday column, `0` (`SundayTime`) to `6` (`SaturdayTime`)"], ["+0x01", "i32", "start_hour", 0, "First number of the column: `22` on Monday for nation `0`"], ["+0x05", "i32", "end_hour", 0, "Second number: `31` on Monday for nation `0`, which is 07:00 on Tuesday"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Day Time", "size": [false, 12, null], "fields": [["+0x00", "u32", "day", 0, ""], ["+0x04", "i32", "start_hour", 0, ""], ["+0x08", "i32", "end_hour", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "nation_type", 0, ""], ["+0x04", "u32", "day_time_count", 0, ""], ["+0x08", "Day Time[day_time_count]", "day_times", 0, ""]]}
+]}
+]}

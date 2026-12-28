@@ -1,0 +1,10 @@
+{"clients": [[1064, 1], [1127, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of price ranges"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 40, null], "fields": [["+0x00", "u64", "start_range_price", 0, "First price of the range, in silver; one more than the previous row's `end_range_price`"], ["+0x08", "u64", "end_range_price", 0, "Last price of the range; `9,223,372,036,854,775,807` (2^63 - 1) on the last row"], ["+0x10", "u64", "unit_price", 0, "Price step inside the range"], ["+0x18", "u64", "pass_bidding_count", 0, "`100` up to `999,999` silver, then falling to `3` from `50,000,000,000`"], ["+0x20", "u64", "world_market_price_point", 0, "12 times `pass_bidding_count` on every row: `1200` for `100`, `36` for `3`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 32, null], "fields": [["+0x00", "u64", "start_range_price", 0, "Same as Layout 2"], ["+0x08", "u64", "end_range_price", 0, "Same as Layout 2"], ["+0x10", "u64", "unit_price", 0, "Same as Layout 2"], ["+0x18", "u64", "pass_bidding_count", 0, "Same as Layout 2"]]}
+]}
+]}

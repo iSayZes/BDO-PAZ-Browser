@@ -2,10 +2,10 @@
 
     PABR | u32 record_count | record_count x Row | empty String Table
     | u32 string_table_start | u32 0
-    Row: u32 unknown_00 | u32 unknown_04 | u32 unknown_08 | character_id
+    Row: u32 probability_sum | u32 action_index | u32 probability | character_id
 
 `character_id` is a u32 in Layout 2 (client 3561 on) and a u16 in Layout 1.
-What the three numbers set is open. Layouts in
+`probability_sum` is the running sum of `probability`, up to 1,000,000. Layouts in
 docs/file-formats/bss/masterlessservantstaticstatus_bss.md.
 """
 
@@ -35,13 +35,13 @@ def parse_masterlessservantstaticstatus_records(data: bytes) -> list[dict]:
 def _read_rows(data: bytes, row: struct.Struct) -> list[dict]:
     records: list[dict] = []
     for pos in fixed_row_offsets(data, row.size, FILE_NAME):
-        unknown_00, unknown_04, unknown_08, character_id = row.unpack_from(data, pos)
+        probability_sum, action_index, probability, character_id = row.unpack_from(data, pos)
         records.append(
             {
                 "character_id": character_id,
-                "unknown_00": unknown_00,
-                "unknown_04": unknown_04,
-                "unknown_08": unknown_08,
+                "probability_sum": probability_sum,
+                "action_index": action_index,
+                "probability": probability,
             }
         )
     return records

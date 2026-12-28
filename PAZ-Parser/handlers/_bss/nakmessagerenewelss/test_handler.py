@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -18,7 +19,7 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import EXIST_FIELDS, FILE_NAME
+from .parser import EXIST_FIELDS, FILE_NAME, LAYOUTS, TEXT_FIELDS, NakLayout, parse_nakmessagerenewelss_records
 
 
 # Message type 0 is the Safe Zone message, `__eNakMessage_SafetyArea`'s row.
@@ -98,3 +99,54 @@ def test_every_text_line_has_loc_text(nak_result: HandlerResult) -> None:
         for text, message in (("main_text", "main_message"), ("sub_text", "sub_message")):
             if r[text]["text_kr"].strip():
                 assert r[message], (r["nak_message_type"], text)
+
+
+def _str8(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("ascii")
+
+
+def _background(texture_id: str, layout: NakLayout) -> bytes:
+    grid = struct.pack("<B16f", 1, *range(16)) if layout.has_grid else b""
+    return _str8(texture_id) + grid + struct.pack("<3f", -5.0, 100.0, 50.0)
+
+
+def _text(text: str, layout: NakLayout) -> bytes:
+    span_x = struct.pack("<f", 3.0) if layout.has_span_x else b""
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le") + _str8("Font") + _str8("FFFFEF82") + b"\x01" + span_x + struct.pack("<f", 4.0)
+
+
+def _row(layout: NakLayout) -> bytes:
+    """One row with a sub text, an effect and a sound."""
+    # sub_text, effect and sound are set, and Layout 4 has its two extra text flags between them.
+    flags = b"\x00\x01" + (b"\x00\x00" if layout.text_count == len(TEXT_FIELDS) else b"") + b"\x01\x01\x00"
+    # unknown_11, unknown_12, unknown_13, unknown_14, unknown_15
+    small = b"\x01\x07\x00\x02\x03" if "unknown_13" not in layout.missing_head else b"\x01\x07\x02\x03"
+    return b"".join((
+        flags, struct.pack("<IHf", 9, 300, 5.0), small, struct.pack("<II", 1, 0xABCD),
+        _background("Main", layout), _background("", layout),
+        *(_text(field, layout) for field in TEXT_FIELDS[: layout.text_count]),
+        struct.pack("<I", 1), _str8("fui_boom"), struct.pack("<Bhh", 0, -3, 6),
+        struct.pack("<IHHB", 1, 15, 4, 1),
+        struct.pack("<f", 118.0), struct.pack("<8s4f", bytes(8), 42.0, 42.0, 44.0, 44.0) if layout.has_icon_sizes else b"",
+    ))
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_a_small_table_reads_back(layout: NakLayout) -> None:
+    first, second = parse_nakmessagerenewelss_records(struct.pack("<I", 2) + _row(layout) * 2)
+
+    assert first == second
+    assert (first["nak_message_type"], first["ani_time"], first["contents_group_hash"]) == (9, 5.0, 0xABCD)
+    assert [first[field] for field in ("is_exist_sub_text", "is_exist_effect_bg", "is_exist_icon")] == [True, True, False]
+    assert (first["unknown_11"], first["unknown_12"], first["unknown_14"], first["unknown_15"]) == (1, 7, 2, 3)
+    assert first["unknown_13"] == (None if "unknown_13" in layout.missing_head else 0)
+    assert (first["main_bg"]["texture_id"], first["main_bg"]["size"]) == ("Main", [100.0, 50.0])
+    assert first["main_bg"]["grid_pos_y"] == ([4.0, 5.0, 6.0, 7.0] if layout.has_grid else None)
+    assert (first["sub_text"]["text_kr"], first["sub_text"]["span_y"]) == ("sub_text", 4.0)
+    assert first["sub_text"]["span_x"] == (3.0 if layout.has_span_x else None)
+    has_extra_texts = layout.text_count == len(TEXT_FIELDS)
+    assert (first["sub_text3"] is not None, first["is_exist_sub_text3"]) == (has_extra_texts, False if has_extra_texts else None)
+    assert first["effects"] == [{"effect_name": "fui_boom", "loop": False, "pos_x": -3, "pos_y": 6}]
+    assert first["sounds"] == [{"audio_index": 15, "audio_index_b": 4, "console_play": True}]
+    assert first["icon_span_y"] == 118.0
+    assert first["unknown_sounds_14"] == ([44.0, 44.0] if layout.has_icon_sizes else None)

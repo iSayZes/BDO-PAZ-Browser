@@ -1,0 +1,8 @@
+{"clients": [[1614, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "`328` on client 3464"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 17, null], "fields": [["+0x00", "u32", "key", 0, "Row key; equals `item_key` on every row"], ["+0x04", "u32", "item_key", 0, "`enchant_level << 24 \\| item_id`, the packed key of `_common/item_key.py`"], ["+0x08", "u32", "item_id", 0, "The low 24 bits of `item_key`"], ["+0x0C", "u8", "enchant_level", 0, "The top byte of `item_key`"], ["+0x0D", "u32", "wait_second", 0, "`900` on every row (client 3474); see Field Names"]]},
+{"name": "`waititemoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equals the main file's `row_count`"], ["+0x04", "Index Row[row_count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "item_key", 0, "Row key, the main row's `key`"], ["+0x04", "u32", "offset", 0, "Start of the row in `waititem.dbss` plus 4, at its `item_key`"], ["+0x08", "u32", "size", 0, "Always `13`, the row size minus the 4-byte `key`"]]}
+]}
+]}

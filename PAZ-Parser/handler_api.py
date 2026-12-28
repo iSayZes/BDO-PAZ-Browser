@@ -62,8 +62,10 @@ STDLIB_MODULES = frozenset({
 CORE_CALLED_COMMON = frozenset({
     "_common.data_deps",
     "_common.html",
+    "_common.layout",
     "_common.loc",
     "_common.lookup_builders",
     "_common.lookup_index",
     "_common.pa_text",
+    "_common.table_view",
 })

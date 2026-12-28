@@ -13,8 +13,9 @@
 
 `--files` and `--versions` take lists with commas or spaces. Without
 --versions or --paz-folder the check reads only the PAZ folder last opened in
-the app, the installed game. It writes each doc's `## Versions` section and
-docs/client-files.json, and exits 1 when it changed one, so the hook stops the commit for a review. A staged or named
+the app, the installed game. It writes each doc's `## Versions` section,
+docs/client-files.json and the compiled layouts in PAZ-Parser/handlers/_layouts/,
+and exits 1 when it changed one, so the hook stops the commit for a review. A staged or named
 doc not in the layout format yet is listed as skipped and never stops it.
 Several docs or clients are checked on worker processes, sixteen (fewer on a smaller machine) unless --jobs says otherwise.
 A client a doc's Versions already lists, read against the same layouts, is skipped once its bytes are in client-files.json;
@@ -62,6 +63,7 @@ from format_docs.check_run import (  # noqa: E402
     write_doc,
 )
 from format_docs.client_files import ClientFiles, DocBytes, read_client_files, table_keys, write_client_files  # noqa: E402
+from format_docs.compile_layouts import write_compiled  # noqa: E402
 from format_docs.doc_index import IndexRows, index_rows  # noqa: E402
 
 DOCS_DIR = ROOT / "docs" / "file-formats"
@@ -133,7 +135,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         if pool is not None:
             pool.shutdown(cancel_futures=True)
         pending.flush()
-    return 1 if is_stopped or pending.has_new_client_files else 0
+    has_new_layouts = not args.no_write and _compile_layouts()
+    return 1 if is_stopped or pending.has_new_client_files or has_new_layouts else 0
+
+
+def _compile_layouts() -> bool:
+    """Brings the layouts the Edit tab reads up to date with the docs; True when that changed a file."""
+    changed = write_compiled()
+    if changed:
+        print(f"check_docs: {len(changed)} files in PAZ-Parser/handlers/_layouts/ updated, check and `git add` them", file=sys.stderr)
+    return bool(changed)
 
 
 class PendingDocs:

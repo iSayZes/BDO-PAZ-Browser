@@ -68,7 +68,7 @@ def test_rows_read_in_file_order() -> None:
         "icon_background_path": _BACKGROUND,
         "background_uv": [1, 244, 64, 306],
         "default_background_uv": [247, 1, 328, 81],
-        "unknown_icon_background_path_20": 0,
+        "text_no": 0,
     }
     assert (second["family_skill_key"], second["module_param"], second["limit_grade"]) == (8, 5000, 25)
 
@@ -76,7 +76,7 @@ def test_rows_read_in_file_order() -> None:
 def test_layout_1_rows_lack_only_the_last_field() -> None:
     newer = [{**record} for record in parse_familyskill_records(_DATA)]
     for record in newer:
-        del record["unknown_icon_background_path_20"]
+        del record["text_no"]
     assert parse_familyskill_records(_OLD_DATA) == newer
 
 

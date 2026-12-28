@@ -1,0 +1,15 @@
+{"clients": [[1355, 1], [1358, 2], [1481, 3], [1485, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "record_client_ref", 1, "String table index of the record client API URL"], ["+0x08", "u32", "event_banner_ref", 1, "String table index of the event banner URL"], ["+0x0C", "u32", "cash_shop_ref", 1, "String table index of the cash shop (in-game banner) URL"], ["+0x10", "u32", "cash_shop_ref_dup", 0, "Equals `cash_shop_ref` on clients 1358 to 3561"], ["+0x14", "u32", "cash_shop_ref_dup2", 0, "Equals `cash_shop_ref` on clients 1358 to 3561"], ["+0x18", "u32", "replay_ref", 1, "String table index of the replay API URL"], ["+0x1C", "u32", "payment_ref", 1, "String table index of the payment URL"], ["+0x20", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table; `0x20` on every client checked"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `5` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 URL templates in first-use order; see URLs"]]}
+]},
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "record_client_ref", 0, "As in Layout 4"], ["+0x08", "u32", "event_banner_ref", 0, "As in Layout 4"], ["+0x0C", "u32", "cash_shop_ref", 0, "As in Layout 4"], ["+0x10", "u32", "cash_shop_ref_dup", 0, "As in Layout 4"], ["+0x14", "u32", "cash_shop_ref_dup2", 0, "As in Layout 4"], ["+0x18", "u32", "replay_ref", 0, "As in Layout 4"], ["+0x1C", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, `0x1C`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "record_client_ref", 0, "As in Layout 4"], ["+0x08", "u32", "event_banner_ref", 0, "As in Layout 4"], ["+0x0C", "u32", "cash_shop_ref", 0, "As in Layout 4"], ["+0x10", "u32", "cash_shop_ref_dup", 0, "As in Layout 4"], ["+0x14", "u32", "cash_shop_ref_dup2", 0, "As in Layout 4"], ["+0x18", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, `0x18`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "record_client_ref", 0, "As in Layout 4"], ["+0x08", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, `0x08`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]}
+]}
+]}

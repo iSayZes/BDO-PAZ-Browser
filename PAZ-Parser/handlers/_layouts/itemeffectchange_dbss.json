@@ -1,0 +1,14 @@
+{"clients": [[1276, 1], [3387, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "One group per mesh key"], ["+0x04", "Group[group_count]", "groups", 0, "See Group"]]},
+{"name": "Group", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "`6`, `11` or `21` on client 3482; never `0`"], ["+0x04", "Entry[entry_count]", "entries", 0, "Levels `0` to `entry_count - 1` in order; see Entry"]]},
+{"name": "Entry", "size": [true, 13, null], "fields": [["+0x00", "u32", "mesh_key", 0, "Item mesh key; the same in every entry of a group, unique per group"], ["+0x04", "u8", "enchant_level", 0, "Enhancement level, equal to the entry's index in its group"], ["+0x05", "str8", "mesh_file", 0, "Lowercase `.pac` path under `character/model/`, e.g. `1_pc/1_phm/weapon/1_onehandsword/phm_01_ohs_0017_r.pac`"]]},
+{"name": "`itemeffectchangeoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "group_count", 0, "Equals the main file's `group_count`"], ["+0x04", "Index Group[group_count]", "groups", 0, "See Index Group"]]},
+{"name": "Index Group", "size": [true, 8, null], "fields": [["+0x00", "u32", "row_count", 0, "Equals the `entry_count` of the main group with this mesh key"], ["+0x04", "u32", "mesh_key", 0, "The mesh key of every entry the rows point at"], ["+0x08", "Index Row[row_count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "enchant_level", 0, "The entry's `enchant_level`"], ["+0x04", "u32", "offset", 0, "Start of the entry in `itemeffectchange.dbss`, at its `mesh_key`"], ["+0x08", "u32", "size", 0, "Entry size: 13 plus the `mesh_file` length"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Entry", "size": [true, 11, null], "fields": [["+0x00", "u16", "mesh_key", 0, "Item mesh key, the low 16 bits of the sheet's key (see Field Names)"], ["+0x02", "u8", "enchant_level", 0, "Enhancement level, equal to the entry's index in its group"], ["+0x03", "str8", "mesh_file", 0, "Lowercase `.pac` path"]]},
+{"name": "Index Group", "size": [true, 6, null], "fields": [["+0x00", "u32", "row_count", 0, "Equals the main group's `entry_count`"], ["+0x04", "u16", "mesh_key", 0, "The mesh key of every entry the rows point at"], ["+0x06", "Index Row[row_count]", "rows", 0, "See Index Row; `size` is 11 plus the `mesh_file` length"]]}
+]}
+]}

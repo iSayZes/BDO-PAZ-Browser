@@ -1,0 +1,9 @@
+{"clients": [[2970, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of sets; 165 on client 3464"], ["+0x08", "Set Row[count]", "sets", 0, "See Set Row"], ["sets+0x00", "Substitute Table", "substitutes", 0, "See Substitute Table"], ["substitutes+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the substitute table ends"], ["string_table+0x04", "u32", "zero", 0, "Always 0"]]},
+{"name": "Set Row", "size": [true, 14, null], "fields": [["+0x00", "u32", "set_id", 0, "Unique; LOC type 113 `str_id1`, and the number in the skill name"], ["+0x04", "u16", "skill_no", 0, "Passive skill of the set effect; unique"], ["+0x06", "u32", "member_count", 0, "`3` or `4` on client 3464"], ["+0x0A", "u32[member_count]", "member_ids", 0, "Lightstone item IDs, ascending; a stone may repeat"], ["member_ids+0x00", "u32", "text_ref", 1, "String table index of the Korean name and effect; equals the row index"]]},
+{"name": "Substitute Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Number of substitute rows"], ["+0x04", "Substitute Row[count]", "rows", 0, "See Substitute Row"]]},
+{"name": "Substitute Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "item_id", 0, "A Lightstone item ID; unique"], ["+0x04", "u32", "member_id", 0, "The member item ID it counts as in `member_ids`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "Shared PABR entries"]]}
+]}
+]}

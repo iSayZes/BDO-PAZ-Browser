@@ -1,0 +1,10 @@
+{"clients": [[1504, 1], [1608, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 13, null], "fields": [["+0x00", "u8", "movie_contents_type", 0, "Row key. `7` is the wormhole movie, `11` the Hadum screen"], ["+0x01", "u32", "bink_path_ref", 1, "String table index of the `.bk2` movie (`UI_Movie/Loading/Hadum_Fade2.bk2`)"], ["+0x05", "u32", "web_path_ref", 1, "String table index of the `coui://` `.webm` movie, empty for type `11`"], ["+0x09", "u32", "image_path_ref", 1, "String table index of the image (`Combine/Loading/Hadum.dds`), empty for type `7`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings"], ["+0x04", "pstr[string_count]", "strings", 0, "UTF-8 or UTF-16 text"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 9, null], "fields": [["+0x00", "u8", "movie_contents_type", 0, "`0`, `6`, `7` and `11`. The wormhole movie is type `6` here"], ["+0x01", "u32", "bink_path_ref", 0, ""], ["+0x05", "u32", "unknown_str_ref", 1, "String table index, the empty string on all four rows"]]}
+]}
+]}

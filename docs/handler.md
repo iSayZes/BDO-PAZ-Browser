@@ -254,7 +254,8 @@ A handler opts in with two pieces:
    `get_records()`) the column sorts by. Use the raw value, not the rendered
    text: `duration_ms`, not the `1h 30m` string; `offset`, not `0x0000ABCD`.
 2. Return `sort_keys(columns)` from `sortable_fields()`. It keeps column
-   order, and the API rejects any field not in it.
+   order. The API sorts by these fields and, for a handler that pages and sorts
+   from `get_records()`, by any other field of the records.
 
 The column labels come from the handler's `lang/*.json`, so build the list in a
 `_columns()` method and use it in both places. Index the table directly
@@ -276,6 +277,33 @@ def sortable_fields(self) -> tuple[str, ...]:
 Columns without a `sort_key`, and plain `(label, css_class, extra_attrs)`
 tuples, render as normal headers you cannot click. A handler that declares no
 fields shows no sortable headers at all.
+
+#### Extra Columns
+
+In the app every record field can be a column. The Columns menu lists the
+handler's columns, which show by default, and the other fields of the page's
+records, which do not. `table()` adds a picked field after the handler's
+columns, labelled with the field name and sortable. A handler does nothing
+for this; the state is in `_common/table_view.py`.
+
+- Not offered: display-only fields (`_` keys) and where the parser found the
+  record (`row`, `offset`, `data_size`, `_PARSER_FIELDS` in `table_view.py`).
+- `unknown_*` and `padding_*` fields need **Show unknown fields** in the menu.
+- An extra column shows the raw value: `-` when empty, a check mark or cross
+  for a bool, the first 3 entries of a list. Give a field a column of its own
+  when it needs a formatter, an icon or a link.
+- A table whose row count differs from the page's records (grouped rows)
+  offers only its own columns.
+- A handler that overrides `render_data_page()` wraps its table in
+  `page_records(records, is_sortable=False)`, as `quest.dbss` does.
+- `browser.py --render` shows the handler's columns only.
+
+The menu also pins columns: pinned ones come first and stay in place while the
+table scrolls sideways, the first column by default. `table()` moves the cells,
+and `ui/js/features/table-pins.js` measures the widths.
+
+The menu saves a column's choice and pin under its `sort_key`, or its label without
+one, so renaming a `sort_key` brings that column back to its default.
 
 #### Default Sort
 
@@ -1128,6 +1156,7 @@ _common/
 ├── html.py
 ├── hunting_ground.py    # drop window hunting grounds: names (LOC type 116, else HUNTING_GROUND_NAME_KR), row links, zones per monster (CHARACTER_HUNTING_GROUNDS)
 ├── offset_table.py      # OffsetTableHandler: the one preview handler for every offset companion
+├── pabr_frame.py        # frame_layouts() and read_framed_records(): a .bss table that is a PABR file from client 805 on and a bare u32 count with rows before
 ├── pabr_offset.py       # offset companions: u8, u16 or u32 keys, with or without PABR magic
 ├── prefixed_string.py   # length-prefixed strings: strict and lenient readers
 ├── inline_text.py       # decode_inline_text(): the stored \n escape of inline text
@@ -1458,8 +1487,7 @@ it (`character_id` at `+0xAA` in
 `unknown_5d` byte count on mount and ship gear); characters named by zero
 or several items are left out. The `characterobject.dbss` Item column reads it.
 The `characterstatic.dbss` `source_item_id` holds the same link for 4,874 of
-its 5,108 characters and none it lacks (client 3464), so the index does not
-read it.
+its 5,108 characters and no link the index lacks (client 3464), so the index does not read it.
 
 `KNOWLEDGE_CHARACTERS` maps a knowledge card to every character whose
 `getknowledge(<id>);` action script grants it, in ascending ID order.
@@ -2014,7 +2042,7 @@ lets `icon_overrides.json` correct them like any other kind. Quest and character
 assets far more often than after their ID, so a guess would be wrong more often
 than right; those kinds return an empty path and the cell renders a placeholder.
 
-`BUFF` is low for the same reason: only 15,076 of 44,645 buffs store an icon,
+`BUFF` is low too: only 15,076 of 44,645 buffs store an icon,
 mostly the shown buffs and the runs of hidden effects behind them. Of those,
 14,884 files exist; the other 192 buffs point at 22 paths the client does not
 ship.
@@ -2181,9 +2209,10 @@ The handlers whose try differs loop over `client_order()` themselves:
 `itemenchant.dbss` and `characterstatic.dbss` try a sample of the file (below),
 `minigamefindtool.dbss` checks the block size without a read,
 `buffoffset.dbss` and the PABR value tables (below) report each break without
-its layout number, and the `*.paac` action charts (`_paac/layouts.py`: the
-differences between clients 1784, 2335, 2919, 3258 and 3483 are fields of one
-`ChartLayout`) report the breaks without the file name.
+its layout number, and the `*.paac` action charts (`_paac/layouts.py`: each
+older layout is a `replace()` of the next newer `ChartLayout`, with its frame
+event readers in `event_types.py` and its parameter shapes in
+`element_parameters.py`) report the breaks without the file name.
 A PABR value table (`_bss/pabr_values/`) lists its older layouts in
 `ValueTable.older_layouts`, each a `ValueTable` of the same file with its own
 fields and `clients` (`siegeterritoryoptionstaticstatus.bss` in
@@ -2194,7 +2223,9 @@ column. `without_fields` and `fields_through` (`layout.py`) build an older
 layout's fields from a newer one's by field name (`greatseaoption.bss` in
 `greatsea_tables.py`). `ValueField.limit` rejects a value of `limit` or more, for
 a layout whose rows a file of an older layout would also fill
-(`delegateservant.bss`). `test_older_layouts_take_older_client_ranges` in
+(`delegateservant.bss`). `ValueField.convert` turns a value of an older layout
+into the shape the newest one stores (`bloodaltar.bss`, one item key into a
+reward list). `test_older_layouts_take_older_client_ranges` in
 `_bss/pabr_values/test_handler.py` fails when an older layout's range does not
 end before the next newer one starts.
 A value table the live client no longer ships ends the `clients` of its newest
@@ -2217,7 +2248,7 @@ one of them claim the same client. When the same bytes mean different things on 
 None: `totalquestcounttype.bss` names its values by `CppEnums.QuestType` on
 clients 1109 to 2492 (`older` in `_bss/totalquestcount/tables.py`) and by the
 live enum otherwise. Ask for the raw number with `effective_client()` only when
-no range fits the question; its tables re-parse on every change of the version.
+no range fits the question; a table that does so re-parses on every change of the version.
 
 A client change drops every handler's `_data_cache` slots. The records cache
 re-parses only the tables whose build asked for the client: after
@@ -2258,7 +2289,7 @@ below), so handler code may import only what every exe bundles.
 |------|-------|
 | `CORE_MODULES` | `bdo_models`, `bdo_preview`, `record_fields`, `table_sort`, `ui_text` |
 | `STDLIB_MODULES` | the standard library modules handlers use today (`struct`, `dataclasses`, `re`, ...) |
-| `CORE_CALLED_COMMON` | the `_common` modules the core imports: `data_deps`, `html`, `loc`, `lookup_builders`, `lookup_index`, `pa_text` |
+| `CORE_CALLED_COMMON` | the `_common` modules the core imports: `data_deps`, `html`, `layout`, `loc`, `lookup_builders`, `lookup_index`, `pa_text`, `table_view` |
 
 `tests/test_handler_imports.py` fails when handler code (anything under
 `handlers/` but `test_*.py`) imports a module outside the first two lists, or
@@ -2293,6 +2324,18 @@ to it alone leaves the version as it was.
 `browser.py --handler-version <file or key>` and the `handler_version` field of
 `browser.py --records --json`, next to `client_version`. From source it is the last commit that changed
 that file set, with a `+` for uncommitted edits.
+
+### Compiled Layouts
+
+`handlers/_layouts/` holds the layouts of the `.bss` and `.dbss` format docs
+as JSON, one file per doc, so the Edit tab of an installed app gets a changed
+layout with the next handler pack. The files are written from the docs (see
+[Compiled Layouts](format-docs.md#compiled-layouts)), never by hand, and a
+handler does not need them. `_common/layout/` reads and writes a table by such
+a layout. The doc check walks the files with the same code.
+
+`_layouts/links.json` says which fields hold the ID of another table's row.
+`_common/layout/links.py` lists the tables they can point to.
 
 ## Required `__init__.py`
 

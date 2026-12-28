@@ -1,0 +1,9 @@
+{"clients": [[2011, 1], [2207, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u16", "region_key", 0, "`regioninfo.bss` region key of a storage town (LOC type 17); unique per row"], ["+0x02", "u32", "knowledge_key", 0, "Knowledge entry (LOC type 34) of the town's area; shared by the towns of one area"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "u32", "item_count", 0, "Number of `item_ids`; `30` on client 2107"], ["rows+0x04", "u32[item_count]", "item_ids", 0, "Item IDs (LOC type 0), from `40780` Greater Blessed Spirit Essence; see Notes"]]}
+]}
+]}

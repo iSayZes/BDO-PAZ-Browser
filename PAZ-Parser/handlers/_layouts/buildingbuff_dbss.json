@@ -1,0 +1,10 @@
+{"clients": [[1346, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "list_count", 0, "`4` on clients 1784 and 3474"], ["+0x04", "Villa List[list_count]", "lists", 0, "List `i` holds `villa_count` `i + 1`; see Villa List"]]},
+{"name": "Villa List", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "`0` for lists 1 to 3 on clients 1784 and 3474"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u16", "buff_index", 0, "Position in the list, `0` up; the key within the list"], ["+0x02", "u16", "skill_no", 0, "The buff skill; LOC type 10 holds its name and effect text"], ["+0x04", "i64", "cost", 0, "Price in silver"]]},
+{"name": "`buildingbuffoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "list_count", 0, "Equals the main file's `list_count`"], ["+0x04", "Offset List[list_count]", "lists", 0, "List `i` indexes main list `i`; see Offset List"]]},
+{"name": "Offset List", "size": [true, 4, null], "fields": [["+0x00", "u32", "row_count", 0, "Equals the main list's `row_count`"], ["+0x04", "Offset Row[row_count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "buff_index", 0, "Key of the row it points at, together with the list"], ["+0x02", "u32", "offset", 0, "Start of the row's `skill_no` in `buildingbuff.dbss`, past its `buff_index`"], ["+0x06", "u32", "size", 0, "`10`, `skill_no` and `cost`"]]}
+]}
+]}

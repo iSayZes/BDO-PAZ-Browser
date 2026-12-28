@@ -1,0 +1,6 @@
+{"clients": [[805, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u8[1984][2176]", "cells", 0, "1,984 rows of 2,176 cells, row 0 at the south edge; see Grid"], ["+0x41E004", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the cells end: `0x41E004`"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0` in every file on clients 1784 and 3482"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]}
+]}

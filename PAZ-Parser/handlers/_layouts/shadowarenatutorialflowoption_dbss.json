@@ -1,0 +1,11 @@
+{"clients": [[1416, 1], [1529, 2], [1636, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u8", "tutorial_class_type", 0, "`TutorialClassType`: `101` (no class) on every client"], ["+0x01", "i64", "tuto_text_delay", 0, "`TutoTextDelay`: `0`. Delay before the dialog moves on"], ["+0x09", "i64", "tuto_forced_exit_time", 0, "`TutoForcedExitTime`: `0`. Time until the tutorial is ended"], ["+0x11", "i64", "tuto_click_delay", 0, "`TutoClickDelay`: `0`. Delay before the dialog moves on"]]}
+]},
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u8", "tutorial_class_type", 0, "`101`"], ["+0x01", "i64", "unknown_01", 0, "`0` on every client"], ["+0x09", "i64", "unknown_09", 0, "`0` on every client"]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "i64", "unknown_01", 0, "`0` on every client"], ["+0x08", "i64", "unknown_09", 0, "`0` on every client"]]}
+]}
+]}

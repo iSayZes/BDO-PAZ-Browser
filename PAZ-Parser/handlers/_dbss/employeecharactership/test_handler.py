@@ -52,7 +52,7 @@ CASE = HandlerCase(
         SchemaTest(required_keys=[
             "character_key", "employee_max", "employee_spawn_count", "food_max",
             "ocean_ship_cannon_setup", "ship_food_recovery", "ship_cannon_recovery",
-            "damage_diagram_restoration_cost", "unknown_1e", "unknown_22", *_FLAG_FIELDS,
+            "damage_diagram_restoration_cost", "ocean_ship_angle", "ocean_ship_wind", *_FLAG_FIELDS,
             "new_cannon_count", "new_cannon_speed", "manual_cannon_fire_min_length",
             "manual_cannon_fire_max_length", "manual_cannon_fire_random_dist",
             "manual_cannon_fire_random_pos", "manual_cannon_fire_max_angle",

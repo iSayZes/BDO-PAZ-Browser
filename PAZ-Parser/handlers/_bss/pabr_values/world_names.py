@@ -10,8 +10,15 @@ _REWARD_ITEM_KEY, _REWARD_ITEM_COUNT = 0, 2
 
 
 def reward_entry_text(entry: list) -> str:
-    """An `[item_enchant_key, padding, item_count]` entry as `Combat Secret Book (M) x1`."""
+    """An `[item_enchant_key, padding, item_count]` entry as `Combat Secret Book (M) x1`, without a count when it is None."""
+    if entry[_REWARD_ITEM_COUNT] is None:
+        return item_key_text(entry[_REWARD_ITEM_KEY])
     return item_count_text(entry[_REWARD_ITEM_KEY], entry[_REWARD_ITEM_COUNT])
+
+
+def single_reward_entry(item_key: int) -> list[list[int | None]]:
+    """The one reward item key of a bloodaltar.bss Layout 1 stage as a reward list. That layout stores no count."""
+    return [[item_key, None, None]]
 
 
 def item_key_entry_text(item_key: int) -> str:

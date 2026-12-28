@@ -528,7 +528,9 @@ All multi-byte values are little-endian.
 
 The names are the columns of the `SHA_DisplayEnding_Table` sheet of the
 version 1784 server datasheets, one row of `3000` and `3000`. The order of
-the two equal values was checked in the game code of client 1784.
+the two equal values was checked in the game code of client 1784. Both are
+milliseconds: the time until the victory message, and until the defeat message
+after the last team member dies.
 
 ## Notes
 

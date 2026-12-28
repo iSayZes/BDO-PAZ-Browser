@@ -1,0 +1,9 @@
+{"clients": [[1230, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 4, null], "fields": [["+0x00", "u32", "character_key", 0, "Key of a `maid.dbss` row and a LOC type 6 character name"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 2, null], "fields": [["+0x00", "u16", "character_key", 0, ""]]}
+]}
+]}

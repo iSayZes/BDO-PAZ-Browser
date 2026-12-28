@@ -1,0 +1,7 @@
+{"clients": [[1016, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows: `6` to `16` up to client 1771, `0` from client 1774"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 5, null], "fields": [["+0x00", "u16", "character_key", 0, "`CharacterKey`: `27952` (Ranger) for class type `52`, LOC type 6 names it"], ["+0x02", "u8", "class_type", 0, "`ClassType`, LOC type 21 names it (`52` Jordine)"], ["+0x03", "u16", "effect_character_key", 0, "`EffectCharacterKey`: `27979` (Possess) on every row"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings, `0` on every client"], ["+0x04", "pstr[string_count]", "strings", 0, "No field reads a string"]]}
+]}
+]}

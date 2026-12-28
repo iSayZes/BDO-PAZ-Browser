@@ -1,0 +1,8 @@
+{"clients": [[1292, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of skills"], ["+0x08", "Skill[count]", "skills", 0, "Variable-size entries, back to back; see Skill"], ["skills+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "string_table_start", 0, "Offset of `string_count`, where the skills end"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Skill", "size": [true, 6, null], "fields": [["+0x00", "u16", "skill_no", 0, "`skill.dbss` skill number; unique"], ["+0x02", "u32", "link_count", 0, "Number of links; at least `1` on clients 1784 and 3474"], ["+0x06", "Link[link_count]", "links", 0, "The `guildhousecraftskill.dbss` rows that list this skill; see Link"]]},
+{"name": "Link", "size": [false, 8, null], "fields": [["+0x00", "i32", "receipe_key", 0, "House use, the `receipe_key` of a `guildhousecraftskill.dbss` row"], ["+0x04", "u32", "slot", 0, "Where the skill sits in that row: `1` for `skill_nos[0]` up to `5` for `skill_nos[4]`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `0` on every client checked"], ["+0x04", "pstr[string_count]", "strings", 0, "No skill reads a string"]]}
+]}
+]}

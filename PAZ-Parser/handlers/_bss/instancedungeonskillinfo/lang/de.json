@@ -1,11 +1,18 @@
 {
   "columns": {
     "class": "Klasse",
-    "list": "Liste",
+    "slot": "Schnellslot",
     "skillNo": "Talent-Nr.",
-    "skill": "Talent"
+    "skill": "Talent",
+    "effect": "Effekt"
   },
   "meta": {
     "count": "{count} Talente"
+  },
+  "quickViewIcons": {
+    "0": "Keiner",
+    "1": "Verteidigung",
+    "2": "Kontrolleffekt",
+    "3": "Griff"
   }
 }

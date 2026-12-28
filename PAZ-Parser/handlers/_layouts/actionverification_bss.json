@@ -1,0 +1,15 @@
+{"clients": [[1220, 1], [1280, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of characters; `14` on client 3474"], ["+0x08", "Character[count]", "characters", 0, "See Character"], ["characters+0x00", "String Table", "string_table", 0, "Empty string table"], ["string_table+0x00", "u32", "string_table_start", 0, "End of the characters, `1320` on client 3561"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Character", "size": [true, 8, null], "fields": [["+0x00", "u32", "character_key", 0, "Character key (LOC type 6 name); unique in the file; see Notes"], ["+0x04", "u32", "action_count", 0, "Number of actions"], ["+0x08", "Action[action_count]", "actions", 0, "See Action"]]},
+{"name": "Action", "size": [false, 8, null], "fields": [["+0x00", "u32", "action_hash", 0, "`ascii_key_hash` of the action name (`_common/string_hash.py`); unique within a character"], ["+0x04", "u32", "able_call_time", 0, "`AbleCallTime`, the sheet value cut to a whole number (`598.290598` is stored as `598`)"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "`0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Character", "size": [true, 6, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "action_count", 0, ""], ["+0x06", "Action[action_count]", "actions", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; `5` on client 1230"], ["+0x08", "Row[count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "Empty string table"], ["string_table+0x00", "u32", "string_table_start", 0, "End of the rows, `88` on client 1230"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "unknown_00", 0, "`8` in every row; see Open Questions"], ["+0x04", "u32", "unknown_04", 0, "`0` in every row"], ["+0x08", "u32", "character_key", 0, "Player class character key"], ["+0x0C", "u32", "able_call_time", 0, "As in Layout 2"]]}
+]}
+]}

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import struct
 from dataclasses import replace
 from typing import Any
 
@@ -16,6 +17,7 @@ from tests.framework import (
 )
 
 from _common.texture_string import TEXTURE_STRING_COMBINE
+from .parser import LAYOUTS, EventLayout, parse_eventguidess_records
 
 
 _FILE_NAME = "eventguidess.bss"
@@ -86,3 +88,28 @@ def test_every_reward_names_an_item(eventguide_result: HandlerResult) -> None:
         if name == str(key)
     ]
     assert not unnamed, unnamed
+
+
+def _str16(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+
+
+def _str8(text: str) -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode("ascii")
+
+
+@pytest.mark.parametrize("layout", LAYOUTS, ids=lambda layout: f"layout {layout.number}")
+def test_a_small_table_reads_back(layout: EventLayout) -> None:
+    row = b"".join((
+        *(_str16(text) for text in ("제목", "제목", "본문", "기간")),
+        _str8("Icon"), _str8("Bg"), struct.pack("<QQ", 100, 200),
+        _str8("2610210002"), _str8(""), _str8("openui(newquest)"),
+        _str16("바로가기") if layout.has_function_desc else b"",
+        struct.pack("<BII2I", 1, 14, 2, 65950, 65951),
+    ))
+    first, second = parse_eventguidess_records(struct.pack("<I", 2) + row + row)
+
+    assert first == second
+    assert (first["event_key"], first["sub_desc_kr"], first["function"]) == (14, "본문", "openui(newquest)")
+    assert (first["start_time"], first["end_time"], first["tag"], first["rewards"]) == (100, 200, 1, [65950, 65951])
+    assert first["function_desc_kr"] == ("바로가기" if layout.has_function_desc else None)

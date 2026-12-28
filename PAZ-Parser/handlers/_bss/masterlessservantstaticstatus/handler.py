@@ -18,16 +18,18 @@ from .parser import parse_masterlessservantstaticstatus_records
 
 
 _LANG_DIR = Path(__file__).parent / "lang"
+# A probability of 1,000,000 is 100%.
+_PROBABILITY_PER_PERCENT = 10_000
 
 
 class MasterlessServantStaticStatusBssHandler(PreviewHandler):
-    """The three numbers per row are `unknown_*`: on the records for search and export, without a column."""
-
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
         return [
             Column(cols["characterId"], "num", sort_key="character_id"),
             Column(cols["name"], sort_key="name"),
+            Column(cols["actionIndex"], "num", sort_key="action_index"),
+            Column(cols["probability"], "num", sort_key="probability"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -62,7 +64,12 @@ class MasterlessServantStaticStatusBssHandler(PreviewHandler):
         start = page * page_size
         meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records))
         rows = [
-            [character_key_cell(r["character_id"], r["has_character_row"]), e(r["name"])]
+            [
+                character_key_cell(r["character_id"], r["has_character_row"]),
+                e(r["name"]),
+                e(r["action_index"]),
+                e(f"{r['probability'] / _PROBABILITY_PER_PERCENT:g}%"),
+            ]
             for r in records[start : start + page_size]
         ]
         return table(meta, self._columns(), rows)

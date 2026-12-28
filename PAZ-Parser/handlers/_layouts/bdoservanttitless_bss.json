@@ -1,0 +1,16 @@
+{"clients": [[1762, 1], [2468, 2], [3537, 3], [3561, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR`"], ["+0x04", "u32", "record_count", 0, "254 on client 3537"], ["+0x08", "Row[record_count]", "records", 0, "See Row"], ["records+0x00", "String Table", "string_table", 0, "The titles"], ["string_table+0x00", "u32", "string_table_start", 0, "Absolute offset of `string_count`"], ["string_table+0x04", "u32", "zero", 0, "`0`"]]},
+{"name": "Row", "size": [false, 8, null], "fields": [["+0x00", "u32", "character_id", 0, "Servant character, as in `servant.bss`; unique"], ["+0x04", "u32", "title_name", 1, "Index into `strings`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "24 on client 3537"], ["+0x04", "pstr[string_count]", "strings", 0, "`품종 1번` to `품종 24번`, wide (`is_wide` 1)"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Row", "size": [false, 6, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u32", "title_name", 0, ""]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u32", "title_name", 0, ""], ["+0x06", "u32", "contents_option", 0, "`0`, or a contents group key: 258, 590, 751, 828, 2168 on 6 rows (client 3474)"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 12, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u16", "character_id_dup", 0, "Equals `character_id` on every row"], ["+0x04", "u32", "title_name", 0, ""], ["+0x08", "u32", "contents_option", 0, ""]]}
+]}
+]}

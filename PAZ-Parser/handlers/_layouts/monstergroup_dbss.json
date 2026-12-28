@@ -1,0 +1,13 @@
+{"clients": [[1346, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Same count as the offset table"], ["+0x04", "Record[count]", "records", 0, "See Record; in offset-table order"]]},
+{"name": "Record", "size": [true, 2, null], "fields": [["+0x00", "u16", "key_prefix", 0, "Copy of the group's `group_key`"], ["+0x02", "Group Record", "group", 0, "`size` bytes of the offset row; the offset row points here"]]},
+{"name": "Group Record", "size": [true, 6, null], "fields": [["+0x00", "u16", "group_key", 0, "Same as the offset row `group_key`"], ["+0x02", "u32", "member_count", 0, "Number of members; `0` on group 18 (client 3474)"], ["+0x06", "Member[member_count]", "members", 0, "See Member; ascending `character_key` in every group"]]},
+{"name": "Member", "size": [false, 8, null], "fields": [["+0x00", "u32", "character_key", 0, "Monster character key; LOC type 6 names it"], ["+0x04", "u32", "percent", 0, "On the 1,000,000 = 100% scale; `1,000,000` on the last member of every group, see `percent` Values"]]},
+{"name": "`monstergroupoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "group_key", 0, "Group key"], ["+0x02", "u32", "offset", 0, "Start of the group record in `monstergroup.dbss`, past the key copy"], ["+0x06", "u32", "size", 0, "Length of the group record, the key copy left out"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Member", "size": [false, 6, null], "fields": [["+0x00", "u16", "character_key", 0, ""], ["+0x02", "u32", "percent", 0, ""]]}
+]}
+]}

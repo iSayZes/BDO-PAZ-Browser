@@ -4,10 +4,10 @@
     Row: u32 family_skill_key | u32 level | str16 name_kr | str16 description_kr
     | u8 module_no | u32 module_param | u32 need_point | u32 limit_grade
     | str8 icon_path | str8 icon_background_path | u32[4] background_uv
-    | u32[4] default_background_uv | u32 unknown_icon_background_path_20
+    | u32[4] default_background_uv | u32 text_no
 
 That is Layout 2 (client 1280 on). Layout 1 (clients 1267 to 1276) has no
-`unknown_icon_background_path_20`, and its records leave the field out.
+`text_no`, and its records leave the field out.
 `level` counts from 0. `familyskilloffset.dbss` is a `PABR` index (u32 key,
 offset and size per row) that points at the row start.
 Full layout in docs/file-formats/dbss/familyskill_dbss.md.
@@ -61,7 +61,7 @@ def _read_row(reader: RecordReader, layout: FamilySkillLayout) -> dict:
     icon_background_path = reader.text(wide=False)
     background_uv = list(reader.unpack(_REGION))
     default_background_uv = list(reader.unpack(_REGION))
-    tail = dict(zip(("unknown_icon_background_path_20",), reader.unpack(_U32))) if layout.has_tail else {}
+    tail = dict(zip(("text_no",), reader.unpack(_U32))) if layout.has_tail else {}
     return {
         KEY_FIELD: key,
         "level": level,

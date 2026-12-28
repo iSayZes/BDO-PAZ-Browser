@@ -1,0 +1,11 @@
+{"clients": [[1256, 1], [1346, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of courses, `13`"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 40, null], "fields": [["+0x00", "u32", "course_key", 0, "Row key"], ["+0x04", "u32", "course_key_dup", 0, "Equals `course_key`"], ["+0x08", "f32[3]", "start_position", 0, "World position x, y, z"], ["+0x14", "f32[3]", "destination_position", 0, "World position x, y, z"], ["+0x20", "u64", "node_count", 0, "Number of `nodes`, up to `5`"], ["+0x28", "u32[node_count]", "nodes", 0, "Node keys in course order, `1159` Ahto Farm to `1151` Sarma Outpost on course 13"]]},
+{"name": "`racecourseoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `racecourse.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "course_key", 0, ""], ["+0x04", "u32", "data_offset", 0, "Absolute offset of the row's `course_key_dup`"], ["+0x08", "u32", "data_size", 0, "From `course_key_dup` to the end of the row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 36, null], "fields": [["+0x00", "u32", "course_key", 0, ""], ["+0x04", "f32[3]", "start_position", 0, ""], ["+0x10", "f32[3]", "destination_position", 0, ""], ["+0x1C", "u64", "node_count", 0, ""], ["+0x24", "u32[node_count]", "nodes", 0, ""]]}
+]}
+]}

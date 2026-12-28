@@ -72,15 +72,16 @@ def test_from_source_without_git_there_is_no_handler_version(monkeypatch: pytest
 def test_a_key_the_manifest_lacks_has_no_version(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(handler_versions, "active_pack", lambda: _pack({}))
     assert Api().get_handler_version("buffsimply.bss") == {}
-    assert json_export("gamecommondata/binary/buffsimply.bss", 3464, [])["handler_version"] is None
+    assert json_export("gamecommondata/binary/buffsimply.bss", 3464, None, [])["handler_version"] is None
 
 
 def test_the_records_json_names_the_file_client_handler_and_version(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(handler_versions, "active_pack", lambda: _pack({".loc": "2026.10.10"}))
     rows = [{"key": 1, "text": "Adventure's Boon"}]
-    assert json_export("languagedata_en.loc", 3464, rows) == {
+    assert json_export("languagedata_en.loc", 3464, "NA", rows) == {
         "file": "languagedata_en.loc",
         "client_version": 3464,
+        "region": "NA",
         "handler": ".loc",
         "handler_version": "2026.10.10",
         "records": rows,

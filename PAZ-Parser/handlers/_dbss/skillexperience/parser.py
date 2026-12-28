@@ -5,7 +5,7 @@ share one container and differ only in the row tail:
 
     u32 row_count | row_count x row, every row opening with its u16 level
 
-The row fields follow the client 1784 server dump, which reads each row into
+The row fields follow the decompiled version 1784 server code, which reads each row into
 its static status and fills the same members from the developer sheets
 (`SkillPointEXP_Table_New`, `GuildSkillPointEXP_Table`, `ProductExp_Table`).
 `is_exp_defined` is the flag the server sets once every EXP field of the row

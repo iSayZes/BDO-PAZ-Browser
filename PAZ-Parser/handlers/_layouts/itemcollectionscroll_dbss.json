@@ -1,0 +1,8 @@
+{"clients": [[1445, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows; `2` on client 3474"], ["+0x04", "Row[count]", "rows", 0, "Back to back to the end of the file; see Row"]]},
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u32", "grade", 0, "Gauge level, `1` or `2`; unique per row, the index key"], ["+0x04", "i32", "drop_rate", 0, "Item Drop Rate bonus, 1,000,000 = 100%"], ["+0x08", "i32", "count_rate", 0, "Item Drop Amount bonus, 1,000,000 = 100%"], ["+0x0C", "i32", "cost_percent", 0, "Charged time used per real second, 1,000,000 = 1 second (100%)"]]},
+{"name": "`itemcollectionscrolloffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `itemcollectionscroll.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "No magic, no trailer; see Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "grade", 0, "Key of the row it points at"], ["+0x04", "u32", "data_offset", 0, "Start of the row, at its `grade`"], ["+0x08", "u32", "data_size", 0, "`16`, the whole row"]]}
+]}
+]}

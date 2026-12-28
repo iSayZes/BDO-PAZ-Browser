@@ -1,0 +1,10 @@
+{"clients": [[2545, 1], [3561, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of rows"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; byte-packed"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Row", "size": [false, 24, null], "fields": [["+0x00", "u32", "fierce_battle_key", 0, "Sanctum key, `1` to `22` on client 3474"], ["+0x04", "u32", "kamasylvia_character_key", 0, "Kamasylvia's guardian character (Urugon, Old Mirumok, Fadus Archer); `0` on the gimmick rows"], ["+0x08", "u32", "odyllita_character_key", 0, "O'dyllita's guardian character (Ahib Dark Champion, Turo Berserker, Khalk); `0` on the gimmick rows"], ["+0x0C", "u32", "neutral_character_key", 0, "Neutral character: Faded Relic on the 20 sanctums, Mysterious Statue on the gimmick rows"], ["+0x10", "u8", "unknown_08", 0, "`0` on keys `1` to `20`, `1` on the gimmick rows"], ["+0x11", "u16", "skill_no", 0, "`skill.dbss` skill number of the sanctum buff, `62814` to `62828`"], ["+0x13", "u32", "name_ref", 1, "String table index of the Korean sanctum name"], ["+0x17", "u8", "unknown_0f", 0, "`0` on keys `1` to `20`, `1` on key `21`, `2` on key `22`"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Number of strings; `22` on client 3474, one per row"], ["+0x04", "pstr[string_count]", "strings", 0, "Wide Korean names in row order (`오네트 제1성소`)"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 16, null], "fields": [["+0x00", "u16", "fierce_battle_key", 0, ""], ["+0x02", "u16", "kamasylvia_character_key", 0, ""], ["+0x04", "u16", "odyllita_character_key", 0, ""], ["+0x06", "u16", "neutral_character_key", 0, ""], ["+0x08", "u8", "unknown_08", 0, ""], ["+0x09", "u16", "skill_no", 0, ""], ["+0x0B", "u32", "name_ref", 0, ""], ["+0x0F", "u8", "unknown_0f", 0, ""]]}
+]}
+]}

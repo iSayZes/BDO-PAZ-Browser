@@ -3,8 +3,8 @@
 The Arena of Arsha (`arsha*.bss`), the Shadow Arena duel tournament, the
 world boss non-PK regions, the Red Battlefield, Atoraxxion party matching,
 the matching queue thresholds and the Golden Pig Cave relay field
-(`personalrelayoption.bss`). A reward list holds `(item_key, item_count)`
-entries, as in the guild tables.
+(`personalrelayoption.bss`). The Red Battlefield layouts are in
+`redbattlefield_tables.py`.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ from _common.character import character_name
 from _common.client_versions import ClientRange
 from _common.item_key import item_name_tagged
 from .fields import CHARACTER_KEY, with_narrow_keys
-from .guild_names import reward_item_text
 from .instancefield_names import position_text
 from .layout import (
     Framing,
@@ -31,12 +30,8 @@ from .layout import (
 )
 from .names import item_icon_path
 from .pvp_names import action_hash_text, matching_condition_text, skill_text
-from .rosewar_names import game_key_text, region_text
-
-
-def _reward_items(name: str, column: str) -> ValueField:
-    """A u32-counted list of (u32 item key, u64 item count)."""
-    return ValueField(name, "IQ", column, display=reward_item_text, is_counted_list=True)
+from .redbattlefield_tables import RED_BATTLEFIELD
+from .rosewar_names import region_text
 
 
 def _action_hash(name: str, column: str) -> ValueField:
@@ -169,51 +164,7 @@ PVP_TABLES: tuple[ValueTable, ...] = (
         ),
         1421, "key", "character_key",
     ),
-    ValueTable(
-        "redbattlefieldstaticstatusmanager.bss",
-        (
-            *unknown_fields(
-                (0x04, "I"),
-                (0x08, "Q"),
-                (0x10, "H"),
-                (0x12, "H"),
-                (0x14, "f"),
-                (0x18, "f"),
-                (0x1C, "f"),
-                (0x20, "H"),
-                (0x22, "I"),
-                (0x26, "f"),
-                (0x2A, "f"),
-                (0x2E, "f"),
-                (0x32, "I"),
-                (0x36, "Q"),
-                (0x3E, "Q"),
-                (0x46, "Q"),
-                (0x4E, "I"),
-                (0x52, "I"),
-                (0x56, "I"),
-                (0x5A, "I"),
-                (0x5E, "I"),
-                (0x62, "Q"),
-                (0x6A, "Q"),
-                (0x72, "I"),
-                (0x76, "I"),
-                (0x7A, "I"),
-                (0x7E, "I"),
-                (0x82, "I"),
-            ),
-            ValueField("banner_text_sheet_ref", "I", text=TextRef("banner_text_sheet")),
-            ValueField(
-                "banner_text_key_ref",
-                "I",
-                text=TextRef("banner_text_key", "bannerTextKey", NameLookup("banner_text", "bannerText", game_key_text)),
-            ),
-            ValueField("banner_texture_ref", "I", text=TextRef("banner_texture", "bannerTexture")),
-            ValueField("map_texture_ref", "I", text=TextRef("map_texture", "mapTexture")),
-            _reward_items("win_reward_items", "victoryRewards"),
-            _reward_items("lose_reward_items", "defeatRewards"),
-        ),
-    ),
+    RED_BATTLEFIELD,
     ValueTable(
         "partymatchingcondition.bss",
         (

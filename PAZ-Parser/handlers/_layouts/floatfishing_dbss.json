@@ -1,0 +1,11 @@
+{"clients": [[1267, 1], [2726, 2]], "layouts": [
+{"number": 2, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [false, 70, null], "fields": [["+0x00", "u16", "fishing_group_key", 0, "Unique; the `fishing_group_key` of a [`floatfishingpoint.dbss`](floatfishingpoint_dbss.md) row points here"], ["+0x02", "u32", "min_wait_time", 0, "`0` on every row of every client, see Field Names"], ["+0x06", "u32", "max_wait_time", 0, "`0` on every row of every client, see Field Names"], ["+0x0A", "u32", "point_remain_time", 0, "`0` on every row of every client, see Field Names"], ["+0x0E", "u32", "min_fish_count", 0, "`0` on every row of every client, see Field Names"], ["+0x12", "u32", "max_fish_count", 0, "`0` on every row of every client, see Field Names"], ["+0x16", "u32", "available_fishing_level", 0, "`0` on every row of every client, see Field Names"], ["+0x1A", "u32", "observe_fishing_level", 0, "`0` on every row of every client, see Field Names"], ["+0x1E", "u32[5]", "drop_ids", 0, "Item drop group per slot, see Drop Slots; `0` for an empty slot"], ["+0x32", "u32[5]", "drop_rates", 0, "Chance of each slot on the 1,000,000 = 100% scale; `0` for an empty slot"]]},
+{"name": "`floatfishingoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Equals the `floatfishing.dbss` count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 10, null], "fields": [["+0x00", "u16", "fishing_group_key", 0, "Key of the row it points at"], ["+0x02", "u32", "data_offset", 0, "Absolute offset of the row in `floatfishing.dbss`, at its key"], ["+0x06", "u32", "data_size", 0, "`70` on every row: the whole row"]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [false, 60, null], "fields": [["+0x00", "u16", "fishing_group_key", 0, ""], ["+0x02", "u32", "min_wait_time", 0, ""], ["+0x06", "u32", "max_wait_time", 0, ""], ["+0x0A", "u32", "point_remain_time", 0, ""], ["+0x0E", "u32", "min_fish_count", 0, ""], ["+0x12", "u32", "max_fish_count", 0, ""], ["+0x16", "u32", "available_fishing_level", 0, ""], ["+0x1A", "u32", "observe_fishing_level", 0, ""], ["+0x1E", "u16[5]", "drop_ids", 0, ""], ["+0x28", "u32[5]", "drop_rates", 0, ""]]}
+]}
+]}

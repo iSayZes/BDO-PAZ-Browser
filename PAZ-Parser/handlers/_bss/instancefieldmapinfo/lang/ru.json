@@ -16,7 +16,8 @@
     "entryItem": "Предмет для входа",
     "spawns": "Точки появления",
     "seasonOnly": "Только сезон",
-    "camouflageNames": "Имена при маскировке"
+    "camouflageNames": "Имена при маскировке",
+    "limitTime": "Лимит времени (с)"
   },
   "meta": {
     "count": "Карт инстанс-полей: {count}"

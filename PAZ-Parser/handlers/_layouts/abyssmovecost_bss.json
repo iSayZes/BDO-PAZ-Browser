@@ -1,0 +1,7 @@
+{"clients": [[2011, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Number of rows"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 4, null], "fields": [["+0x00", "u32", "move_count", 0, "Number of `moves`; the same on every row"], ["+0x04", "Move[move_count]", "moves", 0, "See Move"]]},
+{"name": "Move", "size": [false, 12, null], "fields": [["+0x00", "u64", "move_cost", 0, "`5000000` or `0` on client 3482; `0` on exactly one move per row"], ["+0x08", "u16", "region_key_1", 0, "`regioninfo.bss` region key (LOC type 17); the same on every move of a row, unique per row"], ["+0x0A", "u16", "region_key_2", 0, "`regioninfo.bss` region key (LOC type 17); every row lists the same set"]]}
+]}
+]}

@@ -1,7 +1,11 @@
 {
   "columns": {
     "serviceType": "Service Type",
-    "service": "Service"
+    "service": "Service",
+    "instanceType": "Instance Type",
+    "instanceMapKey": "Instance Map Key",
+    "nationType": "Nation Type",
+    "openTimes": "Open Hours per Weekday"
   },
   "meta": {
     "count": "{count} entries"

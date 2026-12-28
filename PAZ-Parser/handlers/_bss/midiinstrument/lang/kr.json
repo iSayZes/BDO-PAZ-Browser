@@ -11,7 +11,10 @@
     "instrumentNameType": "탭 키",
     "isOpened": "공개",
     "ingActions": "반복 액션",
-    "isProvided": "기본 지급"
+    "isProvided": "기본 지급",
+    "category": "분류",
+    "mainType": "주 유형",
+    "subType": "하위 유형"
   },
   "advancedTypes": {
     "0": "초급",

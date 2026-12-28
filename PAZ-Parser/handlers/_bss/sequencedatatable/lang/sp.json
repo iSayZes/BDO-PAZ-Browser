@@ -5,7 +5,9 @@
     "region": "Región",
     "startCondition": "Condición de inicio",
     "startExecute": "Script de inicio",
-    "endExecute": "Script de fin"
+    "endExecute": "Script de fin",
+    "skipKey": "Clave de omisión",
+    "reservedCutScene": "Reservada"
   },
   "meta": {
     "count": "{count} inicios de cinemática"

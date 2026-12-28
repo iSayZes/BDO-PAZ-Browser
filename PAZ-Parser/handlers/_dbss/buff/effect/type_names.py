@@ -1,5 +1,5 @@
 """Names of the effect types, from the 2016 client's `gc::BuffModule::Type`,
-the client 1784 `Module_Table` sheet and the client 1784 server's module classes.
+the client 1784 `Module_Table` sheet and the version 1784 server's module classes.
 
 The 2016 enum numbers the buff modules `0` to `131` (`eBuffModuleCount`
 `132`), and the current effect types still follow it: every type with an
@@ -17,7 +17,7 @@ for the types whose buffs on client 3483 fit them. Left out: `135`, `144`,
 `145` and `150`, which no buff uses, `139` RideOff, whose buffs do not fit,
 and the types the sheet gives no identifier.
 
-From `151` the names are the client 1784 server's module classes
+From `151` the names are the version 1784 server's module classes
 (`169` HealingReduction, `181` FitnesAddExpRate in the class's spelling), for
 the types whose buffs on client 3483 fit them; `159` also takes the server's spelling over the sheet's
 `VaryGuardGague`. See docs/file-formats/dbss/buff_dbss.md, Enum Values.

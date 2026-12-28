@@ -45,6 +45,7 @@ class ExchangeCoinHandler(RowTableHandler):
                 "reward_text": item_count_text(record["item_key"], record["item_count"]),
                 "exchange_type_name": enum_name(EXCHANGE_TYPE_NAMES, record["exchange_type"]),
                 "limit_count_shown": record["limit_count"] or None,
+                # Already None before client 3412, whose coins have no levels.
                 "accumulated_need_level_shown": (
                     None if record["accumulated_need_level"] == NO_LEVEL else record["accumulated_need_level"]
                 ),

@@ -1,0 +1,18 @@
+{"clients": [[1304, 1], [2142, 2], [2207, 3], [2726, 4]], "layouts": [
+{"number": 4, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "`132` on client 3464"], ["+0x04", "Row[row_count]", "rows", 0, "See Row"]]},
+{"name": "Row", "size": [true, 25, null], "fields": [["+0x00", "u32", "receipe_key", 0, "Unique row key; LOC type 16 `str_id1`"], ["+0x04", "u16", "need_item_key", 0, "`houseinfoneeditem.dbss` key, see Need Item Join"], ["+0x06", "str16", "name", 0, "Korean receipe name, such as `무기 단조 공방`"], ["name+0x00", "u8", "house_use_type", 0, "`CppEnums.eHouseUseType`, see House Use Type"], ["name+0x01", "u8", "icon_type", 0, "`CppEnums.eHouseIconType`, see Icon Type"], ["name+0x02", "u8", "unknown_tail_02", 0, "`0` on every row (client 3464)"], ["name+0x03", "Level List[5]", "level_exchanges", 0, "Levels 1 to 5, see Level List"], ["level_exchanges+0x00", "u32", "text_no", 0, "Row of the name in the LOC text of type 16, `0` (no row) on every row, see Field Names"], ["level_exchanges+0x04", "u32", "worker_species_count", 0, "Number of `worker_species`"], ["level_exchanges+0x08", "u8[worker_species_count]", "worker_species", 0, "Worker species of the house use, see Worker Species"]]},
+{"name": "Level List", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Number of keys"], ["+0x04", "u32[count]", "exchange_keys", 0, "Item exchange keys"]]},
+{"name": "`houseinforeceipeoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "row_count", 0, "Equals the main file's `row_count`; `132` on client 3464"], ["+0x04", "Index Row[row_count]", "rows", 0, "See Index Row"]]},
+{"name": "Index Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "receipe_key", 0, "The main row's `receipe_key`"], ["+0x04", "u32", "offset", 0, "Start of the row in `houseinforeceipe.dbss`, at its `receipe_key`"], ["+0x08", "u32", "size", 0, "Full row length, key included"]]}
+]},
+{"number": 3, "structures": [
+{"name": "Level List", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, ""], ["+0x04", "u16[count]", "exchange_keys", 0, "Item exchange keys, 35013 at most on client 1784"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Row", "size": [true, 23, null], "fields": [["+0x00", "u32", "receipe_key", 0, ""], ["+0x04", "u16", "need_item_key", 0, ""], ["+0x06", "str16", "name", 0, ""], ["name+0x00", "u8", "house_use_type", 0, ""], ["name+0x01", "Level List[5]", "level_exchanges", 0, ""], ["level_exchanges+0x00", "u32", "text_no", 0, ""], ["level_exchanges+0x04", "u32", "worker_species_count", 0, ""], ["level_exchanges+0x08", "u8[worker_species_count]", "worker_species", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Row", "size": [true, 19, null], "fields": [["+0x00", "u32", "receipe_key", 0, ""], ["+0x04", "u16", "need_item_key", 0, ""], ["+0x06", "str16", "name", 0, ""], ["name+0x00", "u8", "house_use_type", 0, ""], ["name+0x01", "Level List[5]", "level_exchanges", 0, ""], ["level_exchanges+0x00", "u32", "text_no", 0, ""]]}
+]}
+]}

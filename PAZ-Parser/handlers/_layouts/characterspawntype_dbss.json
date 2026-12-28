@@ -1,0 +1,16 @@
+{"clients": [[1421, 1], [2335, 2], [3561, 3]], "layouts": [
+{"number": 3, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; observed `24,017` in the pre-2026-09-27 fixture, `24,551` in the 2026-09-27 client"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 51, null], "fields": [["+0x00", "u32", "character_id", 0, "Unique; equals the offset-table key"], ["+0x04", "u8[47]", "roles", 0, "One byte per `SpawnType` value, each `0` or `1`; see Enum Values"]]},
+{"name": "`characterspawntypeoffset.dbss`", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "`PABR` (ASCII)"], ["+0x04", "u32", "count", 0, "Number of index records; matches main file count"], ["+0x08", "Index Record[count]", "records", 0, "See Index Record"], ["records+0x00", "String Table", "string_table", 0, "The 12-byte trailer starts here; see String Table"], ["string_table+0x00", "u32", "end_of_records", 0, "Byte offset of end-of-records in this file"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
+{"name": "Index Record", "size": [false, 12, null], "fields": [["+0x00", "u32", "character_id", 0, "Equals the record's own `character_id`"], ["+0x04", "u32", "offset", 0, "Byte offset into `characterspawntype.dbss`"], ["+0x08", "u32", "size", 0, "Record byte count; always 51"]]},
+{"name": "String Table", "size": [true, 4, null], "fields": [["+0x00", "u32", "string_count", 0, "Always `0`"], ["+0x04", "pstr[string_count]", "strings", 0, "Empty"]]}
+]},
+{"number": 2, "structures": [
+{"name": "Record", "size": [false, 48, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u8[46]", "roles", 0, ""]]},
+{"name": "Index Record", "size": [false, 10, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u32", "offset", 0, ""], ["+0x06", "u32", "size", 0, ""]]}
+]},
+{"number": 1, "structures": [
+{"name": "Record", "size": [false, 44, null], "fields": [["+0x00", "u16", "character_id", 0, ""], ["+0x02", "u8[42]", "roles", 0, "`SpawnType` values `0` to `41`"]]}
+]}
+]}

@@ -147,6 +147,59 @@ def test_a_built_file_reads_back() -> None:
     assert system.daily_incentives == [{"point": 50, "bonus_percent": 500_000}]
 
 
+_SKILL_KEY = 62874 << 16 | 1
+_SHORT_HEAD = struct.pack("<Qqq3Q", 0x7FF600000000, -2, 1, 2, 3, 4)
+
+
+def _addressed(row: bytes) -> bytes:
+    """A one-row list of Layouts 1 and 2: every row starts with an address."""
+    return _U32.pack(1) + struct.pack("<Q", 0x7FF600000060) + row
+
+
+def _layout_3_file() -> bytes:
+    lists = [struct.pack("<IqI", 0, 15, 0), struct.pack("<IqI", 1004, -9, 1004), struct.pack("<IIq", _SKILL_KEY, _SKILL_KEY, -3)]
+    benefit = _U32.pack(4) + _text("bc") + struct.pack("<qQQIB", 500, 1, 0, 4, 1)
+    rows = [*lists, benefit, struct.pack("<qI", 50, 500_000)]
+    return struct.pack("<Qqq5Q", 0x7FF600000000, -2, 1, 2, 3, 4, 5, 6) + b"".join(_U32.pack(1) + row for row in rows)
+
+
+_OLD_REASONS = _addressed(struct.pack("<qI4s", 15, 0, b"l\0m\0")) + _addressed(struct.pack("<qI4s", -9, 1004, b"l\0m\0"))
+
+
+def _layout_2_file() -> bytes:
+    rows = [
+        struct.pack("<I4sq", _SKILL_KEY, b"P\0P\0", -3),
+        struct.pack("<qQQB7x", 500, 1, 0, 1),
+        struct.pack("<qI4s", 50, 500_000, b"a\0l\0"),
+    ]
+    return _SHORT_HEAD + _OLD_REASONS + b"".join(_addressed(row) for row in rows)
+
+
+def _layout_1_file() -> bytes:
+    return _SHORT_HEAD + _OLD_REASONS + _addressed(struct.pack("<qIIB7x", 800, 900, 1, 3))
+
+
+@pytest.mark.parametrize(
+    ("data", "keys", "guild_age"),
+    [(_layout_3_file(), [0, 1004, None, 4], 5), (_layout_2_file(), [None] * 4, None), (_layout_1_file(), [None] * 2, None)],
+    ids=["layout 3", "layout 2", "layout 1"],
+)
+def test_the_older_layouts_join_gains_costs_and_skill_costs(data: bytes, keys: list, guild_age: int | None) -> None:
+    system = parse_guildhonorsystem(data)
+
+    records = guild_honor_records(system, boss_label=str, skill_label=lambda key: f"skill {key >> 16}")
+
+    assert (system.head["war_cooldown"], system.head["war_guild_age"]) == (4, guild_age)
+    has_benefits = len(keys) == 4
+    reasons = [(r["point"], r["reason_type"], r["reason_param"], r["details_text"]) for r in records if "reason_type" in r]
+    assert reasons == [(15, 0, None, ""), (-9, 1004, None, ""), (-3, 1007, _SKILL_KEY, "skill 62874")][: 3 if has_benefits else 2]
+    assert [r["key"] for r in records if r["section"] != DAILY_INCENTIVE_SECTION] == keys
+    assert [(b["point"], b["param_1"], b["benefit_type"]) for b in system.benefits] == [(500, 1, 1)] * has_benefits
+    assert system.daily_incentives == [{"point": 50, "bonus_percent": 500_000}] * has_benefits
+    unknown_row = {"unknown_08": 800, "unknown_10": 900, "unknown_14": 1, "unknown_18": 3}
+    assert system.unknown_list == ([] if has_benefits else [unknown_row])
+
+
 def test_built_records_join_their_labels() -> None:
     records = guild_honor_records(
         parse_guildhonorsystem(_built_file()),

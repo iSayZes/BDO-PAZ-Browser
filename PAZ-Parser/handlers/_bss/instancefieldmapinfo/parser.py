@@ -71,7 +71,7 @@ class RecordPart(Enum):
     # Eight zero bytes where EXCHANGE_ITEM was.
     UNKNOWN_A0 = "unknown_a0"
     ENTRY_ITEM = "entry_item"
-    UNKNOWN_B4 = "unknown_b4"
+    LIMIT_TIME = "limit_time"
     HASHES = "hashes"
     SPAWNS = "spawns"
 
@@ -80,7 +80,7 @@ class RecordPart(Enum):
 _ABSENT_FIELDS: dict[str, Any] = dict.fromkeys((
     "description_key", "is_season_only", "min_user", "image_path", "image_region", "enter_camera",
     "is_show_name_when_camouflage", "restrict_territory_key", "exchange_item_key", "exchange_item_count",
-    "entry_item_key", "entry_item_count", "unknown_b4", "unknown_str_ref", "unknown_hashes", "spawns",
+    "entry_item_key", "entry_item_count", "limit_time", "unknown_str_ref", "unknown_hashes", "spawns",
     "unknown_spawn_f32", "unknown_spawn_u32",
 ))
 
@@ -121,8 +121,8 @@ def _item_read(role: str) -> PartRead:
     return read
 
 
-def _read_unknown_b4(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
-    return {"unknown_b4": _one(reader, _U32), "unknown_str_ref": string_at(strings, _one(reader, _U32))}
+def _read_limit_time(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
+    return {"limit_time": _one(reader, _U32), "unknown_str_ref": string_at(strings, _one(reader, _U32))}
 
 
 def _read_hashes(reader: RecordReader, strings: list[str]) -> dict[str, Any]:
@@ -147,7 +147,7 @@ _PART_READS: dict[RecordPart, PartRead] = {
     RecordPart.EXCHANGE_ITEM: _item_read("exchange_item"),
     RecordPart.UNKNOWN_A0: _read_unknown_a0,
     RecordPart.ENTRY_ITEM: _item_read("entry_item"),
-    RecordPart.UNKNOWN_B4: _read_unknown_b4,
+    RecordPart.LIMIT_TIME: _read_limit_time,
     RecordPart.HASHES: _read_hashes,
     RecordPart.SPAWNS: _read_spawns,
 }
@@ -195,7 +195,7 @@ _LAYOUT_2 = _LAYOUT_3 - {RecordPart.MIN_USER}
 _LAYOUT_10 = _LAYOUT_8 | {
     RecordPart.DESCRIPTION, RecordPart.UNKNOWN_A0, RecordPart.ENTRY_ITEM, RecordPart.HASHES,
 }
-_LAYOUT_11 = _LAYOUT_10 | {RecordPart.UNKNOWN_B4}
+_LAYOUT_11 = _LAYOUT_10 | {RecordPart.LIMIT_TIME}
 
 # Newest first.
 LAYOUTS = (

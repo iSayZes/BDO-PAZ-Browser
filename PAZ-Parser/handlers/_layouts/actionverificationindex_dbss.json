@@ -1,0 +1,9 @@
+{"clients": [[1360, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of records; `12` on clients 1784 and 3474"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 9, null], "fields": [["+0x00", "u8", "key_prefix", 0, "Copy of the class type; the offset row points past it"], ["+0x01", "Payload", "payload", 0, "See Payload; the offset row points here"]]},
+{"name": "Payload", "size": [false, 8, null], "fields": [["+0x00", "u8", "class_type", 0, "Class type, the number `getClassType()` returns; the record key"], ["+0x01", "bytes[7]", "unknown_01", 0, "Every byte `0` on clients 1784 and 3474; see Open Questions"]]},
+{"name": "`actionverificationindexoffset.dbss`", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of offset rows; equals the main file count"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "class_type", 0, "Key of the record it points at"], ["+0x04", "u32", "data_offset", 0, "Absolute byte offset of the Payload in `actionverificationindex.dbss`, past its `key_prefix`"], ["+0x08", "u32", "data_size", 0, "`8`, the Payload size"]]}
+]}
+]}

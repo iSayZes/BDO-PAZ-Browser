@@ -1,0 +1,10 @@
+{"clients": [[1280, 1]], "layouts": [
+{"number": 1, "structures": [
+{"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "section_count", 0, "`6` on client 3458"], ["+0x04", "Section[section_count]", "sections", 0, "Sections in order 0, 1, 2, ...; see Section"]]},
+{"name": "Section", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Number of records; `0` is allowed"], ["+0x04", "Record[count]", "records", 0, "See Record"]]},
+{"name": "Record", "size": [false, 18, null], "fields": [["+0x00", "u32", "key", 0, "Unique within its section, not across sections; not sorted in sections 0 and 5 (section 0 runs 0 to 1034 over 426 records)"], ["+0x04", "u8", "section", 0, "Always the index of the section the record sits in"], ["+0x05", "f32", "x", 0, "World position, the frame of `exploration.bss` and `mapdata_realexplore2.bwp` (centimetres)"], ["+0x09", "f32", "y", 0, "Height"], ["+0x0D", "f32", "z", 0, ""], ["+0x11", "u8", "destination", 0, "`0` on 612 of 621 records (client 3474); see Field Names"]]},
+{"name": "`teleportoffset.dbss`", "size": null, "fields": [["+0x00", "Offset Section[..end]", "sections", 0, "Up to the end of the file; see Offset Section"]]},
+{"name": "Offset Section", "size": [true, 4, null], "fields": [["+0x00", "u32", "count", 0, "Equals the record count of the same section"], ["+0x04", "Offset Row[count]", "rows", 0, "See Offset Row"]]},
+{"name": "Offset Row", "size": [false, 12, null], "fields": [["+0x00", "u32", "index", 0, "Position of the record within its section, `0` to `count - 1`"], ["+0x04", "u32", "offset", 0, "`teleport.dbss` offset of that record: section start + `18 * index` on every row"], ["+0x08", "u32", "size", 0, "Always `18`"]]}
+]}
+]}

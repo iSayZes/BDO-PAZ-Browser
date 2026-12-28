@@ -18,8 +18,8 @@ from tests.framework import (
     run_case,
 )
 
-from .parser import FILE_NAME
-from .records import CONTENTS_SECTION, EVENT_SECTION, period, row_ref
+from .parser import FILE_NAME, parse_eventmanagement
+from .records import CONTENTS_SECTION, EVENT_SECTION, eventmanagement_records, period, row_ref
 
 
 _EVENT_COUNT_AT = 4
@@ -138,3 +138,36 @@ def test_functions_are_stored_in_lower_case(event_result: HandlerResult) -> None
 )
 def test_period_reads_the_period_call(condition: str, expected: tuple[str | None, str | None]) -> None:
     assert period(condition) == expected
+
+
+def _texts(*texts: str) -> bytes:
+    return b"".join(struct.pack("<Q", len(text)) + text.encode("utf-16-le") for text in texts)
+
+
+@pytest.mark.parametrize(
+    ("key_copies", "params", "expected_params"),
+    [
+        (1, ("xmas", "1", "2", "3"), ["xmas", "1", "2", "3"]),
+        (1, ("xmas", "1"), ["xmas", "1", None, None]),
+        (2, ("xmas", "1"), ["xmas", "1", None, None]),
+    ],
+    ids=["layout 3", "layout 2", "layout 1"],
+)
+def test_older_layouts_read_the_texts_in_the_rows(
+    key_copies: int, params: tuple[str, ...], expected_params: list[str | None]
+) -> None:
+    event = struct.pack("<H", 3) * key_copies + _texts("Xmas Event", "CheckMainChannel()", "1001") + b"\x01"
+    contents = struct.pack("<H", 1001) * key_copies + _texts("c_seteventmap", *params)
+
+    tables = parse_eventmanagement(_U32.pack(1) + event + _U32.pack(1) + contents)
+
+    assert tables.events == [{
+        "event_no": 3, "event_name_ref": None, "condition_ref": None, "setted_event_ref": None,
+        "event_name": "Xmas Event", "condition": "CheckMainChannel()", "setted_event": "1001", "is_running": 1,
+    }]
+    (row,) = tables.contents
+    assert (row["event_contents_no"], row["function"], row["function_ref"]) == (1001, "c_seteventmap", None)
+    assert [row[f"param_{number}"] for number in range(1, 5)] == expected_params
+    event_record, contents_record = eventmanagement_records(tables, str)
+    assert event_record["linked_keys"] == [1001] and contents_record["linked_keys"] == [3]
+    assert contents_record["details"] == " | ".join(params)

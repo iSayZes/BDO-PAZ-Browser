@@ -192,7 +192,7 @@ site into `_site/` for a local preview. The generator is
 
 | File                | Content                                                                 |
 | ------------------- | ----------------------------------------------------------------------- |
-| `index.html`        | Every doc with its description, known share, open questions and in-game checks, searchable and sortable; grouped as the app's tree view: the LOC docs, the `.bss` / `.dbss` docs, then Others (the doc-page sidebar too) |
+| `index.html`        | Every doc with its description, known share, open questions and in-game checks, searchable and sortable (by known share, docs without one come last in both directions, the ones not in the client at the end); grouped as the app's tree view: the LOC docs, the `.bss` / `.dbss` docs, then Others (the doc-page sidebar too) |
 | `<doc>.html`        | One page per doc, e.g. `buffsimply_bss.html`; a converted doc shows the layout picked on its Versions timeline, each structure with a byte map and its field table |
 | `formats.js`        | The doc list both page kinds read                                       |
 | `clients.js`        | Each doc's result and bytes per client and how many of a client's tables have a doc, for the index's client picker |
@@ -252,7 +252,7 @@ client at least 95% of the docs are checked against (`MOST_DOCS` in
   against all it ships, both from `client-files.json`.
 - Fully known counts the docs whose layout for the client has no `unknown_*`
   field in any structure its files use, also when the list holding the field
-  is empty. It is out of every doc whose files the client has, so a doc
+  is empty. The total is every doc whose files the client has, so a doc
   without a layout for them is not fully known.
 - The open questions and in-game checks are the same for every client.
 
@@ -357,6 +357,10 @@ walks to its last byte by. Three tables follow:
   docs queues more clients, two checks per worker (`QUEUED_PER_WORKER`): one
   doc over every client runs on all sixteen workers. A worker keeps the last
   3 clients it read open. Each client is still reported in order.
+- A layout fits when every file does, so each layout walks the smallest file
+  first, after any offset file that sizes another file's rows. On client 2290,
+  whose 6 KB cash chart rules out most layouts before the 130 MB shared tables
+  file, `actionchart_paac.md` takes 37 s.
 
 ### Client Files
 
@@ -375,6 +379,33 @@ Clients row names, also when that row is current. Editing the file by hand
 has no use: the next run that reads a client writes its values over it. The
 code is `PAZ-Parser/format_docs/client_files.py`.
 
+### Compiled Layouts
+
+The Edit tab of the app reads and writes a table by the layouts of its doc.
+`check_docs.py` compiles them into `PAZ-Parser/handlers/_layouts/` after every
+run, and `PAZ-Parser/tests/test_compiled_layouts.py` fails when they are behind
+the docs:
+
+| File           | Holds |
+| -------------- | ----- |
+| `<doc>.json`   | Every layout of the doc: structures with their sizes, fields with offset, type, name and notes, and the first client of each layout |
+| `index.json`   | The doc of each table |
+| `clients.json` | The newest client checked. The app asks before it writes to a client at least that new |
+| `links.json`   | Per table the fields that hold a key of another table |
+
+What a doc says is what the tab does, so three things matter to it:
+
+- A `u32` whose notes say it is an index into the string table is shown as its
+  text.
+- The offset file of a table needs its own structure in the doc. Without it
+  the tab keeps every row at its size.
+- A field's notes are its tooltip.
+
+`python -m format_docs.find_links`, run from `PAZ-Parser` with `handlers` on
+`PYTHONPATH`, writes `links.json` from the test fixtures. A field is linked
+when its name fits the target (`item_key`, `npc_character_id`) and at least 97%
+of its values, 3 or more, are keys there.
+
 ### Commands
 
 | Command | Checks |
@@ -389,7 +420,7 @@ code is `PAZ-Parser/format_docs/client_files.py`.
 | `python check_docs.py --files itemenchantbackend_dbss.md --versions all --from 3418 --to 1964` | Only the clients from 3418 down to 1964; `--to` alone stops the run at that client |
 | `python check_docs.py --files all --versions 1784 --recheck` | Test client 1784 again for every doc, also where Versions list it against the same layouts; with `--versions all`, every client |
 | `python check_docs.py --files all --docs-only` | The doc rules only, no game files |
-| `python check_docs.py --files buffsimply_bss.md --no-write` | Which layout each doc's files fit; Versions and `client-files.json` stay as they are |
+| `python check_docs.py --files buffsimply_bss.md --no-write` | Which layout each doc's files fit; Versions, `client-files.json` and the compiled layouts stay as they are |
 | `python check_docs.py --files all --versions 2107 --jobs 4` | The same check on four worker processes; the default is sixteen (or the core count when lower), and `--jobs 1` checks in one process |
 | `python check_docs.py --files all --paz-folder DIR --client N` | Another client's folder, by hand, with its real client number |
 
@@ -399,6 +430,6 @@ opened in the app, the live client, and names it by the number its `.meta` holds
 `.meta` that says `1` (a private server or a leaked client) needs
 `--client`. The command exits 1 when a doc breaks a rule, when a client's
 files fit no layout (it names the layout, structure, field and offset where
-the walk broke), or when it rewrote a Versions section or `client-files.json`; the hook then stops
-the commit for a review and `git add`. A staged handler `parser.py` whose
+the walk broke), or when it rewrote a Versions section, `client-files.json` or a
+compiled layout; the hook then stops the commit for a review and `git add`. A staged handler `parser.py` whose
 doc is not staged gets a warning, not a stop.

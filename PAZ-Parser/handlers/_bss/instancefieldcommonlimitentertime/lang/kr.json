@@ -1,7 +1,11 @@
 {
   "columns": {
     "serviceType": "서비스 종류",
-    "service": "서비스"
+    "service": "서비스",
+    "instanceType": "인스턴스 유형",
+    "instanceMapKey": "인스턴스 맵 키",
+    "nationType": "국가 유형",
+    "openTimes": "요일별 개방 시간"
   },
   "meta": {
     "count": "항목 {count}개"

@@ -1,8 +1,8 @@
 """The compiled layouts in `handlers/_layouts/`: what the format docs say, for an app without the docs.
 
 `index.json` names the layout file of each game file, `<doc>.json` holds the
-layouts of one doc, newest first, and `clients.json` the newest client the
-docs were checked on. `format_docs/compile_layouts.py` writes them.
+layouts of one doc, newest first, `enums.json` the named values of fields and
+`clients.json` the newest client the docs were checked on. `format_docs/compile_layouts.py` writes them.
 """
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ LAYOUTS_DIR = Path(__file__).resolve().parents[2] / "_layouts"
 INDEX_FILE = "index.json"
 # Which fields hold a key of another table (`links.py`); `format_docs/find_links.py` writes it.
 LINKS_FILE = "links.json"
+# The names of numbers that stand for a value (`enums.py`).
+ENUMS_FILE = "enums.json"
 
 
 @dataclass(frozen=True)

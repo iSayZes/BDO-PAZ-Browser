@@ -440,6 +440,7 @@ PAZ-Parser/
 │   ├── row_match.py        # Rows of an edited table matched to the original's
 │   ├── row_form.py         # A row as the fields of the form, and the old and new values for Review
 │   ├── row_list.py         # The row list: key, name, search
+│   ├── row_link.py         # The row of another table a value points to, in one field or a pair
 │   ├── text_draft.py       # Unsaved LOC texts, and the rows of the LOC file's own tab
 │   └── usage.py            # Where is it used: other tables that hold a key
 │

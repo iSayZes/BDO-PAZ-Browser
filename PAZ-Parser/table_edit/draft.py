@@ -1,7 +1,7 @@
 """One table with unsaved edits: the client's rows, the original ones, and the changes on top."""
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 
 from _common.layout.row_edit import (
@@ -150,6 +150,15 @@ class TableDraft:
 
     def set_value(self, section: str, row: RowId, path: Path, text: str) -> None:
         self._edit(section, row, lambda data: set_value(self.format(section), data, path, text))
+
+    def set_values(self, section: str, row: RowId, values: Sequence[tuple[Path, str]]) -> None:
+        """Set several fields as one change, so the parts of a key are checked together."""
+        def changed(data: bytes) -> bytes:
+            for path, text in values:
+                data = set_value(self.format(section), data, path, text)
+            return data
+
+        self._edit(section, row, changed)
 
     def set_text(self, section: str, row: RowId, path: Path, text: str) -> None:
         """Point a string table index at `text`, which is added to the table when it is new.

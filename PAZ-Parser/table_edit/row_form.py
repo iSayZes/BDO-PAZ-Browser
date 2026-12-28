@@ -4,13 +4,14 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from _common.layout.links import LinkTarget, link_of
+from _common.layout.enums import names_of
 from _common.layout.row_edit import can_resize, value_text
 from _common.layout.tree import Node, is_string, leaves
 from _common.layout.type_grammar import NUMBER_SIZES
 from _common.layout.values import number_range
 
 from .draft import Path, RowId, TableDraft
+from .row_link import RowLink, field_name, link_at
 
 # Items of a list the page gets before "Show all" is clicked.
 LIST_LIMIT = 50
@@ -103,9 +104,13 @@ class _Form:
             if limits is not None:
                 # As text: a page number holds 53 bits.
                 form["min"], form["max"] = str(limits[0]), str(limits[1])
-            link = link_of(self._draft.table.name, _field_name(path))
-            if link is not None:
-                form["link"] = link_form(link, text)
+            link = link_at(self._draft.table.name, parent, node, path, self._data)
+            # A pair shows its link once, on its first field.
+            if link is not None and link.paths[0] == path:
+                form["link"] = link_form(link)
+            names = names_of(self._draft.table.name, field_name(path), self._draft.table.layout)
+            if names:
+                form["options"] = [[str(value), name] for value, name in names.items()]
         return form
 
     def _is_locked(self, node: Node) -> bool:
@@ -118,13 +123,9 @@ class _Form:
         return self._data[node.start : node.end] != self._original[old.start : old.end]
 
 
-def link_form(link: LinkTarget, value: str) -> dict:
-    return {"kind": link.kind, "file": link.file, "name": link.name(int(value)) if int(value) > 0 else ""}
-
-
-def _field_name(path: Path) -> str:
-    """The name of the field a value belongs to; an item of a list has the list's."""
-    return next((part for part in reversed(path) if not part.isdigit()), "")
+def link_form(link: RowLink) -> dict:
+    target = link.target
+    return {"kind": target.kind, "file": target.file, "value": str(link.value), "name": target.name(link.value) if link.value > 0 else ""}
 
 
 def _kind(node: Node) -> str:

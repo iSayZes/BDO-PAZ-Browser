@@ -20,13 +20,14 @@ if __name__ == "__main__":
     sys.path[:0] = [str(ROOT / "PAZ-Parser"), str(ROOT / "PAZ-Parser" / "handlers")]
 
 from _common.layout.model import Field, Layout  # noqa: E402
-from _common.layout.store import INDEX_FILE, LAYOUTS_DIR, LINKS_FILE, to_json  # noqa: E402
+from _common.layout.store import ENUMS_FILE, INDEX_FILE, LAYOUTS_DIR, LINKS_FILE, to_json  # noqa: E402
 from _common.layout.type_grammar import NUMBER_SIZES, parse_type  # noqa: E402
 
 from format_docs.client_files import read_client_files  # noqa: E402
 from format_docs.doc_checks import read_layouts, shared_layout_path  # noqa: E402
 from format_docs.doc_index import doc_files, index_rows  # noqa: E402
 from format_docs.doc_paths import TABLE_GROUPS, doc_group, format_doc_paths  # noqa: E402
+from format_docs.enum_fields import compiled_enums  # noqa: E402
 from format_docs.versions import read_clients  # noqa: E402
 
 DOCS = ROOT / "docs"
@@ -52,6 +53,7 @@ def compiled_files(docs: Path = DOCS) -> dict[str, str]:
         index.update({name.lower(): path.stem for name in names})
         files[f"{path.stem}.json"] = to_json(tuple(map(_with_text_refs, layouts)), _client_layouts(text))
     files[INDEX_FILE] = _one_line_per_key(dict(sorted(index.items())))
+    files[ENUMS_FILE] = _one_line_per_file(compiled_enums(docs))
     clients = read_client_files(docs / "client-files.json").clients
     files[CLIENTS_FILE] = json.dumps({"newest_client": max(clients)}) + "\n" if clients else "{}\n"
     return files
@@ -91,6 +93,11 @@ def _with_text_refs(layout: Layout) -> Layout:
 def _is_text_ref(field: Field) -> bool:
     spec = parse_type(field.type_text)
     return not isinstance(spec, str) and NUMBER_SIZES.get(spec.name) == 4 and spec.name != "f32" and bool(_TEXT_REF.search(field.notes))
+
+
+def _one_line_per_file(data: Mapping[str, object]) -> str:
+    lines = [f"{json.dumps(file)}: {json.dumps(fields, ensure_ascii=False)}" for file, fields in sorted(data.items())]
+    return "{\n" + ",\n".join(lines) + "\n}\n"
 
 
 def _one_line_per_key(data: Mapping[str, str]) -> str:

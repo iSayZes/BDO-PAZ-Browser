@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 import table_edit.session as session_module
-from _common.layout import links
+from _common.layout import enums, links
 from _common.layout.table_file import open_table
 from _common.layout.values import ValueProblem
 from api import bdo_api_writer
@@ -17,12 +17,17 @@ from app_dirs import data_dir
 from table_edit.draft import TableDraft
 from table_edit.row_form import FormOptions, row_diff, row_form
 from table_edit.row_list import row_page
-from tests.layout_tables import GEAR, GEAR_OFFSET, GEARS, SIGN, TEXTS, gear_files, layouts_of, reader, sign_file
+from table_edit.usage import find_usage
+from tests.layout_tables import (
+    GEAR, GEAR_OFFSET, GEARS, SIGN, STORIES, STORY, TEXTS, gear_files, layouts_of, reader, sign_file, story_file,
+)
 from tests.paz_client import VERSION, build_client, client_files
 
 ROWS = "rows"
 FOLDER = "gamecommondata/binary/"
 GEAR_PATH = FOLDER + GEAR
+STORY_PATH = FOLDER + STORY
+STORY_LINKS = {"quest_chain_id+quest_id": "quest", "next_quest": "quest"}
 
 
 def _draft(files: dict[str, bytes], original: dict[str, bytes] | None = None, name: str = GEAR) -> TableDraft:
@@ -128,6 +133,36 @@ def test_the_review_lists_old_and_new_values() -> None:
     assert row_diff(draft, ROWS, old, new) == [{"field": "body.name", "old": "Sword", "new": "Dagger"}]
 
 
+def test_a_pair_shows_one_link_with_the_packed_id(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(links._kinds(), STORY, STORY_LINKS)  # type: ignore[arg-type]
+    draft = _draft({STORY: story_file()}, name=STORY)
+
+    found = {field["name"]: field.get("link", {}).get("value") for field in row_form(draft, ROWS, "0", FormOptions())}
+
+    assert found == {"kind": None, "quest_chain_id": str(2 << 16 | 700), "quest_id": None, "next_quest": str(3 << 16 | 700)}
+
+
+def test_uses_of_a_quest_are_found_in_pairs_and_packed_ids(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(links._kinds(), STORY, STORY_LINKS)  # type: ignore[arg-type]
+    table = _draft({STORY: story_file()}, name=STORY).table
+
+    uses, is_cut = find_usage("quest", 2 << 16 | 700, lambda file: file if file == STORY else None, lambda _path: table, 10)
+
+    assert [(use.row, use.field) for use in uses] == [(0, "quest_chain_id"), (2, "next_quest")]
+    assert not is_cut
+
+
+def test_named_values_follow_the_layout_of_the_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    ranges = ((1, 1, {1: "Main", 2: "Side"}), (2, None, {1: "Side"}))
+    monkeypatch.setitem(enums._enums(), (STORY, "kind"), ranges)  # type: ignore[arg-type]
+    draft = _draft({STORY: story_file()}, name=STORY)
+
+    kind = next(field for field in row_form(draft, ROWS, "0", FormOptions()) if field["name"] == "kind")
+
+    assert kind["options"] == [["1", "Main"], ["2", "Side"]]
+    assert enums.names_of(STORY, "kind", 5) == {1: "Side"}
+
+
 # ── The API ──────────────────────────────────────────────────────────────────
 
 class _Window:
@@ -137,12 +172,13 @@ class _Window:
 
 @pytest.fixture
 def api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Api]:
-    files = {**gear_files(), SIGN: sign_file()}
+    files = {**gear_files(), SIGN: sign_file(), STORY: story_file()}
     paz = build_client(tmp_path / "Paz", archives={1: {FOLDER + name: data for name, data in files.items()}, 2: {"ui/a.xml": b"<a/>"}})
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local"))
     monkeypatch.setattr(session_module, "layouts_of", layouts_of)
     monkeypatch.setattr(bdo_api_writer, "newest_client", lambda _folder: VERSION + 1)
     monkeypatch.setitem(links._kinds(), GEAR, {"item_key": "item"})  # type: ignore[arg-type]
+    monkeypatch.setitem(links._kinds(), STORY, STORY_LINKS)  # type: ignore[arg-type]
     api = Api()
     assert data_dir().is_relative_to(tmp_path)
     api.load_folder(paz, load_loc=False, load_indexes=False)
@@ -226,6 +262,19 @@ def test_an_id_without_a_row_gives_a_warning(api: Api, monkeypatch: pytest.Monke
 
     assert "99" in missing["missing"]
     assert known["missing"] is None
+
+
+def test_a_picked_quest_fills_both_fields_of_a_pair(api: Api, monkeypatch: pytest.MonkeyPatch) -> None:
+    # The gears stand in for the quests: only the packed IDs 10 to 40 have a row.
+    monkeypatch.setitem(links.TARGETS, "quest", links.LinkTarget("quest", GEAR, str))  # type: ignore[index]
+
+    known = api.edit_row(STORY_PATH, ROWS, "0", "set_link", {"path": ["quest_chain_id"], "value": "30"})
+    missing = api.edit_row(STORY_PATH, ROWS, "0", "set", {"path": ["quest_id"], "value": "5"})
+    api.apply_edits()
+
+    assert known["missing"] is None
+    assert "30/5" in missing["missing"]
+    assert api.read_entry(STORY_PATH) == story_file([(1, 30, 5, STORIES[0][3]), *STORIES[1:]])
 
 
 def test_only_tables_with_a_layout_get_an_edit_tab(api: Api) -> None:

@@ -32,13 +32,14 @@ A `.bss` or `.dbss` table whose format doc has a layout gets an Edit tab. It sho
 
 - Every value is checked against the width of its field. Counts, offsets and the companion file follow the edit.
 - Rows can be duplicated and removed, and lists grow and shrink, where the layout says how the file is put together. Tables with an offset file or a trailer the layout does not explain keep their row sizes, and the tab says so.
-- A field that holds the ID of an item, character, skill, buff, knowledge card, node, region, title, challenge or exchange shows its name, with a picker and a jump to that row. An ID that does not exist gives a warning. **Where is it used** lists the rows of other tables that hold the open row's ID.
+- A field that holds the ID of an item, character, skill, buff, knowledge card, node, region, title, challenge, exchange or quest shows its name, with a picker and a jump to that row. An ID that does not exist gives a warning. **Where is it used** lists the rows of other tables that hold the open row's ID. A quest stored as chain and number has one picker that fills both.
+- A field with named values, such as the installation type of an object, has a list of them next to its number. A number that is not in the list can still be typed.
 - `unknown_*` fields show with **Show unknown fields** and can be changed after **Edit unknown fields**.
 - A changed row and field is marked and shows the original value, and both can be restored.
 
 Changes collect across tables until **Apply** writes them all. **Review** lists each old and new value, and **Discard** drops what is not applied. A list of IDs or a set of options without rows opens as one row, up to 256 KB.
 
-Names and descriptions come from the LOC file of the language picked in the settings. The row of an item, character, skill, buff, knowledge card, knowledge theme, node, region, title, challenge or item exchange shows its texts first, and they are edited like its other fields. All enchant levels of an item share one name. The LOC file at the top of the tree has an Edit tab of its own, which lists every text by type and finds it by ID or content, quests and dialogue included.
+Names and descriptions come from the LOC file of the language picked in the settings. The row of an item, character, skill, buff, knowledge card, knowledge theme, node, region, title, challenge, item exchange or quest shows its texts first, and they are edited like its other fields. All enchant levels of an item share one name. The LOC file at the top of the tree has an Edit tab of its own, which lists every text by type and finds it by ID or content, quests and dialogue included.
 
 The Edit tab changes the client only. Prices, drops and other values the server decides stay as they are in game.
 

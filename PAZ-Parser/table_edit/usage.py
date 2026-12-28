@@ -10,15 +10,18 @@ from bisect import bisect_right
 from collections.abc import Callable, Collection, Iterator
 from dataclasses import dataclass
 
-from _common.layout.links import linked_fields
+from _common.layout.links import PAIR_SIGN, linked_fields, pair_key
 from _common.layout.row_edit import value_text
 from _common.layout.table_file import Section, TableFile
 from _common.layout.tree import leaves
 from _common.layout.type_grammar import NUMBER_SIZES, parse_type
 from _common.layout.values import ValueProblem
 
+from .row_link import field_name
+
 # Rows read per table; a small key is in many rows by chance.
 _MAX_ROWS_READ = 3000
+_PAIR_SIZE = 4
 
 
 @dataclass(frozen=True)
@@ -60,8 +63,8 @@ def find_usage(
 
 
 def _patterns(table: TableFile, fields: Collection[str], key: int) -> set[bytes]:
-    """The bytes of `key` in each width the linked fields have."""
-    sizes: set[int] = set()
+    """The bytes of `key` in each width the linked fields have. The two u16 of a pair make up the u32 key."""
+    sizes: set[int] = {_PAIR_SIZE for field in fields if PAIR_SIGN in field}
     for structure in table.structures.values():
         for field in structure.fields:
             spec = parse_type(field.type_text) if field.name in fields else None
@@ -84,7 +87,18 @@ def _candidates(table: TableFile, section: Section, patterns: set[bytes]) -> tup
 
 def _fields_with(table: TableFile, section: str, row: int, fields: Collection[str], value: str) -> Iterator[str]:
     data = table.row_bytes(section, row)
-    for path, node in leaves(table.row_format(section).read(data)):
-        name = next((part for part in reversed(path) if not part.isdigit()), "")
-        if name in fields and node.type_name in NUMBER_SIZES and value_text(node, data) == value:
+    seconds = dict(field.split(PAIR_SIGN) for field in fields if PAIR_SIGN in field)
+    nodes = dict(leaves(table.row_format(section).read(data)))
+    for path, node in nodes.items():
+        if node.type_name not in NUMBER_SIZES:
+            continue
+        name = field_name(path)
+        second = nodes.get((*path[:-1], seconds[name])) if name in seconds else None
+        if second is not None:
+            found = str(pair_key(int(value_text(node, data)), int(value_text(second, data))))
+        elif name in fields:
+            found = value_text(node, data)
+        else:
+            continue
+        if found == value:
             yield ".".join(path)

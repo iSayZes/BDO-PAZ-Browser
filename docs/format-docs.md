@@ -392,19 +392,40 @@ the docs:
 | `index.json`   | The doc of each table |
 | `clients.json` | The newest client checked. The app asks before it writes to a client at least that new |
 | `links.json`   | Per table the fields that hold a key of another table |
+| `enums.json`   | Per table the fields with named values: value and name, per range of layouts |
 
-What a doc says is what the tab does, so three things matter to it:
+What a doc says is what the tab does, so four things matter to it:
 
 - A `u32` whose notes say it is an index into the string table is shown as its
   text.
 - The offset file of a table needs its own structure in the doc. Without it
   the tab keeps every row at its size.
 - A field's notes are its tooltip.
+- A field whose values have names gets a list of them next to its input when
+  it is in `ENUM_FIELDS` of `PAZ-Parser/format_docs/enum_fields.py`. The names
+  come from a table in the doc with the value in the first column and the name
+  in a column of its own:
+
+  ```markdown
+  | Value | Name     |
+  | ----- | -------- |
+  | `0`   | `Common` |
+  | `1`   | `Rare`   |
+  ```
+
+  An entry names the file, the field, the doc, the heading over the table and
+  the header of the name column. A prefix all names share up to a `_` is left
+  out. Rows without one plain number and rows without a name are skipped.
+  When clients number the values differently, each table gets a range of
+  layouts (`quest_category` of `quest.dbss`). Without known ranges the field
+  stays out. A heading or column that is gone stops the compile.
 
 `python -m format_docs.find_links`, run from `PAZ-Parser` with `handlers` on
 `PYTHONPATH`, writes `links.json` from the test fixtures. A field is linked
 when its name fits the target (`item_key`, `npc_character_id`) and at least 97%
-of its values, 3 or more, are keys there.
+of its values, 3 or more, are keys there. For quests one value is enough. A
+quest stored as two u16 side by side (`quest_chain_id`, `quest_id`) is one
+link, listed as `quest_chain_id+quest_id`.
 
 ### Commands
 

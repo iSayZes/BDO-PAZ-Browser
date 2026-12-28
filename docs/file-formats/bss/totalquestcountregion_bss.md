@@ -601,6 +601,20 @@ Clients 1109 to 2492 number quest types in `CppEnums.QuestType` of `global_defin
 
 Values are added and never renumbered, so the 1614 form names every client of the range. The quest window keys (`_typeString`, read on clients 1109, 1784 and 2492) give value N `LUA_QUESTLIST_HISTORY_TXT_TYPE_<N+1>` up to `Guild`, `TYPE_10` for `Special` and `TYPE_11` for `RegionMonsterKill`. The handler names the type values of a client in 1109 to 2492 this way, by the client's `.meta` version: the value count cannot tell these clients from 2498 to 3133, which also hold 17 values. `Production` `15` has no `_typeString` key and shows its enum name.
 
+| Value | Name                |
+| ----- | ------------------- |
+| `0`   | `BlackSpirit`       |
+| `1`   | `Story`             |
+| `2`   | `Town`              |
+| `3`   | `Adventure`         |
+| `4`   | `Trade`             |
+| `5`   | `Craft`             |
+| `6`   | `Repetition`        |
+| `7`   | `Guild`             |
+| `10`  | `Special`           |
+| `11`  | `RegionMonsterKill` |
+| `15`  | `Production`        |
+
 On client 1784 the enum agrees with that client's `quest.dbss`: only 2,765 of the 10,815 quests both clients have keep their `quest_category`, so the 3474 names do not carry over, and the 1784 records fill two values the enum does not name, which stay unnamed:
 
 | Value | `CppEnums.QuestType` | Quests (client 1784) | Same quests as |

@@ -2336,6 +2336,8 @@ a layout. The doc check walks the files with the same code.
 
 `_layouts/links.json` says which fields hold the ID of another table's row.
 `_common/layout/links.py` lists the tables they can point to.
+`_layouts/enums.json` holds the named values of fields, read by
+`_common/layout/enums.py`.
 
 ## Required `__init__.py`
 

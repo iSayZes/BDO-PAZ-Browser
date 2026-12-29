@@ -409,7 +409,7 @@ PAZ-Parser/
 ├── user_json_file.py       # Safe read and write of the user's JSON files in the Data Folder
 ├── knowledge_tree.py       # The Knowledge view's themes, cards and energy, from the KNOWLEDGE_* lookup indexes
 ├── knowledge_sources.py    # Where a card comes from: NPC dialogs and quests, their conditions and spawns
-├── knowledge_progress.py   # Learned knowledge cards in knowledge_progress.json, and the import
+├── knowledge_progress.py   # Learned knowledge cards and grades in knowledge_progress.json, and the import
 ├── map_icons.py            # Map pin icons cut from the client's world map and radar textures
 ├── map_icons_build.py      # Map pin icons as PNG files in the map's cache folder
 ├── map_nodes.py            # Worldmap nodes for the Map view, from the MAP_NODE lookup index

@@ -7,7 +7,7 @@ import pytest
 
 import file_retry
 from app_dirs import KNOWLEDGE_PROGRESS_FILE, copy_user_files
-from knowledge_progress import KnowledgeProgress, imported_card_ids
+from knowledge_progress import KnowledgeProgress, imported_card_ids, imported_grades
 from tests.files_in_use import refuse_reads
 
 
@@ -27,6 +27,53 @@ def test_learned_cards_come_back_in_the_next_run(path: Path) -> None:
     assert progress.mark([31], False)
 
     assert _progress(path).learned() == {30, 32}
+
+
+def test_a_grade_marks_its_card_learned_and_comes_back(path: Path) -> None:
+    progress = _progress(path)
+
+    assert progress.set_grade(30, "A+")
+    assert progress.set_grade(31, "S")
+    assert progress.set_grade(31, None)
+
+    again = _progress(path)
+    assert again.learned() == {30, 31}
+    assert again.grades() == {30: "A+"}
+
+
+def test_a_card_marked_not_learned_keeps_its_grade_for_later(path: Path) -> None:
+    progress = _progress(path)
+    progress.set_grade(30, "S")
+
+    progress.mark([30], False)
+
+    assert _progress(path).learned() == frozenset()
+    assert _progress(path).grades() == {30: "S"}
+
+
+def test_an_import_keeps_the_higher_grade(path: Path) -> None:
+    progress = _progress(path)
+    progress.set_grade(30, "A+")
+    progress.set_grade(31, "C")
+
+    assert progress.add([40], {30: "A", 31: "S", 32: "B"})
+
+    assert progress.learned() == {30, 31, 32, 40}
+    assert progress.grades() == {30: "A+", 31: "S", 32: "B"}
+
+
+@pytest.mark.parametrize(
+    ("data", "expected"),
+    [
+        ({"checked": [30], "grades": [[30, "S"], [31, "D"], ["32", "A"], [33], 5]}, {30: "S"}),
+        ({"learned": [30], "grades": {"30": "A+", "x": "S", "0": "S", "31": ["S"]}}, {30: "A+"}),
+        ({"learned": [30]}, {}),
+        ([30], {}),
+    ],
+    ids=["old-tracker-export", "own-file", "no-grades", "bare-list"],
+)
+def test_only_card_ids_with_a_known_grade_are_read(data: object, expected: dict[int, str]) -> None:
+    assert imported_grades(data) == expected
 
 
 def test_a_change_that_changes_nothing_does_not_write(path: Path) -> None:

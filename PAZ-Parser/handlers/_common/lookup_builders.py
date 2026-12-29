@@ -80,6 +80,7 @@ from _dbss.mentalcard.indexes import (
 from _dbss.mentaltheme.indexes import (
     build_knowledge_theme_children_index,
     build_knowledge_theme_entries_index,
+    build_knowledge_theme_graded_index,
     build_knowledge_theme_index,
     build_knowledge_theme_name_kr_index,
 )
@@ -253,6 +254,11 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
         IndexKind.KNOWLEDGE_THEME_CHILDREN,
         (MENTALTHEME, MENTALTHEME_OFFSET),
         build_knowledge_theme_children_index,
+    ),
+    IndexSpec(
+        IndexKind.KNOWLEDGE_THEME_GRADED,
+        (MENTALTHEME, MENTALTHEME_OFFSET),
+        build_knowledge_theme_graded_index,
     ),
     IndexSpec(
         IndexKind.KNOWLEDGE_THEME_NAME_KR,

@@ -58,10 +58,12 @@ def make_api(tmp_path: Path) -> Iterator[Callable[[object], Api]]:
 
 
 def test_import_adds_to_the_learned_cards_and_counts_the_known_ones(make_api: Callable[[object], Api]) -> None:
-    api = make_api({"checked": [30, 9_000_001]})
+    api = make_api({"checked": [30, 9_000_001], "grades": [[30, "S"]]})
     api.set_knowledge_learned([31], True)
 
-    assert api.import_knowledge() == {"ok": True, "total": 2, "known": 1, "learned": [30, 31, 9_000_001]}
+    assert api.import_knowledge() == {
+        "ok": True, "total": 2, "known": 1, "learned": [30, 31, 9_000_001], "grades": {"30": "S"},
+    }
 
 
 @pytest.mark.parametrize("picked", ["{not json", {"hidden": []}])
@@ -73,6 +75,15 @@ def test_a_file_without_progress_is_refused(make_api: Callable[[object], Api], p
     assert result["ok"] is False
     assert result["error"]
     assert api.get_knowledge()["learned"] == []
+
+
+@pytest.mark.parametrize(("card_id", "grade"), [("30", "S"), (0, "S"), (30, "D"), (30, ["S"])])
+def test_only_a_known_grade_of_a_card_is_saved(make_api: Callable[[object], Api], card_id: object, grade: object) -> None:
+    api = make_api(None)
+
+    assert api.set_knowledge_grade(card_id, grade) == {"ok": False}
+    assert api.set_knowledge_grade(31, "A") == {"ok": True}
+    assert (api.get_knowledge()["learned"], api.get_knowledge()["grades"]) == ([31], {"31": "A"})
 
 
 def test_a_cancelled_import_is_no_error(make_api: Callable[[object], Api]) -> None:

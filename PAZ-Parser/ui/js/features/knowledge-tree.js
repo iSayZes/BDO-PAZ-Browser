@@ -63,7 +63,8 @@ export const knowledgeTreeMethods = {
       query: this._knowledgeQuery,
       onlyMissing: document.getElementById("knowledge-only-missing").checked,
       onlyPositioned: document.getElementById("knowledge-only-positioned").checked,
-      learned: this._knowledge.learned,
+      gradeFilter: document.getElementById("knowledge-grade-filter").value,
+      progress: this._knowledge,
     });
     if (nodes.length) tree.replaceChildren(...nodes.map((node) => this._knowledgeThemeNode(node, 0)));
     else tree.replaceChildren(element("div", "placeholder knowledge-empty", t("knowledge.noMatches")));
@@ -89,6 +90,7 @@ export const knowledgeTreeMethods = {
     toggleAll.dataset.action = "toggle-all";
     row.append(
       toggle,
+      element("span", "knowledge-badge knowledge-points"),
       element("span", "knowledge-badge knowledge-energy"),
       element("span", "knowledge-badge knowledge-count"),
       toggleAll,
@@ -135,7 +137,14 @@ export const knowledgeTreeMethods = {
     learned.dataset.action = "learn";
     learned.setAttribute("aria-label", t("knowledge.learnedLabel", { name: card.name }));
     const map = card.spots.length ? [iconButton("map", "map-pin", t("knowledge.showOnMap"))] : [];
-    row.append(holder, name, ...map, iconButton("bdocodex", "external", t("knowledge.openBdocodex")), learned);
+    row.append(
+      holder,
+      name,
+      ...map,
+      iconButton("bdocodex", "external", t("knowledge.openBdocodex")),
+      ...this._knowledgeGradeSelects(card),
+      learned,
+    );
     return row;
   },
 
@@ -149,7 +158,7 @@ export const knowledgeTreeMethods = {
     return cell;
   },
 
-  // Counts, energy, check marks and the selection of the rows on the page.
+  // Counts, points, energy, check marks and the selection of the rows on the page.
   _refreshKnowledgeTree() {
     const { learned, stats } = this._knowledge;
     document.querySelectorAll("#knowledge-tree .knowledge-theme-row").forEach((row) => {
@@ -157,6 +166,13 @@ export const knowledgeTreeMethods = {
       const isComplete = theme.learned === theme.total;
       row.classList.toggle("complete", isComplete);
       row.querySelector(".knowledge-count").textContent = `${theme.learned.toLocaleString()} / ${theme.total.toLocaleString()}`;
+      const points = row.querySelector(".knowledge-points");
+      points.hidden = !theme.pointsTotal;
+      points.textContent = t("knowledge.points", {
+        earned: theme.points.toLocaleString(),
+        total: theme.pointsTotal.toLocaleString(),
+      });
+      points.classList.toggle("complete", theme.points === theme.pointsTotal);
       const energy = row.querySelector(".knowledge-energy");
       energy.hidden = !theme.energyTotal;
       energy.textContent = t("knowledge.energy", { earned: theme.energy, total: theme.energyTotal });
@@ -203,6 +219,7 @@ export const knowledgeTreeMethods = {
     document.getElementById("knowledge-search").value = "";
     document.getElementById("knowledge-only-missing").checked = false;
     document.getElementById("knowledge-only-positioned").checked = false;
+    document.getElementById("knowledge-grade-filter").value = "";
     this._renderKnowledgeTree();
   },
 

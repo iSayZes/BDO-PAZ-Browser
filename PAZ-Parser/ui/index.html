@@ -176,10 +176,11 @@
             </label>
             <label class="knowledge-filter"><input id="knowledge-only-missing" type="checkbox" onchange="app.onKnowledgeFilter()" /><span data-i18n="knowledge.onlyMissing">Only missing</span><span id="knowledge-missing-count" class="knowledge-bar-count"></span></label>
             <label class="knowledge-filter"><input id="knowledge-only-positioned" type="checkbox" onchange="app.onKnowledgeFilter()" /><span data-i18n="knowledge.onlyPositioned">Only with a position</span><span id="knowledge-positioned-count" class="knowledge-bar-count"></span></label>
+            <label class="knowledge-filter"><span data-i18n="knowledge.gradeFilter.label">Grade</span><select id="knowledge-grade-filter" class="knowledge-grade-filter" onchange="app.onKnowledgeFilter()"><option value=""></option></select></label>
             <div id="knowledge-totals" class="knowledge-totals"></div>
             <div id="knowledge-roots" class="knowledge-roots"></div>
             <div id="knowledge-others" class="knowledge-note" hidden></div>
-            <button class="with-icon" onclick="app.importKnowledge()" data-i18n-title="knowledge.importHint" title="Add the learned cards of a progress file. None is removed."><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span data-i18n="knowledge.import">Import Progress</span></button>
+            <button class="with-icon" onclick="app.importKnowledge()" data-i18n-title="knowledge.importHint" title="Add the learned cards and grades of a progress file. None is removed."><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span data-i18n="knowledge.import">Import Progress</span></button>
             <div id="knowledge-notice" class="knowledge-note" role="status" hidden></div>
           </aside>
           <div id="knowledge-tree" class="knowledge-tree"></div>

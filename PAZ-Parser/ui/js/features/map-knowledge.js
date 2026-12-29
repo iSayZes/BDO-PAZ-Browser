@@ -277,7 +277,7 @@ export const mapKnowledgeMethods = {
   },
 
   // One card: its top theme and where its place comes from, its state and name,
-  // a learned box and a button to its place in the Knowledge view, then how to
+  // its grade, a learned box and a button to its place in the Knowledge view, then how to
   // get it. `details` are the parts filled once read. A click elsewhere picks it.
   _mapKnowledgePopupCard(card, details) {
     const { theme } = this._knowledge.cardsById.get(card.id);
@@ -312,7 +312,14 @@ export const mapKnowledgeMethods = {
     name.append(element("span", "map-knowledge-popup-id", ` (${card.id})`));
 
     const head = element("div", "map-knowledge-popup-head");
-    head.append(state, name, box, open);
+    const grades = this._knowledgeGradeSelects(card);
+    grades.forEach((select) =>
+      select.addEventListener("change", () => {
+        box.checked = this._knowledge.learned.has(card.id);
+        showState();
+      }),
+    );
+    head.append(state, name, ...grades, box, open);
     const row = element("div", "map-knowledge-popup-card");
     row.dataset.card = card.id;
     row.append(top, head, details.rows);

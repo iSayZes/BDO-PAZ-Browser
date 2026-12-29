@@ -2,7 +2,7 @@
 
 import { element } from "../core/dom.js";
 import { t } from "../core/i18n.js";
-import { cardsBelow, indexCards, indexThemes, knowledgeStats } from "./knowledge-model.js";
+import { ECOLOGY_THEME_ID, cardsBelow, indexCards, indexThemes, knowledgeStats } from "./knowledge-model.js";
 
 // The Knowledge view (api/bdo_api_knowledge.py): the search, filters and
 // totals on the left, the theme tree (knowledge-tree.js) in the middle and
@@ -16,6 +16,14 @@ function percent(done, total) {
 
 function ratio(done, total) {
   return `${done.toLocaleString()} / ${total.toLocaleString()}`;
+}
+
+// The learned IDs and the grades by card ID of a get_knowledge() or import_knowledge() answer.
+function progressOf({ learned, grades }) {
+  return {
+    learned: new Set(learned),
+    grades: new Map(Object.entries(grades).map(([id, grade]) => [Number(id), grade])),
+  };
 }
 
 export const knowledgeViewMethods = {
@@ -61,14 +69,14 @@ export const knowledgeViewMethods = {
       throw ex;
     }
     if (seq !== this._knowledgeSeq) return null;
-    const learned = new Set(data.learned);
+    const progress = progressOf(data);
     const themesById = indexThemes(data.themes);
     this._knowledge = {
       roots: data.themes,
       themesById,
       cardsById: indexCards(themesById),
-      learned,
-      stats: knowledgeStats(data.themes, learned),
+      ...progress,
+      stats: knowledgeStats(data.themes, progress),
     };
     if (!this._knowledge.cardsById.has(this._knowledgeCardId)) this._knowledgeCardId = null;
     return this._knowledge;
@@ -121,12 +129,15 @@ export const knowledgeViewMethods = {
   _renderKnowledgeSidebar() {
     const { roots, stats, learned, cardsById } = this._knowledge;
     const { all, byTheme } = stats;
+    const ecology = all.pointsTotal ? roots.find((root) => root.id === ECOLOGY_THEME_ID) : null;
     const positioned = [...cardsById.values()].filter(({ card }) => card.spots.length).length;
     document.getElementById("knowledge-missing-count").textContent = ratio(all.total - all.learned, all.total);
     document.getElementById("knowledge-positioned-count").textContent = ratio(positioned, all.total);
+    this._renderKnowledgeGradeFilter();
     document.getElementById("knowledge-totals").replaceChildren(
       this._knowledgeBar(t("knowledge.learnedTotal"), all.learned, all.total),
       this._knowledgeBar(t("knowledge.energyTotal"), all.energy, all.energyTotal),
+      ...(ecology ? [this._knowledgeBar(t("knowledge.pointsTotal", { theme: ecology.name }), all.points, all.pointsTotal, ecology.color)] : []),
     );
     document.getElementById("knowledge-roots").replaceChildren(
       ...roots.map((root) => {
@@ -172,16 +183,16 @@ export const knowledgeViewMethods = {
   _setKnowledgeLearned(cardIds, isLearned) {
     const learned = new Set(this._knowledge.learned);
     cardIds.forEach((id) => (isLearned ? learned.add(id) : learned.delete(id)));
-    this._applyKnowledgeLearned(learned);
-    this._saveKnowledgeLearned(cardIds, isLearned);
+    this._applyKnowledgeProgress(learned, this._knowledge.grades);
+    this._saveKnowledge(() => window.pywebview.api.set_knowledge_learned(cardIds, isLearned));
   },
 
   // One save after the other: every call runs on its own thread, and two
   // clicks on one card must arrive in order.
-  _saveKnowledgeLearned(cardIds, isLearned) {
+  _saveKnowledge(call) {
     const save = async () => {
       try {
-        const result = await window.pywebview.api.set_knowledge_learned(cardIds, isLearned);
+        const result = await call();
         if (result.ok) return;
       } catch {
         // Shown below, as a failed save.
@@ -191,15 +202,19 @@ export const knowledgeViewMethods = {
     this._knowledgeSaves = (this._knowledgeSaves ?? Promise.resolve()).then(save);
   },
 
-  _applyKnowledgeLearned(learned) {
+  _applyKnowledgeProgress(learned, grades) {
     const knowledge = this._knowledge;
     knowledge.learned = learned;
-    knowledge.stats = knowledgeStats(knowledge.roots, learned);
+    knowledge.grades = grades;
+    knowledge.stats = knowledgeStats(knowledge.roots, knowledge);
+    this._refreshKnowledgeGrades();
     this._refreshMapKnowledge();
     if (!this._isKnowledgeDrawn) return;
     this._renderKnowledgeSidebar();
-    // "Only missing" drops a learned card from the tree; else its rows change in place.
-    if (document.getElementById("knowledge-only-missing").checked) this._renderKnowledgeTree();
+    // These filters can drop or add a changed card; else its rows change in place.
+    const isFiltered =
+      document.getElementById("knowledge-only-missing").checked || document.getElementById("knowledge-grade-filter").value;
+    if (isFiltered) this._renderKnowledgeTree();
     else this._refreshKnowledgeTree();
     this._refreshKnowledgeDetail();
   },
@@ -210,7 +225,10 @@ export const knowledgeViewMethods = {
       if (result.error) this.showKnowledgeNotice(t("knowledge.importFailed", { message: result.error }), true);
       return;
     }
-    if (this._knowledge) this._applyKnowledgeLearned(new Set(result.learned));
+    if (this._knowledge) {
+      const { learned, grades } = progressOf(result);
+      this._applyKnowledgeProgress(learned, grades);
+    }
     this.showKnowledgeNotice(
       t("knowledge.imported", { known: result.known.toLocaleString(), total: result.total.toLocaleString() }),
     );

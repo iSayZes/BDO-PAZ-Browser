@@ -43,6 +43,8 @@ class IndexKind(Enum):
     # Card IDs and child theme IDs of each theme, in stored order.
     KNOWLEDGE_THEME_ENTRIES = "knowledge_theme_entries"
     KNOWLEDGE_THEME_CHILDREN = "knowledge_theme_children"
+    # 1 for each theme whose cards get a grade (C to S).
+    KNOWLEDGE_THEME_GRADED = "knowledge_theme_graded"
     # Korean mentaltheme.dbss and mentalcard.dbss names, the fallbacks when LOC
     # type 9 or 34 has none.
     KNOWLEDGE_THEME_NAME_KR = "knowledge_theme_name_kr"

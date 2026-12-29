@@ -13,7 +13,7 @@ from _common.loc import loc_tagged
 from _common.pa_text import pa_html, pa_key
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler, get_handler
-from knowledge_progress import card_ids, imported_card_ids
+from knowledge_progress import GRADES, card_ids, imported_card_ids, imported_grades
 from knowledge_sources import dialog_sources, givers_at, quest_sources, quests_at
 from knowledge_tree import knowledge_tree
 from app_log import logged_error
@@ -60,16 +60,17 @@ def _is_id(value: object) -> bool:
 
 class KnowledgeMixin(ApiState):
     def get_knowledge(self) -> dict:
-        """{"themes": the root themes (`knowledge_tree.py`), "learned": card IDs}.
+        """{"themes": the root themes (`knowledge_tree.py`), "learned": card IDs, "grades": {"<card ID>": grade}}.
 
-        `learned` also holds the IDs this client does not have.
+        `learned` and `grades` also hold the IDs this client does not have, and
+        `grades` those of cards marked as not learned again.
         """
         self._mark_activity()
         # The names need LOC, the tree the lookup indexes.
         self._wait_for_folder_text()
         return {
             "themes": [theme.to_dict() for theme in knowledge_tree()],
-            "learned": sorted(self._knowledge_progress.learned()),
+            **self._learned_and_grades(),
         }
 
     def set_knowledge_learned(self, ids: object, is_learned: bool) -> dict:
@@ -77,11 +78,18 @@ class KnowledgeMixin(ApiState):
         self._mark_activity()
         return {"ok": self._knowledge_progress.mark(card_ids(ids) or frozenset(), is_learned is True)}
 
-    def import_knowledge(self) -> dict:
-        """Ask for a progress file and add its learned cards; none is ever removed.
+    def set_knowledge_grade(self, card_id: object, grade: object) -> dict:
+        """Give a card a grade and mark it learned, or take its grade away with None; {"ok": False} when that failed."""
+        self._mark_activity()
+        if not _is_id(card_id) or (grade is not None and grade not in GRADES):
+            return {"ok": False}
+        return {"ok": self._knowledge_progress.set_grade(card_id, grade)}  # type: ignore[arg-type]
 
-        {"ok": True, "total", "known", "learned"}: the IDs in the file, how many
-        of them this client has, and every learned ID now. {"ok": False} alone
+    def import_knowledge(self) -> dict:
+        """Ask for a progress file and add its learned cards and grades; none is ever removed or lowered.
+
+        {"ok": True, "total", "known", "learned", "grades"}: the IDs in the file,
+        how many of them this client has, and every learned ID and grade now. {"ok": False} alone
         when the dialog was cancelled, with "error" when the file can't be used.
         """
         if self._window is None:
@@ -91,24 +99,32 @@ class KnowledgeMixin(ApiState):
             return {"ok": False}
         path = Path(picked[0])
         try:
-            ids = imported_card_ids(json.loads(path.read_text(encoding="utf-8-sig")))
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
         except OSError as ex:
             return {"ok": False, "error": logged_error(f"Cannot import knowledge from {path}", ex)}
         except ValueError as ex:
             message = ui_text("errors.notJson", name=path.name)
             return {"ok": False, "error": logged_error(f"Cannot import knowledge from {path}", ex, message)}
+        ids, grades = imported_card_ids(data), imported_grades(data)
         if ids is None:
             return {"ok": False, "error": ui_text("errors.notKnowledgeProgress")}
 
         self._wait_for_folder_text()
         known = frozenset().union(*(theme.card_ids() for theme in knowledge_tree()))
-        if not self._knowledge_progress.mark(ids, True):
+        if not self._knowledge_progress.add(ids, grades):
             return {"ok": False, "error": ui_text("errors.knowledgeNotSaved")}
         return {
             "ok": True,
             "total": len(ids),
             "known": len(ids & known),
+            **self._learned_and_grades(),
+        }
+
+    def _learned_and_grades(self) -> dict:
+        grades = self._knowledge_progress.grades()
+        return {
             "learned": sorted(self._knowledge_progress.learned()),
+            "grades": {str(card_id): grade for card_id, grade in grades.items()},
         }
 
     def get_knowledge_card(self, card_id: int) -> dict:

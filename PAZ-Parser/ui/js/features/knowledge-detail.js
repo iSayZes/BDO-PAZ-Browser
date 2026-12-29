@@ -124,7 +124,9 @@ export const knowledgeDetailMethods = {
 
     const path = themePath(themesById, theme.id).map(({ name }) => name).join(" › ");
     const title = element("div", "knowledge-detail-title");
-    title.append(element("h2", "", card.name), element("div", "knowledge-detail-path", path), learned);
+    const progress = element("div", "knowledge-detail-progress");
+    progress.append(learned, ...this._knowledgeGradeSelects(card));
+    title.append(element("h2", "", card.name), element("div", "knowledge-detail-path", path), progress);
     head.append(title);
 
     const actions = element("div", "knowledge-detail-actions");

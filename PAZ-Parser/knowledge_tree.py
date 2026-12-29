@@ -72,6 +72,8 @@ class KnowledgeTheme:
     tiers: tuple[EnergyTier, ...]
     children: tuple[KnowledgeTheme, ...]
     cards: tuple[KnowledgeCard, ...]
+    # Whether its own cards get a grade (`knowledge_progress.py` GRADES).
+    is_graded: bool = False
     # The window's colour of a root theme, else None.
     color: str | None = None
 
@@ -80,6 +82,7 @@ class KnowledgeTheme:
             "id": self.theme_id,
             "name": self.name,
             "color": self.color,
+            "isGraded": self.is_graded,
             "tiers": [{"need": tier.need, "energy": tier.energy} for tier in self.tiers],
             "children": [child.to_dict() for child in self.children],
             "cards": [card.to_dict() for card in self.cards],
@@ -131,6 +134,7 @@ def _theme(theme_id: int, spots: dict[int, tuple[Spot, ...]], color: str | None 
         tiers=energy_tiers(value, len(cards)),
         children=children,
         cards=cards,
+        is_graded=lookup(IndexKind.KNOWLEDGE_THEME_GRADED, theme_id) == 1,
         color=color,
     )
 

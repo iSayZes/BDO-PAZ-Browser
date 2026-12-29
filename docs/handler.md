@@ -1777,7 +1777,8 @@ tree, which the core builds in `knowledge_tree.py`. `KNOWLEDGE_THEME` maps a
 [mentaltheme.dbss](file-formats/dbss/mentaltheme_dbss.md) theme to
 `(parent_id, increase_wp, need_count, increase_wp_2, need_count_2)`, and
 `KNOWLEDGE_THEME_ENTRIES` and `KNOWLEDGE_THEME_CHILDREN` to its card IDs and
-child theme IDs in stored order. `KNOWLEDGE_CARD_ICON` and
+child theme IDs in stored order. `KNOWLEDGE_THEME_GRADED` holds `1` for each
+theme with `is_copy_right_able`, whose cards get a grade. `KNOWLEDGE_CARD_ICON` and
 `KNOWLEDGE_CARD_POSITION` hold the icon path and the whole-cm `(x, y, z)` of a
 [mentalcard.dbss](file-formats/dbss/mentalcard_dbss.md) card, without an entry
 for a card that has none. `KNOWLEDGE_THEME_NAME_KR` and

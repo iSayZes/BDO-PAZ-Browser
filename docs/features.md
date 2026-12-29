@@ -107,11 +107,13 @@ A marker placed with `save` comes back after a restart, and a click on a pin ope
 
 ## Knowledge View
 
-The view shows the themes and cards of the game's Knowledge window from `mentaltheme.dbss` and `mentalcard.dbss`, 12,486 cards under 9 top themes on client 3561. Each card has a checkbox for learned, and each theme shows its learned cards and the energy they give. Search by name or card ID, or show only missing cards or cards with a position.
+The view shows the themes and cards of the game's Knowledge window from `mentaltheme.dbss` and `mentalcard.dbss`, 12,486 cards under 9 top themes on client 3561. Each card has a checkbox for learned, and each theme shows its learned cards and the energy they give. Search by name or card ID, or show only missing cards or cards with a position. The Grade list shows the cards without a grade, or those below S, A+, A or B. A card without a grade counts as below, learned or not.
 
 A selected card shows its texts, amity values and sources, opens its bdocodex page in the UI language and jumps to its row in the Files view. It also lists the NPCs whose dialog gives the card, with their conditions (`Not explored: Baeza Island`, `Amity with Bahar above 500`), and the quests that reward it, with the NPC that takes it. The quest and the NPC link to their bdocodex pages. Under a quest that is part of a chain is a link to the first quest of that chain. A chain is followed back through the quests each one requires and ends at the first of the same quest group.
 
-Import Progress adds the learned cards of a JSON file: this app's `knowledge_progress.json`, an export with a `checked` list, or a bare list of card IDs.
+Cards of Ecology and Trade themes have a grade box with C, B, A, A+ and S in the game's colours, since `mentaltheme.dbss` marks those themes as graded. A picked grade also marks the card as learned. Ecology grades add up to points: C and B give 1, A gives 2, A+ gives 5 and S gives 10. The sidebar shows the points of the whole theme and each Ecology theme its own. The client files do not hold these point values, I took them from my older Knowledge Tracker site.
+
+Import Progress adds the learned cards and grades of a JSON file: this app's `knowledge_progress.json`, an export with a `checked` and a `grades` list, or a bare list of card IDs. The higher of two grades of a card stays.
 
 ### Knowledge on the Map
 

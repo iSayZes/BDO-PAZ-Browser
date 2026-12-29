@@ -11,6 +11,8 @@ from tests.fixtures import load_binary_fixture
 
 _KINDS = tuple(kind for kind in IndexKind if kind.value.startswith(("knowledge_theme", "knowledge_card")))
 _PEOPLE = 1
+_ECOLOGY = 10001
+_TRADE = 31310
 _NO_ENERGY = (0, 0, 0, 0)
 
 
@@ -107,6 +109,17 @@ def test_client_tree_has_every_root_and_no_card_twice(
     assert [root.theme_id for root in roots] == list(ROOT_COLORS)
     assert len(cards) == len(set(cards))
     assert not HIDDEN_THEMES & {theme.theme_id for theme in themes}
+
+
+def test_only_ecology_and_trade_themes_have_grades(
+    indexes: None, client_indexes: dict[IndexKind, dict[int, LookupValue]]
+) -> None:
+    for kind, index in client_indexes.items():
+        init_index(kind, index)
+
+    graded = {root.theme_id for root in knowledge_tree() for theme in _all_themes((root,)) if theme.is_graded}
+
+    assert graded == {_ECOLOGY, _TRADE}
 
 
 def test_hidden_themes_are_still_children_of_people(client_indexes: dict[IndexKind, dict[int, LookupValue]]) -> None:

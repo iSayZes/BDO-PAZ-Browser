@@ -1352,7 +1352,8 @@ any joined fields, `columns(labels)` the columns from the `columns` block of
 its lang file, and `cells(record)` one row's HTML cells. The base handles the
 `sortable_fields()`, the error page when the parser raises `ValueError`, the
 paging and the `meta.count` line. Set `file_name` and `lang_dir` as class
-attributes. A table of fixed rows after a u32 count reads them with
+attributes, and `count_key` when the line has another key (`meta.stones` of
+`itemimprovementsource.dbss`). A table of fixed rows after a u32 count reads them with
 `parse_counted_rows(data, row, fields, file_name)` from
 `_common/counted_rows.py` (`counted_row_values()` for rows with an array
 field); rows with counted lists read each row from one `RecordReader` with

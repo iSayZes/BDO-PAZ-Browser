@@ -1,19 +1,20 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Mapping
 from pathlib import Path
 
 from bdo_models import PazEntry
-from bdo_preview import PreviewHandler
 
-from _common.html import Column, e, flag_cell, icon_cell, sort_keys, table
+from _common.html import Column, e, flag_cell, icon_cell
 from _common.icon_index import IconKind, icon_path
 from _common.item_key import item_key_list_cell, item_key_text, item_name_tagged
-from _common.lang import handler_text, load_handler_strings
 from _common.offset_table import OffsetColumn, OffsetTableHandler, offset_column, offset_records, size_column
 from _common.pa_text import pa_cell, pa_fields
 from _common.pabr_offset import parse_bare_u32_offset_rows
+from _common.row_table import RowTableHandler
 from .parser import (
+    FILE_NAME,
     OFFSET_FILE,
     SOURCE_FILE,
     SOURCE_OFFSET_FILE,
@@ -70,54 +71,37 @@ def _gear_record(record: dict, stones: dict[int, list[int]]) -> dict:
     }
 
 
-class ItemImprovementHandler(PreviewHandler):
-    def _columns(self) -> list[Column]:
-        cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
-        return [
-            Column(cols["key"], "num", sort_key="key"),
-            Column(cols["result"], sort_key="result"),
-            Column(cols["input"], sort_key="input"),
-            Column(cols["group"], "num", sort_key="group"),
-            # A list column: it would only sort by its string form.
-            Column(cols["stones"]),
-        ]
+class ItemImprovementHandler(RowTableHandler):
+    file_name = FILE_NAME
+    lang_dir = _LANG_DIR
 
-    def sortable_fields(self) -> tuple[str, ...]:
-        return sort_keys(self._columns())
+    def columns(self, labels: Mapping[str, str]) -> list[Column]:
+        return [
+            Column(labels["key"], "num", sort_key="key"),
+            Column(labels["result"], sort_key="result"),
+            Column(labels["input"], sort_key="input"),
+            Column(labels["group"], "num", sort_key="group"),
+            # A list column: it would only sort by its string form.
+            Column(labels["stones"]),
+        ]
 
     def companions(self, entry: PazEntry) -> list[str]:
         folder = entry.internal_path.rsplit("/", 1)[0]
         return [f"{folder}/{name}" for name in (SOURCE_FILE, OFFSET_FILE, SOURCE_OFFSET_FILE)]
 
-    def get_records(
-        self,
-        data: bytes,
-        entry: PazEntry,
-        companions: dict[str, bytes],
-    ) -> list[dict]:
+    def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         stones = _stones_by_group(companions.get(SOURCE_FILE), companions.get(SOURCE_OFFSET_FILE))
         records = parse_itemimprovement_records(data, companions.get(OFFSET_FILE))
         return [_gear_record(record, stones) for record in records]
 
-    def render_records_page(
-        self,
-        records: list[dict],
-        page: int,
-        page_size: int,
-    ) -> str:
-        start = page * page_size
-        meta = handler_text(self.lang, _LANG_DIR, "meta.count", count=len(records))
-        rows = [
-            [
-                e(r["key"]) if r["key"] is not None else _EMPTY,
-                item_key_list_cell([r["result_id"]], 1) if r["result_id"] is not None else _EMPTY,
-                item_key_list_cell([r["input_id"]], 1) if r["input_id"] is not None else _EMPTY,
-                e(r["group"]),
-                item_key_list_cell(r["stone_ids"], _LIST_PREVIEW_ITEMS) or _EMPTY,
-            ]
-            for r in records[start : start + page_size]
+    def cells(self, record: dict) -> list[str]:
+        return [
+            e(record["key"]) if record["key"] is not None else _EMPTY,
+            item_key_list_cell([record["result_id"]], 1) if record["result_id"] is not None else _EMPTY,
+            item_key_list_cell([record["input_id"]], 1) if record["input_id"] is not None else _EMPTY,
+            e(record["group"]),
+            item_key_list_cell(record["stone_ids"], _LIST_PREVIEW_ITEMS) or _EMPTY,
         ]
-        return table(meta, self._columns(), rows)
 
 
 def _stone_fields(item_id: int | None) -> dict[str, str]:
@@ -131,54 +115,38 @@ def _item_id_cell(item_id: int | None) -> str:
     return _EMPTY if item_id is None else e(item_id)
 
 
-class ItemImprovementSourceHandler(PreviewHandler):
-    def _columns(self) -> list[Column]:
-        cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
-        return [
-            Column(cols["itemId"], "num", sort_key="item_id"),
-            Column(cols["icon"], sort_key="icon_path"),
-            Column(cols["stone"], sort_key="item_name"),
-            Column(cols["category"], "num", sort_key="category"),
-            Column(cols["group"], "num", sort_key="group"),
-            Column(cols["defaultDisplay"], sort_key="is_default_display"),
-        ]
+class ItemImprovementSourceHandler(RowTableHandler):
+    file_name = SOURCE_FILE
+    lang_dir = _LANG_DIR
+    count_key = "meta.stones"
 
-    def sortable_fields(self) -> tuple[str, ...]:
-        return sort_keys(self._columns())
+    def columns(self, labels: Mapping[str, str]) -> list[Column]:
+        return [
+            Column(labels["itemId"], "num", sort_key="item_id"),
+            Column(labels["icon"], sort_key="icon_path"),
+            Column(labels["stone"], sort_key="item_name"),
+            Column(labels["category"], "num", sort_key="category"),
+            Column(labels["group"], "num", sort_key="group"),
+            Column(labels["defaultDisplay"], sort_key="is_default_display"),
+        ]
 
     def companions(self, entry: PazEntry) -> list[str]:
         """The index, which names the stones on clients 1280 to 1341."""
         folder = entry.internal_path.rsplit("/", 1)[0]
         return [f"{folder}/{SOURCE_OFFSET_FILE}"]
 
-    def get_records(
-        self,
-        data: bytes,
-        entry: PazEntry,
-        companions: dict[str, bytes],
-    ) -> list[dict]:
+    def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         return [
             {**record, **_stone_fields(record["item_id"])}
             for record in parse_itemimprovementsource_records(data, companions.get(SOURCE_OFFSET_FILE))
         ]
 
-    def render_records_page(
-        self,
-        records: list[dict],
-        page: int,
-        page_size: int,
-    ) -> str:
-        start = page * page_size
-        meta = handler_text(self.lang, _LANG_DIR, "meta.stones", count=len(records))
-        rows = [
-            [
-                _item_id_cell(r["item_id"]),
-                icon_cell(r["icon_path"]),
-                pa_cell(r, "item_name") if r["item_name"] else _item_id_cell(r["item_id"]),
-                e(r["category"]),
-                e(r["group"]),
-                _EMPTY if r["is_default_display"] is None else flag_cell(r["is_default_display"]),
-            ]
-            for r in records[start : start + page_size]
+    def cells(self, record: dict) -> list[str]:
+        return [
+            _item_id_cell(record["item_id"]),
+            icon_cell(record["icon_path"]),
+            pa_cell(record, "item_name") if record["item_name"] else _item_id_cell(record["item_id"]),
+            e(record["category"]),
+            e(record["group"]),
+            _EMPTY if record["is_default_display"] is None else flag_cell(record["is_default_display"]),
         ]
-        return table(meta, self._columns(), rows)

@@ -4,11 +4,13 @@ import { element } from "../core/dom.js";
 import { iconSvg } from "../core/icons.js";
 import { t } from "../core/i18n.js";
 import { conditionLines, questLink } from "./knowledge-detail.js";
-import { themePath } from "./knowledge-model.js";
+import { cardsBelow, themePath } from "./knowledge-model.js";
+import { countBy } from "./map-filters.js";
 
 // The knowledge cards on the Map view (knowledge_tree.py): a red dot where a
-// card is still missing, a green one where it is learned, turned on and off
-// by the Filters panel's Knowledge card. Both start off. The card selected
+// card is still missing, a green one where it is learned. The Filters panel's
+// Knowledge card has a row for the missing cards of each top theme and one for
+// all learned cards. All start off. The card selected
 // here or in the Knowledge view has a marker of its own at each of its spots,
 // whatever the filters. A click on a dot lists its cards in a popup, where one
 // of several is picked. A card has a dot at every spot it can be had at, and
@@ -17,6 +19,8 @@ import { themePath } from "./knowledge-model.js";
 const FILTER_ID = "knowledge";
 const MISSING_KEY = "missing";
 const LEARNED_KEY = "learned";
+// The filter key of a top theme's missing cards; learned ones have LEARNED_KEY.
+const themeKey = (themeId) => `theme:${themeId}`;
 const COLORS = { [MISSING_KEY]: "#e5484d", [LEARNED_KEY]: "#46c266" };
 const DOT_STYLE = { radius: 5, weight: 1.5, color: "#121316", fillOpacity: 1, bubblingMouseEvents: false };
 const SELECTED_SIZE = 22;
@@ -38,6 +42,14 @@ function latLngOf([x, z]) {
 function nearestSpot(spots, [x, z]) {
   const distance = (spot) => Math.hypot(spot[0] - x, spot[1] - z);
   return spots.reduce((best, spot) => (distance(spot) < distance(best) ? spot : best));
+}
+
+function swatch(color) {
+  const icon = element("span", "map-filter-icon map-filter-symbol");
+  const dot = element("span", "map-knowledge-swatch");
+  dot.style.background = color;
+  icon.append(dot);
+  return icon;
 }
 
 export const mapKnowledgeMethods = {
@@ -103,24 +115,27 @@ export const mapKnowledgeMethods = {
     return this._knowledge.learned.has(card.id) ? LEARNED_KEY : MISSING_KEY;
   },
 
-  // The Filters panel's Knowledge rows, with the colour of their dots.
+  // The key of the one Filters row the card is under.
+  _knowledgeFilterKeyOf(card) {
+    if (this._knowledgeStateOf(card) === LEARNED_KEY) return LEARNED_KEY;
+    const { cardsById, themesById } = this._knowledge;
+    return themeKey(themePath(themesById, cardsById.get(card.id).theme.id)[0].id);
+  },
+
+  // The Filters panel's Knowledge rows: the missing cards of each top theme that
+  // has a card on the map, in the game's order and colours, then every learned card.
   _mapKnowledgeFilterRows() {
-    const cards =
-      this._knowledge && this._mapKnowledge
-        ? [...this._knowledge.cardsById.values()].map(({ card }) => card).filter((card) => card.spots.length)
-        : [];
-    return [MISSING_KEY, LEARNED_KEY].map((key) => {
-      const icon = element("span", "map-filter-icon map-filter-symbol");
-      const dot = element("span", "map-knowledge-swatch");
-      dot.style.background = COLORS[key];
-      icon.append(dot);
-      return {
-        key,
-        label: t(`map.knowledge.${key}`),
-        count: cards.filter((card) => this._knowledgeStateOf(card) === key).length,
-        icon,
-      };
-    });
+    if (!this._knowledge || !this._mapKnowledge) return [];
+    const isPlaced = (card) => card.spots.length > 0;
+    const placed = [...this._knowledge.cardsById.values()].map(({ card }) => card).filter(isPlaced);
+    const counts = countBy(placed.map((card) => ({ key: this._knowledgeFilterKeyOf(card) })), "key");
+    const row = (key, label, color) => ({ key, label, count: counts.get(key) ?? 0, icon: swatch(color) });
+    return [
+      ...this._knowledge.roots
+        .filter((root) => cardsBelow(root).some(isPlaced))
+        .map((root) => row(themeKey(root.id), root.name, root.color)),
+      row(LEARNED_KEY, t("map.knowledge.learned"), COLORS[LEARNED_KEY]),
+    ];
   },
 
   _mapKnowledgeShownCount() {
@@ -129,12 +144,12 @@ export const mapKnowledgeMethods = {
       .reduce((sum, row) => sum + row.count, 0);
   },
 
-  // The cards whose state the Filters panel shows.
+  // The cards whose row the Filters panel shows.
   _shownMapKnowledge(cards) {
-    return cards.filter((card) => this._isMapFilterShown(FILTER_ID, this._knowledgeStateOf(card)));
+    return cards.filter((card) => this._isMapFilterShown(FILTER_ID, this._knowledgeFilterKeyOf(card)));
   },
 
-  // The Filters panel turned a state on or off; an open popup would still list its cards.
+  // The Filters panel turned a row on or off; an open popup would still list its cards.
   _onMapKnowledgeFilter() {
     this._mapKnowledge?.popup?.remove();
     this._applyMapKnowledgeFilter();

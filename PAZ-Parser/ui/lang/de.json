@@ -68,7 +68,6 @@
       "marker": "Markierung"
     },
     "knowledge": {
-      "missing": "Fehlend",
       "learned": "Erlernt",
       "open": "In Wissen öffnen",
       "npc": "NPC: {name} ({id})",

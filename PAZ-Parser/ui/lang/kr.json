@@ -68,7 +68,6 @@
       "marker": "표시"
     },
     "knowledge": {
-      "missing": "미획득",
       "learned": "획득",
       "open": "지식에서 열기",
       "npc": "NPC: {name} ({id})",

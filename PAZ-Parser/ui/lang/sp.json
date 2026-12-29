@@ -68,7 +68,6 @@
       "marker": "Marcador"
     },
     "knowledge": {
-      "missing": "Sin aprender",
       "learned": "Aprendidos",
       "open": "Abrir en Conocimientos",
       "npc": "PNJ: {name} ({id})",

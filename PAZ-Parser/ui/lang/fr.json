@@ -68,7 +68,6 @@
       "marker": "Repère"
     },
     "knowledge": {
-      "missing": "Manquantes",
       "learned": "Apprises",
       "open": "Ouvrir dans Connaissances",
       "npc": "PNJ : {name} ({id})",

@@ -68,7 +68,6 @@
       "marker": "Метка"
     },
     "knowledge": {
-      "missing": "Не изучено",
       "learned": "Изучено",
       "open": "Открыть в знаниях",
       "npc": "NPC: {name} ({id})",

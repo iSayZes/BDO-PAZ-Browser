@@ -97,7 +97,7 @@ The 1,230 links between them (client 3464) are drawn while both ends show. A lin
 
 The Filters panel has a node search, which shows every match at any zoom, and Hide All. Its Player and Markers chips stay disabled until such a pin exists, and Player turns on when a player pin appears.
 
-The Nodes card has a toggle, icon and count per kind and a Links option. The Knowledge card turns the knowledge dots on. A card shows a spinner until its data is in, and Hide All waits for every card. Only the node kinds start on. The choices are saved in `paz_config.json` and come back on the next start.
+The Nodes card has a toggle, icon and count per kind and a Links option. The Knowledge card has a toggle and count for the missing cards of each top theme (Characters, Ecology, Trade), and one Learned toggle for the learned cards of all themes. A card shows a spinner until its data is in, and Hide All waits for every card. Only the node kinds start on. The choices are saved in `paz_config.json` and come back on the next start.
 
 ### Map Pins
 

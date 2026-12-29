@@ -3,14 +3,16 @@
 Each kind below is one of the `... Fields` structures of
 docs/file-formats/other/actionchart_paac.md, written as a list of reads, and
 `event_types.py` has the kind of each type per layout. A number at the end of a
-kind is the last client that reads it. The handler shows no event, so
-`skip_events()` only walks past them.
+kind is the last client that reads it. `read_events()` keeps the blocks of the
+attack events, which `attacks.py` decodes, and walks past everything else.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import dataclass
 
+from .attacks import AttackBlocks
 from .reader import ChartReader
 
 # One read each: "string" (u32 table index), "u8" / "u16" / "u32", "block" (u64
@@ -117,6 +119,25 @@ def skip_effect_data(reader: ChartReader) -> None:
     reader.raw(56 * attachments)
 
 
+@dataclass(frozen=True)
+class FrameEvents:
+    """How many events a list has, and the sized blocks of its attack events by event index."""
+
+    count: int
+    attacks: Mapping[int, AttackBlocks]
+
+
+def _read_blocks(reader: ChartReader, reads: tuple[str, ...]) -> AttackBlocks:
+    """Walk an event's fields and keep its sized blocks."""
+    blocks = []
+    for read in reads:
+        if read == "block":
+            blocks.append(reader.block())
+        else:
+            _skip_read(reader, read)
+    return tuple(blocks)
+
+
 def _skip_read(reader: ChartReader, read: str) -> None:
     if read in ("string", "u32"):
         reader.raw(4)
@@ -145,13 +166,14 @@ def _skip_read(reader: ChartReader, read: str) -> None:
         raise ValueError(f"unknown frame event read {read!r}")
 
 
-def skip_events(reader: ChartReader, types: Mapping[int, str], base_size: int) -> int:
-    """Walk a u32-counted list of frame events; return the count.
+def read_events(reader: ChartReader, types: Mapping[int, str], base_size: int) -> FrameEvents:
+    """Walk a u32-counted list of frame events, keeping the blocks of the attacks.
 
     The last byte of an event's `base_size` bytes counts its Condition Sets.
     """
     count = reader.short_count()
-    for _ in range(count):
+    attacks: dict[int, AttackBlocks] = {}
+    for index in range(count):
         start = reader.pos
         event_type = reader.u8()
         kind = types.get(event_type)
@@ -163,6 +185,10 @@ def skip_events(reader: ChartReader, types: Mapping[int, str], base_size: int) -
             raise ValueError(f"frame event at 0x{start:X} has a {len(base)}-byte base, not {base_size}")
         for _ in range(base[-1]):
             skip_condition_set(reader)
-        for read in KINDS[kind]:
+        reads = KINDS[kind]
+        if reads[: len(_ATTACK)] == _ATTACK:
+            attacks[index] = _read_blocks(reader, reads)
+            continue
+        for read in reads:
             _skip_read(reader, read)
-    return count
+    return FrameEvents(count, attacks)

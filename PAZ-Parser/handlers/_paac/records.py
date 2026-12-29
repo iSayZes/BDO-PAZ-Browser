@@ -6,6 +6,7 @@ from collections.abc import Mapping, Sequence
 
 from _common.html import e
 from _common.string_hash import KEY_HASH_SEED, hashlittle
+from .attacks import AttackBlocks, attack_fields
 from .parser import Chart, SharedTables
 
 _EMPTY = "-"
@@ -54,20 +55,27 @@ def _transitions(action: dict, conditions: Sequence[dict]) -> list[dict]:
 
 
 def chart_records(
-    chart: Chart, extra_names: list[str], element_groups: Mapping[int, Sequence[dict]] | None = None
+    chart: Chart,
+    extra_names: list[str],
+    element_groups: Mapping[int, Sequence[dict]] | None = None,
+    shared_attacks: Mapping[int, AttackBlocks] | None = None,
 ) -> list[dict]:
     """One record per action.
 
     `extra_names` adds strings to resolve action hashes with; `element_groups`
     (Element Group key -> elements of the shared tables file) gives an action
-    without an element of its own the one its Element Link points at.
+    without an element of its own the one its Element Link points at, and
+    `shared_attacks` (event index -> blocks, of the same file) its attacks.
     """
     names = string_hashes(chart.strings + extra_names)
     groups = element_groups or {}
     records = []
     for package in chart.packages:
         for action in package.actions:
-            element = action.get("element") or _linked_element(action, groups)
+            own_element = action.get("element")
+            element = own_element or _linked_element(action, groups)
+            # The event indexes of a linked action are into the shared tables file, as its element is.
+            attacks = chart.events.attacks if own_element or not element else shared_attacks or {}
             record = {
                 "action_hash": action["action_hash"],
                 "action_name": element["action_name"] if element else names.get(action["action_hash"], ""),
@@ -75,6 +83,7 @@ def chart_records(
                 "package_path": package.package_path,
                 "animation": element["animation"] if element else "",
                 "transitions": _transitions(action, chart.head.conditions),
+                **attack_fields(action["frame_event_indexes"], attacks),
                 **{key: value for key, value in action.items() if key not in ("action_hash", "element")},
             }
             if element:

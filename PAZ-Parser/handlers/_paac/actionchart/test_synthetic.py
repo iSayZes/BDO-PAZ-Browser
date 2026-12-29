@@ -163,7 +163,7 @@ def test_layouts_18_and_38_read_their_own_frame_event_fields(layout: ChartLayout
     side = 0 if layout is LAYOUT_18 else 1
     events = [_event(kind, fields[side]) for kind, fields in _CHANGED_EVENTS.items()]
     chart = parse_chart(_chart(layout, events=events), "test.paac")
-    assert (chart.layout, chart.event_count) == (layout.number, len(events))
+    assert (chart.layout, chart.events.count) == (layout.number, len(events))
 
 
 @pytest.mark.parametrize(("layout", "key_format"), [(LAYOUT_39, "I"), (LAYOUT_38, "H")], ids=["layout39", "layout38"])
@@ -171,34 +171,34 @@ def test_the_order_events_have_the_character_key_width_of_their_layout(layout: C
     order = struct.pack(f"<IH2{key_format}", _FUNC, 2, 60177, 60208)
     events = [_event(kind, order) for kind in (0x14, 0x15, 0x16)]
     chart = parse_chart(_chart(layout, events=events), "test.paac")
-    assert (chart.layout, chart.event_count) == (layout.number, len(events))
+    assert (chart.layout, chart.events.count) == (layout.number, len(events))
 
 
 def test_layout_39_reads_the_frame_event_types_after_0xab() -> None:
     events = [_event(0xAE, b""), _event(0xB2, struct.pack("<I", 1)), _event(0xB3, struct.pack("<I", _FUNC))]
     chart = parse_chart(_chart(LAYOUT_39, events=events), "test.paac")
-    assert (chart.layout, chart.event_count) == (39, len(events))
+    assert (chart.layout, chart.events.count) == (39, len(events))
 
 
 def test_layout_36_reads_the_1784_attack_catch_and_sound_fields() -> None:
     # A Sound event (0x32) is a data block, as on client 1784. Sound Kill (0x30) is Layout 38's u8.
     events = [_event(0x04, _ATTACK_CATCH), _event(0x32, struct.pack("<Q", 2) + b"\x01\x02"), _event(0x30, b"\x01")]
     chart = parse_chart(_chart(LAYOUT_36, events=events), "test.paac")
-    assert (chart.layout, chart.event_count) == (36, len(events))
+    assert (chart.layout, chart.events.count) == (36, len(events))
 
 
 def test_layout_33_reads_the_1784_effect_and_casting_fields() -> None:
     effect = struct.pack("<IIQ", _EMPTY, _EMPTY, 0)  # Effect Data with no parameters
     events = [_event(0x06, effect + b"\x00\x00"), _event(0x6C, struct.pack("<I", 1)), _event(0x14, struct.pack("<IH", _FUNC, 0))]
     chart = parse_chart(_chart(LAYOUT_33, events=events), "test.paac")
-    assert (chart.layout, chart.event_count) == (33, len(events))
+    assert (chart.layout, chart.events.count) == (33, len(events))
 
 
 def test_layout_23_reads_the_order_and_sound_kill_fields() -> None:
     events = [_event(0x14, struct.pack("<IH", _FUNC, 0)), _event(0x30, b"\x01"), _event(0x8C, _MODEL_ANIMATION)]
     events += _TELLING_EVENTS[23]
     chart = parse_chart(_chart(LAYOUT_23, events=events), "test.paac")
-    assert (chart.layout, chart.event_count) == (23, len(events))
+    assert (chart.layout, chart.events.count) == (23, len(events))
 
 
 _PARAMETER_VALUES = {

@@ -59,7 +59,7 @@ def test_each_later_layout_reads_its_own_chart(
 ) -> None:
     data = _chart(layout, parameters=_parameters(table), events=[_event(kind, fields) for kind, fields in events])
     chart = parse_chart(data, "test.paac")
-    assert (chart.layout, chart.event_count) == (layout.number, len(events))
+    assert (chart.layout, chart.events.count) == (layout.number, len(events))
     [record] = chart_records(chart, [])
     assert {field: record[field] for field in _PARAMETER_VALUES} == _PARAMETER_VALUES
 

@@ -7,6 +7,9 @@ stamina fields. When the shared tables file does not read, its string table
 still names the actions: the action keys are lookup3 hashes of the names. The
 layout is whichever of the doc's 39 reads the file to its end, the one of the
 effective client first (docs/file-formats/other/actionchart_paac.md).
+
+The `attack_*` fields of a record are not in the table by default. The Columns
+menu adds them.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ from _common.html import Column, e, html_list_cell
 from _common.lang import load_handler_strings
 from _common.pabr_strings import read_string_table
 from _common.row_table import RowTableHandler
+from ..attacks import AttackBlocks
 from ..parser import SHARED_TABLES_NAME, parse_chart, parse_shared_tables
 from ..records import chart_records, hash_cell, text_cell
 from .guard import guard_texts
@@ -32,16 +36,16 @@ _SHARED_TABLES_PATH = f"{_CHART_ROOT}pc/{SHARED_TABLES_NAME}"
 _EMPTY = "-"
 
 
-def _shared_names_and_elements(shared: bytes) -> tuple[list[str], dict[int, Sequence[dict]]]:
-    """The shared tables file's strings and, when it reads whole, its element groups.
+def _shared_parts(shared: bytes) -> tuple[list[str], dict[int, Sequence[dict]], Mapping[int, AttackBlocks]]:
+    """The shared tables file's strings and, when it reads whole, its element groups and attacks.
 
     A file no layout reads still names the actions by its string table.
     """
     try:
         tables = parse_shared_tables(shared)
     except ValueError:
-        return read_string_table(shared), {}
-    return tables.strings, {group.key: group.elements for group in tables.groups}
+        return read_string_table(shared), {}, {}
+    return tables.strings, {group.key: group.elements for group in tables.groups}, tables.events.attacks
 
 
 def _count_cell(record: dict, field: str) -> str:
@@ -84,8 +88,7 @@ class ActionChartHandler(RowTableHandler):
         shared = companions.get(SHARED_TABLES_NAME)
         if not shared:
             return chart_records(chart, [])
-        names, element_groups = _shared_names_and_elements(shared)
-        return chart_records(chart, names, element_groups)
+        return chart_records(chart, *_shared_parts(shared))
 
     def _stamina_use_cell(self, record: dict) -> str:
         value = record.get("sp_use_type")

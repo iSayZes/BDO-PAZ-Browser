@@ -149,3 +149,15 @@ def test_every_transition_names_a_record_and_an_action_of_its_chart(slot: str, r
 
 def test_a_class_chart_without_records_lists_no_transitions(class_result: HandlerResult) -> None:
     assert not any(r["transitions"] for r in class_result.records)
+
+
+def test_a_class_chart_action_takes_its_attacks_from_the_shared_file(class_shared_result: HandlerResult) -> None:
+    attacking = [r for r in class_shared_result.records if r["attack_length"]]
+    assert attacking
+    assert all(len(r["attack_angle"]) == len(r["attack_length"]) for r in attacking)
+    assert any(r["skill_no"] in r["attack_skill_no"] for r in attacking if r["skill_no"])
+    assert all(0 <= angle <= 360 for r in attacking for angle in r["attack_angle"])
+
+
+def test_a_class_chart_without_the_shared_file_has_no_attacks(class_result: HandlerResult) -> None:
+    assert not any(r["attack_length"] for r in class_result.records)

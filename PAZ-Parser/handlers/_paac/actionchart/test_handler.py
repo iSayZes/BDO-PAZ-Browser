@@ -13,7 +13,7 @@ from tests.framework import HandlerCase, HandlerResult, SchemaTest, TargetTest, 
 
 _REQUIRED = [
     "action_hash", "action_name", "package_hash", "package_path", "animation",
-    "transitions", "transition_indexes", "unknown_second_values", "unknown_third_values", "unknown_fourth_rows",
+    "transitions", "transition_indexes", "frame_event_indexes", "unknown_third_values", "unknown_fourth_rows",
     "unknown_fifth_rows", "unknown_sixth_rows", "unknown_first_data", "unknown_second_data",
 ]
 

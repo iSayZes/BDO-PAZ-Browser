@@ -73,23 +73,36 @@ def fetch_missing(fixture_names: list[str]) -> None:
     if installed_paz_folder() is None:
         pytest.skip(f"no client installed to fetch {', '.join(missing)}")
     try:
-        fetch_fixtures(missing)
+        fetch_fixtures(missing, keep_existing=True)
     except FixtureFetchError as ex:
         pytest.fail(str(ex))
 
 
-def fetch_fixtures(fixture_names: list[str]) -> None:
+def fetch_fixtures(fixture_names: list[str], *, keep_existing: bool = False) -> None:
     """Fetch into a staging folder, then replace, so a failed fetch keeps the old copy.
 
     `browser.py --file` never overwrites an existing file, so a refresh cannot
-    extract straight into the fixtures folder.
+    extract straight into the fixtures folder. With `keep_existing` a fixture
+    that another test process fetched in the meantime stays: that process may
+    have it open, and Windows does not replace an open file.
     """
     FIXTURES_DIR.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=FIXTURES_DIR, prefix=".fetch-") as staging:
         staging_dir = Path(staging)
         for fixture_name in fixture_names:
+            target = FIXTURES_DIR / fixture_name
+            if keep_existing and target.exists():
+                continue
             _fetch_fixture(fixture_name, staging_dir)
-            os.replace(staging_dir / fixture_name, FIXTURES_DIR / fixture_name)
+            _move_fixture(staging_dir / fixture_name, target, keep_existing)
+
+
+def _move_fixture(source: Path, target: Path, keep_existing: bool) -> None:
+    try:
+        os.replace(source, target)
+    except PermissionError:
+        if not (keep_existing and target.exists()):
+            raise
 
 
 def _fetch_fixture(fixture_name: str, output_dir: Path) -> None:

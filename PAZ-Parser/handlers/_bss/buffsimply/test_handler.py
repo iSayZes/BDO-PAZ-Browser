@@ -55,7 +55,7 @@ CASE = HandlerCase(
                 "is_two_handed",
                 "equip_slot",
                 "enchant_fail_type",
-                "unknown_12",
+                "ui_effect",
                 "display_order",
             ],
         ),
@@ -98,7 +98,7 @@ def test_rows_copy_their_buff_dbss_record(buffsimply_result: HandlerResult) -> N
     source = buffsimply_result.source
     fields = (
         "buff_id", "icon_path", "is_shown", "effect_name",
-        "is_debuff", "remove_on_dead", "need_equip_type", "equip_slot", "display_order",
+        "is_debuff", "remove_on_dead", "need_equip_type", "equip_slot", "display_order", "ui_effect",
     )
     expected = [
         {field: record[field] for field in fields}

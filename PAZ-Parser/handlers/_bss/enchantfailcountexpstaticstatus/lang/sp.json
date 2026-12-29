@@ -2,7 +2,8 @@
   "columns": {
     "stack": "Acumulación",
     "fairyFeedKey": "Clave de alimentación",
-    "enchantLevel": "Nivel de refuerzo"
+    "enchantLevel": "Nivel de refuerzo",
+    "feedValue": "Valor de alimentación"
   },
   "meta": {
     "count": "{count} entradas en {stack_count} acumulaciones"

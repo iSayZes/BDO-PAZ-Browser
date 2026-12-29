@@ -35,12 +35,12 @@ _END_FIELDS = {
 
 def _record(end: bytes) -> bytes:
     return (
-        struct.pack("<IIIBx", _KEY, _KEY, 1, 0)  # skill_key, level_1_key, kind, branch
+        struct.pack("<IIIBx", _KEY, _KEY, 1, 0)  # skill_key, level_1_key, kind, branch, opposite_branch
         + struct.pack("<II", 1, 0x6016CFF7)  # contents_group_hashes
         + struct.pack("<BIH", 1, 30, 820)  # is_auto_learn_skill_by_level, need_level, previous_rank_no
         + struct.pack("<I", 0)  # next_rank_keys
         + bytes([_STAFF, 1, 0, 1, 1, 2, 1, 0, 0])  # the equip type bytes
-        + struct.pack("<4xIx", 0)  # skill_owner_type
+        + struct.pack("<IIB", 0, 0, 1)  # equipped_item_key, skill_owner_type, has_awakening_abilities
         + struct.pack("<IBBxBHQ", _KEY, 0, 0, 1, 1, _CLASS_MASK)
         + struct.pack("<HHHH8xH4x", 1, 820, 0, 0, 7)  # required skills, need_skill_point
         + struct.pack("<Q", 0)  # exclusive_skill_nos
@@ -64,6 +64,7 @@ def test_each_layout_reads_the_same_record(layout: int) -> None:
         _STAFF, True, False, 0,
     )
     assert (record.class_mask, record.need_skill_nos, record.need_skill_point) == (_CLASS_MASK, (820,), 7)
+    assert record.has_awakening_abilities
     assert record.is_attack_skill
     assert (
         record.is_except_cool_time, record.related_cool_time_skill_keys, record.need_buff_module_type,

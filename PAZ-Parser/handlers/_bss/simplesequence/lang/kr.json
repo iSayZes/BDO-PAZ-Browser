@@ -1,6 +1,8 @@
 {
   "columns": {
-    "key": "키"
+    "key": "키",
+    "group": "그룹",
+    "row": "행"
   },
   "meta": {
     "count": "행 {count}개"

@@ -24,7 +24,7 @@ _NUMBER, _STRING, _STRUCTURE = "number", "string", "structure"
 
 
 @dataclass(frozen=True)
-class _Row:
+class StructureRow:
     """One field of a structure, with what a read of it needs worked out once: a large file reads each row millions of times."""
 
     field: Field
@@ -40,12 +40,12 @@ class _Row:
 
 
 @dataclass(frozen=True)
-class _Plan:
+class StructurePlan:
     """A structure's rows, split by where they are read from, and the fields `_note_sizes` pairs."""
 
-    rows: tuple[_Row, ...]
-    forward: tuple[_Row, ...]
-    from_end: tuple[_Row, ...]
+    rows: tuple[StructureRow, ...]
+    forward: tuple[StructureRow, ...]
+    from_end: tuple[StructureRow, ...]
     # How far back from the end the first trailer row starts; 0 without one.
     trailer: int
     offset_names: tuple[str, ...]
@@ -57,7 +57,7 @@ class _Plan:
 
 Values = dict[str, int | float | str]
 # Structure name -> its parsed rows.
-Plans = dict[str, _Plan]
+Plans = dict[str, StructurePlan]
 
 
 def walk_file(
@@ -144,7 +144,7 @@ class Walker:
             return pos + sizes[pos]
         return None if spec.is_variable or spec.fixed is None else pos + spec.fixed
 
-    def _read_end_rows(self, structure: Structure, plan: _Plan, end: int, values: Values) -> int:
+    def _read_end_rows(self, structure: Structure, plan: StructurePlan, end: int, values: Values) -> int:
         """Read the rows counted back from `end` first; return where they start."""
         if not plan.from_end:
             return end
@@ -155,12 +155,12 @@ class Walker:
             self._read(structure, row, end - row.offset.value, end, values)
         return start
 
-    def _walk_rows(self, structure: Structure, plan: _Plan, pos: int, end: int | None, values: Values) -> int:
+    def _walk_rows(self, structure: Structure, plan: StructurePlan, pos: int, end: int | None, values: Values) -> int:
         for row in plan.forward:
             pos = self._read(structure, row, pos, end, values)
         return pos
 
-    def _read(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
+    def _read(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int:
         condition = row.spec.condition
         if condition is not None and not self._holds(structure, row, condition, pos, values):
             return pos
@@ -170,7 +170,7 @@ class Walker:
             return self._read_structures(structure, row, pos, end, values)
         return self._read_strings(structure, row, pos, end, values)
 
-    def _read_numbers(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
+    def _read_numbers(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int:
         spec, unit = row.spec, row.unit
         if spec.count is None:
             if row.number is None:
@@ -192,7 +192,7 @@ class Walker:
         self._cover(row, size)
         return pos + size
 
-    def _array_bytes(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values, unit: int) -> int:
+    def _array_bytes(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values, unit: int) -> int:
         count = row.spec.count
         assert count is not None
         if count.kind == "scan":
@@ -207,7 +207,7 @@ class Walker:
             return size
         return self._element_count(structure, row, pos, values) * unit
 
-    def _element_count(self, structure: Structure, row: _Row, pos: int, values: Values) -> int:
+    def _element_count(self, structure: Structure, row: StructureRow, pos: int, values: Values) -> int:
         spec = row.spec
         assert spec.count is not None
         kind = spec.count.kind
@@ -215,14 +215,14 @@ class Walker:
             outer = int(spec.count.value)
         elif kind == "sum":
             # A repeat with no elements, or one its condition left out, adds 0.
-            outer = int(values.get(_sum_key(str(spec.count.value)), 0))
+            outer = int(values.get(sum_key(str(spec.count.value)), 0))
         else:
             outer = self._value(structure, row, str(spec.count.value), pos, values)
             self._check_tied(structure, row, outer, pos, values)
         inner = spec.inner if isinstance(spec.inner, int) or spec.inner is None else self._value(structure, row, spec.inner, pos, values)
         return outer * (inner or 1)
 
-    def _read_strings(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
+    def _read_strings(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int:
         start = pos
         count = 1 if row.spec.count is None else self._element_count(structure, row, pos, values)
         for _ in range(count):
@@ -232,7 +232,7 @@ class Walker:
         self._cover(row, pos - start)
         return pos
 
-    def _string(self, structure: Structure, row: _Row, pos: int, end: int | None) -> tuple[int, str]:
+    def _string(self, structure: Structure, row: StructureRow, pos: int, end: int | None) -> tuple[int, str]:
         head = STRING_HEADS[row.spec.name]
         self._need(structure, row, pos, head, end)
         if row.spec.name == "pstr":
@@ -250,7 +250,7 @@ class Walker:
         text = self.data[pos + head : pos + head + count * unit]
         return pos + head + count * unit, text.decode("ascii" if unit == 1 else "utf-16-le", errors="replace")
 
-    def _check_tied(self, structure: Structure, row: _Row, count: int, pos: int, values: Values) -> None:
+    def _check_tied(self, structure: Structure, row: StructureRow, count: int, pos: int, values: Values) -> None:
         """Break the walk where a `[a = b]` count and the field it is tied to differ."""
         assert row.spec.count is not None
         tied = row.spec.count.equals
@@ -262,7 +262,7 @@ class Walker:
                 structure.name, row.field.name, pos, f"`{row.spec.count.value}` holds {count:,}, `{tied}` holds {other:,}"
             )
 
-    def _read_structures(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
+    def _read_structures(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int:
         spec = row.spec
         element = self.structures.get(spec.name)
         if element is None:
@@ -290,16 +290,16 @@ class Walker:
             raise WalkError(structure.name, row.field.name, pos, f"the last {element.name} ends at 0x{pos:X}, past 0x{target:X}")
         return pos
 
-    def _add_sums(self, element: Structure, row: _Row, pos: int, summed: frozenset[str], element_values: Values, values: Values) -> None:
+    def _add_sums(self, element: Structure, row: StructureRow, pos: int, summed: frozenset[str], element_values: Values, values: Values) -> None:
         """Add the summed fields one repeated `element` holds to the running totals in `values`."""
         for name in summed & element_values.keys():
             value = element_values[name]
             if not isinstance(value, int):
                 raise WalkError(element.name, row.field.name, pos, f"`{name}` holds {value!r}, not a count to add up")
-            key = _sum_key(name)
+            key = sum_key(name)
             values[key] = int(values.get(key, 0)) + value
 
-    def _read_while(self, element: Structure, row: _Row, pos: int, end: int | None) -> int:
+    def _read_while(self, element: Structure, row: StructureRow, pos: int, end: int | None) -> int:
         """Repeat `element` up to the first one whose stop field holds the stop value, that one left out."""
         count = row.spec.count
         assert count is not None and count.stop is not None
@@ -310,7 +310,7 @@ class Walker:
             or peek.spec.count is not None or peek.spec.condition is not None
         ):
             raise Unwalkable(f"`{field_name}` of {element.name} is not an unconditional number at a fixed offset")
-        stop_value = _literal(count.stop)
+        stop_value = literal(count.stop)
         while True:
             at = pos + peek.offset.value
             self._need(element, peek, at, NUMBER_SIZES[peek.spec.name], end)
@@ -318,41 +318,41 @@ class Walker:
                 return pos
             pos = self._next_structure(element, row, pos, end)
 
-    def _next_structure(self, element: Structure, row: _Row, pos: int, end: int | None) -> int:
+    def _next_structure(self, element: Structure, row: StructureRow, pos: int, end: int | None) -> int:
         """Walk one `element` of a repeat that runs to an end; one that takes no bytes would repeat forever."""
         after = self._structure(element, pos, end)[0]
         if after == pos:
             raise WalkError(element.name, row.field.name, pos, f"a {element.name} takes no bytes, so the repeat never ends")
         return after
 
-    def _holds(self, structure: Structure, row: _Row, condition: Condition, pos: int, values: Values) -> bool:
+    def _holds(self, structure: Structure, row: StructureRow, condition: Condition, pos: int, values: Values) -> bool:
         return any(
             all(self._clause_holds(structure, row, clause, pos, values) for clause in group) for group in condition.groups
         )
 
-    def _clause_holds(self, structure: Structure, row: _Row, clause: Clause, pos: int, values: Values) -> bool:
+    def _clause_holds(self, structure: Structure, row: StructureRow, clause: Clause, pos: int, values: Values) -> bool:
         if clause.field not in values:
             raise WalkError(structure.name, row.field.name, pos, f"`{clause.field}` was not read before this condition")
         actual = values[clause.field]
         if clause.op in ("^=", "!^="):
-            holds = isinstance(actual, str) and actual.startswith(_unquoted(clause.value))
+            holds = isinstance(actual, str) and actual.startswith(unquoted(clause.value))
         else:
-            holds = actual == _literal(clause.value)
+            holds = actual == literal(clause.value)
         return not holds if clause.op.startswith("!") else holds
 
-    def _value(self, structure: Structure, row: _Row, name: str, pos: int, values: Values) -> int:
+    def _value(self, structure: Structure, row: StructureRow, name: str, pos: int, values: Values) -> int:
         value = values.get(name)
         if not isinstance(value, int) or value < 0:
             raise WalkError(structure.name, row.field.name, pos, f"`{name}` holds {value!r}, not a count or an offset")
         return value
 
-    def _need(self, structure: Structure, row: _Row, pos: int, size: int, end: int | None) -> None:
+    def _need(self, structure: Structure, row: StructureRow, pos: int, size: int, end: int | None) -> None:
         limit = len(self.data) if end is None else min(end, len(self.data))
         if pos + size > limit:
             where = "the file ends" if limit == len(self.data) else f"{structure.name} ends"
             raise WalkError(structure.name, row.field.name, pos, f"needs {size:,} bytes, {where} at 0x{limit:X}")
 
-    def _cover(self, row: _Row, size: int) -> None:
+    def _cover(self, row: StructureRow, size: int) -> None:
         self.covered[row.cover_key] = self.covered.get(row.cover_key, 0) + size
 
     def _count_row(self, name: str, size: int) -> None:
@@ -367,28 +367,28 @@ class Walker:
             sizes[2] = size
         sizes[3] += size
 
-    def _note_sizes(self, plan: _Plan, values: Values) -> None:
+    def _note_sizes(self, plan: StructurePlan, values: Values) -> None:
         offsets = [value for key in plan.offset_names if isinstance(value := values.get(key), int)]
         sizes = [value for key in plan.size_names if isinstance(value := values.get(key), int)]
         if len(offsets) == 1 and len(sizes) == 1:
             self.found_sizes[offsets[0]] = sizes[0]
 
-    def _plan(self, structure: Structure) -> _Plan:
+    def _plan(self, structure: Structure) -> StructurePlan:
         plan = self._plans.get(structure.name)
         if plan is None:
-            plan = _plan(structure)
+            plan = plan_structure(structure)
             self._plans[structure.name] = plan
         return plan
 
 
-def _plan(structure: Structure) -> _Plan:
+def plan_structure(structure: Structure) -> StructurePlan:
     rows = tuple(_row(structure, field) for field in structure.fields)
     from_end = tuple(row for row in rows if row.is_from_end)
     # The keys a structure's values can hold: its fields, and `size` from an external size.
     names = tuple(dict.fromkeys((*(row.field.name for row in rows), "size")))
     offset_names = tuple(name for name in names if OFFSET_FIELD.match(name))
     size_names = tuple(name for name in names if SIZE_FIELD.match(name))
-    return _Plan(
+    return StructurePlan(
         rows,
         tuple(row for row in rows if not row.is_from_end),
         from_end,
@@ -400,12 +400,12 @@ def _plan(structure: Structure) -> _Plan:
     )
 
 
-def _sum_key(name: str) -> str:
+def sum_key(name: str) -> str:
     """The `values` key of the running total of `name`; a space keeps it apart from every field name."""
     return f"sum {name}"
 
 
-def _row(structure: Structure, field: Field) -> _Row:
+def _row(structure: Structure, field: Field) -> StructureRow:
     spec = parse_type(field.type_text)
     offset = parse_offset(field.offset)
     if isinstance(spec, str) or isinstance(offset, str):
@@ -417,15 +417,15 @@ def _row(structure: Structure, field: Field) -> _Row:
     else:
         fmt = _FORMATS.get(spec.name)
         kind, unit, number = _NUMBER, NUMBER_SIZES.get(spec.name) or UNIT_SIZES[spec.name], None if fmt is None else struct.Struct("<" + fmt)
-    return _Row(field, spec, offset, offset.is_from_end, kind, unit, number, (structure.name, field.name))
+    return StructureRow(field, spec, offset, offset.is_from_end, kind, unit, number, (structure.name, field.name))
 
 
-def _unquoted(text: str) -> str:
+def unquoted(text: str) -> str:
     return text.strip("`\"'")
 
 
-def _literal(text: str) -> int | float | str:
-    text = _unquoted(text)
+def literal(text: str) -> int | float | str:
+    text = unquoted(text)
     try:
         return int(text, 0)
     except ValueError:

@@ -538,8 +538,8 @@ A 33-byte header (`+0x00` to `+0x20`), then the body.
 | `+0x10`               | f32             | interest                  | Amity conversation interest; whole numbers `0` to `100`                                 |
 | `+0x14`               | u8              | buff_type                 | Combo effect stat: `0` Favor, `1` Interest Level, `4` no combo (9,962 cards)            |
 | `+0x15`               | f32             | varied_value              | Combo amount, unaligned; whole numbers `1` to `10` (one card `19`); `0` without a combo |
-| `+0x19`               | u32             | valid_turn                | Combo duration in turns, `1` to `4`; `0` without a combo                                |
-| `+0x1D`               | u32             | apply_turn                | Combo delay, `1` to `4`; the tooltip shows it plus one; `0` without a combo             |
+| `+0x19`               | u32             | valid_turn                | Turn the combo ends on, counted from its card, `1` to `4`; `0` without a combo. The tooltip shows it as the duration, see [Combo Turns](#combo-turns) |
+| `+0x1D`               | u32             | apply_turn                | Turn the combo starts after, counted from its card, `1` to `4`; the tooltip shows it plus one; `0` without a combo |
 | `+0x21`               | str16           | name_kr                   | Korean card name; English form is LOC `str_type=34`, `str_id4=0`                        |
 | `name_kr+0x00`        | str16           | description_kr            | Korean description; English form is LOC `str_type=34`, `str_id4=1`                      |
 | `description_kr+0x00` | u16             | knowledge_type            | `0` Normal, `1` Story; `1` on 474 cards, mostly adventure-log themes. See [Knowledge Type](#knowledge-type) |
@@ -555,7 +555,7 @@ A 33-byte header (`+0x00` to `+0x20`), then the body.
 
 Earlier versions of this doc called `is_general` `theme_flag_a` and then `unknown_06`, `is_developing_contents` `theme_flag_b` and then `unknown_07`, `knowledge_type` `body_flag` and then `unknown_description_kr_00`, the upper byte of `knowledge_type` `unknown_after_body_flag` and then `unknown_description_kr_01`, `knowledge_level` `body_value` and then `unknown_description_kr_02`, `owner_shop_type` `tail_kind` and then `unknown_acquisition_kr_0c`, `position_source` `tail_value` and then `unknown_acquisition_kr_0d`, `contents_group_count` `hash_count` and `contents_group_hashes` `hashes` and then `unknown_hashes`. The new names are the `Card_Table` columns where one exists; see [Field Names](#field-names).
 
-The combo fields build the tooltip's "Next combo effect" line: "After `{apply_turn + 1}` turns, `{Favor | Interest Level}` will increase by `{varied_value}` for `{valid_turn}` turns", or "None" when `buff_type` is `4`. Confirmed in game on 2026-09-27 and 2026-09-28 against 19 cards, 10 with a combo and 9 without; see Confirmed Examples. No card stores a decrease or a `buff_type` other than `0`, `1` and `4`.
+The combo fields build the tooltip's "Next combo effect" line: "After `{apply_turn + 1}` turns, `{Favor | Interest Level}` will increase by `{varied_value}` for `{valid_turn}` turns", or "None" when `buff_type` is `4`. Confirmed in game on 2026-09-27 and 2026-09-28 against 19 cards, 10 with a combo and 9 without; see Confirmed Examples. No card stores a decrease or a `buff_type` other than `0`, `1` and `4`. The line is what the client shows. The version 1784 server ends the effect earlier, see [Combo Turns](#combo-turns).
 
 Every one of the 12,502 records parses with this layout and ends exactly at its index `size`. The same layout holds for the older test fixture (12,087 records) and for the 12,604 records after the 2026-09-27 update, which still tile the file from byte `4` to its end.
 
@@ -644,14 +644,14 @@ How the compiler writes a column:
 - `acquisition_kr` is `UNKNOWN` on exactly the cards with `is_developing_contents` `1` (376 on client 1784, 373 on client 3483), whatever their `Keyword` cell holds.
 - An empty `position` cell is not stored as zero: 1,162 of the 6,407 such cards on client 1784 hold a position, among them the NPC cards Islin Bartali (`1`) and Igor Bartali (`18`). They come from the card's exploration node, and `position_source` is `3` on all 1,162.
 - An empty `ContentsGroupKey` cell is stored as the hash of key `0` alone, as in `characterstatic.dbss`, so `contents_group_count` is never `0`.
-- `MainTheme` equals `theme_id` and `Picture` equals `icon_path` on all 7,635 cards of client 1784. The amity and combo columns do not hold the official values: `Hit`, `MinDd` and `MaxDd` equal `interest`, `min_favor` and `max_favor` on 1,205, 1,754 and 1,558 cards, and `BuffType`, `VariedValue`, `ApplyTurn` and `ValidTurn` equal the combo fields on 6,713, 461, 455 and 478.
+- `MainTheme` equals `theme_id` and `Picture` equals `icon_path` on all 7,635 cards of client 1784. The amity and combo columns hold other numbers than the file, because their cells are random, see [Redrawn Values](#redrawn-values): `Hit`, `MinDd` and `MaxDd` equal `interest`, `min_favor` and `max_favor` on 1,205, 1,754 and 1,558 cards, and `BuffType`, `VariedValue`, `ApplyTurn` and `ValidTurn` equal the combo fields on 6,713, 461, 455 and 478.
 
 ## Owner Shop Type
 
 `owner_shop_type` is the `shop_type` of the NPC's
 [characterfunction.dbss](characterfunction_dbss.md) record. The build copies it when it
 links a card to its exploration node: a node whose condition is the card passes on the shop
-type of its NPC (checked in the game code of client 1784). A card without such an NPC keeps
+type of its NPC (checked in the decompiled version 1784 game code). A card without such an NPC keeps
 the client's default: `15` on clients 1250 to 1391, `16`
 on 1396 to 1892 and `17` from 1897 on. Every card with `position_source` `0` holds the
 default. The browser shows the type as
@@ -659,7 +659,7 @@ Shop Type, empty for the default.
 
 ## Position Source
 
-The values, checked in the game code of client 1784 and against the sheet:
+The values, checked in the decompiled version 1784 game code and against the sheet:
 
 | Value | Meaning |
 | ----- | ------- |
@@ -689,6 +689,96 @@ The files agree: every card with a step of `0` to `4` has a position, 2,049 of 2
 ## Knowledge Grades
 
 The S, A+, A, B and C grade of a monster's knowledge is not in this file. It is the player's level on the card: the target name line (`panel_widget_enemygauge_new.luac`) reads `getMentalKnowledge():getCardByKeyRaw(key):getLevel()` and, with the knowledge grade option (`__eKnowledgeGrade`) on, appends the `stringtable.bss` `GAME` text `MENTAL_OBJECTCARD_<level - 1>`: `[ C ]`, `[ B ]`, `[ A ]`, `[ A+ ]` and `[ S ]` for levels `1` to `5`. The pickup message (`nakmessage_renewel.luac`) shows the same level as one of five icons in `knowledge_01.dds`. Every card under the monster themes `10000` to `10399` (the range `acquire.luac` treats as monster knowledge) stores `knowledge_level` `0` or `5`, so the stored field does not set the grade.
+
+## Conversation Rules
+
+How the amity conversation game uses a card, from the decompiled version 1784 server code. The server rolls and scores every turn and the client shows the result. Three rounds I played on client 3561 fit the scoring, the streak average and all three combo cases, see [Three Rounds on the Live Game](#three-rounds-on-the-live-game). The goals and the amity score are unchecked there. The NPC's Interest Level and Favor come from [`npcpersonality.dbss`](npcpersonality_dbss.md#conversation-values).
+
+Each turn plays the card in the next slot of the sign's order. An empty slot is skipped without counting as a fail, but it still counts as a turn for the combos.
+
+```
+average = mean of (interest + interest bonus) over this card and the streak before it
+success when random(0..99) < average * 100 / NPC interest
+
+on success: gain = max(1, whole part of (favor + favor bonus - NPC favor))
+            streak favor += gain
+            total += streak favor
+on a fail:  the streak, its favor and its average start over, the total stays
+```
+
+- `favor` is a whole number rolled from `min_favor` up to, but not including, `max_favor`.
+- The chance depends on the whole streak. After cards of interest 43, 32 and 33, a card of interest 1 has the average 27.25 and cannot fail against an NPC interest of 24. The tooltip shows it as 4%.
+- A round has one of five goals, picked at random. `n` is the number of cards the player owns of the theme, at most 5:
+
+  | Goal | Target |
+  | --- | --- |
+  | Free talk | Reached on the first turn |
+  | Successes in a row | `1` to `n` |
+  | Total | `10 * n` to `30 * n - 1` |
+  | Highest streak favor | `20` to `49` |
+  | Fails | `1` to `n` |
+
+- A conversation has up to three rounds, and the next one needs a reached goal. A reached goal adds `total + 1` to a score that runs over the rounds, and `score / 10 + 1` amity, rounded down. A missed goal drops the amity of the earlier rounds too.
+- The cards of one round can be used again in the next.
+
+### Combo Turns
+
+A combo starts only when its card succeeds, and several add up. For a card in turn `p`, with every slot filled, the server applies it like this:
+
+| Case | Turns with the bonus | After that |
+| --- | --- | --- |
+| `valid_turn > apply_turn` | `p + apply_turn + 1` to `p + valid_turn` | Back to no bonus |
+| `valid_turn = apply_turn` | `p + apply_turn + 1` | Back to no bonus |
+| `valid_turn < apply_turn` | None | `varied_value` is subtracted from turn `p + valid_turn + 1` to the end of the round |
+
+In the third case the server takes the bonus away at its end turn without having added it. On client 3561 that is 1,071 of the 2,872 cards with a combo, against 1,100 of the first case and 701 of the second. The client's tooltip and bonus display use `p + apply_turn + 1` to `p + apply_turn + valid_turn` for every card.
+
+### Three Rounds on the Live Game
+
+I played all three rounds with Amerigo (`41013`) on client 3561 on 2026-12-28. In the first his Interest Level was `21` and his Favor `25`. The cards were Constante (`188`), Siuta (`148`), Melissa Brady (`111`) and Karin (`1074`), and his sign plays slots 2 and 3 again in turns 5 and 6. The window calls the total "Accumulated Favor" and the streak favor "Minimum Favor".
+
+| Turn | Card | Total | Streak favor | Gain | Gain by the rules above | Gain without the combo |
+| ---: | --- | ---: | ---: | ---: | --- | --- |
+| 1 | Constante | 1 | 1 | 1 | 1 | 1 |
+| 2 | Siuta | 17 | 16 | 15 | 15 | 15 |
+| 3 | Melissa Brady | 47 | 30 | 14 | 13 to 16 | 13 to 16 |
+| 4 | Karin | 89 | 42 | 12 | 11 to 16 | 19 to 24 |
+| 5 | Siuta | 138 | 49 | 7 | 7 | 15 |
+| 6 | Melissa Brady | 195 | 57 | 8 | 5 to 8 | 13 to 16 |
+
+- Constante's combo is Favor `8` with `valid_turn` `2` and `apply_turn` `3`, the third case. It takes 8 off every gain from turn 4 to the end, where the tooltip promises 8 more in turns 5 and 6.
+- The gains fit the client's own `min_favor` and `max_favor` of all four cards, so the live server used the same numbers here.
+
+In the second round he had `21` and `26`, and Vangelas (`106`) took Constante's place. This card's combo is Favor `6` with `valid_turn` and `apply_turn` both `2`, the second case. All six turns succeeded and the round ended at a total of `260` and a streak favor of `84`. I tried every roll the cards allow at Favor `26`:
+
+| Vangelas's combo | Rolls that end at `260` and `84` |
+| --- | --- |
+| Favor `6` in turn 4, the rule above | One, with the gains 1, 14, 15, 28, 14 and 12 |
+| Favor `6` in turns 4 and 5, the tooltip | None |
+| No effect | None |
+
+Karin has interest `1`, so on her own she succeeds in 1 of 21 tries, and with the streak's average always. She succeeded in both rounds, which luck alone gives once in 441 times.
+
+In the third round he had `21` and `25` again. The cards were Ornella (`102`), Siuta, Olivia (`123`) and Melissa Brady. Ornella's combo is Favor `3` with `valid_turn` `4` and `apply_turn` `2`, the first case, so the rule gives turns 4 and 5 and the tooltip turns 4 to 6:
+
+| Turn | Card | Total | Streak favor | Gain | Gain by the rules above | Gain by the tooltip |
+| ---: | --- | ---: | ---: | ---: | --- | --- |
+| 1 | Ornella | 11 | 11 | 11 | 5 to 12 | 5 to 12 |
+| 2 | Siuta | 37 | 26 | 15 | 15 | 15 |
+| 3 | Olivia | 83 | 46 | 20 | 20 | 20 |
+| 4 | Melissa Brady | 145 | 62 | 16 | 16 to 19 | 16 to 19 |
+| 5 | Siuta | 225 | 80 | 18 | 18 | 18 |
+| 6 | Olivia | 325 | 100 | 20 | 20 | 23 |
+
+Olivia gains the same 20 in turns 3 and 6, so the combo is over by turn 6.
+
+## Redrawn Values
+
+`interest`, `min_favor`, `max_favor` and the four combo fields change on nearly every card in most client updates: in 283 of 340 steps between the 341 clients I compared from 1286 to 3561. The NPC ranges in `npcpersonality.dbss` change in the same steps. Whether a card has a combo changed on 19 cards in all, and `theme_id` on 197.
+
+The numbers are random. In the `Card_Table` sheet of the version 1784 server datasheets these cells are `RANDBETWEEN` formulas, with bounds that depend on the card's form (`#카드 형태`), a column that is not in the client file. `apply_turn` and `valid_turn` are drawn from `1` to `4` on every card with a combo, apart from each other. Over the 341 clients Ornella (`102`) stayed at `10` to `15` interest, `30` to `35` `min_favor`, `36` to `40` `max_favor` and a combo amount of `1` to `5`, on either stat.
+
+The server never sends a card's values, only the NPC's rolled ones and the bonuses. The game shows the client's own numbers for a card, so equal numbers in the tooltip do not prove that the server uses them.
 
 ## Confirmed Examples
 
@@ -728,12 +818,12 @@ Stored as no combo and shown as "None": `4024` Lost Lamb, `6066` Heidel Church B
 - Non-zero positions are on 3,147 cards in client 3458, mostly NPC, barterer and node-manager entries. They use the same world frame as the `exploration.bss` node positions: town cards sit exactly on their node (Olvia `3032`, Calpheon `3177`, Keplan `3176`), and NPC cards sit where the NPC stands (Igor Bartali `18`, Islin Bartali `1` and Marsella `6` are all within about 35 m of the Velia node at `18588, 76647`).
 - The index key is not a separate row identifier: it equals `card_id` on every row.
 - `contents_group_hashes` holds the same hash as the `characterstatic.dbss` [Contents Groups](characterstatic_dbss.md#contents-groups): the client's string hash of each key written in decimal (key `0` is `0x6016CFF7`). All 277 distinct hashes of client 3483 and all 173 of client 1784 turn back into keys; 2,129 cards of client 3483 hold key `0` alone.
-- How the conversation uses the values, per the [Black Desert Foundry, Story Exchange guide](https://www.blackdesertfoundry.com/story-exchange-guide/): a topic (card) has a fixed Interest Level and a Favor range. The NPC rolls its own Interest Level and Favor each conversation (from its `npcpersonality.dbss` ranges). The window then shows values relative to that NPC: Sparking Interest = topic interest / NPC interest (the chance of a positive reaction, always positive when the topic's is higher), and Interest gained = topic favor minus NPC favor. So the same card shows different numbers with different NPCs (that is how I see it in game, 2026-09-27), and a reading converts back to base values: `interest ≈ sparking × NPC interest`, `favor = interest gained + NPC favor`.
+- How the conversation uses the values, per the [Black Desert Foundry, Story Exchange guide](https://www.blackdesertfoundry.com/story-exchange-guide/): a topic (card) has a fixed Interest Level and a Favor range. The NPC rolls its own Interest Level and Favor each conversation (from its `npcpersonality.dbss` ranges). The window then shows values relative to that NPC: Sparking Interest = topic interest / NPC interest (per the guide the chance of a positive reaction, which holds for the first card of a streak, see Conversation Rules), and Interest gained = topic favor minus NPC favor. So the same card shows different numbers with different NPCs (that is how I see it in game, 2026-09-27), and a reading converts back to base values: `interest ≈ sparking × NPC interest`, `favor = interest gained + NPC favor`.
 - The guide's example is close to, but not equal to, the stored values: topic Shiel shows Interest Level `11` and Favor `31`-`39`; card `11` stored `10` and `33`-`38` before the 2026-09-27 update. Its NPC, Lorenzo Murray (`40015`), shows Interest `32` and Favor `15`, both inside his stored ranges (`31`-`34`, `15`-`19`).
 - The topic tooltip has two parts: **Attributes**, the card's own Interest Level and Favor range, and **Interaction Effect**, the values relative to the current NPC. For Lost Lamb with Oliviero it shows Attributes `23` / `33` ~ `37` and Interaction Effect Sparking Interest `23 (77%)`, Favor `2-6`, which fits the formulas above exactly with Oliviero at Interest Level `30` (23 / 30 = 77%) and Favor `31` (33 - 31 = 2, 37 - 31 = 6).
-- The stored Attributes equal what the game shows. On 2026-09-27 I compared readings through Oliviero (`41091`) with the pre-update fixture and found gaps of up to 2 interest and a few favor, but those readings equal client 3458 exactly (for example Lost Lamb `23` / `33`-`37`, stored `21` / `34`-`36` before the update), and so do all 19 cards read on 2026-09-28. The update rerolls many cards: Shiel (`11`) is `14` / `34`-`38` in client 3458, `10` / `33`-`38` before it and `11` / `31`-`39` in the 2024 guide above, so older readings (the guide, the tracker dataset below) differ because they come from older patches. Oliviero's own Interest Level stayed at 30 to 31 over several conversations (stored `30`-`34`), and his Favor stayed at `31` (stored `31`-`35`).
+- The stored Attributes equal what the game shows. On 2026-09-27 I compared readings through Oliviero (`41091`) with the pre-update fixture and found gaps of up to 2 interest and a few favor, but those readings equal client 3458 exactly (for example Lost Lamb `23` / `33`-`37`, stored `21` / `34`-`36` before the update), and so do all 19 cards read on 2026-09-28. The update redrew the cards (see Redrawn Values): Shiel (`11`) is `14` / `34`-`38` in client 3458, `10` / `33`-`38` before it and `11` / `31`-`39` in the 2024 guide above, so older readings (the guide, the tracker dataset below) differ because they come from older patches. Oliviero's own Interest Level stayed at 30 to 31 over several conversations (stored `30`-`34`), and his Favor stayed at `31` (stored `31`-`35`).
 - The tooltip is built by `PaGlobal_MentalGame_All:updateTooltipContext` in `luacscript/x64/widget/dialogue/panel_mentalgame_all_1.luac` (Lua 5.1 bytecode, decompiled with unluac). Attributes come from the live conversation card, not from this record: Interest Level is `card:getHit()`, Favor is `card:getMinDD()` ~ `card:getMaxDD()`. The Interaction Effect is `getHit() / npc:getCurrentDV() * 100` (clamped to 0-100) and `getMinDD() - npc:getCurrentPV()` / `getMaxDD() - npc:getCurrentPV()` (clamped at 0), so the NPC's interest is `CurrentDV` and its favor `CurrentPV`. The static record (`card:getStaticStatus()`, this file) is only used for the card key and the combo text: `getBuffType()`, `getApplyTurn()` (shown plus one, "after N turns"), `getValidTurn()` and `getVariedValue()`. The live values equal the stored `interest`, `min_favor` and `max_favor` on every card checked (see the previous note).
-- Stored favor and interest in the pre-update fixture are close to, but mostly not equal to, the readings in an amity tracker dataset from an older patch. Against 62 cards, 2 match exactly, 55 are within 5 on every value, and seven differ by 6 to 44, for example `6161` Slum in the City (interest `59` stored, `15` seen) and `4333` Calpheon Giant Bee (`28` / `24`-`30` stored, `2` / `40`-`47` seen). The dataset does not say which NPC each reading came from. No NPC in the current `npcpersonality.dbss` has card `4333`'s theme (`10321`, Creatures of Northern Calpheon) as an interest group.
+- The 62 cards of an amity tracker dataset I collected by hand are readings from other patches: 60 lie inside the bounds their stored values kept over the 341 clients, and 33 equal client 3293 exactly in interest and favor. The two outside are `111` Melissa Brady and `4333` Calpheon Giant Bee.
 
 ## Open Questions
 

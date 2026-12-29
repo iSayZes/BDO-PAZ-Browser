@@ -2,7 +2,7 @@
 
     PABR | u32 count | count x row | string table | u32 string_table_start | u32 0
 
-    row:  u32 key | u32 key_dup | u8 unknown_08 | u8 exchange_type
+    row:  u32 key | u32 key_dup | u8 is_blocked_npc_work | u8 exchange_type
           | material crafting_recipe_item | material public_need_item | material private_need_item
           | u32 material_count | material_count x material
           | material source_item (copy of the first) | u8 product_category
@@ -53,7 +53,7 @@ class RowLayout:
     """One documented Row shape. `number` is its Layout N in the doc."""
 
     number: int
-    # key | key_dup | unknown_08 | exchange_type | three item slots (skipped) | material_count
+    # key | key_dup | is_blocked_npc_work | exchange_type | three item slots (skipped) | material_count
     head: struct.Struct
     # From source_item (skipped, it repeats the first material) to repeat_group_key_count.
     body: struct.Struct
@@ -108,7 +108,7 @@ class ItemExchange:
     daily_working_count: int
     first_working_index: int
     contents_group_hashes: tuple[int, ...]
-    unknown_08: int
+    is_blocked_npc_work: int
     using_endurance: int
     # The material slot with a dynamic enchant level, -1 for none.
     dynamic_enchant_level_index: int
@@ -149,7 +149,7 @@ def _read_rows(data: bytes, end: int, strings: list[str], layout: RowLayout) -> 
 
 
 def _read_row(reader: RecordReader, strings: list[str], layout: RowLayout) -> ItemExchange:
-    key, key_dup, unknown_08, exchange_type, material_count = reader.unpack(layout.head)
+    key, key_dup, is_blocked_npc_work, exchange_type, material_count = reader.unpack(layout.head)
     if key_dup != key:
         raise ValueError(f"{FILE_NAME} row {key} repeats its key as {key_dup}")
     materials = tuple(Material(*reader.unpack(_MATERIAL)) for _ in range(material_count))
@@ -181,7 +181,7 @@ def _read_row(reader: RecordReader, strings: list[str], layout: RowLayout) -> It
         daily_working_count=daily_working_count,
         first_working_index=first_working_index,
         contents_group_hashes=contents_group_hashes,
-        unknown_08=unknown_08,
+        is_blocked_npc_work=is_blocked_npc_work,
         using_endurance=using_endurance,
         dynamic_enchant_level_index=dynamic_enchant_level_index,
         text_no=text_no,

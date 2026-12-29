@@ -3,14 +3,15 @@
 ## Purpose
 
 Purchase limits that several Pearl Shop products share. A product joins a
-group through its `PurchaseGroupNo`, and the group's limit then counts the
+group through its `purchase_group_no`, and the group's limit then counts the
 purchases of every product in it together. One 9-byte row per group: the
 group number, who the limit counts for (character or family) and how many
 purchases it allows. Companion `purchaselimitgroupoffset.dbss` lists where
 every row sits.
 
-On client 1784 the `CashProduct_Table` sheet puts the four head maid and
-butler contracts into the two groups: group `1` holds `[Head Storage
+The `purchase_group_no` of [`cashproduct.dbss`](cashproduct_dbss.md) puts the
+four head maid and butler contracts into the two groups on clients 1784 and
+3561: group `1` holds `[Head Storage
 Butler] Sebastian` (`98225`) and `[Head Storage Maid] Cecilia` (`89412`),
 group `2` holds `[Head Transaction Butler] Sebastian` (`89410`) and `[Head
 Transaction Maid] Cecilia` (`89411`). Their English product descriptions
@@ -594,18 +595,10 @@ bytes), the `PurchaseSubject` and `PurchaseCountLimit` columns of
 
 ## Open Questions
 
-### Which Products Belong to a Group
-
-The link from product to group is the `PurchaseGroupNo` column of
-`CashProduct_Table`. `cashproduct.dbss` blocks are undecoded past the name
-(see [`cashproduct.dbss`](cashproduct_dbss.md)), so the handler cannot list
-a group's products. The four grouped products of client 1784 named in
-Purpose come from the sheet, not from the client file.
-
 ### Group Limit and Product Limit Together
 
 On client 1784 each of the four grouped products also has its own limit in
-`CashProduct_Table` (`PurchaseSubject` `2`, `PurchaseCountLimit` `1`). No
+`cashproduct.dbss` (`purchase_subject` `2`, `purchase_count_limit` `1`). No
 client Lua reads the group: the Pearl Shop reads `getCashPurchaseLimitType()`
 and `getCashPurchaseCount()` of the product and
 `getRemainingLimitCount()` by product number, and no Lua file names a

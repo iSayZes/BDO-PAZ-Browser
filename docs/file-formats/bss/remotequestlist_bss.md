@@ -543,5 +543,6 @@ feature on with contents group `1986` (`_ContentsGroup_RemoteQuest`).
 
 ## Notes
 
-- All 43 rows are quests of `quest.dbss` on client 3561.
+- All 43 rows are quests of [`quest.dbss`](../dbss/quest_dbss.md) on client 3561, and the same 43 quests have
+  `is_remote_quest` `1` there.
 - The rows follow no order of main or sub ID.

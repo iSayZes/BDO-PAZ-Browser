@@ -68,7 +68,6 @@
       "marker": "Repère"
     },
     "knowledge": {
-      "missing": "Manquantes",
       "learned": "Apprises",
       "open": "Ouvrir dans Connaissances",
       "npc": "PNJ : {name} ({id})",
@@ -85,12 +84,21 @@
     "search": "Nom ou ID de carte…",
     "onlyMissing": "Manquantes seulement",
     "onlyPositioned": "Avec position seulement",
+    "gradeFilter": {
+      "label": "Niveau",
+      "all": "Toutes les cartes",
+      "below": "Sous {grade}",
+      "none": "Sans niveau"
+    },
     "learnedTotal": "Apprises",
     "energyTotal": "Énergie",
     "energy": "{earned} / {total} Énergie",
+    "pointsTotal": "{theme} : points",
+    "points": "{earned} / {total} points",
+    "grade": "Niveau : {name}",
     "notInClient": "{count} cartes apprises ne sont pas dans ce client.",
     "import": "Importer la progression",
-    "importHint": "Ajoute les cartes apprises d'un fichier de progression. Aucune n'est retirée.",
+    "importHint": "Ajoute les cartes apprises et les niveaux d'un fichier de progression. Rien n'est retiré.",
     "imported": "Importé : {known} ID de carte sur {total} sont dans ce client.",
     "importFailed": "Échec de l'importation : {message}",
     "noMatches": "Aucune connaissance trouvée.",
@@ -112,6 +120,9 @@
     "source": "Source : {file}",
     "showOnMap": "Afficher sur la carte",
     "dialogs": "Donnée par des PNJ",
+    "quests": "Donnée par des quêtes",
+    "questStart": "Début de la série",
+    "questHandIn": "À rendre à",
     "condition": {
       "notExplored": "Non exploré : {name}",
       "learned": "Apprise : {name}",

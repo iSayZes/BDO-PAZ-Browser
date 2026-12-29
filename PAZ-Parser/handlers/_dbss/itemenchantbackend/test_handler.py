@@ -156,3 +156,13 @@ def test_view_shows_one_row_per_item(files: SplitFiles) -> None:
     assert f"gamecommondata/binary/{OFFSET_FILE}" in handler.companions(_ENTRY)
     assert {record["item_id"] for record in records} == set(_ITEMS)
     assert_empty_cells_sort_last(handler, records)
+
+
+def test_view_names_the_difficulty_and_the_window(files: SplitFiles) -> None:
+    handler = get_handler(FILE_NAME, ".dbss")
+    records = handler.get_records(files.back, _ENTRY, {OFFSET_FILE: files.back_offset})
+
+    texts = {record["item_id"]: (record["enchant_difficulty_text"], record["connect_ui_text"]) for record in records}
+    assert texts[_KZARKA_GAUNTLET] == ("3 Hard", "")
+    assert texts[_BLACK_STONE_WEAPON] == ("", "0 BlackStone")
+    assert texts[_CAPHRAS_STONE] == ("", "28 Caphras")

@@ -25,7 +25,7 @@ from .parser import FILE_NAME, LAYOUTS, ExperienceLayout, parse_experience_recor
 
 
 _LIVE = LAYOUTS[0]
-_PADDING_SIZE = _LIVE.zero_run
+_EMPTY_GROUPS_SIZE = _LIVE.empty_groups_size
 _FIRST_GROUP = 0x04
 _COUNT = struct.Struct("<I")
 _ENTRY = PazEntry("", f"gamecommondata/binary/{FILE_NAME}", 0, 0, 0, 0, 0)
@@ -45,7 +45,7 @@ def _declared_records(source: CaseInput) -> int:
     """Sum of the level counts the class groups declare, with the record size that adds up."""
     data = source.file(None)
     (table_start,) = _COUNT.unpack_from(data, len(data) - 8)
-    totals = [_levels_to(data, table_start - layout.zero_run, layout.record_size) for layout in LAYOUTS]
+    totals = [_levels_to(data, table_start - layout.empty_groups_size, layout.record_size) for layout in LAYOUTS]
     return next(total for total in totals if total is not None)
 
 
@@ -97,9 +97,9 @@ def _record(class_type: int, level: int, require_exp: int = 0, layout: Experienc
     return head + bytes(layout.record_size - len(head))
 
 
-def _file(*groups: bytes, padding: bytes = bytes(_PADDING_SIZE)) -> bytes:
-    """PABR, the given class groups, the zero run and an empty string table."""
-    body = b"PABR" + b"".join(groups) + padding
+def _file(*groups: bytes, empty_groups: bytes = bytes(_EMPTY_GROUPS_SIZE)) -> bytes:
+    """PABR, the given class groups, the empty groups and an empty string table."""
+    body = b"PABR" + b"".join(groups) + empty_groups
     return body + _COUNT.pack(0) + _COUNT.pack(len(body)) + bytes(4)
 
 
@@ -107,7 +107,7 @@ def _group(*records: bytes) -> bytes:
     return _COUNT.pack(len(records)) + b"".join(records)
 
 
-def test_groups_are_read_until_the_zero_run() -> None:
+def test_groups_are_read_until_the_empty_groups() -> None:
     data = _file(_group(_record(0, 0), _record(0, 1)), _group(_record(1, 0), _record(1, 1)))
     records = parse_experience_records(data)
     assert [(r["class_type"], r["level"]) for r in records] == [(0, 0), (0, 1), (1, 0), (1, 1)]
@@ -136,14 +136,14 @@ def test_a_record_out_of_place_is_rejected() -> None:
         parse_experience_records(data)
 
 
-def test_a_group_that_runs_into_the_zero_run_is_rejected() -> None:
+def test_a_group_that_runs_into_the_empty_groups_is_rejected() -> None:
     # Two records declared, one stored.
     data = _file(_COUNT.pack(2) + _record(0, 0))
     with pytest.raises(ValueError, match="runs past"):
         parse_experience_records(data)
 
 
-def test_data_in_the_zero_run_is_rejected() -> None:
-    data = _file(_group(_record(0, 0)), padding=bytes(_PADDING_SIZE - 1) + b"\x01")
+def test_data_in_the_empty_groups_is_rejected() -> None:
+    data = _file(_group(_record(0, 0)), empty_groups=bytes(_EMPTY_GROUPS_SIZE - 1) + b"\x01")
     with pytest.raises(ValueError, match="has data in the 200 bytes"):
         parse_experience_records(data)

@@ -68,7 +68,6 @@
       "marker": "Markierung"
     },
     "knowledge": {
-      "missing": "Fehlend",
       "learned": "Erlernt",
       "open": "In Wissen öffnen",
       "npc": "NPC: {name} ({id})",
@@ -85,12 +84,21 @@
     "search": "Name oder Karten-ID…",
     "onlyMissing": "Nur fehlende",
     "onlyPositioned": "Nur mit Position",
+    "gradeFilter": {
+      "label": "Stufe",
+      "all": "Alle Karten",
+      "below": "Unter {grade}",
+      "none": "Ohne Stufe"
+    },
     "learnedTotal": "Erlernt",
     "energyTotal": "Energie",
     "energy": "{earned} / {total} Energie",
+    "pointsTotal": "{theme}: Punkte",
+    "points": "{earned} / {total} Punkte",
+    "grade": "Stufe: {name}",
     "notInClient": "{count} erlernte Karten gibt es in diesem Client nicht.",
     "import": "Fortschritt importieren",
-    "importHint": "Fügt die erlernten Karten einer Fortschrittsdatei hinzu. Keine wird entfernt.",
+    "importHint": "Fügt die erlernten Karten und Stufen einer Fortschrittsdatei hinzu. Keine wird entfernt.",
     "imported": "Importiert: {known} von {total} Karten-IDs gibt es in diesem Client.",
     "importFailed": "Import fehlgeschlagen: {message}",
     "noMatches": "Kein Wissen gefunden.",
@@ -112,6 +120,9 @@
     "source": "Quelle: {file}",
     "showOnMap": "Auf Karte zeigen",
     "dialogs": "Von NPCs erhalten",
+    "quests": "Durch Quests erhalten",
+    "questStart": "Beginn der Questreihe",
+    "questHandIn": "Abgabe bei",
     "condition": {
       "notExplored": "Nicht erkundet: {name}",
       "learned": "Erlernt: {name}",

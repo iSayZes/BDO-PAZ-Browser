@@ -71,11 +71,11 @@ class HeaderBases(NamedTuple):
 
     # After `extended_slots`.
     slots: int
-    # After `unknown_5d`.
+    # After `sub_types`.
     levels: int
     # After the contents event parameters.
     flags: int
-    # After `unknown_a5`.
+    # After `is_enchantable`.
     guild: int
     # After `character_id`.
     last: int

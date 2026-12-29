@@ -1,6 +1,7 @@
 {
   "columns": {
-    "key": "Key"
+    "key": "Key",
+    "questCount": "Número de misiones"
   },
   "meta": {
     "count": "{count} misiones secuenciales"

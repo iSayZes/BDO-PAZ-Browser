@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from .model import OFFSET_FIELD, UNKNOWN_PREFIX, Structure
 from .type_grammar import NUMBER_SIZES, STRING_HEADS, Count
 from .walk_model import WalkError
-from .walker import Plans, Values, Walker, _Row
+from .walker import Plans, StructureRow, Values, Walker
 
 # A run of `bytes` is one value, every other array a list of values.
 _ONE_VALUE_ARRAYS = frozenset({"bytes", "char", "char16"})
@@ -70,7 +70,7 @@ class TreeWalker(Walker):
         siblings.append(Node(str(len(siblings)), structure.name, pos, end, children, is_structure=True))
         return end, values
 
-    def _read(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
+    def _read(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int:
         self._open.append([])
         after = super()._read(structure, row, pos, end, values)
         items = self._open.pop()
@@ -90,7 +90,7 @@ class TreeWalker(Walker):
         self._open[-1].append(node)
         return after
 
-    def _string(self, structure: Structure, row: _Row, pos: int, end: int | None) -> tuple[int, str]:
+    def _string(self, structure: Structure, row: StructureRow, pos: int, end: int | None) -> tuple[int, str]:
         after, text = super()._string(structure, row, pos, end)
         if row.spec.count is not None:
             siblings = self._open[-1]
@@ -105,7 +105,7 @@ class TreeWalker(Walker):
         return names
 
 
-def derived_names(rows: tuple[_Row, ...]) -> Iterator[str]:
+def derived_names(rows: tuple[StructureRow, ...]) -> Iterator[str]:
     """The fields of a structure the serializer works out: counts, ends and offsets."""
     for row in rows:
         count = row.spec.count
@@ -172,7 +172,7 @@ class _LeafWalker(Walker):
         self._target = target
         self._path: tuple[str, ...] = ()
 
-    def _read(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
+    def _read(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int:
         outer = self._path
         self._path = (*outer, row.field.name)
         after = super()._read(structure, row, pos, end, values)

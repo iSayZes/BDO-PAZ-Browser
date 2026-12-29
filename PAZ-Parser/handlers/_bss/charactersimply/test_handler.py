@@ -50,7 +50,7 @@ CASE = HandlerCase(
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
         RangeTest(col="is_hidden_name", min_val=0, max_val=1),
-        RangeTest(col="unknown_5c", min_val=0x15, max_val=0x15),
+        RangeTest(col="mini_game_type", min_val=0x15, max_val=0x15),
         RangeTest(col="has_ai_script", min_val=1, max_val=1),
         # A node manager: LOC name and title, Korean strings from the string table.
         TargetTest(

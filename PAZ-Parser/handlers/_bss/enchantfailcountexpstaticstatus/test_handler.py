@@ -55,7 +55,7 @@ CASE = HandlerCase(
     loc_fields=[],
     internal_path="gamecommondata/binary/enchantfailcountexpstaticstatus.bss",
     tests=[
-        SchemaTest(required_keys=["stack", "fairy_feed_key", "enchant_level", "unknown_01"]),
+        SchemaTest(required_keys=["stack", "fairy_feed_key", "enchant_level", "feed_value"]),
         DeclaredCountTest(declared=_entry_rows()),
         RangeTest(col="enchant_level", min_val=0, max_val=_PEN),
     ],
@@ -116,12 +116,12 @@ def test_a_synthetic_file_reads_the_stack_after_the_groups() -> None:
     ])
     rows = parse_enchantfailcountexp_rows(data)
     assert rows == [
-        {"stack": 7, "fairy_feed_key": 1, "enchant_level": 19, "unknown_01": 55},
-        {"stack": 7, "fairy_feed_key": 1, "enchant_level": 20, "unknown_01": 75},
-        {"stack": 7, "fairy_feed_key": 3, "enchant_level": 0, "unknown_01": 6},
-        {"stack": 2, "fairy_feed_key": 1, "enchant_level": 19, "unknown_01": 0},
-        {"stack": 2, "fairy_feed_key": 1, "enchant_level": 20, "unknown_01": 1},
-        {"stack": 2, "fairy_feed_key": 3, "enchant_level": 0, "unknown_01": 0},
+        {"stack": 7, "fairy_feed_key": 1, "enchant_level": 19, "feed_value": 55},
+        {"stack": 7, "fairy_feed_key": 1, "enchant_level": 20, "feed_value": 75},
+        {"stack": 7, "fairy_feed_key": 3, "enchant_level": 0, "feed_value": 6},
+        {"stack": 2, "fairy_feed_key": 1, "enchant_level": 19, "feed_value": 0},
+        {"stack": 2, "fairy_feed_key": 1, "enchant_level": 20, "feed_value": 1},
+        {"stack": 2, "fairy_feed_key": 3, "enchant_level": 0, "feed_value": 0},
     ]
 
 

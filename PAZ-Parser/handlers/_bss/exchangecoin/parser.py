@@ -1,18 +1,18 @@
 """`exchangecoin.bss`: the coin exchange, the items each coin item buys.
 
-    u32 coin_count | coin_count x coin | u32 unknown_order_count
-    | unknown_order_count x u32 unknown_order_keys
-    coin: u8 unknown_00 | u32 coin_item_key | u8 info_category | i64 unknown_06
+    u32 coin_count | coin_count x coin | u32 coin_key_count
+    | coin_key_count x u32 coin_keys
+    coin: u8 is_sealed_coin | u32 coin_item_key | u8 info_category | i64 unknown_06
           | u64 accumulated_level_count | accumulated_level_count x u64 accumulated_need_counts
           | u32 reward_count | reward_count x reward
     reward (35 bytes): u32 exchange_no | u64 need_coin_count | u32 item_key
           | u64 item_count | u8 exchange_type | u8 limit_count | i64 unknown_1a
           | u8 accumulated_need_level
 
-No PABR magic and no string table. `unknown_order_keys` lists the coin item
+No PABR magic and no string table. `coin_keys` lists the coin item
 keys of the coins in another order. That is Layout 3 (client 3412 on). Layouts 1
 and 2 have no `accumulated_level_count`, `accumulated_need_counts` and
-`accumulated_need_level`, and Layout 1 also no `unknown_00`. A field its layout
+`accumulated_need_level`, and Layout 1 also no `is_sealed_coin`. A field its layout
 does not have is None. Full layouts in
 docs/file-formats/bss/exchangecoin_bss.md.
 """
@@ -32,7 +32,7 @@ KEY_FIELD = "exchange_no"
 # `accumulated_need_level` of a reward that needs no accumulated coin level.
 NO_LEVEL = 0xFF
 
-_UNKNOWN_00 = struct.Struct("<B")
+_U8 = struct.Struct("<B")
 _COIN_HEAD = struct.Struct("<IBq")
 _U64 = struct.Struct("<Q")
 _REWARD = struct.Struct("<IqIqBBqB")
@@ -52,14 +52,14 @@ class CoinLayout:
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...]
     has_levels: bool = True
-    has_unknown_00: bool = True
+    has_sealed_flag: bool = True
 
 
 # Newest first.
 LAYOUTS = (
     CoinLayout(3, (ClientRange(3412),)),
     CoinLayout(2, (ClientRange(3111, 3402),), has_levels=False),
-    CoinLayout(1, (ClientRange(2480, 3103),), has_levels=False, has_unknown_00=False),
+    CoinLayout(1, (ClientRange(2480, 3103),), has_levels=False, has_sealed_flag=False),
 )
 
 
@@ -79,12 +79,12 @@ def _read_rewards(reader: RecordReader, layout: CoinLayout, coin_item_key: int) 
 
 
 def _read_coin(reader: RecordReader, layout: CoinLayout) -> dict:
-    unknown_00 = reader.unpack(_UNKNOWN_00)[0] if layout.has_unknown_00 else None
+    is_sealed_coin = bool(reader.unpack(_U8)[0]) if layout.has_sealed_flag else None
     coin_item_key, info_category, unknown_06 = reader.unpack(_COIN_HEAD)
     need_counts = _read_need_counts(reader, coin_item_key) if layout.has_levels else None
     rewards = _read_rewards(reader, layout, coin_item_key)
     return {
-        "unknown_00": unknown_00,
+        "is_sealed_coin": is_sealed_coin,
         "coin_item_key": coin_item_key,
         "info_category": info_category,
         "unknown_06": unknown_06,
@@ -107,15 +107,15 @@ def _parse_with(data: bytes, layout: CoinLayout) -> tuple[list[dict], list[int]]
     reader = RecordReader(data, 0, len(data), FILE_NAME)
     (coin_count,) = reader.unpack(struct.Struct("<I"))
     coins = [_read_coin(reader, layout) for _ in range(coin_count)]
-    order_keys = read_counted_u32s(reader, f"{FILE_NAME} coin key list")
+    coin_keys = read_counted_u32s(reader, f"{FILE_NAME} coin key list")
     if not reader.at_end():
         raise ValueError(f"{FILE_NAME} ends at 0x{len(data):X}, past the coin key list at 0x{reader.pos:X}")
-    return coins, order_keys
+    return coins, coin_keys
 
 
 def parse_exchangecoin_records(data: bytes) -> list[dict]:
     """One record per reward, coin by coin, each with its coin's fields. Raises ValueError like `parse_exchangecoin()`."""
-    coins, _order_keys = parse_exchangecoin(data)
+    coins, _coin_keys = parse_exchangecoin(data)
     return [
         {**{field: value for field, value in coin.items() if field != "rewards"}, **reward}
         for coin in coins

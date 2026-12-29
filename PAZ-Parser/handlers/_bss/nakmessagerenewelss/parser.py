@@ -13,7 +13,7 @@
 
 That is Layout 4 (client 3402 on). Layout 3 (clients 3381 to 3396) has no
 `sub_text2` and `sub_text3`, none of their flags and no `span_x`. Layout 2
-(clients 2987 to 3373) also lacks `unknown_13`. Layout 1 (clients 2970 to 2978)
+(clients 2987 to 3373) also lacks `chat_system_type`. Layout 1 (clients 2970 to 2978)
 also has no grid in a background and only `icon_span_y` in the icon tail. A field
 its layout does not have is None. The files of clients 2923 to 2959 have no rows,
 so every layout reads them. Layouts in
@@ -51,7 +51,7 @@ _HEAD_CODES = {
     "unknown_0b": "H",
     "ani_time": "f",
     "unknown_11": "B",
-    "unknown_12": "B",
+    "chat_system_type": "B",
     "unknown_13": "B",
     "unknown_14": "B",
     "unknown_15": "B",
@@ -68,7 +68,9 @@ _F32 = struct.Struct("<f")
 _EFFECT_TAIL = struct.Struct("<Bhh")
 _SOUND = struct.Struct("<HHB")
 _SOUND_FIELDS = ("audio_index", "audio_index_b", "console_play")
-_ICON_SIZES = struct.Struct("<8s2f2f")
+# icon_uv, then icon_size.
+_ICON_BOXES = struct.Struct("<4f2f")
+_UV_VALUES = 4
 
 
 @dataclass(frozen=True)
@@ -83,20 +85,20 @@ class NakLayout:
     has_span_x: bool
     # use_grid and the four grid lists of a background.
     has_grid: bool
-    # The fields after icon_span_y.
-    has_icon_sizes: bool
+    # icon_uv and icon_size after icon_span_y.
+    has_icon_boxes: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...]
 
 
-_NO_UNKNOWN_13 = (*_EXTRA_TEXT_FLAGS, "unknown_13")
+_NO_CHAT_TYPE = (*_EXTRA_TEXT_FLAGS, "chat_system_type")
 # Newest first.
 LAYOUTS = (
     NakLayout(4, (), 4, True, True, True, (ClientRange(2923, 2959), ClientRange(3402))),
     NakLayout(3, _EXTRA_TEXT_FLAGS, 2, False, True, True, (ClientRange(3381, 3396),)),
-    NakLayout(2, _NO_UNKNOWN_13, 2, False, True, True, (ClientRange(2987, 3373),)),
-    NakLayout(1, _NO_UNKNOWN_13, 2, False, False, False, (ClientRange(2970, 2978),)),
+    NakLayout(2, _NO_CHAT_TYPE, 2, False, True, True, (ClientRange(2987, 3373),)),
+    NakLayout(1, _NO_CHAT_TYPE, 2, False, False, False, (ClientRange(2970, 2978),)),
 )
 
 
@@ -158,19 +160,13 @@ def _read_effects(reader: RecordReader) -> list[dict]:
 
 def _read_icon_tail(reader: RecordReader, layout: NakLayout) -> dict:
     (icon_span_y,) = reader.unpack(_F32)
-    if not layout.has_icon_sizes:
-        return {
-            "icon_span_y": icon_span_y,
-            "unknown_sounds_04": None,
-            "unknown_sounds_0c": None,
-            "unknown_sounds_14": None,
-        }
-    unknown_sounds_04, *sizes = reader.unpack(_ICON_SIZES)
+    if not layout.has_icon_boxes:
+        return {"icon_span_y": icon_span_y, "icon_uv": None, "icon_size": None}
+    boxes = reader.unpack(_ICON_BOXES)
     return {
         "icon_span_y": icon_span_y,
-        "unknown_sounds_04": unknown_sounds_04.hex(),
-        "unknown_sounds_0c": sizes[0:2],
-        "unknown_sounds_14": sizes[2:4],
+        "icon_uv": list(boxes[:_UV_VALUES]),
+        "icon_size": list(boxes[_UV_VALUES:]),
     }
 
 

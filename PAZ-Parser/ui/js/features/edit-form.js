@@ -183,6 +183,7 @@ export const editFormMethods = {
       this._editRow(operation, { path: field.path, value: input.value });
     });
     const tools = element("div", "edit-value-tools");
+    if (field.options) tools.append(this._enumSelect(field));
     if (field.link) this._addLinkTools(tools, field);
     if (field.key) tools.append(element("span", "edit-hint", t("edit.key")));
     if (field.changed && field.original !== undefined) {
@@ -200,6 +201,19 @@ export const editFormMethods = {
     return row;
   },
 
+  // The named values of a number, next to its input. The input stays, since a
+  // client can use a value the list does not name.
+  _enumSelect(field) {
+    const select = element("select", "edit-enum");
+    select.setAttribute("aria-label", field.name);
+    select.disabled = field.readonly;
+    if (!field.options.some(([value]) => value === field.value)) select.append(new Option("-", field.value));
+    for (const [value, name] of field.options) select.append(new Option(`${value}  ${name}`, value));
+    select.value = field.value;
+    select.addEventListener("change", () => this._editRow("set", { path: field.path, value: select.value }));
+    return select;
+  },
+
   _addLinkTools(tools, field) {
     if (field.link.name) {
       const name = element("span", "edit-link-name", field.link.name);
@@ -209,11 +223,11 @@ export const editFormMethods = {
     if (!field.readonly) {
       tools.append(smallButton("search", t("edit.pick"), async () => {
         const value = await this.pickLink(field.link);
-        if (value !== null) this._editRow("set", { path: field.path, value });
+        if (value !== null) this._editRow("set_link", { path: field.path, value });
       }));
     }
     tools.append(smallButton("external", t("edit.goTo", { file: field.link.file }), async () => {
-      const found = await window.pywebview.api.find_link_row(field.link.kind, field.value);
+      const found = await window.pywebview.api.find_link_row(field.link.kind, field.link.value);
       if (found.error) this.setStatus({ message: found.error });
       else this._openEditRow(found);
     }));

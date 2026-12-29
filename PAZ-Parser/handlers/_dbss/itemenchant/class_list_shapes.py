@@ -49,7 +49,7 @@ class BlockShape:
     has_counted_5d: bool = True
     # Each of the three contents event parameters.
     event_param: struct.Struct = struct.Struct("<q")
-    # A byte between `unknown_a5` and `is_term`.
+    # A byte between `is_enchantable` and `is_term`.
     has_byte_after_a5: bool = False
     character_id: struct.Struct = struct.Struct("<H")
     # The entries of the two lists of the Class Skill Block: a class type (u8) and an

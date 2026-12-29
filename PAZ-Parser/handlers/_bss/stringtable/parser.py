@@ -4,11 +4,11 @@ A PABR file of sheets, then the shared counted string table and trailer:
 
     PABR | u32 sheet_count | sheet_count x sheet | string table | trailer
     sheet: u32 sheet_hash | u32 name_ref | u32 row_count
-           | row_count x (u32 key_hash | u32 key_ref | u32 value_ref | u32 0)
+           | row_count x (u32 key_hash | u32 key_ref | u32 value_ref | u32 text_no)
 
 `key_hash` is the LOC type 37 `str_id1` of the key, and the sheet fixes
 `str_id2` (`GAME` = 1). That is Layout 3 (client 1286 on). Layout 2 (clients
-805 to 1280) has no u32 at the end of a row, and Layout 1 (clients 435 to 794)
+805 to 1280) has no text_no, and Layout 1 (clients 435 to 794)
 has no PABR magic and stores each string in place:
 
     u32 sheet_count | sheet_count x sheet

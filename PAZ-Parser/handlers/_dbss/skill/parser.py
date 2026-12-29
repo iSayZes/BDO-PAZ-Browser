@@ -16,14 +16,14 @@ record. A record, in order (Layout 5 shown):
     | u8 is_developing_contents | u8 is_fusion | u8[29] flags and linked skills
     | u32 n + n x u32 next_skill_keys | u32 text_no
     | u32 m + m x u32 related_cool_time_skill_keys | f32 target_search_angle
-    | u8 is_except_cool_time | u8[2]
+    | u8 is_except_cool_time | u8 is_active_item_skill | u8
 
 Layout 4 (clients 3242 to 3458) stores `buff_ids` as u16. Layout 3 (2259 to
-3235) also has no `unknown_n4c` in the reuse rules. Layout 2 (2250) adds a u32
-list of `special_weapon_hit_effects` after `related_cool_time_skill_keys`, and
-Layout 1 (1481 to 2243) has that list and no `unknown_end`. Nothing in the
-file names its layout, so it is read with the first layout, in client order,
-that reads every record.
+3235) also stores `reuse_group`, one of the reuse rules, as u16 instead of u32.
+Layout 2 (2250) adds a u32 list of `special_weapon_hit_effects` after
+`related_cool_time_skill_keys`, and Layout 1 (1481 to 2243) has that list and
+ends after `is_except_cool_time`. Nothing in the file names its layout, so it
+is read with the first layout, in client order, that reads every record.
 
 Strings are a u64 unit count plus UTF-16LE (text) or ASCII (action_name).
 Full layout in docs/file-formats/dbss/skill_dbss.md.
@@ -54,6 +54,10 @@ _SUB_RESOURCE_SIZE = 5
 # is_usable_while_in_cool_time to link_tooltip_skill_key (36 bytes); only
 # has_party_buff, is_developing_contents and is_fusion are read.
 _SCRIPT_TAIL = struct.Struct("<xB3xBB29x")
+# target_search_angle and is_except_cool_time.
+_COOL_TIME_END_SIZE = 5
+# is_active_item_skill, then unknown_end.
+_ACTIVE_ITEM_END = struct.Struct("<Bx")
 
 
 @dataclass(frozen=True)
@@ -61,17 +65,16 @@ class SkillLayout:
     """One documented Skill Record shape. `number` is its Layout N in the doc."""
 
     number: int
-    # need_item_key to cooldown_ms: the item cost and the reuse rules, with
-    # unknown_n4c (21 bytes) or without it (19).
+    # need_item_key to cooldown_ms: the item cost and the reuse rules, with a
+    # u32 reuse_group (21 bytes) or a u16 one (19).
     use_rules_size: int
     # Ten buff ID slots, u32 or u16.
     buff_ids: struct.Struct
     # Layouts 1 and 2: a u32 list of special_weapon_hit_effects after
     # related_cool_time_skill_keys.
     has_special_weapon_hit_effects: bool
-    # f32 target_search_angle, u8 is_except_cool_time and, from Layout 2 on,
-    # u8[2] unknown_end.
-    end_size: int
+    # u8 is_active_item_skill and the zero byte unknown_end, from Layout 2 on.
+    has_is_active_item_skill: bool
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
     clients: tuple[ClientRange, ...] = ()
@@ -83,23 +86,23 @@ _U16_BUFF_IDS = struct.Struct(f"<{_BUFF_SLOTS}H")
 # Newest first.
 LAYOUTS = (
     SkillLayout(
-        5, use_rules_size=21, buff_ids=_U32_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
+        5, use_rules_size=21, buff_ids=_U32_BUFF_IDS, has_special_weapon_hit_effects=False, has_is_active_item_skill=True,
         clients=(ClientRange(3464),),
     ),
     SkillLayout(
-        4, use_rules_size=21, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
+        4, use_rules_size=21, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=False, has_is_active_item_skill=True,
         clients=(ClientRange(3242, 3458),),
     ),
     SkillLayout(
-        3, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=False, end_size=7,
+        3, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=False, has_is_active_item_skill=True,
         clients=(ClientRange(2259, 3235),),
     ),
     SkillLayout(
-        2, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=True, end_size=7,
+        2, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=True, has_is_active_item_skill=True,
         clients=(ClientRange(2250, 2250),),
     ),
     SkillLayout(
-        1, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=True, end_size=5,
+        1, use_rules_size=19, buff_ids=_U16_BUFF_IDS, has_special_weapon_hit_effects=True, has_is_active_item_skill=False,
         clients=(ClientRange(1481, 2243),),
     ),
 )
@@ -144,6 +147,8 @@ class SkillRecord:
     is_fusion: bool
     next_skill_keys: tuple[int, ...]
     related_cool_time_skill_keys: tuple[int, ...]
+    # Whether worn gear grants it (enchantactiveskillitem.bss). None in Layout 1, which ends before it.
+    is_active_item_skill: bool | None
 
     @property
     def skill_no(self) -> int:
@@ -187,7 +192,8 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillLayout) -> Skill
     related_cool_time_skill_keys = _key_list(reader)
     if layout.has_special_weapon_hit_effects:
         _key_list(reader)
-    reader.skip(layout.end_size)
+    reader.skip(_COOL_TIME_END_SIZE)
+    is_active_item_skill = bool(reader.unpack(_ACTIVE_ITEM_END)[0]) if layout.has_is_active_item_skill else None
     if not reader.at_end():
         raise ValueError(f"{label} ends {reader.remaining()} bytes before its index size")
 
@@ -206,6 +212,7 @@ def _parse_record(data: bytes, row: PabrOffsetRow, layout: SkillLayout) -> Skill
         is_fusion=bool(is_fusion),
         next_skill_keys=next_skill_keys,
         related_cool_time_skill_keys=related_cool_time_skill_keys,
+        is_active_item_skill=is_active_item_skill,
     )
 
 

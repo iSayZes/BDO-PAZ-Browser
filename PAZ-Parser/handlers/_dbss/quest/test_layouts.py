@@ -54,7 +54,7 @@ _VALUES: dict[str, Any] = {
     "adventurer_notes": [
         {"service_resource_type": 7, "links": [{"url": "https://example.com/notes", "author": "notes"}]}
     ],
-    "unknown_items": [{"item_key": 9260, "item_count": 1}],
+    "complete_remove_items": [{"item_key": 9260, "item_count": 1}],
     "positions": [{"x": 1.0, "y": 2.0, "z": 3.0, "radius": 1000.0}],
 }
 

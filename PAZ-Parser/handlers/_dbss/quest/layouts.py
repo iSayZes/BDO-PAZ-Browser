@@ -39,7 +39,7 @@ class QuestLayout:
         return frozenset(name for part in self.parts for name in part.names)
 
 
-_ITEMS = EntryList("unknown_items", Fixed("Iq", "item_key item_count"))
+_ITEMS = EntryList("complete_remove_items", Fixed("Iq", "item_key item_count"))
 _POSITIONS = EntryList("positions", Fixed("4f", "x y z radius"))
 _ICONS = Texts("icon_path growth_pass_icon_path", wide=False)
 _DIALOGS = "complete_display_kr title_kr description_kr complete_dialog_kr accept_dialog_kr progress_dialog_kr"
@@ -65,17 +65,16 @@ _REGION_KEYS = ValueList("region_keys", "H")
 _REPEAT = "text_no repeat_time repeat_day"
 
 _HEAD_18 = (
-    Fixed("II4B", "quest_category packed_quest_id guide_force is_main_quest guide_auto_erase unknown_q07"),
+    Fixed("II4B", "quest_category packed_quest_id guide_force is_main_quest guide_auto_erase is_hard_core_quest"),
     _REGION_KEYS,
     Fixed("IIBBBQ", f"{_REPEAT} is_user_base_quest reset_limit_time limit_time"),
 )
-# Seven bytes more after limit_time.
-_HEAD_19 = (*_HEAD_18, Fixed("BHI", "unknown_limit_time_08 unknown_limit_time_09 unknown_limit_time_0b"))
+_HEAD_19 = (*_HEAD_18, Fixed("BIH", "is_remote_quest sequential_quest_key sequential_quest_order"))
 _HEAD_17 = (*_HEAD_18[:2], Fixed("IIB", _REPEAT))
 _HEAD_16 = (
     Fixed(
         "II4BHIIB",
-        f"quest_category packed_quest_id guide_force is_main_quest guide_auto_erase unknown_q07 region_key {_REPEAT}",
+        f"quest_category packed_quest_id guide_force is_main_quest guide_auto_erase is_hard_core_quest region_key {_REPEAT}",
     ),
 )
 _HEAD_12 = (
@@ -97,19 +96,19 @@ _HEAD_7 = (
 _HEAD_4 = (Fixed("IIBHI", "quest_category packed_quest_id guide_force region_key text_no"),)
 
 _END_18 = (
-    Fixed("IIIBBB", "packed_quest_id_echo quest_region accept_push_item unknown_end_0c is_escort_quest is_hide_quest_count"),
+    Fixed("IIIBBB", "packed_quest_id_echo quest_region accept_push_item quest_position_type is_escort_quest is_hide_quest_count"),
 )
 _END_17 = (
     Fixed(
         "QIII5B",
-        "limit_time packed_quest_id_echo quest_region accept_push_item unknown_end_0c is_user_base_quest "
+        "limit_time packed_quest_id_echo quest_region accept_push_item quest_position_type is_user_base_quest "
         "is_escort_quest is_hide_quest_count reset_limit_time",
     ),
 )
 _END_7 = (
     Fixed(
         "QIIII6B",
-        "limit_time packed_quest_id_echo repeat_time quest_region accept_push_item repeat_day unknown_end_0c "
+        "limit_time packed_quest_id_echo repeat_time quest_region accept_push_item repeat_day quest_position_type "
         "is_user_base_quest is_escort_quest is_hide_quest_count reset_limit_time",
     ),
 )

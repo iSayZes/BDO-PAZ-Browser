@@ -59,6 +59,14 @@ CASE = HandlerCase(
                 "icon_index",
                 "icon_path",
                 "base_work_speed",
+                "default_skill_key",
+                "default_skill",
+                "is_sellable",
+                "sell_prices",
+                "work_speeds",
+                "level_exp",
+                "skill_group_chances",
+                "upgrade_chances",
                 "worker_species",
                 "worker_species_text",
             ],
@@ -188,44 +196,86 @@ def test_species_is_a_sortable_column() -> None:
     assert "worker_species_text" in PlantWorkerBssHandler().sortable_fields()
 
 
-_WORKER = {
-    "slot": 0,
+_LEVELS_BY_LAYOUT = {8: 41, 7: 41, 6: 41, 5: 31, 4: 31, 3: 31, 2: 31, 1: 31}
+_WORK_SPEEDS = [0, 0, 30_000_000, 0, 0, 30_000_001, 30_000_002, 0, 30_000_003]
+_SKILL_GROUP_CHANCES = [0, 500_000, 350_000, 150_000, 0, 0]
+_GIANT = 2
+_HEAD = {
     "worker_id": 7502,
     "next_worker_id": 7551,
+    "default_skill_key": 2012,
     "lop_exchange_key": 28023,
     "pest_control_exchange_key": 28028,
     "move_speed": 200,
     "stamina": 25,
     "luck": 50_000,
-    "base_work_speed": 30_000_000,
+    "is_sellable": 1,
 }
-_BEFORE_SPEED = (7502, 7551, 28023, 28028, 200, 25, 50_000)
-_GIANT = 2
+
+
+def _worker(number: int) -> dict:
+    """The synthetic worker as the parser returns it on Layout `number`, without its icon."""
+    levels = _LEVELS_BY_LAYOUT[number]
+    return {
+        "slot": 0,
+        **_HEAD,
+        "sell_prices": [5_000_000 + level for level in range(levels)],
+        "work_speeds": _WORK_SPEEDS,
+        "base_work_speed": 30_000_000,
+        "level_exp": [10 + level for level in range(levels)],
+        "skill_group_chances": _SKILL_GROUP_CHANCES,
+        "upgrade_chances": [900_000 + level for level in range(levels)],
+        "worker_species": _GIANT if number >= 5 else None,
+    }
+
+
+def _row_parts(number: int) -> tuple[bytes, bytes, bytes, bytes]:
+    """The worker's bytes without the icon: head, sell prices to level_exp, chances, species."""
+    layout = next(layout for layout in LAYOUTS if layout.number == number)
+    worker = _worker(number)
+    levels = _LEVELS_BY_LAYOUT[number]
+    speeds = struct.pack(f"<{levels}Q9I{levels}Q", *worker["sell_prices"], *_WORK_SPEEDS, *worker["level_exp"])
+    chances = struct.pack(f"<6I{levels}I", *_SKILL_GROUP_CHANCES, *worker["upgrade_chances"])
+    return layout.head.pack(*_HEAD.values()), speeds, chances, bytes([_GIANT] if number >= 5 else [])
 
 
 @pytest.mark.parametrize("number", [8, 7, 6, 5, 4])
 def test_every_table_layout_reads_the_same_worker(number: int) -> None:
-    layout = next(layout for layout in LAYOUTS if layout.number == number)
-    has_species = number >= 5
-    row = layout.row.pack(*_BEFORE_SPEED, 1, 30_000_000, *([_GIANT] if has_species else []))
+    head, speeds, chances, species = _row_parts(number)
+    row = head + struct.pack("<I", 1) + speeds + chances + species
     icons = b"".join(struct.pack("<BI", 0, len(path)) + path for path in (b"a.dds\0", b"b.dds\0"))
     data = b"PABR" + struct.pack("<I", 1) + row + struct.pack("<I", 2) + icons + struct.pack("<II", 8 + len(row), 0)
 
-    assert parse_plantworker_records(data) == [
-        {**_WORKER, "icon_index": 1, "icon_path": "b.dds", "worker_species": _GIANT if has_species else None}
-    ]
+    assert parse_plantworker_records(data) == [{**_worker(number), "icon_index": 1, "icon_path": "b.dds"}]
 
 
 @pytest.mark.parametrize("number", [3, 2, 1])
 def test_every_inline_icon_layout_reads_the_same_worker(number: int) -> None:
-    layout = next(layout for layout in LAYOUTS if layout.number == number)
-    assert layout.after_icon is not None
-    # Layout 1 stores the work speed before the icon path, the others after it.
-    speed_in_row = number == 1
-    before = layout.row.pack(*_BEFORE_SPEED, *([30_000_000] if speed_in_row else []))
-    after = layout.after_icon.pack(*([] if speed_in_row else [30_000_000]))
-    data = struct.pack("<I", 1) + before + struct.pack("<Q", 5) + b"b.dds" + after
+    head, speeds, chances, _species = _row_parts(number)
+    icon = struct.pack("<Q", 5) + b"b.dds"
+    # Layout 1 stores the icon path after level_exp, the others before the sell prices.
+    row = head + speeds + icon + chances if number == 1 else head + icon + speeds + chances
 
-    assert parse_plantworker_records(data) == [
-        {**_WORKER, "icon_index": None, "icon_path": "b.dds", "worker_species": None}
+    assert parse_plantworker_records(struct.pack("<I", 1) + row) == [
+        {**_worker(number), "icon_index": None, "icon_path": "b.dds"}
     ]
+
+
+def test_the_skill_group_chances_add_up_to_one(plantworker_result: HandlerResult) -> None:
+    """The six chances are millionths, and one of the groups is always picked."""
+    assert {sum(record["skill_group_chances"]) for record in plantworker_result.records} == {1_000_000}
+
+
+def test_only_sellable_workers_have_sell_prices(plantworker_result: HandlerResult) -> None:
+    for record in plantworker_result.records:
+        assert any(record["sell_prices"]) == bool(record["is_sellable"]), record["worker_id"]
+
+
+def test_every_default_skill_has_a_name(plantworker_result: HandlerResult) -> None:
+    for record in plantworker_result.records:
+        assert bool(record["default_skill"]) == bool(record["default_skill_key"]), record["worker_id"]
+
+
+def test_the_level_exp_never_falls(plantworker_result: HandlerResult) -> None:
+    for record in plantworker_result.records:
+        assert record["level_exp"] == sorted(record["level_exp"]), record["worker_id"]

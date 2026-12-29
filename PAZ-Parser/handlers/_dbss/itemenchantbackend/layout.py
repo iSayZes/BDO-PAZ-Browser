@@ -1,6 +1,6 @@
 """The walk of one itemenchantbackend.dbss block, front to back (itemenchantbackend_dbss.md, Block).
 
-A block holds six counted lists and three strings, so every field after the
+A block holds seven counted lists and three strings, so every field after the
 first list moves with the counts before it. `read_block` walks them all and
 checks that the walk ends at the packed key and crystal group the block ends
 with. The offsets below are the ones of Layout 1 in a block whose lists are
@@ -41,7 +41,7 @@ LAYOUTS = (
 
 @dataclass(frozen=True)
 class BackendBlock:
-    """The named fields of a block; the `unknown_*` ones stay in the bytes."""
+    """The fields of a block the record holds. The others stay in the bytes."""
 
     item_access_level: int
     repair_time: int
@@ -82,19 +82,19 @@ _U8 = struct.Struct("<B").unpack_from
 _U32 = struct.Struct("<I").unpack_from
 _U64 = struct.Struct("<Q").unpack_from
 
-# From `BackendLayout.head_at`, 107 bytes: the access level, price fields and three unknown i64.
+# From `BackendLayout.head_at`, 107 bytes: the access level, price and Central Market fields.
 _HEAD = struct.Struct("<B6iqqqqqiiqH24x")
 _COUNT32 = 4
 _COUNT64 = 8
 _JEWEL_NEED_ITEM = struct.Struct("<I4xq")
-# `jewel_equip_type` to `unknown_be`, after the jewel list.
+# `jewel_equip_type` to `destroy_probability`, after the jewel list.
 _MIDDLE = struct.Struct("<BBiBq4xhBBB4x4x")
 _POPUP_RESULT_ITEM = struct.Struct("<qI")
-_UNKNOWN_C6_SIZE = 8
+_POPUP_RESULT_BUFF_COUNT_SIZE = 8
 _LIST_VALUE_SIZE = 4
-# `unknown_d6` to `unknown_f8`, after the character list at `+0xCE`.
+# `set_option_key` to `unknown_f8`, after the character list at `+0xCE`.
 _LATE = struct.Struct("<H7xBBiqiBB4xBx")
-# `unknown_101` to `fairy_feed_key`, after the u32 list at `+0xF9`.
+# `item_wear_skill_type` to `fairy_feed_key`, after the u32 list at `+0xF9`.
 _FAIRY_FEED_KEY_AT = 0x0C
 _AFTER_LIST_43A = 0x0E
 _END_VALUE_SIZE = 2
@@ -140,7 +140,7 @@ def _read(data: bytes, head: int, end: int, character_entry_size: int) -> Backen
     count, pos = _counted(data, pos, _COUNT32, _POPUP_RESULT_ITEM.size, end)
     entries = _POPUP_RESULT_ITEM.iter_unpack(data[pos:pos + count * _POPUP_RESULT_ITEM.size])
     popup = tuple((item, amount) for amount, item in entries)
-    pos += count * _POPUP_RESULT_ITEM.size + _UNKNOWN_C6_SIZE
+    pos += count * _POPUP_RESULT_ITEM.size + _POPUP_RESULT_BUFF_COUNT_SIZE
 
     count, pos = _counted(data, pos, _COUNT64, character_entry_size, end)
     pos += count * character_entry_size

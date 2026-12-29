@@ -1,6 +1,7 @@
 {
   "columns": {
-    "key": "Key"
+    "key": "Key",
+    "questCount": "Questanzahl"
   },
   "meta": {
     "count": "{count} aufeinanderfolgende Quests"

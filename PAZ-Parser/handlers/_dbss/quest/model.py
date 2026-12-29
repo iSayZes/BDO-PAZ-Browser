@@ -81,7 +81,7 @@ class QuestRecord(TypedDict):
     select_rewards: list[RewardEntry]
     season_rewards: list[RewardEntry]
     reward_sell_price: int
-    unknown_items: list[QuestItem] | None
+    complete_remove_items: list[QuestItem] | None
     positions: list[QuestPosition]
     complete_display_kr: str
     title_kr: str
@@ -99,7 +99,13 @@ class QuestRecord(TypedDict):
     icon_path: str
     growth_pass_icon_path: str
     adventurer_notes: list[AdventurerNoteGroup] | None
-    unknown_q07: int | None
+    is_hard_core_quest: int | None
+    # A row of remotequestlist.bss.
+    is_remote_quest: int | None
+    # A sequentialqueststaticstatusmanager.bss key, 0 for none, and the
+    # quest's place in that sequence, from 1 up.
+    sequential_quest_key: int | None
+    sequential_quest_order: int | None
     text_no: int
-    unknown_end_0c: int | None
+    quest_position_type: int | None
     family_stats: list[FamilyStat]

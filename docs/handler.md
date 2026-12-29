@@ -674,10 +674,9 @@ python -m pytest --clean -n 12 --dist loadgroup
 
 `--dist loadgroup` keeps each handler's `test_handler.py` on one worker, so its
 case is parsed once; the sweep in `tests/test_handler_sort.py` spreads one case
-per test. On a 32-thread machine that takes about 25 s instead of 72 s. Workers
-skip the up-front handler runs and the per-handler blocks, and their test IDs
-keep the module path. A test that passes alone but fails here depends on state
-another test left behind, such as a loaded LOC.
+per test. Workers skip the up-front handler runs and the per-handler blocks, and
+their test IDs keep the module path. A test that passes alone but fails here
+depends on state another test left behind, such as a loaded LOC.
 
 ## Checking a Handler from the Command Line
 
@@ -1438,6 +1437,9 @@ IDs (`LookupValue`).
 | `KNOWLEDGE_DIALOGS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | dialog keys (tuple) |
 | `KNOWLEDGE_DIALOG_CONDITIONS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | conditions, one per line |
 | `DIALOG_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `detail_dialogoffset.dbss` | flat `(x, z, ...)` (tuple) |
+| `KNOWLEDGE_QUESTS` | `quest.dbss` | packed quest IDs (tuple) |
+| `KNOWLEDGE_QUEST_INFO` | `quest.dbss` | `(hand-in dialog key, packed ID of the chain's first quest)`, 0 for none |
+| `KNOWLEDGE_QUEST_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `quest.dbss` | flat `(x, z, ...)` (tuple) |
 | `CHARACTER_AI_SCRIPT` | `characterstatic.dbss`, `characterstaticoffset.dbss` | `.ai` file stem |
 | `CHARACTER_NAME_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean name |
 | `CHARACTER_TITLE_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean title |
@@ -1484,7 +1486,7 @@ IDs (`LookupValue`).
 `CHARACTER_ITEM` maps a character to the one base item that places or summons
 it (`character_id` at `+0xAA` in
 [itemenchant.dbss](file-formats/dbss/itemenchant_dbss.md), moved back by the
-`unknown_5d` byte count on mount and ship gear); characters named by zero
+`sub_type_count` on mount and ship gear). Characters named by zero
 or several items are left out. The `characterobject.dbss` Item column reads it.
 The `characterstatic.dbss` `source_item_id` holds the same link for 4,874 of
 its 5,108 characters and no link the index lacks (client 3464), so the index does not read it.
@@ -1775,7 +1777,8 @@ tree, which the core builds in `knowledge_tree.py`. `KNOWLEDGE_THEME` maps a
 [mentaltheme.dbss](file-formats/dbss/mentaltheme_dbss.md) theme to
 `(parent_id, increase_wp, need_count, increase_wp_2, need_count_2)`, and
 `KNOWLEDGE_THEME_ENTRIES` and `KNOWLEDGE_THEME_CHILDREN` to its card IDs and
-child theme IDs in stored order. `KNOWLEDGE_CARD_ICON` and
+child theme IDs in stored order. `KNOWLEDGE_THEME_GRADED` holds `1` for each
+theme with `is_copy_right_able`, whose cards get a grade. `KNOWLEDGE_CARD_ICON` and
 `KNOWLEDGE_CARD_POSITION` hold the icon path and the whole-cm `(x, y, z)` of a
 [mentalcard.dbss](file-formats/dbss/mentalcard_dbss.md) card, without an entry
 for a card that has none. `KNOWLEDGE_THEME_NAME_KR` and
@@ -1788,9 +1791,20 @@ to the conditions of the same options in the same order. Both are built in
 `_dbss/detail_dialog/knowledge.py`. `DIALOG_SPAWN` maps a dialog key to the
 whole-cm x and z of each spawn of its NPC with that dialog, built in
 `_common/region_spawns.py`. The core's `knowledge_sources.py` joins the three
-with `KNOWLEDGE_CARD_POSITION` and `KNOWLEDGE_CHARACTERS` into the spots of a
-card on the Map view and the NPCs that give it. Spots within 1 m of each other
-count as one.
+with `KNOWLEDGE_CARD_POSITION`, `KNOWLEDGE_CHARACTERS` and the
+`KNOWLEDGE_QUEST*` kinds into the spots of a card on the Map view and the NPCs
+and quests that give it. Spots within 1 m of each other count as one.
+
+`KNOWLEDGE_QUESTS` maps a card to the quests with a reward entry of type 5 for
+it, and `KNOWLEDGE_QUEST_INFO` each of those quests to the dialog key of the
+NPC that takes it and to the first quest of its chain. The chain is walked back
+over the `clearquest()` and `progressquest()` terms of `condition_script`,
+through other groups too, and ends at the first quest with the same
+`quest_chain_id`. A quest that asks for level 100 (`getLevel()>99;`) is skipped.
+Both are built in `_dbss/quest/indexes.py`. `KNOWLEDGE_QUEST_SPAWN` is
+`DIALOG_SPAWN` for the hand-in dialogs of these quests, since some of them are
+not in `detail_dialog.dbss`: on client 3561, 8 more cards have a spot through
+it.
 
 `TELEPORT_BUFFS` maps a [teleport.dbss](file-formats/dbss/teleport_dbss.md) point
 to the effect type 23 buffs that go there, and `TELEPORT_BUFF_NAME_KR` maps
@@ -2239,7 +2253,7 @@ same way. `characterstatic.dbss` does the same with its first eight records
 (`_dbss/characterstatic/layouts.py`). `skill.dbss` and `buff.dbss` read the whole
 file per layout instead: a `skill.dbss` Layout 1 record with no text and no linked
 skills also walks as Layout 2, and on client 1784 the first 66 do. `buff.dbss`
-Layouts 1 and 2 store u16 IDs in `buffoffset.dbss`; its view picks the row
+Layouts 1 to 3 store u16 IDs in `buffoffset.dbss`. Its view picks the row
 width whose rows end at the trailer's `rows_end`. Both character tables store None for the
 layout's "not a vehicle" value (`63` on clients 1784 and 2553, `65` later;
 `_common/vehicle_type.py`). `tests/test_client_versions.py` fails when two layouts of
@@ -2336,6 +2350,8 @@ a layout. The doc check walks the files with the same code.
 
 `_layouts/links.json` says which fields hold the ID of another table's row.
 `_common/layout/links.py` lists the tables they can point to.
+`_layouts/enums.json` holds the named values of fields, read by
+`_common/layout/enums.py`.
 
 ## Required `__init__.py`
 

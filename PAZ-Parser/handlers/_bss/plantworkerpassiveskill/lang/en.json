@@ -4,7 +4,7 @@
     "icon": "Icon",
     "name": "Name",
     "description": "Description",
-    "weight": "Weight",
+    "price": "Price",
     "effectType": "Effect Type",
     "target": "Target",
     "effectA": "Effect A",

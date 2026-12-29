@@ -791,7 +791,10 @@ places the Layout 1 members after `territory_supply_no` by value. In Layout
 an empty `condition`, and the last three bytes keep their order; the names of
 the zero fields there rest on that order. Layout 2 has 4 more bytes in
 `unknown_6d`, so where `territory_trade_no`, `get_selling_trade_exp_rate`,
-`event_price_rate_per_sell` and `is_for_magnate` sit in it is open.
+`event_price_rate_per_sell` and `is_for_magnate` sit in it is open. The sheets of
+about client 2052 have three columns that client 1784 lacks,
+`AcceptBonusPointByTradeLevel`, `TradeRegionGroupType` and `ContentsGroupKey`, but
+the bytes are `0` on every entry, so none of them can be placed.
 
 ## Commerce Types
 

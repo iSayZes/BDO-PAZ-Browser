@@ -25,7 +25,8 @@
 .edit-search {
   width: 220px;
 }
-.edit-select {
+.edit-select,
+.edit-enum {
   height: 30px;
   padding: 0 8px;
   background: var(--color-bg);
@@ -211,6 +212,11 @@
   width: 24px;
   height: 24px;
   font-size: 13px;
+}
+.edit-enum {
+  height: 26px;
+  min-width: 0;
+  max-width: 100%;
 }
 .edit-link-name,
 .edit-original {

@@ -13,6 +13,7 @@ from _common.item_key import item_name_tagged
 from _common.lang import load_handler_strings
 from _common.pa_text import pa_cell, pa_fields
 from _common.row_table import RowTableHandler
+from _dbss.itemenchant.back_labels import back_part_fields
 from _dbss.itemenchant.handler import LANG_DIR as ITEM_ENCHANT_LANG_DIR, sibling_paths
 from _dbss.itemenchant.labels import crystal_group_label
 from .parser import FILE_NAME, OFFSET_FILE, parse_itemenchantbackend_records
@@ -23,7 +24,7 @@ _EMPTY = "-"
 
 
 class ItemEnchantBackendHandler(RowTableHandler):
-    """One row per item from its level-0 block: the access level and the crystal group."""
+    """One row per item from its level-0 block: access level, difficulty, crystal group and the window it opens."""
 
     file_name = FILE_NAME
     lang_dir = _LANG_DIR
@@ -43,6 +44,7 @@ class ItemEnchantBackendHandler(RowTableHandler):
         return [
             {
                 **record,
+                **back_part_fields(record),
                 **pa_fields("item_name", item_name_tagged(record["item_id"])),
                 "icon_path": icon_path(IconKind.ITEM, record["item_id"]),
                 "crystal_group_label": crystal_group_label(record["crystal_group"], groups, values),
@@ -57,7 +59,9 @@ class ItemEnchantBackendHandler(RowTableHandler):
             Column(labels["item"], sort_key="item_name"),
             Column(labels["maxLevel"], "num", sort_key="max_enchant_level"),
             Column(labels["accessLevel"], "num", sort_key="item_access_level"),
+            Column(labels["enchantDifficulty"], sort_key="enchant_difficulty"),
             Column(labels["crystalGroup"], sort_key="crystal_group_label"),
+            Column(labels["opensWindow"], sort_key="connect_ui"),
         ]
 
     def cells(self, record: dict) -> list[str]:
@@ -67,5 +71,7 @@ class ItemEnchantBackendHandler(RowTableHandler):
             pa_cell(record, "item_name") if record["item_name"] else e(record["item_id"]),
             e(record["max_enchant_level"]),
             e(record["item_access_level"]),
+            e(record["enchant_difficulty_text"] or _EMPTY),
             e(record["crystal_group_label"] or _EMPTY),
+            e(record["connect_ui_text"] or _EMPTY),
         ]

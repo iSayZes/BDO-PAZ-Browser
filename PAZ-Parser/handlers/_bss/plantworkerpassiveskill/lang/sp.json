@@ -4,7 +4,7 @@
     "icon": "Icono",
     "name": "Nombre",
     "description": "Descripción",
-    "weight": "Ponderación",
+    "price": "Precio",
     "effectType": "Tipo de efecto",
     "target": "Objetivo",
     "effectA": "Efecto A",

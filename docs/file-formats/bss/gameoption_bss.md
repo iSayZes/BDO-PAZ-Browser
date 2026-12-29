@@ -9,9 +9,10 @@ and `EtcOption` columns, the class and stat sheets, `GuildOption`,
 `LocalMarketPrice` and `ItemMarket`, a row of short tables, the
 `LocalizingOption` columns with the contents group lists in the middle of
 them, and at the end the later columns of `EtcOption`, `GuildOption` and
-`BattleOption` between more short tables. Clients 1685 to 1980 are known to
-the last byte except for a few fields. On clients from 2384 on parts of the
-record are unknown runs (see Runs Past the Head and Open Questions).
+`BattleOption` between more short tables. Clients 1685 to 1980 and 3464 and
+later are read to the last byte, with a few unknown fields left. On clients
+2384 to 3454 the record is read up to the `MovementVerifyOption` columns (see
+Runs Past the Head and Open Questions).
 
 ## Versions
 
@@ -19,537 +20,537 @@ record are unknown runs (see Runs Past the Head and Open Questions).
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File             | Bytes   | Records                                                                                                                                                                                                                                                                                                                                                                                                                | Row bytes |
-| ------ | -------------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 25     | 3561 and later | `gameoption.bss` | 124,525 | 12 Int Float Pair, 18 Market Category, 235 Choice List, 14 Siege Day, 2 Siege Nation, 510 Enchant Fail Count, 20 Enchant Fail Stack, 6 Prison Buff, 2 Item Count, 3 Box Key, 3 Contribution Benefit, 20 Fairy Lantern, 222 Character Group                                                                                                                                                                             | 8         |
-| 24     | 3537           | `gameoption.bss` | 123,987 | 12 Int Float Pair, 18 Market Category, 235 Choice List, 14 Siege Day, 2 Siege Nation, 510 Enchant Fail Count, 20 Enchant Fail Stack, 6 Prison Buff, 2 Item Count, 3 Box Key, 3 Contribution Benefit, 20 Fairy Lantern, 218 Character Group                                                                                                                                                                             | 8         |
-| 23     | 3464 to 3483   | `gameoption.bss` | 123,989 | 12 Int Float Pair, 18 Market Category, 235 Choice List, 14 Siege Day, 2 Siege Nation, 510 Enchant Fail Count, 20 Enchant Fail Stack, 6 Prison Buff, 2 Item Count, 3 Box Key, 3 Contribution Benefit, 20 Fairy Lantern, 212 Character Group                                                                                                                                                                             | 8         |
-| 22     | 3435 to 3454   | `gameoption.bss` | 124,109 | 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                                             | 430       |
-| 21     | 3002           | `gameoption.bss` | 241,041 | 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                                             | 430       |
-| 20     | 2736           | `gameoption.bss` | 343,627 | 1 Stat Bonuses, 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                             | 56,000    |
-| 19     | 2414           | `gameoption.bss` | 340,961 | 1 Stat Bonuses, 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                             | 56,000    |
-| 18     | 1980           | `gameoption.bss` | 331,133 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,649 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 35 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 148 Character Group, 3 Title Key List | 8         |
-| 17     | 1958 to 1969   | `gameoption.bss` | 331,042 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,648 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 35 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 8         |
-| 16     | 1950           | `gameoption.bss` | 330,663 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,639 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 35 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 8         |
-| 15     | 1945           | `gameoption.bss` | 331,491 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,638 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 8         |
-| 14     | 1908 to 1937   | `gameoption.bss` | 331,368 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,633 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 8         |
-| 13     | 1881 to 1897   | `gameoption.bss` | 330,963 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,617 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 8         |
-| 12     | 1854 to 1871   | `gameoption.bss` | 330,542 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,600 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 8         |
-| 11     | 1826 to 1846   | `gameoption.bss` | 330,230 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,592 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 8         |
-| 10     | 1804 to 1822   | `gameoption.bss` | 329,869 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,579 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 144 Character Group, 3 Title Key List | 8         |
-| 9      | 1794           | `gameoption.bss` | 329,574 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,566 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 8         |
-| 8      | 1784 to 1790   | `gameoption.bss` | 329,532 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,564 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 8         |
-| 7      | 1774           | `gameoption.bss` | 329,363 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,557 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 8         |
-| 6      | 1759 to 1771   | `gameoption.bss` | 329,217 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,553 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 8         |
-| 5      | 1754           | `gameoption.bss` | 328,879 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,539 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 8         |
-| 4      | 1749           | `gameoption.bss` | 328,693 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,531 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 8         |
-| 3      | 1717 to 1743   | `gameoption.bss` | 328,551 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,525 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 8         |
-| 2      | 1710           | `gameoption.bss` | 327,257 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,509 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 56 Character Group, 3 Title Key List  | 8         |
-| 1      | 1685 to 1704   | `gameoption.bss` | 326,822 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,506 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 56 Character Group, 3 Title Key List  | 8         |
+| Layout | Clients        | File             | Bytes   | Records                                                                                                                                                                                                                                                                                                                                                                                                                                           | Row bytes |
+| ------ | -------------- | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 25     | 3561 and later | `gameoption.bss` | 124,525 | 12 Int Float Pair, 18 Market Category, 235 Choice List, 14 Siege Day, 2 Siege Nation, 510 Enchant Fail Count, 20 Enchant Fail Stack, 6 Prison Buff, 2 Item Count, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 18 Extraction, 58 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 14 Key List, 2 Incentive Tax, 11 Horse Race Reward, 222 Character Group, 3 Title Key List, 7 Tool Item                  | 16        |
+| 24     | 3537           | `gameoption.bss` | 123,987 | 12 Int Float Pair, 18 Market Category, 235 Choice List, 14 Siege Day, 2 Siege Nation, 510 Enchant Fail Count, 20 Enchant Fail Stack, 6 Prison Buff, 2 Item Count, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 18 Extraction, 58 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 14 Key List, 2 Incentive Tax, 11 Horse Race Reward, 218 Character Group, 3 Title Key List, 7 Tool Item                  | 16        |
+| 23     | 3464 to 3483   | `gameoption.bss` | 123,989 | 12 Int Float Pair, 18 Market Category, 235 Choice List, 14 Siege Day, 2 Siege Nation, 510 Enchant Fail Count, 20 Enchant Fail Stack, 6 Prison Buff, 2 Item Count, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 18 Extraction, 58 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 14 Key List, 2 Incentive Tax, 11 Horse Race Reward, 212 Character Group, 3 Title Key List, 7 Tool Item                  | 16        |
+| 22     | 3435 to 3454   | `gameoption.bss` | 124,109 | 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                                                                        | 430       |
+| 21     | 3002           | `gameoption.bss` | 241,041 | 1 Stat Bonuses, 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                                                        | 56,000    |
+| 20     | 2736           | `gameoption.bss` | 343,627 | 1 Stat Bonuses, 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                                                        | 56,000    |
+| 19     | 2414           | `gameoption.bss` | 340,961 | 1 Stat Bonuses, 1 Servant Option, 1 Movement Verify Option, 1 String Table                                                                                                                                                                                                                                                                                                                                                                        | 56,000    |
+| 18     | 1980           | `gameoption.bss` | 331,133 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,649 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 35 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 148 Character Group, 3 Title Key List | 16        |
+| 17     | 1958 to 1969   | `gameoption.bss` | 331,042 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,648 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 35 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 16        |
+| 16     | 1950           | `gameoption.bss` | 330,663 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,639 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 35 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 16        |
+| 15     | 1945           | `gameoption.bss` | 331,491 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,638 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 16        |
+| 14     | 1908 to 1937   | `gameoption.bss` | 331,368 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,633 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 16        |
+| 13     | 1881 to 1897   | `gameoption.bss` | 330,963 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,617 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 16        |
+| 12     | 1854 to 1871   | `gameoption.bss` | 330,542 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,600 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 16        |
+| 11     | 1826 to 1846   | `gameoption.bss` | 330,230 | 18 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,592 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 147 Character Group, 3 Title Key List | 16        |
+| 10     | 1804 to 1822   | `gameoption.bss` | 329,869 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,579 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 144 Character Group, 3 Title Key List | 16        |
+| 9      | 1794           | `gameoption.bss` | 329,574 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,566 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 16        |
+| 8      | 1784 to 1790   | `gameoption.bss` | 329,532 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,564 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 16        |
+| 7      | 1774           | `gameoption.bss` | 329,363 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,557 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 16        |
+| 6      | 1759 to 1771   | `gameoption.bss` | 329,217 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,553 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 16        |
+| 5      | 1754           | `gameoption.bss` | 328,879 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,539 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 16        |
+| 4      | 1749           | `gameoption.bss` | 328,693 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,531 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 16        |
+| 3      | 1717 to 1743   | `gameoption.bss` | 328,551 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,525 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 143 Character Group, 3 Title Key List | 16        |
+| 2      | 1710           | `gameoption.bss` | 327,257 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,509 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 56 Character Group, 3 Title Key List  | 16        |
+| 1      | 1685 to 1704   | `gameoption.bss` | 326,822 | 17 Market Category, 54 Extract List, 10 Party Monster Stat, 160 Choice List, 14 Siege Day, 2 Siege Nation, 500 Enchant Fail Count, 10 Enchant Fail Stack, 11 Item Count, 5 Prison Buff, 1,506 Contents Group, 3 Box Key, 3 Contribution Benefit, 100 Auto Level Up, 7 Extraction, 90 Point Reward, 2,001 Auto Skill Point Up, 2 Fairy Debuff Item, 20 Fairy Lantern, 2 Incentive Tax, 11 Horse Race Reward, 56 Character Group, 3 Title Key List  | 16        |
 
 | Layout | File             | Known              | Unknown           |
 | ------ | ---------------- | ------------------ | ----------------- |
-| 25     | `gameoption.bss` | 37,713 B (30.3%)   | 86,812 B (69.7%)  |
-| 24     | `gameoption.bss` | 37,187 B (30.0%)   | 86,800 B (70.0%)  |
-| 23     | `gameoption.bss` | 37,127 B (29.9%)   | 86,862 B (70.1%)  |
-| 22     | `gameoption.bss` | 2,233 B (1.8%)     | 121,876 B (98.2%) |
-| 21     | `gameoption.bss` | 31,746 B (13.2%)   | 209,295 B (86.8%) |
+| 25     | `gameoption.bss` | 107,379 B (86.2%)  | 17,146 B (13.8%)  |
+| 24     | `gameoption.bss` | 106,853 B (86.2%)  | 17,134 B (13.8%)  |
+| 23     | `gameoption.bss` | 106,855 B (86.2%)  | 17,134 B (13.8%)  |
+| 22     | `gameoption.bss` | 34,233 B (27.6%)   | 89,876 B (72.4%)  |
+| 21     | `gameoption.bss` | 119,746 B (49.7%)  | 121,295 B (50.3%) |
 | 20     | `gameoption.bss` | 82,006 B (23.9%)   | 261,621 B (76.1%) |
 | 19     | `gameoption.bss` | 80,659 B (23.7%)   | 260,302 B (76.3%) |
-| 18     | `gameoption.bss` | 330,881 B (99.9%)  | 252 B (0.1%)      |
-| 17     | `gameoption.bss` | 330,794 B (99.9%)  | 248 B (0.1%)      |
-| 16     | `gameoption.bss` | 330,477 B (99.9%)  | 186 B (0.1%)      |
-| 15     | `gameoption.bss` | 331,313 B (99.9%)  | 178 B (0.1%)      |
-| 14     | `gameoption.bss` | 331,194 B (99.9%)  | 174 B (0.1%)      |
-| 13     | `gameoption.bss` | 330,797 B (99.9%)  | 166 B (0.1%)      |
-| 12     | `gameoption.bss` | 330,384 B (100.0%) | 158 B (0.0%)      |
-| 11     | `gameoption.bss` | 330,088 B (100.0%) | 142 B (0.0%)      |
-| 10     | `gameoption.bss` | 329,728 B (100.0%) | 141 B (0.0%)      |
-| 9      | `gameoption.bss` | 329,433 B (100.0%) | 141 B (0.0%)      |
-| 8      | `gameoption.bss` | 329,395 B (100.0%) | 137 B (0.0%)      |
-| 7      | `gameoption.bss` | 329,226 B (100.0%) | 137 B (0.0%)      |
-| 6      | `gameoption.bss` | 329,080 B (100.0%) | 137 B (0.0%)      |
-| 5      | `gameoption.bss` | 328,742 B (100.0%) | 137 B (0.0%)      |
-| 4      | `gameoption.bss` | 328,556 B (100.0%) | 137 B (0.0%)      |
-| 3      | `gameoption.bss` | 328,414 B (100.0%) | 137 B (0.0%)      |
-| 2      | `gameoption.bss` | 327,120 B (100.0%) | 137 B (0.0%)      |
-| 1      | `gameoption.bss` | 326,685 B (100.0%) | 137 B (0.0%)      |
+| 18     | `gameoption.bss` | 331,008 B (100.0%) | 125 B (0.0%)      |
+| 17     | `gameoption.bss` | 330,921 B (100.0%) | 121 B (0.0%)      |
+| 16     | `gameoption.bss` | 330,542 B (100.0%) | 121 B (0.0%)      |
+| 15     | `gameoption.bss` | 331,370 B (100.0%) | 121 B (0.0%)      |
+| 14     | `gameoption.bss` | 331,247 B (100.0%) | 121 B (0.0%)      |
+| 13     | `gameoption.bss` | 330,842 B (100.0%) | 121 B (0.0%)      |
+| 12     | `gameoption.bss` | 330,421 B (100.0%) | 121 B (0.0%)      |
+| 11     | `gameoption.bss` | 330,109 B (100.0%) | 121 B (0.0%)      |
+| 10     | `gameoption.bss` | 329,748 B (100.0%) | 121 B (0.0%)      |
+| 9      | `gameoption.bss` | 329,453 B (100.0%) | 121 B (0.0%)      |
+| 8      | `gameoption.bss` | 329,411 B (100.0%) | 121 B (0.0%)      |
+| 7      | `gameoption.bss` | 329,242 B (100.0%) | 121 B (0.0%)      |
+| 6      | `gameoption.bss` | 329,096 B (100.0%) | 121 B (0.0%)      |
+| 5      | `gameoption.bss` | 328,758 B (100.0%) | 121 B (0.0%)      |
+| 4      | `gameoption.bss` | 328,572 B (100.0%) | 121 B (0.0%)      |
+| 3      | `gameoption.bss` | 328,430 B (100.0%) | 121 B (0.0%)      |
+| 2      | `gameoption.bss` | 327,136 B (100.0%) | 121 B (0.0%)      |
+| 1      | `gameoption.bss` | 326,701 B (100.0%) | 121 B (0.0%)      |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 25            | `688aa715855d`  |
-| 3537   | Layout 24            | `688aa715855d`  |
-| 3483   | Layout 23            | `688aa715855d`  |
-| 3482   | Layout 23            | `688aa715855d`  |
-| 3474   | Layout 23            | `688aa715855d`  |
-| 3473   | Layout 23            | `688aa715855d`  |
-| 3464   | Layout 23            | `688aa715855d`  |
-| 3458   | No documented layout | `688aa715855d`  |
-| 3454   | Layout 22            | `688aa715855d`  |
-| 3444   | Layout 22            | `688aa715855d`  |
-| 3435   | Layout 22            | `688aa715855d`  |
-| 3426   | No documented layout | `688aa715855d`  |
-| 3418   | No documented layout | `688aa715855d`  |
-| 3412   | No documented layout | `688aa715855d`  |
-| 3402   | No documented layout | `688aa715855d`  |
-| 3396   | No documented layout | `688aa715855d`  |
-| 3387   | No documented layout | `688aa715855d`  |
-| 3381   | No documented layout | `688aa715855d`  |
-| 3373   | No documented layout | `688aa715855d`  |
-| 3364   | No documented layout | `688aa715855d`  |
-| 3356   | No documented layout | `688aa715855d`  |
-| 3349   | No documented layout | `688aa715855d`  |
-| 3342   | No documented layout | `688aa715855d`  |
-| 3335   | No documented layout | `688aa715855d`  |
-| 3326   | No documented layout | `688aa715855d`  |
-| 3321   | No documented layout | `688aa715855d`  |
-| 3314   | No documented layout | `688aa715855d`  |
-| 3303   | No documented layout | `688aa715855d`  |
-| 3302   | No documented layout | `688aa715855d`  |
-| 3293   | No documented layout | `688aa715855d`  |
-| 3283   | No documented layout | `688aa715855d`  |
-| 3275   | No documented layout | `688aa715855d`  |
-| 3267   | No documented layout | `688aa715855d`  |
-| 3258   | No documented layout | `688aa715855d`  |
-| 3251   | No documented layout | `688aa715855d`  |
-| 3242   | No documented layout | `688aa715855d`  |
-| 3235   | No documented layout | `688aa715855d`  |
-| 3229   | No documented layout | `688aa715855d`  |
-| 3212   | No documented layout | `688aa715855d`  |
-| 3203   | No documented layout | `688aa715855d`  |
-| 3193   | No documented layout | `688aa715855d`  |
-| 3186   | No documented layout | `688aa715855d`  |
-| 3177   | No documented layout | `688aa715855d`  |
-| 3169   | No documented layout | `688aa715855d`  |
-| 3158   | No documented layout | `688aa715855d`  |
-| 3151   | No documented layout | `688aa715855d`  |
-| 3144   | No documented layout | `688aa715855d`  |
-| 3133   | No documented layout | `688aa715855d`  |
-| 3125   | No documented layout | `688aa715855d`  |
-| 3118   | No documented layout | `688aa715855d`  |
-| 3111   | No documented layout | `688aa715855d`  |
-| 3103   | No documented layout | `688aa715855d`  |
-| 3095   | No documented layout | `688aa715855d`  |
-| 3086   | No documented layout | `688aa715855d`  |
-| 3072   | No documented layout | `688aa715855d`  |
-| 3062   | No documented layout | `688aa715855d`  |
-| 3052   | No documented layout | `688aa715855d`  |
-| 3045   | No documented layout | `688aa715855d`  |
-| 3037   | No documented layout | `688aa715855d`  |
-| 3030   | No documented layout | `688aa715855d`  |
-| 3021   | No documented layout | `688aa715855d`  |
-| 3012   | No documented layout | `688aa715855d`  |
-| 3002   | Layout 21            | `688aa715855d`  |
-| 2995   | No documented layout | `688aa715855d`  |
-| 2987   | No documented layout | `688aa715855d`  |
-| 2978   | No documented layout | `688aa715855d`  |
-| 2970   | No documented layout | `688aa715855d`  |
-| 2959   | No documented layout | `688aa715855d`  |
-| 2951   | No documented layout | `688aa715855d`  |
-| 2942   | No documented layout | `688aa715855d`  |
-| 2935   | No documented layout | `688aa715855d`  |
-| 2932   | No documented layout | `688aa715855d`  |
-| 2923   | No documented layout | `688aa715855d`  |
-| 2919   | No documented layout | `688aa715855d`  |
-| 2907   | No documented layout | `688aa715855d`  |
-| 2900   | No documented layout | `688aa715855d`  |
-| 2891   | No documented layout | `688aa715855d`  |
-| 2882   | No documented layout | `688aa715855d`  |
-| 2872   | No documented layout | `688aa715855d`  |
-| 2863   | No documented layout | `688aa715855d`  |
-| 2855   | No documented layout | `688aa715855d`  |
-| 2849   | No documented layout | `688aa715855d`  |
-| 2844   | No documented layout | `688aa715855d`  |
-| 2834   | No documented layout | `688aa715855d`  |
-| 2825   | No documented layout | `688aa715855d`  |
-| 2819   | No documented layout | `688aa715855d`  |
-| 2811   | No documented layout | `688aa715855d`  |
-| 2803   | No documented layout | `688aa715855d`  |
-| 2794   | No documented layout | `688aa715855d`  |
-| 2783   | No documented layout | `688aa715855d`  |
-| 2774   | No documented layout | `688aa715855d`  |
-| 2765   | No documented layout | `688aa715855d`  |
-| 2756   | No documented layout | `688aa715855d`  |
-| 2750   | No documented layout | `688aa715855d`  |
-| 2743   | No documented layout | `688aa715855d`  |
-| 2736   | Layout 20            | `688aa715855d`  |
-| 2726   | No documented layout | `688aa715855d`  |
-| 2717   | No documented layout | `688aa715855d`  |
-| 2709   | No documented layout | `688aa715855d`  |
-| 2703   | No documented layout | `688aa715855d`  |
-| 2695   | No documented layout | `688aa715855d`  |
-| 2684   | No documented layout | `688aa715855d`  |
-| 2672   | No documented layout | `688aa715855d`  |
-| 2665   | No documented layout | `688aa715855d`  |
-| 2657   | No documented layout | `688aa715855d`  |
-| 2649   | No documented layout | `688aa715855d`  |
-| 2644   | No documented layout | `688aa715855d`  |
-| 2637   | No documented layout | `688aa715855d`  |
-| 2629   | No documented layout | `688aa715855d`  |
-| 2619   | No documented layout | `688aa715855d`  |
-| 2612   | No documented layout | `688aa715855d`  |
-| 2606   | No documented layout | `688aa715855d`  |
-| 2602   | No documented layout | `688aa715855d`  |
-| 2601   | No documented layout | `688aa715855d`  |
-| 2592   | No documented layout | `688aa715855d`  |
-| 2583   | No documented layout | `688aa715855d`  |
-| 2575   | No documented layout | `688aa715855d`  |
-| 2567   | No documented layout | `688aa715855d`  |
-| 2560   | No documented layout | `688aa715855d`  |
-| 2553   | No documented layout | `688aa715855d`  |
-| 2545   | No documented layout | `688aa715855d`  |
-| 2538   | No documented layout | `688aa715855d`  |
-| 2529   | No documented layout | `688aa715855d`  |
-| 2519   | No documented layout | `688aa715855d`  |
-| 2513   | No documented layout | `688aa715855d`  |
-| 2510   | No documented layout | `688aa715855d`  |
-| 2507   | No documented layout | `688aa715855d`  |
-| 2503   | No documented layout | `688aa715855d`  |
-| 2498   | No documented layout | `688aa715855d`  |
-| 2492   | No documented layout | `688aa715855d`  |
-| 2487   | No documented layout | `688aa715855d`  |
-| 2480   | No documented layout | `688aa715855d`  |
-| 2474   | No documented layout | `688aa715855d`  |
-| 2468   | No documented layout | `688aa715855d`  |
-| 2460   | No documented layout | `688aa715855d`  |
-| 2453   | No documented layout | `688aa715855d`  |
-| 2444   | No documented layout | `688aa715855d`  |
-| 2438   | No documented layout | `688aa715855d`  |
-| 2434   | No documented layout | `688aa715855d`  |
-| 2429   | No documented layout | `688aa715855d`  |
-| 2421   | No documented layout | `688aa715855d`  |
-| 2414   | Layout 19            | `688aa715855d`  |
-| 2407   | No documented layout | `688aa715855d`  |
-| 2401   | No documented layout | `688aa715855d`  |
-| 2397   | No documented layout | `688aa715855d`  |
-| 2393   | No documented layout | `688aa715855d`  |
-| 2384   | No documented layout | `688aa715855d`  |
-| 2378   | No documented layout | `688aa715855d`  |
-| 2372   | No documented layout | `688aa715855d`  |
-| 2358   | No documented layout | `688aa715855d`  |
-| 2352   | No documented layout | `688aa715855d`  |
-| 2347   | No documented layout | `688aa715855d`  |
-| 2343   | No documented layout | `688aa715855d`  |
-| 2335   | No documented layout | `688aa715855d`  |
-| 2327   | No documented layout | `688aa715855d`  |
-| 2324   | No documented layout | `688aa715855d`  |
-| 2319   | No documented layout | `688aa715855d`  |
-| 2313   | No documented layout | `688aa715855d`  |
-| 2308   | No documented layout | `688aa715855d`  |
-| 2302   | No documented layout | `688aa715855d`  |
-| 2295   | No documented layout | `688aa715855d`  |
-| 2290   | No documented layout | `688aa715855d`  |
-| 2284   | No documented layout | `688aa715855d`  |
-| 2276   | No documented layout | `688aa715855d`  |
-| 2269   | No documented layout | `688aa715855d`  |
-| 2259   | No documented layout | `688aa715855d`  |
-| 2250   | No documented layout | `688aa715855d`  |
-| 2243   | No documented layout | `688aa715855d`  |
-| 2235   | No documented layout | `688aa715855d`  |
-| 2229   | No documented layout | `688aa715855d`  |
-| 2224   | No documented layout | `688aa715855d`  |
-| 2218   | No documented layout | `688aa715855d`  |
-| 2215   | No documented layout | `688aa715855d`  |
-| 2207   | No documented layout | `688aa715855d`  |
-| 2203   | No documented layout | `688aa715855d`  |
-| 2196   | No documented layout | `688aa715855d`  |
-| 2192   | No documented layout | `688aa715855d`  |
-| 2189   | No documented layout | `688aa715855d`  |
-| 2183   | No documented layout | `688aa715855d`  |
-| 2179   | No documented layout | `688aa715855d`  |
-| 2171   | No documented layout | `688aa715855d`  |
-| 2163   | No documented layout | `688aa715855d`  |
-| 2156   | No documented layout | `688aa715855d`  |
-| 2151   | No documented layout | `688aa715855d`  |
-| 2147   | No documented layout | `688aa715855d`  |
-| 2142   | No documented layout | `688aa715855d`  |
-| 2138   | No documented layout | `688aa715855d`  |
-| 2134   | No documented layout | `688aa715855d`  |
-| 2130   | No documented layout | `688aa715855d`  |
-| 2122   | No documented layout | `688aa715855d`  |
-| 2107   | No documented layout | `688aa715855d`  |
-| 2098   | No documented layout | `688aa715855d`  |
-| 2089   | No documented layout | `688aa715855d`  |
-| 2081   | No documented layout | `688aa715855d`  |
-| 2073   | No documented layout | `688aa715855d`  |
-| 2067   | No documented layout | `688aa715855d`  |
-| 2063   | No documented layout | `688aa715855d`  |
-| 2059   | No documented layout | `688aa715855d`  |
-| 2052   | No documented layout | `688aa715855d`  |
-| 2044   | No documented layout | `688aa715855d`  |
-| 2039   | No documented layout | `688aa715855d`  |
-| 2032   | No documented layout | `688aa715855d`  |
-| 2025   | No documented layout | `688aa715855d`  |
-| 2011   | No documented layout | `688aa715855d`  |
-| 2005   | No documented layout | `688aa715855d`  |
-| 2000   | No documented layout | `688aa715855d`  |
-| 1996   | No documented layout | `688aa715855d`  |
-| 1991   | No documented layout | `688aa715855d`  |
-| 1985   | No documented layout | `688aa715855d`  |
-| 1980   | Layout 18            | `688aa715855d`  |
-| 1969   | Layout 17            | `688aa715855d`  |
-| 1964   | Layout 17            | `688aa715855d`  |
-| 1958   | Layout 17            | `688aa715855d`  |
-| 1950   | Layout 16            | `688aa715855d`  |
-| 1945   | Layout 15            | `688aa715855d`  |
-| 1937   | Layout 14            | `688aa715855d`  |
-| 1933   | Layout 14            | `688aa715855d`  |
-| 1927   | Layout 14            | `688aa715855d`  |
-| 1921   | Layout 14            | `688aa715855d`  |
-| 1914   | Layout 14            | `688aa715855d`  |
-| 1908   | Layout 14            | `688aa715855d`  |
-| 1897   | Layout 13            | `688aa715855d`  |
-| 1892   | Layout 13            | `688aa715855d`  |
-| 1886   | Layout 13            | `688aa715855d`  |
-| 1881   | Layout 13            | `688aa715855d`  |
-| 1871   | Layout 12            | `688aa715855d`  |
-| 1866   | Layout 12            | `688aa715855d`  |
-| 1862   | Layout 12            | `688aa715855d`  |
-| 1854   | Layout 12            | `688aa715855d`  |
-| 1846   | Layout 11            | `688aa715855d`  |
-| 1838   | Layout 11            | `688aa715855d`  |
-| 1832   | Layout 11            | `688aa715855d`  |
-| 1826   | Layout 11            | `688aa715855d`  |
-| 1822   | Layout 10            | `688aa715855d`  |
-| 1818   | Layout 10            | `688aa715855d`  |
-| 1804   | Layout 10            | `688aa715855d`  |
-| 1794   | Layout 9             | `688aa715855d`  |
-| 1790   | Layout 8             | `688aa715855d`  |
-| 1784   | Layout 8             | `688aa715855d`  |
-| 1774   | Layout 7             | `688aa715855d`  |
-| 1771   | Layout 6             | `688aa715855d`  |
-| 1762   | Layout 6             | `688aa715855d`  |
-| 1759   | Layout 6             | `688aa715855d`  |
-| 1754   | Layout 5             | `688aa715855d`  |
-| 1749   | Layout 4             | `688aa715855d`  |
-| 1743   | Layout 3             | `688aa715855d`  |
-| 1737   | Layout 3             | `688aa715855d`  |
-| 1731   | Layout 3             | `688aa715855d`  |
-| 1725   | Layout 3             | `688aa715855d`  |
-| 1717   | Layout 3             | `688aa715855d`  |
-| 1710   | Layout 2             | `688aa715855d`  |
-| 1704   | Layout 1             | `688aa715855d`  |
-| 1698   | Layout 1             | `688aa715855d`  |
-| 1690   | Layout 1             | `688aa715855d`  |
-| 1685   | Layout 1             | `688aa715855d`  |
-| 1680   | No documented layout | `688aa715855d`  |
-| 1674   | No documented layout | `688aa715855d`  |
-| 1668   | No documented layout | `688aa715855d`  |
-| 1659   | No documented layout | `688aa715855d`  |
-| 1649   | No documented layout | `688aa715855d`  |
-| 1642   | No documented layout | `688aa715855d`  |
-| 1636   | No documented layout | `688aa715855d`  |
-| 1628   | No documented layout | `688aa715855d`  |
-| 1622   | No documented layout | `688aa715855d`  |
-| 1614   | No documented layout | `688aa715855d`  |
-| 1608   | No documented layout | `688aa715855d`  |
-| 1602   | No documented layout | `688aa715855d`  |
-| 1598   | No documented layout | `688aa715855d`  |
-| 1594   | No documented layout | `688aa715855d`  |
-| 1590   | No documented layout | `688aa715855d`  |
-| 1587   | No documented layout | `688aa715855d`  |
-| 1584   | No documented layout | `688aa715855d`  |
-| 1579   | No documented layout | `688aa715855d`  |
-| 1572   | No documented layout | `688aa715855d`  |
-| 1565   | No documented layout | `688aa715855d`  |
-| 1559   | No documented layout | `688aa715855d`  |
-| 1554   | No documented layout | `688aa715855d`  |
-| 1547   | No documented layout | `688aa715855d`  |
-| 1537   | No documented layout | `688aa715855d`  |
-| 1529   | No documented layout | `688aa715855d`  |
-| 1524   | No documented layout | `688aa715855d`  |
-| 1519   | No documented layout | `688aa715855d`  |
-| 1509   | No documented layout | `688aa715855d`  |
-| 1506   | No documented layout | `688aa715855d`  |
-| 1504   | No documented layout | `688aa715855d`  |
-| 1500   | No documented layout | `688aa715855d`  |
-| 1493   | No documented layout | `688aa715855d`  |
-| 1489   | No documented layout | `688aa715855d`  |
-| 1485   | No documented layout | `688aa715855d`  |
-| 1481   | No documented layout | `688aa715855d`  |
-| 1474   | No documented layout | `688aa715855d`  |
-| 1466   | No documented layout | `688aa715855d`  |
-| 1462   | No documented layout | `688aa715855d`  |
-| 1459   | No documented layout | `688aa715855d`  |
-| 1453   | No documented layout | `688aa715855d`  |
-| 1450   | No documented layout | `688aa715855d`  |
-| 1445   | No documented layout | `688aa715855d`  |
-| 1439   | No documented layout | `688aa715855d`  |
-| 1433   | No documented layout | `688aa715855d`  |
-| 1430   | No documented layout | `688aa715855d`  |
-| 1426   | No documented layout | `688aa715855d`  |
-| 1421   | No documented layout | `688aa715855d`  |
-| 1417   | No documented layout | `688aa715855d`  |
-| 1416   | No documented layout | `688aa715855d`  |
-| 1409   | No documented layout | `688aa715855d`  |
-| 1405   | No documented layout | `688aa715855d`  |
-| 1401   | No documented layout | `688aa715855d`  |
-| 1396   | No documented layout | `688aa715855d`  |
-| 1391   | No documented layout | `688aa715855d`  |
-| 1390   | No documented layout | `688aa715855d`  |
-| 1386   | No documented layout | `688aa715855d`  |
-| 1381   | No documented layout | `688aa715855d`  |
-| 1379   | No documented layout | `688aa715855d`  |
-| 1372   | No documented layout | `688aa715855d`  |
-| 1366   | No documented layout | `688aa715855d`  |
-| 1364   | No documented layout | `688aa715855d`  |
-| 1363   | No documented layout | `688aa715855d`  |
-| 1360   | No documented layout | `688aa715855d`  |
-| 1358   | No documented layout | `688aa715855d`  |
-| 1355   | No documented layout | `688aa715855d`  |
-| 1351   | No documented layout | `688aa715855d`  |
-| 1348   | No documented layout | `688aa715855d`  |
-| 1346   | No documented layout | `688aa715855d`  |
-| 1341   | No documented layout | `688aa715855d`  |
-| 1340   | No documented layout | `688aa715855d`  |
-| 1338   | No documented layout | `688aa715855d`  |
-| 1335   | No documented layout | `688aa715855d`  |
-| 1333   | No documented layout | `688aa715855d`  |
-| 1329   | No documented layout | `688aa715855d`  |
-| 1327   | No documented layout | `688aa715855d`  |
-| 1324   | No documented layout | `688aa715855d`  |
-| 1321   | No documented layout | `688aa715855d`  |
-| 1319   | No documented layout | `688aa715855d`  |
-| 1318   | No documented layout | `688aa715855d`  |
-| 1316   | No documented layout | `688aa715855d`  |
-| 1313   | No documented layout | `688aa715855d`  |
-| 1311   | No documented layout | `688aa715855d`  |
-| 1309   | No documented layout | `688aa715855d`  |
-| 1304   | No documented layout | `688aa715855d`  |
-| 1292   | No documented layout | `688aa715855d`  |
-| 1286   | No documented layout | `688aa715855d`  |
-| 1280   | No documented layout | `688aa715855d`  |
-| 1276   | No documented layout | `688aa715855d`  |
-| 1267   | No documented layout | `688aa715855d`  |
-| 1261   | No documented layout | `688aa715855d`  |
-| 1256   | No documented layout | `688aa715855d`  |
-| 1250   | No documented layout | `688aa715855d`  |
-| 1246   | No documented layout | `688aa715855d`  |
-| 1239   | No documented layout | `688aa715855d`  |
-| 1230   | No documented layout | `688aa715855d`  |
-| 1226   | No documented layout | `688aa715855d`  |
-| 1220   | No documented layout | `688aa715855d`  |
-| 1217   | No documented layout | `688aa715855d`  |
-| 1211   | No documented layout | `688aa715855d`  |
-| 1210   | No documented layout | `688aa715855d`  |
-| 1208   | No documented layout | `688aa715855d`  |
-| 1203   | No documented layout | `688aa715855d`  |
-| 1197   | No documented layout | `688aa715855d`  |
-| 1194   | No documented layout | `688aa715855d`  |
-| 1192   | No documented layout | `688aa715855d`  |
-| 1187   | No documented layout | `688aa715855d`  |
-| 1183   | No documented layout | `688aa715855d`  |
-| 1177   | No documented layout | `688aa715855d`  |
-| 1173   | No documented layout | `688aa715855d`  |
-| 1167   | No documented layout | `688aa715855d`  |
-| 1164   | No documented layout | `688aa715855d`  |
-| 1156   | No documented layout | `688aa715855d`  |
-| 1149   | No documented layout | `688aa715855d`  |
-| 1144   | No documented layout | `688aa715855d`  |
-| 1137   | No documented layout | `688aa715855d`  |
-| 1132   | No documented layout | `688aa715855d`  |
-| 1127   | No documented layout | `688aa715855d`  |
-| 1122   | No documented layout | `688aa715855d`  |
-| 1118   | No documented layout | `688aa715855d`  |
-| 1114   | No documented layout | `688aa715855d`  |
-| 1109   | No documented layout | `688aa715855d`  |
-| 1102   | No documented layout | `688aa715855d`  |
-| 1096   | No documented layout | `688aa715855d`  |
-| 1088   | No documented layout | `688aa715855d`  |
-| 1081   | No documented layout | `688aa715855d`  |
-| 1076   | No documented layout | `688aa715855d`  |
-| 1069   | No documented layout | `688aa715855d`  |
-| 1064   | No documented layout | `688aa715855d`  |
-| 1058   | No documented layout | `688aa715855d`  |
-| 1051   | No documented layout | `688aa715855d`  |
-| 1044   | No documented layout | `688aa715855d`  |
-| 1036   | No documented layout | `688aa715855d`  |
-| 1026   | No documented layout | `688aa715855d`  |
-| 1016   | No documented layout | `688aa715855d`  |
-| 1009   | No documented layout | `688aa715855d`  |
-| 1005   | No documented layout | `688aa715855d`  |
-| 1000   | No documented layout | `688aa715855d`  |
-| 998    | No documented layout | `688aa715855d`  |
-| 990    | No documented layout | `688aa715855d`  |
-| 979    | No documented layout | `688aa715855d`  |
-| 972    | No documented layout | `688aa715855d`  |
-| 963    | No documented layout | `688aa715855d`  |
-| 955    | No documented layout | `688aa715855d`  |
-| 946    | No documented layout | `688aa715855d`  |
-| 938    | No documented layout | `688aa715855d`  |
-| 927    | No documented layout | `688aa715855d`  |
-| 911    | No documented layout | `688aa715855d`  |
-| 904    | No documented layout | `688aa715855d`  |
-| 899    | No documented layout | `688aa715855d`  |
-| 894    | No documented layout | `688aa715855d`  |
-| 885    | No documented layout | `688aa715855d`  |
-| 879    | No documented layout | `688aa715855d`  |
-| 872    | No documented layout | `688aa715855d`  |
-| 864    | No documented layout | `688aa715855d`  |
-| 855    | No documented layout | `688aa715855d`  |
-| 853    | No documented layout | `688aa715855d`  |
-| 845    | No documented layout | `688aa715855d`  |
-| 837    | No documented layout | `688aa715855d`  |
-| 829    | No documented layout | `688aa715855d`  |
-| 822    | No documented layout | `688aa715855d`  |
-| 814    | No documented layout | `688aa715855d`  |
-| 805    | No documented layout | `688aa715855d`  |
-| 794    | No documented layout | `688aa715855d`  |
-| 787    | No documented layout | `688aa715855d`  |
-| 780    | No documented layout | `688aa715855d`  |
-| 771    | No documented layout | `688aa715855d`  |
-| 760    | No documented layout | `688aa715855d`  |
-| 748    | No documented layout | `688aa715855d`  |
-| 741    | No documented layout | `688aa715855d`  |
-| 736    | No documented layout | `688aa715855d`  |
-| 731    | No documented layout | `688aa715855d`  |
-| 723    | No documented layout | `688aa715855d`  |
-| 711    | No documented layout | `688aa715855d`  |
-| 707    | No documented layout | `688aa715855d`  |
-| 697    | No documented layout | `688aa715855d`  |
-| 689    | No documented layout | `688aa715855d`  |
-| 683    | No documented layout | `688aa715855d`  |
-| 678    | No documented layout | `688aa715855d`  |
-| 670    | No documented layout | `688aa715855d`  |
-| 661    | No documented layout | `688aa715855d`  |
-| 656    | No documented layout | `688aa715855d`  |
-| 652    | No documented layout | `688aa715855d`  |
-| 643    | No documented layout | `688aa715855d`  |
-| 637    | No documented layout | `688aa715855d`  |
-| 630    | No documented layout | `688aa715855d`  |
-| 627    | No documented layout | `688aa715855d`  |
-| 621    | No documented layout | `688aa715855d`  |
-| 617    | No documented layout | `688aa715855d`  |
-| 615    | No documented layout | `688aa715855d`  |
-| 606    | No documented layout | `688aa715855d`  |
-| 599    | No documented layout | `688aa715855d`  |
-| 592    | No documented layout | `688aa715855d`  |
-| 586    | No documented layout | `688aa715855d`  |
-| 577    | No documented layout | `688aa715855d`  |
-| 569    | No documented layout | `688aa715855d`  |
-| 561    | No documented layout | `688aa715855d`  |
-| 554    | No documented layout | `688aa715855d`  |
-| 542    | No documented layout | `688aa715855d`  |
-| 532    | No documented layout | `688aa715855d`  |
-| 531    | No documented layout | `688aa715855d`  |
-| 526    | No documented layout | `688aa715855d`  |
-| 521    | No documented layout | `688aa715855d`  |
-| 517    | No documented layout | `688aa715855d`  |
-| 510    | No documented layout | `688aa715855d`  |
-| 508    | No documented layout | `688aa715855d`  |
-| 504    | No documented layout | `688aa715855d`  |
-| 497    | No documented layout | `688aa715855d`  |
-| 491    | No documented layout | `688aa715855d`  |
-| 485    | No documented layout | `688aa715855d`  |
-| 478    | No documented layout | `688aa715855d`  |
-| 472    | No documented layout | `688aa715855d`  |
-| 466    | No documented layout | `688aa715855d`  |
-| 457    | No documented layout | `688aa715855d`  |
-| 452    | No documented layout | `688aa715855d`  |
-| 449    | No documented layout | `688aa715855d`  |
-| 435    | No documented layout | `688aa715855d`  |
+| 3561   | Layout 25            | `72c0d18423f3`  |
+| 3537   | Layout 24            | `72c0d18423f3`  |
+| 3483   | Layout 23            | `72c0d18423f3`  |
+| 3482   | Layout 23            | `72c0d18423f3`  |
+| 3474   | Layout 23            | `72c0d18423f3`  |
+| 3473   | Layout 23            | `72c0d18423f3`  |
+| 3464   | Layout 23            | `72c0d18423f3`  |
+| 3458   | No documented layout | `72c0d18423f3`  |
+| 3454   | Layout 22            | `72c0d18423f3`  |
+| 3444   | Layout 22            | `72c0d18423f3`  |
+| 3435   | Layout 22            | `72c0d18423f3`  |
+| 3426   | No documented layout | `72c0d18423f3`  |
+| 3418   | No documented layout | `72c0d18423f3`  |
+| 3412   | No documented layout | `72c0d18423f3`  |
+| 3402   | No documented layout | `72c0d18423f3`  |
+| 3396   | No documented layout | `72c0d18423f3`  |
+| 3387   | No documented layout | `72c0d18423f3`  |
+| 3381   | No documented layout | `72c0d18423f3`  |
+| 3373   | No documented layout | `72c0d18423f3`  |
+| 3364   | No documented layout | `72c0d18423f3`  |
+| 3356   | No documented layout | `72c0d18423f3`  |
+| 3349   | No documented layout | `72c0d18423f3`  |
+| 3342   | No documented layout | `72c0d18423f3`  |
+| 3335   | No documented layout | `72c0d18423f3`  |
+| 3326   | No documented layout | `72c0d18423f3`  |
+| 3321   | No documented layout | `72c0d18423f3`  |
+| 3314   | No documented layout | `72c0d18423f3`  |
+| 3303   | No documented layout | `72c0d18423f3`  |
+| 3302   | No documented layout | `72c0d18423f3`  |
+| 3293   | No documented layout | `72c0d18423f3`  |
+| 3283   | No documented layout | `72c0d18423f3`  |
+| 3275   | No documented layout | `72c0d18423f3`  |
+| 3267   | No documented layout | `72c0d18423f3`  |
+| 3258   | No documented layout | `72c0d18423f3`  |
+| 3251   | No documented layout | `72c0d18423f3`  |
+| 3242   | No documented layout | `72c0d18423f3`  |
+| 3235   | No documented layout | `72c0d18423f3`  |
+| 3229   | No documented layout | `72c0d18423f3`  |
+| 3212   | No documented layout | `72c0d18423f3`  |
+| 3203   | No documented layout | `72c0d18423f3`  |
+| 3193   | No documented layout | `72c0d18423f3`  |
+| 3186   | No documented layout | `72c0d18423f3`  |
+| 3177   | No documented layout | `72c0d18423f3`  |
+| 3169   | No documented layout | `72c0d18423f3`  |
+| 3158   | No documented layout | `72c0d18423f3`  |
+| 3151   | No documented layout | `72c0d18423f3`  |
+| 3144   | No documented layout | `72c0d18423f3`  |
+| 3133   | No documented layout | `72c0d18423f3`  |
+| 3125   | No documented layout | `72c0d18423f3`  |
+| 3118   | No documented layout | `72c0d18423f3`  |
+| 3111   | No documented layout | `72c0d18423f3`  |
+| 3103   | No documented layout | `72c0d18423f3`  |
+| 3095   | No documented layout | `72c0d18423f3`  |
+| 3086   | No documented layout | `72c0d18423f3`  |
+| 3072   | No documented layout | `72c0d18423f3`  |
+| 3062   | No documented layout | `72c0d18423f3`  |
+| 3052   | No documented layout | `72c0d18423f3`  |
+| 3045   | No documented layout | `72c0d18423f3`  |
+| 3037   | No documented layout | `72c0d18423f3`  |
+| 3030   | No documented layout | `72c0d18423f3`  |
+| 3021   | No documented layout | `72c0d18423f3`  |
+| 3012   | No documented layout | `72c0d18423f3`  |
+| 3002   | Layout 21            | `72c0d18423f3`  |
+| 2995   | No documented layout | `72c0d18423f3`  |
+| 2987   | No documented layout | `72c0d18423f3`  |
+| 2978   | No documented layout | `72c0d18423f3`  |
+| 2970   | No documented layout | `72c0d18423f3`  |
+| 2959   | No documented layout | `72c0d18423f3`  |
+| 2951   | No documented layout | `72c0d18423f3`  |
+| 2942   | No documented layout | `72c0d18423f3`  |
+| 2935   | No documented layout | `72c0d18423f3`  |
+| 2932   | No documented layout | `72c0d18423f3`  |
+| 2923   | No documented layout | `72c0d18423f3`  |
+| 2919   | No documented layout | `72c0d18423f3`  |
+| 2907   | No documented layout | `72c0d18423f3`  |
+| 2900   | No documented layout | `72c0d18423f3`  |
+| 2891   | No documented layout | `72c0d18423f3`  |
+| 2882   | No documented layout | `72c0d18423f3`  |
+| 2872   | No documented layout | `72c0d18423f3`  |
+| 2863   | No documented layout | `72c0d18423f3`  |
+| 2855   | No documented layout | `72c0d18423f3`  |
+| 2849   | No documented layout | `72c0d18423f3`  |
+| 2844   | No documented layout | `72c0d18423f3`  |
+| 2834   | No documented layout | `72c0d18423f3`  |
+| 2825   | No documented layout | `72c0d18423f3`  |
+| 2819   | No documented layout | `72c0d18423f3`  |
+| 2811   | No documented layout | `72c0d18423f3`  |
+| 2803   | No documented layout | `72c0d18423f3`  |
+| 2794   | No documented layout | `72c0d18423f3`  |
+| 2783   | No documented layout | `72c0d18423f3`  |
+| 2774   | No documented layout | `72c0d18423f3`  |
+| 2765   | No documented layout | `72c0d18423f3`  |
+| 2756   | No documented layout | `72c0d18423f3`  |
+| 2750   | No documented layout | `72c0d18423f3`  |
+| 2743   | No documented layout | `72c0d18423f3`  |
+| 2736   | Layout 20            | `72c0d18423f3`  |
+| 2726   | No documented layout | `72c0d18423f3`  |
+| 2717   | No documented layout | `72c0d18423f3`  |
+| 2709   | No documented layout | `72c0d18423f3`  |
+| 2703   | No documented layout | `72c0d18423f3`  |
+| 2695   | No documented layout | `72c0d18423f3`  |
+| 2684   | No documented layout | `72c0d18423f3`  |
+| 2672   | No documented layout | `72c0d18423f3`  |
+| 2665   | No documented layout | `72c0d18423f3`  |
+| 2657   | No documented layout | `72c0d18423f3`  |
+| 2649   | No documented layout | `72c0d18423f3`  |
+| 2644   | No documented layout | `72c0d18423f3`  |
+| 2637   | No documented layout | `72c0d18423f3`  |
+| 2629   | No documented layout | `72c0d18423f3`  |
+| 2619   | No documented layout | `72c0d18423f3`  |
+| 2612   | No documented layout | `72c0d18423f3`  |
+| 2606   | No documented layout | `72c0d18423f3`  |
+| 2602   | No documented layout | `72c0d18423f3`  |
+| 2601   | No documented layout | `72c0d18423f3`  |
+| 2592   | No documented layout | `72c0d18423f3`  |
+| 2583   | No documented layout | `72c0d18423f3`  |
+| 2575   | No documented layout | `72c0d18423f3`  |
+| 2567   | No documented layout | `72c0d18423f3`  |
+| 2560   | No documented layout | `72c0d18423f3`  |
+| 2553   | No documented layout | `72c0d18423f3`  |
+| 2545   | No documented layout | `72c0d18423f3`  |
+| 2538   | No documented layout | `72c0d18423f3`  |
+| 2529   | No documented layout | `72c0d18423f3`  |
+| 2519   | No documented layout | `72c0d18423f3`  |
+| 2513   | No documented layout | `72c0d18423f3`  |
+| 2510   | No documented layout | `72c0d18423f3`  |
+| 2507   | No documented layout | `72c0d18423f3`  |
+| 2503   | No documented layout | `72c0d18423f3`  |
+| 2498   | No documented layout | `72c0d18423f3`  |
+| 2492   | No documented layout | `72c0d18423f3`  |
+| 2487   | No documented layout | `72c0d18423f3`  |
+| 2480   | No documented layout | `72c0d18423f3`  |
+| 2474   | No documented layout | `72c0d18423f3`  |
+| 2468   | No documented layout | `72c0d18423f3`  |
+| 2460   | No documented layout | `72c0d18423f3`  |
+| 2453   | No documented layout | `72c0d18423f3`  |
+| 2444   | No documented layout | `72c0d18423f3`  |
+| 2438   | No documented layout | `72c0d18423f3`  |
+| 2434   | No documented layout | `72c0d18423f3`  |
+| 2429   | No documented layout | `72c0d18423f3`  |
+| 2421   | No documented layout | `72c0d18423f3`  |
+| 2414   | Layout 19            | `72c0d18423f3`  |
+| 2407   | No documented layout | `72c0d18423f3`  |
+| 2401   | No documented layout | `72c0d18423f3`  |
+| 2397   | No documented layout | `72c0d18423f3`  |
+| 2393   | No documented layout | `72c0d18423f3`  |
+| 2384   | No documented layout | `72c0d18423f3`  |
+| 2378   | No documented layout | `72c0d18423f3`  |
+| 2372   | No documented layout | `72c0d18423f3`  |
+| 2358   | No documented layout | `72c0d18423f3`  |
+| 2352   | No documented layout | `72c0d18423f3`  |
+| 2347   | No documented layout | `72c0d18423f3`  |
+| 2343   | No documented layout | `72c0d18423f3`  |
+| 2335   | No documented layout | `72c0d18423f3`  |
+| 2327   | No documented layout | `72c0d18423f3`  |
+| 2324   | No documented layout | `72c0d18423f3`  |
+| 2319   | No documented layout | `72c0d18423f3`  |
+| 2313   | No documented layout | `72c0d18423f3`  |
+| 2308   | No documented layout | `72c0d18423f3`  |
+| 2302   | No documented layout | `72c0d18423f3`  |
+| 2295   | No documented layout | `72c0d18423f3`  |
+| 2290   | No documented layout | `72c0d18423f3`  |
+| 2284   | No documented layout | `72c0d18423f3`  |
+| 2276   | No documented layout | `72c0d18423f3`  |
+| 2269   | No documented layout | `72c0d18423f3`  |
+| 2259   | No documented layout | `72c0d18423f3`  |
+| 2250   | No documented layout | `72c0d18423f3`  |
+| 2243   | No documented layout | `72c0d18423f3`  |
+| 2235   | No documented layout | `72c0d18423f3`  |
+| 2229   | No documented layout | `72c0d18423f3`  |
+| 2224   | No documented layout | `72c0d18423f3`  |
+| 2218   | No documented layout | `72c0d18423f3`  |
+| 2215   | No documented layout | `72c0d18423f3`  |
+| 2207   | No documented layout | `72c0d18423f3`  |
+| 2203   | No documented layout | `72c0d18423f3`  |
+| 2196   | No documented layout | `72c0d18423f3`  |
+| 2192   | No documented layout | `72c0d18423f3`  |
+| 2189   | No documented layout | `72c0d18423f3`  |
+| 2183   | No documented layout | `72c0d18423f3`  |
+| 2179   | No documented layout | `72c0d18423f3`  |
+| 2171   | No documented layout | `72c0d18423f3`  |
+| 2163   | No documented layout | `72c0d18423f3`  |
+| 2156   | No documented layout | `72c0d18423f3`  |
+| 2151   | No documented layout | `72c0d18423f3`  |
+| 2147   | No documented layout | `72c0d18423f3`  |
+| 2142   | No documented layout | `72c0d18423f3`  |
+| 2138   | No documented layout | `72c0d18423f3`  |
+| 2134   | No documented layout | `72c0d18423f3`  |
+| 2130   | No documented layout | `72c0d18423f3`  |
+| 2122   | No documented layout | `72c0d18423f3`  |
+| 2107   | No documented layout | `72c0d18423f3`  |
+| 2098   | No documented layout | `72c0d18423f3`  |
+| 2089   | No documented layout | `72c0d18423f3`  |
+| 2081   | No documented layout | `72c0d18423f3`  |
+| 2073   | No documented layout | `72c0d18423f3`  |
+| 2067   | No documented layout | `72c0d18423f3`  |
+| 2063   | No documented layout | `72c0d18423f3`  |
+| 2059   | No documented layout | `72c0d18423f3`  |
+| 2052   | No documented layout | `72c0d18423f3`  |
+| 2044   | No documented layout | `72c0d18423f3`  |
+| 2039   | No documented layout | `72c0d18423f3`  |
+| 2032   | No documented layout | `72c0d18423f3`  |
+| 2025   | No documented layout | `72c0d18423f3`  |
+| 2011   | No documented layout | `72c0d18423f3`  |
+| 2005   | No documented layout | `72c0d18423f3`  |
+| 2000   | No documented layout | `72c0d18423f3`  |
+| 1996   | No documented layout | `72c0d18423f3`  |
+| 1991   | No documented layout | `72c0d18423f3`  |
+| 1985   | No documented layout | `72c0d18423f3`  |
+| 1980   | Layout 18            | `72c0d18423f3`  |
+| 1969   | Layout 17            | `72c0d18423f3`  |
+| 1964   | Layout 17            | `72c0d18423f3`  |
+| 1958   | Layout 17            | `72c0d18423f3`  |
+| 1950   | Layout 16            | `72c0d18423f3`  |
+| 1945   | Layout 15            | `72c0d18423f3`  |
+| 1937   | Layout 14            | `72c0d18423f3`  |
+| 1933   | Layout 14            | `72c0d18423f3`  |
+| 1927   | Layout 14            | `72c0d18423f3`  |
+| 1921   | Layout 14            | `72c0d18423f3`  |
+| 1914   | Layout 14            | `72c0d18423f3`  |
+| 1908   | Layout 14            | `72c0d18423f3`  |
+| 1897   | Layout 13            | `72c0d18423f3`  |
+| 1892   | Layout 13            | `72c0d18423f3`  |
+| 1886   | Layout 13            | `72c0d18423f3`  |
+| 1881   | Layout 13            | `72c0d18423f3`  |
+| 1871   | Layout 12            | `72c0d18423f3`  |
+| 1866   | Layout 12            | `72c0d18423f3`  |
+| 1862   | Layout 12            | `72c0d18423f3`  |
+| 1854   | Layout 12            | `72c0d18423f3`  |
+| 1846   | Layout 11            | `72c0d18423f3`  |
+| 1838   | Layout 11            | `72c0d18423f3`  |
+| 1832   | Layout 11            | `72c0d18423f3`  |
+| 1826   | Layout 11            | `72c0d18423f3`  |
+| 1822   | Layout 10            | `72c0d18423f3`  |
+| 1818   | Layout 10            | `72c0d18423f3`  |
+| 1804   | Layout 10            | `72c0d18423f3`  |
+| 1794   | Layout 9             | `72c0d18423f3`  |
+| 1790   | Layout 8             | `72c0d18423f3`  |
+| 1784   | Layout 8             | `72c0d18423f3`  |
+| 1774   | Layout 7             | `72c0d18423f3`  |
+| 1771   | Layout 6             | `72c0d18423f3`  |
+| 1762   | Layout 6             | `72c0d18423f3`  |
+| 1759   | Layout 6             | `72c0d18423f3`  |
+| 1754   | Layout 5             | `72c0d18423f3`  |
+| 1749   | Layout 4             | `72c0d18423f3`  |
+| 1743   | Layout 3             | `72c0d18423f3`  |
+| 1737   | Layout 3             | `72c0d18423f3`  |
+| 1731   | Layout 3             | `72c0d18423f3`  |
+| 1725   | Layout 3             | `72c0d18423f3`  |
+| 1717   | Layout 3             | `72c0d18423f3`  |
+| 1710   | Layout 2             | `72c0d18423f3`  |
+| 1704   | Layout 1             | `72c0d18423f3`  |
+| 1698   | Layout 1             | `72c0d18423f3`  |
+| 1690   | Layout 1             | `72c0d18423f3`  |
+| 1685   | Layout 1             | `72c0d18423f3`  |
+| 1680   | No documented layout | `72c0d18423f3`  |
+| 1674   | No documented layout | `72c0d18423f3`  |
+| 1668   | No documented layout | `72c0d18423f3`  |
+| 1659   | No documented layout | `72c0d18423f3`  |
+| 1649   | No documented layout | `72c0d18423f3`  |
+| 1642   | No documented layout | `72c0d18423f3`  |
+| 1636   | No documented layout | `72c0d18423f3`  |
+| 1628   | No documented layout | `72c0d18423f3`  |
+| 1622   | No documented layout | `72c0d18423f3`  |
+| 1614   | No documented layout | `72c0d18423f3`  |
+| 1608   | No documented layout | `72c0d18423f3`  |
+| 1602   | No documented layout | `72c0d18423f3`  |
+| 1598   | No documented layout | `72c0d18423f3`  |
+| 1594   | No documented layout | `72c0d18423f3`  |
+| 1590   | No documented layout | `72c0d18423f3`  |
+| 1587   | No documented layout | `72c0d18423f3`  |
+| 1584   | No documented layout | `72c0d18423f3`  |
+| 1579   | No documented layout | `72c0d18423f3`  |
+| 1572   | No documented layout | `72c0d18423f3`  |
+| 1565   | No documented layout | `72c0d18423f3`  |
+| 1559   | No documented layout | `72c0d18423f3`  |
+| 1554   | No documented layout | `72c0d18423f3`  |
+| 1547   | No documented layout | `72c0d18423f3`  |
+| 1537   | No documented layout | `72c0d18423f3`  |
+| 1529   | No documented layout | `72c0d18423f3`  |
+| 1524   | No documented layout | `72c0d18423f3`  |
+| 1519   | No documented layout | `72c0d18423f3`  |
+| 1509   | No documented layout | `72c0d18423f3`  |
+| 1506   | No documented layout | `72c0d18423f3`  |
+| 1504   | No documented layout | `72c0d18423f3`  |
+| 1500   | No documented layout | `72c0d18423f3`  |
+| 1493   | No documented layout | `72c0d18423f3`  |
+| 1489   | No documented layout | `72c0d18423f3`  |
+| 1485   | No documented layout | `72c0d18423f3`  |
+| 1481   | No documented layout | `72c0d18423f3`  |
+| 1474   | No documented layout | `72c0d18423f3`  |
+| 1466   | No documented layout | `72c0d18423f3`  |
+| 1462   | No documented layout | `72c0d18423f3`  |
+| 1459   | No documented layout | `72c0d18423f3`  |
+| 1453   | No documented layout | `72c0d18423f3`  |
+| 1450   | No documented layout | `72c0d18423f3`  |
+| 1445   | No documented layout | `72c0d18423f3`  |
+| 1439   | No documented layout | `72c0d18423f3`  |
+| 1433   | No documented layout | `72c0d18423f3`  |
+| 1430   | No documented layout | `72c0d18423f3`  |
+| 1426   | No documented layout | `72c0d18423f3`  |
+| 1421   | No documented layout | `72c0d18423f3`  |
+| 1417   | No documented layout | `72c0d18423f3`  |
+| 1416   | No documented layout | `72c0d18423f3`  |
+| 1409   | No documented layout | `72c0d18423f3`  |
+| 1405   | No documented layout | `72c0d18423f3`  |
+| 1401   | No documented layout | `72c0d18423f3`  |
+| 1396   | No documented layout | `72c0d18423f3`  |
+| 1391   | No documented layout | `72c0d18423f3`  |
+| 1390   | No documented layout | `72c0d18423f3`  |
+| 1386   | No documented layout | `72c0d18423f3`  |
+| 1381   | No documented layout | `72c0d18423f3`  |
+| 1379   | No documented layout | `72c0d18423f3`  |
+| 1372   | No documented layout | `72c0d18423f3`  |
+| 1366   | No documented layout | `72c0d18423f3`  |
+| 1364   | No documented layout | `72c0d18423f3`  |
+| 1363   | No documented layout | `72c0d18423f3`  |
+| 1360   | No documented layout | `72c0d18423f3`  |
+| 1358   | No documented layout | `72c0d18423f3`  |
+| 1355   | No documented layout | `72c0d18423f3`  |
+| 1351   | No documented layout | `72c0d18423f3`  |
+| 1348   | No documented layout | `72c0d18423f3`  |
+| 1346   | No documented layout | `72c0d18423f3`  |
+| 1341   | No documented layout | `72c0d18423f3`  |
+| 1340   | No documented layout | `72c0d18423f3`  |
+| 1338   | No documented layout | `72c0d18423f3`  |
+| 1335   | No documented layout | `72c0d18423f3`  |
+| 1333   | No documented layout | `72c0d18423f3`  |
+| 1329   | No documented layout | `72c0d18423f3`  |
+| 1327   | No documented layout | `72c0d18423f3`  |
+| 1324   | No documented layout | `72c0d18423f3`  |
+| 1321   | No documented layout | `72c0d18423f3`  |
+| 1319   | No documented layout | `72c0d18423f3`  |
+| 1318   | No documented layout | `72c0d18423f3`  |
+| 1316   | No documented layout | `72c0d18423f3`  |
+| 1313   | No documented layout | `72c0d18423f3`  |
+| 1311   | No documented layout | `72c0d18423f3`  |
+| 1309   | No documented layout | `72c0d18423f3`  |
+| 1304   | No documented layout | `72c0d18423f3`  |
+| 1292   | No documented layout | `72c0d18423f3`  |
+| 1286   | No documented layout | `72c0d18423f3`  |
+| 1280   | No documented layout | `72c0d18423f3`  |
+| 1276   | No documented layout | `72c0d18423f3`  |
+| 1267   | No documented layout | `72c0d18423f3`  |
+| 1261   | No documented layout | `72c0d18423f3`  |
+| 1256   | No documented layout | `72c0d18423f3`  |
+| 1250   | No documented layout | `72c0d18423f3`  |
+| 1246   | No documented layout | `72c0d18423f3`  |
+| 1239   | No documented layout | `72c0d18423f3`  |
+| 1230   | No documented layout | `72c0d18423f3`  |
+| 1226   | No documented layout | `72c0d18423f3`  |
+| 1220   | No documented layout | `72c0d18423f3`  |
+| 1217   | No documented layout | `72c0d18423f3`  |
+| 1211   | No documented layout | `72c0d18423f3`  |
+| 1210   | No documented layout | `72c0d18423f3`  |
+| 1208   | No documented layout | `72c0d18423f3`  |
+| 1203   | No documented layout | `72c0d18423f3`  |
+| 1197   | No documented layout | `72c0d18423f3`  |
+| 1194   | No documented layout | `72c0d18423f3`  |
+| 1192   | No documented layout | `72c0d18423f3`  |
+| 1187   | No documented layout | `72c0d18423f3`  |
+| 1183   | No documented layout | `72c0d18423f3`  |
+| 1177   | No documented layout | `72c0d18423f3`  |
+| 1173   | No documented layout | `72c0d18423f3`  |
+| 1167   | No documented layout | `72c0d18423f3`  |
+| 1164   | No documented layout | `72c0d18423f3`  |
+| 1156   | No documented layout | `72c0d18423f3`  |
+| 1149   | No documented layout | `72c0d18423f3`  |
+| 1144   | No documented layout | `72c0d18423f3`  |
+| 1137   | No documented layout | `72c0d18423f3`  |
+| 1132   | No documented layout | `72c0d18423f3`  |
+| 1127   | No documented layout | `72c0d18423f3`  |
+| 1122   | No documented layout | `72c0d18423f3`  |
+| 1118   | No documented layout | `72c0d18423f3`  |
+| 1114   | No documented layout | `72c0d18423f3`  |
+| 1109   | No documented layout | `72c0d18423f3`  |
+| 1102   | No documented layout | `72c0d18423f3`  |
+| 1096   | No documented layout | `72c0d18423f3`  |
+| 1088   | No documented layout | `72c0d18423f3`  |
+| 1081   | No documented layout | `72c0d18423f3`  |
+| 1076   | No documented layout | `72c0d18423f3`  |
+| 1069   | No documented layout | `72c0d18423f3`  |
+| 1064   | No documented layout | `72c0d18423f3`  |
+| 1058   | No documented layout | `72c0d18423f3`  |
+| 1051   | No documented layout | `72c0d18423f3`  |
+| 1044   | No documented layout | `72c0d18423f3`  |
+| 1036   | No documented layout | `72c0d18423f3`  |
+| 1026   | No documented layout | `72c0d18423f3`  |
+| 1016   | No documented layout | `72c0d18423f3`  |
+| 1009   | No documented layout | `72c0d18423f3`  |
+| 1005   | No documented layout | `72c0d18423f3`  |
+| 1000   | No documented layout | `72c0d18423f3`  |
+| 998    | No documented layout | `72c0d18423f3`  |
+| 990    | No documented layout | `72c0d18423f3`  |
+| 979    | No documented layout | `72c0d18423f3`  |
+| 972    | No documented layout | `72c0d18423f3`  |
+| 963    | No documented layout | `72c0d18423f3`  |
+| 955    | No documented layout | `72c0d18423f3`  |
+| 946    | No documented layout | `72c0d18423f3`  |
+| 938    | No documented layout | `72c0d18423f3`  |
+| 927    | No documented layout | `72c0d18423f3`  |
+| 911    | No documented layout | `72c0d18423f3`  |
+| 904    | No documented layout | `72c0d18423f3`  |
+| 899    | No documented layout | `72c0d18423f3`  |
+| 894    | No documented layout | `72c0d18423f3`  |
+| 885    | No documented layout | `72c0d18423f3`  |
+| 879    | No documented layout | `72c0d18423f3`  |
+| 872    | No documented layout | `72c0d18423f3`  |
+| 864    | No documented layout | `72c0d18423f3`  |
+| 855    | No documented layout | `72c0d18423f3`  |
+| 853    | No documented layout | `72c0d18423f3`  |
+| 845    | No documented layout | `72c0d18423f3`  |
+| 837    | No documented layout | `72c0d18423f3`  |
+| 829    | No documented layout | `72c0d18423f3`  |
+| 822    | No documented layout | `72c0d18423f3`  |
+| 814    | No documented layout | `72c0d18423f3`  |
+| 805    | No documented layout | `72c0d18423f3`  |
+| 794    | No documented layout | `72c0d18423f3`  |
+| 787    | No documented layout | `72c0d18423f3`  |
+| 780    | No documented layout | `72c0d18423f3`  |
+| 771    | No documented layout | `72c0d18423f3`  |
+| 760    | No documented layout | `72c0d18423f3`  |
+| 748    | No documented layout | `72c0d18423f3`  |
+| 741    | No documented layout | `72c0d18423f3`  |
+| 736    | No documented layout | `72c0d18423f3`  |
+| 731    | No documented layout | `72c0d18423f3`  |
+| 723    | No documented layout | `72c0d18423f3`  |
+| 711    | No documented layout | `72c0d18423f3`  |
+| 707    | No documented layout | `72c0d18423f3`  |
+| 697    | No documented layout | `72c0d18423f3`  |
+| 689    | No documented layout | `72c0d18423f3`  |
+| 683    | No documented layout | `72c0d18423f3`  |
+| 678    | No documented layout | `72c0d18423f3`  |
+| 670    | No documented layout | `72c0d18423f3`  |
+| 661    | No documented layout | `72c0d18423f3`  |
+| 656    | No documented layout | `72c0d18423f3`  |
+| 652    | No documented layout | `72c0d18423f3`  |
+| 643    | No documented layout | `72c0d18423f3`  |
+| 637    | No documented layout | `72c0d18423f3`  |
+| 630    | No documented layout | `72c0d18423f3`  |
+| 627    | No documented layout | `72c0d18423f3`  |
+| 621    | No documented layout | `72c0d18423f3`  |
+| 617    | No documented layout | `72c0d18423f3`  |
+| 615    | No documented layout | `72c0d18423f3`  |
+| 606    | No documented layout | `72c0d18423f3`  |
+| 599    | No documented layout | `72c0d18423f3`  |
+| 592    | No documented layout | `72c0d18423f3`  |
+| 586    | No documented layout | `72c0d18423f3`  |
+| 577    | No documented layout | `72c0d18423f3`  |
+| 569    | No documented layout | `72c0d18423f3`  |
+| 561    | No documented layout | `72c0d18423f3`  |
+| 554    | No documented layout | `72c0d18423f3`  |
+| 542    | No documented layout | `72c0d18423f3`  |
+| 532    | No documented layout | `72c0d18423f3`  |
+| 531    | No documented layout | `72c0d18423f3`  |
+| 526    | No documented layout | `72c0d18423f3`  |
+| 521    | No documented layout | `72c0d18423f3`  |
+| 517    | No documented layout | `72c0d18423f3`  |
+| 510    | No documented layout | `72c0d18423f3`  |
+| 508    | No documented layout | `72c0d18423f3`  |
+| 504    | No documented layout | `72c0d18423f3`  |
+| 497    | No documented layout | `72c0d18423f3`  |
+| 491    | No documented layout | `72c0d18423f3`  |
+| 485    | No documented layout | `72c0d18423f3`  |
+| 478    | No documented layout | `72c0d18423f3`  |
+| 472    | No documented layout | `72c0d18423f3`  |
+| 466    | No documented layout | `72c0d18423f3`  |
+| 457    | No documented layout | `72c0d18423f3`  |
+| 452    | No documented layout | `72c0d18423f3`  |
+| 449    | No documented layout | `72c0d18423f3`  |
+| 435    | No documented layout | `72c0d18423f3`  |
 
 <!-- versions:end -->
 
@@ -563,77 +564,81 @@ All multi-byte values are little-endian.
 
 Client 3561 widened the character keys to u32:
 `desert_storm_shielder_character_keys` in the Etc Option and the keys of the
-Fairy Lantern and Character Group lists. A u32 comes right before the Arena
-and a u64 near the end of the record.
+Fairy Lantern and Character Group lists. An i32 comes right before the Arena
+and an i64 near the end of the record.
 
 ### File Layout
 
-| Offset                    | Type                                   | Field                                     | Notes                                                   |
-| ------------------------- | -------------------------------------- | ----------------------------------------- | ------------------------------------------------------- |
-| `+0x00`                   | char[4]                                | magic                                     | ASCII `PABR`                                            |
-| `+0x04`                   | bytes[36]                              | unknown_04                                | All `0` on client 3482. See Open Questions              |
-| `+0x28`                   | i64                                    | inn_rental_time                           | `216000` on client 3482: the sheet's `3600` times 60    |
-| `+0x30`                   | i16                                    | inn_room_service_time                     | `1` on client 3482                                      |
-| `+0x32`                   | bytes[10]                              | unknown_32                                | All `0` on client 3482. See Open Questions              |
-| `+0x3C`                   | u32                                    | summon_monster_count_limit                | `10` on client 3482                                     |
-| `+0x40`                   | f32                                    | max_decreasable_hp_by_damage_rate_module  | `2000` on client 3482                                   |
-| `+0x44`                   | i32                                    | max_decreasable_mp_by_damage_rate_module  | `1500` on client 3482                                   |
-| `+0x48`                   | i32                                    | monster_power_in_night                    | `0` on client 3561                                      |
-| `+0x4C`                   | i32                                    | monster_experience_in_night               | `1500000` on client 3561                                |
-| `+0x50`                   | i32                                    | monster_drop_rate_in_night                | `100000` on client 3561                                 |
-| `+0x54`                   | u8                                     | use_channel_instance                      | `0` on client 3561                                      |
-| `+0x55`                   | u64                                    | saving_buff_time                          | `10000` on client 3482                                  |
-| `+0x5D`                   | u64                                    | saving_cool_time                          | `60000` on client 3482                                  |
-| `+0x65`                   | i64                                    | trade_summary_interval                    | `0` on client 3561                                      |
-| `+0x6D`                   | i32                                    | collect_spawn_percent_in_server_beginning | `0` on client 3561                                      |
-| `+0x71`                   | i64                                    | collect_awake_delay                       | `0` on client 3561                                      |
-| `+0x79`                   | i32                                    | collect_spawn_percent_for_delay           | `0` on client 3561                                      |
-| `+0x7D`                   | u8                                     | authentic_password_limit                  | `3` on client 3482                                      |
-| `+0x7E`                   | u8                                     | password_length_min                       | `6` on client 3482                                      |
-| `+0x7F`                   | u8                                     | password_length_max                       | `12` on client 3482                                     |
-| `+0x80`                   | u32                                    | revival_product_no                        | `5017` on client 3482                                   |
-| `+0x84`                   | u64                                    | rescue_cool_time                          | `1800000` on client 3482                                |
-| `+0x8C`                   | u32                                    | final_level_up_condition_ref              | Index into `strings`, string `0` (`"0"`) on client 3482 |
-| `+0x90`                   | u64                                    | mail_remain_time                          | `864000` on client 3482                                 |
-| `+0x98`                   | u64                                    | unknown_98                                | `259200` on client 3482. See Open Questions             |
-| `+0xA0`                   | i64                                    | reset_awakening_need_exp                  | `31000000` on client 3482                               |
-| `+0xA8`                   | u8                                     | expired_tent_check_day                    | `28` on client 3482, `14` on client 3283                |
-| `+0xA9`                   | i32                                    | random_pv_rate                            | `0` on client 3561                                      |
-| `+0xAD`                   | i32                                    | pvp_pv_rate                               | `0` on client 3561                                      |
-| `+0xB1`                   | i32                                    | pvp_dv_rate_for_test_server               | `0` on client 3561                                      |
-| `+0xB5`                   | i32                                    | pvp_class_balance_rate                    | `0` on client 3561                                      |
-| `+0xB9`                   | i32                                    | random_add_damage_rate                    | `0` on client 3561                                      |
-| `+0xBD`                   | i32                                    | attack_to_servant_rate                    | `100000` on client 3482                                 |
-| `+0xC1`                   | u32                                    | re_awakening_item_key                     | Item key, `44195` (Memory Fragment) on client 3482      |
-| `+0xC5`                   | bytes[48000]                           | unknown_c5                                | Six arrays of 2000 4-byte values. See Open Questions    |
-| `+0xBC45`                 | Unknown Lists                          | unknown_lists                             | See Unknown Lists                                       |
-| `unknown_lists+0x00`      | Servant Option                         | servant_option                            | See Servant Option                                      |
-| `servant_option+0x00`     | Movement Verify Option                 | movement_verify_option                    | See Movement Verify Option                              |
-| `servant_option+0x72`     | Etc Option                             | etc_option                                | See Etc Option                                          |
-| `etc_option+0x00`         | Translate Stat                         | translate_stat                            | See Translate Stat                                      |
-| `etc_option+0xAF0`        | Guild Option                           | guild_option                              | See Guild Option                                        |
-| `guild_option+0x00`       | Local Market Price                     | local_market_price                        | See Local Market Price                                  |
-| `local_market_price+0x00` | Item Market                            | item_market                               | See Item Market                                         |
-| `local_market_price+0x53` | Balance Lists                          | balance_lists                             | See Balance Lists                                       |
-| `balance_lists+0x00`      | Rate Options                           | rate_options                              | See Rate Options                                        |
-| `balance_lists+0x90`      | Localizing Option                      | localizing_option                         | See Localizing Option                                   |
-| `localizing_option+0x00`  | Service Options                        | service_options                           | See Service Options                                     |
-| `service_options+0x00`    | Class Options                          | class_options                             | See Class Options                                       |
-| `class_options+0x00`      | bytes[36420]                           | unknown_class_options_00                  | See Open Questions                                      |
-| `class_options+0x8E44`    | u32                                    | fairy_lantern_count                       | Number of `fairy_lanterns`, `20` on client 3561         |
-| `class_options+0x8E48`    | Fairy Lantern[fairy_lantern_count]     | fairy_lanterns                            | See Fairy Lantern                                       |
-| `fairy_lanterns+0x00`     | bytes[578]                             | unknown_fairy_lanterns_00                 | See Open Questions                                      |
-| `fairy_lanterns+0x242`    | u32                                    | unknown_fairy_lanterns_242                | `2000000` on client 3561. See Open Questions            |
-| `fairy_lanterns+0x246`    | Arena                                  | arena                                     | The arena values, at `0x1CD6B` on client 3561           |
-| `arena+0x00`              | bytes[318]                             | unknown_arena_00                          | See Open Questions                                      |
-| `arena+0x13E`             | u32                                    | character_group_count                     | Number of `character_groups`, `222` on client 3561      |
-| `arena+0x142`             | Character Group[character_group_count] | character_groups                          | See Character Group                                     |
-| `character_groups+0x00`   | bytes[884]                             | unknown_character_groups_00               | See Open Questions                                      |
-| `character_groups+0x374`  | u64                                    | unknown_character_groups_374              | `25000000` on client 3561. See Open Questions           |
-| `character_groups+0x37C`  | bytes[16]                              | unknown_character_groups_37c              | The rest of the record up to the string table           |
-| `character_groups+0x38C`  | String Table                           | string_table                              | See String Table                                        |
-| `EOF-0x08`                | u32                                    | table_start                               | Offset of the string table                              |
-| `EOF-0x04`                | u32                                    | zero                                      | Always `0`                                              |
+| Offset                    | Type                   | Field                                     | Notes                                                   |
+| ------------------------- | ---------------------- | ----------------------------------------- | ------------------------------------------------------- |
+| `+0x00`                   | char[4]                | magic                                     | ASCII `PABR`                                            |
+| `+0x04`                   | bytes[36]              | unknown_04                                | All `0` on client 3482. See Open Questions              |
+| `+0x28`                   | i64                    | inn_rental_time                           | `216000` on client 3482: the sheet's `3600` times 60    |
+| `+0x30`                   | i16                    | inn_room_service_time                     | `1` on client 3482                                      |
+| `+0x32`                   | bytes[10]              | unknown_32                                | All `0` on client 3482. See Open Questions              |
+| `+0x3C`                   | u32                    | summon_monster_count_limit                | `10` on client 3482                                     |
+| `+0x40`                   | f32                    | max_decreasable_hp_by_damage_rate_module  | `2000` on client 3482                                   |
+| `+0x44`                   | i32                    | max_decreasable_mp_by_damage_rate_module  | `1500` on client 3482                                   |
+| `+0x48`                   | i32                    | monster_power_in_night                    | `0` on client 3561                                      |
+| `+0x4C`                   | i32                    | monster_experience_in_night               | `1500000` on client 3561                                |
+| `+0x50`                   | i32                    | monster_drop_rate_in_night                | `100000` on client 3561                                 |
+| `+0x54`                   | u8                     | use_channel_instance                      | `0` on client 3561                                      |
+| `+0x55`                   | u64                    | saving_buff_time                          | `10000` on client 3482                                  |
+| `+0x5D`                   | u64                    | saving_cool_time                          | `60000` on client 3482                                  |
+| `+0x65`                   | i64                    | trade_summary_interval                    | `0` on client 3561                                      |
+| `+0x6D`                   | i32                    | collect_spawn_percent_in_server_beginning | `0` on client 3561                                      |
+| `+0x71`                   | i64                    | collect_awake_delay                       | `0` on client 3561                                      |
+| `+0x79`                   | i32                    | collect_spawn_percent_for_delay           | `0` on client 3561                                      |
+| `+0x7D`                   | u8                     | authentic_password_limit                  | `3` on client 3482                                      |
+| `+0x7E`                   | u8                     | password_length_min                       | `6` on client 3482                                      |
+| `+0x7F`                   | u8                     | password_length_max                       | `12` on client 3482                                     |
+| `+0x80`                   | u32                    | revival_product_no                        | `5017` on client 3482                                   |
+| `+0x84`                   | u64                    | rescue_cool_time                          | `1800000` on client 3482                                |
+| `+0x8C`                   | u32                    | final_level_up_condition_ref              | Index into `strings`, string `0` (`"0"`) on client 3482 |
+| `+0x90`                   | u64                    | mail_remain_time                          | `864000` on client 3482                                 |
+| `+0x98`                   | u64                    | unknown_98                                | `259200` on client 3482. See Open Questions             |
+| `+0xA0`                   | i64                    | reset_awakening_need_exp                  | `31000000` on client 3482                               |
+| `+0xA8`                   | u8                     | expired_tent_check_day                    | `28` on client 3482, `14` on client 3283                |
+| `+0xA9`                   | i32                    | random_pv_rate                            | `0` on client 3561                                      |
+| `+0xAD`                   | i32                    | pvp_pv_rate                               | `0` on client 3561                                      |
+| `+0xB1`                   | i32                    | pvp_dv_rate_for_test_server               | `0` on client 3561                                      |
+| `+0xB5`                   | i32                    | pvp_class_balance_rate                    | `0` on client 3561                                      |
+| `+0xB9`                   | i32                    | random_add_damage_rate                    | `0` on client 3561                                      |
+| `+0xBD`                   | i32                    | attack_to_servant_rate                    | `100000` on client 3482                                 |
+| `+0xC1`                   | u32                    | re_awakening_item_key                     | Item key, `44195` (Memory Fragment) on client 3482      |
+| `+0xC5`                   | f32[2000]              | reboot_bonus_dd_from_stat                 | By AP, `0` to `347` on client 3561                      |
+| `+0x2005`                 | f32[2000]              | reboot_bonus_mon_dd_from_stat             | By AP against monsters, `0` to `2328` on client 3561    |
+| `+0x3F45`                 | f32[2000]              | reboot_bonus_pv_from_stat                 | By DP, `0` to `154` on client 3561                      |
+| `+0x5E85`                 | f32[2000]              | unknown_5e85                              | All `0` on client 3561. See Open Questions              |
+| `+0x7DC5`                 | f32[2000]              | unknown_7dc5                              | All `0` on client 3561. See Open Questions              |
+| `+0x9D05`                 | i32[2000]              | reboot_bonus_damage_resistance            | By DP, in millionths, `0` to `300000` on client 3561    |
+| `+0xBC45`                 | Unknown Lists          | unknown_lists                             | See Unknown Lists                                       |
+| `unknown_lists+0x00`      | Servant Option         | servant_option                            | See Servant Option                                      |
+| `servant_option+0x00`     | Movement Verify Option | movement_verify_option                    | See Movement Verify Option                              |
+| `servant_option+0x72`     | Etc Option             | etc_option                                | See Etc Option                                          |
+| `etc_option+0x00`         | Translate Stat         | translate_stat                            | See Translate Stat                                      |
+| `etc_option+0xAF0`        | Guild Option           | guild_option                              | See Guild Option                                        |
+| `guild_option+0x00`       | Local Market Price     | local_market_price                        | See Local Market Price                                  |
+| `local_market_price+0x00` | Item Market            | item_market                               | See Item Market                                         |
+| `local_market_price+0x53` | Balance Lists          | balance_lists                             | See Balance Lists                                       |
+| `balance_lists+0x00`      | Rate Options           | rate_options                              | See Rate Options                                        |
+| `balance_lists+0x90`      | Localizing Option      | localizing_option                         | See Localizing Option                                   |
+| `localizing_option+0x00`  | Service Options        | service_options                           | See Service Options                                     |
+| `service_options+0x00`    | Class Options          | class_options                             | See Class Options                                       |
+| `class_options+0x00`      | Penalty Lists          | penalty_lists                             | See Penalty Lists                                       |
+| `penalty_lists+0x00`      | Guild Duel             | guild_duel                                | See Guild Duel                                          |
+| `guild_duel+0x00`         | Special Character      | special_character                         | See Special Character                                   |
+| `special_character+0x00`  | Drop Buffs             | drop_buffs                                | See Drop Buffs                                          |
+| `drop_buffs+0x00`         | Siege Options          | siege_options                             | See Siege Options                                       |
+| `siege_options+0x00`      | Arena                  | arena                                     | See Arena                                               |
+| `arena+0x00`              | Horse Race             | horse_race                                | See Horse Race                                          |
+| `horse_race+0x00`         | Character Groups       | character_groups                          | See Character Groups                                    |
+| `character_groups+0x00`   | Guide Quests           | guide_quests                              | See Guide Quests                                        |
+| `guide_quests+0x00`       | Item Lists             | item_lists                                | See Item Lists                                          |
+| `item_lists+0x00`         | Record End             | record_end                                | See Record End                                          |
+| `record_end+0x00`         | String Table           | string_table                              | See String Table                                        |
+| `EOF-0x08`                | u32                    | table_start                               | Offset of the string table                              |
+| `EOF-0x04`                | u32                    | zero                                      | Always `0`                                              |
 
 ### Unknown Lists (variable: 20 bytes + entries)
 
@@ -819,7 +824,7 @@ and a u64 near the end of the record.
 | `working_trash_exchange_keys+0x82`          | f32                                            | camp_bottom_scale                              | `-0.4` on client 3561                                                                                                                                        |
 | `working_trash_exchange_keys+0x86`          | f32                                            | camp_slope_limit                               | `120` on client 3561                                                                                                                                         |
 | `working_trash_exchange_keys+0x8A`          | f32                                            | camp_area_scale                                | `1.8` on client 3561                                                                                                                                         |
-| `working_trash_exchange_keys+0x8E`          | f32                                            | unknown_working_trash_exchange_keys_8e         | `100` on client 3482, not on client 1784. See Open Questions                                                                                                 |
+| `working_trash_exchange_keys+0x8E`          | f32                                            | tent_slope_limit                               | `100` on client 3482, not on client 1784                                                                                                                     |
 | `working_trash_exchange_keys+0x92`          | u16                                            | day_random_shop_consume_wp                     | `10` on client 3482                                                                                                                                          |
 | `working_trash_exchange_keys+0x94`          | i32                                            | free_revival_level                             | `20` on client 3482                                                                                                                                          |
 | `working_trash_exchange_keys+0x98`          | f32                                            | fishing_add_rate                               | `2.5` on client 3482                                                                                                                                         |
@@ -1316,11 +1321,10 @@ The last `LocalizingOption` columns.
 | `main_and_arousal_rates+0x04`           | f32                                                | otp_add_defense                     | `2` on client 3561                                                                                                                                                          |
 | `main_and_arousal_rates+0x08`           | u32                                                | cash_item_weight_keys_count         | Number of `cash_item_weight_keys`, `8` on client 3561                                                                                                                       |
 | `main_and_arousal_rates+0x0C`           | u32[cash_item_weight_keys_count]                   | cash_item_weight_keys               | Item keys, `17553, 17554, 17597, 17670, 17324, 450108, 450125, 450126` on client 3561                                                                                       |
-| `cash_item_weight_keys+0x00`            | u8                                                 | unknown_cash_item_weight_keys_00    | `10` on client 3561                                                                                                                                                         |
-| `cash_item_weight_keys+0x01`            | i32                                                | unknown_cash_item_weight_keys_01    | `3000000` on client 3561                                                                                                                                                    |
-| `cash_item_weight_keys+0x05`            | i32                                                | unknown_cash_item_weight_keys_05    | `2000000` on client 3561                                                                                                                                                    |
-| `cash_item_weight_keys+0x09`            | i32                                                | unknown_cash_item_weight_keys_09    | `30` on client 3561                                                                                                                                                         |
-| `cash_item_weight_keys+0x0D`            | i32                                                | unknown_cash_item_weight_keys_0d    | `10` on client 3561                                                                                                                                                         |
+| `cash_item_weight_keys+0x00`            | u8                                                 | arena_season                        | `10` on client 3561                                                                                                                                                         |
+| `cash_item_weight_keys+0x01`            | i32[2]                                             | item_probability_max_groups         | `3000000, 2000000` on client 3561                                                                                                                                           |
+| `cash_item_weight_keys+0x09`            | i32                                                | artifact_inventory_count            | `30` on client 3561                                                                                                                                                         |
+| `cash_item_weight_keys+0x0D`            | i32                                                | artifact_set_count                  | `10` on client 3561                                                                                                                                                         |
 | `cash_item_weight_keys+0x11`            | u8                                                 | unknown_cash_item_weight_keys_11    | `6` on client 3561                                                                                                                                                          |
 | `cash_item_weight_keys+0x12`            | u32[4]                                             | later_web_link_pattern_refs         | Indexes into `strings`: four more patterns, `/NewsDetail?_boardNo=%s`, `/Wiki?masterWikiNo=%s`, `/QnaList?_questionNo=%s` and `/CommunityDetail?_topicNo=%s` on client 3561 |
 | `cash_item_weight_keys+0x22`            | u16[2]                                             | unknown_cash_item_weight_keys_22    | `3990, 3995` on client 3561                                                                                                                                                 |
@@ -1346,6 +1350,142 @@ The last `LocalizingOption` columns.
 | `+0x0C` | i64  | unknown_0c | `3600` on client 3482    |
 | `+0x14` | i64  | unknown_14 | `3600` on client 3482    |
 
+### Penalty Lists (variable: 172 bytes + entries)
+
+The per-user buffs, the party rates, what a death costs by tendency and the auto level table.
+
+| Offset                                   | Type                                            | Field                                   | Notes                                                                                                                                     |
+| ---------------------------------------- | ----------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `+0x00`                                  | u64                                             | tax_percent_by_week_count               | Number of `tax_percent_by_week`, `10` on client 3561                                                                                      |
+| `+0x08`                                  | i32[tax_percent_by_week_count]                  | tax_percent_by_week                     | Sheet `MajorSiegeTaxPercentByWeek`, `500000, 600000, 700000, 900000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000` on client 3561 |
+| `tax_percent_by_week+0x00`               | u32[26]                                         | user_charge_buffs                       | By charge type, the buff key times 65536 plus 1, `1` or `0` for no buff. Filled at index 15 and up on client 3561                         |
+| `tax_percent_by_week+0x68`               | u32                                             | party_experience_options_count          | Number of `party_experience_options`, `4` on client 3561                                                                                  |
+| `tax_percent_by_week+0x6C`               | i32[party_experience_options_count][2]          | party_experience_options                | Pairs of `MemberCount` and a percentage, `(2, 1200000), (3, 1500000), (4, 2000000), (5, 2500000)` on client 3561                          |
+| `party_experience_options+0x00`          | u64                                             | broken_socket_penalties_count           | Number of `broken_socket_penalties`, `4` on client 3561                                                                                   |
+| `party_experience_options+0x08`          | i32[broken_socket_penalties_count][5]           | broken_socket_penalties                 | Sheet `BrokenSocket`, rows of type `PenaltyIndex`: tendency, `minCount`, `maxCount` and the same two by monster                           |
+| `broken_socket_penalties+0x00`           | u64                                             | broken_socket_penalties_in_desert_count | Number of `broken_socket_penalties_in_desert`, `5` on client 3561                                                                         |
+| `broken_socket_penalties+0x08`           | i32[broken_socket_penalties_in_desert_count][5] | broken_socket_penalties_in_desert       | Sheet `BrokenSocket`, rows of type `PenaltyIndexInDesert`                                                                                 |
+| `broken_socket_penalties_in_desert+0x00` | u64                                             | weaken_item_penalties_count             | Number of `weaken_item_penalties`, `4` on client 3561                                                                                     |
+| `broken_socket_penalties_in_desert+0x08` | i32[weaken_item_penalties_count][5]             | weaken_item_penalties                   | Sheet `WeakenItem`, rows of type `PenaltyIndex`: tendency, `minCount`, `maxCount` and the same two by monster                             |
+| `weaken_item_penalties+0x00`             | u64                                             | weaken_item_penalties_in_desert_count   | Number of `weaken_item_penalties_in_desert`, `6` on client 3561                                                                           |
+| `weaken_item_penalties+0x08`             | i32[weaken_item_penalties_in_desert_count][5]   | weaken_item_penalties_in_desert         | Sheet `WeakenItem`, rows of type `PenaltyIndexInDesert`                                                                                   |
+| `weaken_item_penalties_in_desert+0x00`   | u64                                             | exp_down_penalties_count                | Number of `exp_down_penalties`, `4` on client 3561                                                                                        |
+| `weaken_item_penalties_in_desert+0x08`   | i32[exp_down_penalties_count][5]                | exp_down_penalties                      | Sheet `ExpDown`, rows of type `PenaltyIndex`: tendency, `minDownRate`, `maxDownRate` and the same two by monster                          |
+| `exp_down_penalties+0x00`                | u64                                             | exp_down_penalties_in_desert_count      | Number of `exp_down_penalties_in_desert`, `2` on client 3561                                                                              |
+| `exp_down_penalties+0x08`                | i32[exp_down_penalties_in_desert_count][5]      | exp_down_penalties_in_desert            | Sheet `ExpDown`, rows of type `PenaltyIndexInDesert`                                                                                      |
+| `exp_down_penalties_in_desert+0x00`      | u64                                             | auto_level_ups_count                    | Number of `auto_level_ups`, `100` on client 3561                                                                                          |
+| `exp_down_penalties_in_desert+0x08`      | Auto Level Up[auto_level_ups_count]             | auto_level_ups                          | Sheet `AutoLevelUp`. See Auto Level Up                                                                                                    |
+
+### Auto Level Up (24 bytes)
+
+A row of the sheet `AutoLevelUp`.
+
+| Offset  | Type     | Field           | Notes                                                 |
+| ------- | -------- | --------------- | ----------------------------------------------------- |
+| `+0x00` | i32      | level           |                                                       |
+| `+0x04` | bytes[4] | padding_04      | Alignment before an i64, holds whatever was in memory |
+| `+0x08` | i64      | increase_rate   |                                                       |
+| `+0x10` | i32      | max_exp_percent |                                                       |
+| `+0x14` | bytes[4] | padding_14      | Alignment of the row, holds whatever was in memory    |
+
+### Guild Duel (variable: 61 bytes + entries)
+
+The sheet `GuildDuel` and the tables after it.
+
+| Offset                            | Type                                                 | Field                                                   | Notes                                                            |
+| --------------------------------- | ---------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
+| `+0x00`                           | u64                                                  | target_kill_counts_count                                | Number of `target_kill_counts`, `3` on client 3561               |
+| `+0x08`                           | i32[target_kill_counts_count]                        | target_kill_counts                                      | `300, 600, 1000` on client 3561                                  |
+| `target_kill_counts+0x00`         | u64                                                  | bettings_count                                          | Number of `bettings`, `5` on client 3561                         |
+| `target_kill_counts+0x08`         | i32[bettings_count]                                  | bettings                                                | `3000000, 6000000, 10000000, 50000000, 100000000` on client 3561 |
+| `bettings+0x00`                   | i32                                                  | min_target_kill_count                                   | `300` on client 3561, the smallest of `target_kill_counts`       |
+| `bettings+0x04`                   | i32                                                  | max_betting                                             | `100000000` on client 3561, the largest of `bettings`            |
+| `bettings+0x08`                   | u32                                                  | main_channel_spawn_options_count                        | Number of `main_channel_spawn_options`, `0` on client 3561       |
+| `bettings+0x0C`                   | Main Channel Spawn[main_channel_spawn_options_count] | main_channel_spawn_options                              | Empty on client 3561                                             |
+| `main_channel_spawn_options+0x00` | u32                                                  | extractions_count                                       | Number of `extractions`, `18` on client 3561                     |
+| `main_channel_spawn_options+0x04` | Extraction[extractions_count]                        | extractions                                             | Sheet `Extraction`. See Extraction                               |
+| `extractions+0x00`                | i16                                                  | item_market_cahs_item_sale_able_count_per_user          | Sheet `ItemMarketCashItemSaleOption`, `5` on client 3561         |
+| `extractions+0x02`                | u8                                                   | item_market_cash_item_sale_able_count_reset_day_of_week | Sheet `ItemMarketCashItemSaleOption`, `6` on client 3561         |
+| `extractions+0x03`                | i16                                                  | item_market_cash_item_sale_able_count_reset_hour        | Sheet `ItemMarketCashItemSaleOption`, `22` on client 3561        |
+| `extractions+0x05`                | u64                                                  | battle_point_rewards_count                              | Number of `battle_point_rewards`, `24` on client 3561            |
+| `extractions+0x0D`                | Point Reward[battle_point_rewards_count]             | battle_point_rewards                                    | Sheet `FamilyPointReward`. See Point Reward                      |
+| `battle_point_rewards+0x00`       | u64                                                  | life_point_rewards_count                                | Number of `life_point_rewards`, `16` on client 3561              |
+| `battle_point_rewards+0x08`       | Point Reward[life_point_rewards_count]               | life_point_rewards                                      | Sheet `FamilyPointReward`. See Point Reward                      |
+| `life_point_rewards+0x00`         | u64                                                  | etc_point_rewards_count                                 | Number of `etc_point_rewards`, `18` on client 3561               |
+| `life_point_rewards+0x08`         | Point Reward[etc_point_rewards_count]                | etc_point_rewards                                       | Sheet `FamilyPointReward`. See Point Reward                      |
+
+### Main Channel Spawn (10 bytes)
+
+A row of the sheet `MainChannelSpawnOption`. The list is empty on clients 1784 and 3561, so the u16
+key is not confirmed for client 3561, which widened the other character keys.
+
+| Offset  | Type | Field           | Notes         |
+| ------- | ---- | --------------- | ------------- |
+| `+0x00` | u16  | character_key   | Character key |
+| `+0x02` | i32  | spawn_min_count |               |
+| `+0x06` | i32  | spawn_max_count |               |
+
+### Extraction (10 bytes)
+
+A row of the sheet `Extraction`.
+
+| Offset  | Type | Field      | Notes                                         |
+| ------- | ---- | ---------- | --------------------------------------------- |
+| `+0x00` | u8   | unknown_00 | `0` to `3` on client 3561. See Open Questions |
+| `+0x01` | u8   | equip_type |                                               |
+| `+0x02` | i64  | unknown_01 | `21` to `114` on client 3561                  |
+
+### Point Reward (16 bytes)
+
+A row of the sheet `FamilyPointReward`.
+
+| Offset  | Type     | Field      | Notes                                                 |
+| ------- | -------- | ---------- | ----------------------------------------------------- |
+| `+0x00` | i32      | point      |                                                       |
+| `+0x04` | bytes[4] | padding_04 | Alignment before an i64, holds whatever was in memory |
+| `+0x08` | i64      | reward     |                                                       |
+
+### Special Character (variable: 51 bytes + entries)
+
+`EtcOption` columns, then the fairy and knowledge tables.
+
+| Offset                      | Type                                            | Field                            | Notes                                                                                                                                                                                                                                                                                                         |
+| --------------------------- | ----------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `+0x00`                     | i64                                             | max_family_point_reward_money    | `10000000000` on client 3561, `1000000000` on client 1980                                                                                                                                                                                                                                                     |
+| `+0x08`                     | i32                                             | special_character_level          | `62` on client 3561                                                                                                                                                                                                                                                                                           |
+| `+0x0C`                     | i16                                             | special_character_skill_point    | `4000` on client 3561                                                                                                                                                                                                                                                                                         |
+| `+0x0E`                     | i64                                             | special_character_support_silver | `100` on client 3561                                                                                                                                                                                                                                                                                          |
+| `+0x16`                     | i32                                             | limit_fusion_skill_level         | `56` on client 3561                                                                                                                                                                                                                                                                                           |
+| `+0x1A`                     | u8                                              | notify_packet_optimize           | `0` on client 3561                                                                                                                                                                                                                                                                                            |
+| `+0x1B`                     | u64                                             | auto_skill_point_ups_count       | Number of `auto_skill_point_ups`, `2001` on client 3561                                                                                                                                                                                                                                                       |
+| `+0x23`                     | Auto Skill Point Up[auto_skill_point_ups_count] | auto_skill_point_ups             | Sheet `AutoSkillPointUp`. See Auto Skill Point Up                                                                                                                                                                                                                                                             |
+| `auto_skill_point_ups+0x00` | i32                                             | check_member_count               | `3` on client 3561                                                                                                                                                                                                                                                                                            |
+| `auto_skill_point_ups+0x04` | u32                                             | fairy_debuff_items_count         | Number of `fairy_debuff_items`, `2` on client 3561                                                                                                                                                                                                                                                            |
+| `auto_skill_point_ups+0x08` | Fairy Debuff Item[fairy_debuff_items_count]     | fairy_debuff_items               | Sheet `Fairy_UseItem_ByDebuff_Table`. See Fairy Debuff Item                                                                                                                                                                                                                                                   |
+| `fairy_debuff_items+0x00`   | u32                                             | fairy_lanterns_count             | Number of `fairy_lanterns`, `20` on client 3561                                                                                                                                                                                                                                                               |
+| `fairy_debuff_items+0x04`   | Fairy Lantern[fairy_lanterns_count]             | fairy_lanterns                   | Sheet `Fairy_Lantern_Table`. See Fairy Lantern                                                                                                                                                                                                                                                                |
+| `fairy_lanterns+0x00`       | u32                                             | knowledge_point_buffs_count      | Number of `knowledge_point_buffs`, `12` on client 3561                                                                                                                                                                                                                                                        |
+| `fairy_lanterns+0x04`       | i32[knowledge_point_buffs_count][3]             | knowledge_point_buffs            | `KnowledgePoint`, `BattleExpPercent` and `DropItemPercent`, `(10000, 0, 300000), (9000, 0, 270000), (8000, 0, 250000), (7000, 0, 230000), (6000, 0, 200000), (5000, 0, 180000), (4000, 0, 160000), (3000, 0, 140000), (2000, 0, 120000), (1500, 0, 100000), (1000, 0, 70000), (500, 0, 50000)` on client 3561 |
+
+### Auto Skill Point Up (16 bytes)
+
+A row of the sheet `AutoSkillPointUp`.
+
+| Offset  | Type     | Field              | Notes                                                 |
+| ------- | -------- | ------------------ | ----------------------------------------------------- |
+| `+0x00` | i32      | index              | `0` to `2000`, the row number                         |
+| `+0x04` | bytes[4] | padding_04         | Alignment before an i64, holds whatever was in memory |
+| `+0x08` | i64      | increase_skill_exp | The column `IncreaseSkillEXP`                         |
+
+### Fairy Debuff Item (8 bytes)
+
+A row of the sheet `Fairy_UseItem_ByDebuff_Table`.
+
+| Offset  | Type | Field    | Notes    |
+| ------- | ---- | -------- | -------- |
+| `+0x00` | u32  | buff_key | Buff key |
+| `+0x04` | u32  | item_key | Item key |
+
 ### Fairy Lantern (6 bytes)
 
 A row of the sheet `Fairy_Lantern_Table`.
@@ -1354,6 +1494,85 @@ A row of the sheet `Fairy_Lantern_Table`.
 | ------- | ---- | ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `+0x00` | u32  | character_key | Character key, `55205` to `55240`, all of them characters named 테이 (client 3561)                                             |
 | `+0x04` | u16  | pallete_index | The column `PalleteIndex`, one value per name: `0` 명랑한 테이, `1` 차분한 테이, `2` 새침한 테이, `3` 차가운 테이 and `4` plain 테이 (client 3561) |
+
+### Drop Buffs (variable: 116 bytes + entries)
+
+A list no loader names, the sheet `DropBuffByOccupySiege`, then 14 lists.
+
+| Offset            | Type                        | Field                        | Notes                                                                                                                            |
+| ----------------- | --------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `+0x00`           | u32                         | unknown_00                   | Number of `unknown_04`, `0` on client 3561                                                                                       |
+| `+0x04`           | Guild Incentive[unknown_00] | unknown_04                   | Empty on client 3561                                                                                                             |
+| `unknown_04+0x00` | u32[14]                     | occupy_siege_item_drop_buffs | Sheet `DropBuffByOccupySiege`, `0, 500000, 500000, 500000, 500000, 0, 500000, 500000, 500000, 500000, 0, 0, 0, 0` on client 3561 |
+| `unknown_04+0x38` | u32[14]                     | occupy_siege_etc_drop_buffs  | Sheet `DropBuffByOccupySiege`. All `0` on client 3561                                                                            |
+| `unknown_04+0x70` | Key List[14]                | unknown_04_70                | Only entries 2 to 4 hold keys: `2, 6`, then `3, 8, 9`, then `1, 4, 7` (client 3561). See Open Questions                          |
+
+### Guild Incentive (12 bytes)
+
+| Offset  | Type | Field      | Notes |
+| ------- | ---- | ---------- | ----- |
+| `+0x00` | i64  | unknown_00 |       |
+| `+0x08` | i32  | unknown_08 |       |
+
+### Key List (variable: 8 bytes + keys)
+
+One of the 14 lists at the end of the Drop Buffs.
+
+| Offset  | Type            | Field      | Notes                                             |
+| ------- | --------------- | ---------- | ------------------------------------------------- |
+| `+0x00` | u64             | unknown_00 | Number of `unknown_08`, `0` to `3` on client 3561 |
+| `+0x08` | u16[unknown_00] | unknown_08 | `1` to `9` on client 3561, no number in two lists |
+
+### Siege Options (variable: 170 bytes + entries)
+
+Columns of `SiegeOption`, `GuildOption`, `LocalizingOption` and `EtcOption`.
+
+| Offset                   | Type                         | Field                                         | Notes                                                         |
+| ------------------------ | ---------------------------- | --------------------------------------------- | ------------------------------------------------------------- |
+| `+0x00`                  | i32                          | major_siege_attack_guild_reward_minimum       | `0` on client 3561                                            |
+| `+0x04`                  | i32                          | major_siege_attack_guild_reward_maximum       | `200000` on client 3561                                       |
+| `+0x08`                  | i32                          | major_siege_attack_guild_reward_rate_per_tick | `20000` on client 3561                                        |
+| `+0x0C`                  | i64                          | major_siege_attack_guild_reward_tick_time     | `600` on client 3561                                          |
+| `+0x14`                  | i64                          | siege_max_resource                            | `500` on client 3561                                          |
+| `+0x1C`                  | u32                          | siege_keep_counts_count                       | Number of `siege_keep_counts`, `5` on client 3561             |
+| `+0x20`                  | i32[siege_keep_counts_count] | siege_keep_counts                             | `0, 20000, 40000, 60000, 100000` on client 3561               |
+| `siege_keep_counts+0x00` | i32                          | tutorial_level                                | Sheet `EtcOption`, `15` on client 3561                        |
+| `siege_keep_counts+0x04` | Incentive Tax                | guild_incentive_tax_low                       | Sheet `GuildOption`. See Incentive Tax                        |
+| `siege_keep_counts+0x10` | Incentive Tax                | guild_incentive_tax_high                      | Sheet `GuildOption`. See Incentive Tax                        |
+| `siege_keep_counts+0x1C` | u8                           | guild_ware_house_slot_default                 | Sheet `BattleOption`, `9` on client 3561                      |
+| `siege_keep_counts+0x1D` | f32                          | limit_defence_point                           | Sheet `EtcOption`, `0` on client 3561                         |
+| `siege_keep_counts+0x21` | i64                          | main_link_class                               | A bit per class type, `32` on client 3561                     |
+| `siege_keep_counts+0x29` | i32                          | main_link_character_exp_rate                  | Sheet `LocalizingOption`, `1000000` on client 3561            |
+| `siege_keep_counts+0x2D` | i32                          | main_link_character_skill_exp_rate            | Sheet `LocalizingOption`, `1000000` on client 3561            |
+| `siege_keep_counts+0x31` | i32                          | sub_link_character_level                      | Sheet `LocalizingOption`, `60` on client 3561                 |
+| `siege_keep_counts+0x35` | i32                          | sub_link_character_exp_rate                   | Sheet `LocalizingOption`, `1000000` on client 3561            |
+| `siege_keep_counts+0x39` | i32                          | sub_link_character_skill_exp_rate             | Sheet `LocalizingOption`, `1000000` on client 3561            |
+| `siege_keep_counts+0x3D` | i64                          | max_volunteer_contract_amount                 | Sheet `GuildOption`, `10000000` on client 3561                |
+| `siege_keep_counts+0x45` | i64                          | max_volunteer_contract_benefit                | Sheet `GuildOption`, `20000000` on client 3561                |
+| `siege_keep_counts+0x4D` | i32                          | item_auction_minimum_bid_percent              | Sheet `EtcOption`, `10000` on client 3561                     |
+| `siege_keep_counts+0x51` | i32                          | sail_folding_wind                             | Sheet `ServantOption`, `0` on client 3561                     |
+| `siege_keep_counts+0x55` | i32                          | unknown_siege_keep_counts_55                  | `200000` on client 3561. See Open Questions                   |
+| `siege_keep_counts+0x59` | i32                          | unknown_siege_keep_counts_59                  | `350` on client 3561. See Open Questions                      |
+| `siege_keep_counts+0x5D` | i32                          | unknown_siege_keep_counts_5d                  | `200` on client 3561. See Open Questions                      |
+| `siege_keep_counts+0x61` | i32                          | unknown_siege_keep_counts_61                  | `0` on client 3561. See Open Questions                        |
+| `siege_keep_counts+0x65` | i32                          | unknown_siege_keep_counts_65                  | `100` on client 3561. See Open Questions                      |
+| `siege_keep_counts+0x69` | i64                          | unknown_siege_keep_counts_69                  | `30000` on client 3561. See Open Questions                    |
+| `siege_keep_counts+0x71` | u8                           | default_item_access_level                     | Sheet `BattleOption`, `0` on client 3561                      |
+| `siege_keep_counts+0x72` | i32                          | guild_join_request_limit                      | Sheet `GuildOption`, `5` on client 3561                       |
+| `siege_keep_counts+0x76` | i32                          | guild_advertise_reset_seconds                 | `guild_advertise_reset_time` times 60, `10800` on client 3561 |
+| `siege_keep_counts+0x7A` | i32                          | guild_advertise_reset_time                    | Sheet `GuildOption`, `180` on client 3561                     |
+| `siege_keep_counts+0x7E` | i32                          | fever_time_description                        | The column `FeverTime.Description`, `1000000` on client 3561  |
+| `siege_keep_counts+0x82` | i32                          | unknown_siege_keep_counts_82                  | `0` on client 3561. See Open Questions                        |
+| `siege_keep_counts+0x86` | i32                          | unknown_siege_keep_counts_86                  | `2000000` on client 3561. See Open Questions                  |
+
+### Incentive Tax (12 bytes)
+
+The two values of `GuildIncentiveTaxLow` or `GuildIncentiveTaxHigh`.
+
+| Offset  | Type | Field                         | Notes                                       |
+| ------- | ---- | ----------------------------- | ------------------------------------------- |
+| `+0x00` | i64  | max_family_point_reward_money | `500000000` and `1000000000` on client 1784 |
+| `+0x08` | i32  | unknown_08                    | `500000` and `700000` on client 1784        |
 
 ### Arena (variable: 68 bytes + region keys)
 
@@ -1371,6 +1590,50 @@ A row of the sheet `Fairy_Lantern_Table`.
 | `pve_arena_region_keys+0x20`              | f32[3]                                       | pvp_arena_champion_position             | `137989, -1003, 345971` on client 3482                                                   |
 | `pve_arena_region_keys+0x2C`              | f32[3]                                       | pvp_arena_challenger_position           | `137800, -1000, 347949` on client 3482                                                   |
 
+### Horse Race (variable: 102 bytes + entries)
+
+`EtcOption` columns, then the sheets `HorseRace_Setting` and `HorseRace_Reward`.
+
+| Offset                      | Type                                        | Field                          | Notes                                                                                                                                   |
+| --------------------------- | ------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `+0x00`                     | u8                                          | shelter_count                  | Sheet `EtcOption`, `5` on client 3561                                                                                                   |
+| `+0x01`                     | u8                                          | shelter_max_count              | Sheet `EtcOption`, `10` on client 3561                                                                                                  |
+| `+0x02`                     | i64                                         | item_drop_increase_point_limit | Sheet `EtcOption`, `36000` on client 3561                                                                                               |
+| `+0x0A`                     | i64                                         | item_drop_increase_cool_time   | Sheet `EtcOption`, `300` on client 3561                                                                                                 |
+| `+0x12`                     | i64                                         | item_drop_increase_warning     | Sheet `EtcOption`, `60` on client 3561                                                                                                  |
+| `+0x1A`                     | u32                                         | auto_life_level_up_count       | Number of `AutoLifeLevelUp` rows, a life level and rates by life type, `0` on clients 1784 and 3561, so the row layout is not confirmed |
+| `+0x1E`                     | u32                                         | horse_speed_by_ranks_count     | Number of `horse_speed_by_ranks`, `10` on client 3561                                                                                   |
+| `+0x22`                     | f32[horse_speed_by_ranks_count]             | horse_speed_by_ranks           | `0, 0, 0, 0, 0, 50, 75, 100, 125, 150` on client 3561, `0, 135, 225, 315` and on to `855` on client 1784                                |
+| `horse_speed_by_ranks+0x00` | i64                                         | horse_race_end_time            | `600000` on client 3561                                                                                                                 |
+| `horse_speed_by_ranks+0x08` | i64                                         | horse_race_wait_time           | `180000` on client 3561                                                                                                                 |
+| `horse_speed_by_ranks+0x10` | i64                                         | horse_race_prepare_time        | `60000` on client 3561                                                                                                                  |
+| `horse_speed_by_ranks+0x18` | i64                                         | horse_race_penalty_add_time    | `600000` on client 3561                                                                                                                 |
+| `horse_speed_by_ranks+0x20` | i64                                         | horse_race_penalty_limit_time  | `3600000` on client 3561                                                                                                                |
+| `horse_speed_by_ranks+0x28` | u32                                         | horse_race_rewards_count       | Number of `horse_race_rewards`, `11` on client 3561                                                                                     |
+| `horse_speed_by_ranks+0x2C` | Horse Race Reward[horse_race_rewards_count] | horse_race_rewards             | Sheet `HorseRace_Reward`. See Horse Race Reward                                                                                         |
+| `horse_race_rewards+0x00`   | i64                                         | back_on_track_cool_time        | `5000` on client 3561                                                                                                                   |
+| `horse_race_rewards+0x08`   | i64                                         | vehicle_back_transport_price   | Sheet `ServantOption`, `100000` on client 3561                                                                                          |
+| `horse_race_rewards+0x10`   | i64                                         | vehicle_back_transport_time    | Sheet `ServantOption`, `180` on client 3561                                                                                             |
+
+### Horse Race Reward (16 bytes)
+
+A row of the sheet `HorseRace_Reward`.
+
+| Offset  | Type | Field      | Notes    |
+| ------- | ---- | ---------- | -------- |
+| `+0x00` | i32  | rank       |          |
+| `+0x04` | u32  | item_key   | Item key |
+| `+0x08` | i64  | item_count |          |
+
+### Character Groups (variable: 4 bytes + entries)
+
+The sheet `CharacterGroup`, turned around: one entry per character with its groups.
+
+| Offset  | Type                                    | Field                  | Notes                                              |
+| ------- | --------------------------------------- | ---------------------- | -------------------------------------------------- |
+| `+0x00` | u32                                     | character_groups_count | Number of `character_groups`, `222` on client 3561 |
+| `+0x04` | Character Group[character_groups_count] | character_groups       | See Character Group                                |
+
 ### Character Group (variable: 8 bytes + entries)
 
 A character and the groups it belongs to in the sheet `CharacterGroup`.
@@ -1381,6 +1644,101 @@ A character and the groups it belongs to in the sheet `CharacterGroup`.
 | `+0x04` | u32              | group_count   | Number of `group_numbers`, `1` to `8` on client 3537                     |
 | `+0x08` | u32[group_count] | group_numbers | `1, 4, 7` for character `9` on client 1784, `1000` alone on most entries |
 
+### Guide Quests (variable: 32 bytes + entries)
+
+`EtcOption` columns, `InteractionTitleKey` and `EtcQuestOption`.
+
+| Offset                        | Type                                         | Field                             | Notes                                                                               |
+| ----------------------------- | -------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
+| `+0x00`                       | u32                                          | boss_alert_check_times_count      | Number of `boss_alert_check_times`, `4` on client 3561                              |
+| `+0x04`                       | i32[boss_alert_check_times_count]            | boss_alert_check_times            | `0, 5, 15, 30` on client 3561                                                       |
+| `boss_alert_check_times+0x00` | i32                                          | main_channel_set_cool_time        | Sheet `GuildOption`, `2592000` on client 3561                                       |
+| `boss_alert_check_times+0x04` | i64                                          | unknown_boss_alert_check_times_04 | `300` on client 3561. See Open Questions                                            |
+| `boss_alert_check_times+0x0C` | u32                                          | interaction_title_keys_count      | Number of `interaction_title_keys`, `3` on client 3561                              |
+| `boss_alert_check_times+0x10` | Title Key List[interaction_title_keys_count] | interaction_title_keys            | See Title Key List                                                                  |
+| `interaction_title_keys+0x00` | u32                                          | awaken_guide_quests_count         | Number of `awaken_guide_quests`, `3` on client 3561                                 |
+| `interaction_title_keys+0x04` | u16[awaken_guide_quests_count][2]            | awaken_guide_quests               | Pairs of a quest group and a quest: `(368, 37), (369, 27), (371, 6)` on client 3561 |
+| `awaken_guide_quests+0x00`    | u16[2]                                       | winter_mountain_start_quest_no    | Sheet `EtcQuestOption`. All `0` on client 3561                                      |
+| `awaken_guide_quests+0x04`    | u16[2]                                       | winter_mountain_end_quest_no      | Sheet `EtcQuestOption`. All `0` on client 3561                                      |
+
+### Title Key List (variable: 5 bytes + entries)
+
+A row of the sheet `InteractionTitleKey`.
+
+| Offset  | Type                 | Field           | Notes                  |
+| ------- | -------------------- | --------------- | ---------------------- |
+| `+0x00` | u8                   | title_type      |                        |
+| `+0x01` | u32                  | title_key_count | Number of `title_keys` |
+| `+0x05` | u32[title_key_count] | title_keys      |                        |
+
+### Item Lists (variable: 39 bytes + entries)
+
+The last `EtcOption` and `BattleOption` columns.
+
+| Offset                        | Type                              | Field                        | Notes                                                                                |
+| ----------------------------- | --------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
+| `+0x00`                       | f32[3]                            | quiz_teleport                | `183490.2, -5066.12, 404629.8` on client 3561                                        |
+| `+0x0C`                       | i16                               | quiz_region                  | `433` on client 3561                                                                 |
+| `+0x0E`                       | u32                               | vehicle_add_stat_items_count | Number of `vehicle_add_stat_items`, `5` on client 3561                               |
+| `+0x12`                       | u32[vehicle_add_stat_items_count] | vehicle_add_stat_items       | Sheet `ServantOption`, Item keys, `50823, 50824, 50825, 50826, 50827` on client 3561 |
+| `vehicle_add_stat_items+0x00` | u32                               | safe_zone_clock_items_count  | Number of `safe_zone_clock_items`, `0` on client 3561                                |
+| `vehicle_add_stat_items+0x04` | u32[safe_zone_clock_items_count]  | safe_zone_clock_items        | Sheet `IsOnlySafeZoneClock`, Item keys. Empty on client 3561                         |
+| `safe_zone_clock_items+0x00`  | u32                               | sp_change_items_count        | Number of `sp_change_items`, `115` on client 3561                                    |
+| `safe_zone_clock_items+0x04`  | u32[sp_change_items_count]        | sp_change_items              | Sheet `SpChangeItemList`, Item keys, `19020` to `606080` on client 3561              |
+| `sp_change_items+0x00`        | u8                                | unknown_sp_change_items_00   | `0` on client 3561. See Open Questions                                               |
+| `sp_change_items+0x01`        | i32                               | fight_level_limit            | Sheet `BattleOption`, `20` on client 3561                                            |
+| `sp_change_items+0x05`        | i32                               | dont_aggro_monster_lv_limit  | `30` on client 3561                                                                  |
+| `sp_change_items+0x09`        | i32                               | pvp_resist_rate              | Sheet `BattleOption`, `800000` on client 3561                                        |
+
+### Record End (variable: 255 bytes + entries)
+
+Columns that came after client 1784, most of them from `EtcOption`. See Field Names and Open Questions.
+
+| Offset                  | Type                        | Field                          | Notes                                                                                                                                                                                      |
+| ----------------------- | --------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `+0x00`                 | i64[2]                      | agris_field_max_times          | `3900000, 1000` on client 3561: the sheet's two values times 1000                                                                                                                          |
+| `+0x10`                 | u16[2]                      | marny_wave_condition           | A quest group and a quest, `7548, 2` on client 3561                                                                                                                                        |
+| `+0x14`                 | i16                         | hadum_field_enter_action_delay | `10` on client 3561                                                                                                                                                                        |
+| `+0x16`                 | u32                         | exchange_light_stone_item_key  | Item key, `766042` (Purified Lightstone) on client 3561, what the lightstone exchange gives                                                                                          |
+| `+0x1A`                 | u32[4][2]                   | purify_light_stone_item_keys   | Item keys: an Imperfect Lightstone and the one it is purified to, for Fire, Earth, Wind and Flora, `(766104, 766001), (766105, 766011), (766106, 766021), (766107, 766031)` on client 3561 |
+| `+0x3A`                 | i64                         | unknown_3a                     | `3000` on client 3561. See Open Questions                                                                                                                                                  |
+| `+0x42`                 | i64                         | unknown_42                     | `8000` on client 3561. See Open Questions                                                                                                                                                  |
+| `+0x4A`                 | u8[3]                       | unknown_4a                     | `15, 175, 0` on client 3561. See Open Questions                                                                                                                                            |
+| `+0x4D`                 | u16[11]                     | unknown_4d                     | `1, 999, 999, 999, 999, 999, 1, 999, 1, 3, 999` on client 3561. See Open Questions                                                                                                         |
+| `+0x63`                 | u8                          | unknown_63                     | `22` on client 3561. See Open Questions                                                                                                                                                    |
+| `+0x64`                 | i32                         | unknown_64                     | `200000` on client 3561. See Open Questions                                                                                                                                                |
+| `+0x68`                 | u32                         | unknown_68                     | Number of `unknown_6c`, `1` on client 3561                                                                                                                                                 |
+| `+0x6C`                 | u16[unknown_68][2]          | unknown_6c                     | `(181, 182)` on client 3561. See Open Questions                                                                                                                                            |
+| `unknown_6c+0x00`       | i32[7]                      | unknown_6c_00                  | `11548, 170000, 410000, 1000000, 200, 482, 1176` on client 3561. See Open Questions                                                                                                        |
+| `unknown_6c+0x1C`       | u32                         | unknown_6c_1c                  | Item key, `820905` (Dehkia's Light) on client 3561                                                                                                                                         |
+| `unknown_6c+0x20`       | i64[3]                      | unknown_6c_20                  | `60, 5000, 5000` on client 3561. See Open Questions                                                                                                                                        |
+| `unknown_6c+0x38`       | i32                         | unknown_6c_38                  | `5` on client 3561. See Open Questions                                                                                                                                                     |
+| `unknown_6c+0x3C`       | i64                         | unknown_6c_3c                  | `2000000000` on client 3561. See Open Questions                                                                                                                                            |
+| `unknown_6c+0x44`       | u32                         | unknown_6c_44                  | Number of `unknown_6c_48`, `1` on client 3561                                                                                                                                              |
+| `unknown_6c+0x48`       | Tool Item[unknown_6c_44]    | unknown_6c_48                  | See Tool Item, `(40, 16141)` on client 3561                                                                                                                                                |
+| `unknown_6c_48+0x00`    | u32                         | unknown_6c_48_00               | Number of `unknown_6c_48_04`, `6` on client 3561                                                                                                                                           |
+| `unknown_6c_48+0x04`    | Tool Item[unknown_6c_48_00] | unknown_6c_48_04               | See Tool Item, `(0, 16133), (1, 16134), (2, 16135), (3, 16136), (4, 16137), (5, 16138)` on client 3561                                                                                     |
+| `unknown_6c_48_04+0x00` | u32                         | unknown_6c_48_04_00            | `56284` on client 3561. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x04` | u16                         | unknown_6c_48_04_04            | `44775` on client 3561. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x06` | i32[2]                      | unknown_6c_48_04_06            | `1000000, 900000` on client 3561. See Open Questions                                                                                                                                       |
+| `unknown_6c_48_04+0x0E` | u8                          | unknown_6c_48_04_0e            | `0` on client 3561. See Open Questions                                                                                                                                                     |
+| `unknown_6c_48_04+0x0F` | i32[2]                      | unknown_6c_48_04_0f            | `30, 30` on client 3561. See Open Questions                                                                                                                                                |
+| `unknown_6c_48_04+0x17` | i64[2]                      | unknown_6c_48_04_17            | `5000000, 1200` on client 3561. See Open Questions                                                                                                                                         |
+| `unknown_6c_48_04+0x27` | f32                         | unknown_6c_48_04_27            | `0.085` on client 3561. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x2B` | i32                         | unknown_6c_48_04_2b            | `200000` on client 3561. See Open Questions                                                                                                                                                |
+| `unknown_6c_48_04+0x2F` | i64                         | unknown_6c_48_04_2f            | `25000000` on client 3561. See Open Questions                                                                                                                                              |
+| `unknown_6c_48_04+0x37` | i32                         | unknown_6c_48_04_37            | `20` on client 3561. See Open Questions                                                                                                                                                    |
+| `unknown_6c_48_04+0x3B` | f32[3]                      | unknown_6c_48_04_3b            | `3400, 3200, -800` on client 3561. See Open Questions                                                                                                                                      |
+
+### Tool Item (5 bytes)
+
+A number and an item. The first list holds only the Fishing Rod, the second the six gathering tools.
+
+| Offset  | Type | Field      | Notes                                                                                                         |
+| ------- | ---- | ---------- | ------------------------------------------------------------------------------------------------------------- |
+| `+0x00` | u8   | unknown_00 | `40` in the first list, `0` to `5` in the second (client 3561)                                                |
+| `+0x01` | u32  | unknown_01 | Item key, `16141` in the first list, `16133` (Lumbering Axe) to `16138` (Pickaxe) in the second (client 3561) |
+
 ### String Table (variable: 4 bytes + strings)
 
 | Offset  | Type               | Field        | Notes                                                         |
@@ -1390,74 +1748,81 @@ A character and the groups it belongs to in the sheet `CharacterGroup`.
 
 ## Layout 24
 
-The character keys are u16. The u32 before the Arena and the u64 near the end
+The character keys are u16. The i32 before the Arena and the i64 near the end
 of the record are not there.
 
 ### File Layout
 
-| Offset                    | Type                                   | Field                                     | Notes                                              |
-| ------------------------- | -------------------------------------- | ----------------------------------------- | -------------------------------------------------- |
-| `+0x00`                   | char[4]                                | magic                                     | ASCII `PABR`                                       |
-| `+0x04`                   | bytes[36]                              | unknown_04                                | All `0` on client 3537. See Open Questions         |
-| `+0x28`                   | i64                                    | inn_rental_time                           | `216000` on client 3537                            |
-| `+0x30`                   | i16                                    | inn_room_service_time                     | `1` on client 3537                                 |
-| `+0x32`                   | bytes[10]                              | unknown_32                                | All `0` on client 3537. See Open Questions         |
-| `+0x3C`                   | u32                                    | summon_monster_count_limit                | `10` on client 3537                                |
-| `+0x40`                   | f32                                    | max_decreasable_hp_by_damage_rate_module  | `2000` on client 3537                              |
-| `+0x44`                   | i32                                    | max_decreasable_mp_by_damage_rate_module  | `1500` on client 3537                              |
-| `+0x48`                   | i32                                    | monster_power_in_night                    | `0` on client 3537                                 |
-| `+0x4C`                   | i32                                    | monster_experience_in_night               | `1500000` on client 3537                           |
-| `+0x50`                   | i32                                    | monster_drop_rate_in_night                | `100000` on client 3537                            |
-| `+0x54`                   | u8                                     | use_channel_instance                      | `0` on client 3537                                 |
-| `+0x55`                   | u64                                    | saving_buff_time                          | `10000` on client 3537                             |
-| `+0x5D`                   | u64                                    | saving_cool_time                          | `60000` on client 3537                             |
-| `+0x65`                   | i64                                    | trade_summary_interval                    | `0` on client 3537                                 |
-| `+0x6D`                   | i32                                    | collect_spawn_percent_in_server_beginning | `0` on client 3537                                 |
-| `+0x71`                   | i64                                    | collect_awake_delay                       | `0` on client 3537                                 |
-| `+0x79`                   | i32                                    | collect_spawn_percent_for_delay           | `0` on client 3537                                 |
-| `+0x7D`                   | u8                                     | authentic_password_limit                  | `3` on client 3537                                 |
-| `+0x7E`                   | u8                                     | password_length_min                       | `6` on client 3537                                 |
-| `+0x7F`                   | u8                                     | password_length_max                       | `12` on client 3537                                |
-| `+0x80`                   | u32                                    | revival_product_no                        | `5017` on client 3537                              |
-| `+0x84`                   | u64                                    | rescue_cool_time                          | `1800000` on client 3537                           |
-| `+0x8C`                   | u32                                    | final_level_up_condition_ref              | Index into `strings`, `0` on client 3537           |
-| `+0x90`                   | u64                                    | mail_remain_time                          | `864000` on client 3537                            |
-| `+0x98`                   | u64                                    | unknown_98                                | `259200` on client 3537                            |
-| `+0xA0`                   | i64                                    | reset_awakening_need_exp                  | `31000000` on client 3537                          |
-| `+0xA8`                   | u8                                     | expired_tent_check_day                    | `28` on client 3537                                |
-| `+0xA9`                   | i32                                    | random_pv_rate                            | `0` on client 3537                                 |
-| `+0xAD`                   | i32                                    | pvp_pv_rate                               | `0` on client 3537                                 |
-| `+0xB1`                   | i32                                    | pvp_dv_rate_for_test_server               | `0` on client 3537                                 |
-| `+0xB5`                   | i32                                    | pvp_class_balance_rate                    | `0` on client 3537                                 |
-| `+0xB9`                   | i32                                    | random_add_damage_rate                    | `0` on client 3537                                 |
-| `+0xBD`                   | i32                                    | attack_to_servant_rate                    | `100000` on client 3537                            |
-| `+0xC1`                   | u32                                    | re_awakening_item_key                     | Item key, `44195` on client 3537                   |
-| `+0xC5`                   | bytes[48000]                           | unknown_c5                                | As in Layout 25                                    |
-| `+0xBC45`                 | Unknown Lists                          | unknown_lists                             | See Unknown Lists                                  |
-| `unknown_lists+0x00`      | Servant Option                         | servant_option                            | See Servant Option                                 |
-| `servant_option+0x00`     | Movement Verify Option                 | movement_verify_option                    | See Movement Verify Option                         |
-| `servant_option+0x72`     | Etc Option                             | etc_option                                | See Etc Option                                     |
-| `etc_option+0x00`         | Translate Stat                         | translate_stat                            | See Translate Stat                                 |
-| `etc_option+0xAF0`        | Guild Option                           | guild_option                              | See Guild Option                                   |
-| `guild_option+0x00`       | Local Market Price                     | local_market_price                        | See Local Market Price                             |
-| `local_market_price+0x00` | Item Market                            | item_market                               | See Item Market                                    |
-| `local_market_price+0x53` | Balance Lists                          | balance_lists                             | See Balance Lists                                  |
-| `balance_lists+0x00`      | Rate Options                           | rate_options                              | See Rate Options                                   |
-| `balance_lists+0x90`      | Localizing Option                      | localizing_option                         | See Localizing Option                              |
-| `localizing_option+0x00`  | Service Options                        | service_options                           | See Service Options                                |
-| `service_options+0x00`    | Class Options                          | class_options                             | See Class Options                                  |
-| `class_options+0x00`      | bytes[36420]                           | unknown_class_options_00                  | See Open Questions                                 |
-| `class_options+0x8E44`    | u32                                    | fairy_lantern_count                       | Number of `fairy_lanterns`, `20` on client 3537    |
-| `class_options+0x8E48`    | Fairy Lantern[fairy_lantern_count]     | fairy_lanterns                            | See Fairy Lantern                                  |
-| `fairy_lanterns+0x00`     | bytes[578]                             | unknown_fairy_lanterns_00                 | See Open Questions                                 |
-| `fairy_lanterns+0x242`    | Arena                                  | arena                                     | The arena values, at `0x1CD3D` on client 3537      |
-| `arena+0x00`              | bytes[318]                             | unknown_arena_00                          | See Open Questions                                 |
-| `arena+0x13E`             | u32                                    | character_group_count                     | Number of `character_groups`, `218` on client 3537 |
-| `arena+0x142`             | Character Group[character_group_count] | character_groups                          | See Character Group                                |
-| `character_groups+0x00`   | bytes[900]                             | unknown_character_groups_00               | The rest of the record up to the string table      |
-| `character_groups+0x384`  | String Table                           | string_table                              | See String Table                                   |
-| `EOF-0x08`                | u32                                    | table_start                               | Offset of the string table                         |
-| `EOF-0x04`                | u32                                    | zero                                      | Always `0`                                         |
+| Offset                    | Type                   | Field                                     | Notes                                                |
+| ------------------------- | ---------------------- | ----------------------------------------- | ---------------------------------------------------- |
+| `+0x00`                   | char[4]                | magic                                     | ASCII `PABR`                                         |
+| `+0x04`                   | bytes[36]              | unknown_04                                | All `0` on client 3537. See Open Questions           |
+| `+0x28`                   | i64                    | inn_rental_time                           | `216000` on client 3537                              |
+| `+0x30`                   | i16                    | inn_room_service_time                     | `1` on client 3537                                   |
+| `+0x32`                   | bytes[10]              | unknown_32                                | All `0` on client 3537. See Open Questions           |
+| `+0x3C`                   | u32                    | summon_monster_count_limit                | `10` on client 3537                                  |
+| `+0x40`                   | f32                    | max_decreasable_hp_by_damage_rate_module  | `2000` on client 3537                                |
+| `+0x44`                   | i32                    | max_decreasable_mp_by_damage_rate_module  | `1500` on client 3537                                |
+| `+0x48`                   | i32                    | monster_power_in_night                    | `0` on client 3537                                   |
+| `+0x4C`                   | i32                    | monster_experience_in_night               | `1500000` on client 3537                             |
+| `+0x50`                   | i32                    | monster_drop_rate_in_night                | `100000` on client 3537                              |
+| `+0x54`                   | u8                     | use_channel_instance                      | `0` on client 3537                                   |
+| `+0x55`                   | u64                    | saving_buff_time                          | `10000` on client 3537                               |
+| `+0x5D`                   | u64                    | saving_cool_time                          | `60000` on client 3537                               |
+| `+0x65`                   | i64                    | trade_summary_interval                    | `0` on client 3537                                   |
+| `+0x6D`                   | i32                    | collect_spawn_percent_in_server_beginning | `0` on client 3537                                   |
+| `+0x71`                   | i64                    | collect_awake_delay                       | `0` on client 3537                                   |
+| `+0x79`                   | i32                    | collect_spawn_percent_for_delay           | `0` on client 3537                                   |
+| `+0x7D`                   | u8                     | authentic_password_limit                  | `3` on client 3537                                   |
+| `+0x7E`                   | u8                     | password_length_min                       | `6` on client 3537                                   |
+| `+0x7F`                   | u8                     | password_length_max                       | `12` on client 3537                                  |
+| `+0x80`                   | u32                    | revival_product_no                        | `5017` on client 3537                                |
+| `+0x84`                   | u64                    | rescue_cool_time                          | `1800000` on client 3537                             |
+| `+0x8C`                   | u32                    | final_level_up_condition_ref              | Index into `strings`, `0` on client 3537             |
+| `+0x90`                   | u64                    | mail_remain_time                          | `864000` on client 3537                              |
+| `+0x98`                   | u64                    | unknown_98                                | `259200` on client 3537                              |
+| `+0xA0`                   | i64                    | reset_awakening_need_exp                  | `31000000` on client 3537                            |
+| `+0xA8`                   | u8                     | expired_tent_check_day                    | `28` on client 3537                                  |
+| `+0xA9`                   | i32                    | random_pv_rate                            | `0` on client 3537                                   |
+| `+0xAD`                   | i32                    | pvp_pv_rate                               | `0` on client 3537                                   |
+| `+0xB1`                   | i32                    | pvp_dv_rate_for_test_server               | `0` on client 3537                                   |
+| `+0xB5`                   | i32                    | pvp_class_balance_rate                    | `0` on client 3537                                   |
+| `+0xB9`                   | i32                    | random_add_damage_rate                    | `0` on client 3537                                   |
+| `+0xBD`                   | i32                    | attack_to_servant_rate                    | `100000` on client 3537                              |
+| `+0xC1`                   | u32                    | re_awakening_item_key                     | Item key, `44195` on client 3537                     |
+| `+0xC5`                   | f32[2000]              | reboot_bonus_dd_from_stat                 | By AP, `0` to `347` on client 3537                   |
+| `+0x2005`                 | f32[2000]              | reboot_bonus_mon_dd_from_stat             | By AP against monsters, `0` to `2328` on client 3537 |
+| `+0x3F45`                 | f32[2000]              | reboot_bonus_pv_from_stat                 | By DP, `0` to `154` on client 3537                   |
+| `+0x5E85`                 | f32[2000]              | unknown_5e85                              | All `0` on client 3537. See Open Questions           |
+| `+0x7DC5`                 | f32[2000]              | unknown_7dc5                              | All `0` on client 3537. See Open Questions           |
+| `+0x9D05`                 | i32[2000]              | reboot_bonus_damage_resistance            | By DP, in millionths, `0` to `300000` on client 3537 |
+| `+0xBC45`                 | Unknown Lists          | unknown_lists                             | See Unknown Lists                                    |
+| `unknown_lists+0x00`      | Servant Option         | servant_option                            | See Servant Option                                   |
+| `servant_option+0x00`     | Movement Verify Option | movement_verify_option                    | See Movement Verify Option                           |
+| `servant_option+0x72`     | Etc Option             | etc_option                                | See Etc Option                                       |
+| `etc_option+0x00`         | Translate Stat         | translate_stat                            | See Translate Stat                                   |
+| `etc_option+0xAF0`        | Guild Option           | guild_option                              | See Guild Option                                     |
+| `guild_option+0x00`       | Local Market Price     | local_market_price                        | See Local Market Price                               |
+| `local_market_price+0x00` | Item Market            | item_market                               | See Item Market                                      |
+| `local_market_price+0x53` | Balance Lists          | balance_lists                             | See Balance Lists                                    |
+| `balance_lists+0x00`      | Rate Options           | rate_options                              | See Rate Options                                     |
+| `balance_lists+0x90`      | Localizing Option      | localizing_option                         | See Localizing Option                                |
+| `localizing_option+0x00`  | Service Options        | service_options                           | See Service Options                                  |
+| `service_options+0x00`    | Class Options          | class_options                             | See Class Options                                    |
+| `class_options+0x00`      | Penalty Lists          | penalty_lists                             | See Penalty Lists                                    |
+| `penalty_lists+0x00`      | Guild Duel             | guild_duel                                | See Guild Duel                                       |
+| `guild_duel+0x00`         | Special Character      | special_character                         | See Special Character                                |
+| `special_character+0x00`  | Drop Buffs             | drop_buffs                                | See Drop Buffs                                       |
+| `drop_buffs+0x00`         | Siege Options          | siege_options                             | See Siege Options                                    |
+| `siege_options+0x00`      | Arena                  | arena                                     | See Arena                                            |
+| `arena+0x00`              | Horse Race             | horse_race                                | See Horse Race                                       |
+| `horse_race+0x00`         | Character Groups       | character_groups                          | See Character Groups                                 |
+| `character_groups+0x00`   | Guide Quests           | guide_quests                              | See Guide Quests                                     |
+| `guide_quests+0x00`       | Item Lists             | item_lists                                | See Item Lists                                       |
+| `item_lists+0x00`         | Record End             | record_end                                | See Record End                                       |
+| `record_end+0x00`         | String Table           | string_table                              | See String Table                                     |
+| `EOF-0x08`                | u32                    | table_start                               | Offset of the string table                           |
+| `EOF-0x04`                | u32                    | zero                                      | Always `0`                                           |
 
 ### Etc Option (variable: 459 bytes + keys and values)
 
@@ -1523,7 +1888,7 @@ of the record are not there.
 | `working_trash_exchange_keys+0x82`          | f32                                            | camp_bottom_scale                              | `-0.4` on client 3537                                                   |
 | `working_trash_exchange_keys+0x86`          | f32                                            | camp_slope_limit                               | `120` on client 3537                                                    |
 | `working_trash_exchange_keys+0x8A`          | f32                                            | camp_area_scale                                | `1.8` on client 3537                                                    |
-| `working_trash_exchange_keys+0x8E`          | f32                                            | unknown_working_trash_exchange_keys_8e         | `100` on client 3537                                                    |
+| `working_trash_exchange_keys+0x8E`          | f32                                            | tent_slope_limit                               | `100` on client 3537                                                    |
 | `working_trash_exchange_keys+0x92`          | u16                                            | day_random_shop_consume_wp                     | `10` on client 3537                                                     |
 | `working_trash_exchange_keys+0x94`          | i32                                            | free_revival_level                             | `20` on client 3537                                                     |
 | `working_trash_exchange_keys+0x98`          | f32                                            | fishing_add_rate                               | `2.5` on client 3537                                                    |
@@ -1588,79 +1953,205 @@ A character and the groups it belongs to in the sheet `CharacterGroup`.
 | `+0x02` | u32              | group_count   | Number of `group_numbers`, `1` to `8` on client 3537                     |
 | `+0x06` | u32[group_count] | group_numbers | `1, 4, 7` for character `9` on client 1784, `1000` alone on most entries |
 
+### Siege Options (variable: 166 bytes + entries)
+
+Columns of `SiegeOption`, `GuildOption`, `LocalizingOption` and `EtcOption`.
+
+| Offset                   | Type                         | Field                                         | Notes                                                         |
+| ------------------------ | ---------------------------- | --------------------------------------------- | ------------------------------------------------------------- |
+| `+0x00`                  | i32                          | major_siege_attack_guild_reward_minimum       | `0` on client 3537                                            |
+| `+0x04`                  | i32                          | major_siege_attack_guild_reward_maximum       | `200000` on client 3537                                       |
+| `+0x08`                  | i32                          | major_siege_attack_guild_reward_rate_per_tick | `20000` on client 3537                                        |
+| `+0x0C`                  | i64                          | major_siege_attack_guild_reward_tick_time     | `600` on client 3537                                          |
+| `+0x14`                  | i64                          | siege_max_resource                            | `500` on client 3537                                          |
+| `+0x1C`                  | u32                          | siege_keep_counts_count                       | Number of `siege_keep_counts`, `5` on client 3537             |
+| `+0x20`                  | i32[siege_keep_counts_count] | siege_keep_counts                             | `0, 20000, 40000, 60000, 100000` on client 3537               |
+| `siege_keep_counts+0x00` | i32                          | tutorial_level                                | Sheet `EtcOption`, `15` on client 3537                        |
+| `siege_keep_counts+0x04` | Incentive Tax                | guild_incentive_tax_low                       | Sheet `GuildOption`. See Incentive Tax                        |
+| `siege_keep_counts+0x10` | Incentive Tax                | guild_incentive_tax_high                      | Sheet `GuildOption`. See Incentive Tax                        |
+| `siege_keep_counts+0x1C` | u8                           | guild_ware_house_slot_default                 | Sheet `BattleOption`, `9` on client 3537                      |
+| `siege_keep_counts+0x1D` | f32                          | limit_defence_point                           | Sheet `EtcOption`, `0` on client 3537                         |
+| `siege_keep_counts+0x21` | i64                          | main_link_class                               | A bit per class type, `32` on client 3537                     |
+| `siege_keep_counts+0x29` | i32                          | main_link_character_exp_rate                  | Sheet `LocalizingOption`, `1000000` on client 3537            |
+| `siege_keep_counts+0x2D` | i32                          | main_link_character_skill_exp_rate            | Sheet `LocalizingOption`, `1000000` on client 3537            |
+| `siege_keep_counts+0x31` | i32                          | sub_link_character_level                      | Sheet `LocalizingOption`, `60` on client 3537                 |
+| `siege_keep_counts+0x35` | i32                          | sub_link_character_exp_rate                   | Sheet `LocalizingOption`, `1000000` on client 3537            |
+| `siege_keep_counts+0x39` | i32                          | sub_link_character_skill_exp_rate             | Sheet `LocalizingOption`, `1000000` on client 3537            |
+| `siege_keep_counts+0x3D` | i64                          | max_volunteer_contract_amount                 | Sheet `GuildOption`, `10000000` on client 3537                |
+| `siege_keep_counts+0x45` | i64                          | max_volunteer_contract_benefit                | Sheet `GuildOption`, `20000000` on client 3537                |
+| `siege_keep_counts+0x4D` | i32                          | item_auction_minimum_bid_percent              | Sheet `EtcOption`, `10000` on client 3537                     |
+| `siege_keep_counts+0x51` | i32                          | sail_folding_wind                             | Sheet `ServantOption`, `0` on client 3537                     |
+| `siege_keep_counts+0x55` | i32                          | unknown_siege_keep_counts_55                  | `200000` on client 3537. See Open Questions                   |
+| `siege_keep_counts+0x59` | i32                          | unknown_siege_keep_counts_59                  | `350` on client 3537. See Open Questions                      |
+| `siege_keep_counts+0x5D` | i32                          | unknown_siege_keep_counts_5d                  | `200` on client 3537. See Open Questions                      |
+| `siege_keep_counts+0x61` | i32                          | unknown_siege_keep_counts_61                  | `0` on client 3537. See Open Questions                        |
+| `siege_keep_counts+0x65` | i32                          | unknown_siege_keep_counts_65                  | `100` on client 3537. See Open Questions                      |
+| `siege_keep_counts+0x69` | i64                          | unknown_siege_keep_counts_69                  | `30000` on client 3537. See Open Questions                    |
+| `siege_keep_counts+0x71` | u8                           | default_item_access_level                     | Sheet `BattleOption`, `0` on client 3537                      |
+| `siege_keep_counts+0x72` | i32                          | guild_join_request_limit                      | Sheet `GuildOption`, `5` on client 3537                       |
+| `siege_keep_counts+0x76` | i32                          | guild_advertise_reset_seconds                 | `guild_advertise_reset_time` times 60, `10800` on client 3537 |
+| `siege_keep_counts+0x7A` | i32                          | guild_advertise_reset_time                    | Sheet `GuildOption`, `180` on client 3537                     |
+| `siege_keep_counts+0x7E` | i32                          | fever_time_description                        | The column `FeverTime.Description`, `500000` on client 3537   |
+| `siege_keep_counts+0x82` | i32                          | unknown_siege_keep_counts_82                  | `0` on client 3537. See Open Questions                        |
+
+### Record End (variable: 247 bytes + entries)
+
+Columns that came after client 1784, most of them from `EtcOption`. See Field Names and Open Questions.
+
+| Offset                  | Type                        | Field                          | Notes                                                                                                                                                                                      |
+| ----------------------- | --------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `+0x00`                 | i64[2]                      | agris_field_max_times          | `3900000, 1000` on client 3537: the sheet's two values times 1000                                                                                                                          |
+| `+0x10`                 | u16[2]                      | marny_wave_condition           | A quest group and a quest, `7548, 2` on client 3537                                                                                                                                        |
+| `+0x14`                 | i16                         | hadum_field_enter_action_delay | `10` on client 3537                                                                                                                                                                        |
+| `+0x16`                 | u32                         | exchange_light_stone_item_key  | Item key, `766042` (Purified Lightstone) on client 3537, what the lightstone exchange gives                                                                                          |
+| `+0x1A`                 | u32[4][2]                   | purify_light_stone_item_keys   | Item keys: an Imperfect Lightstone and the one it is purified to, for Fire, Earth, Wind and Flora, `(766104, 766001), (766105, 766011), (766106, 766021), (766107, 766031)` on client 3537 |
+| `+0x3A`                 | i64                         | unknown_3a                     | `3000` on client 3537. See Open Questions                                                                                                                                                  |
+| `+0x42`                 | i64                         | unknown_42                     | `8000` on client 3537. See Open Questions                                                                                                                                                  |
+| `+0x4A`                 | u8[3]                       | unknown_4a                     | `15, 175, 0` on client 3537. See Open Questions                                                                                                                                            |
+| `+0x4D`                 | u16[11]                     | unknown_4d                     | `1, 999, 999, 999, 999, 999, 1, 999, 1, 3, 999` on client 3537. See Open Questions                                                                                                         |
+| `+0x63`                 | u8                          | unknown_63                     | `22` on client 3537. See Open Questions                                                                                                                                                    |
+| `+0x64`                 | i32                         | unknown_64                     | `200000` on client 3537. See Open Questions                                                                                                                                                |
+| `+0x68`                 | u32                         | unknown_68                     | Number of `unknown_6c`, `1` on client 3537                                                                                                                                                 |
+| `+0x6C`                 | u16[unknown_68][2]          | unknown_6c                     | `(181, 182)` on client 3537. See Open Questions                                                                                                                                            |
+| `unknown_6c+0x00`       | i32[7]                      | unknown_6c_00                  | `11548, 170000, 410000, 1000000, 200, 482, 1176` on client 3537. See Open Questions                                                                                                        |
+| `unknown_6c+0x1C`       | u32                         | unknown_6c_1c                  | Item key, `820905` (Dehkia's Light) on client 3537                                                                                                                                         |
+| `unknown_6c+0x20`       | i64[3]                      | unknown_6c_20                  | `60, 5000, 5000` on client 3537. See Open Questions                                                                                                                                        |
+| `unknown_6c+0x38`       | i32                         | unknown_6c_38                  | `5` on client 3537. See Open Questions                                                                                                                                                     |
+| `unknown_6c+0x3C`       | i64                         | unknown_6c_3c                  | `2000000000` on client 3537. See Open Questions                                                                                                                                            |
+| `unknown_6c+0x44`       | u32                         | unknown_6c_44                  | Number of `unknown_6c_48`, `1` on client 3537                                                                                                                                              |
+| `unknown_6c+0x48`       | Tool Item[unknown_6c_44]    | unknown_6c_48                  | See Tool Item, `(40, 16141)` on client 3537                                                                                                                                                |
+| `unknown_6c_48+0x00`    | u32                         | unknown_6c_48_00               | Number of `unknown_6c_48_04`, `6` on client 3537                                                                                                                                           |
+| `unknown_6c_48+0x04`    | Tool Item[unknown_6c_48_00] | unknown_6c_48_04               | See Tool Item, `(0, 16133), (1, 16134), (2, 16135), (3, 16136), (4, 16137), (5, 16138)` on client 3537                                                                                     |
+| `unknown_6c_48_04+0x00` | u32                         | unknown_6c_48_04_00            | `56284` on client 3537. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x04` | u16                         | unknown_6c_48_04_04            | `44775` on client 3537. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x06` | i32[2]                      | unknown_6c_48_04_06            | `1000000, 900000` on client 3537. See Open Questions                                                                                                                                       |
+| `unknown_6c_48_04+0x0E` | u8                          | unknown_6c_48_04_0e            | `0` on client 3537. See Open Questions                                                                                                                                                     |
+| `unknown_6c_48_04+0x0F` | i32[2]                      | unknown_6c_48_04_0f            | `30, 30` on client 3537. See Open Questions                                                                                                                                                |
+| `unknown_6c_48_04+0x17` | i64[2]                      | unknown_6c_48_04_17            | `5000000, 1200` on client 3537. See Open Questions                                                                                                                                         |
+| `unknown_6c_48_04+0x27` | f32                         | unknown_6c_48_04_27            | `0.085` on client 3537. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x2B` | i32                         | unknown_6c_48_04_2b            | `200000` on client 3537. See Open Questions                                                                                                                                                |
+| `unknown_6c_48_04+0x2F` | i32                         | unknown_6c_48_04_37            | `20` on client 3537. See Open Questions                                                                                                                                                    |
+| `unknown_6c_48_04+0x33` | f32[3]                      | unknown_6c_48_04_3b            | `3400, 3200, -800` on client 3537. See Open Questions                                                                                                                                      |
+
 ## Layout 23
 
-Layout 24 with one more counted list, of u16, after the Character Groups. It
-is on clients 3464 to 3483. Client 3537 is the first one I have without it.
+Layout 24 with the region keys of the sheet `ExceptionWay` in the Record End.
+They are on clients 3464 to 3483. Client 3537 is the first one I have without
+them.
 
 ### File Layout
 
-| Offset                               | Type                                   | Field                                     | Notes                                                                                                                              |
-| ------------------------------------ | -------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `+0x00`                              | char[4]                                | magic                                     | ASCII `PABR`                                                                                                                       |
-| `+0x04`                              | bytes[36]                              | unknown_04                                | All `0` on client 3482. See Open Questions                                                                                         |
-| `+0x28`                              | i64                                    | inn_rental_time                           | `216000` on client 3482: the sheet's `3600` times 60                                                                               |
-| `+0x30`                              | i16                                    | inn_room_service_time                     | `1` on client 3482                                                                                                                 |
-| `+0x32`                              | bytes[10]                              | unknown_32                                | All `0` on client 3482. See Open Questions                                                                                         |
-| `+0x3C`                              | u32                                    | summon_monster_count_limit                | `10` on client 3482                                                                                                                |
-| `+0x40`                              | f32                                    | max_decreasable_hp_by_damage_rate_module  | `2000` on client 3482                                                                                                              |
-| `+0x44`                              | i32                                    | max_decreasable_mp_by_damage_rate_module  | `1500` on client 3482                                                                                                              |
-| `+0x48`                              | i32                                    | monster_power_in_night                    | `0` on client 3482                                                                                                                 |
-| `+0x4C`                              | i32                                    | monster_experience_in_night               | `1500000` on client 3482                                                                                                           |
-| `+0x50`                              | i32                                    | monster_drop_rate_in_night                | `100000` on client 3482                                                                                                            |
-| `+0x54`                              | u8                                     | use_channel_instance                      | `0` on client 3482                                                                                                                 |
-| `+0x55`                              | u64                                    | saving_buff_time                          | `10000` on client 3482                                                                                                             |
-| `+0x5D`                              | u64                                    | saving_cool_time                          | `60000` on client 3482                                                                                                             |
-| `+0x65`                              | i64                                    | trade_summary_interval                    | `0` on client 3482                                                                                                                 |
-| `+0x6D`                              | i32                                    | collect_spawn_percent_in_server_beginning | `0` on client 3482                                                                                                                 |
-| `+0x71`                              | i64                                    | collect_awake_delay                       | `0` on client 3482                                                                                                                 |
-| `+0x79`                              | i32                                    | collect_spawn_percent_for_delay           | `0` on client 3482                                                                                                                 |
-| `+0x7D`                              | u8                                     | authentic_password_limit                  | `3` on client 3482                                                                                                                 |
-| `+0x7E`                              | u8                                     | password_length_min                       | `6` on client 3482                                                                                                                 |
-| `+0x7F`                              | u8                                     | password_length_max                       | `12` on client 3482                                                                                                                |
-| `+0x80`                              | u32                                    | revival_product_no                        | `5017` on client 3482                                                                                                              |
-| `+0x84`                              | u64                                    | rescue_cool_time                          | `1800000` on client 3482                                                                                                           |
-| `+0x8C`                              | u32                                    | final_level_up_condition_ref              | Index into `strings`, string `0` (`"0"`) on client 3482                                                                            |
-| `+0x90`                              | u64                                    | mail_remain_time                          | `864000` on client 3482                                                                                                            |
-| `+0x98`                              | u64                                    | unknown_98                                | `259200` on client 3482. See Open Questions                                                                                        |
-| `+0xA0`                              | i64                                    | reset_awakening_need_exp                  | `31000000` on client 3482                                                                                                          |
-| `+0xA8`                              | u8                                     | expired_tent_check_day                    | `28` on client 3482, `14` on client 3283                                                                                           |
-| `+0xA9`                              | i32                                    | random_pv_rate                            | `0` on client 3482                                                                                                                 |
-| `+0xAD`                              | i32                                    | pvp_pv_rate                               | `0` on client 3482                                                                                                                 |
-| `+0xB1`                              | i32                                    | pvp_dv_rate_for_test_server               | `0` on client 3482                                                                                                                 |
-| `+0xB5`                              | i32                                    | pvp_class_balance_rate                    | `0` on client 3482                                                                                                                 |
-| `+0xB9`                              | i32                                    | random_add_damage_rate                    | `0` on client 3482                                                                                                                 |
-| `+0xBD`                              | i32                                    | attack_to_servant_rate                    | `100000` on client 3482                                                                                                            |
-| `+0xC1`                              | u32                                    | re_awakening_item_key                     | Item key, `44195` (Memory Fragment) on client 3482                                                                                 |
-| `+0xC5`                              | bytes[48000]                           | unknown_c5                                | As in Layout 25                                                                                                                    |
-| `+0xBC45`                            | Unknown Lists                          | unknown_lists                             | See Unknown Lists                                                                                                                  |
-| `unknown_lists+0x00`                 | Servant Option                         | servant_option                            | See Servant Option                                                                                                                 |
-| `servant_option+0x00`                | Movement Verify Option                 | movement_verify_option                    | See Movement Verify Option                                                                                                         |
-| `servant_option+0x72`                | Etc Option                             | etc_option                                | See Etc Option                                                                                                                     |
-| `etc_option+0x00`                    | Translate Stat                         | translate_stat                            | See Translate Stat                                                                                                                 |
-| `etc_option+0xAF0`                   | Guild Option                           | guild_option                              | See Guild Option                                                                                                                   |
-| `guild_option+0x00`                  | Local Market Price                     | local_market_price                        | See Local Market Price                                                                                                             |
-| `local_market_price+0x00`            | Item Market                            | item_market                               | See Item Market                                                                                                                    |
-| `local_market_price+0x53`            | Balance Lists                          | balance_lists                             | See Balance Lists                                                                                                                  |
-| `balance_lists+0x00`                 | Rate Options                           | rate_options                              | See Rate Options                                                                                                                   |
-| `balance_lists+0x90`                 | Localizing Option                      | localizing_option                         | See Localizing Option                                                                                                              |
-| `localizing_option+0x00`             | Service Options                        | service_options                           | See Service Options                                                                                                                |
-| `service_options+0x00`               | Class Options                          | class_options                             | See Class Options                                                                                                                  |
-| `class_options+0x00`                 | bytes[36420]                           | unknown_class_options_00                  | See Open Questions                                                                                                                 |
-| `class_options+0x8E44`               | u32                                    | fairy_lantern_count                       | Number of `fairy_lanterns`, `20` on client 3482                                                                                    |
-| `class_options+0x8E48`               | Fairy Lantern[fairy_lantern_count]     | fairy_lanterns                            | See Fairy Lantern                                                                                                                  |
-| `fairy_lanterns+0x00`                | bytes[578]                             | unknown_fairy_lanterns_00                 | See Open Questions                                                                                                                 |
-| `fairy_lanterns+0x242`               | Arena                                  | arena                                     | The arena values, at `0x1CD3D` on client 3482                                                                                      |
-| `arena+0x00`                         | bytes[318]                             | unknown_arena_00                          | See Open Questions                                                                                                                 |
-| `arena+0x13E`                        | u32                                    | character_group_count                     | Number of `character_groups`, `212` on client 3482                                                                                 |
-| `arena+0x142`                        | Character Group[character_group_count] | character_groups                          | See Character Group                                                                                                                |
-| `character_groups+0x00`              | bytes[634]                             | unknown_character_groups_00               | See Open Questions                                                                                                                 |
-| `character_groups+0x27A`             | u32                                    | unknown_character_groups_27a              | Number of `unknown_character_groups_27e`, `29` on client 3482                                                                      |
-| `character_groups+0x27E`             | u16[unknown_character_groups_27a]      | unknown_character_groups_27e              | `433`, `436`, `437`, `949`, `1077` and on, in ascending order, on client 3482. Record End of Layout 17 holds the same kind of list |
-| `unknown_character_groups_27e+0x00`  | bytes[266]                             | unknown_character_groups_27e_00           | The rest of the record up to the string table                                                                                      |
-| `unknown_character_groups_27e+0x10A` | String Table                           | string_table                              | See String Table                                                                                                                   |
-| `EOF-0x08`                           | u32                                    | table_start                               | Offset of the string table                                                                                                         |
-| `EOF-0x04`                           | u32                                    | zero                                      | Always `0`                                                                                                                         |
+| Offset                    | Type                   | Field                                     | Notes                                                   |
+| ------------------------- | ---------------------- | ----------------------------------------- | ------------------------------------------------------- |
+| `+0x00`                   | char[4]                | magic                                     | ASCII `PABR`                                            |
+| `+0x04`                   | bytes[36]              | unknown_04                                | All `0` on client 3482. See Open Questions              |
+| `+0x28`                   | i64                    | inn_rental_time                           | `216000` on client 3482: the sheet's `3600` times 60    |
+| `+0x30`                   | i16                    | inn_room_service_time                     | `1` on client 3482                                      |
+| `+0x32`                   | bytes[10]              | unknown_32                                | All `0` on client 3482. See Open Questions              |
+| `+0x3C`                   | u32                    | summon_monster_count_limit                | `10` on client 3482                                     |
+| `+0x40`                   | f32                    | max_decreasable_hp_by_damage_rate_module  | `2000` on client 3482                                   |
+| `+0x44`                   | i32                    | max_decreasable_mp_by_damage_rate_module  | `1500` on client 3482                                   |
+| `+0x48`                   | i32                    | monster_power_in_night                    | `0` on client 3482                                      |
+| `+0x4C`                   | i32                    | monster_experience_in_night               | `1500000` on client 3482                                |
+| `+0x50`                   | i32                    | monster_drop_rate_in_night                | `100000` on client 3482                                 |
+| `+0x54`                   | u8                     | use_channel_instance                      | `0` on client 3482                                      |
+| `+0x55`                   | u64                    | saving_buff_time                          | `10000` on client 3482                                  |
+| `+0x5D`                   | u64                    | saving_cool_time                          | `60000` on client 3482                                  |
+| `+0x65`                   | i64                    | trade_summary_interval                    | `0` on client 3482                                      |
+| `+0x6D`                   | i32                    | collect_spawn_percent_in_server_beginning | `0` on client 3482                                      |
+| `+0x71`                   | i64                    | collect_awake_delay                       | `0` on client 3482                                      |
+| `+0x79`                   | i32                    | collect_spawn_percent_for_delay           | `0` on client 3482                                      |
+| `+0x7D`                   | u8                     | authentic_password_limit                  | `3` on client 3482                                      |
+| `+0x7E`                   | u8                     | password_length_min                       | `6` on client 3482                                      |
+| `+0x7F`                   | u8                     | password_length_max                       | `12` on client 3482                                     |
+| `+0x80`                   | u32                    | revival_product_no                        | `5017` on client 3482                                   |
+| `+0x84`                   | u64                    | rescue_cool_time                          | `1800000` on client 3482                                |
+| `+0x8C`                   | u32                    | final_level_up_condition_ref              | Index into `strings`, string `0` (`"0"`) on client 3482 |
+| `+0x90`                   | u64                    | mail_remain_time                          | `864000` on client 3482                                 |
+| `+0x98`                   | u64                    | unknown_98                                | `259200` on client 3482. See Open Questions             |
+| `+0xA0`                   | i64                    | reset_awakening_need_exp                  | `31000000` on client 3482                               |
+| `+0xA8`                   | u8                     | expired_tent_check_day                    | `28` on client 3482, `14` on client 3283                |
+| `+0xA9`                   | i32                    | random_pv_rate                            | `0` on client 3482                                      |
+| `+0xAD`                   | i32                    | pvp_pv_rate                               | `0` on client 3482                                      |
+| `+0xB1`                   | i32                    | pvp_dv_rate_for_test_server               | `0` on client 3482                                      |
+| `+0xB5`                   | i32                    | pvp_class_balance_rate                    | `0` on client 3482                                      |
+| `+0xB9`                   | i32                    | random_add_damage_rate                    | `0` on client 3482                                      |
+| `+0xBD`                   | i32                    | attack_to_servant_rate                    | `100000` on client 3482                                 |
+| `+0xC1`                   | u32                    | re_awakening_item_key                     | Item key, `44195` (Memory Fragment) on client 3482      |
+| `+0xC5`                   | f32[2000]              | reboot_bonus_dd_from_stat                 | By AP, `0` to `347` on client 3482                      |
+| `+0x2005`                 | f32[2000]              | reboot_bonus_mon_dd_from_stat             | By AP against monsters, `0` to `2328` on client 3482    |
+| `+0x3F45`                 | f32[2000]              | reboot_bonus_pv_from_stat                 | By DP, `0` to `154` on client 3482                      |
+| `+0x5E85`                 | f32[2000]              | unknown_5e85                              | All `0` on client 3482. See Open Questions              |
+| `+0x7DC5`                 | f32[2000]              | unknown_7dc5                              | All `0` on client 3482. See Open Questions              |
+| `+0x9D05`                 | i32[2000]              | reboot_bonus_damage_resistance            | By DP, in millionths, `0` to `300000` on client 3482    |
+| `+0xBC45`                 | Unknown Lists          | unknown_lists                             | See Unknown Lists                                       |
+| `unknown_lists+0x00`      | Servant Option         | servant_option                            | See Servant Option                                      |
+| `servant_option+0x00`     | Movement Verify Option | movement_verify_option                    | See Movement Verify Option                              |
+| `servant_option+0x72`     | Etc Option             | etc_option                                | See Etc Option                                          |
+| `etc_option+0x00`         | Translate Stat         | translate_stat                            | See Translate Stat                                      |
+| `etc_option+0xAF0`        | Guild Option           | guild_option                              | See Guild Option                                        |
+| `guild_option+0x00`       | Local Market Price     | local_market_price                        | See Local Market Price                                  |
+| `local_market_price+0x00` | Item Market            | item_market                               | See Item Market                                         |
+| `local_market_price+0x53` | Balance Lists          | balance_lists                             | See Balance Lists                                       |
+| `balance_lists+0x00`      | Rate Options           | rate_options                              | See Rate Options                                        |
+| `balance_lists+0x90`      | Localizing Option      | localizing_option                         | See Localizing Option                                   |
+| `localizing_option+0x00`  | Service Options        | service_options                           | See Service Options                                     |
+| `service_options+0x00`    | Class Options          | class_options                             | See Class Options                                       |
+| `class_options+0x00`      | Penalty Lists          | penalty_lists                             | See Penalty Lists                                       |
+| `penalty_lists+0x00`      | Guild Duel             | guild_duel                                | See Guild Duel                                          |
+| `guild_duel+0x00`         | Special Character      | special_character                         | See Special Character                                   |
+| `special_character+0x00`  | Drop Buffs             | drop_buffs                                | See Drop Buffs                                          |
+| `drop_buffs+0x00`         | Siege Options          | siege_options                             | See Siege Options                                       |
+| `siege_options+0x00`      | Arena                  | arena                                     | See Arena                                               |
+| `arena+0x00`              | Horse Race             | horse_race                                | See Horse Race                                          |
+| `horse_race+0x00`         | Character Groups       | character_groups                          | See Character Groups                                    |
+| `character_groups+0x00`   | Guide Quests           | guide_quests                              | See Guide Quests                                        |
+| `guide_quests+0x00`       | Item Lists             | item_lists                                | See Item Lists                                          |
+| `item_lists+0x00`         | Record End             | record_end                                | See Record End                                          |
+| `record_end+0x00`         | String Table           | string_table                              | See String Table                                        |
+| `EOF-0x08`                | u32                    | table_start                               | Offset of the string table                              |
+| `EOF-0x04`                | u32                    | zero                                      | Always `0`                                              |
+
+### Record End (variable: 251 bytes + entries)
+
+Columns that came after client 1784, most of them from `EtcOption`. See Field Names and Open Questions.
+
+| Offset                           | Type                                 | Field                           | Notes                                                                                                                                                                                      |
+| -------------------------------- | ------------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `+0x00`                          | i64[2]                               | agris_field_max_times           | `3900000, 1000` on client 3482: the sheet's two values times 1000                                                                                                                          |
+| `+0x10`                          | u16[2]                               | marny_wave_condition            | A quest group and a quest, `7548, 2` on client 3482                                                                                                                                        |
+| `+0x14`                          | u32                                  | exception_way_region_keys_count | Number of `exception_way_region_keys`, `29` on client 3482                                                                                                                                 |
+| `+0x18`                          | u16[exception_way_region_keys_count] | exception_way_region_keys       | Sheet `ExceptionWay`, region keys in ascending order, `433` to `1103` on client 3482                                                                                                       |
+| `exception_way_region_keys+0x00` | i16                                  | hadum_field_enter_action_delay  | `10` on client 3482                                                                                                                                                                        |
+| `exception_way_region_keys+0x02` | u32                                  | exchange_light_stone_item_key   | Item key, `766042` (Purified Lightstone) on client 3482, what the lightstone exchange gives                                                                                          |
+| `exception_way_region_keys+0x06` | u32[4][2]                            | purify_light_stone_item_keys    | Item keys: an Imperfect Lightstone and the one it is purified to, for Fire, Earth, Wind and Flora, `(766104, 766001), (766105, 766011), (766106, 766021), (766107, 766031)` on client 3482 |
+| `exception_way_region_keys+0x26` | i64                                  | unknown_3a                      | `3000` on client 3482. See Open Questions                                                                                                                                                  |
+| `exception_way_region_keys+0x2E` | i64                                  | unknown_42                      | `8000` on client 3482. See Open Questions                                                                                                                                                  |
+| `exception_way_region_keys+0x36` | u8[3]                                | unknown_4a                      | `15, 175, 0` on client 3482. See Open Questions                                                                                                                                            |
+| `exception_way_region_keys+0x39` | u16[11]                              | unknown_4d                      | `1, 999, 999, 999, 999, 999, 1, 999, 1, 3, 999` on client 3482. See Open Questions                                                                                                         |
+| `exception_way_region_keys+0x4F` | u8                                   | unknown_63                      | `22` on client 3482. See Open Questions                                                                                                                                                    |
+| `exception_way_region_keys+0x50` | i32                                  | unknown_64                      | `200000` on client 3482. See Open Questions                                                                                                                                                |
+| `exception_way_region_keys+0x54` | u32                                  | unknown_68                      | Number of `unknown_6c`, `1` on client 3482                                                                                                                                                 |
+| `exception_way_region_keys+0x58` | u16[unknown_68][2]                   | unknown_6c                      | `(181, 182)` on client 3482. See Open Questions                                                                                                                                            |
+| `unknown_6c+0x00`                | i32[7]                               | unknown_6c_00                   | `11548, 170000, 410000, 1000000, 200, 482, 1176` on client 3482. See Open Questions                                                                                                        |
+| `unknown_6c+0x1C`                | u32                                  | unknown_6c_1c                   | Item key, `820905` (Dehkia's Light) on client 3482                                                                                                                                         |
+| `unknown_6c+0x20`                | i64[3]                               | unknown_6c_20                   | `60, 5000, 5000` on client 3482. See Open Questions                                                                                                                                        |
+| `unknown_6c+0x38`                | i32                                  | unknown_6c_38                   | `5` on client 3482. See Open Questions                                                                                                                                                     |
+| `unknown_6c+0x3C`                | i64                                  | unknown_6c_3c                   | `2000000000` on client 3482. See Open Questions                                                                                                                                            |
+| `unknown_6c+0x44`                | u32                                  | unknown_6c_44                   | Number of `unknown_6c_48`, `1` on client 3482                                                                                                                                              |
+| `unknown_6c+0x48`                | Tool Item[unknown_6c_44]             | unknown_6c_48                   | See Tool Item, `(40, 16141)` on client 3482                                                                                                                                                |
+| `unknown_6c_48+0x00`             | u32                                  | unknown_6c_48_00                | Number of `unknown_6c_48_04`, `6` on client 3482                                                                                                                                           |
+| `unknown_6c_48+0x04`             | Tool Item[unknown_6c_48_00]          | unknown_6c_48_04                | See Tool Item, `(0, 16133), (1, 16134), (2, 16135), (3, 16136), (4, 16137), (5, 16138)` on client 3482                                                                                     |
+| `unknown_6c_48_04+0x00`          | u32                                  | unknown_6c_48_04_00             | `56284` on client 3482. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x04`          | u16                                  | unknown_6c_48_04_04             | `44775` on client 3482. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x06`          | i32[2]                               | unknown_6c_48_04_06             | `1000000, 900000` on client 3482. See Open Questions                                                                                                                                       |
+| `unknown_6c_48_04+0x0E`          | u8                                   | unknown_6c_48_04_0e             | `0` on client 3482. See Open Questions                                                                                                                                                     |
+| `unknown_6c_48_04+0x0F`          | i32[2]                               | unknown_6c_48_04_0f             | `30, 30` on client 3482. See Open Questions                                                                                                                                                |
+| `unknown_6c_48_04+0x17`          | i64[2]                               | unknown_6c_48_04_17             | `5000000, 1200` on client 3482. See Open Questions                                                                                                                                         |
+| `unknown_6c_48_04+0x27`          | f32                                  | unknown_6c_48_04_27             | `0.085` on client 3482. See Open Questions                                                                                                                                                 |
+| `unknown_6c_48_04+0x2B`          | i32                                  | unknown_6c_48_04_2b             | `200000` on client 3482. See Open Questions                                                                                                                                                |
+| `unknown_6c_48_04+0x2F`          | i32                                  | unknown_6c_48_04_37             | `20` on client 3482. See Open Questions                                                                                                                                                    |
+| `unknown_6c_48_04+0x33`          | f32[3]                               | unknown_6c_48_04_3b             | `3400, 3200, -800` on client 3482. See Open Questions                                                                                                                                      |
 
 ## Layout 22
 
@@ -1706,7 +2197,12 @@ the `MovementVerifyOption` run is one byte run here.
 | `+0xB9`                  | i32                    | random_add_damage_rate                    | `0` on client 3454                                                    |
 | `+0xBD`                  | i32                    | attack_to_servant_rate                    | `100000` on client 3454                                               |
 | `+0xC1`                  | u32                    | re_awakening_item_key                     | Item key, `44195` on client 3454                                      |
-| `+0xC5`                  | bytes[48000]           | unknown_c5                                | As in Layout 25                                                       |
+| `+0xC5`                  | f32[2000]              | reboot_bonus_dd_from_stat                 | By AP, `0` to `347` on client 3454                                    |
+| `+0x2005`                | f32[2000]              | reboot_bonus_mon_dd_from_stat             | By AP against monsters, `0` to `2328` on client 3454                  |
+| `+0x3F45`                | f32[2000]              | reboot_bonus_pv_from_stat                 | By DP, `0` to `154` on client 3454                                    |
+| `+0x5E85`                | f32[2000]              | unknown_5e85                              | All `0` on client 3454. See Open Questions                            |
+| `+0x7DC5`                | f32[2000]              | unknown_7dc5                              | All `0` on client 3454. See Open Questions                            |
+| `+0x9D05`                | i32[2000]              | reboot_bonus_damage_resistance            | By DP, in millionths, `0` to `300000` on client 3454                  |
 | `+0xBC45`                | Servant Option         | servant_option                            | See Servant Option                                                    |
 | `servant_option+0x00`    | Movement Verify Option | movement_verify_option                    | See Movement Verify Option                                            |
 | `servant_option+0x72`    | bytes[73814]           | unknown_servant_option_72                 | The rest of the record up to the string table, see Runs Past the Head |
@@ -1717,7 +2213,8 @@ the `MovementVerifyOption` run is one byte run here.
 ## Layout 21
 
 The Layout 22 head with `percent_damage_pv_rate` after
-`summon_monster_count_limit`, and 104,000 bytes in `unknown_c5`.
+`summon_monster_count_limit`, and the stat bonus sheets of the older clients in
+front of the six arrays that replace them.
 
 ### File Layout
 
@@ -1759,13 +2256,36 @@ The Layout 22 head with `percent_damage_pv_rate` after
 | `+0xBD`                  | i32                    | random_add_damage_rate                    | `0` on client 3002                                                    |
 | `+0xC1`                  | i32                    | attack_to_servant_rate                    | `100000` on client 3002                                               |
 | `+0xC5`                  | u32                    | re_awakening_item_key                     | Item key, `44195` on client 3002                                      |
-| `+0xC9`                  | bytes[104000]          | unknown_c5                                | 26,000 4-byte values, see Notes                                       |
+| `+0xC9`                  | Stat Bonuses           | stat_bonuses                              | See Stat Bonuses                                                      |
+| `+0xDB89`                | f32[2000]              | reboot_bonus_dd_from_stat                 | By AP, `0` to `260` on client 3002                                    |
+| `+0xFAC9`                | f32[2000]              | reboot_bonus_mon_dd_from_stat             | By AP against monsters, `0` to `1520` on client 3002                  |
+| `+0x11A09`               | f32[2000]              | reboot_bonus_pv_from_stat                 | By DP, `0` to `130` on client 3002                                    |
+| `+0x13949`               | f32[2000]              | unknown_5e85                              | All `0` on client 3002. See Open Questions                            |
+| `+0x15889`               | f32[2000]              | unknown_7dc5                              | All `0` on client 3002. See Open Questions                            |
+| `+0x177C9`               | i32[2000]              | reboot_bonus_damage_resistance            | By DP, in millionths, `0` to `300000` on client 3002                  |
 | `+0x19709`               | Servant Option         | servant_option                            | See Servant Option                                                    |
 | `servant_option+0x00`    | Movement Verify Option | movement_verify_option                    | See Movement Verify Option                                            |
 | `servant_option+0x72`    | bytes[105233]          | unknown_servant_option_72                 | The rest of the record up to the string table, see Runs Past the Head |
 | `servant_option+0x19B83` | String Table           | string_table                              | See String Table                                                      |
 | `EOF-0x08`               | u32                    | table_start                               | Offset of the string table                                            |
 | `EOF-0x04`               | u32                    | zero                                      | Always `0`                                                            |
+
+### Stat Bonuses (56000 bytes)
+
+The stat bonus sheets. The array index is the stat's value.
+
+| Offset    | Type      | Field                       | Notes                                                  |
+| --------- | --------- | --------------------------- | ------------------------------------------------------ |
+| `+0x00`   | f32[500]  | dd_bonus_damage             | Sheet `DDBonus`, `0` to `245` on client 2736           |
+| `+0x7D0`  | i32[500]  | dd_bonus_defence            | Sheet `DDBonus`, `0` to `300000` on client 2736        |
+| `+0xFA0`  | f32[500]  | monster_dd_bonus_damage     | Sheet `MonsterDDBonus`, `0` to `200` on client 2736    |
+| `+0x1770` | i32[500]  | monster_dd_bonus_defence    | Sheet `MonsterDDBonus`, `0` to `200000` on client 2736 |
+| `+0x1F40` | f32[2000] | dd_bonus_from_stat_at_field | Sheet `BattleStatBonus`. All `0` on client 2736        |
+| `+0x3E80` | f32[2000] | pv_bonus_from_stat_at_field | Sheet `BattleStatBonus`, `0` to `120` on client 2736   |
+| `+0x5DC0` | f32[2000] | dv_bonus_from_stat_at_field | Sheet `BattleStatBonus`. All `0` on client 2736        |
+| `+0x7D00` | f32[2000] | dd_bonus_from_stat_at_siege | Sheet `BattleStatBonus`. All `0` on client 2736        |
+| `+0x9C40` | f32[2000] | pv_bonus_from_stat_at_siege | Sheet `BattleStatBonus`, `0` to `120` on client 2736   |
+| `+0xBB80` | f32[2000] | dv_bonus_from_stat_at_siege | Sheet `BattleStatBonus`. All `0` on client 2736        |
 
 ## Layout 20
 
@@ -1828,23 +2348,6 @@ The Layout 18 head with `unknown_98` after `mail_remain_time` and without
 | `servant_option+0x3FE57`     | String Table                   | string_table                              | See String Table                                                      |
 | `EOF-0x08`                   | u32                            | table_start                               | Offset of the string table                                            |
 | `EOF-0x04`                   | u32                            | zero                                      | Always `0`                                                            |
-
-### Stat Bonuses (56000 bytes)
-
-The stat bonus sheets. The array index is the stat's value.
-
-| Offset    | Type      | Field                       | Notes                                                  |
-| --------- | --------- | --------------------------- | ------------------------------------------------------ |
-| `+0x00`   | f32[500]  | dd_bonus_damage             | Sheet `DDBonus`, `0` to `245` on client 2736           |
-| `+0x7D0`  | i32[500]  | dd_bonus_defence            | Sheet `DDBonus`, `0` to `300000` on client 2736        |
-| `+0xFA0`  | f32[500]  | monster_dd_bonus_damage     | Sheet `MonsterDDBonus`, `0` to `200` on client 2736    |
-| `+0x1770` | i32[500]  | monster_dd_bonus_defence    | Sheet `MonsterDDBonus`, `0` to `200000` on client 2736 |
-| `+0x1F40` | f32[2000] | dd_bonus_from_stat_at_field | Sheet `BattleStatBonus`. All `0` on client 2736        |
-| `+0x3E80` | f32[2000] | pv_bonus_from_stat_at_field | Sheet `BattleStatBonus`, `0` to `120` on client 2736   |
-| `+0x5DC0` | f32[2000] | dv_bonus_from_stat_at_field | Sheet `BattleStatBonus`. All `0` on client 2736        |
-| `+0x7D00` | f32[2000] | dd_bonus_from_stat_at_siege | Sheet `BattleStatBonus`. All `0` on client 2736        |
-| `+0x9C40` | f32[2000] | pv_bonus_from_stat_at_siege | Sheet `BattleStatBonus`, `0` to `120` on client 2736   |
-| `+0xBB80` | f32[2000] | dv_bonus_from_stat_at_siege | Sheet `BattleStatBonus`. All `0` on client 2736        |
 
 ### Servant Option (variable: 354 bytes + revive costs)
 
@@ -1982,7 +2485,7 @@ The Layout 20 head with `siege_bonus_damage_rate` still between
 
 ## Layout 18
 
-The newest layout that is read to its last byte, from client 1980. The head has
+The newest layout before client 3464 that is read to its last byte, from client 1980. The head has
 no `unknown_98`, and every run after it has a table of its own. Layouts 1 to 17
 differ from it by a few fields each. Client 1980 is the one test client with
 `unknown_after_cash_item_weight_keys`.
@@ -2668,11 +3171,10 @@ The last `LocalizingOption` columns.
 | `main_and_arousal_rates+0x04` | f32                              | otp_add_defense                     | `2` on client 1784                                                    |
 | `main_and_arousal_rates+0x08` | u32                              | cash_item_weight_keys_count         | Number of `cash_item_weight_keys`, `6` on client 1784                 |
 | `main_and_arousal_rates+0x0C` | u32[cash_item_weight_keys_count] | cash_item_weight_keys               | Item keys, `17553, 17554, 17597, 17670, 17324, 450108` on client 1784 |
-| `cash_item_weight_keys+0x00`  | u8                               | unknown_cash_item_weight_keys_00    | `2` on client 1980                                                    |
-| `cash_item_weight_keys+0x01`  | i32                              | unknown_cash_item_weight_keys_01    | `3000000` on client 1980                                              |
-| `cash_item_weight_keys+0x05`  | i32                              | unknown_cash_item_weight_keys_05    | `1000000` on client 1980                                              |
-| `cash_item_weight_keys+0x09`  | i32                              | unknown_cash_item_weight_keys_09    | `30` on client 1980                                                   |
-| `cash_item_weight_keys+0x0D`  | i32                              | unknown_cash_item_weight_keys_0d    | `10` on client 1980                                                   |
+| `cash_item_weight_keys+0x00`  | u8                               | arena_season                        | `2` on client 1980                                                    |
+| `cash_item_weight_keys+0x01`  | i32[2]                           | item_probability_max_groups         | `3000000, 1000000` on client 1980                                     |
+| `cash_item_weight_keys+0x09`  | i32                              | artifact_inventory_count            | `30` on client 1980                                                   |
+| `cash_item_weight_keys+0x0D`  | i32                              | artifact_set_count                  | `10` on client 1980                                                   |
 | `cash_item_weight_keys+0x11`  | u32                              | unknown_after_cash_item_weight_keys | `230` on client 1980                                                  |
 | `cash_item_weight_keys+0x15`  | u32                              | possible_class_ref                  | Index into `strings`, `1575` on client 1784                           |
 | `cash_item_weight_keys+0x19`  | u32                              | customize_only_class_ref            | Index into `strings`, `1576` on client 1784                           |
@@ -2724,18 +3226,6 @@ A row of the sheet `MonsterBalance`.
 | `+0x00` | u16    | character_key | Character key                      |
 | `+0x02` | i32[8] | vary_percents | The eight `Vary...Percent` columns |
 
-### Auto Level Up (24 bytes)
-
-A row of the sheet `AutoLevelUp`.
-
-| Offset  | Type     | Field           | Notes                                                 |
-| ------- | -------- | --------------- | ----------------------------------------------------- |
-| `+0x00` | i32      | level           |                                                       |
-| `+0x04` | bytes[4] | padding_04      | Alignment before an i64, holds whatever was in memory |
-| `+0x08` | i64      | increase_rate   |                                                       |
-| `+0x10` | i32      | max_exp_percent |                                                       |
-| `+0x14` | bytes[4] | padding_14      | Alignment of the row, holds whatever was in memory    |
-
 ### Guild Duel (variable: 65 bytes + entries)
 
 The sheet `GuildDuel` and the tables after it.
@@ -2763,16 +3253,6 @@ The sheet `GuildDuel` and the tables after it.
 | `life_point_rewards+0x00`         | u64                                                  | etc_point_rewards_count                                 | Number of `etc_point_rewards`, `30` on client 1784           |
 | `life_point_rewards+0x08`         | Point Reward[etc_point_rewards_count]                | etc_point_rewards                                       | Sheet `FamilyPointReward`. See Point Reward                  |
 
-### Main Channel Spawn (10 bytes)
-
-A row of the sheet `MainChannelSpawnOption`.
-
-| Offset  | Type | Field           | Notes         |
-| ------- | ---- | --------------- | ------------- |
-| `+0x00` | u16  | character_key   | Character key |
-| `+0x02` | i32  | spawn_min_count |               |
-| `+0x06` | i32  | spawn_max_count |               |
-
 ### Extraction (9 bytes)
 
 A row of the sheet `Extraction`.
@@ -2782,37 +3262,27 @@ A row of the sheet `Extraction`.
 | `+0x00` | u8   | equip_type |                             |
 | `+0x01` | i64  | unknown_01 | `13` to `34` on client 1784 |
 
-### Point Reward (16 bytes)
-
-A row of the sheet `FamilyPointReward`.
-
-| Offset  | Type     | Field      | Notes                                                 |
-| ------- | -------- | ---------- | ----------------------------------------------------- |
-| `+0x00` | i32      | point      |                                                       |
-| `+0x04` | bytes[4] | padding_04 | Alignment before an i64, holds whatever was in memory |
-| `+0x08` | i64      | reward     |                                                       |
-
 ### Special Character (variable: 51 bytes + entries)
 
 `EtcOption` columns, then the fairy and knowledge tables.
 
-| Offset                      | Type                                        | Field                            | Notes                                                                                                |
-| --------------------------- | ------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `+0x00`                     | i64                                         | unknown_00                       | `1000000000` on client 1980                                                                          |
-| `+0x08`                     | i32                                         | special_character_level          | `60` on client 1784                                                                                  |
-| `+0x0C`                     | i16                                         | special_character_skill_point    | `4000` on client 1784                                                                                |
-| `+0x0E`                     | i64                                         | special_character_support_silver | `100000` on client 1784                                                                              |
-| `+0x16`                     | i32                                         | limit_fusion_skill_level         | `56` on client 1784                                                                                  |
-| `+0x1A`                     | u8                                          | notify_packet_optimize           | `0` on client 1784                                                                                   |
-| `+0x1B`                     | u64                                         | auto_skill_point_ups_count       | Number of `auto_skill_point_ups`, `2001` on client 1784                                              |
-| `+0x23`                     | i64[auto_skill_point_ups_count][2]          | auto_skill_point_ups             | Pairs of `Index` and `IncreaseSkillEXP`, `(0, 0)` first on client 1784                               |
-| `auto_skill_point_ups+0x00` | i32                                         | check_member_count               | `3` on client 1784                                                                                   |
-| `auto_skill_point_ups+0x04` | u32                                         | fairy_debuff_items_count         | Number of `fairy_debuff_items`, `2` on client 1784                                                   |
-| `auto_skill_point_ups+0x08` | Fairy Debuff Item[fairy_debuff_items_count] | fairy_debuff_items               | Sheet `Fairy_UseItem_ByDebuff_Table`. See Fairy Debuff Item                                          |
-| `fairy_debuff_items+0x00`   | u32                                         | fairy_lanterns_count             | Number of `fairy_lanterns`, `20` on client 1784                                                      |
-| `fairy_debuff_items+0x04`   | Fairy Lantern[fairy_lanterns_count]         | fairy_lanterns                   | Sheet `Fairy_Lantern_Table`. See Fairy Lantern                                                       |
-| `fairy_lanterns+0x00`       | u32                                         | knowledge_point_buffs_count      | Number of `knowledge_point_buffs`, `10` on client 1784                                               |
-| `fairy_lanterns+0x04`       | i32[knowledge_point_buffs_count][3]         | knowledge_point_buffs            | `KnowledgePoint`, `BattleExpPercent` and `DropItemPercent`, `(8000, 0, 200000)` first on client 1784 |
+| Offset                      | Type                                            | Field                            | Notes                                                                                                |
+| --------------------------- | ----------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `+0x00`                     | i64                                             | max_family_point_reward_money    | `1000000000` on client 1980                                                                          |
+| `+0x08`                     | i32                                             | special_character_level          | `60` on client 1784                                                                                  |
+| `+0x0C`                     | i16                                             | special_character_skill_point    | `4000` on client 1784                                                                                |
+| `+0x0E`                     | i64                                             | special_character_support_silver | `100000` on client 1784                                                                              |
+| `+0x16`                     | i32                                             | limit_fusion_skill_level         | `56` on client 1784                                                                                  |
+| `+0x1A`                     | u8                                              | notify_packet_optimize           | `0` on client 1784                                                                                   |
+| `+0x1B`                     | u64                                             | auto_skill_point_ups_count       | Number of `auto_skill_point_ups`, `2001` on client 1784                                              |
+| `+0x23`                     | Auto Skill Point Up[auto_skill_point_ups_count] | auto_skill_point_ups             | Sheet `AutoSkillPointUp`. See Auto Skill Point Up                                                    |
+| `auto_skill_point_ups+0x00` | i32                                             | check_member_count               | `3` on client 1784                                                                                   |
+| `auto_skill_point_ups+0x04` | u32                                             | fairy_debuff_items_count         | Number of `fairy_debuff_items`, `2` on client 1784                                                   |
+| `auto_skill_point_ups+0x08` | Fairy Debuff Item[fairy_debuff_items_count]     | fairy_debuff_items               | Sheet `Fairy_UseItem_ByDebuff_Table`. See Fairy Debuff Item                                          |
+| `fairy_debuff_items+0x00`   | u32                                             | fairy_lanterns_count             | Number of `fairy_lanterns`, `20` on client 1784                                                      |
+| `fairy_debuff_items+0x04`   | Fairy Lantern[fairy_lanterns_count]             | fairy_lanterns                   | Sheet `Fairy_Lantern_Table`. See Fairy Lantern                                                       |
+| `fairy_lanterns+0x00`       | u32                                             | knowledge_point_buffs_count      | Number of `knowledge_point_buffs`, `10` on client 1784                                               |
+| `fairy_lanterns+0x04`       | i32[knowledge_point_buffs_count][3]             | knowledge_point_buffs            | `KnowledgePoint`, `BattleExpPercent` and `DropItemPercent`, `(8000, 0, 200000)` first on client 1784 |
 
 ### Fairy Debuff Item (6 bytes)
 
@@ -2834,13 +3304,6 @@ A list no loader names, then the sheets `DropBuffByOccupySiege` and `SupportPoin
 | `unknown_04+0x00` | u32[10]                     | occupy_siege_item_drop_buffs | Sheet `DropBuffByOccupySiege`, `0, 0, 500000, 500000, 500000, 0, 500000, 500000, 0, 0` on client 1980 |
 | `unknown_04+0x28` | u32[10]                     | occupy_siege_etc_drop_buffs  | Sheet `DropBuffByOccupySiege`. All `0` on client 1980                                                 |
 | `unknown_04+0x50` | f32[10]                     | support_point_bonus_stats    | Sheet `SupportPointBonusStat`, `0, 1, 2, 3, 5, 5, 5, 5, 5, 5` on client 1784                          |
-
-### Guild Incentive (12 bytes)
-
-| Offset  | Type | Field      | Notes |
-| ------- | ---- | ---------- | ----- |
-| `+0x00` | i64  | unknown_00 |       |
-| `+0x08` | i32  | unknown_08 |       |
 
 ### Siege Options (variable: 154 bytes + entries)
 
@@ -2880,59 +3343,6 @@ Columns of `SiegeOption`, `GuildOption`, `LocalizingOption` and `EtcOption`.
 | `siege_keep_counts+0x72` | i32                          | delivery_seal_shell_rate                      | Sheet `DeliverySealRate`, `50000` on client 1784              |
 | `siege_keep_counts+0x76` | u32                          | tp_item_key                                   | Sheet `EtcOption`, Item key, `16001` on client 1784           |
 
-### Incentive Tax (12 bytes)
-
-The two values of `GuildIncentiveTaxLow` or `GuildIncentiveTaxHigh`.
-
-| Offset  | Type | Field      | Notes                                       |
-| ------- | ---- | ---------- | ------------------------------------------- |
-| `+0x00` | i64  | unknown_00 | `500000000` and `1000000000` on client 1784 |
-| `+0x08` | i32  | unknown_08 | `500000` and `700000` on client 1784        |
-
-### Horse Race (variable: 102 bytes + entries)
-
-`EtcOption` columns, then the sheets `HorseRace_Setting` and `HorseRace_Reward`.
-
-| Offset                      | Type                                        | Field                          | Notes                                                                                                                         |
-| --------------------------- | ------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `+0x00`                     | u8                                          | shelter_count                  | Sheet `EtcOption`, `5` on client 1784                                                                                         |
-| `+0x01`                     | u8                                          | shelter_max_count              | Sheet `EtcOption`, `10` on client 1784                                                                                        |
-| `+0x02`                     | i64                                         | item_drop_increase_point_limit | Sheet `EtcOption`, `36000` on client 1784                                                                                     |
-| `+0x0A`                     | i64                                         | item_drop_increase_cool_time   | Sheet `EtcOption`, `300` on client 1784                                                                                       |
-| `+0x12`                     | i64                                         | item_drop_increase_warning     | Sheet `EtcOption`, `60` on client 1784                                                                                        |
-| `+0x1A`                     | u32                                         | auto_life_level_up_count       | Number of `AutoLifeLevelUp` rows, a life level and rates by life type, `0` on client 1784, so the row layout is not confirmed |
-| `+0x1E`                     | u32                                         | horse_speed_by_ranks_count     | Number of `horse_speed_by_ranks`, `10` on client 1784                                                                         |
-| `+0x22`                     | f32[horse_speed_by_ranks_count]             | horse_speed_by_ranks           | `0, 135, 225, 315` and on to `855` on client 1784                                                                             |
-| `horse_speed_by_ranks+0x00` | i64                                         | horse_race_end_time            | `600000` on client 1784                                                                                                       |
-| `horse_speed_by_ranks+0x08` | i64                                         | horse_race_wait_time           | `180000` on client 1784                                                                                                       |
-| `horse_speed_by_ranks+0x10` | i64                                         | horse_race_prepare_time        | `60000` on client 1784                                                                                                        |
-| `horse_speed_by_ranks+0x18` | i64                                         | horse_race_penalty_add_time    | `600000` on client 1784                                                                                                       |
-| `horse_speed_by_ranks+0x20` | i64                                         | horse_race_penalty_limit_time  | `3600000` on client 1784                                                                                                      |
-| `horse_speed_by_ranks+0x28` | u32                                         | horse_race_rewards_count       | Number of `horse_race_rewards`, `11` on client 1784                                                                           |
-| `horse_speed_by_ranks+0x2C` | Horse Race Reward[horse_race_rewards_count] | horse_race_rewards             | Sheet `HorseRace_Reward`. See Horse Race Reward                                                                               |
-| `horse_race_rewards+0x00`   | i64                                         | back_on_track_cool_time        | `5000` on client 1784                                                                                                         |
-| `horse_race_rewards+0x08`   | i64                                         | vehicle_back_transport_price   | Sheet `ServantOption`, `1000000` on client 1784                                                                               |
-| `horse_race_rewards+0x10`   | i64                                         | vehicle_back_transport_time    | Sheet `ServantOption`, `600` on client 1784                                                                                   |
-
-### Horse Race Reward (16 bytes)
-
-A row of the sheet `HorseRace_Reward`.
-
-| Offset  | Type | Field      | Notes    |
-| ------- | ---- | ---------- | -------- |
-| `+0x00` | i32  | rank       |          |
-| `+0x04` | u32  | item_key   | Item key |
-| `+0x08` | i64  | item_count |          |
-
-### Character Groups (variable: 4 bytes + entries)
-
-The sheet `CharacterGroup`, turned around: one entry per character with its groups.
-
-| Offset  | Type                                    | Field                  | Notes                                              |
-| ------- | --------------------------------------- | ---------------------- | -------------------------------------------------- |
-| `+0x00` | u32                                     | character_groups_count | Number of `character_groups`, `143` on client 1784 |
-| `+0x04` | Character Group[character_groups_count] | character_groups       | See Character Group                                |
-
 ### Guide Quests (variable: 24 bytes + entries)
 
 `EtcOption` columns, `InteractionTitleKey` and `EtcQuestOption`.
@@ -2948,16 +3358,6 @@ The sheet `CharacterGroup`, turned around: one entry per character with its grou
 | `interaction_title_keys+0x04` | u16[awaken_guide_quests_count][2]            | awaken_guide_quests            | Pairs of a quest group and a quest: `(368, 37), (369, 27)` on client 1784 |
 | `awaken_guide_quests+0x00`    | u16[2]                                       | winter_mountain_start_quest_no | Sheet `EtcQuestOption`, `7500, 1` on client 1784                          |
 | `awaken_guide_quests+0x04`    | u16[2]                                       | winter_mountain_end_quest_no   | Sheet `EtcQuestOption`, `7500, 120` on client 1784                        |
-
-### Title Key List (variable: 5 bytes + entries)
-
-A row of the sheet `InteractionTitleKey`.
-
-| Offset  | Type                 | Field           | Notes                  |
-| ------- | -------------------- | --------------- | ---------------------- |
-| `+0x00` | u8                   | title_type      |                        |
-| `+0x01` | u32                  | title_key_count | Number of `title_keys` |
-| `+0x05` | u32[title_key_count] | title_keys      |                        |
 
 ### Killer Hunt (84 bytes)
 
@@ -3006,16 +3406,15 @@ The last `EtcOption` and `BattleOption` columns.
 
 ### Record End (variable: 28 bytes + entries)
 
-Fields after the last named column, added patch by patch after client 1784. See Open Questions.
+Columns added patch by patch after client 1784. See Field Names.
 
-| Offset  | Type            | Field      | Notes                                       |
-| ------- | --------------- | ---------- | ------------------------------------------- |
-| `+0x00` | u32             | unknown_00 | `757562` on client 1980                     |
-| `+0x04` | u64             | unknown_04 | `3900000` on client 1980                    |
-| `+0x0C` | u64             | unknown_0c | `1000` on client 1980                       |
-| `+0x14` | u32             | unknown_14 | `138620` on client 1980                     |
-| `+0x18` | u32             | unknown_18 | Number of `unknown_1c`, `29` on client 1980 |
-| `+0x1C` | u16[unknown_18] | unknown_1c | `433` to `1103` on client 1980              |
+| Offset  | Type                                 | Field                           | Notes                                                                                |
+| ------- | ------------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------ |
+| `+0x00` | u32                                  | moon_stone_item_key             | Item key, `757562` on client 1980                                                    |
+| `+0x04` | i64[2]                               | agris_field_max_times           | `3900000, 1000` on client 1980                                                       |
+| `+0x14` | u16[2]                               | marny_wave_condition            | A quest group and a quest, `7548, 2` on client 1980                                  |
+| `+0x18` | u32                                  | exception_way_region_keys_count | Number of `exception_way_region_keys`, `29` on client 1980                           |
+| `+0x1C` | u16[exception_way_region_keys_count] | exception_way_region_keys       | Sheet `ExceptionWay`, region keys in ascending order, `433` to `1103` on client 1980 |
 
 ## Layout 17
 
@@ -3033,11 +3432,10 @@ The last `LocalizingOption` columns.
 | `main_and_arousal_rates+0x04` | f32                              | otp_add_defense                   | `2` on client 1784                                                    |
 | `main_and_arousal_rates+0x08` | u32                              | cash_item_weight_keys_count       | Number of `cash_item_weight_keys`, `6` on client 1784                 |
 | `main_and_arousal_rates+0x0C` | u32[cash_item_weight_keys_count] | cash_item_weight_keys             | Item keys, `17553, 17554, 17597, 17670, 17324, 450108` on client 1784 |
-| `cash_item_weight_keys+0x00`  | u8                               | unknown_cash_item_weight_keys_00  | `2` on client 1969                                                    |
-| `cash_item_weight_keys+0x01`  | i32                              | unknown_cash_item_weight_keys_01  | `3000000` on client 1969                                              |
-| `cash_item_weight_keys+0x05`  | i32                              | unknown_cash_item_weight_keys_05  | `1000000` on client 1969                                              |
-| `cash_item_weight_keys+0x09`  | i32                              | unknown_cash_item_weight_keys_09  | `30` on client 1969                                                   |
-| `cash_item_weight_keys+0x0D`  | i32                              | unknown_cash_item_weight_keys_0d  | `10` on client 1969                                                   |
+| `cash_item_weight_keys+0x00`  | u8                               | arena_season                      | `2` on client 1969                                                    |
+| `cash_item_weight_keys+0x01`  | i32[2]                           | item_probability_max_groups       | `3000000, 1000000` on client 1969                                     |
+| `cash_item_weight_keys+0x09`  | i32                              | artifact_inventory_count          | `30` on client 1969                                                   |
+| `cash_item_weight_keys+0x0D`  | i32                              | artifact_set_count                | `10` on client 1969                                                   |
 | `cash_item_weight_keys+0x11`  | u32                              | possible_class_ref                | Index into `strings`, `1575` on client 1784                           |
 | `cash_item_weight_keys+0x15`  | u32                              | customize_only_class_ref          | Index into `strings`, `1576` on client 1784                           |
 | `cash_item_weight_keys+0x19`  | u32                              | drop_event_condition_ref          | Index into `strings`, `1577` on client 1784                           |
@@ -3049,7 +3447,7 @@ The last `LocalizingOption` columns.
 
 ## Layout 16
 
-Layout 17 without the u16 list at the end of the record.
+Layout 17 without the `ExceptionWay` region keys at the end of the record.
 
 ### File Layout
 
@@ -3132,43 +3530,42 @@ Layout 17 without the u16 list at the end of the record.
 
 ### Record End (24 bytes)
 
-Fields after the last named column, added patch by patch after client 1784. See Open Questions.
+Columns added patch by patch after client 1784. See Field Names.
 
-| Offset  | Type | Field      | Notes                    |
-| ------- | ---- | ---------- | ------------------------ |
-| `+0x00` | u32  | unknown_00 | `757562` on client 1950  |
-| `+0x04` | u64  | unknown_04 | `3900000` on client 1950 |
-| `+0x0C` | u64  | unknown_0c | `1000` on client 1950    |
-| `+0x14` | u32  | unknown_14 | `138620` on client 1950  |
+| Offset  | Type   | Field                 | Notes                                               |
+| ------- | ------ | --------------------- | --------------------------------------------------- |
+| `+0x00` | u32    | moon_stone_item_key   | Item key, `757562` on client 1950                   |
+| `+0x04` | i64[2] | agris_field_max_times | `3900000, 1000` on client 1950                      |
+| `+0x14` | u16[2] | marny_wave_condition  | A quest group and a quest, `7548, 2` on client 1950 |
 
 ## Layout 15
 
-Layout 16 without the i64 before `special_character_level`.
+Layout 16 without `max_family_point_reward_money`.
 
 ### Special Character (variable: 43 bytes + entries)
 
 `EtcOption` columns, then the fairy and knowledge tables.
 
-| Offset                      | Type                                        | Field                            | Notes                                                                                                |
-| --------------------------- | ------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `+0x00`                     | i32                                         | special_character_level          | `60` on client 1784                                                                                  |
-| `+0x04`                     | i16                                         | special_character_skill_point    | `4000` on client 1784                                                                                |
-| `+0x06`                     | i64                                         | special_character_support_silver | `100000` on client 1784                                                                              |
-| `+0x0E`                     | i32                                         | limit_fusion_skill_level         | `56` on client 1784                                                                                  |
-| `+0x12`                     | u8                                          | notify_packet_optimize           | `0` on client 1784                                                                                   |
-| `+0x13`                     | u64                                         | auto_skill_point_ups_count       | Number of `auto_skill_point_ups`, `2001` on client 1784                                              |
-| `+0x1B`                     | i64[auto_skill_point_ups_count][2]          | auto_skill_point_ups             | Pairs of `Index` and `IncreaseSkillEXP`, `(0, 0)` first on client 1784                               |
-| `auto_skill_point_ups+0x00` | i32                                         | check_member_count               | `3` on client 1784                                                                                   |
-| `auto_skill_point_ups+0x04` | u32                                         | fairy_debuff_items_count         | Number of `fairy_debuff_items`, `2` on client 1784                                                   |
-| `auto_skill_point_ups+0x08` | Fairy Debuff Item[fairy_debuff_items_count] | fairy_debuff_items               | Sheet `Fairy_UseItem_ByDebuff_Table`. See Fairy Debuff Item                                          |
-| `fairy_debuff_items+0x00`   | u32                                         | fairy_lanterns_count             | Number of `fairy_lanterns`, `20` on client 1784                                                      |
-| `fairy_debuff_items+0x04`   | Fairy Lantern[fairy_lanterns_count]         | fairy_lanterns                   | Sheet `Fairy_Lantern_Table`. See Fairy Lantern                                                       |
-| `fairy_lanterns+0x00`       | u32                                         | knowledge_point_buffs_count      | Number of `knowledge_point_buffs`, `10` on client 1784                                               |
-| `fairy_lanterns+0x04`       | i32[knowledge_point_buffs_count][3]         | knowledge_point_buffs            | `KnowledgePoint`, `BattleExpPercent` and `DropItemPercent`, `(8000, 0, 200000)` first on client 1784 |
+| Offset                      | Type                                            | Field                            | Notes                                                                                                |
+| --------------------------- | ----------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `+0x00`                     | i32                                             | special_character_level          | `60` on client 1784                                                                                  |
+| `+0x04`                     | i16                                             | special_character_skill_point    | `4000` on client 1784                                                                                |
+| `+0x06`                     | i64                                             | special_character_support_silver | `100000` on client 1784                                                                              |
+| `+0x0E`                     | i32                                             | limit_fusion_skill_level         | `56` on client 1784                                                                                  |
+| `+0x12`                     | u8                                              | notify_packet_optimize           | `0` on client 1784                                                                                   |
+| `+0x13`                     | u64                                             | auto_skill_point_ups_count       | Number of `auto_skill_point_ups`, `2001` on client 1784                                              |
+| `+0x1B`                     | Auto Skill Point Up[auto_skill_point_ups_count] | auto_skill_point_ups             | Sheet `AutoSkillPointUp`. See Auto Skill Point Up                                                    |
+| `auto_skill_point_ups+0x00` | i32                                             | check_member_count               | `3` on client 1784                                                                                   |
+| `auto_skill_point_ups+0x04` | u32                                             | fairy_debuff_items_count         | Number of `fairy_debuff_items`, `2` on client 1784                                                   |
+| `auto_skill_point_ups+0x08` | Fairy Debuff Item[fairy_debuff_items_count]     | fairy_debuff_items               | Sheet `Fairy_UseItem_ByDebuff_Table`. See Fairy Debuff Item                                          |
+| `fairy_debuff_items+0x00`   | u32                                             | fairy_lanterns_count             | Number of `fairy_lanterns`, `20` on client 1784                                                      |
+| `fairy_debuff_items+0x04`   | Fairy Lantern[fairy_lanterns_count]             | fairy_lanterns                   | Sheet `Fairy_Lantern_Table`. See Fairy Lantern                                                       |
+| `fairy_lanterns+0x00`       | u32                                             | knowledge_point_buffs_count      | Number of `knowledge_point_buffs`, `10` on client 1784                                               |
+| `fairy_lanterns+0x04`       | i32[knowledge_point_buffs_count][3]             | knowledge_point_buffs            | `KnowledgePoint`, `BattleExpPercent` and `DropItemPercent`, `(8000, 0, 200000)` first on client 1784 |
 
 ## Layout 14
 
-Layout 15 without the last u32 of the Record End.
+Layout 15 without `marny_wave_condition`.
 
 ### File Layout
 
@@ -3251,17 +3648,16 @@ Layout 15 without the last u32 of the Record End.
 
 ### Record End (20 bytes)
 
-Fields after the last named column, added patch by patch after client 1784. See Open Questions.
+Columns added patch by patch after client 1784. See Field Names.
 
-| Offset  | Type | Field      | Notes                    |
-| ------- | ---- | ---------- | ------------------------ |
-| `+0x00` | u32  | unknown_00 | `757562` on client 1937  |
-| `+0x04` | u64  | unknown_04 | `3900000` on client 1937 |
-| `+0x0C` | u64  | unknown_0c | `1000` on client 1937    |
+| Offset  | Type   | Field                 | Notes                             |
+| ------- | ------ | --------------------- | --------------------------------- |
+| `+0x00` | u32    | moon_stone_item_key   | Item key, `757562` on client 1937 |
+| `+0x04` | i64[2] | agris_field_max_times | `3900000, 1000` on client 1937    |
 
 ## Layout 13
 
-Layout 14 without the i32 `3000000` and `1000000` in the Class Options.
+Layout 14 without `item_probability_max_groups`.
 
 ### Class Options (variable: 51 bytes + entries)
 
@@ -3275,9 +3671,9 @@ The last `LocalizingOption` columns.
 | `main_and_arousal_rates+0x04` | f32                              | otp_add_defense                   | `2` on client 1784                                                    |
 | `main_and_arousal_rates+0x08` | u32                              | cash_item_weight_keys_count       | Number of `cash_item_weight_keys`, `6` on client 1784                 |
 | `main_and_arousal_rates+0x0C` | u32[cash_item_weight_keys_count] | cash_item_weight_keys             | Item keys, `17553, 17554, 17597, 17670, 17324, 450108` on client 1784 |
-| `cash_item_weight_keys+0x00`  | u8                               | unknown_cash_item_weight_keys_00  | `0` on client 1897                                                    |
-| `cash_item_weight_keys+0x01`  | i32                              | unknown_cash_item_weight_keys_09  | `30` on client 1897                                                   |
-| `cash_item_weight_keys+0x05`  | i32                              | unknown_cash_item_weight_keys_0d  | `10` on client 1897                                                   |
+| `cash_item_weight_keys+0x00`  | u8                               | arena_season                      | `0` on client 1897                                                    |
+| `cash_item_weight_keys+0x01`  | i32                              | artifact_inventory_count          | `30` on client 1897                                                   |
+| `cash_item_weight_keys+0x05`  | i32                              | artifact_set_count                | `10` on client 1897                                                   |
 | `cash_item_weight_keys+0x09`  | u32                              | possible_class_ref                | Index into `strings`, `1575` on client 1784                           |
 | `cash_item_weight_keys+0x0D`  | u32                              | customize_only_class_ref          | Index into `strings`, `1576` on client 1784                           |
 | `cash_item_weight_keys+0x11`  | u32                              | drop_event_condition_ref          | Index into `strings`, `1577` on client 1784                           |
@@ -3289,7 +3685,7 @@ The last `LocalizingOption` columns.
 
 ## Layout 12
 
-Layout 13 without the i32 `30` and `10` in the Class Options.
+Layout 13 without the two artifact counts in the Class Options.
 
 ### Class Options (variable: 43 bytes + entries)
 
@@ -3303,7 +3699,7 @@ The last `LocalizingOption` columns.
 | `main_and_arousal_rates+0x04` | f32                              | otp_add_defense                   | `2` on client 1784                                                    |
 | `main_and_arousal_rates+0x08` | u32                              | cash_item_weight_keys_count       | Number of `cash_item_weight_keys`, `6` on client 1784                 |
 | `main_and_arousal_rates+0x0C` | u32[cash_item_weight_keys_count] | cash_item_weight_keys             | Item keys, `17553, 17554, 17597, 17670, 17324, 450108` on client 1784 |
-| `cash_item_weight_keys+0x00`  | u8                               | unknown_cash_item_weight_keys_00  | `0` on client 1871                                                    |
+| `cash_item_weight_keys+0x00`  | u8                               | arena_season                      | `0` on client 1871                                                    |
 | `cash_item_weight_keys+0x01`  | u32                              | possible_class_ref                | Index into `strings`, `1575` on client 1784                           |
 | `cash_item_weight_keys+0x05`  | u32                              | customize_only_class_ref          | Index into `strings`, `1576` on client 1784                           |
 | `cash_item_weight_keys+0x09`  | u32                              | drop_event_condition_ref          | Index into `strings`, `1577` on client 1784                           |
@@ -3315,7 +3711,7 @@ The last `LocalizingOption` columns.
 
 ## Layout 11
 
-Layout 12 without the two u64 of the Record End.
+Layout 12 without `agris_field_max_times`.
 
 ### File Layout
 
@@ -3398,15 +3794,15 @@ Layout 12 without the two u64 of the Record End.
 
 ### Record End (4 bytes)
 
-Fields after the last named column, added patch by patch after client 1784. See Open Questions.
+Columns added patch by patch after client 1784. See Field Names.
 
-| Offset  | Type | Field      | Notes                   |
-| ------- | ---- | ---------- | ----------------------- |
-| `+0x00` | u32  | unknown_00 | `757562` on client 1846 |
+| Offset  | Type | Field               | Notes                             |
+| ------- | ---- | ------------------- | --------------------------------- |
+| `+0x00` | u32  | moon_stone_item_key | Item key, `757562` on client 1846 |
 
 ## Layout 10
 
-Layout 11 without the u8 after `cash_item_weight_keys`.
+Layout 11 without `arena_season`.
 
 ### Class Options (variable: 42 bytes + entries)
 
@@ -3783,6 +4179,7 @@ Where the structures start on clients 3537 and 1784. The starts of client
 
 | Structure              | Sheet                                                 | Client 3537 | Client 1784 |
 | ---------------------- | ----------------------------------------------------- | ----------- | ----------- |
+| Reboot bonus arrays    | -                                                     | `0xC5`      | -           |
 | Unknown Lists          | -                                                     | `0xBC45`    | -           |
 | Stat Bonuses           | `DDBonus`, `MonsterDDBonus`, `BattleStatBonus`        | -           | `0xC7`      |
 | Servant Option         | `ServantOption`                                       | `0xBCC9`    | `0xDB87`    |
@@ -3799,22 +4196,24 @@ Where the structures start on clients 3537 and 1784. The starts of client
 | Contents Group Lists   | -                                                     | -           | `0x3D8A4`   |
 | Service Options        | `LocalizingOption`                                    | `0x13994`   | `0x418C0`   |
 | Class Options          | `LocalizingOption`                                    | `0x13BC4`   | `0x41AF7`   |
-| Penalty Lists          | `MajorSiegeTaxPercentByWeek` to `AutoLevelUp`         | -           | `0x41B39`   |
-| Guild Duel             | `GuildDuel` to `FamilyPointReward`                    | -           | `0x4286D`   |
-| Special Character      | `EtcOption` to `KnowledgePointBuff_Table`             | -           | `0x42EAD`   |
-| Drop Buffs             | `DropBuffByOccupySiege`, `SupportPointBonusStat`      | -           | `0x4ACBC`   |
-| Siege Options          | `SiegeOption` to `DeliverySealRate`                   | -           | `0x4AD30`   |
+| Penalty Lists          | `MajorSiegeTaxPercentByWeek` to `AutoLevelUp`         | `0x13C63`   | `0x41B39`   |
+| Guild Duel             | `GuildDuel` to `FamilyPointReward`                    | `0x148AB`   | `0x4286D`   |
+| Special Character      | `EtcOption` to `KnowledgePointBuff_Table`             | `0x14D5C`   | `0x42EAD`   |
+| Drop Buffs             | `DropBuffByOccupySiege`, `SupportPointBonusStat`      | `0x1CB8F`   | `0x4ACBC`   |
+| Siege Options          | `SiegeOption` to `DeliverySealRate`                   | `0x1CC83`   | `0x4AD30`   |
 | Arena                  | `EtcOption`, `BattleOption`                           | `0x1CD3D`   | `0x4ADDE`   |
-| Horse Race             | `HorseRace_Setting`                                   | -           | `0x4AE3C`   |
-| Character Groups       | `CharacterGroup`                                      | -           | `0x4AF7A`   |
-| Guide Quests           | `EtcOption`, `EtcQuestOption`                         | -           | `0x4B5DC`   |
+| Horse Race             | `HorseRace_Setting`                                   | `0x1CDAB`   | `0x4AE3C`   |
+| Character Groups       | `CharacterGroup`                                      | `0x1CEE9`   | `0x4AF7A`   |
+| Guide Quests           | `EtcOption`, `EtcQuestOption`                         | `0x1DABD`   | `0x4B5DC`   |
 | Killer Hunt            | `KillerHunt`                                          | -           | `0x4B62F`   |
-| Item Lists             | `EtcOption`                                           | -           | `0x4B683`   |
+| Item Lists             | `EtcOption`                                           | `0x1DB1C`   | `0x4B683`   |
+| Record End             | `EtcOption`, `ExceptionWay`                           | `0x1DD23`   | -           |
 
 The handler reads clients 1474 to 1680 as Layout 1 up to the end of the Item
 Market run. The rest of their record has another shape (see Open Questions),
-so no layout covers them. The clients of Layouts 1 to 18 are the test clients
-that end at the string table with no byte left over, one layout each.
+so no layout covers them. The clients of Layouts 1 to 18 and 23 to 25 are the
+test clients that end at the string table with no byte left over, one layout
+each.
 
 ## Contents Groups
 
@@ -3911,21 +4310,48 @@ the file holds `0`.
 On clients from 2384 on a field keeps its name where the bytes around it line
 up with the client 1784 file.
 
+The columns that came after client 1784 are named from the server sheets of
+about client 2052, where the file has the sheet's values in the same place
+among its neighbours on that client:
+
+| Field                          | Sheet column                                      | First client | Value of client 2052                                       |
+| ------------------------------ | ------------------------------------------------- | ------------ | ---------------------------------------------------------- |
+| moon_stone_item_key            | `EtcOption.MoonStoneItemKey`                      | 1794         | `757562`, gone from client 2498 on                         |
+| arena_season                   | `LocalizingOption.ArenaSeason`                    | 1826         | `2`                                                        |
+| agris_field_max_times          | `EtcOption.AgrisFieldMaxTime`                     | 1854         | `3900,1`, times 1000 in the file                           |
+| artifact_inventory_count       | `LocalizingOption.ArtifactInventoryCount`         | 1881         | `30`                                                       |
+| artifact_set_count             | `LocalizingOption.ArtifactSetCount`               | 1881         | `10`                                                       |
+| item_probability_max_groups    | `LocalizingOption.ItemProbabilityMaxGroup_0`, `_1` | 1908         | `3000000`, `1000000`                                       |
+| marny_wave_condition           | `EtcOption.MarnyWaveCondition`                    | 1945         | `7548,2`                                                   |
+| max_family_point_reward_money  | `EtcOption.MaxFamilyPointRewardMoney`             | 1950         | `1000000000`                                               |
+| exception_way_region_keys      | `ExceptionWay.RegionKey`                          | 1958         | The sheet's 29 keys, sorted, gone from client 3537 on      |
+| tent_slope_limit               | `EtcOption.TentSlopeLimit`                        | 1985         | `100`                                                      |
+| hadum_field_enter_action_delay | `EtcOption.HadumFieldEnterActionDelay`            | 2005         | `10`                                                       |
+
+Two groups have their names from client Lua:
+
+- The six arrays from `reboot_bonus_dd_from_stat` on have those of the
+  `ToClient_getRebootBonus...` calls in
+  [`panel_window_characterstat_all.luac`](../lua/panel_window_characterstat_all_luac.md).
+  Clients 2978 and 3021 hold them next to the arrays they replaced: the first
+  equals `dd_bonus_damage` for AP `0` to `400`, the third
+  `pv_bonus_from_stat_at_field` for DP `0` to `700`, and the last
+  `dd_bonus_defence` on all of its 500 values. The second starts to rise at AP
+  `310` and stops at `500` like the first, which leaves it the monster AP bonus.
+- `exchange_light_stone_item_key` and `purify_light_stone_item_keys` are in the
+  order of `getArtifactItemStaticStatusWrapper(isExchange, type, index)` in
+  [`panel_window_artifacts_exchange_all_1.luac`](../lua/panel_window_artifacts_exchange_all_1_luac.md),
+  and the item names (Imperfect and Purified Lightstone of each element) agree.
+  Client 2052 is the first with both the items and the script.
+
 ## Notes
 
-- `unknown_c5` is 48,000 bytes on clients 3037 and later: six arrays of 2000
-  4-byte values. On client 3482 the first three are f32 that rise with the
-  index to `347`, `2328` and `154`, the next two are `0` and the last is i32
-  up to `300000`. On client 3002 the 104,000 bytes hold the two `DDBonus`
-  arrays of 500 at their start and the six arrays of 2000 in their last
-  48,000 bytes.
-- Each of Layouts 19 to 25 gives its unknown runs the sizes of the client it
-  was written from: Layout 25 client 3561, Layout 24 client 3537, Layout 23
-  client 3482, Layout 22 client 3454, Layout 21 client 3002, Layout 20 client
-  2736 and Layout 19 client 2414. The last run changes size with most
-  patches, so such a layout fits few clients. A last run up to `table_start`
-  instead walks the zero bytes of other clients' records: with it the doc
-  check put clients 805 to 3454 in the newest layouts, whatever their head.
+- Each of Layouts 19 to 22 gives its last run the size of the client it was
+  written from: Layout 22 client 3454, Layout 21 client 3002, Layout 20 client
+  2736 and Layout 19 client 2414. That run changes size with most patches, so
+  such a layout fits few clients. A last run up to `table_start` instead walks
+  the zero bytes of other clients' records: with it the doc check put clients
+  805 to 3454 in the newest layouts, whatever their head.
 - The handler (`_bss/gameoption/`) shows one row per named head and run
   field, with the sheet each comes from, item names for item keys, the
   strings of the `*_ref` fields and the buff keys, then one row per open
@@ -3934,17 +4360,16 @@ up with the client 1784 file.
   test client from 1474 to 3561 and stay hidden until one holds a value.
   Count fields, `unknown_*` fields, the contents group list and the rest of
   the record are only counted.
-- The handler reads Layouts 1 to 18 whole, Layouts 23 to 25 up to the end of
-  the Class Options and Layouts 19 to 22 up to the end of the Movement Verify
-  Option. When a patch moves a field past the Item Market run, it falls back
+- The handler reads Layouts 1 to 18 and 23 to 25 whole and Layouts 19 to 22 up
+  to the end of the Movement Verify Option. When a patch moves a field past the Item Market run, it falls back
   to the runs up to there.
 - Nothing in the file names its layout, and a wrong one can walk to its end:
   the live runs up to the Item Market walk clients 805 to 2970 and 3030 and
   give wrong values. The handler takes a layout only when the values make
   sense (`checks.py`): `unknown_04` is all `0`, `inn_rental_time`,
   `re_awakening_item_key`, `mating_time` and four other fields are not `0`,
-  flags are `0` or `1`, and floats have a plausible size. Layouts 1 to 18 also
-  have to end at the string table. Each test client from 1474 to 3561 that
+  flags are `0` or `1`, and floats have a plausible size. Layouts 1 to 18 and
+  23 to 25 also have to end at the string table. Each test client from 1474 to 3561 that
   passes does so under one layout: 1474 to 1980, 2384 to 2794, 2978 to 3021,
   3037 to 3454, and 3464 and later.
 - On clients 1985 to 2378, 3030 and 3458 only the head fits a layout. The
@@ -3971,42 +4396,53 @@ The first four names are from the client's error texts. The last one is mine.
 
 ## Open Questions
 
-### The Fields Client 3561 Added
+### The Two Zero Reboot Arrays
 
-A u32 `2000000` right before the Arena and a u64 `25000000` 24 bytes before the
-string table. Client 3537 has neither. The u64 before the first one went from
-`500000` to `1000000`.
+`unknown_5e85` and `unknown_7dc5` (8,000 bytes each) are `0` on every client
+from 2978 to 3561. The character stats script also calls `ToClient_getRebootBonusMonPVFromStat`,
+so one of them should be the monster DP bonus. No call in that script fits the
+other.
 
-### The Unknown Runs of the Live Client
+### The Unknown Lists
 
-`unknown_class_options_00` holds the tables Layout 18 has between the Class
-Options and the Fairy Lantern list, from the Penalty Lists on, but the
-`UserChargeBuff` array is longer than the 20 values of client 1784, and I have
-not placed the lists after it. `unknown_fairy_lanterns_00`,
-`unknown_arena_00` and `unknown_character_groups_00` sit where Layout 18 has
-the Siege Options, the Horse Race and the Guide Quests to Item Lists. Unknown
-Lists, first on client 3464, holds two lists of the numbers `70` to `75` with
-the f32 `3` to `18`, the f32 `9`, `6`, `3`, `0`, then `-3` and `0`.
+Unknown Lists, first on client 3464, holds two equal lists of the numbers `70`
+to `75` with the f32 `3` to `18`, the f32 `9`, `6`, `3`, `0`, then `-3` and `0`.
+[`panel_window_statdetail_all_1.luac`](../lua/panel_window_statdetail_all_1_luac.md)
+takes a monster AP and a monster DP bonus of high levels off the shown stats,
+which would explain two lists by level. Which one is which I don't know, since
+both hold the same values.
 
-### `unknown_c5`
+### The 14 Lists of the Drop Buffs
 
-Which sheet fills which of the six arrays of 2000. The six `BattleStatBonus`
-arrays of client 1784 have the same size, but their values and the i32 type of
-the last one do not match.
+`unknown_04_70` comes first on client 2122. The two arrays before it hold a
+value per occupied territory and also have 14 entries, and the numbers of the
+lists (`2, 6`, `3, 8, 9` and `1, 4, 7`) are in the range of the territory keys.
+No sheet of client 2052 has them.
 
-### Fields Added After Client 1784
+### Other Fields Added After Client 1784
 
-The Record End holds an i32 key `757562` from client 1794 on, `0` and
-`3600000` from client 1854 on (the first is `1000` on client 1881), `138620`
-from client 1945 on and a list of u16 (`433`, `436`, `437` and on, 29 of them
-on client 1980) from client 1958 on. The Class Options grew by a u8 with client
-1826, by `30` and `10` with client 1881 and by `3000000` and `1000000` with
-client 1908, and client 1980 alone holds a `230` there. An i64 `1000000000`
-comes before `special_character_level` from client 1950 on. Client 3482 also
-holds `unknown_revive_costs_08` (`300000000`, from client 2384 on),
-`unknown_king_or_lord_tent_attack_percents_28` (`1`) and five fields of the Etc
-Option (`1000000`, `500000`, `100`, `5000` and `2000000`). I found no column
-for any of them.
+- Client 1980 alone holds a `230` in the Class Options.
+- `unknown_revive_costs_08` (`300000000`) came with client 2384.
+- `unknown_king_or_lord_tent_attack_percents_28` is `1`, and the Etc Option has
+  `1000000`, `500000`, `5000` and `2000000`.
+- The Siege Options got five i32 (`200000`, `350`, `200`, `0`, `100`) with
+  client 2378 and an i64 `30000` with client 2401.
+- `unknown_boss_alert_check_times_04` (`300`) came with client 2192.
+- The first byte of an Extraction row is `0` to `3`. Client 1784 has one row per
+  `equip_type`. Client 3561 repeats the types under each value of this byte.
+- Client 3561 added the i32 `2000000` right before the Arena and the i64
+  `25000000` in the Record End. `fever_time_description`, 8 bytes before the
+  first one, went from `500000` to `1000000` with it.
+
+### The Rest of the Record End
+
+No sheet I have goes past client 2052. `unknown_3a` came with client 2044
+and `unknown_42` with client 2067 as `2000`, then `15000`, now `8000`.
+The client asks for a purify price with `ToClient_GetLightStonePurifyPrice`,
+but `unknown_3a` (`3000`) is not it: the official wiki gives 20,000,000 Silver.
+`unknown_6c_1c` is Dehkia's Light, with `60`, `5000` and `5000` behind it.
+The Tool Item lists pair `40` with the Fishing Rod and `0` to `5` with the
+gathering tools.
 
 ### The Unknown Fields of the Localizing and Service Options
 
@@ -4037,13 +4473,6 @@ The record of clients 1474 to 1594 leaves Layout 1 at the Siege Nation list,
 that of clients 1602 to 1680 in the Localizing Option. Client 1985 leaves
 Layout 18 in the Etc Option, at `world_chat_item_key_count`. The shapes past
 those points are not worked out.
-
-### The f32 After `camp_area_scale`
-
-The f32 `100` after it on client 3482 may be `CampSlopeLimitRelieve`, from which
-slope on a camp gets a footing. The sheet holds it as `80`, and client 1784 has no
-field for it. The sheet was edited after client 1784: its cell comments give the
-file's `-0.4`, `120` and `1.8` for the three camp fields before it.
 
 ### The Two Open Lists of Client 3062
 

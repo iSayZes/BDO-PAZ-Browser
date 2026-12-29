@@ -38,7 +38,7 @@ def format_entry(doc: DocSource, rows: list[tuple[str, str]]) -> FormatEntry:
     if doc.is_converted:
         newest = layout_views(doc)[0]
         known, unknown = newest.known, newest.unknown
-        measured = next((version for version in layout_versions(doc.text, newest.number) if version.layout == newest.number), None)
+        measured = next((version for version in layout_versions(doc.version_rows, newest.number) if version.layout == newest.number), None)
         if measured is not None:
             known, unknown, client = measured.known, measured.unknown, measured.checked
     return FormatEntry(

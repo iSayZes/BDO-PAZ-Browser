@@ -26,7 +26,7 @@ FILE_NAME = "vehicleskillowner.dbss"
 
 _COUNT = struct.Struct("<I")
 _U32 = struct.Struct("<I")
-_SKILL_FIELDS = ("skill_key", "able", "add_exp", "is_learn", "unknown_0d", "unknown_0e")
+_SKILL_FIELDS = ("skill_key", "able", "add_exp", "is_learn")
 
 
 @dataclass(frozen=True)
@@ -38,7 +38,7 @@ class OwnerLayout:
     keys: struct.Struct
     # The record stores cant_learnable_rate before skill_count.
     has_cant_learnable_rate: bool
-    # skill_key | able | add_exp | is_learn | unknown_0d | unknown_0e
+    # skill_key | able | add_exp | is_learn, then 3 bytes of alignment (skipped)
     skill: struct.Struct
     # Test clients this layout reads (the doc's Versions table, written by
     # check_docs). They only order the tries (`client_versions.py`).
@@ -48,9 +48,9 @@ class OwnerLayout:
 # Newest first. Client 2474 added cant_learnable_rate and widened skill_key to
 # a u32, client 3561 widened the character IDs.
 LAYOUTS = (
-    OwnerLayout(3, struct.Struct("<II"), True, struct.Struct("<IIIBBH"), (ClientRange(3561),)),
-    OwnerLayout(2, struct.Struct("<HH"), True, struct.Struct("<IIIBBH"), (ClientRange(2474, 3537),)),
-    OwnerLayout(1, struct.Struct("<HH"), False, struct.Struct("<BIIBBH"), (ClientRange(1346, 2468),)),
+    OwnerLayout(3, struct.Struct("<II"), True, struct.Struct("<IIIB3x"), (ClientRange(3561),)),
+    OwnerLayout(2, struct.Struct("<HH"), True, struct.Struct("<IIIB3x"), (ClientRange(2474, 3537),)),
+    OwnerLayout(1, struct.Struct("<HH"), False, struct.Struct("<BIIB3x"), (ClientRange(1346, 2468),)),
 )
 assert [layout.skill.size for layout in LAYOUTS] == [16, 16, 13]
 

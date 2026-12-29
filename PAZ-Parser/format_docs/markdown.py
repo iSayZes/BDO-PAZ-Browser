@@ -58,6 +58,15 @@ def tables(lines: tuple[tuple[int, str], ...]) -> tuple[Table, ...]:
 
 def split_row(line: str) -> tuple[str, ...]:
     """The trimmed cells of a table row; a `|` inside backticks or after `\\` stays in its cell."""
+    pieces = line.strip().strip("|").split("|")
+    # Without a backslash, only a piece with an odd number of backticks can have a `|` inside code next to it.
+    if "\\" not in line and not any(piece.count("`") % 2 for piece in pieces):
+        return tuple([piece.strip() for piece in pieces])
+    return _split_quoted_row(line)
+
+
+def _split_quoted_row(line: str) -> tuple[str, ...]:
+    """`split_row` one character at a time, for a row that may hold a `|` in a cell."""
     cells: list[str] = []
     current: list[str] = []
     in_code = False

@@ -1,7 +1,7 @@
 """`plantworkerselect.bss`: the workers each town offers for hire, with their price.
 
     u32 group_count | group_count x (u32 entry_count | entry_count x entry)
-    entry: u16 selection_id | worker_id | u32 unknown_04 | u32 hire_cost | u32 unknown_0c
+    entry: u16 selection_id | worker_id | u32 unknown_04 | i64 hire_cost
 
 No magic and no string table. `worker_id` is a u32 in Layout 2 (client 3561 on)
 and a u16 in Layout 1. Layouts in docs/file-formats/bss/plantworkerselect_bss.md.
@@ -28,7 +28,7 @@ def parse_plantworkerselect_records(data: bytes) -> list[dict]:
 
     Raises ValueError when neither layout does.
     """
-    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_groups(data, struct.Struct(f"<H{layout.code}III")))
+    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _read_groups(data, struct.Struct(f"<H{layout.code}Iq")))
 
 
 def _read_groups(data: bytes, entry: struct.Struct) -> list[dict]:
@@ -38,7 +38,7 @@ def _read_groups(data: bytes, entry: struct.Struct) -> list[dict]:
     for group in range(group_count):
         (entry_count,) = reader.unpack(_COUNT)
         for row in range(entry_count):
-            selection_id, worker_id, unknown_04, hire_cost, unknown_0c = reader.unpack(entry)
+            selection_id, worker_id, unknown_04, hire_cost = reader.unpack(entry)
             records.append({
                 "group": group,
                 "row": row,
@@ -47,7 +47,6 @@ def _read_groups(data: bytes, entry: struct.Struct) -> list[dict]:
                 "worker_id": worker_id,
                 "unknown_04": unknown_04,
                 "hire_cost": hire_cost,
-                "unknown_0c": unknown_0c,
             })
     if not reader.at_end():
         raise ValueError(f"{FILE_NAME} groups end {reader.remaining()} bytes before the file does")

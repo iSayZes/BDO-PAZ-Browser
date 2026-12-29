@@ -12,6 +12,7 @@ from _common.item_key import LOC_ITEM_LEVEL_NAME, LOC_ITEM_NAME, split_item_key
 from _common.knowledge import LOC_KNOWLEDGE, LOC_KNOWLEDGE_THEME
 from _common.loc import LocKey
 from _common.node import LOC_NODE_NAME
+from _common.quest.quest import LOC_QUEST, split_packed_quest_id
 from _common.skill import LOC_SKILL, split_skill_key
 from _common.title import LOC_TITLE
 from _common.town import LOC_TOWN_NAME
@@ -56,6 +57,11 @@ def _exchange_texts(key: int) -> list[RowText]:
     ]
 
 
+def _quest_texts(packed_quest_id: int) -> list[RowText]:
+    chain, quest = split_packed_quest_id(packed_quest_id)
+    return [RowText(name, (LOC_QUEST, chain, quest, 0, slot)) for slot, name in enumerate(("title", "description", "npc_name", "objective"))]
+
+
 _TEXTS: Mapping[str, Callable[[int], list[RowText]]] = {
     "item": _item_texts,
     "character": _slots(LOC_CHARACTER_NAME, "name", "title"),
@@ -68,6 +74,7 @@ _TEXTS: Mapping[str, Callable[[int], list[RowText]]] = {
     "title": _slots(LOC_TITLE, "name", "requirement"),
     "challenge": _challenge_texts,
     "exchange": _exchange_texts,
+    "quest": _quest_texts,
 }
 
 

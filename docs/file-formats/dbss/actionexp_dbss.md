@@ -619,4 +619,4 @@ Every EXP value is `0` in the sheet and in both client files, so the values cann
 
 ### Which EXP Slot Is New in the 80-Byte Payload
 
-The Layout 2 row has 80 bytes after `level`, 8 more than the nine i64 fields of client 1784, the size of one more i64 EXP slot. Every byte is `0` on client 3473, and no newer struct or sheet than client 1784 names the columns, so neither the new slot's position nor its action kind is known. The nine old fields stay unnamed in Layout 2 until a client fills a value or a newer source lists the columns.
+The Layout 2 row has 80 bytes after `level`, 8 more than the nine i64 fields of client 1784, the size of one more i64 EXP slot. Every byte is `0` on every client from 2171 to 3561, and no struct or sheet of a client from 2171 on names the columns, so neither the new slot's position nor its action kind is known. The nine old fields stay unnamed in Layout 2 until a client fills a value or a newer source lists the columns.

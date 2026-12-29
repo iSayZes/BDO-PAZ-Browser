@@ -10,7 +10,7 @@ import re
 from collections.abc import Sequence
 from html import escape
 
-from format_docs.versions import read_clients, without_fingerprints
+from format_docs.versions import without_fingerprints
 
 from .doc_source import DocSection, DocSource
 from .layout_html import layouts_card
@@ -43,11 +43,11 @@ def doc_page(doc: DocSource, links: LinkMap, axis: Sequence[int]) -> str:
     views = layout_views(doc) if doc.is_converted else ()
     cards: list[str] = []
     if views:
-        versions = layout_versions(doc.text, views[0].number)
+        versions = layout_versions(doc.version_rows, views[0].number)
         layouts = timeline_layouts([view.number for view in views], versions)
         companions = _section_card(doc.section("Companion Files"), links)
         if versions:
-            cards.append(versions_card(versions, layouts, read_clients(doc.text), axis) + companions)
+            cards.append(versions_card(versions, layouts, doc.clients, axis) + companions)
         else:
             cards.append(f'<div class="row-2 cv">{_versions_card(doc, links)}{companions}</div>')
         cards.append(layouts_card(views, links, {layout.number: layout.pill for layout in layouts}, bool(versions)))

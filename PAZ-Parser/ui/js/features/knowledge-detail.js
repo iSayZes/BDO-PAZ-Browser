@@ -52,6 +52,29 @@ function conditionText({ kind, name, count }) {
   return kind === "script" ? name : t(`knowledge.condition.${kind}`, { name, count: count.toLocaleString() });
 }
 
+function spotsLabel(spots) {
+  return t("knowledge.showOnMap") + (spots.length > 1 ? ` (${spots.length.toLocaleString()})` : "");
+}
+
+// A name that opens its bdocodex page; `id` is shown on hover.
+function bdocodexLink(name, id, open) {
+  const link = element("button", "knowledge-link", name);
+  link.type = "button";
+  link.title = `${t("knowledge.openBdocodex")} (${id})`;
+  link.addEventListener("click", open);
+  return link;
+}
+
+export function questLink({ chainId, questId, name }) {
+  return bdocodexLink(name, `${chainId}/${questId}`, () => window.pywebview.api.open_bdocodex_quest(chainId, questId));
+}
+
+function questNpcLink({ characterId, characterName, dialogIndex }) {
+  return bdocodexLink(characterName, characterId, () =>
+    window.pywebview.api.open_bdocodex_npc(characterId, dialogIndex),
+  );
+}
+
 export const knowledgeDetailMethods = {
   // Selects a card, or none, marks it on the map and fills the pane.
   async _showKnowledgeCard(cardId) {
@@ -101,7 +124,9 @@ export const knowledgeDetailMethods = {
 
     const path = themePath(themesById, theme.id).map(({ name }) => name).join(" › ");
     const title = element("div", "knowledge-detail-title");
-    title.append(element("h2", "", card.name), element("div", "knowledge-detail-path", path), learned);
+    const progress = element("div", "knowledge-detail-progress");
+    progress.append(learned, ...this._knowledgeGradeSelects(card));
+    title.append(element("h2", "", card.name), element("div", "knowledge-detail-path", path), progress);
     head.append(title);
 
     const actions = element("div", "knowledge-detail-actions");
@@ -123,6 +148,7 @@ export const knowledgeDetailMethods = {
     add("description", card.descriptionHtml && gameText(card.descriptionHtml));
     add("obtain", card.obtainHtml && gameText(card.obtainHtml));
     if (card.dialogs.length) add("dialogs", this._knowledgeDialogs(card.id, card.dialogs));
+    if (card.quests.length) add("quests", this._knowledgeQuests(card.id, card.quests));
     add("learnedFrom", nameList(card.learnedFrom));
     add("learnedFromItems", nameList(card.learnedFromItems));
     // Cards that take no part in the amity game hold 0 in all three.
@@ -135,6 +161,46 @@ export const knowledgeDetailMethods = {
     return body;
   },
 
+  // The quests that reward the card, each a box: its name, the first quest of
+  // its chain, and the NPC that takes it with a button to the NPC's spots.
+  _knowledgeQuests(cardId, quests) {
+    const list = element("div", "knowledge-dialogs");
+    list.append(
+      ...quests.map((quest) => {
+        const box = element("div", "knowledge-quest");
+        const facts = element("div", "knowledge-quest-facts");
+        const addFact = (label, ...values) => {
+          const value = element("div", "knowledge-quest-value");
+          value.append(...values);
+          facts.append(element("div", "knowledge-quest-label", t(`knowledge.${label}`)), value);
+        };
+        if (quest.start) addFact("questStart", questLink(quest.start));
+        if (quest.characterName) {
+          const pin = quest.spots.length ? [this._knowledgeSpotsIcon(cardId, quest.spots)] : [];
+          addFact("questHandIn", questNpcLink(quest), ...pin);
+        }
+        box.append(questLink(quest));
+        if (facts.childElementCount) box.append(facts);
+        return box;
+      }),
+    );
+    return list;
+  },
+
+  _knowledgeSpotsIcon(cardId, spots) {
+    const button = element("button", "knowledge-icon-button knowledge-quest-pin");
+    button.type = "button";
+    button.innerHTML = iconSvg("map-pin");
+    button.title = spotsLabel(spots);
+    button.setAttribute("aria-label", button.title);
+    button.addEventListener("click", () => this._showKnowledgeOnMap(cardId, spots));
+    return button;
+  },
+
+  _knowledgeSpotsButton(cardId, spots) {
+    return textButton("map-pin", spotsLabel(spots), () => this._showKnowledgeOnMap(cardId, spots));
+  },
+
   // The NPCs whose dialog gives the card: the conditions, and a button to the NPC's spots.
   _knowledgeDialogs(cardId, dialogs) {
     const list = element("div", "knowledge-dialogs");
@@ -143,12 +209,7 @@ export const knowledgeDetailMethods = {
         const row = element("div", "knowledge-dialog");
         const head = element("div", "knowledge-dialog-head");
         head.append(element("span", "knowledge-field-value", dialog.name));
-        if (dialog.spots.length) {
-          const count = dialog.spots.length > 1 ? ` (${dialog.spots.length.toLocaleString()})` : "";
-          head.append(
-            textButton("map-pin", t("knowledge.showOnMap") + count, () => this._showKnowledgeOnMap(cardId, dialog.spots)),
-          );
-        }
+        if (dialog.spots.length) head.append(this._knowledgeSpotsButton(cardId, dialog.spots));
         row.append(head, ...conditionLines(dialog.alternatives));
         return row;
       }),

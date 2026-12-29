@@ -5,7 +5,9 @@
     "item": "Предмет",
     "maxLevel": "Макс. ур.",
     "accessLevel": "Уровень доступа",
-    "crystalGroup": "Категория"
+    "enchantDifficulty": "Сложность усиления",
+    "crystalGroup": "Категория",
+    "opensWindow": "Открывает окно"
   },
   "meta": {
     "count": "Предметов: {count}"

@@ -1,19 +1,29 @@
-//! `_bdo_native`, the compiled BDO payload decoders and archive writer.
+//! `_bdo_native`, the compiled BDO payload decoders, archive writer and layout walk.
 //! `paz/native_backend.py` imports it when it is installed;
-//! `paz/bdo_decompress.py`, `paz/bdo_ice.py`, `paz/bdo_checksum.py` and
-//! `paz/writer/splice.py` fall back to Python otherwise.
+//! `paz/bdo_decompress.py`, `paz/bdo_ice.py`, `paz/bdo_checksum.py`,
+//! `paz/writer/splice.py` and `format_docs/native_walk.py` fall back to
+//! Python otherwise.
 
 mod archive;
 mod decoder;
 mod ice;
+mod layout_plan;
+mod layout_walk;
 
-use pyo3::exceptions::{PyMemoryError, PyValueError};
+use std::collections::HashMap;
+
+use pyo3::exceptions::{PyMemoryError, PyNotImplementedError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 
 use archive::Part;
 use decoder::UnpackError;
 use ice::{CryptError, Subkey};
+use layout_plan::{Plan, PlanStructure};
+use layout_walk::{RowSizes, Stop};
+
+/// (row ID, bytes), (structure index, its sizes) and the offset -> size pairs.
+type WalkTotals = (Vec<(usize, u64)>, Vec<(usize, RowSizes)>, HashMap<u64, u64>);
 
 /// The decompressed bytes of `data[input_start:input_end]`. Raises
 /// ValueError with the Python version's error code for a bad stream.
@@ -74,6 +84,27 @@ fn splice_archive(
     Ok(py.detach(|| archive::splice(source, target, head, &parts))?)
 }
 
+/// What `data` holds by the layout plan `structures`, or None when its bytes
+/// break the layout. `externals` are the sizes per offset the offset files
+/// give. Raises NotImplementedError for a walk only the Python version does.
+#[pyfunction]
+fn walk_layout(
+    py: Python<'_>,
+    data: &[u8],
+    structures: Vec<PlanStructure>,
+    externals: Vec<HashMap<u64, u64>>,
+    row_count: usize,
+) -> PyResult<Option<WalkTotals>> {
+    let plan = Plan::new(structures)?;
+    match py.detach(|| layout_walk::walk(data, &plan, &externals, row_count)) {
+        Ok(totals) => Ok(Some((totals.rows, totals.structures, totals.sizes))),
+        Err(Stop::Break) => Ok(None),
+        Err(Stop::Unsupported) => Err(PyNotImplementedError::new_err(
+            "the native walk cannot follow this layout",
+        )),
+    }
+}
+
 fn out_of_memory(size: usize) -> PyErr {
     PyMemoryError::new_err(format!(
         "cannot allocate {size} bytes for a decoded payload"
@@ -85,5 +116,6 @@ fn _bdo_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(unpack, module)?)?;
     module.add_function(wrap_pyfunction!(ice_crypt, module)?)?;
     module.add_function(wrap_pyfunction!(pa_checksum, module)?)?;
-    module.add_function(wrap_pyfunction!(splice_archive, module)?)
+    module.add_function(wrap_pyfunction!(splice_archive, module)?)?;
+    module.add_function(wrap_pyfunction!(walk_layout, module)?)
 }

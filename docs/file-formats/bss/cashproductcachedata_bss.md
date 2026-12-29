@@ -6,9 +6,9 @@ A fixed-size digest of every Pearl Shop product: per product its price type
 and price, its three category paths, offer group, display order, the first
 item it grants, the class mask and the purchase condition. The client reads
 it next to [`cashproduct.dbss`](../dbss/cashproduct_dbss.md), whose blocks
-hold the names, descriptions and icons. On client 1784 it holds one row for
-each of the 11,517 products of `cashproduct.dbss`. The live client ships the
-file with no rows.
+hold the same values and the names, descriptions and icons. On client 1784 it
+holds one row for each of the 11,517 products of `cashproduct.dbss`. The live
+client ships the file with no rows.
 
 ## Versions
 

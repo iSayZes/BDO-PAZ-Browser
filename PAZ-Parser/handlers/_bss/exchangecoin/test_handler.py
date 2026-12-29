@@ -24,7 +24,7 @@ CASE = HandlerCase(
     tests=[
         SchemaTest(
             required_keys=[
-                "unknown_00", "coin_item_key", "info_category", "unknown_06", "accumulated_need_counts",
+                "is_sealed_coin", "coin_item_key", "info_category", "unknown_06", "accumulated_need_counts",
                 "exchange_no", "need_coin_count", "item_key", "item_count", "exchange_type", "limit_count",
                 "unknown_1a", "accumulated_need_level", "coin_name", "reward_text",
             ],
@@ -91,9 +91,9 @@ def test_parse_reads_levels_rewards_and_the_key_list() -> None:
     assert record["coin_item_key"] == 890085
 
 
-@pytest.mark.parametrize(("head", "expected"), [(b"\x01", 1), (b"", None)], ids=["layout 2", "layout 1"])
-def test_the_older_layouts_have_no_levels(head: bytes, expected: int | None) -> None:
-    """Up to client 3402 a coin has no accumulated levels, up to 3103 also no `unknown_00`."""
+@pytest.mark.parametrize(("head", "expected"), [(b"\x01", True), (b"", None)], ids=["layout 2", "layout 1"])
+def test_the_older_layouts_have_no_levels(head: bytes, expected: bool | None) -> None:
+    """Up to client 3402 a coin has no accumulated levels, up to 3103 also no `is_sealed_coin`."""
     coin = head + struct.pack("<IBqI", 44186, 2, -1, 2)
     rewards = struct.pack("<IqIqBBq", 216, 600, 4998, 15, 1, 1, -1) + struct.pack("<IqIqBBq", 217, 5, 4999, 1, 0, 0, -1)
     data = struct.pack("<I", 1) + coin + rewards + struct.pack("<II", 1, 44186)
@@ -105,6 +105,6 @@ def test_the_older_layouts_have_no_levels(head: bytes, expected: int | None) -> 
         (216, 600, 4998, 15), (217, 5, 4999, 1),
     ]
     for record in records:
-        assert (record["unknown_00"], record["coin_item_key"], record["info_category"]) == (expected, 44186, 2)
+        assert (record["is_sealed_coin"], record["coin_item_key"], record["info_category"]) == (expected, 44186, 2)
         assert record["accumulated_need_counts"] is None and record["accumulated_need_level"] is None
         assert handler.cells(record)[-1] == "-"

@@ -13,7 +13,7 @@ from typing import TypeVar
 
 from _common.client_versions import client_order
 from .conditions import skip_condition_record
-from .events import skip_events
+from .events import FrameEvents, read_events
 from .layouts import LAYOUTS, ChartLayout
 from .packages import Package, read_element, read_package
 from .reader import ChartReader
@@ -26,7 +26,7 @@ SHARED_TABLES_NAME = "pc_actionchartpackagepcraw.paac"
 class Chart:
     layout: int
     head: ChartHead
-    event_count: int
+    events: FrameEvents
     packages: list[Package]
     strings: list[str]
 
@@ -41,7 +41,7 @@ class ElementGroup:
 class SharedTables:
     layout: int
     condition_count: int
-    event_count: int
+    events: FrameEvents
     groups: list[ElementGroup]
     strings: list[str]
 
@@ -67,21 +67,21 @@ def _first_fit(
 
 def _read_chart(reader: ChartReader, layout: ChartLayout) -> Chart:
     head = read_head(reader, layout)
-    event_count = skip_events(reader, layout.event_types, layout.event_base_size)
+    events = read_events(reader, layout.event_types, layout.event_base_size)
     packages = [read_package(reader, layout) for _ in range(reader.count())]
-    return Chart(layout.number, head, event_count, packages, reader.strings)
+    return Chart(layout.number, head, events, packages, reader.strings)
 
 
 def _read_shared_tables(reader: ChartReader, layout: ChartLayout) -> SharedTables:
     condition_count = reader.count()
     for _ in range(condition_count):
         skip_condition_record(reader)
-    event_count = skip_events(reader, layout.event_types, layout.event_base_size)
+    events = read_events(reader, layout.event_types, layout.event_base_size)
     groups = []
     for _ in range(reader.count()):
         key = reader.u32()
         groups.append(ElementGroup(key, [read_element(reader, layout) for _ in range(reader.count())]))
-    return SharedTables(layout.number, condition_count, event_count, groups, reader.strings)
+    return SharedTables(layout.number, condition_count, events, groups, reader.strings)
 
 
 def parse_chart(data: bytes, file_name: str) -> Chart:

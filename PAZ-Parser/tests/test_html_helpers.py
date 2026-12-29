@@ -124,3 +124,4 @@ def test_plain_cell_escapes_and_shows_empty_values_as_a_dash() -> None:
     assert plain_cell("<b>") == "&lt;b&gt;"
     assert plain_cell(True) == flag_cell(True)
     assert plain_cell([1, 2, 3, 4]) == text_list_cell([1, 2, 3, 4], 3)
+    assert plain_cell([None, 0, "a"]) == "-, 0, a"

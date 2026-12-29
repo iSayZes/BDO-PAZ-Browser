@@ -3,7 +3,7 @@
 Both are a u32 count, then records back to back to the end of the file: a u32
 key, a u64 count, that many u32 values and a tail. The gear records hold the
 result and input item IDs, then u8 `needs_certain_stone` and the u32 reform group.
-Layout 4 (client 2507 on) adds a u64-counted u16 list, Layout 2 (clients 1396
+Layout 4 (client 2507 on) adds a u64-counted u16 list of contents groups, Layout 2 (clients 1396
 to 1445) a u8 and Layout 3 (clients 1346 to 2498) nothing. The stone records
 hold five unknown values and a tail of category, group and the default display
 flag, a u16 in Layout 4 (client 2507 on) and a u8 in Layout 3 (clients 1504 to
@@ -170,7 +170,7 @@ def _gear_record(record: _KeyedList) -> dict:
         "group": group,
         "offset": record.start,
         "needs_certain_stone": needs_certain_stone,
-        "unknown_list": list(record.tail_list),
+        "contents_group_keys": list(record.tail_list),
     }
 
 

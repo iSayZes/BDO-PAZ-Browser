@@ -1,13 +1,14 @@
-"""The option runs of the live client past the `ItemMarket` run, from those of client 1784.
+"""The option runs of the live client, from those of client 1784.
 
-They reach the last `LocalizingOption` column. The block after them, up to the
-arena values, is not read. Offsets are in docs/file-formats/bss/gameoption_bss.md.
+The runs after the last `LocalizingOption` column are in `live_tail_fields.py`.
+Offsets are in docs/file-formats/bss/gameoption_bss.md.
 """
 
 from __future__ import annotations
 
 from .balance_fields import BALANCE_LISTS
 from .localizing_fields import CLASS_OPTIONS, RATE_OPTIONS, REGION_OPTIONS, SERVICE_OPTIONS
+from .live_tail_fields import LIVE_TAIL_RUNS
 from .run_edits import Runs, before, changed, without, without_span
 from .run_fields import BODY_RUNS
 from .runs import RunField
@@ -74,11 +75,10 @@ def _live_class_options() -> Runs:
     runs = before(
         (CLASS_OPTIONS,),
         "possible_class_ref",
-        RunField(f"{name}_00", "B"),
-        RunField(f"{name}_01", "i"),
-        RunField(f"{name}_05", "i"),
-        RunField(f"{name}_09", "i"),
-        RunField(f"{name}_0d", "i"),
+        RunField("arena_season", "B"),
+        RunField("item_probability_max_groups", "i", "2"),
+        RunField("artifact_inventory_count", "i"),
+        RunField("artifact_set_count", "i"),
         RunField(f"{name}_11", "B"),
         RunField("later_web_link_pattern_refs", "I", "4", "strings", sheet="-"),
         RunField(f"{name}_22", "H", "2"),
@@ -92,7 +92,7 @@ def _live_class_options() -> Runs:
     return runs
 
 
-# The live record from the head's end to the last LocalizingOption column.
+# The live record from the head's end to the string table.
 LIVE_RUNS: Runs = (
     *BODY_RUNS,
     *_live_balance_lists(),
@@ -100,4 +100,5 @@ LIVE_RUNS: Runs = (
     *_live_region_options(),
     *_live_service_options(),
     *_live_class_options(),
+    *LIVE_TAIL_RUNS,
 )

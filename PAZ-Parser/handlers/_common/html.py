@@ -327,7 +327,7 @@ def plain_cell(value: object) -> str:
     if isinstance(value, bool):
         return flag_cell(value)
     if isinstance(value, (list, tuple)) and not any(isinstance(item, (list, tuple, dict)) for item in value):
-        return text_list_cell(value, _PLAIN_LIST_ITEMS)
+        return text_list_cell(["-" if item is None else item for item in value], _PLAIN_LIST_ITEMS)
     return e(truncate(str(value), _PLAIN_TEXT_CHARS))
 
 

@@ -5,16 +5,16 @@
     Row: character_id | u8 armor_material | u8 object_kind | u8 installation_type
     | f32[4][4] parent_world_tm | f32[4][4] child_world_tm | i32 household_index
     | u8 is_collision | u8 is_siege_tent | u8 unknown_8b
-    | u32 layer_count | u32 unknown_90 | layer_count x Hull Layer
-    | unknown_layers_00 | u8 x6 place flags
+    | u32 floor_count | u32 layer_count | layer_count x Hull Layer
+    | maid_key | u8 x6 place flags
     Hull Layer: u32 hull_count | hull_count x (u32 face_count | face_count x Face)
 
-`character_id` and `unknown_layers_00` are u32 from client 3561 on (Layout 6) and
+`character_id` and `maid_key` are u32 from client 3561 on (Layout 6) and
 u16 before it. A face is 68 bytes with three points from client 3537 on (Layouts
-6 and 5) and 140 bytes with nine points before it. Layout 3 (clients 1333 to
+6 and 5) and 140 bytes with the points stored three times before it. Layout 3 (clients 1333 to
 1759) is Layout 4 (clients 1762 to 3483) without `unknown_8b`, Layout 2 (clients
 1316 to 1329) also has no place flags, and Layout 1 (clients 1267 to 1313) also
-no hull layers and no `unknown_layers_00`. A field its layout does not have is
+no hull layers and no `maid_key`. A field its layout does not have is
 None. A file is read with the first layout, in client order, whose rows end where the
 string table starts. The faces (3.9 MB of the 4.7 MB on client 3483) are skipped
 by their counts; a record keeps the hull and face totals. Full layouts in
@@ -48,11 +48,11 @@ _HEAD_END_CODES = {
     "is_collision": "B",
     "is_siege_tent": "B",
     "unknown_8b": "B",
+    "floor_count": "I",
     "layer_count": "I",
-    "unknown_90": "I",
 }
-_LAYER_FIELDS = ("layer_count", "unknown_90", "unknown_layers_00")
-_TAIL_FIELDS = ("unknown_layers_00", *PLACE_FLAG_FIELDS)
+_LAYER_FIELDS = ("floor_count", "layer_count", "maid_key")
+_TAIL_FIELDS = ("maid_key", *PLACE_FLAG_FIELDS)
 _MATRIX_SIZE = 16
 _MATRIX_ROWS = 4
 _U32 = struct.Struct("<I")
@@ -63,10 +63,10 @@ class RowLayout:
     """One documented Row and Face size. `number` is its Layout N in the doc."""
 
     number: int
-    # character_id to unknown_90, and the fields of it after the transforms
+    # character_id to layer_count, and the fields of it after the transforms
     head: struct.Struct
     head_end_fields: tuple[str, ...]
-    # unknown_layers_00 and the place flags
+    # maid_key and the place flags
     tail: struct.Struct
     tail_fields: tuple[str, ...]
     face_size: int
@@ -94,8 +94,8 @@ def _row_layout(
     )
 
 
-# Newest first. Client 3561 widened the two character keys. Client 3537 keeps
-# three of the nine points of a face.
+# Newest first. Client 3561 widened the two character keys. Client 3537 drops
+# the two copies of the points of a face.
 LAYOUTS = (
     _row_layout(6, "I", 68, ClientRange(3561)),
     _row_layout(5, "H", 68, ClientRange(3537, 3537)),

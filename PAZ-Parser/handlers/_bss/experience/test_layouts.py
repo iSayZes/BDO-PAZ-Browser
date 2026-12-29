@@ -38,12 +38,12 @@ def _record(layout: ExperienceLayout, class_type: int, level: int) -> bytes:
 
 
 def _file(layout: ExperienceLayout, *class_types: int, levels: int = 2) -> bytes:
-    """PABR, one group per class, the zero run and an empty string table."""
+    """PABR, one group per class, the empty groups and an empty string table."""
     groups = b"".join(
         _COUNT.pack(levels) + b"".join(_record(layout, class_type, level) for level in range(levels))
         for class_type in class_types
     )
-    body = b"PABR" + groups + bytes(layout.zero_run)
+    body = b"PABR" + groups + bytes(layout.empty_groups_size)
     return body + _COUNT.pack(0) + _COUNT.pack(len(body)) + bytes(4)
 
 

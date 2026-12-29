@@ -16,11 +16,7 @@ _LANG_DIR = Path(__file__).parent / "lang"
 
 
 class EnchantFailCountExpBssHandler(PreviewHandler):
-    """One row per (stack, feed key, enchant level).
-
-    `unknown_01`, the only value, stays on the record for search and export
-    but gets no column until it is named.
-    """
+    """One row per (stack, feed key, enchant level), with the fail stacks the item adds there."""
 
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
@@ -29,6 +25,7 @@ class EnchantFailCountExpBssHandler(PreviewHandler):
             Column(cols["fairyFeedKey"], "num", sort_key="fairy_feed_key"),
             # Sorts by level so TET and PEN keep game order.
             Column(cols["enchantLevel"], sort_key="enchant_level"),
+            Column(cols["feedValue"], "num", sort_key="feed_value"),
         ]
 
     def sortable_fields(self) -> tuple[str, ...]:
@@ -58,6 +55,7 @@ class EnchantFailCountExpBssHandler(PreviewHandler):
                 e(f"{record['stack']:,}"),
                 e(record["fairy_feed_key"]),
                 e(enchant_level_text(record["enchant_level"]) or record["enchant_level"]),
+                e(record["feed_value"]),
             ]
             for record in slice_
         ]

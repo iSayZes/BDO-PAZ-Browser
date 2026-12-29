@@ -10,7 +10,16 @@ import knowledge_sources
 from _common.lookup_index import IndexKind, init_index
 from _common.region_spawns import build_dialog_spawn_index
 from _dbss.detail_dialog.knowledge import build_knowledge_dialog_condition_index, build_knowledge_dialog_index
-from knowledge_sources import Condition, card_spots, dialog_sources, givers_at, merged_alternatives, parse_condition
+from knowledge_sources import (
+    Condition,
+    card_spots,
+    dialog_sources,
+    givers_at,
+    merged_alternatives,
+    parse_condition,
+    quest_sources,
+    quests_at,
+)
 from tests.fixtures import load_binary_fixture
 
 # IDs no client has, so LOC never names them, loaded or not.
@@ -26,6 +35,9 @@ _KINDS = (
     IndexKind.KNOWLEDGE_DIALOGS,
     IndexKind.KNOWLEDGE_DIALOG_CONDITIONS,
     IndexKind.DIALOG_SPAWN,
+    IndexKind.KNOWLEDGE_QUESTS,
+    IndexKind.KNOWLEDGE_QUEST_INFO,
+    IndexKind.KNOWLEDGE_QUEST_SPAWN,
 )
 
 
@@ -81,6 +93,23 @@ def test_givers_at_a_spot_are_the_npcs_that_stand_there() -> None:
     assert [giver.character_id for giver in givers_at(_CARD, (0, 0))] == [_NPC, _OTHER_NPC]
     assert [giver.character_id for giver in givers_at(_CARD, (9000, 0))] == [_OTHER_NPC]
     assert givers_at(_CARD, (500_000, 0)) == ()
+
+
+def test_a_quest_places_its_card_at_the_npc_that_takes_it() -> None:
+    first, last, by_spirit = 1 << 16 | 65_001, 9 << 16 | 65_001, 2 << 16 | 65_002
+    init_index(IndexKind.KNOWLEDGE_QUESTS, {_CARD: (last, by_spirit), _OTHER_CARD: (by_spirit,)})
+    init_index(IndexKind.KNOWLEDGE_QUEST_INFO, {last: (_key(_NPC, 519), first), by_spirit: (0, 0)})
+    init_index(IndexKind.KNOWLEDGE_QUEST_SPAWN, {_key(_NPC, 519): (5000, 6000)})
+
+    handed_in, spirit = quest_sources(_CARD)
+
+    assert (handed_in.quest.chain_id, handed_in.quest.quest_id) == (65_001, 9)
+    assert handed_in.start is not None and handed_in.start.quest_id == 1
+    assert (handed_in.character_id, handed_in.dialog_index, handed_in.spots) == (_NPC, 519, ((5000, 6000),))
+    assert (spirit.start, spirit.character_id, spirit.character_name, spirit.spots) == (None, 0, "", ())
+    assert card_spots() == {_CARD: ((5000, 6000),)}
+    assert quests_at(_CARD, (5000, 6000)) == (handed_in,)
+    assert quests_at(_CARD, (90_000, 0)) == ()
 
 
 @pytest.mark.parametrize(

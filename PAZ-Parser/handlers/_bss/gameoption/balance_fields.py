@@ -31,6 +31,20 @@ STAT_BONUSES = Run(
     ),
 )
 
+# The bonus arrays the client reads since client 2970, indexed by the displayed
+# AP (DD) or DP (the others). Client Lua names the four known ones.
+REBOOT_BONUSES = Run(
+    "",
+    (
+        RunField("reboot_bonus_dd_from_stat", "f", "2000"),
+        RunField("reboot_bonus_mon_dd_from_stat", "f", "2000"),
+        RunField("reboot_bonus_pv_from_stat", "f", "2000"),
+        RunField("unknown_5e85", "f", "2000"),
+        RunField("unknown_7dc5", "f", "2000"),
+        RunField("reboot_bonus_damage_resistance", "i", "2000"),
+    ),
+)
+
 CLASS_BALANCE = Run(
     "ClassBalance",
     (

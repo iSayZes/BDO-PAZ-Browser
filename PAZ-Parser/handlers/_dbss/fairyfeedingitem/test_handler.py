@@ -43,7 +43,7 @@ CASE = HandlerCase(
                 "item_id",
                 "padding_08",
                 "exp",
-                "unknown_14",
+                "load_tick_count",
                 "item_name",
                 "icon_path",
             ],

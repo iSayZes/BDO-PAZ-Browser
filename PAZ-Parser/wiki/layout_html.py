@@ -5,7 +5,7 @@ Versions rows gets tabs instead. The pill in the card head names the layout.
 """
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from html import escape
 
 from .layout_view import FieldView, LayoutView, StructureView
@@ -13,6 +13,10 @@ from .markdown_html import LinkMap, render_inline, render_markdown, slug
 from .type_html import type_html
 
 _STATE_LABEL = {"known": "Known", "unknown": "Unknown", "ref": "Structure"}
+# A longer field shows only the bytes at its ends: `cells` of worldmapgrid.bss has 4,317,184 of them, a 198 MB page.
+_MAX_FIELD_CELLS = 1024
+# One row of the map at its full width (`--cols` in wiki.css).
+_END_CELLS = 32
 _EMPTY_CELL = '<span class="muted">-</span>'
 
 
@@ -89,7 +93,7 @@ def _coverage(view: StructureView) -> str:
 
 
 def _byte_map(fields: tuple[FieldView, ...], layout: int) -> str:
-    """One cell per byte while offsets are absolute; a variable field is one wide cell."""
+    """One cell per byte while offsets are absolute; a variable field, and the middle of a very long one, is one wide cell."""
     cells: list[str] = []
     is_absolute = True
     position = 0
@@ -102,12 +106,23 @@ def _byte_map(fields: tuple[FieldView, ...], layout: int) -> str:
             else:
                 cells.append(f'<span class="b var {view.state} start end" data-f="{index}">{label}</span>')
             continue
-        for k in range(view.size):
+        for k in _shown_bytes(view.size):
+            if k is None:
+                hidden = view.size - 2 * _END_CELLS
+                cells.append(f'<span class="b var {view.state}" data-f="{index}">… {hidden:,} bytes …</span>')
+                continue
             edges = (" start" if k == 0 else "") + (" end" if k == view.size - 1 else "")
             text = f"{position + k:02X}" if is_absolute else ""
             cells.append(f'<span class="b {view.state}{edges}" data-f="{index}">{text}</span>')
         position += view.size
     return f'<div class="bytemap" aria-hidden="true">{"".join(cells)}</div>'
+
+
+def _shown_bytes(size: int) -> Iterable[int | None]:
+    """The bytes of a field that get a cell; None stands for those left out of a very long one."""
+    if size <= _MAX_FIELD_CELLS:
+        return range(size)
+    return (*range(_END_CELLS), None, *range(size - _END_CELLS, size))
 
 
 def _field_table(fields: tuple[FieldView, ...], layout: int, links: LinkMap) -> str:

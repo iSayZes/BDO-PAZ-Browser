@@ -16,18 +16,18 @@ _STRINGS = ("0", "", "Hide", "New_UI_Common_forLua/Skill/04_PC_Skill/04_Debuff.d
 _EFFECT_NAME_REF = 2
 _ICON_REF = 3
 # The empty string, as in every row of clients 1784 and 3482.
-_UNKNOWN_12_REF = 1
+_UI_EFFECT_REF = 1
 
 # Field offsets of each layout as buffsimply_bss.md writes them.
 _OFFSETS = {
     2: {
         "row_size": 32, "id_format": "<I", "need_equip_type": 0x04, "equip_slot": 0x0B,
-        "effect_name_ref": 0x0D, "is_debuff": 0x11, "unknown_12_ref": 0x12, "remove_on_dead": 0x16, "is_shown": 0x17,
+        "effect_name_ref": 0x0D, "is_debuff": 0x11, "ui_effect_ref": 0x12, "remove_on_dead": 0x16, "is_shown": 0x17,
         "display_order": 0x18, "icon_ref": 0x1C,
     },
     1: {
         "row_size": 30, "id_format": "<H", "need_equip_type": 0x02, "equip_slot": 0x09,
-        "effect_name_ref": 0x0B, "is_debuff": 0x0F, "unknown_12_ref": 0x10, "remove_on_dead": 0x14, "is_shown": 0x15,
+        "effect_name_ref": 0x0B, "is_debuff": 0x0F, "ui_effect_ref": 0x10, "remove_on_dead": 0x14, "is_shown": 0x15,
         "display_order": 0x16, "icon_ref": 0x1A,
     },
 }
@@ -45,7 +45,7 @@ def _row(layout: int) -> bytes:
     struct.pack_into("<I", row, offsets["display_order"], 2)
     struct.pack_into("<I", row, offsets["effect_name_ref"], _EFFECT_NAME_REF)
     struct.pack_into("<I", row, offsets["icon_ref"], _ICON_REF)
-    struct.pack_into("<I", row, offsets["unknown_12_ref"], _UNKNOWN_12_REF)
+    struct.pack_into("<I", row, offsets["ui_effect_ref"], _UI_EFFECT_REF)
     return bytes(row)
 
 
@@ -68,7 +68,7 @@ def test_each_layout_reads_the_same_row(layout: int) -> None:
     assert (record["is_debuff"], record["remove_on_dead"], record["is_shown"], record["display_order"]) == (
         True, True, True, 2,
     )
-    assert (record["effect_name"], record["unknown_12"]) == ("Hide", "")
+    assert (record["effect_name"], record["ui_effect"]) == ("Hide", "")
     assert record["icon_path"].endswith("04_debuff.dds")
 
 

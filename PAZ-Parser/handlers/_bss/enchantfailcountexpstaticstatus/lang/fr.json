@@ -2,7 +2,8 @@
   "columns": {
     "stack": "Cumul",
     "fairyFeedKey": "Clé de nourrissage",
-    "enchantLevel": "Niveau d'optimisation"
+    "enchantLevel": "Niveau d'optimisation",
+    "feedValue": "Valeur de nourrissage"
   },
   "meta": {
     "count": "{count} entrées dans {stack_count} cumuls"

@@ -69,7 +69,7 @@ _CASES = [
 @pytest.mark.parametrize(("layout", "table"), _CASES)
 def test_each_older_layout_reads_its_own_chart(layout: ChartLayout, table: ParameterTable) -> None:
     chart = parse_chart(_older_chart(layout, table), "test.paac")
-    assert (chart.layout, chart.event_count) == (layout.number, len(_EVENTS[layout.number]))
+    assert (chart.layout, chart.events.count) == (layout.number, len(_EVENTS[layout.number]))
     [record] = chart_records(chart, [])
     assert record["action_name"] == "WAIT"
     assert record["unknown_fourth_rows"] == [[3, 4, 5 if layout.action_row_a_u32 else None]]
@@ -98,7 +98,7 @@ def test_the_effect_parameter_size_places_the_attachment_count(size: int, count_
     parameters[count_offset] = 1
     effect = struct.pack("<IIQ", 0, 0, size) + bytes(parameters) + bytes(56)
     chart = parse_chart(_chart(LAYOUT_17, events=[_event(0x06, effect + bytes(2))]), "test.paac")
-    assert chart.event_count == 1
+    assert chart.events.count == 1
 
 
 def test_the_layouts_are_numbered_from_the_oldest() -> None:

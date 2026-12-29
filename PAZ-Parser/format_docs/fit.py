@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from functools import partial
 
-from .model import FILE_LAYOUT, Layout, Structure, companion_key, resolved_structures
-from .type_grammar import parse_type
-from .walk_model import FileFit, LayoutFit, LayoutMiss, WalkError
-from .walker import walk_file
+from _common.layout import walker
+from _common.layout.model import FILE_LAYOUT, Layout, Structure, companion_key, resolved_structures
+from _common.layout.type_grammar import parse_type
+from _common.layout.walk_model import FileFit, LayoutFit, LayoutMiss, WalkError
+
+from .native_walk import NativeBreak, walk_file
 
 # Per offset file, the structures it was walked by with what the walk gave.
 OffsetWalks = dict[str, tuple[tuple[Structure, ...], FileFit, dict[int, int]]]
@@ -47,14 +50,32 @@ def _fit_layout(
     for name in order:
         top = top_structure(structures, name)
         if top is None:
-            return LayoutMiss(number, name, WalkError(FILE_LAYOUT, "(none)", 0, "the layout has no table for this file"))
+            missing = WalkError(FILE_LAYOUT, "(none)", 0, "the layout has no table for this file")
+            return LayoutMiss(number, name, partial(_known_error, missing))
         try:
             fit, sizes = _walk_once(name, files[name], top, structures, sizes_by_file, offset_walks)
         except WalkError as error:
-            return LayoutMiss(number, name, error)
+            return LayoutMiss(number, name, partial(_known_error, error))
+        except NativeBreak:
+            return LayoutMiss(number, name, partial(_python_error, name, files[name], top, structures, sizes_by_file))
         fits[name] = fit
         sizes_by_file[name] = sizes
     return LayoutFit(number, tuple(fits[name] for name in files))
+
+
+def _known_error(error: WalkError) -> WalkError:
+    return error
+
+
+def _python_error(
+    name: str, data: bytes, top: Structure, structures: Mapping[str, Structure], sizes_by_file: Mapping[str, Mapping[int, int]]
+) -> WalkError:
+    """Where the Python walk breaks in a file the Rust walk found not to fit."""
+    try:
+        walker.walk_file(name, data, top, structures, sizes_by_file)
+    except WalkError as error:
+        return error
+    raise RuntimeError(f"{name}: the Rust walk breaks where the Python walk fits")
 
 
 def _walk_order(structures: Mapping[str, Structure], files: Mapping[str, bytes]) -> list[str]:

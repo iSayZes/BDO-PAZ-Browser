@@ -3,9 +3,31 @@
     "productId": "ID товара",
     "icon": "Значок",
     "product": "Товар",
+    "category": "Категория",
+    "priceType": "Тип цены",
+    "price": "Цена",
+    "discount": "Скидка",
     "itemId": "ID предмета",
     "item": "Предмет",
+    "contents": "Содержимое",
+    "classes": "Классы",
+    "purchaseLimit": "Лимит покупок",
+    "limitPer": "Лимит на",
+    "reset": "Сброс лимита",
+    "displayed": "Показывается",
+    "offerGroup": "Группа предложения",
+    "buyCondition": "Условие покупки",
     "description": "Описание"
+  },
+  "allClasses": "Все",
+  "limitTypes": {
+    "atCharacter": "Персонаж",
+    "atAccount": "Аккаунт"
+  },
+  "resetTypes": {
+    "day": "Ежедневно",
+    "week": "Еженедельно",
+    "month": "Ежемесячно"
   },
   "offsetColumns": {
     "productId": "ID товара",

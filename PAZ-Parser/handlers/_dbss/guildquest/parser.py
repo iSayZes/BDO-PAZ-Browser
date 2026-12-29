@@ -7,11 +7,12 @@ A u32 row count, then rows back to back:
     | u32 limit_minute | u32 need_item_key | i64 need_item_count | u8 is_preoccupancy
     | reward group (base, select and season rewards, i64 reward_sell_price)
     | u32 contents_group_count | u32 contents_group_hashes[] | u8 guild_quest_type
-    | u32 unknown_value_count | u32 unknown_values[] | u32 | u32
+    | u32 unknown_value_count | u32 unknown_values[] | u32
+    | u32 text_no
 
 That is Layout 5 (client 2923 on). The reward entry is longer in the older
 layouts, and up to client 2844 (Layouts 1 to 3) the row ends with
-u32 boss_spawn_type | u32 boss_spawn_cost | u32 after guild_quest_type.
+u32 boss_spawn_type | u32 boss_spawn_cost | u32 text_no after guild_quest_type.
 Nothing in the file names its layout; the parser keeps the first layout, in
 client order, whose rows end at the end of the file (`LAYOUTS`).
 
@@ -50,9 +51,9 @@ _U16 = struct.Struct("<H")
 _U32 = struct.Struct("<I")
 # limit_minute, need_item_key, need_item_count, is_preoccupancy
 _ACCEPT = struct.Struct("<IIqB")
-# unknown_after_unknown_values, unknown_end
+# unknown_after_unknown_values, text_no
 _END = struct.Struct("<II")
-# boss_spawn_type, boss_spawn_cost, unknown_end
+# boss_spawn_type, boss_spawn_cost, text_no
 _BOSS_END = struct.Struct("<III")
 
 
@@ -63,21 +64,21 @@ def _u32_list(reader: RecordReader) -> list[int]:
 
 def _tail_with_values(reader: RecordReader) -> dict:
     unknown_values = _u32_list(reader)
-    unknown_after_unknown_values, unknown_end = reader.unpack(_END)
+    unknown_after_unknown_values, text_no = reader.unpack(_END)
     return {
         "unknown_value_count": len(unknown_values),
         "unknown_values": unknown_values,
         "unknown_after_unknown_values": unknown_after_unknown_values,
-        "unknown_end": unknown_end,
+        "text_no": text_no,
     }
 
 
 def _tail_with_boss(reader: RecordReader) -> dict:
-    boss_spawn_type, boss_spawn_cost, unknown_end = reader.unpack(_BOSS_END)
+    boss_spawn_type, boss_spawn_cost, text_no = reader.unpack(_BOSS_END)
     return {
         "boss_spawn_type": boss_spawn_type,
         "boss_spawn_cost": boss_spawn_cost,
-        "unknown_end": unknown_end,
+        "text_no": text_no,
     }
 
 

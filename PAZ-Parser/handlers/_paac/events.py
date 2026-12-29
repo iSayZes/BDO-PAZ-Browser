@@ -3,14 +3,18 @@
 Each kind below is one of the `... Fields` structures of
 docs/file-formats/other/actionchart_paac.md, written as a list of reads, and
 `event_types.py` has the kind of each type per layout. A number at the end of a
-kind is the last client that reads it. The handler shows no event, so
-`skip_events()` only walks past them.
+kind is the last client that reads it. `read_events()` keeps the blocks of the
+attack events, which `attacks.py` decodes, and the effects and effect switches
+of `effects.py`. It walks past everything else.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import dataclass, field
 
+from .attacks import AttackBlocks
+from .effects import Effect, EffectSwitch, read_effect_data, read_effect_switch
 from .reader import ChartReader
 
 # One read each: "string" (u32 table index), "u8" / "u16" / "u32", "block" (u64
@@ -93,11 +97,6 @@ KINDS: Mapping[str, tuple[str, ...]] = {
     "attack_bounds": ("block", "raw33"),
 }
 
-# Where the Effect Data parameters hold the attachment count: byte 0x70, except in the
-# 106-byte parameters of the charts older than client 1614.
-_EFFECT_COUNT_INDEX = 0x70
-_EFFECT_COUNT_INDEX_BY_SIZE: Mapping[int, int] = {0x6A: 0x67}
-
 
 def skip_condition_set(reader: ChartReader) -> None:
     """A Condition Set: two u32 flags, then a u16 list and a 16-byte list when they are set."""
@@ -108,13 +107,25 @@ def skip_condition_set(reader: ChartReader) -> None:
         reader.raw(16 * reader.count())
 
 
-def skip_effect_data(reader: ChartReader) -> None:
-    """Effect Data: two strings, the parameters, then the attachments one byte of them counts."""
-    reader.raw(8)
-    parameters = reader.block()
-    index = _EFFECT_COUNT_INDEX_BY_SIZE.get(len(parameters), _EFFECT_COUNT_INDEX)
-    attachments = parameters[index] if len(parameters) > index else 0
-    reader.raw(56 * attachments)
+@dataclass(frozen=True)
+class FrameEvents:
+    """How many events a list has, and by event index the blocks of its attacks, its effects and its switches."""
+
+    count: int = 0
+    attacks: Mapping[int, AttackBlocks] = field(default_factory=dict)
+    effects: Mapping[int, Effect] = field(default_factory=dict)
+    switches: Mapping[int, EffectSwitch] = field(default_factory=dict)
+
+
+def _read_blocks(reader: ChartReader, reads: tuple[str, ...]) -> AttackBlocks:
+    """Walk an event's fields and keep its sized blocks."""
+    blocks = []
+    for read in reads:
+        if read == "block":
+            blocks.append(reader.block())
+        else:
+            _skip_read(reader, read)
+    return tuple(blocks)
 
 
 def _skip_read(reader: ChartReader, read: str) -> None:
@@ -129,7 +140,7 @@ def _skip_read(reader: ChartReader, read: str) -> None:
     elif read.startswith("raw"):
         reader.raw(int(read[3:]))
     elif read == "effect":
-        skip_effect_data(reader)
+        read_effect_data(reader)
     elif read == "names":
         reader.raw(4 * reader.u8())
     elif read == "bytes":
@@ -145,13 +156,16 @@ def _skip_read(reader: ChartReader, read: str) -> None:
         raise ValueError(f"unknown frame event read {read!r}")
 
 
-def skip_events(reader: ChartReader, types: Mapping[int, str], base_size: int) -> int:
-    """Walk a u32-counted list of frame events; return the count.
+def read_events(reader: ChartReader, types: Mapping[int, str], base_size: int) -> FrameEvents:
+    """Walk a u32-counted list of frame events, keeping its attacks, effects and effect switches.
 
     The last byte of an event's `base_size` bytes counts its Condition Sets.
     """
     count = reader.short_count()
-    for _ in range(count):
+    attacks: dict[int, AttackBlocks] = {}
+    effects: dict[int, Effect] = {}
+    switches: dict[int, EffectSwitch] = {}
+    for index in range(count):
         start = reader.pos
         event_type = reader.u8()
         kind = types.get(event_type)
@@ -163,6 +177,16 @@ def skip_events(reader: ChartReader, types: Mapping[int, str], base_size: int) -
             raise ValueError(f"frame event at 0x{start:X} has a {len(base)}-byte base, not {base_size}")
         for _ in range(base[-1]):
             skip_condition_set(reader)
-        for read in KINDS[kind]:
+        reads = KINDS[kind]
+        if reads[: len(_ATTACK)] == _ATTACK:
+            attacks[index] = _read_blocks(reader, reads)
+            continue
+        if reads[:1] == ("effect",):
+            effects[index] = read_effect_data(reader)
+            reads = reads[1:]
+        elif reads[: len(_SWITCH)] == _SWITCH:
+            switches[index] = read_effect_switch(reader)
+            reads = reads[len(_SWITCH):]
+        for read in reads:
             _skip_read(reader, read)
-    return count
+    return FrameEvents(count, attacks, effects, switches)

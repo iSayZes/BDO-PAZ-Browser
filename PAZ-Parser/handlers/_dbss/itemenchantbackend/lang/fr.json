@@ -5,7 +5,9 @@
     "item": "Objet",
     "maxLevel": "Niveau max.",
     "accessLevel": "Niveau d'accès",
-    "crystalGroup": "Groupe de cristaux"
+    "enchantDifficulty": "Difficulté d'optimisation",
+    "crystalGroup": "Groupe de cristaux",
+    "opensWindow": "Fenêtre ouverte"
   },
   "meta": {
     "count": "{count} objets"

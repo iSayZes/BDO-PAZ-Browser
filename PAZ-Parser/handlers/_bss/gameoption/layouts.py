@@ -1,9 +1,8 @@
 """The `gameoption.bss` layouts: the head and the option runs of each client range.
 
-Layouts 1 to 18 (clients 1685 to 1980) read the whole record. They derive from
-the runs of client 1784, Layout 8. The live client's runs end before the block
-no layout reads yet, and Layouts 19 to 22 stop after the
-`MovementVerifyOption` run, as the doc does.
+Layouts 1 to 18 (clients 1685 to 1980) and 23 to 25 (clients 3464 and later)
+read the whole record. They derive from the runs of client 1784, Layout 8.
+Layouts 19 to 22 stop after the `MovementVerifyOption` run, as the doc does.
 Full layouts in docs/file-formats/bss/gameoption_bss.md.
 """
 
@@ -16,11 +15,13 @@ from .balance_fields import (
     BALANCE_LISTS,
     CLASS_BALANCE,
     LOCAL_MARKET_PRICE,
+    REBOOT_BONUSES,
     STAT_BONUSES,
     TRANSLATE_STAT,
 )
 from .head_fields import HEAD
 from .live_fields import LIVE_RUNS
+from .live_tail_fields import tail_before_3561, with_exception_ways
 from .localizing_fields import CLASS_OPTIONS, CONTENTS_GROUPS, RATE_OPTIONS, REGION_OPTIONS, SERVICE_OPTIONS
 from .run_edits import Runs, before, changed, without
 from .run_fields import (
@@ -48,11 +49,6 @@ class GameOptionLayout:
     clients: tuple[ClientRange, ...]
     # True when the runs end at the string table. A read that stops elsewhere is refused.
     is_whole: bool = False
-
-
-def _unread_arrays(value_count: int) -> Run:
-    """The arrays of four-byte values between the head and the first run."""
-    return Run("", (RunField("unknown_c5", f"{4 * value_count}s"),))
 
 
 # The heads, newest first. Each starts from the next newer one.
@@ -83,7 +79,8 @@ def _etc_option_1() -> Runs:
     """The first `EtcOption` run up to client 1980."""
     runs = without(
         (ETC_OPTION,),
-        *(f"unknown_working_trash_exchange_keys_{offset}" for offset in ("2e", "32", "8e", "bc", "c0")),
+        *(f"unknown_working_trash_exchange_keys_{offset}" for offset in ("2e", "32", "bc", "c0")),
+        "tent_slope_limit",
     )
     # The character key grew to a u32 with client 3561, the two collect keys some time after 1980.
     for name in ("desert_storm_shielder_character_keys", "pruning", "catchbug"):
@@ -150,49 +147,51 @@ _RUNS_1 = changed(
 )
 
 # Newer than client 1784, each from the next older one. The `_END` fields follow the last run.
-_END_9 = (RunField("unknown_00", "I"),)
-_END_12 = (*_END_9, RunField("unknown_04", "Q"), RunField("unknown_0c", "Q"))
-_END_15 = (*_END_12, RunField("unknown_14", "I"))
-_END_17 = (*_END_15, RunField("unknown_18", "I"), RunField("unknown_1c", "H", "unknown_18"))
+_END_9 = (RunField("moon_stone_item_key", "I", "", "item"),)
+_END_12 = (*_END_9, RunField("agris_field_max_times", "q", "2"))
+_END_15 = (*_END_12, RunField("marny_wave_condition", "HH"))
+_END_17 = (*_END_15, *counted("exception_way_region_keys", "H", sheet="ExceptionWay"))
 _BODY_9 = _RUNS_8
 _BODY_10 = without(_BODY_9, "need_tick_for_update")
 _BODY_10 = changed(_BODY_10, "occupy_siege_item_drop_buffs", count="10")
 _BODY_10 = changed(_BODY_10, "occupy_siege_etc_drop_buffs", count="10")
-_BODY_11 = before(_BODY_10, "possible_class_ref", RunField("unknown_cash_item_weight_keys_00", "B"))
+_BODY_11 = before(_BODY_10, "possible_class_ref", RunField("arena_season", "B"))
 _BODY_13 = before(
     _BODY_11,
     "possible_class_ref",
-    RunField("unknown_cash_item_weight_keys_09", "i"),
-    RunField("unknown_cash_item_weight_keys_0d", "i"),
+    RunField("artifact_inventory_count", "i"),
+    RunField("artifact_set_count", "i"),
 )
-_BODY_14 = before(
-    _BODY_13,
-    "unknown_cash_item_weight_keys_09",
-    RunField("unknown_cash_item_weight_keys_01", "i"),
-    RunField("unknown_cash_item_weight_keys_05", "i"),
-)
-_BODY_16 = before(_BODY_14, "special_character_level", RunField("unknown_00", "q"))
+_BODY_14 = before(_BODY_13, "artifact_inventory_count", RunField("item_probability_max_groups", "i", "2"))
+_BODY_16 = before(_BODY_14, "special_character_level", RunField("max_family_point_reward_money", "q"))
 _BODY_18 = before(_BODY_16, "possible_class_ref", RunField("unknown_after_cash_item_weight_keys", "I"))
 
-_LIVE_RUNS_24 = changed(LIVE_RUNS, "desert_storm_shielder_character_keys", fmt="H")
+_LIVE_RUNS_24 = changed(tail_before_3561(LIVE_RUNS), "desert_storm_shielder_character_keys", fmt="H")
+_LIVE_RUNS_23 = with_exception_ways(_LIVE_RUNS_24)
 _SHORT_RUNS_24 = changed(BODY_RUNS, "desert_storm_shielder_character_keys", fmt="H")
 _VERIFIED_RUNS = (SERVANT_OPTION, MOVEMENT_VERIFY_OPTION)
 _VERIFIED_RUNS_20 = (STAT_BONUSES, *_SERVANT_OPTION_20, MOVEMENT_VERIFY_OPTION)
 
 
+def _live(number: int, runs: Runs, first: int, last: int | None) -> GameOptionLayout:
+    """A layout of the live head whose runs reach the string table."""
+    return GameOptionLayout(number, HEAD, runs, (ClientRange(first, last),), is_whole=True)
+
+
 def _whole(number: int, runs: Runs, first: int, last: int, end: tuple[RunField, ...] = ()) -> GameOptionLayout:
     """A layout of the 1784 head whose runs, with the `end` fields after them, reach the string table."""
-    all_runs = (*runs, Run("", end)) if end else runs
+    all_runs = (*runs, Run("EtcOption", end)) if end else runs
     return GameOptionLayout(number, _HEAD_1[0], all_runs, (ClientRange(first, last),), is_whole=True)
 
 
 # Newest first. The three entries without a client are what is left when a
 # patch moves a field past the ItemMarket run.
 LAYOUTS: tuple[GameOptionLayout, ...] = (
-    GameOptionLayout(25, HEAD, LIVE_RUNS, (ClientRange(3561),)),
-    GameOptionLayout(24, HEAD, _LIVE_RUNS_24, (ClientRange(3464, 3537),)),
-    GameOptionLayout(22, HEAD, (_unread_arrays(12000), *_VERIFIED_RUNS), (ClientRange(3037, 3454),)),
-    GameOptionLayout(21, _HEAD_21[0], (_unread_arrays(26000), *_VERIFIED_RUNS), (ClientRange(2978, 3021),)),
+    _live(25, LIVE_RUNS, 3561, None),
+    _live(24, _LIVE_RUNS_24, 3537, 3537),
+    _live(23, _LIVE_RUNS_23, 3464, 3483),
+    GameOptionLayout(22, HEAD, (REBOOT_BONUSES, *_VERIFIED_RUNS), (ClientRange(3037, 3454),)),
+    GameOptionLayout(21, _HEAD_21[0], (STAT_BONUSES, REBOOT_BONUSES, *_VERIFIED_RUNS), (ClientRange(2978, 3021),)),
     GameOptionLayout(20, _HEAD_20[0], _VERIFIED_RUNS_20, (ClientRange(2567, 2794),)),
     GameOptionLayout(19, _HEAD_19[0], _VERIFIED_RUNS_20, (ClientRange(2384, 2560),)),
     _whole(18, _BODY_18, 1980, 1980, _END_17),

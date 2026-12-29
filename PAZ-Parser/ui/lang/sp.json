@@ -68,7 +68,6 @@
       "marker": "Marcador"
     },
     "knowledge": {
-      "missing": "Sin aprender",
       "learned": "Aprendidos",
       "open": "Abrir en Conocimientos",
       "npc": "PNJ: {name} ({id})",
@@ -85,12 +84,21 @@
     "search": "Nombre o ID de carta…",
     "onlyMissing": "Solo los que faltan",
     "onlyPositioned": "Solo con posición",
+    "gradeFilter": {
+      "label": "Grado",
+      "all": "Todas las cartas",
+      "below": "Por debajo de {grade}",
+      "none": "Sin grado"
+    },
     "learnedTotal": "Aprendidos",
     "energyTotal": "Energía",
     "energy": "{earned} / {total} Energía",
+    "pointsTotal": "{theme}: puntos",
+    "points": "{earned} / {total} puntos",
+    "grade": "Grado: {name}",
     "notInClient": "{count} cartas aprendidas no están en este cliente.",
     "import": "Importar progreso",
-    "importHint": "Añade las cartas aprendidas de un archivo de progreso. No se quita ninguna.",
+    "importHint": "Añade las cartas aprendidas y los grados de un archivo de progreso. No se quita nada.",
     "imported": "Importado: {known} de {total} ID de carta están en este cliente.",
     "importFailed": "Error al importar: {message}",
     "noMatches": "Ningún conocimiento coincide.",
@@ -112,6 +120,9 @@
     "source": "Fuente: {file}",
     "showOnMap": "Mostrar en el mapa",
     "dialogs": "Lo dan los PNJ",
+    "quests": "Lo dan las misiones",
+    "questStart": "Inicio de la cadena",
+    "questHandIn": "Se entrega a",
     "condition": {
       "notExplored": "Sin explorar: {name}",
       "learned": "Aprendido: {name}",

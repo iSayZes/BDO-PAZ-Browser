@@ -4,8 +4,8 @@ A run is the part of the record that holds the columns of one option sheet
 (`BattleOption`, `EtcOption`, ...). Each field is one number, a fixed array, or
 a counted array whose count is an earlier field of the same run. The field
 lists are in `head_fields.py`, `run_fields.py`, `balance_fields.py`,
-`localizing_fields.py`, `tail_fields.py` and `live_fields.py`. The layout is in
-docs/file-formats/bss/gameoption_bss.md.
+`localizing_fields.py`, `tail_fields.py`, `live_fields.py` and
+`live_tail_fields.py`. The layout is in docs/file-formats/bss/gameoption_bss.md.
 """
 
 from __future__ import annotations
@@ -17,9 +17,6 @@ from _common.record_reader import RecordReader
 from .zero_fields import ZERO_FIELDS
 
 
-_LIST_COUNT = struct.Struct("<I")
-
-
 @dataclass(frozen=True)
 class RunField:
     """One field of a run.
@@ -27,8 +24,9 @@ class RunField:
     `fmt` is the `struct` format of one element (`"Q"`, `"If"` for a pair,
     `"41s"` for a byte run). `count` is empty for a single element, a number
     for a fixed array, or the name of the earlier field that counts the
-    elements. `list_fmt` is set when each element ends in a u32 count and that
-    many values of its own. `sheet` is empty for a column of the run's sheet.
+    elements. `list_fmt` is set when each element ends in a count, a u32 unless
+    `list_count_fmt` says otherwise, and that many values of its own. `sheet`
+    is empty for a column of the run's sheet.
 
     `kind` says what the value names: `item` (an item key), `items` (item
     keys), `item_counts` (pairs of an item key and a count), `string` (a
@@ -43,6 +41,7 @@ class RunField:
     kind: str = ""
     list_fmt: str = ""
     sheet: str = ""
+    list_count_fmt: str = "I"
 
     @property
     def is_unknown(self) -> bool:
@@ -132,10 +131,10 @@ def _read_element(reader: RecordReader, field: RunField) -> int | float | bytes 
 
 
 def _read_list(reader: RecordReader, field: RunField) -> tuple:
-    """The u32 count and the values at the end of one element."""
+    """The count and the values at the end of one element."""
     element = struct.Struct("<" + field.list_fmt)
     offset = reader.pos
-    (count,) = reader.unpack(_LIST_COUNT)
+    (count,) = reader.unpack(struct.Struct("<" + field.list_count_fmt))
     if count * element.size > reader.remaining():
         raise ValueError(f"a list of `{field.name}` counts {count} values, past the record at 0x{offset:X}")
     (raw,) = reader.unpack(struct.Struct(f"{count * element.size}s"))

@@ -11,7 +11,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
 from format_docs import read_layouts, shared_layout_path, structure_sizes
-from _common.layout.fit import top_structure
+from format_docs.fit import top_structure
 from format_docs.markdown import numbered_lines, sections
 from _common.layout.model import Field, Layout, Structure
 from _common.layout.model import UNKNOWN_PREFIX

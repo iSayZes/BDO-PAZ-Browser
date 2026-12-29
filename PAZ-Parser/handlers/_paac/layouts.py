@@ -27,7 +27,7 @@ class ItemList(Enum):
     An item is a u8 value with the first and last clip frame it holds for.
     """
 
-    UNKNOWN_FIRST = ("unknown_first_items", "unknown_00", "<Bff")
+    CAMERA_ROTATION = ("camera_rotation_items", "camera_rotation", "<Bff")
     GUARD = ("guard_items", "guard_type", "<Bqq")
     GUARD_FLOAT = ("guard_items", "guard_type", "<Bff")
     UNKNOWN_THIRD = ("unknown_third_items", "unknown_00", "<Bff")
@@ -84,7 +84,7 @@ LAYOUT_39 = ChartLayout(
     element_u32_34=False,
     element_string_count=1,
     record_set_u32=False,
-    element_items=(ItemList.UNKNOWN_FIRST, ItemList.GUARD, ItemList.UNKNOWN_THIRD),
+    element_items=(ItemList.CAMERA_ROTATION, ItemList.GUARD, ItemList.UNKNOWN_THIRD),
     parameters=(parameters.PARAMETERS_LIVE, parameters.PARAMETERS_3258, parameters.PARAMETERS_2919),
     element_link_size=18,
     clients=(ClientRange(WIDE_KEY_CLIENT),),
@@ -129,7 +129,7 @@ LAYOUT_30 = replace(LAYOUT_31, number=30, group_strings=False, clients=(ClientRa
 LAYOUT_29 = replace(
     LAYOUT_30,
     number=29,
-    element_items=(ItemList.UNKNOWN_FIRST, ItemList.GUARD_FLOAT, ItemList.UNKNOWN_THIRD),
+    element_items=(ItemList.CAMERA_ROTATION, ItemList.GUARD_FLOAT, ItemList.UNKNOWN_THIRD),
     parameters=(parameters.PARAMETERS_2919, parameters.PARAMETERS_2513),
     clients=(ClientRange(2513, 2606),),
 )
@@ -138,7 +138,7 @@ LAYOUT_29 = replace(
 LAYOUT_28 = replace(
     LAYOUT_29,
     number=28,
-    element_items=(ItemList.UNKNOWN_FIRST, ItemList.UNKNOWN_THIRD),
+    element_items=(ItemList.CAMERA_ROTATION, ItemList.UNKNOWN_THIRD),
     parameters=(parameters.PARAMETERS_2510,),
     clients=(ClientRange(2507, 2510),),
 )
@@ -147,7 +147,7 @@ LAYOUT_28 = replace(
 LAYOUT_27 = replace(
     LAYOUT_28,
     number=27,
-    element_items=(ItemList.UNKNOWN_FIRST,),
+    element_items=(ItemList.CAMERA_ROTATION,),
     has_wide_item_counts=False,
     clients=(ClientRange(2492, 2503),),
 )

@@ -72,12 +72,10 @@ CASE = HandlerCase(
                 "worker_luck",
                 "worker_base_work_speed",
                 "unknown_04",
-                "unknown_0c",
             ],
         ),
         DeclaredCountTest(declared=_entry_rows()),
         RangeTest(col="unknown_04", min_val=0, max_val=0),
-        RangeTest(col="unknown_0c", min_val=0, max_val=0),
         RangeTest(col="worker_grade", min_val=WorkerGrade.NAIVE, max_val=WorkerGrade.ARTISAN),
         TargetTest(col="selection_id", value=77, expected={"selection_name": "Calpheon City"}),
         TargetTest(col="selection_id", value=735, expected={"selection_name": "Grána"}),
@@ -143,7 +141,7 @@ def test_plantworkerselect_bss(
 
 @pytest.mark.parametrize("key", ["I", "H"], ids=["layout 2", "layout 1"])
 def test_both_key_widths_read_the_same_entries(key: str) -> None:
-    entries = b"".join(struct.pack(f"<H{key}III", 77, worker, 0, 1500, 0) for worker in (7501, 7502))
+    entries = b"".join(struct.pack(f"<H{key}Iq", 77, worker, 0, 1500) for worker in (7501, 7502))
     records = parse_plantworkerselect_records(struct.pack("<II", 1, 2) + entries)
     assert [(record["selection_id"], record["worker_id"], record["hire_cost"]) for record in records] == [
         (77, 7501, 1500),

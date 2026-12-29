@@ -68,7 +68,6 @@
       "marker": "Marker"
     },
     "knowledge": {
-      "missing": "Missing",
       "learned": "Learned",
       "open": "Open in Knowledge",
       "npc": "NPC: {name} ({id})",
@@ -85,12 +84,21 @@
     "search": "Name or card ID…",
     "onlyMissing": "Only missing",
     "onlyPositioned": "Only with a position",
+    "gradeFilter": {
+      "label": "Grade",
+      "all": "All cards",
+      "below": "Below {grade}",
+      "none": "No grade"
+    },
     "learnedTotal": "Learned",
     "energyTotal": "Energy",
     "energy": "{earned} / {total} Energy",
+    "pointsTotal": "{theme} Points",
+    "points": "{earned} / {total} Points",
+    "grade": "Grade: {name}",
     "notInClient": "{count} learned cards are not in this client.",
     "import": "Import Progress",
-    "importHint": "Add the learned cards of a progress file. None is removed.",
+    "importHint": "Add the learned cards and grades of a progress file. None is removed.",
     "imported": "Imported: {known} of {total} card IDs are in this client.",
     "importFailed": "Import failed: {message}",
     "noMatches": "No knowledge matches.",
@@ -112,6 +120,9 @@
     "source": "Source: {file}",
     "showOnMap": "Show on Map",
     "dialogs": "Given by NPCs",
+    "quests": "Given by Quests",
+    "questStart": "Chain starts with",
+    "questHandIn": "Hand in to",
     "condition": {
       "notExplored": "Not explored: {name}",
       "learned": "Learned: {name}",

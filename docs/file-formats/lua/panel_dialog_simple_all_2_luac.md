@@ -10,7 +10,7 @@ The bytes follow [`luascript_luac.md`](luascript_luac.md).
 
 | Call                        | What the script does with it             | Format doc field                                                                    | Client |
 | --------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------- | ------ |
-| `questInfo:isRemoteQuest()` | A quest without it gets no remote dialog | [`remotequestlist.bss`](../bss/remotequestlist_bss.md) `quest_chain_id`, `quest_id` | 3561 |
+| `questInfo:isRemoteQuest()` | A quest without it gets no remote dialog | [`remotequestlist.bss`](../bss/remotequestlist_bss.md) `quest_chain_id`, `quest_id`, and [`quest.dbss`](../dbss/quest_dbss.md) `is_remote_quest` | 3561 |
 
 ## Versions
 

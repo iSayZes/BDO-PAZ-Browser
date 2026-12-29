@@ -177,11 +177,15 @@ def test_a_layout_reads_the_expirations_and_the_colour(layout: TitleLayout) -> N
     record = b"".join((
         struct.pack("<III", 1, 7, 44),
         _str("칭호", "utf-16-le"), _str("조건", "utf-16-le"),
-        struct.pack("<II20xqq", 0, 3, 7_200, 1 << 33),
+        struct.pack("<7Iqq", 14, 3, 21, 22, 23, 24, 25, 7_200, 1 << 33),
         _str("", "ascii"), _str("FFFF7124", "ascii"),
         struct.pack("<I", 0xFFFF7124), bytes(layout.end_size),
     ))
     (title,) = extract_title_records(struct.pack("<I", 1) + record, {44: (4, len(record))})
 
     assert (title["category_id"], title["title_color_argb"]) == (3, "0xFFFF7124")
+    assert title["contents_group_hashes"] == [7]
+    assert title["title_type"] == 14
+    assert [title["parameter_1"], title["parameter_2"], title["parameter_3"]] == [21, 22, 23]
+    assert (title["need_key"], title["need_count"]) == (24, 25)
     assert (title["acquired_expiration_date"], title["apply_expiration_date"]) == (7_200, 1 << 33)

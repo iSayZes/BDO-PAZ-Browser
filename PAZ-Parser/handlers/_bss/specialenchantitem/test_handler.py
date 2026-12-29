@@ -56,13 +56,13 @@ CASE = HandlerCase(
                 "icon_path",
                 "name_kr",
                 "name",
-                "unknown_12",
+                "is_godr_ayed",
                 "family_name_exception",
                 "hide_enchant_level",
             ],
         ),
         DeclaredCountTest(declared=header_count(offset=4)),
-        RangeTest(col="unknown_12", min_val=0, max_val=1),
+        RangeTest(col="is_godr_ayed", min_val=0, max_val=1),
         RangeTest(col="hide_enchant_level", min_val=0, max_val=1),
         TargetTest(
             col="item_key",
@@ -148,12 +148,12 @@ def _file(flags: tuple[int, ...]) -> bytes:
     return body + strings + struct.pack("<II", len(body), 0)
 
 
-@pytest.mark.parametrize(("flags", "unknown_12"), [((1, 0), 0), ((1,), None)], ids=["layout 2", "layout 1"])
-def test_each_layout_reads_its_row(flags: tuple[int, ...], unknown_12: int | None) -> None:
+@pytest.mark.parametrize(("flags", "is_godr_ayed"), [((1, 0), 0), ((1,), None)], ids=["layout 2", "layout 1"])
+def test_each_layout_reads_its_row(flags: tuple[int, ...], is_godr_ayed: int | None) -> None:
     (record,) = parse_specialenchantitem_records(_file(flags))
 
     assert (record["item_id"], record["enchant_level"], record["name_kr"]) == (_SOVEREIGN_LONGSWORD, _DEC, "\uac80")
-    assert (record["hide_enchant_level"], record["unknown_12"]) == (1, unknown_12)
+    assert (record["hide_enchant_level"], record["is_godr_ayed"]) == (1, is_godr_ayed)
     assert record["family_name_exception"] is None
 
 
@@ -168,9 +168,9 @@ def test_each_layout_reads_its_row(flags: tuple[int, ...], unknown_12: int | Non
     ],
 )
 def test_the_client_picks_the_order_of_the_flags(client: int | None, flags: tuple[int | None, ...]) -> None:
-    """A last byte of 1 is family_name_exception up to client 1908, unknown_12 on newer or unknown clients."""
+    """A last byte of 1 is family_name_exception up to client 1908, is_godr_ayed on newer or unknown clients."""
     set_handler_client(client)
 
     (record,) = parse_specialenchantitem_records(_file((0, 1)))
 
-    assert (record["family_name_exception"], record["hide_enchant_level"], record["unknown_12"]) == flags
+    assert (record["family_name_exception"], record["hide_enchant_level"], record["is_godr_ayed"]) == flags

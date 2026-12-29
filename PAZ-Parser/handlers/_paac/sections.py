@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .conditions import read_condition_record
-from .events import skip_effect_data
+from .effects import read_effect_data
 from .layouts import ChartLayout
 from .reader import ChartReader
 
@@ -93,7 +93,7 @@ def read_head(reader: ChartReader, layout: ChartLayout) -> ChartHead:
     effect_count = reader.count()
     for _ in range(effect_count):
         reader.raw(4)
-        skip_effect_data(reader)
+        read_effect_data(reader)
     for _ in range(reader.count()):
         _skip_keyed_entry(reader)
     reader.raw(_BUFF_EFFECT_ROW_SIZE * reader.count())

@@ -11,6 +11,7 @@ GEAR = "gear.dbss"
 GEAR_OFFSET = "gearoffset.dbss"
 SIGN = "sign.bss"
 OPTION = "option.bss"
+STORY = "story.bss"
 
 
 def _structure(name: str, size: SizeSpec | None, *fields: tuple[str, str, str] | tuple[str, str, str, bool]) -> Structure:
@@ -44,11 +45,20 @@ _SIGN_LAYOUT = Layout(1, 0, (
 _OPTION_LAYOUT = Layout(1, 0, (
     _structure("File Layout", None, ("+0x00", "u32", "wave_count"), ("+0x04", "u32", "id_count"), ("+0x08", "u32[id_count]", "ids")),
 ))
+# A quest as a pair of fields and as one packed ID.
+_STORY_LAYOUT = Layout(1, 0, (
+    _structure("File Layout", None, ("+0x00", "u32", "row_count"), ("+0x04", "Row[row_count]", "rows")),
+    _structure(
+        "Row", SizeSpec(False, 9),
+        ("+0x00", "u8", "kind"), ("+0x01", "u16", "quest_chain_id"), ("+0x03", "u16", "quest_id"), ("+0x05", "u32", "next_quest"),
+    ),
+))
 
 _LAYOUTS = {
     GEAR: CompiledLayouts((_GEAR_LAYOUT,), ()),
     SIGN: CompiledLayouts((_SIGN_LAYOUT,), ()),
     OPTION: CompiledLayouts((_OPTION_LAYOUT,), ()),
+    STORY: CompiledLayouts((_STORY_LAYOUT,), ()),
 }
 
 Part = tuple[int, int]
@@ -61,6 +71,8 @@ GEARS: Sequence[Gear] = (
 )
 SIGNS: Sequence[tuple[int, int]] = ((1, 0), (2, 1), (3, 0), (4, 1))
 TEXTS: Sequence[str] = ("Inn", "Stable")
+# (kind, quest chain, quest, packed ID of the next quest)
+STORIES: Sequence[tuple[int, int, int, int]] = ((1, 700, 2, 3 << 16 | 700), (1, 700, 3, 0), (2, 800, 1, 2 << 16 | 700))
 
 
 def layouts_of(file: str) -> CompiledLayouts | None:
@@ -89,6 +101,10 @@ def sign_file(signs: Sequence[tuple[int, int]] = SIGNS, texts: Sequence[str] = T
     rows = b"PABR" + struct.pack("<I", len(signs)) + b"".join(struct.pack("<II", *sign) for sign in signs)
     strings = struct.pack("<I", len(texts)) + b"".join(struct.pack("<BI", 0, len(text)) + text.encode() for text in texts)
     return rows + strings + struct.pack("<II", len(rows), 0)
+
+
+def story_file(stories: Sequence[tuple[int, int, int, int]] = STORIES) -> bytes:
+    return struct.pack("<I", len(stories)) + b"".join(struct.pack("<BHHI", *story) for story in stories)
 
 
 def reader(files: Mapping[str, bytes]) -> Callable[[str], bytes | None]:

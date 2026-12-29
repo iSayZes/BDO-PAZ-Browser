@@ -40,7 +40,7 @@ class ArrayShape:
     tail_entry_size: int = 4
     has_awaken_equip_type: bool = True
     has_event_param3: bool = True
-    has_unknown_a5: bool = True
+    has_is_enchantable: bool = True
     # False when a plain u32 sits in the place of the fifth counted list.
     has_fifth_list: bool = True
     has_end_list: bool = True
@@ -88,7 +88,7 @@ SHAPE_1267 = replace(SHAPE_1276, tail_size=14)
 SHAPE_1256 = replace(SHAPE_1267, mask_padding=0, servant_flags=29)
 SHAPE_1250 = replace(SHAPE_1256, tail_size=18)
 SHAPE_1230 = replace(
-    SHAPE_1250, has_unknown_a5=False, has_second_skill_keys=True, has_servant_values=True,
+    SHAPE_1250, has_is_enchantable=False, has_second_skill_keys=True, has_servant_values=True,
 )
 SHAPE_1217 = replace(SHAPE_1230, tail_size=14)
 SHAPE_1210 = replace(SHAPE_1217, servant_flags=27, servant_count=27)

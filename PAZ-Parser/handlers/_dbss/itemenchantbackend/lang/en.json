@@ -5,7 +5,9 @@
     "item": "Item",
     "maxLevel": "Max Level",
     "accessLevel": "Access Level",
-    "crystalGroup": "Crystal Group"
+    "enchantDifficulty": "Enchant Difficulty",
+    "crystalGroup": "Crystal Group",
+    "opensWindow": "Opens Window"
   },
   "meta": {
     "count": "{count} items"

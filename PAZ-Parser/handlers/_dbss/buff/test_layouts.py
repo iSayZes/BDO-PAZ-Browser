@@ -1,4 +1,4 @@
-"""The three documented Record layouts read back from a small built file and its offset file."""
+"""The four documented Record layouts read back from a small built file and its offset file."""
 
 from __future__ import annotations
 
@@ -19,6 +19,8 @@ _DESCRIPTION = "공격력 +1"
 _STACKING_CATEGORY = 21
 # Above a u16, to show buff_level is a u32.
 _LEVEL = 70000
+_LIMIT_COUNT = 100
+_TEXT_NO = 7
 
 
 @dataclass(frozen=True)
@@ -26,14 +28,16 @@ class _Shape:
     """One layout as buff_dbss.md writes it."""
 
     id_format: str
-    # From the end of ui_effect: is_developing_contents, then in Layouts 2
-    # and 3 stacking_category, is_exclusive and unknown_1a.
+    # From the end of ui_effect: is_developing_contents, then from
+    # Layout 2 on stacking_category and is_exclusive, and from Layout 3 on
+    # unknown_1a.
     tail_end_size: int
 
 
 _SHAPES = {
-    3: _Shape("I", 4),
-    2: _Shape("H", 4),
+    4: _Shape("I", 4),
+    3: _Shape("H", 4),
+    2: _Shape("H", 3),
     1: _Shape("H", 1),
 }
 
@@ -50,7 +54,12 @@ def _record(shape: _Shape, ui_effect: str = "") -> bytes:
     stats = bytearray(133)
     struct.pack_into("<I", stats, 0x00, _LEVEL)
     stats[0x08] = _EFFECT_TYPE
+    stats[0x66] = 1  # is_guild_buff
     struct.pack_into("<I", stats, 0x68, _DURATION_MS)
+    struct.pack_into("<H", stats, 0x78, _LIMIT_COUNT)
+    tail_head = bytearray(15)
+    tail_head[1] = 1  # is_staged
+    struct.pack_into("<I", tail_head, 0x0B, _TEXT_NO)
     tail_end = bytearray(shape.tail_end_size)
     tail_end[0] = 1  # is_developing_contents
     if shape.tail_end_size > 1:
@@ -64,7 +73,7 @@ def _record(shape: _Shape, ui_effect: str = "") -> bytes:
         + _str8("")  # icon_path
         + struct.pack("<BI", 1, 1000000)  # is_shown, apply_rate
         + _str16(_DESCRIPTION)
-        + bytes(15)  # unknown_00 to unknown_0b
+        + bytes(tail_head)
         + _str8(ui_effect)
         + bytes(tail_end)
     )
@@ -85,6 +94,9 @@ def test_each_layout_reads_the_same_record(layout: int) -> None:
     assert (record["buff_id"], record["name"], record["effect_type"]) == (_BUFF_ID, _NAME, _EFFECT_TYPE)
     assert (record["duration_ms"], record["description_kr"]) == (_DURATION_MS, _DESCRIPTION)
     assert (record["level"], record["is_developing_contents"]) == (_LEVEL, True)
+    assert (record["is_guild_buff"], record["is_shadow_arena_party_buff"]) == (True, False)
+    assert (record["is_staged"], record["is_toggle"]) == (True, False)
+    assert (record["limit_count"], record["text_no"]) == (_LIMIT_COUNT, _TEXT_NO)
 
 
 @pytest.mark.parametrize("layout", sorted(_SHAPES))
@@ -116,17 +128,17 @@ def test_the_offset_view_reads_both_row_widths(layout: int) -> None:
 
 
 def test_a_record_with_a_byte_too_many_names_where_each_layout_broke() -> None:
-    shape = _SHAPES[2]
+    shape = _SHAPES[3]
     data, offset_data = _files(shape, _record(shape) + b"\x00")
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 2: .*; Layout 1: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 4: .*; Layout 3: .*; Layout 2: .*; Layout 1: "):
         parse_buff_records(data, offset_data)
 
 
 def test_the_layout_covering_the_client_is_tried_first() -> None:
     set_handler_client(1784)
-    shape = _SHAPES[3]
+    shape = _SHAPES[4]
     data, offset_data = _files(shape, bytes(16))
 
-    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 3: .*; Layout 2: "):
+    with pytest.raises(ValueError, match=r"fits no known layout \(Layout 1: .*; Layout 4: .*; Layout 3: .*; Layout 2: "):
         parse_buff_records(data, offset_data)

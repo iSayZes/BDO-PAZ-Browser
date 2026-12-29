@@ -20,7 +20,7 @@ from itertools import groupby
 from format_docs import read_layouts
 from format_docs.client_files import TABLE_EXTENSIONS, ClientFiles, size_runs, table_key
 from format_docs.doc_index import IndexRows, doc_files
-from format_docs.versions import ClientCheck, read_clients
+from format_docs.versions import ClientCheck
 
 from .doc_source import DocSource
 from .layout_view import layout_views
@@ -37,7 +37,7 @@ MOST_DOCS = 0.95
 
 def clients_script(docs: Sequence[DocSource], files: ClientFiles, documented: Set[str]) -> str:
     """`documented` holds the formats a doc covers, by `table_key`."""
-    checks = {doc: read_clients(doc.text) for doc in docs if doc.is_converted}
+    checks = {doc: doc.clients for doc in docs if doc.is_converted}
     checked = {doc: clients for doc, clients in checks.items() if clients}
     axis = sorted({check.client for clients in checked.values() for check in clients}, reverse=True)
     data = {
@@ -100,7 +100,7 @@ def _code(check: ClientCheck) -> int:
 def _sizes(doc: DocSource) -> Mapping[str, tuple[int, int, int, bool]]:
     """Per layout its known bytes, unknown bytes, the client they were counted on and whether it has an `unknown_*` field."""
     views = {view.number: view for view in layout_views(doc)}
-    versions = layout_versions(doc.text, max(views))
+    versions = layout_versions(doc.version_rows, max(views))
     return {
         str(version.layout): (
             version.known, version.unknown, version.checked,

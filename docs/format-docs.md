@@ -193,7 +193,7 @@ site into `_site/` for a local preview. The generator is
 | File                | Content                                                                 |
 | ------------------- | ----------------------------------------------------------------------- |
 | `index.html`        | Every doc with its description, known share, open questions and in-game checks, searchable and sortable (by known share, docs without one come last in both directions, the ones not in the client at the end); grouped as the app's tree view: the LOC docs, the `.bss` / `.dbss` docs, then Others (the doc-page sidebar too) |
-| `<doc>.html`        | One page per doc, e.g. `buffsimply_bss.html`; a converted doc shows the layout picked on its Versions timeline, each structure with a byte map and its field table |
+| `<doc>.html`        | One page per doc, e.g. `buffsimply_bss.html`; a converted doc shows the layout picked on its Versions timeline, each structure with a byte map and its field table. A field over 1,024 bytes shows its first and last 32 bytes in the map |
 | `formats.js`        | The doc list both page kinds read                                       |
 | `clients.js`        | Each doc's result and bytes per client and how many of a client's tables have a doc, for the index's client picker |
 | `static/`           | The CSS and JS, copied from `PAZ-Parser/wiki/static/`, and the app's `favicon.ico` from `PAZ-Parser/ui/` |
@@ -359,8 +359,15 @@ walks to its last byte by. Three tables follow:
   3 clients it read open. Each client is still reported in order.
 - A layout fits when every file does, so each layout walks the smallest file
   first, after any offset file that sizes another file's rows. On client 2290,
-  whose 6 KB cash chart rules out most layouts before the 130 MB shared tables
-  file, `actionchart_paac.md` takes 37 s.
+  the 6 KB cash chart rules out most layouts of `actionchart_paac.md` before
+  the 130 MB shared tables file is walked.
+- The walk runs in Rust when `_bdo_native` is installed
+  (`python -m pip install ./PAZ-Parser/native`), else in Python
+  (`PAZ-Parser/handlers/_common/layout/walker.py`, called from
+  `PAZ-Parser/format_docs/native_walk.py`). The Python walk is the
+  reference and writes the reason a layout breaks, so it walks a file again
+  only when no layout fits. A new rule goes into both, `walker.py` and
+  `PAZ-Parser/native/src/layout_walk.rs`.
 
 ### Client Files
 
@@ -386,25 +393,52 @@ The Edit tab of the app reads and writes a table by the layouts of its doc.
 run, and `PAZ-Parser/tests/test_compiled_layouts.py` fails when they are behind
 the docs:
 
+A run compiles only the docs whose text, shared layout, index rows or compiled
+file changed since the last one. `PAZ-Parser/format_docs/compile_cache.py` keeps
+their hashes in the untracked
+`PAZ-Parser/format_docs/__pycache__/compiled_layouts.json`. Without that file,
+or after a change to the compiling code, every doc is compiled.
+
 | File           | Holds |
 | -------------- | ----- |
 | `<doc>.json`   | Every layout of the doc: structures with their sizes, fields with offset, type, name and notes, and the first client of each layout |
 | `index.json`   | The doc of each table |
 | `clients.json` | The newest client checked. The app asks before it writes to a client at least that new |
 | `links.json`   | Per table the fields that hold a key of another table |
+| `enums.json`   | Per table the fields with named values: value and name, per range of layouts |
 
-What a doc says is what the tab does, so three things matter to it:
+What a doc says is what the tab does, so four things matter to it:
 
 - A `u32` whose notes say it is an index into the string table is shown as its
   text.
 - The offset file of a table needs its own structure in the doc. Without it
   the tab keeps every row at its size.
 - A field's notes are its tooltip.
+- A field whose values have names gets a list of them next to its input when
+  it is in `ENUM_FIELDS` of `PAZ-Parser/format_docs/enum_fields.py`. The names
+  come from a table in the doc with the value in the first column and the name
+  in a column of its own:
+
+  ```markdown
+  | Value | Name     |
+  | ----- | -------- |
+  | `0`   | `Common` |
+  | `1`   | `Rare`   |
+  ```
+
+  An entry names the file, the field, the doc, the heading over the table and
+  the header of the name column. A prefix all names share up to a `_` is left
+  out. Rows without one plain number and rows without a name are skipped.
+  When clients number the values differently, each table gets a range of
+  layouts (`quest_category` of `quest.dbss`). Without known ranges the field
+  stays out. A heading or column that is gone stops the compile.
 
 `python -m format_docs.find_links`, run from `PAZ-Parser` with `handlers` on
 `PYTHONPATH`, writes `links.json` from the test fixtures. A field is linked
 when its name fits the target (`item_key`, `npc_character_id`) and at least 97%
-of its values, 3 or more, are keys there.
+of its values, 3 or more, are keys there. For quests one value is enough. A
+quest stored as two u16 side by side (`quest_chain_id`, `quest_id`) is one
+link, listed as `quest_chain_id+quest_id`.
 
 ### Commands
 

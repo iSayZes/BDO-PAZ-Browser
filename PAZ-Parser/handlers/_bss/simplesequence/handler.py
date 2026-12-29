@@ -1,4 +1,4 @@
-"""simplesequence.bss preview handler: the row keys."""
+"""simplesequence.bss preview handler: the row keys, split into group and row number."""
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -17,10 +17,14 @@ class SimpleSequenceHandler(RowTableHandler):
     lang_dir = _LANG_DIR
 
     def columns(self, labels: Mapping[str, str]) -> list[Column]:
-        return [Column(labels["key"], "num", sort_key="key")]
+        return [
+            Column(labels["key"], "num", sort_key="key"),
+            Column(labels["group"], "num", sort_key="group_key"),
+            Column(labels["row"], "num", sort_key="row_number"),
+        ]
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         return parse_simplesequence_records(data)
 
     def cells(self, record: dict) -> list[str]:
-        return [e(record["key"])]
+        return [e(record["key"]), e(record["group_key"]), e(record["row_number"])]

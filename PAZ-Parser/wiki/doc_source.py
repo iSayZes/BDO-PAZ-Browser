@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 
 from format_docs import is_converted
 from format_docs.markdown import numbered_lines, sections
+from format_docs.versions import ClientCheck, VersionRow, read_clients, read_rows
 
 _TITLE = re.compile(r"^# +(?P<name>.+?)(?: Format)? *$")
 _OPEN_QUESTIONS = "Open Questions"
@@ -36,6 +38,16 @@ class DocSource:
 
     def section(self, title: str) -> DocSection | None:
         return next((section for section in self.sections if section.title == title), None)
+
+    @cached_property
+    def clients(self) -> tuple[ClientCheck, ...]:
+        """The Clients table of its Versions section, newest client first."""
+        return read_clients(self.text)
+
+    @cached_property
+    def version_rows(self) -> tuple[VersionRow, ...]:
+        """The sizes per layout and file of its Versions section."""
+        return read_rows(self.text)
 
     @property
     def open_questions(self) -> int:

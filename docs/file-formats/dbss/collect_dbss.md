@@ -697,3 +697,6 @@ is `19` while the Lua lists 16 names.
 `unknown_name_22` is 12 bytes that Layout 1 does not have, `0` on every row
 of client 3474. The 2016 struct has nothing between `_collectItemDropKey`
 and `_actionPoint`, and the version 1784 server sheet has no column for it.
+The `CollectTable` sheet of a set of server sheets from about client 2052 has none
+either. The bytes appear between clients 2039 and 2052, and they stayed 12 bytes
+when the drop keys grew to u32 on client 2726.

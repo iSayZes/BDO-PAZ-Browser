@@ -1,1 +1,1 @@
-"""sequentialqueststaticstatusmanager.bss: sequential quest keys."""
+"""sequentialqueststaticstatusmanager.bss: sequential quests."""

@@ -37,7 +37,7 @@ CASE = HandlerCase(
         SchemaTest(required_keys=[
             "nak_message_type", *EXIST_FIELDS, "ani_time", "contents_group_hash",
             "main_bg", "sub_bg", "main_text", "sub_text", "sub_text2", "sub_text3",
-            "effects", "sounds", "icon_span_y", "main_message", "sub_message", "contents_group",
+            "effects", "sounds", "icon_span_y", "icon_uv", "icon_size", "chat_system_type", "main_message", "sub_message", "contents_group",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
         TargetTest(
@@ -119,15 +119,15 @@ def _row(layout: NakLayout) -> bytes:
     """One row with a sub text, an effect and a sound."""
     # sub_text, effect and sound are set, and Layout 4 has its two extra text flags between them.
     flags = b"\x00\x01" + (b"\x00\x00" if layout.text_count == len(TEXT_FIELDS) else b"") + b"\x01\x01\x00"
-    # unknown_11, unknown_12, unknown_13, unknown_14, unknown_15
-    small = b"\x01\x07\x00\x02\x03" if "unknown_13" not in layout.missing_head else b"\x01\x07\x02\x03"
+    # unknown_11, chat_system_type, unknown_13, unknown_14, unknown_15
+    small = b"\x01\x07\x00\x02\x03" if "chat_system_type" not in layout.missing_head else b"\x01\x00\x02\x03"
     return b"".join((
         flags, struct.pack("<IHf", 9, 300, 5.0), small, struct.pack("<II", 1, 0xABCD),
         _background("Main", layout), _background("", layout),
         *(_text(field, layout) for field in TEXT_FIELDS[: layout.text_count]),
         struct.pack("<I", 1), _str8("fui_boom"), struct.pack("<Bhh", 0, -3, 6),
         struct.pack("<IHHB", 1, 15, 4, 1),
-        struct.pack("<f", 118.0), struct.pack("<8s4f", bytes(8), 42.0, 42.0, 44.0, 44.0) if layout.has_icon_sizes else b"",
+        struct.pack("<f", 118.0), struct.pack("<6f", 0.0, 0.0, 42.0, 42.0, 44.0, 44.0) if layout.has_icon_boxes else b"",
     ))
 
 
@@ -138,8 +138,8 @@ def test_a_small_table_reads_back(layout: NakLayout) -> None:
     assert first == second
     assert (first["nak_message_type"], first["ani_time"], first["contents_group_hash"]) == (9, 5.0, 0xABCD)
     assert [first[field] for field in ("is_exist_sub_text", "is_exist_effect_bg", "is_exist_icon")] == [True, True, False]
-    assert (first["unknown_11"], first["unknown_12"], first["unknown_14"], first["unknown_15"]) == (1, 7, 2, 3)
-    assert first["unknown_13"] == (None if "unknown_13" in layout.missing_head else 0)
+    assert [first[f"unknown_{offset}"] for offset in (11, 13, 14, 15)] == [1, 0, 2, 3]
+    assert first["chat_system_type"] == (None if "chat_system_type" in layout.missing_head else 7)
     assert (first["main_bg"]["texture_id"], first["main_bg"]["size"]) == ("Main", [100.0, 50.0])
     assert first["main_bg"]["grid_pos_y"] == ([4.0, 5.0, 6.0, 7.0] if layout.has_grid else None)
     assert (first["sub_text"]["text_kr"], first["sub_text"]["span_y"]) == ("sub_text", 4.0)
@@ -149,4 +149,5 @@ def test_a_small_table_reads_back(layout: NakLayout) -> None:
     assert first["effects"] == [{"effect_name": "fui_boom", "loop": False, "pos_x": -3, "pos_y": 6}]
     assert first["sounds"] == [{"audio_index": 15, "audio_index_b": 4, "console_play": True}]
     assert first["icon_span_y"] == 118.0
-    assert first["unknown_sounds_14"] == ([44.0, 44.0] if layout.has_icon_sizes else None)
+    assert first["icon_uv"] == ([0.0, 0.0, 42.0, 42.0] if layout.has_icon_boxes else None)
+    assert first["icon_size"] == ([44.0, 44.0] if layout.has_icon_boxes else None)

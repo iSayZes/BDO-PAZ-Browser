@@ -26,11 +26,11 @@ FILE_NAME = "buffsimply.bss"
 # After buff_id: u8 need_equip_type | u8 is_weapon | u8 is_sub_weapon
 # | u8 is_extractable | u8 is_use_avatar_mesh | u8 range_type | u8 is_two_handed
 # | u8 equip_slot | u8 enchant_fail_type | u32 effect_name_ref
-# | u8 is_debuff | u32 unknown_12_ref | u8 remove_on_dead | u8 is_shown
+# | u8 is_debuff | u32 ui_effect_ref | u8 remove_on_dead | u8 is_shown
 # | u32 display_order | u32 icon_ref
 # The eight bytes after need_equip_type follow from it (itemenchant_dbss.md,
-# Equip Type Bytes); 46 (47 from client 3561 on) is the `equip_slot` of no slot. unknown_12_ref is a string-table index like icon_ref (the client
-# 1784 reader reads both with its 8-bit string reader).
+# Equip Type Bytes); 46 (47 from client 3561 on) is the `equip_slot` of no slot.
+# ui_effect_ref is buff.dbss's ui_effect, empty on every row of the clients read so far.
 _AFTER_BUFF_ID = "BBBBBBBBBIBIBBII"
 
 
@@ -75,7 +75,7 @@ def parse_buffsimply_records(data: bytes) -> list[dict]:
         (
             buff_id, need_equip_type, is_weapon, is_sub_weapon, is_extractable, is_use_avatar_mesh,
             range_type, is_two_handed, equip_slot, enchant_fail_type, effect_name_ref, is_debuff,
-            unknown_12_ref, remove_on_dead, is_shown, display_order, icon_ref,
+            ui_effect_ref, remove_on_dead, is_shown, display_order, icon_ref,
         ) = layout.row.unpack_from(data, offset)
         records.append({
             "buff_id": buff_id,
@@ -93,7 +93,7 @@ def parse_buffsimply_records(data: bytes) -> list[dict]:
             "is_two_handed": bool(is_two_handed),
             "equip_slot": equip_slot,
             "enchant_fail_type": enchant_fail_type,
-            "unknown_12": string_at(strings, unknown_12_ref),
+            "ui_effect": string_at(strings, ui_effect_ref),
             # 0 buff, 1 debuff, 2 character buff.
             "display_order": display_order,
         })

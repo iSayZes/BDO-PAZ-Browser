@@ -51,7 +51,7 @@ SKILL_CASE = HandlerCase(
             "need_skill_no_2", "need_skills",
             "cooldown_ms", "resource_cost",
             "stamina_cost", "buff_ids", "buffs", "has_party_buff",
-            "next_skill_keys", "related_cool_time_skill_keys", "script",
+            "next_skill_keys", "related_cool_time_skill_keys", "is_active_item_skill", "script",
         ]),
         DeclaredCountTest(declared=header_count(offset=0)),
         DeclaredCountTest(declared=header_count(offset=4, companion=_OFFSET_FILE)),
@@ -264,3 +264,16 @@ def test_party_buff_flag_follows_the_buffs(skill_result: HandlerResult) -> None:
     assert party_buffs
     for record in skill_result.records:
         assert record["has_party_buff"] == bool(party_buffs & set(record["buff_ids"])), record["skill_key"]
+
+
+def test_active_item_flag_marks_the_skills_gear_grants(skill_result: HandlerResult) -> None:
+    """`is_active_item_skill` is set on exactly the skills of enchantactiveskillitem.bss."""
+    from _bss.enchantactiveskillitem.parser import parse_enchantactiveskillitem_records
+    from tests.fixtures import load_binary_fixture
+
+    granted = {
+        record["skill_key"]
+        for record in parse_enchantactiveskillitem_records(load_binary_fixture("enchantactiveskillitem.bss"))
+    }
+    assert granted
+    assert {record["skill_key"] for record in skill_result.records if record["is_active_item_skill"]} == granted

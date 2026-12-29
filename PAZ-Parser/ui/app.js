@@ -33,6 +33,7 @@ import { mapFilterMethods } from "./js/features/map-filters.js";
 import { knowledgeViewMethods } from "./js/features/knowledge-view.js";
 import { knowledgeTreeMethods } from "./js/features/knowledge-tree.js";
 import { knowledgeDetailMethods } from "./js/features/knowledge-detail.js";
+import { knowledgeGradeMethods } from "./js/features/knowledge-grades.js";
 import { mapKnowledgeMethods } from "./js/features/map-knowledge.js";
 import { editTabMethods } from "./js/features/edit-tab.js";
 import { editRowMethods } from "./js/features/edit-rows.js";
@@ -78,6 +79,7 @@ Object.assign(
   knowledgeViewMethods,
   knowledgeTreeMethods,
   knowledgeDetailMethods,
+  knowledgeGradeMethods,
   editTabMethods,
   editRowMethods,
   editFormMethods,

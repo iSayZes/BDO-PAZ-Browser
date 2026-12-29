@@ -68,7 +68,6 @@
       "marker": "표시"
     },
     "knowledge": {
-      "missing": "미획득",
       "learned": "획득",
       "open": "지식에서 열기",
       "npc": "NPC: {name} ({id})",
@@ -85,12 +84,21 @@
     "search": "이름 또는 지식 ID…",
     "onlyMissing": "미획득만",
     "onlyPositioned": "위치가 있는 것만",
+    "gradeFilter": {
+      "label": "등급",
+      "all": "모든 지식",
+      "below": "{grade} 미만",
+      "none": "등급 없음"
+    },
     "learnedTotal": "획득",
     "energyTotal": "기운",
     "energy": "기운 {earned} / {total}",
+    "pointsTotal": "{theme} 점수",
+    "points": "{earned} / {total} 점수",
+    "grade": "등급: {name}",
     "notInClient": "획득한 지식 {count}개는 이 클라이언트에 없습니다.",
     "import": "진행 상황 가져오기",
-    "importHint": "진행 상황 파일의 획득한 지식을 추가합니다. 제거되는 지식은 없습니다.",
+    "importHint": "진행 상황 파일의 획득한 지식과 등급을 추가합니다. 제거되는 항목은 없습니다.",
     "imported": "가져옴: 지식 ID {total}개 중 {known}개가 이 클라이언트에 있습니다.",
     "importFailed": "가져오기 실패: {message}",
     "noMatches": "일치하는 지식이 없습니다.",
@@ -112,6 +120,9 @@
     "source": "출처: {file}",
     "showOnMap": "월드맵에서 보기",
     "dialogs": "지식을 주는 NPC",
+    "quests": "지식을 주는 의뢰",
+    "questStart": "연속 의뢰 시작",
+    "questHandIn": "완료 NPC",
     "condition": {
       "notExplored": "미탐험: {name}",
       "learned": "획득: {name}",

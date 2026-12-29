@@ -39,5 +39,10 @@ def build_knowledge_theme_children_index(data: bytes, offset_data: bytes) -> dic
     return {theme["theme_id"]: _ids(theme["child_ids"]) for theme in _themes(data, offset_data) if theme["child_ids"]}
 
 
+def build_knowledge_theme_graded_index(data: bytes, offset_data: bytes) -> dict[int, int]:
+    """1 for each theme whose cards get a grade."""
+    return {theme["theme_id"]: 1 for theme in _themes(data, offset_data) if theme["is_copy_right_able"]}
+
+
 def build_knowledge_theme_name_kr_index(data: bytes, offset_data: bytes) -> dict[int, str]:
     return {theme["theme_id"]: theme["name_kr"] for theme in _themes(data, offset_data) if theme["name_kr"]}

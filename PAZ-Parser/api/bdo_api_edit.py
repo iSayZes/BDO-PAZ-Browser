@@ -5,11 +5,12 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 
-from _common.layout.links import TARGETS, link_of, target_of
+from _common.layout.links import TARGETS, target_of
 from _common.layout.values import ValueProblem
 from paz.writer import ApplyReport, Changes
 from table_edit.draft import RowId, TableDraft
 from table_edit.row_form import FormOptions, row_diff, row_form
+from table_edit.row_link import row_link
 from table_edit.row_list import find_key, row_label, row_page
 from table_edit.session import EditSession
 from table_edit.text_draft import key_of
@@ -60,8 +61,16 @@ def _remove_row(draft: TableDraft, section: str, row: RowId, _args: dict) -> Row
     return None if row.startswith("+") else row
 
 
+def _set_link(draft: TableDraft, section: str, row: RowId, args: dict) -> None:
+    link = row_link(draft, section, row, _path(args))
+    if link is None:
+        raise ValueProblem("notEditable", field=".".join(_path(args)))
+    draft.set_values(section, row, link.values_for(int(args["value"])))
+
+
 _OPERATIONS: dict[str, _Operation] = {
     "set": _keep(lambda draft, section, row, args: draft.set_value(section, row, _path(args), str(args["value"]))),
+    "set_link": _keep(_set_link),
     "set_text": _keep(lambda draft, section, row, args: draft.set_text(section, row, _path(args), str(args["value"]))),
     "add_item": _keep(lambda draft, section, row, args: draft.add_item(section, row, _path(args))),
     "remove_item": _keep(lambda draft, section, row, args: draft.remove_item(section, row, _path(args), int(args["index"]))),
@@ -151,8 +160,8 @@ class EditMixin(TextEditMixin):
             if shown is None:
                 return {"row": None, **counts}
             answer = self._row_answer(draft, section, shown, open_lists)
-            if operation == "set" and args is not None:
-                answer["missing"] = self._missing_link(draft, _path(args), str(args["value"]))
+            if operation in ("set", "set_link"):
+                answer["missing"] = self._missing_link(draft, section, shown, field)
             return {**answer, **counts}
 
         return self._answer(answer)
@@ -280,21 +289,20 @@ class EditMixin(TextEditMixin):
 
         return self._answer(answer)
 
-    def _missing_link(self, draft: TableDraft, path: tuple[str, ...], value: str) -> str | None:
+    def _missing_link(self, draft: TableDraft, section: str, row: RowId, path: tuple[str, ...]) -> str | None:
         """A warning when the new value names no row of the table the field links to.
 
         The LOC can hold a name for an ID that has no row, so only the table counts.
         """
-        field = next((part for part in reversed(path) if not part.isdigit()), "")
-        link = link_of(draft.table.name, field)
-        number = int(value, 0) if link is not None else 0
-        if link is None or number <= 0:
+        link = row_link(draft, section, row, path)
+        if link is None or link.value <= 0:
             return None
-        target = self._table_path(link.file)
+        file = link.target.file
+        target = self._table_path(file)
         if target is None:
             return None
         table = self._session().draft(target)
-        section = table.table.row_sections[0].name
-        if table.key(section) is None or find_key(table, number) is not None:
+        if table.key(table.table.row_sections[0].name) is None or find_key(table, link.value) is not None:
             return None
-        return ui_text("editor.noLinkRow", value=str(number), file=link.file)
+        shown = "/".join(value for _path, value in link.values_for(link.value))
+        return ui_text("editor.noLinkRow", value=shown, file=file)

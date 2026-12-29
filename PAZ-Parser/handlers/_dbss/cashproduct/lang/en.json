@@ -3,9 +3,31 @@
     "productId": "Product ID",
     "icon": "Icon",
     "product": "Product",
+    "category": "Category",
+    "priceType": "Price Type",
+    "price": "Price",
+    "discount": "Discount",
     "itemId": "Item ID",
     "item": "Item",
+    "contents": "Contents",
+    "classes": "Classes",
+    "purchaseLimit": "Purchase Limit",
+    "limitPer": "Limit Per",
+    "reset": "Limit Reset",
+    "displayed": "Displayed",
+    "offerGroup": "Offer Group",
+    "buyCondition": "Purchase Condition",
     "description": "Description"
+  },
+  "allClasses": "All",
+  "limitTypes": {
+    "atCharacter": "Character",
+    "atAccount": "Family"
+  },
+  "resetTypes": {
+    "day": "Daily",
+    "week": "Weekly",
+    "month": "Monthly"
   },
   "offsetColumns": {
     "productId": "Product ID",

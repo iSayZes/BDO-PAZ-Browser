@@ -20,7 +20,7 @@ from .store import CompiledLayouts
 from .tree import read_row
 from .values import ValueProblem, decode_string
 from .walk_model import Unwalkable, WalkError
-from .walker import Values, Walker, _Row
+from .walker import StructureRow, Values, Walker
 
 STRING_TABLE = "String Table"
 _PABR_MAGIC = b"PABR"
@@ -216,7 +216,7 @@ class _SectionWalker(Walker):
         self._depth = 0
         self._spans: list[Span] = []
 
-    def _read(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int:
+    def _read(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int:
         if self._depth:
             return super()._read(structure, row, pos, end, values)
         self._spans = []
@@ -231,7 +231,7 @@ class _SectionWalker(Walker):
         ))
         return after
 
-    def _is_own_count(self, structure: Structure, row: _Row) -> bool:
+    def _is_own_count(self, structure: Structure, row: StructureRow) -> bool:
         """True when the number of rows can change: up to an end, or a count no other field uses."""
         count = row.spec.count
         if count is None or count.kind == "until":
@@ -254,7 +254,7 @@ class _SectionWalker(Walker):
             self._spans.append((pos, end))
         return end, values
 
-    def _place_rows(self, structure: Structure, row: _Row, pos: int, end: int | None, values: Values) -> int | None:
+    def _place_rows(self, structure: Structure, row: StructureRow, pos: int, end: int | None, values: Values) -> int | None:
         """The end of a counted list whose rows are placed without a walk, or None to walk it."""
         spec = row.spec
         if not spec.is_structure or spec.count is None or spec.count.kind != "field" or spec.inner is not None or spec.condition is not None:

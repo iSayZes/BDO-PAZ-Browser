@@ -16,11 +16,10 @@ from pathlib import Path
 from format_docs import format_doc_paths
 from format_docs.client_files import read_client_files
 from format_docs.doc_index import index_rows
-from format_docs.versions import read_clients, read_rows
 
 from .client_index import clients_script, documented_tables
 from .doc_page import doc_page
-from .doc_source import read_doc
+from .doc_source import DocSource, read_doc
 from .format_list import format_entry, formats_script
 from .index_page import index_page
 from .page_shell import CLIENTS_SCRIPT, FAVICON, FORMATS_SCRIPT, INDEX_PAGE, REPO_URL, STATIC_DIR
@@ -57,7 +56,7 @@ def render_site(docs_dir: Path) -> RenderedSite:
     rows = index_rows(documented.read_text(encoding="utf-8")) if documented.exists() else {}
     entries = [format_entry(doc, rows.get(doc.path.name, [])) for doc in docs]
     pages = {_repo_path(docs_dir, doc.path): doc.page for doc in docs}
-    axis = _timeline_axis(doc.text for doc in docs)
+    axis = _timeline_axis(docs)
     files = {
         FORMATS_SCRIPT: formats_script(entries),
         CLIENTS_SCRIPT: clients_script(docs, read_client_files(docs_dir / CLIENT_FILES), documented_tables(docs, rows)),
@@ -78,12 +77,12 @@ def build_site(docs_dir: Path, out_dir: Path) -> BuildResult:
     return BuildResult(out_dir, site.doc_pages, site.converted)
 
 
-def _timeline_axis(texts: Iterable[str]) -> tuple[int, ...]:
+def _timeline_axis(docs: Iterable[DocSource]) -> tuple[int, ...]:
     """Every client any doc's Versions names, oldest first: the one axis all timelines share."""
     clients: set[int] = set()
-    for text in texts:
-        clients.update(check.client for check in read_clients(text))
-        clients.update(client for row in read_rows(text) for client in (row.first, row.checked))
+    for doc in docs:
+        clients.update(check.client for check in doc.clients)
+        clients.update(client for row in doc.version_rows for client in (row.first, row.checked))
     return tuple(sorted(clients))
 
 

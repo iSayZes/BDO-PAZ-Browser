@@ -35,7 +35,7 @@ def _files(layout: DialogLayout) -> tuple[bytes, bytes]:
     option = b"".join((
         _text("progressQuest(6602,1);"), _text("Rent"), struct.pack("<I", 2), _text(""),
         _text("buyItemByPoint(58010,0,1,5,3)"), layout.text_id.pack(_TEXT_ID + 1),
-        struct.pack("<I", _QUEST_KEY) if layout.has_quest_key_and_last_name else b"",
+        struct.pack("<I", _QUEST_KEY) if layout.has_quest_key_and_portrait else b"",
     ))
     conditional = _text("checkclass(20);") + _text("반가워") + layout.text_id.pack(_TEXT_ID + 2)
     record = b"".join((
@@ -44,7 +44,7 @@ def _files(layout: DialogLayout) -> tuple[bytes, bytes]:
         _line(layout), struct.pack("<I", 1), option, struct.pack("<I", 1), conditional,
         struct.pack("<Q2H", 2, *_VOICE),
         struct.pack("<I", _TEXT_NO) if layout.has_text_no else b"",
-        _text("Combine_01", wide=False) if layout.has_quest_key_and_last_name else b"",
+        _text("Combine_01", wide=False) if layout.has_quest_key_and_portrait else b"",
     ))
     key = layout.key.key.pack(_NPC, _DIALOG)
     prefix = key if layout.has_key_prefix else b""
@@ -69,11 +69,11 @@ def test_each_layout_reads_the_same_dialog(layout: DialogLayout) -> None:
 
 
 @_EACH_LAYOUT
-def test_only_layout_6_stores_the_quest_key_and_the_last_name(layout: DialogLayout) -> None:
+def test_only_layout_6_stores_the_quest_key_and_the_portrait(layout: DialogLayout) -> None:
     (record,) = parse_detail_dialog_records(*_files(layout))
 
     expected = (_QUEST_KEY, "Combine_01") if layout.number == LAYOUTS[0].number else (None, None)
-    assert (record.options[0].quest_key, record.unknown_name_3) == expected
+    assert (record.options[0].quest_key, record.portrait) == expected
 
 
 @_EACH_LAYOUT

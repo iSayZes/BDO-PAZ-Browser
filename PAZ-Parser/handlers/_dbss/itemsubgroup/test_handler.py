@@ -145,8 +145,8 @@ _CONDITION = "getLevel()>50;"
 _LAYOUT_SHAPES = {3: ("I", 2), 2: ("H", 2), 1: ("H", 1)}
 
 
-def _text(text: str) -> bytes:
-    return struct.pack("<Q", len(text)) + text.encode("utf-16-le")
+def _text(text: str, encoding: str = "utf-16-le") -> bytes:
+    return struct.pack("<Q", len(text)) + text.encode(encoding)
 
 
 def _entry(entry: SubgroupEntry, condition: str, drop_flags: int) -> bytes:
@@ -168,7 +168,7 @@ def _subgroup_files(
     """One subgroup record in the shape of `layout` and its offset table."""
     key_format, drop_flags = _LAYOUT_SHAPES[layout]
     blocks = b"".join(_entry(entry, condition, drop_flags) for entry in entries)
-    record = struct.pack(f"<{key_format}", key) + _text(text) + struct.pack("<II", 0, len(entries)) + blocks
+    record = struct.pack(f"<{key_format}", key) + _text(text, "ascii") + struct.pack("<iI", 0, len(entries)) + blocks
     data = struct.pack("<I", 1) + record
     row = struct.pack(f"<{key_format}II", key, _COUNT_SIZE, len(record))
     rows_end = 8 + len(row)

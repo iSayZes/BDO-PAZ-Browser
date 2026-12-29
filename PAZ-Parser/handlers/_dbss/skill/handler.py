@@ -80,6 +80,7 @@ def _record_dict(record: SkillRecord) -> dict:
             "related_cool_time_skill",
             ", ".join(_skill_label_tagged(key) for key in record.related_cool_time_skill_keys),
         ),
+        "is_active_item_skill": record.is_active_item_skill,
         "description_kr": record.description_kr,
         "script": record.script,
     }

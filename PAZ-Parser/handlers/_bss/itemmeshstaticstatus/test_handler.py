@@ -50,7 +50,7 @@ CASE = HandlerCase(
             required_keys=[
                 "mesh_file",
                 "effect_file",
-                "unknown_effect_file_00",
+                "last_used_tick",
                 KEY_FIELD,
                 "weapon_material",
                 "weapon_material_convert_key",
@@ -127,7 +127,7 @@ def test_a_small_table_reads_back() -> None:
     assert first == {
         "mesh_file": "a.pac",
         "effect_file": "",
-        "unknown_effect_file_00": 0,
+        "last_used_tick": 0,
         KEY_FIELD: 7,
         "weapon_material": 3,
         "weapon_material_convert_key": 0,
@@ -154,7 +154,7 @@ def test_layout_1_has_no_weapon_numbers() -> None:
     assert first == second == {
         "mesh_file": "a.pac",
         "effect_file": "0",
-        "unknown_effect_file_00": 0,
+        "last_used_tick": 0,
         KEY_FIELD: 7,
         "weapon_material": None,
         "weapon_material_convert_key": None,

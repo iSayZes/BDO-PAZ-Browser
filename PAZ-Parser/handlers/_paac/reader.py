@@ -64,7 +64,9 @@ class ChartReader(RecordReader):
 
     def string(self) -> str:
         """The string a u32 table index names; an index past the table is empty, as in the client."""
-        index = self.u32()
+        return self.string_at(self.u32())
+
+    def string_at(self, index: int) -> str:
         return self.strings[index] if index < len(self.strings) else ""
 
     def block(self) -> bytes:

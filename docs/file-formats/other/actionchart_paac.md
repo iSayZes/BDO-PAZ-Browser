@@ -165,602 +165,602 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | 39     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,128 B (51.5%)      |
 | 39     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,459,567 B (54.7%)  | 3,699,200 B (45.3%)  |
 | 39     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,331,415 B (53.3%)  | 3,797,898 B (46.7%)  |
-| 39     | `pc_actionchartpackagepcraw.paac`                                 | 69,557,187 B (51.3%) | 65,957,969 B (48.7%) |
+| 39     | `pc_actionchartpackagepcraw.paac`                                 | 69,595,641 B (51.4%) | 65,919,515 B (48.6%) |
 | 38     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,128 B (51.5%)      |
 | 38     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,440,560 B (54.8%)  | 3,663,274 B (45.2%)  |
 | 38     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,312,392 B (53.5%)  | 3,753,836 B (46.5%)  |
-| 38     | `pc_actionchartpackagepcraw.paac`                                 | 69,242,214 B (51.3%) | 65,677,634 B (48.7%) |
+| 38     | `pc_actionchartpackagepcraw.paac`                                 | 69,279,894 B (51.3%) | 65,639,954 B (48.7%) |
 | 37     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,128 B (51.5%)      |
 | 37     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,369,931 B (55.0%)  | 3,568,488 B (45.0%)  |
-| 37     | `pc_actionchartpackagepcraw.paac`                                 | 68,691,407 B (51.5%) | 64,760,374 B (48.5%) |
+| 37     | `pc_actionchartpackagepcraw.paac`                                 | 68,727,761 B (51.5%) | 64,724,020 B (48.5%) |
 | 36     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,124 B (51.5%)      |
 | 36     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,349,588 B (55.0%)  | 3,556,794 B (45.0%)  |
 | 36     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,199,088 B (53.7%)  | 3,614,150 B (46.3%)  |
-| 36     | `pc_actionchartpackagepcraw.paac`                                 | 68,116,827 B (51.5%) | 64,046,576 B (48.5%) |
+| 36     | `pc_actionchartpackagepcraw.paac`                                 | 68,153,035 B (51.6%) | 64,010,368 B (48.4%) |
 | 35     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,114 B (51.4%)      |
 | 35     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,294,466 B (55.1%)  | 3,505,104 B (44.9%)  |
-| 35     | `pc_actionchartpackagepcraw.paac`                                 | 66,132,448 B (51.7%) | 61,811,023 B (48.3%) |
+| 35     | `pc_actionchartpackagepcraw.paac`                                 | 66,190,264 B (51.7%) | 61,753,207 B (48.3%) |
 | 34     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,114 B (51.4%)      |
 | 34     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,279,793 B (55.1%)  | 3,483,040 B (44.9%)  |
-| 34     | `pc_actionchartpackagepcraw.paac`                                 | 65,815,622 B (51.7%) | 61,520,485 B (48.3%) |
+| 34     | `pc_actionchartpackagepcraw.paac`                                 | 65,873,044 B (51.7%) | 61,463,063 B (48.3%) |
 | 33     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,115 B (51.4%)      |
 | 33     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,168,920 B (55.0%)  | 3,416,414 B (45.0%)  |
 | 33     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,028,048 B (53.7%)  | 3,479,447 B (46.3%)  |
-| 33     | `pc_actionchartpackagepcraw.paac`                                 | 64,562,000 B (51.7%) | 60,324,403 B (48.3%) |
+| 33     | `pc_actionchartpackagepcraw.paac`                                 | 64,618,820 B (51.7%) | 60,267,583 B (48.3%) |
 | 32     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,115 B (51.4%)      |
 | 32     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,304,101 B (55.1%)  | 3,509,177 B (44.9%)  |
-| 32     | `pc_actionchartpackagepcraw.paac`                                 | 64,448,923 B (51.6%) | 60,410,051 B (48.4%) |
+| 32     | `pc_actionchartpackagepcraw.paac`                                 | 64,506,759 B (51.7%) | 60,352,215 B (48.3%) |
 | 31     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,115 B (51.4%)      |
 | 31     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,396,244 B (55.8%)  | 3,485,734 B (44.2%)  |
-| 31     | `pc_actionchartpackagepcraw.paac`                                 | 64,368,357 B (51.7%) | 60,128,759 B (48.3%) |
+| 31     | `pc_actionchartpackagepcraw.paac`                                 | 64,424,125 B (51.7%) | 60,072,991 B (48.3%) |
 | 30     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,931 B (48.6%)      | 3,099 B (51.4%)      |
 | 30     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,364,141 B (55.8%)  | 3,459,665 B (44.2%)  |
-| 30     | `pc_actionchartpackagepcraw.paac`                                 | 63,393,752 B (51.8%) | 59,014,314 B (48.2%) |
+| 30     | `pc_actionchartpackagepcraw.paac`                                 | 63,447,732 B (51.8%) | 58,960,334 B (48.2%) |
 | 29     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,931 B (48.6%)      | 3,099 B (51.4%)      |
 | 29     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,363,399 B (55.8%)  | 3,458,739 B (44.2%)  |
-| 29     | `pc_actionchartpackagepcraw.paac`                                 | 62,889,235 B (51.6%) | 59,029,047 B (48.4%) |
+| 29     | `pc_actionchartpackagepcraw.paac`                                 | 62,942,653 B (51.6%) | 58,975,629 B (48.4%) |
 | 28     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,891 B (48.3%)      | 3,099 B (51.7%)      |
 | 28     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,386,161 B (55.5%)  | 3,516,153 B (44.5%)  |
-| 28     | `pc_actionchartpackagepcraw.paac`                                 | 67,798,004 B (50.0%) | 67,923,440 B (50.0%) |
+| 28     | `pc_actionchartpackagepcraw.paac`                                 | 67,849,262 B (50.0%) | 67,872,182 B (50.0%) |
 | 27     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,751 B (47.1%)      | 3,089 B (52.9%)      |
 | 27     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,385,673 B (55.5%)  | 3,515,913 B (44.5%)  |
-| 27     | `pc_actionchartpackagepcraw.paac`                                 | 66,451,009 B (49.5%) | 67,822,382 B (50.5%) |
+| 27     | `pc_actionchartpackagepcraw.paac`                                 | 66,502,573 B (49.5%) | 67,770,818 B (50.5%) |
 | 26     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,731 B (46.8%)      | 3,099 B (53.2%)      |
 | 26     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,374,661 B (55.6%)  | 3,497,528 B (44.4%)  |
-| 26     | `pc_actionchartpackagepcraw.paac`                                 | 65,526,607 B (49.2%) | 67,758,899 B (50.8%) |
+| 26     | `pc_actionchartpackagepcraw.paac`                                 | 65,577,801 B (49.2%) | 67,707,705 B (50.8%) |
 | 25     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,731 B (46.8%)      | 3,099 B (53.2%)      |
 | 25     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,378,112 B (55.7%)  | 3,479,397 B (44.3%)  |
-| 25     | `pc_actionchartpackagepcraw.paac`                                 | 65,721,465 B (49.3%) | 67,688,996 B (50.7%) |
+| 25     | `pc_actionchartpackagepcraw.paac`                                 | 65,772,513 B (49.3%) | 67,637,948 B (50.7%) |
 | 24     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (46.8%)      | 3,099 B (53.2%)      |
 | 24     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,334,451 B (55.8%)  | 3,434,700 B (44.2%)  |
-| 24     | `pc_actionchartpackagepcraw.paac`                                 | 65,063,809 B (49.2%) | 67,075,312 B (50.8%) |
+| 24     | `pc_actionchartpackagepcraw.paac`                                 | 65,113,789 B (49.3%) | 67,025,332 B (50.7%) |
 | 23     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
 | 23     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,234,679 B (55.6%)  | 3,381,440 B (44.4%)  |
 | 23     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,024,918 B (54.9%)  | 3,306,632 B (45.1%)  |
-| 23     | `pc_actionchartpackagepcraw.paac`                                 | 64,836,032 B (49.4%) | 66,497,156 B (50.6%) |
+| 23     | `pc_actionchartpackagepcraw.paac`                                 | 64,886,330 B (49.4%) | 66,446,858 B (50.6%) |
 | 22     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
 | 22     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,866,444 B (56.1%)  | 3,024,580 B (43.9%)  |
-| 22     | `pc_actionchartpackagepcraw.paac`                                 | 60,771,997 B (47.9%) | 66,143,398 B (52.1%) |
+| 22     | `pc_actionchartpackagepcraw.paac`                                 | 60,810,169 B (47.9%) | 66,105,226 B (52.1%) |
 | 21     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
 | 21     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,866,428 B (56.1%)  | 3,024,572 B (43.9%)  |
-| 21     | `pc_actionchartpackagepcraw.paac`                                 | 60,765,388 B (47.9%) | 66,136,342 B (52.1%) |
+| 21     | `pc_actionchartpackagepcraw.paac`                                 | 60,803,032 B (47.9%) | 66,098,698 B (52.1%) |
 | 20     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
 | 20     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,742,821 B (55.9%)  | 2,950,985 B (44.1%)  |
-| 20     | `pc_actionchartpackagepcraw.paac`                                 | 59,623,034 B (47.9%) | 64,927,496 B (52.1%) |
+| 20     | `pc_actionchartpackagepcraw.paac`                                 | 59,660,940 B (47.9%) | 64,889,590 B (52.1%) |
 | 19     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (46.8%)      | 3,099 B (53.2%)      |
 | 19     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,716,176 B (56.0%)  | 2,924,443 B (44.0%)  |
-| 19     | `pc_actionchartpackagepcraw.paac`                                 | 59,451,273 B (47.7%) | 65,103,008 B (52.3%) |
+| 19     | `pc_actionchartpackagepcraw.paac`                                 | 59,488,799 B (47.8%) | 65,065,482 B (52.2%) |
 | 18     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 3,001 B (44.1%)      | 3,809 B (55.9%)      |
 | 18     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,657,522 B (56.0%)  | 2,876,925 B (44.0%)  |
 | 18     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 3,474,804 B (55.7%)  | 2,764,568 B (44.3%)  |
-| 18     | `pc_actionchartpackagepcraw.paac`                                 | 59,125,682 B (46.3%) | 68,452,715 B (53.7%) |
+| 18     | `pc_actionchartpackagepcraw.paac`                                 | 59,162,526 B (46.4%) | 68,415,871 B (53.6%) |
 | 17     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 3,001 B (44.1%)      | 3,809 B (55.9%)      |
 | 17     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,606,436 B (56.8%)  | 2,738,304 B (43.2%)  |
-| 17     | `pc_actionchartpackagepcraw.paac`                                 | 56,737,817 B (46.5%) | 65,345,286 B (53.5%) |
+| 17     | `pc_actionchartpackagepcraw.paac`                                 | 56,774,561 B (46.5%) | 65,308,542 B (53.5%) |
 | 16     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 3,001 B (44.3%)      | 3,769 B (55.7%)      |
 | 16     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,533,474 B (56.8%)  | 2,685,275 B (43.2%)  |
-| 16     | `pc_actionchartpackagepcraw.paac`                                 | 48,264,001 B (40.5%) | 70,982,013 B (59.5%) |
+| 16     | `pc_actionchartpackagepcraw.paac`                                 | 48,299,879 B (40.5%) | 70,946,135 B (59.5%) |
 | 15     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (44.5%)      | 3,699 B (55.5%)      |
 | 15     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,390,666 B (57.0%)  | 2,561,905 B (43.0%)  |
-| 15     | `pc_actionchartpackagepcraw.paac`                                 | 44,560,660 B (39.8%) | 67,384,936 B (60.2%) |
+| 15     | `pc_actionchartpackagepcraw.paac`                                 | 44,592,684 B (39.8%) | 67,352,912 B (60.2%) |
 | 14     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (45.2%)      | 3,589 B (54.8%)      |
 | 14     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,362,659 B (57.0%)  | 2,539,477 B (43.0%)  |
-| 14     | `pc_actionchartpackagepcraw.paac`                                 | 43,593,386 B (40.5%) | 63,979,076 B (59.5%) |
+| 14     | `pc_actionchartpackagepcraw.paac`                                 | 43,624,802 B (40.6%) | 63,947,660 B (59.4%) |
 | 13     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (45.2%)      | 3,589 B (54.8%)      |
 | 13     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,496,369 B (57.3%)  | 2,602,460 B (42.7%)  |
-| 13     | `pc_actionchartpackagepcraw.paac`                                 | 44,187,295 B (40.4%) | 65,158,805 B (59.6%) |
+| 13     | `pc_actionchartpackagepcraw.paac`                                 | 44,218,423 B (40.4%) | 65,127,677 B (59.6%) |
 | 12     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (45.2%)      | 3,589 B (54.8%)      |
 | 12     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,346,057 B (56.9%)  | 2,530,436 B (43.1%)  |
-| 12     | `pc_actionchartpackagepcraw.paac`                                 | 42,276,092 B (40.2%) | 62,871,749 B (59.8%) |
+| 12     | `pc_actionchartpackagepcraw.paac`                                 | 42,307,322 B (40.2%) | 62,840,519 B (59.8%) |
 | 11     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (42.7%)      | 3,639 B (57.3%)      |
 | 11     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,280,167 B (57.2%)  | 2,457,962 B (42.8%)  |
-| 11     | `pc_actionchartpackagepcraw.paac`                                 | 38,496,562 B (38.7%) | 60,921,511 B (61.3%) |
+| 11     | `pc_actionchartpackagepcraw.paac`                                 | 38,527,684 B (38.8%) | 60,890,389 B (61.2%) |
 | 10     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (42.7%)      | 3,639 B (57.3%)      |
 | 10     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,275,236 B (57.2%)  | 2,454,777 B (42.8%)  |
-| 10     | `pc_actionchartpackagepcraw.paac`                                 | 38,388,654 B (38.7%) | 60,793,517 B (61.3%) |
+| 10     | `pc_actionchartpackagepcraw.paac`                                 | 38,419,826 B (38.7%) | 60,762,345 B (61.3%) |
 | 9      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (43.8%)      | 3,479 B (56.2%)      |
 | 9      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,254,050 B (57.2%)  | 2,437,129 B (42.8%)  |
-| 9      | `pc_actionchartpackagepcraw.paac`                                 | 37,757,050 B (39.2%) | 58,605,643 B (60.8%) |
+| 9      | `pc_actionchartpackagepcraw.paac`                                 | 37,788,210 B (39.2%) | 58,574,483 B (60.8%) |
 | 8      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.1%)      | 3,439 B (55.9%)      |
 | 8      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,220,989 B (57.2%)  | 2,412,497 B (42.8%)  |
-| 8      | `pc_actionchartpackagepcraw.paac`                                 | 37,213,171 B (39.3%) | 57,472,647 B (60.7%) |
+| 8      | `pc_actionchartpackagepcraw.paac`                                 | 37,243,495 B (39.3%) | 57,442,323 B (60.7%) |
 | 7      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.4%)      | 3,399 B (55.6%)      |
 | 7      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,145,531 B (57.1%)  | 2,362,316 B (42.9%)  |
-| 7      | `pc_actionchartpackagepcraw.paac`                                 | 35,899,099 B (39.6%) | 54,669,447 B (60.4%) |
+| 7      | `pc_actionchartpackagepcraw.paac`                                 | 35,928,921 B (39.7%) | 54,639,625 B (60.3%) |
 | 6      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.4%)      | 3,399 B (55.6%)      |
 | 6      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,990,202 B (58.4%)  | 2,132,187 B (41.6%)  |
-| 6      | `pc_actionchartpackagepcraw.paac`                                 | 28,956,165 B (35.7%) | 52,125,451 B (64.3%) |
+| 6      | `pc_actionchartpackagepcraw.paac`                                 | 28,984,901 B (35.7%) | 52,096,715 B (64.3%) |
 | 5      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.7%)      | 3,359 B (55.3%)      |
 | 5      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,863,519 B (59.7%)  | 1,934,941 B (40.3%)  |
-| 5      | `pc_actionchartpackagepcraw.paac`                                 | 25,545,353 B (35.9%) | 45,521,541 B (64.1%) |
+| 5      | `pc_actionchartpackagepcraw.paac`                                 | 25,567,575 B (36.0%) | 45,499,319 B (64.0%) |
 | 4      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,289 B (54.9%)      |
 | 4      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,685,191 B (60.3%)  | 1,768,164 B (39.7%)  |
-| 4      | `pc_actionchartpackagepcraw.paac`                                 | 23,839,136 B (37.2%) | 40,160,670 B (62.8%) |
+| 4      | `pc_actionchartpackagepcraw.paac`                                 | 23,850,752 B (37.3%) | 40,149,054 B (62.7%) |
 | 3      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,289 B (54.9%)      |
 | 3      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,295,407 B (60.8%)  | 2,122,665 B (39.2%)  |
-| 3      | `pc_actionchartpackagepcraw.paac`                                 | 23,367,239 B (36.5%) | 40,653,989 B (63.5%) |
+| 3      | `pc_actionchartpackagepcraw.paac`                                 | 23,378,993 B (36.5%) | 40,642,235 B (63.5%) |
 | 2      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,288 B (54.9%)      |
 | 2      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,229,709 B (60.7%)  | 2,089,372 B (39.3%)  |
-| 2      | `pc_actionchartpackagepcraw.paac`                                 | 23,282,036 B (36.6%) | 40,361,603 B (63.4%) |
+| 2      | `pc_actionchartpackagepcraw.paac`                                 | 23,293,790 B (36.6%) | 40,349,849 B (63.4%) |
 | 1      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,288 B (54.9%)      |
 | 1      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,147,648 B (61.2%)  | 1,995,469 B (38.8%)  |
-| 1      | `pc_actionchartpackagepcraw.paac`                                 | 21,943,841 B (37.3%) | 36,852,503 B (62.7%) |
+| 1      | `pc_actionchartpackagepcraw.paac`                                 | 21,955,447 B (37.3%) | 36,840,897 B (62.7%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 39            | `62803e588f89`  |
-| 3537   | Layout 38            | `62803e588f89`  |
-| 3483   | Layout 38            | `62803e588f89`  |
-| 3482   | Layout 38            | `62803e588f89`  |
-| 3474   | Layout 38            | `62803e588f89`  |
-| 3473   | Layout 38            | `62803e588f89`  |
-| 3464   | Layout 38            | `62803e588f89`  |
-| 3458   | Layout 38            | `62803e588f89`  |
-| 3454   | Layout 38            | `62803e588f89`  |
-| 3444   | Layout 37            | `62803e588f89`  |
-| 3435   | Layout 37            | `62803e588f89`  |
-| 3426   | Layout 37            | `62803e588f89`  |
-| 3418   | Layout 37            | `62803e588f89`  |
-| 3412   | Layout 37            | `62803e588f89`  |
-| 3402   | Layout 37            | `62803e588f89`  |
-| 3396   | Layout 37            | `62803e588f89`  |
-| 3387   | Layout 37            | `62803e588f89`  |
-| 3381   | Layout 36            | `62803e588f89`  |
-| 3373   | Layout 36            | `62803e588f89`  |
-| 3364   | Layout 36            | `62803e588f89`  |
-| 3356   | Layout 36            | `62803e588f89`  |
-| 3349   | Layout 36            | `62803e588f89`  |
-| 3342   | Layout 36            | `62803e588f89`  |
-| 3335   | Layout 36            | `62803e588f89`  |
-| 3326   | Layout 36            | `62803e588f89`  |
-| 3321   | Layout 36            | `62803e588f89`  |
-| 3314   | Layout 36            | `62803e588f89`  |
-| 3303   | Layout 36            | `62803e588f89`  |
-| 3302   | Layout 36            | `62803e588f89`  |
-| 3293   | Layout 36            | `62803e588f89`  |
-| 3283   | Layout 36            | `62803e588f89`  |
-| 3275   | Layout 36            | `62803e588f89`  |
-| 3267   | Layout 36            | `62803e588f89`  |
-| 3258   | Layout 36            | `62803e588f89`  |
-| 3251   | Layout 36            | `62803e588f89`  |
-| 3242   | Layout 36            | `62803e588f89`  |
-| 3235   | Layout 36            | `62803e588f89`  |
-| 3229   | Layout 36            | `62803e588f89`  |
-| 3212   | Layout 36            | `62803e588f89`  |
-| 3203   | Layout 36            | `62803e588f89`  |
-| 3193   | Layout 36            | `62803e588f89`  |
-| 3186   | Layout 36            | `62803e588f89`  |
-| 3177   | Layout 36            | `62803e588f89`  |
-| 3169   | Layout 36            | `62803e588f89`  |
-| 3158   | Layout 35            | `62803e588f89`  |
-| 3151   | Layout 35            | `62803e588f89`  |
-| 3144   | Layout 35            | `62803e588f89`  |
-| 3133   | Layout 35            | `62803e588f89`  |
-| 3125   | Layout 34            | `62803e588f89`  |
-| 3118   | Layout 34            | `62803e588f89`  |
-| 3111   | Layout 34            | `62803e588f89`  |
-| 3103   | Layout 34            | `62803e588f89`  |
-| 3095   | Layout 34            | `62803e588f89`  |
-| 3086   | Layout 34            | `62803e588f89`  |
-| 3072   | Layout 34            | `62803e588f89`  |
-| 3062   | Layout 34            | `62803e588f89`  |
-| 3052   | Layout 34            | `62803e588f89`  |
-| 3045   | Layout 34            | `62803e588f89`  |
-| 3037   | Layout 34            | `62803e588f89`  |
-| 3030   | Layout 34            | `62803e588f89`  |
-| 3021   | Layout 34            | `62803e588f89`  |
-| 3012   | Layout 34            | `62803e588f89`  |
-| 3002   | Layout 34            | `62803e588f89`  |
-| 2995   | Layout 34            | `62803e588f89`  |
-| 2987   | Layout 34            | `62803e588f89`  |
-| 2978   | Layout 34            | `62803e588f89`  |
-| 2970   | Layout 34            | `62803e588f89`  |
-| 2959   | Layout 34            | `62803e588f89`  |
-| 2951   | Layout 34            | `62803e588f89`  |
-| 2942   | Layout 34            | `62803e588f89`  |
-| 2935   | Layout 34            | `62803e588f89`  |
-| 2932   | Layout 34            | `62803e588f89`  |
-| 2923   | Layout 33            | `62803e588f89`  |
-| 2919   | Layout 33            | `62803e588f89`  |
-| 2907   | Layout 33            | `62803e588f89`  |
-| 2900   | Layout 33            | `62803e588f89`  |
-| 2891   | Layout 33            | `62803e588f89`  |
-| 2882   | Layout 33            | `62803e588f89`  |
-| 2872   | Layout 33            | `62803e588f89`  |
-| 2863   | Layout 33            | `62803e588f89`  |
-| 2855   | Layout 33            | `62803e588f89`  |
-| 2849   | Layout 33            | `62803e588f89`  |
-| 2844   | Layout 33            | `62803e588f89`  |
-| 2834   | Layout 33            | `62803e588f89`  |
-| 2825   | Layout 32            | `62803e588f89`  |
-| 2819   | Layout 32            | `62803e588f89`  |
-| 2811   | Layout 32            | `62803e588f89`  |
-| 2803   | Layout 32            | `62803e588f89`  |
-| 2794   | Layout 32            | `62803e588f89`  |
-| 2783   | Layout 32            | `62803e588f89`  |
-| 2774   | Layout 32            | `62803e588f89`  |
-| 2765   | Layout 32            | `62803e588f89`  |
-| 2756   | Layout 32            | `62803e588f89`  |
-| 2750   | Layout 32            | `62803e588f89`  |
-| 2743   | Layout 32            | `62803e588f89`  |
-| 2736   | Layout 32            | `62803e588f89`  |
-| 2726   | Layout 32            | `62803e588f89`  |
-| 2717   | Layout 32            | `62803e588f89`  |
-| 2709   | Layout 32            | `62803e588f89`  |
-| 2703   | Layout 32            | `62803e588f89`  |
-| 2695   | Layout 31            | `62803e588f89`  |
-| 2684   | Layout 31            | `62803e588f89`  |
-| 2672   | Layout 31            | `62803e588f89`  |
-| 2665   | Layout 31            | `62803e588f89`  |
-| 2657   | Layout 31            | `62803e588f89`  |
-| 2649   | Layout 31            | `62803e588f89`  |
-| 2644   | Layout 31            | `62803e588f89`  |
-| 2637   | Layout 31            | `62803e588f89`  |
-| 2629   | Layout 31            | `62803e588f89`  |
-| 2619   | Layout 30            | `62803e588f89`  |
-| 2612   | Layout 30            | `62803e588f89`  |
-| 2606   | Layout 29            | `62803e588f89`  |
-| 2602   | Layout 29            | `62803e588f89`  |
-| 2601   | Layout 29            | `62803e588f89`  |
-| 2592   | Layout 29            | `62803e588f89`  |
-| 2583   | Layout 29            | `62803e588f89`  |
-| 2575   | Layout 29            | `62803e588f89`  |
-| 2567   | Layout 29            | `62803e588f89`  |
-| 2560   | Layout 29            | `62803e588f89`  |
-| 2553   | Layout 29            | `62803e588f89`  |
-| 2545   | Layout 29            | `62803e588f89`  |
-| 2538   | Layout 29            | `62803e588f89`  |
-| 2529   | Layout 29            | `62803e588f89`  |
-| 2519   | Layout 29            | `62803e588f89`  |
-| 2513   | Layout 29            | `62803e588f89`  |
-| 2510   | Layout 28            | `62803e588f89`  |
-| 2507   | Layout 28            | `62803e588f89`  |
-| 2503   | Layout 27            | `62803e588f89`  |
-| 2498   | Layout 27            | `62803e588f89`  |
-| 2492   | Layout 27            | `62803e588f89`  |
-| 2487   | Layout 26            | `62803e588f89`  |
-| 2480   | Layout 26            | `62803e588f89`  |
-| 2474   | Layout 26            | `62803e588f89`  |
-| 2468   | Layout 26            | `62803e588f89`  |
-| 2460   | Layout 26            | `62803e588f89`  |
-| 2453   | Layout 26            | `62803e588f89`  |
-| 2444   | Layout 26            | `62803e588f89`  |
-| 2438   | Layout 26            | `62803e588f89`  |
-| 2434   | Layout 26            | `62803e588f89`  |
-| 2429   | Layout 26            | `62803e588f89`  |
-| 2421   | Layout 26            | `62803e588f89`  |
-| 2414   | Layout 26            | `62803e588f89`  |
-| 2407   | Layout 26            | `62803e588f89`  |
-| 2401   | Layout 25            | `62803e588f89`  |
-| 2397   | Layout 25            | `62803e588f89`  |
-| 2393   | Layout 25            | `62803e588f89`  |
-| 2384   | Layout 25            | `62803e588f89`  |
-| 2378   | Layout 25            | `62803e588f89`  |
-| 2372   | Layout 24            | `62803e588f89`  |
-| 2358   | Layout 23            | `62803e588f89`  |
-| 2352   | Layout 23            | `62803e588f89`  |
-| 2347   | Layout 23            | `62803e588f89`  |
-| 2343   | Layout 23            | `62803e588f89`  |
-| 2335   | Layout 23            | `62803e588f89`  |
-| 2327   | Layout 23            | `62803e588f89`  |
-| 2324   | Layout 23            | `62803e588f89`  |
-| 2319   | Layout 23            | `62803e588f89`  |
-| 2313   | Layout 23            | `62803e588f89`  |
-| 2308   | Layout 23            | `62803e588f89`  |
-| 2302   | Layout 23            | `62803e588f89`  |
-| 2295   | Layout 23            | `62803e588f89`  |
-| 2290   | Layout 23            | `62803e588f89`  |
-| 2284   | Layout 23            | `62803e588f89`  |
-| 2276   | Layout 23            | `62803e588f89`  |
-| 2269   | Layout 23            | `62803e588f89`  |
-| 2259   | Layout 23            | `62803e588f89`  |
-| 2250   | Layout 23            | `62803e588f89`  |
-| 2243   | Layout 23            | `62803e588f89`  |
-| 2235   | Layout 23            | `62803e588f89`  |
-| 2229   | Layout 23            | `62803e588f89`  |
-| 2224   | Layout 23            | `62803e588f89`  |
-| 2218   | Layout 23            | `62803e588f89`  |
-| 2215   | Layout 23            | `62803e588f89`  |
-| 2207   | Layout 23            | `62803e588f89`  |
-| 2203   | Layout 23            | `62803e588f89`  |
-| 2196   | Layout 23            | `62803e588f89`  |
-| 2192   | Layout 23            | `62803e588f89`  |
-| 2189   | Layout 23            | `62803e588f89`  |
-| 2183   | Layout 23            | `62803e588f89`  |
-| 2179   | Layout 23            | `62803e588f89`  |
-| 2171   | Layout 23            | `62803e588f89`  |
-| 2163   | Layout 23            | `62803e588f89`  |
-| 2156   | Layout 23            | `62803e588f89`  |
-| 2151   | Layout 23            | `62803e588f89`  |
-| 2147   | Layout 23            | `62803e588f89`  |
-| 2142   | Layout 23            | `62803e588f89`  |
-| 2138   | Layout 23            | `62803e588f89`  |
-| 2134   | Layout 23            | `62803e588f89`  |
-| 2130   | Layout 23            | `62803e588f89`  |
-| 2122   | Layout 23            | `62803e588f89`  |
-| 2107   | Layout 23            | `62803e588f89`  |
-| 2098   | Layout 23            | `62803e588f89`  |
-| 2089   | Layout 23            | `62803e588f89`  |
-| 2081   | Layout 23            | `62803e588f89`  |
-| 2073   | Layout 23            | `62803e588f89`  |
-| 2067   | Layout 23            | `62803e588f89`  |
-| 2063   | Layout 23            | `62803e588f89`  |
-| 2059   | Layout 23            | `62803e588f89`  |
-| 2052   | Layout 23            | `62803e588f89`  |
-| 2044   | Layout 23            | `62803e588f89`  |
-| 2039   | Layout 23            | `62803e588f89`  |
-| 2032   | Layout 23            | `62803e588f89`  |
-| 2025   | Layout 23            | `62803e588f89`  |
-| 2011   | Layout 23            | `62803e588f89`  |
-| 2005   | Layout 23            | `62803e588f89`  |
-| 2000   | Layout 23            | `62803e588f89`  |
-| 1996   | Layout 23            | `62803e588f89`  |
-| 1991   | Layout 23            | `62803e588f89`  |
-| 1985   | Layout 22            | `62803e588f89`  |
-| 1980   | Layout 21            | `62803e588f89`  |
-| 1969   | Layout 21            | `62803e588f89`  |
-| 1964   | Layout 21            | `62803e588f89`  |
-| 1958   | Layout 21            | `62803e588f89`  |
-| 1950   | Layout 21            | `62803e588f89`  |
-| 1945   | Layout 21            | `62803e588f89`  |
-| 1937   | Layout 21            | `62803e588f89`  |
-| 1933   | Layout 20            | `62803e588f89`  |
-| 1927   | Layout 19            | `62803e588f89`  |
-| 1921   | Layout 19            | `62803e588f89`  |
-| 1914   | Layout 19            | `62803e588f89`  |
-| 1908   | Layout 19            | `62803e588f89`  |
-| 1897   | Layout 19            | `62803e588f89`  |
-| 1892   | Layout 19            | `62803e588f89`  |
-| 1886   | Layout 19            | `62803e588f89`  |
-| 1881   | Layout 19            | `62803e588f89`  |
-| 1871   | Layout 19            | `62803e588f89`  |
-| 1866   | Layout 19            | `62803e588f89`  |
-| 1862   | Layout 19            | `62803e588f89`  |
-| 1854   | Layout 19            | `62803e588f89`  |
-| 1846   | Layout 19            | `62803e588f89`  |
-| 1838   | Layout 19            | `62803e588f89`  |
-| 1832   | Layout 19            | `62803e588f89`  |
-| 1826   | Layout 19            | `62803e588f89`  |
-| 1822   | Layout 19            | `62803e588f89`  |
-| 1818   | Layout 19            | `62803e588f89`  |
-| 1804   | Layout 18            | `62803e588f89`  |
-| 1794   | Layout 18            | `62803e588f89`  |
-| 1790   | Layout 18            | `62803e588f89`  |
-| 1784   | Layout 18            | `62803e588f89`  |
-| 1774   | Layout 18            | `62803e588f89`  |
-| 1771   | Layout 18            | `62803e588f89`  |
-| 1762   | Layout 18            | `62803e588f89`  |
-| 1759   | Layout 18            | `62803e588f89`  |
-| 1754   | Layout 18            | `62803e588f89`  |
-| 1749   | Layout 17            | `62803e588f89`  |
-| 1743   | Layout 17            | `62803e588f89`  |
-| 1737   | Layout 17            | `62803e588f89`  |
-| 1731   | Layout 17            | `62803e588f89`  |
-| 1725   | Layout 17            | `62803e588f89`  |
-| 1717   | Layout 17            | `62803e588f89`  |
-| 1710   | Layout 17            | `62803e588f89`  |
-| 1704   | Layout 17            | `62803e588f89`  |
-| 1698   | Layout 17            | `62803e588f89`  |
-| 1690   | Layout 17            | `62803e588f89`  |
-| 1685   | Layout 17            | `62803e588f89`  |
-| 1680   | Layout 17            | `62803e588f89`  |
-| 1674   | Layout 17            | `62803e588f89`  |
-| 1668   | Layout 16            | `62803e588f89`  |
-| 1659   | Layout 16            | `62803e588f89`  |
-| 1649   | Layout 16            | `62803e588f89`  |
-| 1642   | Layout 16            | `62803e588f89`  |
-| 1636   | Layout 16            | `62803e588f89`  |
-| 1628   | Layout 16            | `62803e588f89`  |
-| 1622   | Layout 16            | `62803e588f89`  |
-| 1614   | Layout 16            | `62803e588f89`  |
-| 1608   | Layout 16            | `62803e588f89`  |
-| 1602   | Layout 16            | `62803e588f89`  |
-| 1598   | Layout 16            | `62803e588f89`  |
-| 1594   | Layout 16            | `62803e588f89`  |
-| 1590   | Layout 16            | `62803e588f89`  |
-| 1587   | Layout 16            | `62803e588f89`  |
-| 1584   | Layout 16            | `62803e588f89`  |
-| 1579   | Layout 16            | `62803e588f89`  |
-| 1572   | Layout 16            | `62803e588f89`  |
-| 1565   | Layout 16            | `62803e588f89`  |
-| 1559   | Layout 15            | `62803e588f89`  |
-| 1554   | Layout 15            | `62803e588f89`  |
-| 1547   | Layout 15            | `62803e588f89`  |
-| 1537   | Layout 15            | `62803e588f89`  |
-| 1529   | Layout 15            | `62803e588f89`  |
-| 1524   | Layout 15            | `62803e588f89`  |
-| 1519   | Layout 15            | `62803e588f89`  |
-| 1509   | Layout 14            | `62803e588f89`  |
-| 1506   | Layout 14            | `62803e588f89`  |
-| 1504   | Layout 14            | `62803e588f89`  |
-| 1500   | Layout 13            | `62803e588f89`  |
-| 1493   | Layout 13            | `62803e588f89`  |
-| 1489   | Layout 13            | `62803e588f89`  |
-| 1485   | Layout 13            | `62803e588f89`  |
-| 1481   | Layout 13            | `62803e588f89`  |
-| 1474   | Layout 13            | `62803e588f89`  |
-| 1466   | Layout 12            | `62803e588f89`  |
-| 1462   | Layout 12            | `62803e588f89`  |
-| 1459   | Layout 12            | `62803e588f89`  |
-| 1453   | Layout 12            | `62803e588f89`  |
-| 1450   | Layout 12            | `62803e588f89`  |
-| 1445   | Layout 12            | `62803e588f89`  |
-| 1439   | Layout 12            | `62803e588f89`  |
-| 1433   | Layout 11            | `62803e588f89`  |
-| 1430   | Layout 10            | `62803e588f89`  |
-| 1426   | Layout 10            | `62803e588f89`  |
-| 1421   | Layout 10            | `62803e588f89`  |
-| 1417   | Layout 9             | `62803e588f89`  |
-| 1416   | Layout 9             | `62803e588f89`  |
-| 1409   | Layout 9             | `62803e588f89`  |
-| 1405   | Layout 9             | `62803e588f89`  |
-| 1401   | Layout 9             | `62803e588f89`  |
-| 1396   | Layout 9             | `62803e588f89`  |
-| 1391   | Layout 9             | `62803e588f89`  |
-| 1390   | Layout 9             | `62803e588f89`  |
-| 1386   | Layout 9             | `62803e588f89`  |
-| 1381   | Layout 8             | `62803e588f89`  |
-| 1379   | Layout 8             | `62803e588f89`  |
-| 1372   | Layout 8             | `62803e588f89`  |
-| 1366   | Layout 8             | `62803e588f89`  |
-| 1364   | Layout 8             | `62803e588f89`  |
-| 1363   | Layout 8             | `62803e588f89`  |
-| 1360   | Layout 8             | `62803e588f89`  |
-| 1358   | Layout 8             | `62803e588f89`  |
-| 1355   | Layout 8             | `62803e588f89`  |
-| 1351   | Layout 8             | `62803e588f89`  |
-| 1348   | Layout 8             | `62803e588f89`  |
-| 1346   | Layout 8             | `62803e588f89`  |
-| 1341   | Layout 7             | `62803e588f89`  |
-| 1340   | Layout 7             | `62803e588f89`  |
-| 1338   | Layout 7             | `62803e588f89`  |
-| 1335   | Layout 7             | `62803e588f89`  |
-| 1333   | Layout 8             | `62803e588f89`  |
-| 1329   | Layout 8             | `62803e588f89`  |
-| 1327   | Layout 8             | `62803e588f89`  |
-| 1324   | Layout 8             | `62803e588f89`  |
-| 1321   | Layout 8             | `62803e588f89`  |
-| 1319   | Layout 8             | `62803e588f89`  |
-| 1318   | Layout 8             | `62803e588f89`  |
-| 1316   | Layout 8             | `62803e588f89`  |
-| 1313   | Layout 8             | `62803e588f89`  |
-| 1311   | Layout 8             | `62803e588f89`  |
-| 1309   | Layout 8             | `62803e588f89`  |
-| 1304   | Layout 8             | `62803e588f89`  |
-| 1292   | Layout 8             | `62803e588f89`  |
-| 1286   | Layout 8             | `62803e588f89`  |
-| 1280   | Layout 6             | `62803e588f89`  |
-| 1276   | Layout 6             | `62803e588f89`  |
-| 1267   | Layout 6             | `62803e588f89`  |
-| 1261   | Layout 6             | `62803e588f89`  |
-| 1256   | Layout 6             | `62803e588f89`  |
-| 1250   | Layout 6             | `62803e588f89`  |
-| 1246   | Layout 6             | `62803e588f89`  |
-| 1239   | Layout 6             | `62803e588f89`  |
-| 1230   | Layout 6             | `62803e588f89`  |
-| 1226   | Layout 6             | `62803e588f89`  |
-| 1220   | Layout 6             | `62803e588f89`  |
-| 1217   | Layout 6             | `62803e588f89`  |
-| 1211   | Layout 6             | `62803e588f89`  |
-| 1210   | Layout 6             | `62803e588f89`  |
-| 1208   | Layout 6             | `62803e588f89`  |
-| 1203   | Layout 6             | `62803e588f89`  |
-| 1197   | Layout 6             | `62803e588f89`  |
-| 1194   | Layout 6             | `62803e588f89`  |
-| 1192   | Layout 6             | `62803e588f89`  |
-| 1187   | Layout 6             | `62803e588f89`  |
-| 1183   | Layout 5             | `62803e588f89`  |
-| 1177   | Layout 5             | `62803e588f89`  |
-| 1173   | Layout 5             | `62803e588f89`  |
-| 1167   | Layout 5             | `62803e588f89`  |
-| 1164   | Layout 5             | `62803e588f89`  |
-| 1156   | Layout 5             | `62803e588f89`  |
-| 1149   | Layout 5             | `62803e588f89`  |
-| 1144   | Layout 5             | `62803e588f89`  |
-| 1137   | Layout 5             | `62803e588f89`  |
-| 1132   | Layout 5             | `62803e588f89`  |
-| 1127   | Layout 5             | `62803e588f89`  |
-| 1122   | Layout 5             | `62803e588f89`  |
-| 1118   | Layout 5             | `62803e588f89`  |
-| 1114   | Layout 4             | `62803e588f89`  |
-| 1109   | Layout 4             | `62803e588f89`  |
-| 1102   | Layout 4             | `62803e588f89`  |
-| 1096   | Layout 4             | `62803e588f89`  |
-| 1088   | Layout 3             | `62803e588f89`  |
-| 1081   | Layout 3             | `62803e588f89`  |
-| 1076   | Layout 2             | `62803e588f89`  |
-| 1069   | Layout 2             | `62803e588f89`  |
-| 1064   | Layout 2             | `62803e588f89`  |
-| 1058   | Layout 2             | `62803e588f89`  |
-| 1051   | Layout 2             | `62803e588f89`  |
-| 1044   | Layout 2             | `62803e588f89`  |
-| 1036   | Layout 1             | `62803e588f89`  |
-| 1026   | Layout 1             | `62803e588f89`  |
-| 1016   | Layout 2             | `62803e588f89`  |
-| 1009   | Layout 2             | `62803e588f89`  |
-| 1005   | Layout 2             | `62803e588f89`  |
-| 1000   | Layout 2             | `62803e588f89`  |
-| 998    | Layout 2             | `62803e588f89`  |
-| 990    | Layout 2             | `62803e588f89`  |
-| 979    | Layout 2             | `62803e588f89`  |
-| 972    | No documented layout | `62803e588f89`  |
-| 963    | No documented layout | `62803e588f89`  |
-| 955    | No documented layout | `62803e588f89`  |
-| 946    | No documented layout | `62803e588f89`  |
-| 938    | No documented layout | `62803e588f89`  |
-| 927    | No documented layout | `62803e588f89`  |
-| 911    | No documented layout | `62803e588f89`  |
-| 904    | No documented layout | `62803e588f89`  |
-| 899    | No documented layout | `62803e588f89`  |
-| 894    | No documented layout | `62803e588f89`  |
-| 885    | No documented layout | `62803e588f89`  |
-| 879    | No documented layout | `62803e588f89`  |
-| 872    | No documented layout | `62803e588f89`  |
-| 864    | No documented layout | `62803e588f89`  |
-| 855    | No documented layout | `62803e588f89`  |
-| 853    | No documented layout | `62803e588f89`  |
-| 845    | No documented layout | `62803e588f89`  |
-| 837    | No documented layout | `62803e588f89`  |
-| 829    | No documented layout | `62803e588f89`  |
-| 822    | No documented layout | `62803e588f89`  |
-| 814    | No documented layout | `62803e588f89`  |
-| 805    | No documented layout | `62803e588f89`  |
-| 794    | No documented layout | `62803e588f89`  |
-| 787    | No documented layout | `62803e588f89`  |
-| 780    | No documented layout | `62803e588f89`  |
-| 771    | No documented layout | `62803e588f89`  |
-| 760    | No documented layout | `62803e588f89`  |
-| 748    | No documented layout | `62803e588f89`  |
-| 741    | No documented layout | `62803e588f89`  |
-| 736    | No documented layout | `62803e588f89`  |
-| 731    | No documented layout | `62803e588f89`  |
-| 723    | No documented layout | `62803e588f89`  |
-| 711    | No documented layout | `62803e588f89`  |
-| 707    | No documented layout | `62803e588f89`  |
-| 697    | No documented layout | `62803e588f89`  |
-| 689    | No documented layout | `62803e588f89`  |
-| 683    | No documented layout | `62803e588f89`  |
-| 678    | No documented layout | `62803e588f89`  |
-| 670    | No documented layout | `62803e588f89`  |
-| 661    | No documented layout | `62803e588f89`  |
-| 656    | No documented layout | `62803e588f89`  |
-| 652    | No documented layout | `62803e588f89`  |
-| 643    | No documented layout | `62803e588f89`  |
-| 637    | No documented layout | `62803e588f89`  |
-| 630    | No documented layout | `62803e588f89`  |
-| 627    | No documented layout | `62803e588f89`  |
-| 621    | No documented layout | `62803e588f89`  |
-| 617    | No documented layout | `62803e588f89`  |
-| 615    | No documented layout | `62803e588f89`  |
-| 606    | No documented layout | `62803e588f89`  |
-| 599    | No documented layout | `62803e588f89`  |
-| 592    | No documented layout | `62803e588f89`  |
-| 586    | No documented layout | `62803e588f89`  |
-| 577    | No documented layout | `62803e588f89`  |
-| 569    | No documented layout | `62803e588f89`  |
-| 561    | No documented layout | `62803e588f89`  |
-| 554    | No documented layout | `62803e588f89`  |
-| 542    | No documented layout | `62803e588f89`  |
-| 532    | No documented layout | `62803e588f89`  |
-| 531    | No documented layout | `62803e588f89`  |
-| 526    | No documented layout | `62803e588f89`  |
-| 521    | No documented layout | `62803e588f89`  |
-| 517    | No documented layout | `62803e588f89`  |
-| 510    | No documented layout | `62803e588f89`  |
-| 508    | No documented layout | `62803e588f89`  |
-| 504    | No documented layout | `62803e588f89`  |
-| 497    | No documented layout | `62803e588f89`  |
-| 491    | No documented layout | `62803e588f89`  |
-| 485    | No documented layout | `62803e588f89`  |
-| 478    | No documented layout | `62803e588f89`  |
-| 472    | No documented layout | `62803e588f89`  |
-| 466    | No documented layout | `62803e588f89`  |
-| 457    | No documented layout | `62803e588f89`  |
-| 452    | No documented layout | `62803e588f89`  |
-| 449    | No documented layout | `62803e588f89`  |
-| 435    | No documented layout | `62803e588f89`  |
+| 3561   | Layout 39            | `f0f6c27492f0`  |
+| 3537   | Layout 38            | `f0f6c27492f0`  |
+| 3483   | Layout 38            | `f0f6c27492f0`  |
+| 3482   | Layout 38            | `f0f6c27492f0`  |
+| 3474   | Layout 38            | `f0f6c27492f0`  |
+| 3473   | Layout 38            | `f0f6c27492f0`  |
+| 3464   | Layout 38            | `f0f6c27492f0`  |
+| 3458   | Layout 38            | `f0f6c27492f0`  |
+| 3454   | Layout 38            | `f0f6c27492f0`  |
+| 3444   | Layout 37            | `f0f6c27492f0`  |
+| 3435   | Layout 37            | `f0f6c27492f0`  |
+| 3426   | Layout 37            | `f0f6c27492f0`  |
+| 3418   | Layout 37            | `f0f6c27492f0`  |
+| 3412   | Layout 37            | `f0f6c27492f0`  |
+| 3402   | Layout 37            | `f0f6c27492f0`  |
+| 3396   | Layout 37            | `f0f6c27492f0`  |
+| 3387   | Layout 37            | `f0f6c27492f0`  |
+| 3381   | Layout 36            | `f0f6c27492f0`  |
+| 3373   | Layout 36            | `f0f6c27492f0`  |
+| 3364   | Layout 36            | `f0f6c27492f0`  |
+| 3356   | Layout 36            | `f0f6c27492f0`  |
+| 3349   | Layout 36            | `f0f6c27492f0`  |
+| 3342   | Layout 36            | `f0f6c27492f0`  |
+| 3335   | Layout 36            | `f0f6c27492f0`  |
+| 3326   | Layout 36            | `f0f6c27492f0`  |
+| 3321   | Layout 36            | `f0f6c27492f0`  |
+| 3314   | Layout 36            | `f0f6c27492f0`  |
+| 3303   | Layout 36            | `f0f6c27492f0`  |
+| 3302   | Layout 36            | `f0f6c27492f0`  |
+| 3293   | Layout 36            | `f0f6c27492f0`  |
+| 3283   | Layout 36            | `f0f6c27492f0`  |
+| 3275   | Layout 36            | `f0f6c27492f0`  |
+| 3267   | Layout 36            | `f0f6c27492f0`  |
+| 3258   | Layout 36            | `f0f6c27492f0`  |
+| 3251   | Layout 36            | `f0f6c27492f0`  |
+| 3242   | Layout 36            | `f0f6c27492f0`  |
+| 3235   | Layout 36            | `f0f6c27492f0`  |
+| 3229   | Layout 36            | `f0f6c27492f0`  |
+| 3212   | Layout 36            | `f0f6c27492f0`  |
+| 3203   | Layout 36            | `f0f6c27492f0`  |
+| 3193   | Layout 36            | `f0f6c27492f0`  |
+| 3186   | Layout 36            | `f0f6c27492f0`  |
+| 3177   | Layout 36            | `f0f6c27492f0`  |
+| 3169   | Layout 36            | `f0f6c27492f0`  |
+| 3158   | Layout 35            | `f0f6c27492f0`  |
+| 3151   | Layout 35            | `f0f6c27492f0`  |
+| 3144   | Layout 35            | `f0f6c27492f0`  |
+| 3133   | Layout 35            | `f0f6c27492f0`  |
+| 3125   | Layout 34            | `f0f6c27492f0`  |
+| 3118   | Layout 34            | `f0f6c27492f0`  |
+| 3111   | Layout 34            | `f0f6c27492f0`  |
+| 3103   | Layout 34            | `f0f6c27492f0`  |
+| 3095   | Layout 34            | `f0f6c27492f0`  |
+| 3086   | Layout 34            | `f0f6c27492f0`  |
+| 3072   | Layout 34            | `f0f6c27492f0`  |
+| 3062   | Layout 34            | `f0f6c27492f0`  |
+| 3052   | Layout 34            | `f0f6c27492f0`  |
+| 3045   | Layout 34            | `f0f6c27492f0`  |
+| 3037   | Layout 34            | `f0f6c27492f0`  |
+| 3030   | Layout 34            | `f0f6c27492f0`  |
+| 3021   | Layout 34            | `f0f6c27492f0`  |
+| 3012   | Layout 34            | `f0f6c27492f0`  |
+| 3002   | Layout 34            | `f0f6c27492f0`  |
+| 2995   | Layout 34            | `f0f6c27492f0`  |
+| 2987   | Layout 34            | `f0f6c27492f0`  |
+| 2978   | Layout 34            | `f0f6c27492f0`  |
+| 2970   | Layout 34            | `f0f6c27492f0`  |
+| 2959   | Layout 34            | `f0f6c27492f0`  |
+| 2951   | Layout 34            | `f0f6c27492f0`  |
+| 2942   | Layout 34            | `f0f6c27492f0`  |
+| 2935   | Layout 34            | `f0f6c27492f0`  |
+| 2932   | Layout 34            | `f0f6c27492f0`  |
+| 2923   | Layout 33            | `f0f6c27492f0`  |
+| 2919   | Layout 33            | `f0f6c27492f0`  |
+| 2907   | Layout 33            | `f0f6c27492f0`  |
+| 2900   | Layout 33            | `f0f6c27492f0`  |
+| 2891   | Layout 33            | `f0f6c27492f0`  |
+| 2882   | Layout 33            | `f0f6c27492f0`  |
+| 2872   | Layout 33            | `f0f6c27492f0`  |
+| 2863   | Layout 33            | `f0f6c27492f0`  |
+| 2855   | Layout 33            | `f0f6c27492f0`  |
+| 2849   | Layout 33            | `f0f6c27492f0`  |
+| 2844   | Layout 33            | `f0f6c27492f0`  |
+| 2834   | Layout 33            | `f0f6c27492f0`  |
+| 2825   | Layout 32            | `f0f6c27492f0`  |
+| 2819   | Layout 32            | `f0f6c27492f0`  |
+| 2811   | Layout 32            | `f0f6c27492f0`  |
+| 2803   | Layout 32            | `f0f6c27492f0`  |
+| 2794   | Layout 32            | `f0f6c27492f0`  |
+| 2783   | Layout 32            | `f0f6c27492f0`  |
+| 2774   | Layout 32            | `f0f6c27492f0`  |
+| 2765   | Layout 32            | `f0f6c27492f0`  |
+| 2756   | Layout 32            | `f0f6c27492f0`  |
+| 2750   | Layout 32            | `f0f6c27492f0`  |
+| 2743   | Layout 32            | `f0f6c27492f0`  |
+| 2736   | Layout 32            | `f0f6c27492f0`  |
+| 2726   | Layout 32            | `f0f6c27492f0`  |
+| 2717   | Layout 32            | `f0f6c27492f0`  |
+| 2709   | Layout 32            | `f0f6c27492f0`  |
+| 2703   | Layout 32            | `f0f6c27492f0`  |
+| 2695   | Layout 31            | `f0f6c27492f0`  |
+| 2684   | Layout 31            | `f0f6c27492f0`  |
+| 2672   | Layout 31            | `f0f6c27492f0`  |
+| 2665   | Layout 31            | `f0f6c27492f0`  |
+| 2657   | Layout 31            | `f0f6c27492f0`  |
+| 2649   | Layout 31            | `f0f6c27492f0`  |
+| 2644   | Layout 31            | `f0f6c27492f0`  |
+| 2637   | Layout 31            | `f0f6c27492f0`  |
+| 2629   | Layout 31            | `f0f6c27492f0`  |
+| 2619   | Layout 30            | `f0f6c27492f0`  |
+| 2612   | Layout 30            | `f0f6c27492f0`  |
+| 2606   | Layout 29            | `f0f6c27492f0`  |
+| 2602   | Layout 29            | `f0f6c27492f0`  |
+| 2601   | Layout 29            | `f0f6c27492f0`  |
+| 2592   | Layout 29            | `f0f6c27492f0`  |
+| 2583   | Layout 29            | `f0f6c27492f0`  |
+| 2575   | Layout 29            | `f0f6c27492f0`  |
+| 2567   | Layout 29            | `f0f6c27492f0`  |
+| 2560   | Layout 29            | `f0f6c27492f0`  |
+| 2553   | Layout 29            | `f0f6c27492f0`  |
+| 2545   | Layout 29            | `f0f6c27492f0`  |
+| 2538   | Layout 29            | `f0f6c27492f0`  |
+| 2529   | Layout 29            | `f0f6c27492f0`  |
+| 2519   | Layout 29            | `f0f6c27492f0`  |
+| 2513   | Layout 29            | `f0f6c27492f0`  |
+| 2510   | Layout 28            | `f0f6c27492f0`  |
+| 2507   | Layout 28            | `f0f6c27492f0`  |
+| 2503   | Layout 27            | `f0f6c27492f0`  |
+| 2498   | Layout 27            | `f0f6c27492f0`  |
+| 2492   | Layout 27            | `f0f6c27492f0`  |
+| 2487   | Layout 26            | `f0f6c27492f0`  |
+| 2480   | Layout 26            | `f0f6c27492f0`  |
+| 2474   | Layout 26            | `f0f6c27492f0`  |
+| 2468   | Layout 26            | `f0f6c27492f0`  |
+| 2460   | Layout 26            | `f0f6c27492f0`  |
+| 2453   | Layout 26            | `f0f6c27492f0`  |
+| 2444   | Layout 26            | `f0f6c27492f0`  |
+| 2438   | Layout 26            | `f0f6c27492f0`  |
+| 2434   | Layout 26            | `f0f6c27492f0`  |
+| 2429   | Layout 26            | `f0f6c27492f0`  |
+| 2421   | Layout 26            | `f0f6c27492f0`  |
+| 2414   | Layout 26            | `f0f6c27492f0`  |
+| 2407   | Layout 26            | `f0f6c27492f0`  |
+| 2401   | Layout 25            | `f0f6c27492f0`  |
+| 2397   | Layout 25            | `f0f6c27492f0`  |
+| 2393   | Layout 25            | `f0f6c27492f0`  |
+| 2384   | Layout 25            | `f0f6c27492f0`  |
+| 2378   | Layout 25            | `f0f6c27492f0`  |
+| 2372   | Layout 24            | `f0f6c27492f0`  |
+| 2358   | Layout 23            | `f0f6c27492f0`  |
+| 2352   | Layout 23            | `f0f6c27492f0`  |
+| 2347   | Layout 23            | `f0f6c27492f0`  |
+| 2343   | Layout 23            | `f0f6c27492f0`  |
+| 2335   | Layout 23            | `f0f6c27492f0`  |
+| 2327   | Layout 23            | `f0f6c27492f0`  |
+| 2324   | Layout 23            | `f0f6c27492f0`  |
+| 2319   | Layout 23            | `f0f6c27492f0`  |
+| 2313   | Layout 23            | `f0f6c27492f0`  |
+| 2308   | Layout 23            | `f0f6c27492f0`  |
+| 2302   | Layout 23            | `f0f6c27492f0`  |
+| 2295   | Layout 23            | `f0f6c27492f0`  |
+| 2290   | Layout 23            | `f0f6c27492f0`  |
+| 2284   | Layout 23            | `f0f6c27492f0`  |
+| 2276   | Layout 23            | `f0f6c27492f0`  |
+| 2269   | Layout 23            | `f0f6c27492f0`  |
+| 2259   | Layout 23            | `f0f6c27492f0`  |
+| 2250   | Layout 23            | `f0f6c27492f0`  |
+| 2243   | Layout 23            | `f0f6c27492f0`  |
+| 2235   | Layout 23            | `f0f6c27492f0`  |
+| 2229   | Layout 23            | `f0f6c27492f0`  |
+| 2224   | Layout 23            | `f0f6c27492f0`  |
+| 2218   | Layout 23            | `f0f6c27492f0`  |
+| 2215   | Layout 23            | `f0f6c27492f0`  |
+| 2207   | Layout 23            | `f0f6c27492f0`  |
+| 2203   | Layout 23            | `f0f6c27492f0`  |
+| 2196   | Layout 23            | `f0f6c27492f0`  |
+| 2192   | Layout 23            | `f0f6c27492f0`  |
+| 2189   | Layout 23            | `f0f6c27492f0`  |
+| 2183   | Layout 23            | `f0f6c27492f0`  |
+| 2179   | Layout 23            | `f0f6c27492f0`  |
+| 2171   | Layout 23            | `f0f6c27492f0`  |
+| 2163   | Layout 23            | `f0f6c27492f0`  |
+| 2156   | Layout 23            | `f0f6c27492f0`  |
+| 2151   | Layout 23            | `f0f6c27492f0`  |
+| 2147   | Layout 23            | `f0f6c27492f0`  |
+| 2142   | Layout 23            | `f0f6c27492f0`  |
+| 2138   | Layout 23            | `f0f6c27492f0`  |
+| 2134   | Layout 23            | `f0f6c27492f0`  |
+| 2130   | Layout 23            | `f0f6c27492f0`  |
+| 2122   | Layout 23            | `f0f6c27492f0`  |
+| 2107   | Layout 23            | `f0f6c27492f0`  |
+| 2098   | Layout 23            | `f0f6c27492f0`  |
+| 2089   | Layout 23            | `f0f6c27492f0`  |
+| 2081   | Layout 23            | `f0f6c27492f0`  |
+| 2073   | Layout 23            | `f0f6c27492f0`  |
+| 2067   | Layout 23            | `f0f6c27492f0`  |
+| 2063   | Layout 23            | `f0f6c27492f0`  |
+| 2059   | Layout 23            | `f0f6c27492f0`  |
+| 2052   | Layout 23            | `f0f6c27492f0`  |
+| 2044   | Layout 23            | `f0f6c27492f0`  |
+| 2039   | Layout 23            | `f0f6c27492f0`  |
+| 2032   | Layout 23            | `f0f6c27492f0`  |
+| 2025   | Layout 23            | `f0f6c27492f0`  |
+| 2011   | Layout 23            | `f0f6c27492f0`  |
+| 2005   | Layout 23            | `f0f6c27492f0`  |
+| 2000   | Layout 23            | `f0f6c27492f0`  |
+| 1996   | Layout 23            | `f0f6c27492f0`  |
+| 1991   | Layout 23            | `f0f6c27492f0`  |
+| 1985   | Layout 22            | `f0f6c27492f0`  |
+| 1980   | Layout 21            | `f0f6c27492f0`  |
+| 1969   | Layout 21            | `f0f6c27492f0`  |
+| 1964   | Layout 21            | `f0f6c27492f0`  |
+| 1958   | Layout 21            | `f0f6c27492f0`  |
+| 1950   | Layout 21            | `f0f6c27492f0`  |
+| 1945   | Layout 21            | `f0f6c27492f0`  |
+| 1937   | Layout 21            | `f0f6c27492f0`  |
+| 1933   | Layout 20            | `f0f6c27492f0`  |
+| 1927   | Layout 19            | `f0f6c27492f0`  |
+| 1921   | Layout 19            | `f0f6c27492f0`  |
+| 1914   | Layout 19            | `f0f6c27492f0`  |
+| 1908   | Layout 19            | `f0f6c27492f0`  |
+| 1897   | Layout 19            | `f0f6c27492f0`  |
+| 1892   | Layout 19            | `f0f6c27492f0`  |
+| 1886   | Layout 19            | `f0f6c27492f0`  |
+| 1881   | Layout 19            | `f0f6c27492f0`  |
+| 1871   | Layout 19            | `f0f6c27492f0`  |
+| 1866   | Layout 19            | `f0f6c27492f0`  |
+| 1862   | Layout 19            | `f0f6c27492f0`  |
+| 1854   | Layout 19            | `f0f6c27492f0`  |
+| 1846   | Layout 19            | `f0f6c27492f0`  |
+| 1838   | Layout 19            | `f0f6c27492f0`  |
+| 1832   | Layout 19            | `f0f6c27492f0`  |
+| 1826   | Layout 19            | `f0f6c27492f0`  |
+| 1822   | Layout 19            | `f0f6c27492f0`  |
+| 1818   | Layout 19            | `f0f6c27492f0`  |
+| 1804   | Layout 18            | `f0f6c27492f0`  |
+| 1794   | Layout 18            | `f0f6c27492f0`  |
+| 1790   | Layout 18            | `f0f6c27492f0`  |
+| 1784   | Layout 18            | `f0f6c27492f0`  |
+| 1774   | Layout 18            | `f0f6c27492f0`  |
+| 1771   | Layout 18            | `f0f6c27492f0`  |
+| 1762   | Layout 18            | `f0f6c27492f0`  |
+| 1759   | Layout 18            | `f0f6c27492f0`  |
+| 1754   | Layout 18            | `f0f6c27492f0`  |
+| 1749   | Layout 17            | `f0f6c27492f0`  |
+| 1743   | Layout 17            | `f0f6c27492f0`  |
+| 1737   | Layout 17            | `f0f6c27492f0`  |
+| 1731   | Layout 17            | `f0f6c27492f0`  |
+| 1725   | Layout 17            | `f0f6c27492f0`  |
+| 1717   | Layout 17            | `f0f6c27492f0`  |
+| 1710   | Layout 17            | `f0f6c27492f0`  |
+| 1704   | Layout 17            | `f0f6c27492f0`  |
+| 1698   | Layout 17            | `f0f6c27492f0`  |
+| 1690   | Layout 17            | `f0f6c27492f0`  |
+| 1685   | Layout 17            | `f0f6c27492f0`  |
+| 1680   | Layout 17            | `f0f6c27492f0`  |
+| 1674   | Layout 17            | `f0f6c27492f0`  |
+| 1668   | Layout 16            | `f0f6c27492f0`  |
+| 1659   | Layout 16            | `f0f6c27492f0`  |
+| 1649   | Layout 16            | `f0f6c27492f0`  |
+| 1642   | Layout 16            | `f0f6c27492f0`  |
+| 1636   | Layout 16            | `f0f6c27492f0`  |
+| 1628   | Layout 16            | `f0f6c27492f0`  |
+| 1622   | Layout 16            | `f0f6c27492f0`  |
+| 1614   | Layout 16            | `f0f6c27492f0`  |
+| 1608   | Layout 16            | `f0f6c27492f0`  |
+| 1602   | Layout 16            | `f0f6c27492f0`  |
+| 1598   | Layout 16            | `f0f6c27492f0`  |
+| 1594   | Layout 16            | `f0f6c27492f0`  |
+| 1590   | Layout 16            | `f0f6c27492f0`  |
+| 1587   | Layout 16            | `f0f6c27492f0`  |
+| 1584   | Layout 16            | `f0f6c27492f0`  |
+| 1579   | Layout 16            | `f0f6c27492f0`  |
+| 1572   | Layout 16            | `f0f6c27492f0`  |
+| 1565   | Layout 16            | `f0f6c27492f0`  |
+| 1559   | Layout 15            | `f0f6c27492f0`  |
+| 1554   | Layout 15            | `f0f6c27492f0`  |
+| 1547   | Layout 15            | `f0f6c27492f0`  |
+| 1537   | Layout 15            | `f0f6c27492f0`  |
+| 1529   | Layout 15            | `f0f6c27492f0`  |
+| 1524   | Layout 15            | `f0f6c27492f0`  |
+| 1519   | Layout 15            | `f0f6c27492f0`  |
+| 1509   | Layout 14            | `f0f6c27492f0`  |
+| 1506   | Layout 14            | `f0f6c27492f0`  |
+| 1504   | Layout 14            | `f0f6c27492f0`  |
+| 1500   | Layout 13            | `f0f6c27492f0`  |
+| 1493   | Layout 13            | `f0f6c27492f0`  |
+| 1489   | Layout 13            | `f0f6c27492f0`  |
+| 1485   | Layout 13            | `f0f6c27492f0`  |
+| 1481   | Layout 13            | `f0f6c27492f0`  |
+| 1474   | Layout 13            | `f0f6c27492f0`  |
+| 1466   | Layout 12            | `f0f6c27492f0`  |
+| 1462   | Layout 12            | `f0f6c27492f0`  |
+| 1459   | Layout 12            | `f0f6c27492f0`  |
+| 1453   | Layout 12            | `f0f6c27492f0`  |
+| 1450   | Layout 12            | `f0f6c27492f0`  |
+| 1445   | Layout 12            | `f0f6c27492f0`  |
+| 1439   | Layout 12            | `f0f6c27492f0`  |
+| 1433   | Layout 11            | `f0f6c27492f0`  |
+| 1430   | Layout 10            | `f0f6c27492f0`  |
+| 1426   | Layout 10            | `f0f6c27492f0`  |
+| 1421   | Layout 10            | `f0f6c27492f0`  |
+| 1417   | Layout 9             | `f0f6c27492f0`  |
+| 1416   | Layout 9             | `f0f6c27492f0`  |
+| 1409   | Layout 9             | `f0f6c27492f0`  |
+| 1405   | Layout 9             | `f0f6c27492f0`  |
+| 1401   | Layout 9             | `f0f6c27492f0`  |
+| 1396   | Layout 9             | `f0f6c27492f0`  |
+| 1391   | Layout 9             | `f0f6c27492f0`  |
+| 1390   | Layout 9             | `f0f6c27492f0`  |
+| 1386   | Layout 9             | `f0f6c27492f0`  |
+| 1381   | Layout 8             | `f0f6c27492f0`  |
+| 1379   | Layout 8             | `f0f6c27492f0`  |
+| 1372   | Layout 8             | `f0f6c27492f0`  |
+| 1366   | Layout 8             | `f0f6c27492f0`  |
+| 1364   | Layout 8             | `f0f6c27492f0`  |
+| 1363   | Layout 8             | `f0f6c27492f0`  |
+| 1360   | Layout 8             | `f0f6c27492f0`  |
+| 1358   | Layout 8             | `f0f6c27492f0`  |
+| 1355   | Layout 8             | `f0f6c27492f0`  |
+| 1351   | Layout 8             | `f0f6c27492f0`  |
+| 1348   | Layout 8             | `f0f6c27492f0`  |
+| 1346   | Layout 8             | `f0f6c27492f0`  |
+| 1341   | Layout 7             | `f0f6c27492f0`  |
+| 1340   | Layout 7             | `f0f6c27492f0`  |
+| 1338   | Layout 7             | `f0f6c27492f0`  |
+| 1335   | Layout 7             | `f0f6c27492f0`  |
+| 1333   | Layout 8             | `f0f6c27492f0`  |
+| 1329   | Layout 8             | `f0f6c27492f0`  |
+| 1327   | Layout 8             | `f0f6c27492f0`  |
+| 1324   | Layout 8             | `f0f6c27492f0`  |
+| 1321   | Layout 8             | `f0f6c27492f0`  |
+| 1319   | Layout 8             | `f0f6c27492f0`  |
+| 1318   | Layout 8             | `f0f6c27492f0`  |
+| 1316   | Layout 8             | `f0f6c27492f0`  |
+| 1313   | Layout 8             | `f0f6c27492f0`  |
+| 1311   | Layout 8             | `f0f6c27492f0`  |
+| 1309   | Layout 8             | `f0f6c27492f0`  |
+| 1304   | Layout 8             | `f0f6c27492f0`  |
+| 1292   | Layout 8             | `f0f6c27492f0`  |
+| 1286   | Layout 8             | `f0f6c27492f0`  |
+| 1280   | Layout 6             | `f0f6c27492f0`  |
+| 1276   | Layout 6             | `f0f6c27492f0`  |
+| 1267   | Layout 6             | `f0f6c27492f0`  |
+| 1261   | Layout 6             | `f0f6c27492f0`  |
+| 1256   | Layout 6             | `f0f6c27492f0`  |
+| 1250   | Layout 6             | `f0f6c27492f0`  |
+| 1246   | Layout 6             | `f0f6c27492f0`  |
+| 1239   | Layout 6             | `f0f6c27492f0`  |
+| 1230   | Layout 6             | `f0f6c27492f0`  |
+| 1226   | Layout 6             | `f0f6c27492f0`  |
+| 1220   | Layout 6             | `f0f6c27492f0`  |
+| 1217   | Layout 6             | `f0f6c27492f0`  |
+| 1211   | Layout 6             | `f0f6c27492f0`  |
+| 1210   | Layout 6             | `f0f6c27492f0`  |
+| 1208   | Layout 6             | `f0f6c27492f0`  |
+| 1203   | Layout 6             | `f0f6c27492f0`  |
+| 1197   | Layout 6             | `f0f6c27492f0`  |
+| 1194   | Layout 6             | `f0f6c27492f0`  |
+| 1192   | Layout 6             | `f0f6c27492f0`  |
+| 1187   | Layout 6             | `f0f6c27492f0`  |
+| 1183   | Layout 5             | `f0f6c27492f0`  |
+| 1177   | Layout 5             | `f0f6c27492f0`  |
+| 1173   | Layout 5             | `f0f6c27492f0`  |
+| 1167   | Layout 5             | `f0f6c27492f0`  |
+| 1164   | Layout 5             | `f0f6c27492f0`  |
+| 1156   | Layout 5             | `f0f6c27492f0`  |
+| 1149   | Layout 5             | `f0f6c27492f0`  |
+| 1144   | Layout 5             | `f0f6c27492f0`  |
+| 1137   | Layout 5             | `f0f6c27492f0`  |
+| 1132   | Layout 5             | `f0f6c27492f0`  |
+| 1127   | Layout 5             | `f0f6c27492f0`  |
+| 1122   | Layout 5             | `f0f6c27492f0`  |
+| 1118   | Layout 5             | `f0f6c27492f0`  |
+| 1114   | Layout 4             | `f0f6c27492f0`  |
+| 1109   | Layout 4             | `f0f6c27492f0`  |
+| 1102   | Layout 4             | `f0f6c27492f0`  |
+| 1096   | Layout 4             | `f0f6c27492f0`  |
+| 1088   | Layout 3             | `f0f6c27492f0`  |
+| 1081   | Layout 3             | `f0f6c27492f0`  |
+| 1076   | Layout 2             | `f0f6c27492f0`  |
+| 1069   | Layout 2             | `f0f6c27492f0`  |
+| 1064   | Layout 2             | `f0f6c27492f0`  |
+| 1058   | Layout 2             | `f0f6c27492f0`  |
+| 1051   | Layout 2             | `f0f6c27492f0`  |
+| 1044   | Layout 2             | `f0f6c27492f0`  |
+| 1036   | Layout 1             | `f0f6c27492f0`  |
+| 1026   | Layout 1             | `f0f6c27492f0`  |
+| 1016   | Layout 2             | `f0f6c27492f0`  |
+| 1009   | Layout 2             | `f0f6c27492f0`  |
+| 1005   | Layout 2             | `f0f6c27492f0`  |
+| 1000   | Layout 2             | `f0f6c27492f0`  |
+| 998    | Layout 2             | `f0f6c27492f0`  |
+| 990    | Layout 2             | `f0f6c27492f0`  |
+| 979    | Layout 2             | `f0f6c27492f0`  |
+| 972    | No documented layout | `f0f6c27492f0`  |
+| 963    | No documented layout | `f0f6c27492f0`  |
+| 955    | No documented layout | `f0f6c27492f0`  |
+| 946    | No documented layout | `f0f6c27492f0`  |
+| 938    | No documented layout | `f0f6c27492f0`  |
+| 927    | No documented layout | `f0f6c27492f0`  |
+| 911    | No documented layout | `f0f6c27492f0`  |
+| 904    | No documented layout | `f0f6c27492f0`  |
+| 899    | No documented layout | `f0f6c27492f0`  |
+| 894    | No documented layout | `f0f6c27492f0`  |
+| 885    | No documented layout | `f0f6c27492f0`  |
+| 879    | No documented layout | `f0f6c27492f0`  |
+| 872    | No documented layout | `f0f6c27492f0`  |
+| 864    | No documented layout | `f0f6c27492f0`  |
+| 855    | No documented layout | `f0f6c27492f0`  |
+| 853    | No documented layout | `f0f6c27492f0`  |
+| 845    | No documented layout | `f0f6c27492f0`  |
+| 837    | No documented layout | `f0f6c27492f0`  |
+| 829    | No documented layout | `f0f6c27492f0`  |
+| 822    | No documented layout | `f0f6c27492f0`  |
+| 814    | No documented layout | `f0f6c27492f0`  |
+| 805    | No documented layout | `f0f6c27492f0`  |
+| 794    | No documented layout | `f0f6c27492f0`  |
+| 787    | No documented layout | `f0f6c27492f0`  |
+| 780    | No documented layout | `f0f6c27492f0`  |
+| 771    | No documented layout | `f0f6c27492f0`  |
+| 760    | No documented layout | `f0f6c27492f0`  |
+| 748    | No documented layout | `f0f6c27492f0`  |
+| 741    | No documented layout | `f0f6c27492f0`  |
+| 736    | No documented layout | `f0f6c27492f0`  |
+| 731    | No documented layout | `f0f6c27492f0`  |
+| 723    | No documented layout | `f0f6c27492f0`  |
+| 711    | No documented layout | `f0f6c27492f0`  |
+| 707    | No documented layout | `f0f6c27492f0`  |
+| 697    | No documented layout | `f0f6c27492f0`  |
+| 689    | No documented layout | `f0f6c27492f0`  |
+| 683    | No documented layout | `f0f6c27492f0`  |
+| 678    | No documented layout | `f0f6c27492f0`  |
+| 670    | No documented layout | `f0f6c27492f0`  |
+| 661    | No documented layout | `f0f6c27492f0`  |
+| 656    | No documented layout | `f0f6c27492f0`  |
+| 652    | No documented layout | `f0f6c27492f0`  |
+| 643    | No documented layout | `f0f6c27492f0`  |
+| 637    | No documented layout | `f0f6c27492f0`  |
+| 630    | No documented layout | `f0f6c27492f0`  |
+| 627    | No documented layout | `f0f6c27492f0`  |
+| 621    | No documented layout | `f0f6c27492f0`  |
+| 617    | No documented layout | `f0f6c27492f0`  |
+| 615    | No documented layout | `f0f6c27492f0`  |
+| 606    | No documented layout | `f0f6c27492f0`  |
+| 599    | No documented layout | `f0f6c27492f0`  |
+| 592    | No documented layout | `f0f6c27492f0`  |
+| 586    | No documented layout | `f0f6c27492f0`  |
+| 577    | No documented layout | `f0f6c27492f0`  |
+| 569    | No documented layout | `f0f6c27492f0`  |
+| 561    | No documented layout | `f0f6c27492f0`  |
+| 554    | No documented layout | `f0f6c27492f0`  |
+| 542    | No documented layout | `f0f6c27492f0`  |
+| 532    | No documented layout | `f0f6c27492f0`  |
+| 531    | No documented layout | `f0f6c27492f0`  |
+| 526    | No documented layout | `f0f6c27492f0`  |
+| 521    | No documented layout | `f0f6c27492f0`  |
+| 517    | No documented layout | `f0f6c27492f0`  |
+| 510    | No documented layout | `f0f6c27492f0`  |
+| 508    | No documented layout | `f0f6c27492f0`  |
+| 504    | No documented layout | `f0f6c27492f0`  |
+| 497    | No documented layout | `f0f6c27492f0`  |
+| 491    | No documented layout | `f0f6c27492f0`  |
+| 485    | No documented layout | `f0f6c27492f0`  |
+| 478    | No documented layout | `f0f6c27492f0`  |
+| 472    | No documented layout | `f0f6c27492f0`  |
+| 466    | No documented layout | `f0f6c27492f0`  |
+| 457    | No documented layout | `f0f6c27492f0`  |
+| 452    | No documented layout | `f0f6c27492f0`  |
+| 449    | No documented layout | `f0f6c27492f0`  |
+| 435    | No documented layout | `f0f6c27492f0`  |
 
 <!-- versions:end -->
 
@@ -1664,43 +1664,43 @@ The parameters on clients 1668 to 2743, matched as Attack Parameters 222.
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u8 | name_count | |
-| `+0x01` | u32[name_count] | unknown_str_refs | |
-| `unknown_str_refs+0x00` | u8 | unknown_unknown_str_refs_00 | |
-| `unknown_str_refs+0x01` | u8 | unknown_unknown_str_refs_01 | |
+| `+0x01` | u32[name_count] | switch_id_refs | The `switch_id_ref` of effects of the chart |
+| `switch_id_refs+0x00` | u8 | switch_type | See Effect Switch Types |
+| `switch_id_refs+0x01` | u8 | switch_flags | Bit 0 shows the effect only to the player it belongs to, bit 1 is `_isAutoOff` in the 2016 client. Bit 3 is newer and not known |
 
 ### Switch Chain Fields (variable: 24 bytes + data)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u8 | name_count | |
-| `+0x01` | u32[name_count] | unknown_str_refs | |
-| `unknown_str_refs+0x00` | u8 | unknown_unknown_str_refs_00 | |
-| `unknown_str_refs+0x01` | u8 | unknown_unknown_str_refs_01 | |
-| `unknown_str_refs+0x02` | u32 | unknown_unknown_str_refs_02 | |
-| `unknown_str_refs+0x06` | u32 | unknown_unknown_str_refs_06 | |
-| `unknown_str_refs+0x0A` | u32 | unknown_unknown_str_refs_0a | |
-| `unknown_str_refs+0x0E` | u64 | first_data_size | |
-| `unknown_str_refs+0x16` | bytes[first_data_size] | unknown_first_data | |
+| `+0x01` | u32[name_count] | switch_id_refs | The `switch_id_ref` of effects of the chart |
+| `switch_id_refs+0x00` | u8 | switch_type | See Effect Switch Types |
+| `switch_id_refs+0x01` | u8 | switch_flags | Bit 0 shows the effect only to the player it belongs to, bit 1 is `_isAutoOff` in the 2016 client. Bit 3 is newer and not known |
+| `switch_id_refs+0x02` | u32 | unknown_switch_id_refs_02 | |
+| `switch_id_refs+0x06` | u32 | unknown_switch_id_refs_06 | |
+| `switch_id_refs+0x0A` | u32 | unknown_switch_id_refs_0a | |
+| `switch_id_refs+0x0E` | u64 | first_data_size | |
+| `switch_id_refs+0x16` | bytes[first_data_size] | unknown_first_data | |
 | `unknown_first_data+0x00` | u8 | unknown_unknown_first_data_00 | |
 
 ### Switch Change Fields (10 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | u32 | unknown_str_ref_00 | |
-| `+0x04` | u32 | unknown_str_ref_04 | |
-| `+0x08` | u8 | unknown_08 | |
-| `+0x09` | u8 | unknown_09 | |
+| `+0x00` | u32 | switch_id_ref | |
+| `+0x04` | u32 | new_effect_file_ref | `_effectChangeName` in the 2016 client |
+| `+0x08` | u8 | switch_type | See Effect Switch Types |
+| `+0x09` | u8 | self_player_only | |
 
 ### Switch Target Fields (variable: 4 bytes + data)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
 | `+0x00` | u8 | name_count | |
-| `+0x01` | u32[name_count] | unknown_str_refs | |
-| `unknown_str_refs+0x00` | u8 | unknown_unknown_str_refs_00 | |
-| `unknown_str_refs+0x01` | u8 | unknown_unknown_str_refs_01 | |
-| `unknown_str_refs+0x02` | u8 | unknown_unknown_str_refs_02 | |
+| `+0x01` | u32[name_count] | switch_id_refs | The `switch_id_ref` of effects of the chart |
+| `switch_id_refs+0x00` | u8 | switch_type | See Effect Switch Types |
+| `switch_id_refs+0x01` | u8 | switch_flags | Bit 0 shows the effect only to the player it belongs to, bit 1 is `_isAutoOff` in the 2016 client. Bit 3 is newer and not known |
+| `switch_id_refs+0x02` | u8 | unknown_switch_id_refs_02 | |
 
 ### Glitter Fields (17 bytes)
 
@@ -5586,6 +5586,24 @@ and the PcRaw file on client 3561.
 | 12 | unknown | 2,775 | |
 | 13 | unknown | 2,433 | |
 | 15 | unknown | 3 | |
+
+## Effect Switch Types
+
+What a switch event does with the effects it names. The values are those the
+decompiled version 1784 game code handles, and the switch IDs keep the same
+values on the clients from 979 to 3561. The events are those of the PcRaw file
+on client 3561.
+
+| Value | Name | Events | Notes |
+| --- | --- | --- | --- |
+| 0 | On | 1,491 | Starts the effect when it is not running |
+| 1 | Off | 1,091 | |
+| 2 | Off now | 832 | Off, with the `bImmidiateDelete` option of the 2016 client's delete command |
+| 3 | Turn | 1 | On when the effect is off, off when it is on |
+| 4 | Play | 0 | |
+| 5 | Freeze | 0 | |
+| 6 | Hide | 172 | |
+| 7 | Visible | 0 | |
 
 ## Effect File Names
 

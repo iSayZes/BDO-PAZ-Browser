@@ -57,6 +57,13 @@ class IndexKind(Enum):
     # Flat (x, z, ...) in whole world cm of the NPC spawns with each dialog key
     # (regionclientdata_en_.xml).
     DIALOG_SPAWN = "dialog_spawn"
+    # Packed IDs of the quests that reward each card (quest.dbss).
+    KNOWLEDGE_QUESTS = "knowledge_quests"
+    # (hand-in dialog key, packed ID of the first quest of its chain) of each of
+    # those quests, 0 for none.
+    KNOWLEDGE_QUEST_INFO = "knowledge_quest_info"
+    # DIALOG_SPAWN for the hand-in dialogs of those quests.
+    KNOWLEDGE_QUEST_SPAWN = "knowledge_quest_spawn"
     # Stem of the `.ai` script each character runs (characterstatic.dbss), as written.
     CHARACTER_AI_SCRIPT = "character_ai_script"
     # Korean characterstatic.dbss names, the fallback when LOC type 6 has none;

@@ -1437,6 +1437,9 @@ IDs (`LookupValue`).
 | `KNOWLEDGE_DIALOGS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | dialog keys (tuple) |
 | `KNOWLEDGE_DIALOG_CONDITIONS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | conditions, one per line |
 | `DIALOG_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `detail_dialogoffset.dbss` | flat `(x, z, ...)` (tuple) |
+| `KNOWLEDGE_QUESTS` | `quest.dbss` | packed quest IDs (tuple) |
+| `KNOWLEDGE_QUEST_INFO` | `quest.dbss` | `(hand-in dialog key, packed ID of the chain's first quest)`, 0 for none |
+| `KNOWLEDGE_QUEST_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `quest.dbss` | flat `(x, z, ...)` (tuple) |
 | `CHARACTER_AI_SCRIPT` | `characterstatic.dbss`, `characterstaticoffset.dbss` | `.ai` file stem |
 | `CHARACTER_NAME_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean name |
 | `CHARACTER_TITLE_KR` | `characterstatic.dbss`, `characterstaticoffset.dbss` | Korean title |
@@ -1787,9 +1790,20 @@ to the conditions of the same options in the same order. Both are built in
 `_dbss/detail_dialog/knowledge.py`. `DIALOG_SPAWN` maps a dialog key to the
 whole-cm x and z of each spawn of its NPC with that dialog, built in
 `_common/region_spawns.py`. The core's `knowledge_sources.py` joins the three
-with `KNOWLEDGE_CARD_POSITION` and `KNOWLEDGE_CHARACTERS` into the spots of a
-card on the Map view and the NPCs that give it. Spots within 1 m of each other
-count as one.
+with `KNOWLEDGE_CARD_POSITION`, `KNOWLEDGE_CHARACTERS` and the
+`KNOWLEDGE_QUEST*` kinds into the spots of a card on the Map view and the NPCs
+and quests that give it. Spots within 1 m of each other count as one.
+
+`KNOWLEDGE_QUESTS` maps a card to the quests with a reward entry of type 5 for
+it, and `KNOWLEDGE_QUEST_INFO` each of those quests to the dialog key of the
+NPC that takes it and to the first quest of its chain. The chain is walked back
+over the `clearquest()` and `progressquest()` terms of `condition_script`,
+through other groups too, and ends at the first quest with the same
+`quest_chain_id`. A quest that asks for level 100 (`getLevel()>99;`) is skipped.
+Both are built in `_dbss/quest/indexes.py`. `KNOWLEDGE_QUEST_SPAWN` is
+`DIALOG_SPAWN` for the hand-in dialogs of these quests, since some of them are
+not in `detail_dialog.dbss`: on client 3561, 8 more cards have a spot through
+it.
 
 `TELEPORT_BUFFS` maps a [teleport.dbss](file-formats/dbss/teleport_dbss.md) point
 to the effect type 23 buffs that go there, and `TELEPORT_BUFF_NAME_KR` maps

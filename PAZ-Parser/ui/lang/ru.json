@@ -112,6 +112,9 @@
     "source": "Источник: {file}",
     "showOnMap": "Показать на карте",
     "dialogs": "Дают NPC",
+    "quests": "Дают задания",
+    "questStart": "Начало цепочки",
+    "questHandIn": "Сдать",
     "condition": {
       "notExplored": "Не исследовано: {name}",
       "learned": "Изучено: {name}",

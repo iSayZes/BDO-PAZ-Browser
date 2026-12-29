@@ -10,6 +10,7 @@ Full layouts in docs/file-formats/dbss/quest_dbss.md.
 from __future__ import annotations
 
 import struct
+from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import partial
 from typing import Any, cast
@@ -111,12 +112,17 @@ def parse_quest_record(data: bytes, index: QuestIndex, row: int) -> QuestRecord:
     })
 
 
+def read_quest_fields(data: bytes, index: QuestIndex, wanted: frozenset[str]) -> Iterator[dict[str, Any]]:
+    """Per record the fields of the parts that hold a `wanted` name; a field the layout lacks is left out."""
+    for row, start in enumerate(index.record_starts):
+        yield _read_fields(_reader(data, start, row), index.layout, wanted)
+
+
 def build_quest_icon_index(data: bytes) -> dict[int, str]:
     """Map packed quest ID to icon path; Growth Pass quests have only the second path."""
     index = build_quest_index(data)
     icons: dict[int, str] = {}
-    for row, start in enumerate(index.record_starts):
-        fields = _read_fields(_reader(data, start, row), index.layout, _ICON_FIELDS)
+    for fields in read_quest_fields(data, index, _ICON_FIELDS):
         icon = fields["icon_path"] or fields["growth_pass_icon_path"]
         if icon:
             # A few stored paths carry a doubled separator, such as

@@ -10,7 +10,7 @@ import pytest
 import api.bdo_api_knowledge as bdo_api_knowledge
 from _common.lookup_index import IndexKind, init_index
 from api.bdo_api import Api
-from api.bdo_api_knowledge import BDOCODEX_LANGUAGES, CARD_TABLE, bdocodex_card_url
+from api.bdo_api_knowledge import BDOCODEX_LANGUAGES, CARD_TABLE, bdocodex_card_url, bdocodex_npc_url, bdocodex_quest_url
 from api.bdo_languages import UI_LANGUAGES
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
@@ -83,14 +83,20 @@ def test_every_ui_language_has_a_bdocodex_language() -> None:
     assert set(BDOCODEX_LANGUAGES) == {language.code for language in UI_LANGUAGES}
     assert bdocodex_card_url(30, "en") == "https://bdocodex.com/us/theme/30/"
     assert bdocodex_card_url(30, "de") == "https://bdocodex.com/de/theme/30/"
+    assert bdocodex_quest_url(8000, 73, "de") == "https://bdocodex.com/de/quest/8000/73/"
+    assert bdocodex_npc_url(47073, 1, "en") == "https://bdocodex.com/us/npc/47073/1/"
+    assert bdocodex_npc_url(47073, 0, "en") == "https://bdocodex.com/us/npc/47073/"
 
 
 @pytest.mark.parametrize("card_id", ["30", "/../x", 0, -1, True, None])
-def test_only_a_card_id_opens_the_browser(monkeypatch: pytest.MonkeyPatch, card_id: object) -> None:
+def test_only_an_id_opens_the_browser(monkeypatch: pytest.MonkeyPatch, card_id: object) -> None:
     opened: list[str] = []
     monkeypatch.setattr(bdo_api_knowledge.webbrowser, "open", opened.append)
 
     Api().open_bdocodex_card(card_id)  # type: ignore[arg-type]
+    Api().open_bdocodex_quest(1, card_id)  # type: ignore[arg-type]
+    Api().open_bdocodex_quest(card_id, 1)  # type: ignore[arg-type]
+    Api().open_bdocodex_npc(card_id, 1)  # type: ignore[arg-type]
 
     assert opened == []
 

@@ -112,6 +112,9 @@
     "source": "출처: {file}",
     "showOnMap": "월드맵에서 보기",
     "dialogs": "지식을 주는 NPC",
+    "quests": "지식을 주는 의뢰",
+    "questStart": "연속 의뢰 시작",
+    "questHandIn": "완료 NPC",
     "condition": {
       "notExplored": "미탐험: {name}",
       "learned": "획득: {name}",

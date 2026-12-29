@@ -3,7 +3,7 @@
 import { element } from "../core/dom.js";
 import { iconSvg } from "../core/icons.js";
 import { t } from "../core/i18n.js";
-import { conditionLines } from "./knowledge-detail.js";
+import { conditionLines, questLink } from "./knowledge-detail.js";
 import { themePath } from "./knowledge-model.js";
 
 // The knowledge cards on the Map view (knowledge_tree.py): a red dot where a
@@ -239,7 +239,7 @@ export const mapKnowledgeMethods = {
     }
     if (!popup.isOpen()) return;
     cards.forEach((card, i) => {
-      const { origin, obtainHtml, givers } = found[card.id];
+      const { origin, obtainHtml, givers, quests } = found[card.id];
       details[i].origin.textContent = t(`map.knowledge.origin.${origin}`);
       if (obtainHtml) {
         const obtain = element("div", "map-knowledge-popup-obtain");
@@ -250,6 +250,10 @@ export const mapKnowledgeMethods = {
       givers.forEach((giver) => {
         const npc = t("map.knowledge.npc", { name: giver.name, id: giver.characterId });
         details[i].rows.append(...conditionLines(giver.alternatives), element("div", "map-knowledge-popup-npc", npc));
+      });
+      quests.forEach((quest) => {
+        const npc = t("map.knowledge.npc", { name: quest.characterName, id: quest.characterId });
+        details[i].rows.append(questLink(quest), element("div", "map-knowledge-popup-npc", npc));
       });
     });
     popup.update();

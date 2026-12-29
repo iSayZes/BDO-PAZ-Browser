@@ -112,6 +112,9 @@
     "source": "Source: {file}",
     "showOnMap": "Show on Map",
     "dialogs": "Given by NPCs",
+    "quests": "Given by Quests",
+    "questStart": "Chain starts with",
+    "questHandIn": "Hand in to",
     "condition": {
       "notExplored": "Not explored: {name}",
       "learned": "Learned: {name}",

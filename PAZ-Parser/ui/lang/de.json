@@ -112,6 +112,9 @@
     "source": "Quelle: {file}",
     "showOnMap": "Auf Karte zeigen",
     "dialogs": "Von NPCs erhalten",
+    "quests": "Durch Quests erhalten",
+    "questStart": "Beginn der Questreihe",
+    "questHandIn": "Abgabe bei",
     "condition": {
       "notExplored": "Nicht erkundet: {name}",
       "learned": "Erlernt: {name}",

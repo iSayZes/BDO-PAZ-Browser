@@ -1,8 +1,9 @@
-"""Where a knowledge card can be had: the NPCs whose dialog gives it, and every spot on the map.
+"""Where a knowledge card can be had: the NPCs and quests that give it, and every spot on the map.
 
 The spots of a card are its own `mentalcard.dbss` position, each spawn point of
-the NPCs whose dialog gives it (`detail_dialog.dbss`), and those of the NPCs
-that give it when talked to (`KNOWLEDGE_CHARACTERS`). The client has no spawn
+the NPCs whose dialog gives it (`detail_dialog.dbss`), those of the NPCs that
+give it when talked to (`KNOWLEDGE_CHARACTERS`), and those of the NPCs that
+take a quest which rewards it (`quest.dbss`). The client has no spawn
 points of monsters, so a card from a monster has only its own position.
 """
 
@@ -32,6 +33,10 @@ _LOC_CARD = 34
 
 # A dialog key is `dialog_index << 16 | npc_id` (`_common/quest/dialog_key.py`).
 _NPC_MASK = 0xFFFF
+_DIALOG_INDEX_SHIFT = 16
+# A packed quest ID is `quest_id << 16 | chain_id` (`_common/quest/quest.py`).
+_QUEST_CHAIN_MASK = 0xFFFF
+_QUEST_ID_SHIFT = 16
 # Spots this close are one: the spawn file rounds to six digits, so an NPC and
 # its card's own position can be some cm apart.
 _SAME_SPOT_CM = 100
@@ -91,6 +96,41 @@ class DialogSource:
         }
 
 
+@dataclass(frozen=True)
+class QuestRef:
+    chain_id: int
+    quest_id: int
+    name: str
+
+    def to_dict(self) -> dict:
+        return {"chainId": self.chain_id, "questId": self.quest_id, "name": self.name}
+
+
+@dataclass(frozen=True)
+class QuestSource:
+    """A quest that rewards the card."""
+
+    quest: QuestRef
+    # The first quest of its chain, None when no quest of its group comes before it.
+    start: QuestRef | None
+    # The NPC that takes the quest, 0 and '' for none (the Black Spirit).
+    character_id: int
+    character_name: str
+    # Which dialog of the NPC takes it.
+    dialog_index: int
+    spots: tuple[Spot, ...]
+
+    def to_dict(self) -> dict:
+        return {
+            **self.quest.to_dict(),
+            "start": self.start.to_dict() if self.start else None,
+            "characterId": self.character_id,
+            "characterName": self.character_name,
+            "dialogIndex": self.dialog_index,
+            "spots": [list(spot) for spot in self.spots],
+        }
+
+
 class _SpotMerger:
     """Gives spots within `_SAME_SPOT_CM` of an earlier one that one's position."""
 
@@ -127,7 +167,44 @@ def card_spots() -> dict[int, tuple[Spot, ...]]:
         for character_id in characters if isinstance(characters, tuple) else ():
             for key in of_character.get(character_id, ()):
                 spots[card_id].update(dict.fromkeys(map(merger.merged, _spawns(key))))
+    for card_id in index_entries(IndexKind.KNOWLEDGE_QUESTS):
+        for _quest, key, _start in _quests_of(card_id):
+            spots[card_id].update(dict.fromkeys(map(merger.merged, _hand_in_spawns(key))))
     return {card_id: tuple(found) for card_id, found in spots.items() if found}
+
+
+def quest_sources(card_id: int) -> tuple[QuestSource, ...]:
+    """The quests that reward the card, by chain and quest ID."""
+    return tuple(
+        QuestSource(
+            quest=_quest_ref(quest),
+            start=_quest_ref(start) if start else None,
+            character_id=(character_id := key & _NPC_MASK),
+            character_name=localized_name(_LOC_CHARACTER, character_id, IndexKind.CHARACTER_NAME_KR) if character_id else "",
+            dialog_index=key >> _DIALOG_INDEX_SHIFT,
+            spots=_hand_in_spawns(key),
+        )
+        for quest, key, start in _quests_of(card_id)
+    )
+
+
+def quests_at(card_id: int, spot: Spot) -> tuple[QuestSource, ...]:
+    """The quests that reward the card and are handed in at the spot."""
+    return tuple(source for source in quest_sources(card_id) if _is_at(source.spots, spot))
+
+
+def _quests_of(card_id: int) -> Iterator[tuple[int, int, int]]:
+    """(packed quest ID, hand-in dialog key, packed ID of the chain's first quest) of each quest of the card."""
+    quests = lookup(IndexKind.KNOWLEDGE_QUESTS, card_id)
+    for quest in quests if isinstance(quests, tuple) else ():
+        info = lookup(IndexKind.KNOWLEDGE_QUEST_INFO, quest)
+        if isinstance(info, tuple) and len(info) == 2:
+            yield quest, *info
+
+
+def _quest_ref(packed_quest_id: int) -> QuestRef:
+    chain_id, quest_id = packed_quest_id & _QUEST_CHAIN_MASK, packed_quest_id >> _QUEST_ID_SHIFT
+    return QuestRef(chain_id, quest_id, _quest_name(chain_id, quest_id))
 
 
 def dialog_sources(card_id: int) -> tuple[DialogSource, ...]:
@@ -266,8 +343,12 @@ def _numbers(arguments: str) -> tuple[int, ...] | None:
         return None
 
 
-def _spawns(key: int) -> tuple[Spot, ...]:
-    flat = lookup(IndexKind.DIALOG_SPAWN, key)
+def _hand_in_spawns(key: int) -> tuple[Spot, ...]:
+    return _spawns(key, IndexKind.KNOWLEDGE_QUEST_SPAWN)
+
+
+def _spawns(key: int, kind: IndexKind = IndexKind.DIALOG_SPAWN) -> tuple[Spot, ...]:
+    flat = lookup(kind, key)
     return tuple(zip(flat[::2], flat[1::2], strict=True)) if isinstance(flat, tuple) else ()
 
 

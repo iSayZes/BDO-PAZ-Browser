@@ -112,6 +112,9 @@
     "source": "Fuente: {file}",
     "showOnMap": "Mostrar en el mapa",
     "dialogs": "Lo dan los PNJ",
+    "quests": "Lo dan las misiones",
+    "questStart": "Inicio de la cadena",
+    "questHandIn": "Se entrega a",
     "condition": {
       "notExplored": "Sin explorar: {name}",
       "learned": "Aprendido: {name}",

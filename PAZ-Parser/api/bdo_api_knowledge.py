@@ -14,7 +14,7 @@ from _common.pa_text import pa_html, pa_key
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler, get_handler
 from knowledge_progress import card_ids, imported_card_ids
-from knowledge_sources import dialog_sources, givers_at
+from knowledge_sources import dialog_sources, givers_at, quest_sources, quests_at
 from knowledge_tree import knowledge_tree
 from app_log import logged_error
 from ui_text import ui_text
@@ -36,7 +36,26 @@ _BDOCODEX_DEFAULT = "us"
 
 def bdocodex_card_url(card_id: int, language: str) -> str:
     """The card's page on bdocodex.com, which files knowledge cards under `theme`."""
-    return f"https://bdocodex.com/{BDOCODEX_LANGUAGES.get(language, _BDOCODEX_DEFAULT)}/theme/{card_id}/"
+    return f"{_bdocodex_root(language)}/theme/{card_id}/"
+
+
+def bdocodex_quest_url(chain_id: int, quest_id: int, language: str) -> str:
+    """The quest's page on bdocodex.com."""
+    return f"{_bdocodex_root(language)}/quest/{chain_id}/{quest_id}/"
+
+
+def bdocodex_npc_url(character_id: int, dialog_index: int, language: str) -> str:
+    """The NPC's page on bdocodex.com, of one of its dialogs unless the index is 0."""
+    dialog = f"{dialog_index}/" if dialog_index else ""
+    return f"{_bdocodex_root(language)}/npc/{character_id}/{dialog}"
+
+
+def _bdocodex_root(language: str) -> str:
+    return f"https://bdocodex.com/{BDOCODEX_LANGUAGES.get(language, _BDOCODEX_DEFAULT)}"
+
+
+def _is_id(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
 
 
 class KnowledgeMixin(ApiState):
@@ -111,6 +130,7 @@ class KnowledgeMixin(ApiState):
             "learnedFrom": record["learned_from"],
             "learnedFromItems": record["learned_from_items"],
             "dialogs": [source.to_dict() for source in dialog_sources(card_id)],
+            "quests": [source.to_dict() for source in quest_sources(card_id)],
             "interest": record["interest"],
             "minFavor": record["min_favor"],
             "maxFavor": record["max_favor"],
@@ -120,7 +140,7 @@ class KnowledgeMixin(ApiState):
         }
 
     def get_knowledge_spot(self, x: int, z: int, ids: object) -> dict:
-        """{"<card ID>": {"origin", "obtainHtml", "givers"}} of the cards at one spot of the map."""
+        """{"<card ID>": {"origin", "obtainHtml", "givers", "quests"}} of the cards at one spot of the map."""
         self._mark_activity()
         self._wait_for_folder_text()
         return {
@@ -128,6 +148,7 @@ class KnowledgeMixin(ApiState):
                 "origin": _ORIGIN_CLIENT,
                 "obtainHtml": pa_html(loc_tagged(_LOC_CARD, card_id, _LOC_OBTAIN)),
                 "givers": [source.to_dict() for source in givers_at(card_id, (x, z))],
+                "quests": [source.to_dict() for source in quests_at(card_id, (x, z))],
             }
             for card_id in card_ids(ids) or ()
         }
@@ -146,8 +167,18 @@ class KnowledgeMixin(ApiState):
 
     def open_bdocodex_card(self, card_id: int) -> None:
         """Open the card's bdocodex.com page, in the UI language, in the system browser."""
-        if isinstance(card_id, int) and not isinstance(card_id, bool) and card_id > 0:
+        if _is_id(card_id):
             webbrowser.open(bdocodex_card_url(card_id, load_config().get("language", "en")))
+
+    def open_bdocodex_quest(self, chain_id: int, quest_id: int) -> None:
+        """Open the quest's bdocodex.com page, in the UI language, in the system browser."""
+        if _is_id(chain_id) and _is_id(quest_id):
+            webbrowser.open(bdocodex_quest_url(chain_id, quest_id, load_config().get("language", "en")))
+
+    def open_bdocodex_npc(self, character_id: int, dialog_index: int) -> None:
+        """Open the NPC's bdocodex.com page, in the UI language, in the system browser."""
+        if _is_id(character_id) and (dialog_index == 0 or _is_id(dialog_index)):
+            webbrowser.open(bdocodex_npc_url(character_id, dialog_index, load_config().get("language", "en")))
 
     def _knowledge_record(self, card_id: int) -> dict | None:
         entry, handler = self._card_table()

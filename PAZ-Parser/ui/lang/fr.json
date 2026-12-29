@@ -112,6 +112,9 @@
     "source": "Source : {file}",
     "showOnMap": "Afficher sur la carte",
     "dialogs": "Donnée par des PNJ",
+    "quests": "Donnée par des quêtes",
+    "questStart": "Début de la série",
+    "questHandIn": "À rendre à",
     "condition": {
       "notExplored": "Non exploré : {name}",
       "learned": "Apprise : {name}",

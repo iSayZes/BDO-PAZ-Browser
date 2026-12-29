@@ -136,7 +136,7 @@ def test_each_layout_reads_its_element_records(layout: ChartLayout) -> None:
 
 def test_an_element_names_the_guard_type_and_its_frames() -> None:
     [record] = chart_records(parse_chart(_chart(LAYOUT_38), "test.paac"), [])
-    assert record["unknown_first_items"] == []
+    assert record["camera_rotation_items"] == []
     assert record["guard_items"] == [{"guard_type": 4, "start_frame": 14, "end_frame": 30}]
     assert record["unknown_third_items"] == [{"unknown_00": 4, "start_frame": 14, "end_frame": 30}]
 

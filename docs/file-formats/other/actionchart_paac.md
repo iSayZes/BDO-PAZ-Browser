@@ -34,733 +34,733 @@ layouts.
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                                                              | Bytes       | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Row bytes               |
-| ------ | -------------- | ----------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 39     | 3561 and later | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,071       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 1                       |
-| 39     | 3561 and later | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,158,767   | 2,453 Animation, 1,630 Effect, 246 Buff Effect Row, 42 Slot Entry, 140 Package, 60 U32 List, 60 U64 List, 169 Animation Event, 8 List Pair, 4 List Group, 264 Mesh Part, 1,630 Effect Data, 578 Key Pair, 2,175 Branch, 23,466 Action, 15 List Entry, 14 List Weight, 1,630 Effect Ray, 1,615 Effect Attachment, 26,424 Branch Row, 5,815 Action Row A, 62,247 Action Row B, 23,466 Action Data, 23,466 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 39     | 3561 and later | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 8,129,313   | 2,504 Animation, 1,630 Effect, 246 Buff Effect Row, 42 Slot Entry, 140 Package, 61 U32 List, 61 U64 List, 130 Animation Event, 10 List Pair, 5 List Group, 272 Mesh Part, 1,630 Effect Data, 832 Key Pair, 2,052 Branch, 22,506 Action, 17 List Entry, 15 List Weight, 1,630 Effect Ray, 1,615 Effect Attachment, 26,200 Branch Row, 11,129 Action Row A, 56,295 Action Row B, 22,506 Action Data, 22,506 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 22                      |
-| 39     | 3561 and later | `pc_actionchartpackagepcraw.paac`                                 | 135,515,156 | 102,529 Condition Record, 328,523 Frame Event, 3,347 Element Group, 692,500 Condition Set, 561 Attack Fields, 75,968 Attack Skill Fields, 493 Attack Arrow Fields, 19,165 Attack Arrow Skill Fields, 136 Attack Catch Fields, 57 Attack Throw Fields, 128,831 Effect Fields, 206 Effect Ground Fields, 3,309 Switch Fields, 268 Switch Chain Fields, 10 Switch Target Fields, 32,105 Data Fields, 45 Camera Motion Fields, 902 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,886 Value Fields, 12,987 Two Value Fields, 2,181 Name Data Fields, 1,106 Sword Trail Fields, 2,652 Mesh Fields, 683 Jump Fields, 1,061 Weapon Fields, 1,173 Weapon Mesh Fields, 30 Glitter Fields, 68 Sound Kill Fields, 27,519 Sound Fields, 7,333 Camera Fields, 68 Byte Fields, 65 Two Byte Fields, 330 Lua Event Fields, 1,010 Decal Fields, 595 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 113 Model Animation Fields, 1,325 Client Attack Fields, 2 Grenade Path Fields, 522 Battle FX Fields, 9 Play Animation Fields, 17 Casting Fields, 103,097 Element, 112,088 U16 List, 424,360 Wide List, 96,323 Attack Parameters, 95,133 Attack Skill Parameters, 19,658 Attack Arrow Parameters, 129,037 Effect Data, 440,013 Element Record, 189,847 Frame Item, 48,169 Guard Item, 103,097 Element Parameters, 538,443 Extra Condition, 129,037 Effect Ray, 135,769 Effect Attachment | 8 to 304, 27 on average |
-| 38     | 3454 to 3537   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,071       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 1                       |
-| 38     | 3454 to 3537   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,103,834   | 2,452 Animation, 1,604 Effect, 245 Buff Effect Row, 42 Slot Entry, 140 Package, 60 U32 List, 60 U64 List, 168 Animation Event, 8 List Pair, 4 List Group, 264 Mesh Part, 1,604 Effect Data, 578 Key Pair, 2,163 Branch, 23,399 Action, 15 List Entry, 14 List Weight, 1,604 Effect Ray, 1,589 Effect Attachment, 26,040 Branch Row, 5,737 Action Row A, 61,993 Action Row B, 23,399 Action Data, 23,399 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 38     | 3483 to 3537   | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 8,066,228   | 2,503 Animation, 1,604 Effect, 245 Buff Effect Row, 42 Slot Entry, 140 Package, 61 U32 List, 61 U64 List, 129 Animation Event, 10 List Pair, 5 List Group, 272 Mesh Part, 1,604 Effect Data, 832 Key Pair, 2,040 Branch, 22,439 Action, 17 List Entry, 15 List Weight, 1,604 Effect Ray, 1,589 Effect Attachment, 25,816 Branch Row, 11,051 Action Row A, 56,041 Action Row B, 22,439 Action Data, 22,439 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 22                      |
-| 38     | 3454 to 3537   | `pc_actionchartpackagepcraw.paac`                                 | 134,919,848 | 102,055 Condition Record, 327,266 Frame Event, 3,347 Element Group, 687,554 Condition Set, 561 Attack Fields, 75,547 Attack Skill Fields, 493 Attack Arrow Fields, 19,158 Attack Arrow Skill Fields, 136 Attack Catch Fields, 57 Attack Throw Fields, 128,341 Effect Fields, 205 Effect Ground Fields, 3,242 Switch Fields, 268 Switch Chain Fields, 10 Switch Target Fields, 32,130 Data Fields, 45 Camera Motion Fields, 902 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,884 Value Fields, 12,949 Two Value Fields, 2,179 Name Data Fields, 1,106 Sword Trail Fields, 2,652 Mesh Fields, 680 Jump Fields, 1,058 Weapon Fields, 1,163 Weapon Mesh Fields, 30 Glitter Fields, 66 Sound Kill Fields, 27,358 Sound Fields, 7,311 Camera Fields, 68 Byte Fields, 65 Two Byte Fields, 330 Lua Event Fields, 1,010 Decal Fields, 595 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 108 Model Animation Fields, 1,306 Client Attack Fields, 2 Grenade Path Fields, 494 Battle FX Fields, 9 Play Animation Fields, 17 Casting Fields, 102,748 Element, 111,598 U16 List, 420,761 Wide List, 95,895 Attack Parameters, 94,705 Attack Skill Parameters, 19,651 Attack Arrow Parameters, 128,546 Effect Data, 436,193 Element Record, 188,960 Frame Item, 47,890 Guard Item, 102,748 Element Parameters, 534,217 Extra Condition, 128,546 Effect Ray, 135,277 Effect Attachment | 8 to 304, 27 on average |
-| 37     | 3387 to 3444   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,071       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 1                       |
-| 37     | 3387 to 3444   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,938,419   | 2,448 Animation, 1,562 Effect, 240 Buff Effect Row, 42 Slot Entry, 138 Package, 60 U32 List, 60 U64 List, 164 Animation Event, 8 List Pair, 4 List Group, 256 Mesh Part, 1,562 Effect Data, 572 Key Pair, 2,129 Branch, 23,096 Action, 15 List Entry, 14 List Weight, 1,562 Effect Ray, 1,547 Effect Attachment, 25,010 Branch Row, 5,019 Action Row A, 60,832 Action Row B, 23,096 Action Data, 23,096 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 37     | 3387 to 3444   | `pc_actionchartpackagepcraw.paac`                                 | 133,451,781 | 102,082 Condition Record, 323,877 Frame Event, 3,345 Element Group, 681,754 Condition Set, 561 Attack Fields, 75,870 Attack Skill Fields, 493 Attack Arrow Fields, 17,248 Attack Arrow Skill Fields, 132 Attack Catch Fields, 56 Attack Throw Fields, 127,448 Effect Fields, 205 Effect Ground Fields, 3,154 Switch Fields, 267 Switch Chain Fields, 10 Switch Target Fields, 31,831 Data Fields, 45 Camera Motion Fields, 895 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,830 Value Fields, 12,768 Two Value Fields, 2,173 Name Data Fields, 1,097 Sword Trail Fields, 2,607 Mesh Fields, 676 Jump Fields, 1,055 Weapon Fields, 1,111 Weapon Mesh Fields, 30 Glitter Fields, 68 Sound Kill Fields, 27,329 Sound Fields, 7,245 Camera Fields, 68 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 999 Decal Fields, 589 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 108 Model Animation Fields, 1,305 Client Attack Fields, 2 Grenade Path Fields, 447 Battle FX Fields, 9 Play Animation Fields, 16 Casting Fields, 102,534 Element, 111,590 U16 List, 417,915 Wide List, 94,304 Attack Parameters, 93,118 Attack Skill Parameters, 17,741 Attack Arrow Parameters, 127,653 Effect Data, 432,594 Element Record, 188,407 Frame Item, 47,765 Guard Item, 102,534 Element Parameters, 531,036 Extra Condition, 127,653 Effect Ray, 134,355 Effect Attachment   | 8 to 304, 27 on average |
-| 36     | 3169 to 3381   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,067       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 1                       |
-| 36     | 3169 to 3381   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,906,382   | 2,443 Animation, 1,548 Effect, 236 Buff Effect Row, 42 Slot Entry, 138 Package, 56 U32 List, 56 U64 List, 162 Animation Event, 8 List Pair, 4 List Group, 256 Mesh Part, 1,548 Effect Data, 572 Key Pair, 2,101 Branch, 22,992 Action, 15 List Entry, 14 List Weight, 1,548 Effect Ray, 1,533 Effect Attachment, 25,040 Branch Row, 5,019 Action Row A, 60,540 Action Row B, 22,992 Action Data, 22,992 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 36     | 3258           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,813,238   | 2,433 Animation, 1,535 Effect, 235 Buff Effect Row, 42 Slot Entry, 137 Package, 57 U32 List, 57 U64 List, 122 Animation Event, 10 List Pair, 5 List Group, 264 Mesh Part, 1,535 Effect Data, 818 Key Pair, 1,972 Branch, 21,974 Action, 17 List Entry, 15 List Weight, 1,535 Effect Ray, 1,520 Effect Attachment, 24,754 Branch Row, 10,309 Action Row A, 54,288 Action Row B, 21,974 Action Data, 21,974 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 22                      |
-| 36     | 3169 to 3381   | `pc_actionchartpackagepcraw.paac`                                 | 132,163,403 | 101,363 Condition Record, 321,411 Frame Event, 3,341 Element Group, 674,550 Condition Set, 990 Attack Fields, 74,216 Attack Skill Fields, 508 Attack Arrow Fields, 16,993 Attack Arrow Skill Fields, 92 Attack Catch Fields, 52 Attack Throw Fields, 127,006 Effect Fields, 205 Effect Ground Fields, 3,135 Switch Fields, 267 Switch Chain Fields, 10 Switch Target Fields, 58,778 Data Fields, 45 Camera Motion Fields, 872 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,824 Value Fields, 12,730 Two Value Fields, 2,157 Name Data Fields, 1,095 Sword Trail Fields, 2,681 Mesh Fields, 672 Jump Fields, 1,046 Weapon Fields, 1,091 Weapon Mesh Fields, 30 Glitter Fields, 66 Sound Kill Fields, 7,205 Camera Fields, 68 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 987 Decal Fields, 590 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 110 Model Animation Fields, 1,294 Client Attack Fields, 2 Grenade Path Fields, 444 Battle FX Fields, 9 Play Animation Fields, 15 Casting Fields, 102,092 Element, 110,831 U16 List, 411,896 Wide List, 92,799 Attack Parameters, 91,209 Attack Skill Parameters, 17,501 Attack Arrow Parameters, 127,211 Effect Data, 429,619 Element Record, 187,324 Frame Item, 47,449 Guard Item, 102,092 Element Parameters, 523,113 Extra Condition, 127,211 Effect Ray, 133,911 Effect Attachment                         | 8 to 304, 27 on average |
-| 35     | 3133 to 3158   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,057       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 35     | 3133 to 3158   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,799,570   | 2,373 Animation, 1,476 Effect, 235 Buff Effect Row, 42 Slot Entry, 137 Package, 56 U32 List, 56 U64 List, 154 Animation Event, 8 List Pair, 4 List Group, 255 Mesh Part, 1,476 Effect Data, 568 Key Pair, 2,098 Branch, 22,860 Action, 15 List Entry, 14 List Weight, 1,476 Effect Ray, 1,461 Effect Attachment, 24,919 Branch Row, 4,933 Action Row A, 60,085 Action Row B, 22,860 Action Data, 22,860 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 35     | 3133 to 3158   | `pc_actionchartpackagepcraw.paac`                                 | 127,943,471 | 100,463 Condition Record, 317,183 Frame Event, 3,315 Element Group, 637,921 Condition Set, 1,001 Attack Fields, 73,013 Attack Skill Fields, 505 Attack Arrow Fields, 16,879 Attack Arrow Skill Fields, 89 Attack Catch Fields, 52 Attack Throw Fields, 123,521 Effect Fields, 205 Effect Ground Fields, 4,837 Switch Fields, 435 Switch Chain Fields, 18 Switch Target Fields, 58,000 Data Fields, 45 Camera Motion Fields, 843 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,784 Value Fields, 12,561 Two Value Fields, 2,035 Name Data Fields, 1,095 Sword Trail Fields, 2,663 Mesh Fields, 666 Jump Fields, 1,044 Weapon Fields, 1,087 Weapon Mesh Fields, 30 Glitter Fields, 65 Sound Kill Fields, 7,098 Camera Fields, 66 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 969 Decal Fields, 586 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 110 Model Animation Fields, 1,291 Client Attack Fields, 2 Grenade Path Fields, 443 Battle FX Fields, 9 Play Animation Fields, 11 Casting Fields, 97,807 Element, 109,954 U16 List, 388,598 Wide List, 91,487 Attack Parameters, 89,892 Attack Skill Parameters, 17,384 Attack Arrow Parameters, 123,726 Effect Data, 395,636 Element Record, 177,634 Frame Item, 45,268 Guard Item, 97,807 Element Parameters 246, 497,812 Extra Condition, 123,726 Effect Ray, 129,983 Effect Attachment                     | 8 to 304, 27 on average |
-| 34     | 2932 to 3125   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,057       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 34     | 2932 to 3125   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,762,833   | 2,371 Animation, 1,474 Effect, 234 Buff Effect Row, 42 Slot Entry, 137 Package, 56 U32 List, 56 U64 List, 152 Animation Event, 8 List Pair, 4 List Group, 254 Mesh Part, 1,474 Effect Data, 568 Key Pair, 2,086 Branch, 22,842 Action, 15 List Entry, 14 List Weight, 1,474 Effect Ray, 1,459 Effect Attachment, 24,889 Branch Row, 4,933 Action Row A, 59,839 Action Row B, 22,842 Action Data, 22,842 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 34     | 2932 to 3125   | `pc_actionchartpackagepcraw.paac`                                 | 127,336,107 | 99,864 Condition Record, 315,448 Frame Event, 3,314 Element Group, 633,939 Condition Set, 1,001 Attack Fields, 72,520 Attack Skill Fields, 505 Attack Arrow Fields, 16,879 Attack Arrow Skill Fields, 89 Attack Catch Fields, 52 Attack Throw Fields, 123,090 Effect Fields, 205 Effect Ground Fields, 4,774 Switch Fields, 442 Switch Chain Fields, 17 Switch Target Fields, 57,585 Data Fields, 45 Camera Motion Fields, 843 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,788 Value Fields, 12,492 Two Value Fields, 1,971 Name Data Fields, 1,095 Sword Trail Fields, 2,591 Mesh Fields, 663 Jump Fields, 1,022 Weapon Fields, 1,050 Weapon Mesh Fields, 30 Glitter Fields, 64 Sound Kill Fields, 7,091 Camera Fields, 66 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 969 Decal Fields, 585 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 84 Model Animation Fields, 1,264 Client Attack Fields, 2 Grenade Path Fields, 440 Battle FX Fields, 9 Play Animation Fields, 97,430 Element, 109,398 U16 List, 385,852 Wide List, 90,994 Attack Parameters, 89,399 Attack Skill Parameters, 17,384 Attack Arrow Parameters, 123,295 Effect Data, 393,282 Element Record, 176,617 Frame Item, 44,802 Guard Item, 97,430 Element Parameters 246, 494,256 Extra Condition, 123,295 Effect Ray, 129,551 Effect Attachment                                          | 8 to 304, 27 on average |
-| 33     | 2834 to 2923   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,058       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 33     | 2834 to 2923   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,585,334   | 2,370 Animation, 1,445 Effect, 232 Buff Effect Row, 42 Slot Entry, 136 Package, 56 U32 List, 56 U64 List, 140 Animation Event, 8 List Pair, 4 List Group, 254 Mesh Part, 1,445 Effect Data, 563 Key Pair, 2,080 Branch, 22,380 Action, 15 List Entry, 14 List Weight, 1,445 Effect Ray, 1,430 Effect Attachment, 24,259 Branch Row, 4,597 Action Row A, 58,576 Action Row B, 22,380 Action Data, 22,380 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 33     | 2919           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,507,495   | 2,421 Animation, 1,444 Effect, 232 Buff Effect Row, 42 Slot Entry, 136 Package, 57 U32 List, 57 U64 List, 109 Animation Event, 10 List Pair, 5 List Group, 262 Mesh Part, 1,444 Effect Data, 813 Key Pair, 1,956 Branch, 21,351 Action, 17 List Entry, 15 List Weight, 1,444 Effect Ray, 1,429 Effect Attachment, 24,078 Branch Row, 10,159 Action Row A, 52,535 Action Row B, 21,351 Action Data, 21,351 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 22                      |
-| 33     | 2834 to 2923   | `pc_actionchartpackagepcraw.paac`                                 | 124,886,403 | 96,858 Condition Record, 309,843 Frame Event, 3,311 Element Group, 609,605 Condition Set, 1,026 Attack Fields, 71,419 Attack Skill Fields, 509 Attack Arrow Fields, 16,338 Attack Arrow Skill Fields, 87 Attack Catch Fields, 50 Attack Throw Fields, 121,220 Effect Fields, 205 Effect Ground Fields, 4,748 Switch Fields, 431 Switch Chain Fields, 17 Switch Target Fields, 56,435 Data Fields, 45 Camera Motion Fields, 836 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,746 Value Fields, 12,292 Two Value Fields, 1,966 Name Data Fields, 1,085 Sword Trail Fields, 2,548 Mesh Fields, 508 Jump Fields, 998 Weapon Fields, 1,024 Weapon Mesh Fields, 30 Glitter Fields, 64 Sound Kill Fields, 6,877 Camera Fields, 66 Byte Fields, 61 Two Byte Fields, 326 Lua Event Fields, 968 Decal Fields, 581 Light Fields, 2,371 Cannon Predict Fields, 20 Wave Fields, 72 Model Animation Fields, 1,238 Client Attack Fields, 2 Grenade Path Fields, 401 Battle FX Fields, 9 Play Animation Fields, 97,419 Element, 104,219 U16 List, 362,002 Wide List, 89,379 Attack Parameters 222, 87,757 Attack Skill Parameters, 16,847 Attack Arrow Parameters, 121,425 Effect Data, 379,320 Element Record, 175,150 Frame Item, 44,641 Guard Item, 97,419 Element Parameters 245, 459,513 Extra Condition, 121,425 Effect Ray, 127,632 Effect Attachment                                        | 8 to 304, 27 on average |
-| 32     | 2703 to 2825   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,058       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 32     | 2703 to 2825   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,813,278   | 2,361 Animation, 1,459 Effect, 230 Buff Effect Row, 42 Slot Entry, 161 Package, 56 U32 List, 56 U64 List, 137 Animation Event, 8 List Pair, 4 List Group, 249 Mesh Part, 1,459 Effect Data, 706 Key Pair, 2,250 Branch, 23,394 Action, 15 List Entry, 14 List Weight, 1,459 Effect Ray, 1,444 Effect Attachment, 25,702 Branch Row, 4,714 Action Row A, 60,011 Action Row B, 23,394 Action Data, 23,394 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 32     | 2703 to 2825   | `pc_actionchartpackagepcraw.paac`                                 | 124,858,974 | 97,810 Condition Record, 311,544 Frame Event, 3,333 Element Group, 597,856 Condition Set, 1,064 Attack Fields, 72,436 Attack Skill Fields, 514 Attack Arrow Fields, 16,670 Attack Arrow Skill Fields, 87 Attack Catch Fields, 50 Attack Throw Fields, 120,365 Effect Fields, 205 Effect Ground Fields, 5,020 Switch Fields, 481 Switch Chain Fields, 19 Switch Target Fields, 57,339 Data Fields, 45 Camera Motion Fields, 826 Order Fields, 19 Name Fields, 44 Bubble Fields, 2,767 Value Fields, 12,338 Two Value Fields, 1,994 Name Data Fields, 1,084 Sword Trail Fields, 2,572 Mesh Fields, 507 Jump Fields, 991 Weapon Fields, 1,016 Weapon Mesh Fields, 30 Glitter Fields, 64 Sound Kill Fields, 6,991 Camera Fields, 67 Byte Fields, 64 Two Byte Fields, 328 Lua Event Fields, 968 Decal Fields, 579 Light Fields, 2,131 Cannon Predict Fields, 20 Wave Fields, 70 Model Animation Fields, 1,241 Client Attack Fields, 2 Grenade Path Fields, 362 Battle FX Fields, 9 Play Animation Fields, 97,276 Element, 105,293 U16 List, 354,484 Wide List, 90,771 Attack Parameters 222, 89,106 Attack Skill Parameters, 17,184 Attack Arrow Parameters, 120,570 Effect Data, 365,689 Element Record, 174,267 Frame Item, 44,206 Guard Item, 97,276 Element Parameters 245, 451,626 Extra Condition, 120,570 Effect Ray, 126,761 Effect Attachment                                        | 8 to 304, 27 on average |
-| 31     | 2629 to 2695   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,058       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 31     | 2629 to 2695   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,881,978   | 2,353 Animation, 1,365 Effect, 229 Buff Effect Row, 42 Slot Entry, 167 Package, 55 U32 List, 55 U64 List, 132 Animation Event, 4 List Pair, 2 List Group, 242 Mesh Part, 1,365 Effect Data, 729 Key Pair, 2,200 Branch, 24,109 Action, 3 List Entry, 2 List Weight, 1,365 Effect Ray, 1,350 Effect Attachment, 24,752 Branch Row, 4,657 Action Row A, 60,268 Action Row B, 24,109 Action Data, 24,109 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 31     | 2629 to 2695   | `pc_actionchartpackagepcraw.paac`                                 | 124,497,116 | 96,156 Condition Record, 309,144 Frame Event, 3,333 Element Group, 593,760 Condition Set, 1,164 Attack Fields, 71,719 Attack Skill Fields, 501 Attack Arrow Fields, 15,940 Attack Arrow Skill Fields, 86 Attack Catch Fields, 50 Attack Throw Fields, 121,467 Effect Fields, 204 Effect Ground Fields, 4,826 Switch Fields, 473 Switch Chain Fields, 15 Switch Target Fields, 56,224 Data Fields, 46 Camera Motion Fields, 823 Order Fields, 22 Name Fields, 44 Bubble Fields, 2,736 Value Fields, 12,102 Two Value Fields, 1,942 Name Data Fields, 1,178 Sword Trail Fields, 2,396 Mesh Fields, 475 Jump Fields, 927 Weapon Fields, 908 Weapon Mesh Fields, 30 Glitter Fields, 80 Sound Kill Fields, 6,780 Camera Fields, 66 Byte Fields, 63 Two Byte Fields, 326 Lua Event Fields, 978 Decal Fields, 585 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 66 Model Animation Fields, 1,235 Client Attack Fields, 2 Grenade Path Fields, 217 Battle FX Fields, 9 Play Animation Fields, 98,538 Element, 103,874 U16 List, 350,906 Wide List, 89,410 Attack Parameters 222, 87,659 Attack Skill Parameters, 16,441 Attack Arrow Parameters 216, 121,671 Effect Data, 367,202 Element Record, 176,259 Frame Item, 44,782 Guard Item, 98,538 Element Parameters 245, 446,990 Extra Condition, 121,671 Effect Ray, 127,733 Effect Attachment                                      | 8 to 304, 27 on average |
-| 30     | 2612 to 2619   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,030       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 30     | 2612 to 2619   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,823,806   | 2,350 Animation, 1,317 Effect, 223 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 128 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,317 Effect Data, 714 Key Pair, 2,187 Branch, 23,957 Action, 3 List Entry, 2 List Weight, 1,317 Effect Ray, 1,302 Effect Attachment, 24,472 Branch Row, 4,657 Action Row A, 60,221 Action Row B, 23,957 Action Data, 23,957 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 30     | 2612 to 2619   | `pc_actionchartpackagepcraw.paac`                                 | 122,408,066 | 95,797 Condition Record, 305,544 Frame Event, 3,321 Element Group, 577,935 Condition Set, 1,156 Attack Fields, 71,103 Attack Skill Fields, 501 Attack Arrow Fields, 15,865 Attack Arrow Skill Fields, 86 Attack Catch Fields, 50 Attack Throw Fields, 119,854 Effect Fields, 203 Effect Ground Fields, 4,700 Switch Fields, 464 Switch Chain Fields, 16 Switch Target Fields, 55,512 Data Fields, 46 Camera Motion Fields, 787 Order Fields, 22 Name Fields, 44 Bubble Fields, 2,679 Value Fields, 12,048 Two Value Fields, 1,919 Name Data Fields, 1,164 Sword Trail Fields, 2,343 Mesh Fields, 455 Jump Fields, 923 Weapon Fields, 907 Weapon Mesh Fields, 30 Glitter Fields, 80 Sound Kill Fields, 6,682 Camera Fields, 66 Byte Fields, 60 Two Byte Fields, 325 Lua Event Fields, 978 Decal Fields, 554 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 64 Model Animation Fields, 1,193 Client Attack Fields, 2 Grenade Path Fields, 215 Battle FX Fields, 9 Play Animation Fields, 95,901 Element, 103,400 U16 List, 343,619 Wide List, 88,711 Attack Parameters 222, 86,968 Attack Skill Parameters, 16,366 Attack Arrow Parameters 216, 120,057 Effect Data, 352,526 Element Record, 170,966 Frame Item, 43,686 Guard Item, 95,901 Element Parameters 245, 438,968 Extra Condition, 120,057 Effect Ray, 126,048 Effect Attachment                                      | 8 to 250, 27 on average |
-| 29     | 2513 to 2606   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,030       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 29     | 2513 to 2606   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,822,138   | 2,350 Animation, 1,305 Effect, 223 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 128 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,305 Effect Data, 714 Key Pair, 2,184 Branch, 23,961 Action, 3 List Entry, 2 List Weight, 1,305 Effect Ray, 1,290 Effect Attachment, 24,449 Branch Row, 4,677 Action Row A, 60,226 Action Row B, 23,961 Action Data, 23,961 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 29     | 2513 to 2606   | `pc_actionchartpackagepcraw.paac`                                 | 121,918,282 | 95,802 Condition Record, 304,676 Frame Event, 3,321 Element Group, 577,780 Condition Set, 1,156 Attack Fields, 71,249 Attack Skill Fields, 501 Attack Arrow Fields, 15,869 Attack Arrow Skill Fields, 86 Attack Catch Fields, 50 Attack Throw Fields, 119,167 Effect Fields, 203 Effect Ground Fields, 4,664 Switch Fields, 464 Switch Chain Fields, 15 Switch Target Fields, 55,382 Data Fields, 46 Camera Motion Fields, 789 Order Fields, 22 Name Fields, 44 Bubble Fields, 2,672 Value Fields, 12,011 Two Value Fields, 1,920 Name Data Fields, 1,164 Sword Trail Fields, 2,343 Mesh Fields, 452 Jump Fields, 923 Weapon Fields, 909 Weapon Mesh Fields, 30 Glitter Fields, 80 Sound Kill Fields, 6,590 Camera Fields, 66 Byte Fields, 60 Two Byte Fields, 325 Lua Event Fields, 978 Decal Fields, 549 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 64 Model Animation Fields, 1,173 Client Attack Fields, 2 Grenade Path Fields, 210 Battle FX Fields, 9 Play Animation Fields, 95,928 Element, 103,357 U16 List, 343,448 Wide List, 88,861 Attack Parameters 222, 87,118 Attack Skill Parameters, 16,370 Attack Arrow Parameters 216, 119,370 Effect Data, 352,190 Element Record, 170,972 Frame Item, 43,732 Guard Item, 95,928 Element Parameters 245, 438,927 Extra Condition, 119,370 Effect Ray, 125,091 Effect Attachment                                      | 8 to 266, 27 on average |
-| 28     | 2507 to 2510   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,990       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
-| 28     | 2507 to 2510   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,902,314   | 2,349 Animation, 1,283 Effect, 221 Buff Effect Row, 42 Slot Entry, 165 Package, 55 U32 List, 55 U64 List, 113 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,283 Effect Data, 713 Key Pair, 2,180 Branch, 24,042 Action, 3 List Entry, 2 List Weight, 1,283 Effect Ray, 1,268 Effect Attachment, 24,372 Branch Row, 5,078 Action Row A, 62,119 Action Row B, 24,042 Action Data, 24,042 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 28     | 2507 to 2510   | `pc_actionchartpackagepcraw.paac`                                 | 135,721,444 | 96,454 Condition Record, 344,787 Frame Event, 3,321 Element Group, 605,781 Condition Set, 1,142 Attack Fields, 108,785 Attack Skill Fields, 496 Attack Arrow Fields, 19,557 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 117,100 Effect Fields, 203 Effect Ground Fields, 4,410 Switch Fields, 470 Switch Chain Fields, 15 Switch Target Fields, 56,967 Data Fields, 50 Camera Motion Fields, 759 Order Fields, 21 Name Fields, 44 Bubble Fields, 2,635 Value Fields, 12,002 Two Value Fields, 1,903 Name Data Fields, 1,150 Sword Trail Fields, 2,339 Mesh Fields, 438 Jump Fields, 912 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 6,498 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 964 Decal Fields, 535 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,142 Client Attack Fields, 2 Grenade Path Fields, 195 Battle FX Fields, 9 Play Animation Fields, 95,986 Element, 106,635 U16 List, 369,764 Wide List, 130,067 Attack Parameters 222, 128,342 Attack Skill Parameters, 20,053 Attack Arrow Parameters 216, 117,303 Effect Data, 351,068 Element Record, 170,486 Frame Item, 95,986 Element Parameters 245, 472,465 Extra Condition, 117,303 Effect Ray, 122,863 Effect Attachment                                                      | 8 to 250, 27 on average |
-| 27     | 2492 to 2503   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,840       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 27     | 2492 to 2503   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,901,586   | 2,349 Animation, 1,283 Effect, 221 Buff Effect Row, 42 Slot Entry, 165 Package, 55 U32 List, 55 U64 List, 113 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,283 Effect Data, 713 Key Pair, 2,180 Branch, 24,042 Action, 3 List Entry, 2 List Weight, 1,283 Effect Ray, 1,268 Effect Attachment, 24,372 Branch Row, 5,078 Action Row A, 62,119 Action Row B, 24,042 Action Data, 24,042 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 27     | 2492 to 2503   | `pc_actionchartpackagepcraw.paac`                                 | 134,273,391 | 96,438 Condition Record, 344,807 Frame Event, 3,321 Element Group, 605,657 Condition Set, 1,142 Attack Fields, 108,785 Attack Skill Fields, 496 Attack Arrow Fields, 19,557 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 117,095 Effect Fields, 203 Effect Ground Fields, 4,434 Switch Fields, 471 Switch Chain Fields, 15 Switch Target Fields, 56,967 Data Fields, 50 Camera Motion Fields, 759 Order Fields, 21 Name Fields, 44 Bubble Fields, 2,635 Value Fields, 12,002 Two Value Fields, 1,903 Name Data Fields, 1,150 Sword Trail Fields, 2,339 Mesh Fields, 438 Jump Fields, 912 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 6,498 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 964 Decal Fields, 535 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,142 Client Attack Fields, 2 Grenade Path Fields, 195 Battle FX Fields, 9 Play Animation Fields, 95,972 Element, 106,621 U16 List, 369,753 Wide List, 130,067 Attack Parameters 222, 128,342 Attack Skill Parameters, 20,053 Attack Arrow Parameters 216, 117,298 Effect Data, 350,953 Element Record, 74,486 Frame Item, 95,972 Element Parameters 245, 472,448 Extra Condition, 117,298 Effect Ray, 122,858 Effect Attachment                                                       | 8 to 250, 27 on average |
-| 26     | 2407 to 2487   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,830       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 26     | 2407 to 2487   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,872,189   | 2,312 Animation, 1,281 Effect, 221 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 111 Animation Event, 4 List Pair, 2 List Group, 235 Mesh Part, 1,281 Effect Data, 713 Key Pair, 2,177 Branch, 23,994 Action, 3 List Entry, 2 List Weight, 1,281 Effect Ray, 1,266 Effect Attachment, 24,360 Branch Row, 5,078 Action Row A, 61,903 Action Row B, 23,994 Action Data, 23,994 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 26     | 2407 to 2487   | `pc_actionchartpackagepcraw.paac`                                 | 133,285,506 | 96,366 Condition Record, 343,926 Frame Event, 3,320 Element Group, 604,920 Condition Set, 1,142 Attack Fields, 108,718 Attack Skill Fields, 496 Attack Arrow Fields, 19,555 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 116,636 Effect Fields, 203 Effect Ground Fields, 4,390 Switch Fields, 465 Switch Chain Fields, 16 Switch Target Fields, 56,745 Data Fields, 50 Camera Motion Fields, 757 Order Fields, 21 Name Fields, 44 Bubble Fields, 2,623 Value Fields, 12,011 Two Value Fields, 1,900 Name Data Fields, 1,127 Sword Trail Fields, 2,325 Mesh Fields, 437 Jump Fields, 912 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 6,489 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 958 Decal Fields, 532 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,142 Client Attack Fields, 2 Grenade Path Fields, 177 Battle FX Fields, 9 Play Animation Fields, 95,813 Element, 106,544 U16 List, 369,581 Wide List, 129,998 Attack Parameters 222, 128,273 Attack Skill Parameters, 20,051 Attack Arrow Parameters 216, 116,839 Effect Data, 350,408 Element Record, 95,813 Element Parameters 246, 472,243 Extra Condition, 116,839 Effect Ray, 122,363 Effect Attachment                                                                          | 8 to 250, 27 on average |
-| 25     | 2378 to 2401   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,830       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 25     | 2378 to 2401   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,857,509   | 2,310 Animation, 1,275 Effect, 220 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 109 Animation Event, 4 List Pair, 2 List Group, 234 Mesh Part, 1,275 Effect Data, 713 Key Pair, 2,175 Branch, 23,989 Action, 3 List Entry, 2 List Weight, 1,275 Effect Ray, 1,260 Effect Attachment, 24,106 Branch Row, 5,099 Action Row A, 61,768 Action Row B, 23,989 Action Data, 23,989 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 25     | 2378 to 2401   | `pc_actionchartpackagepcraw.paac`                                 | 133,410,461 | 96,112 Condition Record, 343,645 Frame Event, 3,306 Element Group, 600,932 Condition Set, 1,144 Attack Fields, 109,698 Attack Skill Fields, 520 Attack Arrow Fields, 19,595 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 117,348 Effect Fields, 203 Effect Ground Fields, 4,394 Switch Fields, 447 Switch Chain Fields, 15 Switch Target Fields, 55,781 Data Fields, 52 Camera Motion Fields, 771 Order Fields, 20 Name Fields, 44 Bubble Fields, 2,495 Value Fields, 11,917 Two Value Fields, 1,889 Name Data Fields, 1,156 Sword Trail Fields, 2,316 Mesh Fields, 434 Jump Fields, 914 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 5,642 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 982 Decal Fields, 531 Light Fields, 2,251 Cannon Predict Fields, 18 Wave Fields, 63 Model Animation Fields, 1,137 Client Attack Fields, 2 Grenade Path Fields, 145 Battle FX Fields, 9 Play Animation Fields, 95,096 Element, 107,278 U16 List, 371,404 Wide List, 131,044 Attack Parameters 222, 129,293 Attack Skill Parameters, 20,115 Attack Arrow Parameters 216, 117,551 Effect Data, 345,920 Element Record, 95,096 Element Parameters 246, 474,112 Extra Condition, 117,551 Effect Ray, 123,050 Effect Attachment                                                                          | 8 to 250, 28 on average |
-| 24     | 2372           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,820       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 24     | 2372           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,769,151   | 2,274 Animation, 1,268 Effect, 219 Buff Effect Row, 32 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 106 Animation Event, 4 List Pair, 2 List Group, 232 Mesh Part, 1,268 Effect Data, 722 Key Pair, 2,181 Branch, 23,774 Action, 3 List Entry, 2 List Weight, 1,268 Effect Ray, 1,253 Effect Attachment, 23,438 Branch Row, 5,099 Action Row A, 61,382 Action Row B, 23,774 Action Data, 23,774 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 24     | 2372           | `pc_actionchartpackagepcraw.paac`                                 | 132,139,121 | 95,230 Condition Record, 340,014 Frame Event, 3,305 Element Group, 595,162 Condition Set, 1,131 Attack Fields, 108,686 Attack Skill Fields, 520 Attack Arrow Fields, 19,312 Attack Arrow Skill Fields, 85 Attack Catch Fields, 46 Attack Throw Fields, 116,299 Effect Fields, 203 Effect Ground Fields, 4,280 Switch Fields, 438 Switch Chain Fields, 16 Switch Target Fields, 55,302 Data Fields, 53 Camera Motion Fields, 773 Order Fields, 20 Name Fields, 44 Bubble Fields, 2,473 Value Fields, 11,854 Two Value Fields, 1,903 Name Data Fields, 1,156 Sword Trail Fields, 2,245 Mesh Fields, 418 Jump Fields, 904 Weapon Fields, 846 Weapon Mesh Fields, 26 Glitter Fields, 75 Sound Kill Fields, 5,571 Camera Fields, 69 Byte Fields, 54 Two Byte Fields, 320 Lua Event Fields, 982 Decal Fields, 530 Light Fields, 1,891 Cannon Predict Fields, 23 Wave Fields, 63 Model Animation Fields, 1,122 Client Attack Fields, 2 Grenade Path Fields, 102 Battle FX Fields, 9 Play Animation Fields, 94,562 Element, 106,139 U16 List, 367,138 Wide List, 129,734 Attack Parameters 222, 127,998 Attack Skill Parameters, 19,832 Attack Arrow Parameters 216, 116,502 Effect Data, 343,917 Element Record, 94,562 Element Parameters 246, 467,717 Extra Condition, 116,502 Effect Ray, 121,844 Effect Attachment                                                                          | 8 to 250, 28 on average |
-| 23     | 1991 to 2358   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 23     | 1991 to 2358   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,616,119   | 2,274 Animation, 1,266 Effect, 219 Buff Effect Row, 32 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 106 Animation Event, 4 List Pair, 2 List Group, 232 Mesh Part, 1,266 Effect Data, 722 Key Pair, 2,181 Branch, 23,146 Action, 3 List Entry, 2 List Weight, 1,266 Effect Ray, 1,251 Effect Attachment, 23,434 Branch Row, 5,099 Action Row A, 60,120 Action Row B, 23,146 Action Data, 23,146 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 22                      |
-| 23     | 2335           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,331,550   | 2,316 Animation, 1,239 Effect, 219 Buff Effect Row, 32 Slot Entry, 163 Package, 56 U32 List, 56 U64 List, 79 Animation Event, 6 List Pair, 3 List Group, 237 Mesh Part, 1,239 Effect Data, 1,077 Key Pair, 2,035 Branch, 21,849 Action, 5 List Entry, 3 List Weight, 1,239 Effect Ray, 1,224 Effect Attachment, 23,594 Branch Row, 10,096 Action Row A, 51,916 Action Row B, 21,849 Action Data, 21,849 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 22                      |
-| 23     | 1991 to 2358   | `pc_actionchartpackagepcraw.paac`                                 | 131,333,188 | 94,817 Condition Record, 339,161 Frame Event, 3,305 Element Group, 593,796 Condition Set, 1,131 Attack Fields, 108,755 Attack Skill Fields, 520 Attack Arrow Fields, 19,196 Attack Arrow Skill Fields, 85 Attack Catch Fields, 46 Attack Throw Fields, 115,680 Effect Fields, 203 Effect Ground Fields, 4,301 Switch Fields, 436 Switch Chain Fields, 16 Switch Target Fields, 55,237 Data Fields, 53 Camera Motion Fields, 773 Order Fields, 20 Name Fields, 44 Bubble Fields, 2,459 Value Fields, 11,778 Two Value Fields, 1,904 Name Data Fields, 1,156 Sword Trail Fields, 2,238 Mesh Fields, 418 Jump Fields, 904 Weapon Fields, 845 Weapon Mesh Fields, 26 Glitter Fields, 75 Sound Kill Fields, 5,552 Camera Fields, 69 Byte Fields, 54 Two Byte Fields, 320 Lua Event Fields, 975 Decal Fields, 530 Light Fields, 1,891 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,123 Client Attack Fields, 2 Grenade Path Fields, 86 Battle FX Fields, 9 Play Animation Fields, 94,069 Element, 105,744 U16 List, 366,879 Wide List, 129,687 Attack Parameters 222, 127,951 Attack Skill Parameters, 19,716 Attack Arrow Parameters 216, 115,883 Effect Data, 342,876 Element Record, 94,069 Element Parameters, 466,081 Extra Condition, 115,883 Effect Ray, 121,191 Effect Attachment                                                                               | 8 to 250, 28 on average |
-| 22     | 1985           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 22     | 1985           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,891,024   | 1,946 Animation, 933 Effect, 206 Buff Effect Row, 32 Slot Entry, 155 Package, 54 U32 List, 54 U64 List, 95 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 933 Effect Data, 678 Key Pair, 2,058 Branch, 21,901 Action, 3 List Entry, 2 List Weight, 933 Effect Ray, 918 Effect Attachment, 20,928 Branch Row, 4,987 Action Row A, 56,278 Action Row B, 21,901 Action Data, 21,901 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 22     | 1985           | `pc_actionchartpackagepcraw.paac`                                 | 126,915,395 | 90,687 Condition Record, 317,655 Frame Event, 2,031 Element Group, 590,059 Condition Set, 1,222 Attack Fields, 107,284 Attack Skill Fields, 664 Attack Arrow Fields, 19,916 Attack Arrow Skill Fields, 93 Attack Catch Fields, 46 Attack Throw Fields, 99,715 Effect Fields, 202 Effect Ground Fields, 3,292 Switch Fields, 506 Switch Chain Fields, 18 Switch Target Fields, 54,111 Data Fields, 51 Camera Motion Fields, 560 Order Fields, 21 Name Fields, 43 Bubble Fields, 2,176 Value Fields, 10,960 Two Value Fields, 1,819 Name Data Fields, 1,175 Sword Trail Fields, 1,694 Mesh Fields, 393 Jump Fields, 871 Weapon Fields, 795 Weapon Mesh Fields, 27 Glitter Fields, 81 Sound Kill Fields, 4,846 Camera Fields, 70 Byte Fields, 56 Two Byte Fields, 311 Lua Event Fields, 974 Decal Fields, 507 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 54 Model Animation Fields, 1,026 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 94,298 Element, 100,637 U16 List, 369,730 Wide List, 129,179 Attack Parameters 222, 127,200 Attack Skill Parameters 40, 20,580 Attack Arrow Parameters 216, 99,917 Effect Data, 332,853 Element Record, 94,298 Element Parameters, 464,670 Extra Condition, 99,917 Effect Ray, 103,125 Effect Attachment                                                                               | 8 to 268, 28 on average |
-| 21     | 1937 to 1980   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 21     | 1937 to 1980   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,891,000   | 1,946 Animation, 933 Effect, 206 Buff Effect Row, 32 Slot Entry, 155 Package, 54 U32 List, 54 U64 List, 95 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 933 Effect Data, 678 Key Pair, 2,058 Branch, 21,901 Action, 3 List Entry, 2 List Weight, 933 Effect Ray, 918 Effect Attachment, 20,928 Branch Row, 4,987 Action Row A, 56,278 Action Row B, 21,901 Action Data, 21,901 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 21     | 1937 to 1980   | `pc_actionchartpackagepcraw.paac`                                 | 126,901,730 | 90,672 Condition Record, 317,582 Frame Event, 2,031 Element Group, 589,998 Condition Set, 1,222 Attack Fields, 107,274 Attack Skill Fields, 664 Attack Arrow Fields, 19,916 Attack Arrow Skill Fields, 93 Attack Catch Fields, 46 Attack Throw Fields, 99,703 Effect Fields, 202 Effect Ground Fields, 3,265 Switch Fields, 497 Switch Chain Fields, 18 Switch Target Fields, 54,186 Data Fields, 51 Camera Motion Fields, 560 Order Fields, 21 Name Fields, 43 Bubble Fields, 2,174 Value Fields, 10,960 Two Value Fields, 1,819 Name Data Fields, 1,175 Sword Trail Fields, 1,692 Mesh Fields, 392 Jump Fields, 871 Weapon Fields, 795 Weapon Mesh Fields, 27 Glitter Fields, 4,842 Camera Fields, 70 Byte Fields, 56 Two Byte Fields, 311 Lua Event Fields, 974 Decal Fields, 507 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 54 Model Animation Fields, 1,026 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 94,291 Element, 100,627 U16 List, 369,683 Wide List, 129,169 Attack Parameters 222, 127,190 Attack Skill Parameters 40, 20,580 Attack Arrow Parameters 216, 99,905 Effect Data, 332,826 Element Record, 94,291 Element Parameters, 464,603 Extra Condition, 99,905 Effect Ray, 103,113 Effect Attachment                                                                                                     | 8 to 268, 28 on average |
-| 20     | 1933           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 20     | 1933           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,693,806   | 1,933 Animation, 920 Effect, 205 Buff Effect Row, 32 Slot Entry, 132 Package, 54 U32 List, 54 U64 List, 92 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 920 Effect Data, 596 Key Pair, 1,944 Branch, 21,011 Action, 3 List Entry, 2 List Weight, 920 Effect Ray, 905 Effect Attachment, 19,541 Branch Row, 4,987 Action Row A, 55,020 Action Row B, 21,011 Action Data, 21,011 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 20     | 1933           | `pc_actionchartpackagepcraw.paac`                                 | 124,550,530 | 88,863 Condition Record, 312,410 Frame Event, 1,981 Element Group, 578,772 Condition Set, 1,216 Attack Fields, 105,689 Attack Skill Fields, 661 Attack Arrow Fields, 19,890 Attack Arrow Skill Fields, 92 Attack Catch Fields, 45 Attack Throw Fields, 97,647 Effect Fields, 202 Effect Ground Fields, 3,261 Switch Fields, 507 Switch Chain Fields, 17 Switch Target Fields, 53,435 Data Fields, 51 Camera Motion Fields, 554 Name Fields, 43 Bubble Fields, 2,133 Value Fields, 10,640 Two Value Fields, 1,787 Name Data Fields, 1,161 Sword Trail Fields, 1,576 Mesh Fields, 378 Jump Fields, 867 Weapon Fields, 788 Weapon Mesh Fields, 27 Glitter Fields, 4,720 Camera Fields, 70 Byte Fields, 55 Two Byte Fields, 297 Lua Event Fields, 973 Decal Fields, 502 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 1,008 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 91,679 Element, 98,853 U16 List, 363,074 Wide List, 127,548 Attack Parameters 222, 125,579 Attack Skill Parameters 40, 20,551 Attack Arrow Parameters 216, 97,849 Effect Data, 324,664 Element Record, 91,679 Element Parameters, 456,493 Extra Condition, 97,849 Effect Ray, 100,883 Effect Attachment                                                                                                                       | 8 to 250, 28 on average |
-| 19     | 1818 to 1927   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,820       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 19     | 1818 to 1927   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,640,619   | 1,926 Animation, 920 Effect, 205 Buff Effect Row, 32 Slot Entry, 128 Package, 54 U32 List, 54 U64 List, 92 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 920 Effect Data, 561 Key Pair, 1,920 Branch, 20,831 Action, 3 List Entry, 2 List Weight, 920 Effect Ray, 905 Effect Attachment, 19,226 Branch Row, 4,987 Action Row A, 54,523 Action Row B, 20,831 Action Data, 20,831 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 19     | 1818 to 1927   | `pc_actionchartpackagepcraw.paac`                                 | 124,554,281 | 88,715 Condition Record, 311,536 Frame Event, 1,873 Element Group, 577,888 Condition Set, 1,216 Attack Fields, 105,248 Attack Skill Fields, 661 Attack Arrow Fields, 19,890 Attack Arrow Skill Fields, 92 Attack Catch Fields, 45 Attack Throw Fields, 97,369 Effect Fields, 202 Effect Ground Fields, 3,232 Switch Fields, 499 Switch Chain Fields, 18 Switch Target Fields, 53,403 Data Fields, 51 Camera Motion Fields, 553 Name Fields, 43 Bubble Fields, 2,129 Value Fields, 10,607 Two Value Fields, 1,781 Name Data Fields, 1,161 Sword Trail Fields, 1,565 Mesh Fields, 372 Jump Fields, 867 Weapon Fields, 788 Weapon Mesh Fields, 27 Glitter Fields, 4,695 Camera Fields, 70 Byte Fields, 55 Two Byte Fields, 297 Lua Event Fields, 972 Decal Fields, 502 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 1,008 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 91,306 Element, 98,708 U16 List, 362,695 Wide List, 127,107 Attack Parameters 222, 125,138 Attack Skill Parameters 40, 20,551 Attack Arrow Parameters 216, 97,571 Effect Data, 324,360 Element Record, 91,306 Element Parameters, 456,028 Extra Condition, 97,571 Effect Ray, 100,584 Effect Attachment                                                                                                                       | 8 to 250, 28 on average |
-| 18     | 1754 to 1804   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,810       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 18     | 1754 to 1804   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,534,447   | 1,882 Animation, 900 Effect, 195 Buff Effect Row, 32 Slot Entry, 128 Package, 54 U32 List, 54 U64 List, 91 Animation Event, 4 List Pair, 2 List Group, 120 Mesh Part, 900 Effect Data, 558 Key Pair, 1,913 Branch, 20,199 Action, 3 List Entry, 2 List Weight, 900 Effect Ray, 885 Effect Attachment, 19,155 Branch Row, 5,172 Action Row A, 53,320 Action Row B, 20,199 Action Data, 20,199 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 18     | 1784           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 6,239,372   | 1,919 Animation, 885 Effect, 195 Buff Effect Row, 32 Slot Entry, 127 Package, 55 U32 List, 55 U64 List, 64 Animation Event, 6 List Pair, 3 List Group, 129 Mesh Part, 885 Effect Data, 776 Key Pair, 1,742 Branch, 18,925 Action, 5 List Entry, 3 List Weight, 885 Effect Ray, 870 Effect Attachment, 18,794 Branch Row, 10,935 Action Row A, 45,362 Action Row B, 18,925 Action Data, 18,925 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 22                      |
-| 18     | 1754 to 1804   | `pc_actionchartpackagepcraw.paac`                                 | 127,578,397 | 87,907 Condition Record, 301,933 Frame Event, 597 Element Group, 559,668 Condition Set, 1,063 Attack Fields, 100,651 Attack Skill Fields, 686 Attack Arrow Fields, 20,058 Attack Arrow Skill Fields, 88 Attack Catch Fields, 42 Attack Throw Fields, 93,867 Effect Fields, 199 Effect Ground Fields, 3,165 Switch Fields, 502 Switch Chain Fields, 17 Switch Target Fields, 52,795 Data Fields, 26 Camera Motion Fields, 535 Name Fields, 43 Bubble Fields, 2,048 Value Fields, 10,416 Two Value Fields, 1,732 Name Data Fields, 1,146 Sword Trail Fields, 1,468 Mesh Fields, 356 Jump Fields, 776 Weapon Fields, 771 Weapon Mesh Fields, 27 Glitter Fields, 4,506 Camera Fields, 69 Byte Fields, 55 Two Byte Fields, 292 Lua Event Fields, 962 Decal Fields, 486 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 974 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 80,778 Element, 97,871 U16 List, 351,095 Wide List, 122,546 Attack Parameters 222, 120,709 Attack Skill Parameters 40, 20,744 Attack Arrow Parameters 216, 94,066 Effect Data, 313,266 Element Record, 80,778 Element Parameters, 444,436 Extra Condition, 94,066 Effect Ray, 96,956 Effect Attachment                                                                                                                            | 8 to 256, 28 on average |
-| 17     | 1674 to 1749   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,810       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 17     | 1674 to 1749   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,344,740   | 1,821 Animation, 876 Effect, 194 Buff Effect Row, 32 Slot Entry, 127 Package, 50 U32 List, 50 U64 List, 89 Animation Event, 4 List Pair, 2 List Group, 117 Mesh Part, 876 Effect Data, 552 Key Pair, 1,847 Branch, 19,817 Action, 3 List Entry, 2 List Weight, 876 Effect Ray, 861 Effect Attachment, 18,923 Branch Row, 4,652 Action Row A, 49,863 Action Row B, 19,817 Action Data, 19,817 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 17     | 1674 to 1749   | `pc_actionchartpackagepcraw.paac`                                 | 122,083,103 | 87,089 Condition Record, 291,716 Frame Event, 583 Element Group, 542,287 Condition Set, 1,073 Attack Fields, 96,136 Attack Skill Fields, 666 Attack Arrow Fields, 19,909 Attack Arrow Skill Fields, 73 Attack Catch Fields, 41 Attack Throw Fields, 89,709 Effect Fields, 199 Effect Ground Fields, 3,100 Switch Fields, 492 Switch Chain Fields, 18 Switch Target Fields, 52,142 Data Fields, 26 Camera Motion Fields, 518 Name Fields, 43 Bubble Fields, 1,963 Value Fields, 10,285 Two Value Fields, 1,695 Name Data Fields, 1,131 Sword Trail Fields, 1,427 Mesh Fields, 336 Jump Fields, 758 Weapon Fields, 749 Weapon Mesh Fields, 27 Glitter Fields, 4,385 Camera Fields, 68 Byte Fields, 54 Two Byte Fields, 285 Lua Event Fields, 850 Decal Fields, 484 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 975 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 74,845 Element, 97,353 U16 List, 342,570 Wide List, 117,857 Attack Parameters 222, 116,045 Attack Skill Parameters 40, 20,575 Attack Arrow Parameters 216, 89,908 Effect Data, 302,242 Element Record, 74,845 Element Parameters, 438,442 Extra Condition, 89,908 Effect Ray, 92,792 Effect Attachment                                                                                                                                                      | 8 to 256, 28 on average |
-| 16     | 1565 to 1668   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,770       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 1                       |
-| 16     | 1565 to 1668   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,218,749   | 1,814 Animation, 808 Effect, 184 Buff Effect Row, 32 Slot Entry, 117 Package, 50 U32 List, 50 U64 List, 87 Animation Event, 4 List Pair, 2 List Group, 116 Mesh Part, 808 Effect Data, 511 Key Pair, 1,771 Branch, 19,440 Action, 3 List Entry, 2 List Weight, 808 Effect Ray, 793 Effect Attachment, 18,015 Branch Row, 4,606 Action Row A, 49,220 Action Row B, 19,440 Action Data, 19,440 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 16     | 1565 to 1668   | `pc_actionchartpackagepcraw.paac`                                 | 119,246,014 | 86,344 Condition Record, 290,452 Frame Event, 535 Element Group, 531,755 Condition Set, 1,071 Attack Fields, 96,075 Attack Skill Fields, 667 Attack Arrow Fields, 19,735 Attack Arrow Skill Fields, 73 Attack Catch Fields, 41 Attack Throw Fields, 89,245 Effect Fields, 199 Effect Ground Fields, 3,033 Switch Fields, 490 Switch Chain Fields, 18 Switch Target Fields, 51,814 Data Fields, 26 Camera Motion Fields, 529 Name Fields, 43 Bubble Fields, 1,960 Value Fields, 10,259 Two Value Fields, 1,677 Name Data Fields, 1,133 Sword Trail Fields, 1,414 Mesh Fields, 324 Jump Fields, 756 Weapon Fields, 747 Weapon Mesh Fields, 27 Glitter Fields, 4,373 Camera Fields, 68 Byte Fields, 49 Two Byte Fields, 283 Lua Event Fields, 850 Decal Fields, 484 Light Fields, 1,727 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 973 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 71,439 Element, 96,532 U16 List, 339,671 Wide List, 115,810 Attack Skill Parameters 40, 20,402 Attack Arrow Parameters 216, 89,444 Effect Data, 292,976 Element Record, 71,439 Element Parameters, 435,396 Extra Condition, 89,444 Effect Ray, 92,330 Effect Attachment                                                                                                                                                                                     | 8 to 256, 28 on average |
-| 15     | 1519 to 1559   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,660       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 330                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 15     | 1519 to 1559   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,952,571   | 1,805 Animation, 684 Effect, 172 Buff Effect Row, 32 Slot Entry, 114 Package, 50 U32 List, 50 U64 List, 83 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 684 Effect Data, 481 Key Pair, 1,749 Branch, 18,951 Action, 3 List Entry, 2 List Weight, 669 Effect Attachment, 17,026 Branch Row, 4,378 Action Row A, 47,884 Action Row B, 18,951 Action Data, 18,951 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 15     | 1519 to 1559   | `pc_actionchartpackagepcraw.paac`                                 | 111,945,596 | 82,304 Condition Record, 274,199 Frame Event, 885 Element Group, 501,379 Condition Set, 1,052 Attack Fields, 88,444 Attack Skill Fields, 633 Attack Arrow Fields, 18,989 Attack Arrow Skill Fields, 64 Attack Catch Fields, 36 Attack Throw Fields, 84,934 Effect Fields, 194 Effect Ground Fields, 2,848 Switch Fields, 384 Switch Chain Fields, 18 Switch Target Fields, 50,053 Data Fields, 26 Camera Motion Fields, 442 Name Fields, 43 Bubble Fields, 1,849 Value Fields, 10,002 Two Value Fields, 1,585 Name Data Fields, 1,133 Sword Trail Fields, 1,241 Mesh Fields, 295 Jump Fields, 731 Weapon Fields, 671 Weapon Mesh Fields, 27 Glitter Fields, 4,005 Camera Fields, 61 Byte Fields, 43 Two Byte Fields, 283 Lua Event Fields, 841 Decal Fields, 483 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 922 Client Attack Fields, 2 Grenade Path Fields, 55 Battle FX Fields, 70,477 Element, 91,773 U16 List, 319,219 Wide List, 107,433 Attack Skill Parameters 40, 85,128 Effect Data, 275,567 Element Record, 70,477 Element Parameters 330, 411,399 Extra Condition, 87,537 Effect Attachment                                                                                                                                                                                                                                        | 8 to 256, 28 on average |
-| 14     | 1504 to 1509   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,550       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 323                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 14     | 1504 to 1509   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,902,136   | 1,805 Animation, 667 Effect, 171 Buff Effect Row, 32 Slot Entry, 113 Package, 50 U32 List, 50 U64 List, 65 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 667 Effect Data, 478 Key Pair, 1,760 Branch, 18,860 Action, 3 List Entry, 2 List Weight, 652 Effect Attachment, 17,483 Branch Row, 4,366 Action Row A, 47,517 Action Row B, 18,860 Action Data, 18,860 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 14     | 1504 to 1509   | `pc_actionchartpackagepcraw.paac`                                 | 107,572,462 | 80,726 Condition Record, 267,327 Frame Event, 883 Element Group, 493,833 Condition Set, 1,001 Attack Fields, 86,735 Attack Skill Fields, 633 Attack Arrow Fields, 18,219 Attack Arrow Skill Fields, 63 Attack Catch Fields, 35 Attack Throw Fields, 82,422 Effect Fields, 194 Effect Ground Fields, 2,811 Switch Fields, 385 Switch Chain Fields, 18 Switch Target Fields, 48,887 Data Fields, 26 Camera Motion Fields, 422 Name Fields, 43 Bubble Fields, 1,801 Value Fields, 9,839 Two Value Fields, 1,511 Name Data Fields, 1,135 Sword Trail Fields, 1,101 Mesh Fields, 295 Jump Fields, 693 Weapon Fields, 646 Weapon Mesh Fields, 27 Glitter Fields, 3,911 Camera Fields, 60 Byte Fields, 43 Two Byte Fields, 283 Lua Event Fields, 838 Decal Fields, 485 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 896 Client Attack Fields, 2 Grenade Path Fields, 60 Battle FX Fields, 69,523 Element, 89,980 U16 List, 314,980 Wide List, 104,954 Attack Skill Parameters 40, 82,616 Effect Data, 271,190 Element Record, 69,523 Element Parameters 323, 405,715 Extra Condition, 84,990 Effect Attachment                                                                                                                                                                                                                                         | 8 to 256, 28 on average |
-| 13     | 1474 to 1500   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,550       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 323                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 13     | 1474 to 1500   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,098,829   | 1,805 Animation, 666 Effect, 171 Buff Effect Row, 32 Slot Entry, 114 Package, 50 U32 List, 50 U64 List, 65 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 666 Effect Data, 487 Key Pair, 1,779 Branch, 19,344 Action, 3 List Entry, 2 List Weight, 651 Effect Attachment, 17,649 Branch Row, 5,117 Action Row A, 48,421 Action Row B, 19,344 Action Data, 19,344 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 13     | 1474 to 1500   | `pc_actionchartpackagepcraw.paac`                                 | 109,346,100 | 80,665 Condition Record, 268,008 Frame Event, 904 Element Group, 505,689 Condition Set, 1,017 Attack Fields, 86,799 Attack Skill Fields, 633 Attack Arrow Fields, 18,118 Attack Arrow Skill Fields, 63 Attack Catch Fields, 35 Attack Throw Fields, 83,056 Effect Fields, 194 Effect Ground Fields, 2,806 Switch Fields, 382 Switch Chain Fields, 18 Switch Target Fields, 48,994 Data Fields, 26 Camera Motion Fields, 463 Name Fields, 1,806 Value Fields, 9,833 Two Value Fields, 1,516 Name Data Fields, 1,144 Sword Trail Fields, 1,017 Mesh Fields, 295 Jump Fields, 693 Weapon Fields, 643 Weapon Mesh Fields, 27 Glitter Fields, 3,932 Camera Fields, 60 Byte Fields, 43 Two Byte Fields, 283 Lua Event Fields, 840 Decal Fields, 509 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 896 Client Attack Fields, 2 Grenade Path Fields, 60 Battle FX Fields, 72,753 Element, 90,015 U16 List, 319,170 Wide List, 104,917 Attack Skill Parameters 40, 83,250 Effect Data, 284,958 Element Record, 72,753 Element Parameters 323, 410,313 Extra Condition, 85,661 Effect Attachment                                                                                                                                                                                                                                                           | 8 to 256, 28 on average |
-| 12     | 1439 to 1466   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,550       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 323                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 12     | 1439 to 1466   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,876,493   | 1,805 Animation, 654 Effect, 165 Buff Effect Row, 32 Slot Entry, 112 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 654 Effect Data, 473 Key Pair, 1,754 Branch, 18,798 Action, 3 List Entry, 2 List Weight, 639 Effect Attachment, 17,321 Branch Row, 4,330 Action Row A, 47,437 Action Row B, 18,798 Action Data, 18,798 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 12     | 1439 to 1466   | `pc_actionchartpackagepcraw.paac`                                 | 105,147,841 | 77,089 Condition Record, 260,921 Frame Event, 855 Element Group, 479,499 Condition Set, 915 Attack Fields, 85,566 Attack Skill Fields, 633 Attack Arrow Fields, 18,091 Attack Arrow Skill Fields, 49 Attack Catch Fields, 35 Attack Throw Fields, 78,882 Effect Fields, 194 Effect Ground Fields, 2,795 Switch Fields, 384 Switch Chain Fields, 18 Switch Target Fields, 47,788 Data Fields, 26 Camera Motion Fields, 338 Name Fields, 1,797 Value Fields, 9,768 Two Value Fields, 1,515 Name Data Fields, 1,134 Sword Trail Fields, 959 Mesh Fields, 291 Jump Fields, 686 Weapon Fields, 630 Weapon Mesh Fields, 27 Glitter Fields, 3,909 Camera Fields, 60 Byte Fields, 41 Two Byte Fields, 283 Lua Event Fields, 832 Decal Fields, 517 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 893 Client Attack Fields, 2 Grenade Path Fields, 59 Battle FX Fields, 68,338 Element, 85,764 U16 List, 304,686 Wide List, 103,657 Attack Skill Parameters 40, 79,076 Effect Data, 266,143 Element Record, 68,338 Element Parameters 323, 390,150 Extra Condition, 81,224 Effect Attachment                                                                                                                                                                                                                                                               | 8 to 256, 28 on average |
-| 11     | 1433           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,350       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 303                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 11     | 1433           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,738,129   | 1,797 Animation, 650 Effect, 165 Buff Effect Row, 32 Slot Entry, 108 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 650 Effect Data, 466 Key Pair, 1,696 Branch, 18,440 Action, 3 List Entry, 2 List Weight, 635 Effect Attachment, 16,017 Branch Row, 4,243 Action Row A, 46,761 Action Row B, 18,440 Action Data, 18,440 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 11     | 1433           | `pc_actionchartpackagepcraw.paac`                                 | 99,418,073  | 74,409 Condition Record, 248,671 Frame Event, 846 Element Group, 462,139 Condition Set, 891 Attack Fields, 82,030 Attack Skill Fields, 637 Attack Arrow Fields, 17,953 Attack Arrow Skill Fields, 39 Attack Catch Fields, 38 Attack Throw Fields, 72,890 Effect Fields, 194 Effect Ground Fields, 2,784 Switch Fields, 389 Switch Chain Fields, 18 Switch Target Fields, 46,114 Data Fields, 26 Camera Motion Fields, 277 Name Fields, 1,758 Value Fields, 9,584 Two Value Fields, 1,481 Name Data Fields, 1,116 Sword Trail Fields, 858 Mesh Fields, 288 Jump Fields, 672 Weapon Fields, 612 Weapon Mesh Fields, 27 Glitter Fields, 3,796 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 803 Decal Fields, 472 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 895 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 14 Value Byte Fields, 66,893 Element, 82,874 U16 List, 291,727 Wide List, 99,983 Attack Skill Parameters 40, 73,084 Effect Data, 257,721 Element Record, 66,893 Element Parameters 303, 372,304 Extra Condition, 74,977 Effect Attachment                                                                                                                                                                                                                                          | 8 to 256, 28 on average |
-| 10     | 1421 to 1430   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,350       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 303                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 10     | 1421 to 1430   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,730,013   | 1,797 Animation, 650 Effect, 165 Buff Effect Row, 32 Slot Entry, 107 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 650 Effect Data, 461 Key Pair, 1,691 Branch, 18,402 Action, 3 List Entry, 2 List Weight, 635 Effect Attachment, 15,948 Branch Row, 4,243 Action Row A, 46,714 Action Row B, 18,402 Action Data, 18,402 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 10     | 1421 to 1430   | `pc_actionchartpackagepcraw.paac`                                 | 99,182,171  | 74,376 Condition Record, 247,864 Frame Event, 845 Element Group, 461,904 Condition Set, 890 Attack Fields, 81,780 Attack Skill Fields, 636 Attack Arrow Fields, 17,867 Attack Arrow Skill Fields, 39 Attack Catch Fields, 38 Attack Throw Fields, 72,534 Effect Fields, 194 Effect Ground Fields, 2,844 Switch Fields, 379 Switch Chain Fields, 17 Switch Target Fields, 45,997 Data Fields, 26 Camera Motion Fields, 273 Name Fields, 1,772 Value Fields, 9,563 Two Value Fields, 1,479 Name Data Fields, 1,113 Sword Trail Fields, 858 Mesh Fields, 288 Jump Fields, 672 Weapon Fields, 608 Weapon Mesh Fields, 27 Glitter Fields, 3,792 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 798 Decal Fields, 470 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 895 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 66,839 Element, 82,835 U16 List, 291,590 Wide List, 99,647 Attack Skill Parameters 40, 72,728 Effect Data, 257,640 Element Record, 66,839 Element Parameters 303, 372,290 Extra Condition, 74,591 Effect Attachment                                                                                                                                                                                                                                                                | 8 to 256, 28 on average |
-| 9      | 1386 to 1417   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,190       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 287                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 9      | 1386 to 1417   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,691,179   | 1,797 Animation, 649 Effect, 165 Buff Effect Row, 32 Slot Entry, 107 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 649 Effect Data, 460 Key Pair, 1,691 Branch, 18,242 Action, 3 List Entry, 2 List Weight, 634 Effect Attachment, 15,948 Branch Row, 4,203 Action Row A, 46,395 Action Row B, 18,242 Action Data, 18,242 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 9      | 1386 to 1417   | `pc_actionchartpackagepcraw.paac`                                 | 96,362,693  | 72,836 Condition Record, 243,791 Frame Event, 845 Element Group, 451,915 Condition Set, 851 Attack Fields, 79,794 Attack Skill Fields, 582 Attack Arrow Fields, 17,757 Attack Arrow Skill Fields, 39 Attack Catch Fields, 38 Attack Throw Fields, 71,646 Effect Fields, 194 Effect Ground Fields, 2,770 Switch Fields, 390 Switch Chain Fields, 18 Switch Target Fields, 45,594 Data Fields, 26 Camera Motion Fields, 271 Name Fields, 1,747 Value Fields, 9,173 Two Value Fields, 1,477 Name Data Fields, 1,102 Sword Trail Fields, 858 Mesh Fields, 277 Jump Fields, 672 Weapon Fields, 607 Weapon Mesh Fields, 27 Glitter Fields, 3,762 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 776 Decal Fields, 465 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 864 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 65,713 Element, 81,359 U16 List, 286,169 Wide List, 97,551 Attack Skill Parameters 40, 71,840 Effect Data, 250,956 Element Record, 65,713 Element Parameters 287, 366,086 Extra Condition, 73,578 Effect Attachment                                                                                                                                                                                                                                                                | 8 to 256, 28 on average |
-| 8      | 1286 to 1381   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,150       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 283                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 8      | 1286 to 1381   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,633,486   | 1,795 Animation, 633 Effect, 160 Buff Effect Row, 32 Slot Entry, 105 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 114 Mesh Part, 633 Effect Data, 451 Key Pair, 1,679 Branch, 18,116 Action, 3 List Entry, 2 List Weight, 618 Effect Attachment, 15,800 Branch Row, 4,203 Action Row A, 46,031 Action Row B, 18,116 Action Data, 18,116 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 8      | 1286 to 1381   | `pc_actionchartpackagepcraw.paac`                                 | 94,685,818  | 71,178 Condition Record, 240,036 Frame Event, 840 Element Group, 443,712 Condition Set, 811 Attack Fields, 78,011 Attack Skill Fields, 582 Attack Arrow Fields, 17,710 Attack Arrow Skill Fields, 33 Attack Catch Fields, 34 Attack Throw Fields, 70,780 Effect Fields, 194 Effect Ground Fields, 2,710 Switch Fields, 392 Switch Chain Fields, 18 Switch Target Fields, 45,116 Data Fields, 26 Camera Motion Fields, 265 Name Fields, 1,706 Value Fields, 8,927 Two Value Fields, 1,458 Name Data Fields, 1,094 Sword Trail Fields, 829 Mesh Fields, 267 Jump Fields, 663 Weapon Fields, 596 Weapon Mesh Fields, 27 Glitter Fields, 3,688 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 776 Decal Fields, 465 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 844 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 65,015 Element, 79,777 U16 List, 281,590 Wide List, 95,721 Attack Skill Parameters 40, 70,974 Effect Data, 245,891 Element Record, 65,015 Element Parameters 283, 359,990 Extra Condition, 72,701 Effect Attachment                                                                                                                                                                                                                                                                | 8 to 256, 28 on average |
-| 7      | 1335 to 1341   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,110       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 279                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 7      | 1335 to 1341   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,507,847   | 1,735 Animation, 621 Effect, 157 Buff Effect Row, 32 Slot Entry, 101 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 621 Effect Data, 439 Key Pair, 1,662 Branch, 17,709 Action, 3 List Entry, 2 List Weight, 606 Effect Attachment, 15,758 Branch Row, 4,203 Action Row A, 45,145 Action Row B, 17,709 Action Data, 17,709 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
-| 7      | 1335 to 1341   | `pc_actionchartpackagepcraw.paac`                                 | 90,568,546  | 68,450 Condition Record, 231,824 Frame Event, 785 Element Group, 426,715 Condition Set, 713 Attack Fields, 74,023 Attack Skill Fields, 582 Attack Arrow Fields, 17,486 Attack Arrow Skill Fields, 32 Attack Catch Fields, 33 Attack Throw Fields, 69,002 Effect Fields, 194 Effect Ground Fields, 2,624 Switch Fields, 384 Switch Chain Fields, 17 Switch Target Fields, 43,843 Data Fields, 26 Camera Motion Fields, 255 Name Fields, 1,653 Value Fields, 8,666 Two Value Fields, 1,436 Name Data Fields, 1,046 Sword Trail Fields, 801 Mesh Fields, 249 Jump Fields, 640 Weapon Fields, 577 Weapon Mesh Fields, 27 Glitter Fields, 3,521 Camera Fields, 58 Byte Fields, 39 Two Byte Fields, 277 Lua Event Fields, 776 Decal Fields, 464 Light Fields, 1,374 Cannon Predict Fields, 11 Wave Fields, 44 Model Animation Fields, 773 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 61,417 Element, 76,948 U16 List, 272,828 Wide List, 91,509 Attack Skill Parameters 40, 69,196 Effect Data, 236,086 Element Record, 61,417 Element Parameters 279, 349,773 Extra Condition, 70,876 Effect Attachment                                                                                                                                                                                                                                                                | 8 to 256, 28 on average |
-| 6      | 1187 to 1280   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,110       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 279                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 6      | 1187 to 1280   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,122,389   | 1,733 Animation, 585 Effect, 146 Buff Effect Row, 32 Slot Entry, 87 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 585 Effect Data, 377 Key Pair, 1,528 Branch, 16,776 Action, 3 List Entry, 2 List Weight, 570 Effect Attachment, 13,682 Branch Row, 4,110 Action Row A, 41,792 Action Row B, 16,776 Action Data, 16,776 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 22                      |
-| 6      | 1187 to 1280   | `pc_actionchartpackagepcraw.paac`                                 | 81,081,616  | 62,925 Condition Record, 207,556 Frame Event, 725 Element Group, 393,522 Condition Set, 627 Attack Fields, 65,084 Attack Skill Fields, 571 Attack Arrow Fields, 16,221 Attack Arrow Skill Fields, 30 Attack Catch Fields, 30 Attack Throw Fields, 59,747 Effect Fields, 193 Effect Ground Fields, 2,488 Switch Fields, 370 Switch Chain Fields, 18 Switch Target Fields, 40,968 Data Fields, 25 Camera Motion Fields, 254 Name Fields, 1,563 Value Fields, 8,225 Two Value Fields, 1,383 Name Data Fields, 1,038 Sword Trail Fields, 690 Mesh Fields, 218 Jump Fields, 613 Weapon Fields, 548 Weapon Mesh Fields, 27 Glitter Fields, 3,342 Camera Fields, 55 Byte Fields, 39 Two Byte Fields, 154 Lua Event Fields, 688 Decal Fields, 455 Light Fields, 1,128 Cannon Predict Fields, 11 Wave Fields, 44 Model Animation Fields, 579 Client Attack Fields, 2 Grenade Path Fields, 7 Battle FX Fields, 56,644 Element, 69,231 U16 List, 250,320 Wide List, 59,940 Effect Data, 219,412 Element Record, 56,644 Element Parameters 279, 318,656 Extra Condition, 61,471 Effect Attachment                                                                                                                                                                                                                                                                                                    | 8 to 256, 28 on average |
-| 5      | 1118 to 1183   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,070       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 275                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 5      | 1118 to 1183   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,798,460   | 1,727 Animation, 514 Effect, 138 Buff Effect Row, 32 Slot Entry, 83 Package, 50 U32 List, 50 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 514 Effect Data, 350 Key Pair, 1,386 Branch, 15,574 Action, 3 List Entry, 2 List Weight, 499 Effect Attachment, 12,708 Branch Row, 3,181 Action Row A, 38,583 Action Row B, 15,574 Action Data, 15,574 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 22                      |
-| 5      | 1118 to 1183   | `pc_actionchartpackagepcraw.paac`                                 | 71,066,894  | 58,125 Condition Record, 182,320 Frame Event, 680 Element Group, 342,641 Condition Set, 636 Attack Fields, 59,148 Attack Skill Fields, 566 Attack Arrow Fields, 11,711 Attack Arrow Skill Fields, 29 Attack Catch Fields, 30 Attack Throw Fields, 52,902 Effect Fields, 194 Effect Ground Fields, 1,732 Switch Fields, 318 Switch Chain Fields, 17 Switch Target Fields, 35,597 Data Fields, 23 Camera Motion Fields, 215 Name Fields, 1,435 Value Fields, 7,881 Two Value Fields, 1,109 Name Data Fields, 982 Sword Trail Fields, 667 Mesh Fields, 201 Jump Fields, 568 Weapon Fields, 501 Weapon Mesh Fields, 27 Glitter Fields, 3,011 Camera Fields, 51 Byte Fields, 51 Two Byte Fields, 139 Lua Event Fields, 590 Decal Fields, 427 Light Fields, 1,017 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 364 Client Attack Fields, 2 Grenade Path Fields, 7 Battle FX Fields, 51,903 Element, 64,352 U16 List, 213,167 Wide List, 53,096 Effect Data, 199,300 Element Record, 51,903 Element Parameters 275, 271,430 Extra Condition, 54,362 Effect Attachment                                                                                                                                                                                                                                                                                                       | 8 to 210, 28 on average |
-| 4      | 1096 to 1114   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,990       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 4      | 1096 to 1114   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,453,355   | 1,702 Animation, 499 Effect, 127 Buff Effect Row, 32 Slot Entry, 77 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 499 Effect Data, 340 Key Pair, 1,284 Branch, 14,695 Action, 3 List Entry, 2 List Weight, 484 Effect Attachment, 10,764 Branch Row, 2,835 Action Row A, 35,761 Action Row B, 14,695 Action Data, 14,695 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 22                      |
-| 4      | 1096 to 1114   | `pc_actionchartpackagepcraw.paac`                                 | 63,999,806  | 59,482 Condition Record, 170,226 Frame Event, 611 Element Group, 309,065 Condition Set, 569 Attack Fields, 53,754 Attack Skill Fields, 637 Attack Arrow Fields, 10,305 Attack Arrow Skill Fields, 26 Attack Catch Fields, 30 Attack Throw Fields, 51,053 Effect Fields, 191 Effect Ground Fields, 949 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 33,872 Data Fields, 23 Camera Motion Fields, 211 Name Fields, 1,389 Value Fields, 7,574 Two Value Fields, 971 Name Data Fields, 977 Sword Trail Fields, 649 Mesh Fields, 192 Jump Fields, 562 Weapon Fields, 487 Weapon Mesh Fields, 27 Glitter Fields, 2,949 Camera Fields, 50 Byte Fields, 41 Two Byte Fields, 136 Lua Event Fields, 592 Decal Fields, 417 Light Fields, 944 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 308 Client Attack Fields, 2 Grenade Path Fields, 44,028 Element, 65,916 U16 List, 194,664 Wide List, 51,244 Effect Data, 174,395 Element Record, 44,028 Element Parameters 267, 257,430 Extra Condition, 52,486 Effect Attachment                                                                                                                                                                                                                                                                                                                                  | 8 to 194, 29 on average |
-| 3      | 1081 to 1088   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,990       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 3      | 1081 to 1088   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,418,072   | 1,702 Animation, 499 Effect, 127 Buff Effect Row, 32 Slot Entry, 75 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 499 Effect Data, 332 Key Pair, 1,153 Branch, 15,898 Action, 3 List Entry, 2 List Weight, 484 Effect Attachment, 9,565 Branch Row, 2,902 Action Row A, 40,540 Action Row B, 15,898 Action Data, 15,898 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
-| 3      | 1081 to 1088   | `pc_actionchartpackagepcraw.paac`                                 | 64,021,228  | 60,537 Condition Record, 174,548 Frame Event, 614 Element Group, 306,596 Condition Set, 417 Attack Fields, 53,929 Attack Skill Fields, 499 Attack Arrow Fields, 10,420 Attack Arrow Skill Fields, 26 Attack Catch Fields, 29 Attack Throw Fields, 47,763 Effect Fields, 191 Effect Ground Fields, 972 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 41,555 Data Fields, 23 Camera Motion Fields, 208 Name Fields, 1,383 Value Fields, 7,509 Two Value Fields, 963 Name Data Fields, 824 Sword Trail Fields, 662 Mesh Fields, 192 Jump Fields, 560 Weapon Fields, 485 Weapon Mesh Fields, 27 Glitter Fields, 3,088 Camera Fields, 50 Byte Fields, 39 Two Byte Fields, 131 Lua Event Fields, 549 Decal Fields, 400 Light Fields, 944 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 373 Client Attack Fields, 2 Grenade Path Fields, 45,382 Element, 67,100 U16 List, 192,971 Wide List, 47,954 Effect Data, 171,709 Element Record, 45,382 Element Parameters 267, 258,379 Extra Condition, 48,062 Effect Attachment                                                                                                                                                                                                                                                                                                                                  | 8 to 194, 29 on average |
-| 2      | 979 to 1076    | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,989       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 2      | 979 to 1076    | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,319,081   | 1,702 Animation, 423 Effect, 127 Buff Effect Row, 32 Slot Entry, 73 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 423 Effect Data, 320 Key Pair, 1,146 Branch, 15,569 Action, 3 List Entry, 2 List Weight, 408 Effect Attachment, 9,133 Branch Row, 3,732 Action Row A, 39,906 Action Row B, 15,569 Action Data, 15,569 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
-| 2      | 979 to 1076    | `pc_actionchartpackagepcraw.paac`                                 | 63,643,639  | 60,292 Condition Record, 173,428 Frame Event, 612 Element Group, 304,602 Condition Set, 406 Attack Fields, 53,978 Attack Skill Fields, 499 Attack Arrow Fields, 10,400 Attack Arrow Skill Fields, 26 Attack Catch Fields, 29 Attack Throw Fields, 47,765 Effect Fields, 191 Effect Ground Fields, 972 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 40,273 Data Fields, 23 Camera Motion Fields, 207 Name Fields, 1,383 Value Fields, 7,472 Two Value Fields, 958 Name Data Fields, 824 Sword Trail Fields, 662 Mesh Fields, 194 Jump Fields, 560 Weapon Fields, 485 Weapon Mesh Fields, 27 Glitter Fields, 3,090 Camera Fields, 50 Byte Fields, 39 Two Byte Fields, 131 Lua Event Fields, 549 Decal Fields, 400 Light Fields, 944 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 554 Client Attack Fields, 2 Grenade Path Fields, 45,139 Element, 66,854 U16 List, 191,305 Wide List, 47,956 Effect Data, 171,412 Element Record, 45,139 Element Parameters 267, 256,191 Extra Condition, 48,064 Effect Attachment                                                                                                                                                                                                                                                                                                                                  | 8 to 194, 29 on average |
-| 1      | 1026 to 1036   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,989       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1                       |
-| 1      | 1026 to 1036   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,143,117   | 1,686 Animation, 419 Effect, 127 Buff Effect Row, 32 Slot Entry, 63 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 419 Effect Data, 236 Key Pair, 1,076 Branch, 14,618 Action, 3 List Entry, 2 List Weight, 404 Effect Attachment, 8,337 Branch Row, 3,752 Action Row A, 37,456 Action Row B, 14,618 Action Data, 14,618 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
-| 1      | 1026 to 1036   | `pc_actionchartpackagepcraw.paac`                                 | 58,796,344  | 57,999 Condition Record, 166,380 Frame Event, 569 Element Group, 275,806 Condition Set, 348 Attack Fields, 49,988 Attack Skill Fields, 465 Attack Arrow Fields, 9,840 Attack Arrow Skill Fields, 25 Attack Catch Fields, 29 Attack Throw Fields, 46,564 Effect Fields, 191 Effect Ground Fields, 950 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 39,830 Data Fields, 23 Camera Motion Fields, 204 Name Fields, 1,356 Value Fields, 7,272 Two Value Fields, 911 Name Data Fields, 791 Sword Trail Fields, 601 Mesh Fields, 184 Jump Fields, 535 Weapon Fields, 463 Weapon Mesh Fields, 27 Glitter Fields, 3,019 Camera Fields, 47 Byte Fields, 39 Two Byte Fields, 129 Lua Event Fields, 548 Decal Fields, 397 Light Fields, 936 Cannon Predict Fields, 9 Wave Fields, 41 Model Animation Fields, 336 Client Attack Fields, 2 Grenade Fields, 39,231 Element, 64,457 U16 List, 174,897 Wide List, 46,755 Effect Data, 150,435 Element Record, 39,231 Element Parameters 267, 238,892 Extra Condition, 46,863 Effect Attachment                                                                                                                                                                                                                                                                                                                                        | 8 to 194, 30 on average |
+| Layout | Clients        | File                                                              | Bytes       | Records                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Row bytes               |
+| ------ | -------------- | ----------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 39     | 3561 and later | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,071       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1                       |
+| 39     | 3561 and later | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,158,767   | 2,453 Animation, 1,630 Effect, 246 Buff Effect Row, 42 Slot Entry, 140 Package, 60 U32 List, 60 U64 List, 169 Animation Event, 8 List Pair, 4 List Group, 264 Mesh Part, 1,630 Effect Data, 578 Key Pair, 2,175 Branch, 23,466 Action, 15 List Entry, 14 List Weight, 1,630 Effect Ray, 1,615 Effect Attachment, 26,424 Branch Row, 5,815 Action Row A, 62,247 Action Row B, 23,466 Action Data, 23,466 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 39     | 3561 and later | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 8,129,313   | 2,504 Animation, 1,630 Effect, 246 Buff Effect Row, 42 Slot Entry, 140 Package, 61 U32 List, 61 U64 List, 130 Animation Event, 10 List Pair, 5 List Group, 272 Mesh Part, 1,630 Effect Data, 832 Key Pair, 2,052 Branch, 22,506 Action, 17 List Entry, 15 List Weight, 1,630 Effect Ray, 1,615 Effect Attachment, 26,200 Branch Row, 11,129 Action Row A, 56,295 Action Row B, 22,506 Action Data, 22,506 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
+| 39     | 3561 and later | `pc_actionchartpackagepcraw.paac`                                 | 135,515,156 | 102,529 Condition Record, 328,523 Frame Event, 3,347 Element Group, 692,500 Condition Set, 561 Attack Fields, 75,968 Attack Skill Fields, 493 Attack Arrow Fields, 19,165 Attack Arrow Skill Fields, 136 Attack Catch Fields, 57 Attack Throw Fields, 128,831 Effect Fields, 206 Effect Ground Fields, 3,309 Switch Fields, 268 Switch Chain Fields, 10 Switch Target Fields, 32,105 Data Fields, 45 Camera Motion Fields, 902 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,886 Value Fields, 12,987 Two Value Fields, 2,181 Name Data Fields, 1,106 Sword Trail Fields, 2,652 Mesh Fields, 683 Jump Fields, 1,061 Weapon Fields, 1,173 Weapon Mesh Fields, 30 Glitter Fields, 68 Sound Kill Fields, 27,519 Sound Fields, 7,333 Camera Fields, 68 Byte Fields, 65 Two Byte Fields, 330 Lua Event Fields, 1,010 Decal Fields, 595 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 113 Model Animation Fields, 1,325 Client Attack Fields, 2 Grenade Path Fields, 522 Battle FX Fields, 9 Play Animation Fields, 17 Casting Fields, 103,097 Element, 112,088 U16 List, 424,360 Wide List, 96,323 Attack Parameters, 95,133 Attack Skill Parameters, 19,658 Attack Arrow Parameters, 129,037 Effect Data, 440,013 Element Record, 86,728 Camera Rotation Item, 48,169 Guard Item, 103,119 Frame Item, 103,097 Element Parameters, 538,443 Extra Condition, 129,037 Effect Ray, 135,769 Effect Attachment | 8 to 304, 27 on average |
+| 38     | 3454 to 3537   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,071       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1                       |
+| 38     | 3454 to 3537   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 8,103,834   | 2,452 Animation, 1,604 Effect, 245 Buff Effect Row, 42 Slot Entry, 140 Package, 60 U32 List, 60 U64 List, 168 Animation Event, 8 List Pair, 4 List Group, 264 Mesh Part, 1,604 Effect Data, 578 Key Pair, 2,163 Branch, 23,399 Action, 15 List Entry, 14 List Weight, 1,604 Effect Ray, 1,589 Effect Attachment, 26,040 Branch Row, 5,737 Action Row A, 61,993 Action Row B, 23,399 Action Data, 23,399 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 38     | 3483 to 3537   | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 8,066,228   | 2,503 Animation, 1,604 Effect, 245 Buff Effect Row, 42 Slot Entry, 140 Package, 61 U32 List, 61 U64 List, 129 Animation Event, 10 List Pair, 5 List Group, 272 Mesh Part, 1,604 Effect Data, 832 Key Pair, 2,040 Branch, 22,439 Action, 17 List Entry, 15 List Weight, 1,604 Effect Ray, 1,589 Effect Attachment, 25,816 Branch Row, 11,051 Action Row A, 56,041 Action Row B, 22,439 Action Data, 22,439 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
+| 38     | 3454 to 3537   | `pc_actionchartpackagepcraw.paac`                                 | 134,919,848 | 102,055 Condition Record, 327,266 Frame Event, 3,347 Element Group, 687,554 Condition Set, 561 Attack Fields, 75,547 Attack Skill Fields, 493 Attack Arrow Fields, 19,158 Attack Arrow Skill Fields, 136 Attack Catch Fields, 57 Attack Throw Fields, 128,341 Effect Fields, 205 Effect Ground Fields, 3,242 Switch Fields, 268 Switch Chain Fields, 10 Switch Target Fields, 32,130 Data Fields, 45 Camera Motion Fields, 902 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,884 Value Fields, 12,949 Two Value Fields, 2,179 Name Data Fields, 1,106 Sword Trail Fields, 2,652 Mesh Fields, 680 Jump Fields, 1,058 Weapon Fields, 1,163 Weapon Mesh Fields, 30 Glitter Fields, 66 Sound Kill Fields, 27,358 Sound Fields, 7,311 Camera Fields, 68 Byte Fields, 65 Two Byte Fields, 330 Lua Event Fields, 1,010 Decal Fields, 595 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 108 Model Animation Fields, 1,306 Client Attack Fields, 2 Grenade Path Fields, 494 Battle FX Fields, 9 Play Animation Fields, 17 Casting Fields, 102,748 Element, 111,598 U16 List, 420,761 Wide List, 95,895 Attack Parameters, 94,705 Attack Skill Parameters, 19,651 Attack Arrow Parameters, 128,546 Effect Data, 436,193 Element Record, 86,190 Camera Rotation Item, 47,890 Guard Item, 102,770 Frame Item, 102,748 Element Parameters, 534,217 Extra Condition, 128,546 Effect Ray, 135,277 Effect Attachment | 8 to 304, 27 on average |
+| 37     | 3387 to 3444   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,071       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1                       |
+| 37     | 3387 to 3444   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,938,419   | 2,448 Animation, 1,562 Effect, 240 Buff Effect Row, 42 Slot Entry, 138 Package, 60 U32 List, 60 U64 List, 164 Animation Event, 8 List Pair, 4 List Group, 256 Mesh Part, 1,562 Effect Data, 572 Key Pair, 2,129 Branch, 23,096 Action, 15 List Entry, 14 List Weight, 1,562 Effect Ray, 1,547 Effect Attachment, 25,010 Branch Row, 5,019 Action Row A, 60,832 Action Row B, 23,096 Action Data, 23,096 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 37     | 3387 to 3444   | `pc_actionchartpackagepcraw.paac`                                 | 133,451,781 | 102,082 Condition Record, 323,877 Frame Event, 3,345 Element Group, 681,754 Condition Set, 561 Attack Fields, 75,870 Attack Skill Fields, 493 Attack Arrow Fields, 17,248 Attack Arrow Skill Fields, 132 Attack Catch Fields, 56 Attack Throw Fields, 127,448 Effect Fields, 205 Effect Ground Fields, 3,154 Switch Fields, 267 Switch Chain Fields, 10 Switch Target Fields, 31,831 Data Fields, 45 Camera Motion Fields, 895 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,830 Value Fields, 12,768 Two Value Fields, 2,173 Name Data Fields, 1,097 Sword Trail Fields, 2,607 Mesh Fields, 676 Jump Fields, 1,055 Weapon Fields, 1,111 Weapon Mesh Fields, 30 Glitter Fields, 68 Sound Kill Fields, 27,329 Sound Fields, 7,245 Camera Fields, 68 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 999 Decal Fields, 589 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 108 Model Animation Fields, 1,305 Client Attack Fields, 2 Grenade Path Fields, 447 Battle FX Fields, 9 Play Animation Fields, 16 Casting Fields, 102,534 Element, 111,590 U16 List, 417,915 Wide List, 94,304 Attack Parameters, 93,118 Attack Skill Parameters, 17,741 Attack Arrow Parameters, 127,653 Effect Data, 432,594 Element Record, 85,851 Camera Rotation Item, 47,765 Guard Item, 102,556 Frame Item, 102,534 Element Parameters, 531,036 Extra Condition, 127,653 Effect Ray, 134,355 Effect Attachment   | 8 to 304, 27 on average |
+| 36     | 3169 to 3381   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,067       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1                       |
+| 36     | 3169 to 3381   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,906,382   | 2,443 Animation, 1,548 Effect, 236 Buff Effect Row, 42 Slot Entry, 138 Package, 56 U32 List, 56 U64 List, 162 Animation Event, 8 List Pair, 4 List Group, 256 Mesh Part, 1,548 Effect Data, 572 Key Pair, 2,101 Branch, 22,992 Action, 15 List Entry, 14 List Weight, 1,548 Effect Ray, 1,533 Effect Attachment, 25,040 Branch Row, 5,019 Action Row A, 60,540 Action Row B, 22,992 Action Data, 22,992 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 36     | 3258           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,813,238   | 2,433 Animation, 1,535 Effect, 235 Buff Effect Row, 42 Slot Entry, 137 Package, 57 U32 List, 57 U64 List, 122 Animation Event, 10 List Pair, 5 List Group, 264 Mesh Part, 1,535 Effect Data, 818 Key Pair, 1,972 Branch, 21,974 Action, 17 List Entry, 15 List Weight, 1,535 Effect Ray, 1,520 Effect Attachment, 24,754 Branch Row, 10,309 Action Row A, 54,288 Action Row B, 21,974 Action Data, 21,974 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
+| 36     | 3169 to 3381   | `pc_actionchartpackagepcraw.paac`                                 | 132,163,403 | 101,363 Condition Record, 321,411 Frame Event, 3,341 Element Group, 674,550 Condition Set, 990 Attack Fields, 74,216 Attack Skill Fields, 508 Attack Arrow Fields, 16,993 Attack Arrow Skill Fields, 92 Attack Catch Fields, 52 Attack Throw Fields, 127,006 Effect Fields, 205 Effect Ground Fields, 3,135 Switch Fields, 267 Switch Chain Fields, 10 Switch Target Fields, 58,778 Data Fields, 45 Camera Motion Fields, 872 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,824 Value Fields, 12,730 Two Value Fields, 2,157 Name Data Fields, 1,095 Sword Trail Fields, 2,681 Mesh Fields, 672 Jump Fields, 1,046 Weapon Fields, 1,091 Weapon Mesh Fields, 30 Glitter Fields, 66 Sound Kill Fields, 7,205 Camera Fields, 68 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 987 Decal Fields, 590 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 110 Model Animation Fields, 1,294 Client Attack Fields, 2 Grenade Path Fields, 444 Battle FX Fields, 9 Play Animation Fields, 15 Casting Fields, 102,092 Element, 110,831 U16 List, 411,896 Wide List, 92,799 Attack Parameters, 91,209 Attack Skill Parameters, 17,501 Attack Arrow Parameters, 127,211 Effect Data, 429,619 Element Record, 85,210 Camera Rotation Item, 47,449 Guard Item, 102,114 Frame Item, 102,092 Element Parameters, 523,113 Extra Condition, 127,211 Effect Ray, 133,911 Effect Attachment                         | 8 to 304, 27 on average |
+| 35     | 3133 to 3158   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,057       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 35     | 3133 to 3158   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,799,570   | 2,373 Animation, 1,476 Effect, 235 Buff Effect Row, 42 Slot Entry, 137 Package, 56 U32 List, 56 U64 List, 154 Animation Event, 8 List Pair, 4 List Group, 255 Mesh Part, 1,476 Effect Data, 568 Key Pair, 2,098 Branch, 22,860 Action, 15 List Entry, 14 List Weight, 1,476 Effect Ray, 1,461 Effect Attachment, 24,919 Branch Row, 4,933 Action Row A, 60,085 Action Row B, 22,860 Action Data, 22,860 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 35     | 3133 to 3158   | `pc_actionchartpackagepcraw.paac`                                 | 127,943,471 | 100,463 Condition Record, 317,183 Frame Event, 3,315 Element Group, 637,921 Condition Set, 1,001 Attack Fields, 73,013 Attack Skill Fields, 505 Attack Arrow Fields, 16,879 Attack Arrow Skill Fields, 89 Attack Catch Fields, 52 Attack Throw Fields, 123,521 Effect Fields, 205 Effect Ground Fields, 4,837 Switch Fields, 435 Switch Chain Fields, 18 Switch Target Fields, 58,000 Data Fields, 45 Camera Motion Fields, 843 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,784 Value Fields, 12,561 Two Value Fields, 2,035 Name Data Fields, 1,095 Sword Trail Fields, 2,663 Mesh Fields, 666 Jump Fields, 1,044 Weapon Fields, 1,087 Weapon Mesh Fields, 30 Glitter Fields, 65 Sound Kill Fields, 7,098 Camera Fields, 66 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 969 Decal Fields, 586 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 110 Model Animation Fields, 1,291 Client Attack Fields, 2 Grenade Path Fields, 443 Battle FX Fields, 9 Play Animation Fields, 11 Casting Fields, 97,807 Element, 109,954 U16 List, 388,598 Wide List, 91,487 Attack Parameters, 89,892 Attack Skill Parameters, 17,384 Attack Arrow Parameters, 123,726 Effect Data, 395,636 Element Record, 79,816 Camera Rotation Item, 45,268 Guard Item, 97,818 Frame Item, 97,807 Element Parameters 246, 497,812 Extra Condition, 123,726 Effect Ray, 129,983 Effect Attachment                      | 8 to 304, 27 on average |
+| 34     | 2932 to 3125   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,057       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 34     | 2932 to 3125   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,762,833   | 2,371 Animation, 1,474 Effect, 234 Buff Effect Row, 42 Slot Entry, 137 Package, 56 U32 List, 56 U64 List, 152 Animation Event, 8 List Pair, 4 List Group, 254 Mesh Part, 1,474 Effect Data, 568 Key Pair, 2,086 Branch, 22,842 Action, 15 List Entry, 14 List Weight, 1,474 Effect Ray, 1,459 Effect Attachment, 24,889 Branch Row, 4,933 Action Row A, 59,839 Action Row B, 22,842 Action Data, 22,842 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 34     | 2932 to 3125   | `pc_actionchartpackagepcraw.paac`                                 | 127,336,107 | 99,864 Condition Record, 315,448 Frame Event, 3,314 Element Group, 633,939 Condition Set, 1,001 Attack Fields, 72,520 Attack Skill Fields, 505 Attack Arrow Fields, 16,879 Attack Arrow Skill Fields, 89 Attack Catch Fields, 52 Attack Throw Fields, 123,090 Effect Fields, 205 Effect Ground Fields, 4,774 Switch Fields, 442 Switch Chain Fields, 17 Switch Target Fields, 57,585 Data Fields, 45 Camera Motion Fields, 843 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,788 Value Fields, 12,492 Two Value Fields, 1,971 Name Data Fields, 1,095 Sword Trail Fields, 2,591 Mesh Fields, 663 Jump Fields, 1,022 Weapon Fields, 1,050 Weapon Mesh Fields, 30 Glitter Fields, 64 Sound Kill Fields, 7,091 Camera Fields, 66 Byte Fields, 69 Two Byte Fields, 330 Lua Event Fields, 969 Decal Fields, 585 Light Fields, 2,481 Cannon Predict Fields, 21 Wave Fields, 84 Model Animation Fields, 1,264 Client Attack Fields, 2 Grenade Path Fields, 440 Battle FX Fields, 9 Play Animation Fields, 97,430 Element, 109,398 U16 List, 385,852 Wide List, 90,994 Attack Parameters, 89,399 Attack Skill Parameters, 17,384 Attack Arrow Parameters, 123,295 Effect Data, 393,282 Element Record, 79,176 Camera Rotation Item, 44,802 Guard Item, 97,441 Frame Item, 97,430 Element Parameters 246, 494,256 Extra Condition, 123,295 Effect Ray, 129,551 Effect Attachment                                           | 8 to 304, 27 on average |
+| 33     | 2834 to 2923   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,058       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 33     | 2834 to 2923   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,585,334   | 2,370 Animation, 1,445 Effect, 232 Buff Effect Row, 42 Slot Entry, 136 Package, 56 U32 List, 56 U64 List, 140 Animation Event, 8 List Pair, 4 List Group, 254 Mesh Part, 1,445 Effect Data, 563 Key Pair, 2,080 Branch, 22,380 Action, 15 List Entry, 14 List Weight, 1,445 Effect Ray, 1,430 Effect Attachment, 24,259 Branch Row, 4,597 Action Row A, 58,576 Action Row B, 22,380 Action Data, 22,380 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 33     | 2919           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,507,495   | 2,421 Animation, 1,444 Effect, 232 Buff Effect Row, 42 Slot Entry, 136 Package, 57 U32 List, 57 U64 List, 109 Animation Event, 10 List Pair, 5 List Group, 262 Mesh Part, 1,444 Effect Data, 813 Key Pair, 1,956 Branch, 21,351 Action, 17 List Entry, 15 List Weight, 1,444 Effect Ray, 1,429 Effect Attachment, 24,078 Branch Row, 10,159 Action Row A, 52,535 Action Row B, 21,351 Action Data, 21,351 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 22                      |
+| 33     | 2834 to 2923   | `pc_actionchartpackagepcraw.paac`                                 | 124,886,403 | 96,858 Condition Record, 309,843 Frame Event, 3,311 Element Group, 609,605 Condition Set, 1,026 Attack Fields, 71,419 Attack Skill Fields, 509 Attack Arrow Fields, 16,338 Attack Arrow Skill Fields, 87 Attack Catch Fields, 50 Attack Throw Fields, 121,220 Effect Fields, 205 Effect Ground Fields, 4,748 Switch Fields, 431 Switch Chain Fields, 17 Switch Target Fields, 56,435 Data Fields, 45 Camera Motion Fields, 836 Order Fields, 17 Name Fields, 44 Bubble Fields, 2,746 Value Fields, 12,292 Two Value Fields, 1,966 Name Data Fields, 1,085 Sword Trail Fields, 2,548 Mesh Fields, 508 Jump Fields, 998 Weapon Fields, 1,024 Weapon Mesh Fields, 30 Glitter Fields, 64 Sound Kill Fields, 6,877 Camera Fields, 66 Byte Fields, 61 Two Byte Fields, 326 Lua Event Fields, 968 Decal Fields, 581 Light Fields, 2,371 Cannon Predict Fields, 20 Wave Fields, 72 Model Animation Fields, 1,238 Client Attack Fields, 2 Grenade Path Fields, 401 Battle FX Fields, 9 Play Animation Fields, 97,419 Element, 104,219 U16 List, 362,002 Wide List, 89,379 Attack Parameters 222, 87,757 Attack Skill Parameters, 16,847 Attack Arrow Parameters, 121,425 Effect Data, 379,320 Element Record, 77,720 Camera Rotation Item, 44,641 Guard Item, 97,430 Frame Item, 97,419 Element Parameters 245, 459,513 Extra Condition, 121,425 Effect Ray, 127,632 Effect Attachment                                         | 8 to 304, 27 on average |
+| 32     | 2703 to 2825   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,058       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 32     | 2703 to 2825   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,813,278   | 2,361 Animation, 1,459 Effect, 230 Buff Effect Row, 42 Slot Entry, 161 Package, 56 U32 List, 56 U64 List, 137 Animation Event, 8 List Pair, 4 List Group, 249 Mesh Part, 1,459 Effect Data, 706 Key Pair, 2,250 Branch, 23,394 Action, 15 List Entry, 14 List Weight, 1,459 Effect Ray, 1,444 Effect Attachment, 25,702 Branch Row, 4,714 Action Row A, 60,011 Action Row B, 23,394 Action Data, 23,394 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 32     | 2703 to 2825   | `pc_actionchartpackagepcraw.paac`                                 | 124,858,974 | 97,810 Condition Record, 311,544 Frame Event, 3,333 Element Group, 597,856 Condition Set, 1,064 Attack Fields, 72,436 Attack Skill Fields, 514 Attack Arrow Fields, 16,670 Attack Arrow Skill Fields, 87 Attack Catch Fields, 50 Attack Throw Fields, 120,365 Effect Fields, 205 Effect Ground Fields, 5,020 Switch Fields, 481 Switch Chain Fields, 19 Switch Target Fields, 57,339 Data Fields, 45 Camera Motion Fields, 826 Order Fields, 19 Name Fields, 44 Bubble Fields, 2,767 Value Fields, 12,338 Two Value Fields, 1,994 Name Data Fields, 1,084 Sword Trail Fields, 2,572 Mesh Fields, 507 Jump Fields, 991 Weapon Fields, 1,016 Weapon Mesh Fields, 30 Glitter Fields, 64 Sound Kill Fields, 6,991 Camera Fields, 67 Byte Fields, 64 Two Byte Fields, 328 Lua Event Fields, 968 Decal Fields, 579 Light Fields, 2,131 Cannon Predict Fields, 20 Wave Fields, 70 Model Animation Fields, 1,241 Client Attack Fields, 2 Grenade Path Fields, 362 Battle FX Fields, 9 Play Animation Fields, 97,276 Element, 105,293 U16 List, 354,484 Wide List, 90,771 Attack Parameters 222, 89,106 Attack Skill Parameters, 17,184 Attack Arrow Parameters, 120,570 Effect Data, 365,689 Element Record, 76,980 Camera Rotation Item, 44,206 Guard Item, 97,287 Frame Item, 97,276 Element Parameters 245, 451,626 Extra Condition, 120,570 Effect Ray, 126,761 Effect Attachment                                         | 8 to 304, 27 on average |
+| 31     | 2629 to 2695   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,058       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 31     | 2629 to 2695   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,881,978   | 2,353 Animation, 1,365 Effect, 229 Buff Effect Row, 42 Slot Entry, 167 Package, 55 U32 List, 55 U64 List, 132 Animation Event, 4 List Pair, 2 List Group, 242 Mesh Part, 1,365 Effect Data, 729 Key Pair, 2,200 Branch, 24,109 Action, 3 List Entry, 2 List Weight, 1,365 Effect Ray, 1,350 Effect Attachment, 24,752 Branch Row, 4,657 Action Row A, 60,268 Action Row B, 24,109 Action Data, 24,109 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 31     | 2629 to 2695   | `pc_actionchartpackagepcraw.paac`                                 | 124,497,116 | 96,156 Condition Record, 309,144 Frame Event, 3,333 Element Group, 593,760 Condition Set, 1,164 Attack Fields, 71,719 Attack Skill Fields, 501 Attack Arrow Fields, 15,940 Attack Arrow Skill Fields, 86 Attack Catch Fields, 50 Attack Throw Fields, 121,467 Effect Fields, 204 Effect Ground Fields, 4,826 Switch Fields, 473 Switch Chain Fields, 15 Switch Target Fields, 56,224 Data Fields, 46 Camera Motion Fields, 823 Order Fields, 22 Name Fields, 44 Bubble Fields, 2,736 Value Fields, 12,102 Two Value Fields, 1,942 Name Data Fields, 1,178 Sword Trail Fields, 2,396 Mesh Fields, 475 Jump Fields, 927 Weapon Fields, 908 Weapon Mesh Fields, 30 Glitter Fields, 80 Sound Kill Fields, 6,780 Camera Fields, 66 Byte Fields, 63 Two Byte Fields, 326 Lua Event Fields, 978 Decal Fields, 585 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 66 Model Animation Fields, 1,235 Client Attack Fields, 2 Grenade Path Fields, 217 Battle FX Fields, 9 Play Animation Fields, 98,538 Element, 103,874 U16 List, 350,906 Wide List, 89,410 Attack Parameters 222, 87,659 Attack Skill Parameters, 16,441 Attack Arrow Parameters 216, 121,671 Effect Data, 367,202 Element Record, 77,710 Camera Rotation Item, 44,782 Guard Item, 98,549 Frame Item, 98,538 Element Parameters 245, 446,990 Extra Condition, 121,671 Effect Ray, 127,733 Effect Attachment                                       | 8 to 304, 27 on average |
+| 30     | 2612 to 2619   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,030       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 30     | 2612 to 2619   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,823,806   | 2,350 Animation, 1,317 Effect, 223 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 128 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,317 Effect Data, 714 Key Pair, 2,187 Branch, 23,957 Action, 3 List Entry, 2 List Weight, 1,317 Effect Ray, 1,302 Effect Attachment, 24,472 Branch Row, 4,657 Action Row A, 60,221 Action Row B, 23,957 Action Data, 23,957 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 30     | 2612 to 2619   | `pc_actionchartpackagepcraw.paac`                                 | 122,408,066 | 95,797 Condition Record, 305,544 Frame Event, 3,321 Element Group, 577,935 Condition Set, 1,156 Attack Fields, 71,103 Attack Skill Fields, 501 Attack Arrow Fields, 15,865 Attack Arrow Skill Fields, 86 Attack Catch Fields, 50 Attack Throw Fields, 119,854 Effect Fields, 203 Effect Ground Fields, 4,700 Switch Fields, 464 Switch Chain Fields, 16 Switch Target Fields, 55,512 Data Fields, 46 Camera Motion Fields, 787 Order Fields, 22 Name Fields, 44 Bubble Fields, 2,679 Value Fields, 12,048 Two Value Fields, 1,919 Name Data Fields, 1,164 Sword Trail Fields, 2,343 Mesh Fields, 455 Jump Fields, 923 Weapon Fields, 907 Weapon Mesh Fields, 30 Glitter Fields, 80 Sound Kill Fields, 6,682 Camera Fields, 66 Byte Fields, 60 Two Byte Fields, 325 Lua Event Fields, 978 Decal Fields, 554 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 64 Model Animation Fields, 1,193 Client Attack Fields, 2 Grenade Path Fields, 215 Battle FX Fields, 9 Play Animation Fields, 95,901 Element, 103,400 U16 List, 343,619 Wide List, 88,711 Attack Parameters 222, 86,968 Attack Skill Parameters, 16,366 Attack Arrow Parameters 216, 120,057 Effect Data, 352,526 Element Record, 75,065 Camera Rotation Item, 43,686 Guard Item, 95,901 Frame Item, 95,901 Element Parameters 245, 438,968 Extra Condition, 120,057 Effect Ray, 126,048 Effect Attachment                                       | 8 to 250, 27 on average |
+| 29     | 2513 to 2606   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,030       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 29     | 2513 to 2606   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,822,138   | 2,350 Animation, 1,305 Effect, 223 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 128 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,305 Effect Data, 714 Key Pair, 2,184 Branch, 23,961 Action, 3 List Entry, 2 List Weight, 1,305 Effect Ray, 1,290 Effect Attachment, 24,449 Branch Row, 4,677 Action Row A, 60,226 Action Row B, 23,961 Action Data, 23,961 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 29     | 2513 to 2606   | `pc_actionchartpackagepcraw.paac`                                 | 121,918,282 | 95,802 Condition Record, 304,676 Frame Event, 3,321 Element Group, 577,780 Condition Set, 1,156 Attack Fields, 71,249 Attack Skill Fields, 501 Attack Arrow Fields, 15,869 Attack Arrow Skill Fields, 86 Attack Catch Fields, 50 Attack Throw Fields, 119,167 Effect Fields, 203 Effect Ground Fields, 4,664 Switch Fields, 464 Switch Chain Fields, 15 Switch Target Fields, 55,382 Data Fields, 46 Camera Motion Fields, 789 Order Fields, 22 Name Fields, 44 Bubble Fields, 2,672 Value Fields, 12,011 Two Value Fields, 1,920 Name Data Fields, 1,164 Sword Trail Fields, 2,343 Mesh Fields, 452 Jump Fields, 923 Weapon Fields, 909 Weapon Mesh Fields, 30 Glitter Fields, 80 Sound Kill Fields, 6,590 Camera Fields, 66 Byte Fields, 60 Two Byte Fields, 325 Lua Event Fields, 978 Decal Fields, 549 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 64 Model Animation Fields, 1,173 Client Attack Fields, 2 Grenade Path Fields, 210 Battle FX Fields, 9 Play Animation Fields, 95,928 Element, 103,357 U16 List, 343,448 Wide List, 88,861 Attack Parameters 222, 87,118 Attack Skill Parameters, 16,370 Attack Arrow Parameters 216, 119,370 Effect Data, 352,190 Element Record, 75,044 Camera Rotation Item, 43,732 Guard Item, 95,928 Frame Item, 95,928 Element Parameters 245, 438,927 Extra Condition, 119,370 Effect Ray, 125,091 Effect Attachment                                       | 8 to 266, 27 on average |
+| 28     | 2507 to 2510   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,990       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Frame Item, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 1                       |
+| 28     | 2507 to 2510   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,902,314   | 2,349 Animation, 1,283 Effect, 221 Buff Effect Row, 42 Slot Entry, 165 Package, 55 U32 List, 55 U64 List, 113 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,283 Effect Data, 713 Key Pair, 2,180 Branch, 24,042 Action, 3 List Entry, 2 List Weight, 1,283 Effect Ray, 1,268 Effect Attachment, 24,372 Branch Row, 5,078 Action Row A, 62,119 Action Row B, 24,042 Action Data, 24,042 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 28     | 2507 to 2510   | `pc_actionchartpackagepcraw.paac`                                 | 135,721,444 | 96,454 Condition Record, 344,787 Frame Event, 3,321 Element Group, 605,781 Condition Set, 1,142 Attack Fields, 108,785 Attack Skill Fields, 496 Attack Arrow Fields, 19,557 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 117,100 Effect Fields, 203 Effect Ground Fields, 4,410 Switch Fields, 470 Switch Chain Fields, 15 Switch Target Fields, 56,967 Data Fields, 50 Camera Motion Fields, 759 Order Fields, 21 Name Fields, 44 Bubble Fields, 2,635 Value Fields, 12,002 Two Value Fields, 1,903 Name Data Fields, 1,150 Sword Trail Fields, 2,339 Mesh Fields, 438 Jump Fields, 912 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 6,498 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 964 Decal Fields, 535 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,142 Client Attack Fields, 2 Grenade Path Fields, 195 Battle FX Fields, 9 Play Animation Fields, 95,986 Element, 106,635 U16 List, 369,764 Wide List, 130,067 Attack Parameters 222, 128,342 Attack Skill Parameters, 20,053 Attack Arrow Parameters 216, 117,303 Effect Data, 351,068 Element Record, 74,500 Camera Rotation Item, 95,986 Frame Item, 95,986 Element Parameters 245, 472,465 Extra Condition, 117,303 Effect Ray, 122,863 Effect Attachment                                                       | 8 to 250, 27 on average |
+| 27     | 2492 to 2503   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,840       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 245                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 27     | 2492 to 2503   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,901,586   | 2,349 Animation, 1,283 Effect, 221 Buff Effect Row, 42 Slot Entry, 165 Package, 55 U32 List, 55 U64 List, 113 Animation Event, 4 List Pair, 2 List Group, 238 Mesh Part, 1,283 Effect Data, 713 Key Pair, 2,180 Branch, 24,042 Action, 3 List Entry, 2 List Weight, 1,283 Effect Ray, 1,268 Effect Attachment, 24,372 Branch Row, 5,078 Action Row A, 62,119 Action Row B, 24,042 Action Data, 24,042 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 27     | 2492 to 2503   | `pc_actionchartpackagepcraw.paac`                                 | 134,273,391 | 96,438 Condition Record, 344,807 Frame Event, 3,321 Element Group, 605,657 Condition Set, 1,142 Attack Fields, 108,785 Attack Skill Fields, 496 Attack Arrow Fields, 19,557 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 117,095 Effect Fields, 203 Effect Ground Fields, 4,434 Switch Fields, 471 Switch Chain Fields, 15 Switch Target Fields, 56,967 Data Fields, 50 Camera Motion Fields, 759 Order Fields, 21 Name Fields, 44 Bubble Fields, 2,635 Value Fields, 12,002 Two Value Fields, 1,903 Name Data Fields, 1,150 Sword Trail Fields, 2,339 Mesh Fields, 438 Jump Fields, 912 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 6,498 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 964 Decal Fields, 535 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,142 Client Attack Fields, 2 Grenade Path Fields, 195 Battle FX Fields, 9 Play Animation Fields, 95,972 Element, 106,621 U16 List, 369,753 Wide List, 130,067 Attack Parameters 222, 128,342 Attack Skill Parameters, 20,053 Attack Arrow Parameters 216, 117,298 Effect Data, 350,953 Element Record, 74,486 Camera Rotation Item, 95,972 Element Parameters 245, 472,448 Extra Condition, 117,298 Effect Ray, 122,858 Effect Attachment                                                                          | 8 to 250, 27 on average |
+| 26     | 2407 to 2487   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,830       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 26     | 2407 to 2487   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,872,189   | 2,312 Animation, 1,281 Effect, 221 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 111 Animation Event, 4 List Pair, 2 List Group, 235 Mesh Part, 1,281 Effect Data, 713 Key Pair, 2,177 Branch, 23,994 Action, 3 List Entry, 2 List Weight, 1,281 Effect Ray, 1,266 Effect Attachment, 24,360 Branch Row, 5,078 Action Row A, 61,903 Action Row B, 23,994 Action Data, 23,994 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 26     | 2407 to 2487   | `pc_actionchartpackagepcraw.paac`                                 | 133,285,506 | 96,366 Condition Record, 343,926 Frame Event, 3,320 Element Group, 604,920 Condition Set, 1,142 Attack Fields, 108,718 Attack Skill Fields, 496 Attack Arrow Fields, 19,555 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 116,636 Effect Fields, 203 Effect Ground Fields, 4,390 Switch Fields, 465 Switch Chain Fields, 16 Switch Target Fields, 56,745 Data Fields, 50 Camera Motion Fields, 757 Order Fields, 21 Name Fields, 44 Bubble Fields, 2,623 Value Fields, 12,011 Two Value Fields, 1,900 Name Data Fields, 1,127 Sword Trail Fields, 2,325 Mesh Fields, 437 Jump Fields, 912 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 6,489 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 958 Decal Fields, 532 Light Fields, 2,251 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,142 Client Attack Fields, 2 Grenade Path Fields, 177 Battle FX Fields, 9 Play Animation Fields, 95,813 Element, 106,544 U16 List, 369,581 Wide List, 129,998 Attack Parameters 222, 128,273 Attack Skill Parameters, 20,051 Attack Arrow Parameters 216, 116,839 Effect Data, 350,408 Element Record, 95,813 Element Parameters 246, 472,243 Extra Condition, 116,839 Effect Ray, 122,363 Effect Attachment                                                                                                       | 8 to 250, 27 on average |
+| 25     | 2378 to 2401   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,830       | 2 Animation, 42 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 25     | 2378 to 2401   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,857,509   | 2,310 Animation, 1,275 Effect, 220 Buff Effect Row, 42 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 109 Animation Event, 4 List Pair, 2 List Group, 234 Mesh Part, 1,275 Effect Data, 713 Key Pair, 2,175 Branch, 23,989 Action, 3 List Entry, 2 List Weight, 1,275 Effect Ray, 1,260 Effect Attachment, 24,106 Branch Row, 5,099 Action Row A, 61,768 Action Row B, 23,989 Action Data, 23,989 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 25     | 2378 to 2401   | `pc_actionchartpackagepcraw.paac`                                 | 133,410,461 | 96,112 Condition Record, 343,645 Frame Event, 3,306 Element Group, 600,932 Condition Set, 1,144 Attack Fields, 109,698 Attack Skill Fields, 520 Attack Arrow Fields, 19,595 Attack Arrow Skill Fields, 87 Attack Catch Fields, 48 Attack Throw Fields, 117,348 Effect Fields, 203 Effect Ground Fields, 4,394 Switch Fields, 447 Switch Chain Fields, 15 Switch Target Fields, 55,781 Data Fields, 52 Camera Motion Fields, 771 Order Fields, 20 Name Fields, 44 Bubble Fields, 2,495 Value Fields, 11,917 Two Value Fields, 1,889 Name Data Fields, 1,156 Sword Trail Fields, 2,316 Mesh Fields, 434 Jump Fields, 914 Weapon Fields, 858 Weapon Mesh Fields, 26 Glitter Fields, 76 Sound Kill Fields, 5,642 Camera Fields, 65 Byte Fields, 54 Two Byte Fields, 325 Lua Event Fields, 982 Decal Fields, 531 Light Fields, 2,251 Cannon Predict Fields, 18 Wave Fields, 63 Model Animation Fields, 1,137 Client Attack Fields, 2 Grenade Path Fields, 145 Battle FX Fields, 9 Play Animation Fields, 95,096 Element, 107,278 U16 List, 371,404 Wide List, 131,044 Attack Parameters 222, 129,293 Attack Skill Parameters, 20,115 Attack Arrow Parameters 216, 117,551 Effect Data, 345,920 Element Record, 95,096 Element Parameters 246, 474,112 Extra Condition, 117,551 Effect Ray, 123,050 Effect Attachment                                                                                                       | 8 to 250, 28 on average |
+| 24     | 2372           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,820       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 246                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 24     | 2372           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,769,151   | 2,274 Animation, 1,268 Effect, 219 Buff Effect Row, 32 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 106 Animation Event, 4 List Pair, 2 List Group, 232 Mesh Part, 1,268 Effect Data, 722 Key Pair, 2,181 Branch, 23,774 Action, 3 List Entry, 2 List Weight, 1,268 Effect Ray, 1,253 Effect Attachment, 23,438 Branch Row, 5,099 Action Row A, 61,382 Action Row B, 23,774 Action Data, 23,774 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 24     | 2372           | `pc_actionchartpackagepcraw.paac`                                 | 132,139,121 | 95,230 Condition Record, 340,014 Frame Event, 3,305 Element Group, 595,162 Condition Set, 1,131 Attack Fields, 108,686 Attack Skill Fields, 520 Attack Arrow Fields, 19,312 Attack Arrow Skill Fields, 85 Attack Catch Fields, 46 Attack Throw Fields, 116,299 Effect Fields, 203 Effect Ground Fields, 4,280 Switch Fields, 438 Switch Chain Fields, 16 Switch Target Fields, 55,302 Data Fields, 53 Camera Motion Fields, 773 Order Fields, 20 Name Fields, 44 Bubble Fields, 2,473 Value Fields, 11,854 Two Value Fields, 1,903 Name Data Fields, 1,156 Sword Trail Fields, 2,245 Mesh Fields, 418 Jump Fields, 904 Weapon Fields, 846 Weapon Mesh Fields, 26 Glitter Fields, 75 Sound Kill Fields, 5,571 Camera Fields, 69 Byte Fields, 54 Two Byte Fields, 320 Lua Event Fields, 982 Decal Fields, 530 Light Fields, 1,891 Cannon Predict Fields, 23 Wave Fields, 63 Model Animation Fields, 1,122 Client Attack Fields, 2 Grenade Path Fields, 102 Battle FX Fields, 9 Play Animation Fields, 94,562 Element, 106,139 U16 List, 367,138 Wide List, 129,734 Attack Parameters 222, 127,998 Attack Skill Parameters, 19,832 Attack Arrow Parameters 216, 116,502 Effect Data, 343,917 Element Record, 94,562 Element Parameters 246, 467,717 Extra Condition, 116,502 Effect Ray, 121,844 Effect Attachment                                                                                                       | 8 to 250, 28 on average |
+| 23     | 1991 to 2358   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 23     | 1991 to 2358   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 7,616,119   | 2,274 Animation, 1,266 Effect, 219 Buff Effect Row, 32 Slot Entry, 164 Package, 55 U32 List, 55 U64 List, 106 Animation Event, 4 List Pair, 2 List Group, 232 Mesh Part, 1,266 Effect Data, 722 Key Pair, 2,181 Branch, 23,146 Action, 3 List Entry, 2 List Weight, 1,266 Effect Ray, 1,251 Effect Attachment, 23,434 Branch Row, 5,099 Action Row A, 60,120 Action Row B, 23,146 Action Data, 23,146 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 22                      |
+| 23     | 2335           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 7,331,550   | 2,316 Animation, 1,239 Effect, 219 Buff Effect Row, 32 Slot Entry, 163 Package, 56 U32 List, 56 U64 List, 79 Animation Event, 6 List Pair, 3 List Group, 237 Mesh Part, 1,239 Effect Data, 1,077 Key Pair, 2,035 Branch, 21,849 Action, 5 List Entry, 3 List Weight, 1,239 Effect Ray, 1,224 Effect Attachment, 23,594 Branch Row, 10,096 Action Row A, 51,916 Action Row B, 21,849 Action Data, 21,849 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 22                      |
+| 23     | 1991 to 2358   | `pc_actionchartpackagepcraw.paac`                                 | 131,333,188 | 94,817 Condition Record, 339,161 Frame Event, 3,305 Element Group, 593,796 Condition Set, 1,131 Attack Fields, 108,755 Attack Skill Fields, 520 Attack Arrow Fields, 19,196 Attack Arrow Skill Fields, 85 Attack Catch Fields, 46 Attack Throw Fields, 115,680 Effect Fields, 203 Effect Ground Fields, 4,301 Switch Fields, 436 Switch Chain Fields, 16 Switch Target Fields, 55,237 Data Fields, 53 Camera Motion Fields, 773 Order Fields, 20 Name Fields, 44 Bubble Fields, 2,459 Value Fields, 11,778 Two Value Fields, 1,904 Name Data Fields, 1,156 Sword Trail Fields, 2,238 Mesh Fields, 418 Jump Fields, 904 Weapon Fields, 845 Weapon Mesh Fields, 26 Glitter Fields, 75 Sound Kill Fields, 5,552 Camera Fields, 69 Byte Fields, 54 Two Byte Fields, 320 Lua Event Fields, 975 Decal Fields, 530 Light Fields, 1,891 Cannon Predict Fields, 20 Wave Fields, 63 Model Animation Fields, 1,123 Client Attack Fields, 2 Grenade Path Fields, 86 Battle FX Fields, 9 Play Animation Fields, 94,069 Element, 105,744 U16 List, 366,879 Wide List, 129,687 Attack Parameters 222, 127,951 Attack Skill Parameters, 19,716 Attack Arrow Parameters 216, 115,883 Effect Data, 342,876 Element Record, 94,069 Element Parameters, 466,081 Extra Condition, 115,883 Effect Ray, 121,191 Effect Attachment                                                                                                            | 8 to 250, 28 on average |
+| 22     | 1985           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 22     | 1985           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,891,024   | 1,946 Animation, 933 Effect, 206 Buff Effect Row, 32 Slot Entry, 155 Package, 54 U32 List, 54 U64 List, 95 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 933 Effect Data, 678 Key Pair, 2,058 Branch, 21,901 Action, 3 List Entry, 2 List Weight, 933 Effect Ray, 918 Effect Attachment, 20,928 Branch Row, 4,987 Action Row A, 56,278 Action Row B, 21,901 Action Data, 21,901 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 22     | 1985           | `pc_actionchartpackagepcraw.paac`                                 | 126,915,395 | 90,687 Condition Record, 317,655 Frame Event, 2,031 Element Group, 590,059 Condition Set, 1,222 Attack Fields, 107,284 Attack Skill Fields, 664 Attack Arrow Fields, 19,916 Attack Arrow Skill Fields, 93 Attack Catch Fields, 46 Attack Throw Fields, 99,715 Effect Fields, 202 Effect Ground Fields, 3,292 Switch Fields, 506 Switch Chain Fields, 18 Switch Target Fields, 54,111 Data Fields, 51 Camera Motion Fields, 560 Order Fields, 21 Name Fields, 43 Bubble Fields, 2,176 Value Fields, 10,960 Two Value Fields, 1,819 Name Data Fields, 1,175 Sword Trail Fields, 1,694 Mesh Fields, 393 Jump Fields, 871 Weapon Fields, 795 Weapon Mesh Fields, 27 Glitter Fields, 81 Sound Kill Fields, 4,846 Camera Fields, 70 Byte Fields, 56 Two Byte Fields, 311 Lua Event Fields, 974 Decal Fields, 507 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 54 Model Animation Fields, 1,026 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 94,298 Element, 100,637 U16 List, 369,730 Wide List, 129,179 Attack Parameters 222, 127,200 Attack Skill Parameters 40, 20,580 Attack Arrow Parameters 216, 99,917 Effect Data, 332,853 Element Record, 94,298 Element Parameters, 464,670 Extra Condition, 99,917 Effect Ray, 103,125 Effect Attachment                                                                                                            | 8 to 268, 28 on average |
+| 21     | 1937 to 1980   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 21     | 1937 to 1980   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,891,000   | 1,946 Animation, 933 Effect, 206 Buff Effect Row, 32 Slot Entry, 155 Package, 54 U32 List, 54 U64 List, 95 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 933 Effect Data, 678 Key Pair, 2,058 Branch, 21,901 Action, 3 List Entry, 2 List Weight, 933 Effect Ray, 918 Effect Attachment, 20,928 Branch Row, 4,987 Action Row A, 56,278 Action Row B, 21,901 Action Data, 21,901 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 21     | 1937 to 1980   | `pc_actionchartpackagepcraw.paac`                                 | 126,901,730 | 90,672 Condition Record, 317,582 Frame Event, 2,031 Element Group, 589,998 Condition Set, 1,222 Attack Fields, 107,274 Attack Skill Fields, 664 Attack Arrow Fields, 19,916 Attack Arrow Skill Fields, 93 Attack Catch Fields, 46 Attack Throw Fields, 99,703 Effect Fields, 202 Effect Ground Fields, 3,265 Switch Fields, 497 Switch Chain Fields, 18 Switch Target Fields, 54,186 Data Fields, 51 Camera Motion Fields, 560 Order Fields, 21 Name Fields, 43 Bubble Fields, 2,174 Value Fields, 10,960 Two Value Fields, 1,819 Name Data Fields, 1,175 Sword Trail Fields, 1,692 Mesh Fields, 392 Jump Fields, 871 Weapon Fields, 795 Weapon Mesh Fields, 27 Glitter Fields, 4,842 Camera Fields, 70 Byte Fields, 56 Two Byte Fields, 311 Lua Event Fields, 974 Decal Fields, 507 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 54 Model Animation Fields, 1,026 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 94,291 Element, 100,627 U16 List, 369,683 Wide List, 129,169 Attack Parameters 222, 127,190 Attack Skill Parameters 40, 20,580 Attack Arrow Parameters 216, 99,905 Effect Data, 332,826 Element Record, 94,291 Element Parameters, 464,603 Extra Condition, 99,905 Effect Ray, 103,113 Effect Attachment                                                                                                                                  | 8 to 268, 28 on average |
+| 20     | 1933           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,780       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 20     | 1933           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,693,806   | 1,933 Animation, 920 Effect, 205 Buff Effect Row, 32 Slot Entry, 132 Package, 54 U32 List, 54 U64 List, 92 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 920 Effect Data, 596 Key Pair, 1,944 Branch, 21,011 Action, 3 List Entry, 2 List Weight, 920 Effect Ray, 905 Effect Attachment, 19,541 Branch Row, 4,987 Action Row A, 55,020 Action Row B, 21,011 Action Data, 21,011 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 20     | 1933           | `pc_actionchartpackagepcraw.paac`                                 | 124,550,530 | 88,863 Condition Record, 312,410 Frame Event, 1,981 Element Group, 578,772 Condition Set, 1,216 Attack Fields, 105,689 Attack Skill Fields, 661 Attack Arrow Fields, 19,890 Attack Arrow Skill Fields, 92 Attack Catch Fields, 45 Attack Throw Fields, 97,647 Effect Fields, 202 Effect Ground Fields, 3,261 Switch Fields, 507 Switch Chain Fields, 17 Switch Target Fields, 53,435 Data Fields, 51 Camera Motion Fields, 554 Name Fields, 43 Bubble Fields, 2,133 Value Fields, 10,640 Two Value Fields, 1,787 Name Data Fields, 1,161 Sword Trail Fields, 1,576 Mesh Fields, 378 Jump Fields, 867 Weapon Fields, 788 Weapon Mesh Fields, 27 Glitter Fields, 4,720 Camera Fields, 70 Byte Fields, 55 Two Byte Fields, 297 Lua Event Fields, 973 Decal Fields, 502 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 1,008 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 91,679 Element, 98,853 U16 List, 363,074 Wide List, 127,548 Attack Parameters 222, 125,579 Attack Skill Parameters 40, 20,551 Attack Arrow Parameters 216, 97,849 Effect Data, 324,664 Element Record, 91,679 Element Parameters, 456,493 Extra Condition, 97,849 Effect Ray, 100,883 Effect Attachment                                                                                                                                                    | 8 to 250, 28 on average |
+| 19     | 1818 to 1927   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,820       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 19     | 1818 to 1927   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,640,619   | 1,926 Animation, 920 Effect, 205 Buff Effect Row, 32 Slot Entry, 128 Package, 54 U32 List, 54 U64 List, 92 Animation Event, 4 List Pair, 2 List Group, 122 Mesh Part, 920 Effect Data, 561 Key Pair, 1,920 Branch, 20,831 Action, 3 List Entry, 2 List Weight, 920 Effect Ray, 905 Effect Attachment, 19,226 Branch Row, 4,987 Action Row A, 54,523 Action Row B, 20,831 Action Data, 20,831 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 19     | 1818 to 1927   | `pc_actionchartpackagepcraw.paac`                                 | 124,554,281 | 88,715 Condition Record, 311,536 Frame Event, 1,873 Element Group, 577,888 Condition Set, 1,216 Attack Fields, 105,248 Attack Skill Fields, 661 Attack Arrow Fields, 19,890 Attack Arrow Skill Fields, 92 Attack Catch Fields, 45 Attack Throw Fields, 97,369 Effect Fields, 202 Effect Ground Fields, 3,232 Switch Fields, 499 Switch Chain Fields, 18 Switch Target Fields, 53,403 Data Fields, 51 Camera Motion Fields, 553 Name Fields, 43 Bubble Fields, 2,129 Value Fields, 10,607 Two Value Fields, 1,781 Name Data Fields, 1,161 Sword Trail Fields, 1,565 Mesh Fields, 372 Jump Fields, 867 Weapon Fields, 788 Weapon Mesh Fields, 27 Glitter Fields, 4,695 Camera Fields, 70 Byte Fields, 55 Two Byte Fields, 297 Lua Event Fields, 972 Decal Fields, 502 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 1,008 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 91,306 Element, 98,708 U16 List, 362,695 Wide List, 127,107 Attack Parameters 222, 125,138 Attack Skill Parameters 40, 20,551 Attack Arrow Parameters 216, 97,571 Effect Data, 324,360 Element Record, 91,306 Element Parameters, 456,028 Extra Condition, 97,571 Effect Ray, 100,584 Effect Attachment                                                                                                                                                    | 8 to 250, 28 on average |
+| 18     | 1754 to 1804   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,810       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 18     | 1754 to 1804   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,534,447   | 1,882 Animation, 900 Effect, 195 Buff Effect Row, 32 Slot Entry, 128 Package, 54 U32 List, 54 U64 List, 91 Animation Event, 4 List Pair, 2 List Group, 120 Mesh Part, 900 Effect Data, 558 Key Pair, 1,913 Branch, 20,199 Action, 3 List Entry, 2 List Weight, 900 Effect Ray, 885 Effect Attachment, 19,155 Branch Row, 5,172 Action Row A, 53,320 Action Row B, 20,199 Action Data, 20,199 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 18     | 1784           | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 6,239,372   | 1,919 Animation, 885 Effect, 195 Buff Effect Row, 32 Slot Entry, 127 Package, 55 U32 List, 55 U64 List, 64 Animation Event, 6 List Pair, 3 List Group, 129 Mesh Part, 885 Effect Data, 776 Key Pair, 1,742 Branch, 18,925 Action, 5 List Entry, 3 List Weight, 885 Effect Ray, 870 Effect Attachment, 18,794 Branch Row, 10,935 Action Row A, 45,362 Action Row B, 18,925 Action Data, 18,925 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 22                      |
+| 18     | 1754 to 1804   | `pc_actionchartpackagepcraw.paac`                                 | 127,578,397 | 87,907 Condition Record, 301,933 Frame Event, 597 Element Group, 559,668 Condition Set, 1,063 Attack Fields, 100,651 Attack Skill Fields, 686 Attack Arrow Fields, 20,058 Attack Arrow Skill Fields, 88 Attack Catch Fields, 42 Attack Throw Fields, 93,867 Effect Fields, 199 Effect Ground Fields, 3,165 Switch Fields, 502 Switch Chain Fields, 17 Switch Target Fields, 52,795 Data Fields, 26 Camera Motion Fields, 535 Name Fields, 43 Bubble Fields, 2,048 Value Fields, 10,416 Two Value Fields, 1,732 Name Data Fields, 1,146 Sword Trail Fields, 1,468 Mesh Fields, 356 Jump Fields, 776 Weapon Fields, 771 Weapon Mesh Fields, 27 Glitter Fields, 4,506 Camera Fields, 69 Byte Fields, 55 Two Byte Fields, 292 Lua Event Fields, 962 Decal Fields, 486 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 974 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 9 Play Animation Fields, 80,778 Element, 97,871 U16 List, 351,095 Wide List, 122,546 Attack Parameters 222, 120,709 Attack Skill Parameters 40, 20,744 Attack Arrow Parameters 216, 94,066 Effect Data, 313,266 Element Record, 80,778 Element Parameters, 444,436 Extra Condition, 94,066 Effect Ray, 96,956 Effect Attachment                                                                                                                                                         | 8 to 256, 28 on average |
+| 17     | 1674 to 1749   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,810       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 17     | 1674 to 1749   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,344,740   | 1,821 Animation, 876 Effect, 194 Buff Effect Row, 32 Slot Entry, 127 Package, 50 U32 List, 50 U64 List, 89 Animation Event, 4 List Pair, 2 List Group, 117 Mesh Part, 876 Effect Data, 552 Key Pair, 1,847 Branch, 19,817 Action, 3 List Entry, 2 List Weight, 876 Effect Ray, 861 Effect Attachment, 18,923 Branch Row, 4,652 Action Row A, 49,863 Action Row B, 19,817 Action Data, 19,817 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 17     | 1674 to 1749   | `pc_actionchartpackagepcraw.paac`                                 | 122,083,103 | 87,089 Condition Record, 291,716 Frame Event, 583 Element Group, 542,287 Condition Set, 1,073 Attack Fields, 96,136 Attack Skill Fields, 666 Attack Arrow Fields, 19,909 Attack Arrow Skill Fields, 73 Attack Catch Fields, 41 Attack Throw Fields, 89,709 Effect Fields, 199 Effect Ground Fields, 3,100 Switch Fields, 492 Switch Chain Fields, 18 Switch Target Fields, 52,142 Data Fields, 26 Camera Motion Fields, 518 Name Fields, 43 Bubble Fields, 1,963 Value Fields, 10,285 Two Value Fields, 1,695 Name Data Fields, 1,131 Sword Trail Fields, 1,427 Mesh Fields, 336 Jump Fields, 758 Weapon Fields, 749 Weapon Mesh Fields, 27 Glitter Fields, 4,385 Camera Fields, 68 Byte Fields, 54 Two Byte Fields, 285 Lua Event Fields, 850 Decal Fields, 484 Light Fields, 1,808 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 975 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 74,845 Element, 97,353 U16 List, 342,570 Wide List, 117,857 Attack Parameters 222, 116,045 Attack Skill Parameters 40, 20,575 Attack Arrow Parameters 216, 89,908 Effect Data, 302,242 Element Record, 74,845 Element Parameters, 438,442 Extra Condition, 89,908 Effect Ray, 92,792 Effect Attachment                                                                                                                                                                                   | 8 to 256, 28 on average |
+| 16     | 1565 to 1668   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,770       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 1                       |
+| 16     | 1565 to 1668   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,218,749   | 1,814 Animation, 808 Effect, 184 Buff Effect Row, 32 Slot Entry, 117 Package, 50 U32 List, 50 U64 List, 87 Animation Event, 4 List Pair, 2 List Group, 116 Mesh Part, 808 Effect Data, 511 Key Pair, 1,771 Branch, 19,440 Action, 3 List Entry, 2 List Weight, 808 Effect Ray, 793 Effect Attachment, 18,015 Branch Row, 4,606 Action Row A, 49,220 Action Row B, 19,440 Action Data, 19,440 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 16     | 1565 to 1668   | `pc_actionchartpackagepcraw.paac`                                 | 119,246,014 | 86,344 Condition Record, 290,452 Frame Event, 535 Element Group, 531,755 Condition Set, 1,071 Attack Fields, 96,075 Attack Skill Fields, 667 Attack Arrow Fields, 19,735 Attack Arrow Skill Fields, 73 Attack Catch Fields, 41 Attack Throw Fields, 89,245 Effect Fields, 199 Effect Ground Fields, 3,033 Switch Fields, 490 Switch Chain Fields, 18 Switch Target Fields, 51,814 Data Fields, 26 Camera Motion Fields, 529 Name Fields, 43 Bubble Fields, 1,960 Value Fields, 10,259 Two Value Fields, 1,677 Name Data Fields, 1,133 Sword Trail Fields, 1,414 Mesh Fields, 324 Jump Fields, 756 Weapon Fields, 747 Weapon Mesh Fields, 27 Glitter Fields, 4,373 Camera Fields, 68 Byte Fields, 49 Two Byte Fields, 283 Lua Event Fields, 850 Decal Fields, 484 Light Fields, 1,727 Cannon Predict Fields, 11 Wave Fields, 48 Model Animation Fields, 973 Client Attack Fields, 2 Grenade Path Fields, 85 Battle FX Fields, 71,439 Element, 96,532 U16 List, 339,671 Wide List, 115,810 Attack Skill Parameters 40, 20,402 Attack Arrow Parameters 216, 89,444 Effect Data, 292,976 Element Record, 71,439 Element Parameters, 435,396 Extra Condition, 89,444 Effect Ray, 92,330 Effect Attachment                                                                                                                                                                                                                  | 8 to 256, 28 on average |
+| 15     | 1519 to 1559   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,660       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 330                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 15     | 1519 to 1559   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,952,571   | 1,805 Animation, 684 Effect, 172 Buff Effect Row, 32 Slot Entry, 114 Package, 50 U32 List, 50 U64 List, 83 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 684 Effect Data, 481 Key Pair, 1,749 Branch, 18,951 Action, 3 List Entry, 2 List Weight, 669 Effect Attachment, 17,026 Branch Row, 4,378 Action Row A, 47,884 Action Row B, 18,951 Action Data, 18,951 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 15     | 1519 to 1559   | `pc_actionchartpackagepcraw.paac`                                 | 111,945,596 | 82,304 Condition Record, 274,199 Frame Event, 885 Element Group, 501,379 Condition Set, 1,052 Attack Fields, 88,444 Attack Skill Fields, 633 Attack Arrow Fields, 18,989 Attack Arrow Skill Fields, 64 Attack Catch Fields, 36 Attack Throw Fields, 84,934 Effect Fields, 194 Effect Ground Fields, 2,848 Switch Fields, 384 Switch Chain Fields, 18 Switch Target Fields, 50,053 Data Fields, 26 Camera Motion Fields, 442 Name Fields, 43 Bubble Fields, 1,849 Value Fields, 10,002 Two Value Fields, 1,585 Name Data Fields, 1,133 Sword Trail Fields, 1,241 Mesh Fields, 295 Jump Fields, 731 Weapon Fields, 671 Weapon Mesh Fields, 27 Glitter Fields, 4,005 Camera Fields, 61 Byte Fields, 43 Two Byte Fields, 283 Lua Event Fields, 841 Decal Fields, 483 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 922 Client Attack Fields, 2 Grenade Path Fields, 55 Battle FX Fields, 70,477 Element, 91,773 U16 List, 319,219 Wide List, 107,433 Attack Skill Parameters 40, 85,128 Effect Data, 275,567 Element Record, 70,477 Element Parameters 330, 411,399 Extra Condition, 87,537 Effect Attachment                                                                                                                                                                                                                                                                     | 8 to 256, 28 on average |
+| 14     | 1504 to 1509   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,550       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 323                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 14     | 1504 to 1509   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,902,136   | 1,805 Animation, 667 Effect, 171 Buff Effect Row, 32 Slot Entry, 113 Package, 50 U32 List, 50 U64 List, 65 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 667 Effect Data, 478 Key Pair, 1,760 Branch, 18,860 Action, 3 List Entry, 2 List Weight, 652 Effect Attachment, 17,483 Branch Row, 4,366 Action Row A, 47,517 Action Row B, 18,860 Action Data, 18,860 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 14     | 1504 to 1509   | `pc_actionchartpackagepcraw.paac`                                 | 107,572,462 | 80,726 Condition Record, 267,327 Frame Event, 883 Element Group, 493,833 Condition Set, 1,001 Attack Fields, 86,735 Attack Skill Fields, 633 Attack Arrow Fields, 18,219 Attack Arrow Skill Fields, 63 Attack Catch Fields, 35 Attack Throw Fields, 82,422 Effect Fields, 194 Effect Ground Fields, 2,811 Switch Fields, 385 Switch Chain Fields, 18 Switch Target Fields, 48,887 Data Fields, 26 Camera Motion Fields, 422 Name Fields, 43 Bubble Fields, 1,801 Value Fields, 9,839 Two Value Fields, 1,511 Name Data Fields, 1,135 Sword Trail Fields, 1,101 Mesh Fields, 295 Jump Fields, 693 Weapon Fields, 646 Weapon Mesh Fields, 27 Glitter Fields, 3,911 Camera Fields, 60 Byte Fields, 43 Two Byte Fields, 283 Lua Event Fields, 838 Decal Fields, 485 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 896 Client Attack Fields, 2 Grenade Path Fields, 60 Battle FX Fields, 69,523 Element, 89,980 U16 List, 314,980 Wide List, 104,954 Attack Skill Parameters 40, 82,616 Effect Data, 271,190 Element Record, 69,523 Element Parameters 323, 405,715 Extra Condition, 84,990 Effect Attachment                                                                                                                                                                                                                                                                      | 8 to 256, 28 on average |
+| 13     | 1474 to 1500   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,550       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 323                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 13     | 1474 to 1500   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 6,098,829   | 1,805 Animation, 666 Effect, 171 Buff Effect Row, 32 Slot Entry, 114 Package, 50 U32 List, 50 U64 List, 65 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 666 Effect Data, 487 Key Pair, 1,779 Branch, 19,344 Action, 3 List Entry, 2 List Weight, 651 Effect Attachment, 17,649 Branch Row, 5,117 Action Row A, 48,421 Action Row B, 19,344 Action Data, 19,344 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 13     | 1474 to 1500   | `pc_actionchartpackagepcraw.paac`                                 | 109,346,100 | 80,665 Condition Record, 268,008 Frame Event, 904 Element Group, 505,689 Condition Set, 1,017 Attack Fields, 86,799 Attack Skill Fields, 633 Attack Arrow Fields, 18,118 Attack Arrow Skill Fields, 63 Attack Catch Fields, 35 Attack Throw Fields, 83,056 Effect Fields, 194 Effect Ground Fields, 2,806 Switch Fields, 382 Switch Chain Fields, 18 Switch Target Fields, 48,994 Data Fields, 26 Camera Motion Fields, 463 Name Fields, 1,806 Value Fields, 9,833 Two Value Fields, 1,516 Name Data Fields, 1,144 Sword Trail Fields, 1,017 Mesh Fields, 295 Jump Fields, 693 Weapon Fields, 643 Weapon Mesh Fields, 27 Glitter Fields, 3,932 Camera Fields, 60 Byte Fields, 43 Two Byte Fields, 283 Lua Event Fields, 840 Decal Fields, 509 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 896 Client Attack Fields, 2 Grenade Path Fields, 60 Battle FX Fields, 72,753 Element, 90,015 U16 List, 319,170 Wide List, 104,917 Attack Skill Parameters 40, 83,250 Effect Data, 284,958 Element Record, 72,753 Element Parameters 323, 410,313 Extra Condition, 85,661 Effect Attachment                                                                                                                                                                                                                                                                                        | 8 to 256, 28 on average |
+| 12     | 1439 to 1466   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,550       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 323                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 12     | 1439 to 1466   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,876,493   | 1,805 Animation, 654 Effect, 165 Buff Effect Row, 32 Slot Entry, 112 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 654 Effect Data, 473 Key Pair, 1,754 Branch, 18,798 Action, 3 List Entry, 2 List Weight, 639 Effect Attachment, 17,321 Branch Row, 4,330 Action Row A, 47,437 Action Row B, 18,798 Action Data, 18,798 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 12     | 1439 to 1466   | `pc_actionchartpackagepcraw.paac`                                 | 105,147,841 | 77,089 Condition Record, 260,921 Frame Event, 855 Element Group, 479,499 Condition Set, 915 Attack Fields, 85,566 Attack Skill Fields, 633 Attack Arrow Fields, 18,091 Attack Arrow Skill Fields, 49 Attack Catch Fields, 35 Attack Throw Fields, 78,882 Effect Fields, 194 Effect Ground Fields, 2,795 Switch Fields, 384 Switch Chain Fields, 18 Switch Target Fields, 47,788 Data Fields, 26 Camera Motion Fields, 338 Name Fields, 1,797 Value Fields, 9,768 Two Value Fields, 1,515 Name Data Fields, 1,134 Sword Trail Fields, 959 Mesh Fields, 291 Jump Fields, 686 Weapon Fields, 630 Weapon Mesh Fields, 27 Glitter Fields, 3,909 Camera Fields, 60 Byte Fields, 41 Two Byte Fields, 283 Lua Event Fields, 832 Decal Fields, 517 Light Fields, 1,616 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 893 Client Attack Fields, 2 Grenade Path Fields, 59 Battle FX Fields, 68,338 Element, 85,764 U16 List, 304,686 Wide List, 103,657 Attack Skill Parameters 40, 79,076 Effect Data, 266,143 Element Record, 68,338 Element Parameters 323, 390,150 Extra Condition, 81,224 Effect Attachment                                                                                                                                                                                                                                                                                            | 8 to 256, 28 on average |
+| 11     | 1433           | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,350       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 303                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 11     | 1433           | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,738,129   | 1,797 Animation, 650 Effect, 165 Buff Effect Row, 32 Slot Entry, 108 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 650 Effect Data, 466 Key Pair, 1,696 Branch, 18,440 Action, 3 List Entry, 2 List Weight, 635 Effect Attachment, 16,017 Branch Row, 4,243 Action Row A, 46,761 Action Row B, 18,440 Action Data, 18,440 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 11     | 1433           | `pc_actionchartpackagepcraw.paac`                                 | 99,418,073  | 74,409 Condition Record, 248,671 Frame Event, 846 Element Group, 462,139 Condition Set, 891 Attack Fields, 82,030 Attack Skill Fields, 637 Attack Arrow Fields, 17,953 Attack Arrow Skill Fields, 39 Attack Catch Fields, 38 Attack Throw Fields, 72,890 Effect Fields, 194 Effect Ground Fields, 2,784 Switch Fields, 389 Switch Chain Fields, 18 Switch Target Fields, 46,114 Data Fields, 26 Camera Motion Fields, 277 Name Fields, 1,758 Value Fields, 9,584 Two Value Fields, 1,481 Name Data Fields, 1,116 Sword Trail Fields, 858 Mesh Fields, 288 Jump Fields, 672 Weapon Fields, 612 Weapon Mesh Fields, 27 Glitter Fields, 3,796 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 803 Decal Fields, 472 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 895 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 14 Value Byte Fields, 66,893 Element, 82,874 U16 List, 291,727 Wide List, 99,983 Attack Skill Parameters 40, 73,084 Effect Data, 257,721 Element Record, 66,893 Element Parameters 303, 372,304 Extra Condition, 74,977 Effect Attachment                                                                                                                                                                                                                                                                       | 8 to 256, 28 on average |
+| 10     | 1421 to 1430   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,350       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 303                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 10     | 1421 to 1430   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,730,013   | 1,797 Animation, 650 Effect, 165 Buff Effect Row, 32 Slot Entry, 107 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 650 Effect Data, 461 Key Pair, 1,691 Branch, 18,402 Action, 3 List Entry, 2 List Weight, 635 Effect Attachment, 15,948 Branch Row, 4,243 Action Row A, 46,714 Action Row B, 18,402 Action Data, 18,402 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 10     | 1421 to 1430   | `pc_actionchartpackagepcraw.paac`                                 | 99,182,171  | 74,376 Condition Record, 247,864 Frame Event, 845 Element Group, 461,904 Condition Set, 890 Attack Fields, 81,780 Attack Skill Fields, 636 Attack Arrow Fields, 17,867 Attack Arrow Skill Fields, 39 Attack Catch Fields, 38 Attack Throw Fields, 72,534 Effect Fields, 194 Effect Ground Fields, 2,844 Switch Fields, 379 Switch Chain Fields, 17 Switch Target Fields, 45,997 Data Fields, 26 Camera Motion Fields, 273 Name Fields, 1,772 Value Fields, 9,563 Two Value Fields, 1,479 Name Data Fields, 1,113 Sword Trail Fields, 858 Mesh Fields, 288 Jump Fields, 672 Weapon Fields, 608 Weapon Mesh Fields, 27 Glitter Fields, 3,792 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 798 Decal Fields, 470 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 895 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 66,839 Element, 82,835 U16 List, 291,590 Wide List, 99,647 Attack Skill Parameters 40, 72,728 Effect Data, 257,640 Element Record, 66,839 Element Parameters 303, 372,290 Extra Condition, 74,591 Effect Attachment                                                                                                                                                                                                                                                                                             | 8 to 256, 28 on average |
+| 9      | 1386 to 1417   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,190       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 287                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 9      | 1386 to 1417   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,691,179   | 1,797 Animation, 649 Effect, 165 Buff Effect Row, 32 Slot Entry, 107 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 115 Mesh Part, 649 Effect Data, 460 Key Pair, 1,691 Branch, 18,242 Action, 3 List Entry, 2 List Weight, 634 Effect Attachment, 15,948 Branch Row, 4,203 Action Row A, 46,395 Action Row B, 18,242 Action Data, 18,242 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 9      | 1386 to 1417   | `pc_actionchartpackagepcraw.paac`                                 | 96,362,693  | 72,836 Condition Record, 243,791 Frame Event, 845 Element Group, 451,915 Condition Set, 851 Attack Fields, 79,794 Attack Skill Fields, 582 Attack Arrow Fields, 17,757 Attack Arrow Skill Fields, 39 Attack Catch Fields, 38 Attack Throw Fields, 71,646 Effect Fields, 194 Effect Ground Fields, 2,770 Switch Fields, 390 Switch Chain Fields, 18 Switch Target Fields, 45,594 Data Fields, 26 Camera Motion Fields, 271 Name Fields, 1,747 Value Fields, 9,173 Two Value Fields, 1,477 Name Data Fields, 1,102 Sword Trail Fields, 858 Mesh Fields, 277 Jump Fields, 672 Weapon Fields, 607 Weapon Mesh Fields, 27 Glitter Fields, 3,762 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 776 Decal Fields, 465 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 864 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 65,713 Element, 81,359 U16 List, 286,169 Wide List, 97,551 Attack Skill Parameters 40, 71,840 Effect Data, 250,956 Element Record, 65,713 Element Parameters 287, 366,086 Extra Condition, 73,578 Effect Attachment                                                                                                                                                                                                                                                                                             | 8 to 256, 28 on average |
+| 8      | 1286 to 1381   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,150       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 283                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 8      | 1286 to 1381   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,633,486   | 1,795 Animation, 633 Effect, 160 Buff Effect Row, 32 Slot Entry, 105 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 114 Mesh Part, 633 Effect Data, 451 Key Pair, 1,679 Branch, 18,116 Action, 3 List Entry, 2 List Weight, 618 Effect Attachment, 15,800 Branch Row, 4,203 Action Row A, 46,031 Action Row B, 18,116 Action Data, 18,116 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 8      | 1286 to 1381   | `pc_actionchartpackagepcraw.paac`                                 | 94,685,818  | 71,178 Condition Record, 240,036 Frame Event, 840 Element Group, 443,712 Condition Set, 811 Attack Fields, 78,011 Attack Skill Fields, 582 Attack Arrow Fields, 17,710 Attack Arrow Skill Fields, 33 Attack Catch Fields, 34 Attack Throw Fields, 70,780 Effect Fields, 194 Effect Ground Fields, 2,710 Switch Fields, 392 Switch Chain Fields, 18 Switch Target Fields, 45,116 Data Fields, 26 Camera Motion Fields, 265 Name Fields, 1,706 Value Fields, 8,927 Two Value Fields, 1,458 Name Data Fields, 1,094 Sword Trail Fields, 829 Mesh Fields, 267 Jump Fields, 663 Weapon Fields, 596 Weapon Mesh Fields, 27 Glitter Fields, 3,688 Camera Fields, 59 Byte Fields, 41 Two Byte Fields, 277 Lua Event Fields, 776 Decal Fields, 465 Light Fields, 1,394 Cannon Predict Fields, 11 Wave Fields, 45 Model Animation Fields, 844 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 65,015 Element, 79,777 U16 List, 281,590 Wide List, 95,721 Attack Skill Parameters 40, 70,974 Effect Data, 245,891 Element Record, 65,015 Element Parameters 283, 359,990 Extra Condition, 72,701 Effect Attachment                                                                                                                                                                                                                                                                                             | 8 to 256, 28 on average |
+| 7      | 1335 to 1341   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,110       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 279                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 7      | 1335 to 1341   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,507,847   | 1,735 Animation, 621 Effect, 157 Buff Effect Row, 32 Slot Entry, 101 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 621 Effect Data, 439 Key Pair, 1,662 Branch, 17,709 Action, 3 List Entry, 2 List Weight, 606 Effect Attachment, 15,758 Branch Row, 4,203 Action Row A, 45,145 Action Row B, 17,709 Action Data, 17,709 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 22                      |
+| 7      | 1335 to 1341   | `pc_actionchartpackagepcraw.paac`                                 | 90,568,546  | 68,450 Condition Record, 231,824 Frame Event, 785 Element Group, 426,715 Condition Set, 713 Attack Fields, 74,023 Attack Skill Fields, 582 Attack Arrow Fields, 17,486 Attack Arrow Skill Fields, 32 Attack Catch Fields, 33 Attack Throw Fields, 69,002 Effect Fields, 194 Effect Ground Fields, 2,624 Switch Fields, 384 Switch Chain Fields, 17 Switch Target Fields, 43,843 Data Fields, 26 Camera Motion Fields, 255 Name Fields, 1,653 Value Fields, 8,666 Two Value Fields, 1,436 Name Data Fields, 1,046 Sword Trail Fields, 801 Mesh Fields, 249 Jump Fields, 640 Weapon Fields, 577 Weapon Mesh Fields, 27 Glitter Fields, 3,521 Camera Fields, 58 Byte Fields, 39 Two Byte Fields, 277 Lua Event Fields, 776 Decal Fields, 464 Light Fields, 1,374 Cannon Predict Fields, 11 Wave Fields, 44 Model Animation Fields, 773 Client Attack Fields, 2 Grenade Path Fields, 54 Battle FX Fields, 61,417 Element, 76,948 U16 List, 272,828 Wide List, 91,509 Attack Skill Parameters 40, 69,196 Effect Data, 236,086 Element Record, 61,417 Element Parameters 279, 349,773 Extra Condition, 70,876 Effect Attachment                                                                                                                                                                                                                                                                                             | 8 to 256, 28 on average |
+| 6      | 1187 to 1280   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,110       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 279                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 6      | 1187 to 1280   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,122,389   | 1,733 Animation, 585 Effect, 146 Buff Effect Row, 32 Slot Entry, 87 Package, 50 U32 List, 50 U64 List, 36 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 585 Effect Data, 377 Key Pair, 1,528 Branch, 16,776 Action, 3 List Entry, 2 List Weight, 570 Effect Attachment, 13,682 Branch Row, 4,110 Action Row A, 41,792 Action Row B, 16,776 Action Data, 16,776 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
+| 6      | 1187 to 1280   | `pc_actionchartpackagepcraw.paac`                                 | 81,081,616  | 62,925 Condition Record, 207,556 Frame Event, 725 Element Group, 393,522 Condition Set, 627 Attack Fields, 65,084 Attack Skill Fields, 571 Attack Arrow Fields, 16,221 Attack Arrow Skill Fields, 30 Attack Catch Fields, 30 Attack Throw Fields, 59,747 Effect Fields, 193 Effect Ground Fields, 2,488 Switch Fields, 370 Switch Chain Fields, 18 Switch Target Fields, 40,968 Data Fields, 25 Camera Motion Fields, 254 Name Fields, 1,563 Value Fields, 8,225 Two Value Fields, 1,383 Name Data Fields, 1,038 Sword Trail Fields, 690 Mesh Fields, 218 Jump Fields, 613 Weapon Fields, 548 Weapon Mesh Fields, 27 Glitter Fields, 3,342 Camera Fields, 55 Byte Fields, 39 Two Byte Fields, 154 Lua Event Fields, 688 Decal Fields, 455 Light Fields, 1,128 Cannon Predict Fields, 11 Wave Fields, 44 Model Animation Fields, 579 Client Attack Fields, 2 Grenade Path Fields, 7 Battle FX Fields, 56,644 Element, 69,231 U16 List, 250,320 Wide List, 59,940 Effect Data, 219,412 Element Record, 56,644 Element Parameters 279, 318,656 Extra Condition, 61,471 Effect Attachment                                                                                                                                                                                                                                                                                                                                 | 8 to 256, 28 on average |
+| 5      | 1118 to 1183   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 6,070       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 275                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 5      | 1118 to 1183   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,798,460   | 1,727 Animation, 514 Effect, 138 Buff Effect Row, 32 Slot Entry, 83 Package, 50 U32 List, 50 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 514 Effect Data, 350 Key Pair, 1,386 Branch, 15,574 Action, 3 List Entry, 2 List Weight, 499 Effect Attachment, 12,708 Branch Row, 3,181 Action Row A, 38,583 Action Row B, 15,574 Action Data, 15,574 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
+| 5      | 1118 to 1183   | `pc_actionchartpackagepcraw.paac`                                 | 71,066,894  | 58,125 Condition Record, 182,320 Frame Event, 680 Element Group, 342,641 Condition Set, 636 Attack Fields, 59,148 Attack Skill Fields, 566 Attack Arrow Fields, 11,711 Attack Arrow Skill Fields, 29 Attack Catch Fields, 30 Attack Throw Fields, 52,902 Effect Fields, 194 Effect Ground Fields, 1,732 Switch Fields, 318 Switch Chain Fields, 17 Switch Target Fields, 35,597 Data Fields, 23 Camera Motion Fields, 215 Name Fields, 1,435 Value Fields, 7,881 Two Value Fields, 1,109 Name Data Fields, 982 Sword Trail Fields, 667 Mesh Fields, 201 Jump Fields, 568 Weapon Fields, 501 Weapon Mesh Fields, 27 Glitter Fields, 3,011 Camera Fields, 51 Byte Fields, 51 Two Byte Fields, 139 Lua Event Fields, 590 Decal Fields, 427 Light Fields, 1,017 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 364 Client Attack Fields, 2 Grenade Path Fields, 7 Battle FX Fields, 51,903 Element, 64,352 U16 List, 213,167 Wide List, 53,096 Effect Data, 199,300 Element Record, 51,903 Element Parameters 275, 271,430 Extra Condition, 54,362 Effect Attachment                                                                                                                                                                                                                                                                                                                                    | 8 to 210, 28 on average |
+| 4      | 1096 to 1114   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,990       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 4      | 1096 to 1114   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,453,355   | 1,702 Animation, 499 Effect, 127 Buff Effect Row, 32 Slot Entry, 77 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 499 Effect Data, 340 Key Pair, 1,284 Branch, 14,695 Action, 3 List Entry, 2 List Weight, 484 Effect Attachment, 10,764 Branch Row, 2,835 Action Row A, 35,761 Action Row B, 14,695 Action Data, 14,695 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 22                      |
+| 4      | 1096 to 1114   | `pc_actionchartpackagepcraw.paac`                                 | 63,999,806  | 59,482 Condition Record, 170,226 Frame Event, 611 Element Group, 309,065 Condition Set, 569 Attack Fields, 53,754 Attack Skill Fields, 637 Attack Arrow Fields, 10,305 Attack Arrow Skill Fields, 26 Attack Catch Fields, 30 Attack Throw Fields, 51,053 Effect Fields, 191 Effect Ground Fields, 949 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 33,872 Data Fields, 23 Camera Motion Fields, 211 Name Fields, 1,389 Value Fields, 7,574 Two Value Fields, 971 Name Data Fields, 977 Sword Trail Fields, 649 Mesh Fields, 192 Jump Fields, 562 Weapon Fields, 487 Weapon Mesh Fields, 27 Glitter Fields, 2,949 Camera Fields, 50 Byte Fields, 41 Two Byte Fields, 136 Lua Event Fields, 592 Decal Fields, 417 Light Fields, 944 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 308 Client Attack Fields, 2 Grenade Path Fields, 44,028 Element, 65,916 U16 List, 194,664 Wide List, 51,244 Effect Data, 174,395 Element Record, 44,028 Element Parameters 267, 257,430 Extra Condition, 52,486 Effect Attachment                                                                                                                                                                                                                                                                                                                                                               | 8 to 194, 29 on average |
+| 3      | 1081 to 1088   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,990       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 3      | 1081 to 1088   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,418,072   | 1,702 Animation, 499 Effect, 127 Buff Effect Row, 32 Slot Entry, 75 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 499 Effect Data, 332 Key Pair, 1,153 Branch, 15,898 Action, 3 List Entry, 2 List Weight, 484 Effect Attachment, 9,565 Branch Row, 2,902 Action Row A, 40,540 Action Row B, 15,898 Action Data, 15,898 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 22                      |
+| 3      | 1081 to 1088   | `pc_actionchartpackagepcraw.paac`                                 | 64,021,228  | 60,537 Condition Record, 174,548 Frame Event, 614 Element Group, 306,596 Condition Set, 417 Attack Fields, 53,929 Attack Skill Fields, 499 Attack Arrow Fields, 10,420 Attack Arrow Skill Fields, 26 Attack Catch Fields, 29 Attack Throw Fields, 47,763 Effect Fields, 191 Effect Ground Fields, 972 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 41,555 Data Fields, 23 Camera Motion Fields, 208 Name Fields, 1,383 Value Fields, 7,509 Two Value Fields, 963 Name Data Fields, 824 Sword Trail Fields, 662 Mesh Fields, 192 Jump Fields, 560 Weapon Fields, 485 Weapon Mesh Fields, 27 Glitter Fields, 3,088 Camera Fields, 50 Byte Fields, 39 Two Byte Fields, 131 Lua Event Fields, 549 Decal Fields, 400 Light Fields, 944 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 373 Client Attack Fields, 2 Grenade Path Fields, 45,382 Element, 67,100 U16 List, 192,971 Wide List, 47,954 Effect Data, 171,709 Element Record, 45,382 Element Parameters 267, 258,379 Extra Condition, 48,062 Effect Attachment                                                                                                                                                                                                                                                                                                                                                               | 8 to 194, 29 on average |
+| 2      | 979 to 1076    | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,989       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 2      | 979 to 1076    | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,319,081   | 1,702 Animation, 423 Effect, 127 Buff Effect Row, 32 Slot Entry, 73 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 423 Effect Data, 320 Key Pair, 1,146 Branch, 15,569 Action, 3 List Entry, 2 List Weight, 408 Effect Attachment, 9,133 Branch Row, 3,732 Action Row A, 39,906 Action Row B, 15,569 Action Data, 15,569 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 22                      |
+| 2      | 979 to 1076    | `pc_actionchartpackagepcraw.paac`                                 | 63,643,639  | 60,292 Condition Record, 173,428 Frame Event, 612 Element Group, 304,602 Condition Set, 406 Attack Fields, 53,978 Attack Skill Fields, 499 Attack Arrow Fields, 10,400 Attack Arrow Skill Fields, 26 Attack Catch Fields, 29 Attack Throw Fields, 47,765 Effect Fields, 191 Effect Ground Fields, 972 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 40,273 Data Fields, 23 Camera Motion Fields, 207 Name Fields, 1,383 Value Fields, 7,472 Two Value Fields, 958 Name Data Fields, 824 Sword Trail Fields, 662 Mesh Fields, 194 Jump Fields, 560 Weapon Fields, 485 Weapon Mesh Fields, 27 Glitter Fields, 3,090 Camera Fields, 50 Byte Fields, 39 Two Byte Fields, 131 Lua Event Fields, 549 Decal Fields, 400 Light Fields, 944 Cannon Predict Fields, 9 Wave Fields, 44 Model Animation Fields, 554 Client Attack Fields, 2 Grenade Path Fields, 45,139 Element, 66,854 U16 List, 191,305 Wide List, 47,956 Effect Data, 171,412 Element Record, 45,139 Element Parameters 267, 256,191 Extra Condition, 48,064 Effect Attachment                                                                                                                                                                                                                                                                                                                                                               | 8 to 194, 29 on average |
+| 1      | 1026 to 1036   | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 5,989       | 2 Animation, 32 Slot Entry, 3 Condition Record, 2 Mesh Part, 3 Condition Set, 10 Action, 10 Action With Element, 3 U16 List, 10 Action Row B, 10 Action Data, 10 Element Link, 10 Element, 10 Element Parameters 267                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 1                       |
+| 1      | 1026 to 1036   | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 5,143,117   | 1,686 Animation, 419 Effect, 127 Buff Effect Row, 32 Slot Entry, 63 Package, 46 U32 List, 46 U64 List, 35 Animation Event, 4 List Pair, 2 List Group, 102 Mesh Part, 419 Effect Data, 236 Key Pair, 1,076 Branch, 14,618 Action, 3 List Entry, 2 List Weight, 404 Effect Attachment, 8,337 Branch Row, 3,752 Action Row A, 37,456 Action Row B, 14,618 Action Data, 14,618 Element Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 22                      |
+| 1      | 1026 to 1036   | `pc_actionchartpackagepcraw.paac`                                 | 58,796,344  | 57,999 Condition Record, 166,380 Frame Event, 569 Element Group, 275,806 Condition Set, 348 Attack Fields, 49,988 Attack Skill Fields, 465 Attack Arrow Fields, 9,840 Attack Arrow Skill Fields, 25 Attack Catch Fields, 29 Attack Throw Fields, 46,564 Effect Fields, 191 Effect Ground Fields, 950 Switch Fields, 162 Switch Chain Fields, 9 Switch Target Fields, 39,830 Data Fields, 23 Camera Motion Fields, 204 Name Fields, 1,356 Value Fields, 7,272 Two Value Fields, 911 Name Data Fields, 791 Sword Trail Fields, 601 Mesh Fields, 184 Jump Fields, 535 Weapon Fields, 463 Weapon Mesh Fields, 27 Glitter Fields, 3,019 Camera Fields, 47 Byte Fields, 39 Two Byte Fields, 129 Lua Event Fields, 548 Decal Fields, 397 Light Fields, 936 Cannon Predict Fields, 9 Wave Fields, 41 Model Animation Fields, 336 Client Attack Fields, 2 Grenade Fields, 39,231 Element, 64,457 U16 List, 174,897 Wide List, 46,755 Effect Data, 150,435 Element Record, 39,231 Element Parameters 267, 238,892 Extra Condition, 46,863 Effect Attachment                                                                                                                                                                                                                                                                                                                                                                     | 8 to 194, 30 on average |
 
 | Layout | File                                                              | Known                | Unknown              |
 | ------ | ----------------------------------------------------------------- | -------------------- | -------------------- |
-| 39     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,128 B (51.5%)      |
+| 39     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.1%)      | 1,818 B (29.9%)      |
 | 39     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,459,567 B (54.7%)  | 3,699,200 B (45.3%)  |
 | 39     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,331,415 B (53.3%)  | 3,797,898 B (46.7%)  |
-| 39     | `pc_actionchartpackagepcraw.paac`                                 | 69,595,641 B (51.4%) | 65,919,515 B (48.6%) |
-| 38     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,128 B (51.5%)      |
+| 39     | `pc_actionchartpackagepcraw.paac`                                 | 83,188,076 B (61.4%) | 52,327,080 B (38.6%) |
+| 38     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.1%)      | 1,818 B (29.9%)      |
 | 38     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,440,560 B (54.8%)  | 3,663,274 B (45.2%)  |
 | 38     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,312,392 B (53.5%)  | 3,753,836 B (46.5%)  |
-| 38     | `pc_actionchartpackagepcraw.paac`                                 | 69,279,894 B (51.3%) | 65,639,954 B (48.7%) |
-| 37     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,128 B (51.5%)      |
+| 38     | `pc_actionchartpackagepcraw.paac`                                 | 82,826,072 B (61.4%) | 52,093,776 B (38.6%) |
+| 37     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.1%)      | 1,818 B (29.9%)      |
 | 37     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,369,931 B (55.0%)  | 3,568,488 B (45.0%)  |
-| 37     | `pc_actionchartpackagepcraw.paac`                                 | 68,727,761 B (51.5%) | 64,724,020 B (48.5%) |
-| 36     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.5%)      | 3,124 B (51.5%)      |
+| 37     | `pc_actionchartpackagepcraw.paac`                                 | 82,245,566 B (61.6%) | 51,206,215 B (38.4%) |
+| 36     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.1%)      | 1,814 B (29.9%)      |
 | 36     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,349,588 B (55.0%)  | 3,556,794 B (45.0%)  |
 | 36     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,199,088 B (53.7%)  | 3,614,150 B (46.3%)  |
-| 36     | `pc_actionchartpackagepcraw.paac`                                 | 68,153,035 B (51.6%) | 64,010,368 B (48.4%) |
-| 35     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,114 B (51.4%)      |
+| 36     | `pc_actionchartpackagepcraw.paac`                                 | 81,612,297 B (61.8%) | 50,551,106 B (38.2%) |
+| 35     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.2%)      | 1,804 B (29.8%)      |
 | 35     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,294,466 B (55.1%)  | 3,505,104 B (44.9%)  |
-| 35     | `pc_actionchartpackagepcraw.paac`                                 | 66,190,264 B (51.7%) | 61,753,207 B (48.3%) |
-| 34     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,114 B (51.4%)      |
+| 35     | `pc_actionchartpackagepcraw.paac`                                 | 79,082,797 B (61.8%) | 48,860,674 B (38.2%) |
+| 34     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.2%)      | 1,804 B (29.8%)      |
 | 34     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,279,793 B (55.1%)  | 3,483,040 B (44.9%)  |
-| 34     | `pc_actionchartpackagepcraw.paac`                                 | 65,873,044 B (51.7%) | 61,463,063 B (48.3%) |
-| 33     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,115 B (51.4%)      |
+| 34     | `pc_actionchartpackagepcraw.paac`                                 | 78,715,550 B (61.8%) | 48,620,557 B (38.2%) |
+| 33     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.2%)      | 1,805 B (29.8%)      |
 | 33     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,168,920 B (55.0%)  | 3,416,414 B (45.0%)  |
 | 33     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,028,048 B (53.7%)  | 3,479,447 B (46.3%)  |
-| 33     | `pc_actionchartpackagepcraw.paac`                                 | 64,618,820 B (51.7%) | 60,267,583 B (48.3%) |
-| 32     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,115 B (51.4%)      |
+| 33     | `pc_actionchartpackagepcraw.paac`                                 | 77,458,429 B (62.0%) | 47,427,974 B (38.0%) |
+| 32     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.2%)      | 1,805 B (29.8%)      |
 | 32     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,304,101 B (55.1%)  | 3,509,177 B (44.9%)  |
-| 32     | `pc_actionchartpackagepcraw.paac`                                 | 64,506,759 B (51.7%) | 60,352,215 B (48.3%) |
-| 31     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,943 B (48.6%)      | 3,115 B (51.4%)      |
+| 32     | `pc_actionchartpackagepcraw.paac`                                 | 77,326,895 B (61.9%) | 47,532,079 B (38.1%) |
+| 31     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,253 B (70.2%)      | 1,805 B (29.8%)      |
 | 31     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,396,244 B (55.8%)  | 3,485,734 B (44.2%)  |
-| 31     | `pc_actionchartpackagepcraw.paac`                                 | 64,424,125 B (51.7%) | 60,072,991 B (48.3%) |
-| 30     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,931 B (48.6%)      | 3,099 B (51.4%)      |
+| 31     | `pc_actionchartpackagepcraw.paac`                                 | 77,410,313 B (62.2%) | 47,086,803 B (37.8%) |
+| 30     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,241 B (70.3%)      | 1,789 B (29.7%)      |
 | 30     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,364,141 B (55.8%)  | 3,459,665 B (44.2%)  |
-| 30     | `pc_actionchartpackagepcraw.paac`                                 | 63,447,732 B (51.8%) | 58,960,334 B (48.2%) |
-| 29     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,931 B (48.6%)      | 3,099 B (51.4%)      |
+| 30     | `pc_actionchartpackagepcraw.paac`                                 | 76,085,828 B (62.2%) | 46,322,238 B (37.8%) |
+| 29     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,241 B (70.3%)      | 1,789 B (29.7%)      |
 | 29     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,363,399 B (55.8%)  | 3,458,739 B (44.2%)  |
-| 29     | `pc_actionchartpackagepcraw.paac`                                 | 62,942,653 B (51.6%) | 58,975,629 B (48.4%) |
-| 28     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,891 B (48.3%)      | 3,099 B (51.7%)      |
+| 29     | `pc_actionchartpackagepcraw.paac`                                 | 75,584,265 B (62.0%) | 46,334,017 B (38.0%) |
+| 28     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,201 B (70.1%)      | 1,789 B (29.9%)      |
 | 28     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,386,161 B (55.5%)  | 3,516,153 B (44.5%)  |
-| 28     | `pc_actionchartpackagepcraw.paac`                                 | 67,849,262 B (50.0%) | 67,872,182 B (50.0%) |
-| 27     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,751 B (47.1%)      | 3,089 B (52.9%)      |
+| 28     | `pc_actionchartpackagepcraw.paac`                                 | 80,497,928 B (59.3%) | 55,223,516 B (40.7%) |
+| 27     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,061 B (69.5%)      | 1,779 B (30.5%)      |
 | 27     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,385,673 B (55.5%)  | 3,515,913 B (44.5%)  |
-| 27     | `pc_actionchartpackagepcraw.paac`                                 | 66,502,573 B (49.5%) | 67,770,818 B (50.5%) |
-| 26     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,731 B (46.8%)      | 3,099 B (53.2%)      |
+| 27     | `pc_actionchartpackagepcraw.paac`                                 | 79,149,391 B (58.9%) | 55,124,000 B (41.1%) |
+| 26     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,051 B (69.5%)      | 1,779 B (30.5%)      |
 | 26     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,374,661 B (55.6%)  | 3,497,528 B (44.4%)  |
-| 26     | `pc_actionchartpackagepcraw.paac`                                 | 65,577,801 B (49.2%) | 67,707,705 B (50.8%) |
-| 25     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,731 B (46.8%)      | 3,099 B (53.2%)      |
+| 26     | `pc_actionchartpackagepcraw.paac`                                 | 78,225,117 B (58.7%) | 55,060,389 B (41.3%) |
+| 25     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,051 B (69.5%)      | 1,779 B (30.5%)      |
 | 25     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,378,112 B (55.7%)  | 3,479,397 B (44.3%)  |
-| 25     | `pc_actionchartpackagepcraw.paac`                                 | 65,772,513 B (49.3%) | 67,637,948 B (50.7%) |
-| 24     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (46.8%)      | 3,099 B (53.2%)      |
+| 25     | `pc_actionchartpackagepcraw.paac`                                 | 78,325,185 B (58.7%) | 55,085,276 B (41.3%) |
+| 24     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,041 B (69.4%)      | 1,779 B (30.6%)      |
 | 24     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,334,451 B (55.8%)  | 3,434,700 B (44.2%)  |
-| 24     | `pc_actionchartpackagepcraw.paac`                                 | 65,113,789 B (49.3%) | 67,025,332 B (50.7%) |
-| 23     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
+| 24     | `pc_actionchartpackagepcraw.paac`                                 | 77,595,973 B (58.7%) | 54,543,148 B (41.3%) |
+| 23     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,001 B (69.2%)      | 1,779 B (30.8%)      |
 | 23     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 4,234,679 B (55.6%)  | 3,381,440 B (44.4%)  |
 | 23     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 4,024,918 B (54.9%)  | 3,306,632 B (45.1%)  |
-| 23     | `pc_actionchartpackagepcraw.paac`                                 | 64,886,330 B (49.4%) | 66,446,858 B (50.6%) |
-| 22     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
+| 23     | `pc_actionchartpackagepcraw.paac`                                 | 76,927,162 B (58.6%) | 54,406,026 B (41.4%) |
+| 22     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,001 B (69.2%)      | 1,779 B (30.8%)      |
 | 22     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,866,444 B (56.1%)  | 3,024,580 B (43.9%)  |
-| 22     | `pc_actionchartpackagepcraw.paac`                                 | 60,810,169 B (47.9%) | 66,105,226 B (52.1%) |
-| 21     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
+| 22     | `pc_actionchartpackagepcraw.paac`                                 | 72,880,313 B (57.4%) | 54,035,082 B (42.6%) |
+| 21     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,001 B (69.2%)      | 1,779 B (30.8%)      |
 | 21     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,866,428 B (56.1%)  | 3,024,572 B (43.9%)  |
-| 21     | `pc_actionchartpackagepcraw.paac`                                 | 60,803,032 B (47.9%) | 66,098,698 B (52.1%) |
-| 20     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (47.1%)      | 3,059 B (52.9%)      |
+| 21     | `pc_actionchartpackagepcraw.paac`                                 | 72,872,280 B (57.4%) | 54,029,450 B (42.6%) |
+| 20     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,001 B (69.2%)      | 1,779 B (30.8%)      |
 | 20     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,742,821 B (55.9%)  | 2,950,985 B (44.1%)  |
-| 20     | `pc_actionchartpackagepcraw.paac`                                 | 59,660,940 B (47.9%) | 64,889,590 B (52.1%) |
-| 19     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,721 B (46.8%)      | 3,099 B (53.2%)      |
+| 20     | `pc_actionchartpackagepcraw.paac`                                 | 71,395,852 B (57.3%) | 53,154,678 B (42.7%) |
+| 19     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,001 B (68.7%)      | 1,819 B (31.3%)      |
 | 19     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,716,176 B (56.0%)  | 2,924,443 B (44.0%)  |
-| 19     | `pc_actionchartpackagepcraw.paac`                                 | 59,488,799 B (47.8%) | 65,065,482 B (52.2%) |
-| 18     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 3,001 B (44.1%)      | 3,809 B (55.9%)      |
+| 19     | `pc_actionchartpackagepcraw.paac`                                 | 71,175,967 B (57.1%) | 53,378,314 B (42.9%) |
+| 18     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,521 B (66.4%)      | 2,289 B (33.6%)      |
 | 18     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,657,522 B (56.0%)  | 2,876,925 B (44.0%)  |
 | 18     | `character/binaryactionchart/pc/9_pem/elfmanaction_noweapon.paac` | 3,474,804 B (55.7%)  | 2,764,568 B (44.3%)  |
-| 18     | `pc_actionchartpackagepcraw.paac`                                 | 59,162,526 B (46.4%) | 68,415,871 B (53.6%) |
-| 17     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 3,001 B (44.1%)      | 3,809 B (55.9%)      |
+| 18     | `pc_actionchartpackagepcraw.paac`                                 | 71,440,782 B (56.0%) | 56,137,615 B (44.0%) |
+| 17     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,521 B (66.4%)      | 2,289 B (33.6%)      |
 | 17     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,606,436 B (56.8%)  | 2,738,304 B (43.2%)  |
-| 17     | `pc_actionchartpackagepcraw.paac`                                 | 56,774,561 B (46.5%) | 65,308,542 B (53.5%) |
-| 16     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 3,001 B (44.3%)      | 3,769 B (55.7%)      |
+| 17     | `pc_actionchartpackagepcraw.paac`                                 | 68,151,001 B (55.8%) | 53,932,102 B (44.2%) |
+| 16     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,521 B (66.8%)      | 2,249 B (33.2%)      |
 | 16     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,533,474 B (56.8%)  | 2,685,275 B (43.2%)  |
-| 16     | `pc_actionchartpackagepcraw.paac`                                 | 48,299,879 B (40.5%) | 70,946,135 B (59.5%) |
-| 15     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (44.5%)      | 3,699 B (55.5%)      |
+| 16     | `pc_actionchartpackagepcraw.paac`                                 | 59,158,607 B (49.6%) | 60,087,407 B (50.4%) |
+| 15     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,481 B (67.3%)      | 2,179 B (32.7%)      |
 | 15     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,390,666 B (57.0%)  | 2,561,905 B (43.0%)  |
-| 15     | `pc_actionchartpackagepcraw.paac`                                 | 44,592,684 B (39.8%) | 67,352,912 B (60.2%) |
-| 14     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (45.2%)      | 3,589 B (54.8%)      |
+| 15     | `pc_actionchartpackagepcraw.paac`                                 | 55,305,188 B (49.4%) | 56,640,408 B (50.6%) |
+| 14     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,481 B (68.4%)      | 2,069 B (31.6%)      |
 | 14     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,362,659 B (57.0%)  | 2,539,477 B (43.0%)  |
-| 14     | `pc_actionchartpackagepcraw.paac`                                 | 43,624,802 B (40.6%) | 63,947,660 B (59.4%) |
-| 13     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (45.2%)      | 3,589 B (54.8%)      |
+| 14     | `pc_actionchartpackagepcraw.paac`                                 | 54,192,298 B (50.4%) | 53,380,164 B (49.6%) |
+| 13     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,481 B (68.4%)      | 2,069 B (31.6%)      |
 | 13     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,496,369 B (57.3%)  | 2,602,460 B (42.7%)  |
-| 13     | `pc_actionchartpackagepcraw.paac`                                 | 44,218,423 B (40.4%) | 65,127,677 B (59.6%) |
-| 12     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,961 B (45.2%)      | 3,589 B (54.8%)      |
+| 13     | `pc_actionchartpackagepcraw.paac`                                 | 55,276,879 B (50.6%) | 54,069,221 B (49.4%) |
+| 12     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,481 B (68.4%)      | 2,069 B (31.6%)      |
 | 12     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,346,057 B (56.9%)  | 2,530,436 B (43.1%)  |
-| 12     | `pc_actionchartpackagepcraw.paac`                                 | 42,307,322 B (40.2%) | 62,840,519 B (59.8%) |
-| 11     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (42.7%)      | 3,639 B (57.3%)      |
+| 12     | `pc_actionchartpackagepcraw.paac`                                 | 52,694,698 B (50.1%) | 52,453,143 B (49.9%) |
+| 11     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,231 B (66.6%)      | 2,119 B (33.4%)      |
 | 11     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,280,167 B (57.2%)  | 2,457,962 B (42.8%)  |
-| 11     | `pc_actionchartpackagepcraw.paac`                                 | 38,527,684 B (38.8%) | 60,890,389 B (61.2%) |
-| 10     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (42.7%)      | 3,639 B (57.3%)      |
+| 11     | `pc_actionchartpackagepcraw.paac`                                 | 48,695,420 B (49.0%) | 50,722,653 B (51.0%) |
+| 10     | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,231 B (66.6%)      | 2,119 B (33.4%)      |
 | 10     | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,275,236 B (57.2%)  | 2,454,777 B (42.8%)  |
-| 10     | `pc_actionchartpackagepcraw.paac`                                 | 38,419,826 B (38.7%) | 60,762,345 B (61.3%) |
-| 9      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (43.8%)      | 3,479 B (56.2%)      |
+| 10     | `pc_actionchartpackagepcraw.paac`                                 | 48,579,354 B (49.0%) | 50,602,817 B (51.0%) |
+| 9      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,231 B (68.4%)      | 1,959 B (31.6%)      |
 | 9      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,254,050 B (57.2%)  | 2,437,129 B (42.8%)  |
-| 9      | `pc_actionchartpackagepcraw.paac`                                 | 37,788,210 B (39.2%) | 58,574,483 B (60.8%) |
-| 8      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.1%)      | 3,439 B (55.9%)      |
+| 9      | `pc_actionchartpackagepcraw.paac`                                 | 47,776,586 B (49.6%) | 48,586,107 B (50.4%) |
+| 8      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,231 B (68.8%)      | 1,919 B (31.2%)      |
 | 8      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,220,989 B (57.2%)  | 2,412,497 B (42.8%)  |
-| 8      | `pc_actionchartpackagepcraw.paac`                                 | 37,243,495 B (39.3%) | 57,442,323 B (60.7%) |
-| 7      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.4%)      | 3,399 B (55.6%)      |
+| 8      | `pc_actionchartpackagepcraw.paac`                                 | 47,125,775 B (49.8%) | 47,560,043 B (50.2%) |
+| 7      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,231 B (69.2%)      | 1,879 B (30.8%)      |
 | 7      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,145,531 B (57.1%)  | 2,362,316 B (42.9%)  |
-| 7      | `pc_actionchartpackagepcraw.paac`                                 | 35,928,921 B (39.7%) | 54,639,625 B (60.3%) |
-| 6      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.4%)      | 3,399 B (55.6%)      |
+| 7      | `pc_actionchartpackagepcraw.paac`                                 | 45,264,305 B (50.0%) | 45,304,241 B (50.0%) |
+| 6      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,231 B (69.2%)      | 1,879 B (30.8%)      |
 | 6      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,990,202 B (58.4%)  | 2,132,187 B (41.6%)  |
-| 6      | `pc_actionchartpackagepcraw.paac`                                 | 28,984,901 B (35.7%) | 52,096,715 B (64.3%) |
-| 5      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,711 B (44.7%)      | 3,359 B (55.3%)      |
+| 6      | `pc_actionchartpackagepcraw.paac`                                 | 37,594,789 B (46.4%) | 43,486,827 B (53.6%) |
+| 5      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,191 B (69.0%)      | 1,879 B (31.0%)      |
 | 5      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,863,519 B (59.7%)  | 1,934,941 B (40.3%)  |
-| 5      | `pc_actionchartpackagepcraw.paac`                                 | 25,567,575 B (36.0%) | 45,499,319 B (64.0%) |
-| 4      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,289 B (54.9%)      |
+| 5      | `pc_actionchartpackagepcraw.paac`                                 | 33,249,219 B (46.8%) | 37,817,675 B (53.2%) |
+| 4      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,141 B (69.1%)      | 1,849 B (30.9%)      |
 | 4      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 2,685,191 B (60.3%)  | 1,768,164 B (39.7%)  |
-| 4      | `pc_actionchartpackagepcraw.paac`                                 | 23,850,752 B (37.3%) | 40,149,054 B (62.7%) |
-| 3      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,289 B (54.9%)      |
+| 4      | `pc_actionchartpackagepcraw.paac`                                 | 30,190,784 B (47.2%) | 33,809,022 B (52.8%) |
+| 3      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,141 B (69.1%)      | 1,849 B (30.9%)      |
 | 3      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,295,407 B (60.8%)  | 2,122,665 B (39.2%)  |
-| 3      | `pc_actionchartpackagepcraw.paac`                                 | 23,378,993 B (36.5%) | 40,642,235 B (63.5%) |
-| 2      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,288 B (54.9%)      |
+| 3      | `pc_actionchartpackagepcraw.paac`                                 | 29,914,001 B (46.7%) | 34,107,227 B (53.3%) |
+| 2      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,141 B (69.1%)      | 1,848 B (30.9%)      |
 | 2      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,229,709 B (60.7%)  | 2,089,372 B (39.3%)  |
-| 2      | `pc_actionchartpackagepcraw.paac`                                 | 23,293,790 B (36.6%) | 40,349,849 B (63.4%) |
-| 1      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 2,701 B (45.1%)      | 3,288 B (54.9%)      |
+| 2      | `pc_actionchartpackagepcraw.paac`                                 | 29,793,806 B (46.8%) | 33,849,833 B (53.2%) |
+| 1      | `character/binaryactionchart/cash/c0000_pearl_active.paac`        | 4,141 B (69.1%)      | 1,848 B (30.9%)      |
 | 1      | `character/binaryactionchart/pc/3_pew/elfaction_noweapon.paac`    | 3,147,648 B (61.2%)  | 1,995,469 B (38.8%)  |
-| 1      | `pc_actionchartpackagepcraw.paac`                                 | 21,955,447 B (37.3%) | 36,840,897 B (62.7%) |
+| 1      | `pc_actionchartpackagepcraw.paac`                                 | 27,604,711 B (46.9%) | 31,191,633 B (53.1%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
-| 3561   | Layout 39            | `f0f6c27492f0`  |
-| 3537   | Layout 38            | `f0f6c27492f0`  |
-| 3483   | Layout 38            | `f0f6c27492f0`  |
-| 3482   | Layout 38            | `f0f6c27492f0`  |
-| 3474   | Layout 38            | `f0f6c27492f0`  |
-| 3473   | Layout 38            | `f0f6c27492f0`  |
-| 3464   | Layout 38            | `f0f6c27492f0`  |
-| 3458   | Layout 38            | `f0f6c27492f0`  |
-| 3454   | Layout 38            | `f0f6c27492f0`  |
-| 3444   | Layout 37            | `f0f6c27492f0`  |
-| 3435   | Layout 37            | `f0f6c27492f0`  |
-| 3426   | Layout 37            | `f0f6c27492f0`  |
-| 3418   | Layout 37            | `f0f6c27492f0`  |
-| 3412   | Layout 37            | `f0f6c27492f0`  |
-| 3402   | Layout 37            | `f0f6c27492f0`  |
-| 3396   | Layout 37            | `f0f6c27492f0`  |
-| 3387   | Layout 37            | `f0f6c27492f0`  |
-| 3381   | Layout 36            | `f0f6c27492f0`  |
-| 3373   | Layout 36            | `f0f6c27492f0`  |
-| 3364   | Layout 36            | `f0f6c27492f0`  |
-| 3356   | Layout 36            | `f0f6c27492f0`  |
-| 3349   | Layout 36            | `f0f6c27492f0`  |
-| 3342   | Layout 36            | `f0f6c27492f0`  |
-| 3335   | Layout 36            | `f0f6c27492f0`  |
-| 3326   | Layout 36            | `f0f6c27492f0`  |
-| 3321   | Layout 36            | `f0f6c27492f0`  |
-| 3314   | Layout 36            | `f0f6c27492f0`  |
-| 3303   | Layout 36            | `f0f6c27492f0`  |
-| 3302   | Layout 36            | `f0f6c27492f0`  |
-| 3293   | Layout 36            | `f0f6c27492f0`  |
-| 3283   | Layout 36            | `f0f6c27492f0`  |
-| 3275   | Layout 36            | `f0f6c27492f0`  |
-| 3267   | Layout 36            | `f0f6c27492f0`  |
-| 3258   | Layout 36            | `f0f6c27492f0`  |
-| 3251   | Layout 36            | `f0f6c27492f0`  |
-| 3242   | Layout 36            | `f0f6c27492f0`  |
-| 3235   | Layout 36            | `f0f6c27492f0`  |
-| 3229   | Layout 36            | `f0f6c27492f0`  |
-| 3212   | Layout 36            | `f0f6c27492f0`  |
-| 3203   | Layout 36            | `f0f6c27492f0`  |
-| 3193   | Layout 36            | `f0f6c27492f0`  |
-| 3186   | Layout 36            | `f0f6c27492f0`  |
-| 3177   | Layout 36            | `f0f6c27492f0`  |
-| 3169   | Layout 36            | `f0f6c27492f0`  |
-| 3158   | Layout 35            | `f0f6c27492f0`  |
-| 3151   | Layout 35            | `f0f6c27492f0`  |
-| 3144   | Layout 35            | `f0f6c27492f0`  |
-| 3133   | Layout 35            | `f0f6c27492f0`  |
-| 3125   | Layout 34            | `f0f6c27492f0`  |
-| 3118   | Layout 34            | `f0f6c27492f0`  |
-| 3111   | Layout 34            | `f0f6c27492f0`  |
-| 3103   | Layout 34            | `f0f6c27492f0`  |
-| 3095   | Layout 34            | `f0f6c27492f0`  |
-| 3086   | Layout 34            | `f0f6c27492f0`  |
-| 3072   | Layout 34            | `f0f6c27492f0`  |
-| 3062   | Layout 34            | `f0f6c27492f0`  |
-| 3052   | Layout 34            | `f0f6c27492f0`  |
-| 3045   | Layout 34            | `f0f6c27492f0`  |
-| 3037   | Layout 34            | `f0f6c27492f0`  |
-| 3030   | Layout 34            | `f0f6c27492f0`  |
-| 3021   | Layout 34            | `f0f6c27492f0`  |
-| 3012   | Layout 34            | `f0f6c27492f0`  |
-| 3002   | Layout 34            | `f0f6c27492f0`  |
-| 2995   | Layout 34            | `f0f6c27492f0`  |
-| 2987   | Layout 34            | `f0f6c27492f0`  |
-| 2978   | Layout 34            | `f0f6c27492f0`  |
-| 2970   | Layout 34            | `f0f6c27492f0`  |
-| 2959   | Layout 34            | `f0f6c27492f0`  |
-| 2951   | Layout 34            | `f0f6c27492f0`  |
-| 2942   | Layout 34            | `f0f6c27492f0`  |
-| 2935   | Layout 34            | `f0f6c27492f0`  |
-| 2932   | Layout 34            | `f0f6c27492f0`  |
-| 2923   | Layout 33            | `f0f6c27492f0`  |
-| 2919   | Layout 33            | `f0f6c27492f0`  |
-| 2907   | Layout 33            | `f0f6c27492f0`  |
-| 2900   | Layout 33            | `f0f6c27492f0`  |
-| 2891   | Layout 33            | `f0f6c27492f0`  |
-| 2882   | Layout 33            | `f0f6c27492f0`  |
-| 2872   | Layout 33            | `f0f6c27492f0`  |
-| 2863   | Layout 33            | `f0f6c27492f0`  |
-| 2855   | Layout 33            | `f0f6c27492f0`  |
-| 2849   | Layout 33            | `f0f6c27492f0`  |
-| 2844   | Layout 33            | `f0f6c27492f0`  |
-| 2834   | Layout 33            | `f0f6c27492f0`  |
-| 2825   | Layout 32            | `f0f6c27492f0`  |
-| 2819   | Layout 32            | `f0f6c27492f0`  |
-| 2811   | Layout 32            | `f0f6c27492f0`  |
-| 2803   | Layout 32            | `f0f6c27492f0`  |
-| 2794   | Layout 32            | `f0f6c27492f0`  |
-| 2783   | Layout 32            | `f0f6c27492f0`  |
-| 2774   | Layout 32            | `f0f6c27492f0`  |
-| 2765   | Layout 32            | `f0f6c27492f0`  |
-| 2756   | Layout 32            | `f0f6c27492f0`  |
-| 2750   | Layout 32            | `f0f6c27492f0`  |
-| 2743   | Layout 32            | `f0f6c27492f0`  |
-| 2736   | Layout 32            | `f0f6c27492f0`  |
-| 2726   | Layout 32            | `f0f6c27492f0`  |
-| 2717   | Layout 32            | `f0f6c27492f0`  |
-| 2709   | Layout 32            | `f0f6c27492f0`  |
-| 2703   | Layout 32            | `f0f6c27492f0`  |
-| 2695   | Layout 31            | `f0f6c27492f0`  |
-| 2684   | Layout 31            | `f0f6c27492f0`  |
-| 2672   | Layout 31            | `f0f6c27492f0`  |
-| 2665   | Layout 31            | `f0f6c27492f0`  |
-| 2657   | Layout 31            | `f0f6c27492f0`  |
-| 2649   | Layout 31            | `f0f6c27492f0`  |
-| 2644   | Layout 31            | `f0f6c27492f0`  |
-| 2637   | Layout 31            | `f0f6c27492f0`  |
-| 2629   | Layout 31            | `f0f6c27492f0`  |
-| 2619   | Layout 30            | `f0f6c27492f0`  |
-| 2612   | Layout 30            | `f0f6c27492f0`  |
-| 2606   | Layout 29            | `f0f6c27492f0`  |
-| 2602   | Layout 29            | `f0f6c27492f0`  |
-| 2601   | Layout 29            | `f0f6c27492f0`  |
-| 2592   | Layout 29            | `f0f6c27492f0`  |
-| 2583   | Layout 29            | `f0f6c27492f0`  |
-| 2575   | Layout 29            | `f0f6c27492f0`  |
-| 2567   | Layout 29            | `f0f6c27492f0`  |
-| 2560   | Layout 29            | `f0f6c27492f0`  |
-| 2553   | Layout 29            | `f0f6c27492f0`  |
-| 2545   | Layout 29            | `f0f6c27492f0`  |
-| 2538   | Layout 29            | `f0f6c27492f0`  |
-| 2529   | Layout 29            | `f0f6c27492f0`  |
-| 2519   | Layout 29            | `f0f6c27492f0`  |
-| 2513   | Layout 29            | `f0f6c27492f0`  |
-| 2510   | Layout 28            | `f0f6c27492f0`  |
-| 2507   | Layout 28            | `f0f6c27492f0`  |
-| 2503   | Layout 27            | `f0f6c27492f0`  |
-| 2498   | Layout 27            | `f0f6c27492f0`  |
-| 2492   | Layout 27            | `f0f6c27492f0`  |
-| 2487   | Layout 26            | `f0f6c27492f0`  |
-| 2480   | Layout 26            | `f0f6c27492f0`  |
-| 2474   | Layout 26            | `f0f6c27492f0`  |
-| 2468   | Layout 26            | `f0f6c27492f0`  |
-| 2460   | Layout 26            | `f0f6c27492f0`  |
-| 2453   | Layout 26            | `f0f6c27492f0`  |
-| 2444   | Layout 26            | `f0f6c27492f0`  |
-| 2438   | Layout 26            | `f0f6c27492f0`  |
-| 2434   | Layout 26            | `f0f6c27492f0`  |
-| 2429   | Layout 26            | `f0f6c27492f0`  |
-| 2421   | Layout 26            | `f0f6c27492f0`  |
-| 2414   | Layout 26            | `f0f6c27492f0`  |
-| 2407   | Layout 26            | `f0f6c27492f0`  |
-| 2401   | Layout 25            | `f0f6c27492f0`  |
-| 2397   | Layout 25            | `f0f6c27492f0`  |
-| 2393   | Layout 25            | `f0f6c27492f0`  |
-| 2384   | Layout 25            | `f0f6c27492f0`  |
-| 2378   | Layout 25            | `f0f6c27492f0`  |
-| 2372   | Layout 24            | `f0f6c27492f0`  |
-| 2358   | Layout 23            | `f0f6c27492f0`  |
-| 2352   | Layout 23            | `f0f6c27492f0`  |
-| 2347   | Layout 23            | `f0f6c27492f0`  |
-| 2343   | Layout 23            | `f0f6c27492f0`  |
-| 2335   | Layout 23            | `f0f6c27492f0`  |
-| 2327   | Layout 23            | `f0f6c27492f0`  |
-| 2324   | Layout 23            | `f0f6c27492f0`  |
-| 2319   | Layout 23            | `f0f6c27492f0`  |
-| 2313   | Layout 23            | `f0f6c27492f0`  |
-| 2308   | Layout 23            | `f0f6c27492f0`  |
-| 2302   | Layout 23            | `f0f6c27492f0`  |
-| 2295   | Layout 23            | `f0f6c27492f0`  |
-| 2290   | Layout 23            | `f0f6c27492f0`  |
-| 2284   | Layout 23            | `f0f6c27492f0`  |
-| 2276   | Layout 23            | `f0f6c27492f0`  |
-| 2269   | Layout 23            | `f0f6c27492f0`  |
-| 2259   | Layout 23            | `f0f6c27492f0`  |
-| 2250   | Layout 23            | `f0f6c27492f0`  |
-| 2243   | Layout 23            | `f0f6c27492f0`  |
-| 2235   | Layout 23            | `f0f6c27492f0`  |
-| 2229   | Layout 23            | `f0f6c27492f0`  |
-| 2224   | Layout 23            | `f0f6c27492f0`  |
-| 2218   | Layout 23            | `f0f6c27492f0`  |
-| 2215   | Layout 23            | `f0f6c27492f0`  |
-| 2207   | Layout 23            | `f0f6c27492f0`  |
-| 2203   | Layout 23            | `f0f6c27492f0`  |
-| 2196   | Layout 23            | `f0f6c27492f0`  |
-| 2192   | Layout 23            | `f0f6c27492f0`  |
-| 2189   | Layout 23            | `f0f6c27492f0`  |
-| 2183   | Layout 23            | `f0f6c27492f0`  |
-| 2179   | Layout 23            | `f0f6c27492f0`  |
-| 2171   | Layout 23            | `f0f6c27492f0`  |
-| 2163   | Layout 23            | `f0f6c27492f0`  |
-| 2156   | Layout 23            | `f0f6c27492f0`  |
-| 2151   | Layout 23            | `f0f6c27492f0`  |
-| 2147   | Layout 23            | `f0f6c27492f0`  |
-| 2142   | Layout 23            | `f0f6c27492f0`  |
-| 2138   | Layout 23            | `f0f6c27492f0`  |
-| 2134   | Layout 23            | `f0f6c27492f0`  |
-| 2130   | Layout 23            | `f0f6c27492f0`  |
-| 2122   | Layout 23            | `f0f6c27492f0`  |
-| 2107   | Layout 23            | `f0f6c27492f0`  |
-| 2098   | Layout 23            | `f0f6c27492f0`  |
-| 2089   | Layout 23            | `f0f6c27492f0`  |
-| 2081   | Layout 23            | `f0f6c27492f0`  |
-| 2073   | Layout 23            | `f0f6c27492f0`  |
-| 2067   | Layout 23            | `f0f6c27492f0`  |
-| 2063   | Layout 23            | `f0f6c27492f0`  |
-| 2059   | Layout 23            | `f0f6c27492f0`  |
-| 2052   | Layout 23            | `f0f6c27492f0`  |
-| 2044   | Layout 23            | `f0f6c27492f0`  |
-| 2039   | Layout 23            | `f0f6c27492f0`  |
-| 2032   | Layout 23            | `f0f6c27492f0`  |
-| 2025   | Layout 23            | `f0f6c27492f0`  |
-| 2011   | Layout 23            | `f0f6c27492f0`  |
-| 2005   | Layout 23            | `f0f6c27492f0`  |
-| 2000   | Layout 23            | `f0f6c27492f0`  |
-| 1996   | Layout 23            | `f0f6c27492f0`  |
-| 1991   | Layout 23            | `f0f6c27492f0`  |
-| 1985   | Layout 22            | `f0f6c27492f0`  |
-| 1980   | Layout 21            | `f0f6c27492f0`  |
-| 1969   | Layout 21            | `f0f6c27492f0`  |
-| 1964   | Layout 21            | `f0f6c27492f0`  |
-| 1958   | Layout 21            | `f0f6c27492f0`  |
-| 1950   | Layout 21            | `f0f6c27492f0`  |
-| 1945   | Layout 21            | `f0f6c27492f0`  |
-| 1937   | Layout 21            | `f0f6c27492f0`  |
-| 1933   | Layout 20            | `f0f6c27492f0`  |
-| 1927   | Layout 19            | `f0f6c27492f0`  |
-| 1921   | Layout 19            | `f0f6c27492f0`  |
-| 1914   | Layout 19            | `f0f6c27492f0`  |
-| 1908   | Layout 19            | `f0f6c27492f0`  |
-| 1897   | Layout 19            | `f0f6c27492f0`  |
-| 1892   | Layout 19            | `f0f6c27492f0`  |
-| 1886   | Layout 19            | `f0f6c27492f0`  |
-| 1881   | Layout 19            | `f0f6c27492f0`  |
-| 1871   | Layout 19            | `f0f6c27492f0`  |
-| 1866   | Layout 19            | `f0f6c27492f0`  |
-| 1862   | Layout 19            | `f0f6c27492f0`  |
-| 1854   | Layout 19            | `f0f6c27492f0`  |
-| 1846   | Layout 19            | `f0f6c27492f0`  |
-| 1838   | Layout 19            | `f0f6c27492f0`  |
-| 1832   | Layout 19            | `f0f6c27492f0`  |
-| 1826   | Layout 19            | `f0f6c27492f0`  |
-| 1822   | Layout 19            | `f0f6c27492f0`  |
-| 1818   | Layout 19            | `f0f6c27492f0`  |
-| 1804   | Layout 18            | `f0f6c27492f0`  |
-| 1794   | Layout 18            | `f0f6c27492f0`  |
-| 1790   | Layout 18            | `f0f6c27492f0`  |
-| 1784   | Layout 18            | `f0f6c27492f0`  |
-| 1774   | Layout 18            | `f0f6c27492f0`  |
-| 1771   | Layout 18            | `f0f6c27492f0`  |
-| 1762   | Layout 18            | `f0f6c27492f0`  |
-| 1759   | Layout 18            | `f0f6c27492f0`  |
-| 1754   | Layout 18            | `f0f6c27492f0`  |
-| 1749   | Layout 17            | `f0f6c27492f0`  |
-| 1743   | Layout 17            | `f0f6c27492f0`  |
-| 1737   | Layout 17            | `f0f6c27492f0`  |
-| 1731   | Layout 17            | `f0f6c27492f0`  |
-| 1725   | Layout 17            | `f0f6c27492f0`  |
-| 1717   | Layout 17            | `f0f6c27492f0`  |
-| 1710   | Layout 17            | `f0f6c27492f0`  |
-| 1704   | Layout 17            | `f0f6c27492f0`  |
-| 1698   | Layout 17            | `f0f6c27492f0`  |
-| 1690   | Layout 17            | `f0f6c27492f0`  |
-| 1685   | Layout 17            | `f0f6c27492f0`  |
-| 1680   | Layout 17            | `f0f6c27492f0`  |
-| 1674   | Layout 17            | `f0f6c27492f0`  |
-| 1668   | Layout 16            | `f0f6c27492f0`  |
-| 1659   | Layout 16            | `f0f6c27492f0`  |
-| 1649   | Layout 16            | `f0f6c27492f0`  |
-| 1642   | Layout 16            | `f0f6c27492f0`  |
-| 1636   | Layout 16            | `f0f6c27492f0`  |
-| 1628   | Layout 16            | `f0f6c27492f0`  |
-| 1622   | Layout 16            | `f0f6c27492f0`  |
-| 1614   | Layout 16            | `f0f6c27492f0`  |
-| 1608   | Layout 16            | `f0f6c27492f0`  |
-| 1602   | Layout 16            | `f0f6c27492f0`  |
-| 1598   | Layout 16            | `f0f6c27492f0`  |
-| 1594   | Layout 16            | `f0f6c27492f0`  |
-| 1590   | Layout 16            | `f0f6c27492f0`  |
-| 1587   | Layout 16            | `f0f6c27492f0`  |
-| 1584   | Layout 16            | `f0f6c27492f0`  |
-| 1579   | Layout 16            | `f0f6c27492f0`  |
-| 1572   | Layout 16            | `f0f6c27492f0`  |
-| 1565   | Layout 16            | `f0f6c27492f0`  |
-| 1559   | Layout 15            | `f0f6c27492f0`  |
-| 1554   | Layout 15            | `f0f6c27492f0`  |
-| 1547   | Layout 15            | `f0f6c27492f0`  |
-| 1537   | Layout 15            | `f0f6c27492f0`  |
-| 1529   | Layout 15            | `f0f6c27492f0`  |
-| 1524   | Layout 15            | `f0f6c27492f0`  |
-| 1519   | Layout 15            | `f0f6c27492f0`  |
-| 1509   | Layout 14            | `f0f6c27492f0`  |
-| 1506   | Layout 14            | `f0f6c27492f0`  |
-| 1504   | Layout 14            | `f0f6c27492f0`  |
-| 1500   | Layout 13            | `f0f6c27492f0`  |
-| 1493   | Layout 13            | `f0f6c27492f0`  |
-| 1489   | Layout 13            | `f0f6c27492f0`  |
-| 1485   | Layout 13            | `f0f6c27492f0`  |
-| 1481   | Layout 13            | `f0f6c27492f0`  |
-| 1474   | Layout 13            | `f0f6c27492f0`  |
-| 1466   | Layout 12            | `f0f6c27492f0`  |
-| 1462   | Layout 12            | `f0f6c27492f0`  |
-| 1459   | Layout 12            | `f0f6c27492f0`  |
-| 1453   | Layout 12            | `f0f6c27492f0`  |
-| 1450   | Layout 12            | `f0f6c27492f0`  |
-| 1445   | Layout 12            | `f0f6c27492f0`  |
-| 1439   | Layout 12            | `f0f6c27492f0`  |
-| 1433   | Layout 11            | `f0f6c27492f0`  |
-| 1430   | Layout 10            | `f0f6c27492f0`  |
-| 1426   | Layout 10            | `f0f6c27492f0`  |
-| 1421   | Layout 10            | `f0f6c27492f0`  |
-| 1417   | Layout 9             | `f0f6c27492f0`  |
-| 1416   | Layout 9             | `f0f6c27492f0`  |
-| 1409   | Layout 9             | `f0f6c27492f0`  |
-| 1405   | Layout 9             | `f0f6c27492f0`  |
-| 1401   | Layout 9             | `f0f6c27492f0`  |
-| 1396   | Layout 9             | `f0f6c27492f0`  |
-| 1391   | Layout 9             | `f0f6c27492f0`  |
-| 1390   | Layout 9             | `f0f6c27492f0`  |
-| 1386   | Layout 9             | `f0f6c27492f0`  |
-| 1381   | Layout 8             | `f0f6c27492f0`  |
-| 1379   | Layout 8             | `f0f6c27492f0`  |
-| 1372   | Layout 8             | `f0f6c27492f0`  |
-| 1366   | Layout 8             | `f0f6c27492f0`  |
-| 1364   | Layout 8             | `f0f6c27492f0`  |
-| 1363   | Layout 8             | `f0f6c27492f0`  |
-| 1360   | Layout 8             | `f0f6c27492f0`  |
-| 1358   | Layout 8             | `f0f6c27492f0`  |
-| 1355   | Layout 8             | `f0f6c27492f0`  |
-| 1351   | Layout 8             | `f0f6c27492f0`  |
-| 1348   | Layout 8             | `f0f6c27492f0`  |
-| 1346   | Layout 8             | `f0f6c27492f0`  |
-| 1341   | Layout 7             | `f0f6c27492f0`  |
-| 1340   | Layout 7             | `f0f6c27492f0`  |
-| 1338   | Layout 7             | `f0f6c27492f0`  |
-| 1335   | Layout 7             | `f0f6c27492f0`  |
-| 1333   | Layout 8             | `f0f6c27492f0`  |
-| 1329   | Layout 8             | `f0f6c27492f0`  |
-| 1327   | Layout 8             | `f0f6c27492f0`  |
-| 1324   | Layout 8             | `f0f6c27492f0`  |
-| 1321   | Layout 8             | `f0f6c27492f0`  |
-| 1319   | Layout 8             | `f0f6c27492f0`  |
-| 1318   | Layout 8             | `f0f6c27492f0`  |
-| 1316   | Layout 8             | `f0f6c27492f0`  |
-| 1313   | Layout 8             | `f0f6c27492f0`  |
-| 1311   | Layout 8             | `f0f6c27492f0`  |
-| 1309   | Layout 8             | `f0f6c27492f0`  |
-| 1304   | Layout 8             | `f0f6c27492f0`  |
-| 1292   | Layout 8             | `f0f6c27492f0`  |
-| 1286   | Layout 8             | `f0f6c27492f0`  |
-| 1280   | Layout 6             | `f0f6c27492f0`  |
-| 1276   | Layout 6             | `f0f6c27492f0`  |
-| 1267   | Layout 6             | `f0f6c27492f0`  |
-| 1261   | Layout 6             | `f0f6c27492f0`  |
-| 1256   | Layout 6             | `f0f6c27492f0`  |
-| 1250   | Layout 6             | `f0f6c27492f0`  |
-| 1246   | Layout 6             | `f0f6c27492f0`  |
-| 1239   | Layout 6             | `f0f6c27492f0`  |
-| 1230   | Layout 6             | `f0f6c27492f0`  |
-| 1226   | Layout 6             | `f0f6c27492f0`  |
-| 1220   | Layout 6             | `f0f6c27492f0`  |
-| 1217   | Layout 6             | `f0f6c27492f0`  |
-| 1211   | Layout 6             | `f0f6c27492f0`  |
-| 1210   | Layout 6             | `f0f6c27492f0`  |
-| 1208   | Layout 6             | `f0f6c27492f0`  |
-| 1203   | Layout 6             | `f0f6c27492f0`  |
-| 1197   | Layout 6             | `f0f6c27492f0`  |
-| 1194   | Layout 6             | `f0f6c27492f0`  |
-| 1192   | Layout 6             | `f0f6c27492f0`  |
-| 1187   | Layout 6             | `f0f6c27492f0`  |
-| 1183   | Layout 5             | `f0f6c27492f0`  |
-| 1177   | Layout 5             | `f0f6c27492f0`  |
-| 1173   | Layout 5             | `f0f6c27492f0`  |
-| 1167   | Layout 5             | `f0f6c27492f0`  |
-| 1164   | Layout 5             | `f0f6c27492f0`  |
-| 1156   | Layout 5             | `f0f6c27492f0`  |
-| 1149   | Layout 5             | `f0f6c27492f0`  |
-| 1144   | Layout 5             | `f0f6c27492f0`  |
-| 1137   | Layout 5             | `f0f6c27492f0`  |
-| 1132   | Layout 5             | `f0f6c27492f0`  |
-| 1127   | Layout 5             | `f0f6c27492f0`  |
-| 1122   | Layout 5             | `f0f6c27492f0`  |
-| 1118   | Layout 5             | `f0f6c27492f0`  |
-| 1114   | Layout 4             | `f0f6c27492f0`  |
-| 1109   | Layout 4             | `f0f6c27492f0`  |
-| 1102   | Layout 4             | `f0f6c27492f0`  |
-| 1096   | Layout 4             | `f0f6c27492f0`  |
-| 1088   | Layout 3             | `f0f6c27492f0`  |
-| 1081   | Layout 3             | `f0f6c27492f0`  |
-| 1076   | Layout 2             | `f0f6c27492f0`  |
-| 1069   | Layout 2             | `f0f6c27492f0`  |
-| 1064   | Layout 2             | `f0f6c27492f0`  |
-| 1058   | Layout 2             | `f0f6c27492f0`  |
-| 1051   | Layout 2             | `f0f6c27492f0`  |
-| 1044   | Layout 2             | `f0f6c27492f0`  |
-| 1036   | Layout 1             | `f0f6c27492f0`  |
-| 1026   | Layout 1             | `f0f6c27492f0`  |
-| 1016   | Layout 2             | `f0f6c27492f0`  |
-| 1009   | Layout 2             | `f0f6c27492f0`  |
-| 1005   | Layout 2             | `f0f6c27492f0`  |
-| 1000   | Layout 2             | `f0f6c27492f0`  |
-| 998    | Layout 2             | `f0f6c27492f0`  |
-| 990    | Layout 2             | `f0f6c27492f0`  |
-| 979    | Layout 2             | `f0f6c27492f0`  |
-| 972    | No documented layout | `f0f6c27492f0`  |
-| 963    | No documented layout | `f0f6c27492f0`  |
-| 955    | No documented layout | `f0f6c27492f0`  |
-| 946    | No documented layout | `f0f6c27492f0`  |
-| 938    | No documented layout | `f0f6c27492f0`  |
-| 927    | No documented layout | `f0f6c27492f0`  |
-| 911    | No documented layout | `f0f6c27492f0`  |
-| 904    | No documented layout | `f0f6c27492f0`  |
-| 899    | No documented layout | `f0f6c27492f0`  |
-| 894    | No documented layout | `f0f6c27492f0`  |
-| 885    | No documented layout | `f0f6c27492f0`  |
-| 879    | No documented layout | `f0f6c27492f0`  |
-| 872    | No documented layout | `f0f6c27492f0`  |
-| 864    | No documented layout | `f0f6c27492f0`  |
-| 855    | No documented layout | `f0f6c27492f0`  |
-| 853    | No documented layout | `f0f6c27492f0`  |
-| 845    | No documented layout | `f0f6c27492f0`  |
-| 837    | No documented layout | `f0f6c27492f0`  |
-| 829    | No documented layout | `f0f6c27492f0`  |
-| 822    | No documented layout | `f0f6c27492f0`  |
-| 814    | No documented layout | `f0f6c27492f0`  |
-| 805    | No documented layout | `f0f6c27492f0`  |
-| 794    | No documented layout | `f0f6c27492f0`  |
-| 787    | No documented layout | `f0f6c27492f0`  |
-| 780    | No documented layout | `f0f6c27492f0`  |
-| 771    | No documented layout | `f0f6c27492f0`  |
-| 760    | No documented layout | `f0f6c27492f0`  |
-| 748    | No documented layout | `f0f6c27492f0`  |
-| 741    | No documented layout | `f0f6c27492f0`  |
-| 736    | No documented layout | `f0f6c27492f0`  |
-| 731    | No documented layout | `f0f6c27492f0`  |
-| 723    | No documented layout | `f0f6c27492f0`  |
-| 711    | No documented layout | `f0f6c27492f0`  |
-| 707    | No documented layout | `f0f6c27492f0`  |
-| 697    | No documented layout | `f0f6c27492f0`  |
-| 689    | No documented layout | `f0f6c27492f0`  |
-| 683    | No documented layout | `f0f6c27492f0`  |
-| 678    | No documented layout | `f0f6c27492f0`  |
-| 670    | No documented layout | `f0f6c27492f0`  |
-| 661    | No documented layout | `f0f6c27492f0`  |
-| 656    | No documented layout | `f0f6c27492f0`  |
-| 652    | No documented layout | `f0f6c27492f0`  |
-| 643    | No documented layout | `f0f6c27492f0`  |
-| 637    | No documented layout | `f0f6c27492f0`  |
-| 630    | No documented layout | `f0f6c27492f0`  |
-| 627    | No documented layout | `f0f6c27492f0`  |
-| 621    | No documented layout | `f0f6c27492f0`  |
-| 617    | No documented layout | `f0f6c27492f0`  |
-| 615    | No documented layout | `f0f6c27492f0`  |
-| 606    | No documented layout | `f0f6c27492f0`  |
-| 599    | No documented layout | `f0f6c27492f0`  |
-| 592    | No documented layout | `f0f6c27492f0`  |
-| 586    | No documented layout | `f0f6c27492f0`  |
-| 577    | No documented layout | `f0f6c27492f0`  |
-| 569    | No documented layout | `f0f6c27492f0`  |
-| 561    | No documented layout | `f0f6c27492f0`  |
-| 554    | No documented layout | `f0f6c27492f0`  |
-| 542    | No documented layout | `f0f6c27492f0`  |
-| 532    | No documented layout | `f0f6c27492f0`  |
-| 531    | No documented layout | `f0f6c27492f0`  |
-| 526    | No documented layout | `f0f6c27492f0`  |
-| 521    | No documented layout | `f0f6c27492f0`  |
-| 517    | No documented layout | `f0f6c27492f0`  |
-| 510    | No documented layout | `f0f6c27492f0`  |
-| 508    | No documented layout | `f0f6c27492f0`  |
-| 504    | No documented layout | `f0f6c27492f0`  |
-| 497    | No documented layout | `f0f6c27492f0`  |
-| 491    | No documented layout | `f0f6c27492f0`  |
-| 485    | No documented layout | `f0f6c27492f0`  |
-| 478    | No documented layout | `f0f6c27492f0`  |
-| 472    | No documented layout | `f0f6c27492f0`  |
-| 466    | No documented layout | `f0f6c27492f0`  |
-| 457    | No documented layout | `f0f6c27492f0`  |
-| 452    | No documented layout | `f0f6c27492f0`  |
-| 449    | No documented layout | `f0f6c27492f0`  |
-| 435    | No documented layout | `f0f6c27492f0`  |
+| 3561   | Layout 39            | `3c4ffa55629f`  |
+| 3537   | Layout 38            | `3c4ffa55629f`  |
+| 3483   | Layout 38            | `3c4ffa55629f`  |
+| 3482   | Layout 38            | `3c4ffa55629f`  |
+| 3474   | Layout 38            | `3c4ffa55629f`  |
+| 3473   | Layout 38            | `3c4ffa55629f`  |
+| 3464   | Layout 38            | `3c4ffa55629f`  |
+| 3458   | Layout 38            | `3c4ffa55629f`  |
+| 3454   | Layout 38            | `3c4ffa55629f`  |
+| 3444   | Layout 37            | `3c4ffa55629f`  |
+| 3435   | Layout 37            | `3c4ffa55629f`  |
+| 3426   | Layout 37            | `3c4ffa55629f`  |
+| 3418   | Layout 37            | `3c4ffa55629f`  |
+| 3412   | Layout 37            | `3c4ffa55629f`  |
+| 3402   | Layout 37            | `3c4ffa55629f`  |
+| 3396   | Layout 37            | `3c4ffa55629f`  |
+| 3387   | Layout 37            | `3c4ffa55629f`  |
+| 3381   | Layout 36            | `3c4ffa55629f`  |
+| 3373   | Layout 36            | `3c4ffa55629f`  |
+| 3364   | Layout 36            | `3c4ffa55629f`  |
+| 3356   | Layout 36            | `3c4ffa55629f`  |
+| 3349   | Layout 36            | `3c4ffa55629f`  |
+| 3342   | Layout 36            | `3c4ffa55629f`  |
+| 3335   | Layout 36            | `3c4ffa55629f`  |
+| 3326   | Layout 36            | `3c4ffa55629f`  |
+| 3321   | Layout 36            | `3c4ffa55629f`  |
+| 3314   | Layout 36            | `3c4ffa55629f`  |
+| 3303   | Layout 36            | `3c4ffa55629f`  |
+| 3302   | Layout 36            | `3c4ffa55629f`  |
+| 3293   | Layout 36            | `3c4ffa55629f`  |
+| 3283   | Layout 36            | `3c4ffa55629f`  |
+| 3275   | Layout 36            | `3c4ffa55629f`  |
+| 3267   | Layout 36            | `3c4ffa55629f`  |
+| 3258   | Layout 36            | `3c4ffa55629f`  |
+| 3251   | Layout 36            | `3c4ffa55629f`  |
+| 3242   | Layout 36            | `3c4ffa55629f`  |
+| 3235   | Layout 36            | `3c4ffa55629f`  |
+| 3229   | Layout 36            | `3c4ffa55629f`  |
+| 3212   | Layout 36            | `3c4ffa55629f`  |
+| 3203   | Layout 36            | `3c4ffa55629f`  |
+| 3193   | Layout 36            | `3c4ffa55629f`  |
+| 3186   | Layout 36            | `3c4ffa55629f`  |
+| 3177   | Layout 36            | `3c4ffa55629f`  |
+| 3169   | Layout 36            | `3c4ffa55629f`  |
+| 3158   | Layout 35            | `3c4ffa55629f`  |
+| 3151   | Layout 35            | `3c4ffa55629f`  |
+| 3144   | Layout 35            | `3c4ffa55629f`  |
+| 3133   | Layout 35            | `3c4ffa55629f`  |
+| 3125   | Layout 34            | `3c4ffa55629f`  |
+| 3118   | Layout 34            | `3c4ffa55629f`  |
+| 3111   | Layout 34            | `3c4ffa55629f`  |
+| 3103   | Layout 34            | `3c4ffa55629f`  |
+| 3095   | Layout 34            | `3c4ffa55629f`  |
+| 3086   | Layout 34            | `3c4ffa55629f`  |
+| 3072   | Layout 34            | `3c4ffa55629f`  |
+| 3062   | Layout 34            | `3c4ffa55629f`  |
+| 3052   | Layout 34            | `3c4ffa55629f`  |
+| 3045   | Layout 34            | `3c4ffa55629f`  |
+| 3037   | Layout 34            | `3c4ffa55629f`  |
+| 3030   | Layout 34            | `3c4ffa55629f`  |
+| 3021   | Layout 34            | `3c4ffa55629f`  |
+| 3012   | Layout 34            | `3c4ffa55629f`  |
+| 3002   | Layout 34            | `3c4ffa55629f`  |
+| 2995   | Layout 34            | `3c4ffa55629f`  |
+| 2987   | Layout 34            | `3c4ffa55629f`  |
+| 2978   | Layout 34            | `3c4ffa55629f`  |
+| 2970   | Layout 34            | `3c4ffa55629f`  |
+| 2959   | Layout 34            | `3c4ffa55629f`  |
+| 2951   | Layout 34            | `3c4ffa55629f`  |
+| 2942   | Layout 34            | `3c4ffa55629f`  |
+| 2935   | Layout 34            | `3c4ffa55629f`  |
+| 2932   | Layout 34            | `3c4ffa55629f`  |
+| 2923   | Layout 33            | `3c4ffa55629f`  |
+| 2919   | Layout 33            | `3c4ffa55629f`  |
+| 2907   | Layout 33            | `3c4ffa55629f`  |
+| 2900   | Layout 33            | `3c4ffa55629f`  |
+| 2891   | Layout 33            | `3c4ffa55629f`  |
+| 2882   | Layout 33            | `3c4ffa55629f`  |
+| 2872   | Layout 33            | `3c4ffa55629f`  |
+| 2863   | Layout 33            | `3c4ffa55629f`  |
+| 2855   | Layout 33            | `3c4ffa55629f`  |
+| 2849   | Layout 33            | `3c4ffa55629f`  |
+| 2844   | Layout 33            | `3c4ffa55629f`  |
+| 2834   | Layout 33            | `3c4ffa55629f`  |
+| 2825   | Layout 32            | `3c4ffa55629f`  |
+| 2819   | Layout 32            | `3c4ffa55629f`  |
+| 2811   | Layout 32            | `3c4ffa55629f`  |
+| 2803   | Layout 32            | `3c4ffa55629f`  |
+| 2794   | Layout 32            | `3c4ffa55629f`  |
+| 2783   | Layout 32            | `3c4ffa55629f`  |
+| 2774   | Layout 32            | `3c4ffa55629f`  |
+| 2765   | Layout 32            | `3c4ffa55629f`  |
+| 2756   | Layout 32            | `3c4ffa55629f`  |
+| 2750   | Layout 32            | `3c4ffa55629f`  |
+| 2743   | Layout 32            | `3c4ffa55629f`  |
+| 2736   | Layout 32            | `3c4ffa55629f`  |
+| 2726   | Layout 32            | `3c4ffa55629f`  |
+| 2717   | Layout 32            | `3c4ffa55629f`  |
+| 2709   | Layout 32            | `3c4ffa55629f`  |
+| 2703   | Layout 32            | `3c4ffa55629f`  |
+| 2695   | Layout 31            | `3c4ffa55629f`  |
+| 2684   | Layout 31            | `3c4ffa55629f`  |
+| 2672   | Layout 31            | `3c4ffa55629f`  |
+| 2665   | Layout 31            | `3c4ffa55629f`  |
+| 2657   | Layout 31            | `3c4ffa55629f`  |
+| 2649   | Layout 31            | `3c4ffa55629f`  |
+| 2644   | Layout 31            | `3c4ffa55629f`  |
+| 2637   | Layout 31            | `3c4ffa55629f`  |
+| 2629   | Layout 31            | `3c4ffa55629f`  |
+| 2619   | Layout 30            | `3c4ffa55629f`  |
+| 2612   | Layout 30            | `3c4ffa55629f`  |
+| 2606   | Layout 29            | `3c4ffa55629f`  |
+| 2602   | Layout 29            | `3c4ffa55629f`  |
+| 2601   | Layout 29            | `3c4ffa55629f`  |
+| 2592   | Layout 29            | `3c4ffa55629f`  |
+| 2583   | Layout 29            | `3c4ffa55629f`  |
+| 2575   | Layout 29            | `3c4ffa55629f`  |
+| 2567   | Layout 29            | `3c4ffa55629f`  |
+| 2560   | Layout 29            | `3c4ffa55629f`  |
+| 2553   | Layout 29            | `3c4ffa55629f`  |
+| 2545   | Layout 29            | `3c4ffa55629f`  |
+| 2538   | Layout 29            | `3c4ffa55629f`  |
+| 2529   | Layout 29            | `3c4ffa55629f`  |
+| 2519   | Layout 29            | `3c4ffa55629f`  |
+| 2513   | Layout 29            | `3c4ffa55629f`  |
+| 2510   | Layout 28            | `3c4ffa55629f`  |
+| 2507   | Layout 28            | `3c4ffa55629f`  |
+| 2503   | Layout 27            | `3c4ffa55629f`  |
+| 2498   | Layout 27            | `3c4ffa55629f`  |
+| 2492   | Layout 27            | `3c4ffa55629f`  |
+| 2487   | Layout 26            | `3c4ffa55629f`  |
+| 2480   | Layout 26            | `3c4ffa55629f`  |
+| 2474   | Layout 26            | `3c4ffa55629f`  |
+| 2468   | Layout 26            | `3c4ffa55629f`  |
+| 2460   | Layout 26            | `3c4ffa55629f`  |
+| 2453   | Layout 26            | `3c4ffa55629f`  |
+| 2444   | Layout 26            | `3c4ffa55629f`  |
+| 2438   | Layout 26            | `3c4ffa55629f`  |
+| 2434   | Layout 26            | `3c4ffa55629f`  |
+| 2429   | Layout 26            | `3c4ffa55629f`  |
+| 2421   | Layout 26            | `3c4ffa55629f`  |
+| 2414   | Layout 26            | `3c4ffa55629f`  |
+| 2407   | Layout 26            | `3c4ffa55629f`  |
+| 2401   | Layout 25            | `3c4ffa55629f`  |
+| 2397   | Layout 25            | `3c4ffa55629f`  |
+| 2393   | Layout 25            | `3c4ffa55629f`  |
+| 2384   | Layout 25            | `3c4ffa55629f`  |
+| 2378   | Layout 25            | `3c4ffa55629f`  |
+| 2372   | Layout 24            | `3c4ffa55629f`  |
+| 2358   | Layout 23            | `3c4ffa55629f`  |
+| 2352   | Layout 23            | `3c4ffa55629f`  |
+| 2347   | Layout 23            | `3c4ffa55629f`  |
+| 2343   | Layout 23            | `3c4ffa55629f`  |
+| 2335   | Layout 23            | `3c4ffa55629f`  |
+| 2327   | Layout 23            | `3c4ffa55629f`  |
+| 2324   | Layout 23            | `3c4ffa55629f`  |
+| 2319   | Layout 23            | `3c4ffa55629f`  |
+| 2313   | Layout 23            | `3c4ffa55629f`  |
+| 2308   | Layout 23            | `3c4ffa55629f`  |
+| 2302   | Layout 23            | `3c4ffa55629f`  |
+| 2295   | Layout 23            | `3c4ffa55629f`  |
+| 2290   | Layout 23            | `3c4ffa55629f`  |
+| 2284   | Layout 23            | `3c4ffa55629f`  |
+| 2276   | Layout 23            | `3c4ffa55629f`  |
+| 2269   | Layout 23            | `3c4ffa55629f`  |
+| 2259   | Layout 23            | `3c4ffa55629f`  |
+| 2250   | Layout 23            | `3c4ffa55629f`  |
+| 2243   | Layout 23            | `3c4ffa55629f`  |
+| 2235   | Layout 23            | `3c4ffa55629f`  |
+| 2229   | Layout 23            | `3c4ffa55629f`  |
+| 2224   | Layout 23            | `3c4ffa55629f`  |
+| 2218   | Layout 23            | `3c4ffa55629f`  |
+| 2215   | Layout 23            | `3c4ffa55629f`  |
+| 2207   | Layout 23            | `3c4ffa55629f`  |
+| 2203   | Layout 23            | `3c4ffa55629f`  |
+| 2196   | Layout 23            | `3c4ffa55629f`  |
+| 2192   | Layout 23            | `3c4ffa55629f`  |
+| 2189   | Layout 23            | `3c4ffa55629f`  |
+| 2183   | Layout 23            | `3c4ffa55629f`  |
+| 2179   | Layout 23            | `3c4ffa55629f`  |
+| 2171   | Layout 23            | `3c4ffa55629f`  |
+| 2163   | Layout 23            | `3c4ffa55629f`  |
+| 2156   | Layout 23            | `3c4ffa55629f`  |
+| 2151   | Layout 23            | `3c4ffa55629f`  |
+| 2147   | Layout 23            | `3c4ffa55629f`  |
+| 2142   | Layout 23            | `3c4ffa55629f`  |
+| 2138   | Layout 23            | `3c4ffa55629f`  |
+| 2134   | Layout 23            | `3c4ffa55629f`  |
+| 2130   | Layout 23            | `3c4ffa55629f`  |
+| 2122   | Layout 23            | `3c4ffa55629f`  |
+| 2107   | Layout 23            | `3c4ffa55629f`  |
+| 2098   | Layout 23            | `3c4ffa55629f`  |
+| 2089   | Layout 23            | `3c4ffa55629f`  |
+| 2081   | Layout 23            | `3c4ffa55629f`  |
+| 2073   | Layout 23            | `3c4ffa55629f`  |
+| 2067   | Layout 23            | `3c4ffa55629f`  |
+| 2063   | Layout 23            | `3c4ffa55629f`  |
+| 2059   | Layout 23            | `3c4ffa55629f`  |
+| 2052   | Layout 23            | `3c4ffa55629f`  |
+| 2044   | Layout 23            | `3c4ffa55629f`  |
+| 2039   | Layout 23            | `3c4ffa55629f`  |
+| 2032   | Layout 23            | `3c4ffa55629f`  |
+| 2025   | Layout 23            | `3c4ffa55629f`  |
+| 2011   | Layout 23            | `3c4ffa55629f`  |
+| 2005   | Layout 23            | `3c4ffa55629f`  |
+| 2000   | Layout 23            | `3c4ffa55629f`  |
+| 1996   | Layout 23            | `3c4ffa55629f`  |
+| 1991   | Layout 23            | `3c4ffa55629f`  |
+| 1985   | Layout 22            | `3c4ffa55629f`  |
+| 1980   | Layout 21            | `3c4ffa55629f`  |
+| 1969   | Layout 21            | `3c4ffa55629f`  |
+| 1964   | Layout 21            | `3c4ffa55629f`  |
+| 1958   | Layout 21            | `3c4ffa55629f`  |
+| 1950   | Layout 21            | `3c4ffa55629f`  |
+| 1945   | Layout 21            | `3c4ffa55629f`  |
+| 1937   | Layout 21            | `3c4ffa55629f`  |
+| 1933   | Layout 20            | `3c4ffa55629f`  |
+| 1927   | Layout 19            | `3c4ffa55629f`  |
+| 1921   | Layout 19            | `3c4ffa55629f`  |
+| 1914   | Layout 19            | `3c4ffa55629f`  |
+| 1908   | Layout 19            | `3c4ffa55629f`  |
+| 1897   | Layout 19            | `3c4ffa55629f`  |
+| 1892   | Layout 19            | `3c4ffa55629f`  |
+| 1886   | Layout 19            | `3c4ffa55629f`  |
+| 1881   | Layout 19            | `3c4ffa55629f`  |
+| 1871   | Layout 19            | `3c4ffa55629f`  |
+| 1866   | Layout 19            | `3c4ffa55629f`  |
+| 1862   | Layout 19            | `3c4ffa55629f`  |
+| 1854   | Layout 19            | `3c4ffa55629f`  |
+| 1846   | Layout 19            | `3c4ffa55629f`  |
+| 1838   | Layout 19            | `3c4ffa55629f`  |
+| 1832   | Layout 19            | `3c4ffa55629f`  |
+| 1826   | Layout 19            | `3c4ffa55629f`  |
+| 1822   | Layout 19            | `3c4ffa55629f`  |
+| 1818   | Layout 19            | `3c4ffa55629f`  |
+| 1804   | Layout 18            | `3c4ffa55629f`  |
+| 1794   | Layout 18            | `3c4ffa55629f`  |
+| 1790   | Layout 18            | `3c4ffa55629f`  |
+| 1784   | Layout 18            | `3c4ffa55629f`  |
+| 1774   | Layout 18            | `3c4ffa55629f`  |
+| 1771   | Layout 18            | `3c4ffa55629f`  |
+| 1762   | Layout 18            | `3c4ffa55629f`  |
+| 1759   | Layout 18            | `3c4ffa55629f`  |
+| 1754   | Layout 18            | `3c4ffa55629f`  |
+| 1749   | Layout 17            | `3c4ffa55629f`  |
+| 1743   | Layout 17            | `3c4ffa55629f`  |
+| 1737   | Layout 17            | `3c4ffa55629f`  |
+| 1731   | Layout 17            | `3c4ffa55629f`  |
+| 1725   | Layout 17            | `3c4ffa55629f`  |
+| 1717   | Layout 17            | `3c4ffa55629f`  |
+| 1710   | Layout 17            | `3c4ffa55629f`  |
+| 1704   | Layout 17            | `3c4ffa55629f`  |
+| 1698   | Layout 17            | `3c4ffa55629f`  |
+| 1690   | Layout 17            | `3c4ffa55629f`  |
+| 1685   | Layout 17            | `3c4ffa55629f`  |
+| 1680   | Layout 17            | `3c4ffa55629f`  |
+| 1674   | Layout 17            | `3c4ffa55629f`  |
+| 1668   | Layout 16            | `3c4ffa55629f`  |
+| 1659   | Layout 16            | `3c4ffa55629f`  |
+| 1649   | Layout 16            | `3c4ffa55629f`  |
+| 1642   | Layout 16            | `3c4ffa55629f`  |
+| 1636   | Layout 16            | `3c4ffa55629f`  |
+| 1628   | Layout 16            | `3c4ffa55629f`  |
+| 1622   | Layout 16            | `3c4ffa55629f`  |
+| 1614   | Layout 16            | `3c4ffa55629f`  |
+| 1608   | Layout 16            | `3c4ffa55629f`  |
+| 1602   | Layout 16            | `3c4ffa55629f`  |
+| 1598   | Layout 16            | `3c4ffa55629f`  |
+| 1594   | Layout 16            | `3c4ffa55629f`  |
+| 1590   | Layout 16            | `3c4ffa55629f`  |
+| 1587   | Layout 16            | `3c4ffa55629f`  |
+| 1584   | Layout 16            | `3c4ffa55629f`  |
+| 1579   | Layout 16            | `3c4ffa55629f`  |
+| 1572   | Layout 16            | `3c4ffa55629f`  |
+| 1565   | Layout 16            | `3c4ffa55629f`  |
+| 1559   | Layout 15            | `3c4ffa55629f`  |
+| 1554   | Layout 15            | `3c4ffa55629f`  |
+| 1547   | Layout 15            | `3c4ffa55629f`  |
+| 1537   | Layout 15            | `3c4ffa55629f`  |
+| 1529   | Layout 15            | `3c4ffa55629f`  |
+| 1524   | Layout 15            | `3c4ffa55629f`  |
+| 1519   | Layout 15            | `3c4ffa55629f`  |
+| 1509   | Layout 14            | `3c4ffa55629f`  |
+| 1506   | Layout 14            | `3c4ffa55629f`  |
+| 1504   | Layout 14            | `3c4ffa55629f`  |
+| 1500   | Layout 13            | `3c4ffa55629f`  |
+| 1493   | Layout 13            | `3c4ffa55629f`  |
+| 1489   | Layout 13            | `3c4ffa55629f`  |
+| 1485   | Layout 13            | `3c4ffa55629f`  |
+| 1481   | Layout 13            | `3c4ffa55629f`  |
+| 1474   | Layout 13            | `3c4ffa55629f`  |
+| 1466   | Layout 12            | `3c4ffa55629f`  |
+| 1462   | Layout 12            | `3c4ffa55629f`  |
+| 1459   | Layout 12            | `3c4ffa55629f`  |
+| 1453   | Layout 12            | `3c4ffa55629f`  |
+| 1450   | Layout 12            | `3c4ffa55629f`  |
+| 1445   | Layout 12            | `3c4ffa55629f`  |
+| 1439   | Layout 12            | `3c4ffa55629f`  |
+| 1433   | Layout 11            | `3c4ffa55629f`  |
+| 1430   | Layout 10            | `3c4ffa55629f`  |
+| 1426   | Layout 10            | `3c4ffa55629f`  |
+| 1421   | Layout 10            | `3c4ffa55629f`  |
+| 1417   | Layout 9             | `3c4ffa55629f`  |
+| 1416   | Layout 9             | `3c4ffa55629f`  |
+| 1409   | Layout 9             | `3c4ffa55629f`  |
+| 1405   | Layout 9             | `3c4ffa55629f`  |
+| 1401   | Layout 9             | `3c4ffa55629f`  |
+| 1396   | Layout 9             | `3c4ffa55629f`  |
+| 1391   | Layout 9             | `3c4ffa55629f`  |
+| 1390   | Layout 9             | `3c4ffa55629f`  |
+| 1386   | Layout 9             | `3c4ffa55629f`  |
+| 1381   | Layout 8             | `3c4ffa55629f`  |
+| 1379   | Layout 8             | `3c4ffa55629f`  |
+| 1372   | Layout 8             | `3c4ffa55629f`  |
+| 1366   | Layout 8             | `3c4ffa55629f`  |
+| 1364   | Layout 8             | `3c4ffa55629f`  |
+| 1363   | Layout 8             | `3c4ffa55629f`  |
+| 1360   | Layout 8             | `3c4ffa55629f`  |
+| 1358   | Layout 8             | `3c4ffa55629f`  |
+| 1355   | Layout 8             | `3c4ffa55629f`  |
+| 1351   | Layout 8             | `3c4ffa55629f`  |
+| 1348   | Layout 8             | `3c4ffa55629f`  |
+| 1346   | Layout 8             | `3c4ffa55629f`  |
+| 1341   | Layout 7             | `3c4ffa55629f`  |
+| 1340   | Layout 7             | `3c4ffa55629f`  |
+| 1338   | Layout 7             | `3c4ffa55629f`  |
+| 1335   | Layout 7             | `3c4ffa55629f`  |
+| 1333   | Layout 8             | `3c4ffa55629f`  |
+| 1329   | Layout 8             | `3c4ffa55629f`  |
+| 1327   | Layout 8             | `3c4ffa55629f`  |
+| 1324   | Layout 8             | `3c4ffa55629f`  |
+| 1321   | Layout 8             | `3c4ffa55629f`  |
+| 1319   | Layout 8             | `3c4ffa55629f`  |
+| 1318   | Layout 8             | `3c4ffa55629f`  |
+| 1316   | Layout 8             | `3c4ffa55629f`  |
+| 1313   | Layout 8             | `3c4ffa55629f`  |
+| 1311   | Layout 8             | `3c4ffa55629f`  |
+| 1309   | Layout 8             | `3c4ffa55629f`  |
+| 1304   | Layout 8             | `3c4ffa55629f`  |
+| 1292   | Layout 8             | `3c4ffa55629f`  |
+| 1286   | Layout 8             | `3c4ffa55629f`  |
+| 1280   | Layout 6             | `3c4ffa55629f`  |
+| 1276   | Layout 6             | `3c4ffa55629f`  |
+| 1267   | Layout 6             | `3c4ffa55629f`  |
+| 1261   | Layout 6             | `3c4ffa55629f`  |
+| 1256   | Layout 6             | `3c4ffa55629f`  |
+| 1250   | Layout 6             | `3c4ffa55629f`  |
+| 1246   | Layout 6             | `3c4ffa55629f`  |
+| 1239   | Layout 6             | `3c4ffa55629f`  |
+| 1230   | Layout 6             | `3c4ffa55629f`  |
+| 1226   | Layout 6             | `3c4ffa55629f`  |
+| 1220   | Layout 6             | `3c4ffa55629f`  |
+| 1217   | Layout 6             | `3c4ffa55629f`  |
+| 1211   | Layout 6             | `3c4ffa55629f`  |
+| 1210   | Layout 6             | `3c4ffa55629f`  |
+| 1208   | Layout 6             | `3c4ffa55629f`  |
+| 1203   | Layout 6             | `3c4ffa55629f`  |
+| 1197   | Layout 6             | `3c4ffa55629f`  |
+| 1194   | Layout 6             | `3c4ffa55629f`  |
+| 1192   | Layout 6             | `3c4ffa55629f`  |
+| 1187   | Layout 6             | `3c4ffa55629f`  |
+| 1183   | Layout 5             | `3c4ffa55629f`  |
+| 1177   | Layout 5             | `3c4ffa55629f`  |
+| 1173   | Layout 5             | `3c4ffa55629f`  |
+| 1167   | Layout 5             | `3c4ffa55629f`  |
+| 1164   | Layout 5             | `3c4ffa55629f`  |
+| 1156   | Layout 5             | `3c4ffa55629f`  |
+| 1149   | Layout 5             | `3c4ffa55629f`  |
+| 1144   | Layout 5             | `3c4ffa55629f`  |
+| 1137   | Layout 5             | `3c4ffa55629f`  |
+| 1132   | Layout 5             | `3c4ffa55629f`  |
+| 1127   | Layout 5             | `3c4ffa55629f`  |
+| 1122   | Layout 5             | `3c4ffa55629f`  |
+| 1118   | Layout 5             | `3c4ffa55629f`  |
+| 1114   | Layout 4             | `3c4ffa55629f`  |
+| 1109   | Layout 4             | `3c4ffa55629f`  |
+| 1102   | Layout 4             | `3c4ffa55629f`  |
+| 1096   | Layout 4             | `3c4ffa55629f`  |
+| 1088   | Layout 3             | `3c4ffa55629f`  |
+| 1081   | Layout 3             | `3c4ffa55629f`  |
+| 1076   | Layout 2             | `3c4ffa55629f`  |
+| 1069   | Layout 2             | `3c4ffa55629f`  |
+| 1064   | Layout 2             | `3c4ffa55629f`  |
+| 1058   | Layout 2             | `3c4ffa55629f`  |
+| 1051   | Layout 2             | `3c4ffa55629f`  |
+| 1044   | Layout 2             | `3c4ffa55629f`  |
+| 1036   | Layout 1             | `3c4ffa55629f`  |
+| 1026   | Layout 1             | `3c4ffa55629f`  |
+| 1016   | Layout 2             | `3c4ffa55629f`  |
+| 1009   | Layout 2             | `3c4ffa55629f`  |
+| 1005   | Layout 2             | `3c4ffa55629f`  |
+| 1000   | Layout 2             | `3c4ffa55629f`  |
+| 998    | Layout 2             | `3c4ffa55629f`  |
+| 990    | Layout 2             | `3c4ffa55629f`  |
+| 979    | Layout 2             | `3c4ffa55629f`  |
+| 972    | No documented layout | `3c4ffa55629f`  |
+| 963    | No documented layout | `3c4ffa55629f`  |
+| 955    | No documented layout | `3c4ffa55629f`  |
+| 946    | No documented layout | `3c4ffa55629f`  |
+| 938    | No documented layout | `3c4ffa55629f`  |
+| 927    | No documented layout | `3c4ffa55629f`  |
+| 911    | No documented layout | `3c4ffa55629f`  |
+| 904    | No documented layout | `3c4ffa55629f`  |
+| 899    | No documented layout | `3c4ffa55629f`  |
+| 894    | No documented layout | `3c4ffa55629f`  |
+| 885    | No documented layout | `3c4ffa55629f`  |
+| 879    | No documented layout | `3c4ffa55629f`  |
+| 872    | No documented layout | `3c4ffa55629f`  |
+| 864    | No documented layout | `3c4ffa55629f`  |
+| 855    | No documented layout | `3c4ffa55629f`  |
+| 853    | No documented layout | `3c4ffa55629f`  |
+| 845    | No documented layout | `3c4ffa55629f`  |
+| 837    | No documented layout | `3c4ffa55629f`  |
+| 829    | No documented layout | `3c4ffa55629f`  |
+| 822    | No documented layout | `3c4ffa55629f`  |
+| 814    | No documented layout | `3c4ffa55629f`  |
+| 805    | No documented layout | `3c4ffa55629f`  |
+| 794    | No documented layout | `3c4ffa55629f`  |
+| 787    | No documented layout | `3c4ffa55629f`  |
+| 780    | No documented layout | `3c4ffa55629f`  |
+| 771    | No documented layout | `3c4ffa55629f`  |
+| 760    | No documented layout | `3c4ffa55629f`  |
+| 748    | No documented layout | `3c4ffa55629f`  |
+| 741    | No documented layout | `3c4ffa55629f`  |
+| 736    | No documented layout | `3c4ffa55629f`  |
+| 731    | No documented layout | `3c4ffa55629f`  |
+| 723    | No documented layout | `3c4ffa55629f`  |
+| 711    | No documented layout | `3c4ffa55629f`  |
+| 707    | No documented layout | `3c4ffa55629f`  |
+| 697    | No documented layout | `3c4ffa55629f`  |
+| 689    | No documented layout | `3c4ffa55629f`  |
+| 683    | No documented layout | `3c4ffa55629f`  |
+| 678    | No documented layout | `3c4ffa55629f`  |
+| 670    | No documented layout | `3c4ffa55629f`  |
+| 661    | No documented layout | `3c4ffa55629f`  |
+| 656    | No documented layout | `3c4ffa55629f`  |
+| 652    | No documented layout | `3c4ffa55629f`  |
+| 643    | No documented layout | `3c4ffa55629f`  |
+| 637    | No documented layout | `3c4ffa55629f`  |
+| 630    | No documented layout | `3c4ffa55629f`  |
+| 627    | No documented layout | `3c4ffa55629f`  |
+| 621    | No documented layout | `3c4ffa55629f`  |
+| 617    | No documented layout | `3c4ffa55629f`  |
+| 615    | No documented layout | `3c4ffa55629f`  |
+| 606    | No documented layout | `3c4ffa55629f`  |
+| 599    | No documented layout | `3c4ffa55629f`  |
+| 592    | No documented layout | `3c4ffa55629f`  |
+| 586    | No documented layout | `3c4ffa55629f`  |
+| 577    | No documented layout | `3c4ffa55629f`  |
+| 569    | No documented layout | `3c4ffa55629f`  |
+| 561    | No documented layout | `3c4ffa55629f`  |
+| 554    | No documented layout | `3c4ffa55629f`  |
+| 542    | No documented layout | `3c4ffa55629f`  |
+| 532    | No documented layout | `3c4ffa55629f`  |
+| 531    | No documented layout | `3c4ffa55629f`  |
+| 526    | No documented layout | `3c4ffa55629f`  |
+| 521    | No documented layout | `3c4ffa55629f`  |
+| 517    | No documented layout | `3c4ffa55629f`  |
+| 510    | No documented layout | `3c4ffa55629f`  |
+| 508    | No documented layout | `3c4ffa55629f`  |
+| 504    | No documented layout | `3c4ffa55629f`  |
+| 497    | No documented layout | `3c4ffa55629f`  |
+| 491    | No documented layout | `3c4ffa55629f`  |
+| 485    | No documented layout | `3c4ffa55629f`  |
+| 478    | No documented layout | `3c4ffa55629f`  |
+| 472    | No documented layout | `3c4ffa55629f`  |
+| 466    | No documented layout | `3c4ffa55629f`  |
+| 457    | No documented layout | `3c4ffa55629f`  |
+| 452    | No documented layout | `3c4ffa55629f`  |
+| 449    | No documented layout | `3c4ffa55629f`  |
+| 435    | No documented layout | `3c4ffa55629f`  |
 
 <!-- versions:end -->
 
@@ -2142,10 +2142,10 @@ those of every chart read with it.
 | `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
 | `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
 | `+0x40` | Element Record[record_count] | records | |
-| `records+0x00` | u32 | first_item_count | `0` to `4` |
-| `records+0x04` | Frame Item[first_item_count] | unknown_first_items | |
-| `unknown_first_items+0x00` | u32 | guard_item_count | `0` on 55,089 of the 102,748, `1` on 47,433 (client 3537 PcRaw file) |
-| `unknown_first_items+0x04` | Guard Item[guard_item_count] | guard_items | |
+| `records+0x00` | u32 | camera_rotation_item_count | `0` to `4` |
+| `records+0x04` | Camera Rotation Item[camera_rotation_item_count] | camera_rotation_items | |
+| `camera_rotation_items+0x00` | u32 | guard_item_count | `0` on 55,089 of the 102,748, `1` on 47,433 (client 3537 PcRaw file) |
+| `camera_rotation_items+0x04` | Guard Item[guard_item_count] | guard_items | |
 | `guard_items+0x00` | u32 | third_item_count | `1` on 102,732 of the 102,748 (client 3537 PcRaw file) |
 | `guard_items+0x04` | Frame Item[third_item_count] | unknown_third_items | |
 | `unknown_third_items+0x00` | u64 | parameter_size | `247` on all 102,748 (client 3537 PcRaw file) |
@@ -2166,27 +2166,46 @@ Layout 18's Element Record without its `unknown_set_00`.
 
 ### Element Parameters (247 bytes)
 
-The Layout 18 Element Parameters, rearranged and with smaller types. The fields were placed by value: the PcRaw files of clients 1784 and 3537 share 27,509 elements by action name and animation, and each field's Notes count the elements on which it holds the Layout 18 field's value. The frames and speeds were placed the same way between clients 1804 and 1818, where the block changed: `start_frame` holds the older value on 80,430 of the 80,450 elements both have. The fields without a count were placed on clients 1818 to 2513 against client 1804 and here against client 2513: on the 42,848 elements clients 2513 and 3561 share, each value of the mount and ship fields, `sub_resource_type` and `battle_aimed_action_type` that is not the default is the same. The field meanings are Layout 18's.
+The Layout 18 Element Parameters, rearranged and with smaller types. The fields were placed by value: the PcRaw files of clients 1784 and 3537 share 27,509 elements by action name and animation, and each field's Notes count the elements on which it holds the Layout 18 field's value. The frames and speeds were placed the same way between clients 1804 and 1818, where the block changed: `start_frame` holds the older value on 80,430 of the 80,450 elements both have. The other fields named after Layout 18's summary attributes were placed on clients 1818 to 2513 against client 1804 and here against client 2513: on the 42,848 elements clients 2513 and 3561 share, each value of the mount and ship fields, `sub_resource_type` and `battle_aimed_action_type` that is not the default is the same. The field meanings are Layout 18's.
+
+The fields without a summary attribute take their names from the action struct in the 2016 client's debug symbols. Its members have the same order, and the values its constructor sets are the ones most elements hold. They were placed here by comparing the PcRaw files of clients 1784, 1818, 2335, 2372, 2510, 2513, 2919, 3258 and 3561 one after the other. Counts without a client number are the 103,097 elements of the client 3561 PcRaw file.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | Bits. `0x200` on all but 60 elements, which have `0x20` |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | Same value as on client 1784 on 27,501 |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | Radians per second, `15.708` (900 degrees) by default. Same value as on client 1784 on 43,752 of 43,908 |
+| `+0x14` | f32 | rotation_look | Radians, `0` on all but 6 |
+| `+0x18` | f32[4] | attach_bone_offset | `0`, `0`, `0`, `1` on all 103,097 |
+| `+0x28` | f32 | terminal_speed | The highest falling speed, `-1800` by default |
+| `+0x2C` | f32 | time_to_terminal_speed | Seconds, `0.5` by default |
+| `+0x30` | f32 | unknown_30 | `20` on 103,040 |
+| `+0x34` | f32 | jump_height_scale | `-1` when not set |
+| `+0x38` | u32 | action_time_bar_color | ARGB, `0xFFFFFFFF` by default |
+| `+0x3C` | f32 | camera_yaw_lock_limit | Radians, pi by default |
+| `+0x40` | f32 | camera_yaw_lock_offset | Radians |
+| `+0x44` | u32 | remain_sound_id_bits | One bit per sound ID, on 860 elements |
+| `+0x48` | f32 | unknown_48 | |
+| `+0x4C` | f32 | unknown_4c | |
+| `+0x50` | bytes[4] | unknown_50 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | Same value as on client 1784 on 27,379; a u16 here, an i32 in Layout 18. All 19,075 non-zero values of the 102,748 elements of the client 3537 PcRaw file are keys of that client's skill table |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | `2000` by default |
+| `+0x60` | u16 | mouse_mode_targeting_range | `0` when not set |
 | `+0x62` | i32 | apply_sp | Same value as on client 1784 on 26,694; 728 of the 815 others differ from it by a multiple of 50 (`200` to `150`) |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[12] | unknown_6a | |
+| `+0x6A` | u16[6] | attack_absorb_more_amounts | The amounts of `attack_absorb_types` 2 to 7 |
 | `+0x76` | i32 | need_combine_wave_point | |
 | `+0x7A` | bytes[2] | unknown_7a | |
 | `+0x7C` | i16 | start_frame | Same value as on client 1784 on 26,744 of the 27,131 elements whose name and animation are on one element of each file |
 | `+0x7E` | i16 | end_frame | Same value as on client 1784 on 25,995 of those 27,131. `-1` when the clip plays to its end |
-| `+0x80` | bytes[8] | unknown_80 | |
+| `+0x80` | i16 | start_avoid_time | `0` on the 2,246 elements with an `end_avoid_time`, `-1` on the others |
+| `+0x82` | i16 | end_avoid_time | `300` to `3000` on most of the 2,246, `-1` without one |
+| `+0x84` | bytes[4] | unknown_84 | |
 | `+0x88` | i32 | vary_max_sp_by_vehicle | |
 | `+0x8C` | bytes[2] | unknown_8c | |
 | `+0x8E` | u16 | max_varied_speed | |
@@ -2196,9 +2215,13 @@ The Layout 18 Element Parameters, rearranged and with smaller types. The fields 
 | `+0x96` | bytes[4] | unknown_96 | |
 | `+0x9A` | u16 | social_action_key | A u8 at the end of the block up to Layout 29 |
 | `+0x9C` | u16 | animation_speed | A whole percentage: `120` is Layout 18's `1.2`. Same value as on client 1784 on 25,762 of the 27,131 |
-| `+0x9E` | bytes[6] | unknown_9e | |
+| `+0x9E` | u16 | vehicle_rotation_rate | A whole percentage. Layout 18's value times 100 on all 43,908 |
+| `+0xA0` | u16 | camera_reset_time | Hundredths of a second, `30` by default. Layout 18's value times 100 on all 43,908 |
+| `+0xA2` | bytes[2] | unknown_a2 | |
 | `+0xA4` | u16 | animation_speed_dup | Same value as `animation_speed` on all 102,748 elements of the client 3537 PcRaw file |
-| `+0xA6` | bytes[3] | unknown_a6 | |
+| `+0xA6` | bytes[1] | unknown_a6 | |
+| `+0xA7` | u8 | aim_ik | A whole percentage. Layout 18's value times 100 on 43,902 of 43,908 |
+| `+0xA8` | u8 | face_morph_weight | A whole percentage, `100` on all 103,097 |
 | `+0xA9` | u8 | damage_rate | A whole percentage, as `animation_speed`. On client 3561, `90`, `85`, `80` and `75` on many attacks that hold `100` on client 2513 |
 | `+0xAA` | bytes[1] | unknown_aa | |
 | `+0xAB` | u8 | stamina_speed | A whole percentage, as `animation_speed`. Same value as on client 1784 on 27,106 of the 27,131 |
@@ -2206,24 +2229,48 @@ The Layout 18 Element Parameters, rearranged and with smaller types. The fields 
 | `+0xAD` | u8 | action_type | Same value as on client 1784 on 27,112 |
 | `+0xAE` | u8 | move_direction | Same value as on client 1784 on 27,444 |
 | `+0xAF` | u8 | sp_use_type | Same value as on client 1784 on 26,685 |
-| `+0xB0` | bytes[4] | unknown_b0 | |
+| `+0xB0` | bytes[1] | unknown_b0 | |
+| `+0xB1` | u8[3] | reset_event_count_types | The event counters the action resets, `3` for none. `0`, `1`, `2` on 1,753 |
 | `+0xB4` | u8 | apply_speed_buff_type | Same value as on client 1784 on 26,409 |
-| `+0xB5` | bytes[24] | unknown_b5 | |
+| `+0xB5` | u8 | need_buff_module | `202` on all 103,097, no buff module |
+| `+0xB6` | u8 | blending_type | `5` for none |
+| `+0xB7` | u8 | look_at_type | |
+| `+0xB8` | u8 | tilt_type | |
+| `+0xB9` | u8 | cross_hair_type | |
+| `+0xBA` | u8 | camera_reset_type | |
+| `+0xBB` | u8 | action_time_bar_type | |
+| `+0xBC` | u8 | weight_level | `4` (none) on all 103,097 |
+| `+0xBD` | u8[8] | attack_absorb_types | What each amount is taken from, `8` for none. No amount above `0` has type `8` |
+| `+0xC5` | u8[8] | attack_absorb_count_types | |
 | `+0xCD` | u8 | sub_resource_type | |
-| `+0xCE` | bytes[2] | unknown_ce | |
+| `+0xCE` | u8 | damage_type_for_die_action | `15` (none) on all 103,097 |
+| `+0xCF` | u8 | external_branch_type | |
 | `+0xD0` | u8 | navigation_type | Same value as on client 1784 on 25,987 |
 | `+0xD1` | u8 | interaction_type | |
-| `+0xD2` | bytes[2] | unknown_d2 | |
+| `+0xD2` | u8 | exp_give_to_vehicle_type | `2` (none) on all 103,097 |
+| `+0xD3` | u8 | character_shape_type | `0` when standing, `6` on the `HUNKERDOWN` and swimming actions |
 | `+0xD4` | u8 | vehicle_skill_key | |
-| `+0xD5` | bytes[1] | unknown_d5 | |
+| `+0xD5` | u8 | quick_time_event_type | `10` for none |
 | `+0xD6` | u8 | battle_aimed_action_type | |
-| `+0xD7` | bytes[5] | unknown_d7 | |
+| `+0xD7` | bytes[1] | unknown_d7 | |
+| `+0xD8` | u8 | skip_root_transition_blending | `2` on 691, most of them `RIDE_ON` and `RIDE_OFF` actions |
+| `+0xD9` | u8 | idle_stance_ik | `1` on 20,367 |
+| `+0xDA` | u8 | four_leg_stance_ik | `1` or `2` on 1,806 elements, most of them of mounts |
+| `+0xDB` | u8 | attach_terrain_type | |
 | `+0xDC` | u8 | item_access_level | Same value as on client 1784 on 26,604 |
-| `+0xDD` | bytes[1] | unknown_dd | |
+| `+0xDD` | u8 | add_dv | `0` on all 103,097, as `add_pv` is on nearly all |
 | `+0xDE` | u8 | add_pv | `0` on most elements of client 3561 that hold a value on client 2513 |
-| `+0xDF` | bytes[3] | unknown_df | |
+| `+0xDF` | u8 | aim_cannon | `1` or `2` on cannon and siege weapon actions |
+| `+0xE0` | bytes[2] | unknown_e0 | |
 | `+0xE2` | u8 | cur_servant_gear | |
-| `+0xE3` | bytes[20] | unknown_e3 | |
+| `+0xE3` | bytes[2] | unknown_e3 | |
+| `+0xE5` | i8 | face_morph_index | `-1` for none |
+| `+0xE6` | bytes[1] | unknown_e6 | |
+| `+0xE7` | i8 | vary_wp | |
+| `+0xE8` | i8 | vary_srp | |
+| `+0xE9` | u8 | pet_attachable_level | `1` or `2` on idle actions of players and mounts, `3` on carriages |
+| `+0xEA` | bytes[6] | unknown_ea | |
+| `+0xF0` | u8[7] | action_flags | See Element Parameter Flags |
 
 ### Guard Item (17 bytes)
 
@@ -2240,13 +2287,26 @@ starts at the frame after the one before it (client 3537 PcRaw file).
 | `+0x01` | i64 | start_frame | `0` on most items |
 | `+0x09` | i64 | end_frame | `0x7FFFFFFFFFFFFFFF` on 44,008 of the 47,890 items (client 3537 PcRaw file): the whole action |
 
+### Camera Rotation Item (9 bytes)
+
+How the camera turns between two frames. Up to Layout 26 it is one byte of
+the parameters, for the whole action. Of the 93,623 elements clients 2372 and
+2510 share, 93,545 have the older byte as the value of their first item, or no
+item where the byte is `0`.
+
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `+0x00` | u8 | camera_rotation | Layout 18's `camera_rotation` values, and `6` |
+| `+0x01` | f32 | start_frame | `0` on most items |
+| `+0x05` | f32 | end_frame | `0x5F000000` (2^63 as f32) on most items, `999.0` on the last of several |
+
 ### Frame Item (9 bytes)
 
 A value that holds between two frames, as the Guard Item, with f32 frames.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | u8 | unknown_00 | `0` to `6` in the first list, which was one byte of the parameters up to Layout 26 (`0xAE`). `0` or `1` in the third |
+| `+0x00` | u8 | unknown_00 | `0` or `1` |
 | `+0x01` | f32 | start_frame | `0` on most items |
 | `+0x05` | f32 | end_frame | `0x5F000000` (2^63 as f32) on most items, `999.0` on the last of several |
 
@@ -2373,10 +2433,10 @@ Layout 39's Element with two parameter sizes.
 | `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
 | `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
 | `+0x40` | Element Record[record_count] | records | |
-| `records+0x00` | u32 | first_item_count | |
-| `records+0x04` | Frame Item[first_item_count] | unknown_first_items | |
-| `unknown_first_items+0x00` | u32 | guard_item_count | |
-| `unknown_first_items+0x04` | Guard Item[guard_item_count] | guard_items | |
+| `records+0x00` | u32 | camera_rotation_item_count | |
+| `records+0x04` | Camera Rotation Item[camera_rotation_item_count] | camera_rotation_items | |
+| `camera_rotation_items+0x00` | u32 | guard_item_count | |
+| `camera_rotation_items+0x04` | Guard Item[guard_item_count] | guard_items | |
 | `guard_items+0x00` | u32 | third_item_count | |
 | `guard_items+0x04` | Frame Item[third_item_count] | unknown_third_items | |
 | `unknown_third_items+0x00` | u64 | parameter_size | `247` or `246` |
@@ -2390,23 +2450,38 @@ Layout 39's Element Parameters without the byte at `0xEF`.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | |
+| `+0x14` | f32 | rotation_look | |
+| `+0x18` | f32[4] | attach_bone_offset | |
+| `+0x28` | f32 | terminal_speed | |
+| `+0x2C` | f32 | time_to_terminal_speed | |
+| `+0x30` | bytes[4] | unknown_30 | |
+| `+0x34` | f32 | jump_height_scale | |
+| `+0x38` | u32 | action_time_bar_color | |
+| `+0x3C` | f32 | camera_yaw_lock_limit | |
+| `+0x40` | f32 | camera_yaw_lock_offset | |
+| `+0x44` | u32 | remain_sound_id_bits | |
+| `+0x48` | bytes[12] | unknown_48 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | |
+| `+0x60` | u16 | mouse_mode_targeting_range | |
 | `+0x62` | i32 | apply_sp | |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[12] | unknown_6a | |
+| `+0x6A` | u16[6] | attack_absorb_more_amounts | |
 | `+0x76` | i32 | need_combine_wave_point | |
 | `+0x7A` | bytes[2] | unknown_7a | |
 | `+0x7C` | i16 | start_frame | |
 | `+0x7E` | i16 | end_frame | |
-| `+0x80` | bytes[8] | unknown_80 | |
+| `+0x80` | i16 | start_avoid_time | |
+| `+0x82` | i16 | end_avoid_time | |
+| `+0x84` | bytes[4] | unknown_84 | |
 | `+0x88` | i32 | vary_max_sp_by_vehicle | |
 | `+0x8C` | bytes[2] | unknown_8c | |
 | `+0x8E` | u16 | max_varied_speed | |
@@ -2416,9 +2491,13 @@ Layout 39's Element Parameters without the byte at `0xEF`.
 | `+0x96` | bytes[4] | unknown_96 | |
 | `+0x9A` | u16 | social_action_key | |
 | `+0x9C` | u16 | animation_speed | |
-| `+0x9E` | bytes[6] | unknown_9e | |
+| `+0x9E` | u16 | vehicle_rotation_rate | |
+| `+0xA0` | u16 | camera_reset_time | |
+| `+0xA2` | bytes[2] | unknown_a2 | |
 | `+0xA4` | u16 | animation_speed_dup | |
-| `+0xA6` | bytes[3] | unknown_a6 | |
+| `+0xA6` | bytes[1] | unknown_a6 | |
+| `+0xA7` | u8 | aim_ik | |
+| `+0xA8` | u8 | face_morph_weight | |
 | `+0xA9` | u8 | damage_rate | |
 | `+0xAA` | bytes[1] | unknown_aa | |
 | `+0xAB` | u8 | stamina_speed | |
@@ -2426,24 +2505,48 @@ Layout 39's Element Parameters without the byte at `0xEF`.
 | `+0xAD` | u8 | action_type | |
 | `+0xAE` | u8 | move_direction | |
 | `+0xAF` | u8 | sp_use_type | |
-| `+0xB0` | bytes[4] | unknown_b0 | |
+| `+0xB0` | bytes[1] | unknown_b0 | |
+| `+0xB1` | u8[3] | reset_event_count_types | |
 | `+0xB4` | u8 | apply_speed_buff_type | |
-| `+0xB5` | bytes[24] | unknown_b5 | |
+| `+0xB5` | u8 | need_buff_module | |
+| `+0xB6` | u8 | blending_type | |
+| `+0xB7` | u8 | look_at_type | |
+| `+0xB8` | u8 | tilt_type | |
+| `+0xB9` | u8 | cross_hair_type | |
+| `+0xBA` | u8 | camera_reset_type | |
+| `+0xBB` | u8 | action_time_bar_type | |
+| `+0xBC` | u8 | weight_level | |
+| `+0xBD` | u8[8] | attack_absorb_types | |
+| `+0xC5` | u8[8] | attack_absorb_count_types | |
 | `+0xCD` | u8 | sub_resource_type | |
-| `+0xCE` | bytes[2] | unknown_ce | |
+| `+0xCE` | u8 | damage_type_for_die_action | |
+| `+0xCF` | u8 | external_branch_type | |
 | `+0xD0` | u8 | navigation_type | |
 | `+0xD1` | u8 | interaction_type | |
-| `+0xD2` | bytes[2] | unknown_d2 | |
+| `+0xD2` | u8 | exp_give_to_vehicle_type | |
+| `+0xD3` | u8 | character_shape_type | |
 | `+0xD4` | u8 | vehicle_skill_key | |
-| `+0xD5` | bytes[1] | unknown_d5 | |
+| `+0xD5` | u8 | quick_time_event_type | |
 | `+0xD6` | u8 | battle_aimed_action_type | |
-| `+0xD7` | bytes[5] | unknown_d7 | |
+| `+0xD7` | bytes[1] | unknown_d7 | |
+| `+0xD8` | u8 | skip_root_transition_blending | |
+| `+0xD9` | u8 | idle_stance_ik | |
+| `+0xDA` | u8 | four_leg_stance_ik | |
+| `+0xDB` | u8 | attach_terrain_type | |
 | `+0xDC` | u8 | item_access_level | |
-| `+0xDD` | bytes[1] | unknown_dd | |
+| `+0xDD` | u8 | add_dv | |
 | `+0xDE` | u8 | add_pv | |
-| `+0xDF` | bytes[3] | unknown_df | |
+| `+0xDF` | u8 | aim_cannon | |
+| `+0xE0` | bytes[2] | unknown_e0 | |
 | `+0xE2` | u8 | cur_servant_gear | |
-| `+0xE3` | bytes[19] | unknown_e3 | |
+| `+0xE3` | bytes[2] | unknown_e3 | |
+| `+0xE5` | i8 | face_morph_index | |
+| `+0xE6` | bytes[1] | unknown_e6 | |
+| `+0xE7` | i8 | vary_wp | |
+| `+0xE8` | i8 | vary_srp | |
+| `+0xE9` | u8 | pet_attachable_level | |
+| `+0xEA` | bytes[5] | unknown_ea | |
+| `+0xEF` | u8[7] | action_flags | |
 
 ## Layout 35
 
@@ -2550,10 +2653,10 @@ Layout 36's Element with other parameter sizes.
 | `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
 | `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
 | `+0x40` | Element Record[record_count] | records | |
-| `records+0x00` | u32 | first_item_count | |
-| `records+0x04` | Frame Item[first_item_count] | unknown_first_items | |
-| `unknown_first_items+0x00` | u32 | guard_item_count | |
-| `unknown_first_items+0x04` | Guard Item[guard_item_count] | guard_items | |
+| `records+0x00` | u32 | camera_rotation_item_count | |
+| `records+0x04` | Camera Rotation Item[camera_rotation_item_count] | camera_rotation_items | |
+| `camera_rotation_items+0x00` | u32 | guard_item_count | |
+| `camera_rotation_items+0x04` | Guard Item[guard_item_count] | guard_items | |
 | `guard_items+0x00` | u32 | third_item_count | |
 | `guard_items+0x04` | Frame Item[third_item_count] | unknown_third_items | |
 | `unknown_third_items+0x00` | u64 | parameter_size | `246` or `245` |
@@ -2567,23 +2670,38 @@ Layout 36's 246-byte Element Parameters without the byte at `0xEE`.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | |
+| `+0x14` | f32 | rotation_look | |
+| `+0x18` | f32[4] | attach_bone_offset | |
+| `+0x28` | f32 | terminal_speed | |
+| `+0x2C` | f32 | time_to_terminal_speed | |
+| `+0x30` | bytes[4] | unknown_30 | |
+| `+0x34` | f32 | jump_height_scale | |
+| `+0x38` | u32 | action_time_bar_color | |
+| `+0x3C` | f32 | camera_yaw_lock_limit | |
+| `+0x40` | f32 | camera_yaw_lock_offset | |
+| `+0x44` | u32 | remain_sound_id_bits | |
+| `+0x48` | bytes[12] | unknown_48 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | |
+| `+0x60` | u16 | mouse_mode_targeting_range | |
 | `+0x62` | i32 | apply_sp | |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[12] | unknown_6a | |
+| `+0x6A` | u16[6] | attack_absorb_more_amounts | |
 | `+0x76` | i32 | need_combine_wave_point | |
 | `+0x7A` | bytes[2] | unknown_7a | |
 | `+0x7C` | i16 | start_frame | |
 | `+0x7E` | i16 | end_frame | |
-| `+0x80` | bytes[8] | unknown_80 | |
+| `+0x80` | i16 | start_avoid_time | |
+| `+0x82` | i16 | end_avoid_time | |
+| `+0x84` | bytes[4] | unknown_84 | |
 | `+0x88` | i32 | vary_max_sp_by_vehicle | |
 | `+0x8C` | bytes[2] | unknown_8c | |
 | `+0x8E` | u16 | max_varied_speed | |
@@ -2593,9 +2711,13 @@ Layout 36's 246-byte Element Parameters without the byte at `0xEE`.
 | `+0x96` | bytes[4] | unknown_96 | |
 | `+0x9A` | u16 | social_action_key | |
 | `+0x9C` | u16 | animation_speed | |
-| `+0x9E` | bytes[6] | unknown_9e | |
+| `+0x9E` | u16 | vehicle_rotation_rate | |
+| `+0xA0` | u16 | camera_reset_time | |
+| `+0xA2` | bytes[2] | unknown_a2 | |
 | `+0xA4` | u16 | animation_speed_dup | |
-| `+0xA6` | bytes[3] | unknown_a6 | |
+| `+0xA6` | bytes[1] | unknown_a6 | |
+| `+0xA7` | u8 | aim_ik | |
+| `+0xA8` | u8 | face_morph_weight | |
 | `+0xA9` | u8 | damage_rate | |
 | `+0xAA` | bytes[1] | unknown_aa | |
 | `+0xAB` | u8 | stamina_speed | |
@@ -2603,24 +2725,48 @@ Layout 36's 246-byte Element Parameters without the byte at `0xEE`.
 | `+0xAD` | u8 | action_type | |
 | `+0xAE` | u8 | move_direction | |
 | `+0xAF` | u8 | sp_use_type | |
-| `+0xB0` | bytes[4] | unknown_b0 | |
+| `+0xB0` | bytes[1] | unknown_b0 | |
+| `+0xB1` | u8[3] | reset_event_count_types | |
 | `+0xB4` | u8 | apply_speed_buff_type | |
-| `+0xB5` | bytes[24] | unknown_b5 | |
+| `+0xB5` | u8 | need_buff_module | |
+| `+0xB6` | u8 | blending_type | |
+| `+0xB7` | u8 | look_at_type | |
+| `+0xB8` | u8 | tilt_type | |
+| `+0xB9` | u8 | cross_hair_type | |
+| `+0xBA` | u8 | camera_reset_type | |
+| `+0xBB` | u8 | action_time_bar_type | |
+| `+0xBC` | u8 | weight_level | |
+| `+0xBD` | u8[8] | attack_absorb_types | |
+| `+0xC5` | u8[8] | attack_absorb_count_types | |
 | `+0xCD` | u8 | sub_resource_type | |
-| `+0xCE` | bytes[2] | unknown_ce | |
+| `+0xCE` | u8 | damage_type_for_die_action | |
+| `+0xCF` | u8 | external_branch_type | |
 | `+0xD0` | u8 | navigation_type | |
 | `+0xD1` | u8 | interaction_type | |
-| `+0xD2` | bytes[2] | unknown_d2 | |
+| `+0xD2` | u8 | exp_give_to_vehicle_type | |
+| `+0xD3` | u8 | character_shape_type | |
 | `+0xD4` | u8 | vehicle_skill_key | |
-| `+0xD5` | bytes[1] | unknown_d5 | |
+| `+0xD5` | u8 | quick_time_event_type | |
 | `+0xD6` | u8 | battle_aimed_action_type | |
-| `+0xD7` | bytes[5] | unknown_d7 | |
+| `+0xD7` | bytes[1] | unknown_d7 | |
+| `+0xD8` | u8 | skip_root_transition_blending | |
+| `+0xD9` | u8 | idle_stance_ik | |
+| `+0xDA` | u8 | four_leg_stance_ik | |
+| `+0xDB` | u8 | attach_terrain_type | |
 | `+0xDC` | u8 | item_access_level | |
-| `+0xDD` | bytes[1] | unknown_dd | |
+| `+0xDD` | u8 | add_dv | |
 | `+0xDE` | u8 | add_pv | |
-| `+0xDF` | bytes[3] | unknown_df | |
+| `+0xDF` | u8 | aim_cannon | |
+| `+0xE0` | bytes[2] | unknown_e0 | |
 | `+0xE2` | u8 | cur_servant_gear | |
-| `+0xE3` | bytes[18] | unknown_e3 | |
+| `+0xE3` | bytes[2] | unknown_e3 | |
+| `+0xE5` | i8 | face_morph_index | |
+| `+0xE6` | bytes[1] | unknown_e6 | |
+| `+0xE7` | i8 | vary_wp | |
+| `+0xE8` | i8 | vary_srp | |
+| `+0xE9` | u8 | pet_attachable_level | |
+| `+0xEA` | bytes[4] | unknown_ea | |
+| `+0xEE` | u8[7] | action_flags | |
 
 ## Layout 33
 
@@ -2701,10 +2847,10 @@ Layout 34's Element with one parameter size.
 | `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
 | `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
 | `+0x40` | Element Record[record_count] | records | |
-| `records+0x00` | u32 | first_item_count | |
-| `records+0x04` | Frame Item[first_item_count] | unknown_first_items | |
-| `unknown_first_items+0x00` | u32 | guard_item_count | |
-| `unknown_first_items+0x04` | Guard Item[guard_item_count] | guard_items | |
+| `records+0x00` | u32 | camera_rotation_item_count | |
+| `records+0x04` | Camera Rotation Item[camera_rotation_item_count] | camera_rotation_items | |
+| `camera_rotation_items+0x00` | u32 | guard_item_count | |
+| `camera_rotation_items+0x04` | Guard Item[guard_item_count] | guard_items | |
 | `guard_items+0x00` | u32 | third_item_count | |
 | `guard_items+0x04` | Frame Item[third_item_count] | unknown_third_items | |
 | `unknown_third_items+0x00` | u64 | parameter_size | `245` |
@@ -2854,10 +3000,10 @@ Layout 33's Element with two parameter sizes.
 | `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
 | `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
 | `+0x40` | Element Record[record_count] | records | |
-| `records+0x00` | u32 | first_item_count | |
-| `records+0x04` | Frame Item[first_item_count] | unknown_first_items | |
-| `unknown_first_items+0x00` | u32 | guard_item_count | |
-| `unknown_first_items+0x04` | Guard Item[guard_item_count] | guard_items | |
+| `records+0x00` | u32 | camera_rotation_item_count | |
+| `records+0x04` | Camera Rotation Item[camera_rotation_item_count] | camera_rotation_items | |
+| `camera_rotation_items+0x00` | u32 | guard_item_count | |
+| `camera_rotation_items+0x04` | Guard Item[guard_item_count] | guard_items | |
 | `guard_items+0x00` | u32 | third_item_count | |
 | `guard_items+0x04` | Frame Item[third_item_count] | unknown_third_items | |
 | `unknown_third_items+0x00` | u64 | parameter_size | `245` or `244` |
@@ -2871,23 +3017,38 @@ The 245-byte Element Parameters with two bytes less before `animation_speed` and
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | |
+| `+0x14` | f32 | rotation_look | |
+| `+0x18` | f32[4] | attach_bone_offset | |
+| `+0x28` | f32 | terminal_speed | |
+| `+0x2C` | f32 | time_to_terminal_speed | |
+| `+0x30` | bytes[4] | unknown_30 | |
+| `+0x34` | f32 | jump_height_scale | |
+| `+0x38` | u32 | action_time_bar_color | |
+| `+0x3C` | f32 | camera_yaw_lock_limit | |
+| `+0x40` | f32 | camera_yaw_lock_offset | |
+| `+0x44` | u32 | remain_sound_id_bits | |
+| `+0x48` | bytes[12] | unknown_48 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | |
+| `+0x60` | u16 | mouse_mode_targeting_range | |
 | `+0x62` | i32 | apply_sp | |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[12] | unknown_6a | |
+| `+0x6A` | u16[6] | attack_absorb_more_amounts | |
 | `+0x76` | i32 | need_combine_wave_point | |
 | `+0x7A` | bytes[2] | unknown_7a | |
 | `+0x7C` | i16 | start_frame | |
 | `+0x7E` | i16 | end_frame | |
-| `+0x80` | bytes[8] | unknown_80 | |
+| `+0x80` | i16 | start_avoid_time | |
+| `+0x82` | i16 | end_avoid_time | |
+| `+0x84` | bytes[4] | unknown_84 | |
 | `+0x88` | i32 | vary_max_sp_by_vehicle | |
 | `+0x8C` | bytes[2] | unknown_8c | |
 | `+0x8E` | u16 | max_varied_speed | |
@@ -2896,9 +3057,13 @@ The 245-byte Element Parameters with two bytes less before `animation_speed` and
 | `+0x94` | u16 | base_varied_speed | |
 | `+0x96` | bytes[4] | unknown_96 | |
 | `+0x9A` | u16 | animation_speed | |
-| `+0x9C` | bytes[6] | unknown_9c | |
+| `+0x9C` | u16 | vehicle_rotation_rate | |
+| `+0x9E` | u16 | camera_reset_time | |
+| `+0xA0` | bytes[2] | unknown_a0 | |
 | `+0xA2` | u16 | animation_speed_dup | |
-| `+0xA4` | bytes[3] | unknown_a4 | |
+| `+0xA4` | bytes[1] | unknown_a4 | |
+| `+0xA5` | u8 | aim_ik | |
+| `+0xA6` | u8 | face_morph_weight | |
 | `+0xA7` | u8 | damage_rate | |
 | `+0xA8` | bytes[1] | unknown_a8 | |
 | `+0xA9` | u8 | stamina_speed | |
@@ -2906,26 +3071,50 @@ The 245-byte Element Parameters with two bytes less before `animation_speed` and
 | `+0xAB` | u8 | action_type | |
 | `+0xAC` | u8 | move_direction | |
 | `+0xAD` | u8 | sp_use_type | |
-| `+0xAE` | bytes[4] | unknown_ae | |
+| `+0xAE` | bytes[1] | unknown_ae | |
+| `+0xAF` | u8[3] | reset_event_count_types | |
 | `+0xB2` | u8 | apply_speed_buff_type | |
-| `+0xB3` | bytes[24] | unknown_b3 | |
+| `+0xB3` | u8 | need_buff_module | |
+| `+0xB4` | u8 | blending_type | |
+| `+0xB5` | u8 | look_at_type | |
+| `+0xB6` | u8 | tilt_type | |
+| `+0xB7` | u8 | cross_hair_type | |
+| `+0xB8` | u8 | camera_reset_type | |
+| `+0xB9` | u8 | action_time_bar_type | |
+| `+0xBA` | u8 | weight_level | |
+| `+0xBB` | u8[8] | attack_absorb_types | |
+| `+0xC3` | u8[8] | attack_absorb_count_types | |
 | `+0xCB` | u8 | sub_resource_type | |
-| `+0xCC` | bytes[2] | unknown_cc | |
+| `+0xCC` | u8 | damage_type_for_die_action | |
+| `+0xCD` | u8 | external_branch_type | |
 | `+0xCE` | u8 | navigation_type | |
 | `+0xCF` | u8 | interaction_type | |
-| `+0xD0` | bytes[2] | unknown_d0 | |
+| `+0xD0` | u8 | exp_give_to_vehicle_type | |
+| `+0xD1` | u8 | character_shape_type | |
 | `+0xD2` | u8 | vehicle_skill_key | |
-| `+0xD3` | bytes[1] | unknown_d3 | |
+| `+0xD3` | u8 | quick_time_event_type | |
 | `+0xD4` | u8 | battle_aimed_action_type | |
-| `+0xD5` | bytes[5] | unknown_d5 | |
+| `+0xD5` | bytes[1] | unknown_d5 | |
+| `+0xD6` | u8 | skip_root_transition_blending | |
+| `+0xD7` | u8 | idle_stance_ik | |
+| `+0xD8` | u8 | four_leg_stance_ik | |
+| `+0xD9` | u8 | attach_terrain_type | |
 | `+0xDA` | u8 | item_access_level | |
-| `+0xDB` | bytes[1] | unknown_db | |
+| `+0xDB` | u8 | add_dv | |
 | `+0xDC` | u8 | add_pv | |
-| `+0xDD` | bytes[3] | unknown_dd | |
+| `+0xDD` | u8 | aim_cannon | |
+| `+0xDE` | bytes[2] | unknown_de | |
 | `+0xE0` | u8 | cur_servant_gear | |
-| `+0xE1` | bytes[10] | unknown_e1 | |
+| `+0xE1` | bytes[2] | unknown_e1 | |
+| `+0xE3` | i8 | face_morph_index | |
+| `+0xE4` | bytes[1] | unknown_e4 | |
+| `+0xE5` | i8 | vary_wp | |
+| `+0xE6` | i8 | vary_srp | |
+| `+0xE7` | u8 | pet_attachable_level | |
+| `+0xE8` | bytes[3] | unknown_e8 | |
 | `+0xEB` | u8 | social_action_key | |
-| `+0xEC` | bytes[8] | unknown_ec | |
+| `+0xEC` | bytes[1] | unknown_ec | |
+| `+0xED` | u8[7] | action_flags | |
 
 ### Guard Item (9 bytes)
 
@@ -2952,10 +3141,10 @@ Layout 29's Element without `guard_items`.
 | `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
 | `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
 | `+0x40` | Element Record[record_count] | records | |
-| `records+0x00` | u32 | first_item_count | |
-| `records+0x04` | Frame Item[first_item_count] | unknown_first_items | |
-| `unknown_first_items+0x00` | u32 | third_item_count | |
-| `unknown_first_items+0x04` | Frame Item[third_item_count] | unknown_third_items | |
+| `records+0x00` | u32 | camera_rotation_item_count | |
+| `records+0x04` | Camera Rotation Item[camera_rotation_item_count] | camera_rotation_items | |
+| `camera_rotation_items+0x00` | u32 | third_item_count | |
+| `camera_rotation_items+0x04` | Frame Item[third_item_count] | unknown_third_items | |
 | `unknown_third_items+0x00` | u64 | parameter_size | `245` |
 | `unknown_third_items+0x08` | Element Parameters 245 if parameter_size = 245 | parameters | |
 | `parameters+0x00` | bytes[parameter_size] if parameter_size != 245 | unknown_parameters | |
@@ -2966,23 +3155,38 @@ Layout 29's 244-byte Element Parameters with `guard_type`.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | |
+| `+0x14` | f32 | rotation_look | |
+| `+0x18` | f32[4] | attach_bone_offset | |
+| `+0x28` | f32 | terminal_speed | |
+| `+0x2C` | f32 | time_to_terminal_speed | |
+| `+0x30` | bytes[4] | unknown_30 | |
+| `+0x34` | f32 | jump_height_scale | |
+| `+0x38` | u32 | action_time_bar_color | |
+| `+0x3C` | f32 | camera_yaw_lock_limit | |
+| `+0x40` | f32 | camera_yaw_lock_offset | |
+| `+0x44` | u32 | remain_sound_id_bits | |
+| `+0x48` | bytes[12] | unknown_48 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | |
+| `+0x60` | u16 | mouse_mode_targeting_range | |
 | `+0x62` | i32 | apply_sp | |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[12] | unknown_6a | |
+| `+0x6A` | u16[6] | attack_absorb_more_amounts | |
 | `+0x76` | i32 | need_combine_wave_point | |
 | `+0x7A` | bytes[2] | unknown_7a | |
 | `+0x7C` | i16 | start_frame | |
 | `+0x7E` | i16 | end_frame | |
-| `+0x80` | bytes[8] | unknown_80 | |
+| `+0x80` | i16 | start_avoid_time | |
+| `+0x82` | i16 | end_avoid_time | |
+| `+0x84` | bytes[4] | unknown_84 | |
 | `+0x88` | i32 | vary_max_sp_by_vehicle | |
 | `+0x8C` | bytes[2] | unknown_8c | |
 | `+0x8E` | u16 | max_varied_speed | |
@@ -2991,9 +3195,13 @@ Layout 29's 244-byte Element Parameters with `guard_type`.
 | `+0x94` | u16 | base_varied_speed | |
 | `+0x96` | bytes[4] | unknown_96 | |
 | `+0x9A` | u16 | animation_speed | |
-| `+0x9C` | bytes[6] | unknown_9c | |
+| `+0x9C` | u16 | vehicle_rotation_rate | |
+| `+0x9E` | u16 | camera_reset_time | |
+| `+0xA0` | bytes[2] | unknown_a0 | |
 | `+0xA2` | u16 | animation_speed_dup | |
-| `+0xA4` | bytes[3] | unknown_a4 | |
+| `+0xA4` | bytes[1] | unknown_a4 | |
+| `+0xA5` | u8 | aim_ik | |
+| `+0xA6` | u8 | face_morph_weight | |
 | `+0xA7` | u8 | damage_rate | |
 | `+0xA8` | bytes[1] | unknown_a8 | |
 | `+0xA9` | u8 | stamina_speed | |
@@ -3001,27 +3209,51 @@ Layout 29's 244-byte Element Parameters with `guard_type`.
 | `+0xAB` | u8 | action_type | |
 | `+0xAC` | u8 | move_direction | |
 | `+0xAD` | u8 | sp_use_type | |
-| `+0xAE` | bytes[4] | unknown_ae | |
+| `+0xAE` | bytes[1] | unknown_ae | |
+| `+0xAF` | u8[3] | reset_event_count_types | |
 | `+0xB2` | u8 | guard_type | |
 | `+0xB3` | u8 | apply_speed_buff_type | |
-| `+0xB4` | bytes[24] | unknown_b4 | |
+| `+0xB4` | u8 | need_buff_module | |
+| `+0xB5` | u8 | blending_type | |
+| `+0xB6` | u8 | look_at_type | |
+| `+0xB7` | u8 | tilt_type | |
+| `+0xB8` | u8 | cross_hair_type | |
+| `+0xB9` | u8 | camera_reset_type | |
+| `+0xBA` | u8 | action_time_bar_type | |
+| `+0xBB` | u8 | weight_level | |
+| `+0xBC` | u8[8] | attack_absorb_types | |
+| `+0xC4` | u8[8] | attack_absorb_count_types | |
 | `+0xCC` | u8 | sub_resource_type | |
-| `+0xCD` | bytes[2] | unknown_cd | |
+| `+0xCD` | u8 | damage_type_for_die_action | |
+| `+0xCE` | u8 | external_branch_type | |
 | `+0xCF` | u8 | navigation_type | |
 | `+0xD0` | u8 | interaction_type | |
-| `+0xD1` | bytes[2] | unknown_d1 | |
+| `+0xD1` | u8 | exp_give_to_vehicle_type | |
+| `+0xD2` | u8 | character_shape_type | |
 | `+0xD3` | u8 | vehicle_skill_key | |
-| `+0xD4` | bytes[1] | unknown_d4 | |
+| `+0xD4` | u8 | quick_time_event_type | |
 | `+0xD5` | u8 | battle_aimed_action_type | |
-| `+0xD6` | bytes[5] | unknown_d6 | |
+| `+0xD6` | bytes[1] | unknown_d6 | |
+| `+0xD7` | u8 | skip_root_transition_blending | |
+| `+0xD8` | u8 | idle_stance_ik | |
+| `+0xD9` | u8 | four_leg_stance_ik | |
+| `+0xDA` | u8 | attach_terrain_type | |
 | `+0xDB` | u8 | item_access_level | |
-| `+0xDC` | bytes[1] | unknown_dc | |
+| `+0xDC` | u8 | add_dv | |
 | `+0xDD` | u8 | add_pv | |
-| `+0xDE` | bytes[3] | unknown_de | |
+| `+0xDE` | u8 | aim_cannon | |
+| `+0xDF` | bytes[2] | unknown_df | |
 | `+0xE1` | u8 | cur_servant_gear | |
-| `+0xE2` | bytes[10] | unknown_e2 | |
+| `+0xE2` | bytes[2] | unknown_e2 | |
+| `+0xE4` | i8 | face_morph_index | |
+| `+0xE5` | bytes[1] | unknown_e5 | |
+| `+0xE6` | i8 | vary_wp | |
+| `+0xE7` | i8 | vary_srp | |
+| `+0xE8` | u8 | pet_attachable_level | |
+| `+0xE9` | bytes[3] | unknown_e9 | |
 | `+0xEC` | u8 | social_action_key | |
-| `+0xED` | bytes[8] | unknown_ed | |
+| `+0xED` | bytes[1] | unknown_ed | |
+| `+0xEE` | u8[7] | action_flags | |
 
 ## Layout 27
 
@@ -3039,10 +3271,10 @@ Layout 28's Element without `unknown_third_items`.
 | `+0x34` | u32 | unknown_str_ref_34 | Empty text on all 102,748 elements of the client 3537 PcRaw file |
 | `+0x38` | u64 | record_count | `0` on 30,861 of the 102,748 (client 3537 PcRaw file) |
 | `+0x40` | Element Record[record_count] | records | |
-| `records+0x00` | u16 | first_item_count | |
-| `records+0x02` | Frame Item[first_item_count] | unknown_first_items | |
-| `unknown_first_items+0x00` | u64 | parameter_size | `245` |
-| `unknown_first_items+0x08` | Element Parameters 245 if parameter_size = 245 | parameters | |
+| `records+0x00` | u16 | camera_rotation_item_count | |
+| `records+0x02` | Camera Rotation Item[camera_rotation_item_count] | camera_rotation_items | |
+| `camera_rotation_items+0x00` | u64 | parameter_size | `245` |
+| `camera_rotation_items+0x08` | Element Parameters 245 if parameter_size = 245 | parameters | |
 | `parameters+0x00` | bytes[parameter_size] if parameter_size != 245 | unknown_parameters | |
 
 ## Layout 26
@@ -3052,7 +3284,7 @@ parameters.
 
 ### Element (variable: 72 bytes + records and parameters)
 
-Layout 27's Element without `unknown_first_items`.
+Layout 27's Element without `camera_rotation_items`.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
@@ -3068,27 +3300,42 @@ Layout 27's Element without `unknown_first_items`.
 
 ### Element Parameters 246 (246 bytes)
 
-Layout 28's Element Parameters with the byte of `unknown_first_items` at `0xAE`.
+Layout 28's Element Parameters with the byte of `camera_rotation_items` at `0xAE`.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | |
+| `+0x14` | f32 | rotation_look | |
+| `+0x18` | f32[4] | attach_bone_offset | |
+| `+0x28` | f32 | terminal_speed | |
+| `+0x2C` | f32 | time_to_terminal_speed | |
+| `+0x30` | bytes[4] | unknown_30 | |
+| `+0x34` | f32 | jump_height_scale | |
+| `+0x38` | u32 | action_time_bar_color | |
+| `+0x3C` | f32 | camera_yaw_lock_limit | |
+| `+0x40` | f32 | camera_yaw_lock_offset | |
+| `+0x44` | u32 | remain_sound_id_bits | |
+| `+0x48` | bytes[12] | unknown_48 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | |
+| `+0x60` | u16 | mouse_mode_targeting_range | |
 | `+0x62` | i32 | apply_sp | |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[12] | unknown_6a | |
+| `+0x6A` | u16[6] | attack_absorb_more_amounts | |
 | `+0x76` | i32 | need_combine_wave_point | |
 | `+0x7A` | bytes[2] | unknown_7a | |
 | `+0x7C` | i16 | start_frame | |
 | `+0x7E` | i16 | end_frame | |
-| `+0x80` | bytes[8] | unknown_80 | |
+| `+0x80` | i16 | start_avoid_time | |
+| `+0x82` | i16 | end_avoid_time | |
+| `+0x84` | bytes[4] | unknown_84 | |
 | `+0x88` | i32 | vary_max_sp_by_vehicle | |
 | `+0x8C` | bytes[2] | unknown_8c | |
 | `+0x8E` | u16 | max_varied_speed | |
@@ -3097,9 +3344,13 @@ Layout 28's Element Parameters with the byte of `unknown_first_items` at `0xAE`.
 | `+0x94` | u16 | base_varied_speed | |
 | `+0x96` | bytes[4] | unknown_96 | |
 | `+0x9A` | u16 | animation_speed | |
-| `+0x9C` | bytes[6] | unknown_9c | |
+| `+0x9C` | u16 | vehicle_rotation_rate | |
+| `+0x9E` | u16 | camera_reset_time | |
+| `+0xA0` | bytes[2] | unknown_a0 | |
 | `+0xA2` | u16 | animation_speed_dup | |
-| `+0xA4` | bytes[3] | unknown_a4 | |
+| `+0xA4` | bytes[1] | unknown_a4 | |
+| `+0xA5` | u8 | aim_ik | |
+| `+0xA6` | u8 | face_morph_weight | |
 | `+0xA7` | u8 | damage_rate | |
 | `+0xA8` | bytes[1] | unknown_a8 | |
 | `+0xA9` | u8 | stamina_speed | |
@@ -3107,27 +3358,52 @@ Layout 28's Element Parameters with the byte of `unknown_first_items` at `0xAE`.
 | `+0xAB` | u8 | action_type | |
 | `+0xAC` | u8 | move_direction | |
 | `+0xAD` | u8 | sp_use_type | |
-| `+0xAE` | bytes[5] | unknown_ae | |
+| `+0xAE` | u8 | camera_rotation | |
+| `+0xAF` | bytes[1] | unknown_af | |
+| `+0xB0` | u8[3] | reset_event_count_types | |
 | `+0xB3` | u8 | guard_type | |
 | `+0xB4` | u8 | apply_speed_buff_type | |
-| `+0xB5` | bytes[24] | unknown_b5 | |
+| `+0xB5` | u8 | need_buff_module | |
+| `+0xB6` | u8 | blending_type | |
+| `+0xB7` | u8 | look_at_type | |
+| `+0xB8` | u8 | tilt_type | |
+| `+0xB9` | u8 | cross_hair_type | |
+| `+0xBA` | u8 | camera_reset_type | |
+| `+0xBB` | u8 | action_time_bar_type | |
+| `+0xBC` | u8 | weight_level | |
+| `+0xBD` | u8[8] | attack_absorb_types | |
+| `+0xC5` | u8[8] | attack_absorb_count_types | |
 | `+0xCD` | u8 | sub_resource_type | |
-| `+0xCE` | bytes[2] | unknown_ce | |
+| `+0xCE` | u8 | damage_type_for_die_action | |
+| `+0xCF` | u8 | external_branch_type | |
 | `+0xD0` | u8 | navigation_type | |
 | `+0xD1` | u8 | interaction_type | |
-| `+0xD2` | bytes[2] | unknown_d2 | |
+| `+0xD2` | u8 | exp_give_to_vehicle_type | |
+| `+0xD3` | u8 | character_shape_type | |
 | `+0xD4` | u8 | vehicle_skill_key | |
-| `+0xD5` | bytes[1] | unknown_d5 | |
+| `+0xD5` | u8 | quick_time_event_type | |
 | `+0xD6` | u8 | battle_aimed_action_type | |
-| `+0xD7` | bytes[5] | unknown_d7 | |
+| `+0xD7` | bytes[1] | unknown_d7 | |
+| `+0xD8` | u8 | skip_root_transition_blending | |
+| `+0xD9` | u8 | idle_stance_ik | |
+| `+0xDA` | u8 | four_leg_stance_ik | |
+| `+0xDB` | u8 | attach_terrain_type | |
 | `+0xDC` | u8 | item_access_level | |
-| `+0xDD` | bytes[1] | unknown_dd | |
+| `+0xDD` | u8 | add_dv | |
 | `+0xDE` | u8 | add_pv | |
-| `+0xDF` | bytes[3] | unknown_df | |
+| `+0xDF` | u8 | aim_cannon | |
+| `+0xE0` | bytes[2] | unknown_e0 | |
 | `+0xE2` | u8 | cur_servant_gear | |
-| `+0xE3` | bytes[10] | unknown_e3 | |
+| `+0xE3` | bytes[2] | unknown_e3 | |
+| `+0xE5` | i8 | face_morph_index | |
+| `+0xE6` | bytes[1] | unknown_e6 | |
+| `+0xE7` | i8 | vary_wp | |
+| `+0xE8` | i8 | vary_srp | |
+| `+0xE9` | u8 | pet_attachable_level | |
+| `+0xEA` | bytes[3] | unknown_ea | |
 | `+0xED` | u8 | social_action_key | |
-| `+0xEE` | bytes[8] | unknown_ee | |
+| `+0xEE` | bytes[1] | unknown_ee | |
+| `+0xEF` | u8[7] | action_flags | |
 
 ## Layout 25
 
@@ -3350,23 +3626,38 @@ Layout 26's Element Parameters with two bytes less before `start_frame`, two les
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | |
+| `+0x14` | f32 | rotation_look | |
+| `+0x18` | f32[4] | attach_bone_offset | |
+| `+0x28` | f32 | terminal_speed | |
+| `+0x2C` | f32 | time_to_terminal_speed | |
+| `+0x30` | bytes[4] | unknown_30 | |
+| `+0x34` | f32 | jump_height_scale | |
+| `+0x38` | u32 | action_time_bar_color | |
+| `+0x3C` | f32 | camera_yaw_lock_limit | |
+| `+0x40` | f32 | camera_yaw_lock_offset | |
+| `+0x44` | u32 | remain_sound_id_bits | |
+| `+0x48` | bytes[12] | unknown_48 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | |
+| `+0x60` | u16 | mouse_mode_targeting_range | |
 | `+0x62` | i32 | apply_sp | |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[10] | unknown_6a | |
+| `+0x6A` | u16[5] | attack_absorb_more_amounts | |
 | `+0x74` | i32 | need_combine_wave_point | |
 | `+0x78` | bytes[2] | unknown_78 | |
 | `+0x7A` | i16 | start_frame | |
 | `+0x7C` | i16 | end_frame | |
-| `+0x7E` | bytes[8] | unknown_7e | |
+| `+0x7E` | i16 | start_avoid_time | |
+| `+0x80` | i16 | end_avoid_time | |
+| `+0x82` | bytes[4] | unknown_82 | |
 | `+0x86` | i32 | vary_max_sp_by_vehicle | |
 | `+0x8A` | bytes[2] | unknown_8a | |
 | `+0x8C` | u16 | max_varied_speed | |
@@ -3375,9 +3666,13 @@ Layout 26's Element Parameters with two bytes less before `start_frame`, two les
 | `+0x92` | u16 | base_varied_speed | |
 | `+0x94` | bytes[4] | unknown_94 | |
 | `+0x98` | u16 | animation_speed | |
-| `+0x9A` | bytes[6] | unknown_9a | |
+| `+0x9A` | u16 | vehicle_rotation_rate | |
+| `+0x9C` | u16 | camera_reset_time | |
+| `+0x9E` | bytes[2] | unknown_9e | |
 | `+0xA0` | u16 | animation_speed_dup | |
-| `+0xA2` | bytes[3] | unknown_a2 | |
+| `+0xA2` | bytes[1] | unknown_a2 | |
+| `+0xA3` | u8 | aim_ik | |
+| `+0xA4` | u8 | face_morph_weight | |
 | `+0xA5` | u8 | damage_rate | |
 | `+0xA6` | bytes[1] | unknown_a6 | |
 | `+0xA7` | u8 | stamina_speed | |
@@ -3385,27 +3680,52 @@ Layout 26's Element Parameters with two bytes less before `start_frame`, two les
 | `+0xA9` | u8 | action_type | |
 | `+0xAA` | u8 | move_direction | |
 | `+0xAB` | u8 | sp_use_type | |
-| `+0xAC` | bytes[5] | unknown_ac | |
+| `+0xAC` | u8 | camera_rotation | |
+| `+0xAD` | bytes[1] | unknown_ad | |
+| `+0xAE` | u8[3] | reset_event_count_types | |
 | `+0xB1` | u8 | guard_type | |
 | `+0xB2` | u8 | apply_speed_buff_type | |
-| `+0xB3` | bytes[22] | unknown_b3 | |
+| `+0xB3` | u8 | need_buff_module | |
+| `+0xB4` | u8 | blending_type | |
+| `+0xB5` | u8 | look_at_type | |
+| `+0xB6` | u8 | tilt_type | |
+| `+0xB7` | u8 | cross_hair_type | |
+| `+0xB8` | u8 | camera_reset_type | |
+| `+0xB9` | u8 | action_time_bar_type | |
+| `+0xBA` | u8 | weight_level | |
+| `+0xBB` | u8[7] | attack_absorb_types | |
+| `+0xC2` | u8[7] | attack_absorb_count_types | |
 | `+0xC9` | u8 | sub_resource_type | |
-| `+0xCA` | bytes[2] | unknown_ca | |
+| `+0xCA` | u8 | damage_type_for_die_action | |
+| `+0xCB` | u8 | external_branch_type | |
 | `+0xCC` | u8 | navigation_type | |
 | `+0xCD` | u8 | interaction_type | |
-| `+0xCE` | bytes[2] | unknown_ce | |
+| `+0xCE` | u8 | exp_give_to_vehicle_type | |
+| `+0xCF` | u8 | character_shape_type | |
 | `+0xD0` | u8 | vehicle_skill_key | |
-| `+0xD1` | bytes[1] | unknown_d1 | |
+| `+0xD1` | u8 | quick_time_event_type | |
 | `+0xD2` | u8 | battle_aimed_action_type | |
-| `+0xD3` | bytes[5] | unknown_d3 | |
+| `+0xD3` | bytes[1] | unknown_d3 | |
+| `+0xD4` | u8 | skip_root_transition_blending | |
+| `+0xD5` | u8 | idle_stance_ik | |
+| `+0xD6` | u8 | four_leg_stance_ik | |
+| `+0xD7` | u8 | attach_terrain_type | |
 | `+0xD8` | u8 | item_access_level | |
-| `+0xD9` | bytes[1] | unknown_d9 | |
+| `+0xD9` | u8 | add_dv | |
 | `+0xDA` | u8 | add_pv | |
-| `+0xDB` | bytes[3] | unknown_db | |
+| `+0xDB` | u8 | aim_cannon | |
+| `+0xDC` | bytes[2] | unknown_dc | |
 | `+0xDE` | u8 | cur_servant_gear | |
-| `+0xDF` | bytes[10] | unknown_df | |
+| `+0xDF` | bytes[2] | unknown_df | |
+| `+0xE1` | i8 | face_morph_index | |
+| `+0xE2` | bytes[1] | unknown_e2 | |
+| `+0xE3` | i8 | vary_wp | |
+| `+0xE4` | i8 | vary_srp | |
+| `+0xE5` | u8 | pet_attachable_level | |
+| `+0xE6` | bytes[3] | unknown_e6 | |
 | `+0xE9` | u8 | social_action_key | |
-| `+0xEA` | bytes[8] | unknown_ea | |
+| `+0xEA` | bytes[1] | unknown_ea | |
+| `+0xEB` | u8[7] | action_flags | |
 
 ## Layout 22
 
@@ -3595,23 +3915,38 @@ Layout 20's 242-byte Element Parameters with two bytes less before `start_frame`
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | rotation | |
 | `+0x0C` | f32 | rotation_vertical | |
-| `+0x10` | bytes[68] | unknown_10 | |
+| `+0x10` | f32 | rotation_speed | |
+| `+0x14` | f32 | rotation_look | |
+| `+0x18` | f32[4] | attach_bone_offset | |
+| `+0x28` | f32 | terminal_speed | |
+| `+0x2C` | f32 | time_to_terminal_speed | |
+| `+0x30` | bytes[4] | unknown_30 | |
+| `+0x34` | f32 | jump_height_scale | |
+| `+0x38` | u32 | action_time_bar_color | |
+| `+0x3C` | f32 | camera_yaw_lock_limit | |
+| `+0x40` | f32 | camera_yaw_lock_offset | |
+| `+0x44` | u32 | remain_sound_id_bits | |
+| `+0x48` | bytes[12] | unknown_48 | |
 | `+0x54` | f32 | varied_speed_rate | |
 | `+0x58` | bytes[4] | unknown_58 | |
 | `+0x5C` | u16 | skill_no | |
-| `+0x5E` | bytes[4] | unknown_5e | |
+| `+0x5E` | u16 | targeting_range | |
+| `+0x60` | u16 | mouse_mode_targeting_range | |
 | `+0x62` | i32 | apply_sp | |
 | `+0x66` | u16 | attack_absorb_amount | |
 | `+0x68` | u16 | attack_absorb_second_amount | |
-| `+0x6A` | bytes[8] | unknown_6a | |
+| `+0x6A` | u16[4] | attack_absorb_more_amounts | |
 | `+0x72` | i32 | need_combine_wave_point | |
 | `+0x76` | bytes[2] | unknown_76 | |
 | `+0x78` | i16 | start_frame | |
 | `+0x7A` | i16 | end_frame | |
-| `+0x7C` | bytes[8] | unknown_7c | |
+| `+0x7C` | i16 | start_avoid_time | |
+| `+0x7E` | i16 | end_avoid_time | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | i32 | vary_max_sp_by_vehicle | |
 | `+0x88` | bytes[2] | unknown_88 | |
 | `+0x8A` | u16 | max_varied_speed | |
@@ -3620,9 +3955,13 @@ Layout 20's 242-byte Element Parameters with two bytes less before `start_frame`
 | `+0x90` | u16 | base_varied_speed | |
 | `+0x92` | bytes[4] | unknown_92 | |
 | `+0x96` | u16 | animation_speed | |
-| `+0x98` | bytes[6] | unknown_98 | |
+| `+0x98` | u16 | vehicle_rotation_rate | |
+| `+0x9A` | u16 | camera_reset_time | |
+| `+0x9C` | bytes[2] | unknown_9c | |
 | `+0x9E` | u16 | animation_speed_dup | |
-| `+0xA0` | bytes[3] | unknown_a0 | |
+| `+0xA0` | bytes[1] | unknown_a0 | |
+| `+0xA1` | u8 | aim_ik | |
+| `+0xA2` | u8 | face_morph_weight | |
 | `+0xA3` | u8 | damage_rate | |
 | `+0xA4` | bytes[1] | unknown_a4 | |
 | `+0xA5` | u8 | stamina_speed | |
@@ -3630,27 +3969,52 @@ Layout 20's 242-byte Element Parameters with two bytes less before `start_frame`
 | `+0xA7` | u8 | action_type | |
 | `+0xA8` | u8 | move_direction | |
 | `+0xA9` | u8 | sp_use_type | |
-| `+0xAA` | bytes[5] | unknown_aa | |
+| `+0xAA` | u8 | camera_rotation | |
+| `+0xAB` | bytes[1] | unknown_ab | |
+| `+0xAC` | u8[3] | reset_event_count_types | |
 | `+0xAF` | u8 | guard_type | |
 | `+0xB0` | u8 | apply_speed_buff_type | |
-| `+0xB1` | bytes[20] | unknown_b1 | |
+| `+0xB1` | u8 | need_buff_module | |
+| `+0xB2` | u8 | blending_type | |
+| `+0xB3` | u8 | look_at_type | |
+| `+0xB4` | u8 | tilt_type | |
+| `+0xB5` | u8 | cross_hair_type | |
+| `+0xB6` | u8 | camera_reset_type | |
+| `+0xB7` | u8 | action_time_bar_type | |
+| `+0xB8` | u8 | weight_level | |
+| `+0xB9` | u8[6] | attack_absorb_types | |
+| `+0xBF` | u8[6] | attack_absorb_count_types | |
 | `+0xC5` | u8 | sub_resource_type | |
-| `+0xC6` | bytes[2] | unknown_c6 | |
+| `+0xC6` | u8 | damage_type_for_die_action | |
+| `+0xC7` | u8 | external_branch_type | |
 | `+0xC8` | u8 | navigation_type | |
 | `+0xC9` | u8 | interaction_type | |
-| `+0xCA` | bytes[2] | unknown_ca | |
+| `+0xCA` | u8 | exp_give_to_vehicle_type | |
+| `+0xCB` | u8 | character_shape_type | |
 | `+0xCC` | u8 | vehicle_skill_key | |
-| `+0xCD` | bytes[1] | unknown_cd | |
+| `+0xCD` | u8 | quick_time_event_type | |
 | `+0xCE` | u8 | battle_aimed_action_type | |
-| `+0xCF` | bytes[5] | unknown_cf | |
+| `+0xCF` | bytes[1] | unknown_cf | |
+| `+0xD0` | u8 | skip_root_transition_blending | |
+| `+0xD1` | u8 | idle_stance_ik | |
+| `+0xD2` | u8 | four_leg_stance_ik | |
+| `+0xD3` | u8 | attach_terrain_type | |
 | `+0xD4` | u8 | item_access_level | |
-| `+0xD5` | bytes[1] | unknown_d5 | |
+| `+0xD5` | u8 | add_dv | |
 | `+0xD6` | u8 | add_pv | |
-| `+0xD7` | bytes[3] | unknown_d7 | |
+| `+0xD7` | u8 | aim_cannon | |
+| `+0xD8` | bytes[2] | unknown_d8 | |
 | `+0xDA` | u8 | cur_servant_gear | |
-| `+0xDB` | bytes[10] | unknown_db | |
+| `+0xDB` | bytes[2] | unknown_db | |
+| `+0xDD` | i8 | face_morph_index | |
+| `+0xDE` | bytes[1] | unknown_de | |
+| `+0xDF` | i8 | vary_wp | |
+| `+0xE0` | i8 | vary_srp | |
+| `+0xE1` | u8 | pet_attachable_level | |
+| `+0xE2` | bytes[3] | unknown_e2 | |
 | `+0xE5` | u8 | social_action_key | |
-| `+0xE6` | bytes[8] | unknown_e6 | |
+| `+0xE6` | bytes[1] | unknown_e6 | |
+| `+0xE7` | u8[7] | action_flags | |
 
 ## Layout 18
 
@@ -3696,29 +4060,53 @@ class and object charts and the 76,993 of the PcRaw file read with it.
 
 ### Element Parameters (337 bytes)
 
-The summary attribute each field matches is in its Notes; the enum values
-are in the table after this one.
+The summary attribute each field matches is in its Notes. The enum values
+are in the table after this one. The fields without a summary attribute take
+their names from the action struct in the 2016 client's debug symbols, whose
+members have the same order and whose defaults are the values most elements
+hold.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | Bits. `512` on 76,909, `32` on the other 84 |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | `StartFrame` on 687 of 697 / 922 of 925 |
 | `+0x0C` | f32 | end_frame | `EndFrame` on 1,163 of 1,196 / 1,252 of 1,265; `-1` on 2,925 of the 2,930 / 3,777 of the 3,781 without one |
 | `+0x10` | f32 | animation_speed | `AnimationSpeed` on 1,746 of 1,796 / 2,392 of 2,432 |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | `1` by default |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | `Rotation` in minus radians (90 is `-pi/2`) on 574 of 575 / 640 of 640 |
 | `+0x20` | f32 | rotation_vertical | `RotationVertical` in minus radians on all 3,465 actions with one (the six class charts of `stamina_speed`), `0` on all others |
-| `+0x24` | bytes[32] | unknown_24 | |
-| `+0x44` | i32 | unknown_44 | `-1` on 4,078 of the 4,082 / 4,769 of the 4,990 without a `StartAvoidTime`, but equal to it on only 18 of 44 / 45 of 56 |
-| `+0x48` | i32 | unknown_48 | `-1` on 4,078 of the 4,082 / 4,769 of the 4,990 without an `EndAvoidTime`, but equal to it on only 18 of 44 / 37 of 56 |
-| `+0x4C` | bytes[56] | unknown_4c | |
+| `+0x24` | f32 | rotation_speed | Radians per second, `15.708` (900 degrees) by default |
+| `+0x28` | f32 | rotation_look | `0` on all 76,993 |
+| `+0x2C` | f32[4] | attach_bone_offset | `0`, `0`, `0`, `1` on all 76,993 |
+| `+0x3C` | f32 | terminal_speed | `-1800` by default |
+| `+0x40` | f32 | time_to_terminal_speed | Seconds, `0.5` by default |
+| `+0x44` | i32 | start_avoid_time | `-1` on 4,078 of the 4,082 / 4,769 of the 4,990 without a `StartAvoidTime` in the summary, but equal to it on only 18 of 44 / 45 of 56 |
+| `+0x48` | i32 | end_avoid_time | `-1` on 4,078 of the 4,082 / 4,769 of the 4,990 without an `EndAvoidTime` in the summary, but equal to it on only 18 of 44 / 37 of 56 |
+| `+0x4C` | f32 | aim_ik | `0` on 74,476, `1` on 2,354 |
+| `+0x50` | f32 | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | `-1` when not set |
+| `+0x58` | i32 | face_morph_index | `-1` for none |
+| `+0x5C` | f32 | face_morph_weight | `1` on all 76,993 |
+| `+0x60` | f32 | camera_reset_time | Seconds, `0.3` by default |
+| `+0x64` | u32 | action_time_bar_color | ARGB, `0xFFFFFFFF` by default |
+| `+0x68` | f32 | camera_yaw_lock_limit | Radians, pi by default |
+| `+0x6C` | f32 | camera_yaw_lock_offset | Radians |
+| `+0x70` | f32 | curve_force | `0` on all 76,993 |
+| `+0x74` | u32 | remain_sound_id_bits | One bit per sound ID |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | `DamageRate` on all 186 actions with one (`0.2`), `1` on nearly all others |
-| `+0x88` | bytes[12] | unknown_88 | |
+| `+0x88` | bytes[8] | unknown_88 | |
+| `+0x90` | f32 | unknown_90 | |
 | `+0x94` | f32 | stamina_speed | `StaminaSpeed` on 91,803 of the 91,839 actions of six class charts with a summary entry, and on all 1,993 of them whose value is not `1` (`2`, `0.5`, `0.3`, `0.2`, `0.1` and `0.015`) |
 | `+0x98` | i32 | vary_max_sp_by_vehicle | `VaryMaxSpByVehicle` on all 68 actions with one (`1000`), `0` on all others |
 | `+0x9C` | bytes[8] | unknown_9c | |
 | `+0xA4` | f32 | animation_speed_dup | Same value as `animation_speed` on all 76,993 elements of the PcRaw file |
-| `+0xA8` | bytes[16] | unknown_a8 | |
+| `+0xA8` | f32 | unknown_a8 | |
+| `+0xAC` | bytes[12] | unknown_ac | |
 | `+0xB8` | i32 | max_varied_speed | `MaxVariedSpeed` on all 78 actions with one (`100`, `300` and `500`), `0` on all others |
 | `+0xBC` | i32 | max_varied_speed_dup | Same value as `max_varied_speed` on all 91,839 actions |
 | `+0xC0` | i32 | max_move_speed | `MaxMoveSpeed` on all 1,014 actions with one, `0` on all others |
@@ -3730,12 +4118,16 @@ are in the table after this one.
 | `+0xD9` | bytes[15] | unknown_d9 | |
 | `+0xE8` | i32 | skill_no | `SkillNo` on 313 of 314 / 477 of 477; `0` on 62,269 of the 76,993 elements |
 | `+0xEC` | u16 | social_action_key | `SocialActionKey` on all 246 actions with one |
-| `+0xEE` | bytes[6] | unknown_ee | |
+| `+0xEE` | u16 | targeting_range | `2000` by default |
+| `+0xF0` | u16 | mouse_mode_targeting_range | |
+| `+0xF2` | bytes[2] | unknown_f2 | |
 | `+0xF4` | i32 | apply_sp | `ApplySp` on 334 of 334 / 440 of 531; `0` on all 3,792 Archer actions without one |
 | `+0xF8` | bytes[2] | unknown_f8 | |
 | `+0xFA` | u16 | attack_absorb_amount | First number of `AttackAbsorbAmount` on 2,436 of 2,457 actions with one (`20` of `20 1`), the amount of the first type in `AttackAbsorbType` |
 | `+0xFC` | u16 | attack_absorb_second_amount | Second number of `AttackAbsorbAmount`, or `0` where it has one number, on 2,447 of the 2,457 |
-| `+0xFE` | bytes[12] | unknown_fe | |
+| `+0xFE` | u16[4] | attack_absorb_more_amounts | `0` on all 76,993 |
+| `+0x106` | i16 | vary_wp | |
+| `+0x108` | bytes[2] | unknown_108 | |
 | `+0x10A` | i32 | need_combine_wave_point | `NeedCombineWavePoint` on all 325 actions with one, `0` on all others |
 | `+0x10E` | bytes[3] | unknown_10e | |
 | `+0x111` | u8 | unknown_111 | `0` on 76,981 of the 76,993 |
@@ -3744,23 +4136,42 @@ are in the table after this one.
 | `+0x114` | u8 | action_type | `ActionType` on 4,108 of 4,126 / 5,028 of 5,046; the misses are the 14 `Slope` actions and 4 others |
 | `+0x115` | u8 | move_direction | `MoveDirection` on 4,089 of 4,095 / 5,030 of 5,032 named values |
 | `+0x116` | u8 | sp_use_type | `SpUseType` on 872 of 879 / 1,224 of 1,320 |
-| `+0x117` | bytes[5] | unknown_117 | |
+| `+0x117` | u8 | camera_rotation | |
+| `+0x118` | bytes[1] | unknown_118 | |
+| `+0x119` | u8[3] | reset_event_count_types | `3` for none |
 | `+0x11C` | u8 | guard_type | `GuardType` on 24,969 of the 25,132 actions of those six charts that have one. `0` on 66,678 of the 66,707 without |
 | `+0x11D` | u8 | apply_speed_buff_type | `ApplySpeedBuffType` on 1,151 of 1,170 / 2,152 of 2,158 |
-| `+0x11E` | bytes[20] | unknown_11e | |
+| `+0x11E` | u8 | need_buff_module | `182` on all 76,993, no buff module |
+| `+0x11F` | u8 | blending_type | `5` for none |
+| `+0x120` | u8 | look_at_type | |
+| `+0x121` | u8 | tilt_type | |
+| `+0x122` | u8 | cross_hair_type | |
+| `+0x123` | u8 | camera_reset_type | |
+| `+0x124` | u8 | action_time_bar_type | |
+| `+0x125` | u8 | weight_level | `4` (none) on all 76,993 |
+| `+0x126` | u8[6] | attack_absorb_types | `6` for none |
+| `+0x12C` | u8[6] | attack_absorb_count_types | |
 | `+0x132` | u8 | sub_resource_type | `SubResourceType` on all 91,839 actions |
-| `+0x133` | bytes[2] | unknown_133 | |
+| `+0x133` | u8 | damage_type_for_die_action | `15` (none) on all 76,993 |
+| `+0x134` | u8 | external_branch_type | |
 | `+0x135` | u8 | navigation_type | Bit flags of `NavigationType` on 4,108 of 4,126 / 5,036 of 5,046 |
 | `+0x136` | u8 | interaction_type | `InteractionType` on all 704 actions with one |
-| `+0x137` | bytes[2] | unknown_137 | |
+| `+0x137` | u8 | exp_give_to_vehicle_type | `2` (none) on all 76,993 |
+| `+0x138` | u8 | character_shape_type | |
 | `+0x139` | u8 | vehicle_skill_key | `VehicleSkillKey` on all 1,804 actions with one, `0` on all others |
-| `+0x13A` | bytes[1] | unknown_13a | |
+| `+0x13A` | u8 | quick_time_event_type | `10` for none |
 | `+0x13B` | u8 | battle_aimed_action_type | `BattleAimedActionType` on all 91,839 actions |
-| `+0x13C` | bytes[5] | unknown_13c | |
+| `+0x13C` | bytes[1] | unknown_13c | |
+| `+0x13D` | u8 | skip_root_transition_blending | |
+| `+0x13E` | u8 | idle_stance_ik | |
+| `+0x13F` | u8 | four_leg_stance_ik | |
+| `+0x140` | u8 | attach_terrain_type | |
 | `+0x141` | u8 | item_access_level | `ItemAccessLevel` on 587 of 587 / 702 of 702 |
-| `+0x142` | bytes[1] | unknown_142 | |
+| `+0x142` | u8 | add_dv | |
 | `+0x143` | u8 | add_pv | `AddPv` on 2,678 of 2,680 actions with one |
-| `+0x144` | bytes[13] | unknown_144 | |
+| `+0x144` | u8 | aim_cannon | |
+| `+0x145` | bytes[5] | unknown_145 | |
+| `+0x14A` | u8[7] | action_flags | See Element Parameter Flags |
 
 The enum values below are the ones the matched actions use, unless the row
 names another source.
@@ -3775,6 +4186,18 @@ names another source.
 | `sub_resource_type` | `Skill` 0, `Magazine` 1 |
 | `interaction_type` | `Self` 4, `NoInterAction` 5 (the server's spelling), 6 on an action without one |
 | `battle_aimed_action_type` | 0 on an action without one, `Crouch` 1, `Creep` 2 |
+| `camera_rotation` | `FreeRotation` 0, `ForceRotation` 1, `SmoothForceRotation` 2, `CharacterRotation` 3, `SetAndFreeRotation` 4, `FixRotation` 5 (2016 client) |
+| `reset_event_count_types` | `Attack` 0, `Damaged` 1, `Guard` 2, 3 for none (2016 client) |
+| `blending_type` | `GroundSlope` 0, `Direction` 1, `Cloak` 2 (2016 client), 5 for none |
+| `look_at_type` | `None` 0, `Target` 1, `Camera` 2 (2016 client) |
+| `tilt_type` | `None` 0, `On` 1, `PitchOnly` 2 (2016 client) |
+| `cross_hair_type` | `None` 0, `Arrow` 1 (2016 client) |
+| `camera_reset_type` | `All` 0, `Fov` 1, `Pos` 2, `None` 3 (2016 client) |
+| `action_time_bar_type` | `Hide` 0, `Show` 1, `Remain` 2 (2016 client) |
+| `attack_absorb_types` | `HP` 0, `MP` 1, `SP` 2, `SubResourcePoint` 3 (2016 client), 6 for none and 8 for none on client 3561 |
+| `attack_absorb_count_types` | `Once` 0, `PerHit` 1 (2016 client) |
+| `external_branch_type` | `Immediately` 0, `End` 1, `No` 2 (2016 client) |
+| `attach_terrain_type` | `Ground` 0, `Air` 1, `OnWater` 2, `UnderWater` 3 (2016 client). 6 and 7 are newer and not known, and 7 is only on `Rider` board actions |
 | `navigation_type` | `air` 0x01, `wall` 0x02, `reserved0` 0x04, `reserved1` 0x08, `ground` 0x10, `under_ground` 0x20, `water` 0x40, `under_water` 0x80 |
 
 ## Layout 17
@@ -3909,14 +4332,36 @@ Layout 17's Element without `unknown_34`.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -3933,34 +4378,57 @@ Layout 17's Element without `unknown_34`.
 | `+0xD9` | bytes[7] | unknown_d9 | |
 | `+0xE0` | i32 | skill_no | |
 | `+0xE4` | u16 | social_action_key | |
-| `+0xE6` | bytes[6] | unknown_ee | |
+| `+0xE6` | u16 | targeting_range | |
+| `+0xE8` | u16 | mouse_mode_targeting_range | |
+| `+0xEA` | bytes[2] | unknown_ea | |
 | `+0xEC` | i32 | apply_sp | |
-| `+0xF0` | bytes[2] | unknown_f8 | |
+| `+0xF0` | bytes[2] | unknown_f0 | |
 | `+0xF2` | u16 | attack_absorb_amount | |
 | `+0xF4` | u16 | attack_absorb_second_amount | |
-| `+0xF6` | bytes[12] | unknown_fe | |
+| `+0xF6` | u16[4] | attack_absorb_more_amounts | |
+| `+0xFE` | i16 | vary_wp | |
+| `+0x100` | bytes[2] | unknown_100 | |
 | `+0x102` | i32 | need_combine_wave_point | |
-| `+0x106` | bytes[6] | unknown_10e | |
+| `+0x106` | bytes[6] | unknown_106 | |
 | `+0x10C` | u8 | action_type | |
 | `+0x10D` | u8 | move_direction | |
 | `+0x10E` | u8 | sp_use_type | |
-| `+0x10F` | bytes[5] | unknown_117 | |
+| `+0x10F` | u8 | camera_rotation | |
+| `+0x110` | bytes[1] | unknown_110 | |
+| `+0x111` | u8[3] | reset_event_count_types | |
 | `+0x114` | u8 | guard_type | |
 | `+0x115` | u8 | apply_speed_buff_type | |
-| `+0x116` | bytes[20] | unknown_11e | |
+| `+0x116` | u8 | need_buff_module | |
+| `+0x117` | u8 | blending_type | |
+| `+0x118` | u8 | look_at_type | |
+| `+0x119` | u8 | tilt_type | |
+| `+0x11A` | u8 | cross_hair_type | |
+| `+0x11B` | u8 | camera_reset_type | |
+| `+0x11C` | u8 | action_time_bar_type | |
+| `+0x11D` | u8 | weight_level | |
+| `+0x11E` | u8[6] | attack_absorb_types | |
+| `+0x124` | u8[6] | attack_absorb_count_types | |
 | `+0x12A` | u8 | sub_resource_type | |
-| `+0x12B` | bytes[2] | unknown_133 | |
+| `+0x12B` | u8 | damage_type_for_die_action | |
+| `+0x12C` | u8 | external_branch_type | |
 | `+0x12D` | u8 | navigation_type | |
 | `+0x12E` | u8 | interaction_type | |
-| `+0x12F` | bytes[2] | unknown_137 | |
+| `+0x12F` | u8 | exp_give_to_vehicle_type | |
+| `+0x130` | u8 | character_shape_type | |
 | `+0x131` | u8 | vehicle_skill_key | |
-| `+0x132` | bytes[1] | unknown_13a | |
+| `+0x132` | u8 | quick_time_event_type | |
 | `+0x133` | u8 | battle_aimed_action_type | |
-| `+0x134` | bytes[5] | unknown_13c | |
+| `+0x134` | bytes[1] | unknown_134 | |
+| `+0x135` | u8 | skip_root_transition_blending | |
+| `+0x136` | u8 | idle_stance_ik | |
+| `+0x137` | u8 | four_leg_stance_ik | |
+| `+0x138` | u8 | attach_terrain_type | |
 | `+0x139` | u8 | item_access_level | |
-| `+0x13A` | bytes[1] | unknown_142 | |
+| `+0x13A` | u8 | add_dv | |
 | `+0x13B` | u8 | add_pv | |
-| `+0x13C` | bytes[13] | unknown_144 | |
+| `+0x13C` | u8 | aim_cannon | |
+| `+0x13D` | bytes[5] | unknown_13d | |
+| `+0x142` | u8[7] | action_flags | |
 
 ## Layout 15
 
@@ -4052,14 +4520,36 @@ Layout 16's Element with one string.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4076,47 +4566,92 @@ Layout 16's Element with one string.
 | `+0xD9` | bytes[7] | unknown_d9 | |
 | `+0xE0` | i32 | skill_no | |
 | `+0xE4` | u16 | social_action_key | |
-| `+0xE6` | bytes[6] | unknown_ee | |
+| `+0xE6` | u16 | targeting_range | |
+| `+0xE8` | u16 | mouse_mode_targeting_range | |
+| `+0xEA` | bytes[2] | unknown_ea | |
 | `+0xEC` | i32 | apply_sp | |
-| `+0xF0` | bytes[2] | unknown_f8 | |
+| `+0xF0` | bytes[2] | unknown_f0 | |
 | `+0xF2` | u16 | attack_absorb_amount | |
 | `+0xF4` | u16 | attack_absorb_second_amount | |
-| `+0xF6` | bytes[12] | unknown_fe | |
+| `+0xF6` | u16[4] | attack_absorb_more_amounts | |
+| `+0xFE` | i16 | vary_wp | |
+| `+0x100` | bytes[2] | unknown_100 | |
 | `+0x102` | i32 | need_combine_wave_point | |
-| `+0x106` | bytes[6] | unknown_10e | |
+| `+0x106` | bytes[6] | unknown_106 | |
 | `+0x10C` | u8 | action_type | |
 | `+0x10D` | u8 | move_direction | |
 | `+0x10E` | u8 | sp_use_type | |
-| `+0x10F` | bytes[5] | unknown_117 | |
+| `+0x10F` | u8 | camera_rotation | |
+| `+0x110` | bytes[1] | unknown_110 | |
+| `+0x111` | u8[3] | reset_event_count_types | |
 | `+0x114` | u8 | guard_type | |
 | `+0x115` | u8 | apply_speed_buff_type | |
-| `+0x116` | bytes[20] | unknown_11e | |
+| `+0x116` | u8 | need_buff_module | |
+| `+0x117` | u8 | blending_type | |
+| `+0x118` | u8 | look_at_type | |
+| `+0x119` | u8 | tilt_type | |
+| `+0x11A` | u8 | cross_hair_type | |
+| `+0x11B` | u8 | camera_reset_type | |
+| `+0x11C` | u8 | action_time_bar_type | |
+| `+0x11D` | u8 | weight_level | |
+| `+0x11E` | u8[6] | attack_absorb_types | |
+| `+0x124` | u8[6] | attack_absorb_count_types | |
 | `+0x12A` | u8 | sub_resource_type | |
-| `+0x12B` | bytes[2] | unknown_133 | |
+| `+0x12B` | u8 | damage_type_for_die_action | |
+| `+0x12C` | u8 | external_branch_type | |
 | `+0x12D` | u8 | navigation_type | |
 | `+0x12E` | u8 | interaction_type | |
-| `+0x12F` | bytes[2] | unknown_137 | |
+| `+0x12F` | u8 | exp_give_to_vehicle_type | |
+| `+0x130` | u8 | character_shape_type | |
 | `+0x131` | u8 | vehicle_skill_key | |
-| `+0x132` | bytes[1] | unknown_13a | |
+| `+0x132` | u8 | quick_time_event_type | |
 | `+0x133` | u8 | battle_aimed_action_type | |
-| `+0x134` | bytes[5] | unknown_13c | |
+| `+0x134` | bytes[1] | unknown_134 | |
+| `+0x135` | u8 | skip_root_transition_blending | |
+| `+0x136` | u8 | idle_stance_ik | |
+| `+0x137` | u8 | four_leg_stance_ik | |
+| `+0x138` | u8 | attach_terrain_type | |
 | `+0x139` | u8 | item_access_level | |
-| `+0x13A` | bytes[1] | unknown_142 | |
+| `+0x13A` | u8 | add_dv | |
 | `+0x13B` | u8 | add_pv | |
-| `+0x13C` | bytes[14] | unknown_144 | |
+| `+0x13C` | u8 | aim_cannon | |
+| `+0x13D` | bytes[6] | unknown_13d | |
+| `+0x143` | u8[7] | action_flags | |
 
 ### Element Parameters 323 (323 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4133,35 +4668,57 @@ Layout 16's Element with one string.
 | `+0xD9` | bytes[1] | unknown_d9 | |
 | `+0xDA` | i32 | skill_no | |
 | `+0xDE` | u16 | social_action_key | |
-| `+0xE0` | bytes[6] | unknown_ee | |
+| `+0xE0` | u16 | targeting_range | |
+| `+0xE2` | u16 | mouse_mode_targeting_range | |
+| `+0xE4` | bytes[2] | unknown_e4 | |
 | `+0xE6` | i32 | apply_sp | |
-| `+0xEA` | bytes[2] | unknown_f8 | |
+| `+0xEA` | bytes[2] | unknown_ea | |
 | `+0xEC` | u16 | attack_absorb_amount | |
 | `+0xEE` | u16 | attack_absorb_second_amount | |
-| `+0xF0` | bytes[12] | unknown_fe | |
+| `+0xF0` | u16[4] | attack_absorb_more_amounts | |
+| `+0xF8` | i16 | vary_wp | |
+| `+0xFA` | bytes[2] | unknown_fa | |
 | `+0xFC` | i32 | need_combine_wave_point | |
-| `+0x100` | bytes[6] | unknown_10e | |
+| `+0x100` | bytes[6] | unknown_100 | |
 | `+0x106` | u8 | action_type | |
 | `+0x107` | u8 | move_direction | |
 | `+0x108` | u8 | sp_use_type | |
-| `+0x109` | bytes[5] | unknown_117 | |
+| `+0x109` | u8 | camera_rotation | |
+| `+0x10A` | bytes[1] | unknown_10a | |
+| `+0x10B` | u8[3] | reset_event_count_types | |
 | `+0x10E` | u8 | guard_type | |
 | `+0x10F` | u8 | apply_speed_buff_type | |
-| `+0x110` | bytes[20] | unknown_11e | |
+| `+0x110` | u8 | need_buff_module | |
+| `+0x111` | u8 | blending_type | |
+| `+0x112` | u8 | look_at_type | |
+| `+0x113` | u8 | tilt_type | |
+| `+0x114` | u8 | cross_hair_type | |
+| `+0x115` | u8 | camera_reset_type | |
+| `+0x116` | u8 | action_time_bar_type | |
+| `+0x117` | u8 | weight_level | |
+| `+0x118` | u8[6] | attack_absorb_types | |
+| `+0x11E` | u8[6] | attack_absorb_count_types | |
 | `+0x124` | u8 | sub_resource_type | |
-| `+0x125` | bytes[2] | unknown_133 | |
+| `+0x125` | u8 | damage_type_for_die_action | |
+| `+0x126` | u8 | external_branch_type | |
 | `+0x127` | u8 | navigation_type | |
 | `+0x128` | u8 | interaction_type | |
-| `+0x129` | u8 = 2 | unknown_137 | `2` on every element read |
-| `+0x12A` | bytes[1] | unknown_138 | |
+| `+0x129` | u8 = 2 | exp_give_to_vehicle_type | `2` on every element read |
+| `+0x12A` | u8 | character_shape_type | |
 | `+0x12B` | u8 | vehicle_skill_key | |
-| `+0x12C` | bytes[1] | unknown_13a | |
+| `+0x12C` | u8 | quick_time_event_type | |
 | `+0x12D` | u8 | battle_aimed_action_type | |
-| `+0x12E` | bytes[5] | unknown_13c | |
+| `+0x12E` | bytes[1] | unknown_12e | |
+| `+0x12F` | u8 | skip_root_transition_blending | |
+| `+0x130` | u8 | idle_stance_ik | |
+| `+0x131` | u8 | four_leg_stance_ik | |
+| `+0x132` | u8 | attach_terrain_type | |
 | `+0x133` | u8 | item_access_level | |
-| `+0x134` | bytes[1] | unknown_142 | |
+| `+0x134` | u8 | add_dv | |
 | `+0x135` | u8 | add_pv | |
-| `+0x136` | bytes[13] | unknown_144 | |
+| `+0x136` | u8 | aim_cannon | |
+| `+0x137` | bytes[5] | unknown_137 | |
+| `+0x13C` | u8[7] | action_flags | |
 
 ## Layout 14
 
@@ -4271,14 +4828,36 @@ Layout 13's Element with other parameters.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4295,48 +4874,91 @@ Layout 13's Element with other parameters.
 | `+0xD9` | bytes[1] | unknown_d9 | |
 | `+0xDA` | i32 | skill_no | |
 | `+0xDE` | u16 | social_action_key | |
-| `+0xE0` | bytes[6] | unknown_ee | |
+| `+0xE0` | u16 | targeting_range | |
+| `+0xE2` | u16 | mouse_mode_targeting_range | |
+| `+0xE4` | bytes[2] | unknown_e4 | |
 | `+0xE6` | i32 | apply_sp | |
-| `+0xEA` | bytes[2] | unknown_f8 | |
+| `+0xEA` | bytes[2] | unknown_ea | |
 | `+0xEC` | u16 | attack_absorb_amount | |
 | `+0xEE` | u16 | attack_absorb_second_amount | |
-| `+0xF0` | bytes[12] | unknown_fe | |
+| `+0xF0` | u16[4] | attack_absorb_more_amounts | |
+| `+0xF8` | i16 | vary_wp | |
+| `+0xFA` | bytes[2] | unknown_fa | |
 | `+0xFC` | i32 | need_combine_wave_point | |
-| `+0x100` | bytes[6] | unknown_10e | |
+| `+0x100` | bytes[6] | unknown_100 | |
 | `+0x106` | u8 | action_type | |
 | `+0x107` | u8 | move_direction | |
 | `+0x108` | u8 | sp_use_type | |
-| `+0x109` | bytes[4] | unknown_117 | |
+| `+0x109` | u8 | camera_rotation | |
+| `+0x10A` | u8[3] | reset_event_count_types | |
 | `+0x10D` | u8 | guard_type | |
 | `+0x10E` | u8 | apply_speed_buff_type | |
-| `+0x10F` | bytes[20] | unknown_11e | |
+| `+0x10F` | u8 | need_buff_module | |
+| `+0x110` | u8 | blending_type | |
+| `+0x111` | u8 | look_at_type | |
+| `+0x112` | u8 | tilt_type | |
+| `+0x113` | u8 | cross_hair_type | |
+| `+0x114` | u8 | camera_reset_type | |
+| `+0x115` | u8 | action_time_bar_type | |
+| `+0x116` | u8 | weight_level | |
+| `+0x117` | u8[6] | attack_absorb_types | |
+| `+0x11D` | u8[6] | attack_absorb_count_types | |
 | `+0x123` | u8 | sub_resource_type | |
-| `+0x124` | bytes[2] | unknown_133 | |
+| `+0x124` | u8 | damage_type_for_die_action | |
+| `+0x125` | u8 | external_branch_type | |
 | `+0x126` | u8 | navigation_type | |
 | `+0x127` | u8 | interaction_type | |
-| `+0x128` | u8 = 2 | unknown_137 | `2` on every element read |
-| `+0x129` | bytes[1] | unknown_138 | |
+| `+0x128` | u8 = 2 | exp_give_to_vehicle_type | `2` on every element read |
+| `+0x129` | u8 | character_shape_type | |
 | `+0x12A` | u8 | vehicle_skill_key | |
-| `+0x12B` | bytes[1] | unknown_13a | |
+| `+0x12B` | u8 | quick_time_event_type | |
 | `+0x12C` | u8 | battle_aimed_action_type | |
-| `+0x12D` | bytes[5] | unknown_13c | |
+| `+0x12D` | bytes[1] | unknown_12d | |
+| `+0x12E` | u8 | skip_root_transition_blending | |
+| `+0x12F` | u8 | idle_stance_ik | |
+| `+0x130` | u8 | four_leg_stance_ik | |
+| `+0x131` | u8 | attach_terrain_type | |
 | `+0x132` | u8 | item_access_level | |
-| `+0x133` | bytes[1] | unknown_142 | |
+| `+0x133` | u8 | add_dv | |
 | `+0x134` | u8 | add_pv | |
-| `+0x135` | bytes[14] | unknown_144 | |
+| `+0x135` | u8 | aim_cannon | |
+| `+0x136` | bytes[6] | unknown_136 | |
+| `+0x13C` | u8[7] | action_flags | |
 
 ### Element Parameters 321 (321 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4353,34 +4975,56 @@ Layout 13's Element with other parameters.
 | `+0xD9` | bytes[1] | unknown_d9 | |
 | `+0xDA` | i32 | skill_no | |
 | `+0xDE` | u16 | social_action_key | |
-| `+0xE0` | bytes[6] | unknown_ee | |
+| `+0xE0` | u16 | targeting_range | |
+| `+0xE2` | u16 | mouse_mode_targeting_range | |
+| `+0xE4` | bytes[2] | unknown_e4 | |
 | `+0xE6` | i32 | apply_sp | |
-| `+0xEA` | bytes[2] | unknown_f8 | |
+| `+0xEA` | bytes[2] | unknown_ea | |
 | `+0xEC` | u16 | attack_absorb_amount | |
 | `+0xEE` | u16 | attack_absorb_second_amount | |
-| `+0xF0` | bytes[12] | unknown_fe | |
+| `+0xF0` | u16[4] | attack_absorb_more_amounts | |
+| `+0xF8` | i16 | vary_wp | |
+| `+0xFA` | bytes[2] | unknown_fa | |
 | `+0xFC` | i32 | need_combine_wave_point | |
-| `+0x100` | bytes[6] | unknown_10e | |
+| `+0x100` | bytes[6] | unknown_100 | |
 | `+0x106` | u8 | action_type | |
 | `+0x107` | u8 | move_direction | |
 | `+0x108` | u8 | sp_use_type | |
-| `+0x109` | bytes[4] | unknown_117 | |
+| `+0x109` | u8 | camera_rotation | |
+| `+0x10A` | u8[3] | reset_event_count_types | |
 | `+0x10D` | u8 | guard_type | |
 | `+0x10E` | u8 | apply_speed_buff_type | |
-| `+0x10F` | bytes[20] | unknown_11e | |
+| `+0x10F` | u8 | need_buff_module | |
+| `+0x110` | u8 | blending_type | |
+| `+0x111` | u8 | look_at_type | |
+| `+0x112` | u8 | tilt_type | |
+| `+0x113` | u8 | cross_hair_type | |
+| `+0x114` | u8 | camera_reset_type | |
+| `+0x115` | u8 | action_time_bar_type | |
+| `+0x116` | u8 | weight_level | |
+| `+0x117` | u8[6] | attack_absorb_types | |
+| `+0x11D` | u8[6] | attack_absorb_count_types | |
 | `+0x123` | u8 | sub_resource_type | |
-| `+0x124` | bytes[2] | unknown_133 | |
+| `+0x124` | u8 | damage_type_for_die_action | |
+| `+0x125` | u8 | external_branch_type | |
 | `+0x126` | u8 | navigation_type | |
 | `+0x127` | u8 | interaction_type | |
-| `+0x128` | bytes[2] | unknown_137 | |
+| `+0x128` | u8 | exp_give_to_vehicle_type | |
+| `+0x129` | u8 | character_shape_type | |
 | `+0x12A` | u8 | vehicle_skill_key | |
-| `+0x12B` | bytes[1] | unknown_13a | |
+| `+0x12B` | u8 | quick_time_event_type | |
 | `+0x12C` | u8 | battle_aimed_action_type | |
-| `+0x12D` | bytes[5] | unknown_13c | |
+| `+0x12D` | bytes[1] | unknown_12d | |
+| `+0x12E` | u8 | skip_root_transition_blending | |
+| `+0x12F` | u8 | idle_stance_ik | |
+| `+0x130` | u8 | four_leg_stance_ik | |
+| `+0x131` | u8 | attach_terrain_type | |
 | `+0x132` | u8 | item_access_level | |
-| `+0x133` | bytes[1] | unknown_142 | |
+| `+0x133` | u8 | add_dv | |
 | `+0x134` | u8 | add_pv | |
-| `+0x135` | bytes[12] | unknown_144 | |
+| `+0x135` | u8 | aim_cannon | |
+| `+0x136` | bytes[4] | unknown_136 | |
+| `+0x13A` | u8[7] | action_flags | |
 
 ## Layout 11
 
@@ -4474,14 +5118,36 @@ Layout 12's Element with 303-byte parameters.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4489,34 +5155,56 @@ Layout 12's Element with 303-byte parameters.
 | `+0x9C` | bytes[44] | unknown_9c | |
 | `+0xC8` | i32 | skill_no | |
 | `+0xCC` | u16 | social_action_key | |
-| `+0xCE` | bytes[6] | unknown_ee | |
+| `+0xCE` | u16 | targeting_range | |
+| `+0xD0` | u16 | mouse_mode_targeting_range | |
+| `+0xD2` | bytes[2] | unknown_d2 | |
 | `+0xD4` | i32 | apply_sp | |
-| `+0xD8` | bytes[2] | unknown_f8 | |
+| `+0xD8` | bytes[2] | unknown_d8 | |
 | `+0xDA` | u16 | attack_absorb_amount | |
 | `+0xDC` | u16 | attack_absorb_second_amount | |
-| `+0xDE` | bytes[12] | unknown_fe | |
+| `+0xDE` | u16[4] | attack_absorb_more_amounts | |
+| `+0xE6` | i16 | vary_wp | |
+| `+0xE8` | bytes[2] | unknown_e8 | |
 | `+0xEA` | i32 | need_combine_wave_point | |
-| `+0xEE` | bytes[6] | unknown_10e | |
+| `+0xEE` | bytes[6] | unknown_ee | |
 | `+0xF4` | u8 | action_type | |
 | `+0xF5` | u8 | move_direction | |
 | `+0xF6` | u8 | sp_use_type | |
-| `+0xF7` | bytes[4] | unknown_117 | |
+| `+0xF7` | u8 | camera_rotation | |
+| `+0xF8` | u8[3] | reset_event_count_types | |
 | `+0xFB` | u8 | guard_type | |
 | `+0xFC` | u8 | apply_speed_buff_type | |
-| `+0xFD` | bytes[20] | unknown_11e | |
+| `+0xFD` | u8 | need_buff_module | |
+| `+0xFE` | u8 | blending_type | |
+| `+0xFF` | u8 | look_at_type | |
+| `+0x100` | u8 | tilt_type | |
+| `+0x101` | u8 | cross_hair_type | |
+| `+0x102` | u8 | camera_reset_type | |
+| `+0x103` | u8 | action_time_bar_type | |
+| `+0x104` | u8 | weight_level | |
+| `+0x105` | u8[6] | attack_absorb_types | |
+| `+0x10B` | u8[6] | attack_absorb_count_types | |
 | `+0x111` | u8 | sub_resource_type | |
-| `+0x112` | bytes[2] | unknown_133 | |
+| `+0x112` | u8 | damage_type_for_die_action | |
+| `+0x113` | u8 | external_branch_type | |
 | `+0x114` | u8 | navigation_type | |
 | `+0x115` | u8 | interaction_type | |
-| `+0x116` | bytes[2] | unknown_137 | |
+| `+0x116` | u8 | exp_give_to_vehicle_type | |
+| `+0x117` | u8 | character_shape_type | |
 | `+0x118` | u8 | vehicle_skill_key | |
-| `+0x119` | bytes[1] | unknown_13a | |
+| `+0x119` | u8 | quick_time_event_type | |
 | `+0x11A` | u8 | battle_aimed_action_type | |
-| `+0x11B` | bytes[5] | unknown_13c | |
+| `+0x11B` | bytes[1] | unknown_11b | |
+| `+0x11C` | u8 | skip_root_transition_blending | |
+| `+0x11D` | u8 | idle_stance_ik | |
+| `+0x11E` | u8 | four_leg_stance_ik | |
+| `+0x11F` | u8 | attach_terrain_type | |
 | `+0x120` | u8 | item_access_level | |
-| `+0x121` | bytes[1] | unknown_142 | |
+| `+0x121` | u8 | add_dv | |
 | `+0x122` | u8 | add_pv | |
-| `+0x123` | bytes[12] | unknown_144 | |
+| `+0x123` | u8 | aim_cannon | |
+| `+0x124` | bytes[4] | unknown_124 | |
+| `+0x128` | u8[7] | action_flags | |
 
 ## Layout 10
 
@@ -4668,14 +5356,36 @@ Layout 10's Element with other parameters.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4683,47 +5393,91 @@ Layout 10's Element with other parameters.
 | `+0x9C` | bytes[28] | unknown_9c | |
 | `+0xB8` | i32 | skill_no | |
 | `+0xBC` | u16 | social_action_key | |
-| `+0xBE` | bytes[6] | unknown_ee | |
+| `+0xBE` | u16 | targeting_range | |
+| `+0xC0` | u16 | mouse_mode_targeting_range | |
+| `+0xC2` | bytes[2] | unknown_c2 | |
 | `+0xC4` | i32 | apply_sp | |
-| `+0xC8` | bytes[2] | unknown_f8 | |
+| `+0xC8` | bytes[2] | unknown_c8 | |
 | `+0xCA` | u16 | attack_absorb_amount | |
 | `+0xCC` | u16 | attack_absorb_second_amount | |
-| `+0xCE` | bytes[12] | unknown_fe | |
+| `+0xCE` | u16[4] | attack_absorb_more_amounts | |
+| `+0xD6` | i16 | vary_wp | |
+| `+0xD8` | bytes[2] | unknown_d8 | |
 | `+0xDA` | i32 | need_combine_wave_point | |
-| `+0xDE` | bytes[6] | unknown_10e | |
+| `+0xDE` | bytes[6] | unknown_de | |
 | `+0xE4` | u8 | action_type | |
 | `+0xE5` | u8 | move_direction | |
 | `+0xE6` | u8 | sp_use_type | |
-| `+0xE7` | bytes[4] | unknown_117 | |
+| `+0xE7` | u8 | camera_rotation | |
+| `+0xE8` | u8[3] | reset_event_count_types | |
 | `+0xEB` | u8 | guard_type | |
 | `+0xEC` | u8 | apply_speed_buff_type | |
-| `+0xED` | bytes[20] | unknown_11e | |
+| `+0xED` | u8 | need_buff_module | |
+| `+0xEE` | u8 | blending_type | |
+| `+0xEF` | u8 | look_at_type | |
+| `+0xF0` | u8 | tilt_type | |
+| `+0xF1` | u8 | cross_hair_type | |
+| `+0xF2` | u8 | camera_reset_type | |
+| `+0xF3` | u8 | action_time_bar_type | |
+| `+0xF4` | u8 | weight_level | |
+| `+0xF5` | u8[6] | attack_absorb_types | |
+| `+0xFB` | u8[6] | attack_absorb_count_types | |
 | `+0x101` | u8 | sub_resource_type | |
-| `+0x102` | bytes[2] | unknown_133 | |
+| `+0x102` | u8 | damage_type_for_die_action | |
+| `+0x103` | u8 | external_branch_type | |
 | `+0x104` | u8 | navigation_type | |
 | `+0x105` | u8 | interaction_type | |
-| `+0x106` | bytes[2] | unknown_137 | |
+| `+0x106` | u8 | exp_give_to_vehicle_type | |
+| `+0x107` | u8 | character_shape_type | |
 | `+0x108` | u8 | vehicle_skill_key | |
-| `+0x109` | bytes[1] | unknown_13a | |
+| `+0x109` | u8 | quick_time_event_type | |
 | `+0x10A` | u8 | battle_aimed_action_type | |
-| `+0x10B` | bytes[5] | unknown_13c | |
+| `+0x10B` | bytes[1] | unknown_10b | |
+| `+0x10C` | u8 | skip_root_transition_blending | |
+| `+0x10D` | u8 | idle_stance_ik | |
+| `+0x10E` | u8 | four_leg_stance_ik | |
+| `+0x10F` | u8 | attach_terrain_type | |
 | `+0x110` | u8 | item_access_level | |
-| `+0x111` | bytes[1] | unknown_142 | |
+| `+0x111` | u8 | add_dv | |
 | `+0x112` | u8 | add_pv | |
-| `+0x113` | bytes[12] | unknown_144 | |
+| `+0x113` | u8 | aim_cannon | |
+| `+0x114` | bytes[4] | unknown_114 | |
+| `+0x118` | u8[7] | action_flags | |
 
 ### Element Parameters 283 (283 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4731,34 +5485,56 @@ Layout 10's Element with other parameters.
 | `+0x9C` | bytes[24] | unknown_9c | |
 | `+0xB4` | i32 | skill_no | |
 | `+0xB8` | u16 | social_action_key | |
-| `+0xBA` | bytes[6] | unknown_ee | |
+| `+0xBA` | u16 | targeting_range | |
+| `+0xBC` | u16 | mouse_mode_targeting_range | |
+| `+0xBE` | bytes[2] | unknown_be | |
 | `+0xC0` | i32 | apply_sp | |
-| `+0xC4` | bytes[2] | unknown_f8 | |
+| `+0xC4` | bytes[2] | unknown_c4 | |
 | `+0xC6` | u16 | attack_absorb_amount | |
 | `+0xC8` | u16 | attack_absorb_second_amount | |
-| `+0xCA` | bytes[12] | unknown_fe | |
+| `+0xCA` | u16[4] | attack_absorb_more_amounts | |
+| `+0xD2` | i16 | vary_wp | |
+| `+0xD4` | bytes[2] | unknown_d4 | |
 | `+0xD6` | i32 | need_combine_wave_point | |
-| `+0xDA` | bytes[6] | unknown_10e | |
+| `+0xDA` | bytes[6] | unknown_da | |
 | `+0xE0` | u8 | action_type | |
 | `+0xE1` | u8 | move_direction | |
 | `+0xE2` | u8 | sp_use_type | |
-| `+0xE3` | bytes[4] | unknown_117 | |
+| `+0xE3` | u8 | camera_rotation | |
+| `+0xE4` | u8[3] | reset_event_count_types | |
 | `+0xE7` | u8 | guard_type | |
 | `+0xE8` | u8 | apply_speed_buff_type | |
-| `+0xE9` | bytes[20] | unknown_11e | |
+| `+0xE9` | u8 | need_buff_module | |
+| `+0xEA` | u8 | blending_type | |
+| `+0xEB` | u8 | look_at_type | |
+| `+0xEC` | u8 | tilt_type | |
+| `+0xED` | u8 | cross_hair_type | |
+| `+0xEE` | u8 | camera_reset_type | |
+| `+0xEF` | u8 | action_time_bar_type | |
+| `+0xF0` | u8 | weight_level | |
+| `+0xF1` | u8[6] | attack_absorb_types | |
+| `+0xF7` | u8[6] | attack_absorb_count_types | |
 | `+0xFD` | u8 | sub_resource_type | |
-| `+0xFE` | bytes[2] | unknown_133 | |
+| `+0xFE` | u8 | damage_type_for_die_action | |
+| `+0xFF` | u8 | external_branch_type | |
 | `+0x100` | u8 | navigation_type | |
 | `+0x101` | u8 | interaction_type | |
-| `+0x102` | bytes[2] | unknown_137 | |
+| `+0x102` | u8 | exp_give_to_vehicle_type | |
+| `+0x103` | u8 | character_shape_type | |
 | `+0x104` | u8 | vehicle_skill_key | |
-| `+0x105` | bytes[1] | unknown_13a | |
+| `+0x105` | u8 | quick_time_event_type | |
 | `+0x106` | u8 | battle_aimed_action_type | |
-| `+0x107` | bytes[5] | unknown_13c | |
+| `+0x107` | bytes[1] | unknown_107 | |
+| `+0x108` | u8 | skip_root_transition_blending | |
+| `+0x109` | u8 | idle_stance_ik | |
+| `+0x10A` | u8 | four_leg_stance_ik | |
+| `+0x10B` | u8 | attach_terrain_type | |
 | `+0x10C` | u8 | item_access_level | |
-| `+0x10D` | bytes[1] | unknown_142 | |
+| `+0x10D` | u8 | add_dv | |
 | `+0x10E` | u8 | add_pv | |
-| `+0x10F` | bytes[12] | unknown_144 | |
+| `+0x10F` | u8 | aim_cannon | |
+| `+0x110` | bytes[4] | unknown_110 | |
+| `+0x114` | u8[7] | action_flags | |
 
 ## Layout 8
 
@@ -4796,14 +5572,36 @@ Layout 9's Element with other parameters.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4811,34 +5609,56 @@ Layout 9's Element with other parameters.
 | `+0x9C` | bytes[20] | unknown_9c | |
 | `+0xB0` | i32 | skill_no | |
 | `+0xB4` | u16 | social_action_key | |
-| `+0xB6` | bytes[6] | unknown_ee | |
+| `+0xB6` | u16 | targeting_range | |
+| `+0xB8` | u16 | mouse_mode_targeting_range | |
+| `+0xBA` | bytes[2] | unknown_ba | |
 | `+0xBC` | i32 | apply_sp | |
-| `+0xC0` | bytes[2] | unknown_f8 | |
+| `+0xC0` | bytes[2] | unknown_c0 | |
 | `+0xC2` | u16 | attack_absorb_amount | |
 | `+0xC4` | u16 | attack_absorb_second_amount | |
-| `+0xC6` | bytes[12] | unknown_fe | |
+| `+0xC6` | u16[4] | attack_absorb_more_amounts | |
+| `+0xCE` | i16 | vary_wp | |
+| `+0xD0` | bytes[2] | unknown_d0 | |
 | `+0xD2` | i32 | need_combine_wave_point | |
-| `+0xD6` | bytes[6] | unknown_10e | |
+| `+0xD6` | bytes[6] | unknown_d6 | |
 | `+0xDC` | u8 | action_type | |
 | `+0xDD` | u8 | move_direction | |
 | `+0xDE` | u8 | sp_use_type | |
-| `+0xDF` | bytes[4] | unknown_117 | |
+| `+0xDF` | u8 | camera_rotation | |
+| `+0xE0` | u8[3] | reset_event_count_types | |
 | `+0xE3` | u8 | guard_type | |
 | `+0xE4` | u8 | apply_speed_buff_type | |
-| `+0xE5` | bytes[20] | unknown_11e | |
+| `+0xE5` | u8 | need_buff_module | |
+| `+0xE6` | u8 | blending_type | |
+| `+0xE7` | u8 | look_at_type | |
+| `+0xE8` | u8 | tilt_type | |
+| `+0xE9` | u8 | cross_hair_type | |
+| `+0xEA` | u8 | camera_reset_type | |
+| `+0xEB` | u8 | action_time_bar_type | |
+| `+0xEC` | u8 | weight_level | |
+| `+0xED` | u8[6] | attack_absorb_types | |
+| `+0xF3` | u8[6] | attack_absorb_count_types | |
 | `+0xF9` | u8 | sub_resource_type | |
-| `+0xFA` | bytes[2] | unknown_133 | |
+| `+0xFA` | u8 | damage_type_for_die_action | |
+| `+0xFB` | u8 | external_branch_type | |
 | `+0xFC` | u8 | navigation_type | |
 | `+0xFD` | u8 | interaction_type | |
-| `+0xFE` | bytes[2] | unknown_137 | |
+| `+0xFE` | u8 | exp_give_to_vehicle_type | |
+| `+0xFF` | u8 | character_shape_type | |
 | `+0x100` | u8 | vehicle_skill_key | |
-| `+0x101` | bytes[1] | unknown_13a | |
+| `+0x101` | u8 | quick_time_event_type | |
 | `+0x102` | u8 | battle_aimed_action_type | |
-| `+0x103` | bytes[5] | unknown_13c | |
+| `+0x103` | bytes[1] | unknown_103 | |
+| `+0x104` | u8 | skip_root_transition_blending | |
+| `+0x105` | u8 | idle_stance_ik | |
+| `+0x106` | u8 | four_leg_stance_ik | |
+| `+0x107` | u8 | attach_terrain_type | |
 | `+0x108` | u8 | item_access_level | |
-| `+0x109` | bytes[1] | unknown_142 | |
+| `+0x109` | u8 | add_dv | |
 | `+0x10A` | u8 | add_pv | |
-| `+0x10B` | bytes[12] | unknown_144 | |
+| `+0x10B` | u8 | aim_cannon | |
+| `+0x10C` | bytes[4] | unknown_10c | |
+| `+0x110` | u8[7] | action_flags | |
 
 ## Layout 7
 
@@ -4955,14 +5775,36 @@ Layout 7's Element with other parameters.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -4970,34 +5812,56 @@ Layout 7's Element with other parameters.
 | `+0x9C` | bytes[20] | unknown_9c | |
 | `+0xB0` | i32 | skill_no | |
 | `+0xB4` | u16 | social_action_key | |
-| `+0xB6` | bytes[6] | unknown_ee | |
+| `+0xB6` | u16 | targeting_range | |
+| `+0xB8` | u16 | mouse_mode_targeting_range | |
+| `+0xBA` | bytes[2] | unknown_ba | |
 | `+0xBC` | i32 | apply_sp | |
-| `+0xC0` | bytes[2] | unknown_f8 | |
+| `+0xC0` | bytes[2] | unknown_c0 | |
 | `+0xC2` | u16 | attack_absorb_amount | |
 | `+0xC4` | u16 | attack_absorb_second_amount | |
-| `+0xC6` | bytes[10] | unknown_fe | |
+| `+0xC6` | u16[3] | attack_absorb_more_amounts | |
+| `+0xCC` | i16 | vary_wp | |
+| `+0xCE` | bytes[2] | unknown_ce | |
 | `+0xD0` | i32 | need_combine_wave_point | |
-| `+0xD4` | bytes[6] | unknown_10c | |
+| `+0xD4` | bytes[6] | unknown_d4 | |
 | `+0xDA` | u8 | action_type | |
 | `+0xDB` | u8 | move_direction | |
 | `+0xDC` | u8 | sp_use_type | |
-| `+0xDD` | bytes[4] | unknown_117 | |
+| `+0xDD` | u8 | camera_rotation | |
+| `+0xDE` | u8[3] | reset_event_count_types | |
 | `+0xE1` | u8 | guard_type | |
 | `+0xE2` | u8 | apply_speed_buff_type | |
-| `+0xE3` | bytes[18] | unknown_11e | |
+| `+0xE3` | u8 | need_buff_module | |
+| `+0xE4` | u8 | blending_type | |
+| `+0xE5` | u8 | look_at_type | |
+| `+0xE6` | u8 | tilt_type | |
+| `+0xE7` | u8 | cross_hair_type | |
+| `+0xE8` | u8 | camera_reset_type | |
+| `+0xE9` | u8 | action_time_bar_type | |
+| `+0xEA` | u8 | weight_level | |
+| `+0xEB` | u8[5] | attack_absorb_types | |
+| `+0xF0` | u8[5] | attack_absorb_count_types | |
 | `+0xF5` | u8 | sub_resource_type | |
-| `+0xF6` | bytes[2] | unknown_131 | |
+| `+0xF6` | u8 | damage_type_for_die_action | |
+| `+0xF7` | u8 | external_branch_type | |
 | `+0xF8` | u8 | navigation_type | |
 | `+0xF9` | u8 | interaction_type | |
-| `+0xFA` | bytes[2] | unknown_137 | |
+| `+0xFA` | u8 | exp_give_to_vehicle_type | |
+| `+0xFB` | u8 | character_shape_type | |
 | `+0xFC` | u8 | vehicle_skill_key | |
-| `+0xFD` | bytes[1] | unknown_13a | |
+| `+0xFD` | u8 | quick_time_event_type | |
 | `+0xFE` | u8 | battle_aimed_action_type | |
-| `+0xFF` | bytes[5] | unknown_13c | |
+| `+0xFF` | bytes[1] | unknown_ff | |
+| `+0x100` | u8 | skip_root_transition_blending | |
+| `+0x101` | u8 | idle_stance_ik | |
+| `+0x102` | u8 | four_leg_stance_ik | |
+| `+0x103` | u8 | attach_terrain_type | |
 | `+0x104` | u8 | item_access_level | |
-| `+0x105` | bytes[1] | unknown_142 | |
+| `+0x105` | u8 | add_dv | |
 | `+0x106` | u8 | add_pv | |
-| `+0x107` | bytes[12] | unknown_144 | |
+| `+0x107` | u8 | aim_cannon | |
+| `+0x108` | bytes[4] | unknown_108 | |
+| `+0x10C` | u8[7] | action_flags | |
 
 ## Layout 5
 
@@ -5047,14 +5911,36 @@ Layout 6's Element with other parameters.
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[8] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
+| `+0x04` | bytes[4] | unknown_04 | |
 | `+0x08` | f32 | start_frame | |
 | `+0x0C` | f32 | end_frame | |
 | `+0x10` | f32 | animation_speed | |
-| `+0x14` | bytes[8] | unknown_14 | |
+| `+0x14` | f32 | vehicle_rotation_rate | |
+| `+0x18` | bytes[4] | unknown_18 | |
 | `+0x1C` | f32 | rotation | |
 | `+0x20` | f32 | rotation_vertical | |
-| `+0x24` | bytes[96] | unknown_24 | |
+| `+0x24` | f32 | rotation_speed | |
+| `+0x28` | f32 | rotation_look | |
+| `+0x2C` | f32[4] | attach_bone_offset | |
+| `+0x3C` | f32 | terminal_speed | |
+| `+0x40` | f32 | time_to_terminal_speed | |
+| `+0x44` | i32 | start_avoid_time | |
+| `+0x48` | i32 | end_avoid_time | |
+| `+0x4C` | f32 | aim_ik | |
+| `+0x50` | bytes[4] | unknown_50 | |
+| `+0x54` | f32 | jump_height_scale | |
+| `+0x58` | i32 | face_morph_index | |
+| `+0x5C` | f32 | face_morph_weight | |
+| `+0x60` | f32 | camera_reset_time | |
+| `+0x64` | u32 | action_time_bar_color | |
+| `+0x68` | f32 | camera_yaw_lock_limit | |
+| `+0x6C` | f32 | camera_yaw_lock_offset | |
+| `+0x70` | f32 | curve_force | |
+| `+0x74` | u32 | remain_sound_id_bits | |
+| `+0x78` | i32 | pet_attachable_level | |
+| `+0x7C` | i32 | vary_srp | |
+| `+0x80` | bytes[4] | unknown_80 | |
 | `+0x84` | f32 | damage_rate | |
 | `+0x88` | bytes[12] | unknown_88 | |
 | `+0x94` | f32 | stamina_speed | |
@@ -5062,80 +5948,147 @@ Layout 6's Element with other parameters.
 | `+0x9C` | bytes[20] | unknown_9c | |
 | `+0xB0` | i32 | skill_no | |
 | `+0xB4` | u16 | social_action_key | |
-| `+0xB6` | bytes[6] | unknown_ee | |
+| `+0xB6` | u16 | targeting_range | |
+| `+0xB8` | u16 | mouse_mode_targeting_range | |
+| `+0xBA` | bytes[2] | unknown_ba | |
 | `+0xBC` | i32 | apply_sp | |
-| `+0xC0` | bytes[2] | unknown_f8 | |
+| `+0xC0` | bytes[2] | unknown_c0 | |
 | `+0xC2` | u16 | attack_absorb_amount | |
 | `+0xC4` | u16 | attack_absorb_second_amount | |
-| `+0xC6` | bytes[8] | unknown_fe | |
+| `+0xC6` | u16[2] | attack_absorb_more_amounts | |
+| `+0xCA` | i16 | vary_wp | |
+| `+0xCC` | bytes[2] | unknown_cc | |
 | `+0xCE` | i32 | need_combine_wave_point | |
-| `+0xD2` | bytes[6] | unknown_10a | |
+| `+0xD2` | bytes[6] | unknown_d2 | |
 | `+0xD8` | u8 | action_type | |
 | `+0xD9` | u8 | move_direction | |
 | `+0xDA` | u8 | sp_use_type | |
-| `+0xDB` | bytes[4] | unknown_117 | |
+| `+0xDB` | u8 | camera_rotation | |
+| `+0xDC` | u8[3] | reset_event_count_types | |
 | `+0xDF` | u8 | guard_type | |
 | `+0xE0` | u8 | apply_speed_buff_type | |
-| `+0xE1` | bytes[16] | unknown_11e | |
+| `+0xE1` | u8 | need_buff_module | |
+| `+0xE2` | u8 | blending_type | |
+| `+0xE3` | u8 | look_at_type | |
+| `+0xE4` | u8 | tilt_type | |
+| `+0xE5` | u8 | cross_hair_type | |
+| `+0xE6` | u8 | camera_reset_type | |
+| `+0xE7` | u8 | action_time_bar_type | |
+| `+0xE8` | u8 | weight_level | |
+| `+0xE9` | u8[4] | attack_absorb_types | |
+| `+0xED` | u8[4] | attack_absorb_count_types | |
 | `+0xF1` | u8 | sub_resource_type | |
-| `+0xF2` | bytes[2] | unknown_12f | |
+| `+0xF2` | u8 | damage_type_for_die_action | |
+| `+0xF3` | u8 | external_branch_type | |
 | `+0xF4` | u8 | navigation_type | |
 | `+0xF5` | u8 | interaction_type | |
-| `+0xF6` | bytes[2] | unknown_137 | |
+| `+0xF6` | u8 | exp_give_to_vehicle_type | |
+| `+0xF7` | u8 | character_shape_type | |
 | `+0xF8` | u8 | vehicle_skill_key | |
-| `+0xF9` | bytes[1] | unknown_13a | |
+| `+0xF9` | u8 | quick_time_event_type | |
 | `+0xFA` | u8 | battle_aimed_action_type | |
-| `+0xFB` | bytes[5] | unknown_13c | |
+| `+0xFB` | bytes[1] | unknown_fb | |
+| `+0xFC` | u8 | skip_root_transition_blending | |
+| `+0xFD` | u8 | idle_stance_ik | |
+| `+0xFE` | u8 | four_leg_stance_ik | |
+| `+0xFF` | u8 | attach_terrain_type | |
 | `+0x100` | u8 | item_access_level | |
-| `+0x101` | bytes[1] | unknown_142 | |
+| `+0x101` | u8 | add_dv | |
 | `+0x102` | u8 | add_pv | |
-| `+0x103` | bytes[12] | unknown_144 | |
+| `+0x103` | u8 | aim_cannon | |
+| `+0x104` | bytes[4] | unknown_104 | |
+| `+0x108` | u8[7] | action_flags | |
 
 ### Element Parameters 267 (267 bytes)
 
 | Offset | Type | Field | Notes |
 | --- | --- | --- | --- |
-| `+0x00` | bytes[4] | unknown_00 | |
+| `+0x00` | u32 | target_types | |
 | `+0x04` | f32 | start_frame | |
 | `+0x08` | f32 | end_frame | |
 | `+0x0C` | f32 | animation_speed | |
-| `+0x10` | bytes[8] | unknown_14 | |
+| `+0x10` | f32 | vehicle_rotation_rate | |
+| `+0x14` | bytes[4] | unknown_14 | |
 | `+0x18` | f32 | rotation | |
 | `+0x1C` | f32 | rotation_vertical | |
-| `+0x20` | bytes[96] | unknown_24 | |
+| `+0x20` | f32 | rotation_speed | |
+| `+0x24` | f32 | rotation_look | |
+| `+0x28` | f32[4] | attach_bone_offset | |
+| `+0x38` | f32 | terminal_speed | |
+| `+0x3C` | f32 | time_to_terminal_speed | |
+| `+0x40` | i32 | start_avoid_time | |
+| `+0x44` | i32 | end_avoid_time | |
+| `+0x48` | f32 | aim_ik | |
+| `+0x4C` | bytes[4] | unknown_4c | |
+| `+0x50` | f32 | jump_height_scale | |
+| `+0x54` | i32 | face_morph_index | |
+| `+0x58` | f32 | face_morph_weight | |
+| `+0x5C` | f32 | camera_reset_time | |
+| `+0x60` | u32 | action_time_bar_color | |
+| `+0x64` | f32 | camera_yaw_lock_limit | |
+| `+0x68` | f32 | camera_yaw_lock_offset | |
+| `+0x6C` | f32 | curve_force | |
+| `+0x70` | u32 | remain_sound_id_bits | |
+| `+0x74` | i32 | pet_attachable_level | |
+| `+0x78` | i32 | vary_srp | |
+| `+0x7C` | bytes[4] | unknown_7c | |
 | `+0x80` | f32 | damage_rate | |
-| `+0x84` | bytes[12] | unknown_88 | |
+| `+0x84` | bytes[12] | unknown_84 | |
 | `+0x90` | f32 | stamina_speed | |
 | `+0x94` | i32 | vary_max_sp_by_vehicle | |
 | `+0x98` | bytes[20] | unknown_98 | |
 | `+0xAC` | i32 | skill_no | |
 | `+0xB0` | u16 | social_action_key | |
-| `+0xB2` | bytes[6] | unknown_ee | |
+| `+0xB2` | u16 | targeting_range | |
+| `+0xB4` | u16 | mouse_mode_targeting_range | |
+| `+0xB6` | bytes[2] | unknown_b6 | |
 | `+0xB8` | i32 | apply_sp | |
-| `+0xBC` | bytes[2] | unknown_f8 | |
+| `+0xBC` | bytes[2] | unknown_bc | |
 | `+0xBE` | u16 | attack_absorb_amount | |
 | `+0xC0` | u16 | attack_absorb_second_amount | |
-| `+0xC2` | bytes[8] | unknown_fe | |
+| `+0xC2` | u16[2] | attack_absorb_more_amounts | |
+| `+0xC6` | i16 | vary_wp | |
+| `+0xC8` | bytes[2] | unknown_c8 | |
 | `+0xCA` | i32 | need_combine_wave_point | |
-| `+0xCE` | bytes[6] | unknown_10a | |
+| `+0xCE` | bytes[6] | unknown_ce | |
 | `+0xD4` | u8 | action_type | |
 | `+0xD5` | u8 | move_direction | |
 | `+0xD6` | u8 | sp_use_type | |
-| `+0xD7` | bytes[4] | unknown_117 | |
+| `+0xD7` | u8 | camera_rotation | |
+| `+0xD8` | u8[3] | reset_event_count_types | |
 | `+0xDB` | u8 | guard_type | |
 | `+0xDC` | u8 | apply_speed_buff_type | |
-| `+0xDD` | bytes[19] | unknown_11e | |
+| `+0xDD` | u8 | need_buff_module | |
+| `+0xDE` | u8 | blending_type | |
+| `+0xDF` | u8 | look_at_type | |
+| `+0xE0` | u8 | tilt_type | |
+| `+0xE1` | u8 | cross_hair_type | |
+| `+0xE2` | u8 | camera_reset_type | |
+| `+0xE3` | u8 | action_time_bar_type | |
+| `+0xE4` | u8 | weight_level | |
+| `+0xE5` | u8[4] | attack_absorb_types | |
+| `+0xE9` | u8[4] | attack_absorb_count_types | |
+| `+0xED` | bytes[1] | unknown_ed | |
+| `+0xEE` | u8 | damage_type_for_die_action | |
+| `+0xEF` | u8 | external_branch_type | |
 | `+0xF0` | u8 | navigation_type | |
 | `+0xF1` | u8 | interaction_type | |
-| `+0xF2` | bytes[2] | unknown_137 | |
+| `+0xF2` | u8 | exp_give_to_vehicle_type | |
+| `+0xF3` | u8 | character_shape_type | |
 | `+0xF4` | u8 | vehicle_skill_key | |
-| `+0xF5` | bytes[1] | unknown_13a | |
+| `+0xF5` | u8 | quick_time_event_type | |
 | `+0xF6` | u8 | battle_aimed_action_type | |
-| `+0xF7` | bytes[5] | unknown_13c | |
+| `+0xF7` | bytes[1] | unknown_f7 | |
+| `+0xF8` | u8 | skip_root_transition_blending | |
+| `+0xF9` | u8 | idle_stance_ik | |
+| `+0xFA` | u8 | four_leg_stance_ik | |
+| `+0xFB` | u8 | attach_terrain_type | |
 | `+0xFC` | u8 | item_access_level | |
-| `+0xFD` | bytes[1] | unknown_142 | |
+| `+0xFD` | u8 | add_dv | |
 | `+0xFE` | u8 | add_pv | |
-| `+0xFF` | bytes[12] | unknown_144 | |
+| `+0xFF` | u8 | aim_cannon | |
+| `+0x100` | bytes[4] | unknown_100 | |
+| `+0x104` | u8[7] | action_flags | |
 
 ## Layout 4
 
@@ -5563,6 +6516,59 @@ files.
 | `0xB6` | not in the 1784 client | Data Fields | Data Fields | 0 | 1 |
 | `0xB7` | not in the 1784 client | none | none | 0 | 1 |
 
+## Element Parameter Flags
+
+The bits of `action_flags` in the Element Parameters. The names are those of
+the 2016 client's debug symbols, whose six flag bytes hold the first 46 bits
+in this order. The counts are the 103,097 elements of the client 3561 PcRaw
+file.
+
+| Byte | Bit | Name | Elements | Notes |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | rotation_to_target | 255 | |
+| 0 | 2 | is_start_frame_random | 5 | |
+| 0 | 3 | is_clear_sword_trail | 88,110 | |
+| 0 | 4 | is_ignore_blending | 198 | |
+| 0 | 5 | is_not_be_targeted | 19,801 | |
+| 0 | 6 | is_ignore_hit_reaction | 2,195 | |
+| 0 | 7 | is_ignore_attackee_delay | 4,351 | |
+| 1 | 0 | is_character_collision | 103,097 | |
+| 1 | 1 | is_bone_volume_collision | 103,096 | |
+| 1 | 2 | is_need_merge | 1,013 | |
+| 1 | 3 | is_interactable | 11,678 | |
+| 1 | 4 | is_keep_catching | 408 | Most are grab and catch actions |
+| 1 | 5 | is_only_for_upper | 4,583 | |
+| 1 | 6 | is_loop_action | 13 | |
+| 1 | 7 | is_fixed_action | 18,513 | |
+| 3 | 1 | is_enable_bump_reaction | 6,260 | |
+| 3 | 2 | is_ignore_keep_aim | 159 | |
+| 3 | 3 | is_keep_hidden | 3,385 | |
+| 3 | 4 | is_cloak | 114 | Hiding actions. 84 of the 114 also have `hide_name` |
+| 3 | 6 | hide_name | 1,309 | |
+| 4 | 1 | ignore_action_restriction | 152 | |
+| 4 | 2 | skip_branch_condition_check | 2,467 | |
+| 4 | 3 | apply_material_speed_rate | 2,917 | |
+| 4 | 4 | is_swimming_action | 158 | Swimming and diving actions |
+| 4 | 7 | is_ignore_collision_only_other | 399 | |
+| 5 | 0 | enable_physics | 103,096 | |
+| 5 | 3 | is_cross_hair_for_attack | 103,017 | |
+| 5 | 4 | is_evade_emergency | 85 | 83 of the 85 are `EMERGENCY` actions |
+| 5 | 6 | unknown | 102,958 | Newer than 2016 |
+| 5 | 7 | unknown | 1,132 | Newer than 2016. Most are `HUNKERDOWN` actions |
+| 6 | 0 | unknown | 55,912 | Newer than 2016 |
+| 6 | 2 | unknown | 103,097 | Newer than 2016 |
+| 6 | 5 | unknown | 11,986 | Newer than 2016 |
+
+The other names, as (byte, bit), are set on no element:
+`use_move_dist_integrator` (0, 1), `is_enable_hit_part_obstacle` (2, 0),
+`is_attack_able` (2, 1), `is_attack_arrow_able` (2, 2), `is_attack_skill_able`
+(2, 3), `is_attack_skill_arrow_able` (2, 4), `is_parking_action` (2, 5),
+`is_move_speed_change` (2, 6), `is_jump_action` (2, 7), `is_navi_move` (3, 0),
+`need_combine_wave_loop` (3, 5), `is_super_skill` (3, 7), `is_merged` (4, 0),
+`is_vehicle_attach_bone` (4, 5), `is_need_gravity_fall` (4, 6),
+`is_ignore_attackee_lighten` (5, 1), `is_ignore_others_attack_effect` (5, 2),
+`is_wheel_block` (5, 5).
+
 ## Effect Flags
 
 `flags` of the Effect Data. Bits 0 to 10 have the names of the 2016 client's
@@ -5639,7 +6645,7 @@ file name.
   with Layout 39 and has 246-byte Element Parameters.
 - On clients 1991 to 3458, every chart in the archives of the test clients and
   the PcRaw file read to their last byte.
-- The bounds of the Frame Items and Guard Items count clip frames in every
+- The bounds of the Frame Items, Camera Rotation Items and Guard Items count clip frames in every
   layout that has them.
 - On client 1784, 724 of the 728 charts in the archives of the doc's sample
   files read with Layout 18 to their last byte, together with the PcRaw file.
@@ -5684,12 +6690,9 @@ file name.
 
 ### What the Frame Items Set
 
-An Element's first and third item list give a value to a range of clip frames,
-as the Guard Items do for the guard type. Up to Layout 26 the first value was
-a parameter byte (`0xAE` in Layout 26, `0x117` in Layout 18). No attribute of the
-summaries matches it. It is `3` up to a frame and `0` after it on most elements
-with two items. The third value is `1` for the whole action on most elements,
-and has no byte in the older layouts.
+An Element's third item list gives a value to a range of clip frames, as the
+Guard Items do for the guard type. The value is `1` for the whole action on
+most elements, and has no byte in the older layouts.
 
 ### Which `_Idx<n>` an NPC Takes
 

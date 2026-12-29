@@ -18,18 +18,11 @@ from bdo_preview import PreviewHandler, get_handler, handler_key, has_parsed_vie
 
 from .client_region import client_region
 from .coverage_progress import CoverageProgress
-from .errors import CliError
+from .errors import CliError, caught_parse_error, describe_error
 from .record_output import OutputFormat, format_json, write_records
 from .records import output_format
 from .session import open_session, resolve_paz_root
 from .stdio import error, progress, write_raw
-
-# Error texts are cut to this many characters.
-_MAX_ERROR_LENGTH = 300
-# A handler that catches its own parse error returns one record with this
-# field, the text of its error page (`ERROR_FIELD` in `_common/row_table.py`;
-# the core may not import that module, see `handler_api.py`).
-ERROR_FIELD = "_error"
 
 # (entry, handler) -> the file's bytes and its companions.
 ReadFile = Callable[[PazEntry, PreviewHandler], tuple[bytes, dict[str, bytes]]]
@@ -91,20 +84,10 @@ def check_file(read: ReadFile, entry: PazEntry, handler: PreviewHandler) -> File
         return FileResult(entry.internal_path, key, False, None, describe_error(ex), _elapsed(started))
     finally:
         handler.release_data(data)
-    if records and ERROR_FIELD in records[0]:  # the handler caught its parse error and shows it as a page
-        return FileResult(entry.internal_path, key, False, None, _one_line(str(records[0][ERROR_FIELD])), _elapsed(started))
+    caught = caught_parse_error(records)
+    if caught is not None:
+        return FileResult(entry.internal_path, key, False, None, caught, _elapsed(started))
     return FileResult(entry.internal_path, key, True, len(records), None, _elapsed(started))
-
-
-def describe_error(ex: BaseException) -> str:
-    """`Type: message` on one line, cut to `_MAX_ERROR_LENGTH`."""
-    return _one_line(f"{type(ex).__name__}: {ex}")
-
-
-def _one_line(text: str) -> str:
-    """`text` on one line, cut to `_MAX_ERROR_LENGTH`."""
-    text = " ".join(text.split())
-    return text if len(text) <= _MAX_ERROR_LENGTH else text[: _MAX_ERROR_LENGTH - 1] + "…"
 
 
 def coverage_document(results: list[FileResult], client_version: int | None, region: str | None) -> dict:

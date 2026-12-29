@@ -357,6 +357,9 @@ file name, or a pattern that matches one file. Options:
 | `--limit N` | At most N rows, after filtering |
 | `--no-loc` | Skip loading LOC (faster; text columns fall back to inline text) |
 
+A file its handler cannot read, such as a table of a client that fits no layout,
+ends `--records` and `--render` with one line on stderr and exit code 1.
+
 Several `--where` options must all match. `--index` takes `--json`, `--csv`
 and `--limit` too, and prints JSON as a bare list.
 

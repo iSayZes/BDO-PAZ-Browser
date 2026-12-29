@@ -8,7 +8,8 @@ import pytest
 import bdo_app
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
-from cli.coverage import ERROR_FIELD, FileResult, check_file, coverage_document, coverage_targets, describe_error
+from cli.coverage import FileResult, check_file, coverage_document, coverage_targets
+from cli.errors import ERROR_FIELD, describe_error
 
 from _common import row_table
 

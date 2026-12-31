@@ -21,6 +21,7 @@ from paz.na_copy import plain_name
 from par_animation import parse_animation
 from par_skeleton import parse_skeleton
 from preview_model import RIG_CLIP, RIG_MESH, RIG_SKELETON, RigView, clip_meta, model_meta, model_view_html, skeleton_meta
+# Handlers import the two image functions from this module (handler_api.py).
 from preview_views import image_meta, image_view_html, text_view_html
 from record_fields import is_display_field, record_matches
 from table_sort import SORT_DESC, TableSort, sort_order

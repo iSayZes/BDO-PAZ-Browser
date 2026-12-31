@@ -49,6 +49,8 @@ Text files show numbered lines, their encoding (UTF-8 or CP949) and line ending,
 
 Images show their size, and for DDS the format and mip count (`DXT5 · 11 mips`), with Fit, 100% and 200% zoom, three backgrounds and the color of the pixel under the cursor.
 
+Region map bitmaps (`.bkd` in `ui_texture/minimap/area/`) open on the Image tab at a quarter of their size, north up. A region map takes its colors from `regioninfo.bss`. The `.rid` next to each one opens as its palette, with the region or color of each entry and its area on the map. The image names in `regionmapinfo.bss` and `fieldinfo.bss` link to their map. See [regionmap](https://isayzes.github.io/BDO-PAZ-Browser/regionmap_bkd.html).
+
 ### 3D Models
 
 Meshes (`.pam` static objects, `.pcm` simple meshes, `.pac` character meshes), skeletons (`.pab`) and animation clips (`.paa`) open on a Model tab, drawn with WebGL.

@@ -6,9 +6,10 @@ from pathlib import Path
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
 
+from _bss.regionmapinfo.handler import map_link
 from _bss.regionmapinfo.parser import FILE_NAME as REGION_MAP_FILE
 from _common.enum_name import enum_name
-from _common.html import Column, e, flag_cell, sort_keys, table, text_list_cell
+from _common.html import Column, e, flag_cell, sort_keys, table
 from _common.lang import handler_text, load_handler_strings
 from _common.rate import rate_percent
 from .maps import MAPS_FIELD, map_image_fields, read_map_images
@@ -93,7 +94,7 @@ class FieldInfoBssHandler(PreviewHandler):
                 flag_cell(bool(r["is_ridable"])),
                 flag_cell(bool(r["use_range_spawn"])),
                 e(rate_percent(r["item_drop_rate"])),
-                text_list_cell(r[MAPS_FIELD], len(r[MAPS_FIELD])),
+                ", ".join(map_link(image) for image in r[MAPS_FIELD]),
             ]
             for r in records[start : start + page_size]
         ]

@@ -35,7 +35,6 @@ _FORMATS_IGNORE: frozenset[str] = frozenset({
     ".fxo11", # Compiled DirectX Shader, not a game format
     ".barrier", # Siege barrier outlines, x/y/z float points (gamecommondata/villagesiegebarrier)
     ".bk2", # Bink 2 video, "KB2j" magic (ui_movie)
-    ".bkd", # Region map block data, pairs with .rid (ui_texture/minimap/area/*.bmp.bkd)
     ".bnk", # Wwise SoundBank, "BKHD" magic (sound2022/windows/<language>)
     ".chroma", # RGB lighting effects for keyboard, mouse and mousepad (gamecommondata/ledani)
     ".col", # Collision objects in neighbouring sectors (1 file in mapdata_real)
@@ -69,7 +68,6 @@ _FORMATS_IGNORE: frozenset[str] = frozenset({
     ".probe", # Probes per sector, almost all empty (mapdata_real/probe)
     ".procedural", # Event map procedural ground decoration
     ".r3m", # Old effect meshes (effect/mesh/oldpah)
-    ".rid", # Region map colour table, pairs with .bkd
     ".tome", # Occluders per sector (mapdata_real/occluder)
     ".tree", # Event map tree placements
     ".treelist", # Far tree placements (mapdata_real/fartreelist)

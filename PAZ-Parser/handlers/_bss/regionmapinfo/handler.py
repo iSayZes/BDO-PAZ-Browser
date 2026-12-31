@@ -5,8 +5,9 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from _common.enum_name import enum_name
-from _common.html import Column, e
+from _common.html import Column, e, file_link
 from _common.row_table import RowTableHandler
+from _regionmap.parser import MAP_FOLDER, RUNS_SUFFIX
 from .parser import FILE_NAME, KEY_FIELD, parse_regionmapinfo_records
 
 
@@ -14,11 +15,17 @@ _LANG_DIR = Path(__file__).parent / "lang"
 # `gc::BitmapMapInfoType` of the 2016 client, without its prefix; later values show as numbers.
 MAP_TYPE_NAMES = ("Region", "Fishing", "Water", "Siege", "VillageSiege", "Underground")
 _AXES = ("x", "y")
+_LINK_CLASS = "record-link"
 
 
 def _sector_range(record: dict, axis: str) -> str:
     """`-160..112`: the map's sector span on one axis."""
     return f"{record[f'sector_start_{axis}']}..{record[f'sector_end_{axis}']}"
+
+
+def map_link(image_path: str) -> str:
+    """The image name, a link to the `.bkd` the client ships the bitmap as."""
+    return file_link(image_path, f"{MAP_FOLDER}/{image_path.lower()}{RUNS_SUFFIX}", _LINK_CLASS)
 
 
 class RegionMapInfoBssHandler(RowTableHandler):
@@ -43,7 +50,7 @@ class RegionMapInfoBssHandler(RowTableHandler):
     def cells(self, record: dict) -> list[str]:
         return [
             e(record[KEY_FIELD]),
-            e(record["image_path"]),
+            map_link(record["image_path"]),
             e(record["map_type_name"]),
             *(e(_sector_range(record, axis)) for axis in _AXES),
         ]

@@ -107,6 +107,14 @@ def record_link(text: str, path: str, field: str, value: object, css_class: str 
     )
 
 
+def file_link(text: str, path: str, css_class: str = "") -> str:
+    """A button that opens the file at PAZ `path`, for a file without records such as an image."""
+    return (
+        f'<button type="button" class="{e(css_class)}" data-action="open-file" '
+        f'data-path="{e(path)}">{e(text)}</button>'
+    )
+
+
 def flag_cell(is_set: bool) -> str:
     """A yes/no cell: a green check mark or a red cross."""
     return '<span class="flag-yes">✓</span>' if is_set else '<span class="flag-no">✗</span>'

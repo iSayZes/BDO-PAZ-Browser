@@ -566,7 +566,7 @@ The Hardcore channel is newer than client 1784: no sheet of the version 1784
 server datasheets and no string of the decompiled version 1784 server code has
 `HardCore` in the name. `map_color` follows the region map files. The client
 has one `<name>map.bmp.bkd` and `<name>map.bmp.rid` pair per region map in
-`ui_texture/minimap/area/`, and each `.rid` is a PABR file holding a u32
+`ui_texture/minimap/area/`, and each of these [`.rid`](../other/mapcolor_rid.md) files is a PABR file holding a u32
 count and that many 4-byte colours (the 3 colour bytes and a zero byte, in
 this file's byte order). On client 3474 four `.rid` files list exactly the
 colours of the four 9-byte-row tables:

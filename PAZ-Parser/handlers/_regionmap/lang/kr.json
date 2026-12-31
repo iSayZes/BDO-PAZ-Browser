@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "index": "인덱스",
+    "color": "색상",
+    "regionKey": "지역 키",
+    "region": "지역",
+    "pixels": "픽셀",
+    "area": "면적"
+  },
+  "meta": {
+    "count": "팔레트 항목 {count}개"
+  }
+}

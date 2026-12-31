@@ -42,6 +42,7 @@ export const previewViewMethods = {
       else if (action === "goto-record") this._showParsedRecord(Number(button.dataset.record));
       else if (action === "ai-filter") this._toggleAiFilter(button.dataset.value);
       else if (action === "open-record") this._openRecord(button.dataset);
+      else if (action === "open-file") this._openFile(button.dataset.path);
     });
   },
 
@@ -51,6 +52,10 @@ export const previewViewMethods = {
     if (view) this._initImageReadout(view);
     const model = root.querySelector(".model-view");
     if (model) this._initModelView(model);
+  },
+
+  _openFile(path) {
+    return this._selectFile(path, path.slice(path.lastIndexOf("/") + 1));
   },
 
   // Opens the file at `path` on its Parsed tab and pages to the first record

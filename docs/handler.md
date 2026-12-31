@@ -1126,6 +1126,11 @@ Both lists of `bartersubgroup.bss` number their groups from 1, so that link
 reads `sub_group_ref` (`trade:12`, `material:3`), a field the target
 records carry for it (`_bss/barter/sub_group.py`).
 
+A button with `data-action="open-file"` and `data-path` opens a file without
+records, such as an image, on its own tab (`file_link()` in `_common/html.py`).
+`regionmapinfo.bss` and `fieldinfo.bss` link each image name to its `.bkd` map
+this way.
+
 The `.ai` behavior chips (`data-action="ai-filter"`, `_applyAiFilter()` in
 `preview-views.js`) hide the rows of the shown page whose `.ai-name` carries
 another `data-behavior`. The pick holds while paging and sorting and clears
@@ -2314,6 +2319,10 @@ below), so handler code may import only what every exe bundles.
 `handlers/` but `test_*.py`) imports a module outside the first two lists, or
 when the core imports a `_common` module outside the third. Test modules may
 import anything, since packs ship without them.
+
+A handler that draws an image subclasses `ViewHandler` and imports
+`image_view_html()` and `image_meta()` from `bdo_preview`, since `preview_views`
+is not on the list (`handlers/_regionmap/view.py`).
 
 `HANDLER_API` in the same file is the version of that contract; an exe loads
 only a pack with the same number. Bump it only on a breaking change: a removed

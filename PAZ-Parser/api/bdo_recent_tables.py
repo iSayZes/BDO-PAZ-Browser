@@ -15,7 +15,9 @@ import threading
 from bdo_preview import PreviewHandler, clear_handler_caches
 
 # Back and forth between a few tables stays instant; the worst case is about
-# 0.7 GB (itemenchant.dbss, mapdata_realexplore.bwp, detail_dialog.dbss).
+# 0.7 GB (itemenchant.dbss, mapdata_realexplore.bwp, detail_dialog.dbss). A
+# search adds the text of the table: 140 MB for quest.dbss, 87 MB for
+# itemenchant.dbss (client 3561).
 KEPT_TABLES = 3
 
 

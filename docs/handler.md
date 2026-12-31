@@ -701,6 +701,7 @@ the same columns as the GUI's CSV export (`record_export.py`).
 
 All handlers are lazy by default. The base class caches the result of `get_records()`
 per data object, so paging, search, and record count never re-parse the same file.
+The first search also keeps the lowercase text of every record, which later searches read.
 No opt-in is required: implement `get_records()` and `render_records_page()` and the
 rest is handled automatically.
 

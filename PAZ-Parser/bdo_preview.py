@@ -23,7 +23,7 @@ from par_skeleton import parse_skeleton
 from preview_model import RIG_CLIP, RIG_MESH, RIG_SKELETON, RigView, clip_meta, model_meta, model_view_html, skeleton_meta
 # Handlers import the two image functions from this module (handler_api.py).
 from preview_views import image_meta, image_view_html, text_view_html
-from record_fields import is_display_field, record_matches
+from record_fields import is_display_field, record_text
 from table_sort import SORT_DESC, TableSort, sort_order
 from ui_text import set_ui_language, ui_text
 from xml_highlight import highlight_xml_lines, is_xml_path
@@ -274,13 +274,17 @@ class PreviewHandler(ABC):
         companions: dict[str, bytes],
         query: str,
     ) -> list[int]:
-        """Return matching record indices. Uses _data_cache to avoid re-parsing.
+        """Return matching record indices.
 
-        Display-only fields (`_` keys, see record_fields.py) are skipped.
+        The first search of a table builds the text of every record, and the
+        later ones only read it. Display-only fields (`_` keys, see
+        record_fields.py) are skipped.
         """
         q = query.lower()
-        records = self.all_records(data, entry, companions)
-        return [i for i, rec in enumerate(records) if record_matches(rec, q)]
+        texts: list[str] = self._data_cache(
+            data, "_search_texts", lambda: list(map(record_text, self.all_records(data, entry, companions)))
+        )
+        return [i for i, text in enumerate(texts) if q in text]
 
     @abstractmethod
     def get_records(self, data: bytes, entry: PazEntry, companions: dict[str, bytes]) -> list[dict]:

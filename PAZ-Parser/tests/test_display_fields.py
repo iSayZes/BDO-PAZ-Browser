@@ -44,6 +44,13 @@ def test_search_skips_display_fields() -> None:
     assert handler.search_records(b"x", _entry(), {}, "gold") == [0]
 
 
+def test_search_does_not_match_across_two_fields() -> None:
+    handler = _TaggedHandler()
+
+    assert handler.search_records(b"x", _entry(), {}, "1gold") == []
+    assert handler.search_records(b"x", _entry(), {}, "1 gold") == []
+
+
 def test_csv_leaves_display_fields_out() -> None:
     header = records_to_csv(_RECORDS).splitlines()[0]
 

@@ -18,7 +18,12 @@ def is_display_field(key: str) -> bool:
 
 def record_matches(record: dict, query: str) -> bool:
     """True when `query` (lowercase) is in a value of `record` that is not display-only."""
-    return any(query in str(value).lower() for key, value in record.items() if not is_display_field(key))
+    return query in record_text(record)
+
+
+def record_text(record: dict) -> str:
+    """The lowercase text a search looks through: every value that is not display-only, a NUL between two."""
+    return "\0".join([str(value) for key, value in record.items() if not is_display_field(key)]).lower()
 
 
 def data_fields(record: dict) -> list[str]:

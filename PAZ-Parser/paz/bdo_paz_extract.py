@@ -4,7 +4,9 @@ import argparse
 import logging
 import struct
 import sys
-from collections.abc import Collection, Sequence
+import threading
+from collections.abc import Collection, Iterable, Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO
@@ -13,6 +15,18 @@ from .bdo_meta_reader import read_bdo_meta
 from bdo_models import MetaFile, PazEntry
 from .bdo_paz_reader import parse_paz_files
 from .bdo_payload_reader import read_entry_payload
+
+
+# The decoders in `_bdo_native` and the disk calls run without the GIL. On client
+# 3561, 4,000 textures (1.5 GB) take 7.4 s on one thread and 1.5 s on eight.
+EXTRACT_WORKERS = 8
+# Jobs handed to the workers ahead of the caller, so a whole client (881,438
+# files) never sits in the queue at once.
+_QUEUED_JOBS = EXTRACT_WORKERS * 8
+# Files above this size are read one at a time: eight of the largest (751 MB on
+# client 3561) would need several GB of memory together.
+_LARGE_FILE_BYTES = 64 * 1024 * 1024
+_LARGE_FILE_LOCK = threading.Lock()
 
 
 class PazFormatError(Exception):
@@ -162,13 +176,67 @@ def extract_entry(
 
     ensure_directory(output_path.parent)
 
-    final_payload: bytes = read_entry_payload(
-        archive_path=archive_path,
-        entry=entry,
-    )
-
-    output_path.write_bytes(trim_payload_padding(final_payload, entry))
+    if entry.uncompressed_size > _LARGE_FILE_BYTES:
+        with _LARGE_FILE_LOCK:
+            _write_payload(archive_path, entry, output_path)
+    else:
+        _write_payload(archive_path, entry, output_path)
     return "extracted"
+
+
+def _write_payload(archive_path: Path, entry: PazEntry, output_path: Path) -> None:
+    payload: bytes = read_entry_payload(archive_path=archive_path, entry=entry)
+    output_path.write_bytes(trim_payload_padding(payload, entry))
+
+
+@dataclass(frozen=True)
+class ExtractOutcome:
+    """What became of one entry: `result` as `extract_entry` returns it, or the `error` it raised."""
+
+    entry: PazEntry
+    result: str | None
+    error: Exception | None = None
+
+
+def extract_each(
+    paz_root: Path,
+    output_root: Path,
+    entries: Iterable[PazEntry],
+    *,
+    overwrite: bool,
+    flat: bool = False,
+) -> Iterator[ExtractOutcome]:
+    """Extract `entries` on `EXTRACT_WORKERS` threads and yield the outcome of each.
+
+    Entries that write the same output file run one after another in their
+    given order, so the first one wins without `overwrite` and the last one
+    with it. They are yielded together, at the place of the first.
+    """
+
+    def run(job: list[PazEntry]) -> list[ExtractOutcome]:
+        return [_extract_outcome(paz_root, output_root, entry, overwrite, flat) for entry in job]
+
+    with ThreadPoolExecutor(EXTRACT_WORKERS, thread_name_prefix="extract") as pool:
+        for outcomes in pool.map(run, _jobs_by_output(entries, flat), buffersize=_QUEUED_JOBS):
+            yield from outcomes
+
+
+def _jobs_by_output(entries: Iterable[PazEntry], flat: bool) -> list[list[PazEntry]]:
+    """`entries` grouped by the file they write, ignoring case as Windows does."""
+    jobs: dict[str, list[PazEntry]] = {}
+    for entry in entries:
+        path = entry.internal_path.replace("\\", "/").lower()
+        jobs.setdefault(path.rpartition("/")[2] if flat else path, []).append(entry)
+    return list(jobs.values())
+
+
+def _extract_outcome(
+    paz_root: Path, output_root: Path, entry: PazEntry, overwrite: bool, flat: bool
+) -> ExtractOutcome:
+    try:
+        return ExtractOutcome(entry, extract_entry(paz_root, output_root, entry, overwrite, flat))
+    except Exception as ex:
+        return ExtractOutcome(entry, None, ex)
 
 
 def _normalize_ext(raw: str) -> str:
@@ -302,7 +370,7 @@ def extract_entries(
     entries: list[PazEntry],
     overwrite: bool,
 ) -> ExtractCounts:
-    """Extract `entries` one by one; a failed entry is logged and counted, not raised."""
+    """Extract `entries` (`extract_each`); a failed entry is logged and counted, not raised."""
     total: int = len(entries)
     logging.info("Entries to process: %d", total)
 
@@ -310,23 +378,17 @@ def extract_entries(
     skipped: int = 0
     failed: int = 0
 
-    for i, entry in enumerate(entries, start=1):
-        try:
-            result: str = extract_entry(
-                paz_root=paz_root,
-                output_root=output_root,
-                entry=entry,
-                overwrite=overwrite,
-            )
-            if result == "skipped":
-                skipped += 1
-                logging.debug("[%d/%d] Skipped (exists): %s", i, total, entry.internal_path)
-            else:
-                extracted += 1
-                logging.info("[%d/%d] Extracted: %s", i, total, entry.internal_path)
-        except Exception as ex:
+    for i, outcome in enumerate(extract_each(paz_root, output_root, entries, overwrite=overwrite), start=1):
+        path = outcome.entry.internal_path
+        if outcome.error is not None:
             failed += 1
-            logging.error("[%d/%d] FAILED %s: %s", i, total, entry.internal_path, ex)
+            logging.error("[%d/%d] FAILED %s: %s", i, total, path, outcome.error)
+        elif outcome.result == "skipped":
+            skipped += 1
+            logging.debug("[%d/%d] Skipped (exists): %s", i, total, path)
+        else:
+            extracted += 1
+            logging.info("[%d/%d] Extracted: %s", i, total, path)
 
     return ExtractCounts(extracted=extracted, skipped=skipped, failed=failed)
 

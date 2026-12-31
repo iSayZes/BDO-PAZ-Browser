@@ -57,7 +57,7 @@ from paz.bdo_index_cache import (
 )
 from paz.bdo_meta_reader import read_bdo_meta
 from bdo_models import PazEntry
-from paz.bdo_paz_extract import extract_entry, find_single_meta_file, parse_meta_file
+from paz.bdo_paz_extract import extract_each, find_single_meta_file, parse_meta_file
 from paz.bdo_payload_cache import cached_read_entry_payload, clear_payload_cache
 from paz.na_copy import find_or_na_copy
 from bdo_preview import StreamPreviewHandler, get_handler, set_handler_client, set_handler_lang
@@ -712,20 +712,17 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
 
         def extract() -> None:
             extracted = skipped = failed = 0
-            for i, entry in enumerate(entries, 1):
-                try:
-                    result = extract_entry(
-                        paz_root=paz_root, output_root=output_root,
-                        entry=entry, overwrite=False,
-                    )
-                    if result == "skipped":
-                        skipped += 1
-                    else:
-                        extracted += 1
-                except Exception:
+            for i, outcome in enumerate(extract_each(paz_root, output_root, entries, overwrite=False), 1):
+                if outcome.error is not None:
                     failed += 1
                     if failed <= _MAX_LOGGED_EXTRACT_FAILURES:
-                        logging.warning("Could not extract %s", entry.internal_path, exc_info=True)
+                        logging.warning(
+                            "Could not extract %s", outcome.entry.internal_path, exc_info=outcome.error
+                        )
+                elif outcome.result == "skipped":
+                    skipped += 1
+                else:
+                    extracted += 1
 
                 if i % 25 == 0 or i == total:
                     self._push_status(

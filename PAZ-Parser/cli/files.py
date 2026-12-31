@@ -7,7 +7,7 @@ from pathlib import Path
 
 from api.bdo_api_helpers import _norm, path_matcher
 from bdo_models import PazEntry
-from paz.bdo_paz_extract import extract_entry
+from paz.bdo_paz_extract import extract_each
 
 from .errors import CliError
 from .session import open_session
@@ -54,19 +54,18 @@ def run_extract(args: argparse.Namespace) -> int:
     print(f"Found {len(matches):,} file(s). Extracting to {output_root} …\n")
 
     extracted = skipped = failed = 0
-    for i, entry in enumerate(matches, 1):
+    for i, outcome in enumerate(extract_each(paz_root, output_root, matches, overwrite=False, flat=True), 1):
         label = f"[{i}/{len(matches)}]"
-        try:
-            result = extract_entry(paz_root=paz_root, output_root=output_root, entry=entry, overwrite=False, flat=True)
-            if result == "skipped":
-                skipped += 1
-                print(f"  {label} SKIP  {entry.internal_path}")
-            else:
-                extracted += 1
-                print(f"  {label} OK    {entry.internal_path}")
-        except Exception as ex:
+        path = outcome.entry.internal_path
+        if outcome.error is not None:
             failed += 1
-            print(f"  {label} FAIL  {entry.internal_path}: {ex}", file=sys.stderr)
+            print(f"  {label} FAIL  {path}: {outcome.error}", file=sys.stderr)
+        elif outcome.result == "skipped":
+            skipped += 1
+            print(f"  {label} SKIP  {path}")
+        else:
+            extracted += 1
+            print(f"  {label} OK    {path}")
 
     print(f"\nDone, {extracted} extracted, {skipped} skipped, {failed} failed.")
     return 1 if failed else 0

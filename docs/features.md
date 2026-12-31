@@ -16,6 +16,8 @@ Each file type opens on the tab last picked for it (Parsed, Text or Hex) when th
 
 Ctrl+F searches inside the open tab: a string or hex pattern in the hex tab, records in the table tab, lines in the Text tab.
 
+**Back** and **Forward** next to the file name step through the files you opened and the links you followed between table rows. Alt+Left, Alt+Right and the side buttons of the mouse do the same. Each step returns to the tab, page, row and scroll position you left. The last 100 steps are kept until another PAZ folder loads.
+
 ### Tables
 
 Tables and hex dumps are paged, so a large file opens without loading every row. A table sorts on any column across all pages. It opens sorted by its first column, highest first, and remembers another sort per file.

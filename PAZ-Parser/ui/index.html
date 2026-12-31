@@ -84,7 +84,11 @@
 
         <section id="preview-panel" data-i18n-aria-label="preview.title" aria-label="Preview">
           <div class="preview-header">
-            <div class="panel-title with-icon" id="preview-title" data-i18n="preview.title">Preview</div>
+            <div class="preview-heading">
+              <button id="btn-back" class="icon-button" onclick="app.goBack()" data-i18n-title="preview.back" title="Back (Alt+Left)" data-i18n-aria-label="preview.back" aria-label="Back (Alt+Left)" disabled><svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+              <button id="btn-forward" class="icon-button" onclick="app.goForward()" data-i18n-title="preview.forward" title="Forward (Alt+Right)" data-i18n-aria-label="preview.forward" aria-label="Forward (Alt+Right)" disabled><svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+              <div class="panel-title with-icon" id="preview-title" data-i18n="preview.title">Preview</div>
+            </div>
             <div class="preview-header-tools">
             <div id="columns-wrap" class="columns-wrap" hidden>
               <button id="btn-columns" class="with-icon" aria-haspopup="dialog" aria-expanded="false" aria-controls="columns-menu" onclick="app.toggleColumnsMenu()"><svg class="icon" aria-hidden="true"><use href="#icon-parsed"></use></svg><span data-i18n="columns.button">Columns</span></button>

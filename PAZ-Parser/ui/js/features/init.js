@@ -22,6 +22,7 @@ export const initMethods = {
     this._setupTablePins();
     this._setupIconPreview();
     this._setupEscapeClear();
+    this._setupHistory();
     this._setupImageZoom();
     this._setupPreviewViews();
     this._initTabSearch();

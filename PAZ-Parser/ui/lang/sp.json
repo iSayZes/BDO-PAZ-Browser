@@ -172,6 +172,8 @@
   },
   "preview": {
     "title": "Vista previa",
+    "back": "Atrás (Alt+Izquierda)",
+    "forward": "Adelante (Alt+Derecha)",
     "tabHex": "Hex",
     "tabParsed": "Analizado",
     "selectFile": "Seleccione un archivo para previsualizar.",

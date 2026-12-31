@@ -14,6 +14,7 @@ import { tableColumnMethods } from "./js/features/table-columns.js";
 import { tablePinMethods } from "./js/features/table-pins.js";
 import { dividerMethods } from "./js/features/dividers.js";
 import { setupMethods } from "./js/features/setup.js";
+import { historyMethods } from "./js/features/history.js";
 import { helperMethods } from "./js/core/helpers.js";
 import { tabSearchMethods } from "./js/features/tab-search.js";
 import { globalSearchMethods } from "./js/features/global-search.js";
@@ -59,6 +60,7 @@ Object.assign(
   tablePinMethods,
   dividerMethods,
   setupMethods,
+  historyMethods,
   helperMethods,
   tabSearchMethods,
   globalSearchMethods,

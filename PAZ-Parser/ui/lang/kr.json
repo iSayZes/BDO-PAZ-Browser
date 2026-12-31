@@ -172,6 +172,8 @@
   },
   "preview": {
     "title": "미리보기",
+    "back": "뒤로 (Alt+왼쪽)",
+    "forward": "앞으로 (Alt+오른쪽)",
     "tabHex": "16진수",
     "tabParsed": "파싱됨",
     "selectFile": "미리 볼 파일을 선택하세요.",

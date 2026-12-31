@@ -172,6 +172,8 @@
   },
   "preview": {
     "title": "Vorschau",
+    "back": "Zurück (Alt+Links)",
+    "forward": "Vorwärts (Alt+Rechts)",
     "tabHex": "Hex",
     "tabParsed": "Geparst",
     "selectFile": "Datei für Vorschau auswählen.",

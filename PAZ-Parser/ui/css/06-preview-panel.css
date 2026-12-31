@@ -21,7 +21,16 @@
   flex-shrink: 0;
 }
 
+/* Back, Forward and the file's name. */
+.preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
 #preview-title {
+  margin-left: 6px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

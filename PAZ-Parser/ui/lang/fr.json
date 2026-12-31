@@ -412,6 +412,7 @@
     "extractDone": "Terminé, {extracted} extraits, {skipped} ignorés, {failed} échoués.",
     "searching": "Recherche… {done}/{total} fichiers analysés, {matches} correspondance(s) pour l'instant",
     "searchDone": "Recherche terminée, {matches} fichier(s) trouvé(s) sur {total} analysés",
+    "searchDoneUnread": "Recherche terminée, {matches} fichier(s) trouvé(s) sur {total} analysés. {unread} illisible(s), voir app.log",
     "pluginsReloaded": "Plugins rechargés.",
     "reloadSourceOnly": "Le rechargement des handlers n'est possible qu'en lançant depuis le code source.",
     "updateDownloading": "Téléchargement de v{version} : {mb} Mo",

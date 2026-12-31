@@ -412,6 +412,7 @@
     "extractDone": "Done, {extracted} extracted, {skipped} skipped, {failed} failed.",
     "searching": "Searching… {done}/{total} files scanned, {matches} match(es) so far",
     "searchDone": "Search complete, {matches} file(s) matched out of {total} scanned",
+    "searchDoneUnread": "Search complete, {matches} file(s) matched out of {total} scanned. {unread} could not be read, see app.log",
     "pluginsReloaded": "Plugins reloaded.",
     "reloadSourceOnly": "Handler reload is only available when running from source.",
     "updateDownloading": "Downloading v{version}: {mb} MB",

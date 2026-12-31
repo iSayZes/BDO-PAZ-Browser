@@ -16,12 +16,9 @@ export const globalSearchMethods = {
       if (e.key === "Enter") { e.preventDefault(); this._runGlobalSearch(); }
       if (e.key === "Escape") { e.stopPropagation(); this._closeGlobalSearch(); }
     });
-    if (_gsMode === "hex") {
-      input.addEventListener("input", (e) => {
-        const cleaned = e.target.value.replace(/[^0-9a-fA-F\s]/g, "").replace(/\s+/g, " ").toUpperCase();
-        if (cleaned !== e.target.value) e.target.value = cleaned;
-      });
-    }
+    input.addEventListener("input", () => {
+      if (_gsMode === "hex") this._cleanCsbHexInput(input);
+    });
   },
 
   toggleContentSearch() {
@@ -53,11 +50,15 @@ export const globalSearchMethods = {
     document.getElementById("csb-mode-string").classList.toggle("active", mode === "string");
     document.getElementById("csb-mode-hex").classList.toggle("active", mode === "hex");
     const input = document.getElementById("csb-input");
-    if (mode === "hex") {
-      const cleaned = input.value.replace(/[^0-9a-fA-F\s]/g, "").replace(/\s+/g, " ").toUpperCase();
-      input.value = cleaned;
-    }
+    if (mode === "hex") this._cleanCsbHexInput(input);
     input.focus();
+  },
+
+  // Keeps hex digits and single spaces, upper case. Writes only a changed
+  // value, since writing moves the cursor to the end.
+  _cleanCsbHexInput(input) {
+    const cleaned = input.value.replace(/[^0-9a-fA-F\s]/g, "").replace(/\s+/g, " ").toUpperCase();
+    if (cleaned !== input.value) input.value = cleaned;
   },
 
   _toggleCsbExt(ext) {

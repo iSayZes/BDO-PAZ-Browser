@@ -412,6 +412,7 @@
     "extractDone": "Listo, {extracted} extraídos, {skipped} omitidos, {failed} fallidos.",
     "searching": "Buscando… {done}/{total} archivos escaneados, {matches} coincidencia(s) hasta ahora",
     "searchDone": "Búsqueda completada, {matches} archivo(s) coincidieron de {total} escaneados",
+    "searchDoneUnread": "Búsqueda completada, {matches} archivo(s) coincidieron de {total} escaneados. {unread} no se pudieron leer, consulte app.log",
     "pluginsReloaded": "Plugins recargados.",
     "reloadSourceOnly": "Recargar handlers solo es posible al ejecutar desde el código fuente.",
     "updateDownloading": "Descargando v{version}: {mb} MB",

@@ -412,6 +412,7 @@
     "extractDone": "Fertig, {extracted} extrahiert, {skipped} übersprungen, {failed} fehlgeschlagen.",
     "searching": "Suche… {done}/{total} Dateien gescannt, bisher {matches} Treffer",
     "searchDone": "Suche abgeschlossen, {matches} Datei(en) von {total} gescannten gefunden",
+    "searchDoneUnread": "Suche abgeschlossen, {matches} Datei(en) von {total} gescannten gefunden. {unread} nicht lesbar, siehe app.log",
     "pluginsReloaded": "Plugins neu geladen.",
     "reloadSourceOnly": "Handler neu laden geht nur beim Start aus dem Quellcode.",
     "updateDownloading": "Lade v{version} herunter: {mb} MB",

@@ -412,6 +412,7 @@
     "extractDone": "완료, {extracted}개 추출, {skipped}개 건너뜀, {failed}개 실패.",
     "searching": "검색 중… {done}/{total}개 파일 스캔됨, 현재 {matches}개 일치",
     "searchDone": "검색 완료, {total}개 스캔 중 {matches}개 파일 일치",
+    "searchDoneUnread": "검색 완료, {total}개 스캔 중 {matches}개 파일 일치. {unread}개는 읽을 수 없음, app.log 참조",
     "pluginsReloaded": "플러그인을 다시 불러왔습니다.",
     "reloadSourceOnly": "핸들러 다시 불러오기는 소스 코드로 실행할 때만 가능합니다.",
     "updateDownloading": "v{version} 다운로드 중: {mb} MB",

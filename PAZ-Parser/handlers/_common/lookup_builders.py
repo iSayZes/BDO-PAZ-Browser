@@ -3,7 +3,8 @@
 Every index is one `IndexSpec`: the tables it reads and the function that turns
 them into `{entity_id: value}`. `build_indexes` reads each table once, so specs
 that share a source reuse its payload, such as the 194 MB `itemenchant.dbss`
-behind both the item icons and the character-to-item links.
+behind both the item icons and the character-to-item links. Builders that need
+the same parse of it share that too (`shared_parse.py`).
 
 This lives with the handlers, not in the app core, so a new index needs no
 core change: the core only calls `build_indexes()`, installs the result
@@ -44,6 +45,7 @@ from _bss.specialenchantitem.parser import build_item_key_icon_index
 from _bss.submenu.parser import build_submenu_icon_index, build_submenu_icon_region_index
 from _bwp.waypoint.worldmap import WORLDMAP_FILE, build_node_link_index
 from _common.lookup_index import IndexKind, LookupValue
+from _common.shared_parse import shared_parses
 from _dbss.characterobject.parser import build_character_icon_index
 from _dbss.characterstatic.parser import (
     build_character_ai_script_index,
@@ -398,20 +400,21 @@ def build_indexes(
         return payloads[path]
 
     indexes: BuiltIndexes = {}
-    for spec in specs:
-        paths = spec.sources
-        data = [load(path) for path in paths]
-        if any(payload is None for payload in data) and spec.older_sources:
-            paths = spec.older_sources
+    with shared_parses():
+        for spec in specs:
+            paths = spec.sources
             data = [load(path) for path in paths]
-        if any(payload is None for payload in data):
-            continue
-        try:
-            indexes[spec.kind.value] = dict(spec.build(*data))
-        except _PARSE_ERRORS as ex:
-            logging.warning("Could not build the %s lookup index: %s", spec.kind.value, ex)
-            if on_skip is not None:
-                on_skip(paths)
+            if any(payload is None for payload in data) and spec.older_sources:
+                paths = spec.older_sources
+                data = [load(path) for path in paths]
+            if any(payload is None for payload in data):
+                continue
+            try:
+                indexes[spec.kind.value] = dict(spec.build(*data))
+            except _PARSE_ERRORS as ex:
+                logging.warning("Could not build the %s lookup index: %s", spec.kind.value, ex)
+                if on_skip is not None:
+                    on_skip(paths)
 
     return _with_borrowed_character_icons(indexes, exists)
 

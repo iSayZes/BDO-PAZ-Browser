@@ -61,6 +61,7 @@ from paz.bdo_paz_extract import extract_each, find_single_meta_file, parse_meta_
 from paz.bdo_payload_cache import cached_read_entry_payload, clear_payload_cache
 from paz.na_copy import find_or_na_copy
 from bdo_preview import StreamPreviewHandler, get_handler, set_handler_client, set_handler_lang
+from gc_pause import gc_paused
 from _common.pa_text import set_show_pa_tags
 from ui_text import ui_text
 
@@ -514,11 +515,13 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         else:
             skipped: list[tuple[str, ...]] = []
             try:
-                indexes = build_indexes(
-                    self._load_companion_sync,
-                    lambda path: self._entry_ignoring_case(path) is not None,
-                    on_skip=skipped.append,
-                )
+                # The parsed tables stay alive until the build ends (`gc_pause.py`).
+                with gc_paused():
+                    indexes = build_indexes(
+                        self._load_companion_sync,
+                        lambda path: self._entry_ignoring_case(path) is not None,
+                        on_skip=skipped.append,
+                    )
             except Exception as ex:
                 message = logged_error("Could not build the lookup indexes", ex)
                 self._push_status({"key": "status.indexFailed", "args": {"message": message}})

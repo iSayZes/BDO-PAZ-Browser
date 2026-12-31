@@ -1412,6 +1412,11 @@ table a later client renamed lists its new name in `sources` and the old one in
 an index is one `IndexKind` member plus one spec, both on the handler side: the
 app core only calls `build_indexes()`, so a new index needs no core change.
 
+When several builders need the same parse of a table, put `@shared_parse`
+(`_common/shared_parse.py`) on the function that does it. It runs once per
+payload while the indexes are built, and on every call anywhere else. The
+callers share one result, so none of them may change it.
+
 `Api._load_lookup_indexes()` installs every index at folder load. The app
 shows the tree before LOC and the indexes are in, and the calls that run a
 handler (`load_entry`, `get_parsed_page`, export, content search, icons) wait

@@ -38,6 +38,7 @@ from _common.lease import Lease
 from _common.pabr_offset import PabrOffsetRow
 from _common.quest.dialog_key import DIALOG_KEY_U16, DIALOG_KEY_U32, DialogKeyLayout, pabr_dialog_offset_rows, split_dialog_key
 from _common.record_reader import RecordReader
+from _common.shared_parse import shared_parse
 from .lease import parse_lease
 
 _U8 = struct.Struct("<B")
@@ -243,6 +244,7 @@ def _check_frame(layout: DialogLayout, key_layout: DialogKeyLayout, rows: Sequen
         raise ValueError(f"the first record starts at 0x{first:X}, not 0x{expected:X}")
 
 
+@shared_parse
 def parse_detail_dialog_records(data: bytes, offset_data: bytes) -> list[DialogRecord]:
     """One record per index row, in index order, read with the first layout, in client order, that fits.
 
@@ -279,6 +281,26 @@ def build_dialog_key_index(offset_data: bytes) -> dict[int, int]:
     return {row.entry_id: split_dialog_key(row.entry_id)[0] for row in parse_detail_dialog_offset_rows(offset_data)}
 
 
+def _readable_records(data: bytes, offset_data: bytes) -> list[DialogRecord]:
+    """Every record that parses, in index order."""
+    try:
+        return parse_detail_dialog_records(data, offset_data)
+    except ValueError:
+        # A malformed record; the others are read one by one below.
+        pass
+    key_layout, rows = pabr_dialog_offset_rows(offset_data)
+    layout = _first_record_layout(data, key_layout, rows)
+    if layout is None:
+        return []
+    records: list[DialogRecord] = []
+    for row in rows:
+        try:
+            records.append(parse_detail_dialog_record(data, row, layout))
+        except ValueError:
+            continue
+    return records
+
+
 def build_character_lease_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:
     """Map character ID to its lease options as flat `(item_id, cost, ...)` pairs.
 
@@ -287,15 +309,7 @@ def build_character_lease_index(data: bytes, offset_data: bytes) -> dict[int, tu
     failing the whole index: the preview of this table reports it instead.
     """
     leases: dict[int, dict[tuple[int, int], None]] = {}
-    key_layout, rows = pabr_dialog_offset_rows(offset_data)
-    layout = _first_record_layout(data, key_layout, rows)
-    if layout is None:
-        return {}
-    for row in sorted(rows, key=lambda row: split_dialog_key(row.entry_id)):
-        try:
-            record = parse_detail_dialog_record(data, row, layout)
-        except ValueError:
-            continue
+    for record in sorted(_readable_records(data, offset_data), key=lambda record: split_dialog_key(record.key)):
         for option in record.options:
             lease = option.lease
             if lease is not None:

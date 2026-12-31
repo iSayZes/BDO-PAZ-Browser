@@ -8,6 +8,7 @@ from _common.binary import u8, u16, u32, u64
 from _common.icon_index import clean_stored_icon_path
 from _common.item_key import split_item_key
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_u32_offset_rows
+from _common.shared_parse import shared_parse
 from _common.ui_texture import UI_TEXTURE_ICON_ROOT
 from _dbss.skill.parser import build_skill_buff_index
 from .contents_event import (
@@ -440,6 +441,45 @@ def parse_itemenchant_records(data: bytes, offset_data: bytes) -> list[dict]:
     return _with_shared_no_event(records)
 
 
+@shared_parse
+def _base_rows(data: bytes, offset_data: bytes) -> tuple[list[dict], FileLayout]:
+    """The offset rows of the level-0 blocks inside the file, and the layout that reads them."""
+    rows = [
+        row
+        for row in base_rows(sized_rows(data, parse_itemenchantoffset_records(offset_data)))
+        if row["data_offset"] + row["data_size"] <= len(data)
+    ]
+    return rows, file_layout(data, rows)
+
+
+@shared_parse
+def _base_array_blocks(data: bytes, offset_data: bytes) -> list[ArrayBlock]:
+    """The blocks of `_base_rows` of a client up to 1826."""
+    rows, layout = _base_rows(data, offset_data)
+    return [_array_block(data, row, layout) for row in rows]
+
+
+@shared_parse
+def _base_block_strings(data: bytes, offset_data: bytes) -> list[BlockStrings]:
+    """The strings in the blocks of `_base_rows` of client 1832 or later."""
+    rows, layout = _base_rows(data, offset_data)
+    assert isinstance(layout.shape, BlockShape)
+    return [_block_strings(data, row, layout.shape) for row in rows]
+
+
+def _base_strings(
+    data: bytes,
+    offset_data: bytes,
+    read: Callable[[BlockStrings | ArrayBlock], Value],
+) -> Iterator[tuple[int, Value]]:
+    """(item ID, value) of each level-0 block, for the strings and the enchant key every layout stores."""
+    rows, layout = _base_rows(data, offset_data)
+    is_list_block = isinstance(layout.shape, BlockShape)
+    blocks = _base_block_strings(data, offset_data) if is_list_block else _base_array_blocks(data, offset_data)
+    for row, block in zip(rows, blocks):
+        yield row["item_id"], read(block)
+
+
 def _base_values(
     data: bytes,
     offset_data: bytes,
@@ -453,18 +493,13 @@ def _base_values(
     client, and is None when those do not store it. Blocks that run past the
     file are skipped.
     """
-    rows = [
-        row
-        for row in base_rows(sized_rows(data, parse_itemenchantoffset_records(offset_data)))
-        if row["data_offset"] + row["data_size"] <= len(data)
-    ]
-    layout = file_layout(data, rows)
+    rows, layout = _base_rows(data, offset_data)
     if isinstance(layout.shape, BlockShape):
         for row in rows:
             yield row["item_id"], read_list_block(data, row, layout.shape)
     elif read_array_block is not None:
-        for row in rows:
-            yield row["item_id"], read_array_block(_array_block(data, row, layout))
+        for row, block in zip(rows, _base_array_blocks(data, offset_data)):
+            yield row["item_id"], read_array_block(block)
 
 
 def _items_by_value(pairs: Iterable[tuple[int, int]]) -> dict[int, tuple[int, ...]]:
@@ -483,12 +518,7 @@ def build_item_icon_index(data: bytes, offset_data: bytes) -> dict[int, str]:
     the work to a third. The per-level icons of the items that change icon come
     from `specialenchantitem.bss` instead (`IndexKind.ITEM_KEY_ICON`).
     """
-    return dict(_base_values(
-        data,
-        offset_data,
-        lambda data, row, shape: _icon_path(_block_strings(data, row, shape).icon),
-        lambda block: _icon_path(block.icon),
-    ))
+    return dict(_base_strings(data, offset_data, lambda block: _icon_path(block.icon)))
 
 
 def build_enchant_key_item_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:
@@ -497,12 +527,7 @@ def build_enchant_key_item_index(data: bytes, offset_data: bytes) -> dict[int, t
     Only level-0 records are read: every level of an item stores the key of
     its base block. Items with key 0 have no enhancement data and are left out.
     """
-    return _items_by_value(_base_values(
-        data,
-        offset_data,
-        lambda data, row, shape: _block_strings(data, row, shape).enchant_key,
-        lambda block: block.enchant_key,
-    ))
+    return _items_by_value(_base_strings(data, offset_data, lambda block: block.enchant_key))
 
 
 def _list_block_enhancement_type(data: bytes, row: dict, shape: BlockShape) -> int:
@@ -570,12 +595,7 @@ def build_item_name_kr_index(data: bytes, offset_data: bytes) -> dict[int, str]:
 
     The fallback for items LOC type 0 does not name (`_common/item_key.py`).
     """
-    names = _base_values(
-        data,
-        offset_data,
-        lambda data, row, shape: _block_strings(data, row, shape).name_kr.strip(),
-        lambda block: block.name_kr.strip(),
-    )
+    names = _base_strings(data, offset_data, lambda block: block.name_kr.strip())
     return {item_id: name for item_id, name in names if name}
 
 

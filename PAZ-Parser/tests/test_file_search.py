@@ -7,6 +7,7 @@ import pytest
 
 from api.bdo_api import Api
 from api.bdo_api_file_search import SEARCH_PAGE_SIZE
+from api.bdo_file_names import FileNameIndex, path_matcher
 from api.bdo_tree import build_tree
 from bdo_models import PazEntry
 
@@ -85,3 +86,25 @@ def test_result_row_names_the_file() -> None:
         "icon": "parsed",
         "supported": True,
     }
+
+
+@pytest.mark.parametrize("pattern", [
+    "*", "*.txt", "a*.txt", "a/*", "?.txt", "[xw].txt", "A.TXT", "a\\b", "b/", "event*.bss", "*na*", "zzz", "",
+])
+def test_the_index_finds_what_the_path_matcher_does(pattern: str) -> None:
+    paths = (*_META_ORDER, "bin/#na#eventmanagement.bss", "bin/Event.bss")
+    is_hit = path_matcher(pattern)
+
+    found = FileNameIndex(_entries(paths)).matches(pattern)
+
+    assert sorted(found) == sorted(path for path in paths if is_hit(path))
+
+
+@pytest.mark.parametrize(("pattern", "expected"), [
+    ("x.*", ["a/b/x.txt"]),
+    ("b/*", []),
+    ("*b/*", ["a/B/w.txt", "a/b/x.txt"]),
+    ("a/?.txt", ["a/A.txt"]),
+])
+def test_a_glob_matches_the_full_path_or_the_name_alone(pattern: str, expected: list[str]) -> None:
+    assert _paths(_api(_META_ORDER).search(pattern)) == expected

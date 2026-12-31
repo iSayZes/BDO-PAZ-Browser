@@ -479,6 +479,7 @@ PAZ-Parser/
 │   ├── bdo_recent_tables.py# Which handlers keep their parsed tables in memory
 │   ├── bdo_api_search.py   # File content search, single-file and cross-file (SearchMixin)
 │   ├── bdo_api_file_search.py# File name search, sorted and paged for the tree (FileSearchMixin)
+│   ├── bdo_file_names.py   # Search patterns against file paths, and the sorted path list the search reads
 │   ├── bdo_api_updates.py  # The update banner check and one-click install (UpdateMixin)
 │   ├── bdo_api_handler_updates.py# Handler pack update on start, Check now, restart, versions
 │   ├── bdo_api_world_map.py# Map view state, build prompt, background builds, pin icons (WorldMapMixin)

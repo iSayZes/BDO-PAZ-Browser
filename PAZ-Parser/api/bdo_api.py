@@ -343,6 +343,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
                 self._push_status(msg)
                 logging.info("Loaded %s, client %s, %d files", self._paz_root, self._meta_version, len(self._entries))
                 self._keep_map_updated()
+                self._file_name_index(self._visible_entries())
             except Exception as ex:
                 message = logged_error(f"Could not load {self._paz_root}", ex)
                 self._push_status({"key": "status.error", "args": {"message": message}})
@@ -440,8 +441,9 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         self._open_thumbnail_cache()
         self._tree_data = build_tree(entries)
         self._handled_view = None
-        # Holds the old entry list; the next search would drop it anyway.
+        # Both hold the old entry list; the next search would drop them anyway.
         self._file_search = None
+        self._file_names = None
         self._disk_companions = {}
         self._clear_world_map()
         self._start_edit_session()

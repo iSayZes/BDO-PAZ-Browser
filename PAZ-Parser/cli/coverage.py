@@ -12,7 +12,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from api.bdo_api import Api
-from api.bdo_api_helpers import _norm, path_matcher
+from api.bdo_api_helpers import _norm
+from api.bdo_file_names import path_matcher
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler, get_handler, handler_key, has_parsed_view
 

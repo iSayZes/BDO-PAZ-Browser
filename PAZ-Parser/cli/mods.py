@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from api.bdo_api import Api
-from api.bdo_api_helpers import path_matcher
+from api.bdo_file_names import path_matcher
 from paz.writer import ApplyReport, Changes, WriterError, apply_changes, edited_files, restore_all
 from paz.writer.live_guard import newest_client
 from paz.writer.unpack import note_repacked, plan_repack, unpack_files

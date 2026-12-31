@@ -7,7 +7,8 @@ import pytest
 
 import bdo_preview
 from api.bdo_api import Api
-from api.bdo_api_helpers import fold_entry_map, path_matcher
+from api.bdo_api_helpers import fold_entry_map
+from api.bdo_file_names import path_matcher
 from api.bdo_tree import build_tree
 from bdo_models import PazEntry
 from bdo_preview import HexHandler, get_handler, handler_key

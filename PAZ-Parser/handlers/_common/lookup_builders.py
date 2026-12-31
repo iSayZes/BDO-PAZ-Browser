@@ -379,14 +379,14 @@ def build_indexes(
     read: Callable[[str], bytes | None],
     exists: Callable[[str], bool],
     specs: tuple[IndexSpec, ...] = INDEX_SPECS,
-    on_skip: Callable[[IndexSpec], None] | None = None,
+    on_skip: Callable[[tuple[str, ...]], None] | None = None,
 ) -> BuiltIndexes:
     """Build every spec whose sources are all present and parse, keyed by kind value.
 
     `read` returns a PAZ payload or None; `exists` answers whether a PAZ path
     is shipped, for the character icon borrowing step. A source that does not
-    parse (raises one of `_PARSE_ERRORS`) drops its own specs only; each one is logged and
-    passed to `on_skip`. An old client's table, read as its NA copy
+    parse (raises one of `_PARSE_ERRORS`) drops its own specs only; each one is logged,
+    and the PAZ paths it was read from go to `on_skip`. An old client's table, read as its NA copy
     (`paz/na_copy.py`), can predate the layout the parser reads.
     """
     payloads: dict[str, bytes | None] = {}
@@ -398,9 +398,11 @@ def build_indexes(
 
     indexes: BuiltIndexes = {}
     for spec in specs:
-        data = [load(path) for path in spec.sources]
+        paths = spec.sources
+        data = [load(path) for path in paths]
         if any(payload is None for payload in data) and spec.older_sources:
-            data = [load(path) for path in spec.older_sources]
+            paths = spec.older_sources
+            data = [load(path) for path in paths]
         if any(payload is None for payload in data):
             continue
         try:
@@ -408,7 +410,7 @@ def build_indexes(
         except _PARSE_ERRORS as ex:
             logging.warning("Could not build the %s lookup index: %s", spec.kind.value, ex)
             if on_skip is not None:
-                on_skip(spec)
+                on_skip(paths)
 
     return _with_borrowed_character_icons(indexes, exists)
 
@@ -418,9 +420,9 @@ def index_sources() -> frozenset[str]:
     return frozenset(path for spec in INDEX_SPECS for path in (*spec.sources, *spec.older_sources))
 
 
-def skipped_tables(specs: list[IndexSpec]) -> str:
-    """The file names of the skipped specs' sources, sorted and comma-separated, for the status line."""
-    return ", ".join(sorted({path.rsplit("/", 1)[-1] for spec in specs for path in spec.sources}))
+def skipped_tables(skipped: list[tuple[str, ...]]) -> str:
+    """The file names of the paths `on_skip` got, sorted and comma-separated, for the status line."""
+    return ", ".join(sorted({path.rsplit("/", 1)[-1] for paths in skipped for path in paths}))
 
 
 def _with_borrowed_character_icons(

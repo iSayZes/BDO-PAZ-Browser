@@ -1,4 +1,4 @@
-{"clients": [[1642, 3], [1737, 1], [2156, 2], [3561, 3]], "layouts": [
+{"clients": [[1642, 1], [2156, 2], [3561, 3]], "layouts": [
 {"number": 3, "structures": [
 {"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "count", 0, "Number of rows; 9 on client 3458"], ["+0x08", "Manor Part Row[count]", "rows", 0, "See Manor Part Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where the rows end"], ["string_table+0x04", "u32", "zero", 0, "Always 0"]]},
 {"name": "Manor Part Row", "size": [false, 14, null], "fields": [["+0x00", "u32", "character_id", 0, "The manor building's key in `characterstatic.dbss` (its house record)"], ["+0x04", "u8", "floor", 0, "Floor of the manor, `1` on every row"], ["+0x05", "u8", "part_index", 0, "Sub-mesh part of the manor, from 0"], ["+0x06", "u32", "icon_ref", 1, "String table index of the part icon, relative to `ui_texture/`"], ["+0x0A", "u32", "link_texture_ref", 1, "String table index of the material name, the empty string on every row"]]},

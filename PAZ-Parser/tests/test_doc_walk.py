@@ -517,6 +517,53 @@ def test_a_table_without_rows_keeps_its_older_layout(tmp_path: Path) -> None:
     assert read_clients(doc.read_text(encoding="utf-8")) == (ClientCheck(3473, 1, True),)
 
 
+def test_a_table_without_rows_takes_the_layout_of_its_neighbour_and_widens_that_range(tmp_path: Path) -> None:
+    def client(number: int, data: bytes) -> Client:
+        return Client(number, lambda name: data if name == "test.bss" else None)
+
+    empty = struct.pack("<I", 0)
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(_doc(layouts=LAYOUT_1), encoding="utf-8")
+    _add_layout_2(doc, WIDE_ROW)
+    wide, narrow = struct.pack("<4I", 1, 1, 0, 0), struct.pack("<3I", 1, 1, 0)
+
+    for number, data in ((3561, empty), (3483, wide), (3464, empty), (3458, narrow), (3401, empty)):
+        check_doc_file(doc, ROWS_INDEX, client(number, data))
+
+    text = doc.read_text(encoding="utf-8")
+    assert {check.client: check.layout for check in read_clients(text)} == {3561: 2, 3483: 2, 3464: 2, 3458: 1, 3401: 1}
+    assert [(row.layout, row.first, row.checked) for row in read_rows(text)] == [(2, 3464, 3561), (1, 3401, 3458)]
+
+
+def test_a_deferred_check_hands_over_a_table_without_rows_even_when_the_doc_would_not_change(tmp_path: Path) -> None:
+    # The newer neighbour's change to Layout 1 can still wait in the caller, so the caller has to place this one.
+    empty = Client(3401, lambda name: struct.pack("<I", 0) if name == "test.bss" else None)
+    doc = tmp_path / "test_bss.md"
+    doc.write_text(_doc(layouts=LAYOUT_1), encoding="utf-8")
+    _add_layout_2(doc, WIDE_ROW)
+    check_doc_file(doc, ROWS_INDEX, empty)
+    text = doc.read_text(encoding="utf-8")
+
+    outcome = check_doc_file(doc, ROWS_INDEX, empty, recheck=True, defer_write=True)
+
+    assert outcome.update is not None
+    narrow = check_run.VersionsUpdate(2, replace(outcome.update.check, client=3458, layout=1), (_version(1, 3458, 12),))
+    merged = check_run.apply_updates(text, [narrow, outcome.update])
+    assert {check.client: check.layout for check in read_clients(merged)} == {3458: 1, 3401: 1}
+
+
+def test_a_file_that_left_the_doc_loses_its_rows(tmp_path: Path) -> None:
+    doc = _checked_doc(tmp_path, _client(3473))
+    moved = replace(_version(1, 3473, 20), file="moved.bss")
+    text = doc.read_text(encoding="utf-8")
+    doc.write_text(write_rows(text, [*read_rows(text), moved], read_clients(text), newest_layout=1), encoding="utf-8")
+    assert len(read_rows(doc.read_text(encoding="utf-8"))) == 2
+
+    check_doc_file(doc, ROWS_INDEX, _client(3473), recheck=True)
+
+    assert [row.file for row in read_rows(doc.read_text(encoding="utf-8"))] == ["test.bss"]
+
+
 def test_a_client_without_a_layout_takes_the_new_one_when_it_fits(tmp_path: Path) -> None:
     wide = Client(3561, lambda name: struct.pack("<4I", 1, 1, 0, 0) if name == "test.bss" else None)
     doc = _checked_doc(tmp_path, wide)

@@ -17,9 +17,9 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes | Records          | Row bytes |
 | ------ | -------------- | --------------------- | ----- | ---------------- | --------- |
-| 3      | 1642 and later | `mansionpartinfo.bss` | 682   | 9 Manor Part Row | 14        |
+| 3      | 3561 and later | `mansionpartinfo.bss` | 682   | 9 Manor Part Row | 14        |
 | 2      | 2156 to 3537   | `mansionpartinfo.bss` | 664   | 9 Manor Part Row | 12        |
-| 1      | 1737 to 2151   | `mansionpartinfo.bss` | 491   | 6 Manor Part Row | 16        |
+| 1      | 1642 to 2151   | `mansionpartinfo.bss` | 491   | 6 Manor Part Row | 16        |
 
 | Layout | File                  | Known          | Unknown    |
 | ------ | --------------------- | -------------- | ---------- |
@@ -278,20 +278,20 @@ Every client the doc check read, and the layout its files fit.
 | 1749   | Layout 1 | `5dc687815a38`  |
 | 1743   | Layout 1 | `5dc687815a38`  |
 | 1737   | Layout 1 | `5dc687815a38`  |
-| 1731   | Layout 3 | `5dc687815a38`  |
-| 1725   | Layout 3 | `5dc687815a38`  |
-| 1717   | Layout 3 | `5dc687815a38`  |
-| 1710   | Layout 3 | `5dc687815a38`  |
-| 1704   | Layout 3 | `5dc687815a38`  |
-| 1698   | Layout 3 | `5dc687815a38`  |
-| 1690   | Layout 3 | `5dc687815a38`  |
-| 1685   | Layout 3 | `5dc687815a38`  |
-| 1680   | Layout 3 | `5dc687815a38`  |
-| 1674   | Layout 3 | `5dc687815a38`  |
-| 1668   | Layout 3 | `5dc687815a38`  |
-| 1659   | Layout 3 | `5dc687815a38`  |
-| 1649   | Layout 3 | `5dc687815a38`  |
-| 1642   | Layout 3 | `5dc687815a38`  |
+| 1731   | Layout 1 | `5dc687815a38`  |
+| 1725   | Layout 1 | `5dc687815a38`  |
+| 1717   | Layout 1 | `5dc687815a38`  |
+| 1710   | Layout 1 | `5dc687815a38`  |
+| 1704   | Layout 1 | `5dc687815a38`  |
+| 1698   | Layout 1 | `5dc687815a38`  |
+| 1690   | Layout 1 | `5dc687815a38`  |
+| 1685   | Layout 1 | `5dc687815a38`  |
+| 1680   | Layout 1 | `5dc687815a38`  |
+| 1674   | Layout 1 | `5dc687815a38`  |
+| 1668   | Layout 1 | `5dc687815a38`  |
+| 1659   | Layout 1 | `5dc687815a38`  |
+| 1649   | Layout 1 | `5dc687815a38`  |
+| 1642   | Layout 1 | `5dc687815a38`  |
 | 1636   | No file  | `5dc687815a38`  |
 | 1628   | No file  | `5dc687815a38`  |
 | 1622   | No file  | `5dc687815a38`  |

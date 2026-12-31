@@ -20,9 +20,9 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes  | Records           | Row bytes |
 | ------ | -------------- | ------------------------- | ------ | ----------------- | --------- |
-| 3      | 1321 and later | `limiteditemsubgroup.bss` | 13,074 | 713 Entry, 55 Row | 18        |
+| 3      | 3537 and later | `limiteditemsubgroup.bss` | 13,074 | 713 Entry, 55 Row | 18        |
 | 2      | 1594 to 3483   | `limiteditemsubgroup.bss` | 11,512 | 705 Entry, 53 Row | 16        |
-| 1      | 1327 to 1590   | `limiteditemsubgroup.bss` | 3,376  | 273 Entry, 20 Row | 12        |
+| 1      | 1321 to 1590   | `limiteditemsubgroup.bss` | 3,376  | 273 Entry, 20 Row | 12        |
 
 | Layout | File                      | Known             | Unknown    |
 | ------ | ------------------------- | ----------------- | ---------- |
@@ -364,8 +364,8 @@ Every client the doc check read, and the layout its files fit.
 | 1333   | Layout 1 | `ad27ddd4c55b`  |
 | 1329   | Layout 1 | `ad27ddd4c55b`  |
 | 1327   | Layout 1 | `ad27ddd4c55b`  |
-| 1324   | Layout 3 | `ad27ddd4c55b`  |
-| 1321   | Layout 3 | `ad27ddd4c55b`  |
+| 1324   | Layout 1 | `ad27ddd4c55b`  |
+| 1321   | Layout 1 | `ad27ddd4c55b`  |
 | 1319   | No file  | `ad27ddd4c55b`  |
 | 1318   | No file  | `ad27ddd4c55b`  |
 | 1316   | No file  | `ad27ddd4c55b`  |

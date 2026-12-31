@@ -25,7 +25,8 @@ def layouts_card(views: tuple[LayoutView, ...], links: LinkMap, pills: Mapping[i
 
     With `has_timeline` the Versions card picks the layout; otherwise a doc with more than one gets tabs.
     """
-    panels = "".join(_panel(view, index == 0, links) for index, view in enumerate(views))
+    heading_ids = _heading_ids(views)
+    panels = "".join(_panel(view, index == 0, heading_ids, links) for index, view in enumerate(views))
     tab_bar = ""
     if len(views) > 1 and not has_timeline:
         tabs = "".join(_tab(view, index == 0, pills[view.number]) for index, view in enumerate(views))
@@ -49,21 +50,39 @@ def _tab(view: LayoutView, is_current: bool, pill: str) -> str:
     )
 
 
-def _panel(view: LayoutView, is_shown: bool, links: LinkMap) -> str:
+def _heading_ids(views: tuple[LayoutView, ...]) -> dict[tuple[int, str], str]:
+    """The ids GitHub gives the structure headings, by layout and structure, so `#row-24-bytes` links work.
+
+    A heading that several layouts repeat has its id in the newest one, as on GitHub.
+    """
+    ids: dict[tuple[int, str], str] = {}
+    taken: set[str] = set()
+    for view in views:
+        for structure in view.structures:
+            heading_id = slug(structure.heading)
+            if structure.origin == "inherited" or heading_id in taken:
+                continue
+            taken.add(heading_id)
+            ids[(view.number, structure.structure.name)] = heading_id
+    return ids
+
+
+def _panel(view: LayoutView, is_shown: bool, heading_ids: Mapping[tuple[int, str], str], links: LinkMap) -> str:
     intro = f'<div class="layout-intro prose">{render_markdown(view.intro, links)}</div>' if view.intro else ""
-    cards = "".join(_structure_card(structure, view.number, is_shown, links) for structure in view.structures)
+    cards = "".join(_structure_card(structure, view.number, heading_ids.get((view.number, structure.structure.name)), links) for structure in view.structures)
     hidden = "" if is_shown else " hidden"
     return (
         f'<div class="layout-panel" role="tabpanel" id="panel-l{view.number}" aria-labelledby="tab-l{view.number}" '
-        f'data-layout="{view.number}"{hidden}>{intro}{cards}</div>'
+        f'data-layout="{view.number}"{hidden}><span id="layout-{view.number}"></span>{intro}{cards}</div>'
     )
 
 
-def _structure_card(view: StructureView, layout: int, is_current: bool, links: LinkMap) -> str:
+def _structure_card(view: StructureView, layout: int, heading_id: str | None, links: LinkMap) -> str:
     size = view.heading[len(view.structure.name):].strip()
     size_html = f' <span class="struct-size">{escape(size)}</span>' if size else ""
+    id_html = f' id="{heading_id}"' if heading_id else ""
     head = (
-        f'<div class="struct-head"><h3{_heading_id(view, is_current)}>{render_inline(view.structure.name, links)}{size_html}</h3>'
+        f'<div class="struct-head"><h3{id_html}>{render_inline(view.structure.name, links)}{size_html}</h3>'
         f'<span class="struct-cov">{_coverage(view)}</span></div>'
     )
     desc = f'<div class="struct-desc prose">{render_markdown(view.desc, links)}</div>' if view.desc else ""
@@ -71,11 +90,6 @@ def _structure_card(view: StructureView, layout: int, is_current: bool, links: L
     readout = '<div class="readout" aria-live="polite">Point at a byte or a row to see its field.</div>'
     body = desc + readout + _byte_map(view.fields, layout) + _field_table(view.fields, layout, links) + extra
     return f'<article class="struct" id="{structure_id(layout, view.structure.name)}" data-struct>{head}{body}</article>'
-
-
-def _heading_id(view: StructureView, is_current: bool) -> str:
-    """The id GitHub gives the structure heading, on the current layout only, so `#row-24-bytes` links work."""
-    return f' id="{slug(view.heading)}"' if is_current and view.origin == "own" else ""
 
 
 def structure_id(layout: int, name: str) -> str:

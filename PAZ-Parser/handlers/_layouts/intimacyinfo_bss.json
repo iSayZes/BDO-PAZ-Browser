@@ -1,4 +1,4 @@
-{"clients": [[435, 1], [472, 2], [478, 1], [517, 2], [845, 3], [3561, 4]], "layouts": [
+{"clients": [[435, 1], [517, 2], [845, 3], [3561, 4]], "layouts": [
 {"number": 4, "structures": [
 {"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of NPCs"], ["+0x08", "Row[row_count]", "rows", 0, "See Row"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
 {"name": "Row", "size": [true, 8, null], "fields": [["+0x00", "u32", "character_key", 0, "NPC character key (LOC type 6); the rows are in ascending key order, `507` first on client 3482"], ["+0x04", "u32", "info_count", 0, "Number of `infos`; `1` to `5` on 350 of 353 rows of client 3482, `78` at most"], ["+0x08", "Info[info_count]", "infos", 0, "See Info"]]},

@@ -87,7 +87,7 @@ def rows_from_fit(fit: LayoutFit, client: int) -> tuple[VersionRow, ...]:
 
 
 def merge_rows(old: Iterable[VersionRow], new: Iterable[VersionRow]) -> tuple[VersionRow, ...]:
-    """`old` with `new` added: ranges widen, sizes follow the newest client, no row is dropped."""
+    """`old` with `new` added: ranges widen, sizes follow the newest client, no row of `old` is dropped."""
     merged = {(row.layout, row.file): row for row in old}
     for row in new:
         known = merged.get((row.layout, row.file))
@@ -122,6 +122,26 @@ def current_rows(rows: Iterable[VersionRow], clients: Sequence[ClientCheck]) -> 
             row = replace(row, first=min(fitting, default=row.checked))
         kept.append(row)
     return tuple(kept)
+
+
+def neighbour_layout(check: ClientCheck, alike: Sequence[int], clients: Iterable[ClientCheck]) -> int | None:
+    """The layout to write for `check`, whose files the layouts `alike` all read the same way.
+
+    A table with no rows fits every layout that differs only in its rows, so
+    it takes the layout of the next newer client, else that of the next older
+    one, when that is one of `alike`. An older client counts only when it was
+    read against the same layouts, as its number can be from before a renumber.
+    """
+    if len(alike) < 2:
+        return check.layout
+    others = [other for other in clients if other.has_file and other.client != check.client]
+    newer = min((other for other in others if other.client > check.client), key=lambda other: other.client, default=None)
+    older = max((other for other in others if other.client < check.client), key=lambda other: other.client, default=None)
+    if newer is not None and newer.layout in alike:
+        return newer.layout
+    if older is not None and older.layout in alike and older.fingerprint == check.fingerprint:
+        return older.layout
+    return check.layout
 
 
 def merge_clients(old: Iterable[ClientCheck], new: Iterable[ClientCheck]) -> tuple[ClientCheck, ...]:

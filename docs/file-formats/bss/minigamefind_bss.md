@@ -15,10 +15,10 @@ dig depth. On client 3482 the file holds 18 game types in four chains (1 to
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients       | File               | Bytes | Records                                                 | Row bytes |
-| ------ | ------------- | ------------------ | ----- | ------------------------------------------------------- | --------- |
-| 2      | 805 and later | `minigamefind.bss` | 2,334 | 18 Type Row, 19 Collect Rate Row, 19 Collect Rate Group | 20        |
-| 1      | 972 to 3537   | `minigamefind.bss` | 2,296 | 18 Type Row, 19 Collect Rate Row, 19 Collect Rate Group | 20        |
+| Layout | Clients        | File               | Bytes | Records                                                 | Row bytes |
+| ------ | -------------- | ------------------ | ----- | ------------------------------------------------------- | --------- |
+| 2      | 3561 and later | `minigamefind.bss` | 2,334 | 18 Type Row, 19 Collect Rate Row, 19 Collect Rate Group | 20        |
+| 1      | 805 to 3537    | `minigamefind.bss` | 2,296 | 18 Type Row, 19 Collect Rate Row, 19 Collect Rate Group | 20        |
 
 | Layout | File               | Known            | Unknown    |
 | ------ | ------------------ | ---------------- | ---------- |
@@ -425,27 +425,27 @@ Every client the doc check read, and the layout its files fit.
 | 990    | Layout 1             | `acb779783660`  |
 | 979    | Layout 1             | `acb779783660`  |
 | 972    | Layout 1             | `acb779783660`  |
-| 963    | Layout 2             | `acb779783660`  |
-| 955    | Layout 2             | `acb779783660`  |
-| 946    | Layout 2             | `acb779783660`  |
-| 938    | Layout 2             | `acb779783660`  |
-| 927    | Layout 2             | `acb779783660`  |
-| 911    | Layout 2             | `acb779783660`  |
-| 904    | Layout 2             | `acb779783660`  |
-| 899    | Layout 2             | `acb779783660`  |
-| 894    | Layout 2             | `acb779783660`  |
-| 885    | Layout 2             | `acb779783660`  |
-| 879    | Layout 2             | `acb779783660`  |
-| 872    | Layout 2             | `acb779783660`  |
-| 864    | Layout 2             | `acb779783660`  |
-| 855    | Layout 2             | `acb779783660`  |
-| 853    | Layout 2             | `acb779783660`  |
-| 845    | Layout 2             | `acb779783660`  |
-| 837    | Layout 2             | `acb779783660`  |
-| 829    | Layout 2             | `acb779783660`  |
-| 822    | Layout 2             | `acb779783660`  |
-| 814    | Layout 2             | `acb779783660`  |
-| 805    | Layout 2             | `acb779783660`  |
+| 963    | Layout 1             | `acb779783660`  |
+| 955    | Layout 1             | `acb779783660`  |
+| 946    | Layout 1             | `acb779783660`  |
+| 938    | Layout 1             | `acb779783660`  |
+| 927    | Layout 1             | `acb779783660`  |
+| 911    | Layout 1             | `acb779783660`  |
+| 904    | Layout 1             | `acb779783660`  |
+| 899    | Layout 1             | `acb779783660`  |
+| 894    | Layout 1             | `acb779783660`  |
+| 885    | Layout 1             | `acb779783660`  |
+| 879    | Layout 1             | `acb779783660`  |
+| 872    | Layout 1             | `acb779783660`  |
+| 864    | Layout 1             | `acb779783660`  |
+| 855    | Layout 1             | `acb779783660`  |
+| 853    | Layout 1             | `acb779783660`  |
+| 845    | Layout 1             | `acb779783660`  |
+| 837    | Layout 1             | `acb779783660`  |
+| 829    | Layout 1             | `acb779783660`  |
+| 822    | Layout 1             | `acb779783660`  |
+| 814    | Layout 1             | `acb779783660`  |
+| 805    | Layout 1             | `acb779783660`  |
 | 794    | No documented layout | `acb779783660`  |
 | 787    | No documented layout | `acb779783660`  |
 | 780    | No documented layout | `acb779783660`  |

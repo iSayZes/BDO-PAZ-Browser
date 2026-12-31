@@ -15,8 +15,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                  | Bytes | Records               | Row bytes |
 | ------ | -------------- | ------------------------------------- | ----- | --------------------- | --------- |
-| 2      | 1565 and later | `fuelinsertcharacterstaticstatus.bss` | 69    | 1 Row, 1 String Table | 49        |
-| 1      | 1818 to 2717   | `fuelinsertcharacterstaticstatus.bss` | 65    | 1 Row, 1 String Table | 45        |
+| 2      | 2726 and later | `fuelinsertcharacterstaticstatus.bss` | 69    | 1 Row, 1 String Table | 49        |
+| 1      | 1565 to 2717   | `fuelinsertcharacterstaticstatus.bss` | 65    | 1 Row, 1 String Table | 45        |
 
 | Layout | File                                  | Known         | Unknown    |
 | ------ | ------------------------------------- | ------------- | ---------- |
@@ -262,46 +262,46 @@ Every client the doc check read, and the layout its files fit.
 | 1826   | Layout 1 | `6d0f15e7070d`  |
 | 1822   | Layout 1 | `6d0f15e7070d`  |
 | 1818   | Layout 1 | `6d0f15e7070d`  |
-| 1804   | Layout 2 | `6d0f15e7070d`  |
-| 1794   | Layout 2 | `6d0f15e7070d`  |
-| 1790   | Layout 2 | `6d0f15e7070d`  |
-| 1784   | Layout 2 | `6d0f15e7070d`  |
-| 1774   | Layout 2 | `6d0f15e7070d`  |
-| 1771   | Layout 2 | `6d0f15e7070d`  |
-| 1762   | Layout 2 | `6d0f15e7070d`  |
-| 1759   | Layout 2 | `6d0f15e7070d`  |
-| 1754   | Layout 2 | `6d0f15e7070d`  |
-| 1749   | Layout 2 | `6d0f15e7070d`  |
-| 1743   | Layout 2 | `6d0f15e7070d`  |
-| 1737   | Layout 2 | `6d0f15e7070d`  |
-| 1731   | Layout 2 | `6d0f15e7070d`  |
-| 1725   | Layout 2 | `6d0f15e7070d`  |
-| 1717   | Layout 2 | `6d0f15e7070d`  |
-| 1710   | Layout 2 | `6d0f15e7070d`  |
-| 1704   | Layout 2 | `6d0f15e7070d`  |
-| 1698   | Layout 2 | `6d0f15e7070d`  |
-| 1690   | Layout 2 | `6d0f15e7070d`  |
-| 1685   | Layout 2 | `6d0f15e7070d`  |
-| 1680   | Layout 2 | `6d0f15e7070d`  |
-| 1674   | Layout 2 | `6d0f15e7070d`  |
-| 1668   | Layout 2 | `6d0f15e7070d`  |
-| 1659   | Layout 2 | `6d0f15e7070d`  |
-| 1649   | Layout 2 | `6d0f15e7070d`  |
-| 1642   | Layout 2 | `6d0f15e7070d`  |
-| 1636   | Layout 2 | `6d0f15e7070d`  |
-| 1628   | Layout 2 | `6d0f15e7070d`  |
-| 1622   | Layout 2 | `6d0f15e7070d`  |
-| 1614   | Layout 2 | `6d0f15e7070d`  |
-| 1608   | Layout 2 | `6d0f15e7070d`  |
-| 1602   | Layout 2 | `6d0f15e7070d`  |
-| 1598   | Layout 2 | `6d0f15e7070d`  |
-| 1594   | Layout 2 | `6d0f15e7070d`  |
-| 1590   | Layout 2 | `6d0f15e7070d`  |
-| 1587   | Layout 2 | `6d0f15e7070d`  |
-| 1584   | Layout 2 | `6d0f15e7070d`  |
-| 1579   | Layout 2 | `6d0f15e7070d`  |
-| 1572   | Layout 2 | `6d0f15e7070d`  |
-| 1565   | Layout 2 | `6d0f15e7070d`  |
+| 1804   | Layout 1 | `6d0f15e7070d`  |
+| 1794   | Layout 1 | `6d0f15e7070d`  |
+| 1790   | Layout 1 | `6d0f15e7070d`  |
+| 1784   | Layout 1 | `6d0f15e7070d`  |
+| 1774   | Layout 1 | `6d0f15e7070d`  |
+| 1771   | Layout 1 | `6d0f15e7070d`  |
+| 1762   | Layout 1 | `6d0f15e7070d`  |
+| 1759   | Layout 1 | `6d0f15e7070d`  |
+| 1754   | Layout 1 | `6d0f15e7070d`  |
+| 1749   | Layout 1 | `6d0f15e7070d`  |
+| 1743   | Layout 1 | `6d0f15e7070d`  |
+| 1737   | Layout 1 | `6d0f15e7070d`  |
+| 1731   | Layout 1 | `6d0f15e7070d`  |
+| 1725   | Layout 1 | `6d0f15e7070d`  |
+| 1717   | Layout 1 | `6d0f15e7070d`  |
+| 1710   | Layout 1 | `6d0f15e7070d`  |
+| 1704   | Layout 1 | `6d0f15e7070d`  |
+| 1698   | Layout 1 | `6d0f15e7070d`  |
+| 1690   | Layout 1 | `6d0f15e7070d`  |
+| 1685   | Layout 1 | `6d0f15e7070d`  |
+| 1680   | Layout 1 | `6d0f15e7070d`  |
+| 1674   | Layout 1 | `6d0f15e7070d`  |
+| 1668   | Layout 1 | `6d0f15e7070d`  |
+| 1659   | Layout 1 | `6d0f15e7070d`  |
+| 1649   | Layout 1 | `6d0f15e7070d`  |
+| 1642   | Layout 1 | `6d0f15e7070d`  |
+| 1636   | Layout 1 | `6d0f15e7070d`  |
+| 1628   | Layout 1 | `6d0f15e7070d`  |
+| 1622   | Layout 1 | `6d0f15e7070d`  |
+| 1614   | Layout 1 | `6d0f15e7070d`  |
+| 1608   | Layout 1 | `6d0f15e7070d`  |
+| 1602   | Layout 1 | `6d0f15e7070d`  |
+| 1598   | Layout 1 | `6d0f15e7070d`  |
+| 1594   | Layout 1 | `6d0f15e7070d`  |
+| 1590   | Layout 1 | `6d0f15e7070d`  |
+| 1587   | Layout 1 | `6d0f15e7070d`  |
+| 1584   | Layout 1 | `6d0f15e7070d`  |
+| 1579   | Layout 1 | `6d0f15e7070d`  |
+| 1572   | Layout 1 | `6d0f15e7070d`  |
+| 1565   | Layout 1 | `6d0f15e7070d`  |
 | 1559   | No file  | `6d0f15e7070d`  |
 | 1554   | No file  | `6d0f15e7070d`  |
 | 1547   | No file  | `6d0f15e7070d`  |

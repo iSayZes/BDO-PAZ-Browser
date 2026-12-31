@@ -1,4 +1,4 @@
-{"clients": [[1321, 3], [1327, 1], [1594, 2], [3537, 3]], "layouts": [
+{"clients": [[1321, 1], [1594, 2], [3537, 3]], "layouts": [
 {"number": 3, "structures": [
 {"name": "File Layout", "size": null, "fields": [["+0x00", "char[4]", "magic", 0, "ASCII `PABR`"], ["+0x04", "u32", "row_count", 0, "Number of subgroups"], ["+0x08", "Row[row_count]", "rows", 0, "See Row; in no key order"], ["rows+0x00", "String Table", "string_table", 0, "See String Table"], ["string_table+0x00", "u32", "table_start", 0, "Offset of the string table, where `rows` ends"], ["string_table+0x04", "u32", "zero", 0, "Always `0`"]]},
 {"name": "Row", "size": [true, 4, null], "fields": [["+0x00", "u32", "entry_count", 0, "Number of `entries`; `1` to `44` on client 3482"], ["+0x04", "Entry[entry_count]", "entries", 0, "See Entry; one per limited shop item"]]},

@@ -18,10 +18,10 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records        | Row bytes |
 | ------ | -------------- | ------------------------ | ----- | -------------- | --------- |
-| 2      | 1537 and later | `mansiondata.dbss`       | 4,984 | 498 Row        | 10        |
-| 2      | 1537 and later | `mansiondataoffset.dbss` | 5,980 | 498 Offset Row | 12        |
-| 1      | 1737 to 3537   | `mansiondata.dbss`       | 2,992 | 498 Row        | 6         |
-| 1      | 1737 to 3537   | `mansiondataoffset.dbss` | 4,984 | 498 Offset Row | 10        |
+| 2      | 3561 and later | `mansiondata.dbss`       | 4,984 | 498 Row        | 10        |
+| 2      | 3561 and later | `mansiondataoffset.dbss` | 5,980 | 498 Offset Row | 12        |
+| 1      | 1537 to 3537   | `mansiondata.dbss`       | 2,992 | 498 Row        | 6         |
+| 1      | 1537 to 3537   | `mansiondataoffset.dbss` | 4,984 | 498 Offset Row | 10        |
 
 | Layout | File                     | Known            | Unknown    |
 | ------ | ------------------------ | ---------------- | ---------- |
@@ -281,38 +281,38 @@ Every client the doc check read, and the layout its files fit.
 | 1749   | Layout 1 | `faed9265c88a`  |
 | 1743   | Layout 1 | `faed9265c88a`  |
 | 1737   | Layout 1 | `faed9265c88a`  |
-| 1731   | Layout 2 | `faed9265c88a`  |
-| 1725   | Layout 2 | `faed9265c88a`  |
-| 1717   | Layout 2 | `faed9265c88a`  |
-| 1710   | Layout 2 | `faed9265c88a`  |
-| 1704   | Layout 2 | `faed9265c88a`  |
-| 1698   | Layout 2 | `faed9265c88a`  |
-| 1690   | Layout 2 | `faed9265c88a`  |
-| 1685   | Layout 2 | `faed9265c88a`  |
-| 1680   | Layout 2 | `faed9265c88a`  |
-| 1674   | Layout 2 | `faed9265c88a`  |
-| 1668   | Layout 2 | `faed9265c88a`  |
-| 1659   | Layout 2 | `faed9265c88a`  |
-| 1649   | Layout 2 | `faed9265c88a`  |
-| 1642   | Layout 2 | `faed9265c88a`  |
-| 1636   | Layout 2 | `faed9265c88a`  |
-| 1628   | Layout 2 | `faed9265c88a`  |
-| 1622   | Layout 2 | `faed9265c88a`  |
-| 1614   | Layout 2 | `faed9265c88a`  |
-| 1608   | Layout 2 | `faed9265c88a`  |
-| 1602   | Layout 2 | `faed9265c88a`  |
-| 1598   | Layout 2 | `faed9265c88a`  |
-| 1594   | Layout 2 | `faed9265c88a`  |
-| 1590   | Layout 2 | `faed9265c88a`  |
-| 1587   | Layout 2 | `faed9265c88a`  |
-| 1584   | Layout 2 | `faed9265c88a`  |
-| 1579   | Layout 2 | `faed9265c88a`  |
-| 1572   | Layout 2 | `faed9265c88a`  |
-| 1565   | Layout 2 | `faed9265c88a`  |
-| 1559   | Layout 2 | `faed9265c88a`  |
-| 1554   | Layout 2 | `faed9265c88a`  |
-| 1547   | Layout 2 | `faed9265c88a`  |
-| 1537   | Layout 2 | `faed9265c88a`  |
+| 1731   | Layout 1 | `faed9265c88a`  |
+| 1725   | Layout 1 | `faed9265c88a`  |
+| 1717   | Layout 1 | `faed9265c88a`  |
+| 1710   | Layout 1 | `faed9265c88a`  |
+| 1704   | Layout 1 | `faed9265c88a`  |
+| 1698   | Layout 1 | `faed9265c88a`  |
+| 1690   | Layout 1 | `faed9265c88a`  |
+| 1685   | Layout 1 | `faed9265c88a`  |
+| 1680   | Layout 1 | `faed9265c88a`  |
+| 1674   | Layout 1 | `faed9265c88a`  |
+| 1668   | Layout 1 | `faed9265c88a`  |
+| 1659   | Layout 1 | `faed9265c88a`  |
+| 1649   | Layout 1 | `faed9265c88a`  |
+| 1642   | Layout 1 | `faed9265c88a`  |
+| 1636   | Layout 1 | `faed9265c88a`  |
+| 1628   | Layout 1 | `faed9265c88a`  |
+| 1622   | Layout 1 | `faed9265c88a`  |
+| 1614   | Layout 1 | `faed9265c88a`  |
+| 1608   | Layout 1 | `faed9265c88a`  |
+| 1602   | Layout 1 | `faed9265c88a`  |
+| 1598   | Layout 1 | `faed9265c88a`  |
+| 1594   | Layout 1 | `faed9265c88a`  |
+| 1590   | Layout 1 | `faed9265c88a`  |
+| 1587   | Layout 1 | `faed9265c88a`  |
+| 1584   | Layout 1 | `faed9265c88a`  |
+| 1579   | Layout 1 | `faed9265c88a`  |
+| 1572   | Layout 1 | `faed9265c88a`  |
+| 1565   | Layout 1 | `faed9265c88a`  |
+| 1559   | Layout 1 | `faed9265c88a`  |
+| 1554   | Layout 1 | `faed9265c88a`  |
+| 1547   | Layout 1 | `faed9265c88a`  |
+| 1537   | Layout 1 | `faed9265c88a`  |
 | 1529   | No file  | `faed9265c88a`  |
 | 1524   | No file  | `faed9265c88a`  |
 | 1519   | No file  | `faed9265c88a`  |

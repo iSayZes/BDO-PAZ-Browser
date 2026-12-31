@@ -1,4 +1,4 @@
-{"clients": [[1537, 2], [1737, 1], [3561, 2]], "layouts": [
+{"clients": [[1537, 1], [3561, 2]], "layouts": [
 {"number": 2, "structures": [
 {"name": "File Layout", "size": null, "fields": [["+0x00", "u32", "count", 0, "Number of rows"], ["+0x04", "Row[count]", "rows", 0, "See Row"]]},
 {"name": "Row", "size": [false, 10, null], "fields": [["+0x00", "u32", "character_key", 0, "Row key: the furniture installation, a `characterstatic.dbss` character"], ["+0x04", "u32", "character_key_dup", 0, "Equal to `character_key` on every row; the offset index points here"], ["+0x08", "u16", "type", 0, "Sheet column `Type`, `1` on every row"]]},

@@ -509,7 +509,11 @@ Every client the doc check read, and the layout its files fit.
 
 ## Companion Files
 
-None. Class names come from LOC type 21 and skill names from LOC type 10.
+| File                                                   | Required | Role                                   |
+| ------------------------------------------------------ | -------- | -------------------------------------- |
+| [`skillquickslotinfo.bss`](skillquickslotinfo_bss.md) | Optional | The class row count this file does not store, read when it is one no layout has |
+
+Class names come from LOC type 21 and skill names from LOC type 10.
 [`instancedungeonskillstatic.dbss`](../dbss/instancedungeonskillstatic_dbss.md)
 holds a Korean text for 157 of the 255 skills of client 1784.
 

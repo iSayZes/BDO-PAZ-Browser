@@ -21,13 +21,14 @@ from .client_files import DocBytes
 from .doc_index import IndexRows, doc_files
 from .fingerprint import layouts_fingerprint
 from .fit import fit_layout, fit_layouts
-from .new_layout import is_only_newest_untried, reads_a_change
+from .new_layout import is_only_newest_untried, layouts_read_alike, reads_a_change
 from .versions import (
     ClientCheck,
     VersionRow,
     current_rows,
     merge_clients,
     merge_rows,
+    neighbour_layout,
     read_clients,
     read_rows,
     rows_from_fit,
@@ -66,6 +67,10 @@ class VersionsUpdate:
     newest_layout: int
     check: ClientCheck
     rows: tuple[VersionRow, ...] = ()
+    # Every layout that reads the client's files the same way, newest first; more than one for tables with no rows.
+    alike: tuple[int, ...] = ()
+    # The doc's game files; rows of any other file are dropped. Empty when the caller does not know them.
+    files: tuple[str, ...] = ()
 
     @property
     def doc_bytes(self) -> DocBytes | None:
@@ -83,8 +88,16 @@ def apply_updates(text: str, updates: Sequence[VersionsUpdate]) -> str:
     """`text` with `updates` merged into its Versions section in order, parsed and written once."""
     if not updates:
         return text
-    clients = merge_clients(read_clients(text), (update.check for update in updates))
-    rows = merge_rows(current_rows(read_rows(text), clients), (row for update in updates for row in update.rows))
+    clients = read_clients(text)
+    new_rows: list[VersionRow] = []
+    for update in updates:
+        layout = neighbour_layout(update.check, update.alike, clients)
+        clients = merge_clients(clients, (replace(update.check, layout=layout),))
+        new_rows.extend(replace(row, layout=layout) if layout is not None else row for row in update.rows)
+    rows = merge_rows(current_rows(read_rows(text), clients), new_rows)
+    files = updates[-1].files
+    if files:
+        rows = tuple(row for row in rows if row.file in files)
     return write_rows(text, rows, clients, updates[-1].newest_layout)
 
 
@@ -163,7 +176,7 @@ def check_doc_file(
     if stored is not None and not (write and is_only_newest_untried(layouts, names, stored.fingerprint)):
         stored = None
     if stored is not None and not stored.has_file:
-        kept = VersionsUpdate(layouts[0].number, replace(stored, fingerprint=fingerprint))
+        kept = VersionsUpdate(layouts[0].number, replace(stored, fingerprint=fingerprint), files=names)
         return _outcome(path, text, Status.SKIPPED, (), kept, defer_write)
     files: dict[str, bytes] = {}
     missing: list[str] = []
@@ -184,10 +197,10 @@ def check_doc_file(
         reason = f"none of its files is in the PAZ folder ({', '.join(missing) or 'no files listed'})"
         if not missing or not write:
             return DocOutcome(path, Status.SKIPPED, (reason,))
-        return _outcome(path, text, Status.SKIPPED, (reason,), VersionsUpdate(newest, ClientCheck(client.number, None, False, fingerprint)), defer_write)
+        return _outcome(path, text, Status.SKIPPED, (reason,), VersionsUpdate(newest, ClientCheck(client.number, None, False, fingerprint), files=names), defer_write)
     try:
         if stored is not None:
-            outcome = _check_newest(path, text, layouts, files, replace(stored, fingerprint=fingerprint), defer_write)
+            outcome = _check_newest(path, text, layouts, names, files, replace(stored, fingerprint=fingerprint), defer_write)
             if outcome is not None:
                 return outcome
         result = fit_layouts(layouts, files)
@@ -198,12 +211,15 @@ def check_doc_file(
         messages = (f"client {client.number} fits no layout of {broken}", *_breaks(result))
         if not write:
             return DocOutcome(path, Status.NO_FIT, messages)
-        update = VersionsUpdate(newest, ClientCheck(client.number, None, True, fingerprint))
+        update = VersionsUpdate(newest, ClientCheck(client.number, None, True, fingerprint), files=names)
         return _outcome(path, text, Status.NO_FIT, messages, update, defer_write, always=Status.NO_FIT)
     notes = tuple(f"not in the PAZ folder: {name}" for name in missing)
     if not write:
         return DocOutcome(path, Status.OK, notes + (f"fits Layout {result.layout}",))
-    update = VersionsUpdate(newest, ClientCheck(client.number, result.layout, True, fingerprint), rows_from_fit(result, client.number))
+    update = VersionsUpdate(
+        newest, ClientCheck(client.number, result.layout, True, fingerprint), rows_from_fit(result, client.number),
+        layouts_read_alike(result, layouts), names,
+    )
     return _outcome(path, text, Status.OK, notes, update, defer_write)
 
 
@@ -251,7 +267,8 @@ def measure_doc(path: Path, rows: IndexRows, client: Client, layout: int | None)
 
 
 def _check_newest(
-    path: Path, text: str, layouts: Sequence[Layout], files: Mapping[str, bytes], stored: ClientCheck, defer_write: bool
+    path: Path, text: str, layouts: Sequence[Layout], names: tuple[str, ...], files: Mapping[str, bytes], stored: ClientCheck,
+    defer_write: bool,
 ) -> DocOutcome | None:
     """The check of a client whose `stored` result covers every layout but the newest; None when it is the first to fit.
 
@@ -260,7 +277,7 @@ def _check_newest(
     """
     newest = layouts[0].number
     result = fit_layouts(layouts[:1], files)
-    kept = VersionsUpdate(newest, stored)
+    kept = VersionsUpdate(newest, stored, files=names)
     if not isinstance(result, LayoutFit):
         if stored.layout is not None:
             return _outcome(path, text, Status.OK, (), kept, defer_write)
@@ -284,10 +301,15 @@ def _outcome(
     path: Path, text: str, unchanged: Status, messages: tuple[str, ...], update: VersionsUpdate, defer_write: bool,
     always: Status | None = None,
 ) -> DocOutcome:
-    """The outcome of `update`: `unchanged` when it changes nothing, else UPDATED (or `always`), written now unless deferred."""
+    """The outcome of `update`: `unchanged` when it changes nothing, else UPDATED (or `always`), written now unless deferred.
+
+    A deferred update that takes its neighbour's layout always goes to the caller: the neighbour's new result may
+    still wait there, not yet in `text`.
+    """
     updated = update.apply(text)
     if updated == text:
-        return DocOutcome(path, always or unchanged, messages)
+        waits = defer_write and len(update.alike) > 1
+        return DocOutcome(path, always or unchanged, messages, update if waits else None)
     if defer_write:
         return DocOutcome(path, always or Status.UPDATED, messages, update)
     write_doc(path, updated)

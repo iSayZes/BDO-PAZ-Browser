@@ -26,6 +26,14 @@ CLASS_ROW_SIZE = SLOT_COUNT * _SLOT.size
 _ROWS_AT = 4
 
 
+def class_row_count(data: bytes) -> int:
+    """The number of Class Rows. Raises ValueError on a bad magic or when the rows do not fill the space before the string table."""
+    row_bytes = checked_string_table_start(data, FILE_NAME) - _ROWS_AT
+    if row_bytes % CLASS_ROW_SIZE:
+        raise ValueError(f"{FILE_NAME} rows take {row_bytes:,} bytes, not a whole number of {CLASS_ROW_SIZE}-byte rows")
+    return row_bytes // CLASS_ROW_SIZE
+
+
 def parse_skillquickslotinfo(data: bytes) -> list[dict]:
     """One record per filled slot, class row by class row, in slot order.
 
@@ -33,13 +41,8 @@ def parse_skillquickslotinfo(data: bytes) -> list[dict]:
     ValueError on a bad magic or when the rows do not fill the space before
     the string table.
     """
-    rows_end = checked_string_table_start(data, FILE_NAME)
-    row_bytes = rows_end - _ROWS_AT
-    if row_bytes % CLASS_ROW_SIZE:
-        raise ValueError(f"{FILE_NAME} rows take {row_bytes:,} bytes, not a whole number of {CLASS_ROW_SIZE}-byte rows")
-
     records: list[dict] = []
-    for class_type in range(row_bytes // CLASS_ROW_SIZE):
+    for class_type in range(class_row_count(data)):
         row_start = _ROWS_AT + class_type * CLASS_ROW_SIZE
         for slot in range(SLOT_COUNT):
             skill_no, skill_level = _SLOT.unpack_from(data, row_start + slot * _SLOT.size)

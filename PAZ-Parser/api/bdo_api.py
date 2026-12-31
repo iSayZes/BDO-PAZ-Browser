@@ -495,7 +495,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         show a dash.
         """
         from _common.lookup_index import IndexKind, clear_indexes, init_index  # noqa: PLC0415
-        from _common.lookup_builders import IndexSpec, build_indexes, skipped_tables  # noqa: PLC0415
+        from _common.lookup_builders import build_indexes, skipped_tables  # noqa: PLC0415
         from .bdo_lookup_indexes import index_fingerprint  # noqa: PLC0415
 
         if self._cache_dir is None:
@@ -510,7 +510,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         if cached and cached.version == version:
             loaded = cached
         else:
-            skipped: list[IndexSpec] = []
+            skipped: list[tuple[str, ...]] = []
             try:
                 indexes = build_indexes(
                     self._load_companion_sync,

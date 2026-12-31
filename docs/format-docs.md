@@ -297,6 +297,10 @@ walks to its last byte by. Three tables follow:
   client's. A run over every client writes it again from the newest client
   that fits. After a run over a few clients, read that one with `--recheck`.
   A client with `No file` changes no range.
+- A file with no rows can fit several layouts that differ only in their rows.
+  Such a client takes the layout of the next newer client, else of the next
+  older one, when that is one of them.
+- A file that left the doc loses its rows the next time a client is read.
 - Sizes and coverage come from the newest client checked for that layout;
   an older client never overwrites them. That client is the last of the
   row's range, or for `<first client> and later` the newest Clients row

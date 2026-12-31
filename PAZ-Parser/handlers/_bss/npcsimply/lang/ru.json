@@ -4,6 +4,8 @@
     "name": "Имя",
     "kind": "Вид",
     "role": "Роль",
+    "spawnRegions": "Регионы появления",
+    "spawnCount": "Точки появления",
     "dialogIndex": "Индекс диалога",
     "knowledgeId": "ID знания",
     "leases": "Аренда",

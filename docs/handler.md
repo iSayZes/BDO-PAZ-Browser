@@ -158,7 +158,9 @@ with no second list to update. An extension key such as `.dbss` would count
 every file of that extension as handled, so register known formats by name.
 
 A handler may take over a key a built-in view reads: `.ai` and `.cl` are
-built-in text keys, and the `.ai` and `.cl` handlers replace them. `is_plugin_key()` tells a plugin's
+built-in text keys, and the `.ai` and `.cl` handlers replace them. A file name
+comes before its extension, so `regionclientdata_en_.xml` has a table while every
+other `.xml` opens as text. `is_plugin_key()` tells a plugin's
 handler from the built-in one, so such a file counts as handled, and
 `reload_plugins()` puts the built-in view back before it imports the
 handlers again.
@@ -1070,7 +1072,8 @@ class AiScriptHandler(PreviewHandler):
         return _TEXT_VIEW.render(data, entry, companions)
 ```
 
-The `.ai` and `.cl` handlers (`handlers/_ai/aiscript/`, `handlers/_ai/combolist/`) use it.
+The `.ai` and `.cl` handlers (`handlers/_ai/aiscript/`, `handlers/_ai/combolist/`) and
+`regionclientdata*.xml` (`handlers/_xml/regionclientdata/`) use it.
 
 ## Tab Name
 
@@ -1438,6 +1441,7 @@ IDs (`LookupValue`).
 | `KNOWLEDGE_DIALOGS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | dialog keys (tuple) |
 | `KNOWLEDGE_DIALOG_CONDITIONS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | conditions, one per line |
 | `DIALOG_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `detail_dialogoffset.dbss` | flat `(x, z, ...)` (tuple) |
+| `CHARACTER_SPAWN` | `gamecommondata/regionclientdata_en_.xml` | `(spawn count, x, z, region key, ...)`, x and z of the first spawn (tuple) |
 | `KNOWLEDGE_QUESTS` | `quest.dbss` | packed quest IDs (tuple) |
 | `KNOWLEDGE_QUEST_INFO` | `quest.dbss` | `(hand-in dialog key, packed ID of the chain's first quest)`, 0 for none |
 | `KNOWLEDGE_QUEST_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `quest.dbss` | flat `(x, z, ...)` (tuple) |

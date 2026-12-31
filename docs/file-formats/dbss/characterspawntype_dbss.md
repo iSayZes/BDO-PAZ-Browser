@@ -512,6 +512,8 @@ Every client the doc check read, and the layout its files fit.
 | ------------------------------- | -------- | ---------------------------------------------- |
 | `characterspawntypeoffset.dbss` | Optional | Maps `character_id` to the record offset; the main file can be walked without it |
 
+The Spawn Regions and Spawns columns come from [`regionclientdata_en_.xml`](../other/regionclientdata_xml.md), which places 4,522 of the 24,516 characters (client 3561).
+
 All multi-byte values are little-endian.
 
 ## Layout 3

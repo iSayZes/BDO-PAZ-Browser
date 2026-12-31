@@ -4,6 +4,8 @@
     "name": "Name",
     "kind": "Art",
     "role": "Rolle",
+    "spawnRegions": "Spawn-Regionen",
+    "spawnCount": "Spawns",
     "dialogIndex": "Dialogindex",
     "knowledgeId": "Wissens-ID",
     "leases": "Verleih",

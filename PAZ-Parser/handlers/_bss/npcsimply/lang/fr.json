@@ -4,6 +4,8 @@
     "name": "Nom",
     "kind": "Genre",
     "role": "Rôle",
+    "spawnRegions": "Régions d'apparition",
+    "spawnCount": "Apparitions",
     "dialogIndex": "Index de dialogue",
     "knowledgeId": "ID de connaissance",
     "leases": "Locations",

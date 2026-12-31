@@ -500,7 +500,7 @@ Every client the doc check read, and the layout its files fit.
 
 ## Companion Files
 
-None. Names and roles in the user's language come from LOC type `6` (see Purpose).
+None to read the table. Names and roles in the user's language come from LOC type `6` (see Purpose). The Spawn Regions and Spawns columns come from [`regionclientdata_en_.xml`](../other/regionclientdata_xml.md).
 
 All multi-byte values are little-endian unless noted otherwise.
 
@@ -606,7 +606,8 @@ Observed pool contents: 2636 UTF-8 strings and 2110 UTF-16LE strings. The pool i
 
 ## Dialog Index
 
-The client builds this table from its own `regionclientdata_*.xml` (checked in
+The client builds this table from its own
+[`regionclientdata_<code>_.xml`](../other/regionclientdata_xml.md) (checked in
 the game code of client 1784): a `<SpawnInfo>` element gives a character `key`
 and a `dialogIndex`, and an NPC with several elements takes the first one's.
 `dialog_index` equals that value in `regionclientdata_en_.xml` on all 1,427

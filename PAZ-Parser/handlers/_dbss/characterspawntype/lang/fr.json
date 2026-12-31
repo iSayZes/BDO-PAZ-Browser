@@ -6,7 +6,9 @@
   },
   "columns": {
     "characterId": "ID du personnage",
-    "name": "Nom"
+    "name": "Nom",
+    "spawnRegions": "Régions d'apparition",
+    "spawnCount": "Apparitions"
   },
   "roleLabels": {
     "NormalNpc": "PNJ normal",

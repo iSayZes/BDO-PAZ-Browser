@@ -75,6 +75,9 @@ Class combo lists (`.cl`) get a Combo List tab with one row per combo: its weapo
 
 Compiled client scripts (`.luac`) get a table with one row per function and one per constant table. A function's row has its name, line and parameters, the functions and methods it calls, the `CppEnums` values and text keys it uses (with their text from LOC), and its strings and numbers. In `global_define_cpp_enum.luac` each row is an enum with its values. The table does not show the source code or the order in which a function does things. See [luascript](https://isayzes.github.io/BDO-PAZ-Browser/luascript_luac.html).
 
+### NPC Spawns
+
+`regionclientdata*.xml` gets one row per NPC spawn with its region, character name, dialog index, position and spawn hours. A Text tab keeps the XML. The `npcsimply.bss` and `characterspawntype.dbss` tables show the regions an NPC stands in and its number of spawns. See [regionclientdata](https://isayzes.github.io/BDO-PAZ-Browser/regionclientdata_xml.html).
 
 ## Changing the PAZ Archives
 

@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from typing import cast
 
 from _common.icon_index import borrow_icons
-from _common.region_spawns import build_dialog_spawn_index, build_knowledge_quest_spawn_index
+from _common.region_spawns import build_character_spawn_index, build_dialog_spawn_index, build_knowledge_quest_spawn_index
 from _bss.buffsimply.parser import build_buff_icon_index
 from _bss.dropuihuntinggroundinfo.parser import (
     build_character_hunting_ground_index,
@@ -283,6 +283,7 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
         build_knowledge_dialog_condition_index,
     ),
     IndexSpec(IndexKind.DIALOG_SPAWN, (REGIONCLIENTDATA, DETAIL_DIALOG_OFFSET), build_dialog_spawn_index),
+    IndexSpec(IndexKind.CHARACTER_SPAWN, (REGIONCLIENTDATA,), build_character_spawn_index),
     IndexSpec(IndexKind.KNOWLEDGE_QUESTS, (QUEST,), build_knowledge_quest_index),
     IndexSpec(IndexKind.KNOWLEDGE_QUEST_INFO, (QUEST,), build_knowledge_quest_info_index),
     IndexSpec(IndexKind.KNOWLEDGE_QUEST_SPAWN, (REGIONCLIENTDATA, QUEST), build_knowledge_quest_spawn_index),

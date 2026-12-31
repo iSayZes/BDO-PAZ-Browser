@@ -4,6 +4,8 @@
     "name": "이름",
     "kind": "종류",
     "role": "역할",
+    "spawnRegions": "출현 지역",
+    "spawnCount": "출현 수",
     "dialogIndex": "대화 인덱스",
     "knowledgeId": "지식 ID",
     "leases": "대여",

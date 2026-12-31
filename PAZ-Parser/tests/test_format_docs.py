@@ -51,7 +51,7 @@ def test_a_doc_in_the_layout_format_has_no_problems() -> None:
 
 # Docs not in the layout format yet; their layout form is still open (todo.md, Tier 2). `paz_archive.md` stays here:
 # the check reads files out of the archives, never an archive.
-NOT_IN_LAYOUT_FORM = frozenset({"aiscript_ai.md", "combolist_cl.md", "languagedata_loc.md", "paz_archive.md"})
+NOT_IN_LAYOUT_FORM = frozenset({"aiscript_ai.md", "combolist_cl.md", "languagedata_loc.md", "paz_archive.md", "regionclientdata_xml.md"})
 
 
 def test_every_doc_but_the_script_docs_is_in_the_layout_format() -> None:

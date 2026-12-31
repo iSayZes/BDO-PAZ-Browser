@@ -71,6 +71,11 @@ Chips filter the rows by behavior, and state names jump to their row. A Text tab
 
 Class combo lists (`.cl`) get a Combo List tab with one row per combo: its weapon type, the skills it checks as learned and off cooldown (named from LOC), and its steps with skill names, pad keys and the keyboard and mouse input of each action. A Text tab keeps the XML. See [combolist](https://isayzes.github.io/BDO-PAZ-Browser/combolist_cl.html).
 
+### Lua Scripts
+
+Compiled client scripts (`.luac`) get a table with one row per function and one per constant table. A function's row has its name, line and parameters, the functions and methods it calls, the `CppEnums` values and text keys it uses (with their text from LOC), and its strings and numbers. In `global_define_cpp_enum.luac` each row is an enum with its values. The table does not show the source code or the order in which a function does things. See [luascript](https://isayzes.github.io/BDO-PAZ-Browser/luascript_luac.html).
+
+
 ## Changing the PAZ Archives
 
 Never play on the live servers with an edited PAZ folder. It can get the account banned. The app shows this once before the first edit, and it asks again before every write to a client as new as the live one.

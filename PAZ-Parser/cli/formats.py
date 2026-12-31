@@ -28,7 +28,6 @@ _FORMATS_IGNORE: frozenset[str] = frozenset({
     ".otf", # Font
     ".ani", # Cursor/animation, not a game format
     ".bin", # Generic binary, too common to be useful without more context
-    ".luac", # Compiled Lua, not sure i cba
     ".lnk", # Windows shortcut, not a game format
     ".fxo", # Shader cache, not a game format
     ".dxil", # Compiled DirectX shader, not a game format

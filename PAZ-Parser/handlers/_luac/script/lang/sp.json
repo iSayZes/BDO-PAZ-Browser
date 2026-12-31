@@ -1,0 +1,22 @@
+{
+  "columns": {
+    "name": "Nombre",
+    "kind": "Tipo",
+    "line": "Línea",
+    "parameters": "Parámetros",
+    "calls": "Llamadas",
+    "methods": "Métodos",
+    "enums": "Enumeraciones",
+    "locKeys": "Claves de texto",
+    "strings": "Cadenas",
+    "numbers": "Números",
+    "values": "Valores"
+  },
+  "kinds": {
+    "function": "Función",
+    "table": "Tabla"
+  },
+  "meta": {
+    "count": "{count} funciones y tablas"
+  }
+}

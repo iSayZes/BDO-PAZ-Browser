@@ -584,6 +584,23 @@ wrapper objects; the script docs list those calls.
 | ------- | ---- | ----- | ------------ |
 | `+0x00` | str8 | name  | Upvalue name |
 
+## Script View
+
+The app lists each script as one row per function and one per constant table
+(`handlers/_luac/script/analysis.py`). It follows the values in the registers
+through each function's code, so a call reads
+`ToClient_IsContentsGroupOpen` and an enum `CppEnums.SpawnType.eSpawnType_Guild`
+instead of single constants.
+
+- A function has no name in the bytecode. It takes the global, table field or
+  local it is stored in. In the 3,114 scripts of client 3561, 46,150 of 46,762 do.
+- A jump target can be reached with different register contents, so the
+  registers are forgotten there. A call whose function was chosen before the
+  jump is then missing from the row.
+- A table field set in two branches shows the value of the later one.
+- The order of the calls and the conditions around them are not shown. For
+  those, use `unluac` (see Notes).
+
 ## Script Docs
 
 A script doc is named after the script (`panel_window_barterinfosearch_2_luac.md`)

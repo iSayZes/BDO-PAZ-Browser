@@ -1,8 +1,8 @@
 //! `_bdo_native`, the compiled BDO payload decoders, archive writer and layout walk.
 //! `paz/native_backend.py` imports it when it is installed;
 //! `paz/bdo_decompress.py`, `paz/bdo_ice.py`, `paz/bdo_checksum.py`,
-//! `paz/writer/splice.py` and `format_docs/native_walk.py` fall back to
-//! Python otherwise.
+//! `paz/writer/splice.py`, `format_docs/native_walk.py` and
+//! `handlers/_common/layout/row_places.py` fall back to Python otherwise.
 
 mod archive;
 mod decoder;
@@ -20,7 +20,7 @@ use archive::Part;
 use decoder::UnpackError;
 use ice::{CryptError, Subkey};
 use layout_plan::{Plan, PlanStructure};
-use layout_walk::{RowSizes, Stop};
+use layout_walk::{Place, RowSizes, Stop};
 
 /// (row ID, bytes), (structure index, its sizes) and the offset -> size pairs.
 type WalkTotals = (Vec<(usize, u64)>, Vec<(usize, RowSizes)>, HashMap<u64, u64>);
@@ -98,8 +98,34 @@ fn walk_layout(
     let plan = Plan::new(structures)?;
     match py.detach(|| layout_walk::walk(data, &plan, &externals, row_count)) {
         Ok(totals) => Ok(Some((totals.rows, totals.structures, totals.sizes))),
-        Err(Stop::Break) => Ok(None),
-        Err(Stop::Unsupported) => Err(PyNotImplementedError::new_err(
+        Err(stop) => broken(stop),
+    }
+}
+
+/// Where the structures `depth` levels below the file start and end, as
+/// (structure index, start, end) in one list per structure around them, or
+/// None when the bytes break the layout. Raises NotImplementedError for a
+/// walk only the Python version does.
+#[pyfunction]
+fn layout_places(
+    py: Python<'_>,
+    data: &[u8],
+    structures: Vec<PlanStructure>,
+    row_count: usize,
+    depth: usize,
+) -> PyResult<Option<Vec<Vec<Place>>>> {
+    let plan = Plan::new(structures)?;
+    match py.detach(|| layout_walk::places(data, &plan, row_count, depth)) {
+        Ok(places) => Ok(Some(places)),
+        Err(stop) => broken(stop),
+    }
+}
+
+/// What a walk that stopped gives Python.
+fn broken<T>(stop: Stop) -> PyResult<Option<T>> {
+    match stop {
+        Stop::Break => Ok(None),
+        Stop::Unsupported => Err(PyNotImplementedError::new_err(
             "the native walk cannot follow this layout",
         )),
     }
@@ -117,5 +143,6 @@ fn _bdo_native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(ice_crypt, module)?)?;
     module.add_function(wrap_pyfunction!(pa_checksum, module)?)?;
     module.add_function(wrap_pyfunction!(splice_archive, module)?)?;
-    module.add_function(wrap_pyfunction!(walk_layout, module)?)
+    module.add_function(wrap_pyfunction!(walk_layout, module)?)?;
+    module.add_function(wrap_pyfunction!(layout_places, module)?)
 }

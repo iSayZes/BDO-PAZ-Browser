@@ -172,7 +172,7 @@ class CacheMixin(ApiState):
             RecordsCache(self._cache_dir),
             self._data_digests,
             self._paz_identity,
-            self.get_entry,
+            self._companion_source,
         )
         store.prepare(parsed_handlers())
         self._records_store = store
@@ -232,6 +232,9 @@ class CacheMixin(ApiState):
         for path in handler.companions(entry):
             companion = self.get_entry(path)
             if companion is None:
+                rebuilt = self._rebuilt_companion(path)
+                if rebuilt is not None:
+                    companions[Path(path).name] = rebuilt
                 continue
             try:
                 companions[Path(path).name] = read_entry_payload(self._paz_root / companion.archive_name, companion)

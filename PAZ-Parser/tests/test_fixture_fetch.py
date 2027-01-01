@@ -72,3 +72,28 @@ def test_a_refresh_replaces_the_old_file_and_fails_when_it_cannot(
     _deny_replace(monkeypatch, tmp_path / _NAME, None)
     with pytest.raises(PermissionError):
         fixtures.fetch_fixtures([_NAME])
+
+
+def _drop(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    def fetch(name: str, _output_dir: Path) -> None:
+        raise fixtures.FixtureDroppedError(name)
+
+    monkeypatch.setattr(fixtures, "FIXTURES_DIR", tmp_path)
+    monkeypatch.setattr(fixtures, "_fetch_fixture", fetch)
+    monkeypatch.setattr(fixtures, "installed_paz_folder", lambda: tmp_path)
+
+
+def test_a_refresh_deletes_a_fixture_the_client_no_longer_ships(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "gearoffset.dbss").write_bytes(b"old client")
+    _drop(monkeypatch, tmp_path)
+
+    fixtures.fetch_fixtures(["gearoffset.dbss"])
+
+    assert not (tmp_path / "gearoffset.dbss").exists()
+
+
+def test_a_test_of_a_file_the_client_no_longer_ships_is_skipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _drop(monkeypatch, tmp_path)
+
+    with pytest.raises(pytest.skip.Exception):
+        fixtures.fetch_missing(["gearoffset.dbss"])

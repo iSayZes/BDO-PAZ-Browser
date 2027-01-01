@@ -26,6 +26,9 @@ type Walk<T> = Result<T, Stop>;
 /// Count, smallest, largest and total bytes of a structure.
 pub type RowSizes = (u64, u64, u64, u64);
 
+/// Where a structure starts and ends, by its index in the plan.
+pub type Place = (usize, usize, usize);
+
 pub struct Totals {
     /// (row ID, bytes), in the order the rows were first read.
     pub rows: Vec<(usize, u64)>,
@@ -65,6 +68,10 @@ struct Walker<'a> {
     row_sizes: Vec<Option<RowSizes>>,
     found_sizes: HashMap<u64, u64>,
     depth: usize,
+    /// The depth of the structures `places` lists, 0 to list none.
+    place_depth: usize,
+    /// One list per structure around them.
+    places: Vec<Vec<Place>>,
 }
 
 /// Walks `data` from the plan's first structure to its last byte.
@@ -74,6 +81,22 @@ pub fn walk(
     externals: &[HashMap<u64, u64>],
     row_count: usize,
 ) -> Walk<Totals> {
+    Ok(walk_file(data, plan, externals, row_count, 0)?.totals())
+}
+
+/// Where the structures `depth` levels below the file start and end, in one
+/// list per structure around them: 1 for the rows of the file itself.
+pub fn places(data: &[u8], plan: &Plan, row_count: usize, depth: usize) -> Walk<Vec<Vec<Place>>> {
+    Ok(walk_file(data, plan, &[], row_count, depth)?.places)
+}
+
+fn walk_file<'a>(
+    data: &'a [u8],
+    plan: &'a Plan,
+    externals: &'a [HashMap<u64, u64>],
+    row_count: usize,
+    place_depth: usize,
+) -> Walk<Walker<'a>> {
     let structures = &plan.structures;
     let mut walker = Walker {
         data,
@@ -92,12 +115,18 @@ pub fn walk(
         row_sizes: vec![None; structures.len()],
         found_sizes: HashMap::new(),
         depth: 0,
+        place_depth,
+        places: if place_depth == 1 {
+            vec![Vec::new()]
+        } else {
+            Vec::new()
+        },
     };
     let body_end = walker.read_end_rows(&structures[0], data.len(), 0)?;
     if walker.walk_steps(&structures[0], 0, Some(body_end), 0)? != body_end {
         return Err(Stop::Break);
     }
-    Ok(walker.totals())
+    Ok(walker)
 }
 
 impl<'a> Walker<'a> {
@@ -143,6 +172,9 @@ impl<'a> Walker<'a> {
             return Err(Stop::Unsupported);
         }
         self.depth += 1;
+        if self.depth + 1 == self.place_depth {
+            self.places.push(Vec::new());
+        }
         let structures = self.structures;
         let structure = &structures[index];
         let base = self.values.len();
@@ -165,6 +197,11 @@ impl<'a> Walker<'a> {
         let last = end.unwrap_or(walked);
         self.count_row(index, (last - start) as u64);
         self.note_sizes(structure, base)?;
+        if self.depth == self.place_depth
+            && let Some(group) = self.places.last_mut()
+        {
+            group.push((index, start, last));
+        }
         self.depth -= 1;
         Ok(last)
     }

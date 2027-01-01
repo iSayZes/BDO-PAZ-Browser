@@ -10,6 +10,7 @@ import pytest
 from _common.layout import walker
 from _common.layout.model import FILE_LAYOUT, Field, SizeSpec, Structure
 from format_docs.native_walk import NativeBreak, walk_file
+from _common.layout.row_places import NativePlaces, RowGroups, row_places
 from _common.layout.walk_model import FileFit, Unwalkable, WalkError
 from paz import native_backend
 
@@ -132,3 +133,19 @@ def test_a_layout_the_rust_walk_cannot_follow_is_walked_in_python(monkeypatch: p
     monkeypatch.setattr(native_backend, "WALK_LAYOUT", unsupported)
 
     assert isinstance(_walk(True, LAYOUTS["constant"], b"\x01\x05"), tuple)
+
+
+@pytest.mark.parametrize("depth", (1, 2))
+@pytest.mark.parametrize("name", sorted(LAYOUTS.keys() - {"external size"}))
+def test_both_walks_place_the_same_rows(name: str, depth: int) -> None:
+    source = random.Random(SEED)
+    for _ in range(FILES_PER_LAYOUT):
+        data = bytes(source.choice((0, 1, 2, 3, 97, 98, source.randrange(256))) for _ in range(source.randrange(0, 40)))
+        assert _places(data, name, depth, native_backend.LAYOUT_PLACES) == _places(data, name, depth, None), data.hex()
+
+
+def _places(data: bytes, name: str, depth: int, native: NativePlaces | None) -> RowGroups | str:
+    try:
+        return row_places(data, LAYOUTS[name], depth, native)
+    except (WalkError, Unwalkable) as error:
+        return type(error).__name__

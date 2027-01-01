@@ -6,13 +6,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from functools import cache
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from app_dirs import CONFIG_NAME, config_file
 
 from .models import HandlerCase
+
+if TYPE_CHECKING:
+    from api.bdo_api import Api
 
 
 PAZ_PARSER_DIR = Path(__file__).parents[1].resolve()
@@ -22,8 +27,17 @@ FIXTURES_DIR = Path(
 ).resolve()
 
 
+# Files client 3569 no longer ships, next to the offset companions.
+_DROPPED_FILES = frozenset(("cashproductcachedata.bss", "cashproductcategorytagorder.dbss"))
+_COMPANION_SUFFIX = "offset.dbss"
+
+
 class FixtureFetchError(Exception):
     """A fixture could not be extracted from the client or copied from the game folder."""
+
+
+class FixtureDroppedError(FixtureFetchError):
+    """Client 3569 and later no longer ship the file."""
 
 
 def ensure_fixtures(case: HandlerCase) -> dict[str, Path]:
@@ -74,6 +88,8 @@ def fetch_missing(fixture_names: list[str]) -> None:
         pytest.skip(f"no client installed to fetch {', '.join(missing)}")
     try:
         fetch_fixtures(missing, keep_existing=True)
+    except FixtureDroppedError as ex:
+        pytest.skip(str(ex))
     except FixtureFetchError as ex:
         pytest.fail(str(ex))
 
@@ -93,7 +109,14 @@ def fetch_fixtures(fixture_names: list[str], *, keep_existing: bool = False) -> 
             target = FIXTURES_DIR / fixture_name
             if keep_existing and target.exists():
                 continue
-            _fetch_fixture(fixture_name, staging_dir)
+            try:
+                _fetch_fixture(fixture_name, staging_dir)
+            except FixtureDroppedError:
+                if keep_existing:
+                    raise
+                # A refresh: the copy of an older client would be tested against the new tables.
+                target.unlink(missing_ok=True)
+                continue
             _move_fixture(staging_dir / fixture_name, target, keep_existing)
 
 
@@ -125,14 +148,44 @@ def _fetch_fixture(fixture_name: str, output_dir: Path) -> None:
     )
     if result.returncode == 0 and (output_dir / fixture_name).exists():
         return
-    if copy_external_fixture(fixture_name, output_dir):
+    if copy_external_fixture(fixture_name, output_dir) or _write_renamed_table(fixture_name, output_dir):
         return
+
+    if _is_dropped(fixture_name):
+        raise FixtureDroppedError(f"the installed client no longer ships {fixture_name}")
 
     details = "\n".join(part for part in (result.stdout, result.stderr) if part)
     raise FixtureFetchError(
         f"could not fetch fixture {fixture_name!r} via browser.py --file. "
         f"Check PAZ folder config or pass --paz-folder manually once.\n{details}"
     )
+
+
+def _write_renamed_table(fixture_name: str, output_dir: Path) -> bool:
+    """Write `x.dbss` from the `x.bss` of client 3569 or later, and `xoffset.dbss` as built from it."""
+    api = _installed_client()
+    data = api.table_file(f"gamecommondata/binary/{fixture_name}") if api is not None else None
+    if data is None:
+        return False
+    (output_dir / fixture_name).write_bytes(data)
+    return True
+
+
+def _is_dropped(fixture_name: str) -> bool:
+    return _installed_client() is not None and (fixture_name in _DROPPED_FILES or fixture_name.endswith(_COMPANION_SUFFIX))
+
+
+@cache
+def _installed_client() -> Api | None:
+    """The installed client, when it ships its tables under new names."""
+    from cli.session import open_session
+    from paz.table_rename import are_tables_renamed
+
+    paz_folder = installed_paz_folder()
+    if paz_folder is None:
+        return None
+    api = open_session(str(paz_folder), load_loc=False, load_indexes=False)
+    return api if are_tables_renamed() else None
 
 
 def copy_external_fixture(fixture_name: str, output_dir: Path) -> bool:

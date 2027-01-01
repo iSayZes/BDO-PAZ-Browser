@@ -320,6 +320,10 @@ walks to its last byte by. Three tables follow:
   1000 has 244 `.bss` files outside `detaildialog/` with it. The browser
   reads them by the same rule (`paz/na_copy.py`, see
   [NA Copies](handler.md#na-copies)).
+- On client 3569 and later a doc's `x.dbss` reads `x.bss`, unless another doc
+  describes `x.bss`. Offset files are not in the PAZ folder there, so a row
+  that takes its size from one ends where its fields do (see
+  [Renamed Tables](handler.md#renamed-tables)).
 - Clients up to 2130 ship each UI script twice, under `luacscript/x64/` and
   `luacscript/x86/`. The check reads the 64-bit one, the format later
   clients keep.
@@ -371,7 +375,8 @@ walks to its last byte by. Three tables follow:
   `PAZ-Parser/format_docs/native_walk.py`). The Python walk is the
   reference and writes the reason a layout breaks, so it walks a file again
   only when no layout fits. A new rule goes into both, `walker.py` and
-  `PAZ-Parser/native/src/layout_walk.rs`.
+  `PAZ-Parser/native/src/layout_walk.rs`. The same Rust walk tells the browser
+  where the rows of a table start (`_common/layout/row_places.py`).
 
 ### Client Files
 

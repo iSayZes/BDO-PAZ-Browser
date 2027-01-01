@@ -32,9 +32,11 @@ def _english_after_each_test() -> Iterator[None]:
     # tests expect no client (the live reading).
     yield
     from bdo_preview import set_handler_client, set_handler_lang
+    from paz.table_rename import set_tables_renamed
 
     set_handler_lang("en")
     set_handler_client(None)
+    set_tables_renamed(False)
 
 
 def _is_xdist_worker(config: pytest.Config) -> bool:

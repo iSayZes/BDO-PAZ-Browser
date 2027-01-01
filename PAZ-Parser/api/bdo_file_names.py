@@ -8,11 +8,12 @@ from collections.abc import Callable, Iterable
 from typing import NamedTuple
 
 from bdo_models import PazEntry
-from paz.na_copy import plain_name
+from bdo_preview import table_path
 
 from .bdo_api_helpers import _norm
 
 _GLOB_CHARACTERS = ("*", "?", "[")
+TABLE_EXTENSIONS = (".bss", ".dbss")
 
 
 class FileSearchHits(NamedTuple):
@@ -40,33 +41,34 @@ class FileNameIndex:
         self._paths = sorted((_norm(entry.internal_path) for entry in entries), key=folder_then_name)
         # Nearly every path is lower case already and shares its string.
         self._folded = [path if path.islower() else path.lower() for path in self._paths]
-        self._plain_names = _plain_names(self._folded)
+        self._other_names = _other_names(self._folded)
 
     def matches(self, pattern: str) -> tuple[str, ...]:
         """The paths `path_matcher(pattern)` accepts, by folder, then file name."""
         is_hit = _form_matcher(pattern)
-        plain = self._plain_names
-        if not plain:
+        others = self._other_names
+        if not others:
             return tuple([path for path, folded in zip(self._paths, self._folded) if is_hit(folded)])
         return tuple([
             path
             for path, folded in zip(self._paths, self._folded)
-            if is_hit(folded) or (folded in plain and is_hit(plain[folded]))
+            if is_hit(folded) or (folded in others and is_hit(others[folded]))
         ])
 
 
-def _plain_names(folded_paths: Iterable[str]) -> dict[str, str]:
-    """Lower-case path of each NA copy -> its plain name."""
-    return {path: plain for path in folded_paths if (plain := plain_name(path)) != path}
+def _other_names(folded_paths: Iterable[str]) -> dict[str, str]:
+    """Lower-case path of each table a handler knows by another name -> the path with that name."""
+    return {path: other for path in folded_paths if path.endswith(TABLE_EXTENSIONS) and (other := table_path(path)) != path}
 
 
 def path_matcher(pattern: str) -> Callable[[str], bool]:
     """Test a normalised PAZ path against a search pattern, case-insensitively.
 
     A glob (containing *, ? or [) matches the full path or the file name
-    alone; plain text matches anywhere in the path. A table's NA copy also
-    matches by its plain name (`paz/na_copy.py`), so `event*.bss` finds
-    `#na#eventmanagement.bss`.
+    alone; plain text matches anywhere in the path. A table also matches by
+    the name its handler knows it by: `event*.bss` finds the NA copy
+    `#na#eventmanagement.bss` (`paz/na_copy.py`), and `title.dbss` the
+    `title.bss` of client 3569 (`paz/table_rename.py`).
     """
     is_hit = _form_matcher(pattern)
 
@@ -74,14 +76,14 @@ def path_matcher(pattern: str) -> Callable[[str], bool]:
         folded = path.lower()
         if is_hit(folded):
             return True
-        plain = plain_name(folded)
-        return plain != folded and is_hit(plain)
+        other = table_path(folded)
+        return other != folded and is_hit(other)
 
     return is_path_hit
 
 
 def _form_matcher(pattern: str) -> Callable[[str], bool]:
-    """`path_matcher` for a path that is lower case already, without the NA copy rule."""
+    """`path_matcher` for a path that is lower case already, without the other names of a table."""
     query = _norm(pattern).lower()
     if not any(character in query for character in _GLOB_CHARACTERS):
         return lambda path: query in path

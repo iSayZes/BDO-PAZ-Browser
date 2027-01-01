@@ -4,11 +4,13 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
+from _common.layout.rebuilt_index import build_companion, table_of_companion
 from _common.layout.store import layouts_of
 from _common.layout.table_file import TableFile, index_file_of, open_table
 from _common.layout.values import ValueProblem
 
-from paz.na_copy import plain_name
+from paz import native_backend
+from paz.table_rename import are_tables_renamed, known_name
 from paz.writer.loc_file import LocKey
 from paz.writer.text_edits import SavedText
 
@@ -29,7 +31,8 @@ class ClientFiles:
     read: Callable[[str], bytes | None]
     # The same from before any edit; None for a file no write has touched.
     read_original: Callable[[str], bytes | None]
-    # The path a file is stored at: old clients have some tables only as `#na#<name>`.
+    # The path a file is stored at: old clients have some tables only as `#na#<name>`,
+    # client 3569 and later have `x.dbss` as `x.bss`.
     real_path: Callable[[str], str] = str
     # The texts of a LOC file that earlier writes changed.
     saved_texts: Callable[[str], Mapping[LocKey, SavedText]] = lambda _name: {}
@@ -87,7 +90,8 @@ class EditSession:
             files = {f"{_folder(path)}{name}": data for name, data in draft.write().items()}
             if files:
                 self._check(path, draft, files)
-            written.update((self._files.real_path(file), data) for file, data in files.items())
+            # A renamed client ships no offset companions, so none is added to it.
+            written.update((self._files.real_path(file), data) for file, data in files.items() if self._files.read(file) is not None)
         return written
 
     def _open(self, path: str) -> TableDraft:
@@ -104,11 +108,19 @@ class EditSession:
         return self._table(path, self._files.read)
 
     def _table(self, path: str, read: Callable[[str], bytes | None]) -> TableFile:
-        name = plain_name(path).rsplit("/", 1)[-1]
+        name = _known(path)
         compiled = layouts_of(name)
         if compiled is None:
             raise ValueProblem("noLayout", name=name)
-        return open_table(name, compiled, self._files.version, lambda file: read(f"{_folder(path)}{file}"))
+
+        def read_file(file: str) -> bytes | None:
+            data = read(f"{_folder(path)}{file}")
+            if data is not None or not are_tables_renamed() or table_of_companion(file) != name.lower():
+                return data
+            table = read(f"{_folder(path)}{name}")
+            return None if table is None else build_companion(name.lower(), table, self._files.version, native_backend.LAYOUT_PLACES)
+
+        return open_table(name, compiled, self._files.version, read_file)
 
     def _check(self, path: str, draft: TableDraft, files: dict[str, bytes]) -> None:
         """Read the new files back. Raises ValueProblem when the changed rows are not in them."""
@@ -137,7 +149,12 @@ def related_files(path: str) -> tuple[str, ...]:
 
 
 def _name(path: str) -> str:
-    return plain_name(path).rsplit("/", 1)[-1].lower()
+    return _known(path).lower()
+
+
+def _known(path: str) -> str:
+    """The file name the format docs know the table at `path` by."""
+    return known_name(path.rsplit("/", 1)[-1], lambda name: layouts_of(name) is not None)
 
 
 def _folder(path: str) -> str:

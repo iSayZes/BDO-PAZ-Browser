@@ -20,6 +20,7 @@ from paz.writer.mod_folder import ModFolder, list_backups
 from paz.writer.loc_file import LocKey
 from paz.writer.originals import OriginalFiles
 from paz.writer.text_edits import SavedText, is_loc_file, read_text_edits
+from paz.table_rename import old_table_name
 from table_edit.session import ClientFiles, EditSession, related_files
 from ui_text import ui_text
 from updates.handler_packs import active_pack
@@ -73,7 +74,7 @@ class WriterMixin(ApiState):
         """Forget the drafts and originals of the folder loaded before."""
         with self._edit_lock:
             self._edit_session = EditSession(
-                ClientFiles(self._meta_version, self.client_file, self._original_file, self._stored_path, self._saved_texts)
+                ClientFiles(self._table_client, self.client_file, self._original_file, self._stored_path, self._saved_texts)
             )
             self._read_edits()
 
@@ -211,7 +212,7 @@ class WriterMixin(ApiState):
         session = self._edit_session
         disk_companions = self._disk_companions
         is_tree_changed = len(report.added) + len(report.deleted) > 0
-        has_new_indexes = is_tree_changed or not touched.isdisjoint(index_sources())
+        has_new_indexes = is_tree_changed or not _known_paths(touched).isdisjoint(index_sources())
         msg, _ = self._load_folder_entries(paz, parse, read_loc=False, keep_indexes=not has_new_indexes)
         self._disk_companions = disk_companions
         # The load starts a new session; the drafts of files this write left alone still stand.
@@ -248,3 +249,8 @@ def capped(paths: Iterable[str] | Collection[str], limit: int) -> list[str]:
 
 def _js_bool(value: bool) -> str:
     return "true" if value else "false"
+
+
+def _known_paths(paths: Iterable[str]) -> frozenset[str]:
+    """`paths`, and for each table of a renamed client the `.dbss` path the lookup indexes name it by."""
+    return frozenset(name for path in paths for name in (path, old_table_name(path)) if name is not None)

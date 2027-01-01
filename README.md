@@ -81,9 +81,9 @@ pip install pillow        # optional
 `PAZ-Parser/native/` is the BDO decompressor, the ICE rounds and the layout
 walk of `check_docs.py` in Rust, built into the `_bdo_native` module with
 [PyO3](https://pyo3.rs/) and [maturin](https://www.maturin.rs/).
-`paz/bdo_decompress.py`, `paz/bdo_ice.py` and `format_docs/native_walk.py` use
-it when it is installed (`paz/native_backend.py`) and their Python and numpy
-versions otherwise, so a checkout without Rust still runs. On client 3464 (CPU 2, Python 3.14):
+`paz/bdo_decompress.py`, `paz/bdo_ice.py`, `format_docs/native_walk.py` and
+`handlers/_common/layout/row_places.py` use it when it is installed
+(`paz/native_backend.py`) and their Python and numpy versions otherwise, so a checkout without Rust still runs. On client 3464 (CPU 2, Python 3.14):
 
 | Stage | Python and numpy | `_bdo_native` |
 |---|---|---|
@@ -95,7 +95,9 @@ versions otherwise, so a checkout without Rust still runs. On client 3464 (CPU 2
 
 On client 3537 the walk finds the layout of the action charts
 (`actionchart_paac.md`) in 0.33 s instead of 38.9 s, and that of
-`itemenchant.dbss` in 0.13 s instead of 12.5 s.
+`itemenchant.dbss` in 0.13 s instead of 12.5 s. Client 3569 ships no offset
+files, and the browser builds the one of `itemenchant.dbss` in 0.2 s instead of
+15 s.
 
 It needs a Rust toolchain ([rustup](https://rustup.rs/), MSVC on Windows):
 
@@ -509,6 +511,7 @@ PAZ-Parser/
 │   ├── bdo_records_cache.py# Parsed table cache (SQLite, in the cache folder)
 │   ├── bdo_paz_extract.py  # File extraction logic
 │   ├── na_copy.py          # NA copies (#na#x.bss): plain name, lookup fallback
+│   ├── table_rename.py     # Client 3569's renamed tables (x.dbss as x.bss): names, lookup fallback
 │   └── bdo_paz_reader.py   # PAZ archive parser
 │
 ├── native/                 # _bdo_native, the decoders in Rust (see Native Decoders)

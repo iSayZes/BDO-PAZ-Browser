@@ -14,7 +14,8 @@ from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
 from paz.bdo_cache import MetaStamp
 from paz.bdo_thumbnail_cache import ThumbnailCache
-from paz.na_copy import find_or_na_copy, shown_name
+from paz.na_copy import shown_name
+from paz.table_rename import find_table
 from paz.writer.originals import OriginalFiles
 from table_edit.session import EditSession
 from table_sort import TableSort
@@ -99,6 +100,11 @@ class ApiState:
         self._recent_tables = RecentTables()
         self._global_search_cancel: threading.Event = threading.Event()
         self._meta_version: int | None = None
+        # The client the tables are read as, and the offset companions built
+        # for a client that ships none (`RenamedTablesMixin`).
+        self._table_client: int | None = None
+        self._rebuilt_companions: dict[str, bytes] = {}
+        self._rebuilt_lock = threading.Lock()
         # `pad*.paz` names on disk, saved with the entry cache (`paz/bdo_cache.py`).
         self._archive_files: tuple[str, ...] = ()
         # Size and mtime of the meta file, saved with the entry cache too.
@@ -154,8 +160,8 @@ class ApiState:
         self._folder_text_ready.wait()
 
     def _entry_ignoring_case(self, path: str) -> PazEntry | None:
-        """The entry at the normalised `path` in any letter case, else a table's NA copy, or None."""
-        return find_or_na_copy(self._entry_folded, path.lower())
+        """The entry at the normalised `path` in any letter case, else a table's NA copy or renamed file, or None."""
+        return find_table(self._entry_folded, path.lower())
 
     def _entry_folded(self, folded: str) -> PazEntry | None:
         return self._entry_map.get(folded) or self._entry_map_folded.get(folded)
@@ -231,6 +237,11 @@ class ApiState:
         def _loc_file_name(self) -> str | None: ...
 
         def _read_loc(self, language: str) -> bytes | None: ...
+
+        # Implemented on RenamedTablesMixin; the records cache and the writer read through them.
+        def _companion_source(self, path: str) -> PazEntry | None: ...
+
+        def _rebuilt_companion(self, path: str) -> bytes | None: ...
 
         # Implemented on EditMixin; the preview shows the Edit tab by it.
         def _can_edit(self, path: str) -> bool: ...

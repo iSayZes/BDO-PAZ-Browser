@@ -11,9 +11,10 @@ from dataclasses import dataclass, replace
 from enum import Enum
 from pathlib import Path
 
-from paz.na_copy import find_or_na_copy
+from paz.table_rename import find_table
 
 from _common.layout.model import Layout
+from _common.layout.store import layouts_of
 from _common.layout.walk_model import LayoutFit, LayoutMiss, Unwalkable
 
 from .doc_checks import check_doc, is_converted, read_layouts
@@ -125,18 +126,22 @@ class Client:
     lists_file: Callable[[str], bool] | None = None
 
     def read_doc_file(self, name: str) -> bytes | None:
-        """`name`, else for a table its NA copy (`#na#eventmanagement.bss`), which some clients ship in its place.
+        """`name`, else the other name the client ships a table by: its NA copy or its renamed file.
 
-        The rule lives in `paz/na_copy.py`, which the browser's lookups share.
+        The rules live in `paz/na_copy.py` and `paz/table_rename.py`, which the browser's lookups share.
         """
-        return find_or_na_copy(self.read_file, name)
+        return find_table(self.read_file, name, _has_own_doc)
 
     def has_doc_file(self, name: str) -> bool:
-        """True when the client has `name` or its NA copy, whether or not its archive is on disk."""
+        """True when the client has `name`, its NA copy or its renamed file, whether or not its archive is on disk."""
         lists_file = self.lists_file
         if lists_file is None:
             return False
-        return find_or_na_copy(lambda wanted: lists_file(wanted) or None, name) is not None
+        return find_table(lambda wanted: lists_file(wanted) or None, name, _has_own_doc) is not None
+
+
+def _has_own_doc(name: str) -> bool:
+    return layouts_of(name.rsplit("/", 1)[-1]) is not None
 
 
 def check_doc_file(

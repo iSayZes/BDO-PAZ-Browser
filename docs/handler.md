@@ -186,6 +186,38 @@ plain copy keeps its `#na#` name in the tree. Spaces after the prefix go too
 `.bss` and `.dbss` files follow the rule. `#na#default` and `#na#userdefault.xml` keep their names,
 because their plain copies hold other bytes on every client up to 3482.
 
+### Renamed Tables
+
+Client 3569 (NA/EU) ships no `.dbss` file. The 191 tables that had that
+extension on client 3561 are named `<name>.bss`, and the offset files
+(`<name>offset.dbss`) are gone. Handlers, docs and links keep the old names.
+On such a client:
+
+| Where | What happens to `gamecommondata/binary/title.bss` |
+|-------|----------------------------------------------------|
+| Handler lookup | Opens with the `title.dbss` handler. A handler or doc of its own for `title.bss` would win |
+| Tree, file search, content search | Listed as `title.bss`, the name the client gives it |
+| Lookups by path | `Api.get_entry()` finds it for `gamecommondata/binary/title.dbss` |
+| File search, `--list`, `--file`, `--records` | A pattern or name matches `title.dbss` too |
+| A handler or lookup index asks for `titleoffset.dbss` | Gets the offset file as older clients shipped it, built from the table |
+| Edit tab | Opens the table with its offset file built the same way, and writes `title.bss` alone |
+
+The names are in `paz/table_rename.py`, the lookups in
+`api/bdo_api_renamed_tables.py`. `has_renamed_tables()` tells such a client by
+three tables that were never a `.bss` before, such as `seasonpass.bss`. The
+client number does not tell: each region counts its own, and the Asia client
+with the same change is 1378. Clients up to 1341 have over 130 of these tables
+as `.bss` in older formats, so there the rule is off. Handlers read a renamed
+client as client 3569 or later (`table_client()`), which puts the current
+layouts first for a region with lower numbers.
+
+`_common/layout/rebuilt_index.py` builds an offset file. It walks the table
+with the compiled layout of its format doc and writes the key, offset and size
+of every row. `FORMATS` lists the key and the shape of each one. A handler that reads a
+new offset file needs its entry there, or its table does not open on client
+3569. The rows are in file order, where a shipped offset file often has another
+order, so a `row` number taken from it can differ from client 3561.
+
 Handlers read the live layout only, so an old client's table that does not fit
 it fails as any other file that does not fit: the Parsed tab shows the error,
 and a lookup index whose table does not parse is left out (the others are
@@ -598,6 +630,8 @@ are fetched automatically:
 
 - PAZ files are extracted with `browser.py --file <name> --output PAZ-Parser/tests/fixtures`.
 - External files such as `languagedata_en.loc` are copied from the configured game folder.
+- `x.dbss` is written from the `x.bss` of client 3569 and later, and `xoffset.dbss` is built
+  from that table. A test of an offset file nothing builds is skipped there.
 
 The cached fixtures follow the installed client. `.client_stamp.json` in the
 fixtures folder records which client they came from: the `.meta` header
@@ -861,7 +895,8 @@ companions: dict[str, bytes]
 
 The dictionary is keyed by basename, the name the handler asked for. A client
 that ships the companion only as its [NA copy](#na-copies) gives that copy
-under the plain name.
+under the plain name. An offset file client 3569 no longer ships is
+[built from its table](#renamed-tables).
 
 `data` and every companion hold exactly the file's recorded size: a stored
 (uncompressed) `.bss` is padded to the 8-byte ICE block in the archive, and the

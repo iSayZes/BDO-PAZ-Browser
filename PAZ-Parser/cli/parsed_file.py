@@ -12,6 +12,7 @@ from api.bdo_file_names import path_matcher
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler, get_handler, has_parsed_view
 from paz.na_copy import plain_name
+from paz.table_rename import new_table_name
 
 from .errors import CliError, caught_parse_error, describe_error
 
@@ -64,7 +65,8 @@ def find_entry(entries: Sequence[PazEntry], name: str) -> PazEntry:
     """The single entry of `entries` that `name` refers to.
 
     Tried in order: an exact path, an exact file name, the plain path or
-    file name of a table's NA copy (`paz/na_copy.py`), then the `--list`
+    file name of a table's NA copy (`paz/na_copy.py`), the new name of a
+    renamed table (`paz/table_rename.py`), then the `--list`
     pattern rules (glob, else substring). Anything but one hit is an error, so
     a command never picks a file silently.
     """
@@ -75,6 +77,9 @@ def find_entry(entries: Sequence[PazEntry], name: str) -> PazEntry:
     if not exact:
         # `#` first: only an NA copy (`#na#x.bss`) has a plain name of its own.
         exact = [e for e in entries if "#" in e.internal_path and wanted in _plain_names(e)]
+    renamed = new_table_name(wanted)
+    if not exact and renamed is not None:
+        exact = [e for e in entries if renamed in (_norm(e.internal_path).lower(), _file_name(e))]
     if len(exact) == 1:
         return exact[0]
     if exact:

@@ -9,10 +9,10 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from _common.layout.model import Structure
-from _common.layout.type_grammar import NUMBER_SIZES, Condition, Count, TypeSpec
-from _common.layout.walk_model import Unwalkable
-from _common.layout.walker import StructurePlan, StructureRow, literal, plan_structure, sum_key, unquoted
+from .model import Structure
+from .type_grammar import NUMBER_SIZES, Condition, Count, TypeSpec
+from .walk_model import Unwalkable
+from .walker import StructurePlan, StructureRow, literal, plan_structure, sum_key, unquoted
 
 Literal = int | float | str
 _SIZE = "size"

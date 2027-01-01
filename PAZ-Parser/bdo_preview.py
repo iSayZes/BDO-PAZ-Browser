@@ -17,7 +17,7 @@ from typing import Protocol
 from bdo_models import PazEntry
 from gc_pause import gc_paused
 from par_mesh import parse_mesh
-from paz.na_copy import plain_name
+from paz.table_rename import known_name
 from par_animation import parse_animation
 from par_skeleton import parse_skeleton
 from preview_model import RIG_CLIP, RIG_MESH, RIG_SKELETON, RigView, clip_meta, model_meta, model_view_html, skeleton_meta
@@ -634,10 +634,18 @@ def _name_key(name: str) -> str:
     """The registry key of a lower-case file name: `x_y.bss` for a grid cell, else the name.
 
     A table's NA copy looks up its plain name (`#na#quest.bss` reads as
-    `quest.bss`, `paz/na_copy.py`).
+    `quest.bss`, `paz/na_copy.py`), and a table client 3569 renamed its old
+    one (`title.bss` reads as `title.dbss`, `paz/table_rename.py`).
     """
-    name = plain_name(name)
+    name = known_name(name, _REGISTRY.__contains__)
     return GRID_CELL_KEY if name[:1].isdigit() and _GRID_CELL_NAME.match(name) else name
+
+
+def table_path(path: str) -> str:
+    """The lower-case `path` under the file name its handler is registered by: a table's NA copy
+    without its prefix, a renamed table as `x.dbss`. Any other path comes back as it is.
+    """
+    return known_name(path, lambda known: known.rpartition("/")[2] in _REGISTRY)
 
 
 def get_handler(name: str, ext: str) -> PreviewHandler:

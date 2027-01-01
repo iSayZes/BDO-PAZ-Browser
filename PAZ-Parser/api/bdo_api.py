@@ -37,6 +37,7 @@ from .bdo_api_file_search import FileSearchMixin
 from .bdo_api_preview import PreviewMixin
 from .bdo_api_search import SearchMixin
 from .bdo_api_knowledge import KnowledgeMixin
+from .bdo_api_coverage import CoverageMixin
 from .bdo_api_log import LogMixin
 from .bdo_api_edit import EditMixin
 from .bdo_api_repack import RepackMixin
@@ -106,7 +107,7 @@ def _data_folder(text: str) -> str | None:
 _MAX_LOGGED_EXTRACT_FAILURES = 20
 
 
-class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, KnowledgeMixin, ModelTexturesMixin, ModelRigsMixin, LogMixin, EditMixin, RepackMixin, RenamedTablesMixin):
+class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, KnowledgeMixin, ModelTexturesMixin, ModelRigsMixin, CoverageMixin, LogMixin, EditMixin, RepackMixin, RenamedTablesMixin):
     """Backend the UI calls through pywebview; the CLI loads folders through it too."""
 
     @property

@@ -36,12 +36,21 @@ class _PrivateFormatter(logging.Formatter):
 
     def __init__(self, home: Path) -> None:
         super().__init__(_FORMAT)
-        # Any separator, doubled too, as in the repr of a path.
-        parts = [re.escape(part) for part in re.split(r"[\\/]+", str(home)) if part]
-        self._home = re.compile(r"[\\/]+".join(parts) + r"(?![^\\/\s\"':;,)])", re.IGNORECASE)
+        self._home = _home_pattern(home)
 
     def format(self, record: logging.LogRecord) -> str:
         return self._home.sub(lambda _: _HOME_ALIAS, super().format(record))
+
+
+def _home_pattern(home: Path) -> re.Pattern[str]:
+    # Any separator, doubled too, as in the repr of a path.
+    parts = [re.escape(part) for part in re.split(r"[\\/]+", str(home)) if part]
+    return re.compile(r"[\\/]+".join(parts) + r"(?![^\\/\s\"':;,)])", re.IGNORECASE)
+
+
+def without_home_folder(text: str) -> str:
+    """`text` as the log writes it, for another file that gets attached to a public issue."""
+    return _home_pattern(Path.home()).sub(lambda _: _HOME_ALIAS, text)
 
 
 def _is_worth_logging(record: logging.LogRecord) -> bool:
@@ -73,7 +82,7 @@ def start_file_log() -> None:
     _handler = handler
     sys.excepthook = _log_uncaught
     threading.excepthook = _log_uncaught_in_thread
-    logging.info("Started %s, Python %s, %s", _app_version(), platform.python_version(), platform.platform())
+    logging.info("Started %s, Python %s, %s", app_version_text(), platform.python_version(), platform.platform())
 
 
 def stop_file_log() -> None:
@@ -101,7 +110,8 @@ def logged_error(what: str, ex: BaseException, message: str | None = None) -> st
     return ui_text("errors.withLog", message=shown, path=_handler.baseFilename)
 
 
-def _app_version() -> str:
+def app_version_text() -> str:
+    """The exe's version and commit, or the commit of the source."""
     info = build_info()
     return f"v{info.version} ({info.commit})" if info is not None else f"source {source_commit() or 'without git'}"
 

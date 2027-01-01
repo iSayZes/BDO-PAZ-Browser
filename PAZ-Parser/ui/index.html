@@ -283,6 +283,11 @@
                   <button onclick="app.showLogFile()" data-i18n="settings.showLogFile">Show in folder</button>
                 </div>
                 <span id="settings-log-error" class="settings-unit" role="status" hidden></span>
+                <span class="settings-label" data-i18n="settings.reportHint">Asked for a coverage report? This checks every game table and saves a text file to send along. It takes about a minute.</span>
+                <div class="settings-report-row">
+                  <button id="settings-report" onclick="app.toggleCoverageReport()" data-i18n="settings.createReport">Create report</button>
+                  <span id="settings-report-result" class="settings-unit" role="status"></span>
+                </div>
               </section>
 
               <!-- Shown when the Data Folder holds caches of other PAZ folders. -->

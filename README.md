@@ -240,6 +240,11 @@ another one is picked. **Show in folder** under Log file on General opens its fo
 `%USERPROFILE%`, so it does not hold the Windows user name of that path. The
 CLI writes its warnings to stderr instead.
 
+**Create report** below it checks every `.bss` and `.dbss` table of the loaded client, as
+`--coverage "*bss"` does, and saves `coverage-report.txt` next to `app.log` with the versions of the app,
+the handlers and the client. Its folder opens when it is done. The button turns into **Cancel report** while it runs,
+and the report goes on when the Settings close. It masks the home folder as the log does.
+
 The **Parsed Table Cache** setting is Off, Cache tables when opened (default)
 or Cache all tables in the background. The background mode parses every
 table A to Z while the app is idle, and the status bar shows the table it is
@@ -469,6 +474,7 @@ PAZ-Parser/
 │   ├── index.py            # --index
 │   ├── coverage.py         # --coverage
 │   ├── mods.py             # --unpack, --repack, --restore
+│   ├── coverage_run.py     # parses its files, for the command and the Settings button
 │   ├── coverage_progress.py # progress lines of --coverage
 │   ├── coverage_targets.py # the files it parses, the tables without a handler
 │   ├── coverage_indexes.py # the empty lookup indexes and their cause
@@ -524,6 +530,7 @@ PAZ-Parser/
 │   ├── bdo_api_handler_updates.py# Handler pack update on start, Check now, restart, versions
 │   ├── bdo_api_world_map.py# Map view state, build prompt, background builds, pin icons (WorldMapMixin)
 │   ├── bdo_api_log.py      # Page errors into the log, Show in folder (LogMixin)
+│   ├── bdo_api_coverage.py # Create report: --coverage of the tables as a file (CoverageMixin)
 │   ├── bdo_api_map_pins.py # Map pins for the page and the popup's Remove (MapPinsMixin)
 │   ├── bdo_api_knowledge.py# Knowledge view: tree, learned cards, card details, bdocodex links (KnowledgeMixin)
 │   ├── bdo_api_writer.py   # Writes to the client, Modified Files, restores (WriterMixin)

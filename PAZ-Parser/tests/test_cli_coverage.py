@@ -10,7 +10,7 @@ import bdo_app
 from _bss.gameoption.parser import GameOption
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
-from cli.coverage import check_file
+from cli.coverage_run import check_file
 from cli.coverage_targets import coverage_targets, matching_entries
 from cli.errors import ERROR_FIELD, PARTIAL_ERROR_FIELD, describe_error
 
@@ -77,7 +77,7 @@ def test_targets_keep_only_the_pattern_matches() -> None:
 
 # ── One file ─────────────────────────────────────────────────────────────────
 
-def test_a_file_passes_with_its_record_count_and_drops_the_cached_parse() -> None:
+def test_a_file_passes_with_its_record_count_and_drops_what_the_handler_kept() -> None:
     handler = _Handler()
 
     result = check_file(_read, _entry("gamecommondata/binary/table.bss"), handler)

@@ -56,7 +56,9 @@
     if (tables) {
       var bss = tables[0], dbss = tables[1];
       value = W.num(bss[0] + dbss[0]) + '<span class="sum-of"> of ' + W.num(bss[1] + dbss[1]) + "</span>";
-      sub = "tables of client " + PazClients.client() + ": .bss " + bss[0] + "/" + bss[1] + ", .dbss " + dbss[0] + "/" + dbss[1];
+      sub = "tables of client " + PazClients.client() + ": .bss " + bss[0] + "/" + bss[1];
+      // Client 3569 ships no .dbss table.
+      if (dbss[1]) sub += ", .dbss " + dbss[0] + "/" + dbss[1];
     }
     return '<div class="sum"><span class="sum-label">Documented</span><span class="sum-value">' + value + "</span>" +
       '<span class="sum-sub">' + sub + "</span></div>";

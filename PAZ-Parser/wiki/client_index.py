@@ -21,6 +21,7 @@ from format_docs import read_layouts
 from format_docs.client_files import TABLE_EXTENSIONS, ClientFiles, size_runs, table_key
 from format_docs.doc_index import IndexRows, doc_files
 from format_docs.versions import ClientCheck
+from paz.table_rename import NEW_EXTENSION, OLD_EXTENSION, has_renamed_tables
 
 from .doc_source import DocSource
 from .layout_view import layout_views
@@ -44,7 +45,7 @@ def clients_script(docs: Sequence[DocSource], files: ClientFiles, documented: Se
         "axis": axis,
         "start": start_client(axis, list(checked.values())),
         "years": {str(client): date[:4] for client, date in CLIENT_DATES.items() if client in axis},
-        "tables": [_table_counts(files.tables.get(client), documented) for client in axis],
+        "tables": [table_counts(files.tables.get(client), documented) for client in axis],
         "docs": {
             doc.page: {
                 "runs": client_runs(axis, clients),
@@ -67,12 +68,23 @@ def documented_tables(docs: Iterable[DocSource], rows: IndexRows) -> frozenset[s
     )
 
 
-def _table_counts(tables: Set[str] | None, documented: Set[str]) -> list[list[int]] | None:
+def table_counts(tables: Set[str] | None, documented: Set[str]) -> list[list[int]] | None:
     """Per extension how many of a client's tables have a doc, and how many it ships; None for a client not on file."""
     if tables is None:
         return None
     by_extension = ([name for name in tables if name.endswith(extension)] for extension in TABLE_EXTENSIONS)
-    return [[sum(name in documented for name in names), len(names)] for names in by_extension]
+    covered = documented | _renamed(documented) if _is_renamed_client(tables) else documented
+    return [[sum(name in covered for name in names), len(names)] for names in by_extension]
+
+
+def _is_renamed_client(tables: Set[str]) -> bool:
+    """Whether a client with these tables ships the former `.dbss` tables as `.bss`, as client 3569 does."""
+    return has_renamed_tables(lambda path: table_key(path) in tables)
+
+
+def _renamed(documented: Set[str]) -> frozenset[str]:
+    """The `.bss` names of the documented `.dbss` tables, since the docs keep the old names."""
+    return frozenset(name.removesuffix(OLD_EXTENSION) + NEW_EXTENSION for name in documented if name.endswith(OLD_EXTENSION))
 
 
 def start_client(axis: Sequence[int], checks: Sequence[Sequence[ClientCheck]]) -> int | None:

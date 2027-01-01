@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes  | Records                 | Row bytes |
 | ------ | -------------- | ---------------------- | ------ | ----------------------- | --------- |
-| 5      | 3561 and later | `fieldboss.dbss`       | 25,719 | 695 Drop Group, 695 Row | 8         |
+| 5      | 3561 and later | `fieldboss.dbss`       | 25,719 | 695 Row, 695 Drop Group | 37        |
 | 5      | 3561 and later | `fieldbossoffset.dbss` | 8,344  | 695 Index Row           | 12        |
 | 4      | 2726 to 3537   | `fieldboss.dbss`       | 22,906 | 694 Drop Group, 694 Row | 8         |
 | 4      | 2726 to 3537   | `fieldbossoffset.dbss` | 6,944  | 694 Index Row           | 10        |
@@ -46,6 +46,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 5 | `54d94e45dba9`  |
 | 3561   | Layout 5 | `54d94e45dba9`  |
 | 3537   | Layout 4 | `54d94e45dba9`  |
 | 3483   | Layout 4 | `54d94e45dba9`  |

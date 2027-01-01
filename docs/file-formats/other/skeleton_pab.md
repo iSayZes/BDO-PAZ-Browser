@@ -14,14 +14,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | ------ | -------------- | -------------------------------------------------- | ------- | ----------------------------------------------------------------- | ---------------------------- |
 | 1      | 435 and later  | `c0008_01.pab`                                     | 334     | 1 Bone                                                            | 314                          |
 | 1      | 435 and later  | `character/model/4_riding/r0009_wagons/prw_01.pab` | 20,930  | 58 Bone, 3 Dynamic Shape, 5 Constraint Axis                       | 312 to 535, 329 on average   |
-| 1      | 435 and later  | `character/model/4_riding/r0010_wagonm/prw_01.pab` | 116,186 | 221 Bone V4, 19 Dynamic Shape, 22 Typed Shape, 23 Constraint Axis | 312 to 4,827, 517 on average |
-| 1      | 435 and later  | `m0065_01.pab`                                     | 9,219   | 26 Bone V4, 14 Typed Shape, 14 Constraint Axis                    | 313 to 385, 354 on average   |
+| 1      | 435 and later  | `character/model/4_riding/r0010_wagonm/prw_01.pab` | 116,186 | 221 Bone V4, 19 Dynamic Shape, 23 Constraint Axis, 22 Typed Shape | 312 to 4,827, 517 on average |
+| 1      | 435 and later  | `m0065_01.pab`                                     | 9,219   | 26 Bone V4, 14 Constraint Axis, 14 Typed Shape                    | 313 to 385, 354 on average   |
 | 1      | 435 and later  | `m0099_01.pab`                                     | 38,106  | 121 Bone                                                          | 314 to 333, 315 on average   |
 | 1      | 435 and later  | `m0428_01.pab`                                     | 58,919  | 186 Bone V4                                                       | 312 to 323, 316 on average   |
-| 1      | 435 and later  | `pdw_01.pab`                                       | 74,474  | 230 Bone V4, 4 Typed Shape, 4 Constraint Axis                     | 312 to 373, 324 on average   |
+| 1      | 435 and later  | `pdw_01.pab`                                       | 74,474  | 230 Bone V4, 4 Constraint Axis, 4 Typed Shape                     | 312 to 373, 324 on average   |
 | 1      | 435 and later  | `t0002_05.pab`                                     | 414     | 1 Bone, 1 Bone Volume                                             | 312                          |
-| 1      | 990 and later  | `t0303_event_xmas_bigsnowman_0001.pab`             | 1,247   | 1 Bone V4, 1 Dynamic Shape, 1 Bone Volume                         | 313                          |
-| 1      | 1659 and later | `t0311_01.pab`                                     | 526     | 1 Bone V4, 1 Dynamic Shape, 1 Bone Volume                         | 312                          |
+| 1      | 990 and later  | `t0303_event_xmas_bigsnowman_0001.pab`             | 1,247   | 1 Bone V4, 1 Bone Volume, 1 Dynamic Shape                         | 313                          |
+| 1      | 1659 and later | `t0311_01.pab`                                     | 526     | 1 Bone V4, 1 Bone Volume, 1 Dynamic Shape                         | 312                          |
 
 | Layout | File                                               | Known              | Unknown     |
 | ------ | -------------------------------------------------- | ------------------ | ----------- |
@@ -40,6 +40,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `4b97b1b4989a`  |
 | 3561   | Layout 1 | `4b97b1b4989a`  |
 | 3537   | Layout 1 | `4b97b1b4989a`  |
 | 3483   | Layout 1 | `4b97b1b4989a`  |

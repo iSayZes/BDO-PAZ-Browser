@@ -19,18 +19,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes | Records                                                    | Row bytes               |
 | ------ | -------------- | -------------------------------- | ----- | ---------------------------------------------------------- | ----------------------- |
-| 2      | 3561 and later | `bossinfostaicstatusmanager.bss` | 7,818 | 60 Group, 56 Group List, 28 Boss Record, 8 Reinforced Form | 13 to 89, 35 on average |
+| 2      | 3561 and later | `bossinfostaicstatusmanager.bss` | 7,300 | 27 Boss Record, 54 Group List, 8 Reinforced Form, 56 Group | 13 to 61, 31 on average |
 | 1      | 3326 to 3537   | `bossinfostaicstatusmanager.bss` | 7,382 | 56 Group List, 28 Boss Record, 56 Group, 8 Reinforced Form | 4 to 126, 35 on average |
 
 | Layout | File                             | Known           | Unknown     |
 | ------ | -------------------------------- | --------------- | ----------- |
-| 2      | `bossinfostaicstatusmanager.bss` | 7,790 B (99.6%) | 28 B (0.4%) |
+| 2      | `bossinfostaicstatusmanager.bss` | 7,273 B (99.6%) | 27 B (0.4%) |
 | 1      | `bossinfostaicstatusmanager.bss` | 7,354 B (99.6%) | 28 B (0.4%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `87a39ccaa743`  |
 | 3561   | Layout 2             | `87a39ccaa743`  |
 | 3537   | Layout 1             | `87a39ccaa743`  |
 | 3483   | Layout 1             | `87a39ccaa743`  |

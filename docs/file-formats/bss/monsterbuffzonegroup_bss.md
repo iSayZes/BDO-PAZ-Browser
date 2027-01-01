@@ -20,7 +20,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes | Records          | Row bytes |
 | ------ | -------------- | -------------------------- | ----- | ---------------- | --------- |
-| 2      | 3561 and later | `monsterbuffzonegroup.bss` | 1,502 | 34 Entry, 28 Row | 35        |
+| 2      | 3561 and later | `monsterbuffzonegroup.bss` | 1,502 | 28 Row, 34 Entry | 35        |
 | 1      | 2243 to 3537   | `monsterbuffzonegroup.bss` | 1,026 | 34 Entry, 28 Row | 21        |
 
 | Layout | File                       | Known           | Unknown       |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `7dc265017bba`  |
 | 3561   | Layout 2             | `7dc265017bba`  |
 | 3537   | Layout 1             | `7dc265017bba`  |
 | 3483   | Layout 1             | `7dc265017bba`  |

@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                              | Bytes | Records            | Row bytes               |
 | ------ | -------------- | --------------------------------- | ----- | ------------------ | ----------------------- |
-| 4      | 3302 and later | `itemeffectgroupstaticstatus.bss` | 606   | 20 Effect, 4 Group | 24 to 30, 28 on average |
+| 4      | 3302 and later | `itemeffectgroupstaticstatus.bss` | 606   | 4 Group, 20 Effect | 24 to 30, 28 on average |
 | 3      | 3186 to 3293   | `itemeffectgroupstaticstatus.bss` | 292   | 11 Effect, 4 Group | 20 to 26, 23 on average |
 | 2      | 3169 to 3177   | `itemeffectgroupstaticstatus.bss` | 168   | 11 Effect, 4 Group | 12                      |
 | 1      | 2503 to 3158   | `itemeffectgroupstaticstatus.bss` | 438   | 22 Effect, 2 Group | 19                      |
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `1ae4afef32ca`  |
 | 3561   | Layout 4 | `1ae4afef32ca`  |
 | 3537   | Layout 4 | `1ae4afef32ca`  |
 | 3483   | Layout 4 | `1ae4afef32ca`  |

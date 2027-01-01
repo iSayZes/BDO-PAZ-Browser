@@ -20,7 +20,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                      | Bytes | Records         | Row bytes |
 | ------ | -------------- | ----------------------------------------- | ----- | --------------- | --------- |
-| 1      | 3186 and later | `olviaacademypassstaticstatusmanager.bss` | 772   | 90 Step, 9 Pass | 8         |
+| 1      | 3186 and later | `olviaacademypassstaticstatusmanager.bss` | 772   | 9 Pass, 90 Step | 8         |
 
 | Layout | File                                      | Known          | Unknown    |
 | ------ | ----------------------------------------- | -------------- | ---------- |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `1cff14b0ab14`  |
 | 3561   | Layout 1 | `1cff14b0ab14`  |
 | 3537   | Layout 1 | `1cff14b0ab14`  |
 | 3483   | Layout 1 | `1cff14b0ab14`  |

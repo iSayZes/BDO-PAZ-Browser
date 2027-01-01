@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes     | Records                                                              | Row bytes |
 | ------ | -------------- | ------------------------------ | --------- | -------------------------------------------------------------------- | --------- |
-| 6      | 3561 and later | `servantexperience.dbss`       | 8,996,326 | 21,495 Stat Body, 64,485 Attack, 64,485 Defense, 21,495 Level Record | 18        |
+| 6      | 3561 and later | `servantexperience.dbss`       | 8,996,326 | 21,495 Level Record, 21,495 Stat Body, 64,485 Attack, 64,485 Defense | 18        |
 | 6      | 3561 and later | `servantexperienceoffset.dbss` | 343,924   | 21,495 Index Row                                                     | 16        |
 | 5      | 3326 to 3537   | `servantexperience.dbss`       | 8,360,280 | 20,885 Stat Body, 62,655 Attack, 62,655 Defense, 20,885 Level Record | 18        |
 | 5      | 3326 to 3537   | `servantexperienceoffset.dbss` | 250,624   | 20,885 Index Row                                                     | 12        |
@@ -49,6 +49,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `57b362228e78`  |
 | 3561   | Layout 6 | `57b362228e78`  |
 | 3537   | Layout 5 | `57b362228e78`  |
 | 3483   | Layout 5 | `57b362228e78`  |

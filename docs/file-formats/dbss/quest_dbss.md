@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes      | Records                                                                                                                                                             | Row bytes |
 | ------ | -------------- | ------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 19     | 3561 and later | `quest.dbss`       | 34,677,111 | 18,663 Quest Start, 18,663 Quest Head, 42,074 Family Stat Union, 42,074 Reward Entry, 23,033 Position, 18,663 Quest Body, 18,663 Quest End, 18,663 Record, 480 Text | 53        |
+| 19     | 3561 and later | `quest.dbss`       | 34,687,451 | 18,663 Record, 18,663 Quest Start, 18,663 Quest Head, 18,663 Quest Body, 18,663 Quest End, 480 Text, 42,074 Reward Entry, 23,033 Position, 42,074 Family Stat Union | 180       |
 | 18     | 3537           | `quest.dbss`       | 34,132,290 | 18,523 Quest Start, 18,523 Quest Head, 41,637 Family Stat Union, 41,637 Reward Entry, 22,966 Position, 18,523 Quest Body, 18,523 Quest End, 18,523 Record, 476 Text | 53        |
 | 17     | 3095 to 3483   | `quest.dbss`       | 34,905,968 | 18,991 Quest Start, 18,991 Quest Head, 43,377 Family Stat Union, 43,377 Reward Entry, 23,970 Position, 18,991 Quest Body, 18,991 Quest End, 18,991 Record, 436 Text | 53        |
 | 16     | 2935 to 3086   | `quest.dbss`       | 39,497,093 | 20,566 Quest Start, 20,566 Quest Head, 46,047 Family Stat Union, 46,047 Reward Entry, 26,458 Position, 20,566 Quest Body, 20,566 Quest End, 20,566 Record, 170 Text | 53        |
@@ -42,7 +42,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File               | Known                 | Unknown    |
 | ------ | ------------------ | --------------------- | ---------- |
-| 19     | `quest.dbss`       | 34,677,111 B (100.0%) | 0 B (0.0%) |
+| 19     | `quest.dbss`       | 34,687,451 B (100.0%) | 0 B (0.0%) |
 | 18     | `quest.dbss`       | 34,132,290 B (100.0%) | 0 B (0.0%) |
 | 17     | `quest.dbss`       | 34,905,968 B (100.0%) | 0 B (0.0%) |
 | 16     | `quest.dbss`       | 39,497,093 B (100.0%) | 0 B (0.0%) |
@@ -69,6 +69,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 19            | `8d6c4b8eed34`  |
 | 3561   | Layout 19            | `8d6c4b8eed34`  |
 | 3537   | Layout 18            | `8d6c4b8eed34`  |
 | 3483   | Layout 17            | `8d6c4b8eed34`  |

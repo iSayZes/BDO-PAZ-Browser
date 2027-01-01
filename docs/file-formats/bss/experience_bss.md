@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes     | Records                                                                              | Row bytes |
 | ------ | -------------- | ---------------- | --------- | ------------------------------------------------------------------------------------ | --------- |
-| 11     | 3561 and later | `experience.bss` | 1,551,979 | 6,157 Stat Body, 18,471 Attack, 18,471 Defense, 6,157 Level Record, 97 Class Group   | 8         |
+| 11     | 3561 and later | `experience.bss` | 1,551,979 | 97 Class Group, 6,157 Level Record, 6,157 Stat Body, 18,471 Attack, 18,471 Defense   | 8         |
 | 10     | 3464 to 3537   | `experience.bss` | 1,453,467 | 6,157 Stat Body, 18,471 Attack, 18,471 Defense, 6,157 Level Record, 97 Class Group   | 8         |
 | 9      | 3326 to 3458   | `experience.bss` | 1,404,211 | 6,157 Stat Body, 18,471 Attack, 18,471 Defense, 6,157 Level Record, 97 Class Group   | 8         |
 | 8      | 3030 to 3321   | `experience.bss` | 1,086,103 | 4,847 Stat Body, 14,541 Attack, 14,541 Defense, 4,847 Level Record, 87 Class Group   | 8         |
@@ -47,6 +47,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 11            | `924c9292a4cc`  |
 | 3561   | Layout 11            | `924c9292a4cc`  |
 | 3537   | Layout 10            | `924c9292a4cc`  |
 | 3483   | Layout 10            | `924c9292a4cc`  |

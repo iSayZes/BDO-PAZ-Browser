@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes  | Records                 | Row bytes |
 | ------ | -------------- | ------------------------------ | ------ | ----------------------- | --------- |
-| 3      | 3561 and later | `vehicleskillowner.dbss`       | 98,404 | 5,776 Skill, 374 Record | 16        |
+| 3      | 3561 and later | `vehicleskillowner.dbss`       | 98,404 | 374 Record, 5,776 Skill | 16        |
 | 3      | 3561 and later | `vehicleskillowneroffset.dbss` | 4,508  | 374 Offset Row          | 12        |
 | 2      | 2474 to 3537   | `vehicleskillowner.dbss`       | 94,316 | 5,620 Skill, 366 Record | 16        |
 | 2      | 2474 to 3537   | `vehicleskillowneroffset.dbss` | 3,680  | 366 Offset Row          | 10        |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `8e582ee11bcb`  |
 | 3561   | Layout 3             | `8e582ee11bcb`  |
 | 3537   | Layout 2             | `8e582ee11bcb`  |
 | 3483   | Layout 2             | `8e582ee11bcb`  |

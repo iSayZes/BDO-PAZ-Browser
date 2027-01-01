@@ -15,7 +15,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File      | Bytes | Records         | Row bytes |
 | ------ | ------------- | --------- | ----- | --------------- | --------- |
-| 1      | 805 and later | `tax.bss` | 1,420 | 112 Tax, 14 Row | 12        |
+| 1      | 805 and later | `tax.bss` | 1,420 | 14 Row, 112 Tax | 12        |
 
 | Layout | File      | Known            | Unknown    |
 | ------ | --------- | ---------------- | ---------- |
@@ -25,6 +25,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `b4d58bd3b7dc`  |
 | 3561   | Layout 1             | `b4d58bd3b7dc`  |
 | 3537   | Layout 1             | `b4d58bd3b7dc`  |
 | 3483   | Layout 1             | `b4d58bd3b7dc`  |

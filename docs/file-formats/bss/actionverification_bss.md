@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records                  | Row bytes |
 | ------ | -------------- | ------------------------ | ----- | ------------------------ | --------- |
-| 3      | 3561 and later | `actionverification.bss` | 1,332 | 150 Action, 14 Character | 8         |
+| 3      | 3561 and later | `actionverification.bss` | 1,332 | 14 Character, 150 Action | 8         |
 | 2      | 1280 to 3537   | `actionverification.bss` | 1,304 | 150 Action, 14 Character | 8         |
 | 1      | 1220 to 1230   | `actionverification.bss` | 100   | 5 Row                    | 16        |
 
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `093c709f9935`  |
 | 3561   | Layout 3             | `093c709f9935`  |
 | 3537   | Layout 2             | `093c709f9935`  |
 | 3483   | Layout 2             | `093c709f9935`  |

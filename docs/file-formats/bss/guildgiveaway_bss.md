@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes | Records       | Row bytes |
 | ------ | -------------- | ------------------- | ----- | ------------- | --------- |
-| 1      | 1500 and later | `guildgiveaway.bss` | 100   | 4 Item, 4 Row | 12        |
+| 1      | 1500 and later | `guildgiveaway.bss` | 100   | 4 Row, 4 Item | 20        |
 
 | Layout | File                | Known          | Unknown    |
 | ------ | ------------------- | -------------- | ---------- |
@@ -27,6 +27,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `b5624239b2ad`  |
 | 3561   | Layout 1 | `b5624239b2ad`  |
 | 3537   | Layout 1 | `b5624239b2ad`  |
 | 3483   | Layout 1 | `b5624239b2ad`  |

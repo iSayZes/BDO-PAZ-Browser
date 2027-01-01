@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes       | Records                                                                                                                                                                                                                                                                                                                                                                                                                        | Row bytes |
 | ------ | -------------- | ------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
-| 58     | 3561 and later | `itemenchant.dbss`       | 206,408,401 | 171,429 Item Front, 171,429 Item Limits, 278,635 Class Entry, 171,429 Class Skill Block, 171,429 Item Head, 171,429 Key Part, 171,429 Icon Tail, 171,429 Message Part, 171,429 Message Tail, 171,429 Price Part, 171,429 Popup Part, 171,429 Character Part, 171,429 Window Part, 171,429 Text Part, 171,429 End Part, 171,429 Block, 5,561 Character Entry, 2,944 Servant Entry, 114 Popup Result Item, 1,044 Jewel Need Item | 5         |
+| 58     | 3561 and later | `itemenchant.dbss`       | 206,489,027 | 171,466 Block, 171,466 Item Head, 171,466 Key Part, 171,466 Message Part, 171,466 Price Part, 171,466 Popup Part, 171,466 Character Part, 171,466 Window Part, 171,466 Text Part, 171,466 End Part, 171,466 Item Front, 171,466 Item Limits, 171,466 Class Skill Block, 171,466 Icon Tail, 171,466 Message Tail, 1,044 Jewel Need Item, 114 Popup Result Item, 5,561 Character Entry, 278,643 Class Entry, 2,944 Servant Entry | 5         |
 | 58     | 3561 and later | `itemenchantoffset.dbss` | 2,057,168   | 171,429 Offset Row                                                                                                                                                                                                                                                                                                                                                                                                             | 12        |
 | 57     | 3435 to 3537   | `itemenchant.dbss`       | 203,841,137 | 170,053 Item Front, 170,053 Item Limits, 277,513 Class Entry, 170,053 Class Skill Block, 170,053 Item Head, 170,053 Key Part, 170,053 Icon Tail, 170,053 Message Part, 170,053 Message Tail, 170,053 Price Part, 170,053 Popup Part, 170,053 Character Part, 170,053 Window Part, 170,053 Text Part, 170,053 End Part, 170,053 Block, 5,556 Character Entry, 2,852 Servant Entry, 114 Popup Result Item, 1,044 Jewel Need Item | 5         |
 | 57     | 3435 to 3537   | `itemenchantoffset.dbss` | 2,040,656   | 170,053 Offset Row                                                                                                                                                                                                                                                                                                                                                                                                             | 12        |
@@ -140,7 +140,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                     | Known                 | Unknown              |
 | ------ | ------------------------ | --------------------- | -------------------- |
-| 58     | `itemenchant.dbss`       | 200,575,639 B (97.2%) | 5,832,762 B (2.8%)   |
+| 58     | `itemenchant.dbss`       | 200,655,007 B (97.2%) | 5,834,020 B (2.8%)   |
 | 58     | `itemenchantoffset.dbss` | 2,057,168 B (100.0%)  | 0 B (0.0%)           |
 | 57     | `itemenchant.dbss`       | 198,055,159 B (97.2%) | 5,785,978 B (2.8%)   |
 | 57     | `itemenchantoffset.dbss` | 2,040,656 B (100.0%)  | 0 B (0.0%)           |
@@ -261,6 +261,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result    | Checked against |
 | ------ | --------- | --------------- |
+| 3569   | Layout 58 | `cab545433a14`  |
 | 3561   | Layout 58 | `cab545433a14`  |
 | 3537   | Layout 57 | `cab545433a14`  |
 | 3483   | Layout 57 | `cab545433a14`  |

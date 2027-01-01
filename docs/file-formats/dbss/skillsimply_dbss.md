@@ -15,7 +15,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes     | Records                    | Row bytes                  |
 | ------ | -------------- | ------------------------ | --------- | -------------------------- | -------------------------- |
-| 4      | 1680 and later | `skillsimply.dbss`       | 3,524,076 | 30,698 Skill Simply Record | 114 to 134, 115 on average |
+| 4      | 1680 and later | `skillsimply.dbss`       | 3,526,584 | 30,720 Skill Simply Record | 114 to 134, 115 on average |
 | 4      | 1680 and later | `skillsimplyoffset.dbss` | 368,380   | 30,698 Offset Row          | 12                         |
 | 3      | 1493 to 1674   | `skillsimply.dbss`       | 2,567,152 | 22,564 Skill Simply Record | 113 to 133, 114 on average |
 | 3      | 1493 to 1674   | `skillsimplyoffset.dbss` | 270,772   | 22,564 Offset Row          | 12                         |
@@ -26,7 +26,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                     | Known                | Unknown    |
 | ------ | ------------------------ | -------------------- | ---------- |
-| 4      | `skillsimply.dbss`       | 3,524,076 B (100.0%) | 0 B (0.0%) |
+| 4      | `skillsimply.dbss`       | 3,526,584 B (100.0%) | 0 B (0.0%) |
 | 4      | `skillsimplyoffset.dbss` | 368,380 B (100.0%)   | 0 B (0.0%) |
 | 3      | `skillsimply.dbss`       | 2,567,152 B (100.0%) | 0 B (0.0%) |
 | 3      | `skillsimplyoffset.dbss` | 270,772 B (100.0%)   | 0 B (0.0%) |
@@ -39,6 +39,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 4             | `8da36bb7e501`  |
 | 3561   | Layout 4             | `8da36bb7e501`  |
 | 3537   | Layout 4             | `8da36bb7e501`  |
 | 3483   | Layout 4             | `8da36bb7e501`  |

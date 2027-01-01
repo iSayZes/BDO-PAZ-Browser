@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes  | Records                         | Row bytes |
 | ------ | -------------- | -------------------------- | ------ | ------------------------------- | --------- |
-| 8      | 3561 and later | `employeestaticstatus.bss` | 33,937 | 4,484 Ability, 236 Employee Row | 5         |
+| 8      | 3561 and later | `employeestaticstatus.bss` | 33,937 | 236 Employee Row, 4,484 Ability | 5         |
 | 7      | 2882 to 3537   | `employeestaticstatus.bss` | 33,465 | 4,484 Ability, 236 Employee Row | 5         |
 | 6      | 2872           | `employeestaticstatus.bss` | 33,461 | 4,484 Ability, 236 Employee Row | 5         |
 | 5      | 2825 to 2863   | `employeestaticstatus.bss` | 33,457 | 4,484 Ability, 236 Employee Row | 5         |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 8 | `8852e29ecf27`  |
 | 3561   | Layout 8 | `8852e29ecf27`  |
 | 3537   | Layout 7 | `8852e29ecf27`  |
 | 3483   | Layout 7 | `8852e29ecf27`  |

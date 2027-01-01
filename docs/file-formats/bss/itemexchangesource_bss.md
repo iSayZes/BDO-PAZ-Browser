@@ -12,13 +12,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes     | Records                     | Row bytes |
 | ------ | -------------- | ------------------------ | --------- | --------------------------- | --------- |
-| 3      | 3561 and later | `itemexchangesource.bss` | 3,295,709 | 78,692 Material, 14,464 Row | 12        |
+| 3      | 3561 and later | `itemexchangesource.bss` | 3,296,137 | 14,466 Row, 78,702 Material | 12        |
 | 2      | 2726 to 3537   | `itemexchangesource.bss` | 3,248,431 | 78,257 Material, 14,378 Row | 12        |
 | 1      | 1280 to 2717   | `itemexchangesource.bss` | 2,466,879 | 61,907 Material, 11,188 Row | 12        |
 
 | Layout | File                     | Known                | Unknown    |
 | ------ | ------------------------ | -------------------- | ---------- |
-| 3      | `itemexchangesource.bss` | 3,295,709 B (100.0%) | 0 B (0.0%) |
+| 3      | `itemexchangesource.bss` | 3,296,137 B (100.0%) | 0 B (0.0%) |
 | 2      | `itemexchangesource.bss` | 3,248,431 B (100.0%) | 0 B (0.0%) |
 | 1      | `itemexchangesource.bss` | 2,466,879 B (100.0%) | 0 B (0.0%) |
 
@@ -26,6 +26,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `08c7719ee2b1`  |
 | 3561   | Layout 3             | `08c7719ee2b1`  |
 | 3537   | Layout 2             | `08c7719ee2b1`  |
 | 3483   | Layout 2             | `08c7719ee2b1`  |

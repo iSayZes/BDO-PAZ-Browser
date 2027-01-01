@@ -14,7 +14,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes  | Records                   | Row bytes                  |
 | ------ | -------------- | ------------------- | ------ | ------------------------- | -------------------------- |
-| 2      | 2142 and later | `journalquest.dbss` | 48,558 | 117 Book Record, 13 Group | 258 to 774, 415 on average |
+| 2      | 2142 and later | `journalquest.dbss` | 48,558 | 13 Group, 117 Book Record | 258 to 774, 415 on average |
 | 1      | 1286 to 2138   | `journalquest.dbss` | 23,327 | 52 Book Record, 12 Group  | 205 to 639, 448 on average |
 
 | Layout | File                | Known             | Unknown    |
@@ -26,6 +26,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `bbe887a1bb45`  |
 | 3561   | Layout 2 | `bbe887a1bb45`  |
 | 3537   | Layout 2 | `bbe887a1bb45`  |
 | 3483   | Layout 2 | `bbe887a1bb45`  |

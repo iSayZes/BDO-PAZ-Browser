@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes  | Records                             | Row bytes |
 | ------ | -------------- | --------------------- | ------ | ----------------------------------- | --------- |
-| 2      | 3561 and later | `moonblessingss.dbss` | 49,738 | 232 Reward Entry, 101 Level, 12 Row | 180       |
+| 2      | 3561 and later | `moonblessingss.dbss` | 49,738 | 12 Row, 101 Level, 232 Reward Entry | 180       |
 | 1      | 2923 to 3537   | `moonblessingss.dbss` | 49,274 | 232 Reward Entry, 101 Level, 12 Row | 178       |
 
 | Layout | File                  | Known            | Unknown     |
@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `3f92f2b5856b`  |
 | 3561   | Layout 2             | `3f92f2b5856b`  |
 | 3537   | Layout 1             | `3f92f2b5856b`  |
 | 3483   | Layout 1             | `3f92f2b5856b`  |

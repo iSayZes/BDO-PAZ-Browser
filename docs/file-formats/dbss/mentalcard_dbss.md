@@ -14,14 +14,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes     | Records          | Row bytes                    |
 | ------ | -------------- | ----------------------- | --------- | ---------------- | ---------------------------- |
-| 2      | 2098 and later | `mentalcard.dbss`       | 6,634,463 | 12,866 Card      | 162 to 2,719, 516 on average |
+| 2      | 2098 and later | `mentalcard.dbss`       | 6,641,846 | 12,875 Card      | 162 to 2,719, 516 on average |
 | 2      | 2098 and later | `mentalcardoffset.dbss` | 154,412   | 12,866 Index Row | 12                           |
 | 1      | 1220 to 2089   | `mentalcard.dbss`       | 4,291,476 | 8,576 Card       | 161 to 2,248, 500 on average |
 | 1      | 1220 to 2089   | `mentalcardoffset.dbss` | 102,932   | 8,576 Index Row  | 12                           |
 
 | Layout | File                    | Known                | Unknown         |
 | ------ | ----------------------- | -------------------- | --------------- |
-| 2      | `mentalcard.dbss`       | 6,570,133 B (99.0%)  | 64,330 B (1.0%) |
+| 2      | `mentalcard.dbss`       | 6,577,471 B (99.0%)  | 64,375 B (1.0%) |
 | 2      | `mentalcardoffset.dbss` | 154,412 B (100.0%)   | 0 B (0.0%)      |
 | 1      | `mentalcard.dbss`       | 4,291,476 B (100.0%) | 0 B (0.0%)      |
 | 1      | `mentalcardoffset.dbss` | 102,932 B (100.0%)   | 0 B (0.0%)      |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `6501de580bfb`  |
 | 3561   | Layout 2 | `6501de580bfb`  |
 | 3537   | Layout 2 | `6501de580bfb`  |
 | 3483   | Layout 2 | `6501de580bfb`  |

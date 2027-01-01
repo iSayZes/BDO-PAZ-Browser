@@ -15,8 +15,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | 1      | 435 and later  | `character/motion/6_object/t0093_the_outside_sink_0001/t0093_00_00_00_stand_idle_00.paa` | 88        | 2 Scale Key V1, 2 Rotation Key V1, 2 Translation Key V1               | 8         |
 | 1      | 435 and later  | `character/motion/7_montower/m0130_redgoblinbuff_0003/m0130_00_00_00_stand_idle_00.paa`  | 26        | -                                                                     | -         |
 | 1      | 435 and later  | `cs_calpheon_01_cob0003_effect_0138_004.paa`                                             | 662       | 76 Translation Key                                                    | 8         |
-| 1      | 3412 and later | `cs_pedu2_4f_01_pdkl_00.paa`                                                             | 2,362,322 | 271 Scale Key, 189,998 Rotation Key, 57,301 Translation Key, 174 Node | 10        |
-| 1      | 2073 and later | `pmyf_00_00_rh_riding_run_l_drift_dash_00.paa`                                           | 77,510    | 305 Scale Key, 6,067 Rotation Key, 1,543 Translation Key, 203 Node    | 10        |
+| 1      | 3412 and later | `cs_pedu2_4f_01_pdkl_00.paa`                                                             | 2,362,322 | 174 Node, 271 Scale Key, 189,998 Rotation Key, 57,301 Translation Key | 10        |
+| 1      | 2073 and later | `pmyf_00_00_rh_riding_run_l_drift_dash_00.paa`                                           | 77,510    | 203 Node, 305 Scale Key, 6,067 Rotation Key, 1,543 Translation Key    | 10        |
 
 | Layout | File                                                                                     | Known                | Unknown      |
 | ------ | ---------------------------------------------------------------------------------------- | -------------------- | ------------ |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `bfa09d643c7d`  |
 | 3561   | Layout 1 | `bfa09d643c7d`  |
 | 3537   | Layout 1 | `bfa09d643c7d`  |
 | 3483   | Layout 1 | `bfa09d643c7d`  |

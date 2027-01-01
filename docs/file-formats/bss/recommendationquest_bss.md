@@ -12,16 +12,17 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records                              | Row bytes |
 | ------ | -------------- | ------------------------- | ------- | ------------------------------------ | --------- |
-| 1      | 1304 and later | `recommendationquest.bss` | 533,650 | 3,716 Quest Reference Row, 182 Group | 17        |
+| 1      | 1304 and later | `recommendationquest.bss` | 533,633 | 182 Group, 3,715 Quest Reference Row | 17        |
 
 | Layout | File                      | Known              | Unknown    |
 | ------ | ------------------------- | ------------------ | ---------- |
-| 1      | `recommendationquest.bss` | 533,650 B (100.0%) | 0 B (0.0%) |
+| 1      | `recommendationquest.bss` | 533,633 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `8ed39fafd6f6`  |
 | 3561   | Layout 1             | `8ed39fafd6f6`  |
 | 3537   | Layout 1             | `8ed39fafd6f6`  |
 | 3483   | Layout 1             | `8ed39fafd6f6`  |

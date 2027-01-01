@@ -22,18 +22,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes  | Records       | Row bytes                  |
 | ------ | -------------- | --------------------- | ------ | ------------- | -------------------------- |
-| 1      | 1280 and later | `emoticon.dbss`       | 29,492 | 97 Row        | 140 to 342, 304 on average |
+| 1      | 1280 and later | `emoticon.dbss`       | 31,056 | 102 Row       | 140 to 342, 304 on average |
 | 1      | 1280 and later | `emoticonoffset.dbss` | 1,556  | 97 Offset Row | 16                         |
 
 | Layout | File                  | Known            | Unknown       |
 | ------ | --------------------- | ---------------- | ------------- |
-| 1      | `emoticon.dbss`       | 28,716 B (97.4%) | 776 B (2.6%)  |
+| 1      | `emoticon.dbss`       | 30,240 B (97.4%) | 816 B (2.6%)  |
 | 1      | `emoticonoffset.dbss` | 1,168 B (75.1%)  | 388 B (24.9%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `228354c5913f`  |
 | 3561   | Layout 1 | `228354c5913f`  |
 | 3537   | Layout 1 | `228354c5913f`  |
 | 3483   | Layout 1 | `228354c5913f`  |

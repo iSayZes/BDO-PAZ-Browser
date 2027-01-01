@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes      | Records                                                                                            | Row bytes                        |
 | ------ | -------------- | -------------------------- | ---------- | -------------------------------------------------------------------------------------------------- | -------------------------------- |
-| 6      | 3561 and later | `detail_dialog.dbss`       | 29,287,928 | 35,883 Option, 60,028 Dialog Record, 60,028 Record, 12,740 Conditional Greeting, 197 Greeting Line | 66 to 611,337, 480 on average    |
+| 6      | 3561 and later | `detail_dialog.dbss`       | 29,292,250 | 60,028 Record, 60,028 Dialog Record, 197 Greeting Line, 35,891 Option, 12,740 Conditional Greeting | 74 to 611,345, 488 on average    |
 | 6      | 3561 and later | `detail_dialogoffset.dbss` | 960,468    | 60,028 Index Row                                                                                   | 16                               |
 | 5      | 2959 to 2978   | `detail_dialog.dbss`       | 29,087,044 | 39,268 Option, 57,021 Dialog Record, 57,021 Record, 10,317 Conditional Greeting, 197 Greeting Line | 58 to 1,407,777, 506 on average  |
 | 5      | 2959 to 2978   | `detail_dialogoffset.dbss` | 684,272    | 57,021 Index Row                                                                                   | 12                               |
@@ -27,7 +27,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                       | Known                 | Unknown    |
 | ------ | -------------------------- | --------------------- | ---------- |
-| 6      | `detail_dialog.dbss`       | 29,287,928 B (100.0%) | 0 B (0.0%) |
+| 6      | `detail_dialog.dbss`       | 29,292,250 B (100.0%) | 0 B (0.0%) |
 | 6      | `detail_dialogoffset.dbss` | 960,468 B (100.0%)    | 0 B (0.0%) |
 | 5      | `detail_dialog.dbss`       | 29,087,044 B (100.0%) | 0 B (0.0%) |
 | 5      | `detail_dialogoffset.dbss` | 684,272 B (100.0%)    | 0 B (0.0%) |
@@ -44,6 +44,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `f72cef429401`  |
 | 3561   | Layout 6 | `f72cef429401`  |
 | 3537   | Layout 4 | `f72cef429401`  |
 | 3483   | Layout 4 | `f72cef429401`  |

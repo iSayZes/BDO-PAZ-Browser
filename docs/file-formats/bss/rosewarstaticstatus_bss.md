@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records             | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | ------------------- | --------- |
-| 2      | 3561 and later | `rosewarstaticstatus.bss` | 376   | 16 Time, 2 Schedule | 12        |
+| 2      | 3561 and later | `rosewarstaticstatus.bss` | 376   | 2 Schedule, 16 Time | 12        |
 | 1      | 2575 to 3537   | `rosewarstaticstatus.bss` | 372   | 16 Time, 2 Schedule | 12        |
 
 | Layout | File                      | Known         | Unknown       |
@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `8ccbdccfc848`  |
 | 3561   | Layout 2             | `8ccbdccfc848`  |
 | 3537   | Layout 1             | `8ccbdccfc848`  |
 | 3483   | Layout 1             | `8ccbdccfc848`  |

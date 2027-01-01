@@ -14,11 +14,11 @@ Most of the zone flags and keys are named from two more sources (see Field Names
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File             | Bytes   | Records                                            | Row bytes |
-| ------ | -------------- | ---------------- | ------- | -------------------------------------------------- | --------- |
-| 3      | 3561 and later | `regioninfo.bss` | 675,569 | 1,595 Region Head, 1,595 Region Tail, 1,595 Region | 228       |
-| 2      | 2978 to 3537   | `regioninfo.bss` | 643,669 | 1,595 Region Head, 1,595 Region Tail, 1,595 Region | 210       |
-| 1      | 1762 to 1838   | `regioninfo.bss` | 555,972 | 1,063 Region Head, 1,063 Region Tail, 1,063 Region | 361       |
+| Layout | Clients        | File             | Bytes   | Records                                            | Row bytes                  |
+| ------ | -------------- | ---------------- | ------- | -------------------------------------------------- | -------------------------- |
+| 3      | 3561 and later | `regioninfo.bss` | 675,569 | 1,595 Region, 1,595 Region Head, 1,595 Region Tail | 409 to 497, 411 on average |
+| 2      | 2978 to 3537   | `regioninfo.bss` | 643,669 | 1,595 Region Head, 1,595 Region Tail, 1,595 Region | 210                        |
+| 1      | 1762 to 1838   | `regioninfo.bss` | 555,972 | 1,063 Region Head, 1,063 Region Tail, 1,063 Region | 361                        |
 
 | Layout | File             | Known             | Unknown         |
 | ------ | ---------------- | ----------------- | --------------- |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `401af5dc5ab7`  |
 | 3561   | Layout 3             | `401af5dc5ab7`  |
 | 3537   | Layout 2             | `401af5dc5ab7`  |
 | 3483   | Layout 2             | `401af5dc5ab7`  |

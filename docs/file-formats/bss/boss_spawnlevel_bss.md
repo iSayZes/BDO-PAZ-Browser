@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes | Records           | Row bytes |
 | ------ | -------------- | --------------------- | ----- | ----------------- | --------- |
-| 4      | 3561 and later | `boss_spawnlevel.bss` | 1,166 | 24 Entry, 6 Group | 25        |
+| 4      | 3561 and later | `boss_spawnlevel.bss` | 1,166 | 6 Group, 24 Entry | 25        |
 | 3      | 3412 to 3537   | `boss_spawnlevel.bss` | 1,070 | 24 Entry, 6 Group | 21        |
 | 2      | 1280 to 3402   | `boss_spawnlevel.bss` | 841   | 20 Entry, 5 Group | 19        |
 | 1      | 1256 to 1276   | `boss_spawnlevel.bss` | 586   | 16 Entry, 4 Group | 17        |
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `3b91aa73507b`  |
 | 3561   | Layout 4 | `3b91aa73507b`  |
 | 3537   | Layout 3 | `3b91aa73507b`  |
 | 3483   | Layout 3 | `3b91aa73507b`  |

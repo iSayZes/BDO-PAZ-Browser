@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                    | Bytes  | Records                 | Row bytes |
 | ------ | -------------- | --------------------------------------- | ------ | ----------------------- | --------- |
-| 3      | 3561 and later | `landscapepaintingdropstaticstatus.bss` | 33,816 | 4,160 Character, 14 Row | 8         |
+| 3      | 3561 and later | `landscapepaintingdropstaticstatus.bss` | 33,816 | 14 Row, 4,160 Character | 8         |
 | 2      | 3387 to 3537   | `landscapepaintingdropstaticstatus.bss` | 15,776 | 3,810 Character, 14 Row | 4         |
 | 1      | 3012 to 3381   | `landscapepaintingdropstaticstatus.bss` | 10,926 | 2,628 Character, 12 Row | 4         |
 
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `ff1ae86386f0`  |
 | 3561   | Layout 3 | `ff1ae86386f0`  |
 | 3537   | Layout 2 | `ff1ae86386f0`  |
 | 3483   | Layout 2 | `ff1ae86386f0`  |

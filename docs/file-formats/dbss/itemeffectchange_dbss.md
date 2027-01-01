@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes   | Records                          | Row bytes               |
 | ------ | -------------- | ----------------------------- | ------- | -------------------------------- | ----------------------- |
-| 2      | 3387 and later | `itemeffectchange.dbss`       | 387,607 | 6,173 Entry, 598 Group           | 57 to 78, 62 on average |
+| 2      | 3387 and later | `itemeffectchange.dbss`       | 387,607 | 598 Group, 6,173 Entry           | 57 to 78, 62 on average |
 | 2      | 3387 and later | `itemeffectchangeoffset.dbss` | 78,864  | 6,173 Index Row, 598 Index Group | 12                      |
 | 1      | 1276 to 3381   | `itemeffectchange.dbss`       | 365,245 | 6,009 Entry, 584 Group           | 55 to 76, 60 on average |
 | 1      | 1276 to 3381   | `itemeffectchangeoffset.dbss` | 75,616  | 6,009 Index Row, 584 Index Group | 12                      |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `a7e2d31efc31`  |
 | 3561   | Layout 2 | `a7e2d31efc31`  |
 | 3537   | Layout 2 | `a7e2d31efc31`  |
 | 3483   | Layout 2 | `a7e2d31efc31`  |

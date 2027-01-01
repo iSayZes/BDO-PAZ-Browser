@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `751533c05689`  |
 | 3561   | Layout 4 | `751533c05689`  |
 | 3537   | Layout 4 | `751533c05689`  |
 | 3483   | Layout 4 | `751533c05689`  |

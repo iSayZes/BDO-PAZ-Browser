@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `da749b0343c7`  |
 | 3561   | Layout 1 | `da749b0343c7`  |
 | 3537   | Layout 1 | `da749b0343c7`  |
 | 3483   | Layout 1 | `da749b0343c7`  |

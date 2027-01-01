@@ -20,7 +20,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                  | Bytes | Records          | Row bytes |
 | ------ | -------------- | ------------------------------------- | ----- | ---------------- | --------- |
-| 1      | 3412 and later | `reforgestonestaticstatusmanager.bss` | 592   | 22 Level, 11 Row | 24        |
+| 1      | 3412 and later | `reforgestonestaticstatusmanager.bss` | 592   | 11 Row, 22 Level | 24        |
 
 | Layout | File                                  | Known         | Unknown      |
 | ------ | ------------------------------------- | ------------- | ------------ |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `cc1fbb8a19a0`  |
 | 3561   | Layout 1 | `cc1fbb8a19a0`  |
 | 3537   | Layout 1 | `cc1fbb8a19a0`  |
 | 3483   | Layout 1 | `cc1fbb8a19a0`  |

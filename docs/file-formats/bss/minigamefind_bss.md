@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes | Records                                                 | Row bytes |
 | ------ | -------------- | ------------------ | ----- | ------------------------------------------------------- | --------- |
-| 2      | 3561 and later | `minigamefind.bss` | 2,334 | 18 Type Row, 19 Collect Rate Row, 19 Collect Rate Group | 20        |
+| 2      | 3561 and later | `minigamefind.bss` | 2,334 | 18 Type Row, 19 Collect Rate Group, 19 Collect Rate Row | 28        |
 | 1      | 805 to 3537    | `minigamefind.bss` | 2,296 | 18 Type Row, 19 Collect Rate Row, 19 Collect Rate Group | 20        |
 
 | Layout | File               | Known            | Unknown    |
@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `acb779783660`  |
 | 3561   | Layout 2             | `acb779783660`  |
 | 3537   | Layout 1             | `acb779783660`  |
 | 3483   | Layout 1             | `acb779783660`  |

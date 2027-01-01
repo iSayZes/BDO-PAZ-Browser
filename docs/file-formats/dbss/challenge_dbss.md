@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes     | Records                                     | Row bytes |
 | ------ | -------------- | ---------------------- | --------- | ------------------------------------------- | --------- |
-| 6      | 3561 and later | `challenge.dbss`       | 1,444,208 | 3,725 Reward Entry, 1,786 Row, 1,786 Record | 180       |
+| 6      | 3561 and later | `challenge.dbss`       | 1,444,208 | 1,786 Record, 1,786 Row, 3,725 Reward Entry | 180       |
 | 6      | 3561 and later | `challengeoffset.dbss` | 17,864    | 1,786 Offset Row                            | 10        |
 | 5      | 2923 to 3537   | `challenge.dbss`       | 1,430,746 | 3,712 Reward Entry, 1,778 Row, 1,778 Record | 178       |
 | 5      | 2923 to 3537   | `challengeoffset.dbss` | 17,784    | 1,778 Offset Row                            | 10        |
@@ -51,6 +51,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 6             | `75ef98cea40f`  |
 | 3561   | Layout 6             | `75ef98cea40f`  |
 | 3537   | Layout 5             | `75ef98cea40f`  |
 | 3483   | Layout 5             | `75ef98cea40f`  |

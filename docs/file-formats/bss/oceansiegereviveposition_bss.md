@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes | Records                     | Row bytes |
 | ------ | -------------- | ------------------------------ | ----- | --------------------------- | --------- |
-| 1      | 3125 and later | `oceansiegereviveposition.bss` | 222   | 10 Position, 4 Group, 2 Row | 17        |
+| 1      | 3125 and later | `oceansiegereviveposition.bss` | 222   | 2 Row, 4 Group, 10 Position | 17        |
 
 | Layout | File                           | Known         | Unknown      |
 | ------ | ------------------------------ | ------------- | ------------ |
@@ -26,6 +26,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `71af6e59673d`  |
 | 3561   | Layout 1             | `71af6e59673d`  |
 | 3537   | Layout 1             | `71af6e59673d`  |
 | 3483   | Layout 1             | `71af6e59673d`  |

@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes   | Records                                     | Row bytes                 |
 | ------ | -------------- | ----------------------- | ------- | ------------------------------------------- | ------------------------- |
-| 1      | 1346 and later | `dialogtext.dbss`       | 614,336 | 3,645 Line, 1,043 Pool Record, 1,043 Record | 20 to 308, 153 on average |
+| 1      | 1346 and later | `dialogtext.dbss`       | 614,336 | 1,043 Record, 1,043 Pool Record, 3,645 Line | 20 to 308, 153 on average |
 | 1      | 1346 and later | `dialogtextoffset.dbss` | 12,520  | 1,043 Index Row                             | 12                        |
 
 | Layout | File                    | Known             | Unknown        |
@@ -24,6 +24,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `e5d537413524`  |
 | 3561   | Layout 1             | `e5d537413524`  |
 | 3537   | Layout 1             | `e5d537413524`  |
 | 3483   | Layout 1             | `e5d537413524`  |

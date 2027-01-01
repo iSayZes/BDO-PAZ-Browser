@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records         | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | --------------- | --------- |
-| 3      | 3561 and later | `houseworking.dbss`       | 276   | 17 Work, 17 Row | 8         |
+| 3      | 3561 and later | `houseworking.dbss`       | 276   | 17 Row, 17 Work | 16        |
 | 3      | 3561 and later | `houseworkingoffset.dbss` | 208   | 17 Offset Row   | 12        |
 | 2      | 2726 to 3537   | `houseworking.dbss`       | 242   | 17 Work, 17 Row | 8         |
 | 2      | 2726 to 3537   | `houseworkingoffset.dbss` | 174   | 17 Offset Row   | 10        |
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `dde53e684427`  |
 | 3561   | Layout 3 | `dde53e684427`  |
 | 3537   | Layout 2 | `dde53e684427`  |
 | 3483   | Layout 2 | `dde53e684427`  |

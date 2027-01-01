@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                        | Bytes | Records                       | Row bytes |
 | ------ | -------------- | --------------------------- | ----- | ----------------------------- | --------- |
-| 2      | 3561 and later | `servantupgrade.dbss`       | 2,324 | 182 Item, 13 Upgrade, 8 Group | 12        |
+| 2      | 3561 and later | `servantupgrade.dbss`       | 2,324 | 8 Group, 13 Upgrade, 182 Item | 12        |
 | 2      | 3561 and later | `servantupgradeoffset.dbss` | 224   | 13 Offset Row, 8 Offset Group | 12        |
 | 1      | 1346 to 3537   | `servantupgrade.dbss`       | 2,272 | 182 Item, 13 Upgrade, 8 Group | 12        |
 | 1      | 1346 to 3537   | `servantupgradeoffset.dbss` | 182   | 13 Offset Row, 8 Offset Group | 10        |
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `5af16cbc3d5a`  |
 | 3561   | Layout 2             | `5af16cbc3d5a`  |
 | 3537   | Layout 1             | `5af16cbc3d5a`  |
 | 3483   | Layout 1             | `5af16cbc3d5a`  |

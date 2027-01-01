@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                      | Bytes | Records            | Row bytes |
 | ------ | -------------- | ----------------------------------------- | ----- | ------------------ | --------- |
-| 1      | 2519 and later | `siege2024revivepositionstaticstatus.bss` | 404   | 21 Position, 8 Row | 16        |
+| 1      | 2519 and later | `siege2024revivepositionstaticstatus.bss` | 404   | 8 Row, 21 Position | 16        |
 
 | Layout | File                                      | Known         | Unknown      |
 | ------ | ----------------------------------------- | ------------- | ------------ |
@@ -27,6 +27,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `d9e3c0e63c72`  |
 | 3561   | Layout 1 | `d9e3c0e63c72`  |
 | 3537   | Layout 1 | `d9e3c0e63c72`  |
 | 3483   | Layout 1 | `d9e3c0e63c72`  |

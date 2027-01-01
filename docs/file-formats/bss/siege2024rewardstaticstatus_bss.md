@@ -24,7 +24,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                              | Bytes | Records                         | Row bytes |
 | ------ | -------------- | --------------------------------- | ----- | ------------------------------- | --------- |
-| 2      | 3473 and later | `siege2024rewardstaticstatus.bss` | 1,658 | 69 Reward, 15 Reward Set, 3 Row | 16        |
+| 2      | 3473 and later | `siege2024rewardstaticstatus.bss` | 1,658 | 3 Row, 15 Reward Set, 69 Reward | 16        |
 | 1      | 2538 to 3464   | `siege2024rewardstaticstatus.bss` | 806   | 63 Reward, 15 Reward Set, 3 Row | 12        |
 
 | Layout | File                              | Known         | Unknown       |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `616cd1aeeff9`  |
 | 3561   | Layout 2             | `616cd1aeeff9`  |
 | 3537   | Layout 2             | `616cd1aeeff9`  |
 | 3483   | Layout 2             | `616cd1aeeff9`  |

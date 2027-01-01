@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes  | Records                        | Row bytes                  |
 | ------ | -------------- | -------------------------- | ------ | ------------------------------ | -------------------------- |
-| 1      | 1346 and later | `greatseaevent.dbss`       | 15,299 | 101 Event, 5 Group             | 139 to 181, 151 on average |
+| 1      | 1346 and later | `greatseaevent.dbss`       | 15,299 | 5 Group, 101 Event             | 139 to 181, 151 on average |
 | 1      | 1346 and later | `greatseaeventoffset.dbss` | 1,246  | 101 Offset Row, 5 Offset Group | 12                         |
 
 | Layout | File                       | Known            | Unknown      |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `94288eef0861`  |
 | 3561   | Layout 1             | `94288eef0861`  |
 | 3537   | Layout 1             | `94288eef0861`  |
 | 3483   | Layout 1             | `94288eef0861`  |

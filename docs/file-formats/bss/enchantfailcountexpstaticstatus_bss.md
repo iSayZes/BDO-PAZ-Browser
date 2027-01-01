@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                         | Bytes  | Records                              | Row bytes |
 | ------ | -------------- | -------------------------------------------- | ------ | ------------------------------------ | --------- |
-| 2      | 1081 and later | `enchantfailcountexpstaticstatus.bss`        | 39,620 | 3,600 Entry, 2,800 Group, 400 Record | 5         |
+| 2      | 1081 and later | `enchantfailcountexpstaticstatus.bss`        | 39,620 | 400 Record, 2,800 Group, 3,600 Entry | 5         |
 | 1      | 1286 to 3212   | `enchantfailcountexpstaticstatus.dbss`       | 5,140  | 321 Row                              | 16        |
 | 1      | 1286 to 3212   | `enchantfailcountexpstaticstatusoffset.dbss` | 5,140  | 321 Offset Row                       | 16        |
 
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `da70dc5b63cb`  |
 | 3561   | Layout 2             | `da70dc5b63cb`  |
 | 3537   | Layout 2             | `da70dc5b63cb`  |
 | 3483   | Layout 2             | `da70dc5b63cb`  |

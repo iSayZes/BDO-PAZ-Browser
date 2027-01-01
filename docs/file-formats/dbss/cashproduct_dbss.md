@@ -24,7 +24,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes      | Records                                                   | Row bytes                    |
 | ------ | -------------- | ------------------------ | ---------- | --------------------------------------------------------- | ---------------------------- |
-| 5      | 3561 and later | `cashproduct.dbss`       | 31,206,402 | 30,289 Coupon Category, 60,578 Sub Category, 30,289 Block | 6                            |
+| 5      | 3561 and later | `cashproduct.dbss`       | 31,301,897 | 30,379 Block, 30,379 Coupon Category, 60,758 Sub Category | 6                            |
 | 5      | 3561 and later | `cashproductoffset.dbss` | 363,472    | 30,289 Offset Row                                         | 12                           |
 | 4      | 2794 to 3537   | `cashproduct.dbss`       | 30,922,216 | 30,068 Coupon Category, 60,136 Sub Category, 30,068 Block | 6                            |
 | 4      | 2794 to 3537   | `cashproductoffset.dbss` | 360,820    | 30,068 Offset Row                                         | 12                           |
@@ -37,7 +37,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                     | Known                 | Unknown             |
 | ------ | ------------------------ | --------------------- | ------------------- |
-| 5      | `cashproduct.dbss`       | 31,206,402 B (100.0%) | 0 B (0.0%)          |
+| 5      | `cashproduct.dbss`       | 31,301,897 B (100.0%) | 0 B (0.0%)          |
 | 5      | `cashproductoffset.dbss` | 363,472 B (100.0%)    | 0 B (0.0%)          |
 | 4      | `cashproduct.dbss`       | 30,922,216 B (100.0%) | 0 B (0.0%)          |
 | 4      | `cashproductoffset.dbss` | 360,820 B (100.0%)    | 0 B (0.0%)          |
@@ -52,6 +52,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 5             | `35a7a720e268`  |
 | 3561   | Layout 5             | `35a7a720e268`  |
 | 3537   | Layout 4             | `35a7a720e268`  |
 | 3483   | Layout 4             | `35a7a720e268`  |

@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                               | Bytes | Records                   | Row bytes |
 | ------ | -------------- | ---------------------------------- | ----- | ------------------------- | --------- |
-| 4      | 3473 and later | `majorsiegerewardstaticstatus.bss` | 1,409 | 60 Reward, 3 Row, 5 Booty | 16        |
+| 4      | 3473 and later | `majorsiegerewardstaticstatus.bss` | 1,409 | 3 Row, 5 Booty, 60 Reward | 16        |
 | 3      | 3235 to 3464   | `majorsiegerewardstaticstatus.bss` | 581   | 33 Reward, 3 Row, 5 Booty | 12        |
 | 2      | 3229           | `majorsiegerewardstaticstatus.bss` | 545   | 33 Reward, 3 Row, 5 Booty | 12        |
 | 1      | 2900 to 3212   | `majorsiegerewardstaticstatus.bss` | 533   | 33 Reward, 3 Row, 5 Booty | 12        |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `86694c40c659`  |
 | 3561   | Layout 4 | `86694c40c659`  |
 | 3537   | Layout 4 | `86694c40c659`  |
 | 3483   | Layout 4 | `86694c40c659`  |

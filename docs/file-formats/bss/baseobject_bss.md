@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes     | Records                                              | Row bytes |
 | ------ | -------------- | ---------------- | --------- | ---------------------------------------------------- | --------- |
-| 6      | 3561 and later | `baseobject.bss` | 2,754,580 | 5,140 Row, 28,214 Face, 2,322 Hull, 1,080 Hull Layer | 68        |
+| 6      | 3561 and later | `baseobject.bss` | 2,754,580 | 5,140 Row, 1,080 Hull Layer, 2,322 Hull, 28,214 Face | 68        |
 | 5      | 3537           | `baseobject.bss` | 2,733,864 | 5,139 Row, 28,214 Face, 2,322 Hull, 1,080 Hull Layer | 68        |
 | 4      | 1762 to 3483   | `baseobject.bss` | 4,762,336 | 5,131 Row, 28,202 Face, 2,321 Hull, 1,079 Hull Layer | 140       |
 | 3      | 1333 to 1759   | `baseobject.bss` | 4,060,119 | 3,461 Row, 25,082 Face, 2,063 Hull, 978 Hull Layer   | 140       |
@@ -42,6 +42,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `e32632e9fa1a`  |
 | 3561   | Layout 6 | `e32632e9fa1a`  |
 | 3537   | Layout 5 | `e32632e9fa1a`  |
 | 3483   | Layout 4 | `e32632e9fa1a`  |

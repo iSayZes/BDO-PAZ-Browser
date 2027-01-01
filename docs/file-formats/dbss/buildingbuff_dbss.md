@@ -33,7 +33,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records                      | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | ---------------------------- | --------- |
-| 1      | 1346 and later | `buildingbuff.dbss`       | 140   | 10 Row, 4 Villa List         | 12        |
+| 1      | 1346 and later | `buildingbuff.dbss`       | 140   | 4 Villa List, 10 Row         | 12        |
 | 1      | 1346 and later | `buildingbuffoffset.dbss` | 120   | 10 Offset Row, 4 Offset List | 10        |
 
 | Layout | File                      | Known          | Unknown    |
@@ -45,6 +45,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `beb461f94ae4`  |
 | 3561   | Layout 1             | `beb461f94ae4`  |
 | 3537   | Layout 1             | `beb461f94ae4`  |
 | 3483   | Layout 1             | `beb461f94ae4`  |

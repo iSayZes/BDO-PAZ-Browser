@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes      | Records                                                                                  | Row bytes               |
 | ------ | -------------- | -------------------------------- | ---------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| 11     | 3561 and later | `enchantstaticstatus.dbss`       | 24,142,723 | 33,659 Level Stats, 100,977 Lane Dice, 33,659 Block End, 33,659 Block Tail, 33,659 Block | 18 to 28, 22 on average |
+| 11     | 3561 and later | `enchantstaticstatus.dbss`       | 24,142,723 | 33,659 Block, 33,659 Level Stats, 100,977 Lane Dice, 33,659 Block Tail, 33,659 Block End | 18 to 28, 22 on average |
 | 11     | 3561 and later | `enchantstaticstatusoffset.dbss` | 403,928    | 33,659 Offset Row                                                                        | 12                      |
 | 10     | 3356 to 3537   | `enchantstaticstatus.dbss`       | 23,793,371 | 33,533 Level Stats, 100,599 Lane Dice, 33,533 Block End, 33,533 Block Tail, 33,533 Block | 18 to 28, 22 on average |
 | 10     | 3356 to 3537   | `enchantstaticstatusoffset.dbss` | 402,416    | 33,533 Offset Row                                                                        | 12                      |
@@ -73,6 +73,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 11            | `ad3f18e8fdd7`  |
 | 3561   | Layout 11            | `ad3f18e8fdd7`  |
 | 3537   | Layout 10            | `ad3f18e8fdd7`  |
 | 3483   | Layout 10            | `ad3f18e8fdd7`  |

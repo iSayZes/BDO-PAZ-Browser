@@ -23,8 +23,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes   | Records                                            | Row bytes             |
 | ------ | -------------- | ------------------------------ | ------- | -------------------------------------------------- | --------------------- |
-| 4      | 1363 and later | `ui_skillgroup_awakening.bss`  | 69,740  | 7,592 Cell, 32 Class Grid, 68 Tab, 32 Class Tabs   | 9 to 11, 9 on average |
-| 4      | 1363 and later | `ui_skillgroup_combat.bss`     | 242,103 | 26,224 Cell, 32 Class Grid, 160 Tab, 32 Class Tabs | 9 to 11, 9 on average |
+| 4      | 1363 and later | `ui_skillgroup_awakening.bss`  | 69,740  | 32 Class Grid, 32 Class Tabs, 7,592 Cell, 68 Tab   | 9 to 11, 9 on average |
+| 4      | 1363 and later | `ui_skillgroup_combat.bss`     | 242,103 | 32 Class Grid, 32 Class Tabs, 26,224 Cell, 160 Tab | 9 to 11, 9 on average |
 | 4      | 1363 and later | `ui_skillgroup_succession.bss` | 230     | 1 String Table                                     | 4                     |
 | 3      | 1351 to 1360   | `ui_skillgroup_awakening.bss`  | 29,507  | 3,224 Cell, 19 Class Grid, 19 Tab, 19 Class Tabs   | 9                     |
 | 3      | 1351 to 1360   | `ui_skillgroup_combat.bss`     | 143,945 | 15,632 Cell, 20 Class Grid, 60 Tab, 20 Class Tabs  | 9 to 11, 9 on average |
@@ -55,6 +55,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `e1e438853377`  |
 | 3561   | Layout 4 | `e1e438853377`  |
 | 3537   | Layout 4 | `e1e438853377`  |
 | 3483   | Layout 4 | `e1e438853377`  |

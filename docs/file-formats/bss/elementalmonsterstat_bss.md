@@ -25,7 +25,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes  | Records                  | Row bytes               |
 | ------ | -------------- | -------------------------- | ------ | ------------------------ | ----------------------- |
-| 5      | 3561 and later | `elementalmonsterstat.bss` | 11,919 | 104 Reward Item, 201 Row | 51 to 67, 59 on average |
+| 5      | 3561 and later | `elementalmonsterstat.bss` | 11,919 | 201 Row, 104 Reward Item | 51 to 67, 59 on average |
 | 4      | 3473 to 3537   | `elementalmonsterstat.bss` | 10,311 | 104 Reward Item, 201 Row | 43 to 59, 51 on average |
 | 3      | 2726 to 3464   | `elementalmonsterstat.bss` | 43,436 | 1,000 Row                | 43 to 47, 43 on average |
 | 2      | 2612 to 2717   | `elementalmonsterstat.bss` | 43,165 | 1,095 Row                | 39 to 43, 39 on average |
@@ -43,6 +43,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 5 | `ae4385bb6268`  |
 | 3561   | Layout 5 | `ae4385bb6268`  |
 | 3537   | Layout 4 | `ae4385bb6268`  |
 | 3483   | Layout 4 | `ae4385bb6268`  |

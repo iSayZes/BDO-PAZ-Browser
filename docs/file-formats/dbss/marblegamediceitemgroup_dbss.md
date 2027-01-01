@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                 | Bytes | Records          | Row bytes |
 | ------ | -------------- | ------------------------------------ | ----- | ---------------- | --------- |
-| 1      | 1396 and later | `marblegamediceitemgroup.dbss`       | 796   | 55 Entry, 44 Row | 8         |
+| 1      | 1396 and later | `marblegamediceitemgroup.dbss`       | 796   | 44 Row, 55 Entry | 8         |
 | 1      | 1396 and later | `marblegamediceitemgroupoffset.dbss` | 532   | 44 Offset Row    | 12        |
 
 | Layout | File                                 | Known          | Unknown    |
@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `31dfd8bacd8f`  |
 | 3561   | Layout 1 | `31dfd8bacd8f`  |
 | 3537   | Layout 1 | `31dfd8bacd8f`  |
 | 3483   | Layout 1 | `31dfd8bacd8f`  |

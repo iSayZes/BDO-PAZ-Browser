@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                 | Bytes | Records               | Row bytes |
 | ------ | -------------- | ------------------------------------ | ----- | --------------------- | --------- |
-| 1      | 1360 and later | `actionverificationindex.dbss`       | 112   | 12 Payload, 12 Record | 8         |
+| 1      | 1360 and later | `actionverificationindex.dbss`       | 112   | 12 Record, 12 Payload | 9         |
 | 1      | 1360 and later | `actionverificationindexoffset.dbss` | 148   | 12 Offset Row         | 12        |
 
 | Layout | File                                 | Known          | Unknown      |
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `f3a333a30a7f`  |
 | 3561   | Layout 1             | `f3a333a30a7f`  |
 | 3537   | Layout 1             | `f3a333a30a7f`  |
 | 3483   | Layout 1             | `f3a333a30a7f`  |

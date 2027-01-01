@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes | Records                                  | Row bytes                 |
 | ------ | -------------- | ------------------------------- | ----- | ---------------------------------------- | ------------------------- |
-| 6      | 3561 and later | `growthpasscategory.dbss`       | 548   | 5 Record Body, 5 Record                  | 88 to 153, 105 on average |
+| 6      | 3561 and later | `growthpasscategory.dbss`       | 548   | 5 Record, 5 Record Body                  | 92 to 157, 109 on average |
 | 6      | 3561 and later | `growthpasscategoryoffset.dbss` | 64    | 5 Offset Row                             | 12                        |
 | 5      | 3418 to 3537   | `growthpasscategory.dbss`       | 251   | 2 Record Body, 2 Record                  | 87 to 152, 120 on average |
 | 5      | 3418 to 3537   | `growthpasscategoryoffset.dbss` | 28    | 2 Offset Row                             | 12                        |
@@ -44,6 +44,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `012998d63ac4`  |
 | 3561   | Layout 6 | `012998d63ac4`  |
 | 3537   | Layout 5 | `012998d63ac4`  |
 | 3483   | Layout 5 | `012998d63ac4`  |

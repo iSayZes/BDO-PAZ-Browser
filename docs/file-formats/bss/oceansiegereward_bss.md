@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes | Records                 | Row bytes |
 | ------ | -------------- | ---------------------- | ----- | ----------------------- | --------- |
-| 2      | 3473 and later | `oceansiegereward.bss` | 630   | 27 Reward, 5 Reward Set | 16        |
+| 2      | 3473 and later | `oceansiegereward.bss` | 630   | 5 Reward Set, 27 Reward | 16        |
 | 1      | 3111 to 3464   | `oceansiegereward.bss` | 282   | 21 Reward, 5 Reward Set | 12        |
 
 | Layout | File                   | Known         | Unknown       |
@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `5ad725c4f21f`  |
 | 3561   | Layout 2 | `5ad725c4f21f`  |
 | 3537   | Layout 2 | `5ad725c4f21f`  |
 | 3483   | Layout 2 | `5ad725c4f21f`  |

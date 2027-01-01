@@ -22,8 +22,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes | Records                     | Row bytes |
 | ------ | -------------- | -------------------------------- | ----- | --------------------------- | --------- |
-| 1      | 1866 and later | `cutscenetutorial_equipment.bss` | 9,356 | 352 Class Equipment, 11 Row | 25        |
-| 1      | 2401 and later | `sequencetutorial_equipment.bss` | 3,389 | 128 Class Equipment, 4 Row  | 25        |
+| 1      | 1866 and later | `cutscenetutorial_equipment.bss` | 9,356 | 11 Row, 352 Class Equipment | 25        |
+| 1      | 2401 and later | `sequencetutorial_equipment.bss` | 3,389 | 4 Row, 128 Class Equipment  | 25        |
 
 | Layout | File                             | Known            | Unknown    |
 | ------ | -------------------------------- | ---------------- | ---------- |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `691ba0d1a983`  |
 | 3561   | Layout 1 | `691ba0d1a983`  |
 | 3537   | Layout 1 | `691ba0d1a983`  |
 | 3483   | Layout 1 | `691ba0d1a983`  |

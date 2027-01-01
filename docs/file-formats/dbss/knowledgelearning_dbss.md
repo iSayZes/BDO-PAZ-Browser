@@ -12,18 +12,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes  | Records                                                       | Row bytes |
 | ------ | -------------- | ------------------------------ | ------ | ------------------------------------------------------------- | --------- |
-| 1      | 1346 and later | `knowledgelearning.dbss`       | 79,568 | 4,680 Learning Record, 4,680 Learning Entry, 2 Learning Table | 13        |
+| 1      | 1346 and later | `knowledgelearning.dbss`       | 79,721 | 2 Learning Table, 4,689 Learning Entry, 4,689 Learning Record | 17        |
 | 1      | 1346 and later | `knowledgelearningoffset.dbss` | 56,172 | 4,680 Index Row, 2 Index Table                                | 12        |
 
 | Layout | File                           | Known             | Unknown        |
 | ------ | ------------------------------ | ----------------- | -------------- |
-| 1      | `knowledgelearning.dbss`       | 74,888 B (94.1%)  | 4,680 B (5.9%) |
+| 1      | `knowledgelearning.dbss`       | 75,032 B (94.1%)  | 4,689 B (5.9%) |
 | 1      | `knowledgelearningoffset.dbss` | 56,172 B (100.0%) | 0 B (0.0%)     |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `1d3516d2562c`  |
 | 3561   | Layout 1             | `1d3516d2562c`  |
 | 3537   | Layout 1             | `1d3516d2562c`  |
 | 3483   | Layout 1             | `1d3516d2562c`  |

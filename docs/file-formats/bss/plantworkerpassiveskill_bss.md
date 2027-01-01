@@ -13,7 +13,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes  | Records                    | Row bytes                  |
 | ------ | -------------- | ----------------------------- | ------ | -------------------------- | -------------------------- |
-| 4      | 1280 and later | `plantworkerpassiveskill.bss` | 7,469  | 43 Effect, 42 Skill Record | 16                         |
+| 4      | 1280 and later | `plantworkerpassiveskill.bss` | 7,469  | 42 Skill Record, 43 Effect | 16                         |
 | 3      | 805 to 1276    | `plantworkerpassiveskill.bss` | 12,750 | 72 Effect, 71 Skill Record | 16                         |
 | 2      | 554 to 794     | `plantworkerpassiveskill.bss` | 19,036 | 72 Effect, 71 Skill Record | 16                         |
 | 1      | 435 to 542     | `plantworkerpassiveskill.bss` | 17,068 | 71 Skill Record            | 168 to 314, 240 on average |
@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `1d50f741f499`  |
 | 3561   | Layout 4 | `1d50f741f499`  |
 | 3537   | Layout 4 | `1d50f741f499`  |
 | 3483   | Layout 4 | `1d50f741f499`  |

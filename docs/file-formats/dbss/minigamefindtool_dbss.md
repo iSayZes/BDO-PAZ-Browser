@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes | Records                      | Row bytes |
 | ------ | -------------- | ----------------------------- | ----- | ---------------------------- | --------- |
-| 2      | 2583 and later | `minigamefindtool.dbss`       | 1,140 | 126 Level Row, 6 Grade Block | 9         |
+| 2      | 2583 and later | `minigamefindtool.dbss`       | 1,140 | 6 Grade Block, 126 Level Row | 9         |
 | 2      | 2583 and later | `minigamefindtooloffset.dbss` | 1,158 | 126 Index Row, 6 Index Group | 9         |
 | 1      | 1261 to 2575   | `minigamefindtool.dbss`       | 945   | 105 Level Row, 5 Grade Block | 9         |
 | 1      | 1261 to 2575   | `minigamefindtooloffset.dbss` | 965   | 105 Index Row, 5 Index Group | 9         |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `bd8cd35379c7`  |
 | 3561   | Layout 2 | `bd8cd35379c7`  |
 | 3537   | Layout 2 | `bd8cd35379c7`  |
 | 3483   | Layout 2 | `bd8cd35379c7`  |

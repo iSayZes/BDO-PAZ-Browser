@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes | Records          | Row bytes               |
 | ------ | -------------- | ----------------------- | ----- | ---------------- | ----------------------- |
-| 1      | 1346 and later | `musiclevel.dbss`       | 572   | 16 Row, 16 Entry | 30 to 32, 31 on average |
+| 1      | 1346 and later | `musiclevel.dbss`       | 572   | 16 Entry, 16 Row | 34 to 36, 35 on average |
 | 1      | 1346 and later | `musicleveloffset.dbss` | 196   | 16 Offset Row    | 12                      |
 
 | Layout | File                    | Known          | Unknown    |
@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `f787708a5572`  |
 | 3561   | Layout 1 | `f787708a5572`  |
 | 3537   | Layout 1 | `f787708a5572`  |
 | 3483   | Layout 1 | `f787708a5572`  |

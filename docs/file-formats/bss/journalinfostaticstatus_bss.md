@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes  | Records                                                                                    | Row bytes |
 | ------ | -------------- | ----------------------------- | ------ | ------------------------------------------------------------------------------------------ | --------- |
-| 4      | 3473 and later | `journalinfostaticstatus.bss` | 22,717 | 49 Book Quest, 57 Ed Texture, 41 Journal, 2 Journal List, 2 Texture Info                   | 10        |
+| 4      | 3473 and later | `journalinfostaticstatus.bss` | 22,717 | 2 Journal List, 2 Texture Info, 41 Journal, 49 Book Quest, 57 Ed Texture                   | 10        |
 | 3      | 3052 to 3464   | `journalinfostaticstatus.bss` | 22,635 | 49 Book Quest, 57 Ed Texture, 41 Journal, 2 Journal List, 2 Texture Info                   | 10        |
 | 2      | 3002 to 3045   | `journalinfostaticstatus.bss` | 17,673 | 42 Book Quest, 50 Ed Texture, 34 Journal, 2 Journal List, 2 Select Texture, 2 Texture Info | 10        |
 | 1      | 2995           | `journalinfostaticstatus.bss` | 4,547  | 27 Book Quest, 43 Ed Texture, 27 Journal                                                   | 12        |
@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `897423e44850`  |
 | 3561   | Layout 4 | `897423e44850`  |
 | 3537   | Layout 4 | `897423e44850`  |
 | 3483   | Layout 4 | `897423e44850`  |

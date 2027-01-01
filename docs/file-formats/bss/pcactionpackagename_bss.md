@@ -25,7 +25,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records                                                                                                | Row bytes              |
 | ------ | -------------- | ------------------------- | ------- | ------------------------------------------------------------------------------------------------------ | ---------------------- |
-| 40     | 3561 and later | `pcactionpackagename.bss` | 553,681 | 11,737 Package Cell, 5,489 Vehicle Row, 11,640 Equip Vehicle List, 97 Class Block, 3 Class Package Row | 8                      |
+| 40     | 3561 and later | `pcactionpackagename.bss` | 553,681 | 97 Class Block, 3 Class Package Row, 11,737 Package Cell, 5,489 Vehicle Row, 11,640 Equip Vehicle List | 8                      |
 | 39     | 3381 to 3537   | `pcactionpackagename.bss` | 552,517 | 11,640 Package Cell, 5,489 Vehicle Row, 11,543 Equip Vehicle List, 97 Class Block, 3 Class Package Row | 8                      |
 | 38     | 3177 to 3373   | `pcactionpackagename.bss` | 510,912 | 10,440 Package Cell, 4,579 Vehicle Row, 10,353 Equip Vehicle List, 87 Class Block, 3 Class Package Row | 8                      |
 | 37     | 3012 to 3169   | `pcactionpackagename.bss` | 509,578 | 10,353 Package Cell, 4,645 Vehicle Row, 10,266 Equip Vehicle List, 87 Class Block, 3 Class Package Row | 8                      |
@@ -113,6 +113,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 40            | `c7c8b8490452`  |
 | 3561   | Layout 40            | `c7c8b8490452`  |
 | 3537   | Layout 39            | `c7c8b8490452`  |
 | 3483   | Layout 39            | `c7c8b8490452`  |

@@ -56,7 +56,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes | Records                | Row bytes |
 | ------ | -------------- | ---------------------------- | ----- | ---------------------- | --------- |
-| 2      | 3561 and later | `buildingupgrade.dbss`       | 1,416 | 63 Source Item, 32 Row | 12        |
+| 2      | 3561 and later | `buildingupgrade.dbss`       | 1,416 | 32 Row, 63 Source Item | 12        |
 | 2      | 3561 and later | `buildingupgradeoffset.dbss` | 388   | 32 Index Row           | 12        |
 | 1      | 1276 to 3537   | `buildingupgrade.dbss`       | 1,288 | 63 Source Item, 32 Row | 12        |
 | 1      | 1276 to 3537   | `buildingupgradeoffset.dbss` | 324   | 32 Index Row           | 10        |
@@ -72,6 +72,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `dcdf1eba6492`  |
 | 3561   | Layout 2 | `dcdf1eba6492`  |
 | 3537   | Layout 1 | `dcdf1eba6492`  |
 | 3483   | Layout 1 | `dcdf1eba6492`  |

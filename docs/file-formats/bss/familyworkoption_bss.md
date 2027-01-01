@@ -15,7 +15,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes  | Records                                                                         | Row bytes |
 | ------ | -------------- | ---------------------- | ------ | ------------------------------------------------------------------------------- | --------- |
-| 1      | 3537 and later | `familyworkoption.bss` | 14,754 | 4 Option Pair, 13 Work Type, 451 Position, 133 Place, 13 Place List, 3 Category | 16        |
+| 1      | 3537 and later | `familyworkoption.bss` | 14,754 | 4 Option Pair, 13 Work Type, 13 Place List, 3 Category, 133 Place, 451 Position | 16        |
 
 | Layout | File                   | Known            | Unknown         |
 | ------ | ---------------------- | ---------------- | --------------- |
@@ -25,6 +25,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `2949a5ff479e`  |
 | 3561   | Layout 1 | `2949a5ff479e`  |
 | 3537   | Layout 1 | `2949a5ff479e`  |
 | 3483   | No file  | `2949a5ff479e`  |

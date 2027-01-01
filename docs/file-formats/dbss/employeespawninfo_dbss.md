@@ -10,14 +10,14 @@ Hire data of the sailors that wait in Velia, Port Epheria and Iliya Island (the 
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                           | Bytes | Records                      | Row bytes |
-| ------ | -------------- | ------------------------------ | ----- | ---------------------------- | --------- |
-| 3      | 3561 and later | `employeespawninfo.dbss`       | 3,742 | 20 Hire Block, 20 Sailor Row | 44        |
-| 3      | 3561 and later | `employeespawninfooffset.dbss` | 244   | 20 Offset Row                | 12        |
-| 2      | 1280 to 3537   | `employeespawninfo.dbss`       | 3,702 | 20 Hire Block, 20 Sailor Row | 44        |
-| 2      | 1280 to 3537   | `employeespawninfooffset.dbss` | 204   | 20 Offset Row                | 10        |
-| 1      | 1267 to 1276   | `employeespawninfo.dbss`       | 2,676 | 15 Hire Block, 15 Sailor Row | 44        |
-| 1      | 1267 to 1276   | `employeespawninfooffset.dbss` | 154   | 15 Offset Row                | 10        |
+| Layout | Clients        | File                           | Bytes | Records                      | Row bytes                  |
+| ------ | -------------- | ------------------------------ | ----- | ---------------------------- | -------------------------- |
+| 3      | 3561 and later | `employeespawninfo.dbss`       | 3,742 | 20 Sailor Row, 20 Hire Block | 138 to 238, 187 on average |
+| 3      | 3561 and later | `employeespawninfooffset.dbss` | 244   | 20 Offset Row                | 12                         |
+| 2      | 1280 to 3537   | `employeespawninfo.dbss`       | 3,702 | 20 Hire Block, 20 Sailor Row | 44                         |
+| 2      | 1280 to 3537   | `employeespawninfooffset.dbss` | 204   | 20 Offset Row                | 10                         |
+| 1      | 1267 to 1276   | `employeespawninfo.dbss`       | 2,676 | 15 Hire Block, 15 Sailor Row | 44                         |
+| 1      | 1267 to 1276   | `employeespawninfooffset.dbss` | 154   | 15 Offset Row                | 10                         |
 
 | Layout | File                           | Known            | Unknown    |
 | ------ | ------------------------------ | ---------------- | ---------- |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `f927412f802b`  |
 | 3561   | Layout 3 | `f927412f802b`  |
 | 3537   | Layout 2 | `f927412f802b`  |
 | 3483   | Layout 2 | `f927412f802b`  |

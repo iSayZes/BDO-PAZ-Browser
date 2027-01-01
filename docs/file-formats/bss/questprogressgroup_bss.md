@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records           | Row bytes |
 | ------ | -------------- | ------------------------ | ----- | ----------------- | --------- |
-| 1      | 2107 and later | `questprogressgroup.bss` | 342   | 25 Entry, 9 Group | 10        |
+| 1      | 2107 and later | `questprogressgroup.bss` | 342   | 9 Group, 25 Entry | 10        |
 
 | Layout | File                     | Known          | Unknown    |
 | ------ | ------------------------ | -------------- | ---------- |
@@ -22,6 +22,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `2e5989cc5571`  |
 | 3561   | Layout 1 | `2e5989cc5571`  |
 | 3537   | Layout 1 | `2e5989cc5571`  |
 | 3483   | Layout 1 | `2e5989cc5571`  |

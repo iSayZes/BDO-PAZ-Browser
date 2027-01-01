@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes | Records         | Row bytes |
 | ------ | -------------- | ----------------------------- | ----- | --------------- | --------- |
-| 1      | 1649 and later | `enchant_blackstonestack.bss` | 456   | 25 Stack, 3 Row | 16        |
+| 1      | 1649 and later | `enchant_blackstonestack.bss` | 456   | 3 Row, 25 Stack | 16        |
 
 | Layout | File                          | Known          | Unknown    |
 | ------ | ----------------------------- | -------------- | ---------- |
@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `09faf74d02a9`  |
 | 3561   | Layout 1 | `09faf74d02a9`  |
 | 3537   | Layout 1 | `09faf74d02a9`  |
 | 3483   | Layout 1 | `09faf74d02a9`  |

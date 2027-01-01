@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes  | Records              | Row bytes                 |
 | ------ | -------------- | ----------------------- | ------ | -------------------- | ------------------------- |
-| 1      | 1346 and later | `skillpiece.dbss`       | 31,628 | 168 Tier, 100 Record | 30 to 534, 180 on average |
+| 1      | 1346 and later | `skillpiece.dbss`       | 31,628 | 100 Record, 168 Tier | 30 to 534, 180 on average |
 | 1      | 1346 and later | `skillpieceoffset.dbss` | 1,004  | 100 Index Row        | 10                        |
 
 | Layout | File                    | Known            | Unknown      |
@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `356a73f483d6`  |
 | 3561   | Layout 1             | `356a73f483d6`  |
 | 3537   | Layout 1             | `356a73f483d6`  |
 | 3483   | Layout 1             | `356a73f483d6`  |

@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes  | Records           | Row bytes                 |
 | ------ | -------------- | ------------------ | ------ | ----------------- | ------------------------- |
-| 4      | 3561 and later | `intimacyinfo.bss` | 24,264 | 765 Info, 353 Row | 28                        |
+| 4      | 3561 and later | `intimacyinfo.bss` | 24,264 | 353 Row, 765 Info | 28                        |
 | 3      | 845 to 3537    | `intimacyinfo.bss` | 22,028 | 765 Info, 353 Row | 26                        |
 | 2      | 517 to 794     | `intimacyinfo.bss` | 34,588 | 253 Info, 156 Row | 91 to 469, 133 on average |
 | 1      | 435 to 510     | `intimacyinfo.bss` | 81,889 | 582 Info, 308 Row | 88 to 687, 138 on average |
@@ -35,6 +35,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `65388a81dbe5`  |
 | 3561   | Layout 4 | `65388a81dbe5`  |
 | 3537   | Layout 3 | `65388a81dbe5`  |
 | 3483   | Layout 3 | `65388a81dbe5`  |

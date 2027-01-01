@@ -23,7 +23,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                  | Bytes  | Records                                                                                               | Row bytes              |
 | ------ | -------------- | ------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------- | ---------------------- |
-| 7      | 3537 and later | `solareoptionstaticstatusmanager.bss` | 18,302 | 333 List Item, 432 Item List, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset, 7 Footprint Tier | 8 to 40, 20 on average |
+| 7      | 3537 and later | `solareoptionstaticstatusmanager.bss` | 18,302 | 4 Mode, 48 Preset, 7 Footprint Tier, 32 Group, 132 Preset Item, 48 Tier, 432 Item List, 333 List Item | 8 to 40, 20 on average |
 | 6      | 3473 to 3483   | `solareoptionstaticstatusmanager.bss` | 17,773 | 333 List Item, 432 Item List, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset                   | 8 to 40, 20 on average |
 | 5      | 3464           | `solareoptionstaticstatusmanager.bss` | 14,173 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset                                 | 36                     |
 | 4      | 3412 to 3458   | `solareoptionstaticstatusmanager.bss` | 14,169 | 144 Item Block, 48 Tier, 32 Group, 4 Mode, 132 Preset Item, 48 Preset                                 | 36                     |
@@ -45,6 +45,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 7 | `91cba94d6db1`  |
 | 3561   | Layout 7 | `91cba94d6db1`  |
 | 3537   | Layout 7 | `91cba94d6db1`  |
 | 3483   | Layout 6 | `91cba94d6db1`  |

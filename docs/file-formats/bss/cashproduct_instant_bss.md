@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                      | Bytes | Records            | Row bytes |
 | ------ | ------------- | ------------------------- | ----- | ------------------ | --------- |
-| 1      | 904 and later | `cashproduct_instant.bss` | 3,668 | 226 Entry, 4 Group | 16        |
+| 1      | 904 and later | `cashproduct_instant.bss` | 3,668 | 4 Group, 226 Entry | 16        |
 
 | Layout | File                      | Known           | Unknown    |
 | ------ | ------------------------- | --------------- | ---------- |
@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `32b52d2caf84`  |
 | 3561   | Layout 1 | `32b52d2caf84`  |
 | 3537   | Layout 1 | `32b52d2caf84`  |
 | 3483   | Layout 1 | `32b52d2caf84`  |

@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes  | Records                                                                           | Row bytes               |
 | ------ | -------------- | ------------------------------ | ------ | --------------------------------------------------------------------------------- | ----------------------- |
-| 1      | 3186 and later | `olviaacademycurriculumss.bss` | 16,982 | 138 Subject Quest, 11 Subject, 2 Curriculum, 9 Preview, 10 Reward Group, 2 Reward | 46 to 49, 47 on average |
+| 1      | 3186 and later | `olviaacademycurriculumss.bss` | 16,982 | 2 Curriculum, 2 Reward, 11 Subject, 10 Reward Group, 9 Preview, 138 Subject Quest | 46 to 49, 47 on average |
 
 | Layout | File                           | Known             | Unknown    |
 | ------ | ------------------------------ | ----------------- | ---------- |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `ab33504368b8`  |
 | 3561   | Layout 1 | `ab33504368b8`  |
 | 3537   | Layout 1 | `ab33504368b8`  |
 | 3483   | Layout 1 | `ab33504368b8`  |

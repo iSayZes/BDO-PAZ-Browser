@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes | Records            | Row bytes |
 | ------ | -------------- | ----------------------- | ----- | ------------------ | --------- |
-| 1      | 3229 and later | `extractblackstone.bss` | 2,308 | 108 Entry, 3 Group | 21        |
+| 1      | 3229 and later | `extractblackstone.bss` | 2,308 | 3 Group, 108 Entry | 21        |
 
 | Layout | File                    | Known         | Unknown         |
 | ------ | ----------------------- | ------------- | --------------- |
@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `97ffdc2d6eef`  |
 | 3561   | Layout 1 | `97ffdc2d6eef`  |
 | 3537   | Layout 1 | `97ffdc2d6eef`  |
 | 3483   | Layout 1 | `97ffdc2d6eef`  |

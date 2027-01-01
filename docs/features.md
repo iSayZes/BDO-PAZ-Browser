@@ -4,7 +4,7 @@ The [README](../README.md#features) has the short list. The command line is desc
 
 ## File Tree and Search
 
-The tree holds every file in the PAZ archives. The name search shows every match, sorted by folder and then file name, and loads 1,000 at a time as you scroll. The content search looks inside the files.
+The tree holds every file in the PAZ archives. The name search shows every match, sorted by folder and then file name, and loads 1,000 at a time as you scroll. The content search looks inside the `.bss` and `.dbss` tables.
 
 **Show only handled tables** limits the tree, searches and folder extraction to files with a parsed table, plus the LOC file.
 

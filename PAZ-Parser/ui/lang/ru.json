@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Фильтр файлов…",
-    "searchInFiles": "Искать во всех файлах",
-    "searchInFilesTitle": "Искать в содержимом файлов"
+    "searchInFiles": "Искать во всех таблицах",
+    "searchInFilesTitle": "Искать в содержимом всех таблиц .bss и .dbss"
   },
   "contentSearch": {
     "modeString": "Текст",
@@ -153,7 +153,6 @@
     "pattern": "Шаблон…",
     "search": "Поиск",
     "cancel": "Отмена",
-    "in": "В:",
     "noMatches": "Совпадений не найдено.",
     "matchOne": "Совпадений: 1",
     "matchMany": "Совпадений: {count}"
@@ -483,7 +482,7 @@
     "fileNotCached": "Данные файла не в кэше, перезагрузите файл",
     "parsedNotCached": "Разобранные данные не в кэше, перезагрузите файл",
     "invalidSearchPattern": "Недопустимый шаблон поиска",
-    "noFilesMatchExtensions": "Нет файлов с выбранными расширениями",
+    "noTablesToSearch": "В этой папке нет таблиц для поиска",
     "unknownCache": "Неизвестный кэш: {id}",
     "notKnowledgeProgress": "В файле нет списка ID знаний",
     "knowledgeNotSaved": "Не удалось сохранить изученные знания",

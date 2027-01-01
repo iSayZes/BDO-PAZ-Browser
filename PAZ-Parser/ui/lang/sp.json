@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Filtrar archivos…",
-    "searchInFiles": "Buscar en todos los archivos",
-    "searchInFilesTitle": "Buscar en el contenido de los archivos"
+    "searchInFiles": "Buscar en todas las tablas",
+    "searchInFilesTitle": "Buscar en el contenido de todas las tablas .bss y .dbss"
   },
   "contentSearch": {
     "modeString": "Texto",
@@ -153,7 +153,6 @@
     "pattern": "Patrón…",
     "search": "Buscar",
     "cancel": "Cancelar",
-    "in": "En:",
     "noMatches": "No se encontraron coincidencias.",
     "matchOne": "1 coincidencia",
     "matchMany": "{count} coincidencias"
@@ -483,7 +482,7 @@
     "fileNotCached": "Los datos del archivo no están en caché, vuelve a cargar el archivo",
     "parsedNotCached": "No hay datos analizados en caché, vuelve a cargar el archivo",
     "invalidSearchPattern": "Patrón de búsqueda no válido",
-    "noFilesMatchExtensions": "Ningún archivo coincide con las extensiones elegidas",
+    "noTablesToSearch": "Esta carpeta no tiene tablas en las que buscar",
     "unknownCache": "Caché desconocida: {id}",
     "notKnowledgeProgress": "El archivo no contiene una lista de ID de conocimiento",
     "knowledgeNotSaved": "No se pudieron guardar los conocimientos aprendidos",

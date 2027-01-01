@@ -6,8 +6,6 @@ import { iconElement } from "../core/icons.js";
 // Module-level state
 let _gsMode = "string";
 let _gsRunning = false;
-const _EXTENSIONS = [".bss", ".dbss"];
-const _activeExts = new Set(_EXTENSIONS);
 
 export const globalSearchMethods = {
   _initGlobalSearch() {
@@ -61,17 +59,6 @@ export const globalSearchMethods = {
     if (cleaned !== input.value) input.value = cleaned;
   },
 
-  _toggleCsbExt(ext) {
-    if (_activeExts.has(ext)) {
-      if (_activeExts.size > 1) _activeExts.delete(ext);
-    } else {
-      _activeExts.add(ext);
-    }
-    document.querySelectorAll(".csb-ext-chip").forEach((chip) => {
-      chip.classList.toggle("active", _activeExts.has(chip.dataset.ext));
-    });
-  },
-
   async _runGlobalSearch() {
     const query = document.getElementById("csb-input").value.trim();
     if (!query || _gsRunning) return;
@@ -79,9 +66,7 @@ export const globalSearchMethods = {
     _gsRunning = true;
     this._updateCsbButtons(true);
 
-    const result = await window.pywebview.api.search_all_files(
-      query, _gsMode, [..._activeExts],
-    );
+    const result = await window.pywebview.api.search_all_files(query, _gsMode);
 
     if (result.error) {
       this.setStatus({ key: "status.searchError", args: { message: result.error } });

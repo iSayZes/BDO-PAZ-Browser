@@ -41,6 +41,7 @@ def _build_needles(query: str, mode: str) -> list[bytes] | None:
     return needles
 
 
+_SEARCHED_EXTENSIONS = (".bss", ".dbss")
 _SEARCH_WORKERS = 8
 _RESULT_BATCH = 20
 # A missing archive fails every file in it; the first ones tell why.
@@ -131,12 +132,10 @@ class SearchMixin(ApiState):
 
         return {"offsets": offsets, "total": len(offsets)}
 
-    def search_all_files(self, query: str, mode: str, extensions: list[str] | None = None) -> dict:
-        """Start a background cross-file content search.
+    def search_all_files(self, query: str, mode: str) -> dict:
+        """Start a background content search over every `.bss` and `.dbss` table.
 
-        mode:       "hex" | "string"
-        extensions: list of lowercase dotted extensions to scan, e.g. [".bss", ".dbss"].
-                    Defaults to [".bss", ".dbss"].
+        mode: "hex" | "string"
         Scans only handled files when the handled-only setting is on.
         Fires app.onGlobalSearchDone(results) when complete.
         """
@@ -148,10 +147,9 @@ class SearchMixin(ApiState):
         if needles is None:
             return {"error": ui_text("errors.invalidSearchPattern")}
 
-        exts = {e.lower() for e in (extensions or [".bss", ".dbss"])}
-        candidates = [e for e in self._visible_entries() if Path(e.internal_path).suffix.lower() in exts]
+        candidates = [e for e in self._visible_entries() if e.internal_path.lower().endswith(_SEARCHED_EXTENSIONS)]
         if not candidates:
-            return {"error": ui_text("errors.noFilesMatchExtensions")}
+            return {"error": ui_text("errors.noTablesToSearch")}
 
         self._global_search_cancel.set()
         cancel = threading.Event()

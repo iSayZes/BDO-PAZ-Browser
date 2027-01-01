@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Dateien filtern…",
-    "searchInFiles": "In allen Dateien suchen",
-    "searchInFilesTitle": "In Dateiinhalten suchen"
+    "searchInFiles": "In allen Tabellen suchen",
+    "searchInFilesTitle": "Inhalte aller .bss- und .dbss-Tabellen durchsuchen"
   },
   "contentSearch": {
     "modeString": "Text",
@@ -153,7 +153,6 @@
     "pattern": "Muster…",
     "search": "Suchen",
     "cancel": "Abbrechen",
-    "in": "In:",
     "noMatches": "Keine Treffer gefunden.",
     "matchOne": "1 Treffer",
     "matchMany": "{count} Treffer"
@@ -483,7 +482,7 @@
     "fileNotCached": "Dateidaten nicht zwischengespeichert, lade die Datei neu",
     "parsedNotCached": "Keine ausgewerteten Daten zwischengespeichert, lade die Datei neu",
     "invalidSearchPattern": "Ungültiges Suchmuster",
-    "noFilesMatchExtensions": "Keine Dateien mit den gewählten Endungen",
+    "noTablesToSearch": "Dieser Ordner enthält keine durchsuchbaren Tabellen",
     "unknownCache": "Unbekannter Cache: {id}",
     "notKnowledgeProgress": "Die Datei enthält keine Liste von Wissens-IDs",
     "knowledgeNotSaved": "Das erlernte Wissen konnte nicht gespeichert werden",

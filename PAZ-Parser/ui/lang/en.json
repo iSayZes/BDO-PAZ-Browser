@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Filter files…",
-    "searchInFiles": "Search in all files",
-    "searchInFilesTitle": "Search in file contents"
+    "searchInFiles": "Search in all tables",
+    "searchInFilesTitle": "Search the contents of all .bss and .dbss tables"
   },
   "contentSearch": {
     "modeString": "String",
@@ -153,7 +153,6 @@
     "pattern": "Pattern…",
     "search": "Search",
     "cancel": "Cancel",
-    "in": "In:",
     "noMatches": "No matches found.",
     "matchOne": "1 match",
     "matchMany": "{count} matches"
@@ -483,7 +482,7 @@
     "fileNotCached": "File data not cached, reload the file",
     "parsedNotCached": "No parsed data cached, reload the file",
     "invalidSearchPattern": "Invalid search pattern",
-    "noFilesMatchExtensions": "No files match the selected extensions",
+    "noTablesToSearch": "This folder has no tables to search",
     "unknownCache": "Unknown cache: {id}",
     "notKnowledgeProgress": "The file holds no list of knowledge card IDs",
     "knowledgeNotSaved": "Could not save the learned knowledge",

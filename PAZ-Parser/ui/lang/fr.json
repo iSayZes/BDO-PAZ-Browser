@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Filtrer les fichiers…",
-    "searchInFiles": "Rechercher dans tous les fichiers",
-    "searchInFilesTitle": "Rechercher dans le contenu des fichiers"
+    "searchInFiles": "Rechercher dans toutes les tables",
+    "searchInFilesTitle": "Rechercher dans le contenu de toutes les tables .bss et .dbss"
   },
   "contentSearch": {
     "modeString": "Texte",
@@ -153,7 +153,6 @@
     "pattern": "Motif…",
     "search": "Rechercher",
     "cancel": "Annuler",
-    "in": "Dans :",
     "noMatches": "Aucun résultat trouvé.",
     "matchOne": "1 résultat",
     "matchMany": "{count} résultats"
@@ -483,7 +482,7 @@
     "fileNotCached": "Données du fichier absentes du cache, rechargez le fichier",
     "parsedNotCached": "Aucune donnée analysée en cache, rechargez le fichier",
     "invalidSearchPattern": "Motif de recherche non valide",
-    "noFilesMatchExtensions": "Aucun fichier ne correspond aux extensions choisies",
+    "noTablesToSearch": "Ce dossier ne contient aucune table où rechercher",
     "unknownCache": "Cache inconnu : {id}",
     "notKnowledgeProgress": "Le fichier ne contient pas de liste d'ID de connaissance",
     "knowledgeNotSaved": "Impossible d'enregistrer les connaissances apprises",

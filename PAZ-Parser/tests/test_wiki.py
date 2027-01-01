@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from wiki import RenderedSite, build_site, render_site
-from wiki.client_index import NO_FILE_CODE, NO_LAYOUT_CODE, NOT_CHECKED_CODE, client_runs, start_client
+from wiki.client_index import NO_FILE_CODE, NO_LAYOUT_CODE, NOT_CHECKED_CODE, client_runs, start_client, table_counts
 from wiki.doc_source import read_doc
 from wiki.layout_view import layout_views
 from wiki.markdown_html import render_inline, render_markdown
@@ -310,6 +310,16 @@ def test_client_runs_tell_no_layout_no_file_and_not_checked_apart() -> None:
     checks = [ClientCheck(40, 2, True), ClientCheck(30, 2, True), ClientCheck(20, None, True), ClientCheck(10, None, False)]
 
     assert client_runs([50, 40, 30, 20, 10], checks) == [[1, NOT_CHECKED_CODE], [2, 2], [1, NO_LAYOUT_CODE], [1, NO_FILE_CODE]]
+
+
+def test_a_renamed_table_counts_as_documented_by_its_old_name_on_a_renamed_client_alone() -> None:
+    documented = frozenset({"title.dbss", "buff.bss"})
+    old_client = frozenset({"title.bss", "title.dbss", "buff.bss"})
+    renamed_client = frozenset({"seasonpass.bss", "title.bss", "buff.bss"})
+
+    assert table_counts(old_client, documented) == [[1, 2], [1, 1]]
+    assert table_counts(renamed_client, documented) == [[2, 3], [0, 0]]
+    assert table_counts(None, documented) is None
 
 
 def test_the_index_opens_on_the_newest_client_nearly_every_doc_is_checked_against() -> None:

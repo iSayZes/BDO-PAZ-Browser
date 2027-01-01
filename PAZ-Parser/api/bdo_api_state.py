@@ -12,7 +12,7 @@ import webview
 
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
-from paz.bdo_cache import MetaStamp
+from paz.bdo_cache import ArchiveFile, MetaStamp
 from paz.bdo_thumbnail_cache import ThumbnailCache
 from paz.na_copy import shown_name
 from paz.table_rename import find_table
@@ -105,8 +105,8 @@ class ApiState:
         self._table_client: int | None = None
         self._rebuilt_companions: dict[str, bytes] = {}
         self._rebuilt_lock = threading.Lock()
-        # `pad*.paz` names on disk, saved with the entry cache (`paz/bdo_cache.py`).
-        self._archive_files: tuple[str, ...] = ()
+        # The `pad*.paz` files on disk, saved with the entry cache (`paz/bdo_cache.py`).
+        self._archive_files: tuple[ArchiveFile, ...] = ()
         # Size and mtime of the meta file, saved with the entry cache too.
         self._meta_stamp: MetaStamp = MetaStamp(0, 0)
         # Version plus archive row digest (`paz/bdo_content_key.py`): the thumbnail and map key.

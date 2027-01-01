@@ -7,10 +7,12 @@ entry: on client 3458 the load takes 0.29 s instead of 0.59 s and peaks at
 289 MB instead of 614 MB. A cache of another format reads as missing, so the
 folder load parses the meta file and saves this one.
 
-The cache also records the archive files the folder held (`archive_files`).
-Adding archives to a client folder, or deleting some, keeps its meta version
-(the `stringtable/` archives added to an old client 435 folder stayed hidden),
-so a cache is only current when both match.
+The cache also records the archive files the folder held, with their sizes and
+modification times (`archive_files`). Adding archives to a client folder, or
+deleting some, keeps its meta version (the `stringtable/` archives added to an
+old client 435 folder stayed hidden). A repair by the launcher keeps their
+names and the meta file too, and only replaces the archives that were broken.
+So a cache is only current when all of it matches.
 
 A repack rewrites `pad00000.meta` with new entry offsets under the same
 version and archive names, and its entry count, so its size, can stay the
@@ -33,8 +35,8 @@ from bdo_models import PazEntry
 
 CACHE_FILE = "paz_browser.cache"
 # Raised when the saved layout changes; 1 was a pickled list of entries, 2 had
-# no archive file list, 3 had no meta stamp.
-CACHE_FORMAT = 4
+# no archive file list, 3 had no meta stamp, 4 had the archive names alone.
+CACHE_FORMAT = 5
 
 
 class MetaStamp(NamedTuple):
@@ -44,9 +46,17 @@ class MetaStamp(NamedTuple):
     mtime_ns: int
 
 
+class ArchiveFile(NamedTuple):
+    """An archive on disk: its lower-case name, and the size and modification time a repair changes."""
+
+    name: str
+    size: int
+    mtime_ns: int
+
+
 class CachedEntries(NamedTuple):
     version: int
-    archive_files: tuple[str, ...]
+    archive_files: tuple[ArchiveFile, ...]
     meta_stamp: MetaStamp
     entries: list[PazEntry]
 
@@ -56,14 +66,22 @@ def meta_stamp(meta_path: Path) -> MetaStamp:
     return MetaStamp(stat.st_size, stat.st_mtime_ns)
 
 
-def archive_files(paz_root: Path) -> tuple[str, ...]:
-    """The lower-case names of the `pad*.paz` files in `paz_root`, sorted.
+def archive_files(paz_root: Path) -> tuple[ArchiveFile, ...]:
+    """The `pad*.paz` files in `paz_root`, sorted by name.
 
-    One directory listing: 5 ms for the 11,398 archives of client 3482.
+    One directory listing, which holds the sizes and times on Windows: 9 ms for
+    the 11,398 archives of client 3569.
     """
+    files: list[ArchiveFile] = []
     with os.scandir(paz_root) as listing:
-        names = (entry.name.lower() for entry in listing)
-        return tuple(sorted(name for name in names if name.startswith("pad") and name.endswith(".paz")))
+        for entry in listing:
+            name = entry.name.lower()
+            if name.startswith("pad") and name.endswith(".paz"):
+                stat = entry.stat()
+                files.append(ArchiveFile(name, stat.st_size, stat.st_mtime_ns))
+    return tuple(sorted(files))
+
+
 # Offsets and sizes are u32 in the archive file table.
 _U32 = "I"
 if array(_U32).itemsize != 4:
@@ -104,7 +122,7 @@ def _columns(cached: CachedEntries) -> dict:
     return {
         "format": CACHE_FORMAT,
         "version": cached.version,
-        "archive_files": list(cached.archive_files),
+        "archive_files": [tuple(file) for file in cached.archive_files],
         "meta_stamp": list(cached.meta_stamp),
         "archives": archives,
         "archive": _u32_bytes(archive_index[entry.archive_name] for entry in entries),
@@ -141,7 +159,7 @@ def _entries_from_columns(data: object) -> CachedEntries | None:
     # Every step runs in C: zip, map, tuple.__new__ and repeat.
     rows = zip(map(archives.__getitem__, archive), paths, offset, compressed, uncompressed, repeat(0), repeat(0))
     entries = list(map(tuple.__new__, repeat(PazEntry), rows))
-    return CachedEntries(version, tuple(files), MetaStamp(*stamp), entries)
+    return CachedEntries(version, tuple(ArchiveFile(*file) for file in files), MetaStamp(*stamp), entries)
 
 
 def _u32_bytes(values: Iterable[int]) -> bytes:

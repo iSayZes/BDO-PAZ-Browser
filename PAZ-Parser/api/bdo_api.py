@@ -419,7 +419,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
             msg = {"key": "status.loadedFromCache", "args": {"count": f"{len(entries):,}", "version": current_version}}
         else:
             if cached and cached.version == current_version and not keep_indexes:
-                # Archives were added, deleted or repacked: the indexes were built
+                # Archives were added, deleted, repaired or repacked: the indexes were built
                 # from the old tables, and their version still matches.
                 drop_index_cache(self._cache_dir)
             entries = parse(meta_path)

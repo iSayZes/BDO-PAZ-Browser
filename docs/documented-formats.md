@@ -2,6 +2,10 @@
 
 All formats are little-endian. Unknown fields are named `unknown_*`.
 
+Client 3569 (NA/EU) and client 1378 (Asia) name every `.dbss` table `.bss`. The
+docs keep the old names, so the table in `title.dbss` is `title.bss` there:
+search for `title` to find it on any client.
+
 | File                               | Description                                                                                                    | Docs                                                                | Open Questions | In-Game Checks |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------- | -------------- |
 | `*.ai` | NPC and monster AI scripts: XML state machines of `<state>` and `<handler>` elements with transitions, conditions and actions; 4,428 of 7,070 are not well-formed XML (client 3464) | [aiscript](file-formats/other/aiscript_ai.md) | 2 | 0 |

@@ -43,6 +43,16 @@ class RenamedTablesMixin(ApiState):
             return self._rebuilt_companion(path)
         return trim_payload_padding(cached_read_entry_payload(self._paz_root / entry.archive_name, entry), entry)
 
+    def client_file_name(self, path: str) -> dict:
+        """`{path, name}` of the file a link to `path` opens, as the tree has it.
+
+        Links name a table as its handler does, `title.dbss`, and the page
+        shows the name the client gives it, `title.bss`.
+        """
+        entry = self.get_entry(path)
+        stored = _norm(path) if entry is None else _norm(entry.internal_path)
+        return {"path": stored, "name": self._shown_path(stored).rpartition("/")[2]}
+
     def has_table_file(self, path: str) -> bool:
         """Whether the client has the table or companion at `path`, or the table to build the companion from."""
         return self._companion_source(path) is not None

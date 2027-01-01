@@ -197,8 +197,10 @@ On such a client:
 |-------|----------------------------------------------------|
 | Handler lookup | Opens with the `title.dbss` handler. A handler or doc of its own for `title.bss` would win |
 | Tree, file search, content search | Listed as `title.bss`, the name the client gives it |
+| Link into the table, bottom bar | Open and name it as `title.bss`. A link keeps the old path, and `Api.client_file_name()` resolves it |
 | Lookups by path | `Api.get_entry()` finds it for `gamecommondata/binary/title.dbss` |
-| File search, `--list`, `--file`, `--records` | A pattern or name matches `title.dbss` too |
+| File search, `--list`, `--file`, `--coverage` | A pattern matches the name the client has: `title` or `title.bss`, and `title.dbss` finds nothing |
+| `--records` | Takes `title.dbss` too, so a command from a doc works on both clients |
 | A handler or lookup index asks for `titleoffset.dbss` | Gets the offset file as older clients shipped it, built from the table |
 | Edit tab | Opens the table with its offset file built the same way, and writes `title.bss` alone |
 

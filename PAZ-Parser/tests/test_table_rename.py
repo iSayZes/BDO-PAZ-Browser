@@ -9,6 +9,7 @@ import pytest
 import bdo_preview
 import table_edit.session as session_module
 from _common.layout import rebuilt_index
+from api import bdo_api_handler_updates
 from api.bdo_api import Api
 from api.bdo_file_names import path_matcher
 from bdo_preview import HexHandler, get_handler, handler_client, is_handled_file
@@ -18,6 +19,7 @@ from paz.table_rename import (
     set_tables_renamed, table_client,
 )
 from tests.layout_tables import GEAR, GEAR_OFFSET, GEARS, gear_files, layouts_of
+from updates.handler_versions import ActiveHandlerVersion
 from tests.paz_client import VERSION, build_client, client_files
 
 _BINARY = "gamecommondata/binary/"
@@ -72,7 +74,8 @@ def test_a_renamed_table_opens_with_the_handler_of_its_old_name(monkeypatch: pyt
 
     assert get_handler("Gear.bss", ".bss") is handler
     assert is_handled_file("gear.bss")
-    assert path_matcher("gear.dbss")(_GEAR_BSS)
+    assert path_matcher("gear.bss")(_GEAR_BSS)
+    assert not path_matcher("gear.dbss")(_GEAR_BSS)
     set_tables_renamed(False)
     assert get_handler("gear.bss", ".bss") is not handler
 
@@ -110,6 +113,18 @@ def test_a_renamed_client_gives_tables_and_companions_by_their_old_names(api: Ap
     assert api._companion_source(_BINARY + GEAR_OFFSET) == entry
     assert api._load_companion_sync(f"{_BINARY}otheroffset.dbss") is None
     assert [api.has_table_file(_BINARY + name) for name in (GEAR, GEAR_OFFSET, "otheroffset.dbss")] == [True, True, False]
+
+
+def test_the_page_shows_the_name_the_client_has(api: Api, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        bdo_api_handler_updates, "handler_version", lambda _name: ActiveHandlerVersion("gear.dbss", "2027.01.01")
+    )
+
+    assert api.client_file_name(_BINARY + GEAR) == {"path": _GEAR_BSS, "name": "gear.bss"}
+    assert api.client_file_name("ui/absent.xml") == {"path": "ui/absent.xml", "name": "absent.xml"}
+    assert api.get_handler_version("gear.bss") == {"key": "gear.bss", "version": "2027.01.01"}
+    set_tables_renamed(False)
+    assert api.get_handler_version("gear.dbss") == {"key": "gear.dbss", "version": "2027.01.01"}
 
 
 def test_an_edit_of_a_renamed_table_writes_the_table_alone(api: Api) -> None:

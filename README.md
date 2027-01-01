@@ -284,10 +284,10 @@ on the next start.
 
 ```bash
 # List files matching a pattern
-python browser.py --paz-folder "C:/Games/Black Desert/Paz" --list "title*.dbss"
+python browser.py --paz-folder "C:/Games/Black Desert/Paz" --list "title*.bss"
 
 # Extract files matching a pattern
-python browser.py --paz-folder "C:/Games/Black Desert/Paz" --file "title.dbss" --output ./out
+python browser.py --paz-folder "C:/Games/Black Desert/Paz" --file "title.bss" --output ./out
 
 # Glob extraction
 python browser.py --paz-folder "C:/Games/Black Desert/Paz" --file "*title*" --output ./out

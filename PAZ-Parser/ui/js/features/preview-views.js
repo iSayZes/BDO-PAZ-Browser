@@ -57,15 +57,17 @@ export const previewViewMethods = {
     if (model) this._initModelView(model);
   },
 
-  _openFile(path) {
-    return this._selectFile(path, path.slice(path.lastIndexOf("/") + 1));
+  async _openFile(path) {
+    const file = await window.pywebview.api.client_file_name(path);
+    return this._selectFile(file.path, file.name);
   },
 
   // Opens the file at `path` on its Parsed tab and pages to the first record
   // whose `field` reads `value` (Api.find_record), as Ctrl+F marks a match.
-  async _openRecord({ path, field, value }) {
+  async _openRecord({ path: linked, field, value }) {
+    const { path, name } = await window.pywebview.api.client_file_name(linked);
     if (path === this._selectedPath) this._visitRow();
-    await this._selectFile(path, path.slice(path.lastIndexOf("/") + 1), "parsed");
+    await this._selectFile(path, name, "parsed");
     if (this._selectedPath !== path || this._parsedHtml === null) return;
     if (this._activeTab !== "parsed") this.switchTab("parsed", { isSaved: false });
     const result = await window.pywebview.api.find_record(path, field, value);

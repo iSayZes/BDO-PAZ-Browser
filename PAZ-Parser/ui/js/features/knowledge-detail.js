@@ -224,9 +224,9 @@ export const knowledgeDetailMethods = {
 
   // Opens mentalcard.dbss in the Files view on the card's row.
   async _openKnowledgeInFiles(cardId) {
-    const path = "gamecommondata/binary/mentalcard.dbss";
+    const { path, name } = await window.pywebview.api.client_file_name("gamecommondata/binary/mentalcard.dbss");
     this.switchView("files");
-    await this._selectFile(path, "mentalcard.dbss", "parsed");
+    await this._selectFile(path, name, "parsed");
     // Another file was picked while the table loaded.
     if (this._selectedPath !== path) return;
     if (this._activeTab !== "parsed") this.switchTab("parsed", { isSaved: false });

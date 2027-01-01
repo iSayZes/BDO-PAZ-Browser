@@ -641,13 +641,6 @@ def _name_key(name: str) -> str:
     return GRID_CELL_KEY if name[:1].isdigit() and _GRID_CELL_NAME.match(name) else name
 
 
-def table_path(path: str) -> str:
-    """The lower-case `path` under the file name its handler is registered by: a table's NA copy
-    without its prefix, a renamed table as `x.dbss`. Any other path comes back as it is.
-    """
-    return known_name(path, lambda known: known.rpartition("/")[2] in _REGISTRY)
-
-
 def get_handler(name: str, ext: str) -> PreviewHandler:
     """Return best handler for a file: filename match → extension → HexHandler."""
     return (

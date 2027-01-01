@@ -85,7 +85,7 @@ Compiled client scripts (`.luac`) get a table with one row per function and one 
 
 ## Changing the PAZ Archives
 
-Never play on the live servers with an edited PAZ folder. It can get the account banned. The app shows this once before the first edit, and it asks again before every write to a client as new as the live one.
+Never play on the live servers with an edited PAZ folder. It can get the account banned. The app shows this once before the first edit, and it asks again before the first write to a PAZ folder whose client the live servers may accept: its game exe was built in the last 90 days, or its version is as new as the live one. A client with a local login server in `service.ini` (`127.0.0.1`) is never asked about. After a yes, that folder is not asked about again.
 
 **Unpack / Repack** in the bottom bar unpacks the checked files and folders into a folder of your choice. Edit them with any tool, then **Check the folder** lists what changed and **Repack** writes it into the client. Files that are gone from the folder are only deleted from the client when you tick that box. A file is never unpacked over one that is already in the folder.
 

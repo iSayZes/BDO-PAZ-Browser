@@ -574,7 +574,7 @@
     "warningBackup": "The originals of every changed archive are kept in _paz_mod next to it. Modified Files puts them back.",
     "warningAccept": "I understand",
     "liveTitle": "This Is a Live Client",
-    "liveText": "The PAZ folder is client {version}, which the live servers may still accept. Write to it anyway?",
+    "liveText": "The PAZ folder is client {version}, which the live servers may still accept. Write to it anyway? The app asks this once per PAZ folder.",
     "liveWrite": "Write anyway",
     "writeFailed": "Nothing Was Written",
     "moreChanges": "and {count} more",

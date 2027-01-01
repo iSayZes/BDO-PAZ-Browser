@@ -574,7 +574,7 @@
     "warningBackup": "Les originaux de chaque archive modifiée sont gardés dans _paz_mod, à côté. « Fichiers modifiés » les remet en place.",
     "warningAccept": "J'ai compris",
     "liveTitle": "C'est un client officiel actuel",
-    "liveText": "Le dossier PAZ est le client {version}, que les serveurs officiels peuvent encore accepter. Y écrire quand même ?",
+    "liveText": "Le dossier PAZ est le client {version}, que les serveurs officiels peuvent encore accepter. Y écrire quand même ? L'application ne le demande qu'une fois par dossier PAZ.",
     "liveWrite": "Écrire quand même",
     "writeFailed": "Rien n'a été écrit",
     "moreChanges": "et {count} de plus",

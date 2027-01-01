@@ -423,7 +423,9 @@ the reports of two clients can be diffed.
 `--repack` writes the files that changed since `--unpack`, and new files in the
 subfolders. `--delete-missing` also deletes the files that are gone from the
 folder. `--dry-run` builds and checks the archives without changing the client.
-A client as new as the live one is refused without `--allow-live`. `--restore`
+A client the live servers may accept is refused without `--allow-live`. That is one whose
+game exe was built in the last 90 days, or whose version is as new as the newest client the handlers know. A login
+server on `127.0.0.1` or a local network in `service.ini` is a private server and never refused. `--restore`
 takes a pattern, or `all` for the whole PAZ folder.
 
 The CLI always shows game text tags, whatever the GUI setting: `--render`
@@ -556,6 +558,7 @@ PAZ-Parser/
 │   ├── bdo_records_cache.py# Parsed table cache (SQLite, in the cache folder)
 │   ├── bdo_paz_extract.py  # File extraction logic
 │   ├── na_copy.py          # NA copies (#na#x.bss): plain name, lookup fallback
+│   ├── service_ini.py      # service.ini next to the PAZ folder: region and login server
 │   ├── table_rename.py     # Client 3569's renamed tables (x.dbss as x.bss): names, lookup fallback
 │   └── bdo_paz_reader.py   # PAZ archive parser
 │

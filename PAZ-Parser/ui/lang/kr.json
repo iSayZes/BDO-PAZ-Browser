@@ -574,7 +574,7 @@
     "warningBackup": "변경된 아카이브의 원본은 옆의 _paz_mod 폴더에 보관됩니다. \"수정된 파일\"에서 되돌릴 수 있습니다.",
     "warningAccept": "이해했습니다",
     "liveTitle": "라이브 클라이언트입니다",
-    "liveText": "이 PAZ 폴더는 클라이언트 {version}이며 라이브 서버가 아직 허용할 수 있습니다. 그래도 쓸까요?",
+    "liveText": "이 PAZ 폴더는 클라이언트 {version}이며 라이브 서버가 아직 허용할 수 있습니다. 그래도 쓸까요? 이 질문은 PAZ 폴더마다 한 번만 표시됩니다.",
     "liveWrite": "그래도 쓰기",
     "writeFailed": "쓰지 못했습니다",
     "moreChanges": "외 {count}개",

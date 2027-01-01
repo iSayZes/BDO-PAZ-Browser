@@ -574,7 +574,7 @@
     "warningBackup": "Die Originale jedes geänderten Archivs bleiben im Ordner _paz_mod daneben. „Geänderte Dateien“ stellt sie wieder her.",
     "warningAccept": "Verstanden",
     "liveTitle": "Das ist ein Live-Client",
-    "liveText": "Der PAZ-Ordner ist Client {version}, den die Live-Server noch annehmen können. Trotzdem hineinschreiben?",
+    "liveText": "Der PAZ-Ordner ist Client {version}, den die Live-Server noch annehmen können. Trotzdem hineinschreiben? Die App fragt das einmal pro PAZ-Ordner.",
     "liveWrite": "Trotzdem schreiben",
     "writeFailed": "Es wurde nichts geschrieben",
     "moreChanges": "und {count} weitere",

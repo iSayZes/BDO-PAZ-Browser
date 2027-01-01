@@ -15,7 +15,7 @@ from bdo_models import PazEntry
 from paz.bdo_payload_cache import cached_read_entry_payload
 from paz.bdo_paz_extract import find_single_meta_file, reparse_archives, trim_payload_padding
 from paz.writer import ApplyReport, Changes, WriterError, apply_changes, edited_files, read_backup, recover_client, restore_all
-from paz.writer.live_guard import is_live_client, newest_client
+from paz.writer.live_guard import newest_client
 from paz.writer.mod_folder import ModFolder, list_backups
 from paz.writer.loc_file import LocKey
 from paz.writer.originals import OriginalFiles
@@ -27,7 +27,9 @@ from updates.handler_packs import active_pack
 
 from .bdo_api_helpers import _DISK_VIRTUAL_PREFIX, _norm
 from .bdo_api_state import ApiState
-from .bdo_config import EDIT_ACCEPTED_KEY, edit_accepted_setting, load_config, save_config
+from .bdo_config import (
+    EDIT_ACCEPTED_KEY, accept_live_folder, edit_accepted_setting, is_live_folder_accepted, load_config, save_config,
+)
 
 
 class WriterMixin(ApiState):
@@ -123,7 +125,7 @@ class WriterMixin(ApiState):
     def restore_all_files(self, keep_backup: bool = True, allow_live: bool = False) -> dict:
         return self._write(
             lambda paz: restore_all(
-                paz, newest_client=self._newest_client(), allow_live=allow_live is True, keep_backup=keep_backup is not False
+                paz, newest_client=self._newest_client(), allow_live=self._may_write_live(paz, allow_live), keep_backup=keep_backup is not False
             )
         )
 
@@ -137,17 +139,22 @@ class WriterMixin(ApiState):
     def _newest_client(self) -> int | None:
         return newest_client(active_pack().folder)
 
-    def _is_live(self) -> bool:
-        return self._meta_version is not None and is_live_client(self._meta_version, self._newest_client())
+    @staticmethod
+    def _may_write_live(paz: Path, allow_live: bool) -> bool:
+        """Whether the user said yes for this folder: now, which is saved, or before."""
+        if allow_live is True:
+            accept_live_folder(paz)
+            return True
+        return is_live_folder_accepted(load_config(), paz)
 
     def _apply(self, paz: Path, changes: Changes, allow_live: bool) -> ApplyReport:
-        return apply_changes(paz, changes, newest_client=self._newest_client(), allow_live=allow_live is True)
+        return apply_changes(paz, changes, newest_client=self._newest_client(), allow_live=self._may_write_live(paz, allow_live))
 
     def _write(self, write: Callable[[Path], ApplyReport]) -> dict:
         """Run `write` on the loaded folder and read what it changed.
 
         Answers {"ok", counts}, {"error"}, or {"needs_live": version} when the
-        client is a live one and the page has to ask first. `seconds` is the
+        client is a live one and the page has to ask first, once per folder. `seconds` is the
         write alone, without the reload after it.
         """
         if self._paz_root is None:

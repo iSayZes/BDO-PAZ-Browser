@@ -574,7 +574,7 @@
     "warningBackup": "Los originales de cada archivo PAZ cambiado se guardan en _paz_mod, al lado. \"Archivos modificados\" los restaura.",
     "warningAccept": "Entendido",
     "liveTitle": "Este es un cliente en vivo",
-    "liveText": "La carpeta PAZ es el cliente {version}, que los servidores oficiales aún pueden aceptar. ¿Escribir de todos modos?",
+    "liveText": "La carpeta PAZ es el cliente {version}, que los servidores oficiales aún pueden aceptar. ¿Escribir de todos modos? La aplicación lo pregunta una vez por carpeta PAZ.",
     "liveWrite": "Escribir de todos modos",
     "writeFailed": "No se escribió nada",
     "moreChanges": "y {count} más",

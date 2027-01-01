@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from cli.client_region import SERVICE_FILE, client_region, service_type
+from cli.client_region import client_region
+from paz.service_ini import SERVICE_FILE, parse_service_ini, service_type
 
 
 @pytest.mark.parametrize(
@@ -19,7 +20,7 @@ from cli.client_region import SERVICE_FILE, client_region, service_type
     ],
 )
 def test_the_region_is_the_type_of_the_service_section(text: str, region: str | None) -> None:
-    assert service_type(text) == region
+    assert service_type(parse_service_ini(text)) == region
 
 
 def test_the_file_is_read_next_to_the_paz_folder(tmp_path: Path) -> None:

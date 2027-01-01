@@ -14,7 +14,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes   | Records                                                                         | Row bytes              |
 | ------ | -------------- | ----------------- | ------- | ------------------------------------------------------------------------------- | ---------------------- |
-| 7      | 3561 and later | `exploration.bss` | 186,020 | 3,240 Need Item, 1,080 Node Head, 6,480 List, 1,080 Node Record, 118 Footer Row | 4 to 200, 6 on average |
+| 7      | 3561 and later | `exploration.bss` | 186,020 | 1,080 Node Record, 1,080 Node Head, 6,480 List, 118 Footer Row, 3,240 Need Item | 4 to 200, 6 on average |
 | 6      | 2726 to 3537   | `exploration.bss` | 181,700 | 3,240 Need Item, 1,080 Node Head, 6,480 List, 1,080 Node Record, 118 Footer Row | 4 to 200, 6 on average |
 | 5      | 2583 to 2717   | `exploration.bss` | 153,793 | 2,799 Need Item, 933 Node Head, 5,598 List, 933 Node Record, 101 Footer Row     | 4 to 200, 6 on average |
 | 4      | 2553 to 2575   | `exploration.bss` | 148,262 | 2,664 Need Item, 888 Node Head, 5,328 List, 888 Node Record, 99 Footer Row      | 4 to 196, 6 on average |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 7             | `ea6437391974`  |
 | 3561   | Layout 7             | `ea6437391974`  |
 | 3537   | Layout 6             | `ea6437391974`  |
 | 3483   | Layout 6             | `ea6437391974`  |

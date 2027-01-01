@@ -12,6 +12,7 @@ from _common.loc import is_loc_loaded
 from _dbss.characterspawntype.role_labels import role_label, role_label_overrides, role_tooltip, spawn_type_name
 from _common.pa_text import pa_key, pa_list_cell, pa_list_fields
 from _common.lease import lease_text_tagged
+from _common.region_spawns import spawn_cells, spawn_fields
 from .leases import character_leases
 from .parser import parse_npcsimply_records
 
@@ -47,6 +48,8 @@ class NpcSimplyBssHandler(PreviewHandler):
             Column(cols["name"], sort_key="name"),
             Column(cols["kind"], sort_key="kind_label"),
             Column(cols["role"], sort_key="role"),
+            Column(cols["spawnRegions"], sort_key="spawn_regions"),
+            Column(cols["spawnCount"], "num", sort_key="spawn_count"),
             Column(cols["dialogIndex"], "num", sort_key="dialog_index"),
             Column(cols["knowledgeId"], "num", sort_key="knowledge_id"),
             Column(cols["leases"], sort_key="lease_count"),
@@ -68,6 +71,7 @@ class NpcSimplyBssHandler(PreviewHandler):
             {
                 **record,
                 **_lease_fields(record, has_loc),
+                **spawn_fields(record["character_id"]),
                 # User language first; the inline Korean stands in without LOC.
                 "name": character_loc_name(record["character_id"]) or record["name_kr"],
                 "role": character_loc_title(record["character_id"]) or record["role_kr"],
@@ -93,6 +97,7 @@ class NpcSimplyBssHandler(PreviewHandler):
                 e(record["name"] or _EMPTY),
                 _kind_cell(record),
                 e(record["role"] or _EMPTY),
+                *spawn_cells(record),
                 e(record["dialog_index"]),
                 e(_EMPTY if record["knowledge_id"] is None else record["knowledge_id"]),
                 pa_list_cell(record[pa_key("leases")], _LIST_PREVIEW_ITEMS),

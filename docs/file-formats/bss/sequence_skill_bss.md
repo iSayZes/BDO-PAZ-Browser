@@ -20,8 +20,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes | Records                | Row bytes               |
 | ------ | -------------- | -------------------- | ----- | ---------------------- | ----------------------- |
-| 1      | 1914 and later | `cutscene_skill.bss` | 4,955 | 93 Class Skills, 3 Row | 33 to 77, 53 on average |
-| 1      | 2192 and later | `sequence_skill.bss` | 3,420 | 64 Class Skills, 2 Row | 33 to 77, 53 on average |
+| 1      | 1914 and later | `cutscene_skill.bss` | 4,955 | 3 Row, 93 Class Skills | 33 to 77, 53 on average |
+| 1      | 2192 and later | `sequence_skill.bss` | 3,420 | 2 Row, 64 Class Skills | 33 to 77, 53 on average |
 
 | Layout | File                 | Known            | Unknown    |
 | ------ | -------------------- | ---------------- | ---------- |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `659f71c751d9`  |
 | 3561   | Layout 1 | `659f71c751d9`  |
 | 3537   | Layout 1 | `659f71c751d9`  |
 | 3483   | Layout 1 | `659f71c751d9`  |

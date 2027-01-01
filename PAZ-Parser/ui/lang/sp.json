@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Filtrar archivos…",
-    "searchInFiles": "Buscar en todos los archivos",
-    "searchInFilesTitle": "Buscar en el contenido de los archivos"
+    "searchInFiles": "Buscar en todas las tablas",
+    "searchInFilesTitle": "Buscar en el contenido de todas las tablas .bss y .dbss"
   },
   "contentSearch": {
     "modeString": "Texto",
@@ -153,7 +153,6 @@
     "pattern": "Patrón…",
     "search": "Buscar",
     "cancel": "Cancelar",
-    "in": "En:",
     "noMatches": "No se encontraron coincidencias.",
     "matchOne": "1 coincidencia",
     "matchMany": "{count} coincidencias"
@@ -172,6 +171,8 @@
   },
   "preview": {
     "title": "Vista previa",
+    "back": "Atrás (Alt+Izquierda)",
+    "forward": "Adelante (Alt+Derecha)",
     "tabHex": "Hex",
     "tabParsed": "Analizado",
     "selectFile": "Seleccione un archivo para previsualizar.",
@@ -369,6 +370,12 @@
     "sectionLog": "Archivo de registro",
     "logHint": "Los errores se escriben en este archivo. Adjúntalo a un informe de error en GitHub.",
     "showLogFile": "Mostrar en la carpeta",
+    "reportHint": "¿Te han pedido un informe de cobertura? Esto comprueba cada tabla del juego y guarda un archivo de texto para enviarlo. Tarda alrededor de un minuto.",
+    "createReport": "Crear informe",
+    "cancelReport": "Cancelar informe",
+    "reportProgress": "{done} de {total} tablas comprobadas",
+    "reportCancelled": "Cancelado, no se ha guardado nada",
+    "reportSaved": "Guardado: {path}",
     "locMissing": "Falta el LOC",
     "rowHeightDown": "Filas más pequeñas",
     "rowHeightUp": "Filas más altas",
@@ -412,6 +419,7 @@
     "extractDone": "Listo, {extracted} extraídos, {skipped} omitidos, {failed} fallidos.",
     "searching": "Buscando… {done}/{total} archivos escaneados, {matches} coincidencia(s) hasta ahora",
     "searchDone": "Búsqueda completada, {matches} archivo(s) coincidieron de {total} escaneados",
+    "searchDoneUnread": "Búsqueda completada, {matches} archivo(s) coincidieron de {total} escaneados. {unread} no se pudieron leer, consulte app.log",
     "pluginsReloaded": "Plugins recargados.",
     "reloadSourceOnly": "Recargar handlers solo es posible al ejecutar desde el código fuente.",
     "updateDownloading": "Descargando v{version}: {mb} MB",
@@ -474,7 +482,7 @@
     "fileNotCached": "Los datos del archivo no están en caché, vuelve a cargar el archivo",
     "parsedNotCached": "No hay datos analizados en caché, vuelve a cargar el archivo",
     "invalidSearchPattern": "Patrón de búsqueda no válido",
-    "noFilesMatchExtensions": "Ningún archivo coincide con las extensiones elegidas",
+    "noTablesToSearch": "Esta carpeta no tiene tablas en las que buscar",
     "unknownCache": "Caché desconocida: {id}",
     "notKnowledgeProgress": "El archivo no contiene una lista de ID de conocimiento",
     "knowledgeNotSaved": "No se pudieron guardar los conocimientos aprendidos",
@@ -565,7 +573,7 @@
     "warningBackup": "Los originales de cada archivo PAZ cambiado se guardan en _paz_mod, al lado. \"Archivos modificados\" los restaura.",
     "warningAccept": "Entendido",
     "liveTitle": "Este es un cliente en vivo",
-    "liveText": "La carpeta PAZ es el cliente {version}, que los servidores oficiales aún pueden aceptar. ¿Escribir de todos modos?",
+    "liveText": "La carpeta PAZ es el cliente {version}, que los servidores oficiales aún pueden aceptar. ¿Escribir de todos modos? La aplicación lo pregunta una vez por carpeta PAZ.",
     "liveWrite": "Escribir de todos modos",
     "writeFailed": "No se escribió nada",
     "moreChanges": "y {count} más",

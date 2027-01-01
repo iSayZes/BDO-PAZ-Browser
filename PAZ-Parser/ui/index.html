@@ -40,7 +40,7 @@
             <input id="search" type="text" placeholder="Filter files…" autocomplete="off" oninput="app.scheduleSearch(this.value)" data-i18n-placeholder="sidebar.filterFiles" data-i18n-aria-label="sidebar.filterFiles" aria-label="Filter files…" disabled />
           </label>
           <div class="csb">
-            <button id="btn-content-search" class="csb-toggle" aria-expanded="false" aria-controls="content-search-bar" data-i18n-title="sidebar.searchInFilesTitle" title="Search in file contents" onclick="app.toggleContentSearch()" disabled><span data-i18n="sidebar.searchInFiles">Search in all files</span><svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
+            <button id="btn-content-search" class="csb-toggle" aria-expanded="false" aria-controls="content-search-bar" data-i18n-title="sidebar.searchInFilesTitle" title="Search the contents of all .bss and .dbss tables" onclick="app.toggleContentSearch()" disabled><span data-i18n="sidebar.searchInFiles">Search in all tables</span><svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
             <div id="content-search-bar" hidden>
               <div class="segmented csb-modes" role="group">
                 <button id="csb-mode-string" class="csb-mode-btn active" onclick="app._setCsbMode('string')" data-i18n="contentSearch.modeString">String</button>
@@ -50,13 +50,6 @@
                 <input id="csb-input" type="text" placeholder="Pattern…" autocomplete="off" spellcheck="false" data-i18n-placeholder="contentSearch.pattern" data-i18n-aria-label="contentSearch.pattern" aria-label="Pattern…" />
                 <button id="csb-go" class="btn-primary with-icon" onclick="app._runGlobalSearch()"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span data-i18n="contentSearch.search">Search</span></button>
                 <button id="csb-cancel" class="with-icon" hidden onclick="app.cancelGlobalSearch()"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg><span data-i18n="contentSearch.cancel">Cancel</span></button>
-              </div>
-              <div class="csb-ext-row">
-                <span class="csb-ext-label" data-i18n="contentSearch.in">In:</span>
-                <div class="csb-ext-chips">
-                  <span class="csb-ext-chip active" data-ext=".bss" onclick="app._toggleCsbExt('.bss')">.bss</span>
-                  <span class="csb-ext-chip active" data-ext=".dbss" onclick="app._toggleCsbExt('.dbss')">.dbss</span>
-                </div>
               </div>
             </div>
           </div>
@@ -84,7 +77,11 @@
 
         <section id="preview-panel" data-i18n-aria-label="preview.title" aria-label="Preview">
           <div class="preview-header">
-            <div class="panel-title with-icon" id="preview-title" data-i18n="preview.title">Preview</div>
+            <div class="preview-heading">
+              <button id="btn-back" class="icon-button" onclick="app.goBack()" data-i18n-title="preview.back" title="Back (Alt+Left)" data-i18n-aria-label="preview.back" aria-label="Back (Alt+Left)" disabled><svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+              <button id="btn-forward" class="icon-button" onclick="app.goForward()" data-i18n-title="preview.forward" title="Forward (Alt+Right)" data-i18n-aria-label="preview.forward" aria-label="Forward (Alt+Right)" disabled><svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+              <div class="panel-title with-icon" id="preview-title" data-i18n="preview.title">Preview</div>
+            </div>
             <div class="preview-header-tools">
             <div id="columns-wrap" class="columns-wrap" hidden>
               <button id="btn-columns" class="with-icon" aria-haspopup="dialog" aria-expanded="false" aria-controls="columns-menu" onclick="app.toggleColumnsMenu()"><svg class="icon" aria-hidden="true"><use href="#icon-parsed"></use></svg><span data-i18n="columns.button">Columns</span></button>
@@ -279,6 +276,11 @@
                   <button onclick="app.showLogFile()" data-i18n="settings.showLogFile">Show in folder</button>
                 </div>
                 <span id="settings-log-error" class="settings-unit" role="status" hidden></span>
+                <span class="settings-label" data-i18n="settings.reportHint">Asked for a coverage report? This checks every game table and saves a text file to send along. It takes about a minute.</span>
+                <div class="settings-report-row">
+                  <button id="settings-report" onclick="app.toggleCoverageReport()" data-i18n="settings.createReport">Create report</button>
+                  <span id="settings-report-result" class="settings-unit" role="status"></span>
+                </div>
               </section>
 
               <!-- Shown when the Data Folder holds caches of other PAZ folders. -->

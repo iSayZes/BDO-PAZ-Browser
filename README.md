@@ -81,9 +81,9 @@ pip install pillow        # optional
 `PAZ-Parser/native/` is the BDO decompressor, the ICE rounds and the layout
 walk of `check_docs.py` in Rust, built into the `_bdo_native` module with
 [PyO3](https://pyo3.rs/) and [maturin](https://www.maturin.rs/).
-`paz/bdo_decompress.py`, `paz/bdo_ice.py` and `format_docs/native_walk.py` use
-it when it is installed (`paz/native_backend.py`) and their Python and numpy
-versions otherwise, so a checkout without Rust still runs. On client 3464 (CPU 2, Python 3.14):
+`paz/bdo_decompress.py`, `paz/bdo_ice.py`, `format_docs/native_walk.py` and
+`handlers/_common/layout/row_places.py` use it when it is installed
+(`paz/native_backend.py`) and their Python and numpy versions otherwise, so a checkout without Rust still runs. On client 3464 (CPU 2, Python 3.14):
 
 | Stage | Python and numpy | `_bdo_native` |
 |---|---|---|
@@ -95,7 +95,9 @@ versions otherwise, so a checkout without Rust still runs. On client 3464 (CPU 2
 
 On client 3537 the walk finds the layout of the action charts
 (`actionchart_paac.md`) in 0.33 s instead of 38.9 s, and that of
-`itemenchant.dbss` in 0.13 s instead of 12.5 s.
+`itemenchant.dbss` in 0.13 s instead of 12.5 s. Client 3569 ships no offset
+files, and the browser builds the one of `itemenchant.dbss` in 0.2 s instead of
+15 s.
 
 It needs a Rust toolchain ([rustup](https://rustup.rs/), MSVC on Windows):
 
@@ -238,6 +240,11 @@ another one is picked. **Show in folder** under Log file on General opens its fo
 `%USERPROFILE%`, so it does not hold the Windows user name of that path. The
 CLI writes its warnings to stderr instead.
 
+**Create report** below it checks every `.bss` and `.dbss` table of the loaded client, as
+`--coverage "*bss"` does, and saves `coverage-report.txt` next to `app.log` with the versions of the app,
+the handlers and the client. Its folder opens when it is done. The button turns into **Cancel report** while it runs,
+and the report goes on when the Settings close. It masks the home folder as the log does.
+
 The **Parsed Table Cache** setting is Off, Cache tables when opened (default)
 or Cache all tables in the background. The background mode parses every
 table A to Z while the app is idle, and the status bar shows the table it is
@@ -277,10 +284,10 @@ on the next start.
 
 ```bash
 # List files matching a pattern
-python browser.py --paz-folder "C:/Games/Black Desert/Paz" --list "title*.dbss"
+python browser.py --paz-folder "C:/Games/Black Desert/Paz" --list "title*.bss"
 
 # Extract files matching a pattern
-python browser.py --paz-folder "C:/Games/Black Desert/Paz" --file "title.dbss" --output ./out
+python browser.py --paz-folder "C:/Games/Black Desert/Paz" --file "title.bss" --output ./out
 
 # Glob extraction
 python browser.py --paz-folder "C:/Games/Black Desert/Paz" --file "*title*" --output ./out
@@ -317,7 +324,7 @@ python browser.py --index knowledge_characters --limit 20
 python browser.py --index buff_icon --id 48724
 
 # Parse every file that has a parsed view (or only the ones matching a pattern)
-# and list the ones that fail; --json / --csv hold every file's result
+# and list the ones that fail and the tables without a handler. --json / --csv hold every file's result
 python browser.py --paz-folder "D:/Old Client/Paz" --coverage
 python browser.py --coverage "quest*" --json > quest_coverage.json
 
@@ -357,28 +364,68 @@ file name, or a pattern that matches one file. Options:
 | `--limit N` | At most N rows, after filtering |
 | `--no-loc` | Skip loading LOC (faster; text columns fall back to inline text) |
 
+A file its handler cannot read, such as a table of a client that fits no layout,
+ends `--records` and `--render` with one line on stderr and exit code 1.
+
 Several `--where` options must all match. `--index` takes `--json`, `--csv`
 and `--limit` too, and prints JSON as a bare list.
 
 `--coverage [pattern]` runs every handler that builds records over every file
-it reads in the loaded client, the way `--records` would, without LOC or
-lookup indexes. A file passes when its records build. It fails when reading
-or parsing raises, or when the handler returns its "could not be parsed"
-record (the error page the GUI shows); an error ends only that file. The
-text output lists the failing files with their handler key and error, and
-the pass count goes to stderr. So does the progress: a line every 250 files,
-and after 10 seconds without one, a line with the file being read and its
-size. `--json` writes an object with
-`client_version`, `region`, `files`, `passed`, `failed` and `results` (every
-file: `file`, `handler`, `ok`, `records`, `error`, `seconds`); `--csv` writes
-the same rows. `region` is `TYPE` in the `service.ini` next to the PAZ folder
-(`NA`, `RU`), `null` without that file. Run on an older client, the failures are the tables whose layout
-changed, and the reports of two clients can be diffed.
+it reads in the loaded client, the way `--records` would, without LOC. A file
+passes when its records build. It fails when reading or parsing raises, when
+the handler returns its "could not be parsed" record (the error page the GUI
+shows), or when the handler says it read only part of the file (`gameoption.bss`
+shows its first fields when no layout fits the rest). An error ends only that
+file.
+
+Two kinds of problem cause no parse failure, so the report lists them apart:
+
+- `.bss` and `.dbss` tables without a handler, which open as raw hex. When a
+  handler reads the same name under the other extension, the report names it:
+  a patch likely renamed the table. The tables client 3569 renamed have their
+  handlers and are not listed. Other file types without a handler
+  (textures, models, sounds) are not listed.
+- Lookup indexes without entries. An index counts as broken when the client has
+  its source table, but under a name the app does not know, without an offset
+  table it cannot build, or in a form that does not parse. An index whose table the client does
+  not ship, or whose table holds nothing for it, is listed as "no error found".
+
+With a pattern, both lists keep only the tables that match it and the indexes
+built from them. The indexes come from the same cache as in the app. On client
+3561, building them took 7 s before the 37 s the tables took to parse, and
+reading them from the cache took 0.1 s.
+
+The text output lists only the findings, and at most 500 tables without a
+handler. The last line, on stderr, starts with `OK` or `NOT OK` and holds the
+totals. The progress goes to stderr too: a line every 250 files, and after 10
+seconds without one, a line with the file being read and its size. The exit code
+is 0 for both results.
+
+`--json` writes an object with these fields:
+
+| Field | Content |
+| ----- | ------- |
+| `client_version`, `region` | The `.meta` version, and `TYPE` in the `service.ini` next to the PAZ folder (`NA`, `RU`), `null` without that file |
+| `files`, `passed`, `failed` | Counts of the files with a parsed view. Tables without a handler are not in them |
+| `no_handler`, `renamed` | Count of `unhandled`, and how many of those have a `handler_exists_for` |
+| `broken_indexes` | How many of `empty_indexes` have `is_fault` set |
+| `unhandled` | Every table without a handler: `file` and `handler_exists_for` (the name under the other extension when a handler reads it, else `null`) |
+| `empty_indexes` | Every index without entries: `kind`, `is_fault`, `cause` (`renamed_table`, `unreadable_table`, `missing_offset_table`, `missing_table`, `no_entries`) and the source `tables` behind it |
+| `results` | Every file with a parsed view: `file`, `handler`, `ok`, `records`, `error`, `seconds` |
+
+`--csv` writes the rows of `results`, then one row per table without a handler
+with `ok` false. Its two extra columns are `status` (`passed`, `failed`,
+`no_handler`) and `handler_exists_for`. It leaves the indexes out.
+
+Run on an older client, the failures are the tables whose layout changed, and
+the reports of two clients can be diffed.
 
 `--repack` writes the files that changed since `--unpack`, and new files in the
 subfolders. `--delete-missing` also deletes the files that are gone from the
 folder. `--dry-run` builds and checks the archives without changing the client.
-A client as new as the live one is refused without `--allow-live`. `--restore`
+A client the live servers may accept is refused without `--allow-live`. That is one whose
+game exe was built in the last 90 days, or whose version is as new as the newest client the handlers know. A login
+server on `127.0.0.1` or a local network in `service.ini` is a private server and never refused. `--restore`
 takes a pattern, or `all` for the whole PAZ folder.
 
 The CLI always shows game text tags, whatever the GUI setting: `--render`
@@ -429,7 +476,11 @@ PAZ-Parser/
 │   ├── index.py            # --index
 │   ├── coverage.py         # --coverage
 │   ├── mods.py             # --unpack, --repack, --restore
+│   ├── coverage_run.py     # parses its files, for the command and the Settings button
 │   ├── coverage_progress.py # progress lines of --coverage
+│   ├── coverage_targets.py # the files it parses, the tables without a handler
+│   ├── coverage_indexes.py # the empty lookup indexes and their cause
+│   ├── coverage_report.py  # its JSON, CSV, text and last line
 │   ├── client_region.py    # region of an install, from service.ini
 │   └── update.py           # --check-app-update, --update-app, --update-handlers
 │
@@ -476,10 +527,12 @@ PAZ-Parser/
 │   ├── bdo_recent_tables.py# Which handlers keep their parsed tables in memory
 │   ├── bdo_api_search.py   # File content search, single-file and cross-file (SearchMixin)
 │   ├── bdo_api_file_search.py# File name search, sorted and paged for the tree (FileSearchMixin)
+│   ├── bdo_file_names.py   # Search patterns against file paths, and the sorted path list the search reads
 │   ├── bdo_api_updates.py  # The update banner check and one-click install (UpdateMixin)
 │   ├── bdo_api_handler_updates.py# Handler pack update on start, Check now, restart, versions
 │   ├── bdo_api_world_map.py# Map view state, build prompt, background builds, pin icons (WorldMapMixin)
 │   ├── bdo_api_log.py      # Page errors into the log, Show in folder (LogMixin)
+│   ├── bdo_api_coverage.py # Create report: --coverage of the tables as a file (CoverageMixin)
 │   ├── bdo_api_map_pins.py # Map pins for the page and the popup's Remove (MapPinsMixin)
 │   ├── bdo_api_knowledge.py# Knowledge view: tree, learned cards, card details, bdocodex links (KnowledgeMixin)
 │   ├── bdo_api_writer.py   # Writes to the client, Modified Files, restores (WriterMixin)
@@ -505,6 +558,8 @@ PAZ-Parser/
 │   ├── bdo_records_cache.py# Parsed table cache (SQLite, in the cache folder)
 │   ├── bdo_paz_extract.py  # File extraction logic
 │   ├── na_copy.py          # NA copies (#na#x.bss): plain name, lookup fallback
+│   ├── service_ini.py      # service.ini next to the PAZ folder: region and login server
+│   ├── table_rename.py     # Client 3569's renamed tables (x.dbss as x.bss): names, lookup fallback
 │   └── bdo_paz_reader.py   # PAZ archive parser
 │
 ├── native/                 # _bdo_native, the decoders in Rust (see Native Decoders)

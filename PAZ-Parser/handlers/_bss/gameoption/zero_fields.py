@@ -1,4 +1,4 @@
-"""The named `gameoption.bss` fields that hold only 0 on every test client from 1474 to 3561.
+"""The named `gameoption.bss` fields that hold only 0 on every test client from 1474 to 3569.
 
 The handler hides them until a client fills one. A string-table index of 0
 points at the string `"0"`, which is no condition.

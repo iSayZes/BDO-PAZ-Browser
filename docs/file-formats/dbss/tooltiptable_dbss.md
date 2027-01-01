@@ -20,14 +20,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records                          | Row bytes |
 | ------ | -------------- | ------------------------- | ------- | -------------------------------- | --------- |
-| 2      | 1324 and later | `tooltiptable.dbss`       | 894,724 | 4,659 Row, 3 Section             | 21        |
+| 2      | 1324 and later | `tooltiptable.dbss`       | 894,874 | 3 Section, 4,660 Row             | 21        |
 | 2      | 1324 and later | `tooltiptableoffset.dbss` | 55,936  | 4,659 Index Row, 3 Index Section | 12        |
 | 1      | 1230 to 1321   | `tooltiptable.dbss`       | 405,047 | 2,554 Row, 3 Section             | 17        |
 | 1      | 1230 to 1321   | `tooltiptableoffset.dbss` | 30,676  | 2,554 Index Row, 3 Index Section | 12        |
 
 | Layout | File                      | Known              | Unknown    |
 | ------ | ------------------------- | ------------------ | ---------- |
-| 2      | `tooltiptable.dbss`       | 894,724 B (100.0%) | 0 B (0.0%) |
+| 2      | `tooltiptable.dbss`       | 894,874 B (100.0%) | 0 B (0.0%) |
 | 2      | `tooltiptableoffset.dbss` | 55,936 B (100.0%)  | 0 B (0.0%) |
 | 1      | `tooltiptable.dbss`       | 405,047 B (100.0%) | 0 B (0.0%) |
 | 1      | `tooltiptableoffset.dbss` | 30,676 B (100.0%)  | 0 B (0.0%) |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `4ebb466e4bb4`  |
 | 3561   | Layout 2 | `4ebb466e4bb4`  |
 | 3537   | Layout 2 | `4ebb466e4bb4`  |
 | 3483   | Layout 2 | `4ebb466e4bb4`  |

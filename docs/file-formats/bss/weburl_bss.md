@@ -23,7 +23,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes | Records           | Row bytes              |
 | ------ | -------------- | ------------------------------- | ----- | ----------------- | ---------------------- |
-| 3      | 3537 and later | `weburlstaticstatusmanager.bss` | 1,396 | 32 Insert, 17 Url | 8                      |
+| 3      | 3537 and later | `weburlstaticstatusmanager.bss` | 1,396 | 17 Url, 32 Insert | 8                      |
 | 2      | 1358 to 3483   | `weburl.bss`                    | 1,236 | 32 Insert, 17 Url | 5                      |
 | 1      | 1309 to 1355   | `weburl.bss`                    | 255   | 4 Insert, 8 Url   | 8 to 18, 10 on average |
 
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `0ece373c3266`  |
 | 3561   | Layout 3 | `0ece373c3266`  |
 | 3537   | Layout 3 | `0ece373c3266`  |
 | 3483   | Layout 2 | `0ece373c3266`  |

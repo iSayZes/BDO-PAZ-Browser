@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes  | Records                       | Row bytes                 |
 | ------ | -------------- | -------------------------------- | ------ | ----------------------------- | ------------------------- |
-| 1      | 1346 and later | `minigamefindpattern.dbss`       | 49,415 | 307 Pattern Row, 9 Slot Group | 54 to 186, 161 on average |
+| 1      | 1346 and later | `minigamefindpattern.dbss`       | 49,415 | 9 Slot Group, 307 Pattern Row | 54 to 186, 161 on average |
 | 1      | 1346 and later | `minigamefindpatternoffset.dbss` | 3,119  | 307 Index Row, 9 Index Group  | 10                        |
 
 | Layout | File                             | Known             | Unknown    |
@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `1c1545a20969`  |
 | 3561   | Layout 1             | `1c1545a20969`  |
 | 3537   | Layout 1             | `1c1545a20969`  |
 | 3483   | Layout 1             | `1c1545a20969`  |

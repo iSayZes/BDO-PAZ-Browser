@@ -14,20 +14,20 @@ description whose English form lives in LOC type 5.
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File              | Bytes      | Records                                              | Row bytes |
-| ------ | -------------- | ----------------- | ---------- | ---------------------------------------------------- | --------- |
-| 4      | 3464 and later | `buff.dbss`       | 12,582,393 | 44,768 Stats Block, 44,768 Tail Block, 44,768 Record | 133       |
-| 4      | 3464 and later | `buffoffset.dbss` | 537,236    | 44,768 Index Row                                     | 12        |
-| 3      | 2932 to 3458   | `buff.dbss`       | 12,442,807 | 44,645 Stats Block, 44,645 Tail Block, 44,645 Record | 133       |
-| 3      | 2932 to 3458   | `buffoffset.dbss` | 446,470    | 44,645 Index Row                                     | 10        |
-| 2      | 1945 to 2923   | `buff.dbss`       | 11,295,849 | 43,068 Stats Block, 43,068 Tail Block, 43,068 Record | 133       |
-| 2      | 1945 to 2923   | `buffoffset.dbss` | 430,700    | 43,068 Index Row                                     | 10        |
-| 1      | 1774 to 1937   | `buff.dbss`       | 10,062,603 | 38,135 Stats Block, 38,135 Tail Block, 38,135 Record | 133       |
-| 1      | 1774 to 1937   | `buffoffset.dbss` | 381,370    | 38,135 Index Row                                     | 10        |
+| Layout | Clients        | File              | Bytes      | Records                                              | Row bytes                    |
+| ------ | -------------- | ----------------- | ---------- | ---------------------------------------------------- | ---------------------------- |
+| 4      | 3464 and later | `buff.dbss`       | 12,595,119 | 44,806 Record, 44,806 Stats Block, 44,806 Tail Block | 205 to 2,200, 281 on average |
+| 4      | 3464 and later | `buffoffset.dbss` | 537,236    | 44,768 Index Row                                     | 12                           |
+| 3      | 2932 to 3458   | `buff.dbss`       | 12,442,807 | 44,645 Stats Block, 44,645 Tail Block, 44,645 Record | 133                          |
+| 3      | 2932 to 3458   | `buffoffset.dbss` | 446,470    | 44,645 Index Row                                     | 10                           |
+| 2      | 1945 to 2923   | `buff.dbss`       | 11,295,849 | 43,068 Stats Block, 43,068 Tail Block, 43,068 Record | 133                          |
+| 2      | 1945 to 2923   | `buffoffset.dbss` | 430,700    | 43,068 Index Row                                     | 10                           |
+| 1      | 1774 to 1937   | `buff.dbss`       | 10,062,603 | 38,135 Stats Block, 38,135 Tail Block, 38,135 Record | 133                          |
+| 1      | 1774 to 1937   | `buffoffset.dbss` | 381,370    | 38,135 Index Row                                     | 10                           |
 
 | Layout | File              | Known                 | Unknown         |
 | ------ | ----------------- | --------------------- | --------------- |
-| 4      | `buff.dbss`       | 12,537,625 B (99.6%)  | 44,768 B (0.4%) |
+| 4      | `buff.dbss`       | 12,550,313 B (99.6%)  | 44,806 B (0.4%) |
 | 4      | `buffoffset.dbss` | 537,236 B (100.0%)    | 0 B (0.0%)      |
 | 3      | `buff.dbss`       | 12,398,162 B (99.6%)  | 44,645 B (0.4%) |
 | 3      | `buffoffset.dbss` | 446,470 B (100.0%)    | 0 B (0.0%)      |
@@ -40,6 +40,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 4             | `8d143656d8df`  |
 | 3561   | Layout 4             | `8d143656d8df`  |
 | 3537   | Layout 4             | `8d143656d8df`  |
 | 3483   | Layout 4             | `8d143656d8df`  |

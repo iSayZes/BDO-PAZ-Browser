@@ -4,7 +4,7 @@ The [README](../README.md#features) has the short list. The command line is desc
 
 ## File Tree and Search
 
-The tree holds every file in the PAZ archives. The name search shows every match, sorted by folder and then file name, and loads 1,000 at a time as you scroll. The content search looks inside the files.
+The tree holds every file in the PAZ archives. The name search shows every match, sorted by folder and then file name, and loads 1,000 at a time as you scroll. The content search looks inside the `.bss` and `.dbss` tables.
 
 **Show only handled tables** limits the tree, searches and folder extraction to files with a parsed table, plus the LOC file.
 
@@ -15,6 +15,8 @@ The Output folder and the Extract buttons are in the bottom bar of the Files vie
 Each file type opens on the tab last picked for it (Parsed, Text or Hex) when the file has that tab, else on its first tab. The tab is saved per extension in `paz_config.json`, with `.bss` and `.dbss` as one type and `.dds`, `.dds1` and `.dds11` as another.
 
 Ctrl+F searches inside the open tab: a string or hex pattern in the hex tab, records in the table tab, lines in the Text tab.
+
+**Back** and **Forward** next to the file name step through the files you opened and the links you followed between table rows. Alt+Left, Alt+Right and the side buttons of the mouse do the same. Each step returns to the tab, page, row and scroll position you left. The last 100 steps are kept until another PAZ folder loads.
 
 ### Tables
 
@@ -49,6 +51,8 @@ Text files show numbered lines, their encoding (UTF-8 or CP949) and line ending,
 
 Images show their size, and for DDS the format and mip count (`DXT5 · 11 mips`), with Fit, 100% and 200% zoom, three backgrounds and the color of the pixel under the cursor.
 
+Region map bitmaps (`.bkd` in `ui_texture/minimap/area/`) open on the Image tab at a quarter of their size, north up. A region map takes its colors from `regioninfo.bss`. The `.rid` next to each one opens as its palette, with the region or color of each entry and its area on the map. The image names in `regionmapinfo.bss` and `fieldinfo.bss` link to their map. See [regionmap](https://isayzes.github.io/BDO-PAZ-Browser/regionmap_bkd.html).
+
 ### 3D Models
 
 Meshes (`.pam` static objects, `.pcm` simple meshes, `.pac` character meshes), skeletons (`.pab`) and animation clips (`.paa`) open on a Model tab, drawn with WebGL.
@@ -71,9 +75,17 @@ Chips filter the rows by behavior, and state names jump to their row. A Text tab
 
 Class combo lists (`.cl`) get a Combo List tab with one row per combo: its weapon type, the skills it checks as learned and off cooldown (named from LOC), and its steps with skill names, pad keys and the keyboard and mouse input of each action. A Text tab keeps the XML. See [combolist](https://isayzes.github.io/BDO-PAZ-Browser/combolist_cl.html).
 
+### Lua Scripts
+
+Compiled client scripts (`.luac`) get a table with one row per function and one per constant table. A function's row has its name, line and parameters, the functions and methods it calls, the `CppEnums` values and text keys it uses (with their text from LOC), and its strings and numbers. In `global_define_cpp_enum.luac` each row is an enum with its values. The table does not show the source code or the order in which a function does things. See [luascript](https://isayzes.github.io/BDO-PAZ-Browser/luascript_luac.html).
+
+### NPC Spawns
+
+`regionclientdata*.xml` gets one row per NPC spawn with its region, character name, dialog index, position and spawn hours. A Text tab keeps the XML. The `npcsimply.bss` and `characterspawntype.dbss` tables show the regions an NPC stands in and its number of spawns. See [regionclientdata](https://isayzes.github.io/BDO-PAZ-Browser/regionclientdata_xml.html).
+
 ## Changing the PAZ Archives
 
-Never play on the live servers with an edited PAZ folder. It can get the account banned. The app shows this once before the first edit, and it asks again before every write to a client as new as the live one.
+Never play on the live servers with an edited PAZ folder. It can get the account banned. The app shows this once before the first edit, and it asks again before the first write to a PAZ folder whose client the live servers may accept: its game exe was built in the last 90 days, or its version is as new as the live one. A client with a local login server in `service.ini` (`127.0.0.1`) is never asked about. After a yes, that folder is not asked about again.
 
 **Unpack / Repack** in the bottom bar unpacks the checked files and folders into a folder of your choice. Edit them with any tool, then **Check the folder** lists what changed and **Repack** writes it into the client. Files that are gone from the folder are only deleted from the client when you tick that box. A file is never unpacked over one that is already in the folder.
 

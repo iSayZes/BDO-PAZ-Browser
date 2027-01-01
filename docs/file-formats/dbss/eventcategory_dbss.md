@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes | Records                 | Row bytes |
 | ------ | -------------- | -------------------------- | ----- | ----------------------- | --------- |
-| 1      | 1286 and later | `eventcategory.dbss`       | 1,040 | 40 Discount Step, 4 Row | 16        |
+| 1      | 1286 and later | `eventcategory.dbss`       | 1,040 | 4 Row, 40 Discount Step | 16        |
 | 1      | 1286 and later | `eventcategoryoffset.dbss` | 44    | 4 Offset Row            | 10        |
 
 | Layout | File                       | Known            | Unknown    |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `b22cce14e113`  |
 | 3561   | Layout 1 | `b22cce14e113`  |
 | 3537   | Layout 1 | `b22cce14e113`  |
 | 3483   | Layout 1 | `b22cce14e113`  |

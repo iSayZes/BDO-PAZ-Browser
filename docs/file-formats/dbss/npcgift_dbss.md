@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes | Records                      | Row bytes |
 | ------ | -------------- | -------------------- | ----- | ---------------------------- | --------- |
-| 3      | 3561 and later | `npcgift.dbss`       | 1,600 | 117 Gift Row, 24 Gift Record | 12        |
+| 3      | 3561 and later | `npcgift.dbss`       | 1,600 | 24 Gift Record, 117 Gift Row | 12        |
 | 3      | 3561 and later | `npcgiftoffset.dbss` | 292   | 24 Offset Record             | 12        |
 | 2      | 1346 to 3537   | `npcgift.dbss`       | 1,552 | 117 Gift Row, 24 Gift Record | 12        |
 | 2      | 1346 to 3537   | `npcgiftoffset.dbss` | 244   | 24 Offset Record             | 10        |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `bb3f3422537b`  |
 | 3561   | Layout 3 | `bb3f3422537b`  |
 | 3537   | Layout 2 | `bb3f3422537b`  |
 | 3483   | Layout 2 | `bb3f3422537b`  |

@@ -37,9 +37,11 @@ from .bdo_api_file_search import FileSearchMixin
 from .bdo_api_preview import PreviewMixin
 from .bdo_api_search import SearchMixin
 from .bdo_api_knowledge import KnowledgeMixin
+from .bdo_api_coverage import CoverageMixin
 from .bdo_api_log import LogMixin
 from .bdo_api_edit import EditMixin
 from .bdo_api_repack import RepackMixin
+from .bdo_api_renamed_tables import RenamedTablesMixin
 from .bdo_api_map_pins import MapPinsMixin
 from .bdo_api_model_rigs import ModelRigsMixin
 from .bdo_api_model_textures import ModelTexturesMixin
@@ -57,10 +59,11 @@ from paz.bdo_index_cache import (
 )
 from paz.bdo_meta_reader import read_bdo_meta
 from bdo_models import PazEntry
-from paz.bdo_paz_extract import extract_entry, find_single_meta_file, parse_meta_file
+from paz.bdo_paz_extract import extract_each, find_single_meta_file, parse_meta_file
 from paz.bdo_payload_cache import cached_read_entry_payload, clear_payload_cache
-from paz.na_copy import find_or_na_copy
-from bdo_preview import StreamPreviewHandler, get_handler, set_handler_client, set_handler_lang
+from paz.table_rename import find_table
+from bdo_preview import StreamPreviewHandler, get_handler, set_handler_lang
+from gc_pause import gc_paused
 from _common.pa_text import set_show_pa_tags
 from ui_text import ui_text
 
@@ -104,7 +107,7 @@ def _data_folder(text: str) -> str | None:
 _MAX_LOGGED_EXTRACT_FAILURES = 20
 
 
-class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, KnowledgeMixin, ModelTexturesMixin, ModelRigsMixin, LogMixin, EditMixin, RepackMixin):
+class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMixin, HandlerUpdateMixin, WorldMapMixin, MapPinsMixin, KnowledgeMixin, ModelTexturesMixin, ModelRigsMixin, CoverageMixin, LogMixin, EditMixin, RepackMixin, RenamedTablesMixin):
     """Backend the UI calls through pywebview; the CLI loads folders through it too."""
 
     @property
@@ -343,6 +346,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
                 self._push_status(msg)
                 logging.info("Loaded %s, client %s, %d files", self._paz_root, self._meta_version, len(self._entries))
                 self._keep_map_updated()
+                self._file_name_index(self._visible_entries())
             except Exception as ex:
                 message = logged_error(f"Could not load {self._paz_root}", ex)
                 self._push_status({"key": "status.error", "args": {"message": message}})
@@ -398,10 +402,6 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         meta_path = find_single_meta_file(paz_root)
         current_version = read_meta_version(meta_path)
         self._meta_version = current_version
-        # Handlers read the folder as its own .meta version (planner.md,
-        # Multi-Version Support, step 3); a chosen client will override it.
-        set_handler_client(current_version)
-        self._data_digests.set_client(current_version)
         meta = read_bdo_meta(meta_path)
         self._set_archive_ids(meta)
         self._content_key = content_key(meta)
@@ -419,7 +419,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
             msg = {"key": "status.loadedFromCache", "args": {"count": f"{len(entries):,}", "version": current_version}}
         else:
             if cached and cached.version == current_version and not keep_indexes:
-                # Archives were added, deleted or repacked: the indexes were built
+                # Archives were added, deleted, repaired or repacked: the indexes were built
                 # from the old tables, and their version still matches.
                 drop_index_cache(self._cache_dir)
             entries = parse(meta_path)
@@ -431,6 +431,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         self._entries = entries
         self._entry_map = {_norm(e.internal_path): e for e in entries}
         self._entry_map_folded = fold_entry_map(self._entry_map)
+        self._set_table_client(current_version)
         self._icon_entry_cache.clear()
         self._icon_data_url_cache.clear()
         self._icon_preview_images.clear()
@@ -440,8 +441,9 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         self._open_thumbnail_cache()
         self._tree_data = build_tree(entries)
         self._handled_view = None
-        # Holds the old entry list; the next search would drop it anyway.
+        # Both hold the old entry list; the next search would drop them anyway.
         self._file_search = None
+        self._file_names = None
         self._disk_companions = {}
         self._clear_world_map()
         self._start_edit_session()
@@ -495,7 +497,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         show a dash.
         """
         from _common.lookup_index import IndexKind, clear_indexes, init_index  # noqa: PLC0415
-        from _common.lookup_builders import IndexSpec, build_indexes, skipped_tables  # noqa: PLC0415
+        from _common.lookup_builders import build_indexes, skipped_tables  # noqa: PLC0415
         from .bdo_lookup_indexes import index_fingerprint  # noqa: PLC0415
 
         if self._cache_dir is None:
@@ -510,13 +512,15 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         if cached and cached.version == version:
             loaded = cached
         else:
-            skipped: list[IndexSpec] = []
+            skipped: list[tuple[str, ...]] = []
             try:
-                indexes = build_indexes(
-                    self._load_companion_sync,
-                    lambda path: self._entry_ignoring_case(path) is not None,
-                    on_skip=skipped.append,
-                )
+                # The parsed tables stay alive until the build ends (`gc_pause.py`).
+                with gc_paused():
+                    indexes = build_indexes(
+                        self._load_companion_sync,
+                        self._has_companion,
+                        on_skip=skipped.append,
+                    )
             except Exception as ex:
                 message = logged_error("Could not build the lookup indexes", ex)
                 self._push_status({"key": "status.indexFailed", "args": {"message": message}})
@@ -548,7 +552,7 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
     def _load_companion_sync(self, internal_path: str) -> bytes | None:
         entry = self.get_entry(internal_path)
         if not entry or not self._paz_root:
-            return None
+            return self._rebuilt_companion(internal_path)
         try:
             return cached_read_entry_payload(
                 archive_path=self._paz_root / entry.archive_name,
@@ -578,13 +582,15 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
         return result
 
     def get_entry(self, internal_path: str) -> PazEntry | None:
-        """The entry at `internal_path`, else a table's NA copy (`paz/na_copy.py`), or None.
+        """The entry at `internal_path`, else the table's NA copy or renamed file, or None.
+
+        See `paz/na_copy.py` and `paz/table_rename.py`.
 
         Companions, lookup indexes and the records cache read other tables
         through here, so a client that ships `#na#characterstatic.bss` alone
         still gives `characterstatic.bss` to every table that asks for it.
         """
-        return find_or_na_copy(self._entry_map.get, _norm(internal_path))
+        return find_table(self._entry_map.get, _norm(internal_path))
 
     def read_entry(self, internal_path: str) -> bytes:
         entry = self.get_entry(internal_path)
@@ -712,20 +718,17 @@ class Api(PreviewMixin, SearchMixin, FileSearchMixin, CacheUsageMixin, UpdateMix
 
         def extract() -> None:
             extracted = skipped = failed = 0
-            for i, entry in enumerate(entries, 1):
-                try:
-                    result = extract_entry(
-                        paz_root=paz_root, output_root=output_root,
-                        entry=entry, overwrite=False,
-                    )
-                    if result == "skipped":
-                        skipped += 1
-                    else:
-                        extracted += 1
-                except Exception:
+            for i, outcome in enumerate(extract_each(paz_root, output_root, entries, overwrite=False), 1):
+                if outcome.error is not None:
                     failed += 1
                     if failed <= _MAX_LOGGED_EXTRACT_FAILURES:
-                        logging.warning("Could not extract %s", entry.internal_path, exc_info=True)
+                        logging.warning(
+                            "Could not extract %s", outcome.entry.internal_path, exc_info=outcome.error
+                        )
+                elif outcome.result == "skipped":
+                    skipped += 1
+                else:
+                    extracted += 1
 
                 if i % 25 == 0 or i == total:
                     self._push_status(

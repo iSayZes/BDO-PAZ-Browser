@@ -8,10 +8,11 @@ names a quest to do first.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Mapping
 
 from _common.quest.quest import pack_quest_id, split_packed_quest_id
 from _common.quest.reward_entry import REWARD_KNOWLEDGE
+from _common.shared_parse import shared_parse
 
 from .parser import build_quest_index, read_quest_fields
 
@@ -30,13 +31,16 @@ _LOCKED_LEVEL = 99
 Requirements = Mapping[int, tuple[int, ...]]
 
 
-def _knowledge_quests(data: bytes) -> Iterator[tuple[int, int, tuple[int, ...]]]:
+@shared_parse
+def _knowledge_quests(data: bytes) -> list[tuple[int, int, tuple[int, ...]]]:
     """(packed quest ID, dialog key of the NPC that takes it, its cards) of every quest that gives one."""
+    quests: list[tuple[int, int, tuple[int, ...]]] = []
     for fields in read_quest_fields(data, build_quest_index(data), _REWARD_FIELDS):
         rewards = (reward for name in _REWARD_LISTS for reward in fields.get(name) or ())
         cards = dict.fromkeys(reward["mental_card_key"] for reward in rewards if reward["reward_type"] == REWARD_KNOWLEDGE)
         if cards:
-            yield fields["packed_quest_id"], fields["complete_dialog_key"], tuple(cards)
+            quests.append((fields["packed_quest_id"], fields["complete_dialog_key"], tuple(cards)))
+    return quests
 
 
 def hand_in_dialog_keys(data: bytes) -> frozenset[int]:

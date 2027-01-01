@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes | Records                        | Row bytes               |
 | ------ | -------------- | ------------------------------ | ----- | ------------------------------ | ----------------------- |
-| 1      | 1292 and later | `houseinfoneeditem.dbss`       | 1,322 | 66 Level, 42 Need Item, 11 Row | 12 to 24, 20 on average |
+| 1      | 1292 and later | `houseinfoneeditem.dbss`       | 1,322 | 11 Row, 66 Level, 42 Need Item | 12 to 24, 20 on average |
 | 1      | 1292 and later | `houseinfoneeditemoffset.dbss` | 114   | 11 Index Row                   | 10                      |
 
 | Layout | File                           | Known            | Unknown    |
@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `d477e0f317fe`  |
 | 3561   | Layout 1 | `d477e0f317fe`  |
 | 3537   | Layout 1 | `d477e0f317fe`  |
 | 3483   | Layout 1 | `d477e0f317fe`  |

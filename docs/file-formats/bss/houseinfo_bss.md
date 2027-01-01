@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File            | Bytes   | Records                                   | Row bytes |
 | ------ | -------------- | --------------- | ------- | ----------------------------------------- | --------- |
-| 4      | 3561 and later | `houseinfo.bss` | 264,157 | 3,056 Craft, 823 House Row, 2,523 Product | 8         |
+| 4      | 3561 and later | `houseinfo.bss` | 264,157 | 823 House Row, 2,523 Product, 3,056 Craft | 8         |
 | 3      | 2429 to 3537   | `houseinfo.bss` | 172,181 | 3,056 Craft, 823 House Row, 2,521 Product | 8         |
 | 2      | 2171 to 2421   | `houseinfo.bss` | 50,902  | 2,958 Craft, 790 House Row                | 8         |
 | 1      | 805 to 2163    | `houseinfo.bss` | 48,608  | 2,866 Craft, 766 House Row                | 8         |
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 4             | `f0fcc38ace0f`  |
 | 3561   | Layout 4             | `f0fcc38ace0f`  |
 | 3537   | Layout 3             | `f0fcc38ace0f`  |
 | 3483   | Layout 3             | `f0fcc38ace0f`  |

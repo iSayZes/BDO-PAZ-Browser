@@ -59,6 +59,10 @@ class IndexKind(Enum):
     # Flat (x, z, ...) in whole world cm of the NPC spawns with each dialog key
     # (regionclientdata_en_.xml).
     DIALOG_SPAWN = "dialog_spawn"
+    # (spawn count, x, z, region key, ...) of each character the client places
+    # (regionclientdata_en_.xml), x and z those of its first spawn; read through
+    # _common/region_spawns.py.
+    CHARACTER_SPAWN = "character_spawn"
     # Packed IDs of the quests that reward each card (quest.dbss).
     KNOWLEDGE_QUESTS = "knowledge_quests"
     # (hand-in dialog key, packed ID of the first quest of its chain) of each of

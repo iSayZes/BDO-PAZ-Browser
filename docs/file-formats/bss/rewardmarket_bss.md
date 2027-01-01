@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes  | Records               | Row bytes |
 | ------ | -------------- | ------------------ | ------ | --------------------- | --------- |
-| 2      | 3561 and later | `rewardmarket.bss` | 34,830 | 1,264 Reward, 854 Row | 12        |
+| 2      | 3561 and later | `rewardmarket.bss` | 34,830 | 854 Row, 1,264 Reward | 12        |
 | 1      | 2844 to 3537   | `rewardmarket.bss` | 33,122 | 1,264 Reward, 854 Row | 12        |
 
 | Layout | File               | Known            | Unknown          |
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `5430aba27753`  |
 | 3561   | Layout 2 | `5430aba27753`  |
 | 3537   | Layout 1 | `5430aba27753`  |
 | 3483   | Layout 1 | `5430aba27753`  |

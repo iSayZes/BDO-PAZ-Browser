@@ -12,13 +12,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes     | Records    | Row bytes |
 | ------ | -------------- | --------------------- | --------- | ---------- | --------- |
-| 3      | 3561 and later | `charactersimply.bss` | 3,908,798 | 24,516 Row | 121       |
+| 3      | 3561 and later | `charactersimply.bss` | 3,910,393 | 24,525 Row | 121       |
 | 2      | 3464 to 3537   | `charactersimply.bss` | 3,864,064 | 24,543 Row | 119       |
 | 1      | 1762 to 2553   | `charactersimply.bss` | 3,367,224 | 21,220 Row | 121       |
 
 | Layout | File                  | Known               | Unknown         |
 | ------ | --------------------- | ------------------- | --------------- |
-| 3      | `charactersimply.bss` | 3,810,734 B (97.5%) | 98,064 B (2.5%) |
+| 3      | `charactersimply.bss` | 3,812,293 B (97.5%) | 98,100 B (2.5%) |
 | 2      | `charactersimply.bss` | 3,765,892 B (97.5%) | 98,172 B (2.5%) |
 | 1      | `charactersimply.bss` | 3,324,784 B (98.7%) | 42,440 B (1.3%) |
 
@@ -26,6 +26,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `05455c3b8bb8`  |
 | 3561   | Layout 3             | `05455c3b8bb8`  |
 | 3537   | Layout 2             | `05455c3b8bb8`  |
 | 3483   | Layout 2             | `05455c3b8bb8`  |

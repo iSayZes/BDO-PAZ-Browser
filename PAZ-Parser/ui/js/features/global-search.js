@@ -6,8 +6,6 @@ import { iconElement } from "../core/icons.js";
 // Module-level state
 let _gsMode = "string";
 let _gsRunning = false;
-const _EXTENSIONS = [".bss", ".dbss"];
-const _activeExts = new Set(_EXTENSIONS);
 
 export const globalSearchMethods = {
   _initGlobalSearch() {
@@ -16,12 +14,9 @@ export const globalSearchMethods = {
       if (e.key === "Enter") { e.preventDefault(); this._runGlobalSearch(); }
       if (e.key === "Escape") { e.stopPropagation(); this._closeGlobalSearch(); }
     });
-    if (_gsMode === "hex") {
-      input.addEventListener("input", (e) => {
-        const cleaned = e.target.value.replace(/[^0-9a-fA-F\s]/g, "").replace(/\s+/g, " ").toUpperCase();
-        if (cleaned !== e.target.value) e.target.value = cleaned;
-      });
-    }
+    input.addEventListener("input", () => {
+      if (_gsMode === "hex") this._cleanCsbHexInput(input);
+    });
   },
 
   toggleContentSearch() {
@@ -53,22 +48,15 @@ export const globalSearchMethods = {
     document.getElementById("csb-mode-string").classList.toggle("active", mode === "string");
     document.getElementById("csb-mode-hex").classList.toggle("active", mode === "hex");
     const input = document.getElementById("csb-input");
-    if (mode === "hex") {
-      const cleaned = input.value.replace(/[^0-9a-fA-F\s]/g, "").replace(/\s+/g, " ").toUpperCase();
-      input.value = cleaned;
-    }
+    if (mode === "hex") this._cleanCsbHexInput(input);
     input.focus();
   },
 
-  _toggleCsbExt(ext) {
-    if (_activeExts.has(ext)) {
-      if (_activeExts.size > 1) _activeExts.delete(ext);
-    } else {
-      _activeExts.add(ext);
-    }
-    document.querySelectorAll(".csb-ext-chip").forEach((chip) => {
-      chip.classList.toggle("active", _activeExts.has(chip.dataset.ext));
-    });
+  // Keeps hex digits and single spaces, upper case. Writes only a changed
+  // value, since writing moves the cursor to the end.
+  _cleanCsbHexInput(input) {
+    const cleaned = input.value.replace(/[^0-9a-fA-F\s]/g, "").replace(/\s+/g, " ").toUpperCase();
+    if (cleaned !== input.value) input.value = cleaned;
   },
 
   async _runGlobalSearch() {
@@ -78,9 +66,7 @@ export const globalSearchMethods = {
     _gsRunning = true;
     this._updateCsbButtons(true);
 
-    const result = await window.pywebview.api.search_all_files(
-      query, _gsMode, [..._activeExts],
-    );
+    const result = await window.pywebview.api.search_all_files(query, _gsMode);
 
     if (result.error) {
       this.setStatus({ key: "status.searchError", args: { message: result.error } });

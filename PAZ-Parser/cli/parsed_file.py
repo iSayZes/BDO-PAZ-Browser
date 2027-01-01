@@ -1,17 +1,20 @@
 """Resolve one file name to its handler, payload and companions."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
 from api.bdo_api import Api
-from api.bdo_api_helpers import _norm, path_matcher
+from api.bdo_api_helpers import _norm
+from api.bdo_file_names import path_matcher
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler, get_handler, has_parsed_view
 from paz.na_copy import plain_name
+from paz.table_rename import new_table_name
 
-from .errors import CliError
+from .errors import CliError, caught_parse_error, describe_error
 
 # Candidates listed when a name matches several files.
 _MAX_LISTED_MATCHES = 10
@@ -19,7 +22,10 @@ _MAX_LISTED_MATCHES = 10
 
 @dataclass(frozen=True)
 class ParsedFile:
-    """Everything a handler call needs, loaded like the GUI loads a preview."""
+    """Everything a handler call needs, loaded like the GUI loads a preview.
+
+    Every method raises CliError when the handler cannot read the file.
+    """
 
     entry: PazEntry
     handler: PreviewHandler
@@ -27,14 +33,40 @@ class ParsedFile:
     companions: dict[str, bytes]
 
     def records(self) -> list[dict]:
-        return self.handler.all_records(self.data, self.entry, self.companions)
+        with self._parse_errors():
+            records = self.handler.all_records(self.data, self.entry, self.companions)
+        caught = caught_parse_error(records)
+        if caught is not None:
+            raise CliError(f"{self.entry.internal_path}: {caught}")
+        return records
+
+    def record_count(self) -> int:
+        with self._parse_errors():
+            count = self.handler.get_record_count(self.data, self.entry, self.companions)
+        if count == 1:
+            # The one record may be the handler's parse error.
+            self.records()
+        return count
+
+    def page_html(self, page: int, page_size: int) -> str:
+        """The handler's page `page`, counted from 0, in file order."""
+        with self._parse_errors():
+            return self.handler.render_data_page(self.data, self.entry, self.companions, page, page_size)
+
+    @contextmanager
+    def _parse_errors(self) -> Iterator[None]:
+        try:
+            yield
+        except Exception as ex:
+            raise CliError(f"cannot parse {self.entry.internal_path}: {describe_error(ex)}") from ex
 
 
 def find_entry(entries: Sequence[PazEntry], name: str) -> PazEntry:
     """The single entry of `entries` that `name` refers to.
 
     Tried in order: an exact path, an exact file name, the plain path or
-    file name of a table's NA copy (`paz/na_copy.py`), then the `--list`
+    file name of a table's NA copy (`paz/na_copy.py`), the new name of a
+    renamed table (`paz/table_rename.py`), then the `--list`
     pattern rules (glob, else substring). Anything but one hit is an error, so
     a command never picks a file silently.
     """
@@ -45,6 +77,9 @@ def find_entry(entries: Sequence[PazEntry], name: str) -> PazEntry:
     if not exact:
         # `#` first: only an NA copy (`#na#x.bss`) has a plain name of its own.
         exact = [e for e in entries if "#" in e.internal_path and wanted in _plain_names(e)]
+    renamed = new_table_name(wanted)
+    if not exact and renamed is not None:
+        exact = [e for e in entries if renamed in (_norm(e.internal_path).lower(), _file_name(e))]
     if len(exact) == 1:
         return exact[0]
     if exact:

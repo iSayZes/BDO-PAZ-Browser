@@ -35,7 +35,7 @@ def layouts_before_newest(layouts: Sequence[Layout]) -> tuple[Layout, ...]:
 
 
 def reads_a_change(fit: LayoutFit, layouts: Sequence[Layout]) -> bool:
-    """True when the newest layout's `fit` read a structure the second layout has in another form.
+    """True when `fit` read a structure the second of `layouts` has in another form than the first.
 
     Without one, as in a table with no rows, both layouts read the same bytes the same way.
     """
@@ -43,6 +43,18 @@ def reads_a_change(fit: LayoutFit, layouts: Sequence[Layout]) -> bool:
     if any(structure.is_top_level for structure in changed):
         return True
     return any(structure.name in file.rows for file in fit.files for structure in changed)
+
+
+def layouts_read_alike(fit: LayoutFit, layouts: Sequence[Layout]) -> tuple[int, ...]:
+    """The layouts, from the one of `fit` to older ones, that read its files the same way.
+
+    More than one when the files hold none of the structures that changed between them, such as a table with no rows.
+    """
+    first = next(index for index, layout in enumerate(layouts) if layout.number == fit.layout)
+    last = first
+    while last + 1 < len(layouts) and not reads_a_change(fit, layouts[last:]):
+        last += 1
+    return tuple(layout.number for layout in layouts[first : last + 1])
 
 
 def _used_names(structures: Mapping[str, Structure]) -> frozenset[str]:

@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes | Records                        | Row bytes |
 | ------ | -------------- | ------------------------ | ----- | ------------------------------ | --------- |
-| 1      | 2059 and later | `growthpasslinkdata.bss` | 4,764 | 163 Link, 163 Entry, 55 Record | 8         |
+| 1      | 2059 and later | `growthpasslinkdata.bss` | 4,764 | 55 Record, 163 Entry, 163 Link | 13        |
 
 | Layout | File                     | Known            | Unknown    |
 | ------ | ------------------------ | ---------------- | ---------- |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `bc5d9ce24351`  |
 | 3561   | Layout 1 | `bc5d9ce24351`  |
 | 3537   | Layout 1 | `bc5d9ce24351`  |
 | 3483   | Layout 1 | `bc5d9ce24351`  |

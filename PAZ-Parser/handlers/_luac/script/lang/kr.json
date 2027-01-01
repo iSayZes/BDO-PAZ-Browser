@@ -1,0 +1,22 @@
+{
+  "columns": {
+    "name": "이름",
+    "kind": "종류",
+    "line": "줄",
+    "parameters": "매개변수",
+    "calls": "호출",
+    "methods": "메서드",
+    "enums": "열거형",
+    "locKeys": "텍스트 키",
+    "strings": "문자열",
+    "numbers": "숫자",
+    "values": "값"
+  },
+  "kinds": {
+    "function": "함수",
+    "table": "테이블"
+  },
+  "meta": {
+    "count": "함수 및 테이블 {count}개"
+  }
+}

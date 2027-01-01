@@ -162,7 +162,7 @@ def test_global_search_scans_only_handled_files(monkeypatch: pytest.MonkeyPatch)
 
     monkeypatch.setattr(api, "_run_global_search", fake_run)
 
-    result = api.search_all_files("abc", "string", [".dbss", ".dds"])
+    result = api.search_all_files("abc", "string")
 
     assert result == {"total": 1}
     assert done.wait(5)

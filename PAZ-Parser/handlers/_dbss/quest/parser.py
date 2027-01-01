@@ -18,6 +18,7 @@ from typing import Any, cast
 from _common.client_versions import parse_with_layouts
 from _common.inline_text import decode_inline_text
 from _common.record_reader import RecordReader
+from _common.shared_parse import shared_parse
 from _common.ui_texture import ui_texture_path
 from .family_stat import family_stats
 from .layouts import LAYOUTS, QuestLayout
@@ -86,6 +87,7 @@ def _walk(data: bytes, layout: QuestLayout) -> QuestIndex:
     return QuestIndex(layout, ids, starts)
 
 
+@shared_parse
 def build_quest_index(data: bytes) -> QuestIndex:
     """Walk every record with the first layout that reads the whole file.
 

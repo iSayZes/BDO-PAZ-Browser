@@ -21,10 +21,10 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes   | Records                                                   | Row bytes                 |
 | ------ | -------------- | ------------------------- | ------- | --------------------------------------------------------- | ------------------------- |
-| 4      | 2923 and later | `nakmessagerenewelss.bss` | 170,779 | 612 Background, 1,224 Text, 306 Row, 99 Effect, 152 Sound | 33 to 354, 69 on average  |
+| 4      | 3402 and later | `nakmessagerenewelss.bss` | 170,779 | 306 Row, 612 Background, 1,224 Text, 99 Effect, 152 Sound | 33 to 354, 69 on average  |
 | 3      | 3381 to 3396   | `nakmessagerenewelss.bss` | 144,940 | 602 Background, 602 Text, 301 Row, 97 Effect, 150 Sound   | 85 to 138, 102 on average |
 | 2      | 2987 to 3373   | `nakmessagerenewelss.bss` | 140,183 | 590 Background, 590 Text, 295 Row, 87 Effect, 144 Sound   | 85 to 138, 102 on average |
-| 1      | 2970 to 2978   | `nakmessagerenewelss.bss` | 93,443  | 582 Background, 582 Text, 291 Row, 83 Effect, 141 Sound   | 20 to 73, 37 on average   |
+| 1      | 2923 to 2978   | `nakmessagerenewelss.bss` | 93,443  | 582 Background, 582 Text, 291 Row, 83 Effect, 141 Sound   | 20 to 73, 37 on average   |
 
 | Layout | File                      | Known             | Unknown        |
 | ------ | ------------------------- | ----------------- | -------------- |
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `69f3950a631a`  |
 | 3561   | Layout 4 | `69f3950a631a`  |
 | 3537   | Layout 4 | `69f3950a631a`  |
 | 3483   | Layout 4 | `69f3950a631a`  |
@@ -104,12 +105,12 @@ Every client the doc check read, and the layout its files fit.
 | 2987   | Layout 2 | `69f3950a631a`  |
 | 2978   | Layout 1 | `69f3950a631a`  |
 | 2970   | Layout 1 | `69f3950a631a`  |
-| 2959   | Layout 4 | `69f3950a631a`  |
-| 2951   | Layout 4 | `69f3950a631a`  |
-| 2942   | Layout 4 | `69f3950a631a`  |
-| 2935   | Layout 4 | `69f3950a631a`  |
-| 2932   | Layout 4 | `69f3950a631a`  |
-| 2923   | Layout 4 | `69f3950a631a`  |
+| 2959   | Layout 1 | `69f3950a631a`  |
+| 2951   | Layout 1 | `69f3950a631a`  |
+| 2942   | Layout 1 | `69f3950a631a`  |
+| 2935   | Layout 1 | `69f3950a631a`  |
+| 2932   | Layout 1 | `69f3950a631a`  |
+| 2923   | Layout 1 | `69f3950a631a`  |
 | 2919   | No file  | `69f3950a631a`  |
 | 2907   | No file  | `69f3950a631a`  |
 | 2900   | No file  | `69f3950a631a`  |

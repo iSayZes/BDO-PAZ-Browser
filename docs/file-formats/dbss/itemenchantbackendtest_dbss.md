@@ -24,13 +24,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes      | Records                                                                                                                     | Row bytes |
 | ------ | -------------- | ----------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 3      | 3561 and later | `itemenchantbackendtest.dbss` | 77,611,550 | 278,635 Class Entry, 171,429 Class Skill Block, 171,429 Icon Tail, 171,429 Message Tail, 171,429 Block, 2,944 Servant Entry | 5         |
+| 3      | 3561 and later | `itemenchantbackendtest.dbss` | 77,630,609 | 171,466 Block, 171,466 Class Skill Block, 171,466 Icon Tail, 171,466 Message Tail, 278,643 Class Entry, 2,944 Servant Entry | 5         |
 | 2      | 3435 to 3537   | `itemenchantbackendtest.dbss` | 76,462,777 | 277,513 Class Entry, 170,053 Class Skill Block, 170,053 Icon Tail, 170,053 Message Tail, 170,053 Block, 2,852 Servant Entry | 5         |
 | 1      | 3426           | `itemenchantbackendtest.dbss` | 76,474,847 | 293,909 Class Entry, 169,255 Class Skill Block, 169,255 Icon Tail, 169,255 Message Tail, 169,255 Block, 2,852 Servant Entry | 5         |
 
 | Layout | File                          | Known                | Unknown            |
 | ------ | ----------------------------- | -------------------- | ------------------ |
-| 3      | `itemenchantbackendtest.dbss` | 74,868,686 B (96.5%) | 2,742,864 B (3.5%) |
+| 3      | `itemenchantbackendtest.dbss` | 74,887,153 B (96.5%) | 2,743,456 B (3.5%) |
 | 2      | `itemenchantbackendtest.dbss` | 73,741,929 B (96.4%) | 2,720,848 B (3.6%) |
 | 1      | `itemenchantbackendtest.dbss` | 73,259,002 B (95.8%) | 3,215,845 B (4.2%) |
 
@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `3e2525825eb6`  |
 | 3561   | Layout 3             | `3e2525825eb6`  |
 | 3537   | Layout 2             | `3e2525825eb6`  |
 | 3483   | Layout 2             | `3e2525825eb6`  |

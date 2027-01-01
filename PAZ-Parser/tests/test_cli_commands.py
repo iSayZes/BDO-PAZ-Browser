@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from api.bdo_api_helpers import path_matcher
+from api.bdo_file_names import path_matcher
 from bdo_models import PazEntry
 from cli.errors import CliError
 from cli.index import entry_records, parse_id, parse_kind

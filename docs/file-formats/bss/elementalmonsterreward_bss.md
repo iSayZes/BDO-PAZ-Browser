@@ -25,7 +25,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes  | Records                                    | Row bytes |
 | ------ | -------------- | ---------------------------- | ------ | ------------------------------------------ | --------- |
-| 4      | 3561 and later | `elementalmonsterreward.bss` | 18,476 | 797 Reward Item, 319 Rank Tier, 118 Record | 16        |
+| 4      | 3561 and later | `elementalmonsterreward.bss` | 18,476 | 118 Record, 319 Rank Tier, 797 Reward Item | 16        |
 | 3      | 3473 to 3537   | `elementalmonsterreward.bss` | 18,240 | 797 Reward Item, 319 Rank Tier, 118 Record | 16        |
 | 2      | 2619 to 3464   | `elementalmonsterreward.bss` | 4,782  | 453 Reward Item, 331 Rank Tier, 122 Record | 6         |
 | 1      | 2224 to 2612   | `elementalmonsterreward.bss` | 4,204  | 400 Reward Item, 300 Rank Tier, 100 Record | 6         |
@@ -41,6 +41,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `ec22f0b53a95`  |
 | 3561   | Layout 4 | `ec22f0b53a95`  |
 | 3537   | Layout 3 | `ec22f0b53a95`  |
 | 3483   | Layout 3 | `ec22f0b53a95`  |

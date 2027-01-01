@@ -4,6 +4,8 @@
     "name": "Nombre",
     "kind": "Tipo",
     "role": "Función",
+    "spawnRegions": "Regiones de aparición",
+    "spawnCount": "Apariciones",
     "dialogIndex": "Índice de diálogo",
     "knowledgeId": "ID de conocimiento",
     "leases": "Alquileres",

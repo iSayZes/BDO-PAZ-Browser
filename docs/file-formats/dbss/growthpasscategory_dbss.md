@@ -12,18 +12,18 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes | Records                                  | Row bytes                 |
 | ------ | -------------- | ------------------------------- | ----- | ---------------------------------------- | ------------------------- |
-| 6      | 3561 and later | `growthpasscategory.dbss`       | 548   | 5 Record Body, 5 Record                  | 88 to 153, 105 on average |
+| 6      | 3561 and later | `growthpasscategory.dbss`       | 548   | 5 Record, 5 Record Body                  | 92 to 157, 109 on average |
 | 6      | 3561 and later | `growthpasscategoryoffset.dbss` | 64    | 5 Offset Row                             | 12                        |
-| 5      | 1680 to 3537   | `growthpasscategory.dbss`       | 251   | 2 Record Body, 2 Record                  | 87 to 152, 120 on average |
-| 5      | 1680 to 3537   | `growthpasscategoryoffset.dbss` | 28    | 2 Offset Row                             | 12                        |
+| 5      | 3418 to 3537   | `growthpasscategory.dbss`       | 251   | 2 Record Body, 2 Record                  | 87 to 152, 120 on average |
+| 5      | 3418 to 3537   | `growthpasscategoryoffset.dbss` | 28    | 2 Offset Row                             | 12                        |
 | 4      | 2923 to 3412   | `growthpasscategory.dbss`       | 8,009 | 40 Reward Entry, 8 Record Body, 8 Record | 178                       |
 | 4      | 2923 to 3412   | `growthpasscategoryoffset.dbss` | 100   | 8 Offset Row                             | 12                        |
 | 3      | 2583 to 2919   | `growthpasscategory.dbss`       | 8,169 | 40 Reward Entry, 8 Record Body, 8 Record | 182                       |
 | 3      | 2583 to 2919   | `growthpasscategoryoffset.dbss` | 100   | 8 Offset Row                             | 12                        |
 | 2      | 2553 to 2575   | `growthpasscategory.dbss`       | 8,329 | 40 Reward Entry, 8 Record Body, 8 Record | 186                       |
 | 2      | 2553 to 2575   | `growthpasscategoryoffset.dbss` | 100   | 8 Offset Row                             | 12                        |
-| 1      | 1717 to 2545   | `growthpasscategory.dbss`       | 8,409 | 40 Reward Entry, 8 Record Body, 8 Record | 188                       |
-| 1      | 1717 to 2545   | `growthpasscategoryoffset.dbss` | 100   | 8 Offset Row                             | 12                        |
+| 1      | 1680 to 2545   | `growthpasscategory.dbss`       | 8,409 | 40 Reward Entry, 8 Record Body, 8 Record | 188                       |
+| 1      | 1680 to 2545   | `growthpasscategoryoffset.dbss` | 100   | 8 Offset Row                             | 12                        |
 
 | Layout | File                            | Known            | Unknown       |
 | ------ | ------------------------------- | ---------------- | ------------- |
@@ -44,6 +44,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `012998d63ac4`  |
 | 3561   | Layout 6 | `012998d63ac4`  |
 | 3537   | Layout 5 | `012998d63ac4`  |
 | 3483   | Layout 5 | `012998d63ac4`  |
@@ -296,10 +297,10 @@ Every client the doc check read, and the layout its files fit.
 | 1717   | Layout 1 | `012998d63ac4`  |
 | 1710   | No file  | `012998d63ac4`  |
 | 1704   | No file  | `012998d63ac4`  |
-| 1698   | Layout 5 | `012998d63ac4`  |
-| 1690   | Layout 5 | `012998d63ac4`  |
-| 1685   | Layout 5 | `012998d63ac4`  |
-| 1680   | Layout 5 | `012998d63ac4`  |
+| 1698   | Layout 1 | `012998d63ac4`  |
+| 1690   | Layout 1 | `012998d63ac4`  |
+| 1685   | Layout 1 | `012998d63ac4`  |
+| 1680   | Layout 1 | `012998d63ac4`  |
 | 1674   | No file  | `012998d63ac4`  |
 | 1668   | No file  | `012998d63ac4`  |
 | 1659   | No file  | `012998d63ac4`  |

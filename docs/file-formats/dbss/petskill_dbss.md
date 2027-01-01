@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes | Records                                | Row bytes |
 | ------ | -------------- | --------------------- | ----- | -------------------------------------- | --------- |
-| 3      | 1881 and later | `petskill.dbss`       | 9,380 | 490 Level Entry, 49 Payload, 49 Record | 17        |
+| 3      | 1881 and later | `petskill.dbss`       | 9,380 | 49 Record, 49 Payload, 490 Level Entry | 17        |
 | 3      | 1881 and later | `petskilloffset.dbss` | 494   | 49 Offset Row                          | 10        |
 | 2      | 1346 to 1871   | `petskill.dbss`       | 8,606 | 460 Level Entry, 46 Payload, 46 Record | 17        |
 | 2      | 1346 to 1871   | `petskilloffset.dbss` | 464   | 46 Offset Row                          | 10        |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `0f2308611588`  |
 | 3561   | Layout 3 | `0f2308611588`  |
 | 3537   | Layout 3 | `0f2308611588`  |
 | 3483   | Layout 3 | `0f2308611588`  |

@@ -45,6 +45,7 @@ export const folderMethods = {
     if (content.querySelector(".first-run")) {
       content.innerHTML = `<div class="placeholder">${this._esc(t("preview.selectFile"))}</div>`;
     }
+    this._clearHistory();
     this._loadTreeRoot();
     this._resetMapView();
     this._resetKnowledgeView();

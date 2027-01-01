@@ -18,18 +18,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes | Records | Row bytes |
 | ------ | -------------- | ---------------- | ----- | ------- | --------- |
-| 2      | 3242 and later | `reusegroup.bss` | 910   | 178 Row | 5         |
+| 2      | 3242 and later | `reusegroup.bss` | 930   | 182 Row | 5         |
 | 1      | 1187 to 3235   | `reusegroup.bss` | 562   | 180 Row | 3         |
 
 | Layout | File             | Known          | Unknown    |
 | ------ | ---------------- | -------------- | ---------- |
-| 2      | `reusegroup.bss` | 910 B (100.0%) | 0 B (0.0%) |
+| 2      | `reusegroup.bss` | 930 B (100.0%) | 0 B (0.0%) |
 | 1      | `reusegroup.bss` | 562 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `c8f7fa5add91`  |
 | 3561   | Layout 2 | `c8f7fa5add91`  |
 | 3537   | Layout 2 | `c8f7fa5add91`  |
 | 3483   | Layout 2 | `c8f7fa5add91`  |

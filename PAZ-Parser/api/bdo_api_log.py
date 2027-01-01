@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import subprocess
+from pathlib import Path
 
 from app_dirs import log_file
 from app_log import logged_error
@@ -31,6 +32,11 @@ class LogMixin(ApiState):
         path = log_file()
         if not path.is_file():
             return {"ok": False, "error": ui_text("errors.noLogFile", path=path)}
+        return self._show_in_explorer(path)
+
+    @staticmethod
+    def _show_in_explorer(path: Path) -> dict:
+        """Open Explorer with the file at `path` selected."""
         try:
             # One string: Explorer wants the quotes around the path alone.
             subprocess.Popen(f'explorer /select,"{path}"')

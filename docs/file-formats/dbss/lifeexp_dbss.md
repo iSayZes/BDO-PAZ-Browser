@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes  | Records                           | Row bytes |
 | ------ | -------------- | -------------------- | ------ | --------------------------------- | --------- |
-| 1      | 1280 and later | `lifeexp.dbss`       | 35,359 | 2,715 Level Row, 15 Block         | 13        |
+| 1      | 1280 and later | `lifeexp.dbss`       | 35,359 | 15 Block, 2,715 Level Row         | 13        |
 | 1      | 1280 and later | `lifeexpoffset.dbss` | 32,644 | 2,715 Offset Row, 15 Offset Block | 12        |
 
 | Layout | File                 | Known             | Unknown    |
@@ -24,6 +24,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `d4cf0365a3ab`  |
 | 3561   | Layout 1 | `d4cf0365a3ab`  |
 | 3537   | Layout 1 | `d4cf0365a3ab`  |
 | 3483   | Layout 1 | `d4cf0365a3ab`  |

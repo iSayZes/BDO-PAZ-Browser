@@ -12,9 +12,10 @@ import webview
 
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
-from paz.bdo_cache import MetaStamp
+from paz.bdo_cache import ArchiveFile, MetaStamp
 from paz.bdo_thumbnail_cache import ThumbnailCache
-from paz.na_copy import find_or_na_copy, shown_name
+from paz.na_copy import shown_name
+from paz.table_rename import find_table
 from paz.writer.originals import OriginalFiles
 from table_edit.session import EditSession
 from table_sort import TableSort
@@ -27,7 +28,8 @@ from map_pins_file import SavedPinsFile
 from world_map import Sector
 from world_map_build import BuildProgress
 
-from .bdo_api_helpers import FileSearchHits, _norm
+from .bdo_api_helpers import _norm
+from .bdo_file_names import FileNameIndex, FileSearchHits
 from .bdo_recent_tables import RecentTables
 from .bdo_records_prefill import RecordsPrefill
 from .bdo_records_store import DataDigests, RecordStore
@@ -83,6 +85,8 @@ class ApiState:
         self._handled_view: tuple[list[PazEntry], dict] | None = None
         # The last file search's matches (`FileSearchMixin`).
         self._file_search: FileSearchHits | None = None
+        # The sorted paths a file search goes through (`FileSearchMixin._file_name_index`).
+        self._file_names: FileNameIndex | None = None
         self._disk_companions: dict[str, bytes] = {}
         # The last status pushed, as setStatus() takes it, for a page that reloads.
         self._status: dict = {"key": "status.openFolder"}
@@ -96,8 +100,13 @@ class ApiState:
         self._recent_tables = RecentTables()
         self._global_search_cancel: threading.Event = threading.Event()
         self._meta_version: int | None = None
-        # `pad*.paz` names on disk, saved with the entry cache (`paz/bdo_cache.py`).
-        self._archive_files: tuple[str, ...] = ()
+        # The client the tables are read as, and the offset companions built
+        # for a client that ships none (`RenamedTablesMixin`).
+        self._table_client: int | None = None
+        self._rebuilt_companions: dict[str, bytes] = {}
+        self._rebuilt_lock = threading.Lock()
+        # The `pad*.paz` files on disk, saved with the entry cache (`paz/bdo_cache.py`).
+        self._archive_files: tuple[ArchiveFile, ...] = ()
         # Size and mtime of the meta file, saved with the entry cache too.
         self._meta_stamp: MetaStamp = MetaStamp(0, 0)
         # Version plus archive row digest (`paz/bdo_content_key.py`): the thumbnail and map key.
@@ -151,8 +160,8 @@ class ApiState:
         self._folder_text_ready.wait()
 
     def _entry_ignoring_case(self, path: str) -> PazEntry | None:
-        """The entry at the normalised `path` in any letter case, else a table's NA copy, or None."""
-        return find_or_na_copy(self._entry_folded, path.lower())
+        """The entry at the normalised `path` in any letter case, else a table's NA copy or renamed file, or None."""
+        return find_table(self._entry_folded, path.lower())
 
     def _entry_folded(self, folded: str) -> PazEntry | None:
         return self._entry_map.get(folded) or self._entry_map_folded.get(folded)
@@ -228,6 +237,11 @@ class ApiState:
         def _loc_file_name(self) -> str | None: ...
 
         def _read_loc(self, language: str) -> bytes | None: ...
+
+        # Implemented on RenamedTablesMixin; the records cache and the writer read through them.
+        def _companion_source(self, path: str) -> PazEntry | None: ...
+
+        def _rebuilt_companion(self, path: str) -> bytes | None: ...
 
         # Implemented on EditMixin; the preview shows the Edit tab by it.
         def _can_edit(self, path: str) -> bool: ...

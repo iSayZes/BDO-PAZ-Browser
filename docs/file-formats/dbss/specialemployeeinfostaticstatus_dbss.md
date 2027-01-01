@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                         | Bytes | Records                      | Row bytes                 |
 | ------ | -------------- | -------------------------------------------- | ----- | ---------------------------- | ------------------------- |
-| 4      | 3561 and later | `specialemployeeinfostaticstatus.dbss`       | 397   | 3 Row, 2 Group               | 89 to 189, 130 on average |
+| 4      | 3561 and later | `specialemployeeinfostaticstatus.dbss`       | 397   | 2 Group, 3 Row               | 89 to 189, 130 on average |
 | 4      | 3561 and later | `specialemployeeinfostaticstatusoffset.dbss` | 42    | 3 Offset Row, 2 Offset Group | 10                        |
 | 3      | 1346 to 3537   | `specialemployeeinfostaticstatus.dbss`       | 391   | 3 Row, 2 Group               | 87 to 187, 128 on average |
 | 3      | 1346 to 3537   | `specialemployeeinfostaticstatusoffset.dbss` | 42    | 3 Offset Row, 2 Offset Group | 10                        |
@@ -43,6 +43,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `fc53d846dfb1`  |
 | 3561   | Layout 4 | `fc53d846dfb1`  |
 | 3537   | Layout 3 | `fc53d846dfb1`  |
 | 3483   | Layout 3 | `fc53d846dfb1`  |

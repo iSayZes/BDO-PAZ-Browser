@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                          | Bytes   | Records                 | Row bytes                    |
 | ------ | -------------- | ----------------------------- | ------- | ----------------------- | ---------------------------- |
-| 4      | 3561 and later | `intimacyrelation.dbss`       | 750,865 | 2,206 Row, 2,206 Record | 138 to 1,506, 336 on average |
+| 4      | 3561 and later | `intimacyrelation.dbss`       | 750,865 | 2,206 Record, 2,206 Row | 142 to 1,510, 340 on average |
 | 4      | 3561 and later | `intimacyrelationoffset.dbss` | 26,476  | 2,206 Offset Row        | 12                           |
 | 3      | 2583 to 3537   | `intimacyrelation.dbss`       | 742,265 | 2,206 Row, 2,206 Record | 136 to 1,504, 334 on average |
 | 3      | 2583 to 3537   | `intimacyrelationoffset.dbss` | 22,064  | 2,206 Offset Row        | 10                           |
@@ -42,6 +42,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `54d1d2196068`  |
 | 3561   | Layout 4 | `54d1d2196068`  |
 | 3537   | Layout 3 | `54d1d2196068`  |
 | 3483   | Layout 3 | `54d1d2196068`  |

@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes     | Records             | Row bytes |
 | ------ | -------------- | ------------------------------- | --------- | ------------------- | --------- |
-| 3      | 3561 and later | `characterspawntype.dbss`       | 1,250,320 | 24,516 Record       | 51        |
+| 3      | 3561 and later | `characterspawntype.dbss`       | 1,250,779 | 24,525 Record       | 51        |
 | 3      | 3561 and later | `characterspawntypeoffset.dbss` | 294,212   | 24,516 Index Record | 12        |
 | 2      | 2335 to 3537   | `characterspawntype.dbss`       | 1,178,068 | 24,543 Record       | 48        |
 | 2      | 2335 to 3537   | `characterspawntypeoffset.dbss` | 245,450   | 24,543 Index Record | 10        |
@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                            | Known                | Unknown    |
 | ------ | ------------------------------- | -------------------- | ---------- |
-| 3      | `characterspawntype.dbss`       | 1,250,320 B (100.0%) | 0 B (0.0%) |
+| 3      | `characterspawntype.dbss`       | 1,250,779 B (100.0%) | 0 B (0.0%) |
 | 3      | `characterspawntypeoffset.dbss` | 294,212 B (100.0%)   | 0 B (0.0%) |
 | 2      | `characterspawntype.dbss`       | 1,178,068 B (100.0%) | 0 B (0.0%) |
 | 2      | `characterspawntypeoffset.dbss` | 245,450 B (100.0%)   | 0 B (0.0%) |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `baef38c6a98c`  |
 | 3561   | Layout 3             | `baef38c6a98c`  |
 | 3537   | Layout 2             | `baef38c6a98c`  |
 | 3483   | Layout 2             | `baef38c6a98c`  |
@@ -511,6 +512,8 @@ Every client the doc check read, and the layout its files fit.
 | File                            | Required | Role                                           |
 | ------------------------------- | -------- | ---------------------------------------------- |
 | `characterspawntypeoffset.dbss` | Optional | Maps `character_id` to the record offset; the main file can be walked without it |
+
+The Spawn Regions and Spawns columns come from [`regionclientdata_en_.xml`](../other/regionclientdata_xml.md), which places 4,522 of the 24,516 characters (client 3561).
 
 All multi-byte values are little-endian.
 

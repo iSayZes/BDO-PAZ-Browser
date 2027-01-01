@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes | Records                    | Row bytes                |
 | ------ | -------------- | ----------------- | ----- | -------------------------- | ------------------------ |
-| 5      | 3561 and later | `maid.dbss`       | 2,674 | 27 Row, 27 Record, 15 Form | 36 to 142, 95 on average |
+| 5      | 3561 and later | `maid.dbss`       | 2,674 | 27 Record, 27 Row, 15 Form | 40 to 146, 99 on average |
 | 5      | 3561 and later | `maidoffset.dbss` | 328   | 27 Offset Row              | 12                       |
 | 4      | 1636 to 3537   | `maid.dbss`       | 2,566 | 27 Row, 27 Record, 15 Form | 34 to 140, 93 on average |
 | 4      | 1636 to 3537   | `maidoffset.dbss` | 274   | 27 Offset Row              | 10                       |
@@ -44,6 +44,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 5 | `ecabc7953bff`  |
 | 3561   | Layout 5 | `ecabc7953bff`  |
 | 3537   | Layout 4 | `ecabc7953bff`  |
 | 3483   | Layout 4 | `ecabc7953bff`  |

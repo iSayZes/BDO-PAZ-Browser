@@ -5,7 +5,7 @@ from pathlib import Path
 
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
-from record_fields import record_matches
+from record_fields import data_fields
 from table_sort import TableSort, sort_order_by_values
 
 from _common.loc import is_loc_loaded, resolve_text_binds
@@ -280,15 +280,23 @@ class QuestDbssHandler(PreviewHandler):
         if not q:
             return []
 
-        matches: list[int] = []
-        index = self._get_index(data)
-        hashes = self._key_hashes(data, companions)
-        for row in range(len(index)):
-            record = self._record_at(data, index, hashes, row)
-            if record_matches(record, q):
-                matches.append(row)
+        return [row for row, text in enumerate(self._search_texts(data, companions)) if q in text]
 
-        return matches
+    def _search_texts(self, data: bytes, companions: dict[str, bytes]) -> list[str]:
+        """The lowercase text of every quest, built on the first search.
+
+        Reads one quest at a time, so only the texts stay in memory and not
+        every parsed record.
+        """
+        def build() -> list[str]:
+            index = self._get_index(data)
+            hashes = self._key_hashes(data, companions)
+            records = (self._record_at(data, index, hashes, row) for row in range(len(index)))
+            # `record_fields.record_text` spelled out: an older exe that runs
+            # this handler pack does not have it.
+            return ["\0".join([str(record[key]) for key in data_fields(record)]).lower() for record in records]
+
+        return self._data_cache(data, "search_texts", build)
 
     def render_records_page(
         self,

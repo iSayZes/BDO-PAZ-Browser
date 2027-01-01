@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records                                | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | -------------------------------------- | --------- |
-| 2      | 3561 and later | `monstergroup.dbss`       | 1,772 | 185 Member, 36 Group Record, 36 Record | 8         |
+| 2      | 3561 and later | `monstergroup.dbss`       | 1,772 | 36 Record, 36 Group Record, 185 Member | 8         |
 | 2      | 3561 and later | `monstergroupoffset.dbss` | 364   | 36 Offset Row                          | 10        |
 | 1      | 1346 to 3537   | `monstergroup.dbss`       | 1,402 | 185 Member, 36 Group Record, 36 Record | 6         |
 | 1      | 1346 to 3537   | `monstergroupoffset.dbss` | 364   | 36 Offset Row                          | 10        |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `f7e5a8cc302b`  |
 | 3561   | Layout 2             | `f7e5a8cc302b`  |
 | 3537   | Layout 1             | `f7e5a8cc302b`  |
 | 3483   | Layout 1             | `f7e5a8cc302b`  |

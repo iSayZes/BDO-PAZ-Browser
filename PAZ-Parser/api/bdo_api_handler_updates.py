@@ -10,6 +10,7 @@ import threading
 
 from app_log import logged_error
 from app_version import build_info, is_frozen, source_commit
+from paz.table_rename import new_table_name
 from ui_text import ui_text
 from updates.handler_packs import PackCheck, active_pack, check_for_update, clean_up_packs
 from updates.handler_versions import handler_version
@@ -94,11 +95,14 @@ class HandlerUpdateMixin(ApiState):
 
     def get_handler_version(self, name: str) -> dict:
         """`{key, version}` of the handler that reads file `name`, or {} when none does
-        or its version is unknown (`updates.handler_versions`)."""
+        or its version is unknown (`updates.handler_versions`).
+
+        The handler of a renamed table goes by the name the client has: `title.bss`.
+        """
         found = handler_version(name) if isinstance(name, str) else None
         if found is None or found.version is None:
             return {}
-        return {"key": found.key, "version": found.version}
+        return {"key": new_table_name(found.key) or found.key, "version": found.version}
 
 
 def _check_message(check: PackCheck) -> str:

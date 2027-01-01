@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes     | Records                            | Row bytes                    |
 | ------ | -------------- | ------------------ | --------- | ---------------------------------- | ---------------------------- |
-| 5      | 3464 and later | `skill.dbss`       | 9,836,988 | 30,698 Skill Record, 30,698 Record | 210 to 1,540, 316 on average |
+| 5      | 3464 and later | `skill.dbss`       | 9,843,586 | 30,720 Record, 30,720 Skill Record | 214 to 1,544, 320 on average |
 | 5      | 3464 and later | `skilloffset.dbss` | 368,396   | 30,698 Index Row                   | 12                           |
 | 4      | 3242 to 3458   | `skill.dbss`       | 9,128,941 | 30,424 Skill Record, 30,424 Record | 190 to 1,520, 296 on average |
 | 4      | 3242 to 3458   | `skilloffset.dbss` | 365,108   | 30,424 Index Row                   | 12                           |
@@ -29,7 +29,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File               | Known                | Unknown         |
 | ------ | ------------------ | -------------------- | --------------- |
-| 5      | `skill.dbss`       | 9,806,290 B (99.7%)  | 30,698 B (0.3%) |
+| 5      | `skill.dbss`       | 9,812,866 B (99.7%)  | 30,720 B (0.3%) |
 | 5      | `skilloffset.dbss` | 368,396 B (100.0%)   | 0 B (0.0%)      |
 | 4      | `skill.dbss`       | 9,098,517 B (99.7%)  | 30,424 B (0.3%) |
 | 4      | `skilloffset.dbss` | 365,108 B (100.0%)   | 0 B (0.0%)      |
@@ -44,6 +44,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 5             | `6426adcb9f54`  |
 | 3561   | Layout 5             | `6426adcb9f54`  |
 | 3537   | Layout 5             | `6426adcb9f54`  |
 | 3483   | Layout 5             | `6426adcb9f54`  |

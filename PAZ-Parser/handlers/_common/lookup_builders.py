@@ -3,7 +3,8 @@
 Every index is one `IndexSpec`: the tables it reads and the function that turns
 them into `{entity_id: value}`. `build_indexes` reads each table once, so specs
 that share a source reuse its payload, such as the 194 MB `itemenchant.dbss`
-behind both the item icons and the character-to-item links.
+behind both the item icons and the character-to-item links. Builders that need
+the same parse of it share that too (`shared_parse.py`).
 
 This lives with the handlers, not in the app core, so a new index needs no
 core change: the core only calls `build_indexes()`, installs the result
@@ -23,7 +24,7 @@ from dataclasses import dataclass
 from typing import cast
 
 from _common.icon_index import borrow_icons
-from _common.region_spawns import build_dialog_spawn_index, build_knowledge_quest_spawn_index
+from _common.region_spawns import build_character_spawn_index, build_dialog_spawn_index, build_knowledge_quest_spawn_index
 from _bss.buffsimply.parser import build_buff_icon_index
 from _bss.dropuihuntinggroundinfo.parser import (
     build_character_hunting_ground_index,
@@ -44,6 +45,7 @@ from _bss.specialenchantitem.parser import build_item_key_icon_index
 from _bss.submenu.parser import build_submenu_icon_index, build_submenu_icon_region_index
 from _bwp.waypoint.worldmap import WORLDMAP_FILE, build_node_link_index
 from _common.lookup_index import IndexKind, LookupValue
+from _common.shared_parse import shared_parses
 from _dbss.characterobject.parser import build_character_icon_index
 from _dbss.characterstatic.parser import (
     build_character_ai_script_index,
@@ -283,6 +285,7 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
         build_knowledge_dialog_condition_index,
     ),
     IndexSpec(IndexKind.DIALOG_SPAWN, (REGIONCLIENTDATA, DETAIL_DIALOG_OFFSET), build_dialog_spawn_index),
+    IndexSpec(IndexKind.CHARACTER_SPAWN, (REGIONCLIENTDATA,), build_character_spawn_index),
     IndexSpec(IndexKind.KNOWLEDGE_QUESTS, (QUEST,), build_knowledge_quest_index),
     IndexSpec(IndexKind.KNOWLEDGE_QUEST_INFO, (QUEST,), build_knowledge_quest_info_index),
     IndexSpec(IndexKind.KNOWLEDGE_QUEST_SPAWN, (REGIONCLIENTDATA, QUEST), build_knowledge_quest_spawn_index),
@@ -379,14 +382,14 @@ def build_indexes(
     read: Callable[[str], bytes | None],
     exists: Callable[[str], bool],
     specs: tuple[IndexSpec, ...] = INDEX_SPECS,
-    on_skip: Callable[[IndexSpec], None] | None = None,
+    on_skip: Callable[[tuple[str, ...]], None] | None = None,
 ) -> BuiltIndexes:
     """Build every spec whose sources are all present and parse, keyed by kind value.
 
     `read` returns a PAZ payload or None; `exists` answers whether a PAZ path
     is shipped, for the character icon borrowing step. A source that does not
-    parse (raises one of `_PARSE_ERRORS`) drops its own specs only; each one is logged and
-    passed to `on_skip`. An old client's table, read as its NA copy
+    parse (raises one of `_PARSE_ERRORS`) drops its own specs only; each one is logged,
+    and the PAZ paths it was read from go to `on_skip`. An old client's table, read as its NA copy
     (`paz/na_copy.py`), can predate the layout the parser reads.
     """
     payloads: dict[str, bytes | None] = {}
@@ -397,18 +400,21 @@ def build_indexes(
         return payloads[path]
 
     indexes: BuiltIndexes = {}
-    for spec in specs:
-        data = [load(path) for path in spec.sources]
-        if any(payload is None for payload in data) and spec.older_sources:
-            data = [load(path) for path in spec.older_sources]
-        if any(payload is None for payload in data):
-            continue
-        try:
-            indexes[spec.kind.value] = dict(spec.build(*data))
-        except _PARSE_ERRORS as ex:
-            logging.warning("Could not build the %s lookup index: %s", spec.kind.value, ex)
-            if on_skip is not None:
-                on_skip(spec)
+    with shared_parses():
+        for spec in specs:
+            paths = spec.sources
+            data = [load(path) for path in paths]
+            if any(payload is None for payload in data) and spec.older_sources:
+                paths = spec.older_sources
+                data = [load(path) for path in paths]
+            if any(payload is None for payload in data):
+                continue
+            try:
+                indexes[spec.kind.value] = dict(spec.build(*data))
+            except _PARSE_ERRORS as ex:
+                logging.warning("Could not build the %s lookup index: %s", spec.kind.value, ex)
+                if on_skip is not None:
+                    on_skip(paths)
 
     return _with_borrowed_character_icons(indexes, exists)
 
@@ -418,9 +424,9 @@ def index_sources() -> frozenset[str]:
     return frozenset(path for spec in INDEX_SPECS for path in (*spec.sources, *spec.older_sources))
 
 
-def skipped_tables(specs: list[IndexSpec]) -> str:
-    """The file names of the skipped specs' sources, sorted and comma-separated, for the status line."""
-    return ", ".join(sorted({path.rsplit("/", 1)[-1] for spec in specs for path in spec.sources}))
+def skipped_tables(skipped: list[tuple[str, ...]]) -> str:
+    """The file names of the paths `on_skip` got, sorted and comma-separated, for the status line."""
+    return ", ".join(sorted({path.rsplit("/", 1)[-1] for paths in skipped for path in paths}))
 
 
 def _with_borrowed_character_icons(

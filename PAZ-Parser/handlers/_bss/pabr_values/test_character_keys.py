@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import struct
+from itertools import pairwise
 
 import pytest
 
@@ -14,8 +15,12 @@ from .parser import parse_value_table
 from .tables import VALUE_TABLES
 
 
-_WIDE_KEY_TABLES = tuple(
-    table for table in VALUE_TABLES if any(span.first == WIDE_KEY_CLIENT for span in table.clients)
+# (table, its u32 layout, its u16 layout). A later client can have added a layout over the u32 one.
+_WIDE_KEY_LAYOUTS = tuple(
+    (table, wide, narrow)
+    for table in VALUE_TABLES
+    for wide, narrow in pairwise(table.layouts)
+    if any(span.first == WIDE_KEY_CLIENT for span in wide.clients)
 )
 _ROW_COUNT = 2
 # The first field's value. Two u16 keys of this size read as one u32 are over `CHARACTER_KEY_LIMIT`.
@@ -41,10 +46,11 @@ def _file(layout: ValueTable) -> bytes:
     return pabr_file(head + count + row * _ROW_COUNT, ("a",))
 
 
-@pytest.mark.parametrize("table", _WIDE_KEY_TABLES, ids=lambda table: table.file_name)
-def test_both_key_widths_read_the_same_rows(table: ValueTable) -> None:
-    narrow = table.older_layouts[0]
-    wide_file, narrow_file = _file(table), _file(narrow)
+@pytest.mark.parametrize(
+    ("table", "wide", "narrow"), _WIDE_KEY_LAYOUTS, ids=[table.file_name for table, _, _ in _WIDE_KEY_LAYOUTS]
+)
+def test_both_key_widths_read_the_same_rows(table: ValueTable, wide: ValueTable, narrow: ValueTable) -> None:
+    wide_file, narrow_file = _file(wide), _file(narrow)
     assert len(wide_file) > len(narrow_file)
     records = parse_value_table(wide_file, table)
     assert len(records) == (1 if table.rows is RowCount.ONE else _ROW_COUNT)

@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes | Records          | Row bytes |
 | ------ | -------------- | ------------------- | ----- | ---------------- | --------- |
-| 1      | 2011 and later | `abyssmovecost.bss` | 3,140 | 256 Move, 16 Row | 12        |
+| 1      | 2011 and later | `abyssmovecost.bss` | 3,140 | 16 Row, 256 Move | 12        |
 
 | Layout | File                | Known            | Unknown    |
 | ------ | ------------------- | ---------------- | ---------- |
@@ -27,6 +27,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `11e83c1f9364`  |
 | 3561   | Layout 1 | `11e83c1f9364`  |
 | 3537   | Layout 1 | `11e83c1f9364`  |
 | 3483   | Layout 1 | `11e83c1f9364`  |

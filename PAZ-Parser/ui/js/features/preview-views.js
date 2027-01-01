@@ -39,9 +39,13 @@ export const previewViewMethods = {
       } else if (action === "model-reset") this._resetModelView();
       else if (action === "model-bones") this._toggleModelBones(button);
       else if (action === "model-play") this._toggleModelPlay();
-      else if (action === "goto-record") this._showParsedRecord(Number(button.dataset.record));
+      else if (action === "goto-record") {
+        this._visitRow();
+        this._showParsedRecord(Number(button.dataset.record));
+      }
       else if (action === "ai-filter") this._toggleAiFilter(button.dataset.value);
       else if (action === "open-record") this._openRecord(button.dataset);
+      else if (action === "open-file") this._openFile(button.dataset.path);
     });
   },
 
@@ -53,10 +57,17 @@ export const previewViewMethods = {
     if (model) this._initModelView(model);
   },
 
+  async _openFile(path) {
+    const file = await window.pywebview.api.client_file_name(path);
+    return this._selectFile(file.path, file.name);
+  },
+
   // Opens the file at `path` on its Parsed tab and pages to the first record
   // whose `field` reads `value` (Api.find_record), as Ctrl+F marks a match.
-  async _openRecord({ path, field, value }) {
-    await this._selectFile(path, path.slice(path.lastIndexOf("/") + 1), "parsed");
+  async _openRecord({ path: linked, field, value }) {
+    const { path, name } = await window.pywebview.api.client_file_name(linked);
+    if (path === this._selectedPath) this._visitRow();
+    await this._selectFile(path, name, "parsed");
     if (this._selectedPath !== path || this._parsedHtml === null) return;
     if (this._activeTab !== "parsed") this.switchTab("parsed", { isSaved: false });
     const result = await window.pywebview.api.find_record(path, field, value);

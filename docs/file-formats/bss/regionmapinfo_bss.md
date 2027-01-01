@@ -5,7 +5,7 @@
 The bitmaps the game looks a world position up in (its region, siege area
 or audio zone): one row per map with its key, its map type, the sector
 rectangle the image covers and the image file name. The image is
-`ui_texture/minimap/area/<image_path>.bkd` in lower case with its `.rid`
+[`ui_texture/minimap/area/<image_path>.bkd`](../other/regionmap_bkd.md) in lower case with its `.rid`
 palette (`RegionMap_New.bmp` is `regionmap_new.bmp.bkd`).
 [fieldinfo.bss](fieldinfo_bss.md) stores these keys in its
 `*_map_index` fields (see its Map Index Fields). The file is the client copy
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `d06318f71a21`  |
 | 3561   | Layout 2 | `d06318f71a21`  |
 | 3537   | Layout 2 | `d06318f71a21`  |
 | 3483   | Layout 2 | `d06318f71a21`  |

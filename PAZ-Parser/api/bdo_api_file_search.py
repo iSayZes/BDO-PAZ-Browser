@@ -7,8 +7,11 @@ client 3464, `*` matches 871,657 files: about 165 MB of rows in one answer.
 
 from __future__ import annotations
 
-from .bdo_api_helpers import FileSearchHits, _norm, folder_then_name, path_matcher, search_result
+from bdo_models import PazEntry
+
+from .bdo_api_helpers import search_result
 from .bdo_api_state import ApiState
+from .bdo_file_names import FileNameIndex, FileSearchHits
 
 SEARCH_PAGE_SIZE = 1000
 
@@ -36,8 +39,15 @@ class FileSearchMixin(ApiState):
         last = self._file_search
         if last is not None and last.query == query and last.entries is entries:
             return last
-        is_hit = path_matcher(query)
-        all_paths = (_norm(entry.internal_path) for entry in entries)
-        hits = FileSearchHits(query, entries, tuple(sorted((p for p in all_paths if is_hit(p)), key=folder_then_name)))
+        hits = FileSearchHits(query, entries, self._file_name_index(entries).matches(query))
         self._file_search = hits
         return hits
+
+    def _file_name_index(self, entries: list[PazEntry]) -> FileNameIndex:
+        """The sorted paths of `entries`. Building them takes 0.6 s on client 3561, so the
+        folder load does it in the background, before the first search."""
+        index = self._file_names
+        if index is None or index.entries is not entries:
+            index = FileNameIndex(entries)
+            self._file_names = index
+        return index

@@ -1,6 +1,7 @@
 """instancedungeonskillinfo.bss preview handler: one row per skill of each class type and quick slot."""
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
 from bdo_models import PazEntry
@@ -14,6 +15,7 @@ from _common.lang import handler_text, load_handler_strings
 from _common.pa_text import pa_cell, pa_fields
 from _common.skill import skill_name_tagged, split_skill_key
 from _common.skill_cells import skill_link
+from _bss.skillquickslotinfo.parser import FILE_NAME as QUICK_SLOT_FILE, class_row_count
 from .parser import FILE_NAME, InstanceDungeonSkills, SkillEntry, parse_instancedungeonskillinfo
 
 
@@ -67,7 +69,21 @@ def _records(parsed: InstanceDungeonSkills) -> list[dict]:
     return records
 
 
+def _quick_slot_rows(data: bytes | None) -> int | None:
+    """The class row count of `skillquickslotinfo.bss`, which this file does not store; None without a readable one."""
+    if data is None:
+        return None
+    try:
+        return class_row_count(data)
+    except ValueError:
+        logging.warning("Could not read the class row count of %s", QUICK_SLOT_FILE, exc_info=True)
+        return None
+
+
 class InstanceDungeonSkillInfoBssHandler(PreviewHandler):
+    def companions(self, entry: PazEntry) -> list[str]:
+        return [f"{entry.internal_path.rsplit('/', 1)[0]}/{QUICK_SLOT_FILE}"]
+
     def _columns(self) -> list[Column]:
         cols = load_handler_strings(self.lang, _LANG_DIR)["columns"]
         return [
@@ -97,7 +113,7 @@ class InstanceDungeonSkillInfoBssHandler(PreviewHandler):
         companions: dict[str, bytes],
     ) -> list[dict]:
         try:
-            return _records(parse_instancedungeonskillinfo(data))
+            return _records(parse_instancedungeonskillinfo(data, _quick_slot_rows(companions.get(QUICK_SLOT_FILE))))
         except ValueError as ex:
             return [{_ERROR_FIELD: f"{FILE_NAME} could not be parsed: {ex}"}]
 

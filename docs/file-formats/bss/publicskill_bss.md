@@ -17,16 +17,17 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes  | Records        | Row bytes |
 | ------ | -------------- | ----------------- | ------ | -------------- | --------- |
-| 1      | 1194 and later | `publicskill.bss` | 57,976 | 1 String Table | 4         |
+| 1      | 1194 and later | `publicskill.bss` | 58,048 | 1 String Table | 4         |
 
 | Layout | File              | Known             | Unknown    |
 | ------ | ----------------- | ----------------- | ---------- |
-| 1      | `publicskill.bss` | 57,976 B (100.0%) | 0 B (0.0%) |
+| 1      | `publicskill.bss` | 58,048 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `ebf3b4e9739a`  |
 | 3561   | Layout 1 | `ebf3b4e9739a`  |
 | 3537   | Layout 1 | `ebf3b4e9739a`  |
 | 3483   | Layout 1 | `ebf3b4e9739a`  |

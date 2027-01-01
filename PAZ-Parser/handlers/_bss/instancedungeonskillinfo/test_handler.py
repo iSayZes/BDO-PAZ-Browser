@@ -12,6 +12,7 @@ from bdo_preview import set_handler_client
 from tests.framework import HandlerCase, HandlerResult, RangeTest, SchemaTest, case_id, run_case
 
 from _common.skill import skill_key
+from _bss.skillquickslotinfo.parser import CLASS_ROW_SIZE, FILE_NAME as QUICK_SLOT_FILE, class_row_count
 from .handler import InstanceDungeonSkillInfoBssHandler
 from .parser import FILE_NAME, LAYOUTS, SLOT_COUNT, ClassRowLayout, SkillEntry, SkillList, parse_instancedungeonskillinfo
 
@@ -23,7 +24,7 @@ _LEVEL = 1
 CASE = HandlerCase(
     handler_name=FILE_NAME,
     data_file=FILE_NAME,
-    companion_files={},
+    companion_files={QUICK_SLOT_FILE: QUICK_SLOT_FILE},
     loc_file="languagedata_en.loc",
     uses_loc=True,
     loc_fields=["class", "skill"],
@@ -114,6 +115,19 @@ def test_client_1784_tries_layout_3_first() -> None:
 
     with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 5: .*; Layout 4: .*; Layout 2: .*; Layout 1: "):
         parse_instancedungeonskillinfo(data)
+
+
+def test_a_new_class_row_reads_with_the_row_count_of_the_quick_slot_table() -> None:
+    rows = len(_NEWEST.class_types) + 1
+    data = _pabr_file({}, [(17054, _LEVEL, bytes([2]))], replace(_NEWEST, class_types=tuple(range(rows))))
+    slots_end = 4 + rows * CLASS_ROW_SIZE
+    quick_slots = b"PABR" + bytes(rows * CLASS_ROW_SIZE) + struct.pack("<III", 0, slots_end, 0)
+    entry = PazEntry("PAD00001.PAZ", CASE.internal_path, 0, 0, 0, 0, 0)
+    handler = InstanceDungeonSkillInfoBssHandler()
+
+    assert class_row_count(quick_slots) == rows
+    assert _ERROR_FIELD in handler.get_records(data, entry, {})[0]
+    assert [r["skill_no"] for r in handler.get_records(data, entry, {QUICK_SLOT_FILE: quick_slots})] == [17054]
 
 
 def test_82_rows_skip_the_class_types_32_to_50() -> None:

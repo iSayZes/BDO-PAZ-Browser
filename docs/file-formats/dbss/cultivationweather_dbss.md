@@ -20,7 +20,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes  | Records                                             | Row bytes |
 | ------ | -------------- | ------------------------------- | ------ | --------------------------------------------------- | --------- |
-| 2      | 2726 and later | `cultivationweather.dbss`       | 77,916 | 5,247 Range, 2,020 Weather, 404 Payload, 404 Record | 12        |
+| 2      | 2726 and later | `cultivationweather.dbss`       | 77,916 | 404 Record, 404 Payload, 2,020 Weather, 5,247 Range | 12        |
 | 2      | 2726 and later | `cultivationweatheroffset.dbss` | 4,852  | 404 Offset Row                                      | 12        |
 | 1      | 1346 to 2717   | `cultivationweather.dbss`       | 64,771 | 4,454 Range, 1,715 Weather, 343 Payload, 343 Record | 12        |
 | 1      | 1346 to 2717   | `cultivationweatheroffset.dbss` | 3,434  | 343 Offset Row                                      | 10        |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `131d46f5230b`  |
 | 3561   | Layout 2             | `131d46f5230b`  |
 | 3537   | Layout 2             | `131d46f5230b`  |
 | 3483   | Layout 2             | `131d46f5230b`  |

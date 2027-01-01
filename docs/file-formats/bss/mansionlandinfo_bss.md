@@ -20,12 +20,12 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes | Records               | Row bytes |
 | ------ | -------------- | --------------------- | ----- | --------------------- | --------- |
-| 6      | 1602 and later | `mansionlandinfo.bss` | 408   | 4 Row                 | 97        |
+| 6      | 3561 and later | `mansionlandinfo.bss` | 408   | 4 Row                 | 97        |
 | 5      | 2644 to 3537   | `mansionlandinfo.bss` | 392   | 4 Row                 | 93        |
 | 4      | 2602 to 2637   | `mansionlandinfo.bss` | 344   | 4 Row                 | 81        |
 | 3      | 2189 to 2601   | `mansionlandinfo.bss` | 251   | 3 Row                 | 77        |
 | 2      | 2171 to 2183   | `mansionlandinfo.bss` | 96    | 1 Row, 1 String Table | 76        |
-| 1      | 1737 to 2163   | `mansionlandinfo.bss` | 88    | 1 Row, 1 String Table | 68        |
+| 1      | 1602 to 2163   | `mansionlandinfo.bss` | 88    | 1 Row, 1 String Table | 68        |
 
 | Layout | File                  | Known         | Unknown       |
 | ------ | --------------------- | ------------- | ------------- |
@@ -40,6 +40,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `42f28c8fdd09`  |
 | 3561   | Layout 6 | `42f28c8fdd09`  |
 | 3537   | Layout 5 | `42f28c8fdd09`  |
 | 3483   | Layout 5 | `42f28c8fdd09`  |
@@ -287,26 +288,26 @@ Every client the doc check read, and the layout its files fit.
 | 1749   | Layout 1 | `42f28c8fdd09`  |
 | 1743   | Layout 1 | `42f28c8fdd09`  |
 | 1737   | Layout 1 | `42f28c8fdd09`  |
-| 1731   | Layout 6 | `42f28c8fdd09`  |
-| 1725   | Layout 6 | `42f28c8fdd09`  |
-| 1717   | Layout 6 | `42f28c8fdd09`  |
-| 1710   | Layout 6 | `42f28c8fdd09`  |
-| 1704   | Layout 6 | `42f28c8fdd09`  |
-| 1698   | Layout 6 | `42f28c8fdd09`  |
-| 1690   | Layout 6 | `42f28c8fdd09`  |
-| 1685   | Layout 6 | `42f28c8fdd09`  |
-| 1680   | Layout 6 | `42f28c8fdd09`  |
-| 1674   | Layout 6 | `42f28c8fdd09`  |
-| 1668   | Layout 6 | `42f28c8fdd09`  |
-| 1659   | Layout 6 | `42f28c8fdd09`  |
-| 1649   | Layout 6 | `42f28c8fdd09`  |
-| 1642   | Layout 6 | `42f28c8fdd09`  |
-| 1636   | Layout 6 | `42f28c8fdd09`  |
-| 1628   | Layout 6 | `42f28c8fdd09`  |
-| 1622   | Layout 6 | `42f28c8fdd09`  |
-| 1614   | Layout 6 | `42f28c8fdd09`  |
-| 1608   | Layout 6 | `42f28c8fdd09`  |
-| 1602   | Layout 6 | `42f28c8fdd09`  |
+| 1731   | Layout 1 | `42f28c8fdd09`  |
+| 1725   | Layout 1 | `42f28c8fdd09`  |
+| 1717   | Layout 1 | `42f28c8fdd09`  |
+| 1710   | Layout 1 | `42f28c8fdd09`  |
+| 1704   | Layout 1 | `42f28c8fdd09`  |
+| 1698   | Layout 1 | `42f28c8fdd09`  |
+| 1690   | Layout 1 | `42f28c8fdd09`  |
+| 1685   | Layout 1 | `42f28c8fdd09`  |
+| 1680   | Layout 1 | `42f28c8fdd09`  |
+| 1674   | Layout 1 | `42f28c8fdd09`  |
+| 1668   | Layout 1 | `42f28c8fdd09`  |
+| 1659   | Layout 1 | `42f28c8fdd09`  |
+| 1649   | Layout 1 | `42f28c8fdd09`  |
+| 1642   | Layout 1 | `42f28c8fdd09`  |
+| 1636   | Layout 1 | `42f28c8fdd09`  |
+| 1628   | Layout 1 | `42f28c8fdd09`  |
+| 1622   | Layout 1 | `42f28c8fdd09`  |
+| 1614   | Layout 1 | `42f28c8fdd09`  |
+| 1608   | Layout 1 | `42f28c8fdd09`  |
+| 1602   | Layout 1 | `42f28c8fdd09`  |
 | 1598   | No file  | `42f28c8fdd09`  |
 | 1594   | No file  | `42f28c8fdd09`  |
 | 1590   | No file  | `42f28c8fdd09`  |

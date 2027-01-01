@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes  | Records                                | Row bytes |
 | ------ | -------------- | --------------------- | ------ | -------------------------------------- | --------- |
-| 1      | 1421 and later | `skillcomboguide.bss` | 18,240 | 1,072 Step, 321 Combo, 26 Class Combos | 6         |
+| 1      | 1421 and later | `skillcomboguide.bss` | 18,240 | 26 Class Combos, 321 Combo, 1,072 Step | 6         |
 
 | Layout | File                  | Known             | Unknown    |
 | ------ | --------------------- | ----------------- | ---------- |
@@ -27,6 +27,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `5e07d6695c80`  |
 | 3561   | Layout 1 | `5e07d6695c80`  |
 | 3537   | Layout 1 | `5e07d6695c80`  |
 | 3483   | Layout 1 | `5e07d6695c80`  |

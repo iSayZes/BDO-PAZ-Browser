@@ -15,7 +15,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                            | Bytes  | Records                  | Row bytes |
 | ------ | ------------- | ------------------------------- | ------ | ------------------------ | --------- |
-| 1      | 805 and later | `uipracticeskilltreelayout.bss` | 37,628 | 9,384 Cell, 8 Class Grid | 4         |
+| 1      | 805 and later | `uipracticeskilltreelayout.bss` | 37,628 | 8 Class Grid, 9,384 Cell | 4         |
 
 | Layout | File                            | Known             | Unknown    |
 | ------ | ------------------------------- | ----------------- | ---------- |
@@ -25,6 +25,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `a79d73a75aef`  |
 | 3561   | Layout 1             | `a79d73a75aef`  |
 | 3537   | Layout 1             | `a79d73a75aef`  |
 | 3483   | Layout 1             | `a79d73a75aef`  |

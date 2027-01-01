@@ -76,8 +76,8 @@ def apply_changes(
 ) -> ApplyReport:
     """Write `changes` into the client in `paz`; returns what changed.
 
-    `newest_client` is `live_guard.newest_client()`: a client that new is only
-    written with `allow_live`. A dry run builds and checks the archives, then
+    `newest_client` is `live_guard.newest_client()`, one of the signs of a live
+    client. Such a client is only written with `allow_live`. A dry run builds and checks the archives, then
     drops them. Raises WriterError when the write is refused or fails; the
     client is then as it was before.
     """
@@ -90,7 +90,7 @@ def apply_changes(
             files = replace(changes, restore=changes.restore - loc_names)
             write = _Write(mod, files) if files.write or files.delete or files.restore else None
             version = write.original.version if write is not None else _client_version(paz)
-            if not allow_live and not dry_run and is_live_client(version, newest_client):
+            if not allow_live and not dry_run and is_live_client(paz, version, newest_client):
                 raise WriterError("liveClient", version=version)
             return _run(mod, write, TextWrite(mod, changes.texts, loc_names), dry_run)
         except OSError as ex:
@@ -165,7 +165,7 @@ def restore_all(paz: Path, *, newest_client: int | None, allow_live: bool = Fals
             meta = (paz / META_NAME).read_bytes()
             is_current = state is None or Digest.of(meta) == state.written_meta
             version = int.from_bytes(meta[:4], "little")
-            if is_current and not allow_live and is_live_client(version, newest_client):
+            if is_current and not allow_live and is_live_client(paz, version, newest_client):
                 raise WriterError("liveClient", version=version)
             moves: list[Move] = []
             restored: list[str] = []

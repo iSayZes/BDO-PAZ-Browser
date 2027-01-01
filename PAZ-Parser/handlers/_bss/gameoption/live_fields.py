@@ -92,8 +92,8 @@ def _live_class_options() -> Runs:
     return runs
 
 
-# The live record from the head's end to the string table.
-LIVE_RUNS: Runs = (
+# The record of client 3561 from the head's end to the string table.
+LIVE_RUNS_3561: Runs = (
     *BODY_RUNS,
     *_live_balance_lists(),
     RATE_OPTIONS,
@@ -102,3 +102,18 @@ LIVE_RUNS: Runs = (
     *_live_class_options(),
     *LIVE_TAIL_RUNS,
 )
+
+
+def without_fantasy_need_item(runs: Runs) -> Runs:
+    """`runs` of client 3561 as client 3569 stores them.
+
+    The item of the Mythical horse exchange moved to `servantfantasymix.bss`,
+    and the highest success rate is gone.
+    """
+    return without(
+        runs, "fantasy_upgrade_need_item_key", "fantasy_upgrade_item_max_count", "fantasy_upgrade_max_success_rate",
+    )
+
+
+# The live record from the head's end to the string table.
+LIVE_RUNS: Runs = without_fantasy_need_item(LIVE_RUNS_3561)

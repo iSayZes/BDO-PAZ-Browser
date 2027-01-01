@@ -26,13 +26,13 @@ docs/file-formats/dbss/characterstatic_dbss.md.
 from __future__ import annotations
 
 import struct
-from collections.abc import Iterator
 
 from _common.binary import whole_float
 from _common.knowledge_script import knowledge_id_of
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows
 from _common.client_versions import client_order
 from _common.prefixed_string import read_prefixed_at
+from _common.shared_parse import shared_parse
 from .layouts import LAYOUTS, RecordLayout
 
 _TAG = 0x08
@@ -202,7 +202,8 @@ def korean_title(title_kr: str) -> str:
     return "" if title_kr == KOREAN_NAME_PLACEHOLDER else title_kr
 
 
-def _readable_records(data: bytes, offset_data: bytes) -> Iterator[dict]:
+@shared_parse
+def _readable_records(data: bytes, offset_data: bytes) -> list[dict]:
     """Every record that parses, in offset-table order, for the lookup index builders.
 
     A malformed record, or every record of a file no layout fits, is skipped
@@ -213,12 +214,14 @@ def _readable_records(data: bytes, offset_data: bytes) -> Iterator[dict]:
     try:
         layout = record_layout(data, rows)
     except ValueError:
-        return
+        return []
+    records: list[dict] = []
     for row in rows:
         try:
-            yield _parse_record(data, row, layout)
+            records.append(_parse_record(data, row, layout))
         except (ValueError, struct.error):
             continue
+    return records
 
 
 def build_knowledge_character_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:

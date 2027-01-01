@@ -5,9 +5,11 @@ from collections.abc import Mapping, Sequence
 from functools import partial
 
 from _common.layout import walker
-from _common.layout.model import FILE_LAYOUT, Layout, Structure, companion_key, resolved_structures
+from _common.layout.model import FILE_LAYOUT, Layout, Structure, companion_key, resolved_structures, sized_by_fields
 from _common.layout.type_grammar import parse_type
 from _common.layout.walk_model import FileFit, LayoutFit, LayoutMiss, WalkError
+
+from paz.table_rename import are_tables_renamed
 
 from .native_walk import NativeBreak, walk_file
 
@@ -44,6 +46,9 @@ def fit_layout(layouts: Sequence[Layout], number: int, files: Mapping[str, bytes
 def _fit_layout(
     number: int, structures: Mapping[str, Structure], files: Mapping[str, bytes], offset_walks: OffsetWalks
 ) -> LayoutFit | LayoutMiss:
+    if are_tables_renamed():
+        # Such a client ships no offset files: the rows end where their fields do.
+        structures = {name: sized_by_fields(structure) for name, structure in structures.items()}
     order = _walk_order(structures, files)
     sizes_by_file: dict[str, dict[int, int]] = {}
     fits: dict[str, FileFit] = {}

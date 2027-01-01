@@ -19,8 +19,8 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File         | Bytes | Records | Row bytes |
 | ------ | -------------- | ------------ | ----- | ------- | --------- |
-| 2      | 1504 and later | `letter.bss` | 5,408 | 53 Row  | 13        |
-| 1      | 1524 to 1685   | `letter.bss` | 1,651 | 13 Row  | 12        |
+| 2      | 1690 and later | `letter.bss` | 5,408 | 53 Row  | 13        |
+| 1      | 1504 to 1685   | `letter.bss` | 1,651 | 13 Row  | 12        |
 
 | Layout | File         | Known            | Unknown    |
 | ------ | ------------ | ---------------- | ---------- |
@@ -31,6 +31,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `2fee90e21355`  |
 | 3561   | Layout 2 | `2fee90e21355`  |
 | 3537   | Layout 2 | `2fee90e21355`  |
 | 3483   | Layout 2 | `2fee90e21355`  |
@@ -312,10 +313,10 @@ Every client the doc check read, and the layout its files fit.
 | 1537   | Layout 1 | `2fee90e21355`  |
 | 1529   | Layout 1 | `2fee90e21355`  |
 | 1524   | Layout 1 | `2fee90e21355`  |
-| 1519   | Layout 2 | `2fee90e21355`  |
-| 1509   | Layout 2 | `2fee90e21355`  |
-| 1506   | Layout 2 | `2fee90e21355`  |
-| 1504   | Layout 2 | `2fee90e21355`  |
+| 1519   | Layout 1 | `2fee90e21355`  |
+| 1509   | Layout 1 | `2fee90e21355`  |
+| 1506   | Layout 1 | `2fee90e21355`  |
+| 1504   | Layout 1 | `2fee90e21355`  |
 | 1500   | No file  | `2fee90e21355`  |
 | 1493   | No file  | `2fee90e21355`  |
 | 1489   | No file  | `2fee90e21355`  |

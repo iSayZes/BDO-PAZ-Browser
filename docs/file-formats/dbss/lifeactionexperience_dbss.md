@@ -16,18 +16,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                              | Bytes  | Records          | Row bytes |
 | ------ | -------------- | --------------------------------- | ------ | ---------------- | --------- |
-| 1      | 1346 and later | `lifeactionexperience.dbss`       | 79,356 | 3,052 Row        | 26        |
+| 1      | 1346 and later | `lifeactionexperience.dbss`       | 79,590 | 3,061 Row        | 26        |
 | 1      | 1346 and later | `lifeactionexperienceoffset.dbss` | 36,628 | 3,052 Offset Row | 12        |
 
 | Layout | File                              | Known             | Unknown    |
 | ------ | --------------------------------- | ----------------- | ---------- |
-| 1      | `lifeactionexperience.dbss`       | 79,356 B (100.0%) | 0 B (0.0%) |
+| 1      | `lifeactionexperience.dbss`       | 79,590 B (100.0%) | 0 B (0.0%) |
 | 1      | `lifeactionexperienceoffset.dbss` | 36,628 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 1             | `95658854907b`  |
 | 3561   | Layout 1             | `95658854907b`  |
 | 3537   | Layout 1             | `95658854907b`  |
 | 3483   | Layout 1             | `95658854907b`  |

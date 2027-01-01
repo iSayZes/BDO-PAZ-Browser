@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Dateien filtern…",
-    "searchInFiles": "In allen Dateien suchen",
-    "searchInFilesTitle": "In Dateiinhalten suchen"
+    "searchInFiles": "In allen Tabellen suchen",
+    "searchInFilesTitle": "Inhalte aller .bss- und .dbss-Tabellen durchsuchen"
   },
   "contentSearch": {
     "modeString": "Text",
@@ -153,7 +153,6 @@
     "pattern": "Muster…",
     "search": "Suchen",
     "cancel": "Abbrechen",
-    "in": "In:",
     "noMatches": "Keine Treffer gefunden.",
     "matchOne": "1 Treffer",
     "matchMany": "{count} Treffer"
@@ -172,6 +171,8 @@
   },
   "preview": {
     "title": "Vorschau",
+    "back": "Zurück (Alt+Links)",
+    "forward": "Vorwärts (Alt+Rechts)",
     "tabHex": "Hex",
     "tabParsed": "Geparst",
     "selectFile": "Datei für Vorschau auswählen.",
@@ -369,6 +370,12 @@
     "sectionLog": "Protokolldatei",
     "logHint": "Fehler werden in diese Datei geschrieben. Hänge sie an einen Fehlerbericht auf GitHub an.",
     "showLogFile": "Im Ordner anzeigen",
+    "reportHint": "Wurdest du um einen Abdeckungsbericht gebeten? Dies prüft jede Spieltabelle und speichert eine Textdatei zum Mitschicken. Das dauert etwa eine Minute.",
+    "createReport": "Bericht erstellen",
+    "cancelReport": "Bericht abbrechen",
+    "reportProgress": "{done} von {total} Tabellen geprüft",
+    "reportCancelled": "Abgebrochen, nichts wurde gespeichert",
+    "reportSaved": "Gespeichert: {path}",
     "locMissing": "LOC fehlt",
     "rowHeightDown": "Kleinere Zeilen",
     "rowHeightUp": "Höhere Zeilen",
@@ -412,6 +419,7 @@
     "extractDone": "Fertig, {extracted} extrahiert, {skipped} übersprungen, {failed} fehlgeschlagen.",
     "searching": "Suche… {done}/{total} Dateien gescannt, bisher {matches} Treffer",
     "searchDone": "Suche abgeschlossen, {matches} Datei(en) von {total} gescannten gefunden",
+    "searchDoneUnread": "Suche abgeschlossen, {matches} Datei(en) von {total} gescannten gefunden. {unread} nicht lesbar, siehe app.log",
     "pluginsReloaded": "Plugins neu geladen.",
     "reloadSourceOnly": "Handler neu laden geht nur beim Start aus dem Quellcode.",
     "updateDownloading": "Lade v{version} herunter: {mb} MB",
@@ -474,7 +482,7 @@
     "fileNotCached": "Dateidaten nicht zwischengespeichert, lade die Datei neu",
     "parsedNotCached": "Keine ausgewerteten Daten zwischengespeichert, lade die Datei neu",
     "invalidSearchPattern": "Ungültiges Suchmuster",
-    "noFilesMatchExtensions": "Keine Dateien mit den gewählten Endungen",
+    "noTablesToSearch": "Dieser Ordner enthält keine durchsuchbaren Tabellen",
     "unknownCache": "Unbekannter Cache: {id}",
     "notKnowledgeProgress": "Die Datei enthält keine Liste von Wissens-IDs",
     "knowledgeNotSaved": "Das erlernte Wissen konnte nicht gespeichert werden",
@@ -565,7 +573,7 @@
     "warningBackup": "Die Originale jedes geänderten Archivs bleiben im Ordner _paz_mod daneben. „Geänderte Dateien“ stellt sie wieder her.",
     "warningAccept": "Verstanden",
     "liveTitle": "Das ist ein Live-Client",
-    "liveText": "Der PAZ-Ordner ist Client {version}, den die Live-Server noch annehmen können. Trotzdem hineinschreiben?",
+    "liveText": "Der PAZ-Ordner ist Client {version}, den die Live-Server noch annehmen können. Trotzdem hineinschreiben? Die App fragt das einmal pro PAZ-Ordner.",
     "liveWrite": "Trotzdem schreiben",
     "writeFailed": "Es wurde nichts geschrieben",
     "moreChanges": "und {count} weitere",

@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes   | Records                                             | Row bytes |
 | ------ | -------------- | ---------------------- | ------- | --------------------------------------------------- | --------- |
-| 2      | 2171 and later | `actionexp.dbss`       | 577,128 | 6,480 Level Row, 6,480 Level Entry, 102 Class Block | 85        |
+| 2      | 2171 and later | `actionexp.dbss`       | 577,128 | 102 Class Block, 6,480 Level Entry, 6,480 Level Row | 89        |
 | 2      | 2171 and later | `actionexpoffset.dbss` | 78,164  | 6,480 Offset Row, 101 Offset Block                  | 12        |
 | 1      | 1346 to 2163   | `actionexp.dbss`       | 316,308 | 3,900 Level Row, 3,900 Level Entry, 102 Class Block | 77        |
 | 1      | 1346 to 2163   | `actionexpoffset.dbss` | 47,204  | 3,900 Offset Row, 101 Offset Block                  | 12        |
@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `dfa599f0595c`  |
 | 3561   | Layout 2             | `dfa599f0595c`  |
 | 3537   | Layout 2             | `dfa599f0595c`  |
 | 3483   | Layout 2             | `dfa599f0595c`  |

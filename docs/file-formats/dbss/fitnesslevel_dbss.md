@@ -12,18 +12,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records                        | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | ------------------------------ | --------- |
-| 1      | 1276 and later | `fitnesslevel.dbss`       | 4,453 | 153 Level Row, 3 Block         | 29        |
+| 1      | 1276 and later | `fitnesslevel.dbss`       | 6,193 | 3 Block, 213 Level Row         | 29        |
 | 1      | 1276 and later | `fitnessleveloffset.dbss` | 1,848 | 153 Offset Row, 3 Offset Block | 12        |
 
 | Layout | File                      | Known            | Unknown    |
 | ------ | ------------------------- | ---------------- | ---------- |
-| 1      | `fitnesslevel.dbss`       | 4,453 B (100.0%) | 0 B (0.0%) |
+| 1      | `fitnesslevel.dbss`       | 6,193 B (100.0%) | 0 B (0.0%) |
 | 1      | `fitnessleveloffset.dbss` | 1,848 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `cae0025a4383`  |
 | 3561   | Layout 1 | `cae0025a4383`  |
 | 3537   | Layout 1 | `cae0025a4383`  |
 | 3483   | Layout 1 | `cae0025a4383`  |

@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                    | Bytes  | Records                                       | Row bytes |
 | ------ | -------------- | --------------------------------------- | ------ | --------------------------------------------- | --------- |
-| 5      | 3561 and later | `hardcorecharacterstatstaticstatus.bss` | 10,226 | 47 Stat Body, 141 Attack, 141 Defense, 47 Row | 8         |
+| 5      | 3561 and later | `hardcorecharacterstatstaticstatus.bss` | 10,226 | 47 Row, 47 Stat Body, 141 Attack, 141 Defense | 8         |
 | 4      | 3326 to 3537   | `hardcorecharacterstatstaticstatus.bss` | 9,474  | 47 Stat Body, 141 Attack, 141 Defense, 47 Row | 8         |
 | 3      | 3030 to 3321   | `hardcorecharacterstatstaticstatus.bss` | 7,316  | 37 Stat Body, 111 Attack, 111 Defense, 37 Row | 8         |
 | 2      | 2919 to 3021   | `hardcorecharacterstatstaticstatus.bss` | 7,760  | 37 Stat Body, 111 Attack, 111 Defense, 37 Row | 8         |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 5 | `1cff356f6d64`  |
 | 3561   | Layout 5 | `1cff356f6d64`  |
 | 3537   | Layout 4 | `1cff356f6d64`  |
 | 3483   | Layout 4 | `1cff356f6d64`  |

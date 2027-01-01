@@ -15,7 +15,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                           | Bytes  | Records                                                        | Row bytes             |
 | ------ | -------------- | ------------------------------ | ------ | -------------------------------------------------------------- | --------------------- |
-| 5      | 3381 and later | `instancedungeonskillinfo.bss` | 15,540 | 1,940 Skill List, 194 Class Row, 2 Slot Table                  | 8                     |
+| 5      | 3381 and later | `instancedungeonskillinfo.bss` | 15,540 | 2 Slot Table, 194 Class Row, 1,940 Skill List                  | 8                     |
 | 4      | 2250 to 3373   | `instancedungeonskillinfo.bss` | 13,940 | 1,740 Skill List, 174 Class Row, 2 Slot Table                  | 8                     |
 | 3      | 1598 to 2243   | `instancedungeonskillinfo.bss` | 13,140 | 1,640 Skill List, 164 Class Row, 2 Slot Table                  | 8                     |
 | 2      | 1250 to 1594   | `instancedungeonskillinfo.bss` | 9,155  | 820 Skill List, 82 Class Row, 166 Skill Entry                  | 8 to 20, 9 on average |
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 5             | `dbcf3a57ec17`  |
 | 3561   | Layout 5             | `dbcf3a57ec17`  |
 | 3537   | Layout 5             | `dbcf3a57ec17`  |
 | 3483   | Layout 5             | `dbcf3a57ec17`  |
@@ -509,7 +510,11 @@ Every client the doc check read, and the layout its files fit.
 
 ## Companion Files
 
-None. Class names come from LOC type 21 and skill names from LOC type 10.
+| File                                                   | Required | Role                                   |
+| ------------------------------------------------------ | -------- | -------------------------------------- |
+| [`skillquickslotinfo.bss`](skillquickslotinfo_bss.md) | Optional | The class row count this file does not store, read when it is one no layout has |
+
+Class names come from LOC type 21 and skill names from LOC type 10.
 [`instancedungeonskillstatic.dbss`](../dbss/instancedungeonskillstatic_dbss.md)
 holds a Korean text for 157 of the 255 skills of client 1784.
 

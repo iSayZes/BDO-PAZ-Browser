@@ -162,6 +162,7 @@ from _dbss.employeecharactership.parser import LAYOUTS as EMPLOYEECHARACTERSHIP_
 from _dbss.employeeclientspawn.parser import LAYOUTS as EMPLOYEECLIENTSPAWN_LAYOUTS
 from _dbss.employeespawninfo.parser import LAYOUTS as EMPLOYEESPAWNINFO_LAYOUTS
 from _dbss.enchantstaticstatus.parser import LAYOUTS as ENCHANTSTATICSTATUS_LAYOUTS
+from _dbss.fairyfeedingitem.parser import LAYOUTS as FAIRYFEEDINGITEM_LAYOUTS
 from _dbss.familyskill.parser import LAYOUTS as FAMILYSKILL_LAYOUTS
 from _dbss.fieldboss.parser import LAYOUTS as FIELDBOSS_LAYOUTS
 from _dbss.findpartycategory.parser import LAYOUTS as FINDPARTYCATEGORY_LAYOUTS
@@ -418,6 +419,7 @@ _HANDLER_LAYOUTS = {
     "employeecharactership.dbss": EMPLOYEECHARACTERSHIP_LAYOUTS,
     "enchantstaticstatus.dbss": ENCHANTSTATICSTATUS_LAYOUTS,
     "fairyequipskillaquire.dbss": EQUIPSKILL_ROLL_LAYOUTS,
+    "fairyfeedingitem.dbss": FAIRYFEEDINGITEM_LAYOUTS,
     "familyskill.dbss": FAMILYSKILL_LAYOUTS,
     "explorepointexperience.dbss": EXPLORE_POINT.layouts,
     "fieldboss.dbss": FIELDBOSS_LAYOUTS,

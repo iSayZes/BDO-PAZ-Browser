@@ -30,7 +30,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                                   | Bytes  | Records                                               | Row bytes |
 | ------ | -------------- | ------------------------------------------------------ | ------ | ----------------------------------------------------- | --------- |
-| 3      | 3561 and later | `mapdata_real/spawnplacementfieldgrid/1/7/651_259.bss` | 29,104 | 780 Waypoint, 176 Spawn, 14 Square, 34 Index Position | 5         |
+| 3      | 3561 and later | `mapdata_real/spawnplacementfieldgrid/1/7/651_259.bss` | 29,104 | 14 Square, 176 Spawn, 780 Waypoint, 34 Index Position | 5         |
 | 2      | 805 to 3537    | `mapdata_real/spawnplacementfieldgrid/1/7/651_259.bss` | 28,752 | 780 Waypoint, 176 Spawn, 14 Square, 34 Index Position | 5         |
 | 1      | 771 to 794     | `mapdata_real/spawnplacementfieldgrid/1/7/651_259.bss` | 29,362 | 880 Waypoint, 176 Spawn, 14 Square, 41 Index Position | 5         |
 
@@ -44,6 +44,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `9295486b44c9`  |
 | 3561   | Layout 3 | `9295486b44c9`  |
 | 3537   | Layout 2 | `9295486b44c9`  |
 | 3483   | Layout 2 | `9295486b44c9`  |

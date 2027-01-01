@@ -14,11 +14,11 @@ Most of the zone flags and keys are named from two more sources (see Field Names
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File             | Bytes   | Records                                            | Row bytes |
-| ------ | -------------- | ---------------- | ------- | -------------------------------------------------- | --------- |
-| 3      | 3561 and later | `regioninfo.bss` | 675,569 | 1,595 Region Head, 1,595 Region Tail, 1,595 Region | 228       |
-| 2      | 2978 to 3537   | `regioninfo.bss` | 643,669 | 1,595 Region Head, 1,595 Region Tail, 1,595 Region | 210       |
-| 1      | 1762 to 1838   | `regioninfo.bss` | 555,972 | 1,063 Region Head, 1,063 Region Tail, 1,063 Region | 361       |
+| Layout | Clients        | File             | Bytes   | Records                                            | Row bytes                  |
+| ------ | -------------- | ---------------- | ------- | -------------------------------------------------- | -------------------------- |
+| 3      | 3561 and later | `regioninfo.bss` | 675,569 | 1,595 Region, 1,595 Region Head, 1,595 Region Tail | 409 to 497, 411 on average |
+| 2      | 2978 to 3537   | `regioninfo.bss` | 643,669 | 1,595 Region Head, 1,595 Region Tail, 1,595 Region | 210                        |
+| 1      | 1762 to 1838   | `regioninfo.bss` | 555,972 | 1,063 Region Head, 1,063 Region Tail, 1,063 Region | 361                        |
 
 | Layout | File             | Known             | Unknown         |
 | ------ | ---------------- | ----------------- | --------------- |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `401af5dc5ab7`  |
 | 3561   | Layout 3             | `401af5dc5ab7`  |
 | 3537   | Layout 2             | `401af5dc5ab7`  |
 | 3483   | Layout 2             | `401af5dc5ab7`  |
@@ -1312,7 +1313,7 @@ Names from `global_define_cpp_enum.luac`, without the `eRegionType_` prefix. The
 - **The capital records hold the live limits.** In game, Trina Fort (Calpheon) and City of the Dead (Ulukita) both show AP limit 680, damage reduction 530, evasion 908, accuracy 820 and damage reduction rate 30%: exactly Heidel's record, not their own `9999` and `540` sets. So the four capital records look like the limit sets per territory pair of the construction mode node wars: Heidel for Calpheon and Ulukita (gear score limit 720, confirmed by both nodes), Altinova and Valencia City (`9999`, uncapped) for Valencia and Edania (no gear score limit, consistent but not checked in game), Velia (`560` set) unconfirmed. The per-node sets in the table above look like leftovers from the older tier system. Both tooltips also show an HP limit of 11,000, which this file has no field for.
 - **Occupation mode overrides these values.** Balenos and Serendia run their node wars in occupation mode, and there the in-game node tooltip ignores this file: Castle Ruins, Glish Swamp, Orc Camp and Wolf Hills all show AP limit 395, evasion 738, damage reduction 335, damage reduction rate 20%, accuracy 650, 25 max participants and 3 max war heroes, while this file gives them four different limit sets and 55, 45, 65 and 80 participants. [`siegeterritoryoptionstaticstatus.bss`](siegeterritoryoptionstaticstatus_bss.md) holds them: its Balenos and Serendia row has HP 6,500, AP 395, damage reduction 335, accuracy 650, evasion 738 and damage reduction rate 20%, and its Calpheon and Ulukita row has HP 11,000 and Heidel's set. The tooltip also lists limits this file has no field for (critical hit rate and damage, back / down / air attack damage at 20%, HP 6,500, HP recovery 5, Black Spirit's Rage 100% and its recovery 0.15%, stamina 2,100).
 - `unknown_tail_86` (`0`, `5`, `15`) follows the territory pairs of the construction mode node wars on the land nodes: `0` on Balenos and Serendia (gear score limit 550), `5` on Calpheon and Ulukita (720), `15` on Valencia and Edania (no limit). Client 3537 swapped the last two pairs. The island nodes carry `0` in every territory.
-- Related files out of scope here: `regionclientdata.xml` and its per-service variants (`regionclientdata_<code>_.xml`) place NPCs and monsters per region and key them by `<RegionInfo Key=...>`, the same region key.
+- [`regionclientdata_<code>_.xml`](../other/regionclientdata_xml.md) places NPCs per region, keyed by the same region key (`<RegionInfo Key=...>`).
 - [`regioninfo_linkandcheckvalid2.bss`](regioninfo_linkandcheckvalid2_bss.md) stores `pc_delivery_region_keys` again, one record per region; its lists equal this file's in every record of client 3458, and the links are mutual (when A lists B, B lists A).
 
 ## Open Questions

@@ -25,6 +25,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | No file  | `dbbb62246d55`  |
 | 3561   | No file  | `dbbb62246d55`  |
 | 3537   | No file  | `dbbb62246d55`  |
 | 3483   | No file  | `dbbb62246d55`  |

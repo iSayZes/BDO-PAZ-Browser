@@ -1,4 +1,4 @@
-//! The layout plan `format_docs/native_plan.py` builds, and the
+//! The layout plan `handlers/_common/layout/native_plan.py` builds, and the
 //! operations `layout_walk.rs` runs it by.
 
 use pyo3::exceptions::PyValueError;

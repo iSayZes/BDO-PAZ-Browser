@@ -23,10 +23,10 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 | Layout | Clients        | File                    | Bytes | Records                 | Row bytes                |
 | ------ | -------------- | ----------------------- | ----- | ----------------------- | ------------------------ |
 | 3      | 2319 and later | `seasonpass.dbss`       | 7,737 | 205 Row, 5 Season Range | 37 to 149, 38 on average |
-| 2      | 1329 to 2313   | `seasonpass.dbss`       | 2,262 | 58 Row                  | 37 to 149, 39 on average |
-| 2      | 1329 to 2059   | `seasonpassoffset.dbss` | 604   | 50 Offset Row           | 12                       |
-| 1      | 1360 to 1622   | `seasonpass.dbss`       | 693   | 53 Row                  | 13                       |
-| 1      | 1360 to 1622   | `seasonpassoffset.dbss` | 640   | 53 Offset Row           | 12                       |
+| 2      | 1628 to 2313   | `seasonpass.dbss`       | 2,262 | 58 Row                  | 37 to 149, 39 on average |
+| 2      | 1628 to 2059   | `seasonpassoffset.dbss` | 604   | 50 Offset Row           | 12                       |
+| 1      | 1329 to 1622   | `seasonpass.dbss`       | 693   | 53 Row                  | 13                       |
+| 1      | 1329 to 1622   | `seasonpassoffset.dbss` | 640   | 53 Offset Row           | 12                       |
 
 | Layout | File                    | Known           | Unknown       |
 | ------ | ----------------------- | --------------- | ------------- |
@@ -40,6 +40,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `219f722699f0`  |
 | 3561   | Layout 3 | `219f722699f0`  |
 | 3537   | Layout 3 | `219f722699f0`  |
 | 3483   | Layout 3 | `219f722699f0`  |
@@ -304,19 +305,19 @@ Every client the doc check read, and the layout its files fit.
 | 1636   | Layout 2 | `219f722699f0`  |
 | 1628   | Layout 2 | `219f722699f0`  |
 | 1622   | Layout 1 | `219f722699f0`  |
-| 1614   | Layout 2 | `219f722699f0`  |
-| 1608   | Layout 2 | `219f722699f0`  |
-| 1602   | Layout 2 | `219f722699f0`  |
-| 1598   | Layout 2 | `219f722699f0`  |
-| 1594   | Layout 2 | `219f722699f0`  |
-| 1590   | Layout 2 | `219f722699f0`  |
-| 1587   | Layout 2 | `219f722699f0`  |
-| 1584   | Layout 2 | `219f722699f0`  |
-| 1579   | Layout 2 | `219f722699f0`  |
-| 1572   | Layout 2 | `219f722699f0`  |
-| 1565   | Layout 2 | `219f722699f0`  |
-| 1559   | Layout 2 | `219f722699f0`  |
-| 1554   | Layout 2 | `219f722699f0`  |
+| 1614   | Layout 1 | `219f722699f0`  |
+| 1608   | Layout 1 | `219f722699f0`  |
+| 1602   | Layout 1 | `219f722699f0`  |
+| 1598   | Layout 1 | `219f722699f0`  |
+| 1594   | Layout 1 | `219f722699f0`  |
+| 1590   | Layout 1 | `219f722699f0`  |
+| 1587   | Layout 1 | `219f722699f0`  |
+| 1584   | Layout 1 | `219f722699f0`  |
+| 1579   | Layout 1 | `219f722699f0`  |
+| 1572   | Layout 1 | `219f722699f0`  |
+| 1565   | Layout 1 | `219f722699f0`  |
+| 1559   | Layout 1 | `219f722699f0`  |
+| 1554   | Layout 1 | `219f722699f0`  |
 | 1547   | Layout 1 | `219f722699f0`  |
 | 1537   | Layout 1 | `219f722699f0`  |
 | 1529   | Layout 1 | `219f722699f0`  |
@@ -331,9 +332,9 @@ Every client the doc check read, and the layout its files fit.
 | 1485   | Layout 1 | `219f722699f0`  |
 | 1481   | Layout 1 | `219f722699f0`  |
 | 1474   | Layout 1 | `219f722699f0`  |
-| 1466   | Layout 2 | `219f722699f0`  |
-| 1462   | Layout 2 | `219f722699f0`  |
-| 1459   | Layout 2 | `219f722699f0`  |
+| 1466   | Layout 1 | `219f722699f0`  |
+| 1462   | Layout 1 | `219f722699f0`  |
+| 1459   | Layout 1 | `219f722699f0`  |
 | 1453   | Layout 1 | `219f722699f0`  |
 | 1450   | Layout 1 | `219f722699f0`  |
 | 1445   | Layout 1 | `219f722699f0`  |
@@ -347,7 +348,7 @@ Every client the doc check read, and the layout its files fit.
 | 1409   | Layout 1 | `219f722699f0`  |
 | 1405   | Layout 1 | `219f722699f0`  |
 | 1401   | Layout 1 | `219f722699f0`  |
-| 1396   | Layout 2 | `219f722699f0`  |
+| 1396   | Layout 1 | `219f722699f0`  |
 | 1391   | Layout 1 | `219f722699f0`  |
 | 1390   | Layout 1 | `219f722699f0`  |
 | 1386   | Layout 1 | `219f722699f0`  |
@@ -358,17 +359,17 @@ Every client the doc check read, and the layout its files fit.
 | 1364   | Layout 1 | `219f722699f0`  |
 | 1363   | Layout 1 | `219f722699f0`  |
 | 1360   | Layout 1 | `219f722699f0`  |
-| 1358   | Layout 2 | `219f722699f0`  |
-| 1355   | Layout 2 | `219f722699f0`  |
-| 1351   | Layout 2 | `219f722699f0`  |
-| 1348   | Layout 2 | `219f722699f0`  |
-| 1346   | Layout 2 | `219f722699f0`  |
-| 1341   | Layout 2 | `219f722699f0`  |
-| 1340   | Layout 2 | `219f722699f0`  |
-| 1338   | Layout 2 | `219f722699f0`  |
-| 1335   | Layout 2 | `219f722699f0`  |
-| 1333   | Layout 2 | `219f722699f0`  |
-| 1329   | Layout 2 | `219f722699f0`  |
+| 1358   | Layout 1 | `219f722699f0`  |
+| 1355   | Layout 1 | `219f722699f0`  |
+| 1351   | Layout 1 | `219f722699f0`  |
+| 1348   | Layout 1 | `219f722699f0`  |
+| 1346   | Layout 1 | `219f722699f0`  |
+| 1341   | Layout 1 | `219f722699f0`  |
+| 1340   | Layout 1 | `219f722699f0`  |
+| 1338   | Layout 1 | `219f722699f0`  |
+| 1335   | Layout 1 | `219f722699f0`  |
+| 1333   | Layout 1 | `219f722699f0`  |
+| 1329   | Layout 1 | `219f722699f0`  |
 | 1327   | No file  | `219f722699f0`  |
 | 1324   | No file  | `219f722699f0`  |
 | 1321   | No file  | `219f722699f0`  |

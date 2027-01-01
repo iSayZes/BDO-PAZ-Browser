@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes | Records           | Row bytes                  |
 | ------ | -------------- | --------------------- | ----- | ----------------- | -------------------------- |
-| 3      | 1346 and later | `cutscene.dbss`       | 8,882 | 68 Row, 68 Record | 100 to 160, 127 on average |
+| 3      | 1346 and later | `cutscene.dbss`       | 8,882 | 68 Record, 68 Row | 104 to 164, 131 on average |
 | 3      | 1346 and later | `cutsceneoffset.dbss` | 820   | 68 Offset Row     | 12                         |
 | 2      | 1280 to 1341   | `cutscene.dbss`       | 8,610 | 68 Row            | 100 to 160, 127 on average |
 | 2      | 1280 to 1341   | `cutsceneoffset.dbss` | 820   | 68 Offset Row     | 12                         |
@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `8fafdf60ab34`  |
 | 3561   | Layout 3 | `8fafdf60ab34`  |
 | 3537   | Layout 3 | `8fafdf60ab34`  |
 | 3483   | Layout 3 | `8fafdf60ab34`  |

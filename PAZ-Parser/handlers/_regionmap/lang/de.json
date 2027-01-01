@@ -1,0 +1,13 @@
+{
+  "columns": {
+    "index": "Index",
+    "color": "Farbe",
+    "regionKey": "Regionsschlüssel",
+    "region": "Region",
+    "pixels": "Pixel",
+    "area": "Fläche"
+  },
+  "meta": {
+    "count": "{count} Paletteneinträge"
+  }
+}

@@ -233,9 +233,9 @@ class EditMixin(TextEditMixin):
     # ── Links ────────────────────────────────────────────────────────────────
 
     def _table_path(self, file: str) -> str | None:
-        """The path of the table named `file`, or None when the client lacks it."""
-        path = f"{_TABLE_FOLDER}/{file}"
-        return path if self.get_entry(path) is not None else None
+        """The path the tree shows the table named `file` under, or None when the client lacks it."""
+        entry = self.get_entry(f"{_TABLE_FOLDER}/{file}")
+        return None if entry is None else self._shown_path(_norm(entry.internal_path))
 
     def _link_draft(self, kind: str) -> tuple[str, TableDraft]:
         file = TARGETS[kind].file

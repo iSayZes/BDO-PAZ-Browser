@@ -174,6 +174,7 @@ export const treeMethods = {
   },
 
   async _selectFile(path, name, icon) {
+    this._visitFile(path, name, icon);
     const seq = ++this._selectSeq;
     const setupStart = performance.now();
     document.querySelectorAll(".tree-node.selected").forEach((n) => n.classList.remove("selected"));

@@ -20,7 +20,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes   | Records               | Row bytes |
 | ------ | -------------- | ----------------------- | ------- | --------------------- | --------- |
-| 3      | 2235 and later | `attendance.dbss`       | 285,565 | 7,029 Reward, 310 Row | 25        |
+| 3      | 2235 and later | `attendance.dbss`       | 286,710 | 311 Row, 7,060 Reward | 25        |
 | 3      | 2235 and later | `attendanceoffset.dbss` | 3,104   | 310 Offset Row        | 10        |
 | 2      | 1749 to 2229   | `attendance.dbss`       | 175,848 | 4,524 Reward, 185 Row | 25        |
 | 2      | 1749 to 2229   | `attendanceoffset.dbss` | 1,854   | 185 Offset Row        | 10        |
@@ -29,7 +29,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                    | Known             | Unknown        |
 | ------ | ----------------------- | ----------------- | -------------- |
-| 3      | `attendance.dbss`       | 278,125 B (97.4%) | 7,440 B (2.6%) |
+| 3      | `attendance.dbss`       | 279,246 B (97.4%) | 7,464 B (2.6%) |
 | 3      | `attendanceoffset.dbss` | 3,104 B (100.0%)  | 0 B (0.0%)     |
 | 2      | `attendance.dbss`       | 171,408 B (97.5%) | 4,440 B (2.5%) |
 | 2      | `attendanceoffset.dbss` | 1,854 B (100.0%)  | 0 B (0.0%)     |
@@ -40,6 +40,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `a34e0dfaa05e`  |
 | 3561   | Layout 3 | `a34e0dfaa05e`  |
 | 3537   | Layout 3 | `a34e0dfaa05e`  |
 | 3483   | Layout 3 | `a34e0dfaa05e`  |

@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes | Records                   | Row bytes |
 | ------ | -------------- | ---------------- | ----- | ------------------------- | --------- |
-| 2      | 3473 and later | `bloodaltar.bss` | 3,363 | 72 Reward Entry, 24 Stage | 16        |
+| 2      | 3473 and later | `bloodaltar.bss` | 3,363 | 24 Stage, 72 Reward Entry | 16        |
 | 1      | 3283 to 3464   | `bloodaltar.bss` | 2,211 | 24 Stage                  | 40        |
 
 | Layout | File             | Known           | Unknown      |
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `5fdd34d4d217`  |
 | 3561   | Layout 2 | `5fdd34d4d217`  |
 | 3537   | Layout 2 | `5fdd34d4d217`  |
 | 3483   | Layout 2 | `5fdd34d4d217`  |

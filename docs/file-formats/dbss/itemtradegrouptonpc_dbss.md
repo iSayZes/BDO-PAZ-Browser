@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes   | Records                     | Row bytes |
 | ------ | -------------- | -------------------------------- | ------- | --------------------------- | --------- |
-| 3      | 3561 and later | `itemtradegrouptonpc.dbss`       | 210,766 | 1,626 Item Entry, 126 Group | 129       |
+| 3      | 3561 and later | `itemtradegrouptonpc.dbss`       | 210,766 | 126 Group, 1,626 Item Entry | 129       |
 | 3      | 3561 and later | `itemtradegrouptonpcoffset.dbss` | 1,516   | 126 Index Row               | 12        |
 | 2      | 2726 to 3537   | `itemtradegrouptonpc.dbss`       | 207,262 | 1,626 Item Entry, 126 Group | 127       |
 | 2      | 2726 to 3537   | `itemtradegrouptonpcoffset.dbss` | 1,264   | 126 Index Row               | 10        |
@@ -37,6 +37,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `57e257e1a4b1`  |
 | 3561   | Layout 3             | `57e257e1a4b1`  |
 | 3537   | Layout 2             | `57e257e1a4b1`  |
 | 3483   | Layout 2             | `57e257e1a4b1`  |

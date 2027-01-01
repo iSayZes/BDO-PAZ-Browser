@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -40,8 +41,11 @@ def _build_needles(query: str, mode: str) -> list[bytes] | None:
     return needles
 
 
+_SEARCHED_EXTENSIONS = (".bss", ".dbss")
 _SEARCH_WORKERS = 8
 _RESULT_BATCH = 20
+# A missing archive fails every file in it; the first ones tell why.
+_MAX_LOGGED_READ_FAILURES = 20
 
 
 class SearchMixin(ApiState):
@@ -128,12 +132,10 @@ class SearchMixin(ApiState):
 
         return {"offsets": offsets, "total": len(offsets)}
 
-    def search_all_files(self, query: str, mode: str, extensions: list[str] | None = None) -> dict:
-        """Start a background cross-file content search.
+    def search_all_files(self, query: str, mode: str) -> dict:
+        """Start a background content search over every `.bss` and `.dbss` table.
 
-        mode:       "hex" | "string"
-        extensions: list of lowercase dotted extensions to scan, e.g. [".bss", ".dbss"].
-                    Defaults to [".bss", ".dbss"].
+        mode: "hex" | "string"
         Scans only handled files when the handled-only setting is on.
         Fires app.onGlobalSearchDone(results) when complete.
         """
@@ -145,10 +147,9 @@ class SearchMixin(ApiState):
         if needles is None:
             return {"error": ui_text("errors.invalidSearchPattern")}
 
-        exts = {e.lower() for e in (extensions or [".bss", ".dbss"])}
-        candidates = [e for e in self._visible_entries() if Path(e.internal_path).suffix.lower() in exts]
+        candidates = [e for e in self._visible_entries() if e.internal_path.lower().endswith(_SEARCHED_EXTENSIONS)]
         if not candidates:
-            return {"error": ui_text("errors.noFilesMatchExtensions")}
+            return {"error": ui_text("errors.noTablesToSearch")}
 
         self._global_search_cancel.set()
         cancel = threading.Event()
@@ -172,15 +173,10 @@ class SearchMixin(ApiState):
         paz_root: Path,
         cancel: threading.Event,
     ) -> dict | None:
+        """The result row of `entry`, or None without a match. Raises when the file cannot be read."""
         if cancel.is_set():
             return None
-        try:
-            data = read_entry_payload(
-                archive_path=paz_root / entry.archive_name,
-                entry=entry,
-            )
-        except Exception:
-            return None
+        data = read_entry_payload(archive_path=paz_root / entry.archive_name, entry=entry)
         offsets: list[int] = []
         seen: set[int] = set()
         for needle in needles:
@@ -214,6 +210,7 @@ class SearchMixin(ApiState):
         pending: list[dict] = []
         completed = 0
         total_matched = 0
+        unread = 0
 
         pool = ThreadPoolExecutor(max_workers=_SEARCH_WORKERS, thread_name_prefix="gsearch")
         try:
@@ -225,7 +222,14 @@ class SearchMixin(ApiState):
                 completed += 1
                 if cancel.is_set():
                     break
-                result = future.result()
+                try:
+                    result = future.result()
+                except Exception:
+                    result = None
+                    unread += 1
+                    if unread <= _MAX_LOGGED_READ_FAILURES:
+                        path = futures[future].internal_path
+                        logging.warning("Content search could not read %s", path, exc_info=True)
                 if result:
                     pending.append(result)
                     total_matched += 1
@@ -243,5 +247,9 @@ class SearchMixin(ApiState):
         if cancel.is_set():
             return
 
-        self._push_status({"key": "status.searchDone", "args": {"matches": total_matched, "total": total}})
+        args = {"matches": total_matched, "total": total}
+        if unread:
+            self._push_status({"key": "status.searchDoneUnread", "args": {**args, "unread": unread}})
+        else:
+            self._push_status({"key": "status.searchDone", "args": args})
         self._push_js(f"app.onGlobalSearchDone({json.dumps({'total': total_matched})})")

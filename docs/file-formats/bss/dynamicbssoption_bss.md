@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | No file  | `b82c20ac01be`  |
 | 3561   | Layout 1 | `b82c20ac01be`  |
 | 3537   | Layout 1 | `b82c20ac01be`  |
 | 3483   | Layout 1 | `b82c20ac01be`  |
@@ -556,6 +557,8 @@ names three members of the matching enum, `__eDynamicBSSType_Character`,
 
 ## Notes
 
+- Client 3569 no longer ships the file. Client 3561 is the last one I checked
+  that has it.
 - Client 1784 and client 3482 differ at eight indices: client 3482 has
   `0` where client 1784 has `1` at `22` (`SupportPointExperience` on the
   version 1784 server sheet), `51` (`FamilySkill`), `97` and `99` to `103`. Its

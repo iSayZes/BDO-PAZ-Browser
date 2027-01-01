@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                   | Bytes | Records                        | Row bytes |
 | ------ | -------------- | -------------------------------------- | ----- | ------------------------------ | --------- |
-| 6      | 3229 and later | `fairyfeedenchantfailcount.bss`        | 147   | 9 Entry, 7 Record              | 11        |
+| 6      | 3229 and later | `fairyfeedenchantfailcount.bss`        | 147   | 7 Record, 9 Entry              | 11        |
 | 5      | 3212           | `fairyfeedenchantfailcount.dbss`       | 737   | 31 Entry, 5 Record             | 23        |
 | 5      | 3212           | `fairyfeedenchantfailcountoffset.dbss` | 313   | 31 Offset Row, 5 Offset Record | 9         |
 | 4      | 1980 to 3203   | `fairyfeedenchantfailcount.dbss`       | 613   | 31 Entry, 5 Record             | 19        |
@@ -47,6 +47,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `9ccb83b3a17f`  |
 | 3561   | Layout 6 | `9ccb83b3a17f`  |
 | 3537   | Layout 6 | `9ccb83b3a17f`  |
 | 3483   | Layout 6 | `9ccb83b3a17f`  |

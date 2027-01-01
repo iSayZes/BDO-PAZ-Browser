@@ -15,7 +15,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                 | Bytes | Records                 | Row bytes |
 | ------ | -------------- | ------------------------------------ | ----- | ----------------------- | --------- |
-| 1      | 3002 and later | `edaniapvpdayoptionstaticstatus.bss` | 179   | 12 Time, 6 Entry, 3 Row | 12        |
+| 1      | 3002 and later | `edaniapvpdayoptionstaticstatus.bss` | 179   | 3 Row, 6 Entry, 12 Time | 12        |
 
 | Layout | File                                 | Known         | Unknown    |
 | ------ | ------------------------------------ | ------------- | ---------- |
@@ -25,6 +25,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `42fbd62ff9d5`  |
 | 3561   | Layout 1 | `42fbd62ff9d5`  |
 | 3537   | Layout 1 | `42fbd62ff9d5`  |
 | 3483   | Layout 1 | `42fbd62ff9d5`  |

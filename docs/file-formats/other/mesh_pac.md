@@ -12,13 +12,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                         | Bytes   | Records                                            | Row bytes |
 | ------ | -------------- | -------------------------------------------- | ------- | -------------------------------------------------- | --------- |
-| 1      | 911 and later  | `pem_00_gtb_0033_01.pac`                     | 51,931  | 8 Bone, 1,304 Vertex, 3 Lod                        | 32        |
-| 1      | 627 and later  | `pew_ew_hel_0031_haircut.pac`                | 125     | 4 Entry, 4 Group                                   | 16        |
-| 1      | 1614 and later | `pfw_00_customizing_lip_left_down_pick.pac`  | 2,002   | 47 Vertex, 3 Lod                                   | 32        |
-| 1      | 748 and later  | `psw_00_cts_0033.pac`                        | 586,120 | 128 Bone, 19 Constraint Axis, 13,939 Vertex, 3 Lod | 32        |
-| 1      | 748 and later  | `psw_00_customizing_eye_right_down_pick.pac` | 2,014   | 47 Vertex, 3 Lod                                   | 32        |
-| 1      | 2243 and later | `psw_10_lb_0057.pac`                         | 73,812  | 1,784 Vertex, 3 Lod, 5 Entry                       | 32        |
-| 1      | 435 and later  | `pvw_00_customizing_body_rfinger4_pick.pac`  | 2,002   | 49 Vertex, 3 Lod                                   | 32        |
+| 1      | 911 and later  | `pem_00_gtb_0033_01.pac`                     | 51,931  | 8 Bone, 3 Lod, 1,304 Vertex                        | 32        |
+| 1      | 627 and later  | `pew_ew_hel_0031_haircut.pac`                | 125     | 4 Group, 4 Entry                                   | 17        |
+| 1      | 1614 and later | `pfw_00_customizing_lip_left_down_pick.pac`  | 2,002   | 3 Lod, 47 Vertex                                   | 32        |
+| 1      | 748 and later  | `psw_00_cts_0033.pac`                        | 586,120 | 128 Bone, 3 Lod, 19 Constraint Axis, 13,939 Vertex | 32        |
+| 1      | 748 and later  | `psw_00_customizing_eye_right_down_pick.pac` | 2,014   | 3 Lod, 47 Vertex                                   | 32        |
+| 1      | 2243 and later | `psw_10_lb_0057.pac`                         | 73,812  | 3 Lod, 5 Entry, 1,784 Vertex                       | 32        |
+| 1      | 435 and later  | `pvw_00_customizing_body_rfinger4_pick.pac`  | 2,002   | 3 Lod, 49 Vertex                                   | 32        |
 
 | Layout | File                                         | Known             | Unknown           |
 | ------ | -------------------------------------------- | ----------------- | ----------------- |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `a46514ea19bf`  |
 | 3561   | Layout 1 | `a46514ea19bf`  |
 | 3537   | Layout 1 | `a46514ea19bf`  |
 | 3483   | Layout 1 | `a46514ea19bf`  |

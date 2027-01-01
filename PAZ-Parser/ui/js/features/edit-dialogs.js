@@ -23,7 +23,7 @@ export const editDialogMethods = {
   },
 
   // Runs a call that writes the client: `call(allowLive)`. A live client asks
-  // first, every time. Returns the answer, or null when it was cancelled or failed.
+  // first, once per PAZ folder. Returns the answer, or null when it was cancelled or failed.
   async _writeClient(call) {
     this.setStatus({ key: "status.writing" });
     let answer = await call(false);

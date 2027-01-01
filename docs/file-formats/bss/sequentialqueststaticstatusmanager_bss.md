@@ -23,6 +23,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `dfda393661c4`  |
 | 3561   | Layout 1 | `dfda393661c4`  |
 | 3537   | No file  | `dfda393661c4`  |
 | 3483   | No file  | `dfda393661c4`  |

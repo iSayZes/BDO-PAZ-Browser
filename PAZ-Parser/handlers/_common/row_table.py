@@ -34,11 +34,13 @@ ERROR_FIELD = "_error"
 class RowTableHandler(PreviewHandler):
     """A table of one record per row; see the module docstring.
 
-    Subclasses set `file_name` and `lang_dir` as class attributes.
+    Subclasses set `file_name` and `lang_dir` as class attributes, and
+    `count_key` when the line above the table is not the `meta.count` text.
     """
 
     file_name: str
     lang_dir: Path
+    count_key: str = "meta.count"
 
     def read_records(self, data: bytes, companions: dict[str, bytes]) -> list[dict]:
         """Every record, in file order. Raises ValueError when the file does not parse."""
@@ -80,5 +82,5 @@ class RowTableHandler(PreviewHandler):
 
         start = page * page_size
         rows = [self.cells(record) for record in records[start : start + page_size]]
-        meta = handler_text(self.lang, self.lang_dir, "meta.count", count=len(records))
+        meta = handler_text(self.lang, self.lang_dir, self.count_key, count=len(records))
         return table(meta, self._columns(), rows)

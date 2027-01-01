@@ -82,7 +82,7 @@ def _layout_file(layout: GameOptionLayout) -> bytes:
 
 
 @pytest.mark.parametrize("layout", _LONG_LAYOUTS, ids=_LONG_IDS)
-@pytest.mark.parametrize("client", [None, 1784, 3537, 3561])
+@pytest.mark.parametrize("client", [None, 1784, 3537, 3561, 3569])
 def test_a_built_file_reads_with_its_own_layout(layout: GameOptionLayout, client: int | None) -> None:
     """The values decide, whatever client the folder says it is."""
     set_handler_client(client)
@@ -99,6 +99,16 @@ def test_a_built_file_reads_with_its_own_layout(layout: GameOptionLayout, client
         name: value for name, value in _VALUES.items() if name in read
     }
     assert option.strings == ("0", "x")
+
+
+@pytest.mark.parametrize(("client", "has_need_item"), [(3561, True), (3569, False)])
+def test_the_fantasy_need_item_is_gone_from_client_3569(client: int, has_need_item: bool) -> None:
+    layout = next(layout for layout in LAYOUTS if layout.clients[0].covers(client))
+    names = [value.field.name for value in parse_gameoption(_layout_file(layout)).runs]
+
+    assert "fantasy_upgrade_item_success_rate" in names
+    for name in ("fantasy_upgrade_need_item_key", "fantasy_upgrade_item_max_count", "fantasy_upgrade_max_success_rate"):
+        assert (name in names) is has_need_item, name
 
 
 def test_layout_8_offsets_are_those_of_the_doc() -> None:

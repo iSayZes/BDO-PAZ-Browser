@@ -297,6 +297,10 @@ walks to its last byte by. Three tables follow:
   client's. A run over every client writes it again from the newest client
   that fits. After a run over a few clients, read that one with `--recheck`.
   A client with `No file` changes no range.
+- A file with no rows can fit several layouts that differ only in their rows.
+  Such a client takes the layout of the next newer client, else of the next
+  older one, when that is one of them.
+- A file that left the doc loses its rows the next time a client is read.
 - Sizes and coverage come from the newest client checked for that layout;
   an older client never overwrites them. That client is the last of the
   row's range, or for `<first client> and later` the newest Clients row
@@ -316,6 +320,10 @@ walks to its last byte by. Three tables follow:
   1000 has 244 `.bss` files outside `detaildialog/` with it. The browser
   reads them by the same rule (`paz/na_copy.py`, see
   [NA Copies](handler.md#na-copies)).
+- On client 3569 and later a doc's `x.dbss` reads `x.bss`, unless another doc
+  describes `x.bss`. Offset files are not in the PAZ folder there, so a row
+  that takes its size from one ends where its fields do (see
+  [Renamed Tables](handler.md#renamed-tables)).
 - Clients up to 2130 ship each UI script twice, under `luacscript/x64/` and
   `luacscript/x86/`. The check reads the 64-bit one, the format later
   clients keep.
@@ -367,7 +375,8 @@ walks to its last byte by. Three tables follow:
   `PAZ-Parser/format_docs/native_walk.py`). The Python walk is the
   reference and writes the reason a layout breaks, so it walks a file again
   only when no layout fits. A new rule goes into both, `walker.py` and
-  `PAZ-Parser/native/src/layout_walk.rs`.
+  `PAZ-Parser/native/src/layout_walk.rs`. The same Rust walk tells the browser
+  where the rows of a table start (`_common/layout/row_places.py`).
 
 ### Client Files
 

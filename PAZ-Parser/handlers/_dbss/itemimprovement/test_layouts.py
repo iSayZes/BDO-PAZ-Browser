@@ -6,7 +6,11 @@ import struct
 
 import pytest
 
+from bdo_models import PazEntry
 from bdo_preview import set_handler_client
+from _common.row_table import ERROR_FIELD, RowTableHandler
+from _dbss.extractitem.handler import ExtractItemHandler
+from .handler import ItemImprovementHandler, ItemImprovementSourceHandler
 from .parser import parse_itemimprovement_records, parse_itemimprovementsource_records
 
 # The tail after the item IDs, per layout, as itemimprovement_dbss.md writes it.
@@ -111,3 +115,15 @@ def test_the_layout_covering_the_client_is_tried_first() -> None:
 
     with pytest.raises(ValueError, match=r"fits no known layout \(Layout 3: .*; Layout 4: "):
         parse_itemimprovementsource_records(_file(_record(7, [30], bytes(6))))
+
+
+@pytest.mark.parametrize("handler", [ItemImprovementHandler(), ItemImprovementSourceHandler(), ExtractItemHandler()])
+def test_a_file_that_fits_no_layout_shows_the_error_page(handler: RowTableHandler) -> None:
+    entry = PazEntry(
+        archive_name="pad00001.paz", internal_path=f"gamecommondata/binary/{handler.file_name}", offset=0,
+        compressed_size=1, uncompressed_size=1, compression_type=0, encryption_type=0,
+    )
+    records = handler.get_records(struct.pack("<I", 1) + bytes(3), entry, {})
+
+    assert records[0][ERROR_FIELD].startswith(f"{handler.file_name} could not be parsed: ")
+    assert 'class="error"' in handler.render_records_page(records, 0, 500)

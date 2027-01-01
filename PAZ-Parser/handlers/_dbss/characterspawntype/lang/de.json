@@ -6,7 +6,9 @@
   },
   "columns": {
     "characterId": "Charakter-ID",
-    "name": "Name"
+    "name": "Name",
+    "spawnRegions": "Spawn-Regionen",
+    "spawnCount": "Spawns"
   },
   "roleLabels": {
     "NormalNpc": "Normaler NPC",

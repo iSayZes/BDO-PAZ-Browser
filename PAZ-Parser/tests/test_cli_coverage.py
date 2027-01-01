@@ -1,14 +1,18 @@
-"""`--coverage`: which files it checks, how a file passes or fails, and its JSON document."""
+"""`--coverage`: which files it checks, how a file passes or fails, and its options."""
 from __future__ import annotations
 
 import argparse
 
 import pytest
 
+import _bss.gameoption.handler as gameoption
 import bdo_app
+from _bss.gameoption.parser import GameOption
 from bdo_models import PazEntry
 from bdo_preview import PreviewHandler
-from cli.coverage import ERROR_FIELD, FileResult, check_file, coverage_document, coverage_targets, describe_error
+from cli.coverage_run import check_file
+from cli.coverage_targets import coverage_targets, matching_entries
+from cli.errors import ERROR_FIELD, PARTIAL_ERROR_FIELD, describe_error
 
 from _common import row_table
 
@@ -60,23 +64,20 @@ def test_targets_are_the_parsed_view_files_in_path_order() -> None:
     handler = _Handler()
     entries = [_entry("b/table.bss"), _entry("a/image.dds"), _entry("a/table.dbss")]
 
-    targets = coverage_targets(entries, None, lambda e: handler if "table" in e.internal_path else None)
+    targets = coverage_targets(matching_entries(entries, None), lambda e: handler if "table" in e.internal_path else None)
 
     assert [entry.internal_path for entry, _ in targets] == ["a/table.dbss", "b/table.bss"]
 
 
 def test_targets_keep_only_the_pattern_matches() -> None:
-    handler = _Handler()
     entries = [_entry("gamecommondata/binary/quest.dbss"), _entry("gamecommondata/binary/skill.dbss")]
 
-    targets = coverage_targets(entries, "quest*", lambda e: handler)
-
-    assert [entry.internal_path for entry, _ in targets] == ["gamecommondata/binary/quest.dbss"]
+    assert [entry.internal_path for entry in matching_entries(entries, "quest*")] == ["gamecommondata/binary/quest.dbss"]
 
 
 # ── One file ─────────────────────────────────────────────────────────────────
 
-def test_a_file_passes_with_its_record_count_and_drops_the_cached_parse() -> None:
+def test_a_file_passes_with_its_record_count_and_drops_what_the_handler_kept() -> None:
     handler = _Handler()
 
     result = check_file(_read, _entry("gamecommondata/binary/table.bss"), handler)
@@ -105,6 +106,34 @@ def test_an_error_record_fails_the_file() -> None:
     assert handler.released == [b"payload"]
 
 
+def test_a_file_read_only_in_part_fails_with_the_handler_reason() -> None:
+    handler = _Handler(records=[{"id": 1, PARTIAL_ERROR_FIELD: "table.bss fits no known layout"}, {"id": 2}])
+
+    result = check_file(_read, _entry("gamecommondata/binary/table.bss"), handler)
+
+    assert (result.ok, result.records) == (False, None)
+    assert result.error == "read only in part: table.bss fits no known layout"
+
+
+def test_an_empty_reason_and_a_count_of_unnamed_bytes_are_a_pass() -> None:
+    handler = _Handler(records=[{"id": 1, PARTIAL_ERROR_FIELD: "", "_undecoded_size": 16}])
+
+    result = check_file(_read, _entry("gamecommondata/binary/table.bss"), handler)
+
+    assert (result.ok, result.records, result.error) == (True, 1, None)
+
+
+def test_gameoption_reports_an_unread_body_under_the_partial_error_field(monkeypatch: pytest.MonkeyPatch) -> None:
+    option = GameOption(
+        head=(), runs=(), body_error="no layout", contents_groups=None, undecoded_size=4, strings=("text",)
+    )
+    monkeypatch.setattr(gameoption, "parse_gameoption", lambda data: option)
+
+    result = check_file(_read, _entry("gamecommondata/binary/gameoption.bss"), gameoption.GameOptionBssHandler())
+
+    assert (result.ok, result.error) == (False, "read only in part: no layout")
+
+
 def test_the_error_field_is_the_one_handlers_write() -> None:
     assert ERROR_FIELD == row_table.ERROR_FIELD
 
@@ -131,21 +160,7 @@ def test_error_text_is_one_line_and_cut() -> None:
     assert text.endswith("…")
 
 
-# ── Document and options ─────────────────────────────────────────────────────
-
-def test_json_document_counts_and_lists_every_file() -> None:
-    results = [
-        FileResult("a.bss", "a.bss", True, 3, None, 0.01),
-        FileResult("b.dbss", ".dbss", False, None, "ValueError: x", 0.02),
-    ]
-
-    document = coverage_document(results, 1784, "NA")
-
-    assert (document["client_version"], document["files"], document["passed"], document["failed"]) == (1784, 2, 1, 1)
-    assert document["region"] == "NA"
-    assert [row["file"] for row in document["results"]] == ["a.bss", "b.dbss"]
-    assert document["results"][1]["error"] == "ValueError: x"
-
+# ── Options ─────────────────────────────────────────────────────
 
 def _parse(*argv: str) -> argparse.Namespace:
     parser = bdo_app._build_parser()

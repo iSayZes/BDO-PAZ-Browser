@@ -104,6 +104,13 @@ def test_search_records_reuses_cached_records() -> None:
     assert h.get_records_call_count == 1
 
 
+def test_a_search_of_new_data_reads_its_own_records() -> None:
+    h = _SimpleHandler()
+    entry = _entry()
+    assert h.search_records(bytes([10, 20]), entry, {}, "20") == [1]
+    assert h.search_records(bytes([20, 30]), entry, {}, "20") == [0]
+
+
 # ── _data_cache ───────────────────────────────────────────────────────────────
 
 def test_data_cache_returns_same_object_for_same_data() -> None:

@@ -409,11 +409,14 @@ def test_the_repo_wiki_has_a_page_for_every_doc_and_no_dead_page_links(repo_site
     docs = {path.stem for path in format_doc_paths(REPO_DOCS / "file-formats")}
     pages = {Path(name).stem for name in html_pages} - {"index"}
     assert pages == docs
+    ids = {name: set(re.findall(r'id="([^"]+)"', text)) for name, text in html_pages.items()}
+    dead: list[str] = []
     for name, text in html_pages.items():
         targets = set(re.findall(r'href="([a-z0-9_]+\.html)', text))
         assert targets <= {f"{page}.html" for page in pages | {"index"}}, name
-        anchors = set(re.findall(r'href="#([a-z0-9-]+)"', text))
-        assert anchors <= set(re.findall(r'id="([^"]+)"', text)), name
+        links = set(re.findall(r'href="((?:[a-z0-9_]+\.html)?)#([^"]+)"', text))
+        dead.extend(f"{name} -> {page}#{anchor}" for page, anchor in links if anchor not in ids[page or name])
+    assert not dead, dead
 
 
 @pytest.mark.xdist_group("repo_wiki")

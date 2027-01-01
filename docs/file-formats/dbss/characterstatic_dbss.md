@@ -12,20 +12,20 @@ Most field names follow the `Character_Table` sheet of the version 1784 server d
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File                         | Bytes      | Records                                                      | Row bytes |
-| ------ | -------------- | ---------------------------- | ---------- | ------------------------------------------------------------ | --------- |
-| 4      | 3561 and later | `characterstatic.dbss`       | 14,023,088 | 24,516 Character Fields, 24,516 Payload, 24,516 Stream Entry | 305       |
-| 4      | 3561 and later | `characterstaticoffset.dbss` | 294,212    | 24,516 Index Row                                             | 12        |
-| 3      | 3464 to 3537   | `characterstatic.dbss`       | 13,545,590 | 24,543 Character Fields, 24,543 Payload, 24,543 Stream Entry | 287       |
-| 3      | 3464 to 3537   | `characterstaticoffset.dbss` | 245,450    | 24,543 Index Row                                             | 10        |
-| 2      | 3335 to 3458   | `characterstatic.dbss`       | 13,339,244 | 24,551 Character Fields, 24,551 Payload, 24,551 Stream Entry | 279       |
-| 2      | 3335 to 3458   | `characterstaticoffset.dbss` | 245,530    | 24,551 Index Row                                             | 10        |
-| 1      | 1685 to 2011   | `characterstatic.dbss`       | 10,038,543 | 17,178 Character Fields, 17,178 Payload, 17,178 Stream Entry | 298       |
-| 1      | 1685 to 2011   | `characterstaticoffset.dbss` | 171,800    | 17,178 Index Row                                             | 10        |
+| Layout | Clients        | File                         | Bytes      | Records                                                      | Row bytes                    |
+| ------ | -------------- | ---------------------------- | ---------- | ------------------------------------------------------------ | ---------------------------- |
+| 4      | 3561 and later | `characterstatic.dbss`       | 14,028,318 | 24,525 Stream Entry, 24,525 Payload, 24,525 Character Fields | 487 to 1,064, 572 on average |
+| 4      | 3561 and later | `characterstaticoffset.dbss` | 294,212    | 24,516 Index Row                                             | 12                           |
+| 3      | 3464 to 3537   | `characterstatic.dbss`       | 13,545,590 | 24,543 Character Fields, 24,543 Payload, 24,543 Stream Entry | 287                          |
+| 3      | 3464 to 3537   | `characterstaticoffset.dbss` | 245,450    | 24,543 Index Row                                             | 10                           |
+| 2      | 3335 to 3458   | `characterstatic.dbss`       | 13,339,244 | 24,551 Character Fields, 24,551 Payload, 24,551 Stream Entry | 279                          |
+| 2      | 3335 to 3458   | `characterstaticoffset.dbss` | 245,530    | 24,551 Index Row                                             | 10                           |
+| 1      | 1685 to 2011   | `characterstatic.dbss`       | 10,038,543 | 17,178 Character Fields, 17,178 Payload, 17,178 Stream Entry | 298                          |
+| 1      | 1685 to 2011   | `characterstaticoffset.dbss` | 171,800    | 17,178 Index Row                                             | 10                           |
 
 | Layout | File                         | Known                | Unknown          |
 | ------ | ---------------------------- | -------------------- | ---------------- |
-| 4      | `characterstatic.dbss`       | 13,042,448 B (93.0%) | 980,640 B (7.0%) |
+| 4      | `characterstatic.dbss`       | 13,047,318 B (93.0%) | 981,000 B (7.0%) |
 | 4      | `characterstaticoffset.dbss` | 294,212 B (100.0%)   | 0 B (0.0%)       |
 | 3      | `characterstatic.dbss`       | 12,956,558 B (95.7%) | 589,032 B (4.3%) |
 | 3      | `characterstaticoffset.dbss` | 245,450 B (100.0%)   | 0 B (0.0%)       |
@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 4             | `5343a9dfb652`  |
 | 3561   | Layout 4             | `5343a9dfb652`  |
 | 3537   | Layout 3             | `5343a9dfb652`  |
 | 3483   | Layout 3             | `5343a9dfb652`  |

@@ -14,7 +14,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes  | Records                                                                                            | Row bytes               |
 | ------ | -------------- | --------------------- | ------ | -------------------------------------------------------------------------------------------------- | ----------------------- |
-| 3      | 3561 and later | `pcgrowth.dbss`       | 55,958 | 47 Setup Block, 47 Presentation Block, 252 Model Entry, 94 Model List, 47 Class Record, 47 Record  | 53 to 71, 58 on average |
+| 3      | 3561 and later | `pcgrowth.dbss`       | 55,958 | 47 Record, 47 Class Record, 47 Setup Block, 47 Presentation Block, 94 Model List, 252 Model Entry  | 53 to 71, 58 on average |
 | 3      | 3561 and later | `pcgrowthoffset.dbss` | 427    | 47 Offset Row                                                                                      | 9                       |
 | 2      | 3314 to 3537   | `pcgrowth.dbss`       | 55,280 | 47 Setup Block, 47 Presentation Block, 250 Model Entry, 94 Model List, 47 Class Record, 47 Record  | 53 to 71, 58 on average |
 | 2      | 3314 to 3537   | `pcgrowthoffset.dbss` | 427    | 47 Offset Row                                                                                      | 9                       |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `732f00bafefc`  |
 | 3561   | Layout 3             | `732f00bafefc`  |
 | 3537   | Layout 2             | `732f00bafefc`  |
 | 3483   | Layout 2             | `732f00bafefc`  |

@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File              | Bytes | Records                  | Row bytes |
 | ------ | -------------- | ----------------- | ----- | ------------------------ | --------- |
-| 1      | 1044 and later | `branchquest.bss` | 1,637 | 161 Branch Row, 42 Group | 9         |
+| 1      | 1044 and later | `branchquest.bss` | 1,637 | 42 Group, 161 Branch Row | 9         |
 
 | Layout | File              | Known            | Unknown    |
 | ------ | ----------------- | ---------------- | ---------- |
@@ -22,6 +22,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `fea0c98552bf`  |
 | 3561   | Layout 1 | `fea0c98552bf`  |
 | 3537   | Layout 1 | `fea0c98552bf`  |
 | 3483   | Layout 1 | `fea0c98552bf`  |

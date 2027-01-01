@@ -17,20 +17,21 @@ Lua lists the events whose end is still ahead
 
 Sizes and coverage from the newest client of each row. The newest layout is the current one.
 
-| Layout | Clients        | File               | Bytes  | Records | Row bytes                  |
-| ------ | -------------- | ------------------ | ------ | ------- | -------------------------- |
-| 2      | 3012 and later | `eventguidess.bss` | 97,491 | 201 Row | 375 to 623, 485 on average |
-| 1      | 3002           | `eventguidess.bss` | 6,579  | 15 Row  | 388 to 504, 438 on average |
+| Layout | Clients        | File               | Bytes   | Records | Row bytes                  |
+| ------ | -------------- | ------------------ | ------- | ------- | -------------------------- |
+| 2      | 3012 and later | `eventguidess.bss` | 100,133 | 206 Row | 375 to 623, 486 on average |
+| 1      | 3002           | `eventguidess.bss` | 6,579   | 15 Row  | 388 to 504, 438 on average |
 
-| Layout | File               | Known             | Unknown    |
-| ------ | ------------------ | ----------------- | ---------- |
-| 2      | `eventguidess.bss` | 97,491 B (100.0%) | 0 B (0.0%) |
-| 1      | `eventguidess.bss` | 6,579 B (100.0%)  | 0 B (0.0%) |
+| Layout | File               | Known              | Unknown    |
+| ------ | ------------------ | ------------------ | ---------- |
+| 2      | `eventguidess.bss` | 100,133 B (100.0%) | 0 B (0.0%) |
+| 1      | `eventguidess.bss` | 6,579 B (100.0%)   | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `14362dc97a90`  |
 | 3561   | Layout 2 | `14362dc97a90`  |
 | 3537   | Layout 2 | `14362dc97a90`  |
 | 3483   | Layout 2 | `14362dc97a90`  |

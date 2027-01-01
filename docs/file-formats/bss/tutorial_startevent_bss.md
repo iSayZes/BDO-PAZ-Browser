@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                      | Bytes | Records                                   | Row bytes |
 | ------ | -------------- | ------------------------- | ----- | ----------------------------------------- | --------- |
-| 2      | 1725 and later | `tutorial_startevent.bss` | 1,770 | 34 Highlight, 85 Selected Control, 17 Row | 8         |
+| 2      | 1725 and later | `tutorial_startevent.bss` | 1,770 | 17 Row, 34 Highlight, 85 Selected Control | 8         |
 | 1      | 1717           | `tutorial_startevent.bss` | 851   | 28 Highlight, 14 Row                      | 21        |
 
 | Layout | File                      | Known            | Unknown    |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `8a08ca240fa2`  |
 | 3561   | Layout 2 | `8a08ca240fa2`  |
 | 3537   | Layout 2 | `8a08ca240fa2`  |
 | 3483   | Layout 2 | `8a08ca240fa2`  |

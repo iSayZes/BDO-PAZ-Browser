@@ -20,7 +20,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes | Records                      | Row bytes |
 | ------ | -------------- | ---------------------- | ----- | ---------------------------- | --------- |
-| 1      | 2434 and later | `accessorystepup.dbss` | 1,840 | 150 Material, 30 Step, 6 Row | 12        |
+| 1      | 2434 and later | `accessorystepup.dbss` | 1,840 | 6 Row, 30 Step, 150 Material | 12        |
 
 | Layout | File                   | Known            | Unknown    |
 | ------ | ---------------------- | ---------------- | ---------- |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `ba45f2203e2d`  |
 | 3561   | Layout 1 | `ba45f2203e2d`  |
 | 3537   | Layout 1 | `ba45f2203e2d`  |
 | 3483   | Layout 1 | `ba45f2203e2d`  |

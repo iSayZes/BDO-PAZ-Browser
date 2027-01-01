@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                    | Bytes | Records                                     | Row bytes |
 | ------ | -------------- | --------------------------------------- | ----- | ------------------------------------------- | --------- |
-| 2      | 3561 and later | `rosewarrevivepositionstaticstatus.bss` | 702   | 38 Position, 6 Team Point, 14 Sanctum Point | 12        |
+| 2      | 3561 and later | `rosewarrevivepositionstaticstatus.bss` | 702   | 6 Team Point, 14 Sanctum Point, 38 Position | 12        |
 | 1      | 2545 to 3537   | `rosewarrevivepositionstaticstatus.bss` | 674   | 38 Position, 6 Team Point, 14 Sanctum Point | 12        |
 
 | Layout | File                                    | Known         | Unknown      |
@@ -29,6 +29,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `7a02d353aaeb`  |
 | 3561   | Layout 2 | `7a02d353aaeb`  |
 | 3537   | Layout 1 | `7a02d353aaeb`  |
 | 3483   | Layout 1 | `7a02d353aaeb`  |

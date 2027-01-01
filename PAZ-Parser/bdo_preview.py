@@ -17,12 +17,13 @@ from typing import Protocol
 from bdo_models import PazEntry
 from gc_pause import gc_paused
 from par_mesh import parse_mesh
-from paz.na_copy import plain_name
+from paz.table_rename import known_name
 from par_animation import parse_animation
 from par_skeleton import parse_skeleton
 from preview_model import RIG_CLIP, RIG_MESH, RIG_SKELETON, RigView, clip_meta, model_meta, model_view_html, skeleton_meta
+# Handlers import the two image functions from this module (handler_api.py).
 from preview_views import image_meta, image_view_html, text_view_html
-from record_fields import is_display_field, record_matches
+from record_fields import is_display_field, record_text
 from table_sort import SORT_DESC, TableSort, sort_order
 from ui_text import set_ui_language, ui_text
 from xml_highlight import highlight_xml_lines, is_xml_path
@@ -273,13 +274,17 @@ class PreviewHandler(ABC):
         companions: dict[str, bytes],
         query: str,
     ) -> list[int]:
-        """Return matching record indices. Uses _data_cache to avoid re-parsing.
+        """Return matching record indices.
 
-        Display-only fields (`_` keys, see record_fields.py) are skipped.
+        The first search of a table builds the text of every record, and the
+        later ones only read it. Display-only fields (`_` keys, see
+        record_fields.py) are skipped.
         """
         q = query.lower()
-        records = self.all_records(data, entry, companions)
-        return [i for i, rec in enumerate(records) if record_matches(rec, q)]
+        texts: list[str] = self._data_cache(
+            data, "_search_texts", lambda: list(map(record_text, self.all_records(data, entry, companions)))
+        )
+        return [i for i, text in enumerate(texts) if q in text]
 
     @abstractmethod
     def get_records(self, data: bytes, entry: PazEntry, companions: dict[str, bytes]) -> list[dict]:
@@ -629,9 +634,10 @@ def _name_key(name: str) -> str:
     """The registry key of a lower-case file name: `x_y.bss` for a grid cell, else the name.
 
     A table's NA copy looks up its plain name (`#na#quest.bss` reads as
-    `quest.bss`, `paz/na_copy.py`).
+    `quest.bss`, `paz/na_copy.py`), and a table client 3569 renamed its old
+    one (`title.bss` reads as `title.dbss`, `paz/table_rename.py`).
     """
-    name = plain_name(name)
+    name = known_name(name, _REGISTRY.__contains__)
     return GRID_CELL_KEY if name[:1].isdigit() and _GRID_CELL_NAME.match(name) else name
 
 

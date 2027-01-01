@@ -19,6 +19,7 @@ from _common.offset_table import (
     offset_records,
     size_column,
 )
+from _common.region_spawns import spawn_cells, spawn_fields
 from .parser import ROLE_COUNT, parse_characterspawntype_records
 from .role_labels import role_label, role_label_overrides, role_tooltip
 
@@ -62,6 +63,8 @@ class CharacterSpawnTypeHandler(PreviewHandler):
         columns = [Column(cols["characterId"], "num", sort_key="character_id")]
         if has_loc:
             columns.append(Column(cols["name"], sort_key="name"))
+        columns.append(Column(cols["spawnRegions"], sort_key="spawn_regions"))
+        columns.append(Column(cols["spawnCount"], "num", sort_key="spawn_count"))
         columns.extend(_role_column(i, role_labels) for i in active_roles)
         return columns
 
@@ -86,6 +89,7 @@ class CharacterSpawnTypeHandler(PreviewHandler):
             {
                 "character_id": r["character_id"],
                 "name": character_name(r["character_id"]),
+                **spawn_fields(r["character_id"]),
                 "roles": r["roles"],
             }
             for r in parse_characterspawntype_records(data)
@@ -109,6 +113,7 @@ class CharacterSpawnTypeHandler(PreviewHandler):
             row = [e(r["character_id"])]
             if has_loc:
                 row.append(e(r["name"]))
+            row.extend(spawn_cells(r))
             for i in active:
                 row.append(flag_cell(bool(_role_flag(r, i))))
             rows.append(row)

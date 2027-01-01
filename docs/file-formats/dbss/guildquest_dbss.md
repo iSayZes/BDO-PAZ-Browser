@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                    | Bytes   | Records                     | Row bytes |
 | ------ | -------------- | ----------------------- | ------- | --------------------------- | --------- |
-| 6      | 3561 and later | `guildquest.dbss`       | 246,536 | 999 Reward Entry, 140 Row   | 180       |
+| 6      | 3561 and later | `guildquest.dbss`       | 246,536 | 140 Row, 999 Reward Entry   | 180       |
 | 6      | 3561 and later | `guildquestoffset.dbss` | 1,684   | 140 Offset Row              | 12        |
 | 5      | 2923 to 3537   | `guildquest.dbss`       | 244,538 | 999 Reward Entry, 140 Row   | 178       |
 | 5      | 2923 to 3537   | `guildquestoffset.dbss` | 1,684   | 140 Offset Row              | 12        |
@@ -50,6 +50,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 6             | `73358954c269`  |
 | 3561   | Layout 6             | `73358954c269`  |
 | 3537   | Layout 5             | `73358954c269`  |
 | 3483   | Layout 5             | `73358954c269`  |

@@ -96,6 +96,31 @@ def edit_accepted_setting(cfg: dict) -> bool:
     return cfg.get(EDIT_ACCEPTED_KEY) is True
 
 
+# The PAZ folders of live clients the user chose to write to, one question each.
+_LIVE_FOLDERS_KEY = "live_folders_accepted"
+
+
+def is_live_folder_accepted(cfg: dict, paz_root: Path) -> bool:
+    """True once the user said yes to writing into the live client in `paz_root`."""
+    return app_dirs.normalized_path(paz_root) in _live_folders(cfg)
+
+
+def accept_live_folder(paz_root: Path) -> None:
+    """Remember that yes, so the folder is not asked about again."""
+    folder = app_dirs.normalized_path(paz_root)
+
+    def add(cfg: dict) -> dict | None:
+        folders = _live_folders(cfg)
+        return None if folder in folders else {_LIVE_FOLDERS_KEY: [*folders, folder]}
+
+    _update_config(add)
+
+
+def _live_folders(cfg: dict) -> list[str]:
+    saved = cfg.get(_LIVE_FOLDERS_KEY)
+    return [folder for folder in saved if isinstance(folder, str)] if isinstance(saved, list) else []
+
+
 EDIT_UNKNOWN_FIELDS_KEY = "edit_unknown_fields"
 
 

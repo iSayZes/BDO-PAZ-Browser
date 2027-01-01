@@ -21,13 +21,13 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes  | Records             | Row bytes |
 | ------ | -------------- | ------------------ | ------ | ------------------- | --------- |
-| 3      | 3412 and later | `exchangecoin.bss` | 31,460 | 848 Reward, 58 Coin | 35        |
+| 3      | 3412 and later | `exchangecoin.bss` | 28,680 | 54 Coin, 772 Reward | 35        |
 | 2      | 3111 to 3402   | `exchangecoin.bss` | 28,824 | 810 Reward, 58 Coin | 34        |
 | 1      | 2480 to 3103   | `exchangecoin.bss` | 22,114 | 623 Reward, 44 Coin | 34        |
 
 | Layout | File               | Known            | Unknown         |
 | ------ | ------------------ | ---------------- | --------------- |
-| 3      | `exchangecoin.bss` | 24,212 B (77.0%) | 7,248 B (23.0%) |
+| 3      | `exchangecoin.bss` | 22,072 B (77.0%) | 6,608 B (23.0%) |
 | 2      | `exchangecoin.bss` | 21,880 B (75.9%) | 6,944 B (24.1%) |
 | 1      | `exchangecoin.bss` | 16,778 B (75.9%) | 5,336 B (24.1%) |
 
@@ -35,6 +35,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `301dcc24e4be`  |
 | 3561   | Layout 3 | `301dcc24e4be`  |
 | 3537   | Layout 3 | `301dcc24e4be`  |
 | 3483   | Layout 3 | `301dcc24e4be`  |

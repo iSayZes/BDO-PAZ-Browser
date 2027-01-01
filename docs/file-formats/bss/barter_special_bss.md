@@ -24,7 +24,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes | Records               | Row bytes |
 | ------ | -------------- | -------------------- | ----- | --------------------- | --------- |
-| 3      | 1102 and later | `barter_special.bss` | 7,370 | 105 Exchange, 105 Row | 56        |
+| 3      | 1102 and later | `barter_special.bss` | 7,370 | 105 Row, 105 Exchange | 70        |
 | 2      | 1261 to 2855   | `barter_special.bss` | 8,194 | 122 Exchange, 122 Row | 56        |
 | 1      | 1304 to 1685   | `barter_special.bss` | 9,788 | 148 Exchange, 148 Row | 56        |
 
@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `450d3b6666e9`  |
 | 3561   | Layout 3             | `450d3b6666e9`  |
 | 3537   | Layout 3             | `450d3b6666e9`  |
 | 3483   | Layout 3             | `450d3b6666e9`  |

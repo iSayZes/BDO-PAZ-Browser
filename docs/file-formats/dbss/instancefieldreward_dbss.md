@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                             | Bytes | Records            | Row bytes |
 | ------ | -------------- | -------------------------------- | ----- | ------------------ | --------- |
-| 2      | 2726 and later | `instancefieldreward.dbss`       | 154   | 6 Push Item, 2 Row | 12        |
+| 2      | 2726 and later | `instancefieldreward.dbss`       | 154   | 2 Row, 6 Push Item | 12        |
 | 2      | 2726 and later | `instancefieldrewardoffset.dbss` | 24    | 2 Offset Row       | 10        |
 | 1      | 1346 to 2717   | `instancefieldreward.dbss`       | 134   | 6 Push Item, 2 Row | 12        |
 | 1      | 1346 to 2717   | `instancefieldrewardoffset.dbss` | 24    | 2 Offset Row       | 10        |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `f7d550d7769d`  |
 | 3561   | Layout 2             | `f7d550d7769d`  |
 | 3537   | Layout 2             | `f7d550d7769d`  |
 | 3483   | Layout 2             | `f7d550d7769d`  |

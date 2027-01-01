@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes | Records                     | Row bytes               |
 | ------ | -------------- | -------------------- | ----- | --------------------------- | ----------------------- |
-| 1      | 1759 and later | `classinputdata.bss` | 214   | 10 Class Entry, 5 Index Row | 13 to 21, 15 on average |
+| 1      | 1759 and later | `classinputdata.bss` | 214   | 5 Index Row, 10 Class Entry | 13 to 21, 15 on average |
 
 | Layout | File                 | Known          | Unknown    |
 | ------ | -------------------- | -------------- | ---------- |
@@ -26,6 +26,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `0bcd388fd94f`  |
 | 3561   | Layout 1 | `0bcd388fd94f`  |
 | 3537   | Layout 1 | `0bcd388fd94f`  |
 | 3483   | Layout 1 | `0bcd388fd94f`  |

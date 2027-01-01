@@ -22,14 +22,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                            | Bytes       | Records                                                                            | Row bytes                    |
 | ------ | -------------- | ------------------------------- | ----------- | ---------------------------------------------------------------------------------- | ---------------------------- |
-| 2      | 3561 and later | `itemenchantbackend.dbss`       | 128,796,855 | 171,429 Block, 5,561 Character Entry, 114 Popup Result Item, 1,044 Jewel Need Item | 321 to 4,485, 751 on average |
+| 2      | 3561 and later | `itemenchantbackend.dbss`       | 128,858,422 | 171,466 Block, 1,044 Jewel Need Item, 114 Popup Result Item, 5,561 Character Entry | 321 to 4,485, 752 on average |
 | 2      | 3561 and later | `itemenchantbackendoffset.dbss` | 2,057,168   | 171,429 Offset Row                                                                 | 12                           |
 | 1      | 3412 to 3537   | `itemenchantbackend.dbss`       | 127,378,364 | 170,053 Block, 5,556 Character Entry, 114 Popup Result Item, 1,044 Jewel Need Item | 320 to 4,484, 749 on average |
 | 1      | 3412 to 3537   | `itemenchantbackendoffset.dbss` | 2,040,656   | 170,053 Offset Row                                                                 | 12                           |
 
 | Layout | File                            | Known                 | Unknown            |
 | ------ | ------------------------------- | --------------------- | ------------------ |
-| 2      | `itemenchantbackend.dbss`       | 125,706,957 B (97.6%) | 3,089,898 B (2.4%) |
+| 2      | `itemenchantbackend.dbss`       | 125,767,858 B (97.6%) | 3,090,564 B (2.4%) |
 | 2      | `itemenchantbackendoffset.dbss` | 2,057,168 B (100.0%)  | 0 B (0.0%)         |
 | 1      | `itemenchantbackend.dbss`       | 124,313,234 B (97.6%) | 3,065,130 B (2.4%) |
 | 1      | `itemenchantbackendoffset.dbss` | 2,040,656 B (100.0%)  | 0 B (0.0%)         |
@@ -38,6 +38,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `8ca9f42fd2b5`  |
 | 3561   | Layout 2             | `8ca9f42fd2b5`  |
 | 3537   | Layout 1             | `8ca9f42fd2b5`  |
 | 3483   | Layout 1             | `8ca9f42fd2b5`  |

@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes  | Records            | Row bytes |
 | ------ | -------------- | -------------------------- | ------ | ------------------ | --------- |
-| 2      | 1346 and later | `dyeingpalette.dbss`       | 14,026 | 1,161 Color, 9 Row | 12        |
+| 2      | 1346 and later | `dyeingpalette.dbss`       | 14,026 | 9 Row, 1,161 Color | 12        |
 | 2      | 1346 and later | `dyeingpaletteoffset.dbss` | 85     | 9 Offset Row       | 9         |
 | 1      | 1276 to 1341   | `dyeingpalette.dbss`       | 13,009 | 1,077 Color, 9 Row | 12        |
 | 1      | 1276 to 1341   | `dyeingpaletteoffset.dbss` | 85     | 9 Offset Row       | 9         |
@@ -34,6 +34,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `213b72a8518a`  |
 | 3561   | Layout 2 | `213b72a8518a`  |
 | 3537   | Layout 2 | `213b72a8518a`  |
 | 3483   | Layout 2 | `213b72a8518a`  |

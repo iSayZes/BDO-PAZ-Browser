@@ -130,6 +130,17 @@
   gap: 8px;
 }
 
+.settings-report-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-report-row .settings-unit {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .settings-path-row input,
 #settings-language,
 #settings-records-cache {

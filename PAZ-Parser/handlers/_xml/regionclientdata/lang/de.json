@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "regionKey": "Regionsschlüssel",
+    "region": "Region",
+    "characterId": "Charakter-ID",
+    "name": "Name",
+    "dialogIndex": "Dialogindex",
+    "spawnHours": "Spawn-Zeiten",
+    "hardcore": "Hardcore"
+  },
+  "meta": {
+    "count": "{count} Spawns"
+  }
+}

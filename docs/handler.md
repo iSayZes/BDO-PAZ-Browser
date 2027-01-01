@@ -158,7 +158,9 @@ with no second list to update. An extension key such as `.dbss` would count
 every file of that extension as handled, so register known formats by name.
 
 A handler may take over a key a built-in view reads: `.ai` and `.cl` are
-built-in text keys, and the `.ai` and `.cl` handlers replace them. `is_plugin_key()` tells a plugin's
+built-in text keys, and the `.ai` and `.cl` handlers replace them. A file name
+comes before its extension, so `regionclientdata_en_.xml` has a table while every
+other `.xml` opens as text. `is_plugin_key()` tells a plugin's
 handler from the built-in one, so such a file counts as handled, and
 `reload_plugins()` puts the built-in view back before it imports the
 handlers again.
@@ -183,6 +185,40 @@ plain copy keeps its `#na#` name in the tree. Spaces after the prefix go too
 (client 1000 ships `#na# cashshoose.bss`, shown as `cashshoose.bss`). Only
 `.bss` and `.dbss` files follow the rule. `#na#default` and `#na#userdefault.xml` keep their names,
 because their plain copies hold other bytes on every client up to 3482.
+
+### Renamed Tables
+
+Client 3569 (NA/EU) ships no `.dbss` file. The 191 tables that had that
+extension on client 3561 are named `<name>.bss`, and the offset files
+(`<name>offset.dbss`) are gone. Handlers, docs and links keep the old names.
+On such a client:
+
+| Where | What happens to `gamecommondata/binary/title.bss` |
+|-------|----------------------------------------------------|
+| Handler lookup | Opens with the `title.dbss` handler. A handler or doc of its own for `title.bss` would win |
+| Tree, file search, content search | Listed as `title.bss`, the name the client gives it |
+| Link into the table, bottom bar | Open and name it as `title.bss`. A link keeps the old path, and `Api.client_file_name()` resolves it |
+| Lookups by path | `Api.get_entry()` finds it for `gamecommondata/binary/title.dbss` |
+| File search, `--list`, `--file`, `--coverage` | A pattern matches the name the client has: `title` or `title.bss`, and `title.dbss` finds nothing |
+| `--records` | Takes `title.dbss` too, so a command from a doc works on both clients |
+| A handler or lookup index asks for `titleoffset.dbss` | Gets the offset file as older clients shipped it, built from the table |
+| Edit tab | Opens the table with its offset file built the same way, and writes `title.bss` alone |
+
+The names are in `paz/table_rename.py`, the lookups in
+`api/bdo_api_renamed_tables.py`. `has_renamed_tables()` tells such a client by
+three tables that were never a `.bss` before, such as `seasonpass.bss`. The
+client number does not tell: each region counts its own, and the Asia client
+with the same change is 1378. Clients up to 1341 have over 130 of these tables
+as `.bss` in older formats, so there the rule is off. Handlers read a renamed
+client as client 3569 or later (`table_client()`), which puts the current
+layouts first for a region with lower numbers.
+
+`_common/layout/rebuilt_index.py` builds an offset file. It walks the table
+with the compiled layout of its format doc and writes the key, offset and size
+of every row. `FORMATS` lists the key and the shape of each one. A handler that reads a
+new offset file needs its entry there, or its table does not open on client
+3569. The rows are in file order, where a shipped offset file often has another
+order, so a `row` number taken from it can differ from client 3561.
 
 Handlers read the live layout only, so an old client's table that does not fit
 it fails as any other file that does not fit: the Parsed tab shows the error,
@@ -596,6 +632,8 @@ are fetched automatically:
 
 - PAZ files are extracted with `browser.py --file <name> --output PAZ-Parser/tests/fixtures`.
 - External files such as `languagedata_en.loc` are copied from the configured game folder.
+- `x.dbss` is written from the `x.bss` of client 3569 and later, and `xoffset.dbss` is built
+  from that table. A test of an offset file nothing builds is skipped there.
 
 The cached fixtures follow the installed client. `.client_stamp.json` in the
 fixtures folder records which client they came from: the `.meta` header
@@ -699,6 +737,7 @@ the same columns as the GUI's CSV export (`record_export.py`).
 
 All handlers are lazy by default. The base class caches the result of `get_records()`
 per data object, so paging, search, and record count never re-parse the same file.
+The first search also keeps the lowercase text of every record, which later searches read.
 No opt-in is required: implement `get_records()` and `render_records_page()` and the
 rest is handled automatically.
 
@@ -858,7 +897,8 @@ companions: dict[str, bytes]
 
 The dictionary is keyed by basename, the name the handler asked for. A client
 that ships the companion only as its [NA copy](#na-copies) gives that copy
-under the plain name.
+under the plain name. An offset file client 3569 no longer ships is
+[built from its table](#renamed-tables).
 
 `data` and every companion hold exactly the file's recorded size: a stored
 (uncompressed) `.bss` is padded to the 8-byte ICE block in the archive, and the
@@ -1070,7 +1110,8 @@ class AiScriptHandler(PreviewHandler):
         return _TEXT_VIEW.render(data, entry, companions)
 ```
 
-The `.ai` and `.cl` handlers (`handlers/_ai/aiscript/`, `handlers/_ai/combolist/`) use it.
+The `.ai` and `.cl` handlers (`handlers/_ai/aiscript/`, `handlers/_ai/combolist/`) and
+`regionclientdata*.xml` (`handlers/_xml/regionclientdata/`) use it.
 
 ## Tab Name
 
@@ -1122,6 +1163,11 @@ row, and that view links each event back to the steps that list it
 Both lists of `bartersubgroup.bss` number their groups from 1, so that link
 reads `sub_group_ref` (`trade:12`, `material:3`), a field the target
 records carry for it (`_bss/barter/sub_group.py`).
+
+A button with `data-action="open-file"` and `data-path` opens a file without
+records, such as an image, on its own tab (`file_link()` in `_common/html.py`).
+`regionmapinfo.bss` and `fieldinfo.bss` link each image name to its `.bkd` map
+this way.
 
 The `.ai` behavior chips (`data-action="ai-filter"`, `_applyAiFilter()` in
 `preview-views.js`) hide the rows of the shown page whose `.ai-name` carries
@@ -1352,7 +1398,8 @@ any joined fields, `columns(labels)` the columns from the `columns` block of
 its lang file, and `cells(record)` one row's HTML cells. The base handles the
 `sortable_fields()`, the error page when the parser raises `ValueError`, the
 paging and the `meta.count` line. Set `file_name` and `lang_dir` as class
-attributes. A table of fixed rows after a u32 count reads them with
+attributes, and `count_key` when the line has another key (`meta.stones` of
+`itemimprovementsource.dbss`). A table of fixed rows after a u32 count reads them with
 `parse_counted_rows(data, row, fields, file_name)` from
 `_common/counted_rows.py` (`counted_row_values()` for rows with an array
 field); rows with counted lists read each row from one `RecordReader` with
@@ -1402,6 +1449,11 @@ table a later client renamed lists its new name in `sources` and the old one in
 an index is one `IndexKind` member plus one spec, both on the handler side: the
 app core only calls `build_indexes()`, so a new index needs no core change.
 
+When several builders need the same parse of a table, put `@shared_parse`
+(`_common/shared_parse.py`) on the function that does it. It runs once per
+payload while the indexes are built, and on every call anywhere else. The
+callers share one result, so none of them may change it.
+
 `Api._load_lookup_indexes()` installs every index at folder load. The app
 shows the tree before LOC and the indexes are in, and the calls that run a
 handler (`load_entry`, `get_parsed_page`, export, content search, icons) wait
@@ -1437,6 +1489,7 @@ IDs (`LookupValue`).
 | `KNOWLEDGE_DIALOGS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | dialog keys (tuple) |
 | `KNOWLEDGE_DIALOG_CONDITIONS` | `detail_dialog.dbss`, `detail_dialogoffset.dbss` | conditions, one per line |
 | `DIALOG_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `detail_dialogoffset.dbss` | flat `(x, z, ...)` (tuple) |
+| `CHARACTER_SPAWN` | `gamecommondata/regionclientdata_en_.xml` | `(spawn count, x, z, region key, ...)`, x and z of the first spawn (tuple) |
 | `KNOWLEDGE_QUESTS` | `quest.dbss` | packed quest IDs (tuple) |
 | `KNOWLEDGE_QUEST_INFO` | `quest.dbss` | `(hand-in dialog key, packed ID of the chain's first quest)`, 0 for none |
 | `KNOWLEDGE_QUEST_SPAWN` | `gamecommondata/regionclientdata_en_.xml`, `quest.dbss` | flat `(x, z, ...)` (tuple) |
@@ -2309,6 +2362,10 @@ below), so handler code may import only what every exe bundles.
 `handlers/` but `test_*.py`) imports a module outside the first two lists, or
 when the core imports a `_common` module outside the third. Test modules may
 import anything, since packs ship without them.
+
+A handler that draws an image subclasses `ViewHandler` and imports
+`image_view_html()` and `image_meta()` from `bdo_preview`, since `preview_views`
+is not on the list (`handlers/_regionmap/view.py`).
 
 `HANDLER_API` in the same file is the version of that contract; an exe loads
 only a pack with the same number. Bump it only on a breaking change: a removed

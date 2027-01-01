@@ -5,11 +5,13 @@ import { iconSvg } from "../core/icons.js";
 // How far below the visible list the last row may be when the next page of
 // results is asked for, so scrolling rarely reaches the end before it lands.
 const LOAD_MORE_MARGIN_PX = 400;
+// How long the typing must pause before a search runs.
+const SEARCH_DELAY_MS = 200;
 
 export const searchMethods = {
   scheduleSearch(query) {
     clearTimeout(this._searchTimer);
-    this._searchTimer = setTimeout(() => this._doSearch(query), 600);
+    this._searchTimer = setTimeout(() => this._doSearch(query), SEARCH_DELAY_MS);
   },
 
   async _doSearch(query) {

@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                               | Bytes | Records                                                                                                                     | Row bytes |
 | ------ | -------------- | ---------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 2      | 3561 and later | `palacemanagementstaticstatus.bss` | 4,341 | 32 Board Ref, 8 Board Group, 182 Production Item, 20 Production Board, 84 Manufacture Item, 12 Manufacture Board, 12 Nation | 10        |
+| 2      | 3561 and later | `palacemanagementstaticstatus.bss` | 4,341 | 8 Board Group, 20 Production Board, 12 Manufacture Board, 12 Nation, 32 Board Ref, 182 Production Item, 84 Manufacture Item | 10        |
 | 1      | 2726 to 3537   | `palacemanagementstaticstatus.bss` | 4,325 | 32 Board Ref, 8 Board Group, 182 Production Item, 20 Production Board, 84 Manufacture Item, 12 Manufacture Board, 12 Nation | 10        |
 
 | Layout | File                               | Known           | Unknown     |
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 2             | `937ae0dc76bd`  |
 | 3561   | Layout 2             | `937ae0dc76bd`  |
 | 3537   | Layout 1             | `937ae0dc76bd`  |
 | 3483   | Layout 1             | `937ae0dc76bd`  |

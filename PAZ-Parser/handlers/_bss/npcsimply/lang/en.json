@@ -4,6 +4,8 @@
     "name": "Name",
     "kind": "Kind",
     "role": "Role",
+    "spawnRegions": "Spawn Regions",
+    "spawnCount": "Spawns",
     "dialogIndex": "Dialog Index",
     "knowledgeId": "Knowledge ID",
     "leases": "Leases",

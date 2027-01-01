@@ -14,7 +14,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                       | Bytes | Records                     | Row bytes |
 | ------ | -------------- | -------------------------- | ----- | --------------------------- | --------- |
-| 1      | 1256 and later | `alchemycharge.dbss`       | 468   | 36 Row, 8 Group             | 12        |
+| 1      | 1256 and later | `alchemycharge.dbss`       | 468   | 8 Group, 36 Row             | 12        |
 | 1      | 1256 and later | `alchemychargeoffset.dbss` | 468   | 36 Index Row, 8 Index Group | 12        |
 
 | Layout | File                       | Known          | Unknown    |
@@ -26,6 +26,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `0ab2c9bee231`  |
 | 3561   | Layout 1 | `0ab2c9bee231`  |
 | 3537   | Layout 1 | `0ab2c9bee231`  |
 | 3483   | Layout 1 | `0ab2c9bee231`  |

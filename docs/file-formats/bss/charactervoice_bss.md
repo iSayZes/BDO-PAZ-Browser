@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes  | Records                | Row bytes                |
 | ------ | -------------- | -------------------- | ------ | ---------------------- | ------------------------ |
-| 3      | 3561 and later | `charactervoice.bss` | 4,953  | 152 Voice List, 76 Row | 4 to 60, 16 on average   |
+| 3      | 3561 and later | `charactervoice.bss` | 4,953  | 76 Row, 152 Voice List | 4 to 60, 16 on average   |
 | 2      | 805 to 3537    | `charactervoice.bss` | 4,801  | 152 Voice List, 76 Row | 4 to 60, 16 on average   |
 | 1      | 435 to 794     | `charactervoice.bss` | 10,952 | 36 Voice List, 18 Row  | 4 to 604, 299 on average |
 
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `d025264c52a3`  |
 | 3561   | Layout 3 | `d025264c52a3`  |
 | 3537   | Layout 2 | `d025264c52a3`  |
 | 3483   | Layout 2 | `d025264c52a3`  |

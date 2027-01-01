@@ -31,6 +31,7 @@ from _common.inline_text import decode_inline_text
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_offset_rows, parse_pabr_u32_offset_rows
 from _common.pabr_strings import HEADER_SIZE, check_rows_end
 from _common.prefixed_string import read_prefixed_at
+from _common.shared_parse import shared_parse
 from _common.teleport import TELEPORT_EFFECT_TYPE, teleport_point_id
 
 
@@ -227,6 +228,7 @@ def parse_buff_records(data: bytes, offset_data: bytes) -> list[dict]:
     )
 
 
+@shared_parse
 def _teleport_buffs(data: bytes, offset_data: bytes) -> list[dict]:
     """The effect type 23 buffs, which name a teleport.dbss section and key."""
     records = parse_buff_records(data, offset_data)

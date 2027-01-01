@@ -17,7 +17,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                   | Bytes  | Records         | Row bytes                   |
 | ------ | -------------- | ---------------------- | ------ | --------------- | --------------------------- |
-| 2      | 1280 and later | `profiling.dbss`       | 23,948 | 75 Info, 27 Row | 66 to 1,766, 316 on average |
+| 2      | 1280 and later | `profiling.dbss`       | 23,948 | 27 Row, 75 Info | 66 to 1,766, 316 on average |
 | 2      | 1280 and later | `profilingoffset.dbss` | 274    | 27 Offset Row   | 10                          |
 | 1      | 1267 to 1276   | `profiling.dbss`       | 21,876 | 73 Info, 25 Row | 66 to 648, 298 on average   |
 | 1      | 1267 to 1276   | `profilingoffset.dbss` | 254    | 25 Offset Row   | 10                          |
@@ -33,6 +33,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `8bf0896dcb7f`  |
 | 3561   | Layout 2 | `8bf0896dcb7f`  |
 | 3537   | Layout 2 | `8bf0896dcb7f`  |
 | 3483   | Layout 2 | `8bf0896dcb7f`  |

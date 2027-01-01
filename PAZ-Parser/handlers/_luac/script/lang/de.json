@@ -1,0 +1,22 @@
+{
+  "columns": {
+    "name": "Name",
+    "kind": "Art",
+    "line": "Zeile",
+    "parameters": "Parameter",
+    "calls": "Aufrufe",
+    "methods": "Methoden",
+    "enums": "Enums",
+    "locKeys": "Textschlüssel",
+    "strings": "Zeichenketten",
+    "numbers": "Zahlen",
+    "values": "Werte"
+  },
+  "kinds": {
+    "function": "Funktion",
+    "table": "Tabelle"
+  },
+  "meta": {
+    "count": "{count} Funktionen und Tabellen"
+  }
+}

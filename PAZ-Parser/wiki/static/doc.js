@@ -69,6 +69,15 @@
     writeSetting("pazdocs-layout-" + CURRENT_PAGE, key);
   }
 
+  // A link to a heading of a layout that is not on show: picks that layout, then goes to the heading.
+  function showLinkedLayout() {
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var panel = target && target.closest(".layout-panel");
+    if (!panel || !panel.hidden) return;
+    showLayout(panel.dataset.layout);
+    target.scrollIntoView();
+  }
+
   function setReadout(name, text) {
     var nameEl = document.getElementById("tlReadName");
     var textEl = document.getElementById("tlReadText");
@@ -83,6 +92,8 @@
     var valid = saved !== null && document.querySelector('.layout-panel[data-layout="' + saved + '"]');
     var initial = document.querySelector(".tl-band.sel[data-layout], #layoutTabs button.active") || pickers[0];
     showLayout(valid ? saved : initial.dataset.layout);
+    showLinkedLayout();
+    window.addEventListener("hashchange", showLinkedLayout);
     document.addEventListener("click", function (ev) {
       var btn = ev.target.closest(".tl-band[data-layout], #layoutTabs button[data-layout], button.cv-chip[data-layout]");
       if (btn) showLayout(btn.dataset.layout);

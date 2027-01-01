@@ -20,7 +20,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                   | Bytes | Records        | Row bytes |
 | ------ | ------------- | ---------------------- | ----- | -------------- | --------- |
-| 2      | 822 and later | `charactertrigger.bss` | 20    | 1 String Table | 4         |
+| 2      | 963 and later | `charactertrigger.bss` | 20    | 1 String Table | 4         |
 | 1      | 814 to 955    | `charactertrigger.bss` | 136   | 4 Row          | 7         |
 
 | Layout | File                   | Known          | Unknown    |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `a0d11d9f6810`  |
 | 3561   | Layout 2 | `a0d11d9f6810`  |
 | 3537   | Layout 2 | `a0d11d9f6810`  |
 | 3483   | Layout 2 | `a0d11d9f6810`  |
@@ -432,21 +433,21 @@ Every client the doc check read, and the layout its files fit.
 | 955    | Layout 1 | `a0d11d9f6810`  |
 | 946    | Layout 1 | `a0d11d9f6810`  |
 | 938    | Layout 1 | `a0d11d9f6810`  |
-| 927    | Layout 2 | `a0d11d9f6810`  |
-| 911    | Layout 2 | `a0d11d9f6810`  |
-| 904    | Layout 2 | `a0d11d9f6810`  |
-| 899    | Layout 2 | `a0d11d9f6810`  |
-| 894    | Layout 2 | `a0d11d9f6810`  |
-| 885    | Layout 2 | `a0d11d9f6810`  |
-| 879    | Layout 2 | `a0d11d9f6810`  |
-| 872    | Layout 2 | `a0d11d9f6810`  |
-| 864    | Layout 2 | `a0d11d9f6810`  |
-| 855    | Layout 2 | `a0d11d9f6810`  |
-| 853    | Layout 2 | `a0d11d9f6810`  |
-| 845    | Layout 2 | `a0d11d9f6810`  |
-| 837    | Layout 2 | `a0d11d9f6810`  |
-| 829    | Layout 2 | `a0d11d9f6810`  |
-| 822    | Layout 2 | `a0d11d9f6810`  |
+| 927    | Layout 1 | `a0d11d9f6810`  |
+| 911    | Layout 1 | `a0d11d9f6810`  |
+| 904    | Layout 1 | `a0d11d9f6810`  |
+| 899    | Layout 1 | `a0d11d9f6810`  |
+| 894    | Layout 1 | `a0d11d9f6810`  |
+| 885    | Layout 1 | `a0d11d9f6810`  |
+| 879    | Layout 1 | `a0d11d9f6810`  |
+| 872    | Layout 1 | `a0d11d9f6810`  |
+| 864    | Layout 1 | `a0d11d9f6810`  |
+| 855    | Layout 1 | `a0d11d9f6810`  |
+| 853    | Layout 1 | `a0d11d9f6810`  |
+| 845    | Layout 1 | `a0d11d9f6810`  |
+| 837    | Layout 1 | `a0d11d9f6810`  |
+| 829    | Layout 1 | `a0d11d9f6810`  |
+| 822    | Layout 1 | `a0d11d9f6810`  |
 | 814    | Layout 1 | `a0d11d9f6810`  |
 | 805    | No file  | `a0d11d9f6810`  |
 | 794    | No file  | `a0d11d9f6810`  |

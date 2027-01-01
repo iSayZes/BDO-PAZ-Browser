@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes   | Records             | Row bytes |
 | ------ | -------------- | ------------------ | ------- | ------------------- | --------- |
-| 3      | 2849 and later | `encyclopedia.bss` | 129,560 | 1,510 Dice, 302 Row | 12        |
+| 3      | 2849 and later | `encyclopedia.bss` | 129,560 | 302 Row, 1,510 Dice | 12        |
 | 2      | 1280 to 2844   | `encyclopedia.bss` | 102,675 | 1,390 Dice, 278 Row | 12        |
 | 1      | 805 to 1276    | `encyclopedia.bss` | 66,080  | 945 Dice, 189 Row   | 12        |
 
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `056b136b671a`  |
 | 3561   | Layout 3             | `056b136b671a`  |
 | 3537   | Layout 3             | `056b136b671a`  |
 | 3483   | Layout 3             | `056b136b671a`  |

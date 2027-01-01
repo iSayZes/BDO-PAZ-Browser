@@ -144,8 +144,8 @@
   },
   "sidebar": {
     "filterFiles": "Filter files…",
-    "searchInFiles": "Search in all files",
-    "searchInFilesTitle": "Search in file contents"
+    "searchInFiles": "Search in all tables",
+    "searchInFilesTitle": "Search the contents of all .bss and .dbss tables"
   },
   "contentSearch": {
     "modeString": "String",
@@ -153,7 +153,6 @@
     "pattern": "Pattern…",
     "search": "Search",
     "cancel": "Cancel",
-    "in": "In:",
     "noMatches": "No matches found.",
     "matchOne": "1 match",
     "matchMany": "{count} matches"
@@ -172,6 +171,8 @@
   },
   "preview": {
     "title": "Preview",
+    "back": "Back (Alt+Left)",
+    "forward": "Forward (Alt+Right)",
     "tabHex": "Hex",
     "tabParsed": "Parsed",
     "selectFile": "Select a file to preview.",
@@ -369,6 +370,12 @@
     "sectionLog": "Log file",
     "logHint": "Errors are written to this file. Attach it to a bug report on GitHub.",
     "showLogFile": "Show in folder",
+    "reportHint": "Asked for a coverage report? This checks every game table and saves a text file to send along. It takes about a minute.",
+    "createReport": "Create report",
+    "cancelReport": "Cancel report",
+    "reportProgress": "Checked {done} of {total} tables",
+    "reportCancelled": "Cancelled, nothing was saved",
+    "reportSaved": "Saved: {path}",
     "locMissing": "LOC missing",
     "rowHeightDown": "Smaller rows",
     "rowHeightUp": "Taller rows",
@@ -412,6 +419,7 @@
     "extractDone": "Done, {extracted} extracted, {skipped} skipped, {failed} failed.",
     "searching": "Searching… {done}/{total} files scanned, {matches} match(es) so far",
     "searchDone": "Search complete, {matches} file(s) matched out of {total} scanned",
+    "searchDoneUnread": "Search complete, {matches} file(s) matched out of {total} scanned. {unread} could not be read, see app.log",
     "pluginsReloaded": "Plugins reloaded.",
     "reloadSourceOnly": "Handler reload is only available when running from source.",
     "updateDownloading": "Downloading v{version}: {mb} MB",
@@ -474,7 +482,7 @@
     "fileNotCached": "File data not cached, reload the file",
     "parsedNotCached": "No parsed data cached, reload the file",
     "invalidSearchPattern": "Invalid search pattern",
-    "noFilesMatchExtensions": "No files match the selected extensions",
+    "noTablesToSearch": "This folder has no tables to search",
     "unknownCache": "Unknown cache: {id}",
     "notKnowledgeProgress": "The file holds no list of knowledge card IDs",
     "knowledgeNotSaved": "Could not save the learned knowledge",
@@ -565,7 +573,7 @@
     "warningBackup": "The originals of every changed archive are kept in _paz_mod next to it. Modified Files puts them back.",
     "warningAccept": "I understand",
     "liveTitle": "This Is a Live Client",
-    "liveText": "The PAZ folder is client {version}, which the live servers may still accept. Write to it anyway?",
+    "liveText": "The PAZ folder is client {version}, which the live servers may still accept. Write to it anyway? The app asks this once per PAZ folder.",
     "liveWrite": "Write anyway",
     "writeFailed": "Nothing Was Written",
     "moreChanges": "and {count} more",

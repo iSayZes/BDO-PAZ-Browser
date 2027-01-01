@@ -83,8 +83,7 @@ def standalone_page(title: str, note: str, body: str, css: str) -> str:
 
 
 def page_count(parsed: ParsedFile) -> int:
-    count = parsed.handler.get_record_count(parsed.data, parsed.entry, parsed.companions)
-    return max(1, -(-count // PARSED_RECORDS_PER_PAGE))
+    return max(1, -(-parsed.record_count() // PARSED_RECORDS_PER_PAGE))
 
 
 def run_render(args: argparse.Namespace) -> int:
@@ -100,13 +99,11 @@ def run_render(args: argparse.Namespace) -> int:
         total_pages = page_count(parsed)
         if page > total_pages:
             raise CliError(f"--page {page} is past the last page ({total_pages}).")
+        body = parsed.page_html(page - 1, PARSED_RECORDS_PER_PAGE)
     except CliError as ex:
         error(str(ex))
         return 1
 
-    body = parsed.handler.render_data_page(
-        parsed.data, parsed.entry, parsed.companions, page - 1, PARSED_RECORDS_PER_PAGE
-    )
     body = inline_icons(body, lambda path: api.get_icon_data_url(path).get("url"))
     note = f"{parsed.entry.internal_path}, page {page} of {total_pages}, file order"
     write_raw(standalone_page(Path(parsed.entry.internal_path).name, note, body, css))

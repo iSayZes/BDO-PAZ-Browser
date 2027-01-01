@@ -13,6 +13,7 @@ from _common.layout.table_file import open_table
 from _common.layout.values import ValueProblem
 from api import bdo_api_writer
 from api.bdo_api import Api
+from api.bdo_config import is_live_folder_accepted, load_config
 from app_dirs import data_dir
 from table_edit.draft import TableDraft
 from table_edit.row_form import FormOptions, row_diff, row_form
@@ -243,6 +244,17 @@ def test_a_live_client_is_written_only_after_a_yes(api: Api, monkeypatch: pytest
     assert api.apply_edits() == {"needs_live": VERSION}
     assert client_files(_root(api)) == before
     assert api.apply_edits(True)["ok"] is True
+
+
+def test_a_yes_for_a_live_client_holds_for_its_folder_alone(api: Api, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(bdo_api_writer, "newest_client", lambda _folder: VERSION)
+    api.edit_row(GEAR_PATH, ROWS, "0", "set", {"path": ["body", "weight"], "value": "3"})
+    api.apply_edits(True)
+
+    api.edit_row(GEAR_PATH, ROWS, "0", "set", {"path": ["body", "weight"], "value": "4"})
+    assert api.apply_edits()["ok"] is True
+    assert api.restore_all_files()["ok"] is True
+    assert not is_live_folder_accepted(load_config(), _root(api).parent / "Other")
 
 
 def test_a_refused_value_answers_its_text(api: Api) -> None:

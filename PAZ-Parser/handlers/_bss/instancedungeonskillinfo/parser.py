@@ -22,7 +22,8 @@ has a list of descriptions after the entries, which later clients keep in
 from 2243 on are empty, so the class types of their added rows are not known.
 
 The file is read with the first layout, in client order, whose entries end
-where the string table starts. Layouts in
+where the string table starts. A `skillquickslotinfo.bss` with a row count no
+layout has gives Layout 5 its count, so a patch that adds class rows still reads. Layouts in
 docs/file-formats/bss/instancedungeonskillinfo_bss.md.
 """
 
@@ -30,7 +31,7 @@ from __future__ import annotations
 
 import struct
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from _common.client_versions import ClientRange, parse_with_layouts
 from _common.pabr_strings import check_rows_end, checked_string_table_start, read_string_table, string_at
@@ -142,12 +143,20 @@ def _parse(data: bytes, rows_end: int, layout: ClassRowLayout) -> InstanceDungeo
     return InstanceDungeonSkills(tuple(lists), entries, descriptions_kr)
 
 
-def parse_instancedungeonskillinfo(data: bytes) -> InstanceDungeonSkills:
+def _layouts_for(class_row_count: int | None) -> tuple[ClassRowLayout, ...]:
+    """`LAYOUTS`, the newest one with `class_row_count` rows when no layout has that many."""
+    if class_row_count is None or any(len(layout.class_types) == class_row_count for layout in LAYOUTS):
+        return LAYOUTS
+    return (replace(LAYOUTS[0], class_types=tuple(range(class_row_count))), *LAYOUTS[1:])
+
+
+def parse_instancedungeonskillinfo(data: bytes, class_row_count: int | None = None) -> InstanceDungeonSkills:
     """The filled skill lists and the skill entries, in file order, read with
     the first layout (in client order) whose entries end at the string table.
+    `class_row_count` is that of the client's `skillquickslotinfo.bss`, when known.
 
     Raises ValueError on a bad magic, or, naming where each layout broke,
     when no layout fits.
     """
     rows_end = checked_string_table_start(data, FILE_NAME)
-    return parse_with_layouts(LAYOUTS, FILE_NAME, lambda layout: _parse(data, rows_end, layout))
+    return parse_with_layouts(_layouts_for(class_row_count), FILE_NAME, lambda layout: _parse(data, rows_end, layout))

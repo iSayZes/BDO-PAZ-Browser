@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                     | Bytes   | Records                       | Row bytes                   |
 | ------ | -------------- | ------------------------ | ------- | ----------------------------- | --------------------------- |
-| 3      | 1346 and later | `mentaltheme.dbss`       | 109,833 | 939 Theme Payload, 939 Record | 45 to 1,587, 115 on average |
+| 3      | 1346 and later | `mentaltheme.dbss`       | 109,869 | 939 Record, 939 Theme Payload | 47 to 1,589, 117 on average |
 | 3      | 1346 and later | `mentalthemeoffset.dbss` | 9,394   | 939 Offset Row                | 10                          |
 | 2      | 1286 to 1341   | `mentaltheme.dbss`       | 62,861  | 633 Theme Payload             | 45 to 1,257, 99 on average  |
 | 2      | 1286 to 1341   | `mentalthemeoffset.dbss` | 6,334   | 633 Offset Row                | 10                          |
@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                     | Known              | Unknown    |
 | ------ | ------------------------ | ------------------ | ---------- |
-| 3      | `mentaltheme.dbss`       | 109,833 B (100.0%) | 0 B (0.0%) |
+| 3      | `mentaltheme.dbss`       | 109,869 B (100.0%) | 0 B (0.0%) |
 | 3      | `mentalthemeoffset.dbss` | 9,394 B (100.0%)   | 0 B (0.0%) |
 | 2      | `mentaltheme.dbss`       | 62,861 B (100.0%)  | 0 B (0.0%) |
 | 2      | `mentalthemeoffset.dbss` | 6,334 B (100.0%)   | 0 B (0.0%) |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `7e3dfa16c953`  |
 | 3561   | Layout 3 | `7e3dfa16c953`  |
 | 3537   | Layout 3 | `7e3dfa16c953`  |
 | 3483   | Layout 3 | `7e3dfa16c953`  |

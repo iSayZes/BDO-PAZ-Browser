@@ -18,7 +18,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File            | Bytes | Records                                   | Row bytes |
 | ------ | -------------- | --------------- | ----- | ----------------------------------------- | --------- |
-| 1      | 3151 and later | `snowboard.bss` | 3,293 | 45 Checkpoint, 3 Course, 2 Item, 7 Effect | 50        |
+| 1      | 3151 and later | `snowboard.bss` | 3,293 | 3 Course, 2 Item, 7 Effect, 45 Checkpoint | 50        |
 
 | Layout | File            | Known         | Unknown         |
 | ------ | --------------- | ------------- | --------------- |
@@ -28,6 +28,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `f41b92a22070`  |
 | 3561   | Layout 1 | `f41b92a22070`  |
 | 3537   | Layout 1 | `f41b92a22070`  |
 | 3483   | Layout 1 | `f41b92a22070`  |

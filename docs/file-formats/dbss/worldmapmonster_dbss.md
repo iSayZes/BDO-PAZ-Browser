@@ -21,7 +21,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                                     | Bytes  | Records                       | Row bytes                  |
 | ------ | -------------- | ---------------------------------------- | ------ | ----------------------------- | -------------------------- |
-| 3      | 3537 and later | `worldmapmonsterstaticstatusmanager.bss` | 38,308 | 212 Marker Record             | 134 to 273, 181 on average |
+| 3      | 3537 and later | `worldmapmonsterstaticstatusmanager.bss` | 38,153 | 211 Marker Record             | 134 to 273, 181 on average |
 | 2      | 3251 to 3483   | `worldmapmonster.dbss`                   | 43,034 | 231 Marker Record, 231 Record | 138 to 277, 184 on average |
 | 2      | 3251 to 3483   | `worldmapmonsteroffset.dbss`             | 2,314  | 231 Offset Row                | 10                         |
 | 1      | 1565 to 1908   | `worldmapmonster.dbss`                   | 18,285 | 119 Marker Record, 119 Record | 124 to 214, 152 on average |
@@ -29,7 +29,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | File                                     | Known            | Unknown        |
 | ------ | ---------------------------------------- | ---------------- | -------------- |
-| 3      | `worldmapmonsterstaticstatusmanager.bss` | 35,976 B (93.9%) | 2,332 B (6.1%) |
+| 3      | `worldmapmonsterstaticstatusmanager.bss` | 35,832 B (93.9%) | 2,321 B (6.1%) |
 | 2      | `worldmapmonster.dbss`                   | 40,493 B (94.1%) | 2,541 B (5.9%) |
 | 2      | `worldmapmonsteroffset.dbss`             | 2,314 B (100.0%) | 0 B (0.0%)     |
 | 1      | `worldmapmonster.dbss`                   | 17,809 B (97.4%) | 476 B (2.6%)   |
@@ -39,6 +39,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 3             | `c03cc7bf16d7`  |
 | 3561   | Layout 3             | `c03cc7bf16d7`  |
 | 3537   | Layout 3             | `c03cc7bf16d7`  |
 | 3483   | Layout 2             | `c03cc7bf16d7`  |

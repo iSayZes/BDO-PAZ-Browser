@@ -14,7 +14,7 @@ from _common.layout import walker
 from _common.layout.model import UNKNOWN_PREFIX, Structure
 from _common.layout.walk_model import FieldBytes, FileFit, RowStats, Unwalkable
 
-from .native_plan import LayoutPlan, plan_layout
+from _common.layout.native_plan import LayoutPlan, plan_layout
 
 SizesByFile = Mapping[str, Mapping[int, int]]
 

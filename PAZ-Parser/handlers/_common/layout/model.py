@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 # The heading of the table a file starts with; a companion file has one under its own name (`companion_key`).
 FILE_LAYOUT = "File Layout"
@@ -73,6 +73,14 @@ class Layout:
 def companion_key(file: str) -> str:
     """The structure name of the table the companion `file` starts with: its name in backticks."""
     return f"`{file}`"
+
+
+def sized_by_fields(structure: Structure) -> Structure:
+    """`structure` ending where its fields do, for a client without the offset companion that holds its size."""
+    size = structure.size
+    if size is None or not size.external:
+        return structure
+    return replace(structure, size=replace(size, external=None, is_variable=True))
 
 
 def resolved_structures(layouts: Sequence[Layout], index: int) -> dict[str, Structure]:

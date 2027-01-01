@@ -12,16 +12,17 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                | Bytes  | Records         | Row bytes                      |
 | ------ | -------------- | ------------------- | ------ | --------------- | ------------------------------ |
-| 1      | 1230 and later | `titlecategory.bss` | 12,780 | 4 Category List | 792 to 5,324, 3,190 on average |
+| 1      | 1230 and later | `titlecategory.bss` | 12,796 | 4 Category List | 792 to 5,340, 3,194 on average |
 
 | Layout | File                | Known             | Unknown    |
 | ------ | ------------------- | ----------------- | ---------- |
-| 1      | `titlecategory.bss` | 12,780 B (100.0%) | 0 B (0.0%) |
+| 1      | `titlecategory.bss` | 12,796 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `f499b164fc7e`  |
 | 3561   | Layout 1 | `f499b164fc7e`  |
 | 3537   | Layout 1 | `f499b164fc7e`  |
 | 3483   | Layout 1 | `f499b164fc7e`  |

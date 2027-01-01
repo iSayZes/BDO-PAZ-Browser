@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes   | Records                     | Row bytes                  |
 | ------ | -------------- | ---------------- | ------- | --------------------------- | -------------------------- |
-| 4      | 3561 and later | `pet.dbss`       | 384,114 | 2,009 Payload, 2,009 Record | 182 to 196, 187 on average |
+| 4      | 3561 and later | `pet.dbss`       | 384,114 | 2,009 Record, 2,009 Payload | 186 to 200, 191 on average |
 | 4      | 3561 and later | `petoffset.dbss` | 24,112  | 2,009 Offset Row            | 12                         |
 | 3      | 1685 to 3537   | `pet.dbss`       | 376,078 | 2,009 Payload, 2,009 Record | 180 to 194, 185 on average |
 | 3      | 1685 to 3537   | `petoffset.dbss` | 20,094  | 2,009 Offset Row            | 10                         |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 4 | `5673508d689c`  |
 | 3561   | Layout 4 | `5673508d689c`  |
 | 3537   | Layout 3 | `5673508d689c`  |
 | 3483   | Layout 3 | `5673508d689c`  |

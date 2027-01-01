@@ -19,7 +19,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                 | Bytes     | Records                                                            | Row bytes               |
 | ------ | -------------- | -------------------- | --------- | ------------------------------------------------------------------ | ----------------------- |
-| 6      | 1481 and later | `effectfilename.bss` | 2,493,263 | 6,010 Weapon Row, 10 Attack Table, 10 Special Table, 30 Ground Row | 400                     |
+| 6      | 1481 and later | `effectfilename.bss` | 2,493,263 | 10 Attack Table, 10 Special Table, 30 Ground Row, 6,010 Weapon Row | 400                     |
 | 5      | 1462 to 1474   | `effectfilename.bss` | 867,305   | 2,000 Weapon Row, 10 Attack Table, 10 Special Table, 30 Ground Row | 400                     |
 | 4      | 1069 to 1459   | `effectfilename.bss` | 437,449   | 1,000 Weapon Row, 10 Attack Table, 30 Ground Row                   | 400                     |
 | 3      | 805 to 1064    | `effectfilename.bss` | 59,985    | 100 Weapon Row, 30 Ground Row                                      | 400                     |
@@ -39,6 +39,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 6 | `899cfbce7111`  |
 | 3561   | Layout 6 | `899cfbce7111`  |
 | 3537   | Layout 6 | `899cfbce7111`  |
 | 3483   | Layout 6 | `899cfbce7111`  |

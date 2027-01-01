@@ -16,14 +16,14 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File               | Bytes   | Records          | Row bytes                  |
 | ------ | -------------- | ------------------ | ------- | ---------------- | -------------------------- |
-| 2      | 1698 and later | `title.dbss`       | 872,216 | 3,186 Record     | 200 to 870, 274 on average |
+| 2      | 1698 and later | `title.dbss`       | 873,478 | 3,190 Record     | 200 to 870, 274 on average |
 | 2      | 1698 and later | `titleoffset.dbss` | 38,236  | 3,186 Offset Row | 12                         |
 | 1      | 1230 to 1690   | `title.dbss`       | 506,150 | 1,924 Record     | 192 to 432, 263 on average |
 | 1      | 1230 to 1690   | `titleoffset.dbss` | 23,092  | 1,924 Offset Row | 12                         |
 
 | Layout | File               | Known             | Unknown         |
 | ------ | ------------------ | ----------------- | --------------- |
-| 2      | `title.dbss`       | 859,472 B (98.5%) | 12,744 B (1.5%) |
+| 2      | `title.dbss`       | 860,718 B (98.5%) | 12,760 B (1.5%) |
 | 2      | `titleoffset.dbss` | 38,236 B (100.0%) | 0 B (0.0%)      |
 | 1      | `title.dbss`       | 498,454 B (98.5%) | 7,696 B (1.5%)  |
 | 1      | `titleoffset.dbss` | 23,092 B (100.0%) | 0 B (0.0%)      |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `e11df45b15cf`  |
 | 3561   | Layout 2 | `e11df45b15cf`  |
 | 3537   | Layout 2 | `e11df45b15cf`  |
 | 3483   | Layout 2 | `e11df45b15cf`  |

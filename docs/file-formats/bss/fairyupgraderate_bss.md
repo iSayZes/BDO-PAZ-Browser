@@ -16,7 +16,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients       | File                   | Bytes | Records           | Row bytes |
 | ------ | ------------- | ---------------------- | ----- | ----------------- | --------- |
-| 3      | 805 and later | `fairyupgraderate.bss` | 143   | 6 Entry, 3 Record | 16        |
+| 3      | 805 and later | `fairyupgraderate.bss` | 143   | 3 Record, 6 Entry | 16        |
 | 2      | 689 to 794    | `fairyupgraderate.bss` | 127   | 6 Entry, 3 Record | 16        |
 | 1      | 683           | `fairyupgraderate.bss` | 20    | 4 Record          | 4         |
 
@@ -30,6 +30,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `8241bbc78dc2`  |
 | 3561   | Layout 3 | `8241bbc78dc2`  |
 | 3537   | Layout 3 | `8241bbc78dc2`  |
 | 3483   | Layout 3 | `8241bbc78dc2`  |

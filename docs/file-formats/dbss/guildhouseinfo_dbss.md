@@ -25,7 +25,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                        | Bytes | Records          | Row bytes |
 | ------ | -------------- | --------------------------- | ----- | ---------------- | --------- |
-| 3      | 3561 and later | `guildhouseinfo.dbss`       | 1,020 | 81 Craft, 23 Row | 8         |
+| 3      | 3561 and later | `guildhouseinfo.dbss`       | 1,020 | 23 Row, 81 Craft | 8         |
 | 3      | 3561 and later | `guildhouseinfooffset.dbss` | 280   | 23 Offset Row    | 12        |
 | 2      | 1346 to 3537   | `guildhouseinfo.dbss`       | 974   | 81 Craft, 23 Row | 8         |
 | 2      | 1346 to 3537   | `guildhouseinfooffset.dbss` | 234   | 23 Offset Row    | 10        |
@@ -45,6 +45,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 3 | `0f738e62332f`  |
 | 3561   | Layout 3 | `0f738e62332f`  |
 | 3537   | Layout 2 | `0f738e62332f`  |
 | 3483   | Layout 2 | `0f738e62332f`  |

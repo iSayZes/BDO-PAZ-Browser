@@ -22,7 +22,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                  | Bytes | Records                                                | Row bytes |
 | ------ | -------------- | --------------------- | ----- | ------------------------------------------------------ | --------- |
-| 1      | 2560 and later | `siegerewarddata.bss` | 444   | 4 Tier Grid, 10 Release Medal, 2 Major Rewards, 4 Tier | 6         |
+| 1      | 2560 and later | `siegerewarddata.bss` | 444   | 4 Tier Grid, 2 Major Rewards, 4 Tier, 10 Release Medal | 6         |
 
 | Layout | File                  | Known          | Unknown    |
 | ------ | --------------------- | -------------- | ---------- |
@@ -32,6 +32,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 1 | `3ec2efdf7ca4`  |
 | 3561   | Layout 1 | `3ec2efdf7ca4`  |
 | 3537   | Layout 1 | `3ec2efdf7ca4`  |
 | 3483   | Layout 1 | `3ec2efdf7ca4`  |

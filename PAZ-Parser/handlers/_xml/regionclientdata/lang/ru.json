@@ -1,0 +1,14 @@
+{
+  "columns": {
+    "regionKey": "Ключ региона",
+    "region": "Регион",
+    "characterId": "ID персонажа",
+    "name": "Имя",
+    "dialogIndex": "Индекс диалога",
+    "spawnHours": "Часы появления",
+    "hardcore": "Хардкор"
+  },
+  "meta": {
+    "count": "Точек появления: {count}"
+  }
+}

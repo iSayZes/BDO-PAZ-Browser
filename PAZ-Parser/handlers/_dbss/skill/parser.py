@@ -38,6 +38,7 @@ from _common.client_versions import ClientRange, parse_with_layouts
 from _common.inline_text import decode_inline_text
 from _common.pabr_offset import PabrOffsetRow, parse_pabr_u32_offset_rows
 from _common.record_reader import RecordReader
+from _common.shared_parse import shared_parse
 from _common.skill import split_skill_key
 
 _U8 = struct.Struct("<B")
@@ -228,6 +229,7 @@ def parse_skill_records(data: bytes, offset_data: bytes) -> list[SkillRecord]:
     return parse_with_layouts(LAYOUTS, "skill.dbss", lambda layout: [_parse_record(data, row, layout) for row in rows])
 
 
+@shared_parse
 def build_skill_buff_index(data: bytes, offset_data: bytes) -> dict[int, tuple[int, ...]]:
     """Map a skill key to the buffs it applies, in slot order; skills without buffs are left out."""
     return {

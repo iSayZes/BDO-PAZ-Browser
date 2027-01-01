@@ -17,18 +17,19 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File             | Bytes     | Records         | Row bytes |
 | ------ | -------------- | ---------------- | --------- | --------------- | --------- |
-| 2      | 3464 and later | `buffsimply.bss` | 1,492,349 | 44,768 Buff Row | 32        |
+| 2      | 3464 and later | `buffsimply.bss` | 1,494,246 | 44,806 Buff Row | 32        |
 | 1      | 1311 to 3458   | `buffsimply.bss` | 1,398,407 | 44,645 Buff Row | 30        |
 
 | Layout | File             | Known                | Unknown    |
 | ------ | ---------------- | -------------------- | ---------- |
-| 2      | `buffsimply.bss` | 1,492,349 B (100.0%) | 0 B (0.0%) |
+| 2      | `buffsimply.bss` | 1,494,246 B (100.0%) | 0 B (0.0%) |
 | 1      | `buffsimply.bss` | 1,398,407 B (100.0%) | 0 B (0.0%) |
 
 Every client the doc check read, and the layout its files fit.
 
 | Client | Result   | Checked against |
 | ------ | -------- | --------------- |
+| 3569   | Layout 2 | `bdb069291968`  |
 | 3561   | Layout 2 | `bdb069291968`  |
 | 3537   | Layout 2 | `bdb069291968`  |
 | 3483   | Layout 2 | `bdb069291968`  |

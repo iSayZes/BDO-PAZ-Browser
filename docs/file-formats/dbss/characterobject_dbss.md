@@ -12,7 +12,7 @@ Sizes and coverage from the newest client of each row. The newest layout is the 
 
 | Layout | Clients        | File                         | Bytes     | Records                                                                                         | Row bytes |
 | ------ | -------------- | ---------------------------- | --------- | ----------------------------------------------------------------------------------------------- | --------- |
-| 4      | 3561 and later | `characterobject.dbss`       | 6,181,613 | 28,214 Face, 2,322 Hull, 1,080 Hull Layer, 5,140 Placement Block, 5,140 Use Block, 5,140 Record | 68        |
+| 4      | 3561 and later | `characterobject.dbss`       | 6,181,613 | 5,140 Record, 1,080 Hull Layer, 5,140 Placement Block, 5,140 Use Block, 2,322 Hull, 28,214 Face | 68        |
 | 4      | 3561 and later | `characterobjectoffset.dbss` | 61,700    | 5,140 Index Row                                                                                 | 12        |
 | 3      | 3537           | `characterobject.dbss`       | 6,160,276 | 28,214 Face, 2,322 Hull, 1,080 Hull Layer, 5,139 Placement Block, 5,139 Use Block, 5,139 Record | 68        |
 | 3      | 3537           | `characterobjectoffset.dbss` | 51,410    | 5,139 Index Row                                                                                 | 10        |
@@ -36,6 +36,7 @@ Every client the doc check read, and the layout its files fit.
 
 | Client | Result               | Checked against |
 | ------ | -------------------- | --------------- |
+| 3569   | Layout 4             | `c1c75e216fc6`  |
 | 3561   | Layout 4             | `c1c75e216fc6`  |
 | 3537   | Layout 3             | `c1c75e216fc6`  |
 | 3483   | Layout 2             | `c1c75e216fc6`  |

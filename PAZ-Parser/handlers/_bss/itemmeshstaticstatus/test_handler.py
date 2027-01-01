@@ -26,7 +26,7 @@ from .parser import FILE_NAME, KEY_FIELD, parse_itemmesh_records
 
 
 _COUNT_OFFSET = 0
-_TAIL = struct.Struct("<QI5B")
+_TAIL = struct.Struct("<I5B")
 # Highest `Adult` value the developer comment on the Item_Mesh_Table sheet names (15 and over).
 _ADULT_MAX = 3
 # The one-handed sword mesh of itemeffectchange.dbss (21 levels), worn by
@@ -115,7 +115,7 @@ def _row(mesh_file: bytes, effect_file: bytes, key: int, numbers: tuple[int, int
     return (
         struct.pack("<Q", len(mesh_file)) + mesh_file
         + struct.pack("<Q", len(effect_file)) + effect_file
-        + _TAIL.pack(0, key, *numbers)
+        + _TAIL.pack(key, *numbers)
     )
 
 
@@ -127,7 +127,7 @@ def test_a_small_table_reads_back() -> None:
     assert first == {
         "mesh_file": "a.pac",
         "effect_file": "",
-        "last_used_tick": 0,
+        "last_used_tick": None,
         KEY_FIELD: 7,
         "weapon_material": 3,
         "weapon_material_convert_key": 0,
@@ -144,6 +144,24 @@ def test_rows_that_stop_before_the_end_fail() -> None:
         parse_itemmesh_records(data + b"\x00")
     with pytest.raises(ValueError):
         parse_itemmesh_records(data[:-1])
+
+
+def test_layout_2_stores_the_last_used_tick_before_the_key() -> None:
+    row = struct.pack("<Q", 5) + b"a.pac" + struct.pack("<Q", 0) + struct.pack("<QI5B", 0, 7, 3, 1, 2, 1, 0)
+
+    first, second = parse_itemmesh_records(struct.pack("<I", 2) + row + row)
+
+    assert first == second == {
+        "mesh_file": "a.pac",
+        "effect_file": "",
+        "last_used_tick": 0,
+        KEY_FIELD: 7,
+        "weapon_material": 3,
+        "weapon_material_convert_key": 1,
+        "armor_material": 2,
+        "adult": 1,
+        "effects_change_type": 0,
+    }
 
 
 def test_layout_1_has_no_weapon_numbers() -> None:

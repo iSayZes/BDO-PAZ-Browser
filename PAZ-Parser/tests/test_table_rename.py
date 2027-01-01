@@ -109,6 +109,7 @@ def test_a_renamed_client_gives_tables_and_companions_by_their_old_names(api: Ap
     # The records cache keys the companion on the table it is built from.
     assert api._companion_source(_BINARY + GEAR_OFFSET) == entry
     assert api._load_companion_sync(f"{_BINARY}otheroffset.dbss") is None
+    assert [api.has_table_file(_BINARY + name) for name in (GEAR, GEAR_OFFSET, "otheroffset.dbss")] == [True, True, False]
 
 
 def test_an_edit_of_a_renamed_table_writes_the_table_alone(api: Api) -> None:

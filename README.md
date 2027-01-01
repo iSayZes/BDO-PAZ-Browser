@@ -319,7 +319,7 @@ python browser.py --index knowledge_characters --limit 20
 python browser.py --index buff_icon --id 48724
 
 # Parse every file that has a parsed view (or only the ones matching a pattern)
-# and list the ones that fail; --json / --csv hold every file's result
+# and list the ones that fail and the tables without a handler. --json / --csv hold every file's result
 python browser.py --paz-folder "D:/Old Client/Paz" --coverage
 python browser.py --coverage "quest*" --json > quest_coverage.json
 
@@ -366,19 +366,54 @@ Several `--where` options must all match. `--index` takes `--json`, `--csv`
 and `--limit` too, and prints JSON as a bare list.
 
 `--coverage [pattern]` runs every handler that builds records over every file
-it reads in the loaded client, the way `--records` would, without LOC or
-lookup indexes. A file passes when its records build. It fails when reading
-or parsing raises, or when the handler returns its "could not be parsed"
-record (the error page the GUI shows); an error ends only that file. The
-text output lists the failing files with their handler key and error, and
-the pass count goes to stderr. So does the progress: a line every 250 files,
-and after 10 seconds without one, a line with the file being read and its
-size. `--json` writes an object with
-`client_version`, `region`, `files`, `passed`, `failed` and `results` (every
-file: `file`, `handler`, `ok`, `records`, `error`, `seconds`); `--csv` writes
-the same rows. `region` is `TYPE` in the `service.ini` next to the PAZ folder
-(`NA`, `RU`), `null` without that file. Run on an older client, the failures are the tables whose layout
-changed, and the reports of two clients can be diffed.
+it reads in the loaded client, the way `--records` would, without LOC. A file
+passes when its records build. It fails when reading or parsing raises, when
+the handler returns its "could not be parsed" record (the error page the GUI
+shows), or when the handler says it read only part of the file (`gameoption.bss`
+shows its first fields when no layout fits the rest). An error ends only that
+file.
+
+Two kinds of problem cause no parse failure, so the report lists them apart:
+
+- `.bss` and `.dbss` tables without a handler, which open as raw hex. When a
+  handler reads the same name under the other extension, the report names it:
+  a patch likely renamed the table. The tables client 3569 renamed have their
+  handlers and are not listed. Other file types without a handler
+  (textures, models, sounds) are not listed.
+- Lookup indexes without entries. An index counts as broken when the client has
+  its source table, but under a name the app does not know, without an offset
+  table it cannot build, or in a form that does not parse. An index whose table the client does
+  not ship, or whose table holds nothing for it, is listed as "no error found".
+
+With a pattern, both lists keep only the tables that match it and the indexes
+built from them. The indexes come from the same cache as in the app. On client
+3561, building them took 7 s before the 37 s the tables took to parse, and
+reading them from the cache took 0.1 s.
+
+The text output lists only the findings, and at most 500 tables without a
+handler. The last line, on stderr, starts with `OK` or `NOT OK` and holds the
+totals. The progress goes to stderr too: a line every 250 files, and after 10
+seconds without one, a line with the file being read and its size. The exit code
+is 0 for both results.
+
+`--json` writes an object with these fields:
+
+| Field | Content |
+| ----- | ------- |
+| `client_version`, `region` | The `.meta` version, and `TYPE` in the `service.ini` next to the PAZ folder (`NA`, `RU`), `null` without that file |
+| `files`, `passed`, `failed` | Counts of the files with a parsed view. Tables without a handler are not in them |
+| `no_handler`, `renamed` | Count of `unhandled`, and how many of those have a `handler_exists_for` |
+| `broken_indexes` | How many of `empty_indexes` have `is_fault` set |
+| `unhandled` | Every table without a handler: `file` and `handler_exists_for` (the name under the other extension when a handler reads it, else `null`) |
+| `empty_indexes` | Every index without entries: `kind`, `is_fault`, `cause` (`renamed_table`, `unreadable_table`, `missing_offset_table`, `missing_table`, `no_entries`) and the source `tables` behind it |
+| `results` | Every file with a parsed view: `file`, `handler`, `ok`, `records`, `error`, `seconds` |
+
+`--csv` writes the rows of `results`, then one row per table without a handler
+with `ok` false. Its two extra columns are `status` (`passed`, `failed`,
+`no_handler`) and `handler_exists_for`. It leaves the indexes out.
+
+Run on an older client, the failures are the tables whose layout changed, and
+the reports of two clients can be diffed.
 
 `--repack` writes the files that changed since `--unpack`, and new files in the
 subfolders. `--delete-missing` also deletes the files that are gone from the
@@ -435,6 +470,9 @@ PAZ-Parser/
 │   ├── coverage.py         # --coverage
 │   ├── mods.py             # --unpack, --repack, --restore
 │   ├── coverage_progress.py # progress lines of --coverage
+│   ├── coverage_targets.py # the files it parses, the tables without a handler
+│   ├── coverage_indexes.py # the empty lookup indexes and their cause
+│   ├── coverage_report.py  # its JSON, CSV, text and last line
 │   ├── client_region.py    # region of an install, from service.ini
 │   └── update.py           # --check-app-update, --update-app, --update-handlers
 │

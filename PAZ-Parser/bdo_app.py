@@ -133,7 +133,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     commands.add_argument(
         "--coverage", metavar="PATTERN", nargs="?", const="",
-        help="Parse every file that has a parsed view (or those matching PATTERN) and list the ones that fail",
+        help="Parse every file that has a parsed view (or those matching PATTERN), then list the ones that fail, "
+        "the .bss / .dbss tables without a handler and the empty lookup indexes",
     )
     commands.add_argument(
         "--map-tiles", action="store_true",
@@ -176,8 +177,8 @@ def _build_parser() -> argparse.ArgumentParser:
         help="--records: sort by FIELD as the GUI table does, ascending or with :desc",
     )
     output = parser.add_mutually_exclusive_group()
-    output.add_argument("--json", action="store_true", help="--records / --index / --handler-version: JSON with full values")
-    output.add_argument("--csv", action="store_true", help="--records / --index / --handler-version: CSV like the app's export")
+    output.add_argument("--json", action="store_true", help="--records / --index / --handler-version / --coverage: JSON with full values")
+    output.add_argument("--csv", action="store_true", help="--records / --index / --handler-version / --coverage: CSV like the app's export")
     parser.add_argument("--limit", metavar="N", type=_positive_int, help="--records / --index: print at most N rows")
     parser.add_argument("--no-loc", action="store_true", help="--records / --render: do not load LOC text")
     parser.add_argument("--page", metavar="N", type=int, default=1, help="--render: page number, from 1 (default: 1)")

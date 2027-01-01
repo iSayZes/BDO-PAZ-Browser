@@ -43,6 +43,10 @@ class RenamedTablesMixin(ApiState):
             return self._rebuilt_companion(path)
         return trim_payload_padding(cached_read_entry_payload(self._paz_root / entry.archive_name, entry), entry)
 
+    def has_table_file(self, path: str) -> bool:
+        """Whether the client has the table or companion at `path`, or the table to build the companion from."""
+        return self._companion_source(path) is not None
+
     def _companion_source(self, path: str) -> PazEntry | None:
         """The entry a companion's bytes come from: its own, or its table's when the client dropped it."""
         return self.get_entry(path) or self._dropped_companion_table(path)

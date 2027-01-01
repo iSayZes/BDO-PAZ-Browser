@@ -1,68 +1,35 @@
-"""`browser.py --coverage`: parse every file that has a parsed view and list the ones that fail.
+"""`browser.py --coverage`: parse every file that has a parsed view and report what does not read.
 
-Run over an old client, the failures are the tables whose layout differs
-from the one the handlers read, so two clients' reports can be diffed.
+A table fails when its layout differs from the one its handler reads. A table
+without a handler is reported too, since a patch that renames tables makes
+them open as raw hex without a single failure. The reports of two clients can
+be diffed.
 """
 from __future__ import annotations
 
 import argparse
 import time
-from collections.abc import Callable, Iterable
-from dataclasses import asdict, dataclass
+from collections.abc import Callable
 from pathlib import Path
 
 from api.bdo_api import Api
 from api.bdo_api_helpers import _norm
-from api.bdo_file_names import path_matcher
 from bdo_models import PazEntry
-from bdo_preview import PreviewHandler, get_handler, handler_key, has_parsed_view
+from bdo_preview import PreviewHandler, handler_key
+from paz.na_copy import plain_name
 
 from .client_region import client_region
+from .coverage_indexes import SourceTables, empty_indexes
 from .coverage_progress import CoverageProgress
-from .errors import CliError, caught_parse_error, describe_error
-from .record_output import OutputFormat, format_json, write_records
+from .coverage_report import CoverageReport, FileResult, summary_line, write_report
+from .coverage_targets import coverage_targets, matching_entries, unhandled_tables
+from .errors import CliError, describe_error, incomplete_read_error
 from .records import output_format
 from .session import open_session, resolve_paz_root
-from .stdio import error, progress, write_raw
+from .stdio import error, progress
 
 # (entry, handler) -> the file's bytes and its companions.
 ReadFile = Callable[[PazEntry, PreviewHandler], tuple[bytes, dict[str, bytes]]]
-
-
-@dataclass(frozen=True)
-class FileResult:
-    """One file's outcome: `records` when it parsed, `error` when it did not."""
-
-    file: str
-    handler: str | None
-    ok: bool
-    records: int | None
-    error: str | None
-    seconds: float
-
-
-def parsed_handler(entry: PazEntry) -> PreviewHandler | None:
-    """The handler that builds records for `entry`, or None for hex, text and image views."""
-    path = Path(entry.internal_path)
-    handler = get_handler(path.name, path.suffix)
-    return handler if has_parsed_view(handler) else None
-
-
-def coverage_targets(
-    entries: Iterable[PazEntry],
-    pattern: str | None,
-    handler_for: Callable[[PazEntry], PreviewHandler | None] = parsed_handler,
-) -> list[tuple[PazEntry, PreviewHandler]]:
-    """Every entry with a parsed view, in path order; only those matching `pattern` when given."""
-    is_hit = path_matcher(pattern) if pattern else None
-    targets: list[tuple[PazEntry, PreviewHandler]] = []
-    for entry in sorted(entries, key=lambda e: e.internal_path):
-        if is_hit is not None and not is_hit(_norm(entry.internal_path)):
-            continue
-        handler = handler_for(entry)
-        if handler is not None:
-            targets.append((entry, handler))
-    return targets
 
 
 def check_file(read: ReadFile, entry: PazEntry, handler: PreviewHandler) -> FileResult:
@@ -85,23 +52,10 @@ def check_file(read: ReadFile, entry: PazEntry, handler: PreviewHandler) -> File
         return FileResult(entry.internal_path, key, False, None, describe_error(ex), _elapsed(started))
     finally:
         handler.release_data(data)
-    caught = caught_parse_error(records)
-    if caught is not None:
-        return FileResult(entry.internal_path, key, False, None, caught, _elapsed(started))
+    problem = incomplete_read_error(records)
+    if problem is not None:
+        return FileResult(entry.internal_path, key, False, None, problem, _elapsed(started))
     return FileResult(entry.internal_path, key, True, len(records), None, _elapsed(started))
-
-
-def coverage_document(results: list[FileResult], client_version: int | None, region: str | None) -> dict:
-    """The `--coverage --json` document: the client's version and region, the counts and every file's result."""
-    failed = sum(1 for result in results if not result.ok)
-    return {
-        "client_version": client_version,
-        "region": region,
-        "files": len(results),
-        "passed": len(results) - failed,
-        "failed": failed,
-        "results": [asdict(result) for result in results],
-    }
 
 
 def check_files(read: ReadFile, targets: list[tuple[PazEntry, PreviewHandler]]) -> list[FileResult]:
@@ -116,26 +70,32 @@ def check_files(read: ReadFile, targets: list[tuple[PazEntry, PreviewHandler]]) 
 
 def run_coverage(args: argparse.Namespace) -> int:
     output = output_format(args)
+    pattern = args.coverage or None
     try:
         paz_root = resolve_paz_root(args.paz_folder)
-        api = open_session(str(paz_root), load_loc=False, load_indexes=False)
+        # The indexes add 7 s to a first run over the tables of client 3561 (37 s), 0.1 s from their cache.
+        api = open_session(str(paz_root), load_loc=False)
     except CliError as ex:
         error(str(ex))
         return 1
 
-    targets = coverage_targets(api.entries, args.coverage or None)
-    if not targets:
-        error(f"no file with a parsed view matches '{args.coverage}'." if args.coverage else "no file has a parsed view.")
+    entries = matching_entries(api.entries, pattern)
+    targets = coverage_targets(entries)
+    unhandled = unhandled_tables(entries)
+    if not targets and not unhandled:
+        error(f"no table or file with a parsed view matches '{pattern}'." if pattern else "no file has a parsed view.")
         return 1
     progress(f"Parsing {len(targets):,} files…")
     results = check_files(_reader(api), targets)
-    _write_results(results, output, api.meta_version, client_region(paz_root))
-
-    failed = sum(1 for result in results if not result.ok)
-    progress(
-        f"{len(results) - failed:,} of {len(results):,} parsed files pass, {failed:,} fail "
-        f"(client version {api.meta_version})."
+    report = CoverageReport(
+        client_version=api.meta_version,
+        region=client_region(paz_root),
+        results=results,
+        unhandled=unhandled,
+        empty_indexes=empty_indexes(_source_tables(api, results), pattern),
     )
+    write_report(report, output)
+    progress(summary_line(report, pattern))
     return 0
 
 
@@ -146,18 +106,9 @@ def _reader(api: Api) -> ReadFile:
     return read
 
 
-def _write_results(
-    results: list[FileResult], output: OutputFormat, client_version: int | None, region: str | None
-) -> None:
-    """JSON and CSV hold every file; the text table only the failures."""
-    if output is OutputFormat.JSON:
-        write_raw(format_json(coverage_document(results, client_version, region)))
-    elif output is OutputFormat.CSV:
-        write_records([asdict(result) for result in results], output)
-    else:
-        failures = [{"file": r.file, "handler": r.handler, "error": r.error} for r in results if not r.ok]
-        if failures:
-            write_records(failures, output)
+def _source_tables(api: Api, results: list[FileResult]) -> SourceTables:
+    failed = frozenset(plain_name(_norm(result.file)) for result in results if not result.ok)
+    return SourceTables(api.has_table_file, failed)
 
 
 def _elapsed(started: float) -> float:

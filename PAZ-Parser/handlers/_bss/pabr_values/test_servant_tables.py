@@ -8,6 +8,7 @@ import pytest
 
 from bdo_models import PazEntry
 from tests.fixtures import load_binary_fixture
+from tests.table_builders import pabr_file
 
 from _common.servant_kind import SERVANT_KIND_NAMES
 from .handler import PabrValuesBssHandler
@@ -84,6 +85,49 @@ def test_every_fantasy_mix_pair_makes_one_mythical_horse() -> None:
         assert record["result_character_count"] >= 1, record
         assert 0 < record["upgrade_rate"] <= _FULL_RATE, record
         assert record["male_character_key"] != record["upgrade_character_key"], record
+
+
+def test_each_fantasy_mix_pair_costs_an_item_and_has_both_portraits() -> None:
+    records = _records(_FANTASY_MIX)
+    if "need_item_key" not in records[0]:
+        pytest.skip("the fixture client is older than 3569, whose rows have no item and no portraits")
+    for record in records:
+        portraits = dict(zip((key for key, _ in record["portraits"]), record["portrait_texture_ids"], strict=True))
+        assert len(portraits) == len(record["portraits"]), record
+        assert portraits[record["male_character_key"]], record
+        assert portraits[record["female_character_key"]], record
+        assert record["need_item_key"], record
+        assert record["need_item_max_count"] >= 1, record
+
+
+def test_the_newest_fantasy_mix_layout_reads_the_item_and_the_portraits() -> None:
+    row = struct.pack("<IIIqIII", 9989, 9889, 757008, 2, 1, 31539, _FULL_RATE)
+    portraits = struct.pack("<I4I", 2, 9989, 1, 9889, 0)
+    body = struct.pack("<I", 2) + row * 2 + portraits
+
+    first, second = parse_value_table(pabr_file(body, ("female", "male")), _FANTASY_MIX)
+
+    assert first == second == {
+        "male_character_key": 9989,
+        "female_character_key": 9889,
+        "need_item_key": 757008,
+        "need_item_max_count": 2,
+        "result_character_count": 1,
+        "upgrade_character_key": 31539,
+        "upgrade_rate": _FULL_RATE,
+        "portraits": [[9989, 1], [9889, 0]],
+        "portrait_texture_ids": ["male", "female"],
+    }
+
+
+def test_a_fantasy_mix_pair_of_client_3561_shows_no_item() -> None:
+    row = struct.pack("<5I", 9989, 9889, 1, 31539, _FULL_RATE)
+
+    (record,) = parse_value_table(pabr_file(struct.pack("<I", 1) + row), _FANTASY_MIX)
+
+    assert "need_item_key" not in record
+    assert (record["female_character_key"], record["upgrade_character_key"]) == (9889, 31539)
+    assert "31539" in _render(_FANTASY_MIX, [record])
 
 
 def test_the_delegate_of_each_servant_kind_keeps_its_position() -> None:

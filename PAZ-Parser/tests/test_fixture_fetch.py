@@ -6,7 +6,12 @@ from pathlib import Path
 
 import pytest
 
+import _common.pa_text as pa_text
 import tests.fixtures as fixtures
+from _common.pa_text import set_show_pa_tags
+from bdo_preview import handler_client, set_handler_client
+from paz.table_rename import are_tables_renamed, set_tables_renamed
+from tests.process_state import kept_process_state
 
 _NAME = "table.bss"
 
@@ -97,3 +102,12 @@ def test_a_test_of_a_file_the_client_no_longer_ships_is_skipped(tmp_path: Path, 
 
     with pytest.raises(pytest.skip.Exception):
         fixtures.fetch_missing(["gearoffset.dbss"])
+
+
+def test_opening_a_client_for_a_fixture_leaves_the_settings_of_the_test() -> None:
+    with kept_process_state():
+        set_show_pa_tags(True)
+        set_tables_renamed(True)
+        set_handler_client(3569)
+
+    assert (pa_text._show_pa_tags, are_tables_renamed(), handler_client()) == (False, False, None)

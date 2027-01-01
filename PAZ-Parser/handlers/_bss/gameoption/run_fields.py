@@ -1,4 +1,4 @@
-"""The field lists of the option runs past the head of `gameoption.bss`, in file order (Layout 25, the live client).
+"""The field lists of the option runs past the head of `gameoption.bss`, in file order (Layout 25, client 3561).
 
 A field no sheet column fills is `unknown_<offset>`. Offsets and the
 evidence for each name are in docs/file-formats/bss/gameoption_bss.md.

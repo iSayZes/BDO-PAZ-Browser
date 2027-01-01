@@ -13,8 +13,10 @@ from typing import TYPE_CHECKING
 import pytest
 
 from app_dirs import CONFIG_NAME, config_file
+from paz.table_rename import OLD_EXTENSION, are_tables_renamed, set_tables_renamed
 
 from .models import HandlerCase
+from .process_state import kept_process_state
 
 if TYPE_CHECKING:
     from api.bdo_api import Api
@@ -28,7 +30,7 @@ FIXTURES_DIR = Path(
 
 
 # Files client 3569 no longer ships, next to the offset companions.
-_DROPPED_FILES = frozenset(("cashproductcachedata.bss", "cashproductcategorytagorder.dbss"))
+_DROPPED_FILES = frozenset(("cashproductcachedata.bss", "cashproductcategorytagorder.dbss", "dynamicbssoption.bss"))
 _COMPANION_SUFFIX = "offset.dbss"
 
 
@@ -129,6 +131,12 @@ def _move_fixture(source: Path, target: Path, keep_existing: bool) -> None:
 
 
 def _fetch_fixture(fixture_name: str, output_dir: Path) -> None:
+    # First, since browser.py takes 2 s to start and a dropped file is asked for on every run.
+    if _write_renamed_table(fixture_name, output_dir):
+        return
+    if _is_dropped(fixture_name):
+        raise FixtureDroppedError(f"the installed client no longer ships {fixture_name}")
+
     command = [
         sys.executable,
         str(REPO_ROOT / "browser.py"),
@@ -148,11 +156,8 @@ def _fetch_fixture(fixture_name: str, output_dir: Path) -> None:
     )
     if result.returncode == 0 and (output_dir / fixture_name).exists():
         return
-    if copy_external_fixture(fixture_name, output_dir) or _write_renamed_table(fixture_name, output_dir):
+    if copy_external_fixture(fixture_name, output_dir):
         return
-
-    if _is_dropped(fixture_name):
-        raise FixtureDroppedError(f"the installed client no longer ships {fixture_name}")
 
     details = "\n".join(part for part in (result.stdout, result.stderr) if part)
     raise FixtureFetchError(
@@ -163,8 +168,12 @@ def _fetch_fixture(fixture_name: str, output_dir: Path) -> None:
 
 def _write_renamed_table(fixture_name: str, output_dir: Path) -> bool:
     """Write `x.dbss` from the `x.bss` of client 3569 or later, and `xoffset.dbss` as built from it."""
-    api = _installed_client()
-    data = api.table_file(f"gamecommondata/binary/{fixture_name}") if api is not None else None
+    api = _installed_client() if fixture_name.endswith(OLD_EXTENSION) else None
+    if api is None:
+        return False
+    with kept_process_state():
+        set_tables_renamed(True)
+        data = api.table_file(f"gamecommondata/binary/{fixture_name}")
     if data is None:
         return False
     (output_dir / fixture_name).write_bytes(data)
@@ -172,20 +181,22 @@ def _write_renamed_table(fixture_name: str, output_dir: Path) -> bool:
 
 
 def _is_dropped(fixture_name: str) -> bool:
-    return _installed_client() is not None and (fixture_name in _DROPPED_FILES or fixture_name.endswith(_COMPANION_SUFFIX))
+    """Whether client 3569 dropped the file, asked after `_write_renamed_table` could not build it."""
+    may_be_dropped = fixture_name in _DROPPED_FILES or fixture_name.endswith(_COMPANION_SUFFIX)
+    return may_be_dropped and _installed_client() is not None
 
 
 @cache
 def _installed_client() -> Api | None:
     """The installed client, when it ships its tables under new names."""
     from cli.session import open_session
-    from paz.table_rename import are_tables_renamed
 
     paz_folder = installed_paz_folder()
     if paz_folder is None:
         return None
-    api = open_session(str(paz_folder), load_loc=False, load_indexes=False)
-    return api if are_tables_renamed() else None
+    with kept_process_state():
+        api = open_session(str(paz_folder), load_loc=False, load_indexes=False)
+        return api if are_tables_renamed() else None
 
 
 def copy_external_fixture(fixture_name: str, output_dir: Path) -> bool:

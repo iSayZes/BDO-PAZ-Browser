@@ -5,7 +5,7 @@ live runs up to `ItemMarket` read every client from 805 to 2970 without an error
 read shows in the values instead: a needed field is 0, a flag is neither 0 nor
 1, or a float has a size no option value has. The layouts that cover the whole
 record also have to end at the string table (`parser.py`). Each test client
-from 1474 to 3561 passes under one full layout at most.
+from 1474 to 3569 passes under one full layout at most.
 """
 
 from __future__ import annotations

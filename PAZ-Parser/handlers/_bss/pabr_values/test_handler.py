@@ -109,22 +109,21 @@ def _rows_to_table_start(value_table: ValueTable) -> Callable[[CaseInput], int]:
     return declared
 
 
-def _lookups(name: str) -> list[NameLookup]:
+def _lookups(value_table: ValueTable) -> list[NameLookup]:
     """The name lookups of a table: of its key fields, then of its strings."""
-    fields = _TABLES[name].all_fields
+    fields = value_table.all_fields
     keys = [field.lookup for field in fields if field.lookup is not None]
     texts = [field.text.lookup for field in fields if field.text is not None and field.text.lookup is not None]
     return keys + texts
 
 
-def _lookup_fields(name: str) -> list[str]:
-    return [lookup.field for lookup in _lookups(name)]
+def _lookup_fields(value_table: ValueTable) -> list[str]:
+    return [lookup.field for lookup in _lookups(value_table)]
 
 
 def _required_keys(value_table: ValueTable) -> list[str]:
-    name = value_table.file_name
-    keys = [field.name for field in value_table.all_fields] + _lookup_fields(name)
-    keys += [pa_key(lookup.field) for lookup in _lookups(name) if lookup.is_tagged]
+    keys = [field.name for field in value_table.all_fields] + _lookup_fields(value_table)
+    keys += [pa_key(lookup.field) for lookup in _lookups(value_table) if lookup.is_tagged]
     keys += [field.icon.field for field in value_table.all_fields if field.icon is not None]
     keys += [field.text.field for field in value_table.all_fields if field.text is not None]
     if not value_table.has_named_field:
@@ -351,7 +350,7 @@ _RANGES: dict[str, list[RangeTest]] = {
 
 def _case(value_table: ValueTable) -> HandlerCase:
     name = value_table.file_name
-    lookup_fields = _lookup_fields(name)
+    lookup_fields = _lookup_fields(value_table)
     return HandlerCase(
         handler_name=name,
         data_file=name,
@@ -361,7 +360,6 @@ def _case(value_table: ValueTable) -> HandlerCase:
         loc_fields=lookup_fields,
         internal_path=f"gamecommondata/binary/{name}",
         tests=[
-            SchemaTest(required_keys=_required_keys(value_table)),
             *_count_tests(value_table),
             *_RANGES.get(name, []),
             *_TARGETS.get(name, []),
@@ -399,6 +397,13 @@ def test_pabr_values(name: str, spec: Any) -> None:
     _result(name).check(spec)
 
 
+@pytest.mark.parametrize("name", CASES)
+def test_each_record_has_every_field_of_its_layout(name: str) -> None:
+    result = _result(name)
+    layout = _layout_that_reads(result.source.data, _TABLES[name])
+    result.check(SchemaTest(required_keys=_required_keys(layout)))
+
+
 def _named_values(value_table: ValueTable) -> list[tuple[str, NameLookup]]:
     """(record key of the looked-up value, its lookup) of every name lookup."""
     pairs = [(field.name, field.lookup) for field in value_table.all_fields if field.lookup is not None]
@@ -411,13 +416,13 @@ def _named_values(value_table: ValueTable) -> list[tuple[str, NameLookup]]:
 
 
 @pytest.mark.parametrize(
-    "name", [name for name in CASES if _lookup_fields(name) and name not in _KEYS_WITHOUT_NAME]
+    "name", [name for name in CASES if _lookup_fields(_TABLES[name]) and name not in _KEYS_WITHOUT_NAME]
 )
 def test_every_key_has_a_loc_name(name: str) -> None:
     """Every key but `0` (no character on a gimmick sanctum) has a name."""
     for record in _result(name).records:
         for value_field, lookup in _named_values(_TABLES[name]):
-            if record[value_field]:
+            if record.get(value_field):
                 assert record[lookup.field], f"{name}: no LOC name for {record}"
 
 

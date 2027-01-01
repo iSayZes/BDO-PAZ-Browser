@@ -1,14 +1,15 @@
 """`itemmeshstaticstatus.bss`: the item mesh table, one row per mesh key.
 
     u32 row_count | row_count x Row
-    Row: str8 mesh_file | str8 effect_file | u64 last_used_tick
-    | u32 mesh_key | u8 weapon_material
+    Row: str8 mesh_file | str8 effect_file | u32 mesh_key | u8 weapon_material
     | u8 weapon_material_convert_key | u8 armor_material | u8 adult | u8 effects_change_type
 
 No PABR magic and no string table. `mesh_key` is the `item_mesh_key` of
 the itemenchant.dbss class entries, `mesh_file` a `.pac` path under
-`character/model/`. Layout 1 (clients 3052 to 3381) has no `weapon_material`
-and no `weapon_material_convert_key`, which are None there. Layouts in
+`character/model/`. Layout 2 (clients 3387 to 3561) has a u64 `last_used_tick`
+before `mesh_key`. Layout 1 (clients 3052 to 3381) has it too, but no
+`weapon_material` and no `weapon_material_convert_key`. A field the file's
+layout does not have is None. Layouts in
 docs/file-formats/bss/itemmeshstaticstatus_bss.md.
 """
 
@@ -27,7 +28,6 @@ FILE_NAME = "itemmeshstaticstatus.bss"
 KEY_FIELD = "mesh_key"
 
 _TAIL_FIELDS = (
-    "last_used_tick",
     KEY_FIELD,
     "weapon_material",
     "weapon_material_convert_key",
@@ -35,7 +35,9 @@ _TAIL_FIELDS = (
     "adult",
     "effects_change_type",
 )
-_OLD_TAIL_FIELDS = ("last_used_tick", KEY_FIELD, "armor_material", "adult", "effects_change_type")
+_TICK_FIELD = "last_used_tick"
+_LAYOUT_2_TAIL_FIELDS = (_TICK_FIELD, *_TAIL_FIELDS)
+_LAYOUT_1_TAIL_FIELDS = (_TICK_FIELD, KEY_FIELD, "armor_material", "adult", "effects_change_type")
 
 
 @dataclass(frozen=True)
@@ -53,8 +55,9 @@ class MeshLayout:
 
 # Newest first.
 LAYOUTS = (
-    MeshLayout(2, struct.Struct("<QI5B"), _TAIL_FIELDS, (ClientRange(3387),)),
-    MeshLayout(1, struct.Struct("<QI3B"), _OLD_TAIL_FIELDS, (ClientRange(3052, 3381),)),
+    MeshLayout(3, struct.Struct("<I5B"), _TAIL_FIELDS, (ClientRange(3569),)),
+    MeshLayout(2, struct.Struct("<QI5B"), _LAYOUT_2_TAIL_FIELDS, (ClientRange(3387, 3561),)),
+    MeshLayout(1, struct.Struct("<QI3B"), _LAYOUT_1_TAIL_FIELDS, (ClientRange(3052, 3381),)),
 )
 
 
@@ -64,7 +67,7 @@ def _read_row(reader: RecordReader, layout: MeshLayout) -> dict:
     return {
         "mesh_file": mesh_file,
         "effect_file": effect_file,
-        **dict.fromkeys(_TAIL_FIELDS),
+        **dict.fromkeys(_LAYOUT_2_TAIL_FIELDS),
         **dict(zip(layout.tail_fields, reader.unpack(layout.tail), strict=True)),
     }
 

@@ -11,9 +11,13 @@ sheets of the version 1784 server datasheets:
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from _common.character import character_name
+from _common.character_key import WIDE_KEY_CLIENT
+from _common.client_versions import ClientRange
 from _common.rate import rate_percent
-from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLORS, with_narrow_keys
+from .fields import CHARACTER_KEY, CHARACTER_NAME, ITEM_KEY, MAP_COLORS, item_field, with_narrow_keys
 from .layout import NameLookup, RowCount, TextRef, ValueField, ValueTable
 from .names import vehicle_skill_name
 from .servant_names import servant_kind_text
@@ -29,6 +33,40 @@ def _character_key(prefix: str, column: str) -> ValueField:
     )
 
 
+_FANTASY_PARENTS = (_character_key("male", "maleCharacter"), _character_key("female", "femaleCharacter"))
+_FANTASY_RESULT = (
+    ValueField("result_character_count", "I", "resultCharacterCount"),
+    _character_key("upgrade", "upgradeCharacter"),
+    ValueField("upgrade_rate", "I", "upgradeRate", display=rate_percent),
+)
+# Layout 2 with its u32 character keys, and Layout 1 with u16 ones.
+_FANTASY_MIX_WITHOUT_ITEM = with_narrow_keys(
+    ValueTable(
+        "servantfantasymix.bss",
+        (*_FANTASY_PARENTS, *_FANTASY_RESULT),
+        RowCount.COUNTED,
+        count_key="fantasyMixPairs",
+    ),
+    1433, "male_character_key", "female_character_key", "upgrade_character_key",
+)
+# Client 3569 added the item a pair costs, and the portrait of each character after the rows.
+# The portraits are one list for the whole file, so they get no column in the table of pairs.
+_FANTASY_MIX = replace(
+    _FANTASY_MIX_WITHOUT_ITEM,
+    fields=(
+        *_FANTASY_PARENTS,
+        item_field("need_item_key"),
+        ValueField("need_item_max_count", "q", "itemCount"),
+        *_FANTASY_RESULT,
+    ),
+    tail=(ValueField("portraits", "II", is_counted_list=True, text=TextRef("portrait_texture_ids")),),
+    clients=(ClientRange(3569),),
+    older_layouts=(
+        replace(_FANTASY_MIX_WITHOUT_ITEM, clients=(ClientRange(WIDE_KEY_CLIENT, 3561),), older_layouts=()),
+        *_FANTASY_MIX_WITHOUT_ITEM.older_layouts,
+    ),
+)
+
 SERVANT_TABLES: tuple[ValueTable, ...] = (
     ValueTable(
         "horsemap.bss",
@@ -39,21 +77,7 @@ SERVANT_TABLES: tuple[ValueTable, ...] = (
         RowCount.COUNTED,
         count_key="mapColors",
     ),
-    with_narrow_keys(
-        ValueTable(
-            "servantfantasymix.bss",
-            (
-                _character_key("male", "maleCharacter"),
-                _character_key("female", "femaleCharacter"),
-                ValueField("result_character_count", "I", "resultCharacterCount"),
-                _character_key("upgrade", "upgradeCharacter"),
-                ValueField("upgrade_rate", "I", "upgradeRate", display=rate_percent),
-            ),
-            RowCount.COUNTED,
-            count_key="fantasyMixPairs",
-        ),
-        1433, "male_character_key", "female_character_key", "upgrade_character_key",
-    ),
+    _FANTASY_MIX,
     with_narrow_keys(
         ValueTable(
             "delegateservant.bss",

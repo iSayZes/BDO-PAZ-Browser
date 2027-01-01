@@ -1,6 +1,6 @@
 """The `gameoption.bss` layouts: the head and the option runs of each client range.
 
-Layouts 1 to 18 (clients 1685 to 1980) and 23 to 25 (clients 3464 and later)
+Layouts 1 to 18 (clients 1685 to 1980) and 23 to 26 (clients 3464 and later)
 read the whole record. They derive from the runs of client 1784, Layout 8.
 Layouts 19 to 22 stop after the `MovementVerifyOption` run, as the doc does.
 Full layouts in docs/file-formats/bss/gameoption_bss.md.
@@ -20,7 +20,7 @@ from .balance_fields import (
     TRANSLATE_STAT,
 )
 from .head_fields import HEAD
-from .live_fields import LIVE_RUNS
+from .live_fields import LIVE_RUNS, LIVE_RUNS_3561, without_fantasy_need_item
 from .live_tail_fields import tail_before_3561, with_exception_ways
 from .localizing_fields import CLASS_OPTIONS, CONTENTS_GROUPS, RATE_OPTIONS, REGION_OPTIONS, SERVICE_OPTIONS
 from .run_edits import Runs, before, changed, without
@@ -166,7 +166,7 @@ _BODY_14 = before(_BODY_13, "artifact_inventory_count", RunField("item_probabili
 _BODY_16 = before(_BODY_14, "special_character_level", RunField("max_family_point_reward_money", "q"))
 _BODY_18 = before(_BODY_16, "possible_class_ref", RunField("unknown_after_cash_item_weight_keys", "I"))
 
-_LIVE_RUNS_24 = changed(tail_before_3561(LIVE_RUNS), "desert_storm_shielder_character_keys", fmt="H")
+_LIVE_RUNS_24 = changed(tail_before_3561(LIVE_RUNS_3561), "desert_storm_shielder_character_keys", fmt="H")
 _LIVE_RUNS_23 = with_exception_ways(_LIVE_RUNS_24)
 _SHORT_RUNS_24 = changed(BODY_RUNS, "desert_storm_shielder_character_keys", fmt="H")
 _VERIFIED_RUNS = (SERVANT_OPTION, MOVEMENT_VERIFY_OPTION)
@@ -184,10 +184,11 @@ def _whole(number: int, runs: Runs, first: int, last: int, end: tuple[RunField, 
     return GameOptionLayout(number, _HEAD_1[0], all_runs, (ClientRange(first, last),), is_whole=True)
 
 
-# Newest first. The three entries without a client are what is left when a
+# Newest first. The four entries without a client are what is left when a
 # patch moves a field past the ItemMarket run.
 LAYOUTS: tuple[GameOptionLayout, ...] = (
-    _live(25, LIVE_RUNS, 3561, None),
+    _live(26, LIVE_RUNS, 3569, None),
+    _live(25, LIVE_RUNS_3561, 3561, 3561),
     _live(24, _LIVE_RUNS_24, 3537, 3537),
     _live(23, _LIVE_RUNS_23, 3464, 3483),
     GameOptionLayout(22, HEAD, (REBOOT_BONUSES, *_VERIFIED_RUNS), (ClientRange(3037, 3454),)),
@@ -214,6 +215,7 @@ LAYOUTS: tuple[GameOptionLayout, ...] = (
     _whole(1, _RUNS_1, 1685, 1704),
     GameOptionLayout(1, _HEAD_1[0], _FIRST_RUNS_8, (ClientRange(1474, 1680),)),
     GameOptionLayout(10, _HEAD_1[0], without(_FIRST_RUNS_8, "need_tick_for_update"), ()),
+    GameOptionLayout(26, HEAD, without_fantasy_need_item(BODY_RUNS), ()),
     GameOptionLayout(25, HEAD, BODY_RUNS, ()),
     GameOptionLayout(24, HEAD, _SHORT_RUNS_24, ()),
 )
